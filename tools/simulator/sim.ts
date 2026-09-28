@@ -121,7 +121,7 @@ export function runSim(opts: { maxHours?: number; dt?: number } = {}) {
         did = key
       }
       const nid = `sn${i}`
-      bp.nodes.push({ id: nid, type: 'sigil', x: 0, y: i * 100, design: did })
+      bp.nodes.push({ id: nid, type: 'sigil', x: cond.x - 380, y: cond.y - 60 + (i - (slots - 1) / 2) * 175, design: did })
       const env = g.nodeEnv(bp.nodes[bp.nodes.length - 1])
       const ports = R.nodes.must('sigil').ports(bp.nodes[bp.nodes.length - 1], env)
       const toAltar = altar && nextR && (slots === 1 ? g.state.res.insight.lt(nextR.cost.insight ?? 0) && g.state.life.playTime % 60 < 30 : i === slots - 1)

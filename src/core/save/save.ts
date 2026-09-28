@@ -11,7 +11,8 @@ const DEC_FIELDS: [keyof GameState, string][] = [['run', 'manaTotal'], ['run', '
 
 export function serialize(s: GameState): string {
   const out: Json = { ...s, res: Object.fromEntries(Object.entries(s.res).map(([k, v]) => [k, v.toString()])) }
-  for (const [a, b] of DEC_FIELDS) out[a] = { ...(s[a] as object), [b]: ((s[a] as unknown as Json)[b] as Decimal).toString() }
+  for (const a of new Set(DEC_FIELDS.map(f => f[0]))) out[a] = { ...(s[a] as object) }
+  for (const [a, b] of DEC_FIELDS) (out[a] as Json)[b] = ((s[a] as unknown as Json)[b] as Decimal).toString()
   return JSON.stringify(out)
 }
 
@@ -28,9 +29,10 @@ export function deserialize(text: string): GameState {
   s.schema = SCHEMA
   s.res = { ...base.res }
   for (const [k, val] of Object.entries((j.res as Json) ?? {})) s.res[k] = new Decimal(val as string)
+  for (const a of new Set(DEC_FIELDS.map(f => f[0]))) (s as unknown as Json)[a] = { ...(base[a] as object), ...(((j[a] as Json) ?? {}) as Json) }
   for (const [a, b] of DEC_FIELDS) {
-    const src = ((j[a] as Json) ?? {}) as Json
-    ;(s as unknown as Json)[a] = { ...(base[a] as object), ...src, [b]: new Decimal((src[b] as string) ?? 0) }
+    const obj = (s as unknown as Json)[a] as Json
+    obj[b] = new Decimal((obj[b] as string | undefined) ?? 0)
   }
   // New rules added by content updates start in their default state; unknown IDs are preserved.
   s.rules = { ...initialRuleStates(), ...(s.rules ?? {}) }

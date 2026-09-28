@@ -1,0 +1,136 @@
+import { useState } from 'react'
+import { R } from '../../core/registry'
+import { fmt } from '../../core/math/format'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+import { useGameChange, useTicker, useUI } from '../store'
+import { SigilThumb } from '../sigil/render'
+import { Icon } from '../kit/Icon'
+import { Help, Tip, TipBody } from '../kit/Tip'
+import { ResGlyph } from '../shell/TopBar'
+import { designRate } from '../studio/metrics'
+import { sfx } from '../audio/sfx'
+import { fmtMul } from '../../core/math/format'
+
+export const DND_TYPE = 'application/x-sigil-design'
+
+export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
+  useGameChange()
+  const nf = useUI(s => s.settings.numberFormat)
+  const openStudio = useUI(s => s.openStudio)
+  const setModal = useUI(s => s.setModal)
+  const [renaming, setRenaming] = useState<string | null>(null)
+  const used = game.slotsUsed(), max = game.slotsMax()
+  return (
+    <aside className="bp-library panel">
+      <div className="panel-title">
+        <span>{t('bp.library')}</span>
+        <span className="spacer" />
+        <Tip content={<TipBody title={t('bp.slots')} body={t('bp.slots.help')} />}>
+          <span className={`chip ${used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used}/{max}</span></span>
+        </Tip>
+      </div>
+      <div className="lib-list scroll">
+        {game.state.designOrder.map(id => {
+          const d = game.state.designs[id]
+          const a = game.analysisFor(id)
+          const n = game.instancesOf(id)
+          return (
+            <div key={id} className="lib-item" draggable onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
+              onDoubleClick={() => openStudio(id)}>
+              <SigilThumb doc={d.doc} analysis={a} size={46} />
+              <div className="lib-meta">
+                {renaming === id ? (
+                  <input className="field" autoFocus defaultValue={d.name} maxLength={24}
+                    onBlur={e => { game.renameDesign(id, e.target.value); setRenaming(null) }}
+                    onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
+                ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); setRenaming(id) }}>{d.name}</span>}
+                <span className="lib-sub mono">
+                  {a?.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(a ? designRate(a) : 0, nf, true)}/s</>}
+                  {n > 0 && <span className="dim"> · ×{n}</span>}
+                </span>
+              </div>
+              <div className="lib-acts">
+                <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!game.canAddNode('sigil')} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
+                <Tip content={t('bp.edit')}><button className="btn sm icon ghost" onClick={() => openStudio(id)}><Icon name="edit" size={14} /></button></Tip>
+                <Tip content={t('share.title')}><button className="btn sm icon ghost" onClick={() => setModal({ kind: 'share', designId: id })}><Icon name="share" size={14} /></button></Tip>
+                <Tip content={t('bp.delete')}>
+                  <button className="btn sm icon ghost danger" onClick={() => setModal({
+                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+                    onConfirm: () => { game.deleteDesign(id); sfx('delete') },
+                  })}><Icon name="trash" size={14} /></button>
+                </Tip>
+              </div>
+            </div>
+          )
+        })}
+        {game.state.designOrder.length === 0 && <div className="lib-empty serif">{t('flavor.library.empty')}</div>}
+      </div>
+      <div className="lib-foot">
+        <button className="btn primary" onClick={() => openStudio(undefined)}><Icon name="plus" size={15} />{t('studio.new')}</button>
+        <Tip content={t('share.import')}><button className="btn icon" onClick={() => setModal({ kind: 'import-design' })}><Icon name="import" size={15} /></button></Tip>
+      </div>
+    </aside>
+  )
+}
+
+function UpgradeRow({ id }: { id: string }) {
+  const nf = useUI(s => s.settings.numberFormat)
+  const u = R.upgrades.must(id)
+  const L = game.state.upgrades[id] ?? 0
+  const maxed = game.upgradeMaxed(id)
+  const cost = game.upgradeCost(id)
+  const afford = game.canAfford({ [u.currency]: cost })
+  const show = u.show(L)
+  const fam = R.familiars.all().find(f => f.upgrade === id && game.hasGrant(f.grant))
+  const famOn = fam ? game.state.familiars[fam.id] !== false : false
+  const buy = (e: React.MouseEvent) => {
+    let n = 0
+    if (e.shiftKey) { while (n < 50 && game.buyUpgrade(id)) n++ } else if (game.buyUpgrade(id)) n = 1
+    if (n) sfx('buy')
+  }
+  return (
+    <div className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
+      <Tip content={<TipBody title={t(u.nameKey)} body={t(u.descKey)} extra={<div className="dim" style={{ marginTop: 6 }}>{t('up.shiftHint')}</div>} />}>
+        <div className="up-main">
+          <span className="up-ico"><Icon name={u.icon} size={16} /></span>
+          <div className="up-text">
+            <span className="up-name">{t(u.nameKey)} <span className="up-lv mono">{L > 0 ? `Lv ${L}` : ''}</span></span>
+            <span className="up-eff mono">{maxed ? show.cur : <>{show.cur} <span className="dim">→</span> {show.next}</>}</span>
+          </div>
+        </div>
+      </Tip>
+      {fam && (
+        <Tip content={<TipBody title={t(fam.nameKey)} body={t(fam.descKey)} />}>
+          <button className={`up-fam ${famOn ? 'on' : ''}`} onClick={() => { game.state.familiars[fam.id] = !famOn; game.invalidate('flow'); sfx('toggle') }}><Icon name="moon" size={13} /></button>
+        </Tip>
+      )}
+      <button className="up-cost" disabled={maxed || !afford} onClick={buy}>
+        {maxed ? <Icon name="check" size={14} /> : <><ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
+      </button>
+    </div>
+  )
+}
+
+export function Upgrades() {
+  useTicker(4)
+  useGameChange()
+  const [tab, setTab] = useState<'workshop' | 'element'>('workshop')
+  const visible = R.upgrades.all().filter(u => u.visible(game.state)).sort((a, b) => a.order - b.order)
+  const groups = { workshop: visible.filter(u => u.group === 'workshop'), element: visible.filter(u => u.group === 'element') }
+  const hasEl = groups.element.length > 0
+  const list = tab === 'element' && hasEl ? groups.element : groups.workshop
+  return (
+    <aside className="bp-upgrades panel">
+      <div className="panel-title">
+        <button className={`tab ${tab === 'workshop' || !hasEl ? 'on' : ''}`} onClick={() => setTab('workshop')}>{t('up.tab.workshop')}</button>
+        {hasEl && <button className={`tab ${tab === 'element' ? 'on' : ''}`} onClick={() => setTab('element')}>{t('up.tab.element')}</button>}
+        <span className="spacer" />
+        <Help title={t('up.title')}>{t('up.help')}</Help>
+      </div>
+      <div className="up-list scroll">
+        {list.map(u => <UpgradeRow key={u.id} id={u.id} />)}
+      </div>
+    </aside>
+  )
+}

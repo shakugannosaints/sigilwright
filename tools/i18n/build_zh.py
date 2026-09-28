@@ -1,0 +1,233 @@
+import json
+D = {}
+def add(prefix, pairs):
+    for k, v in pairs.items():
+        D[prefix + k] = v
+
+add('', {
+ 'game.title': '法阵工学', 'common.back': '返回',
+ 'nav.blueprint': '地脉蓝图', 'nav.studio': '阵图工坊', 'nav.codex': '阵律典', 'nav.stars': '星图',
+})
+add('res.', {
+ 'mana': '魔力', 'mana.desc': '凝华器将元素凝结为魔力，用于工坊升级。',
+ 'fire': '炎', 'fire.desc': '三角阵核汲取的元素。凝华为魔力 ×1。',
+ 'earth': '岩', 'earth.desc': '方阵核汲取的元素。凝华为魔力 ×1.5。',
+ 'water': '澜', 'water.desc': '六边阵核汲取的元素。凝华为魔力 ×2。',
+ 'wind': '岚', 'wind.desc': '辐条阵核汲取的元素。凝华为魔力 ×2.5。',
+ 'insight': '灵感', 'insight.desc': '灵感石台从元素流中提炼，用于研究。',
+ 'stardust': '星尘', 'stardust.desc': '重铸时由本轮累计魔力换得，用于点亮星图，永久保留。',
+})
+add('prim.', {'circle': '圆', 'tri': '正三角形', 'square': '正方形', 'hex': '正六边形', 'star': '星形', 'segment': '线段', 'ray': '射线'})
+add('param.', {'cx': 'x', 'cy': 'y', 'r': 'r', 'R': 'R', 'rot': '∠', 'a': '∠', 'n': 'n', 'k': 'k', 'x': 'x', 'y': 'y', 'x1': 'x₁', 'y1': 'y₁', 'x2': 'x₂', 'y2': 'y₂'})
+add('construct.', {'circumcircle': '外接圆', 'incircle': '内切圆', 'ring': '同心环', 'inscribe': '内接多边形', 'rotate': '旋转复制', 'mirror': '镜像', 'orbit': '等圆环绕'})
+add('rule.', {
+ 'core.tri': '三角阵核', 'core.tri.desc': '正三角形构成阵核，汲取炎 0.10/s。',
+ 'core.square': '方阵核', 'core.square.desc': '正方形构成阵核，汲取岩 0.08/s。',
+ 'core.hex': '六边阵核', 'core.hex.desc': '正六边形构成阵核，汲取澜 0.06/s。',
+ 'core.spokes': '辐条阵核', 'core.spokes.desc': '三条及以上线段共用一个端点、等角展开，构成阵核，汲取岚 0.05×√n /s（n 为辐条数）。',
+ 'st.circum': '外接', 'st.circum.desc': '一个圆恰好经过阵核的全部顶点：该阵核 ×5。界环同样计入。',
+ 'st.incircle': '内切', 'st.incircle.desc': '一个圆与阵核的每条边相切：该阵核 ×2。',
+ 'st.echo': '同心回响', 'st.echo.desc': '与阵核同心、且大于其外接圆的圆带来回响：该阵核 ×(1+0.6(1−0.6ⁿ))，n 为这类圆的数量。',
+ 'st.vesica': '双鱼', 'st.vesica.desc': '两个等大的圆各自经过对方的圆心，阵核全部顶点落在两圆交叠之中：该阵核 ×3。',
+ 'st.starglow': '星辉', 'st.starglow.desc': '阵核的全部顶点落在星形 {n/k} 的内环之中：该阵核 ×(1+0.25n)。',
+ 'gl.rotation': '旋转对称', 'gl.rotation.desc': '整个法阵具有 n 重旋转对称：全部产出 ×(1+0.2(n−1))，n 以对称阶上限为顶。',
+ 'gl.mirror': '镜像对称', 'gl.mirror.desc': '整个法阵具有镜像对称轴：全部产出 ×1.2。',
+ 'gl.junction': '交汇', 'gl.junction.desc': '三个及以上图形交于同一点，每个交汇点使产出 +3%，数量以交汇上限为顶。',
+ 'gl.lead': '引线', 'gl.lead.desc': '起点位于界环之内的射线称为引线。生成阵每条引线产出 +8%；增幅阵每条引线吞吐 +50%。',
+ 'ld.anchor': '锚定', 'ld.anchor.desc': '图形的全部关键点（顶点、端点、起点、圆心）都落在其他图形上：该图形负荷 ×0.8。',
+ 'ld.settle': '负荷结算', 'ld.settle.desc': '负荷在承载之内时效率 100%；超出承载后，效率为 (承载÷负荷)²。',
+})
+add('rs.', {
+ 'square': '方之理', 'square.desc': '解锁正方形，开启方阵核（岩）。',
+ 'rotcopy': '回旋复写', 'rotcopy.desc': '解锁旋转复制：将图形绕中心等分复制，副本随原图联动。',
+ 'concentric': '同心术', 'concentric.desc': '解锁同心环构造与同心回响阵律。',
+ 'splitter': '地脉分流', 'splitter.desc': '解锁分流器：把一股元素流按比例分往多个去处。',
+ 'hex': '六合之理', 'hex.desc': '解锁正六边形，开启六边阵核（澜）。',
+ 'mirrorTool': '镜像术', 'mirrorTool.desc': '解锁镜像：沿轴线复制图形，副本随原图联动。',
+ 'amplifier': '增幅阵理论', 'amplifier.desc': '纯结构的法阵（由圆、线段与星形组成）成为增幅阵：连入蓝图后，放大流经它的元素流。',
+ 'orbit': '环绕术', 'orbit.desc': '解锁等圆环绕：以一个圆的圆周为轨道，均布六个等大的圆。',
+ 'segment': '线之理', 'segment.desc': '解锁线段，开启辐条阵核（岚）。',
+ 'symbrush': '对称画笔', 'symbrush.desc': '绘制时按 ×n 旋转对称自动复写每一笔。',
+ 'vesica': '双鱼之理', 'vesica.desc': '掌握双鱼阵律。',
+ 'anchor': '锚定之理', 'anchor.desc': '掌握锚定阵律，让相互依靠的图形负荷更轻。',
+ 'ray': '射线之理', 'ray.desc': '解锁射线，开启引线阵律。',
+ 'star': '星形之理', 'star.desc': '解锁星形 {n/k}，开启星辉阵律。',
+ 'junction': '交汇之理', 'junction.desc': '掌握交汇阵律。',
+ 'symcap': '高阶对称', 'symcap.desc': '对称阶上限 +2。',
+})
+add('tool.', {'symbrush': '对称画笔', 'amplifier': '增幅阵'})
+add('named.', {
+ 'seed': '生命之种', 'seed.desc': '一个圆，与六个等大、圆心均布于其圆周之上的圆。',
+ 'hexagram': '六芒双环', 'hexagram.desc': '两个同心等大、相错 60° 的正三角形，辅以外接圆与内切圆。',
+ 'bonus.global': '全局产出 ×1.25 · 永久',
+})
+add('node.', {
+ 'sigil': '法阵', 'sigil.desc': '阵图的实例。编辑阵图后，全部实例同步更新。',
+ 'condenser': '凝华器', 'condenser.desc': '将流入的元素凝结为魔力：炎 ×1、岩 ×1.5、澜 ×2、岚 ×2.5。',
+ 'altar': '灵感石台', 'altar.desc': '从流入的元素中提炼灵感。汇入的元素种类越多，提炼越充分。',
+ 'splitter': '分流器', 'splitter.desc': '把流入的元素按设定的权重分往 2–3 个出口。',
+})
+add('stat.', {'capacity': '承载', 'precision': '精度下限', 'symCap': '对称阶上限', 'junctionCap': '交汇上限', 'slots': '阵位', 'k': '共鸣指数',
+ 'output': '全局产出', 'condense': '凝华倍率', 'insight': '灵感倍率', 'ampT': '增幅吞吐', 'offline': '离线时长上限', 'stardust': '星尘倍率'})
+add('up.', {
+ 'title': '工坊', 'help': '点击购买一级，Shift + 点击连续购买。工坊升级在重铸后重新开始。',
+ 'tab.workshop': '工坊', 'tab.element': '元素', 'shiftHint': 'Shift + 点击：连续购买',
+ 'ink': '墨质精炼', 'ink.desc': '全部法阵的产出提升。',
+ 'capacity': '界环扩容', 'capacity.desc': '承载 +1，界环容纳更多图形。',
+ 'slots': '地脉扩展', 'slots.desc': '阵位 +1，蓝图可同时运行更多法阵。',
+ 'condense': '凝华效率', 'condense.desc': '凝华器产出的魔力 ×1.2。',
+ 'insight': '灵感共振', 'insight.desc': '灵感石台的产出 ×1.25。',
+ 'ampT': '地脉拓宽', 'ampT.desc': '增幅阵的吞吐 ×1.5。',
+ 'precision': '精度提升', 'precision.desc': '精度下限降低，更小的图形也能参与解析：12% → 8% → 5% → 3%。',
+ 'aff.fire': '炎之亲和', 'aff.earth': '岩之亲和', 'aff.water': '澜之亲和', 'aff.wind': '岚之亲和', 'aff.desc': '该元素的产出 ×1.5。',
+ 'echo': '回响调谐', 'echo.desc': '同心回响的强度提升。',
+ 'harmony': '对称谐振', 'harmony.desc': '旋转对称每一阶的加成提升。',
+ 'junction': '交汇拓展', 'junction.desc': '交汇上限 +2。',
+ 'anchor': '锚定精研', 'anchor.desc': '锚定图形的负荷进一步降低。',
+ 'starglow': '星辉凝练', 'starglow.desc': '星辉每一角的加成提升。',
+ 'vesica': '双鱼共鸣', 'vesica.desc': '双鱼的倍率提升。',
+})
+add('fam.', {'ink': '墨灵', 'ink.desc': '使魔墨灵自动购买墨质精炼。点击切换。', 'capacity': '环灵', 'capacity.desc': '使魔环灵自动购买界环扩容。点击切换。'})
+add('star.', {
+ 'dawn': '启明', 'dawn.desc': '每轮以 100 魔力开始；全局产出 ×1.5。',
+ 'ward': '宽环', 'ward.desc': '承载 +2。',
+ 'ink': '墨灵', 'ink.desc': '唤醒使魔墨灵，自动购买墨质精炼；全局产出 ×1.25。',
+ 'k1': '共鸣 I', 'k1.desc': '共鸣指数 +0.05：几何产出越高，放大越显著。',
+ 'insight': '灵思', 'insight.desc': '灵感 ×3。',
+ 'condense': '凝华', 'condense.desc': '凝华倍率 ×2。',
+ 'ring': '环灵', 'ring.desc': '唤醒使魔环灵，自动购买界环扩容；凝华倍率 ×1.5。',
+ 'fine': '细笔', 'fine.desc': '精度下限 ×0.75。',
+ 'night': '长夜', 'night.desc': '离线时长上限 +8 小时。',
+ 'slot': '地脉', 'slot.desc': '阵位 +1。',
+ 'four': '四象', 'four.desc': '全部元素产出 ×2。',
+ 'k2': '共鸣 II', 'k2.desc': '共鸣指数 +0.08。',
+ 'ember': '余烬', 'ember.desc': '重铸后保留 25% 的墨质精炼等级。',
+ 'twelve': '十二律', 'twelve.desc': '对称阶上限 +4。',
+ 'echo': '回声', 'echo.desc': '星尘获取 ×1.5。',
+})
+add('stars.', {'eyebrow': 'Astra', 'far': '远方星座', 'far.help': '点亮全部星位后，远方的星座将指引升阶之路。', 'far.open': '升阶之路将在后续版本中展开。'})
+add('reforge.', {
+ 'name': '重铸', 'help': '重铸把本轮累计魔力换成星尘。阵图库、蓝图、研究、阵律与星图全部保留；资源与工坊升级重新开始。',
+ 'runMana': '本轮累计魔力', 'gain': '可得星尘', 'goal': '累计 {n} 魔力即可重铸', 'next': '累计 {n} 魔力时再得 1 星尘',
+ 'do': '重铸', 'ready': '可以重铸', 'ready.desc': '前往星图重铸，可得 {n} 星尘。',
+ 'confirm.title': '重铸', 'confirm.go': '重铸',
+ 'confirm.body': '获得 {n} 星尘。\n保留：阵图库、蓝图、研究、阵律、星图。\n重新开始：魔力、元素、灵感与工坊升级。',
+})
+add('studio.', {
+ 'act.delete': '删除', 'act.detach': '解除联动', 'act.duplicate': '复制', 'act.guide': '辅助线',
+ 'amp.T': '吞吐 T', 'amp.T.help': '每秒可被放大的元素流上限，超出的部分原样通过。',
+ 'amp.m': '倍率 m', 'amp.m.help': '吞吐之内的元素流，流经此阵后乘以 m。',
+ 'analysis': '解析', 'analysis.help': '实时解析法阵的几何关系。悬停条目可高亮相关图形；点击待研究的条目可前往阵律典。',
+ 'bound': '联动于 #{seq} 的{name}',
+ 'cmd.title': '指令栏', 'cmd.placeholder': '输入指令，例如 circle r=0.5',
+ 'cmd.help': '按 / 聚焦。用指令精确绘制，例如 tri r=0.5 rot=90；#n 引用图形编号；数值支持表达式，如 sqrt(3)/2。Tab 补全，↑ ↓ 翻阅历史。',
+ 'defaultName': '阵图 {n}', 'efficiency': '效率', 'fit': '适应视图',
+ 'hint.first': '在界环中拖动，画出一个三角形',
+ 'instances': '{n} 个实例', 'instances.help': '保存后，蓝图中的全部实例同步更新。',
+ 'kind.amplifier': '增幅阵', 'kind.generator': '生成阵', 'library': '阵图库',
+ 'line.coreBase': '基础 {v}/s', 'line.count': '{n} 处', 'line.order': '{n} 重', 'line.pending': '研究后生效 · 点击前往阵律典',
+ 'load': '负荷', 'load.help': '每个图形与交点都带来负荷。负荷在承载之内时效率 100%；超出承载后，效率为 (承载÷负荷)²。',
+ 'new': '新建阵图',
+ 'output': '产出', 'output.help': '单个实例每秒的元素产出。阵效 P = {p}，经共鸣指数 k = {k} 与工坊、星图加成换算而来。',
+ 'phase.core': '阵核', 'phase.structure': '结构', 'phase.global': '全局', 'phase.load': '负荷', 'phase.named': '具名阵',
+ 'precision.help': '尺寸达到精度下限的图形参与解析。',
+ 'props': '属性', 'props.help': '数值框支持表达式，如 pi、sqrt(3)、1/3。角度以度为单位，回车确认。',
+ 'reason.guide': '辅助线用于定位与吸附', 'reason.merged': '与另一图形重合，合并计算',
+ 'reason.outside': '移回界环之内即可参与解析', 'reason.precision': '放大到精度下限以上即可参与解析',
+ 'redo': '重做', 'undo': '撤销', 'save': '保存', 'saveNew': '存入阵图库',
+ 'saved': '阵图已保存', 'saved.synced': '蓝图中的 {n} 个实例已同步', 'saved.new': '阵图已存入阵图库',
+ 'saved.placed': '已放入地脉蓝图，并接入凝华器', 'saved.library': '可在地脉蓝图中放置',
+ 'shapes': '参与图形', 'shapes.help': '参与解析的图形 / 全部图形。',
+ 'state.dirty': '有新的修改', 'state.new': '新阵图', 'state.saved': '已保存',
+ 'switch.title': '切换阵图', 'switch.body': '当前阵图有新的修改。切换后将打开所选阵图，本次修改随之清空。', 'switch.go': '切换',
+ 'symcap.help': '当前对称阶 / 对称阶上限。', 'toBlueprint': '前往蓝图',
+ 'tool.guideMode': '辅助线模式', 'tool.guideMode.help': '开启后，新绘制的图形成为辅助线：用于定位与吸附，负荷为零。',
+ 'tool.select': '选择', 'tool.snap': '智能吸附', 'tool.snap.help': '自动吸附圆心、顶点、交点、圆周与 15° 极角。',
+ 'tool.symbrush': '对称画笔', 'tool.symbrush.help': '每一笔都按 ×n 旋转对称自动复写。',
+ 'unknownResonance': '未知共鸣', 'unknownResonance.desc': '这组几何关系触发了一条未知的阵律。前往阵律典研究，即可掌握它。',
+})
+add('snap.', {'center': '圆心', 'vertex': '顶点', 'intersection': '交点', 'curve': '线上', 'polar': '极角'})
+add('bp.', {
+ 'altar.kinds': '{n} 种元素', 'delete': '删除', 'delete.title': '删除阵图', 'delete.body': '删除「{name}」，以及它在蓝图中的全部实例。',
+ 'edit': '编辑', 'empty.cta': '进入阵图工坊', 'empty.eyebrow': 'First Sigil', 'empty.title': '绘制第一个法阵',
+ 'library': '阵图库', 'palette.design': '阵图', 'palette.none': '换个关键词试试', 'palette.search': '搜索节点',
+ 'place': '放入蓝图', 'slotHint': '扩展阵位即可运行', 'slots': '阵位',
+ 'slots.help': '蓝图中可同时运行的法阵数量。阵位之外的法阵处于待机，扩展阵位后即刻运行。', 'splitter.port': '出口',
+})
+add('codex.', {
+ 'title': '阵律典', 'tab.research': '研究', 'tab.rules': '阵律', 'tab.named': '图谱',
+ 'help.research': '消耗灵感与元素研究新的图元、构造与阵律。虚线卡片在察觉对应的未知共鸣后显现。',
+ 'help.rules': '阵律全览。掌握的阵律即刻作用于全部法阵。',
+ 'help.named': '以特定构形绘成的具名阵，发现后永久提升全局产出。',
+ 'named.unknown': '隐藏图谱', 'requires': '前置：{list}', 'research': '研究', 'researched': '已研究',
+ 'rule.unknown': '未知阵律',
+ 'rule.hint.core': '某种构形可以成为新的阵核。', 'rule.hint.structure': '某种环绕阵核的结构可以放大它。',
+ 'rule.hint.global': '某种整体的几何秩序可以放大全阵。', 'rule.hint.load': '某种构造方式可以减轻负荷。',
+ 'state.unknown': '未知', 'state.aware': '已察觉', 'state.mastered': '已掌握',
+ 'veiled': '待察觉', 'veiled.help': '在阵图工坊中触发对应的未知共鸣，这项研究便会显现。',
+ 'via': '研究「{name}」后掌握',
+})
+add('settings.', {
+ 'title': '设置', 'tab.general': '通用', 'tab.save': '存档', 'tab.stats': '统计',
+ 'audio': '音频', 'music': '音乐', 'sfx': '音效', 'geometrySound': '几何发声',
+ 'display': '显示', 'reduceMotion': '减少动效', 'uiScale': '界面缩放', 'numberFormat': '数字格式',
+ 'nf.standard': '标准', 'nf.scientific': '科学计数', 'nf.chinese': '中文单位', 'toTitle': '返回标题',
+ 'export': '导出存档', 'export.do': '生成并复制', 'export.done': '存档已复制到剪贴板', 'export.placeholder': '点击“生成并复制”获取存档文本',
+ 'import': '导入存档', 'import.placeholder': '粘贴存档文本', 'import.do': '导入', 'import.bad': '请检查存档文本是否完整',
+ 'import.confirm': '导入存档', 'import.confirm.body': '导入后，当前进度由该存档替换。', 'import.done': '存档已载入',
+ 'reset': '重置进度', 'reset.body': '清空全部进度，从头开始。', 'reset.do': '重置全部进度',
+})
+add('stats.', {'playTime': '游玩时长', 'runTime': '本轮时长', 'reforges': '重铸次数', 'fastest': '最快重铸', 'manaTotal': '累计魔力',
+ 'stardustTotal': '累计星尘', 'shapes': '绘制图形', 'designs': '阵图数量', 'rules': '已掌握阵律', 'named': '具名阵'})
+add('offline.', {'title': '离线期间', 'capped': '已达时长上限', 'ok': '收下', 'cap': '离线时长上限'})
+add('share.', {'title': '分享码', 'copy': '复制', 'copied': '已复制', 'import': '导入阵图', 'import.placeholder': '粘贴阵图分享码',
+ 'import.do': '导入', 'import.bad': '请检查分享码是否完整', 'import.done': '已导入「{name}」'})
+add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '最小可玩版本'})
+add('toast.', {'aware': '察觉未知共鸣', 'aware.body': '「{name}」已在阵律典中显现', 'mastered': '掌握阵律 · {name}', 'named': '发现具名阵 · {name}',
+ 'unlock.altar': '灵感石台接入地脉', 'unlock.altar.body': '把元素引入石台，即可提炼灵感、开启研究', 'view': '查看', 'reforge': '重铸完成 · 星尘 +{n}'})
+add('cmd.', {
+ 'circle': '绘制圆', 'tri': '绘制正三角形', 'square': '绘制正方形', 'hex': '绘制正六边形', 'star': '绘制星形', 'segment': '绘制线段', 'ray': '绘制射线',
+ 'circumcircle': '添加外接圆', 'incircle': '添加内切圆', 'ring': '添加同心环', 'inscribe': '在圆内作内接多边形', 'rotate': '旋转复制',
+ 'mirror': '镜像复制', 'orbit': '等圆环绕', 'delete': '删除图形', 'guide': '切换辅助线', 'move': '平移图形',
+ 'undo': '撤销', 'redo': '重做', 'save': '保存阵图', 'fit': '适应视图', 'clear': '清空画布',
+ 'msg.added': '已添加 #{seq}', 'msg.constructed': '已构造 {count} 个图形', 'msg.fits': '{name}适用于所选之外的图形类型',
+ 'msg.pick': '请先选择图形，或以 #n 指定', 'msg.research': '研究「{name}」后可用', 'msg.syntax': '格式：{syntax}',
+ 'msg.unknownVerb': '可用指令以 Tab 补全，例如 circle、tri、ring',
+})
+add('flavor.', {
+ 'title.tagline': '以几何为文法，以星辰为墨',
+ 'studio.empty': '空白的界环，是一切法阵的起点。',
+ 'library.empty': '阵图库静候你的第一幅作品。',
+ 'codex.research': '每一条阵律，都曾是某位学者深夜里的一次偶然。',
+ 'codex.rules': '几何从不说谎，它只等待被读懂。——《阵律典》扉页',
+ 'offline': '你离开的时候，地脉依旧流淌。',
+ 'stats': '工坊的账簿一丝不苟，记下每一笔墨迹。',
+ 'named.seed': '七圆相生，万象由此萌发。——《初阵考》',
+ 'named.seed.riddle': '一圆居中，六圆相随，各自经过彼此的心。',
+ 'named.hexagram': '上三角承天，下三角载地；双环为界，万物安于其间。',
+ 'named.hexagram.riddle': '两道三角相错而立，一环在外，一环在内。',
+ 'rs.amplifier': '有的法阵什么也不产出，它只让经过的一切变得更多。',
+ 'rs.hex': '蜂巢与雪花，早已懂得六的道理。',
+ 'rs.ray': '有起点，而无终点。',
+ 'rs.segment': '最短的路，也是最诚实的路。',
+ 'rs.square': '据说第一位学会画方的学徒，花了整整一个冬天。',
+ 'rs.star': '星形，是被折叠起来的多边形。',
+ 'rs.vesica': '两圆相交之处，古人称之为门。',
+ 'rule.core.tri': '三点定一面，火由此生。',
+ 'rule.core.square': '四隅既正，岩石自安。',
+ 'rule.core.hex': '六边相接，水便有了形状。',
+ 'rule.core.spokes': '风从中心吹向四方，从不偏袒任何一方。',
+ 'rule.st.circum': '圆是最古老的约束。把阵核关进圆里，它便不再流失。',
+ 'rule.st.incircle': '内切之圆，是阵核的心跳。',
+ 'rule.st.echo': '一圈圈涟漪，把同一个声音传得更远，也更轻。',
+ 'rule.st.vesica': '两尾鱼首尾相衔，门便开了。',
+ 'rule.st.starglow': '星的每一个角，都在为中心聚光。',
+ 'rule.gl.rotation': '转动它，它仍是它。这便是秩序。',
+ 'rule.gl.mirror': '镜中的法阵，与镜外的法阵彼此应和。',
+ 'rule.gl.junction': '三线交于一点，是巧合，也是约定。',
+ 'rule.gl.lead': '射线指向界环之外，那里有它要唤来的东西。',
+ 'rule.ld.anchor': '彼此倚靠的线条，承担更少的重量。',
+ 'rule.ld.settle': '界环能承载的，比你想象的少，也比你想象的多。',
+})
+json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+print(len(D))

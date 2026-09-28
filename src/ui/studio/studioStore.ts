@@ -1,0 +1,95 @@
+import { create } from 'zustand'
+import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
+import { cloneDoc } from '../../core/sigil/ops'
+import { game } from '../runtime'
+import { t } from '../../i18n'
+
+export interface Preview {
+  doc: SigilDoc
+  ids: string[]
+}
+
+interface StudioState {
+  designId?: string
+  name: string
+  doc: SigilDoc
+  savedJson: string
+  undo: SigilDoc[]
+  redo: SigilDoc[]
+  selection: string[]
+  tool: string
+  starVariant: { n: number; k: number }
+  symN: number
+  snap: boolean
+  guideMode: boolean
+  focusRule?: string
+  hoverShape?: string
+  preview?: Preview
+  showLabels: boolean
+  load(designId?: string): void
+  commit(doc: SigilDoc, select?: string[]): void
+  /** Replace without recording undo (live drags). Call `snapshot()` before the drag. */
+  live(doc: SigilDoc): void
+  snapshot(): void
+  undoAct(): void
+  redoAct(): void
+  select(ids: string[]): void
+  setTool(tool: string): void
+  set(p: Partial<StudioState>): void
+  markSaved(designId: string, name: string): void
+}
+
+const MAX_UNDO = 120
+let dragBase: SigilDoc | undefined
+
+export const nextDesignName = () => t('studio.defaultName', { n: game.state.designOrder.length + 1 })
+
+export const useStudio = create<StudioState>((set, get) => ({
+  name: '',
+  doc: emptyDoc(),
+  savedJson: JSON.stringify(emptyDoc()),
+  undo: [],
+  redo: [],
+  selection: [],
+  tool: 'tri',
+  starVariant: { n: 5, k: 2 },
+  symN: 1,
+  snap: true,
+  guideMode: false,
+  showLabels: false,
+  load(designId) {
+    const d = designId ? game.state.designs[designId] : undefined
+    const doc = d ? cloneDoc(d.doc) : emptyDoc()
+    set({
+      designId: d?.id, name: d?.name ?? nextDesignName(), doc, savedJson: JSON.stringify(doc),
+      undo: [], redo: [], selection: [], preview: undefined, focusRule: undefined, hoverShape: undefined,
+      tool: d ? 'select' : 'tri',
+    })
+  },
+  commit(doc, select) {
+    const base = dragBase ?? get().doc
+    dragBase = undefined
+    if (JSON.stringify(base) === JSON.stringify(doc)) { set({ doc, ...(select ? { selection: select } : {}) }); return }
+    set(s => ({ doc, undo: [...s.undo.slice(-MAX_UNDO), base], redo: [], preview: undefined, ...(select ? { selection: select } : {}) }))
+  },
+  live(doc) { set({ doc }) },
+  snapshot() { dragBase = get().doc },
+  undoAct() {
+    const s = get()
+    const prev = s.undo[s.undo.length - 1]
+    if (!prev) return
+    set({ doc: prev, undo: s.undo.slice(0, -1), redo: [...s.redo, s.doc], selection: s.selection.filter(id => prev.shapes.some(x => x.id === id)), preview: undefined })
+  },
+  redoAct() {
+    const s = get()
+    const nx = s.redo[s.redo.length - 1]
+    if (!nx) return
+    set({ doc: nx, redo: s.redo.slice(0, -1), undo: [...s.undo, s.doc], selection: s.selection.filter(id => nx.shapes.some(x => x.id === id)), preview: undefined })
+  },
+  select(ids) { set({ selection: ids }) },
+  setTool(tool) { set({ tool, preview: undefined, ...(tool !== 'select' ? { selection: [] } : {}) }) },
+  set(p) { set(p) },
+  markSaved(designId, name) { set(s => ({ designId, name, savedJson: JSON.stringify(s.doc) })) },
+}))
+
+export const isDirty = (s: { doc: SigilDoc; savedJson: string }) => JSON.stringify(s.doc) !== s.savedJson

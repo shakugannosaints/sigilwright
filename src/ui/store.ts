@@ -1,0 +1,107 @@
+import { create } from 'zustand'
+import { useEffect, useReducer } from 'react'
+import { game, onGameReplaced } from './runtime'
+import type { NumberFormat } from '../core/math/format'
+
+export type View = 'title' | 'blueprint' | 'studio' | 'codex' | 'stars'
+export type Modal = null | { kind: 'settings' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void } | { kind: 'share'; designId: string } | { kind: 'import-design' }
+
+export interface Settings {
+  music: number
+  sfx: number
+  reduceMotion: boolean
+  uiScale: number
+  numberFormat: NumberFormat
+  geometrySound: boolean
+}
+
+export interface Toast {
+  id: number
+  tone: 'gold' | 'ley' | 'plain'
+  titleKey: string
+  bodyKey?: string
+  params?: Record<string, string | number>
+  action?: { labelKey: string; run: () => void }
+  ttl: number
+}
+
+const SETTINGS_KEY = 'sigilwright.settings.v1'
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true }
+
+function loadSettings(): Settings {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY)
+    if (raw) return { ...defaults, ...JSON.parse(raw) }
+  } catch { /* defaults */ }
+  const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  return { ...defaults, reduceMotion: prefersReduced }
+}
+
+interface UIState {
+  view: View
+  prevView: View
+  modal: Modal
+  settings: Settings
+  toasts: Toast[]
+  /** Design opened in the studio (undefined = new design). */
+  studioDesign?: string
+  studioNonce: number
+  codexFocus?: string
+  setView(v: View): void
+  openStudio(designId?: string): void
+  setModal(m: Modal): void
+  setSettings(p: Partial<Settings>): void
+  toast(t: Omit<Toast, 'id' | 'ttl'> & { ttl?: number }): void
+  dismiss(id: number): void
+  focusCodex(id?: string): void
+}
+
+let toastSeq = 1
+
+export const useUI = create<UIState>((set, get) => ({
+  view: 'title',
+  prevView: 'blueprint',
+  modal: null,
+  settings: loadSettings(),
+  toasts: [],
+  studioNonce: 0,
+  setView: v => set(s => ({ view: v, prevView: s.view === v ? s.prevView : s.view })),
+  openStudio: designId => set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioNonce: s.studioNonce + 1 })),
+  setModal: m => set({ modal: m }),
+  setSettings: p => {
+    const settings = { ...get().settings, ...p }
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+    set({ settings })
+  },
+  toast: t => {
+    const id = toastSeq++
+    set(s => ({ toasts: [...s.toasts.slice(-3), { ttl: 5200, ...t, id }] }))
+    const ttl = t.ttl ?? 5200
+    if (ttl > 0) window.setTimeout(() => get().dismiss(id), ttl)
+  },
+  dismiss: id => set(s => ({ toasts: s.toasts.filter(x => x.id !== id) })),
+  focusCodex: id => set(s => ({ view: 'codex', prevView: s.view, codexFocus: id })),
+}))
+
+/** Re-render on every game `change` event (purchases, research, blueprint edits). */
+export function useGameChange(): number {
+  const [n, bump] = useReducer((x: number) => x + 1, 0)
+  useEffect(() => {
+    let off = game.bus.on('change', bump)
+    const offReplace = onGameReplaced(() => { off(); off = game.bus.on('change', bump); bump() })
+    return () => { off(); offReplace() }
+  }, [])
+  return n
+}
+
+/** Re-render at a fixed rate while mounted (for live numbers). */
+export function useTicker(hz = 8): number {
+  const [n, bump] = useReducer((x: number) => x + 1, 0)
+  useEffect(() => {
+    const id = window.setInterval(bump, 1000 / hz)
+    return () => window.clearInterval(id)
+  }, [hz])
+  return n
+}
+
+export const numberFormat = () => useUI.getState().settings.numberFormat

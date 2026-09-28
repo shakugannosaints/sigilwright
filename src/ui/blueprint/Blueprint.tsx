@@ -1,0 +1,276 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Background, BackgroundVariant, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
+  type Connection, type Edge, type FinalConnectionState, type Node, type NodeChange, type OnConnectStartParams,
+} from '@xyflow/react'
+import '@xyflow/react/dist/base.css'
+import { R } from '../../core/registry'
+import type { Blueprint as BP } from '../../core/graph/types'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+import { useGameChange, useUI } from '../store'
+import { edgeTypes, nodeTypes, type BPData } from './nodes'
+import { DND_TYPE, Library, Upgrades } from './panels'
+import { Icon } from '../kit/Icon'
+import { SigilThumb } from '../sigil/render'
+import { sfx } from '../audio/sfx'
+
+const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
+
+// ── Undo stack for blueprint edits ─────────────────────────────
+const undoStack: BP[] = []
+const redoStack: BP[] = []
+function record() {
+  undoStack.push(clone(game.state.blueprint))
+  if (undoStack.length > 80) undoStack.shift()
+  redoStack.length = 0
+}
+function undo() {
+  const prev = undoStack.pop()
+  if (!prev) return
+  redoStack.push(clone(game.state.blueprint))
+  game.setBlueprint(prev)
+}
+function redo() {
+  const nx = redoStack.pop()
+  if (!nx) return
+  undoStack.push(clone(game.state.blueprint))
+  game.setBlueprint(nx)
+}
+
+function toNodes(selected: Set<string>): Node[] {
+  return game.state.blueprint.nodes.map(n => ({
+    id: n.id, type: n.type, position: { x: n.x, y: n.y }, data: { nodeId: n.id } satisfies BPData, selected: selected.has(n.id),
+  }))
+}
+function toEdges(selected: Set<string>): Edge[] {
+  return game.state.blueprint.links.map(l => ({ id: l.id, source: l.from, sourceHandle: l.fromPort, target: l.to, targetHandle: l.toPort, type: 'flow', selected: selected.has(l.id) }))
+}
+
+interface PaletteState { x: number; y: number; flow: { x: number; y: number }; from?: { node: string; port: string } }
+
+function Palette({ state, onClose }: { state: PaletteState; onClose: () => void }) {
+  const [q, setQ] = useState('')
+  const [idx, setIdx] = useState(0)
+  const items = useMemo(() => {
+    const out: { key: string; label: string; icon?: string; design?: string; type: string; enabled: boolean }[] = []
+    for (const id of game.state.designOrder) {
+      const d = game.state.designs[id]
+      const a = game.analysisFor(id)
+      if (state.from && a?.kind !== 'amplifier') continue
+      out.push({ key: `d:${id}`, label: d.name, design: id, type: 'sigil', enabled: game.canAddNode('sigil') })
+    }
+    for (const nt of R.nodes.all()) {
+      if (nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
+      out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled: true })
+    }
+    const qq = q.trim().toLowerCase()
+    return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
+  }, [q, state.from])
+  const pick = (i: (typeof items)[number]) => {
+    if (!i.enabled) return
+    record()
+    const id = game.addNode(i.type, state.flow.x, state.flow.y - 40, i.design)
+    if (id && state.from) {
+      const node = game.state.blueprint.nodes.find(n => n.id === id)!
+      const port = R.nodes.must(i.type).ports(node, game.nodeEnv(node)).find(p => p.dir === 'in')
+      if (port) game.connect(state.from.node, state.from.port, id, port.id)
+    }
+    sfx('place', { tone: 3 })
+    onClose()
+  }
+  return (
+    <div className="palette panel" style={{ left: state.x, top: state.y }} onPointerDown={e => e.stopPropagation()}>
+      <div className="pal-search"><Icon name="search" size={14} />
+        <input autoFocus className="pal-input" value={q} placeholder={t('bp.palette.search')}
+          onChange={e => { setQ(e.target.value); setIdx(0) }}
+          onKeyDown={e => {
+            e.stopPropagation()
+            if (e.key === 'Escape') onClose()
+            else if (e.key === 'ArrowDown') { e.preventDefault(); setIdx(i => Math.min(items.length - 1, i + 1)) }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setIdx(i => Math.max(0, i - 1)) }
+            else if (e.key === 'Enter' && items[idx]) pick(items[idx])
+          }} />
+      </div>
+      <div className="pal-list scroll">
+        {items.map((i, k) => (
+          <button key={i.key} className={`pal-row ${k === idx ? 'on' : ''} ${i.enabled ? '' : 'off'}`} onPointerEnter={() => setIdx(k)} onClick={() => pick(i)}>
+            {i.design ? <SigilThumb doc={game.state.designs[i.design].doc} size={22} /> : <Icon name={i.icon ?? 'sigil'} size={16} />}
+            <span>{i.label}</span>
+            {i.design && <span className="pal-tag">{t('bp.palette.design')}</span>}
+          </button>
+        ))}
+        {items.length === 0 && <div className="pal-empty dim">{t('bp.palette.none')}</div>}
+      </div>
+    </div>
+  )
+}
+
+function Canvas() {
+  useGameChange()
+  const rf = useReactFlow()
+  const openStudio = useUI(s => s.openStudio)
+  const [sel, setSel] = useState<Set<string>>(new Set())
+  const [nodes, setNodes] = useState<Node[]>(() => toNodes(new Set()))
+  const [palette, setPalette] = useState<PaletteState | null>(null)
+  const wrap = useRef<HTMLDivElement>(null)
+  const connectFrom = useRef<OnConnectStartParams | null>(null)
+  const clipboard = useRef<string[]>([])
+  const dragging = useRef(false)
+
+  // Sync from game state (positions stay local while dragging).
+  const version = game.state.blueprint
+  useEffect(() => {
+    const off = game.bus.on('blueprint:change', () => { if (!dragging.current) setNodes(toNodes(selRef.current)) })
+    return off
+  }, [])
+  const selRef = useRef(sel)
+  selRef.current = sel
+  useEffect(() => { setNodes(toNodes(sel)) }, [version]) // game replaced
+  const edges = toEdges(sel)
+
+  const onNodesChange = useCallback((changes: NodeChange[]) => {
+    setNodes(ns => applyNodeChanges(changes, ns))
+    let selChanged = false
+    const next = new Set(selRef.current)
+    for (const c of changes) {
+      if (c.type === 'select') { selChanged = true; if (c.selected) next.add(c.id); else next.delete(c.id) }
+      if (c.type === 'position') {
+        if (c.dragging) { if (!dragging.current) { dragging.current = true; record() } }
+        if (c.position) game.moveNode(c.id, Math.round(c.position.x), Math.round(c.position.y))
+        if (c.dragging === false) dragging.current = false
+      }
+    }
+    if (selChanged) setSel(next)
+  }, [])
+
+  const onEdgesChange = useCallback((changes: { type: string; id: string; selected?: boolean }[]) => {
+    const next = new Set(selRef.current)
+    let changed = false
+    for (const c of changes) if (c.type === 'select') { changed = true; if (c.selected) next.add(c.id); else next.delete(c.id) }
+    if (changed) setSel(next)
+  }, [])
+
+  const isValidConnection = useCallback((c: Connection | Edge) =>
+    !!c.source && !!c.target && game.canConnect(c.source, c.sourceHandle ?? '', c.target, c.targetHandle ?? ''), [])
+
+  const onConnect = useCallback((c: Connection) => {
+    record()
+    if (game.connect(c.source, c.sourceHandle ?? '', c.target, c.targetHandle ?? '')) sfx('connect')
+  }, [])
+
+  const onConnectEnd = useCallback((e: MouseEvent | TouchEvent, st: FinalConnectionState) => {
+    const from = connectFrom.current
+    connectFrom.current = null
+    if (st.isValid || !from || from.handleType !== 'source' || !from.nodeId || !from.handleId) return
+    const target = e.target as Element | null
+    if (!target?.classList.contains('react-flow__pane')) return
+    const pt = 'changedTouches' in e ? e.changedTouches[0] : e
+    const r = wrap.current!.getBoundingClientRect()
+    setPalette({ x: pt.clientX - r.left, y: pt.clientY - r.top, flow: rf.screenToFlowPosition({ x: pt.clientX, y: pt.clientY }), from: { node: from.nodeId, port: from.handleId } })
+  }, [rf])
+
+  const onDelete = useCallback((ns: Node[], es: Edge[]) => {
+    record()
+    if (es.length) game.disconnect(es.map(e => e.id))
+    if (ns.length) game.removeNodes(ns.map(n => n.id))
+    setSel(new Set())
+    sfx('delete')
+  }, [])
+
+  const openPaletteAt = (clientX: number, clientY: number) => {
+    const r = wrap.current!.getBoundingClientRect()
+    setPalette({ x: clientX - r.left, y: clientY - r.top, flow: rf.screenToFlowPosition({ x: clientX, y: clientY }) })
+  }
+
+  const place = (designId: string, pos?: { x: number; y: number }) => {
+    const p = pos ?? rf.screenToFlowPosition({ x: (wrap.current!.getBoundingClientRect().left + wrap.current!.clientWidth / 2), y: wrap.current!.getBoundingClientRect().top + wrap.current!.clientHeight / 2 })
+    record()
+    if (game.addNode('sigil', Math.round(p.x - 110), Math.round(p.y - 60), designId)) sfx('place', { tone: 3 })
+  }
+
+  // Keyboard
+  const lastMouse = useRef({ x: 0, y: 0 })
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (useUI.getState().modal) return
+      const ctrl = e.ctrlKey || e.metaKey
+      const k = e.key.toLowerCase()
+      if (ctrl && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return }
+      if (ctrl && k === 'y') { e.preventDefault(); redo(); return }
+      if (ctrl && k === 'c') { clipboard.current = [...selRef.current].filter(id => game.state.blueprint.nodes.some(n => n.id === id)); return }
+      if (ctrl && (k === 'v' || k === 'd')) {
+        e.preventDefault()
+        const ids = k === 'd' ? [...selRef.current] : clipboard.current
+        const src = game.state.blueprint.nodes.filter(n => ids.includes(n.id))
+        if (!src.length) return
+        record()
+        const made: string[] = []
+        for (const n of src) { const id = game.addNode(n.type, n.x + 40, n.y + 40, n.design, n.cfg); if (id) made.push(id) }
+        setSel(new Set(made))
+        setNodes(toNodes(new Set(made)))
+        if (made.length) sfx('place', { tone: 3 })
+        return
+      }
+      if (e.key === 'Tab') { e.preventDefault(); openPaletteAt(lastMouse.current.x, lastMouse.current.y); return }
+      if (k === 'f' && !ctrl) { rf.fitView({ padding: 0.25, duration: 300, nodes: selRef.current.size ? [...selRef.current].map(id => ({ id })) : undefined }); return }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [rf])
+
+  const empty = game.state.designOrder.length === 0
+  return (
+    <div className="bp-canvas" ref={wrap} onPointerMove={e => { lastMouse.current = { x: e.clientX, y: e.clientY } }}
+      onDragOver={e => { if (e.dataTransfer.types.includes(DND_TYPE)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy' } }}
+      onDrop={e => {
+        const id = e.dataTransfer.getData(DND_TYPE)
+        if (!id) return
+        e.preventDefault()
+        place(id, rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }))
+      }}>
+      <ReactFlow
+        nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
+        onNodesChange={onNodesChange} onEdgesChange={onEdgesChange as never}
+        onConnect={onConnect} onConnectStart={(_, p) => { connectFrom.current = p }} onConnectEnd={onConnectEnd}
+        isValidConnection={isValidConnection} onDelete={({ nodes: ns, edges: es }) => onDelete(ns, es)}
+        onEdgeClick={(e, edge) => { if (e.altKey) { record(); game.disconnect([edge.id]); sfx('delete') } }}
+        onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
+        onPaneContextMenu={e => { e.preventDefault(); openPaletteAt(e.clientX, e.clientY) }}
+        onPaneClick={() => setPalette(null)}
+        panOnDrag={[1, 2]} selectionOnDrag panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
+        deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
+        fitView fitViewOptions={{ padding: 0.3, maxZoom: 1.15 }}
+        defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
+      >
+        <Background variant={BackgroundVariant.Dots} gap={28} size={1} color="rgba(232,196,122,0.11)" />
+        <Controls showInteractive={false} position="bottom-right" />
+      </ReactFlow>
+      {palette && <Palette state={palette} onClose={() => setPalette(null)} />}
+      {empty && (
+        <div className="bp-empty">
+          <div className="eyebrow">{t('bp.empty.eyebrow')}</div>
+          <div className="bp-empty-title serif">{t('bp.empty.title')}</div>
+          <button className="btn primary" onClick={() => openStudio(undefined)}><Icon name="studio" size={16} />{t('bp.empty.cta')}</button>
+        </div>
+      )}
+      <LibraryDock onPlace={id => place(id)} />
+    </div>
+  )
+}
+
+function LibraryDock({ onPlace }: { onPlace: (id: string) => void }) {
+  return <Library onPlace={onPlace} />
+}
+
+export function Blueprint() {
+  return (
+    <div className="view blueprint">
+      <ReactFlowProvider>
+        <Canvas />
+      </ReactFlowProvider>
+      <Upgrades />
+    </div>
+  )
+}

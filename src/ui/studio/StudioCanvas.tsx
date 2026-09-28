@@ -1,0 +1,395 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { R } from '../../core/registry'
+import { dist, len, type V2 } from '../../core/math/vec'
+import { distToCurve } from '../../core/geometry/intersect'
+import { addShape, applyConstruct, moveShapes, updateShape } from '../../core/sigil/ops'
+import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+import { curvesPath, polyPath, ELEMENT_COLOR } from '../sigil/render'
+import { buildSnapIndex, snapPoint, type Snap } from './snap'
+import { useStudio } from './studioStore'
+import { sfx } from '../audio/sfx'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+
+type Gesture =
+  | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
+  | { kind: 'move'; start: V2; ids: string[]; base: SigilDoc; moved: boolean }
+  | { kind: 'handle'; id: string; handle: string; base: SigilDoc; from: { p: Params; at: V2 }; origin: V2 }
+  | { kind: 'marquee'; a: V2; b: V2; add: boolean }
+  | { kind: 'pan'; sx: number; sy: number; px: number; py: number; moved: boolean }
+
+const DEFAULT_SIZE = 0.5
+const SNAP_PX = 11
+const HIT_PX = 7
+
+export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; fitTick: number }) {
+  const st = useStudio()
+  const { doc, selection, tool, preview, focusRule, hoverShape, showLabels } = st
+  const wrap = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState({ w: 800, h: 600 })
+  const [view, setView] = useState({ zoom: 1, px: 0, py: 0 })
+  const [cursor, setCursor] = useState<{ world: V2; snap?: Snap } | null>(null)
+  const [gesture, setGesture] = useState<Gesture | null>(null)
+  const g = useRef<Gesture | null>(null)
+  const space = useRef(false)
+
+  useLayoutEffect(() => {
+    const el = wrap.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }))
+    ro.observe(el)
+    setSize({ w: el.clientWidth, h: el.clientHeight })
+    return () => ro.disconnect()
+  }, [])
+  useEffect(() => setView({ zoom: 1, px: 0, py: 0 }), [fitTick])
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => { if (e.code === 'Space' && !(e.target instanceof HTMLInputElement)) space.current = true }
+    const up = (e: KeyboardEvent) => { if (e.code === 'Space') space.current = false }
+    window.addEventListener('keydown', down)
+    window.addEventListener('keyup', up)
+    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
+  }, [])
+
+  const base = Math.min(size.w, size.h) * 0.42 * view.zoom
+  const ox = size.w / 2 + view.px
+  const oy = size.h / 2 + view.py
+  const toWorld = (cx: number, cy: number): V2 => {
+    const r = wrap.current!.getBoundingClientRect()
+    return { x: (cx - r.left - ox) / base, y: -(cy - r.top - oy) / base }
+  }
+  const toScreen = (p: V2) => ({ x: ox + p.x * base, y: oy - p.y * base })
+  const px = (n: number) => n / base
+
+  const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc])
+  const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
+  const snapIdx = useMemo(() => buildSnapIndex(doc), [doc])
+  const highlight = useMemo(() => {
+    const set = new Set<string>()
+    let points: V2[] = []
+    if (focusRule) {
+      const line = analysis.lines.find(l => l.rule === focusRule)
+      line?.highlight.forEach(id => set.add(id))
+      points = line?.points ?? []
+    }
+    if (hoverShape) set.add(hoverShape)
+    return { set, points }
+  }, [focusRule, hoverShape, analysis])
+
+  const hitShape = (w: V2): string | undefined => {
+    let best: string | undefined
+    let bd = px(HIT_PX)
+    for (let i = geoms.length - 1; i >= 0; i--) {
+      const { s, g: geom } = geoms[i]
+      for (const c of geom.curves) {
+        const d = distToCurve(w, c)
+        if (d < bd) { bd = d; best = s.id }
+      }
+    }
+    return best
+  }
+
+  const handlesFor = () => {
+    if (selection.length !== 1) return []
+    const s = doc.shapes.find(x => x.id === selection[0])
+    if (!s) return []
+    return R.primitives.must(s.prim).handles(s.p).map(h => ({ ...h, shape: s }))
+  }
+
+  const snapAt = (w: V2, origin?: V2, exclude?: Set<string>): Snap => {
+    if (!st.snap) return { p: w, kind: 'free' }
+    const idx = exclude && exclude.size ? buildSnapIndex(doc, exclude) : snapIdx
+    return snapPoint(w, idx, px(SNAP_PX), origin)
+  }
+
+  const createFrom = (a: V2, b: V2 | null) => {
+    const def = R.primitives.must(tool)
+    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : undefined })
+    let r = addShape(doc, tool, p, { guide: st.guideMode })
+    let ids = [r.id]
+    let next = r.doc
+    const center = def.geom(p).center
+    const centered = !!center && len(center) < 1e-3 && def.gesture === 'center'
+    if (st.symN > 1 && !centered && game.isUnlocked('tool', 'symbrush')) {
+      const rr = applyConstruct(next, r.id, 'rotate', { n: st.symN })
+      next = rr.doc
+      ids = [r.id, ...rr.ids]
+    }
+    st.commit(next, [])
+    game.state.life.shapesPlaced += ids.length
+    sfx('place', { tone: def.tone })
+    void ids
+  }
+
+  const onDown = (e: React.PointerEvent) => {
+    const el = e.currentTarget as Element
+    el.setPointerCapture(e.pointerId)
+    const w = toWorld(e.clientX, e.clientY)
+    if (e.button === 1 || e.button === 2 || (e.button === 0 && space.current)) {
+      const ng: Gesture = { kind: 'pan', sx: e.clientX, sy: e.clientY, px: view.px, py: view.py, moved: false }
+      g.current = ng; setGesture(ng); return
+    }
+    if (e.button !== 0) return
+    if (tool !== 'select') {
+      const a = snapAt(w)
+      const ng: Gesture = { kind: 'draw', a, b: a, moved: false }
+      g.current = ng; setGesture(ng); return
+    }
+    // Handles first
+    for (const h of handlesFor()) {
+      if (dist(w, h.p) <= px(8)) {
+        st.snapshot()
+        const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
+        const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p }
+        g.current = ng; setGesture(ng); return
+      }
+    }
+    const hit = hitShape(w)
+    if (hit) {
+      let sel = selection
+      if (e.shiftKey) sel = selection.includes(hit) ? selection.filter(x => x !== hit) : [...selection, hit]
+      else if (!selection.includes(hit)) sel = [hit]
+      st.select(sel)
+      sfx('select')
+      st.snapshot()
+      const ng: Gesture = { kind: 'move', start: snapAt(w, undefined, new Set(sel)).p, ids: sel, base: doc, moved: false }
+      g.current = ng; setGesture(ng); return
+    }
+    const ng: Gesture = { kind: 'marquee', a: w, b: w, add: e.shiftKey }
+    g.current = ng; setGesture(ng)
+  }
+
+  const onMove = (e: React.PointerEvent) => {
+    const w = toWorld(e.clientX, e.clientY)
+    const cur = g.current
+    if (!cur) {
+      if (tool !== 'select') setCursor({ world: w, snap: snapAt(w) })
+      else {
+        setCursor({ world: w })
+        const hs = hitShape(w)
+        if (hs !== hoverShape) st.set({ hoverShape: hs })
+      }
+      return
+    }
+    if (cur.kind === 'pan') {
+      const ng = { ...cur, moved: true }
+      g.current = ng
+      setView(v => ({ ...v, px: cur.px + e.clientX - cur.sx, py: cur.py + e.clientY - cur.sy }))
+      return
+    }
+    if (cur.kind === 'draw') {
+      const b = snapAt(w, cur.a.p)
+      const moved = cur.moved || dist(toScreen(cur.a.p), toScreen(w)) > 4
+      const ng = { ...cur, b, moved }
+      g.current = ng; setGesture(ng); setCursor({ world: w, snap: b }); return
+    }
+    if (cur.kind === 'move') {
+      const sp = snapAt(w, undefined, new Set(cur.ids)).p
+      const d = { x: sp.x - cur.start.x, y: sp.y - cur.start.y }
+      if (!cur.moved && Math.hypot(d.x, d.y) < px(3)) return
+      g.current = { ...cur, moved: true }
+      st.live(moveShapes(cur.base, cur.ids, d))
+      return
+    }
+    if (cur.kind === 'handle') {
+      const s = cur.base.shapes.find(x => x.id === cur.id)
+      if (!s) return
+      const to = snapAt(w, cur.origin, new Set([cur.id]))
+      setCursor({ world: w, snap: to })
+      const def = R.primitives.must(s.prim)
+      const cp = cur.base.shapes.find(x => x.id === cur.id)!.p
+      st.live(updateShape(cur.base, cur.id, def.drag(cp, cur.handle, to.p, cur.from)))
+      return
+    }
+    if (cur.kind === 'marquee') {
+      const ng = { ...cur, b: w }
+      g.current = ng; setGesture(ng)
+    }
+  }
+
+  const onUp = () => {
+    const cur = g.current
+    g.current = null
+    setGesture(null)
+    if (!cur) return
+    if (cur.kind === 'draw') {
+      if (cur.moved && dist(cur.a.p, cur.b.p) > 0.01) createFrom(cur.a.p, cur.b.p)
+      else createFrom(cur.a.p, null)
+    } else if (cur.kind === 'move') {
+      if (cur.moved) st.commit(useStudio.getState().doc)
+    } else if (cur.kind === 'handle') {
+      st.commit(useStudio.getState().doc)
+    } else if (cur.kind === 'marquee') {
+      const x0 = Math.min(cur.a.x, cur.b.x), x1 = Math.max(cur.a.x, cur.b.x)
+      const y0 = Math.min(cur.a.y, cur.b.y), y1 = Math.max(cur.a.y, cur.b.y)
+      if (x1 - x0 < px(3) && y1 - y0 < px(3)) { if (!cur.add) st.select([]); return }
+      const inside = (p: V2) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1
+      const ids = geoms.filter(({ g: geom }) => {
+        const pts = geom.vertices.length ? geom.vertices : geom.center ? [geom.center] : []
+        return pts.length > 0 && pts.every(inside)
+      }).map(x => x.s.id)
+      st.select(cur.add ? [...new Set([...selection, ...ids])] : ids)
+    }
+  }
+
+  const onWheel = (e: React.WheelEvent) => {
+    const r = wrap.current!.getBoundingClientRect()
+    const mx = e.clientX - r.left, my = e.clientY - r.top
+    const k = Math.exp(-e.deltaY * 0.0015)
+    setView(v => {
+      const zoom = Math.min(12, Math.max(0.35, v.zoom * k))
+      const kk = zoom / v.zoom
+      const cx = size.w / 2 + v.px, cy = size.h / 2 + v.py
+      return { zoom, px: v.px + (mx - cx) * (1 - kk), py: v.py + (my - cy) * (1 - kk) }
+    })
+  }
+
+  // ── Draw preview ─────────────────────────────────────────
+  let drawPreview: { d: string; label?: string; at?: V2 } | null = null
+  if (gesture?.kind === 'draw' && tool !== 'select') {
+    const def = R.primitives.must(tool)
+    const b = gesture.moved ? gesture.b.p : null
+    const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : undefined })
+    const geom = def.geom(p)
+    let label: string | undefined
+    if (b) {
+      const r = dist(gesture.a.p, b)
+      const ang = ((Math.atan2(b.y - gesture.a.p.y, b.x - gesture.a.p.x) * 180) / Math.PI + 360) % 360
+      label = def.gesture === 'center' ? `r ${r.toFixed(3)} · ${ang.toFixed(0)}°` : `${r.toFixed(3)} · ${ang.toFixed(0)}°`
+    }
+    drawPreview = { d: curvesPath(geom.curves), label, at: b ?? undefined }
+  }
+
+  const hoverDraw = !gesture && tool !== 'select' && cursor?.snap
+  const ghostShapes = preview ? preview.doc.shapes.filter(s => preview.ids.includes(s.id)) : []
+  const firstTime = doc.shapes.length === 0 && game.state.designOrder.length === 0
+  const handles = handlesFor()
+  const cursorStyle = gesture?.kind === 'pan' ? 'grabbing' : tool !== 'select' ? 'crosshair' : hoverShape ? 'pointer' : 'default'
+  const sw = 1 // non-scaling stroke width baseline
+
+  return (
+    <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>
+      <svg width={size.w} height={size.h} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={onWheel}>
+        <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          {/* polar grid */}
+          <g stroke="var(--text-0)" strokeOpacity={0.045} strokeWidth={sw}>
+            {[0.25, 0.5, 0.75].map(r => <circle key={r} r={r} vectorEffect="non-scaling-stroke" />)}
+            {Array.from({ length: 12 }, (_, i) => {
+              const a = (i * Math.PI) / 6
+              return <line key={i} x1={0} y1={0} x2={Math.cos(a)} y2={Math.sin(a)} vectorEffect="non-scaling-stroke" />
+            })}
+          </g>
+          {/* bezel ticks */}
+          <g stroke="var(--gold)" strokeWidth={sw}>
+            {Array.from({ length: 72 }, (_, i) => {
+              const a = (i * Math.PI) / 36
+              const major = i % 6 === 0
+              const r0 = 1.022, r1 = major ? 1.06 : 1.036
+              return <line key={i} x1={r0 * Math.cos(a)} y1={r0 * Math.sin(a)} x2={r1 * Math.cos(a)} y2={r1 * Math.sin(a)} strokeOpacity={major ? 0.4 : 0.16} vectorEffect="non-scaling-stroke" />
+            })}
+          </g>
+          {/* symmetry brush guides */}
+          {st.symN > 1 && tool !== 'select' && (
+            <g stroke="var(--ley)" strokeOpacity={0.14} strokeDasharray="4 6" strokeWidth={sw}>
+              {Array.from({ length: st.symN }, (_, i) => {
+                const a = Math.PI / 2 + (i * 2 * Math.PI) / st.symN
+                return <line key={i} x1={0} y1={0} x2={Math.cos(a)} y2={Math.sin(a)} vectorEffect="non-scaling-stroke" />
+              })}
+            </g>
+          )}
+          {/* core fills */}
+          {analysis.cores.map(c => c.core.kind === 'polygon' && (
+            <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={highlight.set.size && !c.core.shapeIds.some(id => highlight.set.has(id)) ? 0.02 : 0.07} stroke="none" />
+          ))}
+          {/* ward */}
+          <circle r={1} stroke="var(--gold)" strokeOpacity={highlight.set.has('ward') ? 1 : 0.7} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+          {/* first-time ghost */}
+          {firstTime && tool === 'tri' && !gesture && (
+            <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />
+          )}
+          {/* shapes */}
+          {geoms.map(({ s, g: geom }) => {
+            const fs = fsById.get(s.id)
+            const sel = selection.includes(s.id)
+            const hi = highlight.set.has(s.id)
+            const dimmed = highlight.set.size > 0 && !hi && !sel
+            const active = !!fs?.active
+            const color = sel ? 'var(--ley)' : s.guide ? 'var(--ley)' : 'var(--gold)'
+            const op = s.guide ? 0.4 : sel ? 1 : !active ? 0.32 : dimmed ? 0.28 : hi ? 1 : 0.9
+            return (
+              <path key={s.id} d={curvesPath(geom.curves)} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? 1.6 : 1.25}
+                strokeDasharray={s.guide ? '3 5' : !active ? '2 4' : undefined} vectorEffect="non-scaling-stroke"
+                className={hi && !sel ? 'shape-hi' : undefined} />
+            )
+          })}
+          {/* ghost preview from actions */}
+          {ghostShapes.map(s => {
+            const geom = R.primitives.get(s.prim)?.geom(s.p)
+            return geom && <path key={`gh${s.id}`} d={curvesPath(geom.curves)} stroke="var(--ley)" strokeOpacity={0.75} strokeDasharray="4 5" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+          })}
+          {/* draw preview */}
+          {drawPreview && <path d={drawPreview.d} stroke="var(--ley)" strokeOpacity={0.9} strokeDasharray="5 4" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />}
+          {gesture?.kind === 'draw' && gesture.moved && (
+            <line x1={gesture.a.p.x} y1={gesture.a.p.y} x2={gesture.b.p.x} y2={gesture.b.p.y} stroke="var(--ley)" strokeOpacity={0.35} strokeWidth={sw} vectorEffect="non-scaling-stroke" />
+          )}
+        </g>
+
+        {/* screen-space overlays */}
+        <g>
+          {analysis.features.points.map((p, i) => {
+            const q = toScreen(p.p)
+            return <circle key={i} cx={q.x} cy={q.y} r={p.ids.length >= 3 ? 2.2 : 1.5} fill="var(--gold)" fillOpacity={p.ids.length >= 3 ? 0.9 : 0.55} />
+          })}
+          {highlight.points.map((p, i) => {
+            const q = toScreen(p)
+            return <circle key={`hp${i}`} cx={q.x} cy={q.y} r={5} fill="none" stroke="var(--ley)" strokeWidth={1} />
+          })}
+          {[0, 90, 180, 270].map(d => {
+            const a = (d * Math.PI) / 180
+            const q = toScreen({ x: 1.12 * Math.cos(a), y: 1.12 * Math.sin(a) })
+            return <text key={d} x={q.x} y={q.y + 3.5} className="bezel-num" textAnchor="middle">{d}°</text>
+          })}
+          {handles.map(h => {
+            const q = toScreen(h.p)
+            if (h.kind === 'move') return <circle key={h.id} cx={q.x} cy={q.y} r={4} className="handle" />
+            if (h.kind === 'rotate') return <rect key={h.id} x={q.x - 4} y={q.y - 4} width={8} height={8} transform={`rotate(45 ${q.x} ${q.y})`} className="handle" />
+            return <rect key={h.id} x={q.x - 3.5} y={q.y - 3.5} width={7} height={7} className="handle" />
+          })}
+          {showLabels && geoms.map(({ s, g: geom }) => {
+            const anchor = geom.vertices[0] ?? geom.center
+            if (!anchor) return null
+            const q = toScreen(anchor)
+            return <text key={`lb${s.id}`} x={q.x + 6} y={q.y - 6} className="seq-label">#{s.seq}</text>
+          })}
+          {gesture?.kind === 'marquee' && (() => {
+            const a = toScreen(gesture.a), b = toScreen(gesture.b)
+            return <rect x={Math.min(a.x, b.x)} y={Math.min(a.y, b.y)} width={Math.abs(a.x - b.x)} height={Math.abs(a.y - b.y)} className="marquee" />
+          })()}
+          {(hoverDraw || (gesture && (gesture.kind === 'draw' || gesture.kind === 'handle') && cursor?.snap)) && cursor?.snap && cursor.snap.kind !== 'free' && (() => {
+            const q = toScreen(cursor.snap.p)
+            return (
+              <g className="snap-mark">
+                {cursor.snap.kind === 'center' && <><circle cx={q.x} cy={q.y} r={5} /><line x1={q.x - 8} y1={q.y} x2={q.x + 8} y2={q.y} /><line x1={q.x} y1={q.y - 8} x2={q.x} y2={q.y + 8} /></>}
+                {cursor.snap.kind === 'vertex' && <rect x={q.x - 4.5} y={q.y - 4.5} width={9} height={9} />}
+                {cursor.snap.kind === 'intersection' && <><line x1={q.x - 5} y1={q.y - 5} x2={q.x + 5} y2={q.y + 5} /><line x1={q.x - 5} y1={q.y + 5} x2={q.x + 5} y2={q.y - 5} /></>}
+                {cursor.snap.kind === 'curve' && <circle cx={q.x} cy={q.y} r={3.5} />}
+                {cursor.snap.kind === 'polar' && <rect x={q.x - 3.5} y={q.y - 3.5} width={7} height={7} transform={`rotate(45 ${q.x} ${q.y})`} />}
+                <text x={q.x + 10} y={q.y + 16} className="snap-label">{t(`snap.${cursor.snap.kind}`)}{cursor.snap.deg !== undefined ? ` ${cursor.snap.deg}°` : ''}</text>
+              </g>
+            )
+          })()}
+          {drawPreview?.label && drawPreview.at && (() => {
+            const q = toScreen(drawPreview.at)
+            return <text x={q.x + 12} y={q.y - 10} className="dim-label">{drawPreview.label}</text>
+          })()}
+        </g>
+      </svg>
+      {firstTime && tool === 'tri' && <div className="canvas-hint">{t('studio.hint.first')}</div>}
+      {cursor && (
+        <div className="coord-readout mono">
+          x {cursor.world.x.toFixed(3)}  y {cursor.world.y.toFixed(3)}  r {Math.hypot(cursor.world.x, cursor.world.y).toFixed(3)}
+        </div>
+      )}
+    </div>
+  )
+}

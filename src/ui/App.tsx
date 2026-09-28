@@ -1,0 +1,69 @@
+import { useEffect } from 'react'
+import { useUI } from './store'
+import { applyOffline, onGameReplaced, startLoop } from './runtime'
+import { TopBar } from './shell/TopBar'
+import { Modals, setOfflineReport } from './shell/Modals'
+import { Toasts, useGameToasts } from './shell/Toasts'
+import { TipLayer } from './kit/Tip'
+import { Title } from './title/Title'
+import { Blueprint } from './blueprint/Blueprint'
+import { Studio } from './studio/Studio'
+import { Codex } from './codex/Codex'
+import { Stars } from './stars/Stars'
+import { createBackground, type Background } from './bg/background'
+import { playTrack, setMusicVolume } from './audio/music'
+import { setSfxVolume } from './audio/sfx'
+import { useStudio } from './studio/studioStore'
+import * as runtime from './runtime'
+
+if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
+
+let bg: Background | null = null
+const INTENSITY: Record<string, number> = { title: 0.9, blueprint: 0.42, studio: 0.22, codex: 0.4, stars: 0.75 }
+
+function useShellEffects() {
+  const view = useUI(s => s.view)
+  const settings = useUI(s => s.settings)
+
+  useEffect(() => {
+    const canvas = document.getElementById('game') as HTMLCanvasElement | null
+    if (canvas && !bg) bg = createBackground(canvas)
+    startLoop()
+    // Offline progress on boot.
+    const r = applyOffline()
+    if (r && Object.keys(r.gains).length) { setOfflineReport(r); useUI.getState().setModal({ kind: 'offline' }) }
+    const off = onGameReplaced(() => useStudio.getState().load(undefined))
+    return () => { off() }
+  }, [])
+
+  useEffect(() => { bg?.setIntensity(INTENSITY[view] ?? 0.4) }, [view])
+  useEffect(() => { if (view === 'stars') playTrack('stars'); else if (view !== 'title') playTrack('workshop') }, [view])
+  useEffect(() => {
+    bg?.setMotion(!settings.reduceMotion)
+    setMusicVolume(settings.music)
+    setSfxVolume(settings.sfx)
+    document.documentElement.style.setProperty('--ui-scale', String(settings.uiScale))
+    document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion)
+  }, [settings])
+}
+
+export function App() {
+  useShellEffects()
+  useGameToasts()
+  const view = useUI(s => s.view)
+  return (
+    <div className={`app-root view-${view}`}>
+      {view !== 'title' && <TopBar />}
+      <main className="app-main">
+        {view === 'title' && <Title />}
+        {view === 'blueprint' && <Blueprint />}
+        {view === 'studio' && <Studio />}
+        {view === 'codex' && <Codex />}
+        {view === 'stars' && <Stars />}
+      </main>
+      <Toasts />
+      <Modals />
+      <TipLayer />
+    </div>
+  )
+}

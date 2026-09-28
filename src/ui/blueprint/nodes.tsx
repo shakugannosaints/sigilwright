@@ -1,0 +1,186 @@
+import { memo } from 'react'
+import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, type EdgeProps, type NodeProps } from '@xyflow/react'
+import { R } from '../../core/registry'
+import { ELEMENTS, type ElementId } from '../../core/sigil/types'
+import { flowTotal, type Flow } from '../../core/graph/types'
+import { fmt, fmtMul, fmtPct } from '../../core/math/format'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+import { useTicker, useUI } from '../store'
+import { SigilThumb } from '../sigil/render'
+import { Icon } from '../kit/Icon'
+import { Tip, TipBody } from '../kit/Tip'
+import { ResGlyph } from '../shell/TopBar'
+import { sfx } from '../audio/sfx'
+
+export interface BPData extends Record<string, unknown> { nodeId: string }
+
+const EL_VAR: Record<string, string> = { fire: 'var(--fire)', earth: 'var(--earth)', water: 'var(--water)', wind: 'var(--wind)' }
+
+export function dominant(f?: Flow): ElementId | undefined {
+  if (!f) return undefined
+  let best: ElementId | undefined
+  let bv = 0
+  for (const e of ELEMENTS) if (f[e] > bv) { bv = f[e]; best = e }
+  return best
+}
+
+function useNode(id: string) {
+  useTicker(3)
+  return { node: game.state.blueprint.nodes.find(n => n.id === id), flow: game.flow.nodes.get(id) }
+}
+
+function Frame({ selected, inactive, kind, children, onDoubleClick }: { selected?: boolean; inactive?: boolean; kind: string; children: React.ReactNode; onDoubleClick?: () => void }) {
+  return <div className={`bp-node ${kind} ${selected ? 'sel' : ''} ${inactive ? 'inactive' : ''}`} onDoubleClick={onDoubleClick}>{children}</div>
+}
+
+export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) {
+  const { nodeId } = data as BPData
+  const { node, flow } = useNode(nodeId)
+  const nf = useUI(s => s.settings.numberFormat)
+  const openStudio = useUI(s => s.openStudio)
+  if (!node?.design) return null
+  const d = game.state.designs[node.design]
+  const a = game.analysisFor(node.design)
+  if (!d || !a) return null
+  const active = flow?.active !== false
+  const ports = flow?.ports ?? []
+  const outs = ports.filter(p => p.dir === 'out')
+  const ins = ports.filter(p => p.dir === 'in')
+  const amp = a.kind === 'amplifier'
+  return (
+    <Frame kind={amp ? 'sigil amp' : 'sigil'} selected={selected} inactive={!active} onDoubleClick={() => openStudio(node.design)}>
+      <div className="bpn-head">
+        <span className="bpn-title serif">{d.name}</span>
+        <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(amp ? 'studio.kind.amplifier' : 'studio.kind.generator')}</span>
+      </div>
+      <div className="bpn-body">
+        <SigilThumb doc={d.doc} analysis={a} size={78} glow={active} />
+        <div className="bpn-ports">
+          {amp ? (
+            <>
+              <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(a.m)}</span></div>
+              <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(flow?.info.T ?? 0, nf, true)}/s</span></div>
+              <div className="gauge thin"><i style={{ width: `${(flow?.info.util ?? 0) * 100}%` }} /></div>
+            </>
+          ) : outs.map(p => {
+            const f = flow?.out[p.id]
+            return (
+              <div key={p.id} className="bpn-out">
+                <ResGlyph id={p.element!} size={15} />
+                <span className="mono">{fmt(f ? flowTotal(f) : 0, nf, true)}</span><span className="dim">/s</span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+      {!active && <div className="bpn-inactive">{t('bp.slotHint')}</div>}
+      {ins.map(p => <Handle key={p.id} id={p.id} type="target" position={Position.Left} className="bp-handle in" />)}
+      {outs.map((p, i) => (
+        <Handle key={p.id} id={p.id} type="source" position={Position.Right} className="bp-handle out"
+          style={{ top: amp ? '50%' : `${(100 * (i + 1)) / (outs.length + 1)}%`, borderColor: p.element ? EL_VAR[p.element] : undefined, ['--h-color' as string]: p.element ? EL_VAR[p.element] : 'var(--ley)' }} />
+      ))}
+    </Frame>
+  )
+})
+
+export const CondenserNode = memo(function CondenserNode({ data, selected }: NodeProps) {
+  const { nodeId } = data as BPData
+  const { flow } = useNode(nodeId)
+  const nf = useUI(s => s.settings.numberFormat)
+  const def = R.nodes.must('condenser')
+  return (
+    <Frame kind="system condenser" selected={selected}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+        <div className="bpn-head"><Icon name="condenser" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
+      </Tip>
+      <div className="bpn-sys">
+        <ResGlyph id="mana" size={20} />
+        <span className="bpn-big mono">{fmt(flow?.info.mana ?? 0, nf, true)}</span><span className="dim">/s</span>
+      </div>
+      <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
+    </Frame>
+  )
+})
+
+export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) {
+  const { nodeId } = data as BPData
+  const { flow } = useNode(nodeId)
+  const nf = useUI(s => s.settings.numberFormat)
+  const def = R.nodes.must('altar')
+  const kinds = flow?.info.kinds ?? 0
+  return (
+    <Frame kind="system altar" selected={selected}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+        <div className="bpn-head"><Icon name="altar" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
+      </Tip>
+      <div className="bpn-sys">
+        <ResGlyph id="insight" size={20} />
+        <span className="bpn-big mono">{fmt(flow?.info.insight ?? 0, nf, true)}</span><span className="dim">/s</span>
+      </div>
+      {kinds > 1 && <div className="bpn-note mono">{t('bp.altar.kinds', { n: kinds })}</div>}
+      <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
+    </Frame>
+  )
+})
+
+export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeProps) {
+  const { nodeId } = data as BPData
+  const { node, flow } = useNode(nodeId)
+  const nf = useUI(s => s.settings.numberFormat)
+  if (!node) return null
+  const n = Math.max(2, Math.min(3, node.cfg?.n ?? 2))
+  const w = Array.from({ length: n }, (_, i) => Math.max(0, node.cfg?.[`w${i + 1}`] ?? 1))
+  const sw = w.reduce((a, b) => a + b, 0) || 1
+  const def = R.nodes.must('splitter')
+  const setW = (i: number, v: number) => { game.setNodeCfg(node.id, { [`w${i + 1}`]: Math.max(0, Math.min(9, v)) }); sfx('tap') }
+  return (
+    <Frame kind="system splitter" selected={selected}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+        <div className="bpn-head"><Icon name="splitter" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
+      </Tip>
+      <div className="bpn-split">
+        {w.map((x, i) => (
+          <div key={i} className="bpn-split-row nodrag">
+            <button className="btn sm icon ghost" onClick={() => setW(i, x - 1)}>−</button>
+            <span className="mono">{x}</span>
+            <button className="btn sm icon ghost" onClick={() => setW(i, x + 1)}>+</button>
+            <span className="mono dim">{fmtPct(x / sw)}</span>
+            <span className="mono">{fmt(flow?.out[`o${i + 1}`] ? flowTotal(flow.out[`o${i + 1}`]) : 0, nf, true)}</span>
+          </div>
+        ))}
+        <button className="btn sm ghost nodrag" onClick={() => game.setNodeCfg(node.id, { n: n === 2 ? 3 : 2 })}>{n === 2 ? '+' : '−'} {t('bp.splitter.port')}</button>
+      </div>
+      <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
+      {w.map((_, i) => <Handle key={i} id={`o${i + 1}`} type="source" position={Position.Right} className="bp-handle out" style={{ top: `${44 + i * 33}px` }} />)}
+    </Frame>
+  )
+})
+
+export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode }
+
+export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, selected }: EdgeProps) {
+  useTicker(2)
+  const nf = useUI(s => s.settings.numberFormat)
+  const reduce = useUI(s => s.settings.reduceMotion)
+  const f = game.flow.links.get(id)
+  const total = f ? flowTotal(f) : 0
+  const el = dominant(f)
+  const color = el ? EL_VAR[el] : 'var(--gold)'
+  const [path, lx, ly] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, curvature: 0.35 })
+  const width = total > 0 ? Math.min(3, 1 + Math.log10(1 + total) * 0.45) : 1
+  const speed = Math.max(0.6, 3.2 - Math.log10(1 + total) * 0.5)
+  return (
+    <>
+      <BaseEdge id={id} path={path} style={{ stroke: color, strokeOpacity: selected ? 0.95 : 0.45, strokeWidth: width }} />
+      {total > 0 && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s` }} />}
+      <EdgeLabelRenderer>
+        <div className={`bp-edge-label mono ${selected ? 'show' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${lx}px, ${ly}px)` }}>
+          {fmt(total, nf, true)}/s
+        </div>
+      </EdgeLabelRenderer>
+    </>
+  )
+}
+
+export const edgeTypes = { flow: FlowEdge }

@@ -1,0 +1,220 @@
+import { useState, type ReactNode } from 'react'
+import { R } from '../../core/registry'
+import { fmt, fmtDuration } from '../../core/math/format'
+import { exportDesign, exportSave, importDesign, importSave } from '../../core/save/save'
+import { Game } from '../../core/economy/game'
+import { t } from '../../i18n'
+import { game, replaceGame, saveNow, wipeSave, type OfflineReport } from '../runtime'
+import { useUI, type Settings } from '../store'
+import { Icon } from '../kit/Icon'
+import { ResGlyph } from './TopBar'
+import { sfx } from '../audio/sfx'
+
+function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
+  return (
+    <div className="modal-back" onPointerDown={e => { if (e.target === e.currentTarget) onClose() }}>
+      <div className={`modal panel ${wide ? 'wide' : ''}`} role="dialog">
+        <div className="modal-head">
+          <span className="serif modal-title">{title}</span>
+          <span className="spacer" />
+          <button className="btn ghost icon" onClick={onClose}><Icon name="close" /></button>
+        </div>
+        <div className="modal-body">{children}</div>
+      </div>
+    </div>
+  )
+}
+
+function Slider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  return (
+    <div className="slider">
+      <input type="range" min={0} max={1} step={0.01} value={value} onChange={e => onChange(Number(e.target.value))} style={{ ['--v' as string]: `${value * 100}%` }} />
+      <span className="mono dim">{Math.round(value * 100)}</span>
+    </div>
+  )
+}
+
+function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+  return <button className={`toggle ${on ? 'on' : ''}`} onClick={() => { onChange(!on); sfx('toggle') }}><i /></button>
+}
+
+function Seg<T extends string | number>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="seg">
+      {options.map(o => <button key={String(o.v)} className={o.v === value ? 'on' : ''} onClick={() => { onChange(o.v); sfx('tap') }}>{o.label}</button>)}
+    </div>
+  )
+}
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return <div className="set-row"><span className="set-label">{label}</span><span className="set-ctrl">{children}</span></div>
+}
+
+function SettingsModal({ onClose }: { onClose: () => void }) {
+  const s = useUI(x => x.settings)
+  const set = useUI(x => x.setSettings)
+  const setModal = useUI(x => x.setModal)
+  const setView = useUI(x => x.setView)
+  const toast = useUI(x => x.toast)
+  const [tab, setTab] = useState<'general' | 'save' | 'stats'>('general')
+  const [exportText, setExportText] = useState('')
+  const [importText, setImportText] = useState('')
+  const [importErr, setImportErr] = useState(false)
+  const nf = s.numberFormat
+  const L = game.state.life
+  const p = (k: Partial<Settings>) => set(k)
+  return (
+    <Shell title={t('settings.title')} onClose={onClose} wide>
+      <div className="set-tabs">
+        {(['general', 'save', 'stats'] as const).map(k => <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`settings.tab.${k}`)}</button>)}
+      </div>
+      {tab === 'general' && (
+        <div className="set-sec">
+          <div className="eyebrow">{t('settings.audio')}</div>
+          <Row label={t('settings.music')}><Slider value={s.music} onChange={v => p({ music: v })} /></Row>
+          <Row label={t('settings.sfx')}><Slider value={s.sfx} onChange={v => p({ sfx: v })} /></Row>
+          <Row label={t('settings.geometrySound')}><Toggle on={s.geometrySound} onChange={v => p({ geometrySound: v })} /></Row>
+          <div className="eyebrow">{t('settings.display')}</div>
+          <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
+          <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
+          <Row label={t('settings.numberFormat')}>
+            <Seg value={s.numberFormat} options={[{ v: 'standard', label: t('settings.nf.standard') }, { v: 'scientific', label: t('settings.nf.scientific') }, { v: 'chinese', label: t('settings.nf.chinese') }]} onChange={v => p({ numberFormat: v })} />
+          </Row>
+          <div className="set-foot">
+            <button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button>
+          </div>
+        </div>
+      )}
+      {tab === 'save' && (
+        <div className="set-sec">
+          <div className="eyebrow">{t('settings.export')}</div>
+          <div className="set-code">
+            <textarea className="field code" readOnly value={exportText} placeholder={t('settings.export.placeholder')} onFocus={e => e.target.select()} />
+            <div className="set-code-acts">
+              <button className="btn" onClick={() => { saveNow(); const c = exportSave(game.state); setExportText(c); void navigator.clipboard?.writeText(c).catch(() => undefined); toast({ tone: 'plain', titleKey: 'settings.export.done' }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
+            </div>
+          </div>
+          <div className="eyebrow">{t('settings.import')}</div>
+          <div className="set-code">
+            <textarea className={`field code ${importErr ? 'bad' : ''}`} value={importText} placeholder={t('settings.import.placeholder')} onChange={e => { setImportText(e.target.value); setImportErr(false) }} />
+            <div className="set-code-acts">
+              <button className="btn" disabled={!importText.trim()} onClick={() => {
+                try {
+                  const st = importSave(importText.trim())
+                  setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', confirmKey: 'settings.import.do', onConfirm: () => { replaceGame(new Game(st)); toast({ tone: 'gold', titleKey: 'settings.import.done' }) } })
+                } catch { setImportErr(true) }
+              }}><Icon name="import" size={14} />{t('settings.import.do')}</button>
+              {importErr && <span className="warn">{t('settings.import.bad')}</span>}
+            </div>
+          </div>
+          <div className="eyebrow">{t('settings.reset')}</div>
+          <div className="set-foot">
+            <button className="btn danger" onClick={() => setModal({ kind: 'confirm', titleKey: 'settings.reset', bodyKey: 'settings.reset.body', confirmKey: 'settings.reset.do', danger: true, onConfirm: () => { wipeSave(); useUI.getState().setView('title') } })}>
+              <Icon name="trash" size={14} />{t('settings.reset.do')}
+            </button>
+          </div>
+        </div>
+      )}
+      {tab === 'stats' && (
+        <div className="set-sec stats">
+          <Row label={t('stats.playTime')}><span className="mono">{fmtDuration(L.playTime * 1000)}</span></Row>
+          <Row label={t('stats.runTime')}><span className="mono">{fmtDuration(game.state.run.time * 1000)}</span></Row>
+          <Row label={t('stats.reforges')}><span className="mono">{L.reforges}</span></Row>
+          {L.fastestReforge > 0 && <Row label={t('stats.fastest')}><span className="mono">{fmtDuration(L.fastestReforge * 1000)}</span></Row>}
+          <Row label={t('stats.manaTotal')}><span className="mono">{fmt(L.manaTotal, nf)}</span></Row>
+          <Row label={t('stats.stardustTotal')}><span className="mono">{fmt(L.stardustTotal, nf)}</span></Row>
+          <Row label={t('stats.shapes')}><span className="mono">{L.shapesPlaced}</span></Row>
+          <Row label={t('stats.designs')}><span className="mono">{game.state.designOrder.length}</span></Row>
+          <Row label={t('stats.rules')}><span className="mono">{Object.values(game.state.rules).filter(x => x === 'mastered').length} / {R.rules.all().filter(r => r.id !== 'ld.settle').length}</span></Row>
+          <Row label={t('stats.named')}><span className="mono">{Object.keys(game.state.named).length} / {R.named.all().length}</span></Row>
+          <p className="set-flavor serif">{t('flavor.stats')}</p>
+        </div>
+      )}
+    </Shell>
+  )
+}
+
+export let offlineReport: OfflineReport | null = null
+export const setOfflineReport = (r: OfflineReport | null) => { offlineReport = r }
+
+function OfflineModal({ onClose }: { onClose: () => void }) {
+  const nf = useUI(s => s.settings.numberFormat)
+  const r = offlineReport
+  if (!r) return null
+  return (
+    <Shell title={t('offline.title')} onClose={onClose}>
+      <p className="off-time"><span className="mono">{fmtDuration(r.seconds * 1000)}</span>{r.capped && <span className="dim"> · {t('offline.capped')}</span>}</p>
+      <div className="off-gains">
+        {Object.entries(r.gains).map(([k, v]) => (
+          <div key={k} className="off-row"><ResGlyph id={k} size={18} /><span>{t(`res.${k}`)}</span><span className="spacer" /><span className="mono">+{fmt(v, nf)}</span></div>
+        ))}
+      </div>
+      <p className="set-flavor serif">{t('flavor.offline')}</p>
+      <div className="modal-acts"><button className="btn primary" onClick={onClose}>{t('offline.ok')}</button></div>
+    </Shell>
+  )
+}
+
+function ShareModal({ designId, onClose }: { designId: string; onClose: () => void }) {
+  const d = game.state.designs[designId]
+  const code = d ? exportDesign(d.name, d.doc) : ''
+  const [copied, setCopied] = useState(false)
+  return (
+    <Shell title={t('share.title')} onClose={onClose}>
+      <p className="serif">{d?.name}</p>
+      <textarea className="field code" readOnly value={code} onFocus={e => e.target.select()} />
+      <div className="modal-acts">
+        <button className="btn primary" onClick={() => { void navigator.clipboard?.writeText(code).then(() => setCopied(true)).catch(() => undefined) }}>
+          <Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.copy')}
+        </button>
+      </div>
+    </Shell>
+  )
+}
+
+function ImportDesignModal({ onClose }: { onClose: () => void }) {
+  const [text, setText] = useState('')
+  const [bad, setBad] = useState(false)
+  const toast = useUI(s => s.toast)
+  return (
+    <Shell title={t('share.import')} onClose={onClose}>
+      <textarea className={`field code ${bad ? 'bad' : ''}`} value={text} placeholder={t('share.import.placeholder')} onChange={e => { setText(e.target.value); setBad(false) }} />
+      <div className="modal-acts">
+        {bad && <span className="warn">{t('share.import.bad')}</span>}
+        <button className="btn primary" disabled={!text.trim()} onClick={() => {
+          try {
+            const r = importDesign(text.trim())
+            game.createDesign(r.name, r.doc)
+            toast({ tone: 'gold', titleKey: 'share.import.done', params: { name: r.name } })
+            sfx('save')
+            onClose()
+          } catch { setBad(true) }
+        }}><Icon name="import" size={14} />{t('share.import.do')}</button>
+      </div>
+    </Shell>
+  )
+}
+
+function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof useUI.getState>['modal']>, { kind: 'confirm' }>; onClose: () => void }) {
+  return (
+    <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
+      <p className="confirm-body">{t(m.bodyKey, m.params)}</p>
+      <div className="modal-acts">
+        <button className="btn ghost" onClick={onClose}>{t('common.back')}</button>
+        <button className={`btn ${m.danger ? 'danger' : 'primary'}`} onClick={() => { onClose(); m.onConfirm() }}>{t(m.confirmKey, m.params)}</button>
+      </div>
+    </Shell>
+  )
+}
+
+export function Modals() {
+  const m = useUI(s => s.modal)
+  const close = () => useUI.getState().setModal(null)
+  if (!m) return null
+  if (m.kind === 'settings') return <SettingsModal onClose={close} />
+  if (m.kind === 'offline') return <OfflineModal onClose={close} />
+  if (m.kind === 'share') return <ShareModal designId={m.designId} onClose={close} />
+  if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
+  if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
+  return null
+}

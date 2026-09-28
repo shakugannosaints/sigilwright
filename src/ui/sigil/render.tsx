@@ -1,0 +1,75 @@
+import { memo, useMemo } from 'react'
+import { R } from '../../core/registry'
+import type { Curve, FeatureShape, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
+
+export const ELEMENT_COLOR: Record<string, string> = { fire: 'var(--fire)', earth: 'var(--earth)', water: 'var(--water)', wind: 'var(--wind)' }
+
+const f = (x: number) => (Math.abs(x) < 1e-9 ? '0' : x.toFixed(4))
+
+/** SVG path data for a list of curves (y is flipped by the parent group). */
+export function curvesPath(curves: Curve[]): string {
+  let d = ''
+  for (const c of curves) {
+    if (c.t === 'circle') d += `M${f(c.c.x - c.r)},${f(c.c.y)}a${f(c.r)},${f(c.r)} 0 1,0 ${f(2 * c.r)},0a${f(c.r)},${f(c.r)} 0 1,0 ${f(-2 * c.r)},0`
+    else if (c.t === 'seg') d += `M${f(c.a.x)},${f(c.a.y)}L${f(c.b.x)},${f(c.b.y)}`
+    else d += `M${f(c.o.x)},${f(c.o.y)}L${f(c.o.x + c.d.x * RAY_DRAW_LENGTH)},${f(c.o.y + c.d.y * RAY_DRAW_LENGTH)}`
+  }
+  return d
+}
+
+/** Closed polygon path for core fills. */
+export function polyPath(pts: { x: number; y: number }[]): string {
+  return pts.map((p, i) => `${i ? 'L' : 'M'}${f(p.x)},${f(p.y)}`).join('') + 'Z'
+}
+
+export function shapeGeom(prim: string, p: Record<string, number>) {
+  return R.primitives.get(prim)?.geom(p)
+}
+
+let clipSeq = 0
+
+/** Static rendering of a design: used by thumbnails, blueprint nodes and the title screen. */
+export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className }: {
+  doc: SigilDoc
+  analysis?: SigilAnalysis
+  size?: number
+  ward?: boolean
+  glow?: boolean
+  stroke?: number
+  className?: string
+}) {
+  const clipId = useMemo(() => `swc${++clipSeq}`, [])
+  const byId = useMemo(() => {
+    const m = new Map<string, FeatureShape>()
+    if (analysis) for (const s of analysis.features.shapes) m.set(s.id, s)
+    return m
+  }, [analysis])
+  const paths = useMemo(() => doc.shapes.map(s => {
+    const g = shapeGeom(s.prim, s.p)
+    return g ? { id: s.id, d: curvesPath(g.curves), guide: !!s.guide } : null
+  }).filter(Boolean) as { id: string; d: string; guide: boolean }[], [doc])
+  const cores = analysis?.cores ?? []
+  return (
+    <svg className={className} width={size} height={size} viewBox="-1.12 -1.12 2.24 2.24" aria-hidden>
+      <defs>
+        <clipPath id={clipId}><circle cx="0" cy="0" r="1.1" /></clipPath>
+      </defs>
+      <g transform="scale(1,-1)" clipPath={`url(#${clipId})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {cores.map(c => c.core.kind === 'polygon' && (
+          <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={0.07} stroke="none" />
+        ))}
+        {ward && <circle cx="0" cy="0" r="1" stroke="var(--gold)" strokeOpacity={0.55} strokeWidth={stroke * 1.2} vectorEffect="non-scaling-stroke" />}
+        {paths.map(p => {
+          const fs = byId.get(p.id)
+          const active = !analysis || fs?.active
+          return (
+            <path key={p.id} d={p.d} stroke={p.guide ? 'var(--ley)' : 'var(--gold)'} strokeOpacity={p.guide ? 0.35 : active ? 0.92 : 0.3}
+              strokeDasharray={p.guide ? '0.04 0.04' : undefined} strokeWidth={stroke} vectorEffect="non-scaling-stroke"
+              style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
+          )
+        })}
+      </g>
+    </svg>
+  )
+})

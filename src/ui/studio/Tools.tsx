@@ -1,0 +1,197 @@
+import { useEffect, useRef, useState } from 'react'
+import { R } from '../../core/registry'
+import { deg, rad } from '../../core/math/vec'
+import { tryEvaluate } from '../../core/math/expr'
+import { detachShapes, setGuide, updateShape } from '../../core/sigil/ops'
+import { runCommand, suggest } from '../../core/commands/parse'
+import type { ParamSpec } from '../../core/sigil/defs'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+import { useStudio } from './studioStore'
+import { Icon } from '../kit/Icon'
+import { Tip, TipBody } from '../kit/Tip'
+import { sfx } from '../audio/sfx'
+
+const PRIM_ORDER = ['circle', 'tri', 'square', 'hex', 'star', 'segment', 'ray']
+const STAR_VARIANTS = [{ n: 5, k: 2 }, { n: 6, k: 2 }, { n: 7, k: 2 }, { n: 7, k: 3 }, { n: 8, k: 3 }]
+const SYM = [1, 2, 3, 4, 6, 8]
+
+export function Toolbar() {
+  const st = useStudio()
+  const [pop, setPop] = useState<null | 'star' | 'sym'>(null)
+  const prims = PRIM_ORDER.map(id => R.primitives.get(id)).filter(p => p && game.isUnlocked('prim', p.id)) as NonNullable<ReturnType<typeof R.primitives.get>>[]
+  const symOn = game.isUnlocked('tool', 'symbrush')
+  const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
+  return (
+    <div className="studio-tools panel" onPointerLeave={() => setPop(null)}>
+      <Tip content={<>{t('studio.tool.select')} <span className="kbd">V</span></>}>
+        <button className={`tool ${st.tool === 'select' ? 'on' : ''}`} onClick={() => pick('select')}><Icon name="select" /></button>
+      </Tip>
+      <span className="tool-sep" />
+      {prims.map(p => (
+        <div key={p.id} className="tool-wrap">
+          <Tip content={<>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>}>
+            <button className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star') setPop(pop === 'star' ? null : 'star') }}>
+              <Icon name={p.icon} />
+              {p.id === 'star' && <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>}
+            </button>
+          </Tip>
+          {p.id === 'star' && pop === 'star' && (
+            <div className="tool-pop panel">
+              {STAR_VARIANTS.map(v => (
+                <button key={`${v.n}${v.k}`} className={`tool-var mono ${st.starVariant.n === v.n && st.starVariant.k === v.k ? 'on' : ''}`}
+                  onClick={() => { st.set({ starVariant: v, tool: 'star' }); setPop(null); sfx('tap') }}>{`{${v.n}/${v.k}}`}</button>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+      <span className="tool-sep" />
+      {symOn && (
+        <div className="tool-wrap">
+          <Tip content={<TipBody title={t('studio.tool.symbrush')} body={t('studio.tool.symbrush.help')} />}>
+            <button className={`tool ${st.symN > 1 ? 'on' : ''}`} onClick={() => setPop(pop === 'sym' ? null : 'sym')}>
+              <Icon name="symbrush" />
+              {st.symN > 1 && <span className="tool-badge mono">×{st.symN}</span>}
+            </button>
+          </Tip>
+          {pop === 'sym' && (
+            <div className="tool-pop panel">
+              {SYM.map(n => (
+                <button key={n} className={`tool-var mono ${st.symN === n ? 'on' : ''}`} onClick={() => { st.set({ symN: n }); setPop(null); sfx('tap') }}>{n === 1 ? '1' : `×${n}`}</button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      <Tip content={<TipBody title={t('studio.tool.guideMode')} body={t('studio.tool.guideMode.help')} />}>
+        <button className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => { st.set({ guideMode: !st.guideMode }); sfx('toggle') }}><Icon name="guide" /></button>
+      </Tip>
+      <Tip content={<TipBody title={t('studio.tool.snap')} body={t('studio.tool.snap.help')} />}>
+        <button className={`tool ${st.snap ? 'on' : ''}`} onClick={() => { st.set({ snap: !st.snap }); sfx('toggle') }}><Icon name="snap" /></button>
+      </Tip>
+    </div>
+  )
+}
+
+function NumField({ spec, value, onCommit }: { spec: ParamSpec; value: number; onCommit: (v: number) => void }) {
+  const shown = spec.kind === 'angle' ? deg(value) : value
+  const fmtV = (x: number) => (spec.kind === 'int' ? String(Math.round(x)) : String(Math.round(x * 10000) / 10000))
+  const [text, setText] = useState(fmtV(shown))
+  const [bad, setBad] = useState(false)
+  const focused = useRef(false)
+  useEffect(() => { if (!focused.current) setText(fmtV(shown)) }, [shown])
+  const commit = () => {
+    const v = tryEvaluate(text)
+    if (v === undefined || !Number.isFinite(v)) { setBad(true); return }
+    setBad(false)
+    onCommit(spec.kind === 'angle' ? rad(v) : spec.kind === 'int' ? Math.round(v) : v)
+  }
+  return (
+    <label className="prop-field">
+      <span className="prop-key mono">{t(`param.${spec.key}`)}</span>
+      <input className={`field ${bad ? 'bad' : ''}`} value={text} spellCheck={false}
+        onFocus={() => { focused.current = true }} onBlur={() => { focused.current = false; commit() }}
+        onChange={e => { setText(e.target.value); setBad(false) }}
+        onKeyDown={e => { if (e.key === 'Enter') { commit(); (e.target as HTMLInputElement).blur() } if (e.key === 'Escape') (e.target as HTMLInputElement).blur(); e.stopPropagation() }} />
+      {spec.kind === 'angle' && <span className="prop-unit">°</span>}
+    </label>
+  )
+}
+
+export function PropsPanel() {
+  const st = useStudio()
+  if (st.selection.length !== 1) return null
+  const s = st.doc.shapes.find(x => x.id === st.selection[0])
+  if (!s) return null
+  const def = R.primitives.must(s.prim)
+  const bindName = s.bind ? R.constructs.get(s.bind.construct)?.nameKey : undefined
+  const src = s.bind ? st.doc.shapes.find(x => x.id === s.bind!.source) : undefined
+  return (
+    <div className="studio-props panel">
+      <div className="props-head">
+        <Icon name={def.icon} size={15} />
+        <span className="serif">{t(def.nameKey)}</span>
+        <span className="mono faint">#{s.seq}</span>
+        <span className="spacer" />
+        <Tip content={<TipBody title={t('studio.props')} body={t('studio.props.help')} />}><span className="help">?</span></Tip>
+      </div>
+      <div className="props-grid">
+        {def.params.map(spec => (
+          <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />
+        ))}
+      </div>
+      <div className="props-row">
+        <button className={`btn sm ${s.guide ? 'ley' : ''}`} onClick={() => st.commit(setGuide(st.doc, [s.id], !s.guide), st.selection)}><Icon name="guide" size={14} />{t('studio.act.guide')}</button>
+        {s.bind && (
+          <Tip content={t('studio.bound', { name: bindName ?? '', seq: src?.seq ?? '' })}>
+            <button className="btn sm" onClick={() => st.commit(detachShapes(st.doc, [s.id]), st.selection)}><Icon name="detach" size={14} />{t('studio.act.detach')}</button>
+          </Tip>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => void }) {
+  const st = useStudio()
+  const [text, setText] = useState('')
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [hist, setHist] = useState<string[]>([])
+  const [hi, setHi] = useState(-1)
+  const [focus, setFocus] = useState(false)
+  const ref = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); ref.current?.focus() }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+  const sug = focus && text.trim() ? suggest(text).slice(0, 6) : []
+  const run = () => {
+    const src = text.trim()
+    if (!src) return
+    const r = runCommand(src, {
+      doc: st.doc,
+      selection: st.selection,
+      unlocked: (k, id) => game.isUnlocked(k, id),
+      num: s => tryEvaluate(s),
+    })
+    if (r.doc) { st.commit(r.doc, r.select ?? st.selection); sfx('place', { tone: 5 }) }
+    else if (r.select) st.select(r.select)
+    if (r.action) onAction(r.action)
+    setMsg(r.message ? { ok: r.ok, text: t(r.message.key, r.message.params) } : null)
+    setHist(h => [src, ...h.filter(x => x !== src)].slice(0, 40))
+    setHi(-1)
+    if (r.ok) setText('')
+  }
+  return (
+    <div className={`cmdbar ${focus ? 'focus' : ''}`}>
+      {sug.length > 0 && (
+        <div className="cmd-sug panel">
+          {sug.map(s => (
+            <button key={s.verb} className="cmd-sug-row" onMouseDown={e => { e.preventDefault(); setText(s.syntax); ref.current?.focus() }}>
+              <span className="mono">{s.syntax}</span><span className="dim">{t(s.descKey)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <Icon name="command" size={15} />
+      <input ref={ref} className="cmd-input mono" value={text} spellCheck={false} placeholder={t('studio.cmd.placeholder')}
+        onFocus={() => { setFocus(true); st.set({ showLabels: true }) }}
+        onBlur={() => { setFocus(false); st.set({ showLabels: false }) }}
+        onChange={e => { setText(e.target.value); setMsg(null) }}
+        onKeyDown={e => {
+          e.stopPropagation()
+          if (e.key === 'Enter') run()
+          else if (e.key === 'Escape') ref.current?.blur()
+          else if (e.key === 'Tab' && sug[0]) { e.preventDefault(); setText(sug[0].verb + ' ') }
+          else if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); const n = Math.min(hist.length - 1, hi + 1); setHi(n); setText(hist[n]) }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); setText(n >= 0 ? hist[n] : '') }
+        }} />
+      {msg && <span className={`cmd-msg ${msg.ok ? '' : 'bad'}`}>{msg.text}</span>}
+      <Tip content={<TipBody title={t('studio.cmd.title')} body={t('studio.cmd.help')} />}><span className="help">?</span></Tip>
+    </div>
+  )
+}

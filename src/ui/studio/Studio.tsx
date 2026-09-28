@@ -1,0 +1,203 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { R } from '../../core/registry'
+import { deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
+import { emptyDoc } from '../../core/sigil/types'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+import { useGameChange, useUI } from '../store'
+import { isDirty, useStudio } from './studioStore'
+import { StudioCanvas } from './StudioCanvas'
+import { ActionBar } from './ActionBar'
+import { AnalysisPanel } from './AnalysisPanel'
+import { CommandBar, PropsPanel, Toolbar } from './Tools'
+import { Icon } from '../kit/Icon'
+import { Tip } from '../kit/Tip'
+import { SigilThumb } from '../sigil/render'
+import { resonate, sfx } from '../audio/sfx'
+
+/** Place a freshly saved design into the blueprint and wire generators to the condenser. */
+function autoPlace(designId: string): boolean {
+  if (!game.canAddNode('sigil')) return false
+  const bp = game.state.blueprint
+  const cond = bp.nodes.find(n => n.type === 'condenser')
+  const sigils = bp.nodes.filter(n => n.type === 'sigil')
+  const x = (cond?.x ?? 520) - 340
+  const y = (cond?.y ?? 200) - 60 + sigils.length * 170
+  const nid = game.addNode('sigil', x, y, designId)
+  if (!nid) return false
+  const node = bp.nodes.find(n => n.id === nid)!
+  const a = game.analysisFor(designId)
+  if (cond && a?.kind === 'generator') {
+    for (const p of R.nodes.must('sigil').ports(node, game.nodeEnv(node))) if (p.dir === 'out') game.connect(nid, p.id, cond.id, 'in')
+  }
+  return true
+}
+
+export function saveCurrent(): void {
+  const s = useStudio.getState()
+  const ui = useUI.getState()
+  if (!s.doc.shapes.length) return
+  const name = s.name.trim() || t('studio.defaultName', { n: game.state.designOrder.length + 1 })
+  if (s.designId && game.state.designs[s.designId]) {
+    game.saveDesign(s.designId, s.doc, name)
+    s.markSaved(s.designId, name)
+    const n = game.instancesOf(s.designId)
+    ui.toast({ tone: 'gold', titleKey: 'studio.saved', bodyKey: n > 0 ? 'studio.saved.synced' : undefined, params: { n } })
+  } else {
+    const id = game.createDesign(name, s.doc)
+    s.markSaved(id, name)
+    const placed = autoPlace(id)
+    ui.toast({
+      tone: 'gold', titleKey: 'studio.saved.new', bodyKey: placed ? 'studio.saved.placed' : 'studio.saved.library',
+      action: { labelKey: 'studio.toBlueprint', run: () => useUI.getState().setView('blueprint') },
+    })
+  }
+  sfx('save')
+}
+
+function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
+  const [open, setOpen] = useState(false)
+  useGameChange()
+  return (
+    <div className="design-menu" onPointerLeave={() => setOpen(false)}>
+      <button className="btn ghost sm" onClick={() => setOpen(!open)}><Icon name="codex" size={14} />{t('studio.library')}<Icon name="chevronDown" size={12} /></button>
+      {open && (
+        <div className="dm-pop panel scroll">
+          <button className="dm-row new" onClick={() => { setOpen(false); onPick(undefined) }}><Icon name="plus" size={16} /><span>{t('studio.new')}</span></button>
+          {game.state.designOrder.map(id => {
+            const d = game.state.designs[id]
+            return (
+              <button key={id} className="dm-row" onClick={() => { setOpen(false); onPick(id) }}>
+                <SigilThumb doc={d.doc} analysis={game.analysisFor(id)} size={34} />
+                <span>{d.name}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function Studio() {
+  useGameChange()
+  const st = useStudio()
+  const nonce = useUI(s => s.studioNonce)
+  const want = useUI(s => s.studioDesign)
+  const setModal = useUI(s => s.setModal)
+  const settings = useUI(s => s.settings)
+  const [fitTick, setFitTick] = useState(0)
+  const loaded = useRef<number>(-1)
+
+  // Open the requested design (guarding unsaved edits).
+  useEffect(() => {
+    if (loaded.current === nonce) return
+    const cur = useStudio.getState()
+    const first = loaded.current === -1
+    loaded.current = nonce
+    if (!first && cur.designId === want && want !== undefined) return
+    if (first && cur.designId === want && cur.name) return
+    if (!first && isDirty(cur) && cur.doc.shapes.length) {
+      setModal({ kind: 'confirm', titleKey: 'studio.switch.title', bodyKey: 'studio.switch.body', confirmKey: 'studio.switch.go', onConfirm: () => { useStudio.getState().load(want); setFitTick(x => x + 1) } })
+      return
+    }
+    cur.load(want)
+    setFitTick(x => x + 1)
+  }, [nonce, want, setModal])
+
+  const analysis = useMemo(() => game.analyzeDoc(st.doc), [st.doc, game.ctx()])
+
+  // Discovery + geometry voicing
+  const prevSym = useRef(1)
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      game.notice(analysis)
+      const n = analysis.symmetry.n
+      if (settings.geometrySound && n > prevSym.current && n >= 2) resonate(n)
+      prevSym.current = n
+    }, 260)
+    return () => window.clearTimeout(id)
+  }, [analysis, settings.geometrySound])
+
+  const onAction = (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => {
+    const s = useStudio.getState()
+    if (a === 'save') saveCurrent()
+    else if (a === 'undo') s.undoAct()
+    else if (a === 'redo') s.redoAct()
+    else if (a === 'fit') setFitTick(x => x + 1)
+    else if (a === 'clear') s.commit(emptyDoc(), [])
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (useUI.getState().modal) return
+      const s = useStudio.getState()
+      const ctrl = e.ctrlKey || e.metaKey
+      const k = e.key.toLowerCase()
+      if (ctrl && k === 'z') { e.preventDefault(); e.shiftKey ? s.redoAct() : s.undoAct(); return }
+      if (ctrl && k === 'y') { e.preventDefault(); s.redoAct(); return }
+      if (ctrl && k === 's') { e.preventDefault(); saveCurrent(); return }
+      if (ctrl && k === 'd') { e.preventDefault(); if (s.selection.length) { const r = duplicateShapes(s.doc, s.selection, { x: 0.06, y: -0.06 }); s.commit(r.doc, r.ids) } return }
+      if (ctrl && k === 'a') { e.preventDefault(); s.setTool('select'); s.select(s.doc.shapes.map(x => x.id)); return }
+      if (ctrl) return
+      if (e.key === 'Delete' || e.key === 'Backspace') { if (s.selection.length) { s.commit(deleteShapes(s.doc, s.selection), []); sfx('delete') } return }
+      if (e.key === 'Escape') { if (s.preview) s.set({ preview: undefined }); else if (s.selection.length) s.select([]); else s.setTool('select'); return }
+      if (e.key.startsWith('Arrow') && s.selection.length) {
+        e.preventDefault()
+        const step = e.shiftKey ? 0.05 : 0.01
+        const d = { x: e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, y: e.key === 'ArrowDown' ? -step : e.key === 'ArrowUp' ? step : 0 }
+        s.commit(moveShapes(s.doc, s.selection, d), s.selection)
+        return
+      }
+      if (e.key === 'Alt') { e.preventDefault(); s.set({ showLabels: true }); return }
+      if (k === 'v') { s.setTool('select'); return }
+      if (k === 'f') { setFitTick(x => x + 1); return }
+      const prim = R.primitives.all().find(p => p.hotkey?.toLowerCase() === k)
+      if (prim && game.isUnlocked('prim', prim.id)) { s.setTool(prim.id); sfx('tap') }
+    }
+    const onUp = (e: KeyboardEvent) => { if (e.key === 'Alt') useStudio.getState().set({ showLabels: false }) }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('keyup', onUp)
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onUp) }
+  }, [])
+
+  const dirty = isDirty(st)
+  const exists = !!(st.designId && game.state.designs[st.designId])
+  return (
+    <div className="view studio">
+      <div className="studio-top">
+        <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
+        <span className="st-sep" />
+        <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
+          onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />
+        <Tip content={t(dirty ? 'studio.state.dirty' : exists ? 'studio.state.saved' : 'studio.state.new')}>
+          <span className={`st-dot ${dirty ? 'dirty' : exists ? 'saved' : ''}`} />
+        </Tip>
+        {exists && game.instancesOf(st.designId!) > 0 && (
+          <Tip content={t('studio.instances.help')}><span className="chip">{t('studio.instances', { n: game.instancesOf(st.designId!) })}</span></Tip>
+        )}
+        <span className="spacer" />
+        <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
+        <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
+        <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
+        {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
+        <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
+          <button className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={saveCurrent}>
+            <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
+          </button>
+        </Tip>
+      </div>
+      <div className="studio-body">
+        <div className="studio-stage">
+          <StudioCanvas analysis={analysis} fitTick={fitTick} />
+          <Toolbar />
+          <ActionBar analysis={analysis} />
+          <PropsPanel />
+          <CommandBar onAction={onAction} />
+        </div>
+        <AnalysisPanel analysis={analysis} />
+      </div>
+    </div>
+  )
+}
