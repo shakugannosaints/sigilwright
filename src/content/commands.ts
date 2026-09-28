@@ -1,0 +1,115 @@
+import { defineCommand, R } from '../core/registry'
+import { rad } from '../core/math/vec'
+import { addShape, applyConstruct, deleteShapes, moveShapes, setGuide } from '../core/sigil/ops'
+import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
+import type { Params } from '../core/sigil/types'
+
+const num = (env: CommandEnv, v: string | undefined, fallback: number): number => {
+  if (v === undefined) return fallback
+  const n = env.num(v)
+  if (n === undefined) throw new Error('bad number')
+  return n
+}
+
+/** Resolve target shape ids: explicit #refs, else the selection. */
+const targets = (cmd: ParsedCommand, env: CommandEnv): string[] => {
+  if (cmd.refs.length) return cmd.refs.map(n => env.doc.shapes.find(s => s.seq === n)?.id).filter((x): x is string => !!x)
+  return env.selection
+}
+
+function primCommand(prim: string, verbs: string[], syntax: string, build: (cmd: ParsedCommand, env: CommandEnv) => Params) {
+  defineCommand({
+    id: `cmd.${prim}`,
+    verbs,
+    syntax,
+    descKey: `cmd.${prim}`,
+    run(cmd, env): CommandResult {
+      if (!env.unlocked('prim', prim)) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.primitives.must(prim).nameKey } } }
+      const r = addShape(env.doc, prim, build(cmd, env), { guide: 'guide' in cmd.named })
+      return { ok: true, doc: r.doc, select: [r.id], message: { key: 'cmd.msg.added', params: { seq: r.doc.nextSeq - 1 } } }
+    },
+  })
+}
+
+const centered = (cmd: ParsedCommand, env: CommandEnv, rKey: 'r' | 'R', defR: number): Params => ({
+  cx: num(env, cmd.named.x, 0),
+  cy: num(env, cmd.named.y, 0),
+  [rKey]: num(env, cmd.named.r ?? cmd.positional[0], defR),
+})
+
+primCommand('circle', ['circle', 'c'], 'circle r=0.5 x=0 y=0', (c, e) => centered(c, e, 'r', 0.5))
+primCommand('tri', ['tri', 't'], 'tri r=0.5 rot=90', (c, e) => ({ ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 90)) }))
+primCommand('square', ['square', 'sq'], 'square r=0.5 rot=45', (c, e) => ({ ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 45)) }))
+primCommand('hex', ['hex', 'h'], 'hex r=0.5 rot=90', (c, e) => ({ ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 90)) }))
+primCommand('star', ['star', 'p'], 'star n=5 k=2 r=0.5', (c, e) => ({
+  ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 90)), n: num(e, c.named.n, 5), k: num(e, c.named.k, 2),
+}))
+primCommand('segment', ['line', 'l'], 'line x1=0 y1=0 x2=1 y2=0', (c, e) => ({
+  x1: num(e, c.named.x1, 0), y1: num(e, c.named.y1, 0), x2: num(e, c.named.x2, 1), y2: num(e, c.named.y2, 0),
+}))
+primCommand('ray', ['ray'], 'ray x=0 y=0 a=90', (c, e) => ({ x: num(e, c.named.x, 0), y: num(e, c.named.y, 0), a: rad(num(e, c.named.a ?? c.positional[0], 90)) }))
+
+function constructCommand(id: string, verbs: string[], syntax: string, opts: (cmd: ParsedCommand, env: CommandEnv) => Params) {
+  defineCommand({
+    id: `cmd.${id}`,
+    verbs,
+    syntax,
+    descKey: `cmd.${id}`,
+    run(cmd, env): CommandResult {
+      if (!env.unlocked('construct', id)) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.constructs.must(id).nameKey } } }
+      const ids = targets(cmd, env)
+      if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
+      let doc = env.doc
+      const made: string[] = []
+      for (const sid of ids) {
+        const s = doc.shapes.find(x => x.id === sid)
+        const fam = s ? R.primitives.must(s.prim).family : undefined
+        if (!s || !fam || !R.constructs.must(id).accepts(s, fam)) continue
+        const r = applyConstruct(doc, sid, id, opts(cmd, env))
+        doc = r.doc
+        made.push(...r.ids)
+      }
+      if (!made.length) return { ok: false, message: { key: 'cmd.msg.fits', params: { name: R.constructs.must(id).nameKey } } }
+      return { ok: true, doc, select: made, message: { key: 'cmd.msg.constructed', params: { count: made.length } } }
+    },
+  })
+}
+
+constructCommand('circumcircle', ['circum', 'cc'], 'circum #1', () => ({}))
+constructCommand('incircle', ['incircle', 'ic'], 'incircle #1', () => ({}))
+constructCommand('ring', ['ring'], 'ring #1 f=1.2', (c, e): Params => (c.named.f ? { f: num(e, c.named.f, 1.2) } : {}))
+constructCommand('inscribe', ['inscribe', 'in'], 'inscribe #1 sides=3', (c, e) => ({ sides: num(e, c.named.sides ?? c.positional[0], 3), rot: rad(num(e, c.named.rot, 90)) }))
+constructCommand('rotate', ['rotate', 'rot'], 'rotate #1 n=6', (c, e) => ({ n: num(e, c.named.n ?? c.positional[0], 3) }))
+constructCommand('mirror', ['mirror', 'mi'], 'mirror #1 axis=90', (c, e) => ({ axis: rad(num(e, c.named.axis ?? c.positional[0], 90)) }))
+constructCommand('orbit', ['orbit'], 'orbit #1 n=6', (c, e) => ({ n: num(e, c.named.n ?? c.positional[0], 6) }))
+
+defineCommand({
+  id: 'cmd.delete', verbs: ['del', 'delete', 'rm'], syntax: 'del #1', descKey: 'cmd.delete',
+  run(cmd, env) {
+    const ids = targets(cmd, env)
+    if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
+    return { ok: true, doc: deleteShapes(env.doc, ids), select: [] }
+  },
+})
+defineCommand({
+  id: 'cmd.guide', verbs: ['guide', 'g'], syntax: 'guide #1', descKey: 'cmd.guide',
+  run(cmd, env) {
+    const ids = targets(cmd, env)
+    if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
+    const on = !env.doc.shapes.find(s => s.id === ids[0])?.guide
+    return { ok: true, doc: setGuide(env.doc, ids, on), select: ids }
+  },
+})
+defineCommand({
+  id: 'cmd.move', verbs: ['move', 'mv'], syntax: 'move #1 dx=0.1 dy=0', descKey: 'cmd.move',
+  run(cmd, env) {
+    const ids = targets(cmd, env)
+    if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
+    return { ok: true, doc: moveShapes(env.doc, ids, { x: num(env, cmd.named.dx, 0), y: num(env, cmd.named.dy, 0) }), select: ids }
+  },
+})
+defineCommand({ id: 'cmd.undo', verbs: ['undo', 'u'], syntax: 'undo', descKey: 'cmd.undo', run: () => ({ ok: true, action: 'undo' }) })
+defineCommand({ id: 'cmd.redo', verbs: ['redo'], syntax: 'redo', descKey: 'cmd.redo', run: () => ({ ok: true, action: 'redo' }) })
+defineCommand({ id: 'cmd.save', verbs: ['save', 's'], syntax: 'save', descKey: 'cmd.save', run: () => ({ ok: true, action: 'save' }) })
+defineCommand({ id: 'cmd.fit', verbs: ['fit', 'f'], syntax: 'fit', descKey: 'cmd.fit', run: () => ({ ok: true, action: 'fit' }) })
+defineCommand({ id: 'cmd.clear', verbs: ['clear'], syntax: 'clear', descKey: 'cmd.clear', run: () => ({ ok: true, action: 'clear' }) })

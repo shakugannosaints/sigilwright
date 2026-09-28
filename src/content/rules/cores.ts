@@ -1,0 +1,76 @@
+import { defineRule } from '../../core/registry'
+import { EPS, TAU, angleOf, dist, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
+import type { Core, ElementId, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
+
+function polygonCore(s: FeatureShape, rule: string, element: ElementId, base: number): Core {
+  const g = s.geom
+  return {
+    id: `core:${s.id}`, kind: 'polygon', rule, element, base, shapeIds: [s.id], center: g.center!, vertices: g.vertices,
+    edges: g.curves.map(c => (c.t === 'seg' ? [c.a, c.b] : [g.center!, g.center!]) as [V2, V2]), circumR: g.radius ?? 0, sides: g.sides ?? 0,
+  }
+}
+
+function polygonRule(id: string, prim: string, element: ElementId, base: number, discovery: 'start' | 'research', research: string | undefined, order: number) {
+  return defineRule({
+    id, phase: 'core', order, nameKey: `rule.${id}`, descKey: `rule.${id}.desc`, flavorKey: `flavor.rule.${id}`, icon: prim,
+    discovery, research,
+    evaluate(f, ctx): RuleHit[] {
+      const b = base * ctx.tune(`${id}.base`, 1)
+      return f.active.filter(s => s.prim === prim).map(s => ({ newCore: polygonCore(s, id, element, b), highlight: [s.id], value: b }))
+    },
+  })
+}
+
+polygonRule('core.tri', 'tri', 'fire', 0.1, 'start', undefined, 1)
+polygonRule('core.square', 'square', 'earth', 0.08, 'research', 'r.square', 2)
+polygonRule('core.hex', 'hex', 'water', 0.06, 'research', 'r.hex', 3)
+
+/** Spokes: three or more segments sharing one endpoint, evenly spaced in angle. */
+export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[] {
+  const segs = f.active.filter(s => s.prim === 'segment')
+  const used = new Set<string>()
+  const hubs: V2[] = []
+  for (const s of segs) for (const v of s.geom.vertices) if (!hubs.some(h => nearV(h, v, EPS * 2))) hubs.push(v)
+  const found: { hub: V2; ids: string[]; tips: V2[] }[] = []
+  const groups = hubs.map(hub => {
+    const members = segs
+      .map(s => {
+        const [a, b] = s.geom.vertices
+        if (nearV(a, hub, EPS * 2)) return { id: s.id, tip: b }
+        if (nearV(b, hub, EPS * 2)) return { id: s.id, tip: a }
+        return null
+      })
+      .filter((m): m is { id: string; tip: V2 } => !!m && dist(m.tip, hub) > EPS)
+    return { hub, members }
+  }).sort((a, b) => b.members.length - a.members.length)
+  for (const g of groups) {
+    const ms = g.members.filter(m => !used.has(m.id))
+    if (ms.length < 3) continue
+    const angs = ms.map(m => ({ ...m, a: modAngle(angleOf(sub(m.tip, g.hub))) })).sort((x, y) => x.a - y.a)
+    const step = TAU / angs.length
+    let even = true
+    for (let i = 0; i < angs.length; i++) {
+      const next = i + 1 < angs.length ? angs[i + 1].a : angs[0].a + TAU
+      if (Math.abs(next - angs[i].a - step) > 0.01) { even = false; break }
+    }
+    if (!even) continue
+    for (const m of angs) used.add(m.id)
+    found.push({ hub: g.hub, ids: angs.map(m => m.id), tips: angs.map(m => m.tip) })
+  }
+  return found
+}
+
+defineRule({
+  id: 'core.spokes', phase: 'core', order: 4, nameKey: 'rule.core.spokes', descKey: 'rule.core.spokes.desc', flavorKey: 'flavor.rule.core.spokes',
+  icon: 'spokes', discovery: 'research', research: 'r.segment',
+  evaluate(f, ctx) {
+    return findSpokes(f).map(sp => {
+      const base = 0.05 * Math.sqrt(sp.ids.length) * ctx.tune('core.spokes.base', 1)
+      const core: Core = {
+        id: `core:spokes:${sp.ids[0]}`, kind: 'spokes', rule: 'core.spokes', element: 'wind', base, shapeIds: sp.ids, center: sp.hub,
+        vertices: sp.tips, edges: [], circumR: Math.max(...sp.tips.map(t => dist(t, sp.hub))), sides: sp.ids.length,
+      }
+      return { newCore: core, highlight: sp.ids, value: base, count: sp.ids.length }
+    })
+  },
+})

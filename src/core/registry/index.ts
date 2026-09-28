@@ -1,0 +1,61 @@
+import { Registry } from './registry'
+import type { ConstructDef, NamedSigilDef, PrimitiveDef, RuleDef } from '../sigil/defs'
+import type {
+  FamiliarDef, NodeTypeDef, PrestigeDef, ResearchDef, ResourceDef, StarDef, StatDef, UpgradeDef,
+} from '../economy/types'
+import type { CommandDef } from '../commands/types'
+
+/** All content registries. Content modules call the define* helpers; core systems read from R. */
+export const R = {
+  primitives: new Registry<PrimitiveDef>('primitive'),
+  constructs: new Registry<ConstructDef>('construct'),
+  rules: new Registry<RuleDef>('rule'),
+  named: new Registry<NamedSigilDef>('named sigil'),
+  resources: new Registry<ResourceDef>('resource'),
+  stats: new Registry<StatDef>('stat'),
+  upgrades: new Registry<UpgradeDef>('upgrade'),
+  research: new Registry<ResearchDef>('research'),
+  stars: new Registry<StarDef>('star'),
+  familiars: new Registry<FamiliarDef>('familiar'),
+  nodes: new Registry<NodeTypeDef>('node type'),
+  prestige: new Registry<PrestigeDef>('prestige layer'),
+  commands: new Registry<CommandDef>('command'),
+}
+
+export const definePrimitive = (d: PrimitiveDef) => R.primitives.register(d)
+export const defineConstruct = (d: ConstructDef) => R.constructs.register(d)
+export const defineRule = (d: RuleDef) => R.rules.register(d)
+export const defineNamedSigil = (d: NamedSigilDef) => R.named.register(d)
+export const defineResource = (d: ResourceDef) => R.resources.register(d)
+export const defineStat = (d: StatDef) => R.stats.register(d)
+export const defineUpgrade = (d: UpgradeDef) => R.upgrades.register(d)
+export const defineResearch = (d: ResearchDef) => R.research.register(d)
+export const defineStar = (d: StarDef) => R.stars.register(d)
+export const defineFamiliar = (d: FamiliarDef) => R.familiars.register(d)
+export const defineNodeType = (d: NodeTypeDef) => R.nodes.register(d)
+export const definePrestigeLayer = (d: PrestigeDef) => R.prestige.register(d)
+export const defineCommand = (d: CommandDef) => R.commands.register(d)
+
+/** Validate cross-references between registered content. Returns a list of problems. */
+export function validateRegistry(): string[] {
+  const errs: string[] = []
+  const need = (reg: { has(id: string): boolean; kind: string }, id: string, from: string) => {
+    if (!reg.has(id)) errs.push(`${from} → missing ${reg.kind} "${id}"`)
+  }
+  for (const p of R.primitives.all()) if (p.unlock) need(R.research, p.unlock, `primitive ${p.id}`)
+  for (const c of R.constructs.all()) if (c.unlock) need(R.research, c.unlock, `construct ${c.id}`)
+  for (const r of R.rules.all()) if (r.research) need(R.research, r.research, `rule ${r.id}`)
+  for (const r of R.research.all()) {
+    for (const q of r.requires) need(R.research, q, `research ${r.id}`)
+    if (r.gateRule) need(R.rules, r.gateRule, `research ${r.id}`)
+    for (const id of r.unlocks.prims ?? []) need(R.primitives, id, `research ${r.id}`)
+    for (const id of r.unlocks.constructs ?? []) need(R.constructs, id, `research ${r.id}`)
+    for (const id of r.unlocks.rules ?? []) need(R.rules, id, `research ${r.id}`)
+    for (const id of r.unlocks.nodes ?? []) need(R.nodes, id, `research ${r.id}`)
+    for (const cur of Object.keys(r.cost)) need(R.resources, cur, `research ${r.id}`)
+  }
+  for (const u of R.upgrades.all()) need(R.resources, u.currency, `upgrade ${u.id}`)
+  for (const s of R.stars.all()) for (const q of s.requires) need(R.stars, q, `star ${s.id}`)
+  for (const f of R.familiars.all()) need(R.upgrades, f.upgrade, `familiar ${f.id}`)
+  return errs
+}

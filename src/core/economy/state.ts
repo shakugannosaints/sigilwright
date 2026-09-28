@@ -1,0 +1,35 @@
+import Decimal from 'break_eternity.js'
+import { R } from '../registry'
+import type { GameState } from './types'
+
+export const SCHEMA = 1
+
+export function initialRuleStates(): GameState['rules'] {
+  const out: GameState['rules'] = {}
+  for (const r of R.rules.all()) out[r.id] = r.discovery === 'start' ? 'mastered' : 'unknown'
+  return out
+}
+
+export function newState(now = Date.now()): GameState {
+  const res: Record<string, Decimal> = {}
+  for (const r of R.resources.all()) res[r.id] = new Decimal(0)
+  return {
+    schema: SCHEMA,
+    created: now,
+    lastSeen: now,
+    res,
+    run: { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: now, time: 0 },
+    life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0 },
+    upgrades: {},
+    research: [],
+    rules: initialRuleStates(),
+    designs: {},
+    designOrder: [],
+    blueprint: { nodes: [{ id: 'n1', type: 'condenser', x: 520, y: 220 }], links: [] },
+    stars: [],
+    named: {},
+    familiars: {},
+    flags: {},
+    nextId: 2,
+  }
+}

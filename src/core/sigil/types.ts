@@ -1,0 +1,191 @@
+import type { V2 } from '../math/vec'
+
+/** Numeric parameters of a shape, in ward units (ward radius = 1) and radians. */
+export type Params = Record<string, number>
+
+/** A persistent construction binding: this shape is derived from `source` through `construct`. */
+export interface Binding {
+  construct: string
+  source: string
+  args: Params
+}
+
+export interface ShapeDef {
+  id: string
+  /** Stable, human-facing index (#n) within the document. */
+  seq: number
+  prim: string
+  p: Params
+  /** Guides participate in snapping only. */
+  guide?: boolean
+  bind?: Binding
+}
+
+export interface SigilDoc {
+  shapes: ShapeDef[]
+  nextSeq: number
+}
+
+export const emptyDoc = (): SigilDoc => ({ shapes: [], nextSeq: 1 })
+
+export type Curve =
+  | { t: 'circle'; c: V2; r: number }
+  | { t: 'seg'; a: V2; b: V2 }
+  | { t: 'ray'; o: V2; d: V2 }
+
+export type Family = 'circle' | 'polygon' | 'star' | 'segment' | 'ray'
+
+export interface ShapeGeom {
+  family: Family
+  curves: Curve[]
+  /** Outer vertices (polygon / star), endpoints (segment), origin (ray). */
+  vertices: V2[]
+  /** Points tested for anchoring. */
+  anchorPoints: V2[]
+  center?: V2
+  /** Circle radius, or circumradius for polygons and stars. */
+  radius?: number
+  sides?: number
+  star?: { n: number; k: number; inner: V2[] }
+  /** Scale used for the precision threshold. */
+  size: number
+  /** Farthest distance from the ward center reached by the bounded part of the shape. */
+  extent: number
+  /** Points used by snapping (centers, vertices, midpoints). */
+  snaps: { p: V2; kind: 'center' | 'vertex' | 'mid' }[]
+}
+
+/** Similarity transform applied to shape parameters (rotation / reflection / translation / scale). */
+export interface Xf {
+  point(p: V2): V2
+  angle(a: number): number
+  scale: number
+}
+
+export type ElementId = 'fire' | 'earth' | 'water' | 'wind'
+export const ELEMENTS: ElementId[] = ['fire', 'earth', 'water', 'wind']
+
+export type RuleState = 'unknown' | 'aware' | 'mastered'
+export type RulePhase = 'core' | 'structure' | 'global' | 'load'
+
+export interface CircleF {
+  id: string
+  c: V2
+  r: number
+}
+
+export interface FeatureShape {
+  id: string
+  seq: number
+  prim: string
+  family: Family
+  geom: ShapeGeom
+  load: number
+  weight: number
+  active: boolean
+  /** Why the shape is excluded from analysis, when inactive. */
+  reason?: 'precision' | 'outside' | 'guide' | 'merged'
+}
+
+export interface Junction {
+  p: V2
+  ids: string[]
+}
+
+export interface Core {
+  id: string
+  kind: 'polygon' | 'spokes'
+  rule: string
+  element: ElementId
+  base: number
+  shapeIds: string[]
+  center: V2
+  vertices: V2[]
+  edges: [V2, V2][]
+  circumR: number
+  sides: number
+}
+
+export interface Features {
+  ward: CircleF
+  shapes: FeatureShape[]
+  active: FeatureShape[]
+  circles: CircleF[]
+  points: Junction[]
+  cores: Core[]
+  byId: Map<string, FeatureShape>
+  /** Source shape definitions of active shapes (params for symmetry tests). */
+  src: Map<string, ShapeDef>
+}
+
+export interface AnalyzeContext {
+  capacity: number
+  /** Minimum shape size (fraction of ward radius). */
+  precision: number
+  symCap: number
+  junctionCap: number
+  ruleState(id: string): RuleState
+  /** Multiplicative tuning per rule id (e.g. upgrades that strengthen a rule). */
+  tune(key: string, fallback: number): number
+}
+
+export interface RuleHit {
+  core?: string
+  /** A new core created by a core-phase rule. */
+  newCore?: Core
+  mul?: number
+  /** Multiplier applied to amplifier arrays instead of `mul` (defaults to `mul`). */
+  ampMul?: number
+  /** Throughput multiplier for amplifier arrays. */
+  tMul?: number
+  /** Per-shape load multiplier (load phase). */
+  loadMul?: { shape: string; mul: number }
+  /** Display value (count, multiplier, etc.). */
+  value?: number
+  count?: number
+  highlight: string[]
+  points?: V2[]
+}
+
+export interface AnalysisLine {
+  rule: string
+  phase: RulePhase
+  state: RuleState
+  active: boolean
+  mul?: number
+  count?: number
+  value?: number
+  highlight: string[]
+  points: V2[]
+}
+
+export interface CoreResult {
+  core: Core
+  value: number
+  muls: { rule: string; mul: number }[]
+}
+
+export interface SigilAnalysis {
+  kind: 'generator' | 'amplifier'
+  output: Record<ElementId, number>
+  total: number
+  m: number
+  T: number
+  load: number
+  capacity: number
+  eta: number
+  symmetry: { n: number; mirror: boolean; axis?: number }
+  leads: number
+  junctions: number
+  weight: number
+  cores: CoreResult[]
+  lines: AnalysisLine[]
+  /** Rules satisfied by the design while still unknown to the player. */
+  unknown: string[]
+  /** Rules satisfied while aware but not yet mastered. */
+  pending: string[]
+  named: { id: string; highlight: string[] }[]
+  shapesActive: number
+  shapesTotal: number
+  features: Features
+}

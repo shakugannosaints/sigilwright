@@ -1,0 +1,82 @@
+import Decimal from 'break_eternity.js'
+
+export { Decimal }
+export type DecimalSource = Decimal | number | string
+export const D = (x: DecimalSource): Decimal => new Decimal(x)
+
+export type NumberFormat = 'standard' | 'scientific' | 'chinese'
+
+const EN_UNITS = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc']
+const ZH_UNITS = ['', '万', '亿', '兆', '京', '垓', '秭', '穰', '沟', '涧', '正', '载']
+
+function trimFixed(x: number, digits: number): string {
+  const s = x.toFixed(digits)
+  return s.includes('.') ? s.replace(/\.?0+$/, '') : s
+}
+
+/** Format a small plain number with adaptive precision. */
+function plain(x: number, maxDigits = 2): string {
+  const ax = Math.abs(x)
+  if (ax === 0) return '0'
+  if (ax < 0.01) return x.toExponential(1).replace('e', 'e')
+  if (ax < 10) return trimFixed(x, maxDigits)
+  if (ax < 100) return trimFixed(x, Math.min(1, maxDigits))
+  return Math.round(x).toString()
+}
+
+/** Format a value for display. `fine` keeps extra digits for small values (rates). */
+export function fmt(value: DecimalSource, format: NumberFormat = 'standard', fine = false): string {
+  const d = value instanceof Decimal ? value : new Decimal(value)
+  if (d.isNan()) return '—'
+  const neg = d.sign < 0
+  const a = d.abs()
+  let out: string
+  if (a.lt(1000)) {
+    out = plain(a.toNumber(), fine ? 2 : a.lt(100) ? 1 : 0)
+    if (!fine && a.lt(10) && !a.eq(a.floor())) out = trimFixed(a.toNumber(), 1)
+  } else if (format === 'scientific' || a.gte('1e36')) {
+    const e = a.log10().floor()
+    const m = a.div(Decimal.pow(10, e)).toNumber()
+    out = `${trimFixed(m, 2)}e${e.toNumber()}`
+  } else if (format === 'chinese') {
+    const e = Math.floor(a.log10().toNumber())
+    if (e < 4) out = Math.round(a.toNumber()).toString()
+    else {
+      const tier = Math.min(Math.floor(e / 4), ZH_UNITS.length - 1)
+      const m = a.div(Decimal.pow(10, tier * 4)).toNumber()
+      out = `${trimFixed(m, m < 10 ? 2 : m < 100 ? 1 : 0)}${ZH_UNITS[tier]}`
+    }
+  } else {
+    const e = Math.floor(a.log10().toNumber())
+    const tier = Math.min(Math.floor(e / 3), EN_UNITS.length - 1)
+    const m = a.div(Decimal.pow(10, tier * 3)).toNumber()
+    out = `${trimFixed(m, m < 10 ? 2 : m < 100 ? 1 : 0)}${EN_UNITS[tier]}`
+  }
+  return neg ? `−${out}` : out
+}
+
+/** Format a per-second rate. */
+export function fmtRate(value: DecimalSource, format: NumberFormat = 'standard'): string {
+  return fmt(value, format, true)
+}
+
+/** Format a multiplier such as ×1.4. */
+export function fmtMul(x: number): string {
+  if (x >= 100) return `×${Math.round(x)}`
+  if (x >= 10) return `×${trimFixed(x, 1)}`
+  return `×${trimFixed(x, 2)}`
+}
+
+export function fmtPct(x: number, digits = 0): string {
+  return `${trimFixed(x * 100, digits)}%`
+}
+
+export function fmtDuration(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  const h = Math.floor(s / 3600)
+  const m = Math.floor((s % 3600) / 60)
+  const sec = s % 60
+  if (h > 0) return `${h} 小时 ${m} 分`
+  if (m > 0) return `${m} 分 ${sec} 秒`
+  return `${sec} 秒`
+}

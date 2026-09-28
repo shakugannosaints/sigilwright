@@ -1,5 +1,6 @@
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
+import react from '@vitejs/plugin-react'
 
 // Relative base keeps production output portable; the Session owns preview HOST/PORT.
 export default defineConfig(({ mode }) => {
@@ -8,6 +9,7 @@ export default defineConfig(({ mode }) => {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT')
   return {
     base: './',
+    plugins: [react()],
     server: {
       host: env.HOST ?? '127.0.0.1', port, strictPort: true,
       allowedHosts: ['.manuspre.computer', '.manus.computer', '.manus-asia.computer', '.manuscomputer.ai', '.manusvm.computer', 'localhost', '127.0.0.1'],
