@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "title": "法阵工学 · Sigilwright",
+  "description": "绘制真实几何的魔法阵，搭建地脉节点网络，让几何优化与数值成长彼此放大。浏览器单机增量游戏。",
+  "defaultCaptions": {
+    "x": "以几何为文法，以星辰为墨。《法阵工学》：画出你的法阵，优化它，让它运转。",
+    "facebook": "《法阵工学 · Sigilwright》——在界环中绘制真实几何的魔法阵，用地脉蓝图把它们连成网络，再通过重铸点亮星图。",
+    "reddit": "法阵工学 Sigilwright：一款把几何构图变成增量乘区的浏览器游戏",
+    "discord": "来试试《法阵工学》：画法阵、连地脉、点星图。"
+  },
+  "assets": { "og": "assets/share/og.png", "favicon": "assets/share/favicon.png" }
+}
