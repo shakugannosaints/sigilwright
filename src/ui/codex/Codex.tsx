@@ -53,7 +53,7 @@ function ResearchTree({ onPick, picked }: { onPick: (id: string) => void; picked
         const cls = done ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
         return (
           <button key={r.id} className={`cx-node ${cls} ${picked === r.id ? 'picked' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
-            onClick={() => { onPick(r.id); if (afford && game.research(r.id)) sfx('research') }}>
+            onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}>
             {visible ? (
               <>
                 <div className="cx-node-head"><Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>{done && <Icon name="check" size={14} className="cx-check" />}</div>

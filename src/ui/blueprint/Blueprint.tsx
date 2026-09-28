@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   Background, BackgroundVariant, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
   type Connection, type Edge, type FinalConnectionState, type Node, type NodeChange, type OnConnectStartParams,
@@ -52,6 +52,17 @@ interface PaletteState { x: number; y: number; flow: { x: number; y: number }; f
 function Palette({ state, onClose }: { state: PaletteState; onClose: () => void }) {
   const [q, setQ] = useState('')
   const [idx, setIdx] = useState(0)
+  const box = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState({ x: state.x, y: state.y })
+  useLayoutEffect(() => {
+    const el = box.current, host = el?.parentElement
+    if (!el || !host) return
+    const m = 8
+    setPos({
+      x: Math.max(m, Math.min(state.x, host.clientWidth - el.offsetWidth - m)),
+      y: Math.max(m, Math.min(state.y, host.clientHeight - el.offsetHeight - m)),
+    })
+  }, [state.x, state.y, q])
   const items = useMemo(() => {
     const out: { key: string; label: string; icon?: string; design?: string; type: string; enabled: boolean }[] = []
     for (const id of game.state.designOrder) {
@@ -80,7 +91,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     onClose()
   }
   return (
-    <div className="palette panel" style={{ left: state.x, top: state.y }} onPointerDown={e => e.stopPropagation()}>
+    <div ref={box} className="palette panel" style={{ left: pos.x, top: pos.y }} onPointerDown={e => e.stopPropagation()}>
       <div className="pal-search"><Icon name="search" size={14} />
         <input autoFocus className="pal-input" value={q} placeholder={t('bp.palette.search')}
           onChange={e => { setQ(e.target.value); setIdx(0) }}
@@ -115,6 +126,7 @@ function Canvas() {
   const [palette, setPalette] = useState<PaletteState | null>(null)
   const wrap = useRef<HTMLDivElement>(null)
   const connectFrom = useRef<OnConnectStartParams | null>(null)
+  const connectEndAt = useRef(0)
   const clipboard = useRef<string[]>([])
   const dragging = useRef(false)
 
@@ -163,9 +175,10 @@ function Canvas() {
     const from = connectFrom.current
     connectFrom.current = null
     if (st.isValid || !from || from.handleType !== 'source' || !from.nodeId || !from.handleId) return
-    const target = e.target as Element | null
-    if (!target?.classList.contains('react-flow__pane')) return
     const pt = 'changedTouches' in e ? e.changedTouches[0] : e
+    const hit = document.elementFromPoint(pt.clientX, pt.clientY)
+    if (!hit?.closest('.react-flow') || hit.closest('.react-flow__node, .react-flow__controls, .panel')) return
+    connectEndAt.current = performance.now()
     const r = wrap.current!.getBoundingClientRect()
     setPalette({ x: pt.clientX - r.left, y: pt.clientY - r.top, flow: rf.screenToFlowPosition({ x: pt.clientX, y: pt.clientY }), from: { node: from.nodeId, port: from.handleId } })
   }, [rf])
@@ -238,7 +251,7 @@ function Canvas() {
         onEdgeClick={(e, edge) => { if (e.altKey) { record(); game.disconnect([edge.id]); sfx('delete') } }}
         onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
         onPaneContextMenu={e => { e.preventDefault(); openPaletteAt(e.clientX, e.clientY) }}
-        onPaneClick={() => setPalette(null)}
+        onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
         panOnDrag={[1, 2]} selectionOnDrag panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
         fitView fitViewOptions={{ padding: 0.3, maxZoom: 1.15 }}

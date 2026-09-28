@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useUI } from './store'
-import { applyOffline, onGameReplaced, startLoop } from './runtime'
+import { applyOffline, onGameReplaced, onOfflineReport, startLoop, type OfflineReport } from './runtime'
 import { TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
@@ -19,6 +19,13 @@ import * as runtime from './runtime'
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
 let bg: Background | null = null
+let pendingReport: OfflineReport | null = null
+
+function showReport(r: OfflineReport): void {
+  if (useUI.getState().view === 'title') { pendingReport = r; return }
+  setOfflineReport(r)
+  useUI.getState().setModal({ kind: 'offline' })
+}
 const INTENSITY: Record<string, number> = { title: 0.9, blueprint: 0.42, studio: 0.22, codex: 0.4, stars: 0.75 }
 
 function useShellEffects() {
@@ -31,10 +38,15 @@ function useShellEffects() {
     startLoop()
     // Offline progress on boot.
     const r = applyOffline()
-    if (r && Object.keys(r.gains).length) { setOfflineReport(r); useUI.getState().setModal({ kind: 'offline' }) }
+    if (r && Object.keys(r.gains).length) showReport(r)
     const off = onGameReplaced(() => useStudio.getState().load(undefined))
-    return () => { off() }
+    const offR = onOfflineReport(showReport)
+    return () => { off(); offR() }
   }, [])
+
+  useEffect(() => {
+    if (view !== 'title' && pendingReport) { const r = pendingReport; pendingReport = null; showReport(r) }
+  }, [view])
 
   useEffect(() => { bg?.setIntensity(INTENSITY[view] ?? 0.4) }, [view])
   useEffect(() => { if (view === 'stars') playTrack('stars'); else if (view !== 'title') playTrack('workshop') }, [view])

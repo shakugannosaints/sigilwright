@@ -34,6 +34,8 @@ for (const s of steps) {
     const [x1, y1, x2, y2] = arg.split(',').map(Number)
     await page.mouse.move(x1, y1); await page.mouse.down(); await page.mouse.move((x1 + x2) / 2, (y1 + y2) / 2, { steps: 6 }); await page.mouse.move(x2, y2, { steps: 6 }); await page.mouse.up()
   } else if (cmd === 'move') { const [x, y] = arg.split(',').map(Number); await page.mouse.move(x, y, { steps: 4 }) }
+  else if (cmd === 'down') { const [x, y] = arg.split(',').map(Number); await page.mouse.move(x, y); await page.mouse.down() }
+  else if (cmd === 'up') await page.mouse.up()
   else if (cmd === 'mclick') { const [x, y] = arg.split(',').map(Number); await page.mouse.click(x, y) }
   else if (cmd === 'eval') { const r = await page.evaluate(arg).catch(e => `ERR ${e.message}`); logs.push(`[eval] ${JSON.stringify(r)?.slice(0, 1500)}`) }
   else if (cmd === 'hover') await page.hover(arg, { timeout: 4000 }).catch(e => logs.push(`[probe] hover ${arg}: ${e.message.split('\n')[0]}`))

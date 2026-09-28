@@ -54,10 +54,9 @@ export function wipeSave(): void {
   replaceGame(new Game())
 }
 
-/** Offline progress since the last save, capped by the offline stat (hours). */
-export function applyOffline(): OfflineReport | null {
-  const elapsed = (Date.now() - game.state.lastSeen) / 1000
-  if (!(elapsed > 60) || game.state.designOrder.length === 0) return null
+/** Simulate a stretch of absent time, capped by the offline stat (hours). */
+function catchUp(elapsed: number): OfflineReport | null {
+  if (!(elapsed > 0) || game.state.designOrder.length === 0) return null
   const cap = game.stats.get('offline.cap') * 3600
   const seconds = Math.min(elapsed, cap)
   const gains = game.simulate(seconds)
@@ -65,7 +64,19 @@ export function applyOffline(): OfflineReport | null {
   return { seconds, capped: elapsed > cap, gains }
 }
 
+/** Offline progress since the last save. */
+export function applyOffline(): OfflineReport | null {
+  const elapsed = (Date.now() - game.state.lastSeen) / 1000
+  return elapsed > 60 ? catchUp(elapsed) : null
+}
+
+type ReportListener = (r: OfflineReport) => void
+const reportListeners = new Set<ReportListener>()
+/** Fires when the page returns from a long stay in the background. */
+export const onOfflineReport = (fn: ReportListener) => { reportListeners.add(fn); return () => { reportListeners.delete(fn) } }
+
 let last = performance.now()
+let hiddenAt = 0
 let loopId: number | undefined
 let saveId: number | undefined
 
@@ -74,6 +85,7 @@ export function startLoop(): void {
   last = performance.now()
   loopId = window.setInterval(() => {
     const now = performance.now()
+    if (document.hidden) { last = now; return }
     const dt = Math.min(5, (now - last) / 1000)
     last = now
     game.tick(dt)
@@ -81,8 +93,13 @@ export function startLoop(): void {
   saveId = window.setInterval(saveNow, 15000)
   window.addEventListener('beforeunload', saveNow)
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') saveNow()
-    else last = performance.now()
+    if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); saveNow(); return }
+    last = performance.now()
+    if (!hiddenAt) return
+    const elapsed = (Date.now() - hiddenAt) / 1000
+    hiddenAt = 0
+    const r = catchUp(elapsed)
+    if (r && elapsed > 60 && Object.keys(r.gains).length) reportListeners.forEach(fn => fn(r))
   })
 }
 
