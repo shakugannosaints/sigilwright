@@ -12,28 +12,28 @@ import type { GuideCtx } from '../src/core/guide/types'
 const deg = (a: number) => Math.round(((a * 180) / Math.PI) * 10) / 10
 
 describe('angle snap sets', () => {
-  it('starts with 45° only and ends at 15° after the dial is maxed', () => {
+  const has = (g: Game, d: number) => buildAngles(g.snapSets()).some(a => Math.abs(deg(a) - d) < 0.05)
+  it('starts with 45° only; drafting research adds divisions, 15° last', () => {
     const g = new Game(newState())
-    const base = buildAngles(g.snapSets())
-    expect(base.map(deg)).toEqual([0, 45, 90, 135, 180, 225, 270, 315])
-    const dial = R.upgrades.must('u.dial')
-    g.state.upgrades['u.dial'] = dial.max ?? 6
-    const all = buildAngles(g.snapSets())
-    expect(all.some(a => Math.abs(deg(a) - 15) < 0.05)).toBe(true)
-    expect(all.some(a => Math.abs(deg(a) - 105) < 0.05)).toBe(true)
-    // 15° is the last level
-    g.state.upgrades['u.dial'] = (dial.max ?? 6) - 1
-    expect(buildAngles(g.snapSets()).some(a => Math.abs(deg(a) - 15) < 0.05)).toBe(false)
+    expect(buildAngles(g.snapSets()).map(deg)).toEqual([0, 45, 90, 135, 180, 225, 270, 315])
+    g.state.research.push('r.hex', 'r.div6')
+    expect(has(g, 30)).toBe(true) // 60° steps from 12 o'clock: 90 ± 60
+    expect(has(g, 15)).toBe(false)
+    const div24 = R.research.must('r.div24')
+    expect(div24.requires).toEqual(expect.arrayContaining(['r.div12', 'r.div16']))
+    g.state.research.push('r.div24')
+    expect(has(g, 15)).toBe(true)
+    expect(has(g, 105)).toBe(true)
   })
-  it('keeps the dial through a reforge', () => {
+  it('keeps drafting research through a reforge', () => {
     const g = new Game(newState())
-    g.state.upgrades['u.dial'] = 3
+    g.state.research.push('r.hex', 'r.div6')
     g.state.upgrades['u.ink'] = 5
     g.state.run.manaTotal = new Decimal(1e7)
     g.state.life.manaTotal = new Decimal(1e7)
     expect(g.canReforge()).toBe(true)
     g.reforge()
-    expect(g.state.upgrades['u.dial']).toBe(3)
+    expect(g.hasResearch('r.div6')).toBe(true)
     expect(g.state.upgrades['u.ink'] ?? 0).toBe(0)
   })
 })
@@ -84,11 +84,11 @@ describe('snapping', () => {
 describe('codex news', () => {
   it('marks entries as seen and clears the badge until something new appears', () => {
     const g = new Game(newState())
-    g.state.rules['st.vesica'] = 'aware'
+    g.state.rules['st.vesica'] = 'mastered'
     expect(g.codexNews('rules')).toContain('rule:st.vesica')
     g.markSeen(g.codexNews('rules'))
     expect(g.codexNews('rules')).toEqual([])
-    g.state.rules['gl.junction'] = 'aware'
+    g.state.rules['gl.junction'] = 'mastered'
     expect(g.codexNews('rules')).toEqual(['rule:gl.junction'])
   })
 })

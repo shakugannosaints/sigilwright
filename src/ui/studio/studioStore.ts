@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import type { ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { cloneDoc } from '../../core/sigil/ops'
 import { game } from '../runtime'
@@ -24,6 +25,10 @@ interface StudioState {
   snap: boolean
   guideMode: boolean
   focusRule?: string
+  /** Shapes highlighted from the resonance list. */
+  focusShapes?: string[]
+  /** Near-miss relations of the current document. */
+  hints: ResonanceHint[]
   hoverShape?: string
   preview?: Preview
   showLabels: boolean
@@ -58,12 +63,13 @@ export const useStudio = create<StudioState>((set, get) => ({
   snap: true,
   guideMode: false,
   showLabels: false,
+  hints: [],
   load(designId) {
     const d = designId ? game.state.designs[designId] : undefined
     const doc = d ? cloneDoc(d.doc) : emptyDoc()
     set({
       designId: d?.id, name: d?.name ?? nextDesignName(), doc, savedJson: JSON.stringify(doc),
-      undo: [], redo: [], selection: [], preview: undefined, focusRule: undefined, hoverShape: undefined,
+      undo: [], redo: [], selection: [], preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
       tool: d ? 'select' : 'tri',
     })
   },

@@ -59,7 +59,13 @@ export interface ConstructDef {
   inverse?(src: ShapeDef, args: Params, derivedPrim: string, next: Params): { source?: Params; args?: Params } | null
 }
 
-export type Discovery = 'start' | 'free' | 'research' | 'hidden'
+/**
+ * How the player comes to know a rule:
+ * - start:    known from the first session
+ * - research: learned together with a research entry (e.g. the core rule of a new primitive)
+ * - explore:  discovered the first time the geometry appears in the studio; active at once
+ */
+export type Discovery = 'start' | 'research' | 'explore'
 
 export interface RuleDef {
   id: string
@@ -70,8 +76,12 @@ export interface RuleDef {
   flavorKey?: string
   icon: string
   discovery: Discovery
-  /** Research that masters this rule (for 'research' and 'hidden'). */
+  /** Research that masters this rule (discovery 'research'). */
   research?: string
+  /** Riddle shown for an undiscovered explore rule (tooltip in the codex). */
+  hintKey?: string
+  /** Current coefficients for the rule description (e.g. `{ v: 1.6 }` fills "{v}" in descKey). */
+  params?(ctx: AnalyzeContext): Record<string, number>
   evaluate(f: Features, ctx: AnalyzeContext): RuleHit[]
 }
 
@@ -85,4 +95,23 @@ export interface NamedSigilDef {
   detect(f: Features): string[] | null
   bonus: Modifier[]
   bonusKey: string
+}
+
+/**
+ * A drafting technique: a construction the player first performs by hand. Once the
+ * geometry is detected in the studio, the technique grants its one-click tools.
+ */
+export interface TechniqueDef {
+  id: string
+  nameKey: string
+  descKey: string
+  /** Tooltip riddle shown while the technique is still to be learned. */
+  hintKey: string
+  icon: string
+  order: number
+  /** Techniques learned first. */
+  requires?: string[]
+  grants: { constructs?: string[]; tools?: string[] }
+  /** Highlighted shape ids when the hand-made construction is present. */
+  detect(f: Features): string[] | null
 }

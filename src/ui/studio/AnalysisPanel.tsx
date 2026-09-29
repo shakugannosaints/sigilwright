@@ -9,6 +9,8 @@ import { useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
+import { ruleDesc } from '../kit/ruleText'
+import type { ResonanceHint } from '../../core/sigil/resonance'
 
 const PHASES = ['core', 'structure', 'global', 'load'] as const
 
@@ -25,24 +27,53 @@ function Line({ l }: { l: AnalysisLine }) {
   const focusCodex = useUI(s => s.focusCodex)
   const rule = R.rules.get(l.rule)
   if (!rule) return null
-  const unknown = l.state === 'unknown' && (rule.discovery === 'hidden' || rule.discovery === 'free')
-  const pending = !l.active && !unknown
-  const name = unknown ? t('studio.unknownResonance') : t(rule.nameKey)
+  // Explore rules become active the moment they are noticed; until then they show as new.
+  const fresh = !l.active && rule.discovery === 'explore'
+  const pending = !l.active && !fresh
+  const name = t(rule.nameKey)
   const detail = l.phase === 'core' ? t('studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: l.value }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
-    <Tip content={() => unknown
-      ? <TipBody title={t('studio.unknownResonance')} body={t('studio.unknownResonance.desc')} />
-      : <TipBody title={t(rule.nameKey)} body={t(rule.descKey)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
+    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : undefined} />}>
-      <div className={`an-line ${l.active ? 'active' : ''} ${pending ? 'pending' : ''} ${unknown ? 'unknown' : ''} ${focus === l.rule ? 'focus' : ''}`}
+      <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focus === l.rule ? 'focus' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
-        onClick={() => { if (pending || unknown) focusCodex(l.rule) }}>
-        <span className="an-ico"><Icon name={unknown ? 'sigil' : rule.icon} size={15} /></span>
+        onClick={() => { if (pending) focusCodex(l.rule) }}>
+        <span className="an-ico"><Icon name={rule.icon} size={15} /></span>
         <span className="an-name">{name}</span>
+        {fresh && <span className="chip gold an-new">{t('studio.line.new')}</span>}
         {detail && <span className="an-detail">{detail}</span>}
-        <span className="an-val mono">{unknown ? '?' : pending ? <Icon name="codex" size={13} /> : lineValue(l)}</span>
+        <span className="an-val mono">{pending ? <Icon name="codex" size={13} /> : fresh ? '' : lineValue(l)}</span>
       </div>
     </Tip>
+  )
+}
+
+function HintRow({ h }: { h: ResonanceHint }) {
+  const set = useStudio(s => s.set)
+  const title = t(h.kind === 'named' ? 'studio.resonance.named' : 'studio.resonance.rule')
+  const dev = `${(h.deviation * 100).toFixed(h.deviation < 0.01 ? 2 : 1)}%`
+  return (
+    <Tip content={<TipBody title={title} body={t('studio.resonance.row', { d: dev })} />}>
+      <div className="an-line hint" onPointerEnter={() => set({ focusShapes: h.shapes })} onPointerLeave={() => set({ focusShapes: undefined })}>
+        <span className="an-ico"><Icon name="sigil" size={15} /></span>
+        <span className="an-name">{title}</span>
+        <span className="an-val mono">{dev}</span>
+      </div>
+    </Tip>
+  )
+}
+
+function Resonance() {
+  const hints = useStudio(s => s.hints)
+  if (!hints.length) return null
+  return (
+    <div className="an-group">
+      <div className="eyebrow an-eyebrow an-eyebrow-row">
+        <span>{t('studio.resonance')}</span>
+        <Help title={t('studio.resonance')}>{t('studio.resonance.help')}</Help>
+      </div>
+      {hints.map(h => <HintRow key={`${h.kind}:${h.id}`} h={h} />)}
+    </div>
   )
 }
 
@@ -130,6 +161,7 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
             })}
           </div>
         )}
+        <Resonance />
         {empty && <div className="an-empty serif">{t('flavor.studio.empty')}</div>}
       </div>
 

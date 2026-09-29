@@ -32,8 +32,8 @@ function primCommand(prim: string, verbs: string[], syntax: string, build: (cmd:
 }
 
 const centered = (cmd: ParsedCommand, env: CommandEnv, rKey: 'r' | 'R', defR: number): Params => ({
-  cx: num(env, cmd.named.x, 0),
-  cy: num(env, cmd.named.y, 0),
+  cx: num(env, cmd.named.x ?? cmd.named.cx, 0),
+  cy: num(env, cmd.named.y ?? cmd.named.cy, 0),
   [rKey]: num(env, cmd.named.r ?? cmd.positional[0], defR),
 })
 
@@ -56,7 +56,12 @@ function constructCommand(id: string, verbs: string[], syntax: string, opts: (cm
     syntax,
     descKey: `cmd.${id}`,
     run(cmd, env): CommandResult {
-      if (!env.unlocked('construct', id)) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.constructs.must(id).nameKey } } }
+      if (!env.unlocked('construct', id)) {
+        const tech = R.techniques.all().find(x => x.grants.constructs?.includes(id))
+        return { ok: false, message: tech
+          ? { key: 'cmd.msg.technique', params: { name: R.constructs.must(id).nameKey, hint: tech.hintKey } }
+          : { key: 'cmd.msg.research', params: { name: R.constructs.must(id).nameKey } } }
+      }
       const ids = targets(cmd, env)
       if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
       let doc = env.doc

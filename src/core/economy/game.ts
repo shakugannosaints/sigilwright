@@ -12,10 +12,10 @@ import type { GameState, NodeEnv, SnapSetDef } from './types'
 export interface GameEvents extends Record<string, unknown> {
   change: void
   tick: number
-  'rule:aware': { rule: string }
-  'rule:mastered': { rule: string; via: 'free' | 'research' }
+  'rule:mastered': { rule: string; via: 'explore' | 'research' }
+  'technique:learned': { id: string }
   'named:found': { id: string }
-  'research:done': { id: string }
+  'research:done': { id: string; level: number }
   'upgrade:bought': { id: string; level: number }
   'star:lit': { id: string }
   reforge: { gain: Decimal }
@@ -50,7 +50,12 @@ export class Game {
       const L = s.upgrades[u.id] ?? 0
       if (L > 0) mods.push(...u.mods(L))
     }
-    for (const id of s.research) mods.push(...(R.research.get(id)?.mods ?? []))
+    for (const id of s.research) {
+      const r = R.research.get(id)
+      if (!r) continue
+      mods.push(...(r.mods ?? []))
+      if (r.modsAt) mods.push(...r.modsAt(this.researchLevel(id)))
+    }
     for (const id of s.stars) mods.push(...(R.stars.get(id)?.mods ?? []))
     for (const id of Object.keys(s.named)) mods.push(...(R.named.get(id)?.bonus ?? []))
     return mods
@@ -70,17 +75,24 @@ export class Game {
       const st = this.stats
       const mods = st.modifiers()
       const rules = { ...this.state.rules }
+      // Rule tuning: value = (base + Σadd) × Πmul, keyed by `tune.<key>`.
       const tunes = new Map<string, number>()
-      for (const m of mods) if (m.stat.startsWith('tune.') && m.op === 'mul') tunes.set(m.stat.slice(5), (tunes.get(m.stat.slice(5)) ?? 1) * m.value)
+      const tuneAdds = new Map<string, number>()
+      for (const m of mods) {
+        if (!m.stat.startsWith('tune.')) continue
+        const k = m.stat.slice(5)
+        if (m.op === 'mul') tunes.set(k, (tunes.get(k) ?? 1) * m.value)
+        else if (m.op === 'add') tuneAdds.set(k, (tuneAdds.get(k) ?? 0) + m.value)
+      }
       this._ctx = {
         capacity: st.get('capacity'),
         precision: st.get('precision'),
         symCap: st.get('symCap'),
         junctionCap: st.get('junctionCap'),
         ruleState: id => rules[id] ?? 'unknown',
-        tune: (k, f) => f * (tunes.get(k) ?? 1),
+        tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
       }
-      this._ctxKey = JSON.stringify([this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, rules, [...tunes]])
+      this._ctxKey = JSON.stringify([this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, rules, [...tunes], [...tuneAdds]])
     }
     return this._ctx
   }
@@ -112,9 +124,33 @@ export class Game {
     return this.state.research.includes(id)
   }
 
+  /** Level of a research entry: 0 = untouched; one-shot research reads 1 once done. */
+  researchLevel(id: string): number {
+    if (!this.state.research.includes(id)) return 0
+    return this.state.researchLv[id] ?? 1
+  }
+
+  researchMaxed(id: string): boolean {
+    const r = R.research.get(id)
+    return !!r && this.researchLevel(id) >= (r.levels ?? 1)
+  }
+
+  /** Cost of the next level of a research entry. */
+  researchCost(id: string): Record<string, Decimal> {
+    const r = R.research.must(id)
+    const f = Decimal.pow(r.growth ?? 1, this.researchLevel(id))
+    const out: Record<string, Decimal> = {}
+    for (const [k, v] of Object.entries(r.cost)) out[k] = f.mul(v).floor()
+    return out
+  }
+
+  hasTechnique(id: string): boolean {
+    return this.state.techniques.includes(id)
+  }
+
   isUnlocked(kind: 'prim' | 'construct' | 'node' | 'tool', id: string): boolean {
     if (kind === 'prim') { const u = R.primitives.get(id)?.unlock; return u === null || (!!u && this.hasResearch(u)) }
-    if (kind === 'construct') { const u = R.constructs.get(id)?.unlock; return u === null || (!!u && this.hasResearch(u)) }
+    if (kind === 'construct') { const u = R.constructs.get(id)?.unlock; return u === null || (!!u && (this.hasResearch(u) || this.hasTechnique(u))) }
     if (kind === 'node') {
       const u = R.nodes.get(id)?.unlock
       if (u === null) return true
@@ -122,6 +158,7 @@ export class Game {
       return u.startsWith('r.') ? this.hasResearch(u) : !!this.state.flags[u]
     }
     return R.research.all().some(r => r.unlocks.tools?.includes(id) && this.hasResearch(r.id))
+      || R.techniques.all().some(t => t.grants.tools?.includes(id) && this.hasTechnique(t.id))
   }
 
   hasGrant(grant: string): boolean {
@@ -131,24 +168,25 @@ export class Game {
   // ── Drafting aids ───────────────────────────────────────────
   /** Angle-snap division sets currently available in the studio. */
   snapSets(): SnapSetDef[] {
-    return R.snapSets.all().filter(x => !x.unlock || (this.state.upgrades[x.unlock.upgrade] ?? 0) >= x.unlock.level)
+    return R.snapSets.all().filter(x => !x.unlock || this.hasResearch(x.unlock.research))
   }
 
   // ── Codex news ──────────────────────────────────────────────
   /** Keys of codex entries currently on offer, grouped by codex tab. */
-  codexEntries(): { research: string[]; rules: string[]; named: string[] } {
+  codexEntries(): { research: string[]; rules: string[]; techniques: string[]; named: string[] } {
     return {
-      research: R.research.all().filter(r => this.researchReady(r.id)).map(r => `r:${r.id}`),
-      rules: Object.entries(this.state.rules).filter(([, st]) => st === 'aware').map(([id]) => `rule:${id}`),
+      research: R.research.all().filter(r => this.researchReady(r.id) && this.researchLevel(r.id) === 0).map(r => `r:${r.id}`),
+      rules: R.rules.all().filter(r => r.discovery === 'explore' && this.state.rules[r.id] === 'mastered').map(r => `rule:${r.id}`),
+      techniques: this.state.techniques.map(id => `tech:${id}`),
       named: Object.keys(this.state.named).map(id => `named:${id}`),
     }
   }
 
   /** Entries the player has yet to look at; `tab` narrows the result to one codex tab. */
-  codexNews(tab?: 'research' | 'rules' | 'named'): string[] {
+  codexNews(tab?: 'research' | 'rules' | 'techniques' | 'named'): string[] {
     const e = this.codexEntries()
     const seen = new Set(this.state.seen)
-    const keys = tab ? e[tab] : [...e.research, ...e.rules, ...e.named]
+    const keys = tab ? e[tab] : [...e.research, ...e.rules, ...e.techniques, ...e.named]
     return keys.filter(k => !seen.has(k))
   }
 
@@ -234,14 +272,18 @@ export class Game {
 
   researchReady(id: string): boolean {
     const r = R.research.get(id)
-    return !!r && this.researchVisible(id) && !this.hasResearch(id) && r.requires.every(q => this.hasResearch(q))
+    return !!r && this.researchVisible(id) && !this.researchMaxed(id) && r.requires.every(q => this.hasResearch(q))
   }
 
   research(id: string): boolean {
     const r = R.research.get(id)
-    if (!r || !this.researchReady(id) || !this.canAfford(r.cost)) return false
-    this.pay(r.cost)
-    this.state.research.push(id)
+    if (!r || !this.researchReady(id)) return false
+    const cost = this.researchCost(id)
+    if (!this.canAfford(cost)) return false
+    this.pay(cost)
+    const level = this.researchLevel(id) + 1
+    if (level === 1) this.state.research.push(id)
+    if ((r.levels ?? 1) > 1) this.state.researchLv[id] = level
     for (const rule of R.rules.all()) {
       if (rule.research === id || r.unlocks.rules?.includes(rule.id)) {
         if (this.state.rules[rule.id] !== 'mastered') {
@@ -251,7 +293,7 @@ export class Game {
       }
     }
     this.invalidate('stats')
-    this.bus.emit('research:done', { id })
+    this.bus.emit('research:done', { id, level })
     return true
   }
 
@@ -290,9 +332,7 @@ export class Game {
     this.state.life.stardustTotal = this.state.life.stardustTotal.add(gain)
     this.state.life.reforges++
     if (!this.state.life.fastestReforge || runTime < this.state.life.fastestReforge) this.state.life.fastestReforge = runTime
-    const kept = R.upgrades.all().filter(u => u.keep && this.state.upgrades[u.id]).map(u => [u.id, this.state.upgrades[u.id]] as const)
     layer.apply(this.state, this.stats)
-    for (const [id, L] of kept) this.state.upgrades[id] = Math.max(L, this.state.upgrades[id] ?? 0)
     this.invalidate('stats')
     this.state.res.mana = new Decimal(this.stats.get('start.mana'))
     this.bus.emit('reforge', { gain })
@@ -447,20 +487,36 @@ export class Game {
   }
 
   // ── Discovery ───────────────────────────────────────────────
-  /** Called with live studio analyses: unknown resonances become aware; free rules become mastered. */
+  /** Techniques whose prerequisites are learned and which are still to be learned. */
+  techniquesOpen(): string[] {
+    return R.techniques.all()
+      .filter(t => !this.hasTechnique(t.id) && (t.requires ?? []).every(q => this.hasTechnique(q)))
+      .map(t => t.id)
+  }
+
+  /**
+   * Called with live studio analyses: explore rules present in the design are discovered
+   * (active at once), hand-made constructions teach techniques, named figures are recorded.
+   */
   notice(a: SigilAnalysis): void {
     let changed = false
     for (const id of a.unknown) {
       const rule = R.rules.get(id)
-      if (!rule || this.state.rules[id] !== 'unknown') continue
-      if (rule.discovery === 'free') {
-        this.state.rules[id] = 'mastered'
-        this.bus.emit('rule:mastered', { rule: id, via: 'free' })
-      } else {
-        this.state.rules[id] = 'aware'
-        this.bus.emit('rule:aware', { rule: id })
-      }
+      if (!rule || rule.discovery !== 'explore' || this.state.rules[id] === 'mastered') continue
+      this.state.rules[id] = 'mastered'
+      this.bus.emit('rule:mastered', { rule: id, via: 'explore' })
       changed = true
+    }
+    // Techniques may chain (a prerequisite learned now opens the next one in the same pass).
+    for (let pass = 0; pass < 3; pass++) {
+      let learned = false
+      for (const id of this.techniquesOpen()) {
+        if (!R.techniques.must(id).detect(a.features)) continue
+        this.state.techniques.push(id)
+        this.bus.emit('technique:learned', { id })
+        learned = changed = true
+      }
+      if (!learned) break
     }
     for (const n of a.named) {
       if (this.state.named[n.id]) continue

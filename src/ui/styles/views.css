@@ -133,3 +133,29 @@
 .ts-go { height: 40px; padding: 0 30px; font-size: 14px; letter-spacing: 0.3em; }
 .ts-meta { font-size: 11px; color: var(--text-3); }
 .ts-foot { display: flex; align-items: center; padding: 14px 18px; animation: view-in 1s var(--ease) 2.4s both; }
+
+/* ── Codex · branches, levels, techniques ─────────────────── */
+.cx-branches { display: flex; flex-direction: column; gap: 34px; align-items: center; }
+.cx-branch { display: flex; flex-direction: column; gap: 12px; }
+.cx-branch-head { display: flex; align-items: center; gap: 6px; }
+.cx-lv { font-size: 11px; color: var(--text-2); letter-spacing: 0.04em; }
+.cx-node.partial { border-color: var(--gold-a2); }
+.cx-node.partial .cx-lv { color: var(--gold); }
+.cx-eff { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.cx-eff .dim { margin-right: 4px; font-size: 11.5px; }
+.cx-eff-v { color: var(--text-0); }
+.cx-eff-v.next { color: var(--ley); }
+.cx-rule-ref { display: grid; grid-template-columns: 18px 1fr; gap: 2px 8px; align-items: center; text-align: left; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 8px; background: rgba(255, 255, 255, 0.015); color: var(--gold); cursor: pointer; }
+.cx-rule-ref:hover { border-color: var(--line-2); }
+.cx-rule-ref .serif { color: var(--text-0); font-size: 13px; letter-spacing: 0.08em; }
+.cx-rule-ref .dim { grid-column: 2; font-size: 11.5px; line-height: 1.7; }
+.cx-techs { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; max-width: 980px; margin: 0 auto; }
+.cx-tech { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.cx-tech-head { display: flex; align-items: center; gap: 10px; color: var(--text-2); }
+.cx-tech-head .serif { font-size: 15px; letter-spacing: 0.12em; color: var(--text-1); }
+.cx-tech.learned { border-color: var(--gold-a2); }
+.cx-tech.learned .cx-tech-head { color: var(--gold); }
+.cx-tech.learned .cx-tech-head .serif { color: var(--text-0); }
+.cx-tech.open .cx-tech-head { color: var(--ley); }
+.cx-tech.locked { opacity: 0.6; }
+.cx-tech-body { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--text-1); }

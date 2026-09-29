@@ -24,8 +24,13 @@ export function defaultContext(overrides: Partial<AnalyzeContext> = {}): Analyze
   }
 }
 
-export function analyze(doc: SigilDoc, ctx: AnalyzeContext): SigilAnalysis {
-  const f = buildFeatures(doc, ctx)
+export interface AnalyzeOptions {
+  /** Relation tolerance (ward units); defaults to the strict EPS. */
+  tol?: number
+}
+
+export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
+  const f = buildFeatures(doc, ctx, opts.tol)
   const lines: AnalysisLine[] = []
   const unknown: string[] = []
   const pending: string[] = []
@@ -43,7 +48,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext): SigilAnalysis {
     if (hits.length === 0) continue
     const active = state === 'mastered'
     if (!active) {
-      if (state === 'unknown' && (rule.discovery === 'hidden' || rule.discovery === 'free')) unknown.push(rule.id)
+      if (rule.discovery === 'explore') unknown.push(rule.id)
       else pending.push(rule.id)
     }
     const highlight = [...new Set(hits.flatMap(h => h.highlight))]

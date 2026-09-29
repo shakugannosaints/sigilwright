@@ -3,6 +3,11 @@ import '../src/content/sigil'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { addShape, applyConstruct, deleteShapes, moveShapes, updateShape } from '../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
+import { BAL } from '../src/content/economy/balance'
+
+// Rules found by drawing start at their base tier (deepening research raises them).
+const INC = BAL.rules.incircle.base
+const ECHO = BAL.rules.echo.base
 
 const P = Math.PI
 const ctx = defaultContext()
@@ -19,19 +24,19 @@ describe('sigil analysis — design examples', () => {
     expect(a.output.fire).toBeCloseTo(0.84, 6)
   })
 
-  it('B: A + incircle = 1.68', () => {
+  it('B: A + incircle = 0.84 × incircle tier', () => {
     let { doc, id } = tri(emptyDoc())
     doc = applyConstruct(doc, id, 'incircle').doc
-    expect(analyze(doc, ctx).output.fire).toBeCloseTo(1.68, 6)
+    expect(analyze(doc, ctx).output.fire).toBeCloseTo(0.84 * INC, 6)
   })
 
-  it('C: hexagram sharing ward and incircle = 4.80', () => {
+  it('C: hexagram sharing ward and incircle = 2.4 × incircle tier', () => {
     let { doc, id } = tri(emptyDoc())
     doc = tri(doc, 1, P / 2 + P / 3).doc
     doc = applyConstruct(doc, id, 'incircle').doc
     const a = analyze(doc, ctx)
     expect(a.symmetry.n).toBe(6)
-    expect(a.output.fire).toBeCloseTo(4.8, 6)
+    expect(a.output.fire).toBeCloseTo(2.4 * INC, 6)
     expect(a.named.map(n => n.id)).toContain('named.hexagram')
   })
 
@@ -43,11 +48,12 @@ describe('sigil analysis — design examples', () => {
     d = circle(d, 0.8).doc
     d = circle(d, 0.86).doc
     d = circle(d, 0.93).doc
-    const e = analyze(d, ctx)
-    expect(e.output.fire).toBeCloseTo(2 * 0.1 * 5 * 2 * (1 + 0.6 * (1 - 0.6 ** 3)) * 2 * 1.2, 4)
+    const roomy = { ...ctx, capacity: 20 }
+    const e = analyze(d, roomy)
+    expect(e.output.fire).toBeCloseTo(2 * 0.1 * 5 * INC * (1 + ECHO * (1 - 0.6 ** 3)) * 2 * 1.2, 4)
     d = circle(d, 0.97).doc
-    const f = analyze(d, ctx)
-    expect(f.output.fire / e.output.fire).toBeCloseTo((1 + 0.6 * (1 - 0.6 ** 4)) / (1 + 0.6 * (1 - 0.6 ** 3)), 4)
+    const f = analyze(d, roomy)
+    expect(f.output.fire / e.output.fire).toBeCloseTo((1 + ECHO * (1 - 0.6 ** 4)) / (1 + ECHO * (1 - 0.6 ** 3)), 4)
   })
 
   it('overload reduces efficiency quadratically', () => {

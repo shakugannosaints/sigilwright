@@ -25,7 +25,7 @@ const HIT_PX = 7
 
 export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; fitTick: number }) {
   const st = useStudio()
-  const { doc, selection, tool, preview, focusRule, hoverShape, showLabels } = st
+  const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape, showLabels } = st
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
   const [view, setView] = useState({ zoom: 1, px: 0, py: 0 })
@@ -64,8 +64,8 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc])
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const snapIdx = useMemo(() => buildSnapIndex(doc), [doc])
-  const dial = game.state.upgrades['u.dial'] ?? 0
-  const angles = useMemo(() => buildAngles(game.snapSets()), [dial])
+  const snapKey = game.snapSets().map(x => x.id).join()
+  const angles = useMemo(() => buildAngles(game.snapSets()), [snapKey])
   const lastFeel = useRef('')
   const highlight = useMemo(() => {
     const set = new Set<string>()
@@ -75,9 +75,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       line?.highlight.forEach(id => set.add(id))
       points = line?.points ?? []
     }
+    focusShapes?.forEach(id => set.add(id))
     if (hoverShape) set.add(hoverShape)
     return { set, points }
-  }, [focusRule, hoverShape, analysis])
+  }, [focusRule, focusShapes, hoverShape, analysis])
 
   const hitShape = (w: V2): string | undefined => {
     let best: string | undefined

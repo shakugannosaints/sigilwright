@@ -93,7 +93,7 @@
 .toast-x { position: absolute; top: 8px; right: 8px; color: var(--text-3); }
 .toast-x:hover { color: var(--text-0); }
 /* In the studio, keep the centred action bar clear. */
-.view-studio .toasts { left: auto; right: 334px; transform: none; top: calc(var(--topbar-h) + 60px); width: 340px; }
+.view-studio .toasts { left: auto; right: 334px; transform: none; top: auto; bottom: 64px; width: 340px; flex-direction: column-reverse; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(-6px); } }
 
 /* ── Modals ─────────────────────────────────────────────── */
@@ -143,7 +143,7 @@
 .gb-line { position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--gold); opacity: 0.55; transform-origin: left center; transition: transform 400ms var(--ease); }
 @keyframes gb-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .has-goal .toasts { top: calc(var(--topbar-h) + 54px); }
-.view-studio .toasts { top: calc(var(--topbar-h) + 60px); }
+.view-studio .toasts { top: auto; }
 
 .guide-halo {
   position: fixed; z-index: 710; pointer-events: none; border-radius: 9px;

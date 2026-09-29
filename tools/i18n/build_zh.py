@@ -269,8 +269,88 @@ add('guide.', {
 add('settings.', {
  'guide.section': '引导', 'guide': '显示新手引导', 'guide.restart': '重新开始引导', 'guide.restart.go': '重新开始',
 })
-add('up.', {'dial': '刻度盘', 'dial.desc': '为极角吸附加入新的刻度，逐级解锁 30°、36°、22.5°、51.4°、20°，最终抵达 15°。重铸后保留。'})
 add('bp.', {'edge.cut': '断开连线', 'edge.cut.keys': '右键 · Alt+点击'})
 
+# ── Round 3: explore rules, techniques, deepening, drafting research, resonance ──
+add('rule.', {
+ 'st.incircle.desc': '一个圆与阵核的每条边相切：该阵核 ×{v}。',
+ 'st.echo.desc': '与阵核同心、且大于其外接圆的圆带来回响：该阵核 ×(1+{a}×(1−0.6ⁿ))，n 为这类圆的数量；圆越多，越趋近 ×{v}。',
+ 'st.vesica.desc': '两个等大的圆各自经过对方的圆心，阵核全部顶点落在两圆交叠之中：该阵核 ×{v}。',
+ 'st.starglow.desc': '阵核的全部顶点落在星形 {n/k} 的内环之中：星形每有一个角，该阵核 +{v}%。',
+ 'gl.rotation.desc': '整个法阵具有 n 重旋转对称：全部产出 ×(1+{v}%×(n−1))，n 以对称阶上限为顶。',
+ 'gl.junction.desc': '三个及以上图形交于同一点，每个交汇点使产出 +{v}%，至多计入 {cap} 个。',
+ 'gl.lead.desc': '起点位于界环之内的射线称为引线。生成阵每条引线产出 +{v}%；增幅阵每条引线吞吐 +50%。',
+ 'ld.anchor.desc': '图形的全部关键点（顶点、端点、起点、圆心）都落在其他图形上：该图形负荷 ×{v}。',
+})
+add('hint.rule.', {
+ 'st.incircle': '一个圆，恰好贴住阵核的每一条边。',
+ 'st.echo': '在阵核之外，围绕同一个圆心再画几圈。',
+ 'st.vesica': '两个等大的圆，各自穿过对方的圆心。',
+ 'st.starglow': '把阵核安放在星形的怀抱之中。',
+ 'gl.junction': '让三个图形交于同一点。',
+ 'gl.lead': '一条从界环内部出发的射线。',
+ 'ld.anchor': '让一个图形的每个关键点，都落在其他图形上。',
+})
+add('rs.', {
+ 'ray.desc': '解锁射线。',
+ 'star.desc': '解锁星形 {n/k}。',
+ 'div6': '六分刻度', 'div12': '十二分刻度', 'div5': '五分刻度', 'div10': '十分刻度',
+ 'div7': '七分刻度', 'div16': '十六分刻度', 'div24': '二十四分刻度',
+ 'div.desc': '极角吸附加入 {v} 刻度：以 12 点方向为起点，每 {v} 一格。',
+ 'd.rotation': '谐振精研', 'd.rotation.desc': '旋转对称每一阶的加成提升。',
+ 'd.incircle': '内切精研', 'd.incircle.desc': '内切圆的倍率提升。',
+ 'd.echo': '回响精研', 'd.echo.desc': '同心回响的强度提升。',
+ 'd.vesica': '双鱼精研', 'd.vesica.desc': '双鱼的倍率提升。',
+ 'd.anchor': '锚定精研', 'd.anchor.desc': '锚定图形的负荷进一步降低。',
+ 'd.junction': '交汇精研', 'd.junction.desc': '每个交汇点的加成提升。',
+ 'd.lead': '引线精研', 'd.lead.desc': '每条引线为生成阵带来的加成提升。',
+ 'd.starglow': '星辉精研', 'd.starglow.desc': '星辉每一角的加成提升。',
+})
+add('tech.', {
+ 'rotate': '旋转复制', 'rotate.desc': '一键将图形绕界环中心等分复制，副本随原图联动。',
+ 'rotate.hint': '亲手把同一个图形绕界环中心等距画出三份或更多。',
+ 'mirror': '镜像', 'mirror.desc': '一键沿过中心的轴线镜像复制图形，副本随原图联动。',
+ 'mirror.hint': '亲手画出一对关于中心轴线互为镜像的图形。',
+ 'ring': '同心环', 'ring.desc': '一键为居中的图形添加同心环。',
+ 'ring.hint': '在居中的图形之外，围绕同一个圆心再画两个圆。',
+ 'orbit': '等圆环绕', 'orbit.desc': '一键以一个圆的圆周为轨道，均布六个等大的圆。',
+ 'orbit.hint': '画一个圆，再在它的圆周上等距放置四个或更多同样大小的圆。',
+ 'symbrush': '对称画笔', 'symbrush.desc': '绘制时，每一笔都按 ×n 旋转对称自动复写。',
+ 'symbrush.hint': '领悟旋转复制与镜像后，亲手画出一组同时具有旋转对称与镜像对称的离心图形。',
+})
+add('codex.', {
+ 'tab.techniques': '手法',
+ 'help.research': '消耗灵感与元素研究新的图元、体系与制图刻度。在工坊中发现的阵律，可在「精研」中继续强化。',
+ 'help.rules': '阵律全览。在阵图工坊中满足一条阵律，它便即刻被发现，并作用于全部法阵。',
+ 'help.techniques': '亲手完成一次构造，即可领悟对应的手法，获得一键构造工具。',
+ 'branch.form': '图元', 'branch.form.help': '新的图形，带来新的阵核与构形。',
+ 'branch.system': '体系', 'branch.system.help': '蓝图节点与法阵的整体能力。',
+ 'branch.drafting': '制图', 'branch.drafting.help': '极角吸附的新刻度，让精确的构形更快落笔。',
+ 'branch.deepen': '精研', 'branch.deepen.help': '已发现的阵律在此精研，每一级都让它更强。',
+ 'deepen': '继续精研', 'level': '等级 {l} / {max}', 'lv': 'Lv {l}', 'maxed': '已至满级',
+ 'snapStep': '刻度 {v}', 'tech.learned': '已领悟', 'tech.open': '待领悟', 'toDeepen': '精研 · {l}/{max}',
+ 'veiled': '待显现', 'veiled.help': '完成前置研究后，这项研究便会显现。',
+ 'veiled.rule': '待发现阵律', 'veiled.rule.help': '在阵图工坊中发现对应的阵律，这项精研便会显现。',
+})
+add('studio.', {
+ 'analysis.help': '实时解析法阵的几何关系。悬停条目可高亮相关图形。',
+ 'line.new': '新发现',
+ 'resonance': '共鸣迹象',
+ 'resonance.help': '当几何关系与一条待发现的阵律或具名阵只差一点时，这里会出现迹象。悬停条目可高亮相关图形。',
+ 'resonance.rule': '接近一条阵律', 'resonance.named': '接近一个具名阵',
+ 'resonance.row': '相关图形与精确位置相差约界环半径的 {d}。微调它们，即可触发。',
+ 'tool.snap.help': '自动吸附圆心、顶点、交点、切点、等半径、圆周与极角。阵律典「制图」研究可加入更多极角刻度。',
+})
+add('toast.', {'discovered': '发现阵律 · {name}', 'technique': '领悟手法 · {name}'})
+add('guide.', {'tip.research': '研究解锁新的图形、体系与制图刻度，也能精研已发现的阵律。点选卡片查看详情，再次点击即可研究。'})
+add('cmd.', {'msg.technique': '领悟「{name}」即可使用：{hint}'})
+for k in ['rs.rotcopy', 'rs.rotcopy.desc', 'rs.concentric', 'rs.concentric.desc', 'rs.mirrorTool', 'rs.mirrorTool.desc',
+          'rs.orbit', 'rs.orbit.desc', 'rs.symbrush', 'rs.symbrush.desc', 'rs.vesica', 'rs.vesica.desc',
+          'rs.anchor', 'rs.anchor.desc', 'rs.junction', 'rs.junction.desc',
+          'up.echo', 'up.echo.desc', 'up.harmony', 'up.harmony.desc', 'up.anchor', 'up.anchor.desc',
+          'up.starglow', 'up.starglow.desc', 'up.vesica', 'up.vesica.desc',
+          'studio.unknownResonance', 'studio.unknownResonance.desc', 'toast.aware', 'toast.aware.body', 'toast.mastered',
+          ]:
+    D.pop(k, None)
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

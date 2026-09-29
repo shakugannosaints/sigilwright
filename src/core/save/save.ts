@@ -17,7 +17,49 @@ export function serialize(s: GameState): string {
 }
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
-const migrations: Record<number, (j: Json) => Json> = {}
+const migrations: Record<number, (j: Json) => Json> = {
+  // 1 → 2: research restructure. Construction tools became techniques (learned by drawing),
+  // drawn rules became explore rules (active on discovery, deepened by research), and the
+  // angle dial became drafting research. Removed entries refund what was paid for them.
+  1: j => {
+    const res = { ...((j.res as Record<string, string>) ?? {}) }
+    const refund = (cur: string, x: number) => { res[cur] = new Decimal(res[cur] ?? 0).add(x).toString() }
+    const research = Array.isArray(j.research) ? (j.research as string[]) : []
+    const techniques = new Set<string>(Array.isArray(j.techniques) ? (j.techniques as string[]) : [])
+    const rules = { ...((j.rules as Record<string, string>) ?? {}) }
+    const OLD: Record<string, { insight: number; tech?: string; rule?: string }> = {
+      'r.rotcopy': { insight: 150, tech: 't.rotate' },
+      'r.mirrorTool': { insight: 500, tech: 't.mirror' },
+      'r.concentric': { insight: 260, tech: 't.ring', rule: 'st.echo' },
+      'r.orbit': { insight: 4000, tech: 't.orbit' },
+      'r.symbrush': { insight: 2000, tech: 't.symbrush' },
+      'r.vesica': { insight: 8000, rule: 'st.vesica' },
+      'r.anchor': { insight: 12000, rule: 'ld.anchor' },
+      'r.junction': { insight: 25000, rule: 'gl.junction' },
+    }
+    const kept: string[] = []
+    for (const id of research) {
+      const o = OLD[id]
+      if (!o) { kept.push(id); continue }
+      refund('insight', o.insight)
+      if (o.tech) techniques.add(o.tech)
+      if (o.rule) rules[o.rule] = 'mastered'
+    }
+    if (research.includes('r.ray')) rules['gl.lead'] = 'mastered'
+    for (const [id, st] of Object.entries(rules)) if (st === 'aware') rules[id] = 'mastered'
+    const upgrades = { ...((j.upgrades as Record<string, number>) ?? {}) }
+    const OLD_UP: Record<string, [cur: string, base: number, growth: number]> = {
+      'u.dial': ['mana', 300, 7.5], 'u.echo': ['fire', 400, 3.5], 'u.harmony': ['water', 300, 3.8],
+      'u.anchor': ['earth', 600, 4], 'u.starglow': ['fire', 3000, 3.8], 'u.vesica': ['water', 1500, 4],
+    }
+    for (const [id, [cur, base, growth]] of Object.entries(OLD_UP)) {
+      const L = upgrades[id] ?? 0
+      for (let i = 0; i < L; i++) refund(cur, Math.floor(base * growth ** i))
+      delete upgrades[id]
+    }
+    return { ...j, res, research: kept, techniques: [...techniques], rules, upgrades, researchLv: j.researchLv ?? {} }
+  },
+}
 
 export function deserialize(text: string): GameState {
   let j = JSON.parse(text) as Json
@@ -41,6 +83,8 @@ export function deserialize(text: string): GameState {
   s.designs = s.designs ?? {}
   s.designOrder = (s.designOrder ?? []).filter(id => s.designs[id])
   s.seen = Array.isArray(s.seen) ? s.seen : []
+  s.techniques = Array.isArray(s.techniques) ? s.techniques : []
+  s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
   s.guide = Array.isArray(s.guide?.done) ? s.guide : { done: [] }
   return s
 }

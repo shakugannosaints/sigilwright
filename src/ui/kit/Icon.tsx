@@ -66,6 +66,7 @@ const P: Record<string, string> = {
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12.5l4.5 4.5L19 7',
   chevron: 'M9 6l6 6-6 6',
+  deepen: 'M12 3l7 9-7 9-7-9z M9 13.5l3-3 3 3 M9 17l3-3 3 3',
   chevronDown: 'M6 9l6 6 6-6',
   chevronUp: 'M6 15l6-6 6 6',
   dial: circ(8.5) + 'M12 3.5V6M20.5 12H18M12 20.5V18M3.5 12H6M6 6l1.6 1.6M18 6l-1.6 1.6M12 12l3.6-4.6',

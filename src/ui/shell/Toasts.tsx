@@ -6,6 +6,7 @@ import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import { sfx } from '../audio/sfx'
+import { ruleParams } from '../kit/ruleText'
 
 /** Subscribes to game events and turns milestones into quiet notifications. */
 export function useGameToasts(): void {
@@ -15,14 +16,15 @@ export function useGameToasts(): void {
       offs.forEach(f => f())
       const ui = () => useUI.getState()
       offs = [
-        game.bus.on('rule:aware', ({ rule }) => {
+        game.bus.on('rule:mastered', ({ rule, via }) => {
+          if (via !== 'explore') return
           const r = R.rules.get(rule)
-          ui().toast({ tone: 'ley', titleKey: 'toast.aware', bodyKey: 'toast.aware.body', params: { name: r?.nameKey ?? rule }, action: { labelKey: 'toast.view', run: () => ui().focusCodex(rule) } })
+          ui().toast({ tone: 'gold', titleKey: 'toast.discovered', bodyKey: r?.descKey, params: { name: r?.nameKey ?? rule, ...(r ? ruleParams(r) : {}) }, ttl: 7000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(rule) } })
           sfx('discover')
         }),
-        game.bus.on('rule:mastered', ({ rule, via }) => {
-          if (via !== 'free') return
-          ui().toast({ tone: 'gold', titleKey: 'toast.mastered', params: { name: R.rules.get(rule)?.nameKey ?? rule } })
+        game.bus.on('technique:learned', ({ id }) => {
+          const d = R.techniques.get(id)
+          ui().toast({ tone: 'ley', titleKey: 'toast.technique', bodyKey: d?.descKey, params: { name: d?.nameKey ?? id }, ttl: 7000 })
           sfx('discover')
         }),
         game.bus.on('named:found', ({ id }) => {

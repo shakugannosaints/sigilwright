@@ -23,7 +23,8 @@ const BUILDERS: Builder[] = [
   { id: 'F2', delay: 150, needs: [], build: () => { const t = tri(emptyDoc()); return applyConstruct(t.doc, t.id, 'incircle').doc } },
   { id: 'F3', delay: 480, needs: [], build: () => { const t = tri(emptyDoc()); let d = tri(t.doc, 1, P / 2 + P / 3).doc; return applyConstruct(d, t.id, 'incircle').doc } },
   {
-    id: 'F4', needs: ['r.concentric'], build: () => {
+    // Concentric rings: the echo rule is found by experimenting (delay models the search).
+    id: 'F4', delay: 900, needs: [], build: () => {
       const t = tri(emptyDoc(), 0.8); let d = tri(t.doc, 0.8, P / 2 + P / 3).doc
       d = applyConstruct(d, t.id, 'incircle').doc; d = circ(d, 0.8); d = circ(d, 0.87); d = circ(d, 0.94); return d
     },
@@ -44,7 +45,7 @@ const BUILDERS: Builder[] = [
     },
   },
   {
-    id: 'F5', needs: ['r.concentric', 'r.star'], build: () => {
+    id: 'F5', delay: 300, needs: ['r.star'], build: () => {
       const t = tri(emptyDoc(), 0.3); let d = tri(t.doc, 0.3, P / 2 + P / 3).doc
       d = applyConstruct(d, t.id, 'incircle').doc; d = circ(d, 0.3)
       d = addShape(d, 'star', { cx: 0, cy: 0, R: 0.95, rot: P / 2, n: 8, k: 3 }).doc
@@ -67,9 +68,11 @@ export function runSim(opts: { maxHours?: number; dt?: number } = {}) {
   g.bus.on('research:done', ({ id }) => log(`research ${id}`))
   g.bus.on('star:lit', ({ id }) => log(`star ${id}`))
   g.bus.on('named:found', ({ id }) => log(`named ${id}`))
-  g.bus.on('rule:mastered', ({ rule, via }) => via === 'free' && log(`rule ${rule}`))
+  g.bus.on('rule:mastered', ({ rule, via }) => via === 'explore' && log(`rule ${rule}`))
 
-  const RESEARCH_ORDER = ['r.square', 'r.concentric', 'r.splitter', 'r.rotcopy', 'r.hex', 'r.mirrorTool', 'r.segment', 'r.symbrush', 'r.amplifier', 'r.orbit', 'r.ray', 'r.star', 'r.symcap']
+  const RESEARCH_ORDER = ['r.square', 'r.splitter', 'r.hex', 'r.segment', 'r.amplifier', 'r.ray', 'r.star', 'r.symcap']
+  const DRAFTING = R.research.all().filter(r => r.branch === 'drafting').map(r => r.id)
+  const DEEPEN = R.research.all().filter(r => r.branch === 'deepen').map(r => r.id)
   let designId = ''
   let current = ''
   const firstReforge = { t: 0 }
@@ -101,6 +104,7 @@ export function runSim(opts: { maxHours?: number; dt?: number } = {}) {
     // Wanted currencies for the next research.
     const nextR = RESEARCH_ORDER.map(id => R.research.get(id)!).find(r => g.researchReady(r.id))
     const needEl = nextR ? Object.keys(nextR.cost).filter(k => k !== 'insight' && g.state.res[k].lt(nextR.cost[k])) : []
+    const nextInsight = nextR ? nextR.cost.insight ?? 0 : 0
     // Rebuild the blueprint
     const bp = g.state.blueprint
     bp.links = []
@@ -124,7 +128,9 @@ export function runSim(opts: { maxHours?: number; dt?: number } = {}) {
       bp.nodes.push({ id: nid, type: 'sigil', x: cond.x - 380, y: cond.y - 60 + (i - (slots - 1) / 2) * 175, design: did })
       const env = g.nodeEnv(bp.nodes[bp.nodes.length - 1])
       const ports = R.nodes.must('sigil').ports(bp.nodes[bp.nodes.length - 1], env)
-      const toAltar = altar && nextR && (slots === 1 ? g.state.res.insight.lt(nextR.cost.insight ?? 0) && g.state.life.playTime % 60 < 30 : i === slots - 1)
+      // After the main line, one slot keeps feeding the altar while deepening or drafting remains.
+      const tail = !nextR && slots > 1 && [...DEEPEN, ...DRAFTING].some(id => g.researchReady(id))
+      const toAltar = altar && (nextR ? (slots === 1 ? g.state.res.insight.lt(nextR.cost.insight ?? 0) && g.state.life.playTime % 60 < 30 : i === slots - 1) : tail && i === slots - 1)
       for (const p of ports) {
         if (did !== designId) continue // element nodes store their output
         bp.links.push({ id: `l${nid}${p.id}`, from: nid, fromPort: p.id, to: toAltar ? altar!.id : cond.id, toPort: 'in' })
@@ -133,7 +139,17 @@ export function runSim(opts: { maxHours?: number; dt?: number } = {}) {
     g.setBlueprint(bp)
     // Purchases
     for (const id of RESEARCH_ORDER) if (g.researchReady(id)) g.research(id)
-    for (const id of ['r.vesica', 'r.junction', 'r.anchor']) if (g.researchReady(id)) g.research(id)
+    // Deepening: cheapest level first while it stays small next to the next main research.
+    for (let n = 0; n < 12; n++) {
+      const opts = DEEPEN.filter(id => g.researchReady(id)).map(id => ({ id, c: g.researchCost(id) }))
+        .filter(x => g.canAfford(x.c)).sort((a, b) => a.c.insight.cmp(b.c.insight))
+      const pick = opts[0]
+      if (!pick) break
+      if (nextR && pick.c.insight.gt(Math.max(nextInsight * 0.25, 1)) && g.state.res.insight.sub(pick.c.insight).lt(nextInsight)) break
+      g.research(pick.id)
+    }
+    // Drafting aids are conveniences: bought once insight is comfortably spare.
+    for (const id of DRAFTING) if (g.researchReady(id) && g.state.res.insight.gte(R.research.must(id).cost.insight * (nextR ? 3 : 1))) g.research(id)
     let bought = true
     let guard = 0
     while (bought && guard++ < 50) {

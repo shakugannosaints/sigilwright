@@ -1,5 +1,5 @@
 import { Registry } from './registry'
-import type { ConstructDef, NamedSigilDef, PrimitiveDef, RuleDef } from '../sigil/defs'
+import type { ConstructDef, NamedSigilDef, PrimitiveDef, RuleDef, TechniqueDef } from '../sigil/defs'
 import type {
   FamiliarDef, NodeTypeDef, PrestigeDef, ResearchDef, ResourceDef, SnapSetDef, StarDef, StatDef, UpgradeDef,
 } from '../economy/types'
@@ -12,6 +12,7 @@ export const R = {
   constructs: new Registry<ConstructDef>('construct'),
   rules: new Registry<RuleDef>('rule'),
   named: new Registry<NamedSigilDef>('named sigil'),
+  techniques: new Registry<TechniqueDef>('technique'),
   resources: new Registry<ResourceDef>('resource'),
   stats: new Registry<StatDef>('stat'),
   upgrades: new Registry<UpgradeDef>('upgrade'),
@@ -39,6 +40,7 @@ export const defineNodeType = (d: NodeTypeDef) => R.nodes.register(d)
 export const definePrestigeLayer = (d: PrestigeDef) => R.prestige.register(d)
 export const defineCommand = (d: CommandDef) => R.commands.register(d)
 export const defineSnapSet = (d: SnapSetDef) => R.snapSets.register(d)
+export const defineTechnique = (d: TechniqueDef) => R.techniques.register(d)
 export const defineGuideStep = (d: GuideStepDef) => R.guide.register(d)
 
 /** Validate cross-references between registered content. Returns a list of problems. */
@@ -48,7 +50,14 @@ export function validateRegistry(): string[] {
     if (!reg.has(id)) errs.push(`${from} → missing ${reg.kind} "${id}"`)
   }
   for (const p of R.primitives.all()) if (p.unlock) need(R.research, p.unlock, `primitive ${p.id}`)
-  for (const c of R.constructs.all()) if (c.unlock) need(R.research, c.unlock, `construct ${c.id}`)
+  for (const c of R.constructs.all()) {
+    if (c.unlock && !R.research.has(c.unlock) && !R.techniques.has(c.unlock)) errs.push(`construct ${c.id} → missing research or technique "${c.unlock}"`)
+  }
+  for (const t of R.techniques.all()) {
+    for (const q of t.requires ?? []) need(R.techniques, q, `technique ${t.id}`)
+    for (const id of t.grants.constructs ?? []) need(R.constructs, id, `technique ${t.id}`)
+  }
+  for (const x of R.snapSets.all()) if (x.unlock) need(R.research, x.unlock.research, `snap set ${x.id}`)
   for (const r of R.rules.all()) if (r.research) need(R.research, r.research, `rule ${r.id}`)
   for (const r of R.research.all()) {
     for (const q of r.requires) need(R.research, q, `research ${r.id}`)
@@ -62,6 +71,5 @@ export function validateRegistry(): string[] {
   for (const u of R.upgrades.all()) need(R.resources, u.currency, `upgrade ${u.id}`)
   for (const s of R.stars.all()) for (const q of s.requires) need(R.stars, q, `star ${s.id}`)
   for (const f of R.familiars.all()) need(R.upgrades, f.upgrade, `familiar ${f.id}`)
-  for (const x of R.snapSets.all()) if (x.unlock) need(R.upgrades, x.unlock.upgrade, `snap set ${x.id}`)
   return errs
 }

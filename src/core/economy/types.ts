@@ -36,6 +36,10 @@ export interface GameState {
   }
   upgrades: Record<string, number>
   research: string[]
+  /** Levels of multi-level research (deepening); one-shot research lives in `research` only. */
+  researchLv: Record<string, number>
+  /** Learned drafting techniques (hand-made constructions that grant tools). */
+  techniques: string[]
   rules: Record<string, RuleState>
   designs: Record<string, Design>
   designOrder: string[]
@@ -77,8 +81,6 @@ export interface UpgradeDef {
   growth: number
   max?: number
   order: number
-  /** Levels persist through reforge (tools and drafting aids). */
-  keep?: boolean
   visible(s: GameState): boolean
   mods(level: number): Modifier[]
   /** Short effect description values for the current and next level. */
@@ -93,8 +95,18 @@ export interface ResearchDef {
   icon: string
   cost: Record<string, number>
   requires: string[]
-  /** Hidden until the player becomes aware of this rule. */
+  /** Codex section. */
+  branch: 'form' | 'system' | 'drafting' | 'deepen'
+  /** Shown once the player has discovered this rule. */
   gateRule?: string
+  /** Multi-level research: number of levels (default 1). */
+  levels?: number
+  /** Cost growth per level for multi-level research. */
+  growth?: number
+  /** Effects at a given level (multi-level research). */
+  modsAt?(level: number): Modifier[]
+  /** Effect values for the current and next level (multi-level research). */
+  show?(level: number): { cur: string; next: string }
   unlocks: { prims?: string[]; constructs?: string[]; rules?: string[]; nodes?: string[]; tools?: string[] }
   mods?: Modifier[]
   col: number
@@ -159,8 +171,8 @@ export interface SnapSetDef {
   offset: number
   /** Short label of the step, e.g. "30°". */
   label: string
-  /** null = always available; otherwise the upgrade level that grants it. */
-  unlock: null | { upgrade: string; level: number }
+  /** null = always available; otherwise the research that grants it. */
+  unlock: null | { research: string }
 }
 
 export type { StatDef }

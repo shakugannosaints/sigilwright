@@ -30,17 +30,18 @@ export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[
   const segs = f.active.filter(s => s.prim === 'segment')
   const used = new Set<string>()
   const hubs: V2[] = []
-  for (const s of segs) for (const v of s.geom.vertices) if (!hubs.some(h => nearV(h, v, EPS * 2))) hubs.push(v)
+  const tol = Math.max(f.tol, EPS * 2)
+  for (const s of segs) for (const v of s.geom.vertices) if (!hubs.some(h => nearV(h, v, tol))) hubs.push(v)
   const found: { hub: V2; ids: string[]; tips: V2[] }[] = []
   const groups = hubs.map(hub => {
     const members = segs
       .map(s => {
         const [a, b] = s.geom.vertices
-        if (nearV(a, hub, EPS * 2)) return { id: s.id, tip: b }
-        if (nearV(b, hub, EPS * 2)) return { id: s.id, tip: a }
+        if (nearV(a, hub, tol)) return { id: s.id, tip: b }
+        if (nearV(b, hub, tol)) return { id: s.id, tip: a }
         return null
       })
-      .filter((m): m is { id: string; tip: V2 } => !!m && dist(m.tip, hub) > EPS)
+      .filter((m): m is { id: string; tip: V2 } => !!m && dist(m.tip, hub) > tol)
     return { hub, members }
   }).sort((a, b) => b.members.length - a.members.length)
   for (const g of groups) {
@@ -51,7 +52,7 @@ export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[
     let even = true
     for (let i = 0; i < angs.length; i++) {
       const next = i + 1 < angs.length ? angs[i + 1].a : angs[0].a + TAU
-      if (Math.abs(next - angs[i].a - step) > 0.01) { even = false; break }
+      if (Math.abs(next - angs[i].a - step) > Math.max(0.01, f.tol * 1.5)) { even = false; break }
     }
     if (!even) continue
     for (const m of angs) used.add(m.id)

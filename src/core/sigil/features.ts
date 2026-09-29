@@ -6,7 +6,11 @@ import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, ShapeDef, 
 export const WARD: CircleF = { id: 'ward', c: { x: 0, y: 0 }, r: 1 }
 export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
 
-export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'>): Features {
+/**
+ * `tol` is the relation tolerance in ward units. The strict pass uses EPS; the resonance
+ * pass rebuilds the same features with a wider tolerance to find near-misses.
+ */
+export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'>, tol = EPS): Features {
   const shapes: FeatureShape[] = []
   const active: FeatureShape[] = []
   for (const s of doc.shapes) {
@@ -18,7 +22,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
     else if (geom.extent > 1 + EPS * 2) { fs.active = false; fs.reason = 'outside' }
     else if (geom.size < ctx.precision - 1e-9) { fs.active = false; fs.reason = 'precision' }
     else {
-      const dup = active.find(a => a.prim === s.prim && def.same(doc.shapes.find(x => x.id === a.id)!.p, s.p, EPS))
+      const dup = active.find(a => a.prim === s.prim && def.same(doc.shapes.find(x => x.id === a.id)!.p, s.p, Math.max(EPS, tol)))
       if (dup || (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
         fs.active = false
         fs.reason = 'merged'
@@ -37,7 +41,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
     for (let j = i + 1; j < bodies.length; j++) {
       for (const ca of bodies[i].curves) {
         for (const cb of bodies[j].curves) {
-          for (const p of intersect(ca, cb, EPS)) {
+          for (const p of intersect(ca, cb, tol)) {
             // Rays extend beyond the ward; junctions count inside the ward only.
             if (len(p) > 1 + EPS * 2) continue
             raw.push({ p, tag: bodies[i].id }, { p, tag: bodies[j].id })
@@ -46,7 +50,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
       }
     }
   }
-  const points = clusterPoints(raw, EPS * 2)
+  const points = clusterPoints(raw, tol === EPS ? EPS * 2 : tol)
     .map(c => ({ p: c.p, ids: [...new Set(c.tags)] }))
     .filter(c => c.ids.length >= 2)
 
@@ -54,15 +58,15 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
   for (const s of shapes) byId.set(s.id, s)
   const src = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
-  return { ward: WARD, shapes, active, circles, points, cores: [], byId, src }
+  return { ward: WARD, shapes, active, circles, points, cores: [], byId, src, tol }
 }
 
 /** Whether a point lies on any curve of the given shapes (the ward included). */
 export function onAnyCurve(p: V2, f: Features, exceptId: string): boolean {
-  if (Math.abs(dist(p, WARD.c) - 1) <= EPS) return true
+  if (Math.abs(dist(p, WARD.c) - 1) <= f.tol) return true
   for (const a of f.active) {
     if (a.id === exceptId) continue
-    for (const c of a.geom.curves) if (distToCurve(p, c) <= EPS) return true
+    for (const c of a.geom.curves) if (distToCurve(p, c) <= f.tol) return true
   }
   return false
 }

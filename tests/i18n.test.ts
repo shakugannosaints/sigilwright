@@ -22,10 +22,10 @@ function walk(dir: string, out: string[] = []): string[] {
 function requiredKeys(): Set<string> {
   const keys = new Set<string>()
   const add = (k?: string) => { if (k) keys.add(k) }
-  const groups = [R.primitives, R.constructs, R.rules, R.named, R.resources, R.stats, R.upgrades, R.research, R.stars, R.familiars, R.nodes, R.prestige, R.commands] as const
+  const groups = [R.primitives, R.constructs, R.rules, R.named, R.resources, R.stats, R.upgrades, R.research, R.stars, R.familiars, R.nodes, R.prestige, R.commands, R.techniques] as const
   for (const g of groups) {
     for (const d of (g as unknown as { all(): Record<string, unknown>[] }).all()) {
-      for (const f of ['nameKey', 'descKey', 'flavorKey', 'bonusKey']) add(d[f] as string | undefined)
+      for (const f of ['nameKey', 'descKey', 'flavorKey', 'bonusKey', 'hintKey']) add(d[f] as string | undefined)
     }
   }
   for (const r of R.resources.all()) { add(`res.${r.id}`); add(`res.${r.id}.desc`) }
@@ -35,12 +35,13 @@ function requiredKeys(): Set<string> {
   const expand: [string, string[]][] = [
     ['studio.phase.', ['core', 'structure', 'global', 'load', 'named']],
     ['studio.reason.', ['precision', 'outside', 'guide', 'merged']],
-    ['codex.tab.', ['research', 'rules', 'named']],
-    ['codex.help.', ['research', 'rules', 'named']],
+    ['codex.tab.', ['research', 'rules', 'techniques', 'named']],
+    ['codex.help.', ['research', 'rules', 'techniques', 'named']],
+    ['codex.branch.', ['form', 'system', 'drafting', 'deepen', 'form.help', 'system.help', 'drafting.help', 'deepen.help']],
     ['codex.state.', ['unknown', 'aware', 'mastered']],
     ['codex.rule.hint.', ['core', 'structure', 'global', 'load']],
     ['settings.tab.', ['general', 'save', 'stats']],
-    ['snap.', ['center', 'vertex', 'intersection', 'curve', 'polar']],
+    ['snap.', ['center', 'vertex', 'intersection', 'tangent', 'equal', 'curve', 'polar']],
     ['toast.unlock.', ['altar', 'altar.body']],
   ]
   for (const [pre, xs] of expand) for (const x of xs) keys.add(pre + x)

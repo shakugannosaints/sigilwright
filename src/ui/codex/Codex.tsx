@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
+import type { ResearchDef } from '../../core/economy/types'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { addShape } from '../../core/sigil/ops'
 import { t } from '../../i18n'
@@ -8,13 +9,17 @@ import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
+import { ruleDesc } from '../kit/ruleText'
 import { ResGlyph } from '../shell/TopBar'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
+import { divisionLabel } from '../../content/drafting'
 
-type Tab = 'research' | 'rules' | 'named'
+type Tab = 'research' | 'rules' | 'techniques' | 'named'
+const TABS: Tab[] = ['research', 'rules', 'techniques', 'named']
+const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen']
 
-const CW = 188, CH = 86, GX = 64, GY = 26
+const CW = 188, CH = 86, GX = 64, GY = 22
 
 function Cost({ cost }: { cost: Record<string, number | { toString(): string }> }) {
   const nf = useUI(s => s.settings.numberFormat)
@@ -27,70 +32,115 @@ function Cost({ cost }: { cost: Record<string, number | { toString(): string }> 
   )
 }
 
-function ResearchTree({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
-  useTicker(4)
-  const all = R.research.all()
+const levelsOf = (r: ResearchDef) => r.levels ?? 1
+/** Research entry that deepens a rule, if any. */
+const deepeningOf = (rule: string) => R.research.all().find(r => r.branch === 'deepen' && r.gateRule === rule)
+
+function Branch({ branch, onPick, picked, fresh }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
+  const all = R.research.all().filter(r => r.branch === branch)
+  if (!all.length) return null
   const cols = Math.max(...all.map(r => r.col)) + 1
   const rows = Math.max(...all.map(r => r.row)) + 1
+  const inBranch = new Set(all.map(r => r.id))
   const pos = (id: string) => { const r = R.research.must(id); return { x: r.col * (CW + GX), y: r.row * (CH + GY) } }
   return (
-    <div className="cx-tree" style={{ width: cols * (CW + GX) - GX, height: rows * (CH + GY) - GY }}>
-      <svg className="cx-links" width={cols * (CW + GX)} height={rows * (CH + GY)}>
-        {all.flatMap(r => r.requires.map(q => {
-          const a = pos(q), b = pos(r.id)
-          const x1 = a.x + CW, y1 = a.y + CH / 2, x2 = b.x, y2 = b.y + CH / 2
-          const done = game.hasResearch(q)
-          const mx = (x1 + x2) / 2
-          return <path key={`${q}-${r.id}`} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} className={done ? 'on' : ''} />
-        }))}
-      </svg>
-      {all.map(r => {
-        const p = pos(r.id)
-        const done = game.hasResearch(r.id)
-        const visible = game.researchVisible(r.id)
-        const ready = game.researchReady(r.id)
-        const afford = ready && game.canAfford(r.cost)
-        const cls = done ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
-        return (
-          <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${picked === r.id ? 'picked' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
-            onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}>
-            {visible ? (
-              <>
-                <div className="cx-node-head"><Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>{done && <Icon name="check" size={14} className="cx-check" />}{!done && fresh.has(`r:${r.id}`) && <i className="new-dot" />}</div>
-                {!done && <Cost cost={r.cost} />}
-                {done && <span className="cx-done-label">{t('codex.researched')}</span>}
-              </>
-            ) : (
-              <div className="cx-veil"><span className="serif">？</span><span className="dim">{t('codex.veiled')}</span></div>
-            )}
-          </button>
-        )
-      })}
-    </div>
+    <section className="cx-branch">
+      <div className="cx-branch-head">
+        <span className="eyebrow">{t(`codex.branch.${branch}`)}</span>
+        <Help title={t(`codex.branch.${branch}`)}>{t(`codex.branch.${branch}.help`)}</Help>
+      </div>
+      <div className="cx-tree" style={{ width: cols * (CW + GX) - GX, height: rows * (CH + GY) - GY }}>
+        <svg className="cx-links" width={cols * (CW + GX)} height={rows * (CH + GY)}>
+          {all.flatMap(r => r.requires.filter(q => inBranch.has(q)).map(q => {
+            const a = pos(q), b = pos(r.id)
+            const x1 = a.x + CW, y1 = a.y + CH / 2, x2 = b.x, y2 = b.y + CH / 2
+            const mx = (x1 + x2) / 2
+            return <path key={`${q}-${r.id}`} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} className={game.hasResearch(q) ? 'on' : ''} />
+          }))}
+        </svg>
+        {all.map(r => {
+          const p = pos(r.id)
+          const L = game.researchLevel(r.id)
+          const max = levelsOf(r)
+          const maxed = L >= max
+          const visible = game.researchVisible(r.id)
+          const ready = game.researchReady(r.id)
+          const cost = game.researchCost(r.id)
+          const afford = ready && game.canAfford(cost)
+          const cls = maxed ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
+          return (
+            <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
+              onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}>
+              {visible ? (
+                <>
+                  <div className="cx-node-head">
+                    <Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>
+                    {max > 1 && <span className="cx-lv mono">{L}/{max}</span>}
+                    {maxed && max === 1 && <Icon name="check" size={14} className="cx-check" />}
+                    {L === 0 && fresh.has(`r:${r.id}`) && <i className="new-dot" />}
+                  </div>
+                  {!maxed && <Cost cost={cost} />}
+                  {maxed && <span className="cx-done-label">{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span>}
+                </>
+              ) : (
+                <div className="cx-veil"><span className="serif">？</span><span className="dim">{t(r.gateRule ? 'codex.veiled.rule' : 'codex.veiled')}</span></div>
+              )}
+            </button>
+          )
+        })}
+      </div>
+    </section>
   )
 }
 
-function ResearchDetail({ id }: { id?: string }) {
+function ResearchTree(props: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
   useTicker(4)
-  if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.research')}</div>
-  const r = R.research.must(id)
-  if (!game.researchVisible(id)) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim">{t('codex.veiled.help')}</p></div>
-  const done = game.hasResearch(id)
-  const ready = game.researchReady(id)
-  const afford = ready && game.canAfford(r.cost)
-  const unlocks = [
+  return <div className="cx-branches">{BRANCHES.map(b => <Branch key={b} branch={b} {...props} />)}</div>
+}
+
+function unlockChips(r: ResearchDef) {
+  return [
     ...(r.unlocks.prims ?? []).map(p => ({ icon: R.primitives.get(p)?.icon ?? 'sigil', label: t(R.primitives.get(p)?.nameKey ?? p) })),
     ...(r.unlocks.constructs ?? []).map(c => ({ icon: R.constructs.get(c)?.icon ?? 'sigil', label: t(R.constructs.get(c)?.nameKey ?? c) })),
     ...(r.unlocks.rules ?? []).map(c => ({ icon: R.rules.get(c)?.icon ?? 'sigil', label: t(R.rules.get(c)?.nameKey ?? c) })),
-    ...R.rules.all().filter(x => x.research === id && !(r.unlocks.rules ?? []).includes(x.id)).map(x => ({ icon: x.icon, label: t(x.nameKey) })),
+    ...R.rules.all().filter(x => x.research === r.id && !(r.unlocks.rules ?? []).includes(x.id)).map(x => ({ icon: x.icon, label: t(x.nameKey) })),
     ...(r.unlocks.nodes ?? []).map(n => ({ icon: R.nodes.get(n)?.icon ?? 'sigil', label: t(R.nodes.get(n)?.nameKey ?? n) })),
     ...(r.unlocks.tools ?? []).map(x => ({ icon: x, label: t(`tool.${x}`) })),
+    ...(r.branch === 'drafting' ? [{ icon: 'dial', label: t('codex.snapStep', { v: divisionLabel(r.id) }) }] : []),
   ]
+}
+
+function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) => void }) {
+  useTicker(4)
+  if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.research')}</div>
+  const r = R.research.must(id)
+  if (!game.researchVisible(id)) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim">{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</p></div>
+  const L = game.researchLevel(id)
+  const max = levelsOf(r)
+  const maxed = L >= max
+  const ready = game.researchReady(id)
+  const cost = game.researchCost(id)
+  const afford = ready && game.canAfford(cost)
+  const unlocks = unlockChips(r)
+  const rule = r.branch === 'deepen' && r.gateRule ? R.rules.get(r.gateRule) : undefined
+  const eff = r.show?.(L)
   return (
     <div className="cx-detail">
-      <div className="eyebrow">{t('codex.tab.research')}</div>
+      <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
       <div className="cx-d-title serif">{t(r.nameKey)}</div>
-      <p className="cx-d-desc">{t(r.descKey)}</p>
+      <p className="cx-d-desc">{t(r.descKey, r.branch === 'drafting' ? { v: divisionLabel(r.id) } : undefined)}</p>
+      {rule && (
+        <button className="cx-rule-ref" onClick={() => onRule(rule.id)}>
+          <Icon name={rule.icon} size={14} /><span className="serif">{t(rule.nameKey)}</span><span className="dim">{ruleDesc(rule)}</span>
+        </button>
+      )}
+      {eff && (
+        <div className="cx-eff mono">
+          <span className="dim">{t('codex.level', { l: L, max })}</span>
+          <span className="cx-eff-v">{eff.cur}</span>
+          {!maxed && <><Icon name="chevronRight" size={12} /><span className="cx-eff-v next">{eff.next}</span></>}
+        </div>
+      )}
       {unlocks.length > 0 && (
         <div className="cx-unlocks">
           {unlocks.map((u, i) => <span key={i} className="chip"><Icon name={u.icon} size={12} />{u.label}</span>)}
@@ -98,16 +148,21 @@ function ResearchDetail({ id }: { id?: string }) {
       )}
       {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
       <div className="cx-d-foot">
-        {done ? <span className="chip gold"><Icon name="check" size={12} />{t('codex.researched')}</span> : (
+        {maxed ? <span className="chip gold"><Icon name="check" size={12} />{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span> : (
           <>
-            <Cost cost={r.cost} />
-            <button className="btn primary" disabled={!afford} onClick={() => { if (game.research(id)) sfx('research') }}>{t('codex.research')}</button>
+            <Cost cost={cost} />
+            <button className="btn primary" disabled={!afford} onClick={() => { if (game.research(id)) sfx('research') }}>{t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research')}</button>
           </>
         )}
       </div>
-      {!done && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
+      {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
     </div>
   )
+}
+
+const ruleKnown = (id: string) => {
+  const r = R.rules.must(id)
+  return (game.state.rules[id] ?? 'unknown') !== 'unknown' || r.discovery !== 'explore'
 }
 
 function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
@@ -120,12 +175,17 @@ function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; pi
           <div className="cx-rule-grid">
             {R.rules.all().filter(r => r.phase === ph && r.id !== 'ld.settle').sort((a, b) => a.order - b.order).map(r => {
               const st = game.state.rules[r.id] ?? 'unknown'
-              const known = st !== 'unknown' || r.discovery === 'research'
+              const known = ruleKnown(r.id)
+              const deep = deepeningOf(r.id)
+              const L = deep ? game.researchLevel(deep.id) : 0
               return (
                 <button key={r.id} className={`cx-rule ${st} ${picked === r.id ? 'picked' : ''}`} onClick={() => onPick(r.id)}>
                   <Icon name={known ? r.icon : 'sigil'} size={20} />
                   <span className="serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</span>
-                  <span className={`cx-rule-state ${st}`}>{t(`codex.state.${st}`)}{fresh.has(`rule:${r.id}`) && <i className="new-dot" />}</span>
+                  <span className={`cx-rule-state ${st}`}>
+                    {t(`codex.state.${st}`)}{deep && st === 'mastered' && L > 0 ? ` · ${t('codex.lv', { l: L })}` : ''}
+                    {fresh.has(`rule:${r.id}`) && <i className="new-dot" />}
+                  </span>
                 </button>
               )
             })}
@@ -136,22 +196,62 @@ function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; pi
   )
 }
 
-function RuleDetail({ id }: { id?: string }) {
+function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) => void }) {
+  useTicker(4)
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.rules')}</div>
   const r = R.rules.must(id)
   const st = game.state.rules[r.id] ?? 'unknown'
-  const known = st !== 'unknown' || r.discovery === 'research'
+  const known = ruleKnown(id)
   const research = r.research ? R.research.get(r.research) : undefined
+  const deep = deepeningOf(r.id)
   return (
     <div className="cx-detail">
       <div className="eyebrow">{t(`studio.phase.${r.phase}`)}</div>
       <div className="cx-d-title serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</div>
-      <p className="cx-d-desc">{known ? t(r.descKey) : t(`codex.rule.hint.${r.phase}`)}</p>
+      <p className="cx-d-desc">{known ? ruleDesc(r) : t(r.hintKey ?? `codex.rule.hint.${r.phase}`)}</p>
       {known && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
       <div className="cx-d-foot">
-        <span className={`chip ${st === 'mastered' ? 'gold' : st === 'aware' ? 'ley' : ''}`}>{t(`codex.state.${st}`)}</span>
+        <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(`codex.state.${st}`)}</span>
         {st !== 'mastered' && research && game.researchVisible(research.id) && <span className="dim">{t('codex.via', { name: research.nameKey })}</span>}
+        {st === 'mastered' && deep && (
+          <button className="btn sm" onClick={() => onResearch(deep.id)}>
+            <Icon name="deepen" size={13} />{t('codex.toDeepen', { l: game.researchLevel(deep.id), max: levelsOf(deep) })}
+          </button>
+        )}
       </div>
+    </div>
+  )
+}
+
+function Techniques({ fresh }: { fresh: Set<string> }) {
+  return (
+    <div className="cx-techs">
+      {[...R.techniques.all()].sort((a, b) => a.order - b.order).map(d => {
+        const learned = game.hasTechnique(d.id)
+        const open = !learned && (d.requires ?? []).every(q => game.hasTechnique(q))
+        const grants = [
+          ...(d.grants.constructs ?? []).map(c => ({ icon: R.constructs.get(c)?.icon ?? 'sigil', label: t(R.constructs.get(c)?.nameKey ?? c) })),
+          ...(d.grants.tools ?? []).map(x => ({ icon: x, label: t(`tool.${x}`) })),
+        ]
+        return (
+          <div key={d.id} className={`cx-tech panel ${learned ? 'learned' : open ? 'open' : 'locked'}`}>
+            <div className="cx-tech-head">
+              <Icon name={d.icon} size={20} />
+              <span className="serif">{t(d.nameKey)}</span>
+              {fresh.has(`tech:${d.id}`) && <i className="new-dot" />}
+              <span className="spacer" />
+              <span className={`cx-rule-state ${learned ? 'mastered' : ''}`}>{t(learned ? 'codex.tech.learned' : 'codex.tech.open')}</span>
+            </div>
+            <p className="cx-tech-body">{t(learned ? d.descKey : d.hintKey)}</p>
+            <div className="cx-unlocks">
+              {grants.map((g, i) => <span key={i} className={`chip ${learned ? 'gold' : ''}`}><Icon name={g.icon} size={12} />{g.label}</span>)}
+            </div>
+            {!learned && !open && d.requires?.length && (
+              <div className="cx-req dim">{t('codex.requires', { list: d.requires.map(q => t(R.techniques.must(q).nameKey)).join('、') })}</div>
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -193,13 +293,19 @@ export function Codex() {
   const focus = useUI(s => s.codexFocus)
   const [tab, setTab] = useState<Tab>('research')
   const [picked, setPicked] = useState<string | undefined>()
+  const showResearch = (id: string) => { setTab('research'); setPicked(id) }
+  const showRule = (id: string) => { setTab('rules'); setPicked(id) }
   useEffect(() => {
     if (!focus) return
     const rule = R.rules.get(focus)
     if (rule) {
-      const rs = rule.research && game.researchVisible(rule.research) ? rule.research : undefined
-      if (rs) { setTab('research'); setPicked(rs) } else { setTab('rules'); setPicked(focus) }
-    } else if (R.research.get(focus)) { setTab('research'); setPicked(focus) }
+      const deep = deepeningOf(rule.id)
+      const rs = rule.research && game.researchVisible(rule.research) && !game.hasResearch(rule.research) ? rule.research
+        : deep && game.researchVisible(deep.id) ? deep.id : undefined
+      if (rs) showResearch(rs)
+      else showRule(focus)
+    } else if (R.research.get(focus)) showResearch(focus)
+    else if (R.techniques.get(focus)) { setTab('techniques'); setPicked(undefined) }
     useUI.setState({ codexFocus: undefined })
   }, [focus])
   // Opening the codex clears the navigation badge. Entries that were new during this
@@ -210,17 +316,18 @@ export function Codex() {
     const keys = game.codexNews()
     if (!keys.length) return
     const tabs = new Set<Tab>()
-    for (const k of (['research', 'rules', 'named'] as Tab[])) if (game.codexNews(k).length) tabs.add(k)
+    for (const k of TABS) if (game.codexNews(k).length) tabs.add(k)
     setFresh(f => new Set([...f, ...keys]))
     setUnvisited(u => { const n = new Set([...u, ...tabs]); n.delete(tab); return n })
     game.markSeen(keys)
   }, [gv])
   useEffect(() => setUnvisited(u => { if (!u.has(tab)) return u; const n = new Set(u); n.delete(tab); return n }), [tab])
+  const side = tab === 'research' || tab === 'rules'
   return (
     <div className="view codex">
       <div className="cx-main">
         <div className="cx-tabs">
-          {(['research', 'rules', 'named'] as Tab[]).map(k => (
+          {TABS.map(k => (
             <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); sfx('tap') }}>
               {t(`codex.tab.${k}`)}{k !== tab && unvisited.has(k) && <i className="tb-dot" />}
             </button>
@@ -231,15 +338,15 @@ export function Codex() {
         <div className="cx-body scroll">
           {tab === 'research' && <ResearchTree onPick={setPicked} picked={picked} fresh={fresh} />}
           {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} fresh={fresh} />}
+          {tab === 'techniques' && <Techniques fresh={fresh} />}
           {tab === 'named' && <NamedAtlas fresh={fresh} />}
         </div>
       </div>
-      {tab !== 'named' && (
+      {side && (
         <aside className="cx-side panel">
-          {tab === 'research' ? <ResearchDetail id={picked} /> : <RuleDetail id={picked} />}
+          {tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} /> : <RuleDetail id={picked} onResearch={showResearch} />}
         </aside>
       )}
     </div>
   )
 }
-

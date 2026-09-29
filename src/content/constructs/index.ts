@@ -40,7 +40,7 @@ defineConstruct({
   id: 'ring',
   nameKey: 'construct.ring',
   icon: 'ring',
-  unlock: 'r.concentric',
+  unlock: 't.ring',
   group: false,
   accepts: s => isCentered(s),
   spawn: (src, o) => {
@@ -75,7 +75,7 @@ defineConstruct({
   id: 'rotate',
   nameKey: 'construct.rotate',
   icon: 'rotate',
-  unlock: 'r.rotcopy',
+  unlock: 't.rotate',
   group: true,
   accepts: () => true,
   spawn: (src, o) => {
@@ -90,7 +90,7 @@ defineConstruct({
   id: 'mirror',
   nameKey: 'construct.mirror',
   icon: 'mirror',
-  unlock: 'r.mirrorTool',
+  unlock: 't.mirror',
   group: true,
   accepts: () => true,
   spawn: (_src, o) => [{ prim: _src.prim, args: { axis: o.axis ?? Math.PI / 2 } }],
@@ -102,7 +102,7 @@ defineConstruct({
   id: 'orbit',
   nameKey: 'construct.orbit',
   icon: 'orbit',
-  unlock: 'r.orbit',
+  unlock: 't.orbit',
   group: false,
   accepts: (_s, fam) => fam === 'circle',
   spawn: (_src, o) => {

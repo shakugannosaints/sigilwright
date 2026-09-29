@@ -2,47 +2,63 @@
 
 由 `SIM_WRITE=1 pnpm vitest run tests/balance.test.ts` 生成。模拟器使用真实 Game 类与一套“熟练玩家”策略（参考设计 + 贪心购买），结果代表接近最优的节奏。
 
-首次重铸：**40:04**；模拟结束累计星尘 67，游戏时间 240:00。
+首次重铸：**41:34**；模拟结束累计星尘 51，游戏时间 240:00。
 
 | 时间 | 事件 |
 |---|---|
+| 0:04 | rule ld.anchor |
 | 2:34 | rule st.incircle |
-| 5:24 | research r.square |
-| 5:29 | named named.hexagram |
-| 5:54 | mana 1e3 |
-| 6:19 | research r.rotcopy |
-| 7:04 | research r.splitter |
-| 7:44 | research r.concentric |
-| 8:49 | research r.mirrorTool |
-| 10:14 | research r.hex |
-| 12:14 | mana 1e4 |
-| 13:24 | research r.symbrush |
-| 16:54 | research r.amplifier |
-| 18:38 | mana 1e5 |
-| 21:04 | research r.orbit |
-| 25:49 | research r.segment |
-| 33:39 | research r.anchor |
-| 40:00 | mana 1e6 |
-| 40:04 | reforge +3 (run 40.1 min) |
-| 40:04 | star s.dawn |
-| 40:09 | star s.ward |
-| 56:19 | research r.ray |
-| 57:49 | research r.junction |
-| 58:34 | reforge +3 (run 18.5 min) |
-| 58:34 | star s.ink |
-| 69:04 | research r.star |
-| 70:14 | reforge +4 (run 11.7 min) |
-| 70:14 | star s.k1 |
-| 100:09 | research r.symcap |
-| 101:14 | reforge +6 (run 31.0 min) |
-| 101:14 | star s.insight |
-| 139:09 | reforge +10 (run 37.9 min) |
-| 139:09 | star s.condense |
-| 139:09 | star s.night |
-| 175:44 | reforge +16 (run 36.6 min) |
-| 175:44 | star s.ring |
-| 175:44 | star s.fine |
-| 175:44 | star s.slot |
-| 215:49 | reforge +25 (run 40.1 min) |
-| 215:49 | star s.four |
-| 215:49 | star s.k2 |
+| 6:29 | research r.square |
+| 6:34 | rule st.echo |
+| 6:34 | named named.hexagram |
+| 7:04 | mana 1e3 |
+| 7:54 | research r.splitter |
+| 8:29 | research r.d.incircle |
+| 11:09 | research r.hex |
+| 11:49 | research r.d.incircle |
+| 14:04 | research r.d.incircle |
+| 14:07 | mana 1e4 |
+| 16:59 | research r.div6 |
+| 19:04 | research r.amplifier |
+| 20:51 | mana 1e5 |
+| 25:14 | research r.segment |
+| 25:19 | rule gl.junction |
+| 27:54 | research r.d.incircle |
+| 40:09 | research r.ray |
+| 40:19 | research r.d.echo |
+| 40:34 | research r.d.rotation |
+| 40:39 | research r.d.echo |
+| 40:49 | research r.d.rotation |
+| 41:04 | research r.d.echo |
+| 41:19 | research r.d.rotation |
+| 41:34 | mana 1e6 |
+| 41:34 | reforge +3 (run 41.6 min) |
+| 41:34 | star s.dawn |
+| 41:39 | star s.ward |
+| 60:14 | research r.d.echo |
+| 60:34 | research r.d.incircle |
+| 61:19 | research r.div12 |
+| 61:34 | research r.star |
+| 62:04 | research r.d.incircle |
+| 62:04 | reforge +3 (run 20.5 min) |
+| 62:04 | star s.ink |
+| 66:39 | rule st.starglow |
+| 83:59 | reforge +4 (run 21.9 min) |
+| 83:59 | star s.k1 |
+| 102:34 | research r.symcap |
+| 103:49 | reforge +6 (run 19.8 min) |
+| 103:49 | star s.insight |
+| 108:09 | research r.div5 |
+| 111:14 | research r.div7 |
+| 114:39 | research r.div10 |
+| 119:19 | research r.div16 |
+| 132:09 | research r.div24 |
+| 143:54 | reforge +7 (run 40.1 min) |
+| 143:54 | star s.condense |
+| 143:54 | star s.night |
+| 183:59 | reforge +12 (run 40.1 min) |
+| 183:59 | star s.ring |
+| 183:59 | star s.fine |
+| 224:04 | reforge +16 (run 40.1 min) |
+| 224:04 | star s.slot |
+| 224:04 | star s.k2 |

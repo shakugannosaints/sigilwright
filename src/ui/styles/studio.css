@@ -134,11 +134,14 @@
 .an-line.active .an-ico { color: var(--gold); }
 .an-line.pending { cursor: pointer; }
 .an-line.pending .an-ico, .an-line.pending .an-val { color: var(--ley); }
-.an-line.unknown { cursor: pointer; }
-.an-line.unknown .an-name { font-family: var(--f-serif); letter-spacing: 0.12em; background: linear-gradient(90deg, var(--ley) 0%, var(--text-0) 50%, var(--ley) 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 3.4s linear infinite; }
-.an-line.unknown .an-ico, .an-line.unknown .an-val { color: var(--ley); }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .an-line.named .an-name { color: var(--gold); letter-spacing: 0.14em; }
+.an-line .an-new { margin-left: 2px; padding: 0 6px; font-size: 10px; line-height: 16px; }
+.an-line.hint { cursor: default; }
+.an-line.hint .an-ico, .an-line.hint .an-val { color: var(--ley); }
+.an-line.hint .an-name { color: var(--text-1); }
+.an-line.hint:hover { background: var(--ley-a1, rgba(111, 227, 255, 0.08)); }
+.an-eyebrow-row { display: flex; align-items: center; gap: 6px; }
 .an-ico { display: grid; place-items: center; width: 18px; color: var(--text-3); flex: none; }
 .an-name { flex: none; font-size: 12.5px; }
 .an-detail { flex: 1; font-size: 10.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

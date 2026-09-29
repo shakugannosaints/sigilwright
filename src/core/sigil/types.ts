@@ -65,6 +65,7 @@ export interface Xf {
 export type ElementId = 'fire' | 'earth' | 'water' | 'wind'
 export const ELEMENTS: ElementId[] = ['fire', 'earth', 'water', 'wind']
 
+/** 'aware' survives only for loading older saves; discovery now masters a rule directly. */
 export type RuleState = 'unknown' | 'aware' | 'mastered'
 export type RulePhase = 'core' | 'structure' | 'global' | 'load'
 
@@ -116,6 +117,8 @@ export interface Features {
   byId: Map<string, FeatureShape>
   /** Source shape definitions of active shapes (params for symmetry tests). */
   src: Map<string, ShapeDef>
+  /** Geometric tolerance (ward units) used by every relation test on these features. */
+  tol: number
 }
 
 export interface AnalyzeContext {
@@ -180,7 +183,7 @@ export interface SigilAnalysis {
   weight: number
   cores: CoreResult[]
   lines: AnalysisLine[]
-  /** Rules satisfied by the design while still unknown to the player. */
+  /** Explore rules satisfied by the design while still undiscovered (discovered on notice). */
   unknown: string[]
   /** Rules satisfied while aware but not yet mastered. */
   pending: string[]

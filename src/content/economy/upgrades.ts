@@ -72,22 +72,9 @@ affinity('earth', s => has(s, 'r.square'))
 affinity('water', s => has(s, 'r.hex'))
 affinity('wind', s => has(s, 'r.segment'))
 
-const tuned = (id: string, key: string, currency: string, p: { base: number; growth: number; eff: number; max?: number }, vis: (s: GameState) => boolean, show?: (L: number) => { cur: string; next: string }) =>
-  defineUpgrade({
-    id, nameKey: `up.${id.slice(2)}`, descKey: `up.${id.slice(2)}.desc`, icon: id.slice(2), group: 'element', currency,
-    baseCost: p.base, growth: p.growth, max: p.max, order: next(), visible: vis,
-    mods: L => (L ? m(key, 'mul', p.eff ** L, id) : []),
-    show: show ?? (L => ({ cur: mul(p.eff ** L), next: mul(p.eff ** (L + 1)) })),
-  })
-
-tuned('u.echo', 'tune.st.echo.a', 'fire', U.echo, s => has(s, 'r.concentric'))
-tuned('u.harmony', 'tune.gl.rotation.k', 'water', U.harmony, s => has(s, 'r.hex'))
 defineUpgrade({
   id: 'u.junction', nameKey: 'up.junction', descKey: 'up.junction.desc', icon: 'junction', group: 'element', currency: 'wind',
   baseCost: U.junction.base, growth: U.junction.growth, max: U.junction.max, order: next(), visible: s => mastered(s, 'gl.junction'),
   mods: L => (L ? m('junctionCap', 'add', U.junction.eff * L, 'u.junction') : []),
   show: L => ({ cur: `${10 + U.junction.eff * L}`, next: `${10 + U.junction.eff * (L + 1)}` }),
 })
-tuned('u.anchor', 'tune.ld.anchor.mul', 'earth', U.anchor, s => mastered(s, 'ld.anchor'), L => ({ cur: mul(0.8 * U.anchor.eff ** L), next: mul(0.8 * U.anchor.eff ** (L + 1)) }))
-tuned('u.starglow', 'tune.st.starglow.per', 'fire', U.starglow, s => has(s, 'r.star'))
-tuned('u.vesica', 'tune.st.vesica.mul', 'water', U.vesica, s => mastered(s, 'st.vesica'), L => ({ cur: mul(3 * U.vesica.eff ** L), next: mul(3 * U.vesica.eff ** (L + 1)) }))

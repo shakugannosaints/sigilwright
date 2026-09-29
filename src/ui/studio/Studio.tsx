@@ -6,6 +6,7 @@ import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { isDirty, useStudio } from './studioStore'
+import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
 import { ActionBar } from './ActionBar'
 import { AnalysisPanel } from './AnalysisPanel'
@@ -116,7 +117,15 @@ export function Studio() {
       if (settings.geometrySound && n > prevSym.current && n >= 2) resonate(n)
       prevSym.current = n
     }, 260)
-    return () => window.clearTimeout(id)
+    // Resonance signs settle once the drawing pauses.
+    useStudio.setState({ hints: [] })
+    const hid = window.setTimeout(() => {
+      const doc = useStudio.getState().doc
+      if (doc !== st.doc) return
+      const hints = findResonance(doc, game.ctx(), analysis, { namedFound: nid => (game.state.named[nid] ?? 0) > 0 })
+      useStudio.setState({ hints })
+    }, 520)
+    return () => { window.clearTimeout(id); window.clearTimeout(hid) }
   }, [analysis, settings.geometrySound])
 
   const onAction = (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => {
