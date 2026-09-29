@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { create } from 'zustand'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
-import { ELEMENTS, type ElementId } from '../../core/sigil/types'
+import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type ElementId } from '../../core/sigil/types'
 import { flowTotal, type Flow } from '../../core/graph/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t } from '../../i18n'
@@ -16,7 +16,7 @@ import { sfx } from '../audio/sfx'
 
 export interface BPData extends Record<string, unknown> { nodeId: string }
 
-const EL_VAR: Record<string, string> = { fire: 'var(--fire)', earth: 'var(--earth)', water: 'var(--water)', wind: 'var(--wind)' }
+const EL_VAR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
 export function dominant(f?: Flow): ElementId | undefined {
   if (!f) return undefined
@@ -158,7 +158,38 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
   )
 })
 
-export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode }
+export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps) {
+  const { nodeId } = data as BPData
+  const { node, flow } = useNode(nodeId)
+  const nf = useUI(s => s.settings.numberFormat)
+  if (!node) return null
+  const def = R.nodes.must('fusion')
+  const idx = Math.max(0, Math.min(FUSED_ELEMENTS.length - 1, node.cfg?.recipe ?? 0))
+  const recipe = FUSED_ELEMENTS[idx]
+  const [a, b] = FUSIONS[recipe]
+  return (
+    <Frame kind="system fusion" selected={selected}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+        <div className="bpn-head"><Icon name="fusion" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
+      </Tip>
+      <div className="bpn-recipes nodrag">
+        {FUSED_ELEMENTS.map((e, i) => (
+          <Tip key={e} content={<TipBody title={t(`res.${e}`)} body={t('bp.fusion.recipe', { a: t(`res.${FUSIONS[e][0]}`), b: t(`res.${FUSIONS[e][1]}`), c: t(`res.${e}`) })} />}>
+            <button className={`bpn-recipe ${i === idx ? 'on' : ''}`} onClick={() => { game.setNodeCfg(node.id, { recipe: i }); sfx('tap') }}><ResGlyph id={e} size={14} /></button>
+          </Tip>
+        ))}
+      </div>
+      <div className="bpn-fuse mono">
+        <ResGlyph id={a} size={14} /><span className="dim">+</span><ResGlyph id={b} size={14} /><span className="dim">→</span><ResGlyph id={recipe} size={15} />
+        <span>{fmt(flow?.info.made ?? 0, nf, true)}</span><span className="dim">/s</span>
+      </div>
+      <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
+      <Handle id="out" type="source" position={Position.Right} className="bp-handle out" style={{ ['--h-color' as string]: EL_VAR[recipe], borderColor: EL_VAR[recipe] }} />
+    </Frame>
+  )
+})
+
+export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode, fusion: FusionNode }
 
 // ── Edge hover + cut ─────────────────────────────────────────────
 const useEdgeUI = create<{ hover?: string }>(() => ({}))

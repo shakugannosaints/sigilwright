@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
-import { fmt } from '../../core/math/format'
+import { fmt, fmtMul } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { addShape } from '../../core/sigil/ops'
@@ -13,10 +13,11 @@ import { ruleDesc } from '../kit/ruleText'
 import { ResGlyph } from '../shell/TopBar'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
+import { useStudio } from '../studio/studioStore'
 import { divisionLabel } from '../../content/drafting'
 
-type Tab = 'research' | 'rules' | 'techniques' | 'named'
-const TABS: Tab[] = ['research', 'rules', 'techniques', 'named']
+type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
+const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
 const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen']
 
 const CW = 188, CH = 86, GX = 64, GY = 22
@@ -256,6 +257,36 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
   )
 }
 
+function Trials() {
+  const openStudio = useUI(s => s.openStudio)
+  return (
+    <div className="cx-techs">
+      {[...R.trials.all()].filter(x => game.trialOpen(x.id)).sort((a, b) => a.order - b.order).map(d => {
+        const rec = game.state.trials[d.id] ?? 0
+        const stat = R.stats.get(d.reward.stat)
+        return (
+          <div key={d.id} className={`cx-tech panel ${rec > 0 ? 'learned' : 'open'}`}>
+            <div className="cx-tech-head">
+              <Icon name={d.icon} size={20} />
+              <span className="serif">{t(d.nameKey)}</span>
+              <span className="spacer" />
+              <span className={`cx-rule-state ${rec > 0 ? 'mastered' : ''}`}>{rec > 0 ? `P ${rec >= 100 ? rec.toFixed(0) : rec.toFixed(2)}` : t('trial.none')}</span>
+            </div>
+            <p className="cx-tech-body">{t(d.descKey)}</p>
+            <div className="cx-unlocks">
+              <span className={`chip ${rec > 0 ? 'gold' : ''}`}>{t(stat?.nameKey ?? d.reward.stat)} {fmtMul(game.trialReward(d.id))}</span>
+              <span className="spacer" />
+              <button className="btn sm" onClick={() => { useStudio.getState().set({ trial: d.id }); openStudio(useStudio.getState().designId); sfx('tap') }}>
+                <Icon name="trial" size={13} />{t('trial.enter')}
+              </button>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 function namedDoc(id: string): SigilDoc {
   let d = emptyDoc()
   if (id === 'named.seed') {
@@ -327,7 +358,7 @@ export function Codex() {
     <div className="view codex">
       <div className="cx-main">
         <div className="cx-tabs">
-          {TABS.map(k => (
+          {[...TABS, ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
             <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); sfx('tap') }}>
               {t(`codex.tab.${k}`)}{k !== tab && unvisited.has(k) && <i className="tb-dot" />}
             </button>
@@ -340,6 +371,7 @@ export function Codex() {
           {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} fresh={fresh} />}
           {tab === 'techniques' && <Techniques fresh={fresh} />}
           {tab === 'named' && <NamedAtlas fresh={fresh} />}
+          {tab === 'trials' && <Trials />}
         </div>
       </div>
       {side && (

@@ -32,6 +32,8 @@ interface StudioState {
   hoverShape?: string
   preview?: Preview
   showLabels: boolean
+  /** Active trial: the design is analysed and scored under its constraints. */
+  trial?: string
   load(designId?: string): void
   commit(doc: SigilDoc, select?: string[]): void
   /** Replace without recording undo (live drags). Call `snapshot()` before the drag. */

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import Decimal from 'break_eternity.js'
@@ -9,9 +10,16 @@ import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
+import { ASCEND_THRESHOLD } from '../../content/economy/chapter2'
 
+type Sky = 'I' | 'II' | 'crown'
 const W = 1000, H = 600
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
+const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', crown: 'crown' }
+
+function logProgress(v: Decimal, goal: Decimal) {
+  return Math.min(1, v.max(1).log10().toNumber() / Math.max(1e-9, goal.log10().toNumber()))
+}
 
 function ReforgePanel() {
   useTicker(4)
@@ -22,7 +30,6 @@ function ReforgePanel() {
   const can = game.canReforge()
   const total = s.run.manaTotal
   const threshold = new Decimal(BAL.reforge.threshold)
-  const progress = Math.min(1, total.max(1).log10().toNumber() / threshold.log10().toNumber())
   // Mana needed for the next whole stardust.
   const mul = game.stats.get('stardust.mul')
   const nextAt = new Decimal(gain.div(mul).floor().add(1).pow(2).mul(BAL.reforge.div)).max(threshold)
@@ -38,7 +45,7 @@ function ReforgePanel() {
         <div className="rf-col">
           <span className="eyebrow">{t('reforge.runMana')}</span>
           <span className="mono rf-num"><ResGlyph id="mana" size={16} />{fmt(total, nf)}</span>
-          {!can && <div className="gauge thin"><i style={{ width: `${progress * 100}%` }} /></div>}
+          {!can && <div className="gauge thin"><i style={{ width: `${logProgress(total, threshold) * 100}%` }} /></div>}
           {!can && <span className="dim mono rf-sub">{t('reforge.goal', { n: fmt(threshold, nf) })}</span>}
           {can && <span className="dim mono rf-sub">{t('reforge.next', { n: fmt(nextAt, nf) })}</span>}
         </div>
@@ -55,29 +62,124 @@ function ReforgePanel() {
   )
 }
 
+function AscendPanel() {
+  useTicker(4)
+  const nf = useUI(s => s.settings.numberFormat)
+  const setModal = useUI(s => s.setModal)
+  const s = game.state
+  const gain = game.ascendGain()
+  const can = game.canAscend()
+  const gate = s.stars.includes('s2.gate')
+  const total = s.run.manaTotal
+  return (
+    <div className="reforge ascend panel">
+      <div className="rf-head">
+        <Icon name="ascend" size={18} />
+        <span className="serif rf-title">{t('ascend.name')}</span>
+        <span className="spacer" />
+        <Help title={t('ascend.name')}>{t('ascend.help')}</Help>
+      </div>
+      <div className="rf-body">
+        <div className="rf-col">
+          <span className="eyebrow">{t('ascend.need')}</span>
+          <span className={`as-req ${gate ? 'ok' : ''}`}><Icon name={gate ? 'check' : 'star'} size={12} />{t('ascend.req.gate', { name: t('star2.gate') })}</span>
+          <span className={`as-req ${total.gte(ASCEND_THRESHOLD) ? 'ok' : ''}`}><Icon name={total.gte(ASCEND_THRESHOLD) ? 'check' : 'reforge'} size={12} />{t('ascend.req.mana', { n: fmt(ASCEND_THRESHOLD, nf) })}</span>
+          {!total.gte(ASCEND_THRESHOLD) && <div className="gauge thin"><i style={{ width: `${logProgress(total, ASCEND_THRESHOLD) * 100}%` }} /></div>}
+        </div>
+        <div className="rf-col right">
+          <span className="eyebrow">{t('ascend.gain')}</span>
+          <span className="mono rf-num crown"><ResGlyph id="crown" size={16} />+{fmt(gain, nf)}</span>
+          <button className="btn primary" disabled={!can} onClick={() => setModal({
+            kind: 'confirm', titleKey: 'ascend.confirm.title', bodyKey: 'ascend.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'ascend.confirm.go',
+            onConfirm: () => { game.ascend(); sfx('reforge') },
+          })}>{t('ascend.do')}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function WardPanel() {
+  useTicker(3)
+  const nf = useUI(s => s.settings.numberFormat)
+  const setModal = useUI(s => s.setModal)
+  const w = game.nextWardTier()
+  if (!w) return null
+  const reqs = game.wardRequirements()
+  const can = game.canAdvanceWard()
+  const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : String(v))
+  return (
+    <div className="ward-panel panel">
+      <div className="wp-head">
+        <Icon name="ward" size={16} />
+        <span className="eyebrow">{t('ward.eyebrow')}</span>
+        <span className="spacer" />
+        <Help title={t(w.nameKey)}>{t(w.descKey)}</Help>
+      </div>
+      <div className="wp-name serif">{t(w.nameKey)}</div>
+      <div className="wp-reqs">
+        {reqs.map(r => (
+          <div key={r.key} className={`wp-req ${r.ok ? 'ok' : ''}`}>
+            <span className="wp-req-text"><Icon name={r.ok ? 'check' : 'goal'} size={12} />{t(r.key, Object.fromEntries(Object.entries(r.params ?? {}).map(([k, v]) => [k, param(v)])))}</span>
+            {!r.ok && <div className="gauge thin"><i style={{ width: `${r.progress * 100}%` }} /></div>}
+          </div>
+        ))}
+      </div>
+      <button className="btn primary wp-go" disabled={!can} onClick={() => setModal({
+        kind: 'confirm', titleKey: 'ward.confirm.title', bodyKey: 'ward.confirm.body', params: { name: t(w.nameKey) }, confirmKey: 'ward.confirm.go',
+        onConfirm: () => { if (game.advanceWard()) sfx('star') },
+      })}>{t('ward.do')}</button>
+    </div>
+  )
+}
+
+function SkyGrid({ sky }: { sky: Sky }) {
+  if (sky === 'crown') {
+    return (
+      <g className="st-grid">
+        {[80, 150, 220, 290].map(r => <circle key={r} cx={500} cy={320} r={r} />)}
+        {Array.from({ length: 10 }, (_, i) => {
+          const a = Math.PI / 2 + (i * Math.PI * 2) / 10
+          return <line key={i} x1={500} y1={320} x2={500 + 300 * Math.cos(a)} y2={320 - 300 * Math.sin(a)} />
+        })}
+      </g>
+    )
+  }
+  return (
+    <g className="st-grid">
+      {[120, 220, 320, 420].map(r => <circle key={r} cx={500} cy={560} r={r} />)}
+      {Array.from({ length: 9 }, (_, i) => {
+        const a = Math.PI + (i * Math.PI) / 8
+        return <line key={i} x1={500} y1={560} x2={500 + 470 * Math.cos(a)} y2={560 + 470 * Math.sin(a)} />
+      })}
+    </g>
+  )
+}
+
 export function Stars() {
   useGameChange()
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const all = R.stars.all()
+  const skies = (['I', 'II', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
+  const [pick, setPick] = useState<Sky | null>(null)
+  const sky: Sky = pick && skies.includes(pick) ? pick : skies[skies.length - 1]
+  const all = R.stars.all().filter(x => (x.sky ?? 'I') === sky)
   const lit = new Set(s.stars)
-  const allLit = all.every(x => lit.has(x.id))
+  const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
+  const cur = SKY_CURRENCY[sky]
+  const showWard = !!game.nextWardTier() && sky === 'I' && (skyILit || s.life.reforges >= 2)
   return (
     <div className="view stars">
       <div className="st-chart">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="st-svg">
-          <g className="st-grid">
-            {[120, 220, 320, 420].map(r => <circle key={r} cx={500} cy={560} r={r} />)}
-            {Array.from({ length: 9 }, (_, i) => {
-              const a = Math.PI + (i * Math.PI) / 8
-              return <line key={i} x1={500} y1={560} x2={500 + 470 * Math.cos(a)} y2={560 + 470 * Math.sin(a)} />
-            })}
-          </g>
-          <g className="st-far">
-            {FAR.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={1.6} />)}
-            {[[0, 1], [1, 2], [1, 3], [0, 4], [2, 5], [3, 6]].map(([a, b], i) => <line key={i} x1={FAR[a][0]} y1={FAR[a][1]} x2={FAR[b][0]} y2={FAR[b][1]} />)}
-          </g>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
+          <SkyGrid sky={sky} />
+          {sky === 'I' && !showWard && (
+            <g className="st-far">
+              {FAR.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={1.6} />)}
+              {[[0, 1], [1, 2], [1, 3], [0, 4], [2, 5], [3, 6]].map(([a, b], i) => <line key={i} x1={FAR[a][0]} y1={FAR[a][1]} x2={FAR[b][0]} y2={FAR[b][1]} />)}
+            </g>
+          )}
           {all.flatMap(st => st.requires.map(q => {
             const a = R.stars.must(q)
             return <line key={`${q}-${st.id}`} x1={a.x} y1={a.y} x2={st.x} y2={st.y} className={`st-link ${lit.has(q) && lit.has(st.id) ? 'on' : lit.has(q) ? 'half' : ''}`} />
@@ -85,32 +187,44 @@ export function Stars() {
           {all.map(st => {
             const on = lit.has(st.id)
             const ready = game.starReady(st.id)
-            const afford = ready && s.res.stardust.gte(st.cost)
+            const afford = ready && (s.res[cur]?.gte(st.cost) ?? false)
             return (
               <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey)}
-                extra={!on ? <div className="mono" style={{ marginTop: 6 }}><ResGlyph id="stardust" size={12} /> {st.cost}</div> : undefined} />}>
+                extra={!on ? <div className="mono" style={{ marginTop: 6 }}><ResGlyph id={cur} size={12} /> {fmt(new Decimal(st.cost), nf)}</div> : undefined} />}>
                 <g data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
                   onClick={() => { if (game.lightStar(st.id)) sfx('star') }}>
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
                   <path d={`M${st.x},${st.y - 7} L${st.x + 1.6},${st.y - 1.6} L${st.x + 7},${st.y} L${st.x + 1.6},${st.y + 1.6} L${st.x},${st.y + 7} L${st.x - 1.6},${st.y + 1.6} L${st.x - 7},${st.y} L${st.x - 1.6},${st.y - 1.6}Z`} className="st-core" />
                   <text x={st.x} y={st.y + 24} className="st-label">{t(st.nameKey)}</text>
-                  {!on && <text x={st.x} y={st.y + 37} className="st-cost">{st.cost}</text>}
+                  {!on && <text x={st.x} y={st.y + 37} className="st-cost">{fmt(new Decimal(st.cost), nf)}</text>}
                 </g>
               </Tip>
             )
           })}
         </svg>
-        <Tip content={<TipBody title={t('stars.far')} body={t(allLit ? 'stars.far.open' : 'stars.far.help')} />}>
-          <div className="st-far-label"><span className="eyebrow">{t('stars.far')}</span></div>
-        </Tip>
+        {showWard ? <WardPanel /> : sky === 'I' && (
+          <Tip content={<TipBody title={t('stars.far')} body={t(game.nextWardTier() ? 'stars.far.help' : 'stars.far.next')} />}>
+            <div className="st-far-label"><span className="eyebrow">{t('stars.far')}</span></div>
+          </Tip>
+        )}
         <div className="st-header">
-          <div className="eyebrow">{t('stars.eyebrow')}</div>
-          <div className="st-title serif">{t('nav.stars')}</div>
-          <div className="st-dust mono"><ResGlyph id="stardust" size={16} /> {fmt(s.res.stardust, nf)}</div>
+          <div className="eyebrow">{t(`stars.sky.${sky}.eyebrow`)}</div>
+          <div className="st-title serif">{t(`stars.sky.${sky}`)}</div>
+          <div className={`st-dust mono ${cur}`}><ResGlyph id={cur} size={16} /> {fmt(s.res[cur] ?? new Decimal(0), nf)}</div>
+          {skies.length > 1 && (
+            <div className="st-skies">
+              {skies.map(k => (
+                <button key={k} className={`tab ${k === sky ? 'on' : ''}`} onClick={() => { setPick(k); sfx('tap') }}>{t(`stars.sky.${k}.short`)}</button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-      <ReforgePanel />
+      <div className="st-panels">
+        <ReforgePanel />
+        {s.ward >= 2 && <AscendPanel />}
+      </div>
     </div>
   )
 }

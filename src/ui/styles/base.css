@@ -40,6 +40,11 @@
   --earth: #bcc27e;
   --water: #72a9e4;
   --wind: #9fd9c8;
+  --steam: #d9b3c4;
+  --magma: #e0a35a;
+  --thunder: #a7b8f5;
+  --dust: #c9bc9a;
+  --crown: #f3d9a0;
   --insight: #b9a9ee;
   --stardust: #ede7d9;
   --mana: #e8c47a;
@@ -139,6 +144,7 @@ input, textarea, select { font: inherit; color: inherit; }
 }
 .chip.gold { color: var(--gold); border-color: var(--gold-a3); }
 .chip.ley { color: var(--ley); border-color: var(--ley-a3); }
+.chip.warn { color: var(--warn); border-color: rgba(233, 184, 114, 0.4); }
 
 .field {
   height: 26px; padding: 0 8px; border-radius: var(--r-1);

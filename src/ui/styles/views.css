@@ -99,7 +99,23 @@
 .st-title { font-size: 26px; letter-spacing: 0.3em; color: var(--text-0); margin: 4px 0 6px; }
 .st-dust { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--stardust); }
 
-.reforge { flex: none; width: 560px; max-width: calc(100% - 40px); margin: 0 auto 18px; }
+.st-panels { flex: none; display: flex; justify-content: center; gap: 16px; padding: 0 20px 18px; }
+.reforge { flex: 0 1 560px; min-width: 0; }
+.st-panels .reforge.ascend { flex-basis: 520px; }
+.as-req { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+.as-req.ok { color: var(--text-1); }
+.as-req.ok svg { color: var(--ok); }
+.rf-num.crown, .st-dust.crown { color: var(--crown); }
+.st-skies { display: flex; gap: 4px; margin-top: 14px; }
+.ward-panel { position: absolute; top: 28px; right: 32px; width: 280px; padding: 12px 14px 14px; }
+.wp-head { display: flex; align-items: center; gap: 8px; color: var(--gold); }
+.wp-name { font-size: 17px; letter-spacing: 0.18em; color: var(--text-0); margin: 8px 0 10px; }
+.wp-reqs { display: flex; flex-direction: column; gap: 9px; }
+.wp-req { display: flex; flex-direction: column; gap: 5px; }
+.wp-req-text { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-1); }
+.wp-req.ok .wp-req-text { color: var(--text-2); }
+.wp-req.ok svg { color: var(--ok); }
+.wp-go { width: 100%; margin-top: 14px; }
 .rf-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line-soft); color: var(--gold); }
 .rf-title { font-size: 15px; letter-spacing: 0.2em; color: var(--text-0); }
 .rf-body { display: flex; gap: 20px; padding: 14px 16px 16px; }

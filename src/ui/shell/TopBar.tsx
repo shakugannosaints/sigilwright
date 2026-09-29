@@ -1,3 +1,4 @@
+import { ELEMENTS } from '../../core/sigil/types'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { fmt, fmtRate } from '../../core/math/format'
@@ -50,7 +51,7 @@ export function TopBar() {
   const setModal = useUI(s => s.setModal)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const shown = ['fire', 'earth', 'water', 'wind'].filter(e => s.res[e]?.gt(0) || game.rate(e) > 0)
+  const shown = ELEMENTS.filter(e => s.res[e]?.gt(0) || game.rate(e) > 0)
   const canReforge = game.canReforge()
   const codexNew = view !== 'codex' && game.codexNews().length > 0
   return (
@@ -74,6 +75,7 @@ export function TopBar() {
         {shown.map(e => <ResItem key={e} id={e} />)}
         {(s.res.insight.gt(0) || game.rate('insight') > 0) && <ResItem id="insight" />}
         {(s.res.stardust.gt(0) || s.life.reforges > 0) && <ResItem id="stardust" />}
+        {(s.res.crown?.gt(0) || s.life.ascensions > 0) && <ResItem id="crown" />}
       </div>
       <div className="tb-right">
         {canReforge && (

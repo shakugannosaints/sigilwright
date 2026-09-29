@@ -441,6 +441,48 @@ add('star.', {
 })
 add('ascend.', {'name': '升阶'})
 
+
+# ── Round 4 UI: star skies, ward, ascension, trials, forge, fusion ──
+add('stat.', {'fire': '炎产出', 'earth': '磐产出', 'water': '潮产出', 'wind': '岚产出'})
+add('stars.', {
+ 'far.next': '更远的天区，将随下一次界环晋阶显现。',
+ 'sky.I': '第一星座', 'sky.I.eyebrow': 'Astra · I', 'sky.I.short': '初天',
+ 'sky.II': '第二星座', 'sky.II.eyebrow': 'Astra · II', 'sky.II.short': '次天',
+ 'sky.crown': '冕环', 'sky.crown.eyebrow': 'Corona', 'sky.crown.short': '冕环',
+})
+add('ward.', {
+ '2': '二阶界环', '2.desc': '界环晋阶为二阶：开放第二星座、试炼、熔合术与五条新阵律。晋阶本身保留全部进度。',
+ 'eyebrow': '界环晋阶', 'do': '晋阶',
+ 'req.stars': '点亮第一星座 {n} 颗星', 'req.design': '拥有品质 P ≥ {p} 的生成阵', 'req.mana': '本轮累计魔力 {n}',
+ 'confirm.title': '晋阶界环', 'confirm.body': '界环将晋阶为「{name}」。当前进度全部保留，新的星座、试炼与阵律随之开放。', 'confirm.go': '晋阶',
+})
+add('ascend.', {
+ 'help': '升阶把本轮化为冕晶。资源、星尘、工坊与星炉升级、第一与第二星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。',
+ 'need': '条件', 'req.gate': '点亮「{name}」', 'req.mana': '本轮累计魔力 {n}', 'gain': '可得冕晶', 'do': '升阶',
+ 'confirm.title': '升阶', 'confirm.body': '升阶将获得 {n} 冕晶。资源、星尘、升级、第一与第二星座和精研重新开始；法阵、研究、阵律、手法与试炼纪录保留。', 'confirm.go': '升阶',
+})
+add('trial.', {
+ 'light': '轻阵', 'light.desc': '承载固定为 4，绘制一个生成阵。最高品质 P 提高全部法阵的产出。',
+ 'lines': '线律', 'lines.desc': '只用线段与射线绘制一个生成阵。最高品质 P 提高岚的产出。',
+ 'single': '独核', 'single.desc': '绘制恰好含一个阵核的生成阵。最高品质 P 提高灵感产出。',
+ 'ten': '十笔', 'ten.desc': '用至多 10 个图形绘制一个生成阵。最高品质 P 提高凝华效率。',
+ 'circles': '纯圆', 'circles.desc': '只用圆绘制一个增幅阵。最高品质 P 提高增幅阵吞吐。',
+ 'rule.capacity': '承载 {n}', 'rule.prims': '图元：{list}', 'rule.shapes': '图形 ≤ {n}', 'rule.cores': '阵核 = {n}',
+ 'rule.generator': '生成阵', 'rule.amplifier': '增幅阵',
+ 'issue.prims': '请只使用规定的图元', 'issue.shapes': '图形数量需在 {n} 个以内', 'issue.cores': '需要恰好 {n} 个阵核（衍生阵核另计）',
+ 'issue.generator': '需要一个生成阵：放入至少一个阵核', 'issue.amplifier': '需要一个增幅阵：去掉全部阵核即可',
+ 'score': '当前品质', 'record': '纪录', 'submit': '提交纪录', 'exit': '离开试炼', 'enter': '进入试炼', 'none': '待挑战',
+})
+add('codex.', {
+ 'tab.trials': '试炼',
+ 'help.trials': '试炼给出固定的约束。在约束内绘制法阵并提交，品质 P 的最高纪录转化为一项永久加成：1 + 系数 × log₂(1 + P / 参考值)。纪录跨越重铸与升阶保留，随时可以刷新。',
+})
+add('toast.', {
+ 'trial': '试炼纪录 · {name} P {p}', 'ward': '界环晋阶 · {name}', 'ward.body': '第二星座、试炼与新的阵律已经开放。',
+ 'ascend': '升阶完成 · 冕晶 +{n}',
+})
+add('up.', {'tab.forge': '星炉', 'forge.help': '以星尘购买。星炉升级跨越重铸保留，升阶时重新开始。', 'familiars': '使魔'})
+add('bp.', {'fusion.recipe': '{a} + {b} → {c}'})
 for k in ['rs.rotcopy', 'rs.rotcopy.desc', 'rs.concentric', 'rs.concentric.desc', 'rs.mirrorTool', 'rs.mirrorTool.desc',
           'rs.orbit', 'rs.orbit.desc', 'rs.symbrush', 'rs.symbrush.desc', 'rs.vesica', 'rs.vesica.desc',
           'rs.anchor', 'rs.anchor.desc', 'rs.junction', 'rs.junction.desc',

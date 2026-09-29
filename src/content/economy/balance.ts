@@ -94,11 +94,11 @@ export const BAL = {
       k: { base: 60, growth: 4, eff: 0.02, max: 10 },
     },
     stars: [200, 600, 2e3, 6e3, 2e4, 6e4, 2e5, 1e6, 5e6, 2e7, 1e8, 1e9],
-    crownStars: [1, 2, 2, 3, 3, 5, 5, 8, 8, 12],
+    crownStars: [3, 5, 8, 12, 18, 25, 35, 50, 70, 100],
     clockDrop: 0.95,
     trials: { light: 0.5, lines: 0.3, single: 1, ten: 2, circles: 1 },
-    ascend: { threshold: 1e30, offset: 29, pow: 1.5 },
+    ascend: { threshold: 1e34, offset: 33, pow: 1.5 },
     /** Stardust gain × (1 + lifetime crown)^crownPow. */
-    crownPow: 0.7,
+    crownPow: 0.6,
   },
 } as const

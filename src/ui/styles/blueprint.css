@@ -125,3 +125,13 @@
 
 .react-flow__attribution { background: none !important; padding: 2px 6px !important; margin: 0 0 4px 0 !important; }
 .react-flow__attribution a { color: var(--text-3) !important; font-size: 9px; letter-spacing: 0.04em; }
+
+.up-fams { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--line-soft); }
+.up-fams .eyebrow { width: 100%; margin-bottom: 2px; }
+.up-fam.wide { width: auto; border-radius: 12px; padding: 0 9px; gap: 6px; display: inline-flex; align-items: center; font-size: 12px; }
+
+.bpn-recipes { display: flex; gap: 4px; padding: 8px 12px 4px; }
+.bpn-recipe { width: 28px; height: 24px; display: grid; place-items: center; border-radius: var(--r-1); border: 1px solid var(--line-soft); opacity: 0.55; transition: opacity var(--t-fast), border-color var(--t-fast); }
+.bpn-recipe:hover { opacity: 0.9; }
+.bpn-recipe.on { opacity: 1; border-color: var(--gold-a3); background: var(--gold-a1); }
+.bpn-fuse { display: flex; align-items: center; gap: 5px; padding: 6px 12px 12px; font-size: 13px; }

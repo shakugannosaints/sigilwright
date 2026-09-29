@@ -86,6 +86,18 @@ const P: Record<string, string> = {
   moon: 'M18 14.5A7 7 0 0 1 9.5 6a7 7 0 1 0 8.5 8.5Z',
   command: 'M5 7l4 5-4 5M11 17h8',
   grid: 'M4 4h16v16H4ZM4 12h16M12 4v16',
+  interstice: poly(3, 8.6, -Math.PI / 2) + poly(3, 8.6, Math.PI / 2),
+  chamber: circ(8.6) + tri(4.6, 12, 12.6),
+  chain: circ(9) + poly(3, 9, -Math.PI / 2) + circ(4.5) + poly(3, 4.5, Math.PI / 2),
+  concord: circ(3.4, 12, 6.5) + circ(3.4, 6.8, 15.5) + circ(3.4, 17.2, 15.5),
+  confluence: circ(6, 9, 12) + circ(6, 15, 12) + 'M6.4 12h.01M17.6 12h.01',
+  fusion: circ(5.5, 8.5, 13) + circ(5.5, 15.5, 13) + 'M12 3.5v4M10 5.5h4',
+  resonance: 'M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0',
+  trial: 'M6 21V4M6 4h11l-2.5 4L17 12H6',
+  ward: circ(9) + circ(6.2),
+  crown: 'M4 17l1.5-9 4.5 4 2-6 2 6 4.5-4L20 17ZM4 20h16',
+  ascend: 'M12 20V6M7 11l5-5 5 5M4 20h16',
+  forge: star(8, 3, 8.6),
 }
 
 export type IconName = keyof typeof P | string

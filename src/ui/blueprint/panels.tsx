@@ -115,22 +115,42 @@ function UpgradeRow({ id }: { id: string }) {
 export function Upgrades() {
   useTicker(4)
   useGameChange()
-  const [tab, setTab] = useState<'workshop' | 'element'>('workshop')
+  type G = 'workshop' | 'element' | 'forge'
+  const [tab, setTab] = useState<G>('workshop')
   const visible = R.upgrades.all().filter(u => u.visible(game.state)).sort((a, b) => a.order - b.order)
-  const groups = { workshop: visible.filter(u => u.group === 'workshop'), element: visible.filter(u => u.group === 'element') }
-  const hasEl = groups.element.length > 0
-  const list = tab === 'element' && hasEl ? groups.element : groups.workshop
+  const groups: Record<G, typeof visible> = {
+    workshop: visible.filter(u => u.group === 'workshop'),
+    element: visible.filter(u => u.group === 'element'),
+    forge: visible.filter(u => u.group === 'forge'),
+  }
+  const tabs = (['workshop', 'element', 'forge'] as G[]).filter(g => g === 'workshop' || groups[g].length > 0)
+  const cur: G = tabs.includes(tab) ? tab : 'workshop'
+  const fams = R.familiars.all().filter(f => !f.upgrade && game.hasGrant(f.grant))
   return (
     <aside className="bp-upgrades panel">
       <div className="panel-title">
-        <button className={`tab ${tab === 'workshop' || !hasEl ? 'on' : ''}`} onClick={() => setTab('workshop')}>{t('up.tab.workshop')}</button>
-        {hasEl && <button className={`tab ${tab === 'element' ? 'on' : ''}`} onClick={() => setTab('element')}>{t('up.tab.element')}</button>}
+        {tabs.map(g => <button key={g} className={`tab ${cur === g ? 'on' : ''}`} onClick={() => setTab(g)}>{t(`up.tab.${g}`)}</button>)}
         <span className="spacer" />
-        <Help title={t('up.title')}>{t('up.help')}</Help>
+        <Help title={t(cur === 'forge' ? 'up.tab.forge' : 'up.title')}>{t(cur === 'forge' ? 'up.forge.help' : 'up.help')}</Help>
       </div>
       <div className="up-list scroll">
-        {list.map(u => <UpgradeRow key={u.id} id={u.id} />)}
+        {groups[cur].map(u => <UpgradeRow key={u.id} id={u.id} />)}
       </div>
+      {fams.length > 0 && (
+        <div className="up-fams">
+          <span className="eyebrow">{t('up.familiars')}</span>
+          {fams.map(f => {
+            const on = game.state.familiars[f.id] !== false
+            return (
+              <Tip key={f.id} content={<TipBody title={t(f.nameKey)} body={t(f.descKey)} />}>
+                <button className={`up-fam wide ${on ? 'on' : ''}`} onClick={() => { game.state.familiars[f.id] = !on; game.invalidate('flow'); sfx('toggle') }}>
+                  <Icon name="moon" size={13} /><span>{t(f.nameKey)}</span>
+                </button>
+              </Tip>
+            )
+          })}
+        </div>
+      )}
     </aside>
   )
 }

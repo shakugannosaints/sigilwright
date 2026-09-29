@@ -10,6 +10,7 @@ import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
 import { ActionBar } from './ActionBar'
 import { AnalysisPanel } from './AnalysisPanel'
+import { TrialBar } from './TrialBar'
 import { CommandBar, PropsPanel, Toolbar } from './Tools'
 import { Icon } from '../kit/Icon'
 import { Tip } from '../kit/Tip'
@@ -118,7 +119,8 @@ export function Studio() {
     setFitTick(x => x + 1)
   }, [nonce, want, setModal])
 
-  const analysis = useMemo(() => game.analyzeDoc(st.doc), [st.doc, game.ctx()])
+  const trialRes = useMemo(() => (st.trial ? game.trialCheck(st.trial, st.doc) : undefined), [st.trial, st.doc, game.ctx()])
+  const analysis = useMemo(() => trialRes?.a ?? game.analyzeDoc(st.doc), [trialRes, st.doc, game.ctx()])
 
   // Discovery + geometry voicing
   const prevSym = useRef(1)
@@ -215,6 +217,7 @@ export function Studio() {
           <Toolbar />
           <ActionBar analysis={analysis} />
           <PropsPanel />
+          {st.trial && trialRes && <TrialBar id={st.trial} res={trialRes} />}
           <CommandBar onAction={onAction} />
         </div>
         <AnalysisPanel analysis={analysis} />

@@ -1,9 +1,9 @@
 import { memo, useMemo } from 'react'
 import { R } from '../../core/registry'
-import type { Curve, FeatureShape, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+import { ELEMENTS, type Curve, type FeatureShape, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 
-export const ELEMENT_COLOR: Record<string, string> = { fire: 'var(--fire)', earth: 'var(--earth)', water: 'var(--water)', wind: 'var(--wind)' }
+export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
 const f = (x: number) => (Math.abs(x) < 1e-9 ? '0' : x.toFixed(5))
 

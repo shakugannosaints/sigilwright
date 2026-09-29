@@ -36,6 +36,17 @@ export function useGameToasts(): void {
           ui().toast({ tone: 'ley', titleKey: `toast.unlock.${what}`, bodyKey: `toast.unlock.${what}.body`, action: { labelKey: 'toast.view', run: () => ui().setView('blueprint') } })
           sfx('discover')
         }),
+        game.bus.on('trial:record', ({ id, score }) => {
+          const d = R.trials.get(id)
+          ui().toast({ tone: 'gold', titleKey: 'toast.trial', params: { name: d ? t(d.nameKey) : id, p: score >= 100 ? score.toFixed(0) : score.toFixed(2) } })
+        }),
+        game.bus.on('ward:advance', ({ tier }) => {
+          ui().toast({ tone: 'gold', titleKey: 'toast.ward', bodyKey: 'toast.ward.body', params: { name: t(`ward.${tier}`) }, ttl: 9000, action: { labelKey: 'toast.view', run: () => ui().setView('stars') } })
+          sfx('star')
+        }),
+        game.bus.on('ascend', ({ gain }) => {
+          ui().toast({ tone: 'gold', titleKey: 'toast.ascend', params: { n: fmt(gain, ui().settings.numberFormat) } })
+        }),
         game.bus.on('reforge', ({ gain }) => {
           ui().toast({ tone: 'gold', titleKey: 'toast.reforge', params: { n: fmt(gain, ui().settings.numberFormat) } })
         }),
