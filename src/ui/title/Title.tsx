@@ -76,7 +76,7 @@ export function Title() {
         </div>
       </div>
       <div className="ts-foot">
-        <span className="mono faint">v0.1 · {t('title.build')}</span>
+        <span className="mono faint">v0.5 · {t('title.build')}</span>
         <span className="spacer" />
         <button className="btn ghost sm" onClick={() => setModal({ kind: 'settings' })}><Icon name="settings" size={14} />{t('settings.title')}</button>
       </div>

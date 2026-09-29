@@ -182,7 +182,7 @@ add('stats.', {'playTime': '游玩时长', 'runTime': '本轮时长', 'reforges'
 add('offline.', {'title': '离线期间', 'capped': '已达时长上限', 'ok': '收下', 'cap': '离线时长上限'})
 add('share.', {'title': '分享码', 'copy': '复制', 'copied': '已复制', 'import': '导入阵图', 'import.placeholder': '粘贴阵图分享码',
  'import.do': '导入', 'import.bad': '请检查分享码是否完整', 'import.done': '已导入「{name}」'})
-add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '最小可玩版本'})
+add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第二章 · 构型'})
 add('toast.', {'aware': '察觉未知共鸣', 'aware.body': '「{name}」已在阵律典中显现', 'mastered': '掌握阵律 · {name}', 'named': '发现具名阵 · {name}',
  'unlock.altar': '灵感石台接入地脉', 'unlock.altar.body': '把元素引入石台，即可提炼灵感、开启研究', 'view': '查看', 'reforge': '重铸完成 · 星尘 +{n}'})
 add('cmd.', {
