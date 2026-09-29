@@ -163,7 +163,8 @@ export function Stars() {
   const s = game.state
   const skies = (['I', 'II', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
   const [pick, setPick] = useState<Sky | null>(null)
-  const sky: Sky = pick && skies.includes(pick) ? pick : skies[skies.length - 1]
+  const work = skies.filter(k => k !== 'crown')
+  const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'
   const all = R.stars.all().filter(x => (x.sky ?? 'I') === sky)
   const lit = new Set(s.stars)
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))

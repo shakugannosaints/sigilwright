@@ -89,7 +89,7 @@
 .st-star.on .st-core { fill: var(--gold); stroke: var(--gold); }
 .st-halo { fill: rgba(232, 196, 122, 0.12); stroke: none; }
 .st-star:hover .st-core { stroke: var(--gold); }
-.st-star.locked { opacity: 0.45; }
+.st-star.locked { opacity: 0.62; }
 @keyframes star-ready { 50% { fill: rgba(232, 196, 122, 0.3); } }
 .st-label { font-family: var(--f-serif); font-size: 11px; letter-spacing: 0.14em; fill: var(--text-2); text-anchor: middle; }
 .st-star.on .st-label { fill: var(--text-0); }
