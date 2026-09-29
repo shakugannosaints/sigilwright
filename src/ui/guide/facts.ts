@@ -1,0 +1,16 @@
+/** Transient facts the onboarding guide listens for (e.g. `undo`, `handle`, `ack:<step>`). */
+const facts = new Set<string>()
+const listeners = new Set<() => void>()
+
+export function guideFact(name: string): void {
+  if (facts.has(name)) return
+  facts.add(name)
+  for (const l of listeners) l()
+}
+
+export const hasGuideFact = (name: string): boolean => facts.has(name)
+
+export function onGuideFact(fn: () => void): () => void {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}

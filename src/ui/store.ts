@@ -13,6 +13,7 @@ export interface Settings {
   uiScale: number
   numberFormat: NumberFormat
   geometrySound: boolean
+  guide: boolean
 }
 
 export interface Toast {
@@ -26,7 +27,7 @@ export interface Toast {
 }
 
 const SETTINGS_KEY = 'sigilwright.settings.v1'
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true }
 
 function loadSettings(): Settings {
   try {

@@ -33,6 +33,7 @@
 .tb-tab.on::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: -1px; height: 1px; background: var(--gold); }
 .tb-dot { position: absolute; top: 14px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--ley); box-shadow: 0 0 6px var(--ley-a3); }
 .tab .tb-dot { position: relative; top: -6px; right: -3px; display: inline-block; }
+.new-dot { display: inline-block; width: 5px; height: 5px; margin-left: 6px; border-radius: 50%; background: var(--ley); box-shadow: 0 0 6px var(--ley-a3); vertical-align: middle; flex: none; }
 .tb-res { flex: 1; display: flex; align-items: center; justify-content: center; gap: 18px; min-width: 0; }
 .res-item { display: flex; align-items: center; gap: 7px; cursor: default; }
 .res-nums { display: flex; flex-direction: column; line-height: 1.15; }
@@ -124,3 +125,44 @@
 .off-time { font-size: 20px; margin: 0 0 12px; color: var(--gold); }
 .off-gains { display: flex; flex-direction: column; gap: 2px; }
 .off-row { display: flex; align-items: center; gap: 10px; height: 34px; border-bottom: 1px solid var(--line-soft); }
+
+/* ── Guide ─────────────────────────────────────────────────── */
+.guide-bar {
+  position: fixed; left: 50%; top: calc(var(--topbar-h) + 10px); transform: translateX(-50%); z-index: 720;
+  display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 6px 0 12px; max-width: min(620px, calc(100vw - 720px));
+  border-radius: 999px; overflow: hidden; animation: gb-in 320ms var(--ease); zoom: 1;
+}
+.guide-bar.min { gap: 6px; padding: 0 12px; cursor: pointer; color: var(--text-1); max-width: none; }
+.guide-bar.min:hover { color: var(--text-0); }
+.guide-bar .gb-mark { color: var(--ley); flex: none; }
+.gb-count { font-size: 11px; color: var(--text-2); flex: none; }
+.gb-goal { font-size: 13px; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.gb-prog { font-size: 11.5px; color: var(--gold); flex: none; }
+.gb-btn { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }
+.gb-btn:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.06); }
+.gb-line { position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--gold); opacity: 0.55; transform-origin: left center; transition: transform 400ms var(--ease); }
+@keyframes gb-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.has-goal .toasts { top: calc(var(--topbar-h) + 54px); }
+.view-studio .toasts { top: calc(var(--topbar-h) + 60px); }
+
+.guide-halo {
+  position: fixed; z-index: 710; pointer-events: none; border-radius: 9px;
+  border: 1px solid var(--ley); box-shadow: 0 0 0 3px rgba(111, 227, 255, 0.07), 0 0 18px rgba(111, 227, 255, 0.12);
+  animation: halo-breathe 2.6s ease-in-out infinite;
+}
+@keyframes halo-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.reduce-motion .guide-halo { animation: none; opacity: 0.8; }
+.guide-tip {
+  position: fixed; z-index: 730; width: max-content; max-width: 288px; padding: 10px 12px 10px 14px;
+  border-color: rgba(111, 227, 255, 0.28); animation: guide-tip-in 240ms var(--ease); zoom: 1;
+}
+.guide-tip .gt-text { font-size: 13px; line-height: 1.6; color: var(--text-0); padding-right: 16px; }
+.guide-tip .gt-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+.guide-tip .gt-close { position: absolute; top: 7px; right: 7px; width: 18px; height: 18px; display: grid; place-items: center; color: var(--text-2); border-radius: 50%; }
+.guide-tip .gt-close:hover { color: var(--text-0); }
+.gt-arrow { position: absolute; width: 9px; height: 9px; background: inherit; border: inherit; border-width: 0; transform: rotate(45deg); }
+.side-bottom .gt-arrow { top: -5px; margin-left: -4.5px; border-left-width: 1px; border-top-width: 1px; }
+.side-top .gt-arrow { bottom: -5px; margin-left: -4.5px; border-right-width: 1px; border-bottom-width: 1px; }
+.side-right .gt-arrow { left: -5px; margin-top: -4.5px; border-left-width: 1px; border-bottom-width: 1px; }
+.side-left .gt-arrow { right: -5px; margin-top: -4.5px; border-right-width: 1px; border-top-width: 1px; }
+@keyframes guide-tip-in { from { opacity: 0; } to { opacity: 1; } }

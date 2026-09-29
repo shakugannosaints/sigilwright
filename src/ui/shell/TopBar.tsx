@@ -52,7 +52,7 @@ export function TopBar() {
   const s = game.state
   const shown = ['fire', 'earth', 'water', 'wind'].filter(e => s.res[e]?.gt(0) || game.rate(e) > 0)
   const canReforge = game.canReforge()
-  const auraRules = Object.entries(s.rules).filter(([, st]) => st === 'aware').length
+  const codexNew = view !== 'codex' && game.codexNews().length > 0
   return (
     <header className="topbar">
       <div className="tb-brand">
@@ -61,11 +61,11 @@ export function TopBar() {
       </div>
       <nav className="tb-nav">
         {NAV.filter(n => n.visible()).map(n => (
-          <button key={n.view} className={`tb-tab ${view === n.view ? 'on' : ''}`}
+          <button key={n.view} data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
             onClick={() => { sfx('tap'); n.view === 'studio' ? openStudio(useUI.getState().studioDesign) : setView(n.view) }}>
             <Icon name={n.icon} size={16} />
             <span>{t(n.key)}</span>
-            {n.view === 'codex' && auraRules > 0 && <i className="tb-dot" />}
+            {n.view === 'codex' && codexNew && <i className="tb-dot" />}
           </button>
         ))}
       </nav>
@@ -78,7 +78,7 @@ export function TopBar() {
       <div className="tb-right">
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(game.reforgeGain(), nf) })} />}>
-            <button className={`btn primary sm tb-reforge ${view === 'stars' ? 'on' : ''}`} onClick={() => { sfx('tap'); setView('stars') }}>
+            <button data-guide="reforge" className={`btn primary sm tb-reforge ${view === 'stars' ? 'on' : ''}`} onClick={() => { sfx('tap'); setView('stars') }}>
               <Icon name="reforge" size={14} /> {t('reforge.name')} <span className="mono">+{fmt(game.reforgeGain(), nf)}</span>
             </button>
           </Tip>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
@@ -27,7 +27,7 @@ function Cost({ cost }: { cost: Record<string, number | { toString(): string }> 
   )
 }
 
-function ResearchTree({ onPick, picked }: { onPick: (id: string) => void; picked?: string }) {
+function ResearchTree({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
   useTicker(4)
   const all = R.research.all()
   const cols = Math.max(...all.map(r => r.col)) + 1
@@ -52,11 +52,11 @@ function ResearchTree({ onPick, picked }: { onPick: (id: string) => void; picked
         const afford = ready && game.canAfford(r.cost)
         const cls = done ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
         return (
-          <button key={r.id} className={`cx-node ${cls} ${picked === r.id ? 'picked' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
+          <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${picked === r.id ? 'picked' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
             onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}>
             {visible ? (
               <>
-                <div className="cx-node-head"><Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>{done && <Icon name="check" size={14} className="cx-check" />}</div>
+                <div className="cx-node-head"><Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>{done && <Icon name="check" size={14} className="cx-check" />}{!done && fresh.has(`r:${r.id}`) && <i className="new-dot" />}</div>
                 {!done && <Cost cost={r.cost} />}
                 {done && <span className="cx-done-label">{t('codex.researched')}</span>}
               </>
@@ -110,7 +110,7 @@ function ResearchDetail({ id }: { id?: string }) {
   )
 }
 
-function RuleCards({ onPick, picked }: { onPick: (id: string) => void; picked?: string }) {
+function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
   const phases = ['core', 'structure', 'global', 'load'] as const
   return (
     <div className="cx-rules">
@@ -125,7 +125,7 @@ function RuleCards({ onPick, picked }: { onPick: (id: string) => void; picked?: 
                 <button key={r.id} className={`cx-rule ${st} ${picked === r.id ? 'picked' : ''}`} onClick={() => onPick(r.id)}>
                   <Icon name={known ? r.icon : 'sigil'} size={20} />
                   <span className="serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</span>
-                  <span className={`cx-rule-state ${st}`}>{t(`codex.state.${st}`)}</span>
+                  <span className={`cx-rule-state ${st}`}>{t(`codex.state.${st}`)}{fresh.has(`rule:${r.id}`) && <i className="new-dot" />}</span>
                 </button>
               )
             })}
@@ -169,7 +169,7 @@ function namedDoc(id: string): SigilDoc {
   return d
 }
 
-function NamedAtlas() {
+function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   return (
     <div className="cx-named">
       {R.named.all().map(n => {
@@ -178,7 +178,7 @@ function NamedAtlas() {
         return (
           <div key={n.id} className={`cx-named-card panel ${found ? 'found' : ''}`}>
             <div className="cx-named-fig">{found ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
-            <div className="cx-named-name serif">{found ? t(n.nameKey) : t('codex.named.unknown')}</div>
+            <div className="cx-named-name serif">{found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
             {found ? <div className="cx-named-bonus mono">{t(n.bonusKey)}</div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
             <p className="cx-flavor serif">{t(found ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
           </div>
@@ -189,7 +189,7 @@ function NamedAtlas() {
 }
 
 export function Codex() {
-  useGameChange()
+  const gv = useGameChange()
   const focus = useUI(s => s.codexFocus)
   const [tab, setTab] = useState<Tab>('research')
   const [picked, setPicked] = useState<string | undefined>()
@@ -202,23 +202,36 @@ export function Codex() {
     } else if (R.research.get(focus)) { setTab('research'); setPicked(focus) }
     useUI.setState({ codexFocus: undefined })
   }, [focus])
-  const aware = useMemo(() => Object.values(game.state.rules).filter(s => s === 'aware').length, [game.state.rules, tab])
+  // Opening the codex clears the navigation badge. Entries that were new during this
+  // visit stay marked until the codex closes; tab dots lead to the tabs holding them.
+  const [fresh, setFresh] = useState<Set<string>>(() => new Set())
+  const [unvisited, setUnvisited] = useState<Set<Tab>>(() => new Set())
+  useEffect(() => {
+    const keys = game.codexNews()
+    if (!keys.length) return
+    const tabs = new Set<Tab>()
+    for (const k of (['research', 'rules', 'named'] as Tab[])) if (game.codexNews(k).length) tabs.add(k)
+    setFresh(f => new Set([...f, ...keys]))
+    setUnvisited(u => { const n = new Set([...u, ...tabs]); n.delete(tab); return n })
+    game.markSeen(keys)
+  }, [gv])
+  useEffect(() => setUnvisited(u => { if (!u.has(tab)) return u; const n = new Set(u); n.delete(tab); return n }), [tab])
   return (
     <div className="view codex">
       <div className="cx-main">
         <div className="cx-tabs">
           {(['research', 'rules', 'named'] as Tab[]).map(k => (
             <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); sfx('tap') }}>
-              {t(`codex.tab.${k}`)}{k === 'rules' && aware > 0 && <i className="tb-dot" />}
+              {t(`codex.tab.${k}`)}{k !== tab && unvisited.has(k) && <i className="tb-dot" />}
             </button>
           ))}
           <span className="spacer" />
           <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
         <div className="cx-body scroll">
-          {tab === 'research' && <ResearchTree onPick={setPicked} picked={picked} />}
-          {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} />}
-          {tab === 'named' && <NamedAtlas />}
+          {tab === 'research' && <ResearchTree onPick={setPicked} picked={picked} fresh={fresh} />}
+          {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} fresh={fresh} />}
+          {tab === 'named' && <NamedAtlas fresh={fresh} />}
         </div>
       </div>
       {tab !== 'named' && (

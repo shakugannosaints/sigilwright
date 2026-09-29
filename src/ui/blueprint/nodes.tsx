@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { create } from 'zustand'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
 import { ELEMENTS, type ElementId } from '../../core/sigil/types'
@@ -30,8 +31,8 @@ function useNode(id: string) {
   return { node: game.state.blueprint.nodes.find(n => n.id === id), flow: game.flow.nodes.get(id) }
 }
 
-function Frame({ selected, inactive, kind, children, onDoubleClick }: { selected?: boolean; inactive?: boolean; kind: string; children: React.ReactNode; onDoubleClick?: () => void }) {
-  return <div className={`bp-node ${kind} ${selected ? 'sel' : ''} ${inactive ? 'inactive' : ''}`} onDoubleClick={onDoubleClick}>{children}</div>
+function Frame({ selected, inactive, kind, guide, children, onDoubleClick }: { selected?: boolean; inactive?: boolean; kind: string; guide?: string; children: React.ReactNode; onDoubleClick?: () => void }) {
+  return <div data-guide={guide} className={`bp-node ${kind} ${selected ? 'sel' : ''} ${inactive ? 'inactive' : ''}`} onDoubleClick={onDoubleClick}>{children}</div>
 }
 
 export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) {
@@ -49,7 +50,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const ins = ports.filter(p => p.dir === 'in')
   const amp = a.kind === 'amplifier'
   return (
-    <Frame kind={amp ? 'sigil amp' : 'sigil'} selected={selected} inactive={!active} onDoubleClick={() => openStudio(node.design)}>
+    <Frame kind={amp ? 'sigil amp' : 'sigil'} guide="node-sigil" selected={selected} inactive={!active} onDoubleClick={() => openStudio(node.design)}>
       <div className="bpn-head">
         <span className="bpn-title serif">{d.name}</span>
         <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(amp ? 'studio.kind.amplifier' : 'studio.kind.generator')}</span>
@@ -90,7 +91,7 @@ export const CondenserNode = memo(function CondenserNode({ data, selected }: Nod
   const nf = useUI(s => s.settings.numberFormat)
   const def = R.nodes.must('condenser')
   return (
-    <Frame kind="system condenser" selected={selected}>
+    <Frame kind="system condenser" guide="node-condenser" selected={selected}>
       <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
         <div className="bpn-head"><Icon name="condenser" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
       </Tip>
@@ -110,7 +111,7 @@ export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) 
   const def = R.nodes.must('altar')
   const kinds = flow?.info.kinds ?? 0
   return (
-    <Frame kind="system altar" selected={selected}>
+    <Frame kind="system altar" guide="node-altar" selected={selected}>
       <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
         <div className="bpn-head"><Icon name="altar" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
       </Tip>
@@ -159,10 +160,25 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
 
 export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode }
 
+// ── Edge hover + cut ─────────────────────────────────────────────
+const useEdgeUI = create<{ hover?: string }>(() => ({}))
+let leaveTimer = 0
+export const edgeHover = {
+  enter(id: string) { window.clearTimeout(leaveTimer); if (useEdgeUI.getState().hover !== id) useEdgeUI.setState({ hover: id }) },
+  leave(id: string) {
+    window.clearTimeout(leaveTimer)
+    leaveTimer = window.setTimeout(() => { if (useEdgeUI.getState().hover === id) useEdgeUI.setState({ hover: undefined }) }, 280)
+  },
+}
+/** Set by the blueprint canvas so edge controls share its undo stack. */
+export const edgeActions = { cut: (_id: string) => {} }
+
 export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, selected }: EdgeProps) {
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const reduce = useUI(s => s.settings.reduceMotion)
+  const hover = useEdgeUI(s => s.hover === id)
+  const show = hover || !!selected
   const f = game.flow.links.get(id)
   const total = f ? flowTotal(f) : 0
   const el = dominant(f)
@@ -172,11 +188,15 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const speed = Math.max(0.6, 3.2 - Math.log10(1 + total) * 0.5)
   return (
     <>
-      <BaseEdge id={id} path={path} style={{ stroke: color, strokeOpacity: selected ? 0.95 : 0.45, strokeWidth: width }} />
+      <BaseEdge id={id} path={path} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 0.95 : 0.45, strokeWidth: width }} />
       {total > 0 && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s` }} />}
       <EdgeLabelRenderer>
-        <div className={`bp-edge-label mono ${selected ? 'show' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${lx}px, ${ly}px)` }}>
-          {fmt(total, nf, true)}/s
+        <div className={`bp-edge-ctl nodrag nopan ${show ? 'show' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${lx}px, ${ly}px)` }}
+          onPointerEnter={() => edgeHover.enter(id)} onPointerLeave={() => edgeHover.leave(id)}>
+          <span className="bp-edge-rate mono">{fmt(total, nf, true)}/s</span>
+          <Tip content={<>{t('bp.edge.cut')} <span className="kbd">{t('bp.edge.cut.keys')}</span></>}>
+            <button className="bp-edge-cut" onClick={e => { e.stopPropagation(); edgeActions.cut(id) }}><Icon name="cut" size={13} /></button>
+          </Tip>
         </div>
       </EdgeLabelRenderer>
     </>

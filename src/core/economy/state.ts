@@ -30,6 +30,8 @@ export function newState(now = Date.now()): GameState {
     named: {},
     familiars: {},
     flags: {},
+    seen: [],
+    guide: { done: [] },
     nextId: 2,
   }
 }

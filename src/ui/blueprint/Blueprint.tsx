@@ -9,7 +9,7 @@ import type { Blueprint as BP } from '../../core/graph/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
-import { edgeTypes, nodeTypes, type BPData } from './nodes'
+import { edgeActions, edgeHover, edgeTypes, nodeTypes, type BPData } from './nodes'
 import { DND_TYPE, Library, Upgrades } from './panels'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
@@ -183,6 +183,11 @@ function Canvas() {
     setPalette({ x: pt.clientX - r.left, y: pt.clientY - r.top, flow: rf.screenToFlowPosition({ x: pt.clientX, y: pt.clientY }), from: { node: from.nodeId, port: from.handleId } })
   }, [rf])
 
+  useEffect(() => {
+    edgeActions.cut = id => { record(); game.disconnect([id]); sfx('delete'); edgeHover.leave(id) }
+    return () => { edgeActions.cut = () => {} }
+  }, [])
+
   const onDelete = useCallback((ns: Node[], es: Edge[]) => {
     record()
     if (es.length) game.disconnect(es.map(e => e.id))
@@ -234,8 +239,31 @@ function Canvas() {
   }, [rf])
 
   const empty = game.state.designOrder.length === 0
+  // Right button: a click acts (cut / palette), a drag pans. Some platforms fire
+  // contextmenu on press, others on release, so the decision waits for the release.
+  const rbtn = useRef<{ x: number; y: number; down: boolean; moved: boolean } | null>(null)
+  const pendingCtx = useRef<(() => void) | null>(null)
+  const onRightClick = (fn: () => void) => {
+    const r = rbtn.current
+    if (r?.down) pendingCtx.current = fn
+    else if (!r || !r.moved) fn()
+  }
   return (
-    <div className="bp-canvas" ref={wrap} onPointerMove={e => { lastMouse.current = { x: e.clientX, y: e.clientY } }}
+    <div className="bp-canvas" ref={wrap}
+      onPointerDownCapture={e => { if (e.button === 2) { rbtn.current = { x: e.clientX, y: e.clientY, down: true, moved: false }; pendingCtx.current = null } }}
+      onPointerUpCapture={e => {
+        const r = rbtn.current
+        if (e.button !== 2 || !r) return
+        r.down = false
+        const f = pendingCtx.current
+        pendingCtx.current = null
+        if (f && !r.moved) f()
+      }}
+      onPointerMove={e => {
+        lastMouse.current = { x: e.clientX, y: e.clientY }
+        const r = rbtn.current
+        if (r?.down && !r.moved && Math.hypot(e.clientX - r.x, e.clientY - r.y) > 5) r.moved = true
+      }}
       onDragOver={e => { if (e.dataTransfer.types.includes(DND_TYPE)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy' } }}
       onDrop={e => {
         const id = e.dataTransfer.getData(DND_TYPE)
@@ -248,9 +276,11 @@ function Canvas() {
         onNodesChange={onNodesChange} onEdgesChange={onEdgesChange as never}
         onConnect={onConnect} onConnectStart={(_, p) => { connectFrom.current = p }} onConnectEnd={onConnectEnd}
         isValidConnection={isValidConnection} onDelete={({ nodes: ns, edges: es }) => onDelete(ns, es)}
-        onEdgeClick={(e, edge) => { if (e.altKey) { record(); game.disconnect([edge.id]); sfx('delete') } }}
+        onEdgeClick={(e, edge) => { if (e.altKey) edgeActions.cut(edge.id) }}
+        onEdgeContextMenu={(e, edge) => { e.preventDefault(); onRightClick(() => edgeActions.cut(edge.id)) }}
+        onEdgeMouseEnter={(_, edge) => edgeHover.enter(edge.id)} onEdgeMouseLeave={(_, edge) => edgeHover.leave(edge.id)}
         onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
-        onPaneContextMenu={e => { e.preventDefault(); openPaletteAt(e.clientX, e.clientY) }}
+        onPaneContextMenu={e => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => openPaletteAt(x, y)) }}
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
         panOnDrag={[1, 2]} selectionOnDrag panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}

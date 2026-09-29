@@ -40,6 +40,8 @@ export function deserialize(text: string): GameState {
   s.blueprint = s.blueprint ?? base.blueprint
   s.designs = s.designs ?? {}
   s.designOrder = (s.designOrder ?? []).filter(id => s.designs[id])
+  s.seen = Array.isArray(s.seen) ? s.seen : []
+  s.guide = Array.isArray(s.guide?.done) ? s.guide : { done: [] }
   return s
 }
 

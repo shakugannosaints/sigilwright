@@ -3,6 +3,7 @@ import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { cloneDoc } from '../../core/sigil/ops'
 import { game } from '../runtime'
 import { t } from '../../i18n'
+import { guideFact } from '../guide/facts'
 
 export interface Preview {
   doc: SigilDoc
@@ -79,6 +80,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const prev = s.undo[s.undo.length - 1]
     if (!prev) return
     set({ doc: prev, undo: s.undo.slice(0, -1), redo: [...s.redo, s.doc], selection: s.selection.filter(id => prev.shapes.some(x => x.id === id)), preview: undefined })
+    guideFact('undo')
   },
   redoAct() {
     const s = get()

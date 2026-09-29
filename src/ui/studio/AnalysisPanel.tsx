@@ -58,7 +58,7 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
   const empty = a.shapesTotal === 0
 
   return (
-    <aside className="studio-analysis panel">
+    <aside className="studio-analysis panel" data-guide="analysis">
       <div className="panel-title">
         <span>{t('studio.analysis')}</span>
         <span className="spacer" />

@@ -87,7 +87,7 @@ function voice(v: Voice): void {
   osc.stop(t0 + dur + 0.05)
 }
 
-export type SfxName = 'tap' | 'select' | 'place' | 'delete' | 'save' | 'buy' | 'research' | 'discover' | 'star' | 'reforge' | 'connect' | 'soft' | 'toggle' | 'open'
+export type SfxName = 'snap' | 'step' | 'tap' | 'select' | 'place' | 'delete' | 'save' | 'buy' | 'research' | 'discover' | 'star' | 'reforge' | 'connect' | 'soft' | 'toggle' | 'open'
 
 export function sfx(name: SfxName, opt: { tone?: number } = {}): void {
   switch (name) {
@@ -104,6 +104,8 @@ export function sfx(name: SfxName, opt: { tone?: number } = {}): void {
     case 'delete': voice({ hz: noteHz(-3), dur: 0.35, gain: 0.05, fm: 0.2, wet: 0.4 }); break
     case 'connect': voice({ hz: noteHz(9), dur: 0.25, gain: 0.04, fm: 0.6 }); break
     case 'soft': voice({ hz: noteHz(2), dur: 0.3, gain: 0.03 }); break
+    case 'snap': voice({ hz: 2093, dur: 0.035, gain: 0.012, wet: 0.1 }); break
+    case 'step': voice({ hz: noteHz(9), dur: 0.6, gain: 0.03, fm: 0.4, wet: 0.5 }); voice({ hz: noteHz(12), t: 0.08, dur: 0.8, gain: 0.025, fm: 0.3, wet: 0.5 }); break
     case 'buy': voice({ hz: noteHz(10), dur: 0.5, gain: 0.05, fm: 0.8 }); voice({ hz: noteHz(12), t: 0.06, dur: 0.6, gain: 0.035, fm: 0.5 }); break
     case 'save': [0, 2, 4].forEach((d, i) => voice({ hz: noteHz(d + 5), t: i * 0.07, dur: 1.2, gain: 0.05, fm: 0.7 })); break
     case 'research': [0, 2, 4, 5].forEach((d, i) => voice({ hz: noteHz(d + 5), t: i * 0.09, dur: 1.4, gain: 0.05, fm: 0.9 })); break

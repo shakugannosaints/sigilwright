@@ -58,11 +58,14 @@
 /* ── Edges ──────────────────────────────────────────────── */
 .bp-edge-flow { fill: none; stroke-width: 1.4; stroke-dasharray: 2 14; stroke-linecap: round; opacity: 0.85; animation: flow-dash linear infinite; pointer-events: none; }
 @keyframes flow-dash { to { stroke-dashoffset: -32; } }
-.bp-edge-label {
-  position: absolute; pointer-events: none; padding: 2px 6px; border-radius: 10px; font-size: 10.5px;
-  background: rgba(11, 14, 26, 0.9); border: 1px solid var(--line); color: var(--text-1); opacity: 0; transition: opacity var(--t-fast);
+.bp-edge-ctl {
+  position: absolute; display: flex; align-items: center; gap: 6px; padding: 3px 3px 3px 9px; border-radius: 999px;
+  background: var(--glass-2); border: 1px solid var(--line); font-size: 11px; color: var(--text-1);
+  opacity: 0; pointer-events: none; transition: opacity 160ms var(--ease);
 }
-.bp-edge-label.show, .react-flow__edge:hover + .bp-edge-label { opacity: 1; }
+.bp-edge-ctl.show { opacity: 1; pointer-events: all; }
+.bp-edge-cut { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: var(--text-1); border: 1px solid var(--line); }
+.bp-edge-cut:hover { color: var(--danger, #ff8a7a); border-color: currentColor; background: rgba(255, 138, 122, 0.08); }
 .react-flow__edge:hover path.react-flow__edge-path { stroke-opacity: 0.9 !important; }
 
 /* ── Palette ────────────────────────────────────────────── */

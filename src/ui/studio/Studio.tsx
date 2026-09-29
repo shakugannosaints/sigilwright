@@ -178,12 +178,12 @@ export function Studio() {
           <Tip content={t('studio.instances.help')}><span className="chip">{t('studio.instances', { n: game.instancesOf(st.designId!) })}</span></Tip>
         )}
         <span className="spacer" />
-        <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
+        <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button data-guide="undo" className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
         <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
         <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
         {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
         <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
-          <button className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={saveCurrent}>
+          <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={saveCurrent}>
             <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
           </button>
         </Tip>

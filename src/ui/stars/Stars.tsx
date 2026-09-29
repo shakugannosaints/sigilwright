@@ -45,7 +45,7 @@ function ReforgePanel() {
         <div className="rf-col right">
           <span className="eyebrow">{t('reforge.gain')}</span>
           <span className="mono rf-num gold"><ResGlyph id="stardust" size={16} />+{fmt(gain, nf)}</span>
-          <button className="btn primary" disabled={!can} onClick={() => setModal({
+          <button data-guide="reforge-go" className="btn primary" disabled={!can} onClick={() => setModal({
             kind: 'confirm', titleKey: 'reforge.confirm.title', bodyKey: 'reforge.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'reforge.confirm.go',
             onConfirm: () => { game.reforge(); sfx('reforge') },
           })}>{t('reforge.do')}</button>
@@ -89,7 +89,7 @@ export function Stars() {
             return (
               <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey)}
                 extra={!on ? <div className="mono" style={{ marginTop: 6 }}><ResGlyph id="stardust" size={12} /> {st.cost}</div> : undefined} />}>
-                <g className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
+                <g data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
                   onClick={() => { if (game.lightStar(st.id)) sfx('star') }}>
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}

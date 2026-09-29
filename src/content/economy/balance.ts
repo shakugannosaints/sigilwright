@@ -19,6 +19,8 @@ export const BAL = {
     anchor: { base: 600, growth: 4, eff: 0.94, max: 4 },
     starglow: { base: 3000, growth: 3.8, eff: 1.12, max: 5 },
     vesica: { base: 1500, growth: 4, eff: 1.1, max: 4 },
+    // Drafting dial: each level adds one angle-snap division set (kept through reforge).
+    dial: { base: 300, growth: 7.5, max: 6 },
   },
   research: {
     'r.square': { insight: 80 },

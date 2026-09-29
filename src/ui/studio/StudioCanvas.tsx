@@ -5,21 +5,22 @@ import { distToCurve } from '../../core/geometry/intersect'
 import { addShape, applyConstruct, moveShapes, updateShape } from '../../core/sigil/ops'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR } from '../sigil/render'
-import { buildSnapIndex, snapPoint, type Snap } from './snap'
+import { buildAngles, buildSnapIndex, snapMove, snapPoint, type Snap, type SnapIndex } from './snap'
 import { useStudio } from './studioStore'
 import { sfx } from '../audio/sfx'
 import { t } from '../../i18n'
 import { game } from '../runtime'
+import { guideFact } from '../guide/facts'
 
 type Gesture =
   | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
-  | { kind: 'move'; start: V2; ids: string[]; base: SigilDoc; moved: boolean }
-  | { kind: 'handle'; id: string; handle: string; base: SigilDoc; from: { p: Params; at: V2 }; origin: V2 }
+  | { kind: 'move'; start: V2; ids: string[]; base: SigilDoc; moved: boolean; idx: SnapIndex; keys: V2[]; hit?: { key: number; snap: Snap } }
+  | { kind: 'handle'; id: string; handle: string; base: SigilDoc; from: { p: Params; at: V2 }; origin: V2; radial?: { center: V2; tangent: boolean }; idx: SnapIndex; last?: Snap }
   | { kind: 'marquee'; a: V2; b: V2; add: boolean }
   | { kind: 'pan'; sx: number; sy: number; px: number; py: number; moved: boolean }
 
 const DEFAULT_SIZE = 0.5
-const SNAP_PX = 11
+const SNAP_PX = 14
 const HIT_PX = 7
 
 export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; fitTick: number }) {
@@ -63,6 +64,9 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc])
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const snapIdx = useMemo(() => buildSnapIndex(doc), [doc])
+  const dial = game.state.upgrades['u.dial'] ?? 0
+  const angles = useMemo(() => buildAngles(game.snapSets()), [dial])
+  const lastFeel = useRef('')
   const highlight = useMemo(() => {
     const set = new Set<string>()
     let points: V2[] = []
@@ -95,10 +99,19 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     return R.primitives.must(s.prim).handles(s.p).map(h => ({ ...h, shape: s }))
   }
 
-  const snapAt = (w: V2, origin?: V2, exclude?: Set<string>): Snap => {
+  const snapAt = (w: V2, o: { origin?: V2; idx?: SnapIndex; radial?: { center: V2; tangent: boolean }; prev?: Snap } = {}): Snap => {
     if (!st.snap) return { p: w, kind: 'free' }
-    const idx = exclude && exclude.size ? buildSnapIndex(doc, exclude) : snapIdx
-    return snapPoint(w, idx, px(SNAP_PX), origin)
+    return snapPoint(w, o.idx ?? snapIdx, { radius: px(SNAP_PX), angles, origin: o.origin, radial: o.radial, prev: o.prev })
+  }
+  /** A soft tick each time the pointer locks onto a new target. */
+  const feel = (sn?: Snap) => {
+    const key = sn && sn.kind !== 'free' ? `${sn.kind}:${sn.p.x.toFixed(4)},${sn.p.y.toFixed(4)}:${sn.deg ?? ''}` : ''
+    if (key && key !== lastFeel.current) sfx('snap')
+    lastFeel.current = key
+  }
+  const radialFor = (prim: string) => {
+    const def = R.primitives.must(prim)
+    return def.gesture === 'center' ? def.family === 'circle' : undefined
   }
 
   const createFrom = (a: V2, b: V2 | null) => {
@@ -130,7 +143,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     }
     if (e.button !== 0) return
     if (tool !== 'select') {
-      const a = snapAt(w)
+      const a = snapAt(w, { prev: cursor?.snap })
       const ng: Gesture = { kind: 'draw', a, b: a, moved: false }
       g.current = ng; setGesture(ng); return
     }
@@ -139,7 +152,9 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       if (dist(w, h.p) <= px(8)) {
         st.snapshot()
         const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
-        const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p }
+        const tangent = radialFor(h.shape.prim)
+        const radial = h.kind !== 'move' && geom.center && tangent !== undefined ? { center: geom.center, tangent } : undefined
+        const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p, radial, idx: buildSnapIndex(doc, new Set([h.shape.id])) }
         g.current = ng; setGesture(ng); return
       }
     }
@@ -151,7 +166,13 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       st.select(sel)
       sfx('select')
       st.snapshot()
-      const ng: Gesture = { kind: 'move', start: snapAt(w, undefined, new Set(sel)).p, ids: sel, base: doc, moved: false }
+      const keys: V2[] = []
+      for (const id of sel) {
+        const sh = doc.shapes.find(x => x.id === id)
+        const geom = sh && R.primitives.get(sh.prim)?.geom(sh.p)
+        if (geom) for (const sn of geom.snaps) if (keys.length < 64) keys.push(sn.p)
+      }
+      const ng: Gesture = { kind: 'move', start: w, ids: sel, base: doc, moved: false, idx: buildSnapIndex(doc, new Set(sel)), keys }
       g.current = ng; setGesture(ng); return
     }
     const ng: Gesture = { kind: 'marquee', a: w, b: w, add: e.shiftKey }
@@ -162,7 +183,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     const w = toWorld(e.clientX, e.clientY)
     const cur = g.current
     if (!cur) {
-      if (tool !== 'select') setCursor({ world: w, snap: snapAt(w) })
+      if (tool !== 'select') { const sn = snapAt(w, { prev: cursor?.snap }); feel(sn); setCursor({ world: w, snap: sn }) }
       else {
         setCursor({ world: w })
         const hs = hitShape(w)
@@ -177,23 +198,29 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       return
     }
     if (cur.kind === 'draw') {
-      const b = snapAt(w, cur.a.p)
+      const tangent = radialFor(tool)
+      const b = snapAt(w, { origin: cur.a.p, radial: tangent !== undefined ? { center: cur.a.p, tangent } : undefined, prev: cur.b })
+      feel(b)
       const moved = cur.moved || dist(toScreen(cur.a.p), toScreen(w)) > 4
       const ng = { ...cur, b, moved }
       g.current = ng; setGesture(ng); setCursor({ world: w, snap: b }); return
     }
     if (cur.kind === 'move') {
-      const sp = snapAt(w, undefined, new Set(cur.ids)).p
-      const d = { x: sp.x - cur.start.x, y: sp.y - cur.start.y }
-      if (!cur.moved && Math.hypot(d.x, d.y) < px(3)) return
-      g.current = { ...cur, moved: true }
-      st.live(moveShapes(cur.base, cur.ids, d))
+      const raw = { x: w.x - cur.start.x, y: w.y - cur.start.y }
+      if (!cur.moved && Math.hypot(raw.x, raw.y) < px(3)) return
+      const r = st.snap ? snapMove(cur.keys, raw, cur.idx, px(SNAP_PX), cur.hit) : { d: raw, hit: undefined }
+      feel(r.hit?.snap)
+      g.current = { ...cur, moved: true, hit: r.hit }
+      setCursor({ world: w, snap: r.hit?.snap })
+      st.live(moveShapes(cur.base, cur.ids, r.d))
       return
     }
     if (cur.kind === 'handle') {
       const s = cur.base.shapes.find(x => x.id === cur.id)
       if (!s) return
-      const to = snapAt(w, cur.origin, new Set([cur.id]))
+      const to = snapAt(w, { origin: cur.origin, idx: cur.idx, radial: cur.radial, prev: cur.last })
+      feel(to)
+      g.current = { ...cur, last: to }
       setCursor({ world: w, snap: to })
       const def = R.primitives.must(s.prim)
       const cp = cur.base.shapes.find(x => x.id === cur.id)!.p
@@ -210,6 +237,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     const cur = g.current
     g.current = null
     setGesture(null)
+    lastFeel.current = ''
     if (!cur) return
     if (cur.kind === 'draw') {
       if (cur.moved && dist(cur.a.p, cur.b.p) > 0.01) createFrom(cur.a.p, cur.b.p)
@@ -218,6 +246,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       if (cur.moved) st.commit(useStudio.getState().doc)
     } else if (cur.kind === 'handle') {
       st.commit(useStudio.getState().doc)
+      guideFact('handle')
     } else if (cur.kind === 'marquee') {
       const x0 = Math.min(cur.a.x, cur.b.x), x1 = Math.max(cur.a.x, cur.b.x)
       const y0 = Math.min(cur.a.y, cur.b.y), y1 = Math.max(cur.a.y, cur.b.y)
@@ -274,8 +303,8 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           {/* polar grid */}
           <g stroke="var(--text-0)" strokeOpacity={0.045} strokeWidth={sw}>
             {[0.25, 0.5, 0.75].map(r => <circle key={r} r={r} vectorEffect="non-scaling-stroke" />)}
-            {Array.from({ length: 12 }, (_, i) => {
-              const a = (i * Math.PI) / 6
+            {Array.from({ length: 8 }, (_, i) => {
+              const a = (i * Math.PI) / 4
               return <line key={i} x1={0} y1={0} x2={Math.cos(a)} y2={Math.sin(a)} vectorEffect="non-scaling-stroke" />
             })}
           </g>
@@ -288,6 +317,12 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
               return <line key={i} x1={r0 * Math.cos(a)} y1={r0 * Math.sin(a)} x2={r1 * Math.cos(a)} y2={r1 * Math.sin(a)} strokeOpacity={major ? 0.4 : 0.16} vectorEffect="non-scaling-stroke" />
             })}
           </g>
+          {/* unlocked snap angles */}
+          {st.snap && (tool !== 'select' || gesture?.kind === 'handle') && (
+            <g stroke="var(--ley)" strokeOpacity={0.5} strokeWidth={sw}>
+              {angles.map(a => <line key={a} x1={0.965 * Math.cos(a)} y1={0.965 * Math.sin(a)} x2={0.992 * Math.cos(a)} y2={0.992 * Math.sin(a)} vectorEffect="non-scaling-stroke" />)}
+            </g>
+          )}
           {/* symmetry brush guides */}
           {st.symN > 1 && tool !== 'select' && (
             <g stroke="var(--ley)" strokeOpacity={0.14} strokeDasharray="4 6" strokeWidth={sw}>
@@ -365,16 +400,30 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
             const a = toScreen(gesture.a), b = toScreen(gesture.b)
             return <rect x={Math.min(a.x, b.x)} y={Math.min(a.y, b.y)} width={Math.abs(a.x - b.x)} height={Math.abs(a.y - b.y)} className="marquee" />
           })()}
-          {(hoverDraw || (gesture && (gesture.kind === 'draw' || gesture.kind === 'handle') && cursor?.snap)) && cursor?.snap && cursor.snap.kind !== 'free' && (() => {
-            const q = toScreen(cursor.snap.p)
+          {(hoverDraw || (gesture && (gesture.kind === 'draw' || gesture.kind === 'handle' || gesture.kind === 'move') && cursor?.snap)) && cursor?.snap && cursor.snap.kind !== 'free' && (() => {
+            const sn = cursor.snap
+            const q = toScreen(sn.p)
+            const point = sn.kind === 'center' || sn.kind === 'vertex' || sn.kind === 'intersection' || sn.kind === 'tangent'
+            let track: { a: { x: number; y: number }; b: { x: number; y: number } } | null = null
+            if (sn.ref) {
+              const ra = toScreen(sn.ref)
+              const dx = q.x - ra.x, dy = q.y - ra.y, L = Math.hypot(dx, dy) || 1
+              const ext = Math.max(L + 40, base * 1.15)
+              track = { a: ra, b: { x: ra.x + (dx / L) * ext, y: ra.y + (dy / L) * ext } }
+            }
+            const extra = sn.r !== undefined ? ` r ${sn.r.toFixed(3)}` : ''
             return (
               <g className="snap-mark">
-                {cursor.snap.kind === 'center' && <><circle cx={q.x} cy={q.y} r={5} /><line x1={q.x - 8} y1={q.y} x2={q.x + 8} y2={q.y} /><line x1={q.x} y1={q.y - 8} x2={q.x} y2={q.y + 8} /></>}
-                {cursor.snap.kind === 'vertex' && <rect x={q.x - 4.5} y={q.y - 4.5} width={9} height={9} />}
-                {cursor.snap.kind === 'intersection' && <><line x1={q.x - 5} y1={q.y - 5} x2={q.x + 5} y2={q.y + 5} /><line x1={q.x - 5} y1={q.y + 5} x2={q.x + 5} y2={q.y - 5} /></>}
-                {cursor.snap.kind === 'curve' && <circle cx={q.x} cy={q.y} r={3.5} />}
-                {cursor.snap.kind === 'polar' && <rect x={q.x - 3.5} y={q.y - 3.5} width={7} height={7} transform={`rotate(45 ${q.x} ${q.y})`} />}
-                <text x={q.x + 10} y={q.y + 16} className="snap-label">{t(`snap.${cursor.snap.kind}`)}{cursor.snap.deg !== undefined ? ` ${cursor.snap.deg}°` : ''}</text>
+                {track && <line className="snap-track" x1={track.a.x} y1={track.a.y} x2={track.b.x} y2={track.b.y} />}
+                {point && <circle className="snap-ring" cx={q.x} cy={q.y} r={11} />}
+                {sn.kind === 'tangent' && <><circle cx={q.x} cy={q.y} r={3} /><circle cx={q.x} cy={q.y} r={6} /></>}
+                {sn.kind === 'equal' && <><line x1={q.x - 5} y1={q.y - 2.5} x2={q.x + 5} y2={q.y - 2.5} /><line x1={q.x - 5} y1={q.y + 2.5} x2={q.x + 5} y2={q.y + 2.5} /></>}
+                {sn.kind === 'center' && <><circle cx={q.x} cy={q.y} r={5} /><line x1={q.x - 8} y1={q.y} x2={q.x + 8} y2={q.y} /><line x1={q.x} y1={q.y - 8} x2={q.x} y2={q.y + 8} /></>}
+                {sn.kind === 'vertex' && <rect x={q.x - 4.5} y={q.y - 4.5} width={9} height={9} />}
+                {sn.kind === 'intersection' && <><line x1={q.x - 5} y1={q.y - 5} x2={q.x + 5} y2={q.y + 5} /><line x1={q.x - 5} y1={q.y + 5} x2={q.x + 5} y2={q.y - 5} /></>}
+                {sn.kind === 'curve' && <circle cx={q.x} cy={q.y} r={3.5} />}
+                {sn.kind === 'polar' && <rect x={q.x - 3.5} y={q.y - 3.5} width={7} height={7} transform={`rotate(45 ${q.x} ${q.y})`} />}
+                <text x={q.x + 13} y={q.y + 18} className="snap-label">{t(`snap.${sn.kind}`)}{sn.deg !== undefined ? ` ${sn.deg}°` : ''}{gesture?.kind === 'draw' ? '' : extra}</text>
               </g>
             )
           })()}
@@ -384,7 +433,6 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           })()}
         </g>
       </svg>
-      {firstTime && tool === 'tri' && <div className="canvas-hint">{t('studio.hint.first')}</div>}
       {cursor && (
         <div className="coord-readout mono">
           x {cursor.world.x.toFixed(3)}  y {cursor.world.y.toFixed(3)}  r {Math.hypot(cursor.world.x, cursor.world.y).toFixed(3)}

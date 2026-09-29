@@ -7,7 +7,7 @@ import type { AnalyzeContext, SigilAnalysis, SigilDoc } from '../sigil/types'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import type { BPNode, Blueprint } from '../graph/types'
 import { newState } from './state'
-import type { GameState, NodeEnv } from './types'
+import type { GameState, NodeEnv, SnapSetDef } from './types'
 
 export interface GameEvents extends Record<string, unknown> {
   change: void
@@ -126,6 +126,38 @@ export class Game {
 
   hasGrant(grant: string): boolean {
     return this.state.stars.some(s => R.stars.get(s)?.grants?.includes(grant))
+  }
+
+  // ── Drafting aids ───────────────────────────────────────────
+  /** Angle-snap division sets currently available in the studio. */
+  snapSets(): SnapSetDef[] {
+    return R.snapSets.all().filter(x => !x.unlock || (this.state.upgrades[x.unlock.upgrade] ?? 0) >= x.unlock.level)
+  }
+
+  // ── Codex news ──────────────────────────────────────────────
+  /** Keys of codex entries currently on offer, grouped by codex tab. */
+  codexEntries(): { research: string[]; rules: string[]; named: string[] } {
+    return {
+      research: R.research.all().filter(r => this.researchReady(r.id)).map(r => `r:${r.id}`),
+      rules: Object.entries(this.state.rules).filter(([, st]) => st === 'aware').map(([id]) => `rule:${id}`),
+      named: Object.keys(this.state.named).map(id => `named:${id}`),
+    }
+  }
+
+  /** Entries the player has yet to look at; `tab` narrows the result to one codex tab. */
+  codexNews(tab?: 'research' | 'rules' | 'named'): string[] {
+    const e = this.codexEntries()
+    const seen = new Set(this.state.seen)
+    const keys = tab ? e[tab] : [...e.research, ...e.rules, ...e.named]
+    return keys.filter(k => !seen.has(k))
+  }
+
+  markSeen(keys: string[]): void {
+    const seen = new Set(this.state.seen)
+    const add = keys.filter(k => !seen.has(k))
+    if (!add.length) return
+    this.state.seen.push(...add)
+    this.bus.emit('change', undefined)
   }
 
   // ── Flow ────────────────────────────────────────────────────
@@ -258,7 +290,9 @@ export class Game {
     this.state.life.stardustTotal = this.state.life.stardustTotal.add(gain)
     this.state.life.reforges++
     if (!this.state.life.fastestReforge || runTime < this.state.life.fastestReforge) this.state.life.fastestReforge = runTime
+    const kept = R.upgrades.all().filter(u => u.keep && this.state.upgrades[u.id]).map(u => [u.id, this.state.upgrades[u.id]] as const)
     layer.apply(this.state, this.stats)
+    for (const [id, L] of kept) this.state.upgrades[id] = Math.max(L, this.state.upgrades[id] ?? 0)
     this.invalidate('stats')
     this.state.res.mana = new Decimal(this.stats.get('start.mana'))
     this.bus.emit('reforge', { gain })

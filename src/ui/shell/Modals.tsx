@@ -74,6 +74,11 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('settings.music')}><Slider value={s.music} onChange={v => p({ music: v })} /></Row>
           <Row label={t('settings.sfx')}><Slider value={s.sfx} onChange={v => p({ sfx: v })} /></Row>
           <Row label={t('settings.geometrySound')}><Toggle on={s.geometrySound} onChange={v => p({ geometrySound: v })} /></Row>
+          <div className="eyebrow">{t('settings.guide.section')}</div>
+          <Row label={t('settings.guide')}><Toggle on={s.guide} onChange={v => p({ guide: v })} /></Row>
+          <Row label={t('settings.guide.restart')}>
+            <button className="btn sm" disabled={!game.state.guide.done.length} onClick={() => { game.state.guide.done = []; p({ guide: true }); game.bus.emit('change', undefined) }}>{t('settings.guide.restart.go')}</button>
+          </Row>
           <div className="eyebrow">{t('settings.display')}</div>
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
           <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>

@@ -31,6 +31,8 @@
 .seq-label { font-family: var(--f-mono); font-size: 10px; fill: var(--text-2); }
 .marquee { fill: rgba(111, 227, 255, 0.05); stroke: var(--ley-a3); stroke-width: 1; stroke-dasharray: 3 3; }
 .snap-mark { stroke: var(--ley); fill: none; stroke-width: 1; }
+.snap-mark .snap-ring { stroke-opacity: 0.35; }
+.snap-mark .snap-track { stroke-opacity: 0.32; stroke-dasharray: 3 5; }
 .snap-label, .dim-label { font-family: var(--f-mono); font-size: 10px; fill: var(--ley); paint-order: stroke; stroke: var(--bg-0); stroke-width: 3px; }
 .dim-label { fill: var(--text-1); }
 .bezel-num { font-family: var(--f-mono); font-size: 9px; fill: var(--text-3); }

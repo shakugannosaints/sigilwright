@@ -45,6 +45,10 @@ export interface GameState {
   familiars: Record<string, boolean>
   /** Onboarding and feature flags. */
   flags: Record<string, number>
+  /** Codex entries the player has already looked at (drives the "new" markers). */
+  seen: string[]
+  /** Guide progress: completed step IDs. */
+  guide: { done: string[] }
   nextId: number
   /** Unknown top-level data from newer versions is preserved here. */
   extra?: Record<string, unknown>
@@ -73,6 +77,8 @@ export interface UpgradeDef {
   growth: number
   max?: number
   order: number
+  /** Levels persist through reforge (tools and drafting aids). */
+  keep?: boolean
   visible(s: GameState): boolean
   mods(level: number): Modifier[]
   /** Short effect description values for the current and next level. */
@@ -142,6 +148,19 @@ export interface PrestigeDef {
   canReset(s: GameState, stats: StatSheet): boolean
   gain(s: GameState, stats: StatSheet): Decimal
   apply(s: GameState, stats: StatSheet): void
+}
+
+/** An angle-snapping division set for the studio ("dial"). */
+export interface SnapSetDef {
+  id: string
+  /** Number of equal divisions of the full turn. */
+  divisions: number
+  /** Reference angle in degrees (90 = 12 o'clock). */
+  offset: number
+  /** Short label of the step, e.g. "30°". */
+  label: string
+  /** null = always available; otherwise the upgrade level that grants it. */
+  unlock: null | { upgrade: string; level: number }
 }
 
 export type { StatDef }

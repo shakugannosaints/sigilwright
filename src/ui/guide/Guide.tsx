@@ -1,0 +1,199 @@
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { R } from '../../core/registry'
+import type { GuideCtx, GuideStepDef, GuideTip } from '../../core/guide/types'
+import { fmt } from '../../core/math/format'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+import { useGameChange, useTicker, useUI } from '../store'
+import { useStudio } from '../studio/studioStore'
+import { Icon } from '../kit/Icon'
+import { sfx } from '../audio/sfx'
+import { guideFact, hasGuideFact, onGuideFact } from './facts'
+
+const MIN_KEY = 'sigilwright.guide.min'
+
+function useGuideCtx(view: string): GuideCtx {
+  const doc = useStudio(s => s.doc)
+  const selection = useStudio(s => s.selection)
+  const studio = useMemo(() => {
+    const a = doc.shapes.length ? game.analyzeDoc(doc) : null
+    return {
+      shapes: doc.shapes.length,
+      hasCore: !!a && a.cores.length > 0,
+      hasCircum: !!a && a.cores.some(k => k.muls.some(m => m.rule === 'st.circum')),
+      triSelected: selection.some(id => doc.shapes.find(s => s.id === id)?.prim === 'tri'),
+      selection: selection.length,
+    }
+  }, [doc, selection])
+  return { game, view, studio, fact: hasGuideFact }
+}
+
+/** Current step plus the steps that completed since the last evaluation. */
+function evaluate(ctx: GuideCtx): { step?: GuideStepDef; index: number; total: number; newly: string[] } {
+  const steps = [...R.guide.all()].sort((a, b) => a.order - b.order)
+  const done = new Set(game.state.guide.done)
+  const newly: string[] = []
+  let floor = -1
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const s = steps[i]
+    if (s.milestone && (done.has(s.id) || s.done(ctx))) { floor = i; break }
+  }
+  for (let i = 0; i < steps.length; i++) {
+    const s = steps[i]
+    if (done.has(s.id)) continue
+    if (i <= floor) { newly.push(s.id); continue }
+    if (s.done(ctx)) { newly.push(s.id); continue }
+    return { step: s, index: i + 1, total: steps.length, newly }
+  }
+  return { index: steps.length, total: steps.length, newly }
+}
+
+function findAnchor(name: string): HTMLElement | null {
+  const all = document.querySelectorAll<HTMLElement>(`[data-guide="${CSS.escape(name)}"]`)
+  for (const el of all) {
+    const r = el.getBoundingClientRect()
+    if (r.width > 0 && r.height > 0) return el
+  }
+  return null
+}
+
+type Rect = { l: number; t: number; w: number; h: number }
+
+function useAnchorRect(name: string | undefined): Rect | null {
+  const [rect, setRect] = useState<Rect | null>(null)
+  useEffect(() => {
+    if (!name) { setRect(null); return }
+    let raf = 0
+    let last = ''
+    const loop = () => {
+      const el = findAnchor(name)
+      const r = el?.getBoundingClientRect()
+      const key = r ? `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)}` : ''
+      if (key !== last) {
+        last = key
+        setRect(r ? { l: r.left, t: r.top, w: r.width, h: r.height } : null)
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    loop()
+    return () => cancelAnimationFrame(raf)
+  }, [name])
+  return rect
+}
+
+function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; onAck: () => void; onHide: () => void }) {
+  const rect = useAnchorRect(tip.anchor)
+  const box = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState({ w: 280, h: 72 })
+  useLayoutEffect(() => {
+    const el = box.current
+    if (el && (el.offsetWidth !== size.w || el.offsetHeight !== size.h)) setSize({ w: el.offsetWidth, h: el.offsetHeight })
+  })
+  if (!rect) return null
+  const gap = 12
+  const m = 8
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  // Anchors below the goal bar keep their bubble clear of it.
+  const reserved = document.querySelector('.guide-bar')?.getBoundingClientRect()
+  const minTop = reserved && rect.t > reserved.bottom ? reserved.bottom + 8 : m
+  let side = tip.placement ?? 'bottom'
+  if (side === 'right' && rect.l + rect.w + gap + size.w > vw - m) side = 'left'
+  else if (side === 'left' && rect.l - gap - size.w < m) side = 'right'
+  else if (side === 'top' && rect.t - gap - size.h < minTop) side = 'bottom'
+  else if (side === 'bottom' && rect.t + rect.h + gap + size.h > vh - m) side = 'top'
+  const cx = rect.l + rect.w / 2
+  const cy = rect.t + rect.h / 2
+  let x = side === 'right' ? rect.l + rect.w + gap : side === 'left' ? rect.l - gap - size.w : cx - size.w / 2
+  let y = side === 'bottom' ? rect.t + rect.h + gap : side === 'top' ? rect.t - gap - size.h : cy - size.h / 2
+  x = Math.max(m, Math.min(x, vw - size.w - m))
+  y = Math.max(minTop, Math.min(y, vh - size.h - m))
+  const arrow = side === 'left' || side === 'right'
+    ? { top: Math.max(14, Math.min(cy - y, size.h - 14)) }
+    : { left: Math.max(14, Math.min(cx - x, size.w - 14)) }
+  const pad = 4
+  const hTop = Math.max(3, rect.t - pad)
+  const hBottom = Math.min(vh - 3, rect.t + rect.h + pad)
+  return createPortal(
+    <>
+      <div className="guide-halo" style={{ left: rect.l - pad, top: hTop, width: rect.w + pad * 2, height: hBottom - hTop }} />
+      <div ref={box} className={`guide-tip panel side-${side}`} style={{ left: x, top: y }} role="dialog">
+        <i className="gt-arrow" style={arrow} />
+        <button className="gt-close" onClick={onHide} aria-label={t('guide.hideTip')}><Icon name="close" size={11} /></button>
+        <div className="gt-text">{t(tip.key, tip.params)}</div>
+        {ack && <div className="gt-foot"><button className="btn sm primary" onClick={onAck}>{t('guide.ack')}</button></div>}
+      </div>
+    </>,
+    document.body,
+  )
+}
+
+export function Guide() {
+  useTicker(3)
+  useGameChange()
+  const [, bump] = useReducer((x: number) => x + 1, 0)
+  useEffect(() => onGuideFact(bump), [])
+  const view = useUI(s => s.view)
+  const modal = useUI(s => s.modal)
+  const enabled = useUI(s => s.settings.guide)
+  const nf = useUI(s => s.settings.numberFormat)
+  const [min, setMin] = useState(() => localStorage.getItem(MIN_KEY) === '1')
+  const [hidden, setHidden] = useState<Set<string>>(() => new Set())
+  const ctx = useGuideCtx(view)
+  const { step, index, total, newly } = evaluate(ctx)
+  const first = useRef(true)
+
+  useEffect(() => {
+    if (!newly.length) { first.current = false; return }
+    game.state.guide.done.push(...newly)
+    if (!first.current && enabled && view !== 'title') {
+      if (!step) useUI.getState().toast({ tone: 'gold', titleKey: 'guide.complete', bodyKey: 'guide.complete.body' })
+      else sfx('step')
+    }
+    first.current = false
+  }, [newly.join('|')])
+
+  const active = enabled && view !== 'title' && !!step
+  useEffect(() => {
+    document.body.classList.toggle('has-goal', active)
+    return () => document.body.classList.remove('has-goal')
+  }, [active])
+  if (!active || !step) return null
+
+  const setMinP = (v: boolean) => { setMin(v); localStorage.setItem(MIN_KEY, v ? '1' : '0'); sfx('tap') }
+  const elsewhere = !!step.view && step.view !== view
+  const tip: GuideTip | null = elsewhere
+    ? { anchor: `nav-${step.view}`, key: 'guide.go', params: { view: t(`nav.${step.view}`) }, placement: 'bottom' }
+    : step.tip?.(ctx) ?? null
+  const showTip = !!tip && !modal && !min && !hidden.has(step.id)
+  const prog = step.progress?.(ctx) ?? null
+  const ratio = prog ? Math.max(0, Math.min(1, prog.cur / Math.max(1e-9, prog.max))) : 0
+
+  return (
+    <>
+      {min ? (
+        <button className="guide-bar min panel" onClick={() => setMinP(false)}>
+          <Icon name="goal" size={14} /><span className="mono">{index}/{total}</span>
+        </button>
+      ) : (
+        <div className="guide-bar panel" key={step.id}>
+          <Icon name="goal" size={15} className="gb-mark" />
+          <span className="gb-count mono">{index}/{total}</span>
+          <span className="gb-goal">{t(step.goalKey, step.goalParams?.(ctx))}</span>
+          {prog && <span className="gb-prog mono">{fmt(Math.min(prog.cur, prog.max), nf)} / {fmt(prog.max, nf)}</span>}
+          {hidden.has(step.id) && tip && (
+            <button className="gb-btn" onClick={() => setHidden(h => { const n = new Set(h); n.delete(step.id); return n })} aria-label={t('guide.showTip')}><Icon name="eye" size={14} /></button>
+          )}
+          <button className="gb-btn" onClick={() => setMinP(true)} aria-label={t('guide.collapse')}><Icon name="chevronUp" size={14} /></button>
+          {prog && <i className="gb-line" style={{ transform: `scaleX(${ratio})` }} />}
+        </div>
+      )}
+      {showTip && tip && (
+        <TipBubble key={`${step.id}:${tip.anchor}:${tip.key}`} tip={tip} ack={!!step.ack && !elsewhere}
+          onAck={() => { guideFact(`ack:${step.id}`); sfx('tap') }}
+          onHide={() => setHidden(h => new Set(h).add(step.id))} />
+      )}
+    </>
+  )
+}

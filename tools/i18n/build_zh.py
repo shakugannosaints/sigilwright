@@ -11,8 +11,8 @@ add('', {
 add('res.', {
  'mana': '魔力', 'mana.desc': '凝华器将元素凝结为魔力，用于工坊升级。',
  'fire': '炎', 'fire.desc': '三角阵核汲取的元素。凝华为魔力 ×1。',
- 'earth': '岩', 'earth.desc': '方阵核汲取的元素。凝华为魔力 ×1.5。',
- 'water': '澜', 'water.desc': '六边阵核汲取的元素。凝华为魔力 ×2。',
+ 'earth': '磐', 'earth.desc': '方阵核汲取的元素。凝华为魔力 ×1.5。',
+ 'water': '潮', 'water.desc': '六边阵核汲取的元素。凝华为魔力 ×2。',
  'wind': '岚', 'wind.desc': '辐条阵核汲取的元素。凝华为魔力 ×2.5。',
  'insight': '灵感', 'insight.desc': '灵感石台从元素流中提炼，用于研究。',
  'stardust': '星尘', 'stardust.desc': '重铸时由本轮累计魔力换得，用于点亮星图，永久保留。',
@@ -22,8 +22,8 @@ add('param.', {'cx': 'x', 'cy': 'y', 'r': 'r', 'R': 'R', 'rot': '∠', 'a': '∠
 add('construct.', {'circumcircle': '外接圆', 'incircle': '内切圆', 'ring': '同心环', 'inscribe': '内接多边形', 'rotate': '旋转复制', 'mirror': '镜像', 'orbit': '等圆环绕'})
 add('rule.', {
  'core.tri': '三角阵核', 'core.tri.desc': '正三角形构成阵核，汲取炎 0.10/s。',
- 'core.square': '方阵核', 'core.square.desc': '正方形构成阵核，汲取岩 0.08/s。',
- 'core.hex': '六边阵核', 'core.hex.desc': '正六边形构成阵核，汲取澜 0.06/s。',
+ 'core.square': '方阵核', 'core.square.desc': '正方形构成阵核，汲取磐 0.08/s。',
+ 'core.hex': '六边阵核', 'core.hex.desc': '正六边形构成阵核，汲取潮 0.06/s。',
  'core.spokes': '辐条阵核', 'core.spokes.desc': '三条及以上线段共用一个端点、等角展开，构成阵核，汲取岚 0.05×√n /s（n 为辐条数）。',
  'st.circum': '外接', 'st.circum.desc': '一个圆恰好经过阵核的全部顶点：该阵核 ×5。界环同样计入。',
  'st.incircle': '内切', 'st.incircle.desc': '一个圆与阵核的每条边相切：该阵核 ×2。',
@@ -38,11 +38,11 @@ add('rule.', {
  'ld.settle': '负荷结算', 'ld.settle.desc': '负荷在承载之内时效率 100%；超出承载后，效率为 (承载÷负荷)²。',
 })
 add('rs.', {
- 'square': '方之理', 'square.desc': '解锁正方形，开启方阵核（岩）。',
+ 'square': '方之理', 'square.desc': '解锁正方形，开启方阵核（磐）。',
  'rotcopy': '回旋复写', 'rotcopy.desc': '解锁旋转复制：将图形绕中心等分复制，副本随原图联动。',
  'concentric': '同心术', 'concentric.desc': '解锁同心环构造与同心回响阵律。',
  'splitter': '地脉分流', 'splitter.desc': '解锁分流器：把一股元素流按比例分往多个去处。',
- 'hex': '六合之理', 'hex.desc': '解锁正六边形，开启六边阵核（澜）。',
+ 'hex': '六合之理', 'hex.desc': '解锁正六边形，开启六边阵核（潮）。',
  'mirrorTool': '镜像术', 'mirrorTool.desc': '解锁镜像：沿轴线复制图形，副本随原图联动。',
  'amplifier': '增幅阵理论', 'amplifier.desc': '纯结构的法阵（由圆、线段与星形组成）成为增幅阵：连入蓝图后，放大流经它的元素流。',
  'orbit': '环绕术', 'orbit.desc': '解锁等圆环绕：以一个圆的圆周为轨道，均布六个等大的圆。',
@@ -63,7 +63,7 @@ add('named.', {
 })
 add('node.', {
  'sigil': '法阵', 'sigil.desc': '阵图的实例。编辑阵图后，全部实例同步更新。',
- 'condenser': '凝华器', 'condenser.desc': '将流入的元素凝结为魔力：炎 ×1、岩 ×1.5、澜 ×2、岚 ×2.5。',
+ 'condenser': '凝华器', 'condenser.desc': '将流入的元素凝结为魔力：炎 ×1、磐 ×1.5、潮 ×2、岚 ×2.5。',
  'altar': '灵感石台', 'altar.desc': '从流入的元素中提炼灵感。汇入的元素种类越多，提炼越充分。',
  'splitter': '分流器', 'splitter.desc': '把流入的元素按设定的权重分往 2–3 个出口。',
 })
@@ -79,7 +79,7 @@ add('up.', {
  'insight': '灵感共振', 'insight.desc': '灵感石台的产出 ×1.25。',
  'ampT': '地脉拓宽', 'ampT.desc': '增幅阵的吞吐 ×1.5。',
  'precision': '精度提升', 'precision.desc': '精度下限降低，更小的图形也能参与解析：12% → 8% → 5% → 3%。',
- 'aff.fire': '炎之亲和', 'aff.earth': '岩之亲和', 'aff.water': '澜之亲和', 'aff.wind': '岚之亲和', 'aff.desc': '该元素的产出 ×1.5。',
+ 'aff.fire': '炎之亲和', 'aff.earth': '磐之亲和', 'aff.water': '潮之亲和', 'aff.wind': '岚之亲和', 'aff.desc': '该元素的产出 ×1.5。',
  'echo': '回响调谐', 'echo.desc': '同心回响的强度提升。',
  'harmony': '对称谐振', 'harmony.desc': '旋转对称每一阶的加成提升。',
  'junction': '交汇拓展', 'junction.desc': '交汇上限 +2。',
@@ -142,11 +142,11 @@ add('studio.', {
  'switch.title': '切换阵图', 'switch.body': '当前阵图有新的修改。切换后将打开所选阵图，本次修改随之清空。', 'switch.go': '切换',
  'symcap.help': '当前对称阶 / 对称阶上限。', 'toBlueprint': '前往蓝图',
  'tool.guideMode': '辅助线模式', 'tool.guideMode.help': '开启后，新绘制的图形成为辅助线：用于定位与吸附，负荷为零。',
- 'tool.select': '选择', 'tool.snap': '智能吸附', 'tool.snap.help': '自动吸附圆心、顶点、交点、圆周与 15° 极角。',
+ 'tool.select': '选择', 'tool.snap': '智能吸附', 'tool.snap.help': '自动吸附圆心、顶点、交点、切点、等半径、圆周与极角。工坊升级「刻度盘」可加入更多极角刻度。',
  'tool.symbrush': '对称画笔', 'tool.symbrush.help': '每一笔都按 ×n 旋转对称自动复写。',
  'unknownResonance': '未知共鸣', 'unknownResonance.desc': '这组几何关系触发了一条未知的阵律。前往阵律典研究，即可掌握它。',
 })
-add('snap.', {'center': '圆心', 'vertex': '顶点', 'intersection': '交点', 'curve': '线上', 'polar': '极角'})
+add('snap.', {'center': '圆心', 'vertex': '顶点', 'intersection': '交点', 'tangent': '相切', 'equal': '等半径', 'curve': '线上', 'polar': '极角'})
 add('bp.', {
  'altar.kinds': '{n} 种元素', 'delete': '删除', 'delete.title': '删除阵图', 'delete.body': '删除「{name}」，以及它在蓝图中的全部实例。',
  'edit': '编辑', 'empty.cta': '进入阵图工坊', 'empty.eyebrow': 'First Sigil', 'empty.title': '绘制第一个法阵',
@@ -214,7 +214,7 @@ add('flavor.', {
  'rs.star': '星形，是被折叠起来的多边形。',
  'rs.vesica': '两圆相交之处，古人称之为门。',
  'rule.core.tri': '三点定一面，火由此生。',
- 'rule.core.square': '四隅既正，岩石自安。',
+ 'rule.core.square': '四隅既正，磐石自安。',
  'rule.core.hex': '六边相接，水便有了形状。',
  'rule.core.spokes': '风从中心吹向四方，从不偏袒任何一方。',
  'rule.st.circum': '圆是最古老的约束。把阵核关进圆里，它便不再流失。',
@@ -229,5 +229,48 @@ add('flavor.', {
  'rule.ld.anchor': '彼此倚靠的线条，承担更少的重量。',
  'rule.ld.settle': '界环能承载的，比你想象的少，也比你想象的多。',
 })
+
+# ── Round 2: guide, dial, edge cut ──────────────────────────────
+add('guide.', {
+ 'draw': '在界环中画出第一个图形',
+ 'tip.draw': '左侧工具栏就是画笔。选一个图形，在界环中按住拖动：起点定中心，拖动定大小与朝向。',
+ 'undo': '随时可以撤销重画',
+ 'tip.undo': '想重画时点这里，或按 Ctrl+Z。选中图形后拖动控制点，也能继续微调。',
+ 'core': '画一个正三角形作为阵核',
+ 'tip.core': '正三角形是炎的阵核。以界环圆心为中心画出它，吸附会帮你精确对齐。',
+ 'circum': '让三角形拥有外接圆',
+ 'tip.circum': '外接圆让阵核产出 ×5。悬停预览，点击生成。',
+ 'tip.circum.select': '切换到选择工具，点选三角形，浮动操作栏会列出可用的构造。',
+ 'save': '保存阵图',
+ 'tip.save': '右侧解析面板显示这张阵图的产出。保存后，它会成为地脉蓝图中的一个节点。',
+ 'bp': '前往地脉蓝图',
+ 'go': '前往「{view}」继续',
+ 'flow': '让元素流入凝华器',
+ 'tip.connect': '从阵图节点右侧的端口拖出连线，接到凝华器的输入端。',
+ 'tip.flow': '元素正沿地脉流入凝华器，凝结为魔力。节点可以拖动、连线与替换。',
+ 'ink': '购买一级「墨质精炼」',
+ 'tip.ink': '魔力用于工坊升级。墨质精炼提升全部法阵的产出；按住 Shift 可连续购买。',
+ 'mana': '累计魔力，唤醒灵感石台',
+ 'altar': '让元素流向灵感石台',
+ 'tip.altar': '灵感石台把元素转化为灵感，研究需要它。把阵图节点的输出拖到这里；新连线会替换旧连线，随时可以改回凝华器。',
+ 'research': '研究「正方形」',
+ 'tip.research': '研究解锁新的图形、构造与阵律。点选卡片查看详情，再次点击即可研究。',
+ 'improve': '改良阵图，或绘制第二张',
+ 'tip.improve': '解析面板列出每条生效的阵律。悬停一行，画布会高亮相关几何。用更少的负荷换取更多倍率。',
+ 'grow': '让本轮魔力达到重铸门槛',
+ 'reforge': '重铸，换取星尘',
+ 'tip.reforge': '重铸已就绪。它把本轮的魔力与工坊升级化为星尘；阵图、研究与阵律全部保留。',
+ 'tip.reforge.go': '确认重铸，领取星尘。',
+ 'star': '点亮第一颗星',
+ 'tip.star': '星尘用于点亮星图，获得永久加成。从「启明」开始。',
+ 'ack': '知道了', 'hideTip': '收起提示', 'showTip': '显示提示', 'collapse': '收起',
+ 'complete': '序章完成', 'complete.body': '完整的一轮循环已经走通。接下来，去探索更精妙的几何。',
+})
+add('settings.', {
+ 'guide.section': '引导', 'guide': '显示新手引导', 'guide.restart': '重新开始引导', 'guide.restart.go': '重新开始',
+})
+add('up.', {'dial': '刻度盘', 'dial.desc': '为极角吸附加入新的刻度，逐级解锁 30°、36°、22.5°、51.4°、20°，最终抵达 15°。重铸后保留。'})
+add('bp.', {'edge.cut': '断开连线', 'edge.cut.keys': '右键 · Alt+点击'})
+
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

@@ -90,7 +90,7 @@ function UpgradeRow({ id }: { id: string }) {
     if (n) sfx('buy')
   }
   return (
-    <div className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
+    <div data-guide={`upg-${id}`} className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
       <Tip content={<TipBody title={t(u.nameKey)} body={t(u.descKey)} extra={<div className="dim" style={{ marginTop: 6 }}>{t('up.shiftHint')}</div>} />}>
         <div className="up-main">
           <span className="up-ico"><Icon name={u.icon} size={16} /></span>

@@ -121,7 +121,7 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
         const opts = variants?.[0]?.opts ?? {}
         return (
           <Tip key={c.id} content={() => deltaTip(name, c.id, opts)}>
-            <button className="ab-btn" onPointerEnter={() => preview(c.id, opts)} onPointerLeave={clear} onClick={() => apply(c.id, opts)}>
+            <button data-guide={`act-${c.id}`} className="ab-btn" onPointerEnter={() => preview(c.id, opts)} onPointerLeave={clear} onClick={() => apply(c.id, opts)}>
               <Icon name={c.icon} />
             </button>
           </Tip>

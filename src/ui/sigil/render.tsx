@@ -5,7 +5,7 @@ import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 
 export const ELEMENT_COLOR: Record<string, string> = { fire: 'var(--fire)', earth: 'var(--earth)', water: 'var(--water)', wind: 'var(--wind)' }
 
-const f = (x: number) => (Math.abs(x) < 1e-9 ? '0' : x.toFixed(4))
+const f = (x: number) => (Math.abs(x) < 1e-9 ? '0' : x.toFixed(5))
 
 /** SVG path data for a list of curves (y is flipped by the parent group). */
 export function curvesPath(curves: Curve[]): string {

@@ -23,15 +23,15 @@ export function Toolbar() {
   const symOn = game.isUnlocked('tool', 'symbrush')
   const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
   return (
-    <div className="studio-tools panel" onPointerLeave={() => setPop(null)}>
+    <div className="studio-tools panel" data-guide="toolbar" onPointerLeave={() => setPop(null)}>
       <Tip content={<>{t('studio.tool.select')} <span className="kbd">V</span></>}>
-        <button className={`tool ${st.tool === 'select' ? 'on' : ''}`} onClick={() => pick('select')}><Icon name="select" /></button>
+        <button data-guide="tool-select" className={`tool ${st.tool === 'select' ? 'on' : ''}`} onClick={() => pick('select')}><Icon name="select" /></button>
       </Tip>
       <span className="tool-sep" />
       {prims.map(p => (
         <div key={p.id} className="tool-wrap">
           <Tip content={<>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>}>
-            <button className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star') setPop(pop === 'star' ? null : 'star') }}>
+            <button data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star') setPop(pop === 'star' ? null : 'star') }}>
               <Icon name={p.icon} />
               {p.id === 'star' && <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>}
             </button>

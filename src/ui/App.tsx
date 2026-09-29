@@ -5,6 +5,7 @@ import { TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
 import { TipLayer } from './kit/Tip'
+import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
 import { Blueprint } from './blueprint/Blueprint'
 import { Studio } from './studio/Studio'
@@ -73,6 +74,7 @@ export function App() {
         {view === 'codex' && <Codex />}
         {view === 'stars' && <Stars />}
       </main>
+      <Guide />
       <Toasts />
       <Modals />
       <TipLayer />

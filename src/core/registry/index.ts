@@ -1,9 +1,10 @@
 import { Registry } from './registry'
 import type { ConstructDef, NamedSigilDef, PrimitiveDef, RuleDef } from '../sigil/defs'
 import type {
-  FamiliarDef, NodeTypeDef, PrestigeDef, ResearchDef, ResourceDef, StarDef, StatDef, UpgradeDef,
+  FamiliarDef, NodeTypeDef, PrestigeDef, ResearchDef, ResourceDef, SnapSetDef, StarDef, StatDef, UpgradeDef,
 } from '../economy/types'
 import type { CommandDef } from '../commands/types'
+import type { GuideStepDef } from '../guide/types'
 
 /** All content registries. Content modules call the define* helpers; core systems read from R. */
 export const R = {
@@ -20,6 +21,8 @@ export const R = {
   nodes: new Registry<NodeTypeDef>('node type'),
   prestige: new Registry<PrestigeDef>('prestige layer'),
   commands: new Registry<CommandDef>('command'),
+  snapSets: new Registry<SnapSetDef>('snap set'),
+  guide: new Registry<GuideStepDef>('guide step'),
 }
 
 export const definePrimitive = (d: PrimitiveDef) => R.primitives.register(d)
@@ -35,6 +38,8 @@ export const defineFamiliar = (d: FamiliarDef) => R.familiars.register(d)
 export const defineNodeType = (d: NodeTypeDef) => R.nodes.register(d)
 export const definePrestigeLayer = (d: PrestigeDef) => R.prestige.register(d)
 export const defineCommand = (d: CommandDef) => R.commands.register(d)
+export const defineSnapSet = (d: SnapSetDef) => R.snapSets.register(d)
+export const defineGuideStep = (d: GuideStepDef) => R.guide.register(d)
 
 /** Validate cross-references between registered content. Returns a list of problems. */
 export function validateRegistry(): string[] {
@@ -57,5 +62,6 @@ export function validateRegistry(): string[] {
   for (const u of R.upgrades.all()) need(R.resources, u.currency, `upgrade ${u.id}`)
   for (const s of R.stars.all()) for (const q of s.requires) need(R.stars, q, `star ${s.id}`)
   for (const f of R.familiars.all()) need(R.upgrades, f.upgrade, `familiar ${f.id}`)
+  for (const x of R.snapSets.all()) if (x.unlock) need(R.upgrades, x.unlock.upgrade, `snap set ${x.id}`)
   return errs
 }

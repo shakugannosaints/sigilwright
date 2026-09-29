@@ -1,34 +1,44 @@
 import { R } from '../../core/registry'
-import { TAU, add, angleOf, dist, polar, sub, type V2 } from '../../core/math/vec'
-import { closestOnCurve } from '../../core/geometry/intersect'
-import { intersect } from '../../core/geometry/intersect'
+import { TAU, add, angleOf, dist, dot, len, polar, scale, sub, type V2 } from '../../core/math/vec'
+import { closestOnCurve, intersect } from '../../core/geometry/intersect'
 import type { Curve, SigilDoc } from '../../core/sigil/types'
 
-export type SnapKind = 'center' | 'vertex' | 'intersection' | 'curve' | 'polar' | 'free'
+export type SnapKind = 'center' | 'vertex' | 'intersection' | 'tangent' | 'equal' | 'curve' | 'polar' | 'free'
 
 export interface Snap {
   p: V2
   kind: SnapKind
   /** Angle in degrees for polar snaps. */
   deg?: number
+  /** Polar reference point (draws the tracking line). */
+  ref?: V2
+  /** Radius matched by a tangent / equal-radius snap. */
+  r?: number
 }
 
-const PRIORITY: Record<SnapKind, number> = { center: 0, vertex: 1, intersection: 2, curve: 3, polar: 4, free: 5 }
-const WARD: Curve = { t: 'circle', c: { x: 0, y: 0 }, r: 1 }
+const PRIORITY: Record<SnapKind, number> = { center: 0, vertex: 1, intersection: 2, tangent: 3, equal: 4, curve: 5, polar: 6, free: 7 }
+const POINT_KINDS = new Set<SnapKind>(['center', 'vertex', 'intersection'])
+const O: V2 = { x: 0, y: 0 }
+const WARD: Curve = { t: 'circle', c: O, r: 1 }
+/** Keep a locked snap until the cursor moves this many snap radii away. */
+const HOLD = 1.7
 
 export interface SnapIndex {
   centers: V2[]
   vertices: V2[]
   points: V2[]
   curves: Curve[]
+  /** Radii of circles and polygon circumcircles (for equal-radius snaps). */
+  radii: number[]
 }
 
 /** Build snap candidates from a document, excluding some shapes (e.g. the one being dragged). */
 export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set()): SnapIndex {
-  const centers: V2[] = [{ x: 0, y: 0 }]
+  const centers: V2[] = [O]
   const vertices: V2[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: 0, y: -1 }, { x: -1, y: 0 }]
   const curves: Curve[] = [WARD]
   const bodies: Curve[][] = [[WARD]]
+  const radii: number[] = [1]
   for (const s of doc.shapes) {
     if (exclude.has(s.id)) continue
     const g = R.primitives.get(s.prim)?.geom(s.p)
@@ -36,19 +46,63 @@ export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set()):
     for (const sn of g.snaps) (sn.kind === 'center' ? centers : vertices).push(sn.p)
     curves.push(...g.curves)
     bodies.push(g.curves)
+    for (const c of g.curves) if (c.t === 'circle') radii.push(c.r)
+    if (g.center && g.vertices.length > 2) radii.push(dist(g.center, g.vertices[0]))
   }
   const points: V2[] = []
   for (let i = 0; i < bodies.length; i++)
     for (let j = i + 1; j < bodies.length; j++)
       for (const a of bodies[i]) for (const b of bodies[j]) for (const p of intersect(a, b, 1e-4)) if (Math.hypot(p.x, p.y) < 1.6) points.push(p)
-  return { centers, vertices, points, curves }
+  radii.sort((a, b) => a - b)
+  const uniq = radii.filter((r, i) => i === 0 || r - radii[i - 1] > 1e-6)
+  return { centers, vertices, points, curves, radii: uniq }
 }
 
-/**
- * Snap a world point. `radius` is the snap distance in world units.
- * `origin` enables polar snapping (15° steps) relative to the gesture start.
- */
-export function snapPoint(p: V2, idx: SnapIndex, radius: number, origin?: V2): Snap {
+/** Sorted list of snap angles (radians, [0, 2π)) from unlocked division sets. */
+export function buildAngles(sets: { divisions: number; offset: number }[]): number[] {
+  const out: number[] = []
+  for (const s of sets) {
+    const off = (s.offset * Math.PI) / 180
+    for (let k = 0; k < s.divisions; k++) {
+      const a = (((off + (k * TAU) / s.divisions) % TAU) + TAU) % TAU
+      if (!out.some(b => Math.abs(b - a) < 1e-6 || Math.abs(b - a) > TAU - 1e-6)) out.push(a)
+    }
+  }
+  return out.sort((a, b) => a - b)
+}
+
+function nearestAngle(a: number, angles: number[]): number | undefined {
+  let best: number | undefined
+  let bd = Infinity
+  const x = ((a % TAU) + TAU) % TAU
+  for (const b of angles) {
+    let d = Math.abs(x - b)
+    if (d > Math.PI) d = TAU - d
+    if (d < bd) { bd = d; best = b }
+  }
+  return best
+}
+
+const degOf = (a: number) => {
+  const d = ((((a * 180) / Math.PI) % 360) + 360) % 360
+  const r = Math.round(d * 10) / 10
+  return r >= 360 ? 0 : r
+}
+
+export interface SnapOpts {
+  /** Snap distance in world units. */
+  radius: number
+  /** Unlocked polar angles (see buildAngles). */
+  angles: number[]
+  /** Gesture start: enables polar tracking about this point. */
+  origin?: V2
+  /** Size gesture about a center: enables equal-radius (and, for circles, tangent) snaps. */
+  radial?: { center: V2; tangent: boolean }
+  /** Previous snap of the same gesture, for hysteresis. */
+  prev?: Snap
+}
+
+function pointSnap(p: V2, idx: SnapIndex, radius: number): Snap | undefined {
   let best: Snap | undefined
   let bestD = Infinity
   const consider = (q: V2, kind: SnapKind) => {
@@ -62,8 +116,59 @@ export function snapPoint(p: V2, idx: SnapIndex, radius: number, origin?: V2): S
   for (const q of idx.centers) consider(q, 'center')
   for (const q of idx.vertices) consider(q, 'vertex')
   for (const q of idx.points) consider(q, 'intersection')
+  return best
+}
+
+/** Tangent / equal-radius candidates for a size gesture about `c`. */
+function radialSnap(p: V2, idx: SnapIndex, radius: number, c: V2, tangent: boolean, angles: number[]): Snap | undefined {
+  const r = dist(p, c)
+  if (r < radius * 1.5) return undefined
+  const dir = scale(sub(p, c), 1 / r)
+  let best: Snap | undefined
+  let bd = radius
+  if (tangent) {
+    for (const cv of idx.curves) {
+      if (cv.t === 'circle') {
+        const d = dist(c, cv.c)
+        if (d < 1e-6) continue // concentric: covered by equal radius
+        const u = scale(sub(c, cv.c), 1 / d)
+        const cands: [number, V2][] = [[Math.abs(d - cv.r), add(cv.c, scale(u, cv.r))], [d + cv.r, sub(cv.c, scale(u, cv.r))]]
+        for (const [rt, q] of cands) {
+          if (rt < 1e-3) continue
+          const e = Math.abs(r - rt)
+          if (e < bd) { bd = e; best = { p: q, kind: 'tangent', r: rt } }
+        }
+      } else {
+        const o = cv.t === 'seg' ? cv.a : cv.o
+        const v = cv.t === 'seg' ? sub(cv.b, cv.a) : cv.d
+        const vv = dot(v, v)
+        if (vv < 1e-12) continue
+        const tt = dot(sub(c, o), v) / vv
+        if (tt < 0 || (cv.t === 'seg' && tt > 1)) continue
+        const f = add(o, scale(v, tt))
+        const rt = dist(c, f)
+        if (rt < 1e-3) continue
+        const e = Math.abs(r - rt)
+        if (e < bd) { bd = e; best = { p: f, kind: 'tangent', r: rt } }
+      }
+    }
+  }
   if (best) return best
-  // On-curve projection
+  for (const rr of idx.radii) {
+    const e = Math.abs(r - rr)
+    if (e < bd) {
+      bd = e
+      // Keep the cursor's direction, snapped to a polar angle when close.
+      let a = angleOf(dir)
+      const sa = nearestAngle(a, angles)
+      if (sa !== undefined && Math.abs(Math.sin(a - sa)) * rr <= radius) a = sa
+      best = { p: add(c, polar(rr, a)), kind: 'equal', r: rr, deg: sa === a ? degOf(a) : undefined, ref: sa === a ? c : undefined }
+    }
+  }
+  return best
+}
+
+function curveSnap(p: V2, idx: SnapIndex, radius: number): V2 | undefined {
   let cq: V2 | undefined
   let cd = radius
   for (const c of idx.curves) {
@@ -71,29 +176,87 @@ export function snapPoint(p: V2, idx: SnapIndex, radius: number, origin?: V2): S
     const d = dist(p, q)
     if (d <= cd) { cd = d; cq = q }
   }
-  if (origin && dist(origin, p) > radius * 1.5) {
-    const a = angleOf(sub(p, origin))
-    const step = TAU / 24
-    const sa = Math.round(a / step) * step
-    const r = dist(origin, p)
-    const q = add(origin, polar(r, sa))
-    // Combine: on-curve point along the polar direction beats both separately.
-    if (cq) {
-      const dir = polar(1, sa)
-      let hit: V2 | undefined
-      let hd = radius
-      for (const c of idx.curves) {
-        const ray: Curve = { t: 'ray', o: origin, d: dir }
-        for (const x of intersect(ray, c, 1e-6)) {
-          const d = dist(x, p)
-          if (d < hd) { hd = d; hit = x }
-        }
-      }
-      if (hit) return { p: hit, kind: 'curve', deg: Math.round((sa * 180) / Math.PI) }
-      return { p: cq, kind: 'curve' }
+  return cq
+}
+
+/** Polar tracking about `origin`, combined with curves when both apply. */
+function polarSnap(p: V2, idx: SnapIndex, radius: number, origin: V2, angles: number[], onCurve?: V2): Snap | undefined {
+  const r = dist(origin, p)
+  if (r < radius * 1.5 || !angles.length) return undefined
+  const sa = nearestAngle(angleOf(sub(p, origin)), angles)
+  if (sa === undefined) return undefined
+  const q = add(origin, polar(r, sa))
+  if (dist(q, p) > radius * 1.15) return undefined
+  const deg = degOf(sa)
+  if (onCurve) {
+    const ray: Curve = { t: 'ray', o: origin, d: polar(1, sa) }
+    let hit: V2 | undefined
+    let hd = radius * 1.4
+    for (const c of idx.curves) for (const x of intersect(ray, c, 1e-6)) {
+      const d = dist(x, p)
+      if (d < hd) { hd = d; hit = x }
     }
-    if (dist(q, p) <= radius * 1.2) return { p: q, kind: 'polar', deg: Math.round(((sa * 180) / Math.PI + 360) % 360) }
+    if (hit) return { p: hit, kind: 'curve', deg, ref: origin }
   }
-  if (cq) return { p: cq, kind: 'curve' }
-  return { p, kind: 'free' }
+  return { p: q, kind: 'polar', deg, ref: origin }
+}
+
+/** Snap a world point. */
+export function snapPoint(p: V2, idx: SnapIndex, o: SnapOpts): Snap {
+  const { radius, angles } = o
+  const fresh = (): Snap => {
+    const pt = pointSnap(p, idx, radius)
+    if (pt) return pt
+    if (o.radial) {
+      const rs = radialSnap(p, idx, radius, o.radial.center, o.radial.tangent, angles)
+      if (rs) return rs
+    }
+    const cq = curveSnap(p, idx, radius)
+    const ps = o.origin ? polarSnap(p, idx, radius, o.origin, angles, cq) : undefined
+    if (ps) return ps
+    if (cq) return { p: cq, kind: 'curve' }
+    // Polar tracking about the ward center for free points.
+    if (!o.origin || dist(o.origin, O) > 1e-6) {
+      const cs = polarSnap(p, idx, radius, O, angles)
+      if (cs && len(p) > radius * 3) return cs
+    }
+    return { p, kind: 'free' }
+  }
+  const best = fresh()
+  const prev = o.prev
+  if (!prev || prev.kind === 'free' || PRIORITY[best.kind] <= PRIORITY[prev.kind]) return best
+  // Hysteresis: hold a stronger snap a little longer than it takes to acquire.
+  if (POINT_KINDS.has(prev.kind) && dist(p, prev.p) <= radius * HOLD) return prev
+  if (o.radial && (prev.kind === 'tangent' || prev.kind === 'equal') && prev.r !== undefined) {
+    const c = o.radial.center
+    if (Math.abs(dist(p, c) - prev.r) <= radius * HOLD) {
+      if (prev.kind === 'tangent') return prev
+      const a = prev.ref ? angleOf(sub(prev.p, c)) : angleOf(sub(p, c))
+      return { ...prev, p: add(c, polar(prev.r, a)) }
+    }
+  }
+  return best
+}
+
+/**
+ * Snap a moving selection: tries each key point (centers, vertices) of the moving shapes
+ * against point and curve targets; returns the adjusted offset and the snap used.
+ */
+export function snapMove(keys: V2[], d: V2, idx: SnapIndex, radius: number, prev?: { key: number; snap: Snap }): { d: V2; hit?: { key: number; snap: Snap } } {
+  if (prev) {
+    const q = add(keys[prev.key], d)
+    if (dist(q, prev.snap.p) <= radius * HOLD) return { d: sub(prev.snap.p, keys[prev.key]), hit: prev }
+  }
+  let best: { key: number; snap: Snap; e: number } | undefined
+  keys.forEach((k, i) => {
+    const q = add(k, d)
+    const pt = pointSnap(q, idx, radius)
+    const cand: Snap | undefined = pt ?? (() => { const c = curveSnap(q, idx, radius * 0.8); return c ? { p: c, kind: 'curve' as const } : undefined })()
+    if (!cand) return
+    const e = dist(q, cand.p)
+    if (!best || PRIORITY[cand.kind] < PRIORITY[best.snap.kind] || (PRIORITY[cand.kind] === PRIORITY[best.snap.kind] && e < best.e)) best = { key: i, snap: cand, e }
+  })
+  if (!best) return { d }
+  const b = best as { key: number; snap: Snap; e: number }
+  return { d: sub(b.snap.p, keys[b.key]), hit: { key: b.key, snap: b.snap } }
 }
