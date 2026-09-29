@@ -270,6 +270,14 @@ add('settings.', {
  'guide.section': '引导', 'guide': '显示新手引导', 'guide.restart': '重新开始引导', 'guide.restart.go': '重新开始',
 })
 add('bp.', {'edge.cut': '断开连线', 'edge.cut.keys': '右键 · Alt+点击'})
+add('studio.', {
+ 'kindChange.title': '法阵类型变更',
+ 'kindChange.body': '这次修改让「{name}」由{from}变为{to}。',
+ 'kindChange.body.placed': '这次修改让「{name}」由{from}变为{to}。\n蓝图中的 {n} 个实例会同步变为{to}，并按新的端口重新整理连线。',
+ 'kindChange.go': '保存',
+})
+add('confirm.', {'quiet': '此类变更直接保存', 'quiet.help': '之后可在「设置 · 提示」中重新开启。'})
+add('settings.', {'prompts': '提示', 'promptKindChange': '法阵类型变更时提醒'})
 
 # ── Round 3: explore rules, techniques, deepening, drafting research, resonance ──
 add('rule.', {

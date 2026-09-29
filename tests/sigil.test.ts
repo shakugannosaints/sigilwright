@@ -40,6 +40,20 @@ describe('sigil analysis — design examples', () => {
     expect(a.named.map(n => n.id)).toContain('named.hexagram')
   })
 
+  it('D/D′: capacity changes the optimum (D beats C only with capacity 10)', () => {
+    let d = emptyDoc()
+    for (let k = 0; k < 3; k++) {
+      const a = P / 2 + (2 * P * k) / 3
+      const r = tri(d, 0.35, a, 0.55 * Math.cos(a), 0.55 * Math.sin(a))
+      d = applyConstruct(r.doc, r.id, 'circumcircle').doc
+      d = applyConstruct(d, r.id, 'incircle').doc
+    }
+    const at8 = analyze(d, ctx).output.fire
+    const at10 = analyze(d, { ...ctx, capacity: 10 }).output.fire
+    const c = 2.4 * INC
+    expect(at8).toBeLessThan(c)
+    expect(at10).toBeGreaterThan(c)
+  })
   it('E/F: concentric echo diminishing returns', () => {
     let d = emptyDoc()
     const t1 = tri(d, 0.8); d = t1.doc

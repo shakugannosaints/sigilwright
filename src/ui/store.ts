@@ -4,7 +4,7 @@ import { game, onGameReplaced } from './runtime'
 import type { NumberFormat } from '../core/math/format'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'codex' | 'stars'
-export type Modal = null | { kind: 'settings' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void } | { kind: 'share'; designId: string } | { kind: 'import-design' }
+export type Modal = null | { kind: 'settings' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'import-design' }
 
 export interface Settings {
   music: number
@@ -14,6 +14,8 @@ export interface Settings {
   numberFormat: NumberFormat
   geometrySound: boolean
   guide: boolean
+  /** Ask before saving an edit that changes a design between generator and amplifier. */
+  promptKindChange: boolean
 }
 
 export interface Toast {
@@ -27,7 +29,7 @@ export interface Toast {
 }
 
 const SETTINGS_KEY = 'sigilwright.settings.v1'
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true }
 
 function loadSettings(): Settings {
   try {

@@ -7,6 +7,7 @@ import { t } from '../../i18n'
 import { game, replaceGame, saveNow, wipeSave, type OfflineReport } from '../runtime'
 import { useUI, type Settings } from '../store'
 import { Icon } from '../kit/Icon'
+import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
 
@@ -76,6 +77,8 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('settings.geometrySound')}><Toggle on={s.geometrySound} onChange={v => p({ geometrySound: v })} /></Row>
           <div className="eyebrow">{t('settings.guide.section')}</div>
           <Row label={t('settings.guide')}><Toggle on={s.guide} onChange={v => p({ guide: v })} /></Row>
+          <div className="eyebrow">{t('settings.prompts')}</div>
+          <Row label={t('settings.promptKindChange')}><Toggle on={s.promptKindChange} onChange={v => p({ promptKindChange: v })} /></Row>
           <Row label={t('settings.guide.restart')}>
             <button className="btn sm" disabled={!game.state.guide.done.length} onClick={() => { game.state.guide.done = []; p({ guide: true }); game.bus.emit('change', undefined) }}>{t('settings.guide.restart.go')}</button>
           </Row>
@@ -201,12 +204,20 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
 }
 
 function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof useUI.getState>['modal']>, { kind: 'confirm' }>; onClose: () => void }) {
+  const [quiet, setQuiet] = useState(false)
+  const setSettings = useUI(x => x.setSettings)
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
       <p className="confirm-body">{t(m.bodyKey, m.params)}</p>
       <div className="modal-acts">
+        {m.suppress && (
+          <label className="check" onClick={() => { setQuiet(!quiet); sfx('toggle') }}>
+            <i className={quiet ? 'on' : ''} />{t('confirm.quiet')}
+            <Help>{t('confirm.quiet.help')}</Help>
+          </label>
+        )}
         <button className="btn ghost" onClick={onClose}>{t('common.back')}</button>
-        <button className={`btn ${m.danger ? 'danger' : 'primary'}`} onClick={() => { onClose(); m.onConfirm() }}>{t(m.confirmKey, m.params)}</button>
+        <button className={`btn ${m.danger ? 'danger' : 'primary'}`} onClick={() => { if (m.suppress && quiet) setSettings({ [m.suppress]: false }); onClose(); m.onConfirm() }}>{t(m.confirmKey, m.params)}</button>
       </div>
     </Shell>
   )

@@ -166,3 +166,10 @@
 .side-right .gt-arrow { left: -5px; margin-top: -4.5px; border-left-width: 1px; border-bottom-width: 1px; }
 .side-left .gt-arrow { right: -5px; margin-top: -4.5px; border-right-width: 1px; border-top-width: 1px; }
 @keyframes guide-tip-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Confirm: "don't ask again" check ── */
+.check { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); cursor: pointer; user-select: none; }
+.check i { width: 14px; height: 14px; border: 1px solid var(--line-2, rgba(255,255,255,.22)); border-radius: 3px; display: inline-grid; place-items: center; transition: border-color .15s, background .15s; }
+.check i.on { border-color: var(--ley); background: color-mix(in srgb, var(--ley) 18%, transparent); }
+.check i.on::after { content: ''; width: 7px; height: 4px; border-left: 1.5px solid var(--ley); border-bottom: 1.5px solid var(--ley); transform: translateY(-1px) rotate(-45deg); }
+.check:hover { color: var(--text-1); }

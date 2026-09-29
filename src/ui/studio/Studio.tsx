@@ -34,12 +34,24 @@ function autoPlace(designId: string): boolean {
   return true
 }
 
-export function saveCurrent(): void {
+export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
   if (!s.doc.shapes.length) return
   const name = s.name.trim() || t('studio.defaultName', { n: game.state.designOrder.length + 1 })
   if (s.designId && game.state.designs[s.designId]) {
+    const before = game.analysisFor(s.designId)?.kind
+    const after = game.analyzeDoc(s.doc).kind
+    if (!opts.confirmed && before && before !== after && ui.settings.promptKindChange) {
+      const n = game.instancesOf(s.designId)
+      ui.setModal({
+        kind: 'confirm', titleKey: 'studio.kindChange.title', confirmKey: 'studio.kindChange.go', suppress: 'promptKindChange',
+        bodyKey: n > 0 ? 'studio.kindChange.body.placed' : 'studio.kindChange.body',
+        params: { name, from: t(`studio.kind.${before}`), to: t(`studio.kind.${after}`), n },
+        onConfirm: () => saveCurrent({ confirmed: true }),
+      })
+      return
+    }
     game.saveDesign(s.designId, s.doc, name)
     s.markSaved(s.designId, name)
     const n = game.instancesOf(s.designId)
@@ -192,7 +204,7 @@ export function Studio() {
         <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
         {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
         <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
-          <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={saveCurrent}>
+          <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={() => saveCurrent()}>
             <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
           </button>
         </Tip>
