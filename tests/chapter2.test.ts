@@ -109,14 +109,15 @@ describe('ward, trials and ascension', () => {
     const g = new Game(newState())
     g.state.ward = 2
     g.state.stars = [...firstSky(), ...R.stars.all().filter(s => s.sky === 'II').map(s => s.id), 'c.hand']
-    g.state.run.manaTotal = new Decimal(1e32)
+    const logM = BAL.ch2.ascend.offset + 3
+    g.state.run.manaTotal = Decimal.pow(10, logM)
     g.state.res.stardust = new Decimal(500)
     g.state.research = ['r.square', 'r.d.incircle']
     g.state.researchLv = { 'r.d.incircle': 3 }
     g.invalidate('stats')
     expect(g.canAscend()).toBe(true)
     const gain = g.ascend()
-    expect(gain.toNumber()).toBe(Math.floor((32 - BAL.ch2.ascend.offset) ** BAL.ch2.ascend.pow))
+    expect(gain.toNumber()).toBe(Math.floor((logM - BAL.ch2.ascend.offset) ** BAL.ch2.ascend.pow))
     expect(g.state.res.crown.toNumber()).toBe(gain.toNumber())
     expect(g.state.stars).toEqual(['c.hand'])
     expect(g.state.research).toEqual(['r.square'])
