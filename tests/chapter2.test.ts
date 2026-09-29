@@ -1,0 +1,150 @@
+import Decimal from 'break_eternity.js'
+import { describe, expect, it } from 'vitest'
+import '../src/content'
+import { R } from '../src/core/registry'
+import { Game } from '../src/core/economy/game'
+import { newState } from '../src/core/economy/state'
+import { deserialize, serialize } from '../src/core/save/save'
+import { addShape } from '../src/core/sigil/ops'
+import { analyze, defaultContext } from '../src/core/sigil/analyze'
+import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
+import { zeroFlow } from '../src/core/graph/types'
+import { BAL } from '../src/content/economy/balance'
+
+const P = Math.PI
+const poly = (d: SigilDoc, prim: string, cx: number, cy: number, R_: number, rot = P / 2) => addShape(d, prim, { cx, cy, R: R_, rot }).doc
+const circle = (d: SigilDoc, cx: number, cy: number, r: number) => addShape(d, 'circle', { cx, cy, r }).doc
+const T2 = defaultContext({ wardTier: 2, capacity: 100, precision: 0.03 })
+const line = (a: ReturnType<typeof analyze>, id: string) => a.lines.find(l => l.rule === id)
+
+describe('chapter II rules', () => {
+  const hexagram = () => poly(poly(emptyDoc(), 'tri', 0, 0, 0.8), 'tri', 0, 0, 0.8, -P / 2)
+
+  it('interstice finds the six small triangles and the inner hexagon of a hexagram', () => {
+    const a = analyze(hexagram(), T2)
+    const derived = a.cores.filter(c => c.core.kind === 'derived')
+    expect(derived.filter(c => c.core.element === 'fire')).toHaveLength(6)
+    expect(derived.filter(c => c.core.element === 'water')).toHaveLength(1)
+    const t1 = analyze(hexagram(), defaultContext({ capacity: 100, precision: 0.03 }))
+    expect(t1.cores.some(c => c.core.kind === 'derived')).toBe(false)
+  })
+
+  it('chamber rewards a core alone inside a circle', () => {
+    const one = circle(poly(emptyDoc(), 'tri', 0, 0, 0.5), 0, 0, 0.5)
+    expect(line(analyze(one, T2), 'st.chamber')?.count).toBe(1)
+    const shared = poly(one, 'tri', 0, 0, 0.5, -P / 2)
+    expect(line(analyze(shared, T2), 'st.chamber')).toBeUndefined()
+  })
+
+  it('chain links a core inscribed in a circle to a core circumscribing it', () => {
+    let d = poly(emptyDoc(), 'tri', 0, 0, 0.5)
+    d = circle(d, 0, 0, 0.5)
+    d = poly(d, 'hex', 0, 0, 0.5 / Math.cos(P / 6), 0)
+    const l = line(analyze(d, T2), 'st.chain')
+    expect(l?.count).toBe(2)
+  })
+
+  it('confluence fuses two cores across a vesica into a fused element', () => {
+    let d = circle(emptyDoc(), -0.25, 0, 0.5)
+    d = circle(d, 0.25, 0, 0.5)
+    d = poly(d, 'tri', -0.45, 0, 0.18)
+    d = poly(d, 'square', 0.45, 0, 0.18)
+    const a = analyze(d, T2)
+    expect(a.output.magma).toBeGreaterThan(0)
+    const tier1 = analyze(d, defaultContext({ capacity: 100, precision: 0.03 }))
+    expect(tier1.output.magma).toBe(0)
+  })
+
+  it('concord counts distinct structure rules', () => {
+    let d = poly(emptyDoc(), 'tri', 0, 0, 0.5)
+    d = circle(d, 0, 0, 0.5) // circumscribed + chamber
+    d = circle(d, 0, 0, 0.25) // incircle
+    d = poly(d, 'hex', 0, 0, 0.5 / Math.cos(P / 6), 0) // chain
+    const a = analyze(d, T2)
+    const l = line(a, 'gl.concord')
+    expect(l).toBeDefined()
+    expect(l!.value).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('ward, trials and ascension', () => {
+  const firstSky = () => R.stars.all().filter(s => (s.sky ?? 'I') === 'I').map(s => s.id)
+
+  it('advances to ward tier II once stars, design quality and mana are in place', () => {
+    const g = new Game(newState())
+    expect(g.canAdvanceWard()).toBe(false)
+    g.state.stars = firstSky().slice(0, BAL.ch2.ward.stars)
+    let d = poly(emptyDoc(), 'tri', 0, 0, 1)
+    d = poly(d, 'tri', 0, 0, 1, -P / 2)
+    g.createDesign('x', d)
+    g.state.run.manaTotal = new Decimal(BAL.ch2.ward.runMana)
+    g.invalidate('stats')
+    const reqs = g.wardRequirements()
+    expect(reqs.find(r => r.key === 'ward.req.stars')?.ok).toBe(true)
+    // Design quality depends on the design; force it for the gate check.
+    const orig = g.bestDesignP.bind(g)
+    g.bestDesignP = () => Math.max(orig(), BAL.ch2.ward.designP)
+    expect(g.canAdvanceWard()).toBe(true)
+    expect(g.advanceWard()).toBe(true)
+    expect(g.state.ward).toBe(2)
+    expect(g.researchVisible('r.fusion')).toBe(true)
+  })
+
+  it('trials keep only the best score and reward it logarithmically', () => {
+    const g = new Game(newState())
+    g.state.ward = 2
+    const d = circle(poly(emptyDoc(), 'tri', 0, 0, 0.6), 0, 0, 0.6)
+    const r = g.trialCheck('t.single', d)!
+    expect(r.issues).toHaveLength(0)
+    expect(g.submitTrial('t.single', d)).toBe(true)
+    expect(g.submitTrial('t.single', d)).toBe(false)
+    expect(g.trialReward('t.single')).toBeGreaterThan(1)
+    const two = poly(d, 'tri', 0, 0, 0.3, -P / 2)
+    expect(g.trialCheck('t.single', two)!.issues.map(i => i.key)).toContain('trial.issue.cores')
+    const circlesOnly = g.trialCheck('t.circles', d)!
+    expect(circlesOnly.issues.map(i => i.key)).toContain('trial.issue.prims')
+  })
+
+  it('ascension converts a deep run into crown and keeps the crown ring', () => {
+    const g = new Game(newState())
+    g.state.ward = 2
+    g.state.stars = [...firstSky(), ...R.stars.all().filter(s => s.sky === 'II').map(s => s.id), 'c.hand']
+    g.state.run.manaTotal = new Decimal(1e32)
+    g.state.res.stardust = new Decimal(500)
+    g.state.research = ['r.square', 'r.d.incircle']
+    g.state.researchLv = { 'r.d.incircle': 3 }
+    g.invalidate('stats')
+    expect(g.canAscend()).toBe(true)
+    const gain = g.ascend()
+    expect(gain.toNumber()).toBe(Math.floor((32 - BAL.ch2.ascend.offset) ** BAL.ch2.ascend.pow))
+    expect(g.state.res.crown.toNumber()).toBe(gain.toNumber())
+    expect(g.state.stars).toEqual(['c.hand'])
+    expect(g.state.research).toEqual(['r.square'])
+    expect(g.state.ward).toBe(2)
+    expect(g.state.res.stardust.toNumber()).toBe(0)
+    const back = deserialize(serialize(g.state))
+    expect(back.life.crownTotal.toNumber()).toBe(gain.toNumber())
+    expect(back.ward).toBe(2)
+  })
+
+  it('reforge keeps crown', () => {
+    const g = new Game(newState())
+    g.state.res.crown = new Decimal(7)
+    g.state.run.manaTotal = new Decimal(1e7)
+    g.state.res.mana = new Decimal(1e7)
+    expect(g.reforge().toNumber()).toBeGreaterThan(0)
+    expect(g.state.res.crown.toNumber()).toBe(7)
+  })
+
+  it('the fusion node turns element pairs into fused elements and passes the rest through', () => {
+    const def = R.nodes.must('fusion')
+    const f = { ...zeroFlow(), fire: 4, water: 1, earth: 2 }
+    const env = { stats: { get: () => 1 } } as unknown as Parameters<typeof def.solve>[2]
+    const r = def.solve({ id: 'n', type: 'fusion', x: 0, y: 0, cfg: { recipe: 0 } }, { in: f }, env)
+    const out = r.out.out
+    expect(out.steam).toBeCloseTo(2 * BAL.ch2.fusionRatio, 9)
+    expect(out.fire).toBeCloseTo(3, 9)
+    expect(out.water).toBeCloseTo(0, 9)
+    expect(out.earth).toBeCloseTo(2, 9)
+  })
+})

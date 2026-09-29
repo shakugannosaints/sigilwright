@@ -1,0 +1,224 @@
+import { R, defineRule } from '../../core/registry'
+import { TAU, add, closestOnSegment, dist, rotate, sub, type V2 } from '../../core/math/vec'
+import { distToCurve } from '../../core/geometry/intersect'
+import type { CircleF, Core, Curve, ElementId, Features, RuleHit } from '../../core/sigil/types'
+import { fusionOf } from '../../core/sigil/types'
+import { BAL } from '../economy/balance'
+
+// Chapter II rules. All are discovered by drawing and take part in analysis from ward tier II.
+const TIER = 2
+
+// ── Interstice: regular polygons enclosed by overlapping straight curves become derived cores ──
+
+const DERIVED: Record<number, { element: ElementId; rule: string; base: number }> = {
+  3: { element: 'fire', rule: 'core.tri', base: 0.1 },
+  4: { element: 'earth', rule: 'core.square', base: 0.08 },
+  6: { element: 'water', rule: 'core.hex', base: 0.06 },
+}
+const MAX_POINTS = 160
+
+interface Line { id: string; c: Curve }
+
+/** Every regular 3/4/6-gon whose vertices are junctions or shape vertices and whose edges lie on straight curves. */
+export function findInterstices(f: Features, sides: number[]): { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] {
+  const tol = Math.max(f.tol * 2, 2e-3)
+  const pts: V2[] = []
+  const addPt = (p: V2) => { if (!pts.some(q => dist(p, q) <= tol)) pts.push(p) }
+  for (const j of f.points) addPt(j.p)
+  for (const s of f.active) if (s.family !== 'circle') for (const v of s.geom.vertices) addPt(v)
+  if (pts.length > MAX_POINTS || pts.length < 3) return []
+  const lines: Line[] = []
+  for (const s of f.active) for (const c of s.geom.curves) if (c.t !== 'circle') lines.push({ id: s.id, c })
+  // Points on each straight curve → which point pairs share a line.
+  const share = new Map<number, string>()
+  const N = pts.length
+  for (const l of lines) {
+    const on: number[] = []
+    for (let i = 0; i < N; i++) if (distToCurve(pts[i], l.c) <= tol) on.push(i)
+    for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
+      const k = on[a] * N + on[b]
+      if (!share.has(k)) share.set(k, l.id)
+    }
+  }
+  const lineOf = (i: number, j: number) => share.get(Math.min(i, j) * N + Math.max(i, j))
+  const find = (p: V2) => {
+    for (let i = 0; i < N; i++) if (dist(p, pts[i]) <= tol) return i
+    return -1
+  }
+  const prims = f.active.filter(s => s.family === 'polygon' && s.geom.center)
+  const out: { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] = []
+  const seen = new Set<string>()
+  for (const [key] of share) {
+    const i = Math.floor(key / N), j = key % N
+    for (const k of sides) {
+      for (const sign of [1, -1]) {
+        const idx = [i, j]
+        let ok = true
+        for (let n = 2; n < k && ok; n++) {
+          const a = pts[idx[n - 2]], b = pts[idx[n - 1]]
+          const next = find(add(b, rotate(sub(b, a), (sign * TAU) / k)))
+          if (next < 0 || idx.includes(next)) ok = false
+          else idx.push(next)
+        }
+        if (!ok) continue
+        const used: string[] = []
+        for (let n = 0; n < k && ok; n++) {
+          const l = lineOf(idx[n], idx[(n + 1) % k])
+          if (!l) ok = false
+          else used.push(l)
+        }
+        if (!ok) continue
+        const vertices = idx.map(q => pts[q])
+        const center = { x: vertices.reduce((a, v) => a + v.x, 0) / k, y: vertices.reduce((a, v) => a + v.y, 0) / k }
+        const r = dist(center, vertices[0])
+        if (r < (f.ctx?.precision ?? 0) - 1e-9) continue
+        const sig = `${k}:${Math.round(center.x / tol)}:${Math.round(center.y / tol)}:${Math.round(r / tol)}`
+        if (seen.has(sig)) continue
+        seen.add(sig)
+        if (prims.some(p => p.geom.sides === k && dist(p.geom.center!, center) <= tol && Math.abs((p.geom.radius ?? 0) - r) <= tol)) continue
+        out.push({ sides: k, vertices, center, r, lines: [...new Set(used)] })
+      }
+    }
+  }
+  return out
+}
+
+defineRule({
+  id: 'core.interstice', phase: 'core', order: 10, tier: TIER, nameKey: 'rule.core.interstice', descKey: 'rule.core.interstice.desc',
+  flavorKey: 'flavor.rule.core.interstice', icon: 'interstice', discovery: 'explore', hintKey: 'hint.rule.core.interstice',
+  params: ctx => ({ v: ctx.tune('core.interstice.frac', BAL.rules.interstice.base) * 100 }),
+  evaluate(f, ctx) {
+    const sides = [3, 4, 6].filter(k => ctx.ruleState(DERIVED[k].rule) === 'mastered')
+    if (sides.length === 0) return []
+    const frac = ctx.tune('core.interstice.frac', BAL.rules.interstice.base)
+    const found = findInterstices(f, sides).sort((a, b) => b.r - a.r)
+    const seenPerElement: Record<string, number> = {}
+    return found.map((g, n): RuleHit => {
+      const d = DERIVED[g.sides]
+      const i = seenPerElement[d.element] ?? 0
+      seenPerElement[d.element] = i + 1
+      const base = d.base * ctx.tune(`${d.rule}.base`, 1) * frac * 0.7 ** i
+      const edges = g.vertices.map((v, q) => [v, g.vertices[(q + 1) % g.sides]] as [V2, V2])
+      const core: Core = {
+        id: `core:int:${n}`, kind: 'derived', rule: 'core.interstice', element: d.element, base, shapeIds: g.lines,
+        center: g.center, vertices: g.vertices, edges, circumR: g.r, sides: g.sides,
+      }
+      return { newCore: core, highlight: g.lines, points: g.vertices, value: base }
+    })
+  },
+})
+
+// ── Chamber: a core alone inside a circle ──
+
+const contains = (c: CircleF, p: V2, tol: number) => dist(p, c.c) <= c.r + tol
+const strictlyInside = (c: CircleF, p: V2, tol: number) => dist(p, c.c) < c.r - tol
+
+defineRule({
+  id: 'st.chamber', phase: 'structure', order: 6, tier: TIER, nameKey: 'rule.st.chamber', descKey: 'rule.st.chamber.desc',
+  flavorKey: 'flavor.rule.st.chamber', icon: 'chamber', discovery: 'explore', hintKey: 'hint.rule.st.chamber',
+  params: ctx => ({ v: ctx.tune('st.chamber.mul', BAL.rules.chamber.base) }),
+  evaluate(f, ctx) {
+    const mul = ctx.tune('st.chamber.mul', BAL.rules.chamber.base)
+    const hits: RuleHit[] = []
+    const rooms = f.circles.filter(c => c.id !== 'ward')
+    for (const core of f.cores) {
+      const room = rooms.find(c =>
+        core.vertices.every(v => contains(c, v, f.tol)) &&
+        f.cores.every(o => o === core || !strictlyInside(c, o.center, f.tol)))
+      if (room) hits.push({ core: core.id, mul, highlight: [...core.shapeIds, room.id] })
+    }
+    return hits
+  },
+})
+
+// ── Chain: a circle inscribed in one core and circumscribing another ──
+
+function tangentToAllEdges(core: Core, c: CircleF, tol: number): boolean {
+  if (core.edges.length < 3 || core.kind === 'spokes') return false
+  return core.edges.every(([a, b]) => {
+    const { point, t } = closestOnSegment(c.c, a, b)
+    return t > 1e-6 && t < 1 - 1e-6 && Math.abs(dist(point, c.c) - c.r) <= tol
+  })
+}
+
+defineRule({
+  id: 'st.chain', phase: 'structure', order: 7, tier: TIER, nameKey: 'rule.st.chain', descKey: 'rule.st.chain.desc',
+  flavorKey: 'flavor.rule.st.chain', icon: 'chain', discovery: 'explore', hintKey: 'hint.rule.st.chain',
+  params: ctx => ({ v: ctx.tune('st.chain.mul', BAL.rules.chain.base) }),
+  evaluate(f, ctx) {
+    const mul = ctx.tune('st.chain.mul', BAL.rules.chain.base)
+    const links = new Map<string, { n: number; ids: Set<string> }>()
+    for (const c of f.circles) {
+      const inner = f.cores.filter(k => k.kind !== 'spokes' && k.vertices.length >= 3 && k.vertices.every(v => Math.abs(dist(v, c.c) - c.r) <= f.tol))
+      const outer = f.cores.filter(k => tangentToAllEdges(k, c, f.tol))
+      if (inner.length === 0 || outer.length === 0) continue
+      for (const k of [...inner, ...outer]) {
+        const e = links.get(k.id) ?? { n: 0, ids: new Set<string>() }
+        e.n++
+        e.ids.add(c.id)
+        for (const o of [...inner, ...outer]) for (const id of o.shapeIds) e.ids.add(id)
+        links.set(k.id, e)
+      }
+    }
+    const hits: RuleHit[] = []
+    for (const [core, e] of links) hits.push({ core, mul: mul ** Math.min(2, e.n), highlight: [...e.ids] })
+    return hits
+  },
+})
+
+// ── Concord: several different structure rules at work in one design ──
+
+defineRule({
+  id: 'gl.concord', phase: 'global', order: 8, tier: TIER, nameKey: 'rule.gl.concord', descKey: 'rule.gl.concord.desc',
+  flavorKey: 'flavor.rule.gl.concord', icon: 'concord', discovery: 'explore', hintKey: 'hint.rule.gl.concord',
+  params: ctx => ({ v: ctx.tune('gl.concord.per', BAL.rules.concord.base) * 100 }),
+  evaluate(f, ctx) {
+    const n = [...f.applied].filter(id => R.rules.get(id)?.phase === 'structure').length
+    if (n < 3) return []
+    const mul = 1 + ctx.tune('gl.concord.per', BAL.rules.concord.base) * (n - 2)
+    return [{ mul, ampMul: 1, value: n, count: n, highlight: [] }]
+  },
+})
+
+// ── Confluence: two cores of different elements across a vesica fuse their outputs ──
+
+export function findLenses(f: Features): [CircleF, CircleF][] {
+  const cs = f.circles
+  const lenses: [CircleF, CircleF][] = []
+  for (let i = 0; i < cs.length; i++)
+    for (let j = i + 1; j < cs.length; j++) {
+      const a = cs[i], b = cs[j]
+      if (Math.abs(a.r - b.r) <= f.tol && Math.abs(dist(a.c, b.c) - a.r) <= f.tol) lenses.push([a, b])
+    }
+  return lenses
+}
+
+defineRule({
+  id: 'dv.confluence', phase: 'derive', order: 1, tier: TIER, nameKey: 'rule.dv.confluence', descKey: 'rule.dv.confluence.desc',
+  flavorKey: 'flavor.rule.dv.confluence', icon: 'confluence', discovery: 'explore', hintKey: 'hint.rule.dv.confluence',
+  params: ctx => ({ v: ctx.tune('dv.confluence.coef', BAL.rules.confluence.base) }),
+  evaluate: () => [],
+  derive(f, ctx, values) {
+    const coef = ctx.tune('dv.confluence.coef', BAL.rules.confluence.base)
+    const used = new Set<string>()
+    const hits: RuleHit[] = []
+    const side = (a: CircleF, b: CircleF) =>
+      f.cores.filter(k => k.vertices.every(v => contains(a, v, f.tol)) && !contains(b, k.center, f.tol))
+    for (const [a, b] of findLenses(f)) {
+      const A = side(a, b), B = side(b, a)
+      let best: { x: Core; y: Core; e: ElementId; v: number } | undefined
+      for (const x of A) for (const y of B) {
+        if (used.has(x.id) || used.has(y.id)) continue
+        const e = fusionOf(x.element, y.element)
+        if (!e) continue
+        const v = coef * Math.sqrt((values.get(x.id) ?? 0) * (values.get(y.id) ?? 0))
+        if (!best || v > best.v) best = { x, y, e, v }
+      }
+      if (!best || best.v <= 0) continue
+      used.add(best.x.id)
+      used.add(best.y.id)
+      hits.push({ produce: { [best.e]: best.v }, value: best.v, highlight: [...best.x.shapeIds, ...best.y.shapeIds, a.id, b.id] })
+    }
+    return hits
+  },
+})

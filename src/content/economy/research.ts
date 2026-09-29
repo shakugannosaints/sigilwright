@@ -43,13 +43,13 @@ defineResearch({
 // ── Deepening: rules discovered by drawing start at a base tier; each level adds `per` ──
 const num = (x: number) => Number(x.toPrecision(3))
 type Fmt = (v: number) => string
-const FMT: Record<string, Fmt> = {
+export const FMT: Record<string, Fmt> = {
   mul: v => `×${num(v)}`,
   echo: v => `×${num(1 + v)}`,
   pct: v => `+${num(v * 100)}%`,
   load: v => `×${num(v)}`,
 }
-const deepen = (key: keyof typeof BAL.rules, rule: string, tune: string, fmt: Fmt, col: number, row: number) => {
+export const deepen = (key: keyof typeof BAL.rules, rule: string, tune: string, fmt: Fmt, col: number, row: number, tier?: number) => {
   const r = BAL.rules[key]
   const d = BAL.deepen[key]
   const id = `r.d.${key}`
@@ -59,7 +59,7 @@ const deepen = (key: keyof typeof BAL.rules, rule: string, tune: string, fmt: Fm
     cost: d.cost, growth: d.growth, levels: d.levels, requires: [], gateRule: rule, unlocks: {},
     modsAt: L => (L > 0 ? [{ stat: `tune.${tune}`, op: 'add', value: r.per * L, source: id }] : []),
     show: L => ({ cur: fmt(at(L)), next: fmt(at(Math.min(L + 1, d.levels))) }),
-    col, row,
+    col, row, tier,
   })
 }
 deepen('rotation', 'gl.rotation', 'gl.rotation.k', FMT.pct, 0, 0)

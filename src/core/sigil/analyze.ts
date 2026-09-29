@@ -5,7 +5,7 @@ import {
   ELEMENTS, type AnalysisLine, type AnalyzeContext, type CoreResult, type ElementId, type RulePhase, type SigilAnalysis, type SigilDoc,
 } from './types'
 
-const PHASES: RulePhase[] = ['core', 'structure', 'global', 'load']
+const PHASES: RulePhase[] = ['core', 'structure', 'global', 'load', 'derive']
 
 export function sortedRules(): RuleDef[] {
   return [...R.rules.all()].sort((a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase) || a.order - b.order)
@@ -31,6 +31,9 @@ export interface AnalyzeOptions {
 
 export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
   const f = buildFeatures(doc, ctx, opts.tol)
+  f.ctx = ctx
+  const tier = ctx.wardTier ?? 1
+  const deriveRules: RuleDef[] = []
   const lines: AnalysisLine[] = []
   const unknown: string[] = []
   const pending: string[] = []
@@ -43,10 +46,13 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   let junctions = 0
 
   for (const rule of sortedRules()) {
+    if ((rule.tier ?? 1) > tier) continue
+    if (rule.phase === 'derive') { deriveRules.push(rule); continue }
     const state = ctx.ruleState(rule.id)
     const hits = rule.evaluate(f, ctx)
     if (hits.length === 0) continue
     const active = state === 'mastered'
+    if (active) f.applied.add(rule.id)
     if (!active) {
       if (rule.discovery === 'explore') unknown.push(rule.id)
       else pending.push(rule.id)
@@ -97,11 +103,32 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   const output = Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Record<ElementId, number>
   const cores: CoreResult[] = []
   const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
+  const finals = new Map<string, number>()
   for (const core of f.cores) {
     const muls = coreMuls.get(core.id) ?? []
     const value = muls.reduce((a, m) => a * m.mul, core.base)
     cores.push({ core, value, muls })
     output[core.element] += value * gMul * eta
+    finals.set(core.id, value * gMul * eta)
+  }
+  // Derive phase: rules that read final core values and produce elements directly.
+  for (const rule of deriveRules) {
+    const state = ctx.ruleState(rule.id)
+    const hits = rule.derive?.(f, ctx, finals) ?? []
+    if (hits.length === 0) continue
+    const active = state === 'mastered'
+    if (!active) {
+      if (rule.discovery === 'explore') unknown.push(rule.id)
+      else pending.push(rule.id)
+    }
+    let sum = 0
+    for (const h of hits) for (const [e, v] of Object.entries(h.produce ?? {})) {
+      sum += v ?? 0
+      if (active) output[e as ElementId] += v ?? 0
+    }
+    const highlight = [...new Set(hits.flatMap(h => h.highlight))]
+    lines.push({ rule: rule.id, phase: rule.phase, state, active, highlight, points: hits.flatMap(h => h.points ?? []), count: hits.length, value: sum })
+    if (active) f.applied.add(rule.id)
   }
   const kind: SigilAnalysis['kind'] = f.cores.length > 0 ? 'generator' : 'amplifier'
   const weight = f.active.reduce((a, s) => a + s.weight, 0)

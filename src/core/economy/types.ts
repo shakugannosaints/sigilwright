@@ -33,6 +33,8 @@ export interface GameState {
     shapesPlaced: number
     designsSaved: number
     fastestReforge: number
+    ascensions: number
+    crownTotal: Decimal
   }
   upgrades: Record<string, number>
   research: string[]
@@ -53,6 +55,10 @@ export interface GameState {
   seen: string[]
   /** Guide progress: completed step IDs. */
   guide: { done: string[] }
+  /** Ward tier (chapter), kept through every reset. */
+  ward: number
+  /** Trial records: best score per trial (only the highest counts). */
+  trials: Record<string, number>
   nextId: number
   /** Unknown top-level data from newer versions is preserved here. */
   extra?: Record<string, unknown>
@@ -75,10 +81,13 @@ export interface UpgradeDef {
   nameKey: string
   descKey: string
   icon: string
-  group: 'workshop' | 'element'
+  /** workshop / element reset on reforge; forge (stardust) stays until ascension. */
+  group: 'workshop' | 'element' | 'forge'
   currency: string
   baseCost: number
   growth: number
+  /** Optional super-exponential factor: cost × growth2^(L(L−1)/2). */
+  growth2?: number
   max?: number
   order: number
   visible(s: GameState): boolean
@@ -109,6 +118,8 @@ export interface ResearchDef {
   show?(level: number): { cur: string; next: string }
   unlocks: { prims?: string[]; constructs?: string[]; rules?: string[]; nodes?: string[]; tools?: string[] }
   mods?: Modifier[]
+  /** Minimum ward tier for the entry to appear. */
+  tier?: number
   col: number
   row: number
 }
@@ -122,6 +133,8 @@ export interface StarDef {
   x: number
   y: number
   mods?: Modifier[]
+  /** Which chart the star belongs to: first constellation, second constellation, or the crown ring. */
+  sky?: 'I' | 'II' | 'crown'
   /** Feature flags granted while the star is lit (e.g. familiars). */
   grants?: string[]
 }
@@ -130,8 +143,52 @@ export interface FamiliarDef {
   id: string
   nameKey: string
   descKey: string
-  upgrade: string
+  /** Upgrade bought while affordable. */
+  upgrade?: string
   grant: string
+  /** Custom behaviour, run twice a second while the familiar works. */
+  act?(g: import('./game').Game): void
+}
+
+/** A drawing trial: constraints on a design, scored by the design's quality P. Only the best score counts. */
+export interface TrialDef {
+  id: string
+  nameKey: string
+  descKey: string
+  icon: string
+  order: number
+  /** Minimum ward tier. */
+  tier: number
+  /** Fixed capacity during the trial. */
+  capacity?: number
+  /** Allowed primitives (all unlocked ones when omitted). */
+  prims?: string[]
+  maxShapes?: number
+  /** Exact number of primitive cores (derived cores are free). */
+  cores?: number
+  kind: 'generator' | 'amplifier'
+  /** Reference score for the reward curve. */
+  ref: number
+  reward: { stat: string; coef: number }
+}
+
+export interface WardRequirement {
+  key: string
+  params?: Record<string, string | number>
+  /** Progress 0..1. */
+  progress: number
+  ok: boolean
+}
+
+/** A ward tier (chapter gate). */
+export interface WardTierDef {
+  id: string
+  tier: number
+  nameKey: string
+  descKey: string
+  requirements(g: import('./game').Game): WardRequirement[]
+  /** Paid on advancing. */
+  cost: Record<string, number>
 }
 
 export interface NodeEnv {

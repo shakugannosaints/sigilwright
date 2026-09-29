@@ -1,5 +1,5 @@
 import Decimal from 'break_eternity.js'
-import { defineFamiliar, definePrestigeLayer, defineStar } from '../../core/registry'
+import { R, defineFamiliar, definePrestigeLayer, defineStar } from '../../core/registry'
 import { Game } from '../../core/economy/game'
 import { BAL } from './balance'
 
@@ -37,8 +37,9 @@ definePrestigeLayer({
   apply: (s, stats) => {
     const keep = stats.get('keep.ink')
     const inkLevel = s.upgrades['u.ink'] ?? 0
-    for (const id of Object.keys(s.res)) if (id !== 'stardust') s.res[id] = new Decimal(0)
-    s.upgrades = {}
+    for (const id of Object.keys(s.res)) if ((R.resources.get(id)?.resetOn ?? 'reforge') === 'reforge') s.res[id] = new Decimal(0)
+    const forge = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => R.upgrades.get(id)?.group === 'forge'))
+    s.upgrades = forge
     if (keep > 0 && inkLevel > 0) s.upgrades['u.ink'] = Math.floor(inkLevel * keep)
     s.run = { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: Date.now(), time: 0 }
   },

@@ -4,10 +4,11 @@ import { EventBus } from '../events/bus'
 import { StatSheet, type Modifier, type StatDef } from '../stats/stats'
 import { analyze } from '../sigil/analyze'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc } from '../sigil/types'
+import Dec from 'break_eternity.js'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import type { BPNode, Blueprint } from '../graph/types'
 import { newState } from './state'
-import type { GameState, NodeEnv, SnapSetDef } from './types'
+import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement } from './types'
 
 export interface GameEvents extends Record<string, unknown> {
   change: void
@@ -19,6 +20,9 @@ export interface GameEvents extends Record<string, unknown> {
   'upgrade:bought': { id: string; level: number }
   'star:lit': { id: string }
   reforge: { gain: Decimal }
+  ascend: { gain: Decimal }
+  'ward:advance': { tier: number }
+  'trial:record': { id: string; score: number; prev: number }
   'design:saved': { id: string; created: boolean }
   unlock: { what: string }
   'blueprint:change': void
@@ -43,6 +47,9 @@ export class Game {
   }
 
   // ── Stats & context ─────────────────────────────────────────
+  /** Content hooks contributing state-derived modifiers (e.g. crown resonance). */
+  static modHooks: ((g: Game) => Modifier[])[] = []
+
   modifiers(): Modifier[] {
     const s = this.state
     const mods: Modifier[] = []
@@ -58,6 +65,11 @@ export class Game {
     }
     for (const id of s.stars) mods.push(...(R.stars.get(id)?.mods ?? []))
     for (const id of Object.keys(s.named)) mods.push(...(R.named.get(id)?.bonus ?? []))
+    for (const t of R.trials.all()) {
+      const v = this.trialReward(t.id)
+      if (v > 1) mods.push({ stat: t.reward.stat, op: 'mul', value: v, source: t.id })
+    }
+    for (const h of Game.modHooks) mods.push(...h(this))
     return mods
   }
 
@@ -89,10 +101,11 @@ export class Game {
         precision: st.get('precision'),
         symCap: st.get('symCap'),
         junctionCap: st.get('junctionCap'),
+        wardTier: this.state.ward,
         ruleState: id => rules[id] ?? 'unknown',
         tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
       }
-      this._ctxKey = JSON.stringify([this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, rules, [...tunes], [...tuneAdds]])
+      this._ctxKey = JSON.stringify([this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, rules, [...tunes], [...tuneAdds]])
     }
     return this._ctx
   }
@@ -234,7 +247,9 @@ export class Game {
   // ── Costs & purchases ───────────────────────────────────────
   upgradeCost(id: string, level = this.state.upgrades[id] ?? 0): Decimal {
     const u = R.upgrades.must(id)
-    return new Decimal(u.baseCost).mul(Decimal.pow(u.growth, level)).floor()
+    let c = new Decimal(u.baseCost).mul(Decimal.pow(u.growth, level))
+    if (u.growth2) c = c.mul(Decimal.pow(u.growth2, (level * (level - 1)) / 2))
+    return c.floor()
   }
 
   canAfford(cost: Record<string, Decimal | number>): boolean {
@@ -266,6 +281,7 @@ export class Game {
   researchVisible(id: string): boolean {
     const r = R.research.get(id)
     if (!r) return false
+    if ((r.tier ?? 1) > this.state.ward) return false
     if (r.gateRule) return this.state.rules[r.gateRule] !== 'unknown'
     return true
   }
@@ -297,15 +313,27 @@ export class Game {
     return true
   }
 
+  /** Currency used by a star's chart. */
+  starCurrency(id: string): string {
+    return R.stars.get(id)?.sky === 'crown' ? 'crown' : 'stardust'
+  }
+
+  /** Whether a chart is open to the player. */
+  skyOpen(sky: 'I' | 'II' | 'crown'): boolean {
+    if (sky === 'I') return true
+    if (sky === 'II') return this.state.ward >= 2
+    return this.state.life.ascensions > 0 || this.state.res.crown?.gt(0)
+  }
+
   starReady(id: string): boolean {
     const s = R.stars.get(id)
-    return !!s && !this.state.stars.includes(id) && s.requires.every(q => this.state.stars.includes(q))
+    return !!s && this.skyOpen(s.sky ?? 'I') && !this.state.stars.includes(id) && s.requires.every(q => this.state.stars.includes(q))
   }
 
   lightStar(id: string): boolean {
     const s = R.stars.get(id)
     if (!s || !this.starReady(id)) return false
-    const cost = { stardust: new Decimal(s.cost) }
+    const cost = { [this.starCurrency(id)]: new Decimal(s.cost) }
     if (!this.canAfford(cost)) return false
     this.pay(cost)
     this.state.stars.push(id)
@@ -337,6 +365,123 @@ export class Game {
     this.state.res.mana = new Decimal(this.stats.get('start.mana'))
     this.bus.emit('reforge', { gain })
     return gain
+  }
+
+  /** Stardust per minute of the current run if reforged now. */
+  reforgeRate(): number {
+    const min = this.state.run.time / 60
+    return min > 0 ? this.reforgeGain().toNumber() / min : 0
+  }
+
+  // ── Ascension ───────────────────────────────────────────────
+  ascendGain(): Decimal {
+    return R.prestige.get('ascend')?.gain(this.state, this.stats) ?? new Dec(0)
+  }
+
+  canAscend(): boolean {
+    const layer = R.prestige.get('ascend')
+    return !!layer && layer.canReset(this.state, this.stats) && this.ascendGain().gte(1)
+  }
+
+  ascend(): Decimal {
+    if (!this.canAscend()) return new Decimal(0)
+    const layer = R.prestige.must('ascend')
+    const gain = this.ascendGain()
+    this.state.res.crown = (this.state.res.crown ?? new Decimal(0)).add(gain)
+    this.state.life.crownTotal = this.state.life.crownTotal.add(gain)
+    this.state.life.ascensions++
+    layer.apply(this.state, this.stats)
+    // Familiars follow the stars that remain lit.
+    for (const f of R.familiars.all()) if (!this.state.stars.some(id => R.stars.get(id)?.grants?.includes(f.grant))) delete this.state.familiars[f.id]
+    this.invalidate('stats')
+    this.state.res.mana = new Decimal(this.stats.get('start.mana'))
+    const dust = R.stats.has('start.stardust') ? this.stats.get('start.stardust') : 0
+    if (dust > 0) this.state.res.stardust = this.state.res.stardust.add(dust)
+    this.bus.emit('ascend', { gain })
+    return gain
+  }
+
+  // ── Ward tiers ──────────────────────────────────────────────
+  nextWardTier() {
+    return R.wardTiers.all().find(w => w.tier === this.state.ward + 1)
+  }
+
+  wardRequirements(): WardRequirement[] {
+    return this.nextWardTier()?.requirements(this) ?? []
+  }
+
+  canAdvanceWard(): boolean {
+    const w = this.nextWardTier()
+    if (!w) return false
+    const cost = Object.fromEntries(Object.entries(w.cost).map(([k, v]) => [k, new Decimal(v)]))
+    return w.requirements(this).every(r => r.ok) && this.canAfford(cost)
+  }
+
+  advanceWard(): boolean {
+    const w = this.nextWardTier()
+    if (!w || !this.canAdvanceWard()) return false
+    this.pay(Object.fromEntries(Object.entries(w.cost).map(([k, v]) => [k, new Decimal(v)])))
+    this.state.ward = w.tier
+    this.invalidate('stats')
+    this.bus.emit('ward:advance', { tier: w.tier })
+    return true
+  }
+
+  /** Best quality P among saved designs of a kind, under the current context. */
+  bestDesignP(kind: 'generator' | 'amplifier' = 'generator'): number {
+    let best = 0
+    for (const id of this.state.designOrder) {
+      const a = this.analysisFor(id)
+      if (a && a.kind === kind) best = Math.max(best, designP(a))
+    }
+    return best
+  }
+
+  // ── Trials ──────────────────────────────────────────────────
+  trialOpen(id: string): boolean {
+    const t = R.trials.get(id)
+    return !!t && this.state.ward >= t.tier
+  }
+
+  /** Analysis context under a trial's constraints. */
+  trialCtx(t: TrialDef): AnalyzeContext {
+    const base = this.ctx()
+    return t.capacity !== undefined ? { ...base, capacity: t.capacity } : base
+  }
+
+  /** Checks a design against a trial and scores it. */
+  trialCheck(id: string, doc: SigilDoc): { a: SigilAnalysis; score: number; issues: { key: string; params?: Record<string, number> }[] } | undefined {
+    const t = R.trials.get(id)
+    if (!t) return undefined
+    const a = analyze(doc, this.trialCtx(t))
+    const issues: { key: string; params?: Record<string, number> }[] = []
+    const shapes = doc.shapes.filter(s => !s.guide)
+    if (t.prims && shapes.some(s => !t.prims!.includes(s.prim))) issues.push({ key: 'trial.issue.prims' })
+    if (t.maxShapes !== undefined && shapes.length > t.maxShapes) issues.push({ key: 'trial.issue.shapes', params: { n: t.maxShapes } })
+    const primCores = a.cores.filter(c => c.core.kind !== 'derived').length
+    if (t.cores !== undefined && primCores !== t.cores) issues.push({ key: 'trial.issue.cores', params: { n: t.cores } })
+    if (a.kind !== t.kind) issues.push({ key: t.kind === 'generator' ? 'trial.issue.generator' : 'trial.issue.amplifier' })
+    const score = issues.length ? 0 : designP(a)
+    return { a, score, issues }
+  }
+
+  /** Records a trial result; returns true when it beats the previous record. */
+  submitTrial(id: string, doc: SigilDoc): boolean {
+    const r = this.trialCheck(id, doc)
+    if (!r || r.issues.length || !(r.score > 0)) return false
+    const prev = this.state.trials[id] ?? 0
+    if (r.score <= prev * (1 + 1e-9)) return false
+    this.state.trials[id] = r.score
+    this.invalidate('stats')
+    this.bus.emit('trial:record', { id, score: r.score, prev })
+    return true
+  }
+
+  /** Reward multiplier of a trial record: 1 + coef · log2(1 + best / ref). */
+  trialReward(id: string, score = this.state.trials[id] ?? 0): number {
+    const t = R.trials.get(id)
+    if (!t || !(score > 0)) return 1
+    return 1 + t.reward.coef * Math.log2(1 + score / t.ref)
   }
 
   // ── Designs ─────────────────────────────────────────────────
@@ -554,6 +699,8 @@ export class Game {
   runFamiliars(): void {
     for (const f of R.familiars.all()) {
       if (!this.hasGrant(f.grant) || this.state.familiars[f.id] === false) continue
+      if (f.act) f.act(this)
+      if (!f.upgrade) continue
       let guard = 0
       while (guard++ < 20 && this.buyUpgrade(f.upgrade, true)) { /* buy while affordable */ }
     }
@@ -580,4 +727,9 @@ export class Game {
     }
     return out
   }
+}
+
+/** Design quality P: total output for generators, (m − 1) × T for amplifiers. */
+export function designP(a: SigilAnalysis): number {
+  return a.kind === 'generator' ? a.total : Math.max(0, a.m - 1) * a.T
 }

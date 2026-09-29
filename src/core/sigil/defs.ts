@@ -80,6 +80,13 @@ export interface RuleDef {
   research?: string
   /** Riddle shown for an undiscovered explore rule (tooltip in the codex). */
   hintKey?: string
+  /** Minimum ward tier for the rule to take part in analysis (default 1). */
+  tier?: number
+  /**
+   * Derive phase only: runs after every core has its final value, and may produce elements
+   * directly (`RuleHit.produce`). `values` maps core id → final per-second output (η and global muls included).
+   */
+  derive?(f: Features, ctx: AnalyzeContext, values: Map<string, number>): RuleHit[]
   /** Current coefficients for the rule description (e.g. `{ v: 1.6 }` fills "{v}" in descKey). */
   params?(ctx: AnalyzeContext): Record<string, number>
   evaluate(f: Features, ctx: AnalyzeContext): RuleHit[]

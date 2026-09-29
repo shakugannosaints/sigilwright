@@ -1,7 +1,7 @@
 import { Registry } from './registry'
 import type { ConstructDef, NamedSigilDef, PrimitiveDef, RuleDef, TechniqueDef } from '../sigil/defs'
 import type {
-  FamiliarDef, NodeTypeDef, PrestigeDef, ResearchDef, ResourceDef, SnapSetDef, StarDef, StatDef, UpgradeDef,
+  FamiliarDef, NodeTypeDef, PrestigeDef, ResearchDef, ResourceDef, SnapSetDef, StarDef, StatDef, TrialDef, UpgradeDef, WardTierDef,
 } from '../economy/types'
 import type { CommandDef } from '../commands/types'
 import type { GuideStepDef } from '../guide/types'
@@ -24,6 +24,8 @@ export const R = {
   commands: new Registry<CommandDef>('command'),
   snapSets: new Registry<SnapSetDef>('snap set'),
   guide: new Registry<GuideStepDef>('guide step'),
+  trials: new Registry<TrialDef>('trial'),
+  wardTiers: new Registry<WardTierDef>('ward tier'),
 }
 
 export const definePrimitive = (d: PrimitiveDef) => R.primitives.register(d)
@@ -42,6 +44,8 @@ export const defineCommand = (d: CommandDef) => R.commands.register(d)
 export const defineSnapSet = (d: SnapSetDef) => R.snapSets.register(d)
 export const defineTechnique = (d: TechniqueDef) => R.techniques.register(d)
 export const defineGuideStep = (d: GuideStepDef) => R.guide.register(d)
+export const defineTrial = (d: TrialDef) => R.trials.register(d)
+export const defineWardTier = (d: WardTierDef) => R.wardTiers.register(d)
 
 /** Validate cross-references between registered content. Returns a list of problems. */
 export function validateRegistry(): string[] {
@@ -70,6 +74,7 @@ export function validateRegistry(): string[] {
   }
   for (const u of R.upgrades.all()) need(R.resources, u.currency, `upgrade ${u.id}`)
   for (const s of R.stars.all()) for (const q of s.requires) need(R.stars, q, `star ${s.id}`)
-  for (const f of R.familiars.all()) need(R.upgrades, f.upgrade, `familiar ${f.id}`)
+  for (const f of R.familiars.all()) if (f.upgrade) need(R.upgrades, f.upgrade, `familiar ${f.id}`)
+  for (const t of R.trials.all()) for (const p of t.prims ?? []) need(R.primitives, p, `trial ${t.id}`)
   return errs
 }

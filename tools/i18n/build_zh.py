@@ -352,6 +352,95 @@ add('studio.', {
 add('toast.', {'discovered': '发现阵律 · {name}', 'technique': '领悟手法 · {name}'})
 add('guide.', {'tip.research': '研究解锁新的图形、体系与制图刻度，也能精研已发现的阵律。点选卡片查看详情，再次点击即可研究。'})
 add('cmd.', {'msg.technique': '领悟「{name}」即可使用：{hint}'})
+# ── Round 4: Chapter II · 构型 ──
+add('res.', {
+ 'steam': '汽', 'steam.desc': '炎与潮交融而成的熔合元素。',
+ 'magma': '熔', 'magma.desc': '炎与磐交融而成的熔合元素。',
+ 'thunder': '霆', 'thunder.desc': '岚与潮交融而成的熔合元素。',
+ 'dust': '砂', 'dust.desc': '磐与岚交融而成的熔合元素。',
+ 'crown': '冕晶', 'crown.desc': '升阶所得。点亮冕环，并让今后每一轮的星尘收益持续提高。',
+})
+add('stat.', {'crown': '冕晶收益', 'fusion': '熔合效率'})
+add('node.', {
+ 'fusion': '熔合炉', 'fusion.desc': '把两种基础元素按 1:1 熔合为一种熔合元素，其余元素原样送出。点击节点切换配方。',
+ 'fusion.recipe': '配方', 'fusion.made': '产出',
+})
+add('rule.', {
+ 'core.interstice': '间隙', 'core.interstice.desc': '图形的边彼此交叉时，围出的正三角形、正方形、正六边形成为衍生阵核，产出为同类阵核基础产出的 {v}%；同一元素的第 n 个衍生阵核按 0.7ⁿ 递减。',
+ 'st.chamber': '独室', 'st.chamber.desc': '一个圆容纳某个阵核的全部顶点，且圆内只有这一个阵核的中心：该阵核 ×{v}。',
+ 'st.chain': '链环', 'st.chain.desc': '一个圆同时是一个阵核的外接圆和另一个阵核的内切圆：两个阵核各 ×{v}，每个阵核至多计入两环。',
+ 'gl.concord': '协律', 'gl.concord.desc': '同一法阵中生效的结构阵律达到 3 种及以上：从第 3 种起，每种使全部产出 +{v}%。',
+ 'dv.confluence': '交融', 'dv.confluence.desc': '一对双鱼圆的两侧各安放一个阵核，两者元素可以交融：额外产出熔合元素，数量为 {v}×√(两者产出之积)。',
+})
+add('hint.rule.', {
+ 'core.interstice': '让两个多边形交错，留意它们之间围出的小图形。',
+ 'st.chamber': '给一个阵核一间只属于它的圆形房间。',
+ 'st.chain': '让一个圆，既托住里面的阵核，又被外面的阵核托住。',
+ 'gl.concord': '在一个法阵里，同时用上三种结构。',
+ 'dv.confluence': '在双鱼的两片鳞上，各放一个不同的阵核。',
+})
+add('flavor.rule.', {
+ 'core.interstice': '线与线之间，也住着光。',
+ 'st.chamber': '独处的火，烧得最旺。',
+ 'st.chain': '一环扣一环，力就传下去了。',
+ 'gl.concord': '三种和声，胜过一种高音。',
+ 'dv.confluence': '两条河在鱼腹里相遇。',
+})
+add('flavor.', {'rs.fusion': '古炉重燃的那一夜，城里下了一场温热的雨。'})
+add('rs.', {
+ 'fusion': '熔合术', 'fusion.desc': '解锁熔合炉：把两种基础元素熔合为更高价值的熔合元素。',
+ 'symcap2': '至高对称', 'symcap2.desc': '对称阶上限 +6。',
+ 'junction2': '繁星交汇', 'junction2.desc': '交汇点计入上限 +15。',
+ 'd.interstice': '间隙精研', 'd.interstice.desc': '衍生阵核的产出比例提升。',
+ 'd.chamber': '独室精研', 'd.chamber.desc': '独室的倍率提升。',
+ 'd.chain': '链环精研', 'd.chain.desc': '链环的倍率提升。',
+ 'd.concord': '协律精研', 'd.concord.desc': '协律每种结构的加成提升。',
+ 'd.confluence': '交融精研', 'd.confluence.desc': '交融的熔合产出提升。',
+})
+add('up.', {
+ 'ink2': '深墨', 'ink2.desc': '每级使全部法阵的产出 ×1.2。',
+ 'capacity2': '界环加固', 'capacity2.desc': '每级承载 +1。',
+ 'steam': '汽化凝华', 'steam.desc': '每级使凝华效率 ×1.25。',
+ 'magma': '熔墨', 'magma.desc': '每级使全部法阵的产出 ×1.25。',
+ 'thunder': '雷鸣灵感', 'thunder.desc': '每级使灵感产出 ×1.25。',
+ 'dust': '砂流', 'dust.desc': '每级使增幅阵吞吐 ×1.25。',
+ 'f.fire': '星火', 'f.fire.desc': '每级使全部法阵的产出 ×4。星炉的升级跨越重铸保留。',
+ 'f.cap': '星界', 'f.cap.desc': '每级承载 +1。星炉的升级跨越重铸保留。',
+ 'f.k': '星律', 'f.k.desc': '每级共鸣指数 +0.02。星炉的升级跨越重铸保留。',
+})
+add('fam.', {
+ 'clock': '钟灵', 'clock.desc': '在本轮星尘速率越过峰值时自动重铸。点击切换。',
+ 'scribe': '书灵', 'scribe.desc': '自动研究可负担的研究，价格低者优先。点击切换。',
+ 'workshop': '匠灵', 'workshop.desc': '自动购买工坊升级，价格低者优先。点击切换。',
+})
+add('star2.', {
+ 'lens': '透镜', 'lens.desc': '熔合效率 ×1.5。',
+ 'k1': '共鸣 III', 'k1.desc': '共鸣指数 +0.05。',
+ 'fused': '四熔', 'fused.desc': '汽、熔、霆、砂产出 ×2。',
+ 'clock': '钟灵', 'clock.desc': '唤醒使魔钟灵：在星尘速率越过峰值时自动重铸。',
+ 'cap': '广环', 'cap.desc': '承载 +2。',
+ 'scribe': '书灵', 'scribe.desc': '唤醒使魔书灵：自动研究。',
+ 'night': '长夜', 'night.desc': '离线收益上限 +8 小时。',
+ 'slot': '第四座', 'slot.desc': '节点槽 +1。',
+ 'k2': '共鸣 IV', 'k2.desc': '共鸣指数 +0.05。',
+ 'fine': '细笔', 'fine.desc': '精度下限 ×0.8。',
+ 'dust': '星潮', 'dust.desc': '星尘收益 ×2。',
+ 'gate': '冕门', 'gate.desc': '共鸣指数 +0.05；点亮后可以升阶。',
+})
+add('star.', {
+ 'c.hand': '匠灵', 'c.hand.desc': '唤醒使魔匠灵：自动购买工坊升级。',
+ 'c.k': '冕律', 'c.k.desc': '共鸣指数 +0.05。',
+ 'c.cap': '冕环', 'c.cap.desc': '承载 +3。',
+ 'c.keep': '恒星', 'c.keep.desc': '升阶时保留第一星座。',
+ 'c.dust': '星源', 'c.dust.desc': '星尘收益 ×3；每次升阶后获得 20 星尘。',
+ 'c.fused': '冕熔', 'c.fused.desc': '汽、熔、霆、砂产出 ×3。',
+ 'c.insight': '冕灵', 'c.insight.desc': '灵感产出 ×5。',
+ 'c.slot': '冕座', 'c.slot.desc': '节点槽 +1。',
+ 'c.crown': '冕辉', 'c.crown.desc': '冕晶收益 ×1.5。',
+ 'c.k2': '归一之前', 'c.k2.desc': '共鸣指数 +0.1。',
+})
+add('ascend.', {'name': '升阶'})
+
 for k in ['rs.rotcopy', 'rs.rotcopy.desc', 'rs.concentric', 'rs.concentric.desc', 'rs.mirrorTool', 'rs.mirrorTool.desc',
           'rs.orbit', 'rs.orbit.desc', 'rs.symbrush', 'rs.symbrush.desc', 'rs.vesica', 'rs.vesica.desc',
           'rs.anchor', 'rs.anchor.desc', 'rs.junction', 'rs.junction.desc',

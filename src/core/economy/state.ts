@@ -2,7 +2,7 @@ import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import type { GameState } from './types'
 
-export const SCHEMA = 2
+export const SCHEMA = 3
 
 export function initialRuleStates(): GameState['rules'] {
   const out: GameState['rules'] = {}
@@ -19,7 +19,7 @@ export function newState(now = Date.now()): GameState {
     lastSeen: now,
     res,
     run: { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: now, time: 0 },
-    life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0 },
+    life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0, ascensions: 0, crownTotal: new Decimal(0) },
     upgrades: {},
     research: [],
     researchLv: {},
@@ -34,6 +34,8 @@ export function newState(now = Date.now()): GameState {
     flags: {},
     seen: [],
     guide: { done: [] },
+    ward: 1,
+    trials: {},
     nextId: 2,
   }
 }

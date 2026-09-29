@@ -1,10 +1,10 @@
-import type { ElementId } from '../sigil/types'
+import { ELEMENTS, type ElementId } from '../sigil/types'
 
 export type Flow = Record<ElementId, number>
-export const zeroFlow = (): Flow => ({ fire: 0, earth: 0, water: 0, wind: 0 })
-export const flowTotal = (f: Flow): number => f.fire + f.earth + f.water + f.wind
-export const addFlow = (a: Flow, b: Flow): Flow => ({ fire: a.fire + b.fire, earth: a.earth + b.earth, water: a.water + b.water, wind: a.wind + b.wind })
-export const scaleFlow = (a: Flow, s: number): Flow => ({ fire: a.fire * s, earth: a.earth * s, water: a.water * s, wind: a.wind * s })
+export const zeroFlow = (): Flow => Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Flow
+export const flowTotal = (f: Flow): number => ELEMENTS.reduce((a, e) => a + (f[e] ?? 0), 0)
+export const addFlow = (a: Flow, b: Flow): Flow => Object.fromEntries(ELEMENTS.map(e => [e, (a[e] ?? 0) + (b[e] ?? 0)])) as Flow
+export const scaleFlow = (a: Flow, s: number): Flow => Object.fromEntries(ELEMENTS.map(e => [e, (a[e] ?? 0) * s])) as Flow
 
 export interface BPNode {
   id: string

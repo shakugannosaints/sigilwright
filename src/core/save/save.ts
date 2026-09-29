@@ -7,7 +7,7 @@ import type { SigilDoc } from '../sigil/types'
 
 type Json = Record<string, unknown>
 
-const DEC_FIELDS: [keyof GameState, string][] = [['run', 'manaTotal'], ['run', 'insightTotal'], ['life', 'manaTotal'], ['life', 'stardustTotal']]
+const DEC_FIELDS: [keyof GameState, string][] = [['run', 'manaTotal'], ['run', 'insightTotal'], ['life', 'manaTotal'], ['life', 'stardustTotal'], ['life', 'crownTotal']]
 
 export function serialize(s: GameState): string {
   const out: Json = { ...s, res: Object.fromEntries(Object.entries(s.res).map(([k, v]) => [k, v.toString()])) }
@@ -86,6 +86,9 @@ export function deserialize(text: string): GameState {
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
   s.guide = Array.isArray(s.guide?.done) ? s.guide : { done: [] }
+  s.ward = Number.isFinite(s.ward) && s.ward >= 1 ? Math.floor(s.ward) : 1
+  s.trials = s.trials && typeof s.trials === 'object' ? s.trials : {}
+  s.life.ascensions = s.life.ascensions ?? 0
   return s
 }
 

@@ -58,7 +58,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
   for (const s of shapes) byId.set(s.id, s)
   const src = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
-  return { ward: WARD, shapes, active, circles, points, cores: [], byId, src, tol }
+  return { ward: WARD, shapes, active, circles, points, cores: [], byId, src, tol, applied: new Set() }
 }
 
 /** Whether a point lies on any curve of the given shapes (the ward included). */

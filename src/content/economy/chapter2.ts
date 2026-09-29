@@ -1,0 +1,261 @@
+import Decimal from 'break_eternity.js'
+import {
+  R, defineFamiliar, defineNodeType, definePrestigeLayer, defineResearch, defineResource, defineStar, defineStat,
+  defineTrial, defineUpgrade, defineWardTier,
+} from '../../core/registry'
+import { Game } from '../../core/economy/game'
+import type { WardRequirement } from '../../core/economy/types'
+import type { Modifier } from '../../core/stats/stats'
+import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type FusedElementId } from '../../core/sigil/types'
+import { flowTotal, zeroFlow, type Flow } from '../../core/graph/types'
+import { BAL } from './balance'
+import { FMT, deepen } from './research'
+
+// Chapter II — ward tier II: fused elements, the second constellation, trials, and ascension.
+const C2 = BAL.ch2
+
+// ── Fused elements ──────────────────────────────────────────────
+const FUSED_META: Record<FusedElementId, { glyph: string; color: string; condense: number }> = {
+  steam: { glyph: '汽', color: '#D9B3C4', condense: C2.condense.steam },
+  magma: { glyph: '熔', color: '#E0A35A', condense: C2.condense.magma },
+  thunder: { glyph: '霆', color: '#A7B8F5', condense: C2.condense.thunder },
+  dust: { glyph: '砂', color: '#C9BC9A', condense: C2.condense.dust },
+}
+for (const e of FUSED_ELEMENTS) {
+  const m = FUSED_META[e]
+  defineResource({ id: e, nameKey: `res.${e}`, glyph: m.glyph, color: m.color, kind: 'element', element: e, condense: m.condense, resetOn: 'reforge' })
+  defineStat({ id: `${e}.mul`, base: 1 })
+}
+defineResource({ id: 'crown', nameKey: 'res.crown', glyph: '冕', color: '#F3D9A0', kind: 'prestige', resetOn: 'never' })
+defineStat({ id: 'crown.mul', base: 1, nameKey: 'stat.crown' })
+defineStat({ id: 'fusion.mul', base: 1, nameKey: 'stat.fusion' })
+defineStat({ id: 'keep.skyI', base: 0 })
+defineStat({ id: 'start.stardust', base: 0 })
+
+// ── Fusion node: consumes two base elements, emits the fused element; the rest passes through ──
+const RECIPES = FUSED_ELEMENTS
+defineNodeType({
+  id: 'fusion',
+  nameKey: 'node.fusion',
+  descKey: 'node.fusion.desc',
+  icon: 'fusion',
+  usesSlot: false,
+  unlock: 'r.fusion',
+  ports: () => [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }],
+  solve(node, input, env) {
+    const f = zeroFlow()
+    for (const v of Object.values(input)) for (const e of ELEMENTS) f[e] += v[e]
+    const recipe = RECIPES[Math.max(0, Math.min(RECIPES.length - 1, node.cfg?.recipe ?? 0))]
+    const [a, b] = FUSIONS[recipe]
+    const used = Math.min(f[a], f[b])
+    const out: Flow = { ...f }
+    out[a] -= used
+    out[b] -= used
+    const made = used * 2 * C2.fusionRatio * env.stats.get('fusion.mul')
+    out[recipe] += made
+    return { out: { out }, produce: {}, info: { in: flowTotal(f), made, recipe: RECIPES.indexOf(recipe) } }
+  },
+})
+
+// ── Ward tier II ────────────────────────────────────────────────
+const skyLit = (g: Game, sky: 'I' | 'II' | 'crown') => g.state.stars.filter(id => (R.stars.get(id)?.sky ?? 'I') === sky).length
+defineWardTier({
+  id: 'ward.2', tier: 2, nameKey: 'ward.2', descKey: 'ward.2.desc',
+  cost: {},
+  requirements: (g): WardRequirement[] => {
+    const stars = skyLit(g, 'I')
+    const p = g.bestDesignP('generator')
+    const mana = g.state.run.manaTotal.toNumber()
+    return [
+      { key: 'ward.req.stars', params: { n: C2.ward.stars }, progress: Math.min(1, stars / C2.ward.stars), ok: stars >= C2.ward.stars },
+      { key: 'ward.req.design', params: { p: C2.ward.designP }, progress: Math.min(1, p / C2.ward.designP), ok: p >= C2.ward.designP },
+      { key: 'ward.req.mana', params: { n: C2.ward.runMana }, progress: Math.min(1, Math.log10(1 + mana) / Math.log10(C2.ward.runMana)), ok: mana >= C2.ward.runMana },
+    ]
+  },
+})
+
+// ── Research (ward tier II) ─────────────────────────────────────
+const T2 = 2
+defineResearch({
+  id: 'r.fusion', branch: 'system', nameKey: 'rs.fusion', descKey: 'rs.fusion.desc', flavorKey: 'flavor.rs.fusion', icon: 'fusion',
+  cost: BAL.research['r.fusion'], requires: [], unlocks: { nodes: ['fusion'] }, tier: T2, col: 3, row: 0,
+})
+defineResearch({
+  id: 'r.symcap2', branch: 'system', nameKey: 'rs.symcap2', descKey: 'rs.symcap2.desc', icon: 'symcap',
+  cost: BAL.research['r.symcap2'], requires: ['r.symcap'], unlocks: {}, tier: T2, col: 3, row: 1,
+  mods: [{ stat: 'symCap', op: 'add', value: 6, source: 'r.symcap2' }],
+})
+defineResearch({
+  id: 'r.junction2', branch: 'system', nameKey: 'rs.junction2', descKey: 'rs.junction2.desc', icon: 'junction',
+  cost: BAL.research['r.junction2'], requires: [], unlocks: {}, tier: T2, col: 4, row: 0,
+  mods: [{ stat: 'junctionCap', op: 'add', value: 15, source: 'r.junction2' }],
+})
+deepen('interstice', 'core.interstice', 'core.interstice.frac', FMT.pct, 0, 2, T2)
+deepen('chamber', 'st.chamber', 'st.chamber.mul', FMT.mul, 1, 2, T2)
+deepen('chain', 'st.chain', 'st.chain.mul', FMT.mul, 2, 2, T2)
+deepen('concord', 'gl.concord', 'gl.concord.per', FMT.pct, 3, 2, T2)
+deepen('confluence', 'dv.confluence', 'dv.confluence.coef', FMT.mul, 4, 2, T2)
+
+// ── Upgrades (ward tier II) ─────────────────────────────────────
+const mul = (x: number) => `×${Number(x.toPrecision(3))}`
+const m = (stat: string, op: Modifier['op'], value: number, source: string): Modifier[] => [{ stat, op, value, source }]
+const U2 = C2.up
+defineUpgrade({
+  id: 'u.ink2', nameKey: 'up.ink2', descKey: 'up.ink2.desc', icon: 'ink', group: 'workshop', currency: 'mana',
+  baseCost: U2.ink2.base, growth: U2.ink2.growth, order: 50, visible: s => s.ward >= 2,
+  mods: L => (L ? m('output.mul', 'mul', U2.ink2.eff ** L, 'u.ink2') : []),
+  show: L => ({ cur: mul(U2.ink2.eff ** L), next: mul(U2.ink2.eff ** (L + 1)) }),
+})
+defineUpgrade({
+  id: 'u.capacity2', nameKey: 'up.capacity2', descKey: 'up.capacity2.desc', icon: 'capacity', group: 'workshop', currency: 'mana',
+  baseCost: U2.capacity2.base, growth: U2.capacity2.growth, max: U2.capacity2.max, order: 51, visible: s => s.ward >= 2,
+  mods: L => (L ? m('capacity', 'add', L, 'u.capacity2') : []),
+  show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
+})
+const FUSED_UP: [FusedElementId, string, string][] = [
+  ['steam', 'condense.mul', 'condenser'], ['magma', 'output.mul', 'ink'], ['thunder', 'insight.mul', 'altar'], ['dust', 'ampT.mul', 'amplifier'],
+]
+FUSED_UP.forEach(([e, stat, icon], i) => {
+  const u = U2.fused
+  defineUpgrade({
+    id: `u.${e}`, nameKey: `up.${e}`, descKey: `up.${e}.desc`, icon, group: 'element', currency: e,
+    baseCost: u.base, growth: u.growth, order: 60 + i, visible: s => s.ward >= 2,
+    mods: L => (L ? m(stat, 'mul', u.eff ** L, `u.${e}`) : []),
+    show: L => ({ cur: mul(u.eff ** L), next: mul(u.eff ** (L + 1)) }),
+  })
+})
+
+// ── Star forge (stardust; kept through reforge, reset on ascension) ──
+const F = C2.forge
+defineUpgrade({
+  id: 'f.fire', nameKey: 'up.f.fire', descKey: 'up.f.fire.desc', icon: 'star', group: 'forge', currency: 'stardust',
+  baseCost: F.fire.base, growth: F.fire.growth, growth2: F.fire.growth2, order: 80, visible: s => s.ward >= 2,
+  mods: L => (L ? m('output.mul', 'mul', F.fire.eff ** L, 'f.fire') : []),
+  show: L => ({ cur: mul(F.fire.eff ** L), next: mul(F.fire.eff ** (L + 1)) }),
+})
+defineUpgrade({
+  id: 'f.cap', nameKey: 'up.f.cap', descKey: 'up.f.cap.desc', icon: 'capacity', group: 'forge', currency: 'stardust',
+  baseCost: F.cap.base, growth: F.cap.growth, max: F.cap.max, order: 81, visible: s => s.ward >= 2,
+  mods: L => (L ? m('capacity', 'add', L, 'f.cap') : []),
+  show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
+})
+defineUpgrade({
+  id: 'f.k', nameKey: 'up.f.k', descKey: 'up.f.k.desc', icon: 'resonance', group: 'forge', currency: 'stardust',
+  baseCost: F.k.base, growth: F.k.growth, max: F.k.max, order: 82, visible: s => s.ward >= 2,
+  mods: L => (L ? m('k', 'add', F.k.eff * L, 'f.k') : []),
+  show: L => ({ cur: `+${Number((F.k.eff * L).toFixed(2))}`, next: `+${Number((F.k.eff * (L + 1)).toFixed(2))}` }),
+})
+
+// ── Second constellation (stardust, ward tier II) ───────────────
+const S2 = C2.stars
+const star = (id: string, cost: number, requires: string[], x: number, y: number, mods: Modifier[] = [], grants?: string[]) =>
+  defineStar({ id, nameKey: `star2.${id.slice(3)}`, descKey: `star2.${id.slice(3)}.desc`, cost, requires, x, y, mods, grants, sky: 'II' })
+const sm = (id: string, stat: string, op: Modifier['op'], value: number): Modifier => ({ stat, op, value, source: id })
+star('s2.lens', S2[0], [], 500, 540, [sm('s2.lens', 'fusion.mul', 'mul', 1.5)])
+star('s2.k1', S2[1], ['s2.lens'], 360, 470, [sm('s2.k1', 'k', 'add', 0.05)])
+star('s2.fused', S2[2], ['s2.lens'], 640, 470, FUSED_ELEMENTS.map(e => sm('s2.fused', `${e}.mul`, 'mul', 2)))
+star('s2.clock', S2[3], ['s2.k1'], 230, 400, [], ['familiar.clock'])
+star('s2.cap', S2[4], ['s2.k1'], 400, 350, [sm('s2.cap', 'capacity', 'add', 2)])
+star('s2.scribe', S2[5], ['s2.fused'], 600, 350, [], ['familiar.scribe'])
+star('s2.night', S2[6], ['s2.fused'], 770, 400, [sm('s2.night', 'offline.cap', 'add', 8)])
+star('s2.slot', S2[7], ['s2.cap', 's2.scribe'], 500, 250, [sm('s2.slot', 'slots', 'add', 1)])
+star('s2.k2', S2[8], ['s2.clock'], 190, 250, [sm('s2.k2', 'k', 'add', 0.05)])
+star('s2.fine', S2[9], ['s2.night'], 810, 250, [sm('s2.fine', 'precision', 'mul', 0.8)])
+star('s2.dust', S2[10], ['s2.k2', 's2.slot'], 340, 130, [sm('s2.dust', 'stardust.mul', 'mul', 2)])
+star('s2.gate', S2[11], ['s2.slot', 's2.fine'], 660, 110, [sm('s2.gate', 'k', 'add', 0.05)])
+
+// ── Crown ring (crown, from the first ascension) ────────────────
+const CR = C2.crownStars
+const crown = (id: string, cost: number, requires: string[], x: number, y: number, mods: Modifier[] = [], grants?: string[]) =>
+  defineStar({ id, nameKey: `star.${id}`, descKey: `star.${id}.desc`, cost, requires, x, y, mods, grants, sky: 'crown' })
+const ring = (i: number, r = 230) => {
+  const a = Math.PI / 2 + (i * Math.PI * 2) / 10
+  return [500 + r * Math.cos(a), 320 - r * Math.sin(a) * 0.92] as const
+}
+crown('c.hand', CR[0], [], ...ring(0), [], ['familiar.workshop'])
+crown('c.k', CR[1], ['c.hand'], ...ring(1), [sm('c.k', 'k', 'add', 0.05)])
+crown('c.cap', CR[2], ['c.hand'], ...ring(9), [sm('c.cap', 'capacity', 'add', 3)])
+crown('c.keep', CR[3], ['c.k'], ...ring(2), [sm('c.keep', 'keep.skyI', 'add', 1)])
+crown('c.dust', CR[4], ['c.cap'], ...ring(8), [sm('c.dust', 'stardust.mul', 'mul', 3), sm('c.dust', 'start.stardust', 'add', 20)])
+crown('c.fused', CR[5], ['c.keep'], ...ring(3), FUSED_ELEMENTS.map(e => sm('c.fused', `${e}.mul`, 'mul', 3)))
+crown('c.insight', CR[6], ['c.dust'], ...ring(7), [sm('c.insight', 'insight.mul', 'mul', 5)])
+crown('c.slot', CR[7], ['c.fused'], ...ring(4), [sm('c.slot', 'slots', 'add', 1)])
+crown('c.crown', CR[8], ['c.insight'], ...ring(6), [sm('c.crown', 'crown.mul', 'mul', 1.5)])
+crown('c.k2', CR[9], ['c.slot', 'c.crown'], ...ring(5), [sm('c.k2', 'k', 'add', 0.1)])
+
+// ── Familiars with custom behaviour ─────────────────────────────
+defineFamiliar({
+  id: 'fam.clock', nameKey: 'fam.clock', descKey: 'fam.clock.desc', grant: 'familiar.clock',
+  // Reforges once the stardust rate of the run has passed its peak.
+  act: g => {
+    if (!g.canReforge() || g.state.run.time < 30) return
+    const rate = g.reforgeRate()
+    const peak = g.state.flags['clock.peak'] ?? 0
+    if (rate < peak * C2.clockDrop) { g.state.flags['clock.peak'] = 0; g.reforge() }
+    else if (rate > peak) g.state.flags['clock.peak'] = rate
+  },
+})
+defineFamiliar({
+  id: 'fam.scribe', nameKey: 'fam.scribe', descKey: 'fam.scribe.desc', grant: 'familiar.scribe',
+  // Researches whatever is ready and affordable, cheapest first.
+  act: g => {
+    const ready = R.research.all().filter(r => g.researchReady(r.id))
+      .map(r => ({ id: r.id, cost: g.researchCost(r.id).insight?.toNumber() ?? 0 }))
+      .sort((a, b) => a.cost - b.cost)
+    for (const r of ready) g.research(r.id)
+  },
+})
+defineFamiliar({
+  id: 'fam.workshop', nameKey: 'fam.workshop', descKey: 'fam.workshop.desc', grant: 'familiar.workshop',
+  act: g => {
+    for (let guard = 0; guard < 40; guard++) {
+      const cands = R.upgrades.all().filter(u => u.group === 'workshop' && u.visible(g.state) && !g.upgradeMaxed(u.id))
+        .sort((a, b) => g.upgradeCost(a.id).cmp(g.upgradeCost(b.id)))
+      if (!cands.length || !g.buyUpgrade(cands[0].id, true)) break
+    }
+  },
+})
+
+// ── Trials ──────────────────────────────────────────────────────
+const TR = C2.trials
+defineTrial({ id: 't.light', nameKey: 'trial.light', descKey: 'trial.light.desc', icon: 'capacity', order: 1, tier: 2, capacity: 4, kind: 'generator', ref: TR.light, reward: { stat: 'output.mul', coef: 0.3 } })
+defineTrial({ id: 't.lines', nameKey: 'trial.lines', descKey: 'trial.lines.desc', icon: 'spokes', order: 2, tier: 2, prims: ['segment', 'ray'], kind: 'generator', ref: TR.lines, reward: { stat: 'wind.mul', coef: 0.6 } })
+defineTrial({ id: 't.single', nameKey: 'trial.single', descKey: 'trial.single.desc', icon: 'tri', order: 3, tier: 2, cores: 1, kind: 'generator', ref: TR.single, reward: { stat: 'insight.mul', coef: 0.4 } })
+defineTrial({ id: 't.ten', nameKey: 'trial.ten', descKey: 'trial.ten.desc', icon: 'hex', order: 4, tier: 2, maxShapes: 10, kind: 'generator', ref: TR.ten, reward: { stat: 'condense.mul', coef: 0.3 } })
+defineTrial({ id: 't.circles', nameKey: 'trial.circles', descKey: 'trial.circles.desc', icon: 'circle', order: 5, tier: 2, prims: ['circle'], kind: 'amplifier', ref: TR.circles, reward: { stat: 'ampT.mul', coef: 0.5 } })
+
+// Crown resonance: every crown ever earned speeds up the stardust loop.
+Game.modHooks.push(g => {
+  const c = g.state.life.crownTotal.toNumber()
+  return c > 0 ? [{ stat: 'stardust.mul', op: 'mul', value: (1 + c) ** C2.crownPow, source: 'crown' }] : []
+})
+
+// ── Ascension ───────────────────────────────────────────────────
+export const ASCEND_THRESHOLD = new Decimal(C2.ascend.threshold)
+definePrestigeLayer({
+  id: 'ascend',
+  nameKey: 'ascend.name',
+  currency: 'crown',
+  canReset: s => s.ward >= 2 && s.stars.includes('s2.gate') && s.run.manaTotal.gte(ASCEND_THRESHOLD),
+  gain: (s, stats) => {
+    if (s.run.manaTotal.lt(ASCEND_THRESHOLD)) return new Decimal(0)
+    const x = s.run.manaTotal.log10().toNumber() - C2.ascend.offset
+    const v = Math.floor(Math.max(0, x) ** C2.ascend.pow * stats.get('crown.mul'))
+    return new Decimal(Number.isFinite(v) ? v : 0)
+  },
+  apply: (s, stats) => {
+    const keepI = stats.get('keep.skyI') > 0
+    for (const r of R.resources.all()) if (r.id !== 'crown') s.res[r.id] = new Decimal(0)
+    s.res.stardust = new Decimal(0)
+    s.upgrades = {}
+    s.stars = s.stars.filter(id => {
+      const sky = R.stars.get(id)?.sky ?? 'I'
+      return sky === 'crown' || (sky === 'I' && keepI)
+    })
+    // Deepening restarts; forms, systems and drafting stay.
+    s.research = s.research.filter(id => R.research.get(id)?.branch !== 'deepen')
+    s.researchLv = {}
+    s.run = { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: Date.now(), time: 0 }
+  },
+})
+

@@ -33,6 +33,10 @@ export const BAL = {
     'r.div10': { insight: 90000 },
     'r.div16': { insight: 150000 },
     'r.div24': { insight: 500000 },
+    // Ward tier II
+    'r.fusion': { insight: 5e6 },
+    'r.symcap2': { insight: 2e8, water: 1e8 },
+    'r.junction2': { insight: 1e8, wind: 5e7 },
   } as Record<string, Record<string, number>>,
   /**
    * Rules discovered by drawing start at a modest base tier; each deepening level adds `per`.
@@ -47,6 +51,12 @@ export const BAL = {
     junction: { base: 0.015, per: 0.005 },
     lead: { base: 0.04, per: 0.015 },
     anchor: { base: 0.9, per: -0.04 },
+    // Chapter II (ward tier II)
+    interstice: { base: 0.3, per: 0.06 },
+    chamber: { base: 1.5, per: 0.1 },
+    chain: { base: 1.25, per: 0.05 },
+    concord: { base: 0.08, per: 0.02 },
+    confluence: { base: 0.5, per: 0.1 },
   },
   deepen: {
     rotation: { levels: 6, growth: 3.2, cost: { insight: 400, fire: 300 } },
@@ -57,8 +67,38 @@ export const BAL = {
     junction: { levels: 6, growth: 3.2, cost: { insight: 6000, wind: 600 } },
     lead: { levels: 6, growth: 3.2, cost: { insight: 15000, wind: 1000 } },
     anchor: { levels: 6, growth: 3.2, cost: { insight: 4000, earth: 1500 } },
+    interstice: { levels: 8, growth: 4, cost: { insight: 2e7, fire: 1e7 } },
+    chamber: { levels: 8, growth: 4, cost: { insight: 3e7, earth: 1e7 } },
+    chain: { levels: 8, growth: 4, cost: { insight: 5e7, water: 1e7 } },
+    concord: { levels: 8, growth: 4.5, cost: { insight: 1e8, wind: 1e7 } },
+    confluence: { levels: 8, growth: 4.5, cost: { insight: 8e7, steam: 1e5 } },
   } as Record<string, { levels: number; growth: number; cost: Record<string, number> }>,
   altar: { ratio: 0.15, perKind: 0.5 },
   altarUnlockMana: 40,
   reforge: { threshold: 1e6, div: 1e5 },
+  /** Chapter II (ward tier II). */
+  ch2: {
+    condense: { steam: 4, magma: 3.5, thunder: 6, dust: 5 },
+    /** Fusion node: fused units made per base unit consumed. */
+    fusionRatio: 0.5,
+    ward: { stars: 12, runMana: 1e8, designP: 5 },
+    up: {
+      ink2: { base: 1e9, growth: 6, eff: 1.2 },
+      capacity2: { base: 5e9, growth: 10, max: 10 },
+      fused: { base: 100, growth: 2.6, eff: 1.25 },
+    },
+    /** Star forge: stardust upgrades kept through reforge. */
+    forge: {
+      fire: { base: 800, growth: 2, growth2: 1.02, eff: 4 },
+      cap: { base: 30, growth: 3, max: 12 },
+      k: { base: 60, growth: 4, eff: 0.02, max: 10 },
+    },
+    stars: [200, 600, 2e3, 6e3, 2e4, 6e4, 2e5, 1e6, 5e6, 2e7, 1e8, 1e9],
+    crownStars: [1, 2, 2, 3, 3, 5, 5, 8, 8, 12],
+    clockDrop: 0.95,
+    trials: { light: 0.5, lines: 0.3, single: 1, ten: 2, circles: 1 },
+    ascend: { threshold: 1e30, offset: 29, pow: 1.5 },
+    /** Stardust gain × (1 + lifetime crown)^crownPow. */
+    crownPow: 0.7,
+  },
 } as const

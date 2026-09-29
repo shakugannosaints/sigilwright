@@ -62,12 +62,27 @@ export interface Xf {
   scale: number
 }
 
-export type ElementId = 'fire' | 'earth' | 'water' | 'wind'
-export const ELEMENTS: ElementId[] = ['fire', 'earth', 'water', 'wind']
+export type BaseElementId = 'fire' | 'earth' | 'water' | 'wind'
+export type FusedElementId = 'steam' | 'magma' | 'thunder' | 'dust'
+export type ElementId = BaseElementId | FusedElementId
+/** The four elements produced by cores. */
+export const BASE_ELEMENTS: BaseElementId[] = ['fire', 'earth', 'water', 'wind']
+/** Fused elements, produced by confluence and the fusion node. */
+export const FUSED_ELEMENTS: FusedElementId[] = ['steam', 'magma', 'thunder', 'dust']
+export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...FUSED_ELEMENTS]
+/** Fusion recipes: fused element ← two base elements. */
+export const FUSIONS: Record<FusedElementId, [BaseElementId, BaseElementId]> = {
+  steam: ['fire', 'water'], magma: ['fire', 'earth'], thunder: ['wind', 'water'], dust: ['earth', 'wind'],
+}
+export function fusionOf(a: ElementId, b: ElementId): FusedElementId | undefined {
+  for (const [f, [x, y]] of Object.entries(FUSIONS) as [FusedElementId, [BaseElementId, BaseElementId]][])
+    if ((a === x && b === y) || (a === y && b === x)) return f
+  return undefined
+}
 
 /** 'aware' survives only for loading older saves; discovery now masters a rule directly. */
 export type RuleState = 'unknown' | 'aware' | 'mastered'
-export type RulePhase = 'core' | 'structure' | 'global' | 'load'
+export type RulePhase = 'core' | 'structure' | 'global' | 'load' | 'derive'
 
 export interface CircleF {
   id: string
@@ -95,7 +110,7 @@ export interface Junction {
 
 export interface Core {
   id: string
-  kind: 'polygon' | 'spokes'
+  kind: 'polygon' | 'spokes' | 'derived'
   rule: string
   element: ElementId
   base: number
@@ -119,6 +134,10 @@ export interface Features {
   src: Map<string, ShapeDef>
   /** Geometric tolerance (ward units) used by every relation test on these features. */
   tol: number
+  /** Rules that produced at least one active hit so far in this pass (filled by the analyzer). */
+  applied: Set<string>
+  /** Analysis context of this pass (ward tier, precision, rule states). */
+  ctx?: AnalyzeContext
 }
 
 export interface AnalyzeContext {
@@ -127,6 +146,8 @@ export interface AnalyzeContext {
   precision: number
   symCap: number
   junctionCap: number
+  /** Ward tier (chapter). Rules above the tier stay dormant. Defaults to 1. */
+  wardTier?: number
   ruleState(id: string): RuleState
   /** Multiplicative tuning per rule id (e.g. upgrades that strengthen a rule). */
   tune(key: string, fallback: number): number
@@ -141,6 +162,8 @@ export interface RuleHit {
   ampMul?: number
   /** Throughput multiplier for amplifier arrays. */
   tMul?: number
+  /** Elements produced directly (derive phase), per second before resonance. */
+  produce?: Partial<Record<ElementId, number>>
   /** Per-shape load multiplier (load phase). */
   loadMul?: { shape: string; mul: number }
   /** Display value (count, multiplier, etc.). */
