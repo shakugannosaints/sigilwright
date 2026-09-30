@@ -19,7 +19,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
     <div className="al-sig">
       {ids.map(id => (
         <Tip key={id} content={<TipBody title={ruleName(id)} body={t(R.rules.get(id)?.descKey ?? '')} />}>
-          <span className={`chip ${hot.includes(id) ? 'warn' : ''}`}><Icon name={R.rules.get(id)?.icon ?? 'codex'} size={12} />{ruleName(id)}</span>
+          <span className={`chip ${hot.includes(id) ? 'clash' : ''}`}><Icon name={R.rules.get(id)?.icon ?? 'codex'} size={12} />{ruleName(id)}</span>
         </Tip>
       ))}
     </div>
@@ -34,6 +34,7 @@ export function Album() {
   const nf = useUI(s => s.settings.numberFormat)
   const [pick, setPick] = useState<string | null>(null)
   const [open, setOpen] = useState<string | null>(null)
+  const [rite, setRite] = useState<string | null>(null)
   const gens = useMemo(() => game.state.designOrder.filter(id => game.analysisFor(id)?.kind === 'generator'), [game.state.designOrder, album.length])
   const check = pick ? albumCheck(game, pick) : null
   const opened = album.find(e => e.id === open)
@@ -43,13 +44,18 @@ export function Album() {
     const name = game.state.designs[pick]?.name ?? ''
     if (enshrine(game, pick)) {
       sfx('star')
+      // The rite shows the newest entry (a replaced slot keeps its id).
+      const e = game.state.album.find(x => x.did === pick && Math.abs(x.at - game.state.life.playTime) < 1) ?? game.state.album[game.state.album.length - 1]
+      if (e) setRite(e.id)
       useUI.getState().toast({ tone: 'gold', titleKey: 'toast.album', bodyKey: 'toast.album.body', params: { name, m: fmtMul(albumMul(game.state.album)) }, ttl: 7000 })
       setPick(null)
     }
   }
 
+  const riteEntry = album.find(e => e.id === rite)
   return (
     <div className="al-view">
+      {riteEntry && <AlbumRite e={riteEntry} n={album.indexOf(riteEntry) + 1} onClose={() => setRite(null)} />}
       <div className="al-grid">
         {Array.from({ length: slots }, (_, i) => {
           const e = album[i]
@@ -68,7 +74,7 @@ export function Album() {
             )
           }
           return (
-            <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
+            <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
               <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
               <div className="al-thumb"><SigilThumb doc={e.doc} size={120} /></div>
               <span className="al-name serif">{e.name}</span>
@@ -128,7 +134,7 @@ export function Album() {
               <div className="al-check">
                 <div className="al-label">{t('album.candidate')}</div>
                 <Sig ids={check.sig} hot={check.clash.flatMap(c => c.sig)} />
-                {check.clash.map(c => <div key={c.id} className="an-sub warn">{t('album.clash', { name: c.name })}</div>)}
+                {check.clash.map(c => <div key={c.id} className="an-sub clash">{t('album.clash', { name: c.name })}</div>)}
                 <ul className="al-reqs">
                   {check.reqs.map(r => (
                     <li key={r.key} className={r.ok ? 'ok' : ''}>
@@ -145,6 +151,27 @@ export function Album() {
           </>
         )}
       </aside>
+    </div>
+  )
+}
+
+/** Level-3 feedback: the new work draws itself stroke by stroke, then its plate appears. */
+function AlbumRite({ e, n, onClose }: { e: import('../../core/economy/types').AlbumEntry; n: number; onClose: () => void }) {
+  const reduce = useUI(s => s.settings.reduceMotion)
+  const nf = useUI(s => s.settings.numberFormat)
+  const strokes = e.doc.shapes.length
+  const step = Math.min(180, 2400 / Math.max(1, strokes))
+  const plateAt = reduce ? 0 : Math.round(strokes * step + 700)
+  return (
+    <div className="al-rite" role="dialog" aria-label={e.name} onClick={onClose}>
+      <div className="al-rite-work">
+        <SigilThumb doc={e.doc} size={300} stroke={1.3} draw={reduce ? undefined : { step }} />
+      </div>
+      <div className="al-rite-plate" style={{ animationDelay: `${plateAt}ms` }}>
+        <div className="al-rite-name serif">{e.name}</div>
+        <div className="al-rite-meta mono">{t('album.rite.meta', { p: fmt(e.P, nf), n, h: fmtDuration(e.at * 1000) })}</div>
+      </div>
+      <button className="btn sm ghost al-rite-close" onClick={onClose}>{t('album.rite.close')}</button>
     </div>
   )
 }

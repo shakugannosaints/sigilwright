@@ -182,3 +182,20 @@
 .check i.on { border-color: var(--ley); background: color-mix(in srgb, var(--ley) 18%, transparent); }
 .check i.on::after { content: ''; width: 7px; height: 4px; border-left: 1.5px solid var(--ley); border-bottom: 1.5px solid var(--ley); transform: translateY(-1px) rotate(-45deg); }
 .check:hover { color: var(--text-1); }
+
+/* R6-4 · the figure lifts once when the first light arrives */
+.res-amt.bump { display: inline-block; animation: res-bump 700ms var(--ease); }
+@keyframes res-bump { 0% { transform: none; color: inherit; } 30% { transform: translateY(-3px) scale(1.12); color: var(--gold); text-shadow: 0 0 8px rgba(232, 196, 120, 0.5); } 100% { transform: none; } }
+.reduce-motion .res-amt.bump { animation: none; color: var(--gold); }
+
+/* R6-4 · ward promotion (level 3): one ring opens outward around the rings held */
+.ward-rite { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: radial-gradient(circle at center, rgba(10, 14, 28, 0.9) 0, rgba(10, 14, 28, 0.72) 190px, rgba(10, 14, 28, 0) 360px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  animation: wr-life 2600ms var(--ease) forwards; }
+@keyframes wr-life { 0% { opacity: 0; } 12% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+.ward-rite svg { overflow: visible; }
+.wr-held { fill: none; stroke: var(--gold); stroke-opacity: 0.35; stroke-width: 1; }
+.wr-new { fill: none; stroke: var(--gold); stroke-width: 1.6; filter: drop-shadow(0 0 5px rgba(232, 196, 122, 0.55));
+  transform-origin: 0 0; transform-box: view-box; animation: wr-open 1400ms cubic-bezier(.2, .7, .2, 1) 250ms both; }
+@keyframes wr-open { from { transform: scale(var(--wr-from, 0.6)); stroke-opacity: 0.2; } to { transform: scale(1); stroke-opacity: 0.95; } }
+.wr-name { margin-top: -28px; font-size: 18px; letter-spacing: 0.3em; color: var(--gold); text-shadow: 0 0 12px rgba(10, 14, 28, 0.9);
+  animation: plate-in 700ms var(--ease) 900ms both; }

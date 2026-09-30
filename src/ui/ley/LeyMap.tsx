@@ -1,3 +1,4 @@
+import { placeLabels } from './labels'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmtMul } from '../../core/math/format'
@@ -160,6 +161,18 @@ export function LeyMap() {
   // Positions shown (a dragged node follows the pointer).
   const shown = pts.map(q => (drag?.node === q.id && drag.cur ? { ...q, x: drag.cur.x, y: drag.cur.y } : q))
   const info = new Map(an.model.lines.map(l => [l.id, l]))
+  const labelAt = useMemo(() => placeLabels(
+    shown.map(q => ({ id: q.id, x: q.x, y: -q.y })),
+    shown.filter(q => q.gen && (an.mul[q.id] ?? 1) > 1.0001).map(q => q.id),
+  ), [shown, an])
+  /** Lines through the hovered node stay lit; everything else steps back. */
+  const hoverLines = useMemo(() => hoverNode ? new Set(an.model.lines.filter(l => l.members.includes(hoverNode)).map(l => l.id)) : null, [hoverNode, an])
+  const hoverPeers = useMemo(() => {
+    if (!hoverNode) return null
+    const peers = new Set<string>([hoverNode])
+    for (const l of an.model.lines) if (l.members.includes(hoverNode)) l.members.forEach(m => peers.add(m))
+    return peers
+  }, [hoverNode, an])
   const crosses = useMemo(() => {
     const out: LeyVec[] = []
     const L = ley.lines
@@ -209,7 +222,7 @@ export function LeyMap() {
               const li = info.get(l.id)
               const cls = li?.dormant ? 'dormant' : li?.active ? 'active' : 'idle'
               return (
-                <g key={l.id} className={`ley-line ${cls} ${sel === l.id ? 'sel' : ''}`}
+                <g key={l.id} className={`ley-line ${cls} ${sel === l.id ? 'sel' : ''} ${hoverLines && !hoverLines.has(l.id) ? 'dim' : ''}`}
                   onPointerDown={e => { if (tool === 'move' || e.button === 2) { e.stopPropagation(); if (e.button === 2) removeLine(l.id); else setSel(l.id) } }}>
                   <line className="hit" x1={c[0].x} y1={c[0].y} x2={c[1].x} y2={c[1].y} />
                   <line className="vis" x1={c[0].x} y1={c[0].y} x2={c[1].x} y2={c[1].y} />
@@ -226,12 +239,12 @@ export function LeyMap() {
             const design = n?.type === 'sigil' && n.design ? game.state.designs[n.design] : undefined
             const on = (an.model.degree.get(q.id) ?? 0) > 0
             return (
-              <g key={q.id} className={`ley-node ${q.gen ? 'gen' : 'aux'} ${on ? 'on' : ''} ${hoverNode === q.id ? 'hover' : ''}`} transform={`translate(${q.x},${-q.y})`}>
+              <g key={q.id} className={`ley-node ${q.gen ? 'gen' : 'aux'} ${on ? 'on' : ''} ${hoverNode === q.id ? 'hover' : ''} ${hoverPeers && !hoverPeers.has(q.id) ? 'dim' : ''}`} transform={`translate(${q.x},${-q.y})`}>
                 <circle className="ley-node-ring" r={0.052} />
                 {design
                   ? <g className="ley-thumb" transform={`translate(-0.044 -0.044) scale(${0.088 / 40})`}><SigilThumb doc={design.doc} size={40} ward={false} /></g>
                   : <g className="ley-icon" transform={`translate(-0.03 -0.03) scale(${0.06 / 24})`}><Icon name={R.nodes.get(n?.type ?? '')?.icon ?? 'sigil'} size={24} /></g>}
-                {q.gen && mul > 1.0001 && <text className="ley-mul" y={0.092}>{fmtMul(mul)}</text>}
+                {q.gen && mul > 1.0001 && labelAt[q.id] && <text className="ley-mul" x={labelAt[q.id].dx} y={labelAt[q.id].dy + 0.012}>{fmtMul(mul)}</text>}
               </g>
             )
           })}

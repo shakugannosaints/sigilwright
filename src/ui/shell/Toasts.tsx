@@ -15,12 +15,26 @@ export function useGameToasts(): void {
     const bind = () => {
       offs.forEach(f => f())
       const ui = () => useUI.getState()
+      // Discoveries from one analysis arrive back to back; collect them into a single card.
+      let batch: string[] = []
+      let flushT = 0
+      const flush = () => {
+        const ids = batch; batch = []; flushT = 0
+        if (!ids.length) return
+        if (ids.length === 1) {
+          const r = R.rules.get(ids[0])
+          ui().toast({ tone: 'gold', titleKey: 'toast.discovered', bodyKey: r?.descKey, params: { name: r?.nameKey ?? ids[0], ...(r ? ruleParams(r) : {}) }, ttl: 7000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(ids[0]) } })
+        } else {
+          const names = ids.map(id => t(R.rules.get(id)?.nameKey ?? id)).join('、')
+          ui().toast({ tone: 'gold', titleKey: 'toast.discovered', bodyKey: 'toast.discovered.multi', params: { name: names, n: ids.length }, ttl: 8000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(ids[0]) } })
+        }
+        sfx('discover')
+      }
       offs = [
         game.bus.on('rule:mastered', ({ rule, via }) => {
           if (via !== 'explore') return
-          const r = R.rules.get(rule)
-          ui().toast({ tone: 'gold', titleKey: 'toast.discovered', bodyKey: r?.descKey, params: { name: r?.nameKey ?? rule, ...(r ? ruleParams(r) : {}) }, ttl: 7000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(rule) } })
-          sfx('discover')
+          batch.push(rule)
+          if (!flushT) flushT = window.setTimeout(flush, 60)
         }),
         game.bus.on('technique:learned', ({ id }) => {
           const d = R.techniques.get(id)
@@ -49,6 +63,7 @@ export function useGameToasts(): void {
         game.bus.on('ward:advance', ({ tier }) => {
           ui().toast({ tone: 'gold', titleKey: 'toast.ward', bodyKey: `toast.ward.body.${tier}`, params: { name: t(`ward.${tier}`) }, ttl: 9000, action: { labelKey: 'toast.view', run: () => ui().setView('stars') } })
           sfx('star')
+          window.dispatchEvent(new CustomEvent('sw:ward', { detail: tier }))
         }),
         game.bus.on('ascend', ({ gain }) => {
           ui().toast({ tone: 'gold', titleKey: 'toast.ascend', params: { n: fmt(gain, ui().settings.numberFormat) } })

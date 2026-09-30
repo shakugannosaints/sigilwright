@@ -34,6 +34,8 @@ interface StudioState {
   /** Near-miss relations of the current document. */
   hints: ResonanceHint[]
   hoverShape?: string
+  /** One-shot trace of freshly discovered rules / named sigils. */
+  reveal?: import('./reveal').Reveal
   preview?: Preview
   showLabels: boolean
   /** Active trial: the design is analysed and scored under its constraints. */

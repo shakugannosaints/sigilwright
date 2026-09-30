@@ -17,6 +17,7 @@ import { Icon } from '../kit/Icon'
 import { Tip } from '../kit/Tip'
 import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
+import { useDiscoveryReveal } from './reveal'
 
 export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
   const s = useStudio.getState()
@@ -53,11 +54,16 @@ export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
     const id = game.createDesign(name, s.doc)
     s.markSaved(id, name)
     ui.toast({
-      tone: 'gold', titleKey: 'studio.saved.new', bodyKey: 'studio.saved.library',
+      // While the guide is running its goal bar already names the next step.
+      tone: 'gold', titleKey: 'studio.saved.new', bodyKey: guideRunning() ? undefined : 'studio.saved.library',
       action: { labelKey: 'studio.toBlueprint', run: () => useUI.getState().setView('blueprint') },
     })
   }
   sfx('save')
+}
+
+function guideRunning(): boolean {
+  return useUI.getState().settings.guide && R.guide.all().some(s => !game.state.guide.done.includes(s.id))
 }
 
 function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
@@ -86,6 +92,7 @@ function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
 
 export function Studio() {
   useGameChange()
+  useDiscoveryReveal()
   const st = useStudio()
   const nonce = useUI(s => s.studioNonce)
   const want = useUI(s => s.studioDesign)

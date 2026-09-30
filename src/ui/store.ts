@@ -30,6 +30,8 @@ export interface Toast {
 }
 
 const SETTINGS_KEY = 'sigilwright.settings.v1'
+/** At most this many notifications are on screen at once; the oldest yields. */
+export const MAX_TOASTS = 3
 const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true }
 
 function loadSettings(): Settings {
@@ -79,7 +81,7 @@ export const useUI = create<UIState>((set, get) => ({
   },
   toast: t => {
     const id = toastSeq++
-    set(s => ({ toasts: [...s.toasts.slice(-3), { ttl: 5200, ...t, id }] }))
+    set(s => ({ toasts: [...s.toasts.slice(-(MAX_TOASTS - 1)), { ttl: 5200, ...t, id }] }))
     const ttl = t.ttl ?? 5200
     if (ttl > 0) window.setTimeout(() => get().dismiss(id), ttl)
   },

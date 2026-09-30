@@ -7,6 +7,7 @@ import { applyOffline, onGameReplaced, onOfflineReport, startLoop, type OfflineR
 import { TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
+import { WardRite } from './shell/WardRite'
 import { TipLayer } from './kit/Tip'
 import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
@@ -82,6 +83,7 @@ export function App() {
       <Guide />
       <PinPill />
       <Toasts />
+      <WardRite />
       <Modals />
       <TipLayer />
     </div>

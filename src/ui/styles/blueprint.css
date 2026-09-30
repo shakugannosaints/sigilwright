@@ -137,3 +137,10 @@
 .bpn-fuse { display: flex; align-items: center; gap: 5px; padding: 6px 12px 12px; font-size: 13px; }
 /* R6-2 · 24px invisible hit area around ports */
 .bp-handle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); border-radius: 50%; }
+
+/* R6-4 · first deploy (level 3): one light runs the link, then the figure lifts */
+.bp-edge-first { fill: none; stroke: #f6e2a8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.14 1.2; stroke-dashoffset: 0.14;
+  filter: drop-shadow(0 0 4px rgba(232, 196, 120, 0.8)); pointer-events: none;
+  animation: bp-first cubic-bezier(.45, .05, .35, 1) forwards; }
+@keyframes bp-first { 0% { stroke-dashoffset: 0.14; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+.reduce-motion .bp-edge-first { display: none; }

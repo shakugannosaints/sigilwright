@@ -67,7 +67,7 @@ export function NestedContent({ shape, stack = [], opacity = 0.55, width = 1 }: 
 }
 
 /** Static rendering of a design: used by thumbnails, blueprint nodes and the title screen. */
-export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className }: {
+export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw }: {
   doc: SigilDoc
   analysis?: SigilAnalysis
   size?: number
@@ -75,6 +75,8 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
   glow?: boolean
   stroke?: number
   className?: string
+  /** Trace the strokes in drawing order, `step` ms apart (the enshrine rite). */
+  draw?: { step: number }
 }) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
@@ -97,9 +99,14 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
           <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={0.07} stroke="none" />
         ))}
         {ward && <circle cx="0" cy="0" r="1" stroke="var(--gold)" strokeOpacity={0.55} strokeWidth={stroke * 1.2} vectorEffect="non-scaling-stroke" />}
-        {paths.map(p => {
+        {paths.map((p, i) => {
           const fs = byId.get(p.id)
           const active = !analysis || fs?.active
+          // pathLength dashes need user-space widths, so drawing drops non-scaling strokes.
+          if (draw) return (
+            <path key={p.id} d={p.d} pathLength={1} className="draw-in" stroke={p.guide ? 'var(--ley)' : 'var(--gold)'} strokeOpacity={p.guide ? 0.35 : active ? 0.92 : 0.3}
+              strokeWidth={(stroke * 2.24) / size} style={{ animationDelay: `${i * draw.step}ms` }} />
+          )
           return (
             <path key={p.id} d={p.d} stroke={p.guide ? 'var(--ley)' : 'var(--gold)'} strokeOpacity={p.guide ? 0.35 : active ? 0.92 : 0.3}
               strokeDasharray={p.guide ? '0.04 0.04' : undefined} strokeWidth={stroke} vectorEffect="non-scaling-stroke"

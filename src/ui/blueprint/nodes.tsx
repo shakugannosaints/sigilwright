@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
 import { create } from 'zustand'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
@@ -192,7 +192,17 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
 export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode, fusion: FusionNode }
 
 // ── Edge hover + cut ─────────────────────────────────────────────
-const useEdgeUI = create<{ hover?: string }>(() => ({}))
+const useEdgeUI = create<{ hover?: string; first?: string }>(() => ({}))
+
+/** Game flag set once the player's first link carries energy. */
+export const DEPLOY_FLAG = 'fx.deploy'
+/** Links made this session that may carry the first-deploy light. */
+export const deployFx = { armed: new Set<string>(), arriveMs: 1300 }
+
+/** Asks the top bar to lift a resource figure once (first deploy). */
+export function bumpResource(ids: string[]): void {
+  window.dispatchEvent(new CustomEvent('sw:bump', { detail: ids }))
+}
 let leaveTimer = 0
 export const edgeHover = {
   enter(id: string) { window.clearTimeout(leaveTimer); if (useEdgeUI.getState().hover !== id) useEdgeUI.setState({ hover: id }) },
@@ -215,12 +225,26 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const el = dominant(f)
   const color = el ? EL_VAR[el] : 'var(--gold)'
   const [path, lx, ly] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, curvature: 0.35 })
+  const first = useEdgeUI(s => s.first === id)
+  const live = total > 0
+  useEffect(() => {
+    if (!live || !deployFx.armed.has(id) || game.state.flags[DEPLOY_FLAG]) return
+    game.state.flags[DEPLOY_FLAG] = 1
+    deployFx.armed.clear()
+    const ids = [...(el ? [el] : []), 'mana']
+    if (reduce) { bumpResource(ids); return }
+    useEdgeUI.setState({ first: id })
+    const a = window.setTimeout(() => bumpResource(ids), deployFx.arriveMs)
+    const b = window.setTimeout(() => { if (useEdgeUI.getState().first === id) useEdgeUI.setState({ first: undefined }) }, deployFx.arriveMs + 700)
+    return () => { window.clearTimeout(a); window.clearTimeout(b) }
+  }, [live])
   const width = total > 0 ? Math.min(3, 1 + Math.log10(1 + total) * 0.45) : 1
   const speed = Math.max(0.6, 3.2 - Math.log10(1 + total) * 0.5)
   return (
     <>
       <BaseEdge id={id} path={path} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 0.95 : 0.45, strokeWidth: width }} />
       {total > 0 && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s` }} />}
+      {first && !reduce && <path d={path} pathLength={1} className="bp-edge-first" style={{ animationDuration: `${deployFx.arriveMs}ms` }} />}
       <EdgeLabelRenderer>
         <div className={`bp-edge-ctl nodrag nopan ${show ? 'show' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${lx}px, ${ly}px)` }}
           onPointerEnter={() => edgeHover.enter(id)} onPointerLeave={() => edgeHover.leave(id)}>

@@ -31,12 +31,24 @@ function ResItem({ id, big }: { id: string; big?: boolean }) {
   const nf = useUI(s => s.settings.numberFormat)
   const amount = game.state.res[id] ?? new Decimal(0)
   const rate = game.rate(id)
+  const [bump, setBump] = useState(0)
+  useEffect(() => {
+    let tm = 0
+    const on = (e: Event) => {
+      if (!(e as CustomEvent<string[]>).detail?.includes(id)) return
+      setBump(k => Math.abs(k) + 1)
+      window.clearTimeout(tm)
+      tm = window.setTimeout(() => setBump(k => -Math.abs(k)), 900)
+    }
+    window.addEventListener('sw:bump', on)
+    return () => { window.removeEventListener('sw:bump', on); window.clearTimeout(tm) }
+  }, [id])
   return (
     <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={rate > 0 ? <div className="mono" style={{ marginTop: 6, color: 'var(--text-0)' }}>{fmtRate(rate, nf)}</div> : undefined} />}>
       <div className={`res-item ${big ? 'big' : ''}`} data-res={id}>
         <ResGlyph id={id} size={big ? 22 : 16} />
         <div className="res-nums">
-          <span className="res-amt mono">{fmt(amount, nf)}</span>
+          <span key={Math.abs(bump)} className={`res-amt mono ${bump > 0 ? 'bump' : ''}`}>{fmt(amount, nf)}</span>
           {rate > 0 && <span className="res-rate mono">+{fmt(rate, nf, true)}/s</span>}
         </div>
       </div>

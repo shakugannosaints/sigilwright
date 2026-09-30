@@ -245,7 +245,7 @@
 .al-sig .chip { display: inline-flex; align-items: center; gap: 4px; }
 .al-check { border-top: 1px solid var(--line); padding-bottom: 12px; display: flex; flex-direction: column; }
 .al-check .btn { margin: 8px 14px 0; justify-content: center; }
-.al-check .an-sub.warn { margin: 0 14px; }
+.al-check .an-sub.warn, .al-check .an-sub.clash { margin: 0 14px; }
 .al-reqs { list-style: none; margin: 4px 14px; padding: 0; font-size: 12px; display: flex; flex-direction: column; gap: 3px; opacity: .85; }
 .al-reqs li { display: flex; align-items: center; gap: 6px; opacity: .6; }
 .al-reqs li.ok { opacity: 1; color: var(--gold); }
@@ -311,3 +311,28 @@ body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
 .pin-act.idle:hover { background: none; }
 .pin-x { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }
 .pin-x:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.06); }
+
+/* R6-4 · enshrine rite (level 3) */
+.al-rite { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(ellipse at center, rgba(10, 14, 28, 0.92) 0%, rgba(10, 14, 28, 0.97) 70%); animation: fade-in 400ms var(--ease); cursor: pointer; }
+.al-rite-work { filter: drop-shadow(0 0 6px rgba(232, 196, 122, 0.25)); }
+.draw-in { stroke-dasharray: 1.02 1.02; stroke-dashoffset: 1.02; animation: draw-in 900ms var(--ease) forwards; }
+@keyframes draw-in { to { stroke-dashoffset: 0; } }
+.al-rite-plate { text-align: center; padding: 10px 28px 12px; border-top: 1px solid var(--gold-a3); border-bottom: 1px solid var(--gold-a3);
+  opacity: 0; animation: plate-in 700ms var(--ease) forwards; }
+@keyframes plate-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.al-rite-name { font-size: 20px; letter-spacing: 0.12em; color: var(--gold); }
+.al-rite-meta { margin-top: 4px; font-size: 12px; color: var(--text-1); }
+.al-rite-close { position: absolute; right: 18px; bottom: 16px; }
+.reduce-motion .al-rite, .reduce-motion .al-rite-plate { animation: none; opacity: 1; }
+.reduce-motion .draw-in { animation: none; stroke-dashoffset: 0; }
+
+/* R6-4 · ley hover: the hovered node, its lines and their members stay; the rest steps back */
+.ley-line.dim .vis { opacity: 0.18; transition: opacity 0.18s; }
+.ley-node.dim { opacity: 0.3; transition: opacity 0.18s; }
+
+/* R6-4 · works that clash with the picked candidate's style */
+.al-slot.work.clash { border-color: rgba(222, 154, 134, 0.75); box-shadow: inset 0 0 0 1px rgba(222, 154, 134, 0.25); }
+.al-slot.work.clash::after { content: '!'; position: absolute; top: 6px; right: 8px; font: 600 12px var(--f-mono); color: var(--clash); }
+.al-sig .chip.clash { color: var(--clash); border-color: rgba(222, 154, 134, 0.5); }
+.al-check .an-sub.clash { color: var(--clash); }

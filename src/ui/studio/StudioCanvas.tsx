@@ -14,6 +14,8 @@ const subTarget = (did: number, selfId?: string) => {
 }
 import { buildAngles, buildSnapIndex, snapMove, snapPoint, type Snap, type SnapIndex } from './snap'
 import { useStudio } from './studioStore'
+import { REVEAL_STEP_MS, revealTargets } from './reveal'
+import { useUI } from '../store'
 import { sfx } from '../audio/sfx'
 import { t } from '../../i18n'
 import { game } from '../runtime'
@@ -29,6 +31,9 @@ type Gesture =
 const DEFAULT_SIZE = 0.5
 const SNAP_PX = 14
 const HIT_PX = 7
+
+/** The boundary ring (r = 1) as a closed path. */
+const WARD_PATH = 'M1,0 A1,1 0 1,0 -1,0 A1,1 0 1,0 1,0'
 
 export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; fitTick: number }) {
   const st = useStudio()
@@ -87,6 +92,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     return { set, points }
   }, [focusRule, focusShapes, hoverShape, analysis])
 
+  const geomById = useMemo(() => new Map(geoms.map(x => [x.s.id, x.g])), [geoms])
+  const reveal = useStudio(s => s.reveal)
+  const reduceMotion = useUI(s => s.settings.reduceMotion)
+  const revealT = useMemo(() => (reveal && !reduceMotion ? revealTargets(analysis, reveal, doc.shapes.map(x => x.id)) : undefined), [reveal, reduceMotion, analysis, doc])
   const lastClick = useRef<{ x: number; y: number } | null>(null)
   const [pickInfo, setPickInfo] = useState<{ text: string; x: number; y: number; n: number } | null>(null)
   useEffect(() => { if (!pickInfo) return; const id = setTimeout(() => setPickInfo(null), 1400); return () => clearTimeout(id) }, [pickInfo])
@@ -392,6 +401,17 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
                 className={hi && !sel ? 'shape-hi' : undefined} />
             )
           })}
+          {/* discovery trace: the strokes behind a new rule light up once, in drawing order */}
+          {revealT && (
+            <g className="reveal" key={`rv${reveal!.key}`}>
+              {revealT.shapes.map((id, i) => {
+                const d = id === 'ward' ? WARD_PATH : geomById.get(id) && curvesPath(geomById.get(id)!.curves)
+                const delay = i * REVEAL_STEP_MS
+                return d && <path key={id} d={d} pathLength={1} className="reveal-stroke" strokeWidth={2.4 / base}
+                  style={{ animationDelay: `${delay}ms, ${delay + 1500}ms` }} />
+              })}
+            </g>
+          )}
           {geoms.map(({ s }) => s.prim === 'sub' && <NestedContent key={`n${s.id}`} shape={s} stack={st.designId ? [st.designId] : []} opacity={0.55} />)}
           {/* ghost preview from actions */}
           {ghostShapes.map(s => {
@@ -410,6 +430,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           {analysis.features.points.map((p, i) => {
             const q = toScreen(p.p)
             return <circle key={i} cx={q.x} cy={q.y} r={p.ids.length >= 3 ? 2.2 : 1.5} fill="var(--gold)" fillOpacity={p.ids.length >= 3 ? 0.9 : 0.55} />
+          })}
+          {revealT && revealT.points.map((p, i) => {
+            const q = toScreen(p)
+            return <circle key={`rp${reveal!.key}-${i}`} cx={q.x} cy={q.y} r={7} className="reveal-point" style={{ animationDelay: `${revealT.shapes.length * REVEAL_STEP_MS + i * 40}ms` }} />
           })}
           {highlight.points.map((p, i) => {
             const q = toScreen(p)

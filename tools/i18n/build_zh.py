@@ -902,5 +902,8 @@ add('', {
  'guide.stageDone.3.plain': '研究已开启',
 })
 
+# R6-4
+add('', {'toast.discovered.multi': '共 {n} 条阵律，已记入阵律典。', 'album.rite.meta': 'P {p} · 图录第 {n} 幅 · 历时 {h}', 'album.rite.close': '收起'})
+
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

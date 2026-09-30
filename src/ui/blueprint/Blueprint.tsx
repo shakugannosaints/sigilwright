@@ -9,7 +9,7 @@ import type { Blueprint as BP } from '../../core/graph/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
-import { edgeActions, edgeHover, edgeTypes, nodeTypes, type BPData } from './nodes'
+import { DEPLOY_FLAG, deployFx, edgeActions, edgeHover, edgeTypes, nodeTypes, type BPData } from './nodes'
 import { DND_TYPE, Library, Upgrades } from './panels'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
@@ -85,7 +85,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     if (id && state.from) {
       const node = game.state.blueprint.nodes.find(n => n.id === id)!
       const port = R.nodes.must(i.type).ports(node, game.nodeEnv(node)).find(p => p.dir === 'in')
-      if (port) game.connect(state.from.node, state.from.port, id, port.id)
+      if (port) { const l = game.connect(state.from.node, state.from.port, id, port.id); if (l && !game.state.flags[DEPLOY_FLAG]) deployFx.armed.add(l) }
     }
     sfx('place', { tone: 3 })
     onClose()
@@ -168,7 +168,10 @@ function Canvas() {
 
   const onConnect = useCallback((c: Connection) => {
     record()
-    if (game.connect(c.source, c.sourceHandle ?? '', c.target, c.targetHandle ?? '')) sfx('connect')
+    const id = game.connect(c.source, c.sourceHandle ?? '', c.target, c.targetHandle ?? '')
+    if (!id) return
+    sfx('connect')
+    if (!game.state.flags[DEPLOY_FLAG]) deployFx.armed.add(id)
   }, [])
 
   const onConnectEnd = useCallback((e: MouseEvent | TouchEvent, st: FinalConnectionState) => {
@@ -337,6 +340,8 @@ function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px
 export const FIT_MIN_ZOOM = 0.65
 
 export function Blueprint() {
+  // Saves that already run a blueprint have had their first deploy.
+  useEffect(() => { if (game.state.blueprint.links.length && !game.state.flags[DEPLOY_FLAG]) game.state.flags[DEPLOY_FLAG] = 1 }, [])
   return (
     <div className="view blueprint">
       <ReactFlowProvider>
