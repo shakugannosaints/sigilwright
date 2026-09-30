@@ -38,7 +38,7 @@ definePrestigeLayer({
     const keep = stats.get('keep.ink')
     const inkLevel = s.upgrades['u.ink'] ?? 0
     for (const id of Object.keys(s.res)) if ((R.resources.get(id)?.resetOn ?? 'reforge') === 'reforge') s.res[id] = new Decimal(0)
-    const forge = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => { const g = R.upgrades.get(id)?.group; return g === 'forge' || g === 'aether' }))
+    const forge = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => { const g = R.upgrades.get(id)?.group; return g === 'forge' || g === 'aether' || g === 'rewrite' }))
     s.upgrades = forge
     if (keep > 0 && inkLevel > 0) s.upgrades['u.ink'] = Math.floor(inkLevel * keep)
     s.run = { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: Date.now(), time: 0 }

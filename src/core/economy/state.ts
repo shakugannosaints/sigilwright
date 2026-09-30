@@ -19,7 +19,7 @@ export function newState(now = Date.now()): GameState {
     lastSeen: now,
     res,
     run: { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: now, time: 0 },
-    life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0, ascensions: 0, crownTotal: new Decimal(0) },
+    life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0, ascensions: 0, crownTotal: new Decimal(0), unities: 0, sealTotal: new Decimal(0) },
     upgrades: {},
     research: [],
     researchLv: {},

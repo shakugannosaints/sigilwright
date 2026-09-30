@@ -247,7 +247,8 @@ definePrestigeLayer({
     const keepI = stats.get('keep.skyI') > 0
     for (const r of R.resources.all()) if (r.id !== 'crown') s.res[r.id] = new Decimal(0)
     s.res.stardust = new Decimal(0)
-    s.upgrades = {}
+    // Rule rewrites are permanent.
+    s.upgrades = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => R.upgrades.get(id)?.group === 'rewrite'))
     s.stars = s.stars.filter(id => {
       const sky = R.stars.get(id)?.sky ?? 'I'
       return sky === 'crown' || (sky === 'I' && keepI) || (sky === 'II' && stats.get('keep.skyII') > 0)

@@ -106,6 +106,7 @@
 .as-req.ok { color: var(--text-1); }
 .as-req.ok svg { color: var(--ok); }
 .rf-num.crown, .st-dust.crown { color: var(--crown); }
+.rf-num.seal { color: #E9D7B0; }
 .st-skies { display: flex; gap: 4px; margin-top: 14px; }
 .ward-panel { position: absolute; top: 28px; right: 32px; width: 280px; padding: 12px 14px 14px; }
 .wp-head { display: flex; align-items: center; gap: 8px; color: var(--gold); }

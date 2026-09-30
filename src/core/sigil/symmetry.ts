@@ -46,6 +46,11 @@ export function mirrorAxis(shapes: ShapeDef[]): number | undefined {
       push(angleOf(sub(g.vertices[1], g.vertices[0])) + Math.PI / 2)
     }
     if (g.family === 'ray') push(s.p.a)
+    if (g.family === 'curve' && g.curve && g.curve.kind !== 'spiral') for (let j = 0; j < g.curve.n; j++) push(g.curve.rot + (j * Math.PI) / g.curve.n)
+    if (g.family === 'arc' && g.arc) {
+      push(angleOf(sub(g.arc.p1, g.arc.p0)) + Math.PI / 2)
+      push(angleOf(sub(g.arc.p1, g.arc.p0)))
+    }
     if (cands.length > 96) break
   }
   if (cands.length === 0) cands.push(Math.PI / 2)

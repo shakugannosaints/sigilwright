@@ -62,6 +62,12 @@ export const BAL = {
     chain: { base: 1.25, per: 0.05 },
     concord: { base: 0.08, per: 0.02 },
     confluence: { base: 0.5, per: 0.1 },
+    // Chapter IV (ward tier IV)
+    stream: { base: 1, per: 0.15 },
+    width: { base: 3, per: 0.3 },
+    petal: { base: 2, per: 0.15 },
+    lock: { base: 0.4, per: 0.06 },
+    growth: { base: 0.6, per: 0.1 },
   },
   deepen: {
     rotation: { levels: 6, growth: 3.2, cost: { insight: 400, fire: 300 } },
@@ -80,6 +86,11 @@ export const BAL = {
     sub: { levels: 8, growth: 5, cost: { insight: 8e12, aether: 300 } },
     chamber: { levels: 8, growth: 4, cost: { insight: 3e7, earth: 1e7 } },
     chain: { levels: 8, growth: 4, cost: { insight: 5e7, water: 1e7 } },
+    stream: { levels: 8, growth: 3, cost: { insight: 1e60, aether: 2e4 } },
+    width: { levels: 8, growth: 3, cost: { insight: 2e60, aether: 3e4 } },
+    petal: { levels: 8, growth: 3, cost: { insight: 3e60, aether: 4e4 } },
+    lock: { levels: 8, growth: 3, cost: { insight: 5e60, aether: 6e4 } },
+    growth: { levels: 8, growth: 3, cost: { insight: 8e60, aether: 1e5 } },
     concord: { levels: 8, growth: 4.5, cost: { insight: 1e8, wind: 1e7 } },
     confluence: { levels: 8, growth: 4.5, cost: { insight: 8e7, steam: 1e5 } },
   } as Record<string, { levels: number; growth: number; cost: Record<string, number> }>,
@@ -129,5 +140,28 @@ export const BAL = {
     stars: [1e16, 3e17, 1e19, 3e20, 1e22, 3e23, 1e25, 3e26, 1e28, 3e29, 1e31, 3e32],
     crownStars2: [150, 220, 320, 460, 650, 900, 1300, 1800],
     trials: { pentad: 1, nest: 20, pair: 5 },
+  },
+  ch4: {
+    /** Ward tier IV: lifetime crowns and a nested generator of quality P. */
+    ward: { crownTotal: 500, designP: 250 },
+    /** Streamline loops: per-core bonus = (stream + smooth × G1 share) / cores in the loop. */
+    streamSmooth: 1.5,
+    /** Growth chains: consecutive circumradius ratio φ within this relative tolerance. */
+    growthTol: 0.06,
+    /** Full bloom: every petal of a rose holds one core → × (1 + bloom × petals). */
+    bloom: 0.1,
+    research: {
+      arc: { insight: 1e57 },
+      rose: { insight: 1e58, aether: 3e4 },
+      cycloid: { insight: 1e59, aether: 6e4 },
+      spiral: { insight: 1e60, aether: 1.2e5 },
+    },
+    stars: [3e31, 1e32, 3e32, 1e33, 3e33, 1e34, 3e34, 1e35, 3e35, 1e36, 3e36, 1e37],
+    /** Unity (third reset): lifetime crowns ≥ crown, a curve generator with P ≥ designP. Seals = ⌊(crowns / crown)^pow⌋ × seal.mul. */
+    unity: { crown: 1200, designP: 600, pow: 0.75 },
+    /** From ward IV, ascension crowns × (1 + best curve generator P / crownCurveDiv). */
+    crownCurveDiv: 400,
+    /** Production multiplier per lifetime seal: × (1 + sealMul × seals). */
+    sealMul: 1,
   },
 } as const

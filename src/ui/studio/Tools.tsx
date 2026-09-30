@@ -15,13 +15,19 @@ import { SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
 import { numberFormat } from '../store'
 
-const PRIM_ORDER = ['circle', 'tri', 'square', 'pent', 'hex', 'star', 'segment', 'ray', 'sub']
+const PRIM_ORDER = ['circle', 'tri', 'square', 'pent', 'hex', 'star', 'segment', 'ray', 'arc', 'rose', 'cycloid', 'spiral', 'sub']
+/** Variant choices per curve tool: `key` is the param, `label` renders a chip. */
+const CURVE_VARIANTS: Record<string, { key: string; values: number[]; label: (v: number) => string }> = {
+  rose: { key: 'n', values: [3, 4, 5, 6, 8, 10, 12], label: v => `${v}` },
+  cycloid: { key: 'n', values: [3, 4, 5, 6, 8, 10, 12], label: v => `${v}` },
+  spiral: { key: 'q', values: [4, 6, 8, 10], label: v => `${v / 4}` },
+}
 const STAR_VARIANTS = [{ n: 5, k: 2 }, { n: 6, k: 2 }, { n: 7, k: 2 }, { n: 7, k: 3 }, { n: 8, k: 3 }]
 const SYM = [1, 2, 3, 4, 6, 8]
 
 export function Toolbar() {
   const st = useStudio()
-  const [pop, setPop] = useState<null | 'star' | 'sym' | 'sub'>(null)
+  const [pop, setPop] = useState<null | string>(null)
   const prims = PRIM_ORDER.map(id => R.primitives.get(id)).filter(p => p && game.isUnlocked('prim', p.id)) as NonNullable<ReturnType<typeof R.primitives.get>>[]
   const symOn = game.isUnlocked('tool', 'symbrush')
   const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
@@ -34,10 +40,11 @@ export function Toolbar() {
       {prims.map(p => (
         <div key={p.id} className="tool-wrap">
           <Tip content={<>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>}>
-            <button data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star' || p.id === 'sub') setPop(pop === p.id ? null : p.id as 'star' | 'sub') }}>
+            <button data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star' || p.id === 'sub' || CURVE_VARIANTS[p.id]) setPop(pop === p.id ? null : p.id) }}>
               <Icon name={p.icon} />
               {p.id === 'star' && <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>}
               {p.id === 'sub' && st.subDid > 0 && <span className="tool-badge mono">#{st.subDid}</span>}
+              {CURVE_VARIANTS[p.id] && <span className="tool-badge mono">{CURVE_VARIANTS[p.id].label(st.curveVariant[p.id]?.[CURVE_VARIANTS[p.id].key] ?? 0)}{p.id === 'spiral' && (st.curveVariant.spiral?.w === -1 ? '↺' : '↻')}</span>}
             </button>
           </Tip>
           {p.id === 'star' && pop === 'star' && (
@@ -49,6 +56,7 @@ export function Toolbar() {
             </div>
           )}
           {p.id === 'sub' && pop === 'sub' && <SubPicker onPick={() => setPop(null)} />}
+          {CURVE_VARIANTS[p.id] && pop === p.id && <CurvePicker prim={p.id} onPick={() => setPop(null)} />}
         </div>
       ))}
       <span className="tool-sep" />
@@ -75,6 +83,29 @@ export function Toolbar() {
       <Tip content={<TipBody title={t('studio.tool.snap')} body={t('studio.tool.snap.help')} />}>
         <button className={`tool ${st.snap ? 'on' : ''}`} onClick={() => { st.set({ snap: !st.snap }); sfx('toggle') }}><Icon name="snap" /></button>
       </Tip>
+    </div>
+  )
+}
+
+function CurvePicker({ prim, onPick }: { prim: string; onPick: () => void }) {
+  const st = useStudio()
+  const spec = CURVE_VARIANTS[prim]
+  const cur = st.curveVariant[prim] ?? {}
+  const setV = (patch: Record<string, number>, close: boolean) => {
+    st.set({ curveVariant: { ...st.curveVariant, [prim]: { ...cur, ...patch } }, tool: prim })
+    if (close) onPick()
+    sfx('tap')
+  }
+  return (
+    <div className="tool-pop panel">
+      {spec.values.map(v => (
+        <button key={v} className={`tool-var mono ${cur[spec.key] === v ? 'on' : ''}`} onClick={() => setV({ [spec.key]: v }, prim !== 'spiral')}>{spec.label(v)}</button>
+      ))}
+      {prim === 'spiral' && (
+        <Tip content={t('studio.spiral.wind')}>
+          <button className="tool-var mono" onClick={() => setV({ w: cur.w === -1 ? 1 : -1 }, false)}>{cur.w === -1 ? '↺' : '↻'}</button>
+        </Tip>
+      )}
     </div>
   )
 }

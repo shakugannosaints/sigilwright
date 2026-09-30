@@ -37,10 +37,26 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
   // Junction points: intersections between curves of different shapes (the ward included).
   const bodies: { id: string; curves: Curve[] }[] = [{ id: WARD.id, curves: [WARD_CURVE] }, ...active.map(a => ({ id: a.id, curves: a.geom.curves }))]
   const raw: { p: V2; tag: string }[] = []
+  // Bounding boxes (x0, y0, x1, y1) prune pairs of sampled curves that cannot meet.
+  type Box = [number, number, number, number]
+  const box = (c: Curve): Box =>
+    c.t === 'circle' ? [c.c.x - c.r, c.c.y - c.r, c.c.x + c.r, c.c.y + c.r]
+      : c.t === 'seg' ? [Math.min(c.a.x, c.b.x), Math.min(c.a.y, c.b.y), Math.max(c.a.x, c.b.x), Math.max(c.a.y, c.b.y)]
+        : [-Infinity, -Infinity, Infinity, Infinity]
+  const pad = Math.max(tol, EPS) * 2
+  const meets = (p: Box, q: Box) => p[0] <= q[2] + pad && q[0] <= p[2] + pad && p[1] <= q[3] + pad && q[1] <= p[3] + pad
+  const boxes = bodies.map(b => b.curves.map(box))
+  const hull = boxes.map(bs => bs.reduce<Box>((u, v) => [Math.min(u[0], v[0]), Math.min(u[1], v[1]), Math.max(u[2], v[2]), Math.max(u[3], v[3])], [Infinity, Infinity, -Infinity, -Infinity]))
   for (let i = 0; i < bodies.length; i++) {
     for (let j = i + 1; j < bodies.length; j++) {
-      for (const ca of bodies[i].curves) {
-        for (const cb of bodies[j].curves) {
+      if (!meets(hull[i], hull[j])) continue
+      for (let ai = 0; ai < bodies[i].curves.length; ai++) {
+        const ca = bodies[i].curves[ai]
+        const ba = boxes[i][ai]
+        if (!meets(ba, hull[j])) continue
+        for (let bi = 0; bi < bodies[j].curves.length; bi++) {
+          const cb = bodies[j].curves[bi]
+          if (!meets(ba, boxes[j][bi])) continue
           for (const p of intersect(ca, cb, tol)) {
             // Rays extend beyond the ward; junctions count inside the ward only.
             if (len(p) > 1 + EPS * 2) continue

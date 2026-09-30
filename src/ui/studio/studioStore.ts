@@ -21,6 +21,8 @@ interface StudioState {
   selection: string[]
   tool: string
   starVariant: { n: number; k: number }
+  /** Per-tool variant for curve primitives (rose petals, cycloid cusps, spiral turns / winding). */
+  curveVariant: Record<string, Record<string, number>>
   /** Design number embedded by the sub-sigil tool. */
   subDid: number
   symN: number
@@ -63,6 +65,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   selection: [],
   tool: 'tri',
   starVariant: { n: 5, k: 2 },
+  curveVariant: { rose: { n: 6 }, cycloid: { n: 3 }, spiral: { q: 6, w: 1 } },
   subDid: 0,
   symN: 1,
   snap: true,

@@ -1,6 +1,7 @@
 import { defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, nearV, sub } from '../../core/math/vec'
 import type { Features } from '../../core/sigil/types'
+import { growthChains, petalHits, reuleauxOf } from '../rules/chapter4'
 
 defineNamedSigil({
   id: 'named.seed',
@@ -106,5 +107,46 @@ defineNamedSigil({
       if (inn) return [o.id, st.id, inn.id]
     }
     return null
+  },
+})
+
+// ── Chapter IV ──────────────────────────────────────────────────
+defineNamedSigil({
+  id: 'named.reuleaux',
+  nameKey: 'named.reuleaux',
+  descKey: 'named.reuleaux.desc',
+  flavorKey: 'flavor.named.reuleaux',
+  difficulty: 2,
+  bonusKey: 'named.bonus.global',
+  bonus: [{ stat: 'output.mul', op: 'mul', value: 1.5, source: 'named.reuleaux' }],
+  detect(f: Features) {
+    const r = reuleauxOf(f).find(x => x.core.vertices.length === 3)
+    return r ? [...r.core.shapeIds, ...r.arcs] : null
+  },
+})
+defineNamedSigil({
+  id: 'named.trefoil',
+  nameKey: 'named.trefoil',
+  descKey: 'named.trefoil.desc',
+  flavorKey: 'flavor.named.trefoil',
+  difficulty: 2,
+  bonusKey: 'named.bonus.global',
+  bonus: [{ stat: 'output.mul', op: 'mul', value: 1.5, source: 'named.trefoil' }],
+  detect(f: Features) {
+    const hits = petalHits(f).filter(h => h.full && h.rose.geom.curve!.n === 3 && h.core.vertices.length === 3)
+    return hits.length === 3 ? [hits[0].rose.id, ...hits.flatMap(h => h.core.shapeIds)] : null
+  },
+})
+defineNamedSigil({
+  id: 'named.sequence',
+  nameKey: 'named.sequence',
+  descKey: 'named.sequence.desc',
+  flavorKey: 'flavor.named.sequence',
+  difficulty: 3,
+  bonusKey: 'named.bonus.global',
+  bonus: [{ stat: 'output.mul', op: 'mul', value: 2, source: 'named.sequence' }],
+  detect(f: Features) {
+    const ch = growthChains(f).find(c => c.cores.length >= 5)
+    return ch ? [ch.spiral.id, ...ch.cores.flatMap(k => k.shapeIds)] : null
   },
 })

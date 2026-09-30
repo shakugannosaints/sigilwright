@@ -54,7 +54,9 @@ defineRule({
 // ── Harmony: concentric cores whose radii keep a classical ratio ──
 const PHI = (1 + Math.sqrt(5)) / 2
 export const HARMONIC_RATIOS = [2, PHI, Math.SQRT2, Math.sqrt(3)]
-const isHarmonic = (q: number, tol: number) => HARMONIC_RATIOS.some(h => Math.abs(q - h) <= Math.max(2e-3, tol * 4))
+/** Added by the rewrite «三五和声» (tune.rw.harmony ≥ 1): the fifth and the major sixth. */
+export const EXTRA_RATIOS = [1.5, 5 / 3]
+const isHarmonic = (q: number, tol: number, extra = false) => (extra ? [...HARMONIC_RATIOS, ...EXTRA_RATIOS] : HARMONIC_RATIOS).some(h => Math.abs(q - h) <= Math.max(2e-3, tol * 4))
 const ringCores = (f: Features) => f.cores.filter(k => k.kind !== 'spokes' && k.circumR > 0)
 defineRule({
   id: 'st.harmony', phase: 'structure', order: 10, tier: TIER, nameKey: 'rule.st.harmony', descKey: 'rule.st.harmony.desc',
@@ -63,10 +65,11 @@ defineRule({
   evaluate(f, ctx): RuleHit[] {
     const per = ctx.tune('st.harmony.per', B.harmony.base)
     const cores = ringCores(f)
+    const extra = ctx.tune('rw.harmony', 0) >= 1
     const hits: RuleHit[] = []
     for (const k of cores) {
       const partners = cores.filter(o => o !== k && dist(o.center, k.center) <= Math.max(f.tol, 1e-6) &&
-        isHarmonic(Math.max(o.circumR, k.circumR) / Math.min(o.circumR, k.circumR), f.tol))
+        isHarmonic(Math.max(o.circumR, k.circumR) / Math.min(o.circumR, k.circumR), f.tol, extra))
       if (partners.length === 0) continue
       const n = Math.min(BAL.ch3.harmonyCap, partners.length)
       hits.push({ core: k.id, mul: 1 + per * n, value: n, highlight: [...k.shapeIds, ...partners.flatMap(o => o.shapeIds)] })

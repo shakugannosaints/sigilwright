@@ -182,7 +182,7 @@ add('stats.', {'playTime': '游玩时长', 'runTime': '本轮时长', 'reforges'
 add('offline.', {'title': '离线期间', 'capped': '已达时长上限', 'ok': '收下', 'cap': '离线时长上限'})
 add('share.', {'title': '分享码', 'copy': '复制', 'copied': '已复制', 'import': '导入阵图', 'import.placeholder': '粘贴阵图分享码',
  'import.do': '导入', 'import.bad': '请检查分享码是否完整', 'import.done': '已导入「{name}」'})
-add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第三章 · 嵌套'})
+add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第四章 · 曲线'})
 add('toast.', {'aware': '察觉未知共鸣', 'aware.body': '「{name}」已在阵律典中显现', 'mastered': '掌握阵律 · {name}', 'named': '发现具名阵 · {name}',
  'unlock.altar': '灵感石台接入地脉', 'unlock.altar.body': '把元素引入石台，即可提炼灵感、开启研究', 'view': '查看', 'reforge': '重铸完成 · 星尘 +{n}'})
 add('cmd.', {
@@ -585,6 +585,112 @@ add('ascend.', {
  'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第三星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的「恒星」「次恒」可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。',
 })
 
+
+# ── v0.7: Chapter IV · 曲线 ──
+add('res.', {'seal': '律印', 'seal.desc': '归一时凝成的印记，永久保留。每一枚已获得的律印都提高魔力产出、星尘与冕晶收益，并可用于改写阵律。'})
+add('stat.', {'seal': '律印收益'})
+add('prim.', {'arc': '圆弧', 'rose': '玫瑰线', 'cycloid': '内摆线', 'spiral': '黄金螺线'})
+add('param.', {'h': '拱高', 'q': '圈数', 'w': '旋向'})
+add('studio.', {'spiral.wind': '切换旋向'})
+add('rule.', {
+ 'st.stream': '流线', 'st.stream.desc': '首尾相接的圆弧围成闭合回路：回路内的阵核获得 +{v}%，每个平滑（相切）接缝的比例再提供至多 +{s}%，由回路内的阵核平分。',
+ 'st.width': '定宽', 'st.width.desc': '奇数边正多边形阵核，以每个顶点为圆心、经过对边两顶点画弧，围成定宽曲线：该阵核 ×{v}。',
+ 'st.petal': '花室', 'st.petal.desc': '阵核独居于玫瑰线的一片花瓣中：该阵核 ×{v}。每片花瓣都住着阵核时，整朵花再按花瓣数每片 +{b}%。',
+ 'st.lock': '尖锁', 'st.lock.desc': '内摆线的尖点落在多边形阵核的顶点上：每个锁住的顶点使该阵核 +{v}%。',
+ 'st.growth': '黄金生长', 'st.growth.desc': '同边数的阵核沿黄金螺线排列、每个是前一个的 1/φ：链上第三个起，每多一个阵核，链上全部阵核 +{v}%。',
+})
+add('hint.rule.', {
+ 'st.stream': '用几段圆弧首尾相接，围住一个阵核。',
+ 'st.width': '以三角形的每个顶点为圆心，画弧连接另外两个顶点。',
+ 'st.petal': '在玫瑰线的花瓣里放一个阵核。',
+ 'st.lock': '让内摆线的尖点，停在多边形的顶点上。',
+ 'st.growth': '沿着黄金螺线，放下一个比一个小的相同图形。',
+})
+add('flavor.rule.', {
+ 'st.stream': '水从不走直线，魔力也一样。',
+ 'st.width': '无论从哪个方向量，它都一样宽——井盖的秘密。',
+ 'st.petal': '每片花瓣都是一间安静的房间。',
+ 'st.lock': '尖点像一把钥匙，恰好插进锁孔。',
+ 'st.growth': '鹦鹉螺每长一圈，就把旧房间留给回忆。',
+})
+add('flavor.', {
+ 'rs.arc': '学院花了三百年，才承认圆的一部分也是圆。',
+ 'rs.rose': '格兰迪神父把它献给一位伯爵夫人，数学家们把它献给所有人。',
+ 'rs.cycloid': '小圆沿着大圆的内侧滚动，笔尖留下星星的轨迹。',
+ 'rs.spiral': '每转四分之一圈，就放大一个黄金比。',
+ 'named.reuleaux': '三段弧，处处等宽，能在两块平板之间无声地滚动。',
+ 'named.reuleaux.riddle': '一个三角形，学会了像圆一样滚动。',
+ 'named.trefoil': '三片花瓣，三个房客，一朵完整的三叶草。',
+ 'named.trefoil.riddle': '三瓣之花，瓣瓣有主。',
+ 'named.sequence': '五个图形沿着螺线退向中心，像回声一样变小。',
+ 'named.sequence.riddle': '一个比一个小，每一个都恰好是前一个的黄金分之一。',
+})
+add('named.', {
+ 'reuleaux': '勒洛三角', 'reuleaux.desc': '正三角形阵核，外绕三段以顶点为圆心的定宽圆弧。',
+ 'trefoil': '三叶', 'trefoil.desc': '三瓣玫瑰线，每片花瓣中各有一个三角形阵核。',
+ 'sequence': '黄金数列', 'sequence.desc': '五个或更多同边数阵核，沿一条黄金螺线依次缩小 1/φ。',
+})
+add('rs.', {
+ 'arc': '弧之术', 'arc.desc': '解锁圆弧：两点定弦，拖动定拱高。',
+ 'rose': '玫瑰线', 'rose.desc': '解锁玫瑰线（3 – 12 瓣）。',
+ 'cycloid': '内摆线', 'cycloid.desc': '解锁内摆线（3 – 12 尖）。',
+ 'spiral': '黄金螺线', 'spiral.desc': '解锁黄金螺线：每四分之一圈放大 φ。',
+ 'd.stream': '流线精研', 'd.stream.desc': '流线回路的基础加成提升。',
+ 'd.width': '定宽精研', 'd.width.desc': '定宽的倍率提升。',
+ 'd.petal': '花室精研', 'd.petal.desc': '花室的倍率提升。',
+ 'd.lock': '尖锁精研', 'd.lock.desc': '每个锁住顶点的加成提升。',
+ 'd.growth': '生长精研', 'd.growth.desc': '黄金生长每个链节的加成提升。',
+})
+add('up.', {
+ 'tab.rewrite': '改写',
+ 'rewrite.help': '以律印改写阵律本身。改写永久生效，跨越重铸、升阶与归一保留。',
+ 'rw.harmony': '三五和声', 'rw.harmony.desc': '和声额外接受 3:2 与 5:3 两个半径比。',
+ 'rw.echo': '长回响', 'rw.echo.desc': '回响的衰减由 0.6 提高到 0.7：更多同心环持续提供加成。',
+ 'rw.k': '律心', 'rw.k.desc': '每级共鸣指数 +0.05。',
+ 'rw.cap': '广环', 'rw.cap.desc': '每级承载 +4。',
+ 'rw.petal': '繁瓣', 'rw.petal.desc': '每片花瓣可容纳 2 个阵核，均获得花室加成。',
+ 'rw.lock': '共锁', 'rw.lock.desc': '界环上的顶点同样可以被尖点锁住。',
+ 'rw.keep': '恒辉', 'rw.keep.desc': '归一时保留第一星座。',
+ 'rw.seal': '印中印', 'rw.seal.desc': '每级律印收益 ×1.5。',
+ 'rw.stream': '宽流', 'rw.stream.desc': '流线回路按阵核数的平方根分配：回路里的阵核越多，总加成越高。',
+ 'rw.depth': '深嵌', 'rw.depth.desc': '嵌套深度 +1。',
+})
+add('star.', {
+ 's4.arc': '弧光', 's4.arc.desc': '流线基础加成 +20%。',
+ 's4.k1': '共鸣 VII', 's4.k1.desc': '共鸣指数 +0.05。',
+ 's4.petal': '花冠', 's4.petal.desc': '花室倍率 ×1.2。',
+ 's4.cap': '曲环', 's4.cap.desc': '承载 +6。',
+ 's4.lock': '星钥', 's4.lock.desc': '尖锁每个顶点 +10%。',
+ 's4.fine': '游丝', 's4.fine.desc': '精度下限 ×0.7。',
+ 's4.slot': '第六座', 's4.slot.desc': '节点槽 +1。',
+ 's4.width': '定衡', 's4.width.desc': '定宽倍率 ×1.25。',
+ 's4.crown': '冕曲', 's4.crown.desc': '冕晶收益 ×2。',
+ 's4.growth': '螺光', 's4.growth.desc': '黄金生长每个链节 +10%。',
+ 's4.dust': '星河', 's4.dust.desc': '星尘收益 ×5。',
+ 's4.gate': '律门', 's4.gate.desc': '律印收益 ×2。',
+})
+add('stars.', {'sky.IV': '第四星座', 'sky.IV.eyebrow': 'Astra · IV', 'sky.IV.short': '曲天'})
+add('ward.', {
+ '4': '四阶界环', '4.desc': '界环晋阶为四阶：开放圆弧、玫瑰线、内摆线、黄金螺线、第四星座、归一与律印、两项试炼与五条新阵律。从此，最强的曲线生成阵会提高升阶的冕晶收益。晋阶本身保留全部进度。',
+ 'req.crownTotal': '累计获得 {n} 冕晶',
+})
+add('toast.', {'ward.body.4': '曲线、第四星座、归一与新的阵律已经开放。'})
+add('unity.', {
+ 'name': '归一',
+ 'help': '归一把本轮的冕晶凝为律印。需要四阶界环、本周期累计冕晶，以及一个含曲线的高品质生成阵。冕晶、星图、全部升级（改写除外）、星尘、玄质与精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录、界环阶位、律印与改写保留。律印永久提高魔力产出、星尘与冕晶收益。',
+ 'req.crown': '本周期累计 {n} 冕晶',
+ 'req.curve': '含曲线的生成阵品质 P ≥ {p}',
+ 'do': '归一',
+ 'confirm.title': '归一',
+ 'confirm.body': '凝成 {n} 枚律印，开始新的周期。设计、研究、阵律、改写与界环阶位全部保留。',
+ 'confirm.go': '归一',
+})
+add('trial.', {
+ 'bloom': '七瓣', 'bloom.desc': '用至多 7 个图形绘制一个生成阵。最高品质 P 提高魔力产出。',
+ 'width': '定宽', 'width.desc': '只用三角形、正五边形、圆弧与圆绘制一个生成阵。最高品质 P 提高冕晶收益。',
+})
+add('reforge.', {'help': '重铸把本轮累计魔力换成星尘。阵图库、蓝图、研究、阵律与星图全部保留；星炉升级、玄质、玄质升级与阵律改写同样保留；资源与工坊升级重新开始。'})
+add('ascend.', {'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第四星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的「恒星」「次恒」可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。阵律改写与律印同样保留。'})
 for k in ['rs.rotcopy', 'rs.rotcopy.desc', 'rs.concentric', 'rs.concentric.desc', 'rs.mirrorTool', 'rs.mirrorTool.desc',
           'rs.orbit', 'rs.orbit.desc', 'rs.symbrush', 'rs.symbrush.desc', 'rs.vesica', 'rs.vesica.desc',
           'rs.anchor', 'rs.anchor.desc', 'rs.junction', 'rs.junction.desc',

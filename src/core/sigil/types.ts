@@ -33,7 +33,7 @@ export type Curve =
   | { t: 'seg'; a: V2; b: V2 }
   | { t: 'ray'; o: V2; d: V2 }
 
-export type Family = 'circle' | 'polygon' | 'star' | 'segment' | 'ray'
+export type Family = 'circle' | 'polygon' | 'star' | 'segment' | 'ray' | 'arc' | 'curve'
 
 export interface ShapeGeom {
   family: Family
@@ -53,6 +53,34 @@ export interface ShapeGeom {
   extent: number
   /** Points used by snapping (centers, vertices, midpoints). */
   snaps: { p: V2; kind: 'center' | 'vertex' | 'mid' }[]
+  /** Circular arc (chapter IV): supporting circle, endpoints and unit travel directions at each end (p0 → p1). */
+  arc?: ArcInfo
+  /** Parametric curve (chapter IV): sampled path plus the exact features rules read. */
+  curve?: CurveInfo
+}
+export interface ArcInfo {
+  c: V2
+  r: number
+  p0: V2
+  p1: V2
+  /** Travel direction leaving p0 and arriving at p1. */
+  t0: V2
+  t1: V2
+  /** Sampled points from p0 to p1. */
+  path: V2[]
+}
+export interface CurveInfo {
+  kind: 'rose' | 'cycloid' | 'spiral'
+  c: V2
+  R: number
+  rot: number
+  /** Petals (rose) or cusps (cycloid); quarter turns (spiral). */
+  n: number
+  path: V2[]
+  /** Rose: angular half-width of each petal and the rose frequency k (r = R cos kθ). */
+  petal?: { half: number; k: number }
+  /** Cycloid: cusp points. */
+  cusps?: V2[]
 }
 
 /** Similarity transform applied to shape parameters (rotation / reflection / translation / scale). */

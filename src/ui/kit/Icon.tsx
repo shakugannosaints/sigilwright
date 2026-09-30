@@ -16,7 +16,23 @@ const star = (n: number, k: number, r: number) => {
 }
 const circ = (r: number, cx = 12, cy = 12) => `M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`
 
+const sampled = (f: (t: number) => [number, number], t0: number, t1: number, steps: number) =>
+  'M' + Array.from({ length: steps + 1 }, (_, i) => { const [x, y] = f(t0 + ((t1 - t0) * i) / steps); return `${x.toFixed(2)},${y.toFixed(2)}` }).join('L')
+const rose = (n: number, r: number) => { const k = n % 2 ? n : n / 2; return sampled(t => [12 + r * Math.cos(k * t) * Math.cos(t), 12 + r * Math.cos(k * t) * Math.sin(t)], 0, n % 2 ? Math.PI : 2 * Math.PI, 96) + 'Z' }
+const hypo = (n: number, R: number) => { const r = R / n; return sampled(t => [12 + (R - r) * Math.cos(t - Math.PI / 2) + r * Math.cos(((R - r) / r) * t + Math.PI / 2), 12 + (R - r) * Math.sin(t - Math.PI / 2) - r * Math.sin(((R - r) / r) * t + Math.PI / 2)], 0, 2 * Math.PI, 90) }
+const spiral = (R: number, q: number) => { const phi = (1 + Math.sqrt(5)) / 2, b = Math.log(phi) / (Math.PI / 2); return sampled(t => { const rr = R * Math.exp(-b * (q * Math.PI / 2 - t)); return [12 + rr * Math.cos(t), 12 + rr * Math.sin(t)] }, 0, (q * Math.PI) / 2, 80) }
+const reuleaux = (r: number) => {
+  const v = [0, 1, 2].map(i => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 3; return [12 + r * Math.cos(a), 12.8 + r * Math.sin(a)] })
+  const w = r * Math.sqrt(3)
+  return `M${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[1][0].toFixed(2)},${v[1][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[2][0].toFixed(2)},${v[2][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}Z`
+}
 const P: Record<string, string> = {
+  arc: 'M4.5,16.5A9.2,9.2 0 0,1 19.5,16.5M4.5,16.5v.01M19.5,16.5v.01',
+  rose: rose(5, 8.8),
+  cycloid: hypo(3, 9),
+  spiral: spiral(9, 6),
+  reuleaux: reuleaux(7.2),
+  seal: circ(8.8) + poly(6, 5.2) + circ(1.6),
   select: 'M6 4l11 7.2-5 1.1 3 5.6-2 1-3-5.6-4 3.2Z',
   circle: circ(7.5),
   tri: tri(8.6),

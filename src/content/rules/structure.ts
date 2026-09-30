@@ -44,12 +44,14 @@ defineRule({
   params: ctx => ({ a: ctx.tune('st.echo.a', BAL.rules.echo.base), v: 1 + ctx.tune('st.echo.a', BAL.rules.echo.base) }),
   evaluate(f, ctx) {
     const a = ctx.tune('st.echo.a', BAL.rules.echo.base)
+    // Each ring pays decay× the previous one (normalised so 0.6 matches the classic curve); «长回响» raises it.
+    const decay = ctx.tune('st.echo.decay', 0.6)
     const hits: RuleHit[] = []
     for (const core of f.cores) {
       const rings = circleIds(f, core).filter(c => nearV(c.c, core.center, f.tol) && c.r > core.circumR + f.tol)
       if (rings.length === 0) continue
       const n = rings.length
-      hits.push({ core: core.id, mul: 1 + a * (1 - 0.6 ** n), count: n, highlight: [...core.shapeIds, ...rings.map(r => r.id)] })
+      hits.push({ core: core.id, mul: 1 + a * 0.4 * ((1 - decay ** n) / (1 - decay)), count: n, highlight: [...core.shapeIds, ...rings.map(r => r.id)] })
     }
     return hits
   },

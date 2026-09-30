@@ -21,6 +21,7 @@ export interface GameEvents extends Record<string, unknown> {
   'star:lit': { id: string }
   reforge: { gain: Decimal }
   ascend: { gain: Decimal }
+  unity: { gain: Decimal }
   'ward:advance': { tier: number }
   'trial:record': { id: string; score: number; prev: number }
   'design:saved': { id: string; created: boolean }
@@ -349,6 +350,7 @@ export class Game {
     if (sky === 'I') return true
     if (sky === 'II') return this.state.ward >= 2
     if (sky === 'III') return this.state.ward >= 3
+    if (sky === 'IV') return this.state.ward >= 4
     return this.state.life.ascensions > 0 || this.state.res.crown?.gt(0)
   }
 
@@ -402,7 +404,14 @@ export class Game {
 
   // ── Ascension ───────────────────────────────────────────────
   ascendGain(): Decimal {
-    return R.prestige.get('ascend')?.gain(this.state, this.stats) ?? new Dec(0)
+    const g = R.prestige.get('ascend')?.gain(this.state, this.stats) ?? new Dec(0)
+    const f = this.crownCurveFactor()
+    return f > 1 ? g.mul(f).floor() : g
+  }
+  /** From ward tier IV, the best curve generator condenses crowns: × (1 + P / crown.curveDiv). */
+  crownCurveFactor(): number {
+    if (this.state.ward < 4 || !R.stats.has('crown.curveDiv')) return 1
+    return 1 + this.bestCurveP() / this.stats.get('crown.curveDiv')
   }
 
   canAscend(): boolean {
@@ -428,6 +437,36 @@ export class Game {
     return gain
   }
 
+  // ── Unity (chapter IV) ──────────────────────────────────────
+  unityGain(): Decimal {
+    return R.prestige.get('unity')?.gain(this.state, this.stats) ?? new Dec(0)
+  }
+  canUnify(): boolean {
+    const layer = R.prestige.get('unity')
+    return !!layer && layer.canReset(this.state, this.stats) && this.unityDesignOk() && this.unityGain().gte(1)
+  }
+  /** Best generator drawn with at least one curve (arc, rose, cycloid, spiral). */
+  bestCurveP(): number {
+    return this.bestDesignP('generator', doc => doc.shapes.some(s => R.primitives.get(s.prim)?.family === 'arc' || R.primitives.get(s.prim)?.family === 'curve'))
+  }
+  unityDesignOk(): boolean {
+    const need = R.stats.has('unity.designP') ? this.stats.get('unity.designP') : 0
+    return this.bestCurveP() >= need
+  }
+  unify(): Decimal {
+    if (!this.canUnify()) return new Decimal(0)
+    const layer = R.prestige.must('unity')
+    const gain = this.unityGain()
+    this.state.res.seal = (this.state.res.seal ?? new Decimal(0)).add(gain)
+    this.state.life.sealTotal = this.state.life.sealTotal.add(gain)
+    this.state.life.unities++
+    layer.apply(this.state, this.stats)
+    for (const f of R.familiars.all()) if (!this.state.stars.some(id => R.stars.get(id)?.grants?.includes(f.grant))) delete this.state.familiars[f.id]
+    this.invalidate('stats')
+    this.state.res.mana = new Decimal(this.stats.get('start.mana'))
+    this.bus.emit('unity', { gain })
+    return gain
+  }
   // ── Ward tiers ──────────────────────────────────────────────
   nextWardTier() {
     return R.wardTiers.all().find(w => w.tier === this.state.ward + 1)
@@ -455,9 +494,10 @@ export class Game {
   }
 
   /** Best quality P among saved designs of a kind, under the current context. */
-  bestDesignP(kind: 'generator' | 'amplifier' = 'generator'): number {
+  bestDesignP(kind: 'generator' | 'amplifier' = 'generator', filter?: (doc: SigilDoc) => boolean): number {
     let best = 0
     for (const id of this.state.designOrder) {
+      if (filter && !filter(this.state.designs[id].doc)) continue
       const a = this.analysisFor(id)
       if (a && a.kind === kind) best = Math.max(best, designP(a))
     }

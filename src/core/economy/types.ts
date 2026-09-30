@@ -36,6 +36,10 @@ export interface GameState {
     fastestReforge: number
     ascensions: number
     crownTotal: Decimal
+    /** Unity resets performed (chapter IV). */
+    unities: number
+    /** Seals earned across all unities. */
+    sealTotal: Decimal
   }
   upgrades: Record<string, number>
   research: string[]
@@ -83,7 +87,7 @@ export interface UpgradeDef {
   descKey: string
   icon: string
   /** workshop / element reset on reforge; forge (stardust) stays until ascension. */
-  group: 'workshop' | 'element' | 'forge' | 'aether'
+  group: 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite'
   currency: string
   baseCost: number
   growth: number
@@ -126,7 +130,7 @@ export interface ResearchDef {
 }
 
 /** Star-chart skies: stardust constellations I–III and the crown ring (crowns). */
-export type StarSky = 'I' | 'II' | 'III' | 'crown'
+export type StarSky = 'I' | 'II' | 'III' | 'IV' | 'crown'
 
 export interface StarDef {
   id: string

@@ -115,7 +115,7 @@ function UpgradeRow({ id }: { id: string }) {
 export function Upgrades() {
   useTicker(4)
   useGameChange()
-  type G = 'workshop' | 'element' | 'forge' | 'aether'
+  type G = 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite'
   const [tab, setTab] = useState<G>('workshop')
   const visible = R.upgrades.all().filter(u => u.visible(game.state)).sort((a, b) => a.order - b.order)
   const groups: Record<G, typeof visible> = {
@@ -123,8 +123,9 @@ export function Upgrades() {
     element: visible.filter(u => u.group === 'element'),
     forge: visible.filter(u => u.group === 'forge'),
     aether: visible.filter(u => u.group === 'aether'),
+    rewrite: visible.filter(u => u.group === 'rewrite'),
   }
-  const tabs = (['workshop', 'element', 'forge', 'aether'] as G[]).filter(g => g === 'workshop' || groups[g].length > 0)
+  const tabs = (['workshop', 'element', 'forge', 'aether', 'rewrite'] as G[]).filter(g => g === 'workshop' || groups[g].length > 0)
   const cur: G = tabs.includes(tab) ? tab : 'workshop'
   const fams = R.familiars.all().filter(f => !f.upgrade && game.hasGrant(f.grant))
   return (

@@ -10,10 +10,17 @@ const f = (x: number) => (Math.abs(x) < 1e-9 ? '0' : x.toFixed(5))
 /** SVG path data for a list of curves (y is flipped by the parent group). */
 export function curvesPath(curves: Curve[]): string {
   let d = ''
+  let last: { x: number; y: number } | null = null
   for (const c of curves) {
-    if (c.t === 'circle') d += `M${f(c.c.x - c.r)},${f(c.c.y)}a${f(c.r)},${f(c.r)} 0 1,0 ${f(2 * c.r)},0a${f(c.r)},${f(c.r)} 0 1,0 ${f(-2 * c.r)},0`
-    else if (c.t === 'seg') d += `M${f(c.a.x)},${f(c.a.y)}L${f(c.b.x)},${f(c.b.y)}`
+    if (c.t === 'circle') d += `M${f(c.c.x - c.r)},${f(c.c.y)}a${f(c.r)},${f(c.r)} 0 1,0 ${f(2 * c.r)},0a${f(c.r)},${f(c.r)} 0 1,0 ${f(-2 * c.r)},0`, last = null
+    else if (c.t === 'seg') {
+      // Consecutive segments of a sampled curve continue one subpath.
+      d += last && Math.abs(last.x - c.a.x) < 1e-9 && Math.abs(last.y - c.a.y) < 1e-9 ? `L${f(c.b.x)},${f(c.b.y)}` : `M${f(c.a.x)},${f(c.a.y)}L${f(c.b.x)},${f(c.b.y)}`
+      last = c.b
+      continue
+    }
     else d += `M${f(c.o.x)},${f(c.o.y)}L${f(c.o.x + c.d.x * RAY_DRAW_LENGTH)},${f(c.o.y + c.d.y * RAY_DRAW_LENGTH)}`
+    last = null
   }
   return d
 }
