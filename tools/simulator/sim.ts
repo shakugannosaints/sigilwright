@@ -218,6 +218,8 @@ export interface SimOpts {
   naive?: boolean
   /** Serialized save to resume from (segmented simulation). */
   start?: string
+  /** Called after every tick (diagnostics). */
+  onTick?: (g: Game) => void
 }
 
 export function runSim(opts: SimOpts = {}) {
@@ -547,6 +549,7 @@ export function runSim(opts: SimOpts = {}) {
     acc += dt
     if (acc >= every) { acc = 0; decide() }
     g.tick(dt)
+    opts.onTick?.(g)
     if (g.state.life.playTime >= nextSample) {
       nextSample += 1800
       const u = g.state.upgrades

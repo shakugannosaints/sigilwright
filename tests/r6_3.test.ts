@@ -95,3 +95,26 @@ describe('pin auto-release', () => {
     expect(new Game(g.state).state.pin).toBeUndefined()
   })
 })
+
+describe('fine drafting research (was the per-run precision upgrade)', () => {
+  it('lowers the precision floor per level and persists through reforge', async () => {
+    const { Game } = await import('../src/core/economy/game')
+    const { newState } = await import('../src/core/economy/state')
+    const s = newState(); s.research = [...s.research, 'r.square']
+    const g = new Game(s)
+    const base = g.precision()
+    s.research.push('r.precision'); s.researchLv['r.precision'] = 2; g.invalidate('stats')
+    expect(g.precision()).toBeCloseTo(base * 0.05 / 0.12, 9)
+    s.run.manaTotal = new Decimal(1e8); g.reforge()
+    expect(g.precision()).toBeCloseTo(base * 0.05 / 0.12, 9)
+  })
+  it('migrates old precision upgrade levels into an earth refund', async () => {
+    const { serialize, deserialize } = await import('../src/core/save/save')
+    const { newState } = await import('../src/core/economy/state')
+    const j = JSON.parse(serialize(newState()))
+    j.schema = 3; j.upgrades = { 'u.precision': 2 }; j.res.earth = '5'
+    const s = deserialize(JSON.stringify(j))
+    expect(s.upgrades['u.precision']).toBeUndefined()
+    expect(s.res.earth.toNumber()).toBe(5 + 60 + 480)
+  })
+})

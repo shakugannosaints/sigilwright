@@ -70,7 +70,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     setView(v => {
       const { vw, vh } = sizeRef.current
       if (focus.align === 'start') {
-        const lx = (r.left - c.left - v.x) / v.k, ly = (r.top - c.top - v.y) / v.k
+        const lx = (r.left - c.left) / v.k, ly = (r.top - c.top) / v.k
         return clamp({ k: v.k, x: pad - lx * v.k, y: pad - ly * v.k })
       }
       const cx = (r.left - c.left + r.width / 2) / v.k, cy = (r.top - c.top + r.height / 2) / v.k

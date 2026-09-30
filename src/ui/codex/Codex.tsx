@@ -145,7 +145,7 @@ function unlockChips(r: ResearchDef) {
     ...R.rules.all().filter(x => x.research === r.id && !(r.unlocks.rules ?? []).includes(x.id)).map(x => ({ icon: x.icon, label: t(x.nameKey) })),
     ...(r.unlocks.nodes ?? []).map(n => ({ icon: R.nodes.get(n)?.icon ?? 'sigil', label: t(R.nodes.get(n)?.nameKey ?? n) })),
     ...(r.unlocks.tools ?? []).map(x => ({ icon: x, label: t(`tool.${x}`) })),
-    ...(r.branch === 'drafting' ? [{ icon: 'dial', label: t('codex.snapStep', { v: divisionLabel(r.id) }) }] : []),
+    ...(r.branch === 'drafting' && divisionLabel(r.id) ? [{ icon: 'dial', label: t('codex.snapStep', { v: divisionLabel(r.id) }) }] : []),
   ]
 }
 
@@ -168,7 +168,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
     <div className="cx-detail">
       <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
       <div className="cx-d-title serif">{t(r.nameKey)}</div>
-      <p className="cx-d-desc">{t(r.descKey, r.branch === 'drafting' ? { v: divisionLabel(r.id) } : undefined)}</p>
+      <p className="cx-d-desc">{t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined)}</p>
       {rule && (
         <button className="cx-rule-ref" onClick={() => onRule(rule.id)}>
           <Icon name={rule.icon} size={14} /><span className="serif">{t(rule.nameKey)}</span><span className="dim">{ruleDesc(rule)}</span>

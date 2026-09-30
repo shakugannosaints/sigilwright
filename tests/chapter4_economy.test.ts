@@ -135,7 +135,7 @@ describe('chapter IV economy', () => {
   })
   it('«恒精» holds the precision floor at the lowest record through unity', () => {
     const s = ward4()
-    s.upgrades['u.precision'] = 2
+    s.stars = [...s.stars, 's.fine']
     const g = new Game(s)
     const low = g.precision()
     expect(s.life.precisionBest).toBeCloseTo(low, 9)

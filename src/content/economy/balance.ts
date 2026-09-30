@@ -11,7 +11,6 @@ export const BAL = {
     condense: { base: 500, growth: 3.8, eff: 1.2 },
     insight: { base: 500, growth: 2.7, eff: 1.25 },
     ampT: { base: 5000, growth: 3, eff: 1.5 },
-    precision: { base: 60, growth: 8, max: 3 },
     affinity: { base: 60, growth: 3.6, eff: 1.5 },
     junction: { base: 300, growth: 4, eff: 2, max: 5 },
   },
@@ -33,6 +32,8 @@ export const BAL = {
     'r.div10': { insight: 90000 },
     'r.div16': { insight: 150000 },
     'r.div24': { insight: 500000 },
+    // Fine drafting: 3 levels, × growth per level (permanent precision floor 12% → 8% → 5% → 3%).
+    'r.precision': { insight: 300, earth: 60 },
     // Ward tier II
     'r.fusion': { insight: 5e6 },
     'r.symcap2': { insight: 2e8, water: 1e8 },

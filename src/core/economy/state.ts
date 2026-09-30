@@ -2,7 +2,7 @@ import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import type { GameState } from './types'
 
-export const SCHEMA = 3
+export const SCHEMA = 4
 
 export function initialRuleStates(): GameState['rules'] {
   const out: GameState['rules'] = {}

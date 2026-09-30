@@ -4,7 +4,6 @@ import type { Modifier } from '../../core/stats/stats'
 import { BAL } from './balance'
 
 const mul = (x: number) => `×${Number(x.toPrecision(3))}`
-const pct = (x: number) => `${Math.round(x * 100)}%`
 const has = (s: GameState, r: string) => s.research.includes(r)
 const mastered = (s: GameState, rule: string) => s.rules[rule] === 'mastered'
 const m = (stat: string, op: Modifier['op'], value: number, source: string): Modifier[] => [{ stat, op, value, source }]
@@ -52,13 +51,6 @@ defineUpgrade({
 })
 
 // ── Element upgrades ───────────────────────────────────────────
-export const PRECISION_STEPS = [0.12, 0.08, 0.05, 0.03]
-defineUpgrade({
-  id: 'u.precision', nameKey: 'up.precision', descKey: 'up.precision.desc', icon: 'precision', group: 'element', currency: 'earth',
-  baseCost: U.precision.base, growth: U.precision.growth, max: U.precision.max, order: next(), visible: s => has(s, 'r.square'),
-  mods: L => (L ? m('precision', 'mul', PRECISION_STEPS[L] / PRECISION_STEPS[0], 'u.precision') : []),
-  show: L => ({ cur: pct(PRECISION_STEPS[L]), next: pct(PRECISION_STEPS[Math.min(L + 1, 3)]) }),
-})
 
 const affinity = (el: 'fire' | 'earth' | 'water' | 'wind', vis: (s: GameState) => boolean) =>
   defineUpgrade({

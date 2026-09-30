@@ -28,5 +28,15 @@ for (const [id, divisions, label, requires, col, row] of DIV) {
   })
 }
 
+// Fine drafting: a permanent, multi-level lowering of the precision floor.
+export const PRECISION_STEPS = [0.12, 0.08, 0.05, 0.03]
+const pct = (x: number) => `${Math.round(x * 100)}%`
+defineResearch({
+  id: 'r.precision', branch: 'drafting', nameKey: 'rs.precision', descKey: 'rs.precision.desc', icon: 'precision',
+  cost: BAL.research['r.precision'], growth: 12, levels: PRECISION_STEPS.length - 1, requires: ['r.square'], unlocks: {}, col: 0, row: 3,
+  modsAt: L => (L ? [{ stat: 'precision', op: 'mul', value: PRECISION_STEPS[L] / PRECISION_STEPS[0], source: 'r.precision' }] : []),
+  show: L => ({ cur: pct(PRECISION_STEPS[L]), next: pct(PRECISION_STEPS[Math.min(L + 1, PRECISION_STEPS.length - 1)]) }),
+})
+
 /** Label of the snap step granted by a drafting research entry. */
 export const divisionLabel = (researchId: string): string => DIV.find(d => d[0] === researchId)?.[2] ?? ''

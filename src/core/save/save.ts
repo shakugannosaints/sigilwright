@@ -59,6 +59,17 @@ const migrations: Record<number, (j: Json) => Json> = {
     }
     return { ...j, res, research: kept, techniques: [...techniques], rules, upgrades, researchLv: j.researchLv ?? {} }
   },
+  // 3 → 4: the precision upgrade became the permanent «精细制图» drafting research; its levels are refunded in earth.
+  3: j => {
+    const res = { ...((j.res as Record<string, string>) ?? {}) }
+    const upgrades = { ...((j.upgrades as Record<string, number>) ?? {}) }
+    const L = upgrades['u.precision'] ?? 0
+    let back = 0
+    for (let i = 0; i < L; i++) back += Math.floor(60 * 8 ** i)
+    if (back) res.earth = new Decimal(res.earth ?? 0).add(back).toString()
+    delete upgrades['u.precision']
+    return { ...j, res, upgrades }
+  },
 }
 
 export function deserialize(text: string): GameState {
