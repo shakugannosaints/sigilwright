@@ -3,6 +3,7 @@ import Decimal from 'break_eternity.js'
 import { validateRegistry } from '../core/registry'
 import { Game } from '../core/economy/game'
 import { deserialize, serialize } from '../core/save/save'
+import { setDesignLookup } from './sigil/render'
 
 const SAVE_KEY = 'sigilwright.save.v1'
 const TICK_MS = 100
@@ -27,6 +28,7 @@ const problems = validateRegistry()
 if (problems.length) console.warn('[registry]', problems)
 
 export let game = load()
+setDesignLookup(id => game.state.designs[id]?.doc)
 export const hasSave = () => !!localStorage.getItem(SAVE_KEY)
 
 export function saveNow(): void {

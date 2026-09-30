@@ -2,7 +2,7 @@ import { defineRule } from '../../core/registry'
 import { EPS, TAU, angleOf, dist, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
 import type { Core, ElementId, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 
-function polygonCore(s: FeatureShape, rule: string, element: ElementId, base: number): Core {
+export function polygonCore(s: FeatureShape, rule: string, element: ElementId, base: number): Core {
   const g = s.geom
   return {
     id: `core:${s.id}`, kind: 'polygon', rule, element, base, shapeIds: [s.id], center: g.center!, vertices: g.vertices,

@@ -4,7 +4,14 @@ import { dist, len, type V2 } from '../../core/math/vec'
 import { distToCurve } from '../../core/geometry/intersect'
 import { addShape, applyConstruct, moveShapes, updateShape } from '../../core/sigil/ops'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
-import { curvesPath, polyPath, ELEMENT_COLOR } from '../sigil/render'
+import { curvesPath, polyPath, ELEMENT_COLOR, NestedContent } from '../sigil/render'
+import { embeddable } from './Tools'
+
+/** The design a new sub-sigil embeds: the picked one, or the first embeddable design. */
+const subTarget = (did: number, selfId?: string) => {
+  const list = embeddable(selfId)
+  return list.some(d => d.did === did) ? did : list[0]?.did ?? 0
+}
 import { buildAngles, buildSnapIndex, snapMove, snapPoint, type Snap, type SnapIndex } from './snap'
 import { useStudio } from './studioStore'
 import { sfx } from '../audio/sfx'
@@ -117,7 +124,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
 
   const createFrom = (a: V2, b: V2 | null) => {
     const def = R.primitives.must(tool)
-    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : undefined })
+    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : undefined })
     let r = addShape(doc, tool, p, { guide: st.guideMode })
     let ids = [r.id]
     let next = r.doc
@@ -278,7 +285,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   if (gesture?.kind === 'draw' && tool !== 'select') {
     const def = R.primitives.must(tool)
     const b = gesture.moved ? gesture.b.p : null
-    const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : undefined })
+    const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : undefined })
     const geom = def.geom(p)
     let label: string | undefined
     if (b) {
@@ -358,6 +365,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
                 className={hi && !sel ? 'shape-hi' : undefined} />
             )
           })}
+          {geoms.map(({ s }) => s.prim === 'sub' && <NestedContent key={`n${s.id}`} shape={s} stack={st.designId ? [st.designId] : []} opacity={0.55} />)}
           {/* ghost preview from actions */}
           {ghostShapes.map(s => {
             const geom = R.primitives.get(s.prim)?.geom(s.p)

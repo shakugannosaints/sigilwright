@@ -11,14 +11,17 @@ import { useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
+import { SigilThumb } from '../sigil/render'
+import { fmtRate } from '../../core/math/format'
+import { numberFormat } from '../store'
 
-const PRIM_ORDER = ['circle', 'tri', 'square', 'hex', 'star', 'segment', 'ray']
+const PRIM_ORDER = ['circle', 'tri', 'square', 'pent', 'hex', 'star', 'segment', 'ray', 'sub']
 const STAR_VARIANTS = [{ n: 5, k: 2 }, { n: 6, k: 2 }, { n: 7, k: 2 }, { n: 7, k: 3 }, { n: 8, k: 3 }]
 const SYM = [1, 2, 3, 4, 6, 8]
 
 export function Toolbar() {
   const st = useStudio()
-  const [pop, setPop] = useState<null | 'star' | 'sym'>(null)
+  const [pop, setPop] = useState<null | 'star' | 'sym' | 'sub'>(null)
   const prims = PRIM_ORDER.map(id => R.primitives.get(id)).filter(p => p && game.isUnlocked('prim', p.id)) as NonNullable<ReturnType<typeof R.primitives.get>>[]
   const symOn = game.isUnlocked('tool', 'symbrush')
   const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
@@ -31,9 +34,10 @@ export function Toolbar() {
       {prims.map(p => (
         <div key={p.id} className="tool-wrap">
           <Tip content={<>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>}>
-            <button data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star') setPop(pop === 'star' ? null : 'star') }}>
+            <button data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star' || p.id === 'sub') setPop(pop === p.id ? null : p.id as 'star' | 'sub') }}>
               <Icon name={p.icon} />
               {p.id === 'star' && <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>}
+              {p.id === 'sub' && st.subDid > 0 && <span className="tool-badge mono">#{st.subDid}</span>}
             </button>
           </Tip>
           {p.id === 'star' && pop === 'star' && (
@@ -44,6 +48,7 @@ export function Toolbar() {
               ))}
             </div>
           )}
+          {p.id === 'sub' && pop === 'sub' && <SubPicker onPick={() => setPop(null)} />}
         </div>
       ))}
       <span className="tool-sep" />
@@ -70,6 +75,34 @@ export function Toolbar() {
       <Tip content={<TipBody title={t('studio.tool.snap')} body={t('studio.tool.snap.help')} />}>
         <button className={`tool ${st.snap ? 'on' : ''}`} onClick={() => { st.set({ snap: !st.snap }); sfx('toggle') }}><Icon name="snap" /></button>
       </Tip>
+    </div>
+  )
+}
+
+/** Saved generator designs that can be embedded in the design being edited. */
+export function embeddable(selfId?: string): { id: string; did: number; name: string }[] {
+  return game.state.designOrder
+    .filter(id => id !== selfId && game.state.designs[id] && game.analysisFor(id)?.kind === 'generator')
+    .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
+}
+
+function SubPicker({ onPick }: { onPick: () => void }) {
+  const st = useStudio()
+  const list = embeddable(st.designId)
+  return (
+    <div className="tool-pop panel sub-pick">
+      {list.length === 0 && <span className="sub-pick-empty dim">{t('studio.sub.empty')}</span>}
+      {list.map(d => {
+        const a = game.analysisFor(d.id)
+        return (
+          <button key={d.id} className={`sub-pick-row ${st.subDid === d.did ? 'on' : ''}`}
+            onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
+            <SigilThumb doc={game.state.designs[d.id].doc} analysis={a} size={30} />
+            <span className="sub-pick-name">{d.name}</span>
+            <span className="mono dim">{fmtRate(a?.total ?? 0, numberFormat())}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -117,9 +150,17 @@ export function PropsPanel() {
         <Tip content={<TipBody title={t('studio.props')} body={t('studio.props.help')} />}><span className="help">?</span></Tip>
       </div>
       <div className="props-grid">
-        {def.params.map(spec => (
+        {def.params.map(spec => (s.prim === 'sub' && spec.key === 'did' ? (
+          <label key={spec.key} className="prop-field wide">
+            <span className="prop-key mono">{t('param.did')}</span>
+            <select className="field" value={s.p.did} onChange={e => st.commit(updateShape(st.doc, s.id, { ...s.p, did: Number(e.target.value) }), st.selection)}>
+              {!embeddable(st.designId).some(d => d.did === s.p.did) && <option value={s.p.did}>—</option>}
+              {embeddable(st.designId).map(d => <option key={d.id} value={d.did}>{d.name}</option>)}
+            </select>
+          </label>
+        ) : (
           <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />
-        ))}
+        )))}
       </div>
       <div className="props-row">
         <button className={`btn sm ${s.guide ? 'ley' : ''}`} onClick={() => st.commit(setGuide(st.doc, [s.id], !s.guide), st.selection)}><Icon name="guide" size={14} />{t('studio.act.guide')}</button>

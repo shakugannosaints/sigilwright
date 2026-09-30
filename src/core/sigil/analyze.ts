@@ -62,7 +62,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
     const line: AnalysisLine = { rule: rule.id, phase: rule.phase, state, active, highlight, points, count: hits.length }
     if (rule.phase === 'core') {
       line.value = hits[0].newCore?.base
-      if (active) for (const h of hits) if (h.newCore) f.cores.push(h.newCore)
+      if (active) for (const h of hits) if (h.newCore) (h.newCore.kind === 'sub' ? f.subCores : f.cores).push(h.newCore)
     } else if (rule.phase === 'structure') {
       line.mul = Math.max(...hits.map(h => h.mul ?? 1))
       if (active) for (const h of hits) if (h.core && h.mul) {
@@ -104,7 +104,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   const cores: CoreResult[] = []
   const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
   const finals = new Map<string, number>()
-  for (const core of f.cores) {
+  for (const core of [...f.cores, ...f.subCores]) {
     const muls = coreMuls.get(core.id) ?? []
     const value = muls.reduce((a, m) => a * m.mul, core.base)
     cores.push({ core, value, muls })
@@ -130,7 +130,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
     lines.push({ rule: rule.id, phase: rule.phase, state, active, highlight, points: hits.flatMap(h => h.points ?? []), count: hits.length, value: sum })
     if (active) f.applied.add(rule.id)
   }
-  const kind: SigilAnalysis['kind'] = f.cores.length > 0 ? 'generator' : 'amplifier'
+  const kind: SigilAnalysis['kind'] = f.cores.length + f.subCores.length > 0 ? 'generator' : 'amplifier'
   const weight = f.active.reduce((a, s) => a + s.weight, 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
   const m = kind === 'amplifier' ? 1 + ctx.tune('amp.k', 0.3) * weight * S * eta : 1

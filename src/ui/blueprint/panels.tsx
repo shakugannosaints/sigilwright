@@ -115,15 +115,16 @@ function UpgradeRow({ id }: { id: string }) {
 export function Upgrades() {
   useTicker(4)
   useGameChange()
-  type G = 'workshop' | 'element' | 'forge'
+  type G = 'workshop' | 'element' | 'forge' | 'aether'
   const [tab, setTab] = useState<G>('workshop')
   const visible = R.upgrades.all().filter(u => u.visible(game.state)).sort((a, b) => a.order - b.order)
   const groups: Record<G, typeof visible> = {
     workshop: visible.filter(u => u.group === 'workshop'),
     element: visible.filter(u => u.group === 'element'),
     forge: visible.filter(u => u.group === 'forge'),
+    aether: visible.filter(u => u.group === 'aether'),
   }
-  const tabs = (['workshop', 'element', 'forge'] as G[]).filter(g => g === 'workshop' || groups[g].length > 0)
+  const tabs = (['workshop', 'element', 'forge', 'aether'] as G[]).filter(g => g === 'workshop' || groups[g].length > 0)
   const cur: G = tabs.includes(tab) ? tab : 'workshop'
   const fams = R.familiars.all().filter(f => !f.upgrade && game.hasGrant(f.grant))
   return (
@@ -131,7 +132,7 @@ export function Upgrades() {
       <div className="panel-title">
         {tabs.map(g => <button key={g} className={`tab ${cur === g ? 'on' : ''}`} onClick={() => setTab(g)}>{t(`up.tab.${g}`)}</button>)}
         <span className="spacer" />
-        <Help title={t(cur === 'forge' ? 'up.tab.forge' : 'up.title')}>{t(cur === 'forge' ? 'up.forge.help' : 'up.help')}</Help>
+        <Help title={t(cur === 'workshop' || cur === 'element' ? 'up.title' : `up.tab.${cur}`)}>{t(cur === 'workshop' || cur === 'element' ? 'up.help' : `up.${cur}.help`)}</Help>
       </div>
       <div className="up-list scroll">
         {groups[cur].map(u => <UpgradeRow key={u.id} id={u.id} />)}

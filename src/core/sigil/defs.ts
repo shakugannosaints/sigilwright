@@ -34,6 +34,10 @@ export interface PrimitiveDef {
   normalize?(p: Params): Params
   geom(p: Params): ShapeGeom
   load(p: Params): number
+  /** Load that depends on the analysis context (sub-sigils); overrides `load` during analysis. */
+  loadIn?(p: Params, ctx: AnalyzeContext): number
+  /** Embedded design drawn inside the shape (sub-sigils): design number and placement. */
+  nested?(p: Params): { did: number; c: V2; r: number; rot: number }
   /** Structure weight used by amplifier arrays. */
   weight(p: Params): number
   transform(p: Params, xf: Xf): Params

@@ -18,6 +18,8 @@ export function generatorRates(env: NodeEnv): Flow {
   const boost = Math.max(1, 10 * a.total) ** (env.k - 1)
   const g = env.stats.get('output.mul')
   for (const e of ELEMENTS) out[e] = a.output[e] * boost * g * env.stats.get(`${e}.mul`)
+  // Aether keeps its own economy: pentagon geometry × aether multipliers only.
+  out.aether = a.output.aether * env.stats.get('aether.mul')
   return out
 }
 
@@ -71,7 +73,10 @@ defineNodeType({
     let mana = 0
     for (const e of ELEMENTS) mana += f[e] * (R.resources.get(e)?.condense ?? 1)
     mana *= env.stats.get('condense.mul')
-    return { out: {}, produce: { mana }, info: { in: flowTotal(f), mana } }
+    // Aether passes through the condenser into storage.
+    const produce: Record<string, number> = { mana }
+    if (f.aether > 0) produce.aether = f.aether
+    return { out: {}, produce, info: { in: flowTotal(f), mana } }
   },
 })
 

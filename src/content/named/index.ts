@@ -50,3 +50,61 @@ defineNamedSigil({
     return null
   },
 })
+
+// ── Chapter III ──
+const lattice = (c0: { x: number; y: number }, r: number, a0: number) => {
+  const pts: { x: number; y: number }[] = []
+  for (let i = 0; i < 6; i++) {
+    const a = a0 + (TAU * i) / 6
+    pts.push({ x: c0.x + r * Math.cos(a), y: c0.y + r * Math.sin(a) })
+    pts.push({ x: c0.x + 2 * r * Math.cos(a), y: c0.y + 2 * r * Math.sin(a) })
+    const b = a + TAU / 12
+    pts.push({ x: c0.x + Math.sqrt(3) * r * Math.cos(b), y: c0.y + Math.sqrt(3) * r * Math.sin(b) })
+  }
+  return pts
+}
+defineNamedSigil({
+  id: 'named.flower',
+  nameKey: 'named.flower',
+  descKey: 'named.flower.desc',
+  flavorKey: 'flavor.named.flower',
+  difficulty: 2,
+  bonusKey: 'named.bonus.global',
+  bonus: [{ stat: 'output.mul', op: 'mul', value: 1.5, source: 'named.flower' }],
+  detect(f: Features) {
+    const cs = f.circles.filter(c => c.id !== 'ward')
+    if (cs.length < 19) return null
+    for (const c0 of cs) {
+      const same = cs.filter(c => c.id !== c0.id && Math.abs(c.r - c0.r) <= f.tol)
+      const first = same.find(c => Math.abs(dist(c.c, c0.c) - c0.r) <= f.tol)
+      if (!first) continue
+      const want = lattice(c0.c, c0.r, angleOf(sub(first.c, c0.c)))
+      const pick = want.map(p => same.find(c => nearV(c.c, p, Math.max(f.tol, 1e-4) * 2)))
+      if (pick.every(Boolean)) return [c0.id, ...pick.map(c => c!.id)]
+    }
+    return null
+  },
+})
+defineNamedSigil({
+  id: 'named.golden',
+  nameKey: 'named.golden',
+  descKey: 'named.golden.desc',
+  flavorKey: 'flavor.named.golden',
+  difficulty: 2,
+  bonusKey: 'named.bonus.aether',
+  bonus: [{ stat: 'aether.mul', op: 'mul', value: 2, source: 'named.golden' }],
+  detect(f: Features) {
+    const pents = f.active.filter(s => s.prim === 'pent')
+    const stars = f.active.filter(s => s.prim === 'star' && f.src.get(s.id)!.p.n === 5 && f.src.get(s.id)!.p.k === 2)
+    const tol = Math.max(0.01, f.tol * 1.5)
+    const inner = Math.cos(TAU / 5) / Math.cos(Math.PI / 5)
+    for (const o of pents) {
+      const po = f.src.get(o.id)!.p
+      const st = stars.find(s => { const p = f.src.get(s.id)!.p; return nearV(s.geom.center!, o.geom.center!, f.tol) && Math.abs(p.R - po.R) <= f.tol && angleNear(p.rot, po.rot, TAU / 5, tol) })
+      if (!st) continue
+      const inn = pents.find(s => { const p = f.src.get(s.id)!.p; return s !== o && nearV(s.geom.center!, o.geom.center!, f.tol) && Math.abs(p.R - po.R * inner) <= f.tol && angleNear(p.rot, po.rot + Math.PI / 5, TAU / 5, tol) })
+      if (inn) return [o.id, st.id, inn.id]
+    }
+    return null
+  },
+})

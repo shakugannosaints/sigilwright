@@ -1,0 +1,116 @@
+import { defineRule } from '../../core/registry'
+import { TAU, angleNear, dist } from '../../core/math/vec'
+import { rotationalOrder } from '../../core/sigil/symmetry'
+import type { Core, ElementId, Features, RuleHit } from '../../core/sigil/types'
+import { ELEMENTS } from '../../core/sigil/types'
+import { BAL } from '../economy/balance'
+import { polygonCore } from './cores'
+
+// Chapter III rules (ward tier III). Every rule is discovered by drawing.
+const TIER = 3
+const B = BAL.rules
+
+// ── Pentagon core: the fifth element, aether ──
+defineRule({
+  id: 'core.pent', phase: 'core', order: 5, tier: TIER, nameKey: 'rule.core.pent', descKey: 'rule.core.pent.desc',
+  flavorKey: 'flavor.rule.core.pent', icon: 'pent', discovery: 'explore', hintKey: 'hint.rule.core.pent',
+  params: ctx => ({ v: ctx.tune('core.pent.v', B.pent.base) }),
+  evaluate(f, ctx): RuleHit[] {
+    const v = ctx.tune('core.pent.v', B.pent.base)
+    return f.active.filter(s => s.prim === 'pent').map(s => ({ newCore: polygonCore(s, 'core.pent', 'aether', v), highlight: [s.id], value: v }))
+  },
+})
+
+// ── Sub-sigil: an embedded generator design contributes its scaled output as sub cores ──
+defineRule({
+  id: 'core.sub', phase: 'core', order: 6, tier: TIER, nameKey: 'rule.core.sub', descKey: 'rule.core.sub.desc',
+  flavorKey: 'flavor.rule.core.sub', icon: 'sub', discovery: 'explore', hintKey: 'hint.rule.core.sub',
+  params: ctx => ({ v: ctx.tune('core.sub.eff', B.sub.base), p: BAL.ch3.subPow }),
+  evaluate(f, ctx): RuleHit[] {
+    const eff = ctx.tune('core.sub.eff', B.sub.base)
+    const hits: RuleHit[] = []
+    for (const s of f.active) {
+      if (s.prim !== 'sub') continue
+      const p = f.src.get(s.id)!.p
+      const info = ctx.sub?.(p.did)
+      if (!info || info.total <= 0) continue
+      // Sublinear in the child's quality: each nesting layer adds less than the one before.
+      const scale = (p.r * p.r * eff * info.total ** BAL.ch3.subPow) / info.total
+      const c = s.geom.center!
+      for (const e of ELEMENTS as ElementId[]) {
+        const v = info.output[e]
+        if (!(v > 0)) continue
+        const core: Core = {
+          id: `core:sub:${s.id}:${e}`, kind: 'sub', rule: 'core.sub', element: e, base: v * scale, shapeIds: [s.id], center: c,
+          vertices: [], edges: [], circumR: p.r, sides: 0, sub: { did: p.did, sym: info.sym },
+        }
+        hits.push({ newCore: core, highlight: [s.id], value: v * scale })
+      }
+    }
+    return hits
+  },
+})
+
+// ── Harmony: concentric cores whose radii keep a classical ratio ──
+const PHI = (1 + Math.sqrt(5)) / 2
+export const HARMONIC_RATIOS = [2, PHI, Math.SQRT2, Math.sqrt(3)]
+const isHarmonic = (q: number, tol: number) => HARMONIC_RATIOS.some(h => Math.abs(q - h) <= Math.max(2e-3, tol * 4))
+const ringCores = (f: Features) => f.cores.filter(k => k.kind !== 'spokes' && k.circumR > 0)
+defineRule({
+  id: 'st.harmony', phase: 'structure', order: 10, tier: TIER, nameKey: 'rule.st.harmony', descKey: 'rule.st.harmony.desc',
+  flavorKey: 'flavor.rule.st.harmony', icon: 'harmony', discovery: 'explore', hintKey: 'hint.rule.st.harmony',
+  params: ctx => ({ v: ctx.tune('st.harmony.per', B.harmony.base), n: BAL.ch3.harmonyCap }),
+  evaluate(f, ctx): RuleHit[] {
+    const per = ctx.tune('st.harmony.per', B.harmony.base)
+    const cores = ringCores(f)
+    const hits: RuleHit[] = []
+    for (const k of cores) {
+      const partners = cores.filter(o => o !== k && dist(o.center, k.center) <= Math.max(f.tol, 1e-6) &&
+        isHarmonic(Math.max(o.circumR, k.circumR) / Math.min(o.circumR, k.circumR), f.tol))
+      if (partners.length === 0) continue
+      const n = Math.min(BAL.ch3.harmonyCap, partners.length)
+      hits.push({ core: k.id, mul: 1 + per * n, value: n, highlight: [...k.shapeIds, ...partners.flatMap(o => o.shapeIds)] })
+    }
+    return hits
+  },
+})
+
+// ── Pentad: a pentagon crowned by the pentagram on the same vertices ──
+defineRule({
+  id: 'st.pentad', phase: 'structure', order: 11, tier: TIER, nameKey: 'rule.st.pentad', descKey: 'rule.st.pentad.desc',
+  flavorKey: 'flavor.rule.st.pentad', icon: 'pentad', discovery: 'explore', hintKey: 'hint.rule.st.pentad',
+  params: ctx => ({ v: ctx.tune('st.pentad.mul', B.pentad.base) }),
+  evaluate(f, ctx): RuleHit[] {
+    const mul = ctx.tune('st.pentad.mul', B.pentad.base)
+    const stars = f.active.filter(s => s.prim === 'star' && f.src.get(s.id)!.p.n === 5 && f.src.get(s.id)!.p.k === 2)
+    const hits: RuleHit[] = []
+    for (const k of f.cores) {
+      if (k.rule !== 'core.pent' || k.kind !== 'polygon') continue
+      const kp = f.src.get(k.shapeIds[0])?.p
+      if (!kp) continue
+      const st = stars.find(s => {
+        const p = f.src.get(s.id)!.p
+        return dist(s.geom.center!, k.center) <= f.tol && Math.abs(p.R - kp.R) <= f.tol && angleNear(p.rot, kp.rot, TAU / 5, Math.max(0.01, f.tol * 1.5))
+      })
+      if (st) hits.push({ core: k.id, mul, highlight: [...k.shapeIds, st.id] })
+    }
+    return hits
+  },
+})
+
+// ── Nesting: a sub-sigil whose own symmetry matches the parent's ──
+defineRule({
+  id: 'st.nest', phase: 'structure', order: 12, tier: TIER, nameKey: 'rule.st.nest', descKey: 'rule.st.nest.desc',
+  flavorKey: 'flavor.rule.st.nest', icon: 'nest', discovery: 'explore', hintKey: 'hint.rule.st.nest',
+  params: ctx => ({ v: ctx.tune('st.nest.mul', B.nest.base) }),
+  evaluate(f, ctx): RuleHit[] {
+    if (f.subCores.length === 0) return []
+    // The frame: every shape except sub-sigils sitting on the ward centre (those are rotation-invariant).
+    const frame = [...f.src.values()].filter(s => !(s.prim === 'sub' && Math.hypot(s.p.cx, s.p.cy) <= Math.max(f.tol, 1e-6)) && !s.guide)
+    if (frame.length === 0) return []
+    const n = rotationalOrder(frame, ctx.symCap)
+    if (n < 2) return []
+    const mul = ctx.tune('st.nest.mul', B.nest.base)
+    return f.subCores.filter(k => k.sub && k.sub.sym === n).map(k => ({ core: k.id, mul, value: n, highlight: k.shapeIds }))
+  },
+})

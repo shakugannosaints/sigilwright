@@ -64,12 +64,14 @@ export interface Xf {
 
 export type BaseElementId = 'fire' | 'earth' | 'water' | 'wind'
 export type FusedElementId = 'steam' | 'magma' | 'thunder' | 'dust'
-export type ElementId = BaseElementId | FusedElementId
+/** Aether: the fifth element of chapter III (pentagon cores). Stored, spent on aether upgrades. */
+export type AetherId = 'aether'
+export type ElementId = BaseElementId | FusedElementId | AetherId
 /** The four elements produced by cores. */
 export const BASE_ELEMENTS: BaseElementId[] = ['fire', 'earth', 'water', 'wind']
 /** Fused elements, produced by confluence and the fusion node. */
 export const FUSED_ELEMENTS: FusedElementId[] = ['steam', 'magma', 'thunder', 'dust']
-export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...FUSED_ELEMENTS]
+export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...FUSED_ELEMENTS, 'aether']
 /** Fusion recipes: fused element ← two base elements. */
 export const FUSIONS: Record<FusedElementId, [BaseElementId, BaseElementId]> = {
   steam: ['fire', 'water'], magma: ['fire', 'earth'], thunder: ['wind', 'water'], dust: ['earth', 'wind'],
@@ -110,7 +112,7 @@ export interface Junction {
 
 export interface Core {
   id: string
-  kind: 'polygon' | 'spokes' | 'derived'
+  kind: 'polygon' | 'spokes' | 'derived' | 'sub'
   rule: string
   element: ElementId
   base: number
@@ -120,6 +122,8 @@ export interface Core {
   edges: [V2, V2][]
   circumR: number
   sides: number
+  /** Sub-sigil cores: embedded design number and its rotational order. */
+  sub?: { did: number; sym: number }
 }
 
 export interface Features {
@@ -129,6 +133,8 @@ export interface Features {
   circles: CircleF[]
   points: Junction[]
   cores: Core[]
+  /** Cores contributed by embedded sub-sigils (kept apart so vertex-based rules skip them). */
+  subCores: Core[]
   byId: Map<string, FeatureShape>
   /** Source shape definitions of active shapes (params for symmetry tests). */
   src: Map<string, ShapeDef>
@@ -140,6 +146,14 @@ export interface Features {
   ctx?: AnalyzeContext
 }
 
+/** What a parent sigil sees of an embedded design. */
+export interface SubInfo {
+  output: Record<ElementId, number>
+  total: number
+  load: number
+  sym: number
+}
+
 export interface AnalyzeContext {
   capacity: number
   /** Minimum shape size (fraction of ward radius). */
@@ -149,6 +163,8 @@ export interface AnalyzeContext {
   /** Ward tier (chapter). Rules above the tier stay dormant. Defaults to 1. */
   wardTier?: number
   ruleState(id: string): RuleState
+  /** Resolves an embedded design (sub-sigil) at the next depth; null when unavailable. */
+  sub?(did: number): SubInfo | null
   /** Multiplicative tuning per rule id (e.g. upgrades that strengthen a rule). */
   tune(key: string, fallback: number): number
 }

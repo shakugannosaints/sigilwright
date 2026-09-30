@@ -182,7 +182,7 @@ add('stats.', {'playTime': '游玩时长', 'runTime': '本轮时长', 'reforges'
 add('offline.', {'title': '离线期间', 'capped': '已达时长上限', 'ok': '收下', 'cap': '离线时长上限'})
 add('share.', {'title': '分享码', 'copy': '复制', 'copied': '已复制', 'import': '导入阵图', 'import.placeholder': '粘贴阵图分享码',
  'import.do': '导入', 'import.bad': '请检查分享码是否完整', 'import.done': '已导入「{name}」'})
-add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第二章 · 构型'})
+add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第三章 · 嵌套'})
 add('toast.', {'aware': '察觉未知共鸣', 'aware.body': '「{name}」已在阵律典中显现', 'mastered': '掌握阵律 · {name}', 'named': '发现具名阵 · {name}',
  'unlock.altar': '灵感石台接入地脉', 'unlock.altar.body': '把元素引入石台，即可提炼灵感、开启研究', 'view': '查看', 'reforge': '重铸完成 · 星尘 +{n}'})
 add('cmd.', {
@@ -483,6 +483,108 @@ add('toast.', {
 })
 add('up.', {'tab.forge': '星炉', 'forge.help': '以星尘购买。星炉升级跨越重铸保留，升阶时重新开始。', 'familiars': '使魔'})
 add('bp.', {'fusion.recipe': '{a} + {b} → {c}'})
+add('reforge.', {'rate': '星尘/分 {r} · 峰值 {p}', 'state.rising': '上升中', 'state.past': '已过峰值',
+ 'timing': '重铸时机', 'timing.help': '本轮的星尘/分钟 = 此刻可得星尘 ÷ 本轮时长。它先升后降：越过峰值后重铸，单位时间获得的星尘最多。标记变为金色时，正是重铸的好时机。'})
+
+# ── v0.6: Chapter III · 嵌套 ──
+add('res.', {'aether': '玄质', 'aether.desc': '第五元素，由正五边形阵核凝成，经凝华器直接存入。玄质的产出只随五边形构型与玄质倍率增长；它跨越重铸保留，用于玄质升级与第三阶的精研。'})
+add('stat.', {'aether': '玄质产出', 'subDepth': '嵌套深度'})
+add('prim.', {'pent': '正五边形', 'sub': '子法阵'})
+add('param.', {'did': '嵌入'})
+add('studio.', {'sub.empty': '保存一个生成阵，就可以把它嵌入到这里。'})
+add('rule.', {
+ 'core.pent': '五之核', 'core.pent.desc': '正五边形是玄质阵核，基础产出 {v}。',
+ 'core.sub': '嵌套', 'core.sub.desc': '子法阵把一个已保存的生成阵缩放嵌入，形成子阵核：产出 = 子阵品质 P^{p} × r² × {v}，按子阵的元素比例分配。子阵核参与全局阵律与共鸣；负荷随子阵负荷 × r² 增长。',
+ 'st.harmony': '和声', 'st.harmony.desc': '两个同心阵核的外接半径之比为 2、φ、√2 或 √3：每个这样的伙伴使该阵核 +{v}×，至多计入 {n} 个伙伴。',
+ 'st.pentad': '五芒', 'st.pentad.desc': '正五边形与顶点重合的 {5/2} 星形相叠：该玄质阵核 ×{v}。',
+ 'st.nest': '同调', 'st.nest.desc': '子法阵自身的旋转对称阶，与环绕它的框架（除居中子法阵外的全部图形）的旋转对称阶相同：该子阵核 ×{v}。',
+})
+add('hint.rule.', {
+ 'core.pent': '画一个正五边形。',
+ 'core.sub': '把一个已保存的生成阵，放进新法阵的一个圆里。',
+ 'st.harmony': '让两个同心阵核的大小，保持一个古老的比例。',
+ 'st.pentad': '在五边形的顶点上，连出一颗五芒星。',
+ 'st.nest': '在子法阵周围搭一圈框架，让里外拥有同样的对称。',
+})
+add('flavor.rule.', {
+ 'core.pent': '四元素之外，还有一样东西，把它们连在一起。',
+ 'core.sub': '法阵里的法阵，梦里的梦。',
+ 'st.harmony': '弦长减半，音高一个八度——圆也是如此。',
+ 'st.pentad': '五角里藏着黄金，五芒里藏着五角。',
+ 'st.nest': '小的像大的，大的像小的。',
+})
+add('flavor.', {
+ 'rs.pent': '第五条边落下的时候，墨是紫色的。',
+ 'rs.sub': '学院的老规矩：一张图纸，可以画进另一张图纸里。',
+ 'named.flower': '十九个圆，彼此经过对方的圆心。据说世界的蓝图就是这样画的。',
+ 'named.flower.riddle': '一个圆，六个邻居，再加十二个远亲。',
+ 'named.golden': '每一条对角线，都被下一条切成黄金。',
+ 'named.golden.riddle': '五边形里有星，星里又有五边形。',
+})
+add('named.', {
+ 'flower': '十九圆花', 'flower.desc': '十九个等大的圆排成六方格：中心一圆，外绕六圆，再外十二圆，相邻圆彼此经过圆心。',
+ 'golden': '黄金五芒', 'golden.desc': '正五边形、同顶点的 {5/2} 星形，以及星形中央倒置的内五边形。',
+ 'bonus.aether': '玄质产出 ×{v}',
+})
+add('rs.', {
+ 'pent': '五之形', 'pent.desc': '解锁正五边形：玄质的阵核。',
+ 'sub': '嵌套术', 'sub.desc': '解锁子法阵：把已保存的生成阵缩放嵌入另一个法阵。',
+ 'symcap3': '无尽对称', 'symcap3.desc': '对称阶上限 +6。',
+ 'd.pent': '五之核精研', 'd.pent.desc': '玄质阵核的基础产出提升。',
+ 'd.harmony': '和声精研', 'd.harmony.desc': '和声每个伙伴的加成提升。',
+ 'd.pentad': '五芒精研', 'd.pentad.desc': '五芒的倍率提升。',
+ 'd.nest': '同调精研', 'd.nest.desc': '同调的倍率提升。',
+ 'd.sub': '嵌套精研', 'd.sub.desc': '子阵核的产出比例提升。',
+})
+add('up.', {
+ 'tab.aether': '玄质',
+ 'aether.help': '以玄质购买。玄质与玄质升级跨越重铸保留，升阶时重新开始。',
+ 'a.k': '玄律', 'a.k.desc': '每级共鸣指数 +0.03。',
+ 'a.cap': '玄界', 'a.cap.desc': '每级承载 +1。',
+ 'a.eff': '玄镜', 'a.eff.desc': '每级使子阵核产出 ×1.25。',
+ 'a.depth': '玄渊', 'a.depth.desc': '每级嵌套深度 +1：子法阵中的子法阵也能产出。',
+})
+add('star.', {
+ 's3.aether': '玄光', 's3.aether.desc': '玄质产出 ×3。',
+ 's3.k1': '共鸣 V', 's3.k1.desc': '共鸣指数 +0.05。',
+ 's3.sub': '镜中镜', 's3.sub.desc': '子阵核产出 ×1.5。',
+ 's3.cap': '深环', 's3.cap.desc': '承载 +4。',
+ 's3.depth': '重渊', 's3.depth.desc': '嵌套深度 +1。',
+ 's3.fine': '毫芒', 's3.fine.desc': '精度下限 ×0.75。',
+ 's3.slot': '第五座', 's3.slot.desc': '节点槽 +1。',
+ 's3.sym': '万象', 's3.sym.desc': '对称阶上限 +6。',
+ 's3.dust': '星海', 's3.dust.desc': '星尘收益 ×3。',
+ 's3.k2': '共鸣 VI', 's3.k2.desc': '共鸣指数 +0.05。',
+ 's3.crown': '冕影', 's3.crown.desc': '冕晶收益 ×1.5。',
+ 's3.gate': '玄门', 's3.gate.desc': '共鸣指数 +0.1。',
+ 'c2.keep': '次恒', 'c2.keep.desc': '升阶时保留第二星座。',
+ 'c2.aether': '冕玄', 'c2.aether.desc': '玄质产出 ×3。',
+ 'c2.k': '内律', 'c2.k.desc': '共鸣指数 +0.05。',
+ 'c2.start': '余烬', 'c2.start.desc': '每次升阶后获得 100 万星尘。',
+ 'c2.cap': '内环', 'c2.cap.desc': '承载 +4。',
+ 'c2.slot': '内座', 'c2.slot.desc': '节点槽 +1。',
+ 'c2.crown': '冕心', 'c2.crown.desc': '冕晶收益 ×2。',
+ 'c2.k2': '归一', 'c2.k2.desc': '共鸣指数 +0.1。',
+})
+add('stars.', {'sky.III': '第三星座', 'sky.III.eyebrow': 'Astra · III', 'sky.III.short': '玄天'})
+add('ward.', {
+ '3': '三阶界环', '3.desc': '界环晋阶为三阶：开放玄质、正五边形、子法阵、第三星座、内冕环、三项试炼与五条新阵律。晋阶本身保留全部进度。',
+ 'req.ascend': '完成 {n} 次升阶', 'req.crown': '点亮冕环 {n} 颗星',
+})
+add('toast.', {
+ 'ward.body.2': '第二星座、试炼与新的阵律已经开放。',
+ 'ward.body.3': '玄质、子法阵、第三星座与新的阵律已经开放。',
+})
+add('trial.', {
+ 'pentad': '五律', 'pentad.desc': '只用正五边形、星形与圆绘制一个生成阵。最高品质 P 提高玄质产出。',
+ 'nest': '七笔', 'nest.desc': '用至多 7 个图形绘制一个生成阵，子法阵同样计为一笔。最高品质 P 提高子阵核产出。',
+ 'pair': '双生', 'pair.desc': '承载固定为 6，绘制恰好含两个阵核的生成阵。最高品质 P 提高星尘收益。',
+})
+add('reforge.', {'help': '重铸把本轮累计魔力换成星尘。阵图库、蓝图、研究、阵律与星图全部保留；星炉升级、玄质与玄质升级同样保留；资源与工坊升级重新开始。'})
+add('ascend.', {
+ 'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第三星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的「恒星」「次恒」可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。',
+})
+
 for k in ['rs.rotcopy', 'rs.rotcopy.desc', 'rs.concentric', 'rs.concentric.desc', 'rs.mirrorTool', 'rs.mirrorTool.desc',
           'rs.orbit', 'rs.orbit.desc', 'rs.symbrush', 'rs.symbrush.desc', 'rs.vesica', 'rs.vesica.desc',
           'rs.anchor', 'rs.anchor.desc', 'rs.junction', 'rs.junction.desc',

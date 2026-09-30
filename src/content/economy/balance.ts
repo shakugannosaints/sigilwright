@@ -53,6 +53,11 @@ export const BAL = {
     anchor: { base: 0.9, per: -0.04 },
     // Chapter II (ward tier II)
     interstice: { base: 0.3, per: 0.06 },
+    pent: { base: 0.05, per: 0.01 },
+    harmony: { base: 0.3, per: 0.05 },
+    pentad: { base: 2, per: 0.15 },
+    nest: { base: 1.5, per: 0.1 },
+    sub: { base: 1, per: 0.05 },
     chamber: { base: 1.5, per: 0.1 },
     chain: { base: 1.25, per: 0.05 },
     concord: { base: 0.08, per: 0.02 },
@@ -68,6 +73,11 @@ export const BAL = {
     lead: { levels: 6, growth: 3.2, cost: { insight: 15000, wind: 1000 } },
     anchor: { levels: 6, growth: 3.2, cost: { insight: 4000, earth: 1500 } },
     interstice: { levels: 8, growth: 4, cost: { insight: 2e7, fire: 1e7 } },
+    pent: { levels: 8, growth: 5, cost: { insight: 1e12, aether: 50 } },
+    harmony: { levels: 8, growth: 5, cost: { insight: 2e12, aether: 80 } },
+    pentad: { levels: 8, growth: 5, cost: { insight: 3e12, aether: 120 } },
+    nest: { levels: 8, growth: 5, cost: { insight: 5e12, aether: 200 } },
+    sub: { levels: 8, growth: 5, cost: { insight: 8e12, aether: 300 } },
     chamber: { levels: 8, growth: 4, cost: { insight: 3e7, earth: 1e7 } },
     chain: { levels: 8, growth: 4, cost: { insight: 5e7, water: 1e7 } },
     concord: { levels: 8, growth: 4.5, cost: { insight: 1e8, wind: 1e7 } },
@@ -100,5 +110,24 @@ export const BAL = {
     ascend: { threshold: 1e34, offset: 33, pow: 1.5 },
     /** Stardust gain × (1 + lifetime crown)^crownPow. */
     crownPow: 0.6,
+  },
+  ch3: {
+    /** Ward tier III: first ascension, crown stars lit, and a strong generator. */
+    ward: { ascensions: 1, crownStars: 3, designP: 40 },
+    /** Sub-sigil load = child load × r² × subLoad (+ its own ring). */
+    subLoad: 0.6,
+    /** Sub-core yield = child P^subPow × r² × efficiency: nesting converges instead of compounding. */
+    subPow: 0.7,
+    /** Harmonic radius ratios between concentric cores; partners counted up to harmonyCap. */
+    harmonyCap: 3,
+    aether: {
+      k: { base: 40, growth: 4, eff: 0.03, max: 10 },
+      cap: { base: 100, growth: 5, max: 10 },
+      depth: { base: 5000, growth: 60, max: 2 },
+      eff: { base: 250, growth: 3.5, growth2: 1.05, eff: 1.25 },
+    },
+    stars: [1e16, 3e17, 1e19, 3e20, 1e22, 3e23, 1e25, 3e26, 1e28, 3e29, 1e31, 3e32],
+    crownStars2: [150, 220, 320, 460, 650, 900, 1300, 1800],
+    trials: { pentad: 1, nest: 20, pair: 5 },
   },
 } as const

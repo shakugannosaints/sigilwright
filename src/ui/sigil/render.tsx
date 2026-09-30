@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react'
 import { R } from '../../core/registry'
-import { ELEMENTS, type Curve, type FeatureShape, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
+import { ELEMENTS, type Curve, type FeatureShape, type ShapeDef, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
@@ -28,6 +28,36 @@ export function shapeGeom(prim: string, p: Record<string, number>) {
 }
 
 let clipSeq = 0
+
+/** Looks up saved designs for embedded sub-sigils (set by the runtime). */
+let designLookup: (id: string) => SigilDoc | undefined = () => undefined
+export function setDesignLookup(fn: (id: string) => SigilDoc | undefined): void {
+  designLookup = fn
+}
+const NEST_DRAW_DEPTH = 3
+
+/** Draws the design embedded in a sub-sigil ring, scaled into it (recursively, cycle-safe). */
+export function NestedContent({ shape, stack = [], opacity = 0.55, width = 1 }: { shape: ShapeDef; stack?: string[]; opacity?: number; width?: number }) {
+  const n = R.primitives.get(shape.prim)?.nested?.(shape.p)
+  if (!n) return null
+  const id = `d${n.did}`
+  const doc = designLookup(id)
+  if (!doc || stack.includes(id) || stack.length > NEST_DRAW_DEPTH) return null
+  const next = [...stack, id]
+  return (
+    <g transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)})`}>
+      {doc.shapes.filter(s => !s.guide).map(s => {
+        const g = shapeGeom(s.prim, s.p)
+        return g && (
+          <g key={s.id}>
+            <path d={curvesPath(g.curves)} stroke="var(--gold)" strokeOpacity={opacity} strokeWidth={width * 0.85} vectorEffect="non-scaling-stroke" />
+            <NestedContent shape={s} stack={next} opacity={opacity * 0.8} width={width} />
+          </g>
+        )
+      })}
+    </g>
+  )
+}
 
 /** Static rendering of a design: used by thumbnails, blueprint nodes and the title screen. */
 export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className }: {
@@ -69,6 +99,7 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
               style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
           )
         })}
+        {doc.shapes.map(s => s.prim === 'sub' && <NestedContent key={`n${s.id}`} shape={s} opacity={0.5} width={stroke} />)}
       </g>
     </svg>
   )

@@ -11,14 +11,30 @@ import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
 import { ASCEND_THRESHOLD } from '../../content/economy/chapter2'
+import type { StarSky } from '../../core/economy/types'
 
-type Sky = 'I' | 'II' | 'crown'
+type Sky = StarSky
 const W = 1000, H = 600
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
-const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', crown: 'crown' }
+const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', crown: 'crown' }
 
 function logProgress(v: Decimal, goal: Decimal) {
   return Math.min(1, v.max(1).log10().toNumber() / Math.max(1e-9, goal.log10().toNumber()))
+}
+
+/** Stardust per minute now vs. the run's best: the classic prestige-timing cue. */
+function ReforgeTiming() {
+  const nf = useUI(s => s.settings.numberFormat)
+  const rate = game.reforgeRate()
+  const peak = Math.max(rate, game.state.run.peak ?? 0)
+  const past = peak > 0 && rate < peak * 0.95
+  return (
+    <span className={`rf-timing mono ${past ? 'ready' : ''}`}>
+      {t('reforge.rate', { r: fmt(rate, nf), p: fmt(peak, nf) })}
+      <i className="rf-state">{t(past ? 'reforge.state.past' : 'reforge.state.rising')}</i>
+      <Help title={t('reforge.timing')}>{t('reforge.timing.help')}</Help>
+    </span>
+  )
 }
 
 function ReforgePanel() {
@@ -48,6 +64,7 @@ function ReforgePanel() {
           {!can && <div className="gauge thin"><i style={{ width: `${logProgress(total, threshold) * 100}%` }} /></div>}
           {!can && <span className="dim mono rf-sub">{t('reforge.goal', { n: fmt(threshold, nf) })}</span>}
           {can && <span className="dim mono rf-sub">{t('reforge.next', { n: fmt(nextAt, nf) })}</span>}
+          {can && <ReforgeTiming />}
         </div>
         <div className="rf-col right">
           <span className="eyebrow">{t('reforge.gain')}</span>
@@ -161,7 +178,7 @@ export function Stars() {
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const skies = (['I', 'II', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
+  const skies = (['I', 'II', 'III', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
   const [pick, setPick] = useState<Sky | null>(null)
   const work = skies.filter(k => k !== 'crown')
   const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'

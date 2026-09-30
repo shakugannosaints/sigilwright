@@ -64,7 +64,7 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
 
   const deltaTip = (name: string, construct: string, opts: Params): ReactNode => {
     const r = applyAll(doc, selection, construct, opts)
-    const a = game.analyzeDoc(r.doc)
+    const a = game.analyzeDoc(r.doc, st.designId)
     const rate = designRate(a)
     const diff = rate - baseRate
     return (

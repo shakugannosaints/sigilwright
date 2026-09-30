@@ -10,14 +10,14 @@ export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
  * `tol` is the relation tolerance in ward units. The strict pass uses EPS; the resonance
  * pass rebuilds the same features with a wider tolerance to find near-misses.
  */
-export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'>, tol = EPS): Features {
+export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS): Features {
   const shapes: FeatureShape[] = []
   const active: FeatureShape[] = []
   for (const s of doc.shapes) {
     const def = R.primitives.get(s.prim)
     if (!def) continue
     const geom = def.geom(s.p)
-    const fs: FeatureShape = { id: s.id, seq: s.seq, prim: s.prim, family: geom.family, geom, load: def.load(s.p), weight: def.weight(s.p), active: true }
+    const fs: FeatureShape = { id: s.id, seq: s.seq, prim: s.prim, family: geom.family, geom, load: def.loadIn && ctx.ruleState ? def.loadIn(s.p, ctx as AnalyzeContext) : def.load(s.p), weight: def.weight(s.p), active: true }
     if (s.guide) { fs.active = false; fs.reason = 'guide' }
     else if (geom.extent > 1 + EPS * 2) { fs.active = false; fs.reason = 'outside' }
     else if (geom.size < ctx.precision - 1e-9) { fs.active = false; fs.reason = 'precision' }
@@ -58,7 +58,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
   for (const s of shapes) byId.set(s.id, s)
   const src = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
-  return { ward: WARD, shapes, active, circles, points, cores: [], byId, src, tol, applied: new Set() }
+  return { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, tol, applied: new Set() }
 }
 
 /** Whether a point lies on any curve of the given shapes (the ward included). */

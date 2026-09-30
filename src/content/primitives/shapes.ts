@@ -6,16 +6,16 @@ import type { Handle, PrimitiveDef } from '../../core/sigil/defs'
 export const regularVertices = (c: V2, R: number, rot: number, n: number): V2[] =>
   Array.from({ length: n }, (_, i) => add(c, polar(R, rot + (TAU * i) / n)))
 
-const center = (p: Params): V2 => ({ x: p.cx, y: p.cy })
+export const center = (p: Params): V2 => ({ x: p.cx, y: p.cy })
 
-function transformCentered(p: Params, xf: Xf, radiusKey: string, hasRot: boolean): Params {
+export function transformCentered(p: Params, xf: Xf, radiusKey: string, hasRot: boolean): Params {
   const c = xf.point(center(p))
   const out: Params = { ...p, cx: c.x, cy: c.y, [radiusKey]: p[radiusKey] * xf.scale }
   if (hasRot) out.rot = xf.angle(p.rot)
   return out
 }
 
-function centeredHandles(p: Params, radiusKey: string, hasRot: boolean): Handle[] {
+export function centeredHandles(p: Params, radiusKey: string, hasRot: boolean): Handle[] {
   const c = center(p)
   const a = hasRot ? p.rot : Math.PI / 4
   return [
@@ -24,7 +24,7 @@ function centeredHandles(p: Params, radiusKey: string, hasRot: boolean): Handle[
   ]
 }
 
-function centeredDrag(p: Params, handle: string, to: V2, from: { p: Params; at: V2 }, radiusKey: string, hasRot: boolean): Params {
+export function centeredDrag(p: Params, handle: string, to: V2, from: { p: Params; at: V2 }, radiusKey: string, hasRot: boolean): Params {
   if (handle === 'center') {
     const d = sub(to, from.at)
     return { ...p, cx: from.p.cx + d.x, cy: from.p.cy + d.y }
@@ -100,6 +100,7 @@ function polygon(id: string, n: number, load: number, tone: number, verb: string
 export const triangle = polygon('tri', 3, 1.2, 7, 'tri', null, 'T')
 export const square = polygon('square', 4, 1.5, 5, 'square', 'r.square', 'Q')
 export const hexagon = polygon('hex', 6, 1.8, 4, 'hex', 'r.hex', 'H')
+export const pentagon = polygon('pent', 5, 1.6, 6, 'pent', 'r.pent', 'G')
 
 export const STAR_PAIRS: [number, number][] = [[5, 2], [7, 2], [7, 3], [8, 3]]
 const validStar = (n: number, k: number) => STAR_PAIRS.some(([a, b]) => a === n && b === k)

@@ -12,6 +12,7 @@ import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import { generatorRates } from '../../src/content/economy/nodes'
 
 const P = Math.PI
+const PHI = (1 + Math.sqrt(5)) / 2
 
 type Builder = { id: string; needs: string[]; build: () => SigilDoc; delay?: number; tier?: number }
 
@@ -104,7 +105,38 @@ export const BUILDERS: Builder[] = [
       return d
     },
   },
+  // ── Ward tier III designs ──
+  {
+    // Harmonic hexagrams: two concentric hexagrams at the golden ratio, each chambered.
+    id: 'HG', tier: 3, delay: 1800, needs: ['r.hex'], build: () => {
+      let d = emptyDoc()
+      for (const R_ of [0.9, 0.9 / PHI]) {
+        const t = tri(d, R_); d = tri(t.doc, R_, P / 2 + P / 3).doc
+        d = circ(d, R_)
+      }
+      return d
+    },
+  },
 ]
+
+/** Golden pentagram for the aether slot: pentagon, {5/2} star, inner pentagon, circumcircle. */
+export const AETHER_DOC = () => {
+  let d = polyAt(emptyDoc(), 'pent', 0, 0, 0.9, P / 2)
+  d = addShape(d, 'star', { cx: 0, cy: 0, R: 0.9, rot: P / 2, n: 5, k: 2 }).doc
+  d = polyAt(d, 'pent', 0, 0, 0.9 * Math.cos((2 * P) / 5) / Math.cos(P / 5), P / 2 + P / 5)
+  return circ(d, 0.9)
+}
+/** A centred sub-sigil of design `did` framed by a ring of n chambered triangles (frame order n). */
+export function nestDoc(did: number, n: number, r = 0.55): SigilDoc {
+  let d = addShape(emptyDoc(), 'sub', { did, cx: 0, cy: 0, r, rot: 0 }).doc
+  const rr = (1 + r) / 2 + 0.02, R_ = Math.min(0.2, rr * Math.sin(P / n) * 0.9)
+  for (let i = 0; i < n; i++) {
+    const a = P / 2 + (i * 2 * P) / n
+    d = polyAt(d, 'tri', rr * Math.cos(a), rr * Math.sin(a), R_, a)
+    d = circAt(d, rr * Math.cos(a), rr * Math.sin(a), R_)
+  }
+  return d
+}
 
 /** Reference trial entries a competent player would submit. */
 const TRIAL_DOCS: Record<string, () => SigilDoc> = {
@@ -112,12 +144,14 @@ const TRIAL_DOCS: Record<string, () => SigilDoc> = {
   't.single': () => { const t = tri(emptyDoc()); return applyConstruct(t.doc, t.id, 'incircle').doc },
   't.ten': () => { const t = tri(emptyDoc()); let d = tri(t.doc, 1, P / 2 + P / 3).doc; d = applyConstruct(d, t.id, 'incircle').doc; return circ(d, 0.5) },
   't.lines': () => { let d = emptyDoc(); for (let i = 0; i < 6; i++) d = addShape(d, 'segment', { x1: 0, y1: 0, x2: Math.cos(P / 2 + (i * P) / 3), y2: Math.sin(P / 2 + (i * P) / 3) }).doc; return d },
+  't.pentad': () => AETHER_DOC(),
+  't.pair': () => { const t = tri(emptyDoc(), 0.9); return circ(tri(t.doc, 0.45, -P / 2).doc, 0.9) },
   't.circles': () => { let d = emptyDoc(); for (let i = 0; i < 6; i++) d = circAt(d, 0.5 * Math.cos((i * P) / 3), 0.5 * Math.sin((i * P) / 3), 0.5); return circ(d, 0.5) },
 }
 
 export interface SimEvent { t: number; what: string }
 
-export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: boolean } = {}) {
+export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: boolean; naive?: boolean } = {}) {
   const g = new Game()
   const dt = opts.dt ?? 1
   const maxT = (opts.maxHours ?? 4) * 3600
@@ -134,7 +168,7 @@ export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: 
   g.bus.on('ascend', ({ gain }) => log(`ascend +${gain.toString()}`))
   g.bus.on('trial:record', ({ id, score }) => log(`trial ${id} ${score.toPrecision(3)}`))
 
-  const RESEARCH_ORDER = ['r.square', 'r.splitter', 'r.hex', 'r.segment', 'r.amplifier', 'r.ray', 'r.star', 'r.symcap', 'r.fusion', 'r.junction2', 'r.symcap2']
+  const RESEARCH_ORDER = ['r.square', 'r.splitter', 'r.hex', 'r.segment', 'r.amplifier', 'r.ray', 'r.star', 'r.symcap', 'r.fusion', 'r.junction2', 'r.symcap2', 'r.pent', 'r.sub', 'r.symcap3']
   const trialAt = new Map<string, number>()
   const DRAFTING = R.research.all().filter(r => r.branch === 'drafting').map(r => r.id)
   const DEEPEN = R.research.all().filter(r => r.branch === 'deepen').map(r => r.id)
@@ -148,10 +182,36 @@ export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: 
     return { a, r }
   }
 
+  // Chapter III: frozen child designs for nesting (a player keeps a library of proven designs).
+  const nest = { child: '', child2: '' }
+  const dynamic: Builder[] = []
+  const nestSetup = () => {
+    if (opts.naive || g.state.ward < 3 || !g.hasResearch('r.sub')) return
+    if (!nest.child) {
+      nest.child = g.createDesign('child', docs.get('C12')!)
+      const did = Number(nest.child.slice(1))
+      for (const r of [0.45, 0.55, 0.65]) {
+        const id = `N12-${r}`
+        docs.set(id, nestDoc(did, 12, r))
+        dynamic.push({ id, tier: 3, delay: 1200, needs: ['r.sub'], build: () => docs.get(id)! })
+      }
+      log('nest child saved')
+    }
+    if (!nest.child2 && g.stats.get('sub.depth') >= 2) {
+      nest.child2 = g.createDesign('child2', nestDoc(Number(nest.child.slice(1)), 12, 0.55))
+      const id = 'N12x2'
+      docs.set(id, nestDoc(Number(nest.child2.slice(1)), 12, 0.55))
+      dynamic.push({ id, tier: 3, delay: 1800, needs: ['r.sub'], build: () => docs.get(id)! })
+      log('nest child2 saved')
+    }
+  }
+
   const decide = () => {
+    nestSetup()
     // Pick the design maximising condensed mana.
     let best = { id: '', v: -1 }
-    for (const b of BUILDERS) {
+    const pool = opts.naive ? BUILDERS.filter(b => b.id === 'F1' || b.id === 'E1' || b.id === 'W1' || b.id === 'A1') : [...BUILDERS, ...dynamic]
+    for (const b of pool) {
       if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward) continue
       if (!availSince.has(b.id)) availSince.set(b.id, g.state.life.playTime)
       if (g.state.life.playTime - availSince.get(b.id)! < (b.delay ?? 0)) continue
@@ -179,10 +239,15 @@ export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: 
     bp.nodes = bp.nodes.filter(n => n.type !== 'sigil' && n.type !== 'splitter')
     const slots = g.slotsMax()
     const elDocs: Record<string, string> = { earth: 'E1', water: 'W1', wind: 'A1', fire: 'F3' }
+    const aetherSlot = !opts.naive && g.state.ward >= 3 && g.hasResearch('r.pent') && slots >= 3 ? slots - 1 : -1
+    if (aetherSlot >= 0 && !g.state.designs['el-aether']) {
+      g.state.designs['el-aether'] = { id: 'el-aether', name: 'el-aether', doc: AETHER_DOC(), rev: 1, history: [], created: 0, updated: 0 }
+      g.state.designOrder.push('el-aether')
+    }
     for (let i = 0; i < slots; i++) {
-      let did = designId
+      let did = i === aetherSlot ? 'el-aether' : designId
       const el = needEl[i]
-      if (el && elDocs[el] && BUILDERS.find(b => b.id === elDocs[el])!.needs.every(n => g.hasResearch(n))) {
+      if (i !== aetherSlot && el && elDocs[el] && BUILDERS.find(b => b.id === elDocs[el])!.needs.every(n => g.hasResearch(n))) {
         const key = `el-${el}`
         if (!g.state.designs[key]) {
           g.state.designs[key] = { id: key, name: key, doc: docs.get(elDocs[el])!, rev: 1, history: [], created: 0, updated: 0 }
@@ -198,6 +263,7 @@ export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: 
       const tail = !nextR && slots > 1 && [...DEEPEN, ...DRAFTING].some(id => g.researchReady(id))
       const toAltar = altar && (nextR ? (slots === 1 ? g.state.res.insight.lt(nextR.cost.insight ?? 0) && g.state.life.playTime % 60 < 30 : i === slots - 1) : tail && i === slots - 1)
       for (const p of ports) {
+        if (did === 'el-aether') { bp.links.push({ id: `l${nid}${p.id}`, from: nid, fromPort: p.id, to: cond.id, toPort: 'in' }); continue }
         if (did !== designId) continue // element nodes store their output
         bp.links.push({ id: `l${nid}${p.id}`, from: nid, fromPort: p.id, to: toAltar ? altar!.id : cond.id, toPort: 'in' })
       }
@@ -240,7 +306,8 @@ export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: 
       const rate = g.reforgeRate()
       const peak = (g.state.flags['sim.peak'] ?? 0)
       if (rate > peak) g.state.flags['sim.peak'] = rate
-      const ch2 = g.state.ward >= 2 && g.state.run.time > 180 && rate < peak * 0.95
+      // Past the peak, or after 30 minutes (stardust bought now compounds through the star chart).
+      const ch2 = g.state.ward >= 2 && g.state.run.time > 180 && (rate < peak * 0.95 || g.state.run.time > 30 * 60)
       if (ch2 || (g.state.ward < 2 && (g.state.life.reforges === 0 || gain.gte(total.mul(0.6).max(3)) || g.state.run.time > 40 * 60))) {
         g.state.flags['sim.peak'] = 0
         if (!firstReforge.t) firstReforge.t = g.state.life.playTime
@@ -279,7 +346,7 @@ export function runSim(opts: { maxHours?: number; dt?: number; stopAtAllStars?: 
     if (g.state.life.playTime >= nextSample) {
       nextSample += 1800
       const u = g.state.upgrades
-      samples.push(`${(g.state.life.playTime / 3600).toFixed(1)}h w${g.state.ward} runM=${g.state.run.manaTotal.max(1).log10().toFixed(1)} dust=${g.state.res.stardust.max(1).log10().toFixed(1)} dustTot=${g.state.life.stardustTotal.max(1).log10().toFixed(1)} forge=${u['f.fire'] ?? 0}/${u['f.cap'] ?? 0}/${u['f.k'] ?? 0} k=${g.stats.get('k').toFixed(2)} P=${g.bestDesignP().toFixed(1)} stars=${g.state.stars.length} crown=${g.state.life.crownTotal.toString()} reforges=${g.state.life.reforges}`)
+      samples.push(`${(g.state.life.playTime / 3600).toFixed(1)}h w${g.state.ward} runM=${g.state.run.manaTotal.max(1).log10().toFixed(1)} dust=${g.state.res.stardust.max(1).log10().toFixed(1)} dustTot=${g.state.life.stardustTotal.max(1).log10().toFixed(1)} forge=${u['f.fire'] ?? 0}/${u['f.cap'] ?? 0}/${u['f.k'] ?? 0} k=${g.stats.get('k').toFixed(2)} P=${g.bestDesignP().toFixed(1)} stars=${g.state.stars.length} crown=${g.state.life.crownTotal.toString()} reforges=${g.state.life.reforges} aether=${g.state.res.aether.max(1).log10().toFixed(1)} design=${current}`)
     }
     for (const [k, th] of [['mana 1e3', 1e3], ['mana 1e4', 1e4], ['mana 1e5', 1e5], ['mana 1e6', 1e6]] as const) {
       if (!milestones[k] && g.state.run.manaTotal.gte(th) && g.state.life.reforges === 0) { milestones[k] = g.state.life.playTime; log(k) }

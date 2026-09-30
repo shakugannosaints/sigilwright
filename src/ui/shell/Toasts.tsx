@@ -41,7 +41,7 @@ export function useGameToasts(): void {
           ui().toast({ tone: 'gold', titleKey: 'toast.trial', params: { name: d ? t(d.nameKey) : id, p: score >= 100 ? score.toFixed(0) : score.toFixed(2) } })
         }),
         game.bus.on('ward:advance', ({ tier }) => {
-          ui().toast({ tone: 'gold', titleKey: 'toast.ward', bodyKey: 'toast.ward.body', params: { name: t(`ward.${tier}`) }, ttl: 9000, action: { labelKey: 'toast.view', run: () => ui().setView('stars') } })
+          ui().toast({ tone: 'gold', titleKey: 'toast.ward', bodyKey: `toast.ward.body.${tier}`, params: { name: t(`ward.${tier}`) }, ttl: 9000, action: { labelKey: 'toast.view', run: () => ui().setView('stars') } })
           sfx('star')
         }),
         game.bus.on('ascend', ({ gain }) => {

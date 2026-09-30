@@ -24,7 +24,8 @@ export interface GameState {
   created: number
   lastSeen: number
   res: Record<string, Decimal>
-  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number }
+  /** `peak`: best stardust-per-minute seen this run (reforge timing hint). */
+  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number }
   life: {
     manaTotal: Decimal
     playTime: number
@@ -82,7 +83,7 @@ export interface UpgradeDef {
   descKey: string
   icon: string
   /** workshop / element reset on reforge; forge (stardust) stays until ascension. */
-  group: 'workshop' | 'element' | 'forge'
+  group: 'workshop' | 'element' | 'forge' | 'aether'
   currency: string
   baseCost: number
   growth: number
@@ -124,6 +125,9 @@ export interface ResearchDef {
   row: number
 }
 
+/** Star-chart skies: stardust constellations I–III and the crown ring (crowns). */
+export type StarSky = 'I' | 'II' | 'III' | 'crown'
+
 export interface StarDef {
   id: string
   nameKey: string
@@ -134,7 +138,7 @@ export interface StarDef {
   y: number
   mods?: Modifier[]
   /** Which chart the star belongs to: first constellation, second constellation, or the crown ring. */
-  sky?: 'I' | 'II' | 'crown'
+  sky?: StarSky
   /** Feature flags granted while the star is lit (e.g. familiars). */
   grants?: string[]
 }

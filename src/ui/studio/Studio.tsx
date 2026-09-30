@@ -42,7 +42,7 @@ export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
   const name = s.name.trim() || t('studio.defaultName', { n: game.state.designOrder.length + 1 })
   if (s.designId && game.state.designs[s.designId]) {
     const before = game.analysisFor(s.designId)?.kind
-    const after = game.analyzeDoc(s.doc).kind
+    const after = game.analyzeDoc(s.doc, s.designId).kind
     if (!opts.confirmed && before && before !== after && ui.settings.promptKindChange) {
       const n = game.instancesOf(s.designId)
       ui.setModal({
@@ -120,7 +120,7 @@ export function Studio() {
   }, [nonce, want, setModal])
 
   const trialRes = useMemo(() => (st.trial ? game.trialCheck(st.trial, st.doc) : undefined), [st.trial, st.doc, game.ctx()])
-  const analysis = useMemo(() => trialRes?.a ?? game.analyzeDoc(st.doc), [trialRes, st.doc, game.ctx()])
+  const analysis = useMemo(() => trialRes?.a ?? game.analyzeDoc(st.doc, st.designId), [trialRes, st.doc, st.designId, game.ctx(), game.designsKey()])
 
   // Discovery + geometry voicing
   const prevSym = useRef(1)

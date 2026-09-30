@@ -3,12 +3,12 @@ import { R } from '../registry'
 import { EventBus } from '../events/bus'
 import { StatSheet, type Modifier, type StatDef } from '../stats/stats'
 import { analyze } from '../sigil/analyze'
-import type { AnalyzeContext, SigilAnalysis, SigilDoc } from '../sigil/types'
+import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import type { BPNode, Blueprint } from '../graph/types'
 import { newState } from './state'
-import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement } from './types'
+import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 
 export interface GameEvents extends Record<string, unknown> {
   change: void
@@ -103,9 +103,10 @@ export class Game {
         junctionCap: st.get('junctionCap'),
         wardTier: this.state.ward,
         ruleState: id => rules[id] ?? 'unknown',
+        sub: this.subResolver(1, []),
         tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
       }
-      this._ctxKey = JSON.stringify([this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, rules, [...tunes], [...tuneAdds]])
+      this._ctxKey = JSON.stringify([this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, st.get('sub.depth'), rules, [...tunes], [...tuneAdds]])
     }
     return this._ctx
   }
@@ -116,18 +117,43 @@ export class Game {
     this.bus.emit('change', undefined)
   }
 
-  analyzeDoc(doc: SigilDoc): SigilAnalysis {
-    return analyze(doc, this.ctx())
+  /** Analyses a document; `selfId` is the design being edited (it may embed other designs, never itself). */
+  analyzeDoc(doc: SigilDoc, selfId?: string): SigilAnalysis {
+    const ctx = this.ctx()
+    return analyze(doc, selfId ? { ...ctx, sub: this.subResolver(1, [selfId]) } : ctx)
+  }
+  /** Revision signature of every design (embedded designs change their parents). */
+  designsKey(): string {
+    return this.state.designOrder.map(id => `${id}:${this.state.designs[id]?.rev ?? 0}`).join(',')
+  }
+  private subMemo = new Map<string, SubInfo | null>()
+  /** Resolves embedded designs at `depth` (1 = directly inside the analysed design). */
+  subResolver(depth: number, stack: string[]): (did: number) => SubInfo | null {
+    return did => {
+      const id = `d${did}`
+      const d = this.state.designs[id]
+      if (!d || stack.includes(id) || depth > this.stats.get('sub.depth')) return null
+      const ctx = this.ctx()
+      const key = `${id}|${depth}|${stack.join(',')}|${this.designsKey()}|${this._ctxKey}`
+      const hit = this.subMemo.get(key)
+      if (hit !== undefined) return hit
+      if (this.subMemo.size > 400) this.subMemo.clear()
+      const a = analyze(d.doc, { ...ctx, sub: this.subResolver(depth + 1, [...stack, id]) })
+      const info: SubInfo | null = a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, sym: a.symmetry.n } : null
+      this.subMemo.set(key, info)
+      return info
+    }
   }
 
   analysisFor(designId: string): SigilAnalysis | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
     const ctx = this.ctx()
-    const key = `${d.rev}|${this._ctxKey}`
+    const nested = d.doc.shapes.some(s => s.prim === 'sub')
+    const key = `${d.rev}|${this._ctxKey}|${nested ? this.designsKey() : ''}`
     const hit = this.cache.get(designId)
     if (hit && hit.key === key) return hit.a
-    const a = analyze(d.doc, ctx)
+    const a = analyze(d.doc, { ...ctx, sub: this.subResolver(1, [designId]) })
     this.cache.set(designId, { key, a })
     return a
   }
@@ -319,9 +345,10 @@ export class Game {
   }
 
   /** Whether a chart is open to the player. */
-  skyOpen(sky: 'I' | 'II' | 'crown'): boolean {
+  skyOpen(sky: StarSky): boolean {
     if (sky === 'I') return true
     if (sky === 'II') return this.state.ward >= 2
+    if (sky === 'III') return this.state.ward >= 3
     return this.state.life.ascensions > 0 || this.state.res.crown?.gt(0)
   }
 
@@ -690,6 +717,10 @@ export class Game {
     this.famTimer += dt
     if (this.famTimer >= 0.5) {
       this.famTimer = 0
+      if (this.canReforge()) {
+        const r = this.reforgeRate()
+        if (r > (this.state.run.peak ?? 0)) this.state.run.peak = r
+      }
       this.runFamiliars()
     }
     this.checkUnlocks()

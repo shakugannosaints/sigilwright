@@ -21,6 +21,8 @@ interface StudioState {
   selection: string[]
   tool: string
   starVariant: { n: number; k: number }
+  /** Design number embedded by the sub-sigil tool. */
+  subDid: number
   symN: number
   snap: boolean
   guideMode: boolean
@@ -61,6 +63,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   selection: [],
   tool: 'tri',
   starVariant: { n: 5, k: 2 },
+  subDid: 0,
   symN: 1,
   snap: true,
   guideMode: false,

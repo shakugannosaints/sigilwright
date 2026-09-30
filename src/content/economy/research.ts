@@ -48,6 +48,7 @@ export const FMT: Record<string, Fmt> = {
   echo: v => `×${num(1 + v)}`,
   pct: v => `+${num(v * 100)}%`,
   load: v => `×${num(v)}`,
+  rate: v => `${num(v)}/s`,
 }
 export const deepen = (key: keyof typeof BAL.rules, rule: string, tune: string, fmt: Fmt, col: number, row: number, tier?: number) => {
   const r = BAL.rules[key]

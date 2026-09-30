@@ -250,7 +250,7 @@ definePrestigeLayer({
     s.upgrades = {}
     s.stars = s.stars.filter(id => {
       const sky = R.stars.get(id)?.sky ?? 'I'
-      return sky === 'crown' || (sky === 'I' && keepI)
+      return sky === 'crown' || (sky === 'I' && keepI) || (sky === 'II' && stats.get('keep.skyII') > 0)
     })
     // Deepening restarts; forms, systems and drafting stay.
     s.research = s.research.filter(id => R.research.get(id)?.branch !== 'deepen')
