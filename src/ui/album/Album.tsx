@@ -1,0 +1,150 @@
+import { useMemo, useState } from 'react'
+import { R } from '../../core/registry'
+import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
+import { designP } from '../../core/economy/game'
+import { albumCheck, albumMul, albumSlotsOpen, albumThreshold, endingReached, enshrine, unenshrine } from '../../content/economy/chapter6'
+import { BAL } from '../../content/economy/balance'
+import { t } from '../../i18n'
+import { game } from '../runtime'
+import { useGameChange, useUI } from '../store'
+import { Help, Tip, TipBody } from '../kit/Tip'
+import { Icon } from '../kit/Icon'
+import { SigilThumb } from '../sigil/render'
+import { sfx } from '../audio/sfx'
+
+const ruleName = (id: string) => t(R.rules.get(id)?.nameKey ?? id)
+
+function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
+  return (
+    <div className="al-sig">
+      {ids.map(id => (
+        <Tip key={id} content={<TipBody title={ruleName(id)} body={t(R.rules.get(id)?.descKey ?? '')} />}>
+          <span className={`chip ${hot.includes(id) ? 'warn' : ''}`}><Icon name={R.rules.get(id)?.icon ?? 'codex'} size={12} />{ruleName(id)}</span>
+        </Tip>
+      ))}
+    </div>
+  )
+}
+
+export function Album() {
+  useGameChange()
+  const album = game.state.album
+  const slots = BAL.ch6.album.slots
+  const openSlots = albumSlotsOpen(game)
+  const nf = useUI(s => s.settings.numberFormat)
+  const [pick, setPick] = useState<string | null>(null)
+  const [open, setOpen] = useState<string | null>(null)
+  const gens = useMemo(() => game.state.designOrder.filter(id => game.analysisFor(id)?.kind === 'generator'), [game.state.designOrder, album.length])
+  const check = pick ? albumCheck(game, pick) : null
+  const opened = album.find(e => e.id === open)
+  const mul = albumMul(album)
+  const doEnshrine = () => {
+    if (!pick) return
+    const name = game.state.designs[pick]?.name ?? ''
+    if (enshrine(game, pick)) {
+      sfx('star')
+      useUI.getState().toast({ tone: 'gold', titleKey: 'toast.album', bodyKey: 'toast.album.body', params: { name, m: fmtMul(albumMul(game.state.album)) }, ttl: 7000 })
+      setPick(null)
+    }
+  }
+
+  return (
+    <div className="al-view">
+      <div className="al-grid">
+        {Array.from({ length: slots }, (_, i) => {
+          const e = album[i]
+          if (!e) {
+            const sealed = i >= openSlots
+            return (
+              <div key={i} className={`al-slot empty ${sealed ? 'sealed' : i === album.length ? 'next' : ''}`}>
+                <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
+                {!sealed && i === album.length && <span className="al-need mono">P ≥ {fmt(albumThreshold(i), nf)}</span>}
+                {sealed && (
+                  <Tip content={<TipBody title={t('album.slot.sealed')} body={t('album.slot.sealed.help', { n: fmt(BAL.ch6.album.slotSeals[i], nf) })} />}>
+                    <span className="al-need mono"><Icon name="seal" size={12} />{fmt(BAL.ch6.album.slotSeals[i], nf)}</span>
+                  </Tip>
+                )}
+              </div>
+            )
+          }
+          return (
+            <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
+              <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
+              <div className="al-thumb"><SigilThumb doc={e.doc} size={120} /></div>
+              <span className="al-name serif">{e.name}</span>
+              <span className="al-p mono">P {fmt(e.P)}</span>
+            </button>
+          )
+        })}
+      </div>
+      <aside className="al-panel panel">
+        <div className="panel-title">
+          <Icon name="album" size={15} />
+          <span>{t('album.title')}</span>
+          <span className="spacer" />
+          <Help title={t('album.title')}>{t('album.help')}</Help>
+        </div>
+        <div className="an-head">
+          <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} />}>
+            <div className="an-big"><span className="mono">{fmtMul(mul)}</span></div>
+          </Tip>
+          <div className="an-sub mono">{t('album.slots', { n: album.length, max: openSlots })}</div>
+          <div className={`an-sub ${endingReached(album) ? 'gold' : ''}`}>{t('album.goal', { n: BAL.ch6.album.ending })}</div>
+        </div>
+
+        {opened ? (
+          <div className="al-detail">
+            <div className="al-detail-thumb"><SigilThumb doc={opened.doc} size={200} /></div>
+            <div className="al-detail-name serif">{opened.name}</div>
+            <div className="an-sub mono">P {fmt(opened.P)} · {t('album.at', { t: fmtDuration(opened.at * 1000) })}</div>
+            <div className="al-label">{t('album.sig')}</div>
+            <Sig ids={opened.sig} />
+            {opened.named.length > 0 && (
+              <div className="al-sig">{opened.named.map(n => <span key={n} className="chip gold"><Icon name="star" size={12} />{t(R.named.get(n)?.nameKey ?? n)}</span>)}</div>
+            )}
+            <button className="btn sm" onClick={() => { unenshrine(game, opened.id); setOpen(null) }}><Icon name="trash" size={13} />{t('album.remove')}</button>
+          </div>
+        ) : (
+          <>
+            <div className="al-label">{t('album.pick')}</div>
+            <div className="al-list">
+              {gens.length === 0 && <div className="an-sub">{t('album.empty')}</div>}
+              {gens.map(id => {
+                const d = game.state.designs[id]
+                const a = game.analysisFor(id)
+                const inAlbum = album.some(e => e.did === id)
+                return (
+                  <button key={id} className={`al-row ${pick === id ? 'on' : ''}`} onClick={() => setPick(pick === id ? null : id)}>
+                    <SigilThumb doc={d.doc} size={34} ward={false} />
+                    <span className="al-row-name">{d.name}</span>
+                    {inAlbum && <Icon name="album" size={12} />}
+                    <span className="spacer" />
+                    <span className="mono">P {a ? fmt(designP(a)) : '—'}</span>
+                  </button>
+                )
+              })}
+            </div>
+            {check && (
+              <div className="al-check">
+                <div className="al-label">{t('album.candidate')}</div>
+                <Sig ids={check.sig} hot={check.clash.flatMap(c => c.sig)} />
+                {check.clash.map(c => <div key={c.id} className="an-sub warn">{t('album.clash', { name: c.name })}</div>)}
+                <ul className="al-reqs">
+                  {check.reqs.map(r => (
+                    <li key={r.key} className={r.ok ? 'ok' : ''}>
+                      <Icon name={r.ok ? 'check' : 'goal'} size={12} />
+                      {t(r.key, { ...r.params, n: typeof r.params.n === 'number' ? fmt(r.params.n) : r.params.n ?? '' })}
+                    </li>
+                  ))}
+                </ul>
+                <button className="btn primary" disabled={!check.ok} onClick={doEnshrine}>
+                  <Icon name="album" size={14} />{t(check.replaces ? 'album.replace' : 'album.enshrine')}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </aside>
+    </div>
+  )
+}

@@ -90,6 +90,9 @@ export function deserialize(text: string): GameState {
   s.trials = s.trials && typeof s.trials === 'object' ? s.trials : {}
   s.life.ascensions = s.life.ascensions ?? 0
   s.life.unities = s.life.unities ?? 0
+  s.life.precisionBest = s.life.precisionBest ?? 1
+  s.ley = s.ley ?? { pos: {}, lines: [] }
+  s.album = s.album ?? []
   return s
 }
 

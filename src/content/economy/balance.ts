@@ -161,7 +161,54 @@ export const BAL = {
     unity: { crown: 1200, designP: 600, pow: 0.75 },
     /** From ward IV, ascension crowns × (1 + best curve generator P / crownCurveDiv). */
     crownCurveDiv: 400,
+    /** «恒精» price in seals (visible from the second unity). */
+    fineCost: 6,
     /** Production multiplier per lifetime seal: × (1 + sealMul × seals). */
     sealMul: 1,
+  },
+  /** Chapter V — ley map. */
+  ch6: {
+    /** Ward tier VI: rewrite levels owned, lifetime seals, and the Desargues ley configuration found. */
+    ward: { rewrites: 12, sealTotal: 9000, leyFlag: 'desargues' },
+    itriBase: 0.1,
+    /** Concurrence: per triple point a triangle takes part in. */
+    concur: 0.25,
+    /** Shared axis: per opposed pair on one axis. */
+    coaxis: 0.3,
+    yantra: { points: 18 },
+    /** Bindu: a sub-sigil inside ≥ enclose triangles × (1 + per × concurrence points). */
+    bindu: { per: 0.05, enclose: 5 },
+    research: { itri: { insight: 3e83 } },
+    deepen: {
+      concur: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 1e84 } },
+      coaxis: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 2e84 } },
+    },
+    /** Album: twelve works, each P ≥ p0 (flat); each adds per × log10 P to output and seals. Ending: `ending` works incl. a Sri Yantra. */
+    album: { slots: 12, p0: 10, pg: 1, per: 0.25, overlap: 1, ending: 7,
+      /** Lifetime seals that open each slot (slot i opens at slotSeals[i]); the first three open with the ward. */
+      slotSeals: [0, 0, 0, 20000, 45000, 100000, 160000, 240000, 350000, 500000, 700000, 1000000] },
+  },
+  ch5: {
+    /** Ward tier V: lifetime seals and unities performed. */
+    ward: { sealTotal: 10, unities: 4 },
+    /** Ley point-to-line tolerance (unit disk). */
+    tol: 0.02,
+    /** Ley lines available at the start (stars and rewrites add more). */
+    lines: 4,
+    rules: { line: 0.4, cross: 1.5, ratio: 0.5, ratioTol: 0.02 },
+    named: { quad: 1.3, grid: 1.6, pappus: 2, desargues: 2.5 },
+    /** Unity seals × (1 + sealLey × log₂ mean generator ley multiplier). */
+    sealLey: 0.5,
+    research: {
+      ley: { insight: 1e62 },
+      ley2: { insight: 1e68 },
+    },
+    deepen: {
+      line: { levels: 8, growth: 30, per: 0.05, cost: { insight: 1e65 } },
+      cross: { levels: 8, growth: 30, per: 0.05, cost: { insight: 3e65 } },
+      ratio: { levels: 8, growth: 30, per: 0.1, cost: { insight: 1e66 } },
+    },
+    stars: [1e38, 1e40, 1e42, 1e44, 1e46, 1e48, 1e50, 1e52, 1e54, 1e56, 1e58, 1e60],
+    rewrites: { lines: 50, lens: 500 },
   },
 } as const

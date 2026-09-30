@@ -38,6 +38,8 @@ function ResItem({ id, big }: { id: string; big?: boolean }) {
 const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] = [
   { view: 'blueprint', icon: 'blueprint', key: 'nav.blueprint', visible: () => true },
   { view: 'studio', icon: 'studio', key: 'nav.studio', visible: () => true },
+  { view: 'ley', icon: 'ley', key: 'nav.ley', visible: () => game.leyOpen() },
+  { view: 'album', icon: 'album', key: 'nav.album', visible: () => game.state.ward >= 6 },
   { view: 'codex', icon: 'codex', key: 'nav.codex', visible: () => !!game.state.flags.altar || game.state.life.reforges > 0 },
   { view: 'stars', icon: 'stars', key: 'nav.stars', visible: () => game.state.life.reforges > 0 || game.state.run.manaTotal.gte(1e5) },
 ]

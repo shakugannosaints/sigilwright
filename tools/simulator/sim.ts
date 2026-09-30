@@ -3,6 +3,11 @@
  * builds reference designs as research allows, fills node slots, routes flows to the condenser
  * and altar, buys research/upgrades greedily, reforges and lights stars.
  */
+import { bestLayout } from './ley_layouts'
+import { yantraDoc } from './yantra'
+import { albumCheck, albumOpen, albumSlotsOpen, enshrine, unenshrine } from '../../src/content/economy/chapter6'
+import { BAL as BAL_ALB } from '../../src/content/economy/balance'
+const C6ALB = BAL_ALB.ch6.album
 import Decimal from 'break_eternity.js'
 import '../../src/content'
 import { R } from '../../src/core/registry'
@@ -167,6 +172,18 @@ export function roseNestDoc(did: number, n: number, lock: boolean, r = 0.42): Si
   return d
 }
 /** Five shrinking triangles on a golden spiral (growth chain), each chambered. */
+/** Vesica ring: n circles on a ring through each other's centres, a triangle in each, a child at the centre. */
+export function vesicaRingDoc(n: number, did: number, rr = 0.6): SigilDoc {
+  const r = 2 * rr * Math.sin(P / n)
+  let d = emptyDoc()
+  for (let i = 0; i < n; i++) {
+    const a = P / 2 + (2 * P * i) / n
+    d = addShape(d, 'circle', { cx: rr * Math.cos(a), cy: rr * Math.sin(a), r }).doc
+    d = addShape(d, 'tri', { cx: rr * Math.cos(a), cy: rr * Math.sin(a), R: r * 0.45, rot: a }).doc
+  }
+  return did >= 0 ? addShape(d, 'sub', { did, cx: 0, cy: 0, r: 0.25, rot: 0 }).doc : d
+}
+
 export function spiralDoc(): SigilDoc {
   const q = 8, Rs = 0.8
   let d = addShape(emptyDoc(), 'spiral', { cx: 0, cy: 0, R: Rs, rot: 0, q, w: 1 }).doc
@@ -222,7 +239,7 @@ export function runSim(opts: SimOpts = {}) {
   g.bus.on('ascend', ({ gain }) => log(`ascend +${gain.toString()}`))
   g.bus.on('trial:record', ({ id, score }) => log(`trial ${id} ${score.toPrecision(3)}`))
 
-  const RESEARCH_ORDER = ['r.square', 'r.splitter', 'r.hex', 'r.segment', 'r.amplifier', 'r.ray', 'r.star', 'r.symcap', 'r.fusion', 'r.junction2', 'r.symcap2', 'r.pent', 'r.sub', 'r.symcap3', 'r.arc', 'r.rose', 'r.cycloid', 'r.spiral']
+  const RESEARCH_ORDER = ['r.square', 'r.splitter', 'r.hex', 'r.segment', 'r.amplifier', 'r.ray', 'r.star', 'r.symcap', 'r.fusion', 'r.junction2', 'r.symcap2', 'r.pent', 'r.sub', 'r.symcap3', 'r.arc', 'r.rose', 'r.cycloid', 'r.spiral', 'r.ley', 'r.ley2', 'r.itri']
   const trialAt = new Map<string, number>()
   const DRAFTING = R.research.all().filter(r => r.branch === 'drafting').map(r => r.id)
   const DEEPEN = R.research.all().filter(r => r.branch === 'deepen').map(r => r.id)
@@ -279,9 +296,33 @@ export function runSim(opts: SimOpts = {}) {
       docs.set('SP5', spiralDoc()); dynamic.push({ id: 'SP5', tier: 4, delay: 1800, needs: ['r.spiral'], build: () => docs.get('SP5')! })
       log('curve designs ready')
     }
+    // Chapter VI: the Sri Yantra, bare and with the best child at its bindu.
+    if (g.state.ward >= 6 && g.hasResearch('r.itri') && !docs.has('YAN')) {
+      const did = Number((nest.child2 || nest.child).slice(1))
+      docs.set('YAN', yantraDoc()); dynamic.push({ id: 'YAN', tier: 6, delay: 1800, needs: ['r.itri'], build: () => docs.get('YAN')! })
+      for (const r of [0.12, 0.18]) { const id = `YANB${r}`; docs.set(id, yantraDoc({ did, r })); dynamic.push({ id, tier: 6, delay: 2400, needs: ['r.itri'], build: () => docs.get(id)! }) }
+      log('yantra designs ready')
+      // Album portfolio: styles a player composes for the album (distinct structure-rule triples).
+      docs.set('AE4', AETHER_DOC4()); dynamic.push({ id: 'AE4', tier: 6, delay: 3600, needs: ['r.arc'], build: () => docs.get('AE4')! })
+      docs.set('RL5', roseNestDoc(did, 5, true)); dynamic.push({ id: 'RL5', tier: 6, delay: 5400, needs: ['r.cycloid'], build: () => docs.get('RL5')! })
+      docs.set('VCN12', vesicaRingDoc(12, did)); dynamic.push({ id: 'VCN12', tier: 6, delay: 7200, needs: ['r.sub'], build: () => docs.get('VCN12')! })
+      {
+        // Pentagon + pentagram with a φ-ratio inner pentagon and the child at the centre (pentad / harmony / echo).
+        const PHI = (1 + Math.sqrt(5)) / 2, H = Math.PI / 2
+        let d = addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: 0.9, rot: H }).doc
+        d = addShape(d, 'star', { cx: 0, cy: 0, R: 0.9, rot: H, n: 5, k: 2 }).doc
+        d = addShape(d, 'pent', { cx: 0, cy: 0, R: 0.9 / PHI, rot: H }).doc
+        d = addShape(d, 'sub', { did, cx: 0, cy: 0, r: 0.3, rot: 0 }).doc
+        docs.set('PHN', d); dynamic.push({ id: 'PHN', tier: 6, delay: 4800, needs: ['r.pent', 'r.sub'], build: () => docs.get('PHN')! })
+      }
+    }
   }
 
   let lastEval = -1e9
+  let leySig = ''
+  let albumAt = -1e9
+  const unlockedAt = new Map<string, number>()
+  g.bus.on('ending', () => log('ENDING'))
   const decide = () => {
     nestSetup()
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
@@ -354,6 +395,23 @@ export function runSim(opts: SimOpts = {}) {
       }
     }
     g.setBlueprint(bp)
+    // Chapter V: lay the nodes out on the richest ley configuration the line cap allows.
+    if (g.leyOpen()) {
+      const cap = Math.floor(g.stats.get('ley.lines'))
+      const gens = bp.nodes.filter(n => n.type === 'sigil').map(n => n.id)
+      const aux = bp.nodes.filter(n => n.type !== 'sigil').map(n => n.id)
+      const sig = `${cap}:${gens.length}:${aux.length}`
+      if (sig !== leySig) {
+        leySig = sig
+        const lay = bestLayout(cap, gens.length + aux.length)
+        if (lay) {
+          const pos: Record<string, { x: number; y: number }> = {}
+          ;[...gens, ...aux].forEach((id, i) => { pos[id] = lay.pts[i] })
+          g.setLey({ pos, lines: lay.lines })
+          log(`ley ${lay.id} lines=${lay.lines.length}/${cap} mean=${g.ley().mean.toFixed(2)} named=${g.ley().named.join('+')} seal×${g.leySealFactor().toFixed(2)}`)
+        }
+      }
+    }
     // Purchases
     for (const id of RESEARCH_ORDER) if (g.researchReady(id)) g.research(id)
     // Deepening: cheapest level first while it stays small next to the next main research.
@@ -413,12 +471,68 @@ export function runSim(opts: SimOpts = {}) {
     // Unity: as soon as it pays; later cycles when the gain is at least half of all seals so far.
     if (g.canUnify()) {
       const gain = g.unityGain()
-      if (gain.gte(g.state.life.sealTotal.mul(0.5).max(1))) { log(`unity +${gain.toString()}`); g.unify(); current = ''; g.state.flags['sim.peak'] = 0 }
+      if (gain.gte(g.state.life.sealTotal.mul(0.35).max(1))) { log(`unity +${gain.toString()}`); g.unify(); current = ''; g.state.flags['sim.peak'] = 0 }
     }
     // Ascension: when the gain is at least half of everything earned so far (min 3).
     if (g.canAscend()) {
       const gain = g.ascendGain()
       if (gain.gte(g.state.life.crownTotal.mul(0.5).max(3))) { g.ascend(); current = '' }
+    }
+    // Album: every 30 minutes, enshrine the strongest eligible library design.
+    if (albumOpen(g) && g.state.life.playTime - albumAt >= 1800) {
+      albumAt = g.state.life.playTime
+      // New works first, choosing the style that blocks the fewest other candidates; otherwise
+      // replace an enshrined work with a stronger version.
+      // A player plans the album as a portfolio: collect every eligible style (best P per signature),
+      // find the largest set whose signatures pairwise share at most one rule (with a Sri Yantra),
+      // retire works outside that set, then enshrine the missing ones or upgrade existing ones.
+      const pool = new Map<string, { did: string; P: number; sig: string[]; yantra: boolean }>()
+      for (const b of [...BUILDERS, ...dynamic]) {
+        if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward || !docs.has(b.id)) continue
+        if (g.state.life.playTime - (unlockedAt.get(b.id) ?? g.state.life.playTime) < (b.delay ?? 0)) { if (!unlockedAt.has(b.id)) unlockedAt.set(b.id, g.state.life.playTime); continue }
+        const key = `alb-${b.id}`
+        let did = byName(key)
+        if (!did) did = g.createDesign(key, docs.get(b.id)!)
+        const c = albumCheck(g, did)
+        if (!c || !c.reqs.filter(r => ['album.req.generator', 'album.req.sig', 'album.req.P'].includes(r.key)).every(r => r.ok)) continue
+        const k = c.sig.slice().sort().join('/')
+        const prev = pool.get(k)
+        if (!prev || c.P > prev.P) pool.set(k, { did, P: c.P, sig: c.sig, yantra: c.named.includes('named.yantra') })
+      }
+      for (const e of g.state.album) {
+        const k = e.sig.slice().sort().join('/')
+        if (!pool.has(k)) pool.set(k, { did: e.did, P: e.P, sig: e.sig, yantra: e.named.includes('named.yantra') })
+      }
+      const rows = [...pool.entries()].map(([k, v]) => ({ k, ...v }))
+      const okPair = (x: string[], y: string[]) => x.filter(r => y.includes(r)).length <= C6ALB.overlap
+      const have = new Set(g.state.album.map(e => e.sig.slice().sort().join('/')))
+      let best: typeof rows = []
+      let bestScore = -1
+      const score = (cur: typeof rows) => cur.length * 1e6 + cur.filter(r => have.has(r.k)).length * 1e3 + cur.reduce((t, r) => t + Math.log10(r.P), 0)
+      const rec = (i: number, cur: typeof rows) => {
+        if (cur.length + (rows.length - i) < best.length) return
+        if (i === rows.length) {
+          if ((cur.some(r => r.yantra) || !rows.some(r => r.yantra)) && cur.length <= albumSlotsOpen(g)) { const sc = score(cur); if (sc > bestScore) { bestScore = sc; best = cur.slice() } }
+          return
+        }
+        if (cur.every(c => okPair(c.sig, rows[i].sig))) { cur.push(rows[i]); rec(i + 1, cur); cur.pop() }
+        rec(i + 1, cur)
+      }
+      rec(0, [])
+      const want = new Set(best.map(r => r.k))
+      if (best.length > g.state.album.length) {
+        for (const e of [...g.state.album]) if (!want.has(e.sig.slice().sort().join('/'))) { unenshrine(g, e.id); log(`album -${e.name}`) }
+        for (const r of best) if (!g.state.album.some(e => e.sig.slice().sort().join('/') === r.k)) {
+          if (enshrine(g, r.did)) log(`album +${g.state.designs[r.did].name} P=${r.P.toFixed(0)} n=${g.state.album.length}`)
+        }
+      } else {
+        // Upgrade: a stronger design of an enshrined style replaces its entry.
+        for (const e of g.state.album) {
+          const r = pool.get(e.sig.slice().sort().join('/'))
+          if (r && r.did !== e.did && r.P > e.P * 1.05) { unenshrine(g, e.id); if (enshrine(g, r.did)) log(`album ~${g.state.designs[r.did].name} P=${r.P.toFixed(0)} n=${g.state.album.length}`); break }
+          if (r && r.did === e.did) { const c = albumCheck(g, e.did); if (c?.ok && c.replaces) { enshrine(g, e.did); break } }
+        }
+      }
     }
     // Stars cheapest first (each chart pays with its own currency).
     const stars = R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost - b.cost)
@@ -436,7 +550,7 @@ export function runSim(opts: SimOpts = {}) {
     if (g.state.life.playTime >= nextSample) {
       nextSample += 1800
       const u = g.state.upgrades
-      samples.push(`${(g.state.life.playTime / 3600).toFixed(1)}h w${g.state.ward} runM=${g.state.run.manaTotal.max(1).log10().toFixed(1)} dust=${g.state.res.stardust.max(1).log10().toFixed(1)} dustTot=${g.state.life.stardustTotal.max(1).log10().toFixed(1)} forge=${u['f.fire'] ?? 0}/${u['f.cap'] ?? 0}/${u['f.k'] ?? 0} k=${g.stats.get('k').toFixed(2)} P=${g.bestDesignP().toFixed(1)} stars=${g.state.stars.length} crown=${g.state.life.crownTotal.toString()} reforges=${g.state.life.reforges} aether=${g.state.res.aether.max(1).log10().toFixed(1)} seal=${g.state.life.sealTotal.toString()} un=${g.state.life.unities} design=${current}`)
+      samples.push(`${(g.state.life.playTime / 3600).toFixed(1)}h w${g.state.ward} ins=${(g.state.res.insight ?? new Decimal(0)).max(1).log10().toFixed(1)} alb=${g.state.album.length} runM=${g.state.run.manaTotal.max(1).log10().toFixed(1)} dust=${g.state.res.stardust.max(1).log10().toFixed(1)} dustTot=${g.state.life.stardustTotal.max(1).log10().toFixed(1)} forge=${u['f.fire'] ?? 0}/${u['f.cap'] ?? 0}/${u['f.k'] ?? 0} k=${g.stats.get('k').toFixed(2)} P=${g.bestDesignP().toFixed(1)} stars=${g.state.stars.length} crown=${g.state.life.crownTotal.toString()} reforges=${g.state.life.reforges} aether=${g.state.res.aether.max(1).log10().toFixed(1)} seal=${g.state.life.sealTotal.toString()} un=${g.state.life.unities} ley=${g.leyOpen() ? g.ley().mean.toFixed(1) + "/" + Math.floor(g.stats.get("ley.lines")) : "-"} design=${current}`)
     }
     for (const [k, th] of [['mana 1e3', 1e3], ['mana 1e4', 1e4], ['mana 1e5', 1e5], ['mana 1e6', 1e6]] as const) {
       if (!milestones[k] && g.state.run.manaTotal.gte(th) && g.state.life.reforges === 0) { milestones[k] = g.state.life.playTime; log(k) }

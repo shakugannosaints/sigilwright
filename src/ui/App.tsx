@@ -1,3 +1,5 @@
+import { LeyMap } from './ley/LeyMap'
+import { Album } from './album/Album'
 import { useEffect } from 'react'
 import { useUI } from './store'
 import { applyOffline, onGameReplaced, onOfflineReport, startLoop, type OfflineReport } from './runtime'
@@ -71,6 +73,8 @@ export function App() {
         {view === 'title' && <Title />}
         {view === 'blueprint' && <Blueprint />}
         {view === 'studio' && <Studio />}
+        {view === 'ley' && <LeyMap />}
+        {view === 'album' && <Album />}
         {view === 'codex' && <Codex />}
         {view === 'stars' && <Stars />}
       </main>

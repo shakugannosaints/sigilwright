@@ -1,3 +1,4 @@
+import type { LeyState } from '../ley/ley'
 import type Decimal from 'break_eternity.js'
 import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph/types'
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
@@ -19,6 +20,9 @@ export interface Design {
   updated: number
 }
 
+/** One enshrined work: a frozen snapshot of a generator design and its style signature. */
+export interface AlbumEntry { id: string; did: string; name: string; doc: SigilDoc; P: number; sig: string[]; named: string[]; at: number }
+
 export interface GameState {
   schema: number
   created: number
@@ -38,6 +42,8 @@ export interface GameState {
     crownTotal: Decimal
     /** Unity resets performed (chapter IV). */
     unities: number
+    /** Lowest precision floor ever reached (the rewrite «恒精» holds the floor at this record). */
+    precisionBest: number
     /** Seals earned across all unities. */
     sealTotal: Decimal
   }
@@ -51,6 +57,10 @@ export interface GameState {
   designs: Record<string, Design>
   designOrder: string[]
   blueprint: Blueprint
+  /** Ley map (chapter V): node positions and ley lines; kept through every reset. */
+  ley: LeyState
+  /** Album (chapter VI): enshrined works, snapshots kept through every reset. */
+  album: AlbumEntry[]
   stars: string[]
   named: Record<string, number>
   familiars: Record<string, boolean>
@@ -130,7 +140,7 @@ export interface ResearchDef {
 }
 
 /** Star-chart skies: stardust constellations I–III and the crown ring (crowns). */
-export type StarSky = 'I' | 'II' | 'III' | 'IV' | 'crown'
+export type StarSky = 'I' | 'II' | 'III' | 'IV' | 'V' | 'crown'
 
 export interface StarDef {
   id: string
@@ -204,6 +214,8 @@ export interface NodeEnv {
   analysis?: SigilAnalysis
   /** Resonance exponent k. */
   k: number
+  /** Ley-map multiplier for generator output (chapter V). */
+  ley?: number
 }
 
 export interface NodeTypeDef {

@@ -96,7 +96,7 @@ describe('chapter IV economy', () => {
     const g = new Game(s)
     const b = sealBonus(4)
     expect(g.stats.get('output.mul')).toBeCloseTo(base * b.output, 6)
-    expect(b.crown).toBeCloseTo(3, 6)
+    expect(b.crown).toBeCloseTo(1 + 1.5 * Math.log2(1 + BAL.ch4.sealMul * 4), 6)
   })
   it('from ward IV the best curve generator multiplies ascension crowns', () => {
     const g = new Game(ward4())
@@ -132,5 +132,21 @@ describe('chapter IV economy', () => {
     for (const r of [0.4, 0.5, 0.6]) e = addShape(e, 'circle', { cx: 0, cy: 0, r }).doc
     const e6 = line(analyze(e, withTune({})), 'st.echo')!, e7 = line(analyze(e, withTune({ 'st.echo.decay': 0.1 })), 'st.echo')!
     expect(e7.mul!).toBeGreaterThan(e6.mul!)
+  })
+  it('«恒精» holds the precision floor at the lowest record through unity', () => {
+    const s = ward4()
+    s.upgrades['u.precision'] = 2
+    const g = new Game(s)
+    const low = g.precision()
+    expect(s.life.precisionBest).toBeCloseTo(low, 9)
+    g.bestCurveP = () => 1e4
+    g.unify()
+    expect(g.precision()).toBeGreaterThan(low)
+    expect(R.upgrades.must('rw.fine').visible(g.state)).toBe(false)
+    g.state.life.unities = 2
+    expect(R.upgrades.must('rw.fine').visible(g.state)).toBe(true)
+    g.state.upgrades['rw.fine'] = 1
+    g.invalidate('stats')
+    expect(g.precision()).toBeCloseTo(low, 9)
   })
 })

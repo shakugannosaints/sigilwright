@@ -1,0 +1,164 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import '../src/content'
+import { R } from '../src/core/registry'
+import { Game } from '../src/core/economy/game'
+import { deserialize } from '../src/core/save/save'
+import { analyzeLey, lineCross, type LeyLine, type LeyPoint, type LeyVec } from '../src/core/ley/ley'
+
+const ctx = { tol: 0.02, maxLines: 20, tune: (_k: string, f: number) => f }
+const P = (id: string, x: number, y: number, gen = true): LeyPoint => ({ id, x, y, gen })
+const through = (id: string, a: LeyVec, b: LeyVec): LeyLine => ({ id, a: { x: a.x, y: a.y }, b: { x: b.x, y: b.y } })
+const run = (pts: LeyPoint[], lines: LeyLine[], c = ctx) => analyzeLey(pts, lines, c, R.leyRules.all(), R.leyNamed.all())
+const X = (a: LeyVec, b: LeyVec, c: LeyVec, d: LeyVec) => lineCross(through('', a, b), through('', c, d))!
+
+/** Pappus: A1..A3 on one line, B1..B3 on another; the three cross points are collinear. */
+export function pappus(): { pts: LeyPoint[]; lines: LeyLine[] } {
+  const A = [{ x: -0.6, y: -0.45 }, { x: -0.1, y: -0.5 }, { x: 0.5, y: -0.56 }]
+  const B = [{ x: -0.5, y: 0.5 }, { x: 0.05, y: 0.45 }, { x: 0.6, y: 0.4 }]
+  const C3 = X(A[0], B[1], A[1], B[0]), C2 = X(A[0], B[2], A[2], B[0]), C1 = X(A[1], B[2], A[2], B[1])
+  const pts = [...A.map((p, i) => P(`a${i}`, p.x, p.y)), ...B.map((p, i) => P(`b${i}`, p.x, p.y)), P('c1', C1.x, C1.y), P('c2', C2.x, C2.y), P('c3', C3.x, C3.y)]
+  const lines = [
+    through('A', A[0], A[2]), through('B', B[0], B[2]),
+    through('l1', A[0], B[1]), through('l2', A[1], B[0]), through('l3', A[0], B[2]),
+    through('l4', A[2], B[0]), through('l5', A[1], B[2]), through('l6', A[2], B[1]),
+    through('C', C1, C3),
+  ]
+  return { pts, lines }
+}
+
+describe('ley map geometry', () => {
+  it('a line through three nodes is active and multiplies each of them', () => {
+    const pts = [P('a', -0.5, 0), P('b', 0, 0), P('c', 0.5, 0), P('d', 0, 0.5)]
+    const a = run(pts, [through('l', pts[0], pts[2])])
+    expect(a.model.active.length).toBe(1)
+    expect(a.mul.a).toBeCloseTo(1.4, 6)
+    expect(a.mul.d).toBe(1)
+  })
+  it('two nodes make a dormant line; lines past the capacity stay dormant', () => {
+    const pts = [P('a', -0.5, 0), P('b', 0.5, 0), P('c', 0, 0.5), P('d', 0.1, 0.5), P('e', 0.2, 0.5)]
+    const a = run(pts, [through('l', pts[0], pts[1]), through('m', pts[2], pts[4])], { ...ctx, maxLines: 1 })
+    expect(a.model.active.length).toBe(0)
+    expect(a.model.lines[1].dormant).toBe(true)
+  })
+  it('a redrawn line through the same nodes counts once', () => {
+    const pts = [P('a', -0.5, 0), P('b', 0, 0), P('c', 0.5, 0)]
+    const a = run(pts, [through('l', pts[0], pts[2]), through('m', pts[1], pts[2])])
+    expect(a.model.active.length).toBe(1)
+  })
+  it('spacing in ratio 2 along a line adds the ratio bonus', () => {
+    const pts = [P('a', -0.6, 0), P('b', -0.2, 0), P('c', 0.6, 0)]
+    const a = run(pts, [through('l', pts[0], pts[2])])
+    expect(a.hits.map(h => h.rule)).toContain('ley.ratio')
+    expect(a.mul.a).toBeCloseTo(1.4 * 1.5, 6)
+  })
+  it('the complete quadrilateral: four lines, six crossing nodes', () => {
+    const L = [through('p', { x: -0.8, y: -0.3 }, { x: 0.8, y: -0.1 }), through('q', { x: -0.6, y: -0.8 }, { x: 0.2, y: 0.8 }), through('r', { x: 0.6, y: -0.8 }, { x: -0.2, y: 0.8 }), through('s', { x: -0.8, y: 0.35 }, { x: 0.8, y: 0.2 })]
+    const pts: LeyPoint[] = []
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { const c = lineCross(L[i], L[j])!; pts.push(P(`x${i}${j}`, c.x, c.y)) }
+    const a = run(pts, L)
+    expect(a.model.active.length).toBe(4)
+    expect(a.named).toContain('quad')
+    expect(a.mul.x01).toBeCloseTo(1.4 * 1.4 * 1.5 * 1.3, 6)
+  })
+  it('the 3 × 3 well-field is recognised', () => {
+    const pts: LeyPoint[] = []
+    for (const x of [-0.5, 0, 0.5]) for (const y of [-0.5, 0, 0.5]) pts.push(P(`${x},${y}`, x, y))
+    const g = (x: number, y: number) => ({ x, y })
+    const lines = [
+      through('r1', g(-0.5, -0.5), g(0.5, -0.5)), through('r2', g(-0.5, 0), g(0.5, 0)), through('r3', g(-0.5, 0.5), g(0.5, 0.5)),
+      through('c1', g(-0.5, -0.5), g(-0.5, 0.5)), through('c2', g(0, -0.5), g(0, 0.5)), through('c3', g(0.5, -0.5), g(0.5, 0.5)),
+      through('d1', g(-0.5, -0.5), g(0.5, 0.5)), through('d2', g(-0.5, 0.5), g(0.5, -0.5)),
+    ]
+    const a = run(pts, lines)
+    expect(a.model.active.length).toBe(8)
+    expect(a.named).toEqual(expect.arrayContaining(['quad', 'grid']))
+    expect(a.named).not.toContain('pappus')
+    expect(a.model.degree.get('0,0')).toBe(4)
+  })
+  it('Pappus 9₃: nine lines, three through every node', () => {
+    const { pts, lines } = pappus()
+    for (const p of pts) expect(Math.hypot(p.x, p.y)).toBeLessThan(1)
+    const a = run(pts, lines)
+    expect(a.model.active.length).toBe(9)
+    for (const p of pts) expect(a.model.degree.get(p.id)).toBe(3)
+    expect(a.named).toContain('pappus')
+    expect(a.mean).toBeGreaterThan(8)
+  })
+  it('Desargues 10₃: two triangles in perspective', () => {
+    const O = { x: 0, y: 0.75 }
+    const A = { x: -0.55, y: -0.35 }, B = { x: 0.05, y: -0.6 }, C = { x: 0.6, y: -0.3 }
+    const k = (p: LeyVec, t: number) => ({ x: O.x + (p.x - O.x) * t, y: O.y + (p.y - O.y) * t })
+    const A2 = k(A, 0.55), B2 = k(B, 0.4), C2 = k(C, 0.7)
+    const Pp = X(A, B, A2, B2), Q = X(B, C, B2, C2), Rr = X(C, A, C2, A2)
+    let pts = [P('o', O.x, O.y), P('a', A.x, A.y), P('b', B.x, B.y), P('c', C.x, C.y), P('a2', A2.x, A2.y), P('b2', B2.x, B2.y), P('c2', C2.x, C2.y), P('p', Pp.x, Pp.y), P('q', Q.x, Q.y), P('r', Rr.x, Rr.y)]
+    const s = 0.95 / Math.max(...pts.map(p => Math.hypot(p.x, p.y)))
+    pts = pts.map(p => ({ ...p, x: p.x * s, y: p.y * s }))
+    const at = (id: string) => pts.find(p => p.id === id)!
+    const pairs = [['o', 'a'], ['o', 'b'], ['o', 'c'], ['a', 'b'], ['a2', 'b2'], ['b', 'c'], ['b2', 'c2'], ['c', 'a'], ['c2', 'a2'], ['p', 'q']]
+    const a = run(pts, pairs.map(([u, v], i) => through(`d${i}`, at(u), at(v))), { ...ctx, tol: 0.01 })
+    expect(a.model.active.length).toBe(10)
+    expect(a.named).toContain('desargues')
+  })
+})
+
+describe('ley map in the economy', () => {
+  const fixture = () => deserialize(readFileSync('tests/fixtures/sim/ch4_120h.txt', 'utf8'))
+  it('opens at ward V with research, multiplies generator output, and scales unity seals', () => {
+    const s = fixture()
+    const g = new Game(s)
+    expect(g.leyOpen()).toBe(false)
+    s.ward = 5
+    s.research.push('r.ley')
+    g.invalidate('stats')
+    expect(g.leyOpen()).toBe(true)
+    const gens = g.leyPoints().filter(p => p.gen)
+    expect(gens.length).toBeGreaterThanOrEqual(3)
+    const before = g.flow.produce.mana ?? 0
+    const pos: Record<string, { x: number; y: number }> = {}
+    gens.slice(0, 3).forEach((p, i) => { pos[p.id] = { x: -0.5 + 0.5 * i, y: 0 } })
+    g.setLey({ pos, lines: [{ id: 'l1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
+    expect(g.ley().model.active.length).toBe(1)
+    expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.4, 6)
+    expect(g.flow.produce.mana ?? 0).toBeGreaterThan(before)
+    expect(g.leySealFactor()).toBeGreaterThan(1)
+  })
+  it('the ley map is kept through unity', () => {
+    const s = fixture()
+    s.ward = 5
+    s.research.push('r.ley')
+    s.ley = { pos: { n1: { x: 0.1, y: 0.2 } }, lines: [{ id: 'l', a: { x: 0, y: 0 }, b: { x: 1, y: 0 } }] }
+    s.life.crownTotal = new (s.life.crownTotal.constructor as any)(1e6)
+    const g = new Game(s)
+    g.bestCurveP = () => 1e5
+    expect(g.unify().gt(0)).toBe(true)
+    expect(g.state.ley.lines.length).toBe(1)
+    expect(g.state.ley.pos.n1.x).toBe(0.1)
+    expect(g.hasResearch('r.ley')).toBe(true)
+  })
+  it('ward V asks for lifetime seals and unities', () => {
+    const w = R.wardTiers.all().find(t => t.tier === 5)!
+    const s = fixture()
+    s.ward = 4
+    const g = new Game(s)
+    const req = w.requirements(g)
+    expect(req.map(r => r.key)).toEqual(['ward.req.sealTotal', 'ward.req.unities'])
+    expect(req.every(r => r.ok)).toBe(true)
+  })
+})
+
+import { bestLayout } from '../tools/simulator/ley_layouts'
+describe('simulator ley layouts', () => {
+  const mk = (cap: number, n: number) => {
+    const lay = bestLayout(cap, n)!
+    const pts = lay.pts.map((p, i) => P(`p${i}`, p.x, p.y))
+    return { lay, a: run(pts, lay.lines, { ...ctx, tol: 0.01 }) }
+  }
+  it.each([[4, 7, 'quad'], [8, 10, 'grid'], [9, 11, 'pappus'], [10, 12, 'desargues']] as const)('cap %i with %i nodes → %s', (cap, n, id) => {
+    const { lay, a } = mk(cap, n)
+    expect(lay.id).toBe(id)
+    expect(a.named).toContain(id)
+    expect(a.model.active.length).toBe(lay.lines.length)
+    for (const p of lay.pts) expect(Math.hypot(p.x, p.y)).toBeLessThanOrEqual(1)
+  })
+})

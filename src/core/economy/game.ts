@@ -1,3 +1,4 @@
+import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState } from '../ley/ley'
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { EventBus } from '../events/bus'
@@ -11,6 +12,9 @@ import { newState } from './state'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 
 export interface GameEvents extends Record<string, unknown> {
+  'album:enshrine': { id: string }
+  ending: { at: number }
+  'ley:named': { id: string }
   change: void
   tick: number
   'rule:mastered': { rule: string; via: 'explore' | 'research' }
@@ -39,6 +43,7 @@ export class Game {
   private _stats?: StatSheet
   private _ctx?: AnalyzeContext
   private _ctxKey = ''
+  private _ley?: LeyAnalysis
   private _flow?: FlowSolution
   private cache = new Map<string, { key: string; a: SigilAnalysis }>()
   private famTimer = 0
@@ -99,7 +104,7 @@ export class Game {
       }
       this._ctx = {
         capacity: st.get('capacity'),
-        precision: st.get('precision'),
+        precision: this.precision(),
         symCap: st.get('symCap'),
         junctionCap: st.get('junctionCap'),
         wardTier: this.state.ward,
@@ -115,6 +120,7 @@ export class Game {
   invalidate(what: 'stats' | 'flow' = 'stats'): void {
     if (what === 'stats') { this._stats = undefined; this._ctx = undefined }
     this._flow = undefined
+    this._ley = undefined
     this.bus.emit('change', undefined)
   }
 
@@ -244,7 +250,10 @@ export class Game {
     if (node.type === 'sigil' && node.design) {
       let a = this.analysisFor(node.design)
       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
+      // «地镜»: amplifiers on the ley map take the node's multiplier on their gain.
+      if (a && a.kind === 'amplifier' && this.leyOpen() && this.stats.get('ley.lens') >= 1) a = { ...a, m: a.m * (this.ley().mul[node.id] ?? 1) }
       env.analysis = a
+      if (a?.kind === 'generator' && this.leyOpen()) env.ley = this.ley().mul[node.id] ?? 1
     }
     return env
   }
@@ -351,6 +360,7 @@ export class Game {
     if (sky === 'II') return this.state.ward >= 2
     if (sky === 'III') return this.state.ward >= 3
     if (sky === 'IV') return this.state.ward >= 4
+    if (sky === 'V') return this.state.ward >= 5
     return this.state.life.ascensions > 0 || this.state.res.crown?.gt(0)
   }
 
@@ -403,6 +413,12 @@ export class Game {
   }
 
   // ── Ascension ───────────────────────────────────────────────
+  /** Effective precision floor: records the lowest raw floor reached; with «恒精» (stat precision.keep) the floor holds at that record. */
+  precision(): number {
+    const raw = this.stats.get('precision')
+    if (raw < this.state.life.precisionBest) this.state.life.precisionBest = raw
+    return R.stats.has('precision.keep') && this.stats.get('precision.keep') >= 1 ? Math.min(raw, this.state.life.precisionBest) : raw
+  }
   ascendGain(): Decimal {
     const g = R.prestige.get('ascend')?.gain(this.state, this.stats) ?? new Dec(0)
     const f = this.crownCurveFactor()
@@ -439,7 +455,45 @@ export class Game {
 
   // ── Unity (chapter IV) ──────────────────────────────────────
   unityGain(): Decimal {
-    return R.prestige.get('unity')?.gain(this.state, this.stats) ?? new Dec(0)
+    const base = R.prestige.get('unity')?.gain(this.state, this.stats) ?? new Dec(0)
+    const f = this.leySealFactor()
+    return f > 1 ? base.mul(f).floor() : base
+  }
+  // ── Ley map (chapter V) ──
+  leyOpen(): boolean {
+    return R.stats.has('ley.lines') && this.state.ward >= 5 && this.hasResearch('r.ley')
+  }
+  /** Every blueprint node is a ley point; active generator sigils receive the multiplier. */
+  leyPoints(): LeyPoint[] {
+    const nodes = this.state.blueprint.nodes
+    const active = this.activeSigilNodes()
+    return nodes.map((n, i) => {
+      const p = this.state.ley.pos[n.id] ?? defaultLeyPos(i, nodes.length)
+      const gen = n.type === 'sigil' && active.has(n.id) && !!n.design && this.analysisFor(n.design)?.kind === 'generator'
+      return { id: n.id, x: p.x, y: p.y, gen }
+    })
+  }
+  leyCtx(): LeyCtx {
+    const ctx = this.ctx()
+    return { tol: this.stats.get('ley.tol'), maxLines: Math.floor(this.stats.get('ley.lines')), tune: ctx.tune }
+  }
+  ley(): LeyAnalysis {
+    if (!this._ley) {
+      this._ley = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+      for (const id of this._ley.named) {
+        if (!this.state.flags[`ley.${id}`]) { this.state.flags[`ley.${id}`] = 1; this.bus.emit('ley:named', { id }) }
+      }
+    }
+    return this._ley
+  }
+  setLey(ley: LeyState): void {
+    this.state.ley = clone(ley)
+    this.invalidate('flow')
+  }
+  /** From ward V, unity seals × (1 + log₂ of the mean generator ley multiplier). */
+  leySealFactor(): number {
+    if (!this.leyOpen()) return 1
+    return 1 + Math.log2(Math.max(1, this.ley().mean)) * this.stats.get('seal.ley')
   }
   canUnify(): boolean {
     const layer = R.prestige.get('unity')
@@ -803,4 +857,10 @@ export class Game {
 /** Design quality P: total output for generators, (m − 1) × T for amplifiers. */
 export function designP(a: SigilAnalysis): number {
   return a.kind === 'generator' ? a.total : Math.max(0, a.m - 1) * a.T
+}
+
+/** Default ley position: nodes spread on a ring until the player moves them. */
+export function defaultLeyPos(i: number, n: number): { x: number; y: number } {
+  const a = Math.PI / 2 - (2 * Math.PI * i) / Math.max(1, n)
+  return { x: 0.72 * Math.cos(a), y: 0.72 * Math.sin(a) }
 }

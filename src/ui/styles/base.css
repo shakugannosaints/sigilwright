@@ -185,3 +185,10 @@ input, textarea, select { font: inherit; color: inherit; }
 
 /* Reduced motion */
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+
+/* Draggable canvas (kit/PanCanvas) */
+.pan-canvas { position: relative; overflow: hidden; cursor: grab; touch-action: none; }
+.pan-canvas.grabbing { cursor: grabbing; user-select: none; }
+.pan-canvas.grabbing * { cursor: grabbing !important; }
+.pan-content { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.pan-home { position: absolute; right: 14px; bottom: 14px; gap: 6px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(6px); }

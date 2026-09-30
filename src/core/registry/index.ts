@@ -5,6 +5,7 @@ import type {
 } from '../economy/types'
 import type { CommandDef } from '../commands/types'
 import type { GuideStepDef } from '../guide/types'
+import type { LeyNamedDef, LeyRuleDef } from '../ley/ley'
 
 /** All content registries. Content modules call the define* helpers; core systems read from R. */
 export const R = {
@@ -26,6 +27,8 @@ export const R = {
   guide: new Registry<GuideStepDef>('guide step'),
   trials: new Registry<TrialDef>('trial'),
   wardTiers: new Registry<WardTierDef>('ward tier'),
+  leyRules: new Registry<LeyRuleDef>('ley rule'),
+  leyNamed: new Registry<LeyNamedDef>('ley configuration'),
 }
 
 export const definePrimitive = (d: PrimitiveDef) => R.primitives.register(d)
@@ -46,6 +49,8 @@ export const defineTechnique = (d: TechniqueDef) => R.techniques.register(d)
 export const defineGuideStep = (d: GuideStepDef) => R.guide.register(d)
 export const defineTrial = (d: TrialDef) => R.trials.register(d)
 export const defineWardTier = (d: WardTierDef) => R.wardTiers.register(d)
+export const defineLeyRule = (d: LeyRuleDef) => R.leyRules.register(d)
+export const defineLeyNamed = (d: LeyNamedDef) => R.leyNamed.register(d)
 
 /** Validate cross-references between registered content. Returns a list of problems. */
 export function validateRegistry(): string[] {

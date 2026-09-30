@@ -16,7 +16,7 @@ import type { StarSky } from '../../core/economy/types'
 type Sky = StarSky
 const W = 1000, H = 600
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
-const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', crown: 'crown' }
+const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', V: 'stardust', crown: 'crown' }
 
 function logProgress(v: Decimal, goal: Decimal) {
   return Math.min(1, v.max(1).log10().toNumber() / Math.max(1e-9, goal.log10().toNumber()))
@@ -218,7 +218,7 @@ export function Stars() {
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const skies = (['I', 'II', 'III', 'IV', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
+  const skies = (['I', 'II', 'III', 'IV', 'V', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
   const [pick, setPick] = useState<Sky | null>(null)
   const work = skies.filter(k => k !== 'crown')
   const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'

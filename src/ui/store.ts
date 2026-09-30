@@ -3,8 +3,8 @@ import { useEffect, useReducer } from 'react'
 import { game, onGameReplaced } from './runtime'
 import type { NumberFormat } from '../core/math/format'
 
-export type View = 'title' | 'blueprint' | 'studio' | 'codex' | 'stars'
-export type Modal = null | { kind: 'settings' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'import-design' }
+export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
+export type Modal = null | { kind: 'settings' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'import-design' } | { kind: 'ending' }
 
 export interface Settings {
   music: number

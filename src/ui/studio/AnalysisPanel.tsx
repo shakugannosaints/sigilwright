@@ -170,7 +170,7 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
           <span className="an-stat"><Icon name="studio" size={13} /> <span className="mono">{a.shapesActive}/{a.shapesTotal}</span></span>
         </Tip>
         <Tip content={<TipBody title={t('stat.precision')} body={t('studio.precision.help')} />}>
-          <span className="an-stat"><Icon name="precision" size={13} /> <span className="mono">{fmtPct(game.stats.get('precision'))}</span></span>
+          <span className="an-stat"><Icon name="precision" size={13} /> <span className="mono">{fmtPct(game.precision())}</span></span>
         </Tip>
         <Tip content={<TipBody title={t('stat.symCap')} body={t('studio.symcap.help')} />}>
           <span className="an-stat"><Icon name="symcap" size={13} /> <span className="mono">{a.symmetry.n}/{game.stats.get('symCap')}</span></span>

@@ -223,6 +223,28 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   )
 }
 
+function EndingModal({ onClose }: { onClose: () => void }) {
+  const s = game.state
+  return (
+    <Shell title={t('ending.title')} onClose={onClose}>
+      <div className="ending">
+        <svg className="ending-mark" viewBox="-1 -1 2 2" aria-hidden>
+          <circle r={0.96} />
+          <path d="M0 -0.82L0.62 0.36H-0.62Z" />
+          <path d="M0 0.82L-0.62 -0.36H0.62Z" />
+          <circle r={0.06} />
+        </svg>
+        <p>{t('ending.body')}</p>
+        <div className="ending-stats mono">
+          <span>{t('ending.time', { t: fmtDuration(s.life.playTime * 1000) })}</span>
+          <span>{t('ending.works', { n: s.album.length })}</span>
+        </div>
+      </div>
+      <div className="modal-acts"><button className="btn primary" onClick={onClose}>{t('ending.continue')}</button></div>
+    </Shell>
+  )
+}
+
 export function Modals() {
   const m = useUI(s => s.modal)
   const close = () => useUI.getState().setModal(null)
@@ -232,5 +254,6 @@ export function Modals() {
   if (m.kind === 'share') return <ShareModal designId={m.designId} onClose={close} />
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
+  if (m.kind === 'ending') return <EndingModal onClose={close} />
   return null
 }

@@ -19,6 +19,7 @@ defineStat({ id: 'seal.mul', base: 1, nameKey: 'stat.seal' })
 defineStat({ id: 'unity.designP', base: C4.unity.designP })
 defineStat({ id: 'keep.unity.skyI', base: 0 })
 defineStat({ id: 'crown.curveDiv', base: C4.crownCurveDiv })
+defineStat({ id: 'precision.keep', base: 0 })
 
 // ── Ward tier IV ────────────────────────────────────────────────
 defineWardTier({
@@ -103,11 +104,11 @@ definePrestigeLayer({
 })
 
 /** Every seal ever earned strengthens every later cycle. */
-export const sealBonus = (seals: number) => ({
-  output: (1 + C4.sealMul * seals) ** 1.5,
-  dust: (1 + C4.sealMul * seals) ** 1.5,
-  crown: 1 + 0.5 * seals,
-})
+// Logarithmic in seals: matches the linear form near a dozen seals and keeps unity cycles from compounding.
+export const sealBonus = (seals: number) => {
+  const l = Math.log2(1 + C4.sealMul * seals)
+  return { output: (1 + l) ** 2.5, dust: (1 + l) ** 2.5, crown: 1 + 1.5 * l }
+}
 Game.modHooks.push(g => {
   const n = g.state.life.sealTotal?.toNumber?.() ?? 0
   if (n <= 0) return []
@@ -132,6 +133,8 @@ rewrite('rw.cap', 'capacity', 1, L => (L ? m('capacity', 'add', 4 * L, 'rw.cap')
 rewrite('rw.petal', 'rose', 2, L => (L ? m('tune.rw.petal', 'add', 1, 'rw.petal') : []), L => ({ cur: L ? '2' : '1', next: '2' }), 1, 1, 4)
 rewrite('rw.lock', 'cycloid', 2, L => (L ? m('tune.rw.lock', 'add', 1, 'rw.lock') : []), flag, 1, 1, 5)
 rewrite('rw.keep', 'star', 2, L => (L ? m('keep.unity.skyI', 'add', 1, 'rw.keep') : []), flag, 1, 1, 6)
+// «恒精»: shown once the player has been through unity twice; priced so it lands after several rebuilds.
+defineUpgrade({ id: 'rw.fine', nameKey: 'up.rw.fine', descKey: 'up.rw.fine.desc', icon: 'precision', group: 'rewrite', currency: 'seal', baseCost: C4.fineCost, growth: 1, max: 1, order: 107, visible: s => s.life.unities >= 2, mods: L => (L ? m('precision.keep', 'add', 1, 'rw.fine') : []), show: flag })
 rewrite('rw.seal', 'seal', 2, L => (L ? m('seal.mul', 'mul', 1.5 ** L, 'rw.seal') : []), L => ({ cur: `×${Number((1.5 ** L).toFixed(2))}`, next: `×${Number((1.5 ** (L + 1)).toFixed(2))}` }), 2, 3, 7)
 rewrite('rw.stream', 'arc', 3, L => (L ? m('tune.rw.stream', 'add', 1, 'rw.stream') : []), L => ({ cur: L ? '√m' : 'm', next: '√m' }), 1, 1, 8)
 rewrite('rw.depth', 'nest', 3, L => (L ? m('sub.depth', 'add', 1, 'rw.depth') : []), L => ({ cur: `+${L}`, next: `+${L + 1}` }), 1, 1, 9)

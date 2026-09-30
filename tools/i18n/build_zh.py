@@ -182,7 +182,8 @@ add('stats.', {'playTime': '游玩时长', 'runTime': '本轮时长', 'reforges'
 add('offline.', {'title': '离线期间', 'capped': '已达时长上限', 'ok': '收下', 'cap': '离线时长上限'})
 add('share.', {'title': '分享码', 'copy': '复制', 'copied': '已复制', 'import': '导入阵图', 'import.placeholder': '粘贴阵图分享码',
  'import.do': '导入', 'import.bad': '请检查分享码是否完整', 'import.done': '已导入「{name}」'})
-add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第四章 · 曲线'})
+add('canvas.', {'home': '复位视图'})
+add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第六章 · 图录'})
 add('toast.', {'aware': '察觉未知共鸣', 'aware.body': '「{name}」已在阵律典中显现', 'mastered': '掌握阵律 · {name}', 'named': '发现具名阵 · {name}',
  'unlock.altar': '灵感石台接入地脉', 'unlock.altar.body': '把元素引入石台，即可提炼灵感、开启研究', 'view': '查看', 'reforge': '重铸完成 · 星尘 +{n}'})
 add('cmd.', {
@@ -580,6 +581,7 @@ add('trial.', {
  'nest': '七笔', 'nest.desc': '用至多 7 个图形绘制一个生成阵，子法阵同样计为一笔。最高品质 P 提高子阵核产出。',
  'pair': '双生', 'pair.desc': '承载固定为 6，绘制恰好含两个阵核的生成阵。最高品质 P 提高星尘收益。',
 })
+add('up.', {'rw.fine': '恒精', 'rw.fine.desc': '精度下限始终保持在你曾经达到的最低纪录：升阶与归一之后，细小的阵核依旧清晰。'})
 add('reforge.', {'help': '重铸把本轮累计魔力换成星尘。阵图库、蓝图、研究、阵律与星图全部保留；星炉升级、玄质与玄质升级同样保留；资源与工坊升级重新开始。'})
 add('ascend.', {
  'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第三星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的「恒星」「次恒」可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。',
@@ -670,6 +672,89 @@ add('star.', {
  's4.gate': '律门', 's4.gate.desc': '律印收益 ×2。',
 })
 add('stars.', {'sky.IV': '第四星座', 'sky.IV.eyebrow': 'Astra · IV', 'sky.IV.short': '曲天'})
+
+# ── v0.8 · Chapter V «地脉» ───────────────────────────────
+add('', {
+ 'nav.ley': '阵位图',
+ 'ley.title': '阵位图',
+ 'ley.help': '蓝图中的每个节点都在阵位图的圆盘上占有一个位置。画出地脉：穿过三个及以上节点的直线会激活，并提高其上生成阵的产出。节点可以拖到地脉的交点上，让一个节点同时位于多条地脉。阵位图在所有重置中保留。',
+ 'ley.mean': '地脉倍率',
+ 'ley.mean.help': '所有生成阵地脉倍率的几何平均值。每个生成阵的产出乘以自身的地脉倍率。',
+ 'ley.seal': '律印',
+ 'ley.seal.help': '归一获得的律印 × (1 + 0.5 × log₂ 地脉倍率)。',
+ 'ley.lines': '地脉',
+ 'ley.lines.help': '可同时生效的地脉数量。按绘制顺序计入；超出的地脉以虚点显示，待上限提高后生效。第五星座与律印改写可以提高上限。',
+ 'ley.active': '{n} 条地脉已激活',
+ 'ley.rules': '地脉律',
+ 'ley.named': '地脉构型',
+ 'ley.named.more': '另有 {n} 种构型等待发现',
+ 'ley.nodes': '生成阵',
+ 'ley.degree': '{n} 线',
+ 'ley.points': '{n} 处',
+ 'ley.tool.move': '移动节点',
+ 'ley.tool.move.help': '拖动节点。靠近地脉交点或地脉时自动吸附。快捷键 V。',
+ 'ley.tool.line': '绘制地脉',
+ 'ley.tool.line.help': '从一点拖到另一点，画出一条贯穿圆盘的地脉。端点吸附节点与交点。点选地脉后可删除，右键地脉直接删除。快捷键 L。',
+ 'ley.tool.delete': '删除地脉',
+ 'ley.tool.delete.help': '删除选中的地脉（Delete）。撤销 Ctrl+Z，重做 Ctrl+Shift+Z。',
+ 'ley.reset.pos': '节点重新环列',
+ 'ley.rule.line': '共线',
+ 'ley.rule.line.desc': '每条激活的地脉：其上每个节点 × (1 + 40% × (节点数 − 2))。一个节点位于多条地脉时逐条相乘。',
+ 'ley.rule.cross': '交汇',
+ 'ley.rule.cross.desc': '位于 n 条激活地脉交点上的节点 × 1.5^(n − 1)。',
+ 'ley.rule.ratio': '间距',
+ 'ley.rule.ratio.desc': '沿一条地脉，相邻两段间距之比为 φ 或 2（误差 2%）时，该地脉上的每个节点获得加成：× (1 + 50% × 命中数 / (节点数 − 2))。',
+ 'ley.named.quad': '完全四线形',
+ 'ley.named.quad.desc': '四条地脉两两相交于六个节点。所有生成阵 ×1.3。',
+ 'ley.named.quad.flavor': '四条线，六个交点——最小的完整对话。',
+ 'ley.named.grid': '井田',
+ 'ley.named.grid.desc': '八条地脉贯穿九个节点（三行、三列与两条对角线）。所有生成阵 ×1.6。',
+ 'ley.named.grid.flavor': '古代的田亩与古代的法阵用的是同一张纸。',
+ 'ley.named.pappus': '帕普斯构型',
+ 'ley.named.pappus.desc': '九个节点、九条地脉，每个节点位于三条地脉。所有生成阵 ×2。',
+ 'ley.named.pappus.flavor': '两条线上各取三点，交叉相连，三个交点必然共线。定理先于地脉一千年。',
+ 'ley.named.desargues': '德萨格构型',
+ 'ley.named.desargues.desc': '十个节点、十条地脉，每个节点位于三条地脉。所有生成阵 ×2.5。',
+ 'ley.named.desargues.flavor': '自一点透视的两个三角形，对应边的交点落在同一条线上。',
+ 'toast.ley.named': '发现地脉构型 · {name}',
+ 'toast.ley.named.body': '所有生成阵 {m}。',
+ 'ward.5': '五阶界环',
+ 'ward.5.desc': '界环晋阶为五阶：开放阵位图、第五星座、地脉研究与新的律印改写。地脉穿过蓝图节点，为生成阵提供乘区，并提高每次归一的律印。晋阶本身保留全部进度。',
+ 'toast.ward.body.5': '阵位图与第五星座已经开放。先在研究中完成「地脉之术」。',
+ 'ward.req.sealTotal': '累计获得 {n} 律印',
+ 'ward.req.unities': '完成 {n} 次归一',
+ 'rs.ley': '地脉之术',
+ 'rs.ley.desc': '开放阵位图：为蓝图节点安排位置，画出直线地脉。穿过三个及以上节点的地脉提高生成阵产出。',
+ 'flavor.rs.ley': '炉子摆在哪里，从来都不是小事。',
+ 'rs.ley2': '地脉延展',
+ 'rs.ley2.desc': '可同时生效的地脉 +2。',
+ 'rs.d.ley.line': '共线精研',
+ 'rs.d.ley.line.desc': '共线的每节点加成提升。',
+ 'rs.d.ley.cross': '交汇精研',
+ 'rs.d.ley.cross.desc': '交汇的底数提升。',
+ 'rs.d.ley.ratio': '间距精研',
+ 'rs.d.ley.ratio.desc': '间距的命中加成提升。',
+ 'stat.ley.lines': '地脉上限',
+ 'up.rw.lines': '改写 · 脉网',
+ 'up.rw.lines.desc': '每级可同时生效的地脉 +2。',
+ 'up.rw.lens': '改写 · 地镜',
+ 'up.rw.lens.desc': '增幅阵同样获得地脉倍率：其倍率 m 乘以自身节点的地脉倍率。',
+})
+add('stars.', {'sky.V': '第五星座', 'sky.V.eyebrow': 'Astra · V', 'sky.V.short': '脉天'})
+add('star.', {
+ 's5.line': '引脉', 's5.line.desc': '共线的每节点加成 +10%。',
+ 's5.lines': '脉络', 's5.lines.desc': '地脉上限 +2。',
+ 's5.cross': '会点', 's5.cross.desc': '交汇底数 +0.1。',
+ 's5.slot': '脉座', 's5.slot.desc': '阵槽 +1。',
+ 's5.k': '脉共鸣', 's5.k.desc': '共鸣指数 k +0.05。',
+ 's5.ratio': '分寸', 's5.ratio.desc': '间距命中加成 +20%。',
+ 's5.lines2': '脉海', 's5.lines2.desc': '地脉上限 +2。',
+ 's5.seal': '脉印', 's5.seal.desc': '地脉对律印的加成系数 +0.25。',
+ 's5.slot2': '脉座 · 二', 's5.slot2.desc': '阵槽 +1。',
+ 's5.dust': '脉尘', 's5.dust.desc': '星尘 ×5。',
+ 's5.crown': '脉冕', 's5.crown.desc': '冕晶 ×2。',
+ 's5.gate': '脉门', 's5.gate.desc': '律印 ×2。',
+})
 add('ward.', {
  '4': '四阶界环', '4.desc': '界环晋阶为四阶：开放圆弧、玫瑰线、内摆线、黄金螺线、第四星座、归一与律印、两项试炼与五条新阵律。从此，最强的曲线生成阵会提高升阶的冕晶收益。晋阶本身保留全部进度。',
  'req.crownTotal': '累计获得 {n} 冕晶',
@@ -699,5 +784,84 @@ for k in ['rs.rotcopy', 'rs.rotcopy.desc', 'rs.concentric', 'rs.concentric.desc'
           'studio.unknownResonance', 'studio.unknownResonance.desc', 'toast.aware', 'toast.aware.body', 'toast.mastered',
           ]:
     D.pop(k, None)
+# ── v0.8 · Chapter VI «图录» ───────────────────────────────
+add('', {
+ 'prim.itri': '等腰三角',
+ 'param.ax': '顶点 x',
+ 'param.ay': '顶点 y',
+ 'rs.itri': '等腰之术',
+ 'rs.itri.desc': '开放等腰三角形：从顶点拖向底角，轴线吸附四分之一转。可自由设定高与底宽，用来构造互锁的三角网。',
+ 'flavor.rs.itri': '把正三角形拉长一点，整片星空就换了一种读法。',
+ 'rule.core.itri': '炎锋',
+ 'rule.core.itri.desc': '每个等腰三角形成为一个炎核，基础 0.1。',
+ 'flavor.rule.core.itri': '顶点指向哪里，火就往哪里去。',
+ 'rule.st.concur': '三线共点',
+ 'rule.st.concur.desc': '三个及以上等腰三角形的边交于同一点时，该点成为共点。每个三角形核心按自身参与的共点数获得加成：× (1 + 25% × 共点数)。',
+ 'hint.rule.st.concur': '让第三个三角形的一条边，恰好穿过另外两个三角形的边交点。',
+ 'flavor.rule.st.concur': '两条线相交是偶然，三条线交于一点是设计。',
+ 'rule.st.coaxis': '同轴',
+ 'rule.st.coaxis.desc': '顶点朝向相反、共享同一条轴线的等腰三角形结成对。轴上每一对使该轴所有三角形核心 × (1 + 30%)。',
+ 'hint.rule.st.coaxis': '沿同一条轴线，画一个顶点朝上、一个顶点朝下的三角形。',
+ 'flavor.rule.st.coaxis': '上升与下降共用一根脊柱。',
+ 'rule.st.bindu': '明点',
+ 'rule.st.bindu.desc': '位于至少五个等腰三角形内部的子法阵，按全图共点数获得加成：× (1 + 5% × 共点数)。',
+ 'hint.rule.st.bindu': '在层层三角形最深处，嵌入一个法阵。',
+ 'flavor.rule.st.bindu': '所有的线都在为中心那一点让路。',
+ 'named.yantra': '室利耶陀罗',
+ 'named.yantra.desc': '九个等腰三角形共享一条轴线：四个朝上、五个朝下，全图至少 18 个三线共点。所有生成阵 ×3。',
+ 'flavor.named.yantra': '四与五，上与下，九重三角在一点上彼此成全。',
+ 'flavor.named.yantra.riddle': '九重三角，四上五下，交点愈多愈近完满。',
+ 'rs.d.concur': '共点精研',
+ 'rs.d.concur.desc': '三线共点的每点加成提升。',
+ 'rs.d.coaxis': '同轴精研',
+ 'rs.d.coaxis.desc': '同轴的每对加成提升。',
+ 'ward.6': '六阶界环',
+ 'ward.6.desc': '界环晋阶为六阶：开放等腰三角、四条新阵律与图录。图录收藏风格各异的生成阵，每件作品提高全部产出与律印；收录七件、其中一件为室利耶陀罗，即完成毕业设计。晋阶本身保留全部进度。',
+ 'toast.ward.body.6': '图录已经开放。先在研究中完成「等腰之术」。',
+ 'ward.req.rewrites': '律印改写累计 {n} 级',
+ 'ward.req.leyDesargues': '在阵位图中发现德萨格构型',
+ 'album.goal': '毕业设计：收录 {n} 件作品，其中一件为室利耶陀罗',
+ 'nav.album': '图录',
+ 'album.title': '图录',
+ 'album.help': '图录收藏至多十二件生成阵作品。每件作品的风格由它最强的三条结构阵律决定，并要与每件已收录作品至多共享一条。品质 P 越高，作品带来的倍率越高。作品以快照保存，穿越每一次重置。收录七件作品、其中一件为室利耶陀罗，即完成毕业设计。',
+ 'album.mul': '图录倍率',
+ 'album.mul.help': '1 + 0.25 × Σ log₁₀ P（全部收录作品）。同时作用于产出与律印。',
+ 'album.slots': '{n} / {max} 件',
+ 'album.next': '下一件门槛 P ≥ {n}',
+ 'album.pick': '选择生成阵',
+ 'album.candidate': '候选作品',
+ 'album.sig': '风格',
+ 'album.enshrine': '收录',
+ 'album.replace': '以新版替换',
+ 'album.remove': '移出图录',
+ 'album.clash': '风格相近 · {name}',
+ 'album.empty': '收录第一件作品，图录就此展开。',
+ 'album.at': '收录于 {t}',
+ 'album.req.generator': '作品为生成阵',
+ 'album.req.sig': '具备三条结构阵律',
+ 'album.req.P': '品质 P ≥ {n}',
+ 'album.req.distinct': '与每件已收录作品至多共享一条风格阵律',
+ 'album.req.slot': '图录容量 {n} 件',
+ 'album.req.better': '品质高于已收录版本（P {n}）',
+ 'toast.album': '收录作品 · {name}',
+ 'toast.album.body': '图录倍率 {m}。',
+ 'ending.title': '法阵工学 · 毕业设计',
+ 'ending.body': '七件风格各异的作品与一座室利耶陀罗，共同构成了你的毕业设计。感谢游玩——所有进度都保留在这里，图录还有空位，每一件作品都可以继续打磨。',
+ 'ending.time': '累计游戏时间 {t}',
+ 'ending.works': '图录作品 {n} 件',
+ 'ending.continue': '继续打磨',
+})
+
+# v0.8 · album slots open with lifetime seals
+add('album.', {
+    'slot.sealed': '待启封的图录格',
+    'slot.sealed.help': '累计获得 {n} 律印时开放。每次归一带来的律印都在为图录开辟新的位置。',
+    'slots': '{n} / {max} 件（已开放）',
+    'req.slot': '图录已开放 {n} 格',
+})
+D['album.help'] = D['album.help'].rstrip() + '图录格位随累计律印依次开放。'
+# Every codex page is a draggable canvas.
+for _k in [k for k in D if k.startswith('codex.help.')]:
+    D[_k] = D[_k].rstrip() + '拖动画布即可浏览；滚轮平移，Shift + 滚轮横移，Ctrl + 滚轮缩放。'
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

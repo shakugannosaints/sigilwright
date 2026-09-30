@@ -9,6 +9,7 @@ import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
+import { PanCanvas } from '../kit/PanCanvas'
 import { ruleDesc } from '../kit/ruleText'
 import { ResGlyph } from '../shell/TopBar'
 import { SigilThumb } from '../sigil/render'
@@ -180,7 +181,7 @@ function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; pi
               const deep = deepeningOf(r.id)
               const L = deep ? game.researchLevel(deep.id) : 0
               return (
-                <button key={r.id} className={`cx-rule ${st} ${picked === r.id ? 'picked' : ''}`} onClick={() => onPick(r.id)}>
+                <button key={r.id} data-rule={r.id} className={`cx-rule ${st} ${picked === r.id ? 'picked' : ''}`} onClick={() => onPick(r.id)}>
                   <Icon name={known ? r.icon : 'sigil'} size={20} />
                   <span className="serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</span>
                   <span className={`cx-rule-state ${st}`}>
@@ -324,8 +325,9 @@ export function Codex() {
   const focus = useUI(s => s.codexFocus)
   const [tab, setTab] = useState<Tab>('research')
   const [picked, setPicked] = useState<string | undefined>()
-  const showResearch = (id: string) => { setTab('research'); setPicked(id) }
-  const showRule = (id: string) => { setTab('rules'); setPicked(id) }
+  const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number } | undefined>()
+  const showResearch = (id: string) => { setTab('research'); setPicked(id); setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
+  const showRule = (id: string) => { setTab('rules'); setPicked(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   useEffect(() => {
     if (!focus) return
     const rule = R.rules.get(focus)
@@ -366,13 +368,13 @@ export function Codex() {
           <span className="spacer" />
           <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
-        <div className="cx-body scroll">
+        <PanCanvas className="cx-body" fill={tab !== 'research'} resetKey={tab} focus={focusOn}>
           {tab === 'research' && <ResearchTree onPick={setPicked} picked={picked} fresh={fresh} />}
           {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} fresh={fresh} />}
           {tab === 'techniques' && <Techniques fresh={fresh} />}
           {tab === 'named' && <NamedAtlas fresh={fresh} />}
           {tab === 'trials' && <Trials />}
-        </div>
+        </PanCanvas>
       </div>
       {side && (
         <aside className="cx-side panel">

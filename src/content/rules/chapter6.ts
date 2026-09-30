@@ -1,0 +1,139 @@
+import { defineNamedSigil, defineRule } from '../../core/registry'
+import { polar, type V2 } from '../../core/math/vec'
+import type { Features, FeatureShape, RuleHit } from '../../core/sigil/types'
+import { BAL } from '../economy/balance'
+import { polygonCore } from './cores'
+import { inPolygon } from '../primitives/curves'
+
+// Chapter VI rules (ward tier VI): interlocking triangles. Discovered by drawing.
+const TIER = 6
+const C6 = () => BAL.ch6
+
+const itris = (f: Features) => f.active.filter(s => s.prim === 'itri')
+
+/** Per triangle: the crossing points where edges of three or more distinct triangles meet. */
+export function concurrences(f: Features): { points: V2[]; per: Map<string, number> } {
+  const ids = new Set(itris(f).map(s => s.id))
+  const per = new Map<string, number>()
+  const points: V2[] = []
+  for (const j of f.points) {
+    const who = [...new Set(j.ids)].filter(id => ids.has(id))
+    if (who.length < 3) continue
+    points.push(j.p)
+    for (const id of who) per.set(id, (per.get(id) ?? 0) + 1)
+  }
+  return { points, per }
+}
+
+interface Axis { dir: V2; apex: V2; members: { s: FeatureShape; up: boolean }[] }
+/** Triangles grouped by a shared axis line; `up` marks orientation relative to the group's first. */
+export function axes(f: Features): Axis[] {
+  const tol = Math.max(f.tol, 1e-3) * 2
+  const out: Axis[] = []
+  for (const s of itris(f)) {
+    const p = f.src.get(s.id)!.p
+    const dir = polar(1, p.rot)
+    const apex = { x: p.ax, y: p.ay }
+    const g = out.find(a => {
+      const cross = a.dir.x * dir.y - a.dir.y * dir.x
+      if (Math.abs(cross) > 0.01) return false
+      const v = { x: apex.x - a.apex.x, y: apex.y - a.apex.y }
+      return Math.abs(v.x * a.dir.y - v.y * a.dir.x) <= tol
+    })
+    if (g) g.members.push({ s, up: g.dir.x * dir.x + g.dir.y * dir.y > 0 })
+    else out.push({ dir, apex, members: [{ s, up: true }] })
+  }
+  return out
+}
+
+defineRule({
+  id: 'core.itri', phase: 'core', order: 7, tier: TIER, nameKey: 'rule.core.itri', descKey: 'rule.core.itri.desc',
+  flavorKey: 'flavor.rule.core.itri', icon: 'itri', discovery: 'research', research: 'r.itri',
+  params: ctx => ({ v: ctx.tune('core.itri.v', C6().itriBase) }),
+  evaluate(f, ctx): RuleHit[] {
+    const v = ctx.tune('core.itri.v', C6().itriBase)
+    return itris(f).map(s => ({ newCore: polygonCore(s, 'core.itri', 'fire', v), highlight: [s.id], value: v }))
+  },
+})
+
+defineRule({
+  id: 'st.concur', phase: 'structure', order: 20, tier: TIER, nameKey: 'rule.st.concur', descKey: 'rule.st.concur.desc',
+  flavorKey: 'flavor.rule.st.concur', icon: 'concur', discovery: 'explore', hintKey: 'hint.rule.st.concur',
+  params: ctx => ({ v: ctx.tune('st.concur.per', C6().concur) * 100 }),
+  evaluate(f, ctx): RuleHit[] {
+    const per = ctx.tune('st.concur.per', C6().concur)
+    const { points, per: n } = concurrences(f)
+    if (points.length === 0) return []
+    const hits: RuleHit[] = []
+    for (const k of f.cores) {
+      const c = Math.max(0, ...k.shapeIds.map(id => n.get(id) ?? 0))
+      if (c > 0) hits.push({ core: k.id, mul: 1 + per * c, count: c, value: 1 + per * c, highlight: k.shapeIds, points })
+    }
+    return hits
+  },
+})
+
+defineRule({
+  id: 'st.coaxis', phase: 'structure', order: 21, tier: TIER, nameKey: 'rule.st.coaxis', descKey: 'rule.st.coaxis.desc',
+  flavorKey: 'flavor.rule.st.coaxis', icon: 'yantra', discovery: 'explore', hintKey: 'hint.rule.st.coaxis',
+  params: ctx => ({ v: ctx.tune('st.coaxis.per', C6().coaxis) * 100 }),
+  evaluate(f, ctx): RuleHit[] {
+    const per = ctx.tune('st.coaxis.per', C6().coaxis)
+    const hits: RuleHit[] = []
+    for (const a of axes(f)) {
+      const u = a.members.filter(m => m.up).length
+      const pairs = Math.min(u, a.members.length - u)
+      if (pairs < 1) continue
+      const ids = new Set(a.members.map(m => m.s.id))
+      const m = 1 + per * pairs
+      for (const k of f.cores) if (k.shapeIds.some(id => ids.has(id))) hits.push({ core: k.id, mul: m, count: pairs, value: m, highlight: [...ids] })
+    }
+    return hits
+  },
+})
+
+/** Bindu: a nested sub-sigil enclosed by several triangles draws on every concurrence of the figure. */
+defineRule({
+  id: 'st.bindu', phase: 'structure', order: 22, tier: TIER, nameKey: 'rule.st.bindu', descKey: 'rule.st.bindu.desc',
+  flavorKey: 'flavor.rule.st.bindu', icon: 'sub', discovery: 'explore', hintKey: 'hint.rule.st.bindu',
+  params: ctx => ({ v: ctx.tune('st.bindu.per', C6().bindu.per) * 100, n: C6().bindu.enclose }),
+  evaluate(f, ctx): RuleHit[] {
+    if (f.subCores.length === 0) return []
+    const per = ctx.tune('st.bindu.per', C6().bindu.per)
+    const pts = concurrences(f).points.length
+    if (pts === 0) return []
+    const tris = itris(f)
+    const hits: RuleHit[] = []
+    for (const k of f.subCores) {
+      const around = tris.filter(s => inPolygon(k.center, s.geom.vertices))
+      if (around.length < C6().bindu.enclose) continue
+      const m = 1 + per * pts
+      hits.push({ core: k.id, mul: m, count: pts, value: m, highlight: [...k.shapeIds, ...around.map(s => s.id)] })
+    }
+    return hits
+  },
+})
+
+/** Sri Yantra: nine triangles on one axis (four one way, five the other) with many triple points. */
+export function yantraOf(f: Features): string[] | null {
+  const need = C6().yantra
+  const a = axes(f).find(x => {
+    const u = x.members.filter(m => m.up).length
+    const d = x.members.length - u
+    return Math.min(u, d) >= 4 && Math.max(u, d) >= 5
+  })
+  if (!a) return null
+  if (concurrences(f).points.length < need.points) return null
+  return a.members.map(m => m.s.id)
+}
+
+defineNamedSigil({
+  id: 'named.yantra',
+  nameKey: 'named.yantra',
+  descKey: 'named.yantra.desc',
+  flavorKey: 'flavor.named.yantra',
+  difficulty: 5,
+  bonusKey: 'named.bonus.global',
+  bonus: [{ stat: 'output.mul', op: 'mul', value: 3, source: 'named.yantra' }],
+  detect: yantraOf,
+})
