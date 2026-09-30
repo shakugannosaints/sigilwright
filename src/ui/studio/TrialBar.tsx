@@ -3,6 +3,7 @@ import { designP } from '../../core/economy/game'
 import type { SigilAnalysis } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
 import { t } from '../../i18n'
+import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
 import { useGameChange } from '../store'
 import { useStudio } from './studioStore'
@@ -23,7 +24,6 @@ export function TrialBar({ id, res }: { id: string; res: TrialResult }) {
   const better = !res.issues.length && res.score > record * (1 + 1e-9)
   const rewardNow = game.trialReward(id)
   const rewardNext = better ? game.trialReward(id, res.score) : rewardNow
-  const stat = R.stats.get(def.reward.stat)
   const rules: string[] = []
   if (def.capacity !== undefined) rules.push(t('trial.rule.capacity', { n: def.capacity }))
   if (def.prims) rules.push(t('trial.rule.prims', { list: def.prims.map(p => t(R.primitives.get(p)?.nameKey ?? p)).join('、') }))
@@ -61,7 +61,7 @@ export function TrialBar({ id, res }: { id: string; res: TrialResult }) {
           <span className="mono tr-num">{record > 0 ? `P ${p2(record)}` : '—'}</span>
         </div>
         <div className="tr-col">
-          <span className="eyebrow">{t(stat?.nameKey ?? def.reward.stat)}</span>
+          <span className="eyebrow">{statName(def.reward.stat)}</span>
           <span className="mono tr-num">{fmtMul(rewardNow)}{better && <><span className="dim"> → </span><span className="gold">{fmtMul(rewardNext)}</span></>}</span>
         </div>
         <button className="btn primary tr-go" disabled={!better} onClick={submit}>{t('trial.submit')}</button>

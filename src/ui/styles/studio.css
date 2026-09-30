@@ -61,6 +61,12 @@
 .tool.on .tool-badge { color: var(--gold); }
 .tool-sep { height: 1px; margin: 4px 6px; background: var(--line-soft); }
 .tool-pop { position: absolute; left: 44px; top: 0; display: flex; gap: 2px; padding: 4px; z-index: 6; }
+.tool-group-pop { flex-direction: column; align-items: flex-start; gap: 4px; }
+.tool-pop-row { display: flex; gap: 2px; }
+.tool-pop-row + .tool-pop-row, .tool-group-pop .sub-pick { border-top: 1px solid var(--line-soft); padding-top: 4px; }
+.tool-group-pop .sub-pick { flex-direction: column; align-items: stretch; min-width: 220px; max-height: 260px; overflow-y: auto; }
+.tool-more { position: absolute; right: 3px; top: 3px; width: 0; height: 0; border-left: 4px solid transparent; border-top: 4px solid var(--text-3); }
+.tool.on .tool-more { border-top-color: var(--gold); }
 .tool-var { min-width: 40px; height: 30px; padding: 0 8px; border-radius: var(--r-1); font-size: 11.5px; color: var(--text-1); }
 .tool-var:hover { background: var(--gold-a1); color: var(--text-0); }
 .tool-var.on { color: var(--gold); background: var(--gold-a2); }
@@ -151,7 +157,14 @@
 .an-stat { display: inline-flex; align-items: center; gap: 5px; cursor: default; }
 
 /* ── Trial bar ── */
-.trial-bar { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 160px)); padding: 10px 14px 12px; z-index: 30; }
+/* Trial strip: docked above the stage so the ring stays fully visible. */
+.studio-col { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.trial-bar { flex: none; margin: 10px 12px 0; padding: 8px 14px 10px; z-index: 7; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 18px; align-items: center; }
+.trial-bar .tr-head { grid-column: 1; }
+.trial-bar .tr-rules { grid-column: 2; margin: 0; }
+.trial-bar .tr-score { grid-column: 3; }
+.trial-bar .tr-issues { grid-column: 1 / -1; }
+@media (max-width: 1500px) { .trial-bar { grid-template-columns: minmax(0, 1fr) auto; } .trial-bar .tr-rules { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; } .trial-bar .tr-score { grid-column: 2; grid-row: 1; } }
 .tr-head { display: flex; align-items: center; gap: 8px; color: var(--gold); }
 .tr-name { font-size: 15px; letter-spacing: 0.16em; color: var(--text-0); }
 .tr-rules { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 10px; }

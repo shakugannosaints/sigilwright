@@ -204,10 +204,22 @@ function Canvas() {
   const place = (designId: string, pos?: { x: number; y: number }) => {
     const p = pos ?? rf.screenToFlowPosition({ x: (wrap.current!.getBoundingClientRect().left + wrap.current!.clientWidth / 2), y: wrap.current!.getBoundingClientRect().top + wrap.current!.clientHeight / 2 })
     record()
-    // Land beside, never on top of, an existing node.
-    let x = Math.round(p.x - 110), y = Math.round(p.y - 60)
+    // The node lands fully inside the visible working area (the library floats
+    // over the left edge), beside rather than on top of existing nodes.
+    const W = 230, H = 150, M = 18
+    const pane = wrap.current!.querySelector('.react-flow')?.getBoundingClientRect() ?? wrap.current!.getBoundingClientRect()
+    const tl = rf.screenToFlowPosition({ x: pane.left, y: pane.top })
+    const br = rf.screenToFlowPosition({ x: pane.right, y: pane.bottom })
+    const clampX = (x: number) => Math.round(Math.max(tl.x + M, Math.min(x, Math.max(tl.x + M, br.x - W - M))))
+    const clampY = (y: number) => Math.round(Math.max(tl.y + M, Math.min(y, Math.max(tl.y + M, br.y - H - M))))
     const hit = (ax: number, ay: number) => game.state.blueprint.nodes.some(n => Math.abs(n.x - ax) < 250 && Math.abs(n.y - ay) < 160)
-    for (let i = 0; i < 12 && hit(x, y); i++) x -= 60
+    const x0 = clampX(p.x - W / 2), y0 = clampY(p.y - H / 2)
+    const steps = [[0, 0], [1, 0], [0, 1], [0, -1], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1], [2, 0], [0, 2], [0, -2], [2, 1], [2, -1]]
+    let x = x0, y = y0
+    for (const [dx, dy] of steps) {
+      const cx = clampX(x0 + dx * 260), cy = clampY(y0 + dy * 170)
+      if (!hit(cx, cy)) { x = cx; y = cy; break }
+    }
     if (game.addNode('sigil', x, y, designId)) sfx('place', { tone: 3 })
   }
 

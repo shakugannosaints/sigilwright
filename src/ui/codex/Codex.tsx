@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
-import { fmt, fmtMul } from '../../core/math/format'
+import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { addShape } from '../../core/sigil/ops'
 import { t } from '../../i18n'
+import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -114,6 +115,7 @@ function unlockChips(r: ResearchDef) {
 
 function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) => void }) {
   useTicker(4)
+  const nf = useUI(s => s.settings.numberFormat)
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.research')}</div>
   const r = R.research.must(id)
   if (!game.researchVisible(id)) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim">{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</p></div>
@@ -139,8 +141,8 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
       {eff && (
         <div className="cx-eff mono">
           <span className="dim">{t('codex.level', { l: L, max })}</span>
-          <span className="cx-eff-v">{eff.cur}</span>
-          {!maxed && <><Icon name="chevronRight" size={12} /><span className="cx-eff-v next">{eff.next}</span></>}
+          <span className="cx-eff-v">{tidyNums(eff.cur, nf)}</span>
+          {!maxed && <><Icon name="chevronRight" size={12} /><span className="cx-eff-v next">{tidyNums(eff.next, nf)}</span></>}
         </div>
       )}
       {unlocks.length > 0 && (
@@ -264,7 +266,6 @@ function Trials() {
     <div className="cx-techs">
       {[...R.trials.all()].filter(x => game.trialOpen(x.id)).sort((a, b) => a.order - b.order).map(d => {
         const rec = game.state.trials[d.id] ?? 0
-        const stat = R.stats.get(d.reward.stat)
         return (
           <div key={d.id} className={`cx-tech panel ${rec > 0 ? 'learned' : 'open'}`}>
             <div className="cx-tech-head">
@@ -275,7 +276,7 @@ function Trials() {
             </div>
             <p className="cx-tech-body">{t(d.descKey)}</p>
             <div className="cx-unlocks">
-              <span className={`chip ${rec > 0 ? 'gold' : ''}`}>{t(stat?.nameKey ?? d.reward.stat)} {fmtMul(game.trialReward(d.id))}</span>
+              <span className={`chip ${rec > 0 ? 'gold' : ''}`}>{statName(d.reward.stat)} {fmtMul(game.trialReward(d.id))}</span>
               <span className="spacer" />
               <button className="btn sm" onClick={() => { useStudio.getState().set({ trial: d.id }); openStudio(useStudio.getState().designId); sfx('tap') }}>
                 <Icon name="trial" size={13} />{t('trial.enter')}

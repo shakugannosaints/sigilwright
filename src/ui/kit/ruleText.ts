@@ -1,6 +1,12 @@
 import type { RuleDef } from '../../core/sigil/defs'
 import { t } from '../../i18n'
 import { game } from '../runtime'
+import { statNameParts } from '../../core/economy/statName'
+/** Player-facing name of a stat, including rule tunings. */
+export function statName(id: string): string {
+  const p = statNameParts(id)
+  return p.rule ? t(p.key, { rule: t(p.rule) }) : t(p.key)
+}
 
 /** Live coefficients of a rule, rounded for display. */
 export function ruleParams(rule: RuleDef): Record<string, number> {

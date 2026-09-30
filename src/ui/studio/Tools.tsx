@@ -13,9 +13,15 @@ import { Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
 import { SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
-import { numberFormat } from '../store'
+import { numberFormat, useUI } from '../store'
 
-const PRIM_ORDER = ['circle', 'tri', 'square', 'pent', 'hex', 'star', 'segment', 'ray', 'arc', 'rose', 'cycloid', 'spiral', 'sub']
+/** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
+const GROUPS: { id: string; members: string[] }[] = [
+  { id: 'shape', members: ['circle', 'tri', 'square', 'pent', 'hex', 'itri', 'star'] },
+  { id: 'line', members: ['segment', 'ray'] },
+  { id: 'curve', members: ['arc', 'rose', 'cycloid', 'spiral'] },
+  { id: 'nest', members: ['sub'] },
+]
 /** Variant choices per curve tool: `key` is the param, `label` renders a chip. */
 const CURVE_VARIANTS: Record<string, { key: string; values: number[]; label: (v: number) => string }> = {
   rose: { key: 'n', values: [3, 4, 5, 6, 8, 10, 12], label: v => `${v}` },
@@ -25,45 +31,125 @@ const CURVE_VARIANTS: Record<string, { key: string; values: number[]; label: (v:
 const STAR_VARIANTS = [{ n: 5, k: 2 }, { n: 6, k: 2 }, { n: 7, k: 2 }, { n: 7, k: 3 }, { n: 8, k: 3 }]
 const SYM = [1, 2, 3, 4, 6, 8]
 
+const TOOL = 38, SEP = 9, PAD = 10
+/** Last tool used in each group: the collapsed button shows it. */
+const lastInGroup: Record<string, string> = {}
+type Prim = NonNullable<ReturnType<typeof R.primitives.get>>
+const hasVariants = (id: string) => id === 'star' || id === 'sub' || !!CURVE_VARIANTS[id]
+
+function VariantBadge({ id }: { id: string }) {
+  const st = useStudio()
+  if (id === 'star') return <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>
+  if (id === 'sub') return st.subDid > 0 ? <span className="tool-badge mono">#{st.subDid}</span> : null
+  const cv = CURVE_VARIANTS[id]
+  if (!cv) return null
+  return <span className="tool-badge mono">{cv.label(st.curveVariant[id]?.[cv.key] ?? 0)}{id === 'spiral' && (st.curveVariant.spiral?.w === -1 ? '↺' : '↻')}</span>
+}
+
+function VariantPicker({ id, inline, onPick }: { id: string; inline?: boolean; onPick: () => void }) {
+  const st = useStudio()
+  if (id === 'star') return (
+    <div className={inline ? 'tool-pop-row' : 'tool-pop panel'}>
+      {STAR_VARIANTS.map(v => (
+        <button key={`${v.n}${v.k}`} className={`tool-var mono ${st.starVariant.n === v.n && st.starVariant.k === v.k ? 'on' : ''}`}
+          onClick={() => { st.set({ starVariant: v, tool: 'star' }); onPick(); sfx('tap') }}>{`{${v.n}/${v.k}}`}</button>
+      ))}
+    </div>
+  )
+  if (id === 'sub') return <SubPicker inline={inline} onPick={onPick} />
+  if (CURVE_VARIANTS[id]) return <CurvePicker prim={id} inline={inline} onPick={onPick} />
+  return null
+}
+
+function toolTip(p: Prim) {
+  return <>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>
+}
+
 export function Toolbar() {
   const st = useStudio()
   const [pop, setPop] = useState<null | string>(null)
-  const prims = PRIM_ORDER.map(id => R.primitives.get(id)).filter(p => p && game.isUnlocked('prim', p.id)) as NonNullable<ReturnType<typeof R.primitives.get>>[]
+  const [stageH, setStageH] = useState(10000)
+  const scale = useUI(s => s.settings.uiScale)
+  const avail = (stageH - 28) / scale
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const stage = ref.current?.parentElement
+    if (!stage) return
+    const ro = new ResizeObserver(() => setStageH(stage.clientHeight))
+    ro.observe(stage)
+    return () => ro.disconnect()
+  }, [])
+  const unlocked = (id: string) => { const p = R.primitives.get(id); return p && game.isUnlocked('prim', p.id) ? p : undefined }
+  const groups = GROUPS.map(g => ({ id: g.id, prims: g.members.map(unlocked).filter(Boolean) as Prim[] })).filter(g => g.prims.length)
+  for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
+  // Adaptive layout: flat while everything fits; collapse the largest groups first.
+  const fixed = 1 + (symOn ? 1 : 0) + 2
+  const height = (slots: number) => PAD + slots * TOOL + 2 * SEP
+  const collapsed = new Set<string>()
+  let slots = fixed + groups.reduce((n, g) => n + g.prims.length, 0)
+  for (const g of [...groups].sort((a, b) => b.prims.length - a.prims.length)) {
+    if (height(slots) <= avail) break
+    if (g.prims.length < 2) continue
+    collapsed.add(g.id)
+    slots -= g.prims.length - 1
+  }
   const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
-  return (
-    <div className="studio-tools panel" data-guide="toolbar" onPointerLeave={() => setPop(null)}>
-      <Tip content={<>{t('studio.tool.select')} <span className="kbd">V</span></>}>
-        <button data-guide="tool-select" className={`tool ${st.tool === 'select' ? 'on' : ''}`} onClick={() => pick('select')}><Icon name="select" /></button>
+  const flatTool = (p: Prim) => (
+    <div key={p.id} className="tool-wrap">
+      <Tip content={toolTip(p)}>
+        <button data-tool={p.id} data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (hasVariants(p.id)) setPop(pop === p.id ? null : p.id) }}>
+          <Icon name={p.icon} />
+          <VariantBadge id={p.id} />
+        </button>
       </Tip>
-      <span className="tool-sep" />
-      {prims.map(p => (
-        <div key={p.id} className="tool-wrap">
-          <Tip content={<>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>}>
-            <button data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (p.id === 'star' || p.id === 'sub' || CURVE_VARIANTS[p.id]) setPop(pop === p.id ? null : p.id) }}>
-              <Icon name={p.icon} />
-              {p.id === 'star' && <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>}
-              {p.id === 'sub' && st.subDid > 0 && <span className="tool-badge mono">#{st.subDid}</span>}
-              {CURVE_VARIANTS[p.id] && <span className="tool-badge mono">{CURVE_VARIANTS[p.id].label(st.curveVariant[p.id]?.[CURVE_VARIANTS[p.id].key] ?? 0)}{p.id === 'spiral' && (st.curveVariant.spiral?.w === -1 ? '↺' : '↻')}</span>}
-            </button>
-          </Tip>
-          {p.id === 'star' && pop === 'star' && (
-            <div className="tool-pop panel">
-              {STAR_VARIANTS.map(v => (
-                <button key={`${v.n}${v.k}`} className={`tool-var mono ${st.starVariant.n === v.n && st.starVariant.k === v.k ? 'on' : ''}`}
-                  onClick={() => { st.set({ starVariant: v, tool: 'star' }); setPop(null); sfx('tap') }}>{`{${v.n}/${v.k}}`}</button>
+      {pop === p.id && <VariantPicker id={p.id} onPick={() => setPop(null)} />}
+    </div>
+  )
+  const groupTool = (g: { id: string; prims: Prim[] }) => {
+    const cur = g.prims.find(p => p.id === (lastInGroup[g.id] ?? '')) ?? g.prims[0]
+    const active = g.prims.some(p => p.id === st.tool)
+    const open = pop === `g:${g.id}`
+    return (
+      <div key={g.id} className="tool-wrap">
+        <Tip content={<TipBody title={toolTip(cur)} body={t('studio.tool.group', { n: g.prims.length })} />} label={t(cur.nameKey)}>
+          <button data-tool={`group-${g.id}`} data-guide={`tool-${cur.id}`} className={`tool group ${active ? 'on' : ''}`} aria-expanded={open}
+            onClick={() => { if (!active) pick(cur.id); setPop(open ? null : `g:${g.id}`) }}>
+            <Icon name={cur.icon} />
+            <VariantBadge id={cur.id} />
+            <i className="tool-more" />
+          </button>
+        </Tip>
+        {open && (
+          <div className="tool-pop panel tool-group-pop">
+            <div className="tool-pop-row">
+              {g.prims.map(p => (
+                <Tip key={p.id} content={toolTip(p)}>
+                  <button data-tool={p.id} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (!hasVariants(p.id)) setPop(null) }}>
+                    <Icon name={p.icon} />
+                    <VariantBadge id={p.id} />
+                  </button>
+                </Tip>
               ))}
             </div>
-          )}
-          {p.id === 'sub' && pop === 'sub' && <SubPicker onPick={() => setPop(null)} />}
-          {CURVE_VARIANTS[p.id] && pop === p.id && <CurvePicker prim={p.id} onPick={() => setPop(null)} />}
-        </div>
-      ))}
+            {hasVariants(st.tool) && g.prims.some(p => p.id === st.tool) && <VariantPicker id={st.tool} inline onPick={() => setPop(null)} />}
+          </div>
+        )}
+      </div>
+    )
+  }
+  return (
+    <div ref={ref} className="studio-tools panel" data-guide="toolbar" onPointerLeave={() => setPop(null)}>
+      <Tip content={<>{t('studio.tool.select')} <span className="kbd">V</span></>}>
+        <button data-tool="select" data-guide="tool-select" className={`tool ${st.tool === 'select' ? 'on' : ''}`} onClick={() => pick('select')}><Icon name="select" /></button>
+      </Tip>
+      <span className="tool-sep" />
+      {groups.map(g => (collapsed.has(g.id) ? groupTool(g) : g.prims.map(flatTool)))}
       <span className="tool-sep" />
       {symOn && (
         <div className="tool-wrap">
           <Tip content={<TipBody title={t('studio.tool.symbrush')} body={t('studio.tool.symbrush.help')} />}>
-            <button className={`tool ${st.symN > 1 ? 'on' : ''}`} onClick={() => setPop(pop === 'sym' ? null : 'sym')}>
+            <button data-tool="symbrush" className={`tool ${st.symN > 1 ? 'on' : ''}`} onClick={() => setPop(pop === 'sym' ? null : 'sym')}>
               <Icon name="symbrush" />
               {st.symN > 1 && <span className="tool-badge mono">×{st.symN}</span>}
             </button>
@@ -78,16 +164,16 @@ export function Toolbar() {
         </div>
       )}
       <Tip content={<TipBody title={t('studio.tool.guideMode')} body={t('studio.tool.guideMode.help')} />}>
-        <button className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => { st.set({ guideMode: !st.guideMode }); sfx('toggle') }}><Icon name="guide" /></button>
+        <button data-tool="guide" className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => { st.set({ guideMode: !st.guideMode }); sfx('toggle') }}><Icon name="guide" /></button>
       </Tip>
       <Tip content={<TipBody title={t('studio.tool.snap')} body={t('studio.tool.snap.help')} />}>
-        <button className={`tool ${st.snap ? 'on' : ''}`} onClick={() => { st.set({ snap: !st.snap }); sfx('toggle') }}><Icon name="snap" /></button>
+        <button data-tool="snap" className={`tool ${st.snap ? 'on' : ''}`} onClick={() => { st.set({ snap: !st.snap }); sfx('toggle') }}><Icon name="snap" /></button>
       </Tip>
     </div>
   )
 }
 
-function CurvePicker({ prim, onPick }: { prim: string; onPick: () => void }) {
+function CurvePicker({ prim, inline, onPick }: { prim: string; inline?: boolean; onPick: () => void }) {
   const st = useStudio()
   const spec = CURVE_VARIANTS[prim]
   const cur = st.curveVariant[prim] ?? {}
@@ -97,7 +183,7 @@ function CurvePicker({ prim, onPick }: { prim: string; onPick: () => void }) {
     sfx('tap')
   }
   return (
-    <div className="tool-pop panel">
+    <div className={inline ? 'tool-pop-row' : 'tool-pop panel'}>
       {spec.values.map(v => (
         <button key={v} className={`tool-var mono ${cur[spec.key] === v ? 'on' : ''}`} onClick={() => setV({ [spec.key]: v }, prim !== 'spiral')}>{spec.label(v)}</button>
       ))}
@@ -117,11 +203,11 @@ export function embeddable(selfId?: string): { id: string; did: number; name: st
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 
-function SubPicker({ onPick }: { onPick: () => void }) {
+function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void }) {
   const st = useStudio()
   const list = embeddable(st.designId)
   return (
-    <div className="tool-pop panel sub-pick">
+    <div className={inline ? 'tool-pop-row sub-pick' : 'tool-pop panel sub-pick'}>
       {list.length === 0 && <span className="sub-pick-empty dim">{t('studio.sub.empty')}</span>}
       {list.map(d => {
         const a = game.analysisFor(d.id)

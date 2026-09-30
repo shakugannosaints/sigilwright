@@ -10,7 +10,7 @@ import { Help, Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
 import { designRate } from '../studio/metrics'
 import { sfx } from '../audio/sfx'
-import { fmtMul } from '../../core/math/format'
+import { fmtMul, tidyNums } from '../../core/math/format'
 
 export const DND_TYPE = 'application/x-sigil-design'
 
@@ -96,7 +96,7 @@ function UpgradeRow({ id }: { id: string }) {
           <span className="up-ico"><Icon name={u.icon} size={16} /></span>
           <div className="up-text">
             <span className="up-name">{t(u.nameKey)} <span className="up-lv mono">{L > 0 ? `Lv ${L}` : ''}</span></span>
-            <span className="up-eff mono">{maxed ? show.cur : <>{show.cur} <span className="dim">→</span> {show.next}</>}</span>
+            <span className="up-eff mono">{maxed ? tidyNums(show.cur, nf) : <>{tidyNums(show.cur, nf)} <span className="dim">→</span> {tidyNums(show.next, nf)}</>}</span>
           </div>
         </div>
       </Tip>
@@ -105,7 +105,7 @@ function UpgradeRow({ id }: { id: string }) {
           <button className={`up-fam ${famOn ? 'on' : ''}`} onClick={() => { game.state.familiars[fam.id] = !famOn; game.invalidate('flow'); sfx('toggle') }}><Icon name="moon" size={13} /></button>
         </Tip>
       )}
-      <button className="up-cost" disabled={maxed || !afford} onClick={buy}>
+      <button className="up-cost" disabled={maxed || !afford} onClick={buy} aria-label={maxed ? t('up.maxed') : undefined}>
         {maxed ? <Icon name="check" size={14} /> : <><ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
       </button>
     </div>

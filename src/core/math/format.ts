@@ -80,3 +80,15 @@ export function fmtDuration(ms: number): string {
   if (m > 0) return `${m} 分 ${sec} 秒`
   return `${sec} 秒`
 }
+
+/**
+ * Re-format long plain numbers inside a display string (e.g. upgrade effect
+ * texts built by content) with the player's number format: any number whose
+ * magnitude reaches 1e4, written as digits or in JS exponent form, is replaced.
+ */
+export function tidyNums(text: string, format: NumberFormat = 'standard'): string {
+  return text.replace(/\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi, m => {
+    const v = Number(m)
+    return Number.isFinite(v) && Math.abs(v) >= 1e4 ? fmt(v, format) : m.replace(/e\+/i, 'e')
+  })
+}

@@ -144,7 +144,7 @@ function UnityPanel() {
           {p < U.designP && <div className="gauge thin"><i style={{ width: `${Math.min(1, p / U.designP) * 100}%` }} /></div>}
         </div>
         <div className="rf-col right">
-          <span className="eyebrow">{t('ascend.gain')}</span>
+          <span className="eyebrow">{t('unity.gain')}</span>
           <span className="mono rf-num seal"><ResGlyph id="seal" size={16} />+{fmt(gain, nf)}</span>
           <button className="btn primary" disabled={!can} onClick={() => setModal({
             kind: 'confirm', titleKey: 'unity.confirm.title', bodyKey: 'unity.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'unity.confirm.go',

@@ -184,8 +184,8 @@ export function LeyMap() {
           <button className={`tool ${tool === 'line' ? 'on' : ''}`} onClick={() => setTool('line')}><Icon name="ley" /></button>
         </Tip>
         <span className="tool-sep" />
-        <button className="tool" onClick={() => step(true)} disabled={!undo.current.length}><Icon name="undo" /></button>
-        <button className="tool" onClick={() => step(false)} disabled={!redo.current.length}><Icon name="redo" /></button>
+        <Tip content={t('studio.undo')}><button className="tool" onClick={() => step(true)} disabled={!undo.current.length}><Icon name="undo" /></button></Tip>
+        <Tip content={t('studio.redo')}><button className="tool" onClick={() => step(false)} disabled={!redo.current.length}><Icon name="redo" /></button></Tip>
         <Tip content={<TipBody title={t('ley.tool.delete')} body={t('ley.tool.delete.help')} />}>
           <button className="tool" onClick={() => sel && removeLine(sel)} disabled={!sel}><Icon name="trash" /></button>
         </Tip>

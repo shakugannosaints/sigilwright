@@ -193,13 +193,15 @@ export function Studio() {
         </Tip>
       </div>
       <div className="studio-body">
-        <div className="studio-stage">
-          <StudioCanvas analysis={analysis} fitTick={fitTick} />
-          <Toolbar />
-          <ActionBar analysis={analysis} />
-          <PropsPanel />
+        <div className="studio-col">
           {st.trial && trialRes && <TrialBar id={st.trial} res={trialRes} />}
-          <CommandBar onAction={onAction} />
+          <div className="studio-stage">
+            <StudioCanvas analysis={analysis} fitTick={fitTick} />
+            <Toolbar />
+            <ActionBar analysis={analysis} />
+            <PropsPanel />
+            <CommandBar onAction={onAction} />
+          </div>
         </div>
         <AnalysisPanel analysis={analysis} />
       </div>

@@ -20,15 +20,29 @@ export const useTipStore = create<TipState>(set => ({
   hide: () => set({ content: null }),
 }))
 
-/** Wrap any element to show a tooltip on hover. */
-export function Tip({ content, children, delay = 180 }: { content: ReactNode | (() => ReactNode); children: ReactElement; delay?: number }) {
+/** Plain text of a tooltip's title, used as the accessible name of icon controls. */
+function labelOf(node: ReactNode): string | undefined {
+  if (typeof node === 'string') return node
+  if (typeof node === 'number') return String(node)
+  if (Array.isArray(node)) { for (const n of node) { const l = labelOf(n); if (l) return l } return undefined }
+  if (isValidElement(node)) {
+    const p = node.props as { title?: ReactNode; children?: ReactNode }
+    return labelOf(p.title) ?? labelOf(p.children)
+  }
+  return undefined
+}
+
+/** Wrap any element to show a tooltip on hover or keyboard focus. */
+export function Tip({ content, children, delay = 180, label }: { content: ReactNode | (() => ReactNode); children: ReactElement; delay?: number; label?: string }) {
   const timer = useRef<number | undefined>(undefined)
   const inside = useRef(false)
   useEffect(() => () => { window.clearTimeout(timer.current); if (inside.current) useTipStore.getState().hide() }, [])
   if (!isValidElement(children)) return children
   const resolve = () => (typeof content === 'function' ? (content as () => ReactNode)() : content)
   const props = children.props as Record<string, unknown>
+  const name = label ?? (typeof content === 'function' ? undefined : labelOf(content))
   return cloneElement(children as ReactElement<Record<string, unknown>>, {
+    ...(name && props['aria-label'] === undefined ? { 'aria-label': name } : {}),
     onPointerEnter: (e: React.PointerEvent) => {
       ;(props.onPointerEnter as ((e: React.PointerEvent) => void) | undefined)?.(e)
       inside.current = true
@@ -49,6 +63,19 @@ export function Tip({ content, children, delay = 180 }: { content: ReactNode | (
     onPointerDown: (e: React.PointerEvent) => {
       ;(props.onPointerDown as ((e: React.PointerEvent) => void) | undefined)?.(e)
       window.clearTimeout(timer.current)
+      useTipStore.getState().hide()
+    },
+    onFocus: (e: React.FocusEvent<HTMLElement>) => {
+      ;(props.onFocus as ((e: React.FocusEvent) => void) | undefined)?.(e)
+      // keyboard focus only: pointer clicks already had their hover tip
+      if (!e.currentTarget.matches(':focus-visible')) return
+      const r = e.currentTarget.getBoundingClientRect()
+      inside.current = true
+      useTipStore.getState().show(resolve(), r.right - 6, r.bottom - 6)
+    },
+    onBlur: (e: React.FocusEvent) => {
+      ;(props.onBlur as ((e: React.FocusEvent) => void) | undefined)?.(e)
+      inside.current = false
       useTipStore.getState().hide()
     },
   })
@@ -75,7 +102,7 @@ export function TipLayer() {
 export function Help({ title, children }: { title?: ReactNode; children: ReactNode }) {
   return (
     <Tip content={<>{title && <div className="tip-title">{title}</div>}{children}</>} delay={60}>
-      <span className="help" aria-label="?">?</span>
+      <span className="help" role="button" tabIndex={0} aria-label={labelOf(title) ? `${labelOf(title)} · ?` : '?'}>?</span>
     </Tip>
   )
 }

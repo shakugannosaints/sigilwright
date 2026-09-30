@@ -76,7 +76,7 @@ export function Toasts() {
             {x.bodyKey && <div className="toast-body">{t(x.bodyKey, x.params)}</div>}
           </div>
           {x.action && <button className="btn sm ghost" onClick={() => { x.action!.run(); dismiss(x.id) }}>{t(x.action.labelKey)}</button>}
-          <button className="toast-x" onClick={() => dismiss(x.id)}><Icon name="close" size={12} /></button>
+          <button className="toast-x" aria-label={t('common.close')} onClick={() => dismiss(x.id)}><Icon name="close" size={12} /></button>
         </div>
       ))}
     </div>

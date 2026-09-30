@@ -867,5 +867,7 @@ D['album.help'] = D['album.help'].rstrip() + '图录格位随累计律印依次�
 # Every codex page is a draggable canvas.
 for _k in [k for k in D if k.startswith('codex.help.')]:
     D[_k] = D[_k].rstrip() + '拖动画布即可浏览；滚轮平移，Shift + 滚轮横移，Ctrl + 滚轮缩放。'
+# ── R6 · 文案收口 ──
+add('', {'stat.tune': '{rule}强度', 'unity.gain': '可得律印', 'common.close': '关闭', 'studio.tool.group': '同组 {n} 种工具，再次点击展开', 'topbar.more': '另外 {n} 种资源', 'up.maxed': '已达最高等级'})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

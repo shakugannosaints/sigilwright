@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { ELEMENTS } from '../../core/sigil/types'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
@@ -16,6 +17,14 @@ export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
       {def?.glyph}
     </span>
   )
+}
+
+/** Approximate rendered width of a resource item (mono digits), used to fit the strip. */
+function resWidth(id: string, big: boolean, nf: ReturnType<typeof useUI.getState>['settings']['numberFormat']): number {
+  const amt = fmt(game.state.res[id] ?? 0, nf).length
+  const r = game.rate(id)
+  const rate = r > 0 ? fmt(r, nf, true).length + 3 : 0
+  return (big ? 22 : 16) + 7 + Math.max(amt * (big ? 9.8 : 8), rate * 6.2) + 4
 }
 
 function ResItem({ id, big }: { id: string; big?: boolean }) {
@@ -53,7 +62,33 @@ export function TopBar() {
   const setModal = useUI(s => s.setModal)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const shown = ELEMENTS.filter(e => s.res[e]?.gt(0) || game.rate(e) > 0)
+  // Resource strip, in priority order: mana, the newest prestige currency, insight, elements by rate.
+  const prestige = ([['seal', s.res.seal?.gt(0) || s.life.unities > 0], ['crown', s.res.crown?.gt(0) || s.life.ascensions > 0], ['stardust', s.res.stardust.gt(0) || s.life.reforges > 0]] as [string, boolean][]).filter(x => x[1]).map(x => x[0])
+  const elems = ELEMENTS.filter(e => s.res[e]?.gt(0) || game.rate(e) > 0).sort((a, b) => game.rate(b) - game.rate(a))
+  const insight = s.res.insight.gt(0) || game.rate('insight') > 0 ? ['insight'] : []
+  const order = ['mana', ...prestige.slice(0, 1), ...insight, ...elems, ...prestige.slice(1)]
+  const resRef = useRef<HTMLDivElement>(null)
+  const [resW, setResW] = useState(2000)
+  const [more, setMore] = useState(false)
+  useEffect(() => {
+    const el = resRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setResW(el.clientWidth))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const GAP = 18, MORE = 46
+  let used = 0
+  let fit = 0
+  for (let i = 0; i < order.length; i++) {
+    const w = resWidth(order[i], i === 0, nf) + (i ? GAP : 0)
+    const reserve = i < order.length - 1 ? MORE + GAP : 0
+    if (i > 0 && used + w + reserve > resW) break
+    used += w
+    fit = i + 1
+  }
+  const visible = order.slice(0, fit)
+  const hidden = order.slice(fit)
   const canReforge = game.canReforge()
   const codexNew = view !== 'codex' && game.codexNews().length > 0
   return (
@@ -64,21 +99,30 @@ export function TopBar() {
       </div>
       <nav className="tb-nav">
         {NAV.filter(n => n.visible()).map(n => (
-          <button key={n.view} data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
-            onClick={() => { sfx('tap'); n.view === 'studio' ? openStudio(useUI.getState().studioDesign) : setView(n.view) }}>
-            <Icon name={n.icon} size={16} />
-            <span>{t(n.key)}</span>
-            {n.view === 'codex' && codexNew && <i className="tb-dot" />}
-          </button>
+          <Tip key={n.view} content={t(n.key)} delay={360}>
+            <button data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
+              onClick={() => { sfx('tap'); n.view === 'studio' ? openStudio(useUI.getState().studioDesign) : setView(n.view) }}>
+              <Icon name={n.icon} size={16} />
+              <span className="tb-tab-label">{t(n.key)}</span>
+              {n.view === 'codex' && codexNew && <i className="tb-dot" />}
+            </button>
+          </Tip>
         ))}
       </nav>
-      <div className="tb-res">
-        <ResItem id="mana" big />
-        {shown.map(e => <ResItem key={e} id={e} />)}
-        {(s.res.insight.gt(0) || game.rate('insight') > 0) && <ResItem id="insight" />}
-        {(s.res.stardust.gt(0) || s.life.reforges > 0) && <ResItem id="stardust" />}
-        {(s.res.crown?.gt(0) || s.life.ascensions > 0) && <ResItem id="crown" />}
-        {(s.res.seal?.gt(0) || s.life.unities > 0) && <ResItem id="seal" />}
+      <div className="tb-res" ref={resRef}>
+        {visible.map((id, i) => <ResItem key={id} id={id} big={i === 0} />)}
+        {hidden.length > 0 && (
+          <div className="tb-more-wrap">
+            <Tip content={t('topbar.more', { n: hidden.length })}>
+              <button className={`btn ghost sm tb-more mono ${more ? 'on' : ''}`} aria-expanded={more} onClick={() => { setMore(!more); sfx('tap') }}>+{hidden.length}</button>
+            </Tip>
+            {more && (
+              <div className="tb-more-pop panel" onPointerLeave={() => setMore(false)}>
+                {hidden.map(id => <ResItem key={id} id={id} />)}
+              </div>
+            )}
+          </div>
+        )}
       </div>
       <div className="tb-right">
         {canReforge && (

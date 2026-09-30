@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration } from '../../core/math/format'
 import { exportDesign, exportSave, importDesign, importSave } from '../../core/save/save'
@@ -11,21 +11,46 @@ import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
 
+const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
+  const box = useRef<HTMLDivElement>(null)
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null
+    const el = box.current
+    if (el) {
+      // first control in the body, else the dialog itself (the close button is a last resort)
+      const body = el.querySelector<HTMLElement>(`.modal-body ${FOCUSABLE.split(', ').join(', .modal-body ')}`)
+      ;(body ?? el).focus({ preventScroll: true })
+    }
+    return () => { if (back && document.contains(back)) back.focus({ preventScroll: true }) }
+  }, [])
+  const onKey = (e: React.KeyboardEvent) => {
+    // keep keyboard input inside the dialog: nothing behind it reacts
+    e.stopPropagation()
+    if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); return }
+    if (e.key !== 'Tab' || !box.current) return
+    const items = [...box.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(x => x.offsetParent !== null)
+    if (!items.length) { e.preventDefault(); return }
+    const first = items[0], last = items[items.length - 1]
+    const cur = document.activeElement
+    if (e.shiftKey && (cur === first || cur === box.current)) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus() }
+  }
   return (
-    <div className="modal-back" onPointerDown={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className={`modal panel ${wide ? 'wide' : ''}`} role="dialog">
+    <div className="modal-back" onPointerDown={e => { if (e.target === e.currentTarget) onClose() }} onKeyDown={onKey}>
+      <div ref={box} tabIndex={-1} className={`modal panel ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
         <div className="modal-head">
           <span className="serif modal-title">{title}</span>
           <span className="spacer" />
-          <button className="btn ghost icon" onClick={onClose}><Icon name="close" /></button>
+          <button className="btn ghost icon" onClick={onClose} aria-label={t('common.close')}><Icon name="close" /></button>
         </div>
         <div className="modal-body">{children}</div>
       </div>
     </div>
   )
 }
-
 function Slider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   return (
     <div className="slider">
