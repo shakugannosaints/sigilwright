@@ -223,3 +223,5 @@
 @keyframes an-reveal { 0% { opacity: 0; transform: translateX(6px); background: var(--gold-a2); } 35% { opacity: 1; transform: none; } 100% { background: transparent; } }
 .reduce-motion .reveal, .reduce-motion .reveal-point { display: none; }
 .reduce-motion .an-line.revealed { animation: none; }
+/* Invisible bridge across the gap between the library button and its popover. */
+.dm-pop::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }

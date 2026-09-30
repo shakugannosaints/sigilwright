@@ -1,3 +1,4 @@
+import { openContextMenu, type MenuEntry } from '../kit/ContextMenu'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   Background, BackgroundVariant, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
@@ -226,6 +227,35 @@ function Canvas() {
     if (game.addNode('sigil', x, y, designId)) sfx('place', { tone: 3 })
   }
 
+  const dupNodes = (ids: string[]) => {
+    const src = game.state.blueprint.nodes.filter(n => ids.includes(n.id))
+    if (!src.length) return
+    record()
+    const made: string[] = []
+    for (const n of src) { const id = game.addNode(n.type, n.x + 40, n.y + 40, n.design, n.cfg); if (id) made.push(id) }
+    setSel(new Set(made))
+    setNodes(toNodes(new Set(made)))
+    if (made.length) sfx('place', { tone: 3 })
+  }
+  // Right-click on a node: the node's actions, each with its shortcut. When the
+  // node is part of a multi-selection, the actions apply to the whole selection.
+  const nodeMenu = (id: string, x: number, y: number) => {
+    const group = selRef.current.has(id) && selRef.current.size > 1 ? [...selRef.current] : [id]
+    if (group.length === 1 && !selRef.current.has(id)) { setSel(new Set([id])); setNodes(toNodes(new Set([id]))) }
+    const bn = game.state.blueprint.nodes.find(n => n.id === id)
+    const links = game.state.blueprint.links.filter(l => group.includes(l.from) || group.includes(l.to))
+    const many = group.length > 1
+    const title = many ? t('ctx.sel', { n: group.length }) : bn?.design ? game.state.designs[bn.design]?.name : t(R.nodes.get(bn?.type ?? '')?.nameKey ?? 'node.sigil')
+    const items: MenuEntry[] = []
+    if (!many && bn?.design) items.push({ label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(bn.design!) })
+    items.push({ label: t('ctx.dup'), icon: 'duplicate', hint: 'Ctrl D', disabled: !group.every(g => { const n = game.state.blueprint.nodes.find(x => x.id === g); return n && game.canAddNode(n.type) }), onSelect: () => dupNodes(group) })
+    items.push({ label: t('ctx.unlink'), icon: 'cut', disabled: !links.length, onSelect: () => { record(); game.disconnect(links.map(l => l.id)); sfx('delete') } })
+    items.push('sep')
+    items.push({ label: many ? t('ctx.delete.n', { n: group.length }) : t('ctx.delete'), icon: 'trash', hint: 'Del', danger: true,
+      onSelect: () => { record(); game.removeNodes(group); setSel(new Set()); sfx('delete') } })
+    openContextMenu(x, y, items, title)
+  }
+
   // Keyboard
   const lastMouse = useRef({ x: 0, y: 0 })
   useEffect(() => {
@@ -239,15 +269,7 @@ function Canvas() {
       if (ctrl && k === 'c') { clipboard.current = [...selRef.current].filter(id => game.state.blueprint.nodes.some(n => n.id === id)); return }
       if (ctrl && (k === 'v' || k === 'd')) {
         e.preventDefault()
-        const ids = k === 'd' ? [...selRef.current] : clipboard.current
-        const src = game.state.blueprint.nodes.filter(n => ids.includes(n.id))
-        if (!src.length) return
-        record()
-        const made: string[] = []
-        for (const n of src) { const id = game.addNode(n.type, n.x + 40, n.y + 40, n.design, n.cfg); if (id) made.push(id) }
-        setSel(new Set(made))
-        setNodes(toNodes(new Set(made)))
-        if (made.length) sfx('place', { tone: 3 })
+        dupNodes(k === 'd' ? [...selRef.current] : clipboard.current)
         return
       }
       if (e.key === 'Tab') { e.preventDefault(); openPaletteAt(lastMouse.current.x, lastMouse.current.y); return }
@@ -298,6 +320,7 @@ function Canvas() {
         onEdgeClick={(e, edge) => { if (e.altKey) edgeActions.cut(edge.id) }}
         onEdgeContextMenu={(e, edge) => { e.preventDefault(); onRightClick(() => edgeActions.cut(edge.id)) }}
         onEdgeMouseEnter={(_, edge) => edgeHover.enter(edge.id)} onEdgeMouseLeave={(_, edge) => edgeHover.leave(edge.id)}
+        onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y)) }}
         onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
         onPaneContextMenu={e => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => openPaletteAt(x, y)) }}
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}

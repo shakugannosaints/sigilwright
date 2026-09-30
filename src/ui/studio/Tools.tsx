@@ -1,3 +1,4 @@
+import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
@@ -68,6 +69,7 @@ function toolTip(p: Prim) {
 export function Toolbar() {
   const st = useStudio()
   const [pop, setPop] = useState<null | string>(null)
+  const popDis = useDismiss(pop !== null, () => setPop(null))
   const [stageH, setStageH] = useState(10000)
   const scale = useUI(s => s.settings.uiScale)
   const avail = (stageH - 28) / scale
@@ -153,7 +155,7 @@ export function Toolbar() {
     )
   }
   return (
-    <div ref={ref} className="studio-tools panel" data-guide="toolbar" onPointerLeave={() => setPop(null)}>
+    <div ref={ref} className="studio-tools panel" data-guide="toolbar" onPointerEnter={popDis.onPointerEnter} onPointerLeave={popDis.onPointerLeave}>
       {now && !pop && (
         <div key={now.n} className="tool-now" style={{ top: now.top }}>
           {nowPrim ? toolTip(nowPrim) : <>{t('studio.tool.select')} <span className="kbd">V</span></>}

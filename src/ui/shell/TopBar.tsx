@@ -1,3 +1,4 @@
+import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useRef, useState } from 'react'
 import { ELEMENTS } from '../../core/sigil/types'
 import Decimal from 'break_eternity.js'
@@ -82,6 +83,7 @@ export function TopBar() {
   const resRef = useRef<HTMLDivElement>(null)
   const [resW, setResW] = useState(2000)
   const [more, setMore] = useState(false)
+  const moreDis = useDismiss(more, () => setMore(false))
   useEffect(() => {
     const el = resRef.current
     if (!el) return
@@ -124,12 +126,12 @@ export function TopBar() {
       <div className="tb-res" ref={resRef}>
         {visible.map((id, i) => <ResItem key={id} id={id} big={i === 0} />)}
         {hidden.length > 0 && (
-          <div className="tb-more-wrap">
+          <div className="tb-more-wrap" {...moreDis}>
             <Tip content={t('topbar.more', { n: hidden.length })}>
               <button className={`btn ghost sm tb-more mono ${more ? 'on' : ''}`} aria-expanded={more} onClick={() => { setMore(!more); sfx('tap') }}>+{hidden.length}</button>
             </Tip>
             {more && (
-              <div className="tb-more-pop panel" onPointerLeave={() => setMore(false)}>
+              <div className="tb-more-pop panel">
                 {hidden.map(id => <ResItem key={id} id={id} />)}
               </div>
             )}

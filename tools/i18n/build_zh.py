@@ -905,5 +905,19 @@ add('', {
 # R6-4
 add('', {'toast.discovered.multi': '共 {n} 条阵律，已记入阵律典。', 'album.rite.meta': 'P {p} · 图录第 {n} 幅 · 历时 {h}', 'album.rite.close': '收起'})
 
+# ── Context menus (2026-10-01) ─────────────────────────────
+add('', {
+ 'ctx.sel': '已选 {n} 个节点',
+ 'ctx.edit': '编辑阵图',
+ 'ctx.dbl': '双击',
+ 'ctx.dbl.name': '双击名称',
+ 'ctx.dup': '就地复制',
+ 'ctx.unlink': '断开全部连线',
+ 'ctx.delete': '删除节点',
+ 'ctx.delete.n': '删除 {n} 个节点',
+ 'ctx.rename': '重命名',
+ 'keys.b.ctx': '打开节点或阵图的操作菜单',
+ 'keys.b.ctx.k': '右键节点 / 阵图',
+})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

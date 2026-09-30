@@ -279,7 +279,7 @@ const KEYS: Record<'studio' | 'blueprint', [string, string][]> = {
     ['F', 'keys.s.fit'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.k', 'keys.zoom'],
   ],
   blueprint: [
-    ['Tab', 'keys.b.palette'], ['keys.b.drag.k', 'keys.b.drag'], ['keys.b.dbl.k', 'keys.b.dbl'], ['keys.b.cut.k', 'keys.b.cut'],
+    ['Tab', 'keys.b.palette'], ['keys.b.drag.k', 'keys.b.drag'], ['keys.b.dbl.k', 'keys.b.dbl'], ['keys.b.cut.k', 'keys.b.cut'], ['keys.b.ctx.k', 'keys.b.ctx'],
     ['Delete', 'keys.b.delete'], ['Ctrl C / Ctrl V', 'keys.b.copy'], ['Ctrl D', 'keys.b.dup'], ['Ctrl Z / Ctrl Y', 'keys.undo'],
     ['Shift', 'keys.b.multi'], ['keys.b.box.k', 'keys.b.box'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.k', 'keys.zoom'],
   ],

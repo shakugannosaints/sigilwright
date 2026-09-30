@@ -1,3 +1,4 @@
+import { openContextMenu } from '../kit/ContextMenu'
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
@@ -37,7 +38,21 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const n = game.instancesOf(id)
           return (
             <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
-              onDoubleClick={() => openStudio(id)}>
+              onDoubleClick={() => openStudio(id)}
+              onContextMenu={e => {
+                e.preventDefault()
+                openContextMenu(e.clientX, e.clientY, [
+                  { label: t('bp.place'), icon: 'plus', disabled: !game.canAddNode('sigil'), onSelect: () => onPlace(id) },
+                  { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
+                  { label: t('ctx.rename'), icon: 'edit', hint: t('ctx.dbl.name'), onSelect: () => setRenaming(id) },
+                  { label: t('share.title'), icon: 'share', onSelect: () => setModal({ kind: 'share', designId: id }) },
+                  'sep',
+                  { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
+                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+                    onConfirm: () => { game.deleteDesign(id); sfx('delete') },
+                  }) },
+                ], d.name)
+              }}>
               <SigilThumb doc={d.doc} analysis={a} size={46} />
               <div className="lib-meta">
                 {renaming === id ? (

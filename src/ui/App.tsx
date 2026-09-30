@@ -1,3 +1,4 @@
+import { ContextMenuHost, useSuppressNativeMenu } from './kit/ContextMenu'
 import { PinPill } from './codex/PinPill'
 import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
@@ -65,6 +66,7 @@ function useShellEffects() {
 }
 
 export function App() {
+  useSuppressNativeMenu()
   useShellEffects()
   useGameToasts()
   const view = useUI(s => s.view)
@@ -84,6 +86,7 @@ export function App() {
       <PinPill />
       <Toasts />
       <WardRite />
+      <ContextMenuHost />
       <Modals />
       <TipLayer />
     </div>

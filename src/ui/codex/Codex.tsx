@@ -1,3 +1,4 @@
+import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
 import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
@@ -96,7 +97,18 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
           const pinned = game.state.pin === r.id
           return (
             <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''} ${muted ? 'muted' : ''} ${pinned ? 'pinned' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
-              onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}>
+              onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}
+              onContextMenu={e => {
+                e.preventDefault()
+                if (!visible) return
+                onPick(r.id)
+                const max = r.levels ?? 1
+                if (maxed) return
+                openContextMenu(e.clientX, e.clientY, [
+                  { label: t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research'), icon: 'deepen', disabled: !afford, onSelect: () => { if (game.research(r.id)) sfx('research') } },
+                  { label: t(pinned ? 'codex.unpin' : 'codex.pin'), icon: 'goal', onSelect: () => togglePin(game, r.id) },
+                ], t(r.nameKey))
+              }}>
               {visible ? (
                 <>
                   <div className="cx-node-head">

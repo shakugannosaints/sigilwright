@@ -1,3 +1,4 @@
+import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
@@ -68,9 +69,10 @@ function guideRunning(): boolean {
 
 function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
   const [open, setOpen] = useState(false)
+  const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
   return (
-    <div className="design-menu" onPointerLeave={() => setOpen(false)}>
+    <div className="design-menu" {...dis}>
       <button className="btn ghost sm" onClick={() => setOpen(!open)}><Icon name="codex" size={14} />{t('studio.library')}<Icon name="chevronDown" size={12} /></button>
       {open && (
         <div className="dm-pop panel scroll">
