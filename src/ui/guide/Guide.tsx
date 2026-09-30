@@ -10,6 +10,9 @@ import { useStudio } from '../studio/studioStore'
 import { Icon } from '../kit/Icon'
 import { sfx } from '../audio/sfx'
 import { guideFact, hasGuideFact, onGuideFact } from './facts'
+import { stagePos, stagesCompleted } from '../../core/guide/stages'
+import { designP } from '../../core/economy/game'
+import { fmtMul, fmtRate } from '../../core/math/format'
 
 const MIN_KEY = 'sigilwright.guide.min'
 
@@ -129,6 +132,29 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
   )
 }
 
+/** Short result card shown when an onboarding stage completes. */
+function stageCard(stage: number, nf: Parameters<typeof fmt>[1]) {
+  const stageName = t(`guide.stage.${stage}`)
+  let bodyKey = `guide.stageDone.${stage}`
+  let params: Record<string, string | number> = {}
+  if (stage === 1) {
+    const id = game.state.designOrder[0]
+    const a = id ? game.analysisFor(id) : undefined
+    const best = new Map<string, number>()
+    for (const k of a?.cores ?? []) for (const m of k.muls) if (m.mul > 1) best.set(m.rule, Math.max(best.get(m.rule) ?? 1, m.mul))
+    const rules = [...best].slice(0, 3).map(([r, m]) => `${t(R.rules.get(r)?.nameKey ?? r)} ${fmtMul(m, nf)}`)
+    params = { p: a ? fmtP(designP(a)) : '0', rules: rules.length ? ` · ${rules.join('、')}` : '' }
+  } else if (stage === 2) {
+    params = { rate: fmtRate(game.rate('mana'), nf) }
+  } else if (stage === 3) {
+    const a0 = game.state.guide.snap?.p3, b0 = game.bestDesignP()
+    if (a0 !== undefined && b0 > a0) params = { a: fmtP(a0), b: fmtP(b0) }
+    else bodyKey = 'guide.stageDone.3.plain'
+  }
+  useUI.getState().toast({ tone: 'gold', titleKey: 'guide.stageDone', bodyKey, params: { stage: stageName, ...params }, ttl: 4000 })
+}
+const fmtP = (p: number) => (p >= 100 ? p.toFixed(0) : p.toFixed(2))
+
 export function Guide() {
   useTicker(3)
   useGameChange()
@@ -146,13 +172,26 @@ export function Guide() {
 
   useEffect(() => {
     if (!newly.length) { first.current = false; return }
+    const steps = R.guide.all()
+    const finished = stagesCompleted(steps, game.state.guide.done, newly)
     game.state.guide.done.push(...newly)
     if (!first.current && enabled && view !== 'title') {
       if (!step) useUI.getState().toast({ tone: 'gold', titleKey: 'guide.complete', bodyKey: 'guide.complete.body' })
-      else sfx('step')
+      else {
+        sfx('step')
+        // One light result card per stage, only for the stage the player just finished.
+        const st = finished[finished.length - 1]
+        if (st && st < 4) stageCard(st, nf)
+      }
     }
     first.current = false
   }, [newly.join('|')])
+  // Remember the best design as stage III begins, so its card can show the improvement.
+  useEffect(() => {
+    if (!step || step.stage !== 3) return
+    const snap = (game.state.guide.snap ??= {})
+    if (snap.p3 === undefined) snap.p3 = game.bestDesignP()
+  }, [step?.id])
 
   const active = enabled && view !== 'title' && !!step
   useEffect(() => {
@@ -168,18 +207,20 @@ export function Guide() {
     : step.tip?.(ctx) ?? null
   const showTip = !!tip && !modal && !min && !hidden.has(step.id)
   const prog = step.progress?.(ctx) ?? null
+  const pos = stagePos(R.guide.all(), step.id)
   const ratio = prog ? Math.max(0, Math.min(1, prog.cur / Math.max(1e-9, prog.max))) : 0
 
   return (
     <>
       {min ? (
         <button className="guide-bar min panel" onClick={() => setMinP(false)}>
-          <Icon name="goal" size={14} /><span className="mono">{index}/{total}</span>
+          <Icon name="goal" size={14} /><span className="mono">{pos ? `${t(`guide.stage.${pos.stage}`).split(' ')[0]} ${pos.index}/${pos.total}` : `${index}/${total}`}</span>
         </button>
       ) : (
         <div className="guide-bar panel" key={step.id}>
           <Icon name="goal" size={15} className="gb-mark" />
-          <span className="gb-count mono">{index}/{total}</span>
+          {pos ? <span className="gb-count"><span className="gb-stage">{t(`guide.stage.${pos.stage}`)}</span><span className="mono"> · {pos.index}/{pos.total}</span></span>
+            : <span className="gb-count mono">{index}/{total}</span>}
           <span className="gb-goal">{t(step.goalKey, step.goalParams?.(ctx))}</span>
           {prog && <span className="gb-prog mono">{fmt(Math.min(prog.cur, prog.max), nf)} / {fmt(prog.max, nf)}</span>}
           {hidden.has(step.id) && tip && (

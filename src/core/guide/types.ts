@@ -32,6 +32,8 @@ export interface GuideCtx {
 export interface GuideStepDef {
   id: string
   order: number
+  /** Onboarding stage (1–4) the step belongs to; the goal bar shows progress within it. */
+  stage?: number
   /** Goal line shown in the goal bar. */
   goalKey: string
   goalParams?(c: GuideCtx): Record<string, string | number>

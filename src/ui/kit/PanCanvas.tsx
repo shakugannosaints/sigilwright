@@ -19,7 +19,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
   children: ReactNode
   fill?: boolean
   resetKey?: unknown
-  focus?: { sel: string; nonce: number }
+  focus?: { sel: string; nonce: number; align?: 'center' | 'start' }
   pad?: number
   className?: string
 }) {
@@ -68,8 +68,12 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     measureNow()
     const c = ct.current.getBoundingClientRect(), r = el.getBoundingClientRect()
     setView(v => {
-      const cx = (r.left - c.left + r.width / 2) / v.k, cy = (r.top - c.top + r.height / 2) / v.k
       const { vw, vh } = sizeRef.current
+      if (focus.align === 'start') {
+        const lx = (r.left - c.left - v.x) / v.k, ly = (r.top - c.top - v.y) / v.k
+        return clamp({ k: v.k, x: pad - lx * v.k, y: pad - ly * v.k })
+      }
+      const cx = (r.left - c.left + r.width / 2) / v.k, cy = (r.top - c.top + r.height / 2) / v.k
       return clamp({ k: v.k, x: vw / 2 - cx * v.k, y: vh / 2 - cy * v.k })
     })
   }, [focus?.nonce]) // eslint-disable-line react-hooks/exhaustive-deps

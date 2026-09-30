@@ -144,6 +144,7 @@
 .guide-bar.min:hover { color: var(--text-0); }
 .guide-bar .gb-mark { color: var(--ley); flex: none; }
 .gb-count { font-size: var(--fs-func); color: var(--text-2); flex: none; }
+.gb-stage { color: var(--ley); letter-spacing: 0.04em; }
 .gb-goal { font-size: 13px; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .gb-prog { font-size: 11.5px; color: var(--gold); flex: none; }
 .gb-btn { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }

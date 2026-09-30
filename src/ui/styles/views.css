@@ -268,3 +268,46 @@
 .keys-row { display: flex; align-items: center; gap: 14px; min-height: 30px; padding: 0 4px; border-bottom: 1px solid var(--line-soft); font-size: 13px; color: var(--text-1); }
 .keys-k { display: flex; gap: 4px; flex: 0 0 150px; justify-content: flex-end; }
 .keys-k .kbd { white-space: nowrap; }
+
+/* ── Research tools, cost table, pinned target (R6 · B3) ─────── */
+.cx-tools { display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--line-soft); flex: none; }
+.cx-jump { height: 26px; padding: 0 9px; border-radius: 999px; font-size: 12px; color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; }
+.cx-jump:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.05); }
+.cx-jump.filter { border: 1px solid var(--line); }
+.cx-jump.filter.on { color: var(--gold); border-color: var(--gold-a3); background: rgba(212, 175, 105, 0.07); }
+.cx-jump-n { font-size: 11px; color: var(--text-2); }
+.cx-jump.filter.on .cx-jump-n { color: var(--gold); }
+.cx-tools-sep { width: 1px; height: 16px; background: var(--line); margin: 0 6px; }
+.cx-node.muted { opacity: 0.22; }
+.cx-node.muted:hover { opacity: 0.6; }
+.cx-node.pinned { box-shadow: inset 0 0 0 1px var(--ley); }
+.cx-pin-mark { color: var(--ley); flex: none; }
+.cx-costs { margin-top: 14px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.cx-costs-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px 64px; align-items: center; gap: 6px; min-height: 26px; padding: 0 2px; border-bottom: 1px solid var(--line-soft); color: var(--text-1); }
+.cx-costs-row > span:not(.cx-costs-res) { text-align: right; }
+.cx-costs-row.head { min-height: 20px; font-size: 11px; color: var(--text-2); letter-spacing: 0.08em; border-bottom: 1px solid var(--line); }
+.cx-costs-res { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans); white-space: nowrap; min-width: 0; }
+.cx-costs-row .gap { color: var(--warn); }
+.cx-costs-row.ok .gap { color: var(--gold); display: flex; justify-content: flex-end; }
+.btn.sm.on { color: var(--ley); border-color: var(--ley); }
+
+.pin-pill {
+  position: fixed; left: 50%; top: calc(var(--topbar-h) + 10px); transform: translateX(-50%); z-index: 715;
+  display: flex; align-items: center; height: 32px; border-radius: 999px; padding: 0 4px 0 0; overflow: hidden;
+  animation: gb-in 320ms var(--ease); max-width: min(620px, calc(100vw - 720px));
+}
+body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
+.pin-main { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 10px 0 12px; min-width: 0; font-size: 12.5px; color: var(--text-1); }
+.pin-main:hover { color: var(--text-0); }
+.pin-mark { color: var(--ley); flex: none; }
+.pin-label { color: var(--text-2); font-size: 12px; flex: none; }
+.pin-name { color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pin-res { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; flex: none; }
+.pin-state { font-size: 12px; color: var(--text-1); flex: none; }
+.pin-state.gold, .pin-pill.afford .pin-mark { color: var(--gold); }
+.pin-act { display: inline-flex; align-items: center; gap: 2px; height: 24px; padding: 0 8px; border-radius: 999px; font-size: 12px; color: var(--ley); flex: none; }
+.pin-act:hover { background: rgba(255, 255, 255, 0.05); }
+.pin-act.idle { color: var(--text-1); }
+.pin-act.idle:hover { background: none; }
+.pin-x { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }
+.pin-x:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.06); }

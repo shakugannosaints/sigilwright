@@ -16,25 +16,25 @@ let order = 0
 const next = () => (order += 10)
 
 defineGuideStep({
-  id: 'g.draw', order: next(), view: 'studio', goalKey: 'guide.draw',
+  id: 'g.draw', order: next(), stage: 1, view: 'studio', goalKey: 'guide.draw',
   done: c => c.studio.shapes > 0 || designs(c) > 0,
   tip: () => ({ anchor: 'toolbar', key: 'guide.tip.draw', placement: 'right' }),
 })
 
 defineGuideStep({
-  id: 'g.undo', order: next(), view: 'studio', goalKey: 'guide.undo', ack: true,
+  id: 'g.undo', order: next(), stage: 1, view: 'studio', goalKey: 'guide.undo', ack: true,
   done: c => c.fact('ack:g.undo') || c.fact('undo') || c.fact('handle') || designs(c) > 0,
   tip: () => ({ anchor: 'undo', key: 'guide.tip.undo', placement: 'bottom' }),
 })
 
 defineGuideStep({
-  id: 'g.core', order: next(), view: 'studio', goalKey: 'guide.core',
+  id: 'g.core', order: next(), stage: 1, view: 'studio', goalKey: 'guide.core',
   done: c => c.studio.hasCore || designs(c) > 0,
   tip: () => ({ anchor: 'tool-tri', key: 'guide.tip.core', placement: 'right' }),
 })
 
 defineGuideStep({
-  id: 'g.circum', order: next(), view: 'studio', goalKey: 'guide.circum',
+  id: 'g.circum', order: next(), stage: 1, view: 'studio', goalKey: 'guide.circum',
   done: c => c.studio.hasCircum || anyDesignHas(c, 'st.circum'),
   tip: c => c.studio.triSelected
     ? { anchor: 'act-circumcircle', key: 'guide.tip.circum', placement: 'top' }
@@ -42,23 +42,23 @@ defineGuideStep({
 })
 
 defineGuideStep({
-  id: 'g.save', order: next(), milestone: true, view: 'studio', goalKey: 'guide.save',
+  id: 'g.save', order: next(), stage: 1, milestone: true, view: 'studio', goalKey: 'guide.save',
   done: c => designs(c) > 0,
   tip: () => ({ anchor: 'save', key: 'guide.tip.save', placement: 'bottom' }),
 })
 
 defineGuideStep({
-  id: 'g.bp', order: next(), view: 'blueprint', goalKey: 'guide.bp',
+  id: 'g.bp', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.bp',
   done: c => c.view === 'blueprint' || c.game.state.research.length > 0,
 })
 
 defineGuideStep({
-  id: 'g.place', order: next(), view: 'blueprint', goalKey: 'guide.place',
+  id: 'g.place', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.place',
   done: c => c.game.state.blueprint.nodes.some(n => n.type === 'sigil') || c.game.state.research.length > 0,
   tip: () => ({ anchor: 'lib-first', key: 'guide.tip.place', placement: 'right' }),
 })
 defineGuideStep({
-  id: 'g.flow', order: next(), view: 'blueprint', goalKey: 'guide.flow', ack: true,
+  id: 'g.flow', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.flow', ack: true,
   done: c => c.game.rate('mana') > 0 && (c.fact('ack:g.flow') || upgradesBought(c)),
   tip: c => c.game.rate('mana') > 0
     ? { anchor: 'node-condenser', key: 'guide.tip.flow', placement: 'bottom' }
@@ -66,50 +66,50 @@ defineGuideStep({
 })
 
 defineGuideStep({
-  id: 'g.ink', order: next(), milestone: true, view: 'blueprint', goalKey: 'guide.ink',
+  id: 'g.ink', order: next(), stage: 2, milestone: true, view: 'blueprint', goalKey: 'guide.ink',
   done: c => (c.game.state.upgrades['u.ink'] ?? 0) > 0,
   tip: () => ({ anchor: 'upg-u.ink', key: 'guide.tip.ink', placement: 'left' }),
   progress: c => ({ cur: num(c.game.state.res.mana), max: num(c.game.upgradeCost('u.ink')) }),
 })
 
 defineGuideStep({
-  id: 'g.mana', order: next(), goalKey: 'guide.mana',
+  id: 'g.mana', order: next(), stage: 2, goalKey: 'guide.mana',
   done: c => !!c.game.state.flags.altar,
   progress: c => ({ cur: num(c.game.state.life.manaTotal), max: BAL.altarUnlockMana }),
 })
 
 defineGuideStep({
-  id: 'g.altar', order: next(), view: 'blueprint', goalKey: 'guide.altar',
+  id: 'g.altar', order: next(), stage: 3, view: 'blueprint', goalKey: 'guide.altar',
   done: c => c.game.state.res.insight.gt(0) || c.game.state.research.length > 0,
   tip: () => ({ anchor: 'node-altar', key: 'guide.tip.altar', placement: 'bottom' }),
 })
 
 defineGuideStep({
-  id: 'g.edit', order: next(), view: 'blueprint', goalKey: 'guide.edit',
+  id: 'g.edit', order: next(), stage: 3, view: 'blueprint', goalKey: 'guide.edit',
   done: c => c.fact('edit') || c.game.state.designOrder.some(id => (c.game.state.designs[id]?.rev ?? 1) > 1),
   tip: () => ({ anchor: 'node-sigil', key: 'guide.tip.edit', placement: 'bottom' }),
 })
 defineGuideStep({
-  id: 'g.improve', order: next(), view: 'studio', goalKey: 'guide.improve',
+  id: 'g.improve', order: next(), stage: 3, view: 'studio', goalKey: 'guide.improve',
   done: c => designs(c) > 1 || c.game.state.designOrder.some(id => (c.game.state.designs[id]?.rev ?? 1) > 1),
   tip: () => ({ anchor: 'analysis', key: 'guide.tip.improve', placement: 'left' }),
 })
 
 defineGuideStep({
-  id: 'g.research', order: next(), milestone: true, view: 'codex', goalKey: 'guide.research',
+  id: 'g.research', order: next(), stage: 3, milestone: true, view: 'codex', goalKey: 'guide.research',
   done: c => c.game.state.research.length > 0,
   tip: () => ({ anchor: 'res-r.square', key: 'guide.tip.research', placement: 'right' }),
   progress: c => ({ cur: num(c.game.state.res.insight), max: BAL.research['r.square'].insight }),
 })
 
 defineGuideStep({
-  id: 'g.grow', order: next(), goalKey: 'guide.grow',
+  id: 'g.grow', order: next(), stage: 4, goalKey: 'guide.grow',
   done: c => c.game.canReforge() || c.game.state.life.reforges > 0,
   progress: c => ({ cur: num(c.game.state.run.manaTotal), max: BAL.reforge.threshold }),
 })
 
 defineGuideStep({
-  id: 'g.reforge', order: next(), milestone: true, goalKey: 'guide.reforge',
+  id: 'g.reforge', order: next(), stage: 4, milestone: true, goalKey: 'guide.reforge',
   done: c => c.game.state.life.reforges > 0,
   tip: c => c.view === 'stars'
     ? { anchor: 'reforge-go', key: 'guide.tip.reforge.go', placement: 'top' }
@@ -117,7 +117,7 @@ defineGuideStep({
 })
 
 defineGuideStep({
-  id: 'g.star', order: next(), milestone: true, view: 'stars', goalKey: 'guide.star',
+  id: 'g.star', order: next(), stage: 4, milestone: true, view: 'stars', goalKey: 'guide.star',
   done: c => c.game.state.stars.length > 0,
   tip: () => ({ anchor: 'star-s.dawn', key: 'guide.tip.star', placement: 'top' }),
 })

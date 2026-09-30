@@ -68,8 +68,10 @@ export interface GameState {
   flags: Record<string, number>
   /** Codex entries the player has already looked at (drives the "new" markers). */
   seen: string[]
-  /** Guide progress: completed step IDs. */
-  guide: { done: string[] }
+  /** Guide progress: completed step IDs; `snap` keeps values the stage cards compare against. */
+  guide: { done: string[]; snap?: Record<string, number> }
+  /** Research the player pinned as their current target. */
+  pin?: string
   /** Ward tier (chapter), kept through every reset. */
   ward: number
   /** Trial records: best score per trial (only the highest counts). */

@@ -1,3 +1,4 @@
+import { PinPill } from './codex/PinPill'
 import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
 import { useEffect } from 'react'
@@ -79,6 +80,7 @@ export function App() {
         {view === 'stars' && <Stars />}
       </main>
       <Guide />
+      <PinPill />
       <Toasts />
       <Modals />
       <TipLayer />

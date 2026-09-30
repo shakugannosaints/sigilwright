@@ -1,3 +1,4 @@
+import type Decimal from 'break_eternity.js'
 import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, tidyNums } from '../../core/math/format'
@@ -17,6 +18,7 @@ import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 import { useStudio } from '../studio/studioStore'
 import { divisionLabel } from '../../content/drafting'
+import { costRows, togglePin } from '../../core/economy/pin'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
@@ -35,11 +37,30 @@ function Cost({ cost }: { cost: Record<string, number | { toString(): string }> 
   )
 }
 
+/** Held / needed / missing, one row per resource. */
+function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
+  const nf = useUI(s => s.settings.numberFormat)
+  const rows = costRows(game, cost)
+  return (
+    <div className="cx-costs">
+      <div className="cx-costs-row head"><span /><span>{t('codex.cost.have')}</span><span>{t('codex.cost.need')}</span><span>{t('codex.cost.gap')}</span></div>
+      {rows.map(r => (
+        <div key={r.res} className={`cx-costs-row mono ${r.gap.lte(0) ? 'ok' : ''}`}>
+          <span className="cx-costs-res"><ResGlyph id={r.res} size={13} />{t(`res.${r.res}`)}</span>
+          <span>{fmt(r.have, nf)}</span>
+          <span>{fmt(r.need, nf)}</span>
+          <span className="gap">{r.gap.lte(0) ? <Icon name="check" size={12} /> : fmt(r.gap, nf)}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const levelsOf = (r: ResearchDef) => r.levels ?? 1
 /** Research entry that deepens a rule, if any. */
 const deepeningOf = (rule: string) => R.research.all().find(r => r.branch === 'deepen' && r.gateRule === rule)
 
-function Branch({ branch, onPick, picked, fresh }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
+function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
   const all = R.research.all().filter(r => r.branch === branch)
   if (!all.length) return null
   const cols = Math.max(...all.map(r => r.col)) + 1
@@ -47,7 +68,7 @@ function Branch({ branch, onPick, picked, fresh }: { branch: ResearchDef['branch
   const inBranch = new Set(all.map(r => r.id))
   const pos = (id: string) => { const r = R.research.must(id); return { x: r.col * (CW + GX), y: r.row * (CH + GY) } }
   return (
-    <section className="cx-branch">
+    <section className="cx-branch" data-branch={branch}>
       <div className="cx-branch-head">
         <span className="eyebrow">{t(`codex.branch.${branch}`)}</span>
         <Help title={t(`codex.branch.${branch}`)}>{t(`codex.branch.${branch}.help`)}</Help>
@@ -71,8 +92,10 @@ function Branch({ branch, onPick, picked, fresh }: { branch: ResearchDef['branch
           const cost = game.researchCost(r.id)
           const afford = ready && game.canAfford(cost)
           const cls = maxed ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
+          const muted = onlyReady && !(visible && ready && !maxed)
+          const pinned = game.state.pin === r.id
           return (
-            <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
+            <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''} ${muted ? 'muted' : ''} ${pinned ? 'pinned' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
               onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}>
               {visible ? (
                 <>
@@ -80,6 +103,7 @@ function Branch({ branch, onPick, picked, fresh }: { branch: ResearchDef['branch
                     <Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>
                     {max > 1 && <span className="cx-lv mono">{L}/{max}</span>}
                     {maxed && max === 1 && <Icon name="check" size={14} className="cx-check" />}
+                    {pinned && <Icon name="goal" size={12} className="cx-pin-mark" />}
                     {L === 0 && fresh.has(`r:${r.id}`) && <i className="new-dot" />}
                   </div>
                   {!maxed && <Cost cost={cost} />}
@@ -96,7 +120,7 @@ function Branch({ branch, onPick, picked, fresh }: { branch: ResearchDef['branch
   )
 }
 
-function ResearchTree(props: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
+function ResearchTree(props: { onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
   useTicker(4)
   return <div className="cx-branches">{BRANCHES.map(b => <Branch key={b} branch={b} {...props} />)}</div>
 }
@@ -151,10 +175,13 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
         </div>
       )}
       {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
+      {!maxed && <CostTable cost={cost} />}
       <div className="cx-d-foot">
         {maxed ? <span className="chip gold"><Icon name="check" size={12} />{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span> : (
           <>
-            <Cost cost={cost} />
+            <button className={`btn sm ${game.state.pin === id ? 'on' : ''}`} onClick={() => { togglePin(game, id); sfx('tap') }}>
+              <Icon name="goal" size={13} />{t(game.state.pin === id ? 'codex.unpin' : 'codex.pin')}
+            </button>
             <button className="btn primary" disabled={!afford} onClick={() => { if (game.research(id)) sfx('research') }}>{t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research')}</button>
           </>
         )}
@@ -321,12 +348,29 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   )
 }
 
+function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: string) => void; onlyReady: boolean; setOnlyReady: (v: boolean) => void }) {
+  useTicker(2)
+  const branches = BRANCHES.filter(b => R.research.all().some(r => r.branch === b && game.researchVisible(r.id)))
+  const n = R.research.all().filter(r => game.researchVisible(r.id) && game.researchReady(r.id) && game.researchLevel(r.id) < levelsOf(r)).length
+  return (
+    <div className="cx-tools">
+      {branches.map(b => <button key={b} className="cx-jump" onClick={() => { onJump(b); sfx('tap') }}>{t(`codex.branch.${b}`)}</button>)}
+      <span className="cx-tools-sep" />
+      <button className={`cx-jump filter ${onlyReady ? 'on' : ''}`} aria-pressed={onlyReady} onClick={() => { setOnlyReady(!onlyReady); sfx('tap') }}>
+        {t('codex.filter.ready')}<span className="mono cx-jump-n">{n}</span>
+      </button>
+    </div>
+  )
+}
+
 export function Codex() {
   const gv = useGameChange()
   const focus = useUI(s => s.codexFocus)
   const [tab, setTab] = useState<Tab>('research')
   const [picked, setPicked] = useState<string | undefined>()
-  const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number } | undefined>()
+  const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number; align?: 'center' | 'start' } | undefined>()
+  const [onlyReady, setOnlyReady] = useState(false)
+  const jumpBranch = (b: string) => setFocusOn(f => ({ sel: `[data-branch="${b}"]`, nonce: (f?.nonce ?? 0) + 1, align: 'start' }))
   const showResearch = (id: string) => { setTab('research'); setPicked(id); setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const showRule = (id: string) => { setTab('rules'); setPicked(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   useEffect(() => {
@@ -369,8 +413,9 @@ export function Codex() {
           <span className="spacer" />
           <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
+        {tab === 'research' && <ResearchTools onJump={jumpBranch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         <PanCanvas className="cx-body" fill={tab !== 'research'} resetKey={tab} focus={focusOn}>
-          {tab === 'research' && <ResearchTree onPick={setPicked} picked={picked} fresh={fresh} />}
+          {tab === 'research' && <ResearchTree onPick={setPicked} picked={picked} fresh={fresh} onlyReady={onlyReady} />}
           {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} fresh={fresh} />}
           {tab === 'techniques' && <Techniques fresh={fresh} />}
           {tab === 'named' && <NamedAtlas fresh={fresh} />}

@@ -886,5 +886,21 @@ add('', {'stat.tune': '{rule}强度', 'unity.gain': '可得律印', 'common.clos
  'keys.b.palette': '在指针处打开节点面板', 'keys.b.drag.k': '拖出阵图', 'keys.b.drag': '从阵图库放入蓝图', 'keys.b.dbl.k': '双击节点', 'keys.b.dbl': '在工坊中编辑该阵图',
  'keys.b.cut.k': '右键连线', 'keys.b.cut': '删除连线（Alt + 单击同效）', 'keys.b.delete': '删除所选节点或连线', 'keys.b.copy': '复制 / 粘贴节点', 'keys.b.dup': '就地复制节点',
  'keys.b.multi': '加选', 'keys.b.box.k': '左键拖动空白处', 'keys.b.box': '框选'})
+
+# ── R6-3 · research tools, pinned target, guide stages ──────────
+add('', {
+ 'codex.pin': '设为目标', 'codex.unpin': '取消目标',
+ 'codex.cost.have': '持有', 'codex.cost.need': '所需', 'codex.cost.gap': '缺口',
+ 'codex.filter.ready': '可研究',
+ 'pin.label': '目标', 'pin.ready': '可研究', 'pin.prereq': '先完成前置研究', 'pin.eta': '约 {t}',
+ 'pin.idle': '{res}产出 0/s', 'pin.go': '前往蓝图', 'pin.open': '查看目标研究', 'pin.clear': '取消目标',
+ 'guide.stage.1': 'Ⅰ 画出能量', 'guide.stage.2': 'Ⅱ 让它工作', 'guide.stage.3': 'Ⅲ 改良作品', 'guide.stage.4': 'Ⅳ 成长',
+ 'guide.stageDone': '{stage} · 完成',
+ 'guide.stageDone.1': '第一张阵图 P {p}{rules}',
+ 'guide.stageDone.2': '魔力 {rate}',
+ 'guide.stageDone.3': '改良 P {a} → {b}',
+ 'guide.stageDone.3.plain': '研究已开启',
+})
+
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))
