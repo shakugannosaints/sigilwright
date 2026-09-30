@@ -50,6 +50,10 @@ export class Game {
 
   constructor(state?: GameState) {
     this.state = state ?? newState()
+    // Saves made before auto-unpinning may still track a finished target.
+    const pin = this.state.pin
+    const def = pin ? R.research.get(pin) : undefined
+    if (pin && def && this.researchLevel(pin) >= (def.levels ?? 1)) this.state.pin = undefined
   }
 
   // ── Stats & context ─────────────────────────────────────────
@@ -336,6 +340,8 @@ export class Game {
     const level = this.researchLevel(id) + 1
     if (level === 1) this.state.research.push(id)
     if ((r.levels ?? 1) > 1) this.state.researchLv[id] = level
+    // A tracked target stops being tracked once it is fully researched.
+    if (this.state.pin === id && level >= (r.levels ?? 1)) this.state.pin = undefined
     for (const rule of R.rules.all()) {
       if (rule.research === id || r.unlocks.rules?.includes(rule.id)) {
         if (this.state.rules[rule.id] !== 'mastered') {

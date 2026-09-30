@@ -75,3 +75,23 @@ describe('guide stages', () => {
     expect(stagesCompleted(steps, s1.slice(0, -1), [s1[s1.length - 1]])).toEqual([1])
   })
 })
+
+describe('pin auto-release', () => {
+  it('stops tracking a research target once it is completed', () => {
+    const g = new Game()
+    const id = R.research.all().find(r => (r.levels ?? 1) === 1 && g.researchReady(r.id))!.id
+    g.state.pin = id
+    g.state.res = Object.fromEntries(Object.keys(g.researchCost(id)).map(k => [k, new Decimal('1e300')]))
+    expect(g.research(id)).toBe(true)
+    expect(g.state.pin).toBeUndefined()
+  })
+  it('keeps tracking a multi-level deepening until its last level', () => {
+    const g = new Game()
+    const def = R.research.all().find(r => (r.levels ?? 1) > 1)!
+    g.state.pin = def.id
+    g.state.research.push(def.id); g.state.researchLv[def.id] = (def.levels ?? 1) - 1
+    expect(new Game(g.state).state.pin).toBe(def.id)
+    g.state.researchLv[def.id] = def.levels!
+    expect(new Game(g.state).state.pin).toBeUndefined()
+  })
+})
