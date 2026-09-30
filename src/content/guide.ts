@@ -85,13 +85,6 @@ defineGuideStep({
 })
 
 defineGuideStep({
-  id: 'g.research', order: next(), milestone: true, view: 'codex', goalKey: 'guide.research',
-  done: c => c.game.state.research.length > 0,
-  tip: () => ({ anchor: 'res-r.square', key: 'guide.tip.research', placement: 'right' }),
-  progress: c => ({ cur: num(c.game.state.res.insight), max: BAL.research['r.square'].insight }),
-})
-
-defineGuideStep({
   id: 'g.edit', order: next(), view: 'blueprint', goalKey: 'guide.edit',
   done: c => c.fact('edit') || c.game.state.designOrder.some(id => (c.game.state.designs[id]?.rev ?? 1) > 1),
   tip: () => ({ anchor: 'node-sigil', key: 'guide.tip.edit', placement: 'bottom' }),
@@ -100,6 +93,13 @@ defineGuideStep({
   id: 'g.improve', order: next(), view: 'studio', goalKey: 'guide.improve',
   done: c => designs(c) > 1 || c.game.state.designOrder.some(id => (c.game.state.designs[id]?.rev ?? 1) > 1),
   tip: () => ({ anchor: 'analysis', key: 'guide.tip.improve', placement: 'left' }),
+})
+
+defineGuideStep({
+  id: 'g.research', order: next(), milestone: true, view: 'codex', goalKey: 'guide.research',
+  done: c => c.game.state.research.length > 0,
+  tip: () => ({ anchor: 'res-r.square', key: 'guide.tip.research', placement: 'right' }),
+  progress: c => ({ cur: num(c.game.state.res.insight), max: BAL.research['r.square'].insight }),
 })
 
 defineGuideStep({

@@ -121,10 +121,12 @@ describe('guide', () => {
     expect(g.addNode('sigil', 0, 0, id)).toBeTruthy()
     expect(current(ctx(g, 'blueprint', { shapes: 1 }))).toBe('g.flow')
   })
-  it('asks for an edit of an existing design after the first research', () => {
+  it('teaches editing and improving while the altar gathers insight', () => {
     const ids = [...R.guide.all()].sort((a, b) => a.order - b.order).map(s => s.id)
     expect(ids.indexOf('g.place')).toBe(ids.indexOf('g.bp') + 1)
-    expect(ids.indexOf('g.edit')).toBe(ids.indexOf('g.research') + 1)
+    expect(ids.indexOf('g.edit')).toBe(ids.indexOf('g.altar') + 1)
+    expect(ids.indexOf('g.improve')).toBe(ids.indexOf('g.edit') + 1)
+    expect(ids.indexOf('g.research')).toBe(ids.indexOf('g.improve') + 1)
     const step = R.guide.must('g.edit')
     const g = new Game(newState())
     const c = ctx(g, 'blueprint')
