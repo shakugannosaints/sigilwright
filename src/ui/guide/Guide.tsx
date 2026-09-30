@@ -190,7 +190,7 @@ export function Guide() {
         </div>
       )}
       {showTip && tip && (
-        <TipBubble key={`${step.id}:${tip.anchor}:${tip.key}`} tip={tip} ack={!!step.ack && !elsewhere}
+        <TipBubble key={`${step.id}:${tip.anchor}:${tip.key}`} tip={tip} ack={!!(tip.ack ?? step.ack) && !elsewhere}
           onAck={() => { guideFact(`ack:${step.id}`); sfx('tap') }}
           onHide={() => setHidden(h => new Set(h).add(step.id))} />
       )}

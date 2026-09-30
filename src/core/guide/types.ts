@@ -6,6 +6,8 @@ export interface GuideTip {
   key: string
   params?: Record<string, string | number>
   placement?: 'top' | 'bottom' | 'left' | 'right'
+  /** Overrides the step's acknowledge button for this tip. */
+  ack?: boolean
 }
 
 /** Snapshot of the world the guide reasons about. Supplied by the UI layer. */

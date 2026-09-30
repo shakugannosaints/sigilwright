@@ -17,24 +17,6 @@ import { Tip } from '../kit/Tip'
 import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 
-/** Place a freshly saved design into the blueprint and wire generators to the condenser. */
-function autoPlace(designId: string): boolean {
-  if (!game.canAddNode('sigil')) return false
-  const bp = game.state.blueprint
-  const cond = bp.nodes.find(n => n.type === 'condenser')
-  const sigils = bp.nodes.filter(n => n.type === 'sigil')
-  const x = (cond?.x ?? 520) - 340
-  const y = (cond?.y ?? 200) - 60 + sigils.length * 170
-  const nid = game.addNode('sigil', x, y, designId)
-  if (!nid) return false
-  const node = bp.nodes.find(n => n.id === nid)!
-  const a = game.analysisFor(designId)
-  if (cond && a?.kind === 'generator') {
-    for (const p of R.nodes.must('sigil').ports(node, game.nodeEnv(node))) if (p.dir === 'out') game.connect(nid, p.id, cond.id, 'in')
-  }
-  return true
-}
-
 export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
@@ -60,9 +42,8 @@ export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
   } else {
     const id = game.createDesign(name, s.doc)
     s.markSaved(id, name)
-    const placed = autoPlace(id)
     ui.toast({
-      tone: 'gold', titleKey: 'studio.saved.new', bodyKey: placed ? 'studio.saved.placed' : 'studio.saved.library',
+      tone: 'gold', titleKey: 'studio.saved.new', bodyKey: 'studio.saved.library',
       action: { labelKey: 'studio.toBlueprint', run: () => useUI.getState().setView('blueprint') },
     })
   }

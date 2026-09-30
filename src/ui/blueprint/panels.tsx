@@ -31,12 +31,12 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         </Tip>
       </div>
       <div className="lib-list scroll">
-        {game.state.designOrder.map(id => {
+        {game.state.designOrder.map((id, i) => {
           const d = game.state.designs[id]
           const a = game.analysisFor(id)
           const n = game.instancesOf(id)
           return (
-            <div key={id} className="lib-item" draggable onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
+            <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onDoubleClick={() => openStudio(id)}>
               <SigilThumb doc={d.doc} analysis={a} size={46} />
               <div className="lib-meta">

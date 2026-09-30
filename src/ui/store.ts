@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { useEffect, useReducer } from 'react'
 import { game, onGameReplaced } from './runtime'
+import { guideFact } from './guide/facts'
 import type { NumberFormat } from '../core/math/format'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
@@ -69,7 +70,7 @@ export const useUI = create<UIState>((set, get) => ({
   toasts: [],
   studioNonce: 0,
   setView: v => set(s => ({ view: v, prevView: s.view === v ? s.prevView : s.view })),
-  openStudio: designId => set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioNonce: s.studioNonce + 1 })),
+  openStudio: designId => { if (designId) guideFact('edit'); set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioNonce: s.studioNonce + 1 })) },
   setModal: m => set({ modal: m }),
   setSettings: p => {
     const settings = { ...get().settings, ...p }

@@ -27,6 +27,8 @@ for (const s of steps) {
   else if (cmd === 'wait') await page.waitForTimeout(Number(arg))
   else if (cmd === 'click') await page.click(arg, { timeout: 4000 }).catch(e => logs.push(`[probe] click ${arg}: ${e.message.split('\n')[0]}`))
   else if (cmd === 'text') await page.getByText(arg, { exact: false }).first().click({ timeout: 4000 }).catch(e => logs.push(`[probe] text ${arg}: ${e.message.split('\n')[0]}`))
+  else if (cmd === 'dnd') { const [src, dst] = arg.split('|'); await page.dragAndDrop(src, dst, { timeout: 4000 }).catch(e => logs.push(`[probe] dnd ${arg}: ${e.message.split('\n')[0]}`)) }
+  else if (cmd === 'dbl') await page.dblclick(arg, { timeout: 4000 }).catch(e => logs.push(`[probe] dbl ${arg}: ${e.message.split('\n')[0]}`))
   else if (cmd === 'key') await page.keyboard.press(arg)
   else if (cmd === 'type') await page.keyboard.type(arg)
   else if (cmd === 'drag') {
@@ -39,7 +41,7 @@ for (const s of steps) {
   else if (cmd === 'rclick') { const [x, y] = arg.split(',').map(Number); await page.mouse.click(x, y, { button: 'right' }) }
   else if (cmd === 'rdrag') { const [x1, y1, x2, y2] = arg.split(',').map(Number); await page.mouse.move(x1, y1); await page.mouse.down({ button: 'right' }); await page.mouse.move(x2, y2, { steps: 8 }); await page.mouse.up({ button: 'right' }) }
   else if (cmd === 'mclick') { const [x, y] = arg.split(',').map(Number); await page.mouse.click(x, y) }
-  else if (cmd === 'eval') { const r = await page.evaluate(arg).catch(e => `ERR ${e.message}`); logs.push(`[eval] ${JSON.stringify(r)?.slice(0, 1500)}`) }
+  else if (cmd === 'eval') { const r = await page.evaluate(arg).catch(e => `ERR ${e.message}`); logs.push(`[eval] ${JSON.stringify(r)?.slice(0, Number(process.env.PROBE_EVAL_MAX ?? 1500))}`) }
   else if (cmd === 'hover') await page.hover(arg, { timeout: 4000 }).catch(e => logs.push(`[probe] hover ${arg}: ${e.message.split('\n')[0]}`))
 }
 if (!steps.length) await shot('initial')

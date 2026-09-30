@@ -53,11 +53,16 @@ defineGuideStep({
 })
 
 defineGuideStep({
+  id: 'g.place', order: next(), view: 'blueprint', goalKey: 'guide.place',
+  done: c => c.game.state.blueprint.nodes.some(n => n.type === 'sigil') || c.game.state.research.length > 0,
+  tip: () => ({ anchor: 'lib-first', key: 'guide.tip.place', placement: 'right' }),
+})
+defineGuideStep({
   id: 'g.flow', order: next(), view: 'blueprint', goalKey: 'guide.flow', ack: true,
   done: c => c.game.rate('mana') > 0 && (c.fact('ack:g.flow') || upgradesBought(c)),
   tip: c => c.game.rate('mana') > 0
     ? { anchor: 'node-condenser', key: 'guide.tip.flow', placement: 'bottom' }
-    : { anchor: 'node-sigil', key: 'guide.tip.connect', placement: 'bottom' },
+    : { anchor: 'node-sigil', key: 'guide.tip.connect', placement: 'bottom', ack: false },
 })
 
 defineGuideStep({
@@ -86,6 +91,11 @@ defineGuideStep({
   progress: c => ({ cur: num(c.game.state.res.insight), max: BAL.research['r.square'].insight }),
 })
 
+defineGuideStep({
+  id: 'g.edit', order: next(), view: 'blueprint', goalKey: 'guide.edit',
+  done: c => c.fact('edit') || c.game.state.designOrder.some(id => (c.game.state.designs[id]?.rev ?? 1) > 1),
+  tip: () => ({ anchor: 'node-sigil', key: 'guide.tip.edit', placement: 'bottom' }),
+})
 defineGuideStep({
   id: 'g.improve', order: next(), view: 'studio', goalKey: 'guide.improve',
   done: c => designs(c) > 1 || c.game.state.designOrder.some(id => (c.game.state.designs[id]?.rev ?? 1) > 1),

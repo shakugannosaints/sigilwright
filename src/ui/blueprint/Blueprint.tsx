@@ -204,7 +204,11 @@ function Canvas() {
   const place = (designId: string, pos?: { x: number; y: number }) => {
     const p = pos ?? rf.screenToFlowPosition({ x: (wrap.current!.getBoundingClientRect().left + wrap.current!.clientWidth / 2), y: wrap.current!.getBoundingClientRect().top + wrap.current!.clientHeight / 2 })
     record()
-    if (game.addNode('sigil', Math.round(p.x - 110), Math.round(p.y - 60), designId)) sfx('place', { tone: 3 })
+    // Land beside, never on top of, an existing node.
+    let x = Math.round(p.x - 110), y = Math.round(p.y - 60)
+    const hit = (ax: number, ay: number) => game.state.blueprint.nodes.some(n => Math.abs(n.x - ax) < 250 && Math.abs(n.y - ay) < 160)
+    for (let i = 0; i < 12 && hit(x, y); i++) x -= 60
+    if (game.addNode('sigil', x, y, designId)) sfx('place', { tone: 3 })
   }
 
   // Keyboard

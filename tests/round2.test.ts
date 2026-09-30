@@ -115,6 +115,20 @@ describe('guide', () => {
     expect(id).toBeTruthy()
     // a saved triangle inscribed in the ward already has its circumcircle
     expect(current(ctx(g, 'studio', { shapes: 1 }))).toBe('g.bp')
+    // saving files the design into the library; the player drags it into the blueprint
+    expect(g.state.blueprint.nodes.some(n => n.type === 'sigil')).toBe(false)
+    expect(current(ctx(g, 'blueprint', { shapes: 1 }))).toBe('g.place')
+    expect(g.addNode('sigil', 0, 0, id)).toBeTruthy()
     expect(current(ctx(g, 'blueprint', { shapes: 1 }))).toBe('g.flow')
+  })
+  it('asks for an edit of an existing design after the first research', () => {
+    const ids = [...R.guide.all()].sort((a, b) => a.order - b.order).map(s => s.id)
+    expect(ids.indexOf('g.place')).toBe(ids.indexOf('g.bp') + 1)
+    expect(ids.indexOf('g.edit')).toBe(ids.indexOf('g.research') + 1)
+    const step = R.guide.must('g.edit')
+    const g = new Game(newState())
+    const c = ctx(g, 'blueprint')
+    expect(step.done(c)).toBe(false)
+    expect(step.done({ ...c, fact: f => f === 'edit' })).toBe(true)
   })
 })
