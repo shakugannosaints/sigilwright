@@ -32,6 +32,7 @@ setDesignLookup(id => game.state.designs[id]?.doc)
 export const hasSave = () => !!localStorage.getItem(SAVE_KEY)
 
 export function saveNow(): void {
+  if (wiping) return
   try {
     game.state.lastSeen = Date.now()
     localStorage.setItem(SAVE_KEY, serialize(game.state))
@@ -51,10 +52,24 @@ export function replaceGame(next: Game): void {
   for (const fn of replaceListeners) fn()
 }
 
+/**
+ * Delete the save and start over: removes the game save and tutorial UI state, restores the
+ * one-time prompts, then reloads so every in-memory view starts fresh. Audio and display
+ * settings stay as they are.
+ */
 export function wipeSave(): void {
+  wiping = true
+  if (saveId) window.clearInterval(saveId)
+  window.removeEventListener('beforeunload', saveNow)
   localStorage.removeItem(SAVE_KEY)
-  replaceGame(new Game())
+  localStorage.removeItem('sigilwright.guide.min')
+  try {
+    const raw = localStorage.getItem('sigilwright.settings.v1')
+    if (raw) localStorage.setItem('sigilwright.settings.v1', JSON.stringify({ ...JSON.parse(raw), guide: true, promptKindChange: true }))
+  } catch { /* settings stay */ }
+  window.location.reload()
 }
+let wiping = false
 
 /** Simulate a stretch of absent time, capped by the offline stat (hours). */
 function catchUp(elapsed: number): OfflineReport | null {

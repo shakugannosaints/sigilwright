@@ -13,7 +13,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, dev
 const logs = []
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') logs.push(`[${m.type()}] ${m.text()}`) })
 page.on('pageerror', e => logs.push(`[pageerror] ${e.message}\n${e.stack ?? ''}`))
-if (process.env.PROBE_SAVE) await page.addInitScript(s => { localStorage.setItem('sigilwright.save.v1', s) }, process.env.PROBE_SAVE)
+if (process.env.PROBE_SAVE) await page.addInitScript(s => { if (!sessionStorage.getItem('probe-save')) { localStorage.setItem('sigilwright.save.v1', s); sessionStorage.setItem('probe-save', '1') } }, process.env.PROBE_SAVE)
 if (process.env.PROBE_FRESH) await page.addInitScript(() => { if (!sessionStorage.getItem('probe-init')) { localStorage.clear(); sessionStorage.setItem('probe-init', '1') } })
 await page.goto(URL, { waitUntil: 'networkidle' })
 await page.waitForTimeout(800)

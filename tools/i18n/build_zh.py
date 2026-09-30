@@ -175,7 +175,7 @@ add('settings.', {
  'export': '导出存档', 'export.do': '生成并复制', 'export.done': '存档已复制到剪贴板', 'export.placeholder': '点击“生成并复制”获取存档文本',
  'import': '导入存档', 'import.placeholder': '粘贴存档文本', 'import.do': '导入', 'import.bad': '请检查存档文本是否完整',
  'import.confirm': '导入存档', 'import.confirm.body': '导入后，当前进度由该存档替换。', 'import.done': '存档已载入',
- 'reset': '重置进度', 'reset.body': '清空全部进度，从头开始。', 'reset.do': '重置全部进度',
+ 'reset': '删除存档', 'reset.body': '删除本机存档与新手引导记录，从第一分钟重新开始。音量与显示设置保持原样。建议先导出存档留作备份。', 'reset.do': '删除并重新开始',
 })
 add('stats.', {'playTime': '游玩时长', 'runTime': '本轮时长', 'reforges': '重铸次数', 'fastest': '最快重铸', 'manaTotal': '累计魔力',
  'stardustTotal': '累计星尘', 'shapes': '绘制图形', 'designs': '阵图数量', 'rules': '已掌握阵律', 'named': '具名阵'})

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { t } from '../../i18n'
-import { game, hasSave } from '../runtime'
+import { game, hasSave, wipeSave } from '../runtime'
 import { useUI } from '../store'
 import { startMusic, playTrack } from '../audio/music'
 import { audioContext, sfx } from '../audio/sfx'
@@ -78,6 +78,11 @@ export function Title() {
       <div className="ts-foot">
         <span className="mono faint">v0.8 · {t('title.build')}</span>
         <span className="spacer" />
+        {saved && (
+          <button className="btn ghost sm" onClick={() => setModal({ kind: 'confirm', titleKey: 'settings.reset', bodyKey: 'settings.reset.body', confirmKey: 'settings.reset.do', danger: true, onConfirm: () => wipeSave() })}>
+            <Icon name="trash" size={14} />{t('settings.reset')}
+          </button>
+        )}
         <button className="btn ghost sm" onClick={() => setModal({ kind: 'settings' })}><Icon name="settings" size={14} />{t('settings.title')}</button>
       </div>
     </div>
