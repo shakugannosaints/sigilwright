@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
+import { curioRewardText } from '../curio'
 import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -43,7 +44,8 @@ export function useGameToasts(): void {
         }),
         game.bus.on('named:found', ({ id }) => {
           const n = R.named.get(id)
-          ui().toast({ tone: 'gold', titleKey: 'toast.named', bodyKey: n?.bonusKey, params: { name: n?.nameKey ?? id }, ttl: 8000 })
+          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: n.nameKey, r: curioRewardText(n.minor.reward) }, ttl: 8000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(n.id) } })
+          else ui().toast({ tone: 'gold', titleKey: 'toast.named', bodyKey: n?.bonusKey, params: { name: n?.nameKey ?? id }, ttl: 8000 })
           sfx('star')
         }),
         game.bus.on('unlock', ({ what }) => {
@@ -53,7 +55,8 @@ export function useGameToasts(): void {
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
         game.bus.on('ley:named', ({ id }) => {
           const n = R.leyNamed.get(id as string)
-          ui().toast({ tone: 'gold', titleKey: 'toast.ley.named', bodyKey: 'toast.ley.named.body', params: { name: n ? t(n.nameKey) : String(id), m: n ? `×${n.bonus}` : '' }, ttl: 8000 })
+          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: curioRewardText(n.minor.reward) }, ttl: 8000 })
+          else ui().toast({ tone: 'gold', titleKey: 'toast.ley.named', bodyKey: 'toast.ley.named.body', params: { name: n ? t(n.nameKey) : String(id), m: n ? `×${n.bonus}` : '' }, ttl: 8000 })
           sfx('star')
         }),
         game.bus.on('trial:record', ({ id, score }) => {

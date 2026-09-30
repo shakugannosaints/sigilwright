@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
-import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
-import { addShape } from '../../core/sigil/ops'
 import { t } from '../../i18n'
 import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
@@ -19,6 +17,7 @@ import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 import { useStudio } from '../studio/studioStore'
 import { divisionLabel } from '../../content/drafting'
+import { curioRewardText, namedBonusText } from '../curio'
 import { costRows, togglePin } from '../../core/economy/pin'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
@@ -328,37 +327,48 @@ function Trials() {
   )
 }
 
-function namedDoc(id: string): SigilDoc {
-  let d = emptyDoc()
-  if (id === 'named.seed') {
-    d = addShape(d, 'circle', { cx: 0, cy: 0, r: 0.33 }).doc
-    for (let i = 0; i < 6; i++) { const a = Math.PI / 2 + (i * Math.PI) / 3; d = addShape(d, 'circle', { cx: 0.33 * Math.cos(a), cy: 0.33 * Math.sin(a), r: 0.33 }).doc }
-  } else {
-    d = addShape(d, 'tri', { cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).doc
-    d = addShape(d, 'tri', { cx: 0, cy: 0, R: 1, rot: -Math.PI / 2 }).doc
-    d = addShape(d, 'circle', { cx: 0, cy: 0, r: 0.5 }).doc
-  }
-  return d
-}
-
 function NamedAtlas({ fresh }: { fresh: Set<string> }) {
+  const major = R.named.all().filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
+  const tier = game.state.ward
+  const curios = [
+    ...R.named.all().filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: !!game.state.named[n.id], name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),
+    ...R.leyNamed.all().filter(n => n.minor).map(n => ({ id: n.id, key: `ley:${n.id}`, tier: n.minor!.tier, found: !!game.state.flags[`ley.${n.id}`], name: n.nameKey, flavor: n.flavorKey!, reward: n.minor!.reward, doc: undefined })),
+  ].sort((a, b) => a.tier - b.tier)
+  const shown = curios.filter(c => c.found || c.tier <= tier)
   return (
-    <div className="cx-named">
-      {R.named.all().map(n => {
+    <div className="cx-atlas">
+      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span><span className="mono dim">{major.filter(n => game.state.named[n.id]).length}/{major.length}</span></div>
+      <div className="cx-named">
+      {major.map(n => {
         const found = !!game.state.named[n.id]
-        const doc = namedDoc(n.id)
+        const doc = found ? n.sample?.() : undefined
         return (
           <div key={n.id} className={`cx-named-card panel ${found ? 'found' : ''}`}>
-            <div className="cx-named-fig">{found ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
+            <div className="cx-named-fig">{found && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
             <div className="cx-named-name serif">{found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
-            {found ? <div className="cx-named-bonus mono">{t(n.bonusKey)}</div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
+            {found ? <div className="cx-named-bonus mono">{namedBonusText(n.id)}</div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
             <p className="cx-flavor serif">{t(found ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
           </div>
         )
       })}
+      </div>
+      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.curio')}</span><span className="mono dim">{curios.filter(c => c.found).length}/{curios.length}</span><Help title={t('codex.named.curio')}>{t('codex.named.curio.help')}</Help></div>
+      <div className="cx-curios">
+        {shown.map(c => (
+          <div key={c.key} className={`cx-curio panel ${c.found ? 'found' : ''}`}>
+            <div className="cx-curio-fig">{c.found && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found ? '◇' : '？'}</span>}</div>
+            <div className="cx-curio-text">
+              <div className="cx-curio-name serif">{c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
+              {c.found && <div className="cx-curio-reward">{curioRewardText(c.reward)}</div>}
+              <p className="cx-curio-verse serif">{t(c.found ? c.flavor : `${c.flavor}.riddle`)}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
+const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ']
 
 function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: string) => void; onlyReady: boolean; setOnlyReady: (v: boolean) => void }) {
   useTicker(2)

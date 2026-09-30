@@ -8,6 +8,7 @@
  * 3% is loose enough to catch a hand-placed attempt and tight enough to stay quiet on
  * unrelated shapes.
  */
+import { R } from '../registry'
 import { EPS } from '../math/vec'
 import { analyze } from './analyze'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc } from './types'
@@ -41,7 +42,7 @@ export function findResonance(doc: SigilDoc, ctx: AnalyzeContext, strict: SigilA
     if (line) found.push({ kind: 'rule', id, shapes: line.highlight.filter(s => s !== 'ward'), deviation: RESONANCE_TOL })
   }
   for (const n of loose.named) {
-    if (strictNamed.has(n.id) || opts.namedFound?.(n.id)) continue
+    if (strictNamed.has(n.id) || opts.namedFound?.(n.id) || R.named.get(n.id)?.minor) continue
     found.push({ kind: 'named', id: n.id, shapes: n.highlight, deviation: RESONANCE_TOL })
   }
   const max = opts.max ?? 2

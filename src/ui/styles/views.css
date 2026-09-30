@@ -336,3 +336,18 @@ body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
 .al-slot.work.clash::after { content: '!'; position: absolute; top: 6px; right: 8px; font: 600 12px var(--f-mono); color: var(--clash); }
 .al-sig .chip.clash { color: var(--clash); border-color: rgba(222, 154, 134, 0.5); }
 .al-check .an-sub.clash { color: var(--clash); }
+/* R7 atlas: major figures, then curios (拾遗) */
+.cx-atlas { display: flex; flex-direction: column; gap: 18px; max-width: 1280px; margin: 0 auto; }
+.cx-atlas-head { display: flex; align-items: center; gap: 10px; padding: 4px 2px; border-bottom: 1px solid var(--line-1); }
+.cx-atlas-head .eyebrow { color: var(--gold); }
+.cx-curios { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.cx-curio { display: flex; gap: 12px; padding: 12px 14px; align-items: flex-start; min-height: 96px; }
+.cx-curio.found { border-color: var(--gold-a2); }
+.cx-curio-fig { width: 72px; height: 72px; flex: none; display: grid; place-items: center; }
+.cx-curio-veil { width: 56px; height: 56px; border-radius: 50%; border: 1px dashed var(--line-2); display: grid; place-items: center; color: var(--text-3); font-size: 18px; }
+.cx-curio.found .cx-curio-veil { border-style: solid; border-color: var(--gold-a2); color: var(--gold); }
+.cx-curio-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cx-curio-name { font-size: 14px; letter-spacing: 0.16em; color: var(--text-0); display: flex; align-items: center; gap: 8px; }
+.cx-curio-tier { font-size: 10px; letter-spacing: 0; }
+.cx-curio-reward { font-size: 12px; color: var(--gold); line-height: 1.5; }
+.cx-curio-verse { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--text-2); font-style: italic; }

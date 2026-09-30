@@ -13,6 +13,7 @@ import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { ruleDesc } from '../kit/ruleText'
+import { namedBonusText } from '../curio'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 
 const PHASES = ['core', 'structure', 'global', 'load'] as const
@@ -222,7 +223,7 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
             {a.named.map(n => {
               const def = R.named.get(n.id)!
               return (
-                <Tip key={n.id} content={<TipBody title={t(def.nameKey)} body={t(def.bonusKey)} flavor={t(def.flavorKey)} />}>
+                <Tip key={n.id} content={<TipBody title={t(def.nameKey)} body={namedBonusText(def.id)} flavor={t(def.flavorKey)} />}>
                   <div className="an-line active named"><span className="an-ico"><Icon name="stars" size={15} /></span><span className="an-name serif">{t(def.nameKey)}</span></div>
                 </Tip>
               )

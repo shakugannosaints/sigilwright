@@ -10,6 +10,7 @@ import { useGameChange, useTicker } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
+import { curioRewardText } from '../curio'
 import { sfx } from '../audio/sfx'
 
 type Tool = 'move' | 'line'
@@ -185,7 +186,7 @@ export function LeyMap() {
   const preview: LeyLine | null = drag?.start && drag.cur && d2(drag.start, drag.cur) > 0.01 ? { id: 'preview', a: drag.start, b: drag.cur } : null
   const seal = game.leySealFactor()
   const namedAll = R.leyNamed.all()
-  const unknown = namedAll.filter(n => !game.state.flags[`ley.${n.id}`]).length
+  const unknown = namedAll.filter(n => !n.minor && !game.state.flags[`ley.${n.id}`]).length
 
   return (
     <div className="ley-view">
@@ -300,12 +301,12 @@ export function LeyMap() {
             {namedAll.filter(n => game.state.flags[`ley.${n.id}`]).map(n => {
               const now = an.named.includes(n.id)
               return (
-                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={t(`${n.nameKey}.desc`)} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
+                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={n.minor ? curioRewardText(n.minor.reward) : t(`${n.nameKey}.desc`)} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
                   <div className={`an-line named ${now ? 'active' : ''}`}>
                     <span className="an-ico"><Icon name={n.icon} size={14} /></span>
                     <span className="an-name">{t(n.nameKey)}</span>
                     <span className="spacer" />
-                    <span className="an-val mono">{now ? fmtMul(n.bonus) : ''}</span>
+                    <span className="an-val mono">{now && !n.minor ? fmtMul(n.bonus) : ''}</span>
                   </div>
                 </Tip>
               )

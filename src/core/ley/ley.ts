@@ -59,6 +59,8 @@ export interface LeyNamedDef {
   order: number
   /** Multiplier applied to every generator point. */
   bonus: number
+  /** Minor configuration ("curio"): constant-size reward; `bonus` stays 1. */
+  minor?: import('../sigil/defs').CurioInfo
   detect(m: LeyModel): boolean
 }
 

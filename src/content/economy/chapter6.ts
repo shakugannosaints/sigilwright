@@ -102,7 +102,7 @@ export function albumCheck(g: Game, did: string): AlbumCheck | null {
     { key: 'album.req.slot', params: { n: albumSlotsOpen(g) }, ok: Boolean(replaces) || others.length < albumSlotsOpen(g) },
   ]
   if (replaces) reqs.push({ key: 'album.req.better', params: { n: Math.ceil(replaces.P) }, ok: P > replaces.P })
-  return { ok: reqs.every(r => r.ok), P, need, sig, named: a.named.map(n => n.id), clash, replaces, reqs }
+  return { ok: reqs.every(r => r.ok), P, need, sig, named: a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id), clash, replaces, reqs }
 }
 
 export function enshrine(g: Game, did: string): boolean {

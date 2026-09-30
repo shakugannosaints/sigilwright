@@ -406,6 +406,7 @@ export class Game {
     this.state.life.reforges++
     if (!this.state.life.fastestReforge || runTime < this.state.life.fastestReforge) this.state.life.fastestReforge = runTime
     layer.apply(this.state, this.stats)
+    this.applyCurioFloors()
     this.invalidate('stats')
     this.state.res.mana = new Decimal(this.stats.get('start.mana'))
     this.bus.emit('reforge', { gain })
@@ -449,6 +450,7 @@ export class Game {
     this.state.life.crownTotal = this.state.life.crownTotal.add(gain)
     this.state.life.ascensions++
     layer.apply(this.state, this.stats)
+    this.applyCurioFloors()
     // Familiars follow the stars that remain lit.
     for (const f of R.familiars.all()) if (!this.state.stars.some(id => R.stars.get(id)?.grants?.includes(f.grant))) delete this.state.familiars[f.id]
     this.invalidate('stats')
@@ -487,7 +489,12 @@ export class Game {
     if (!this._ley) {
       this._ley = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
       for (const id of this._ley.named) {
-        if (!this.state.flags[`ley.${id}`]) { this.state.flags[`ley.${id}`] = 1; this.bus.emit('ley:named', { id }) }
+        if (!this.state.flags[`ley.${id}`]) {
+          this.state.flags[`ley.${id}`] = 1
+          const m = R.leyNamed.get(id)?.minor
+          if (m) this.grantCurio(m.reward)
+          this.bus.emit('ley:named', { id })
+        }
       }
     }
     return this._ley
@@ -521,6 +528,7 @@ export class Game {
     this.state.life.sealTotal = this.state.life.sealTotal.add(gain)
     this.state.life.unities++
     layer.apply(this.state, this.stats)
+    this.applyCurioFloors()
     for (const f of R.familiars.all()) if (!this.state.stars.some(id => R.stars.get(id)?.grants?.includes(f.grant))) delete this.state.familiars[f.id]
     this.invalidate('stats')
     this.state.res.mana = new Decimal(this.stats.get('start.mana'))
@@ -793,6 +801,8 @@ export class Game {
     for (const n of a.named) {
       if (this.state.named[n.id]) continue
       this.state.named[n.id] = Date.now()
+      const m = R.named.get(n.id)?.minor
+      if (m) this.grantCurio(m.reward)
       this.bus.emit('named:found', { id: n.id })
       changed = true
     }
@@ -800,6 +810,52 @@ export class Game {
   }
 
   // ── Time ────────────────────────────────────────────────────
+  // ── Curios (minor named figures) ─────────────────────────────
+  /** Upgrade floors earned from curios: every run starts at least at these levels. */
+  curioFloors(): Record<string, number> {
+    const out: Record<string, number> = {}
+    const add = (m?: import('../sigil/defs').CurioInfo) => { const f = m?.reward.floor; if (f) out[f.up] = Math.max(out[f.up] ?? 0, f.lv) }
+    for (const id of Object.keys(this.state.named)) add(R.named.get(id)?.minor)
+    for (const d of R.leyNamed.all()) if (d.minor && this.state.flags[`ley.${d.id}`]) add(d.minor)
+    return out
+  }
+  /** Raises visible upgrades to their curio floors; returns true when a level changed. */
+  applyCurioFloors(): boolean {
+    let changed = false
+    for (const [id, lv] of Object.entries(this.curioFloors())) {
+      const u = R.upgrades.get(id)
+      if (!u || !u.visible(this.state)) continue
+      const want = u.max !== undefined ? Math.min(u.max, lv) : lv
+      if ((this.state.upgrades[id] ?? 0) < want) { this.state.upgrades[id] = want; changed = true }
+    }
+    if (changed) this.invalidate('stats')
+    return changed
+  }
+  /** Pays a curio reward at discovery time. */
+  grantCurio(r: import('../sigil/defs').CurioReward): void {
+    if (r.floor) {
+      const u = R.upgrades.get(r.floor.up)
+      if (u) {
+        const cur = this.state.upgrades[u.id] ?? 0
+        let lv = Math.max(cur + (r.floor.now ?? 0), r.floor.lv)
+        if (u.max !== undefined) lv = Math.min(u.max, lv)
+        if (lv > cur) this.state.upgrades[u.id] = lv
+      }
+    }
+    if (r.burst) this.gain(r.burst.res, this.rate(r.burst.res) * 60 * r.burst.min)
+    if (r.cut) {
+      const { layer, frac } = r.cut
+      const base = layer === 'reforge' ? this.reforgeGain() : layer === 'ascend' ? this.ascendGain() : this.unityGain()
+      const v = base.mul(frac).floor()
+      if (v.gt(0)) {
+        const res = layer === 'reforge' ? 'stardust' : layer === 'ascend' ? 'crown' : 'seal'
+        this.state.res[res] = (this.state.res[res] ?? new Decimal(0)).add(v)
+        if (res === 'stardust') this.state.life.stardustTotal = this.state.life.stardustTotal.add(v)
+        if (res === 'seal') this.state.life.sealTotal = this.state.life.sealTotal.add(v)
+      }
+    }
+    this.invalidate('stats')
+  }
   private gain(res: string, amount: number): void {
     if (!(amount > 0)) return
     const s = this.state
@@ -822,6 +878,7 @@ export class Game {
         if (r > (this.state.run.peak ?? 0)) this.state.run.peak = r
       }
       this.runFamiliars()
+      this.applyCurioFloors()
     }
     this.checkUnlocks()
     this.bus.emit('tick', dt)

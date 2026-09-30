@@ -212,4 +212,55 @@ export const BAL = {
     stars: [1e38, 1e40, 1e42, 1e44, 1e46, 1e48, 1e50, 1e52, 1e54, 1e56, 1e58, 1e60],
     rewrites: { lines: 50, lens: 500 },
   },
+  /**
+   * R7 拾遗 rewards — constant-size only. floor: upgrade +now at once and every later run starts ≥ lv;
+   * burst: minutes of current production; cut: fraction of the prestige layer's current payout;
+   * startMana: mana held at the start of every run.
+   */
+  curio: {
+    // Tier I
+    twelve: { floor: { up: 'u.ink', lv: 2, now: 1 } },
+    solar: { floor: { up: 'u.ink', lv: 4, now: 2 } },
+    eight: { burst: { res: 'mana', min: 5 } },
+    rings: { floor: { up: 'u.capacity', lv: 1, now: 1 } },
+    trio: { floor: { up: 'u.aff.fire', lv: 2, now: 1 } },
+    beads: { burst: { res: 'insight', min: 10 } },
+    medial: { floor: { up: 'u.aff.earth', lv: 2, now: 1 } },
+    squared: { floor: { up: 'u.aff.water', lv: 2, now: 1 } },
+    cross: { startMana: 100 },
+    sun: { floor: { up: 'u.aff.wind', lv: 2, now: 1 } },
+    wheel: { burst: { res: 'insight', min: 20 } },
+    hive: { floor: { up: 'u.capacity', lv: 2, now: 1 } },
+    grid: { floor: { up: 'u.insight', lv: 2, now: 1 } },
+    pentacle: { burst: { res: 'mana', min: 10 } },
+    eye: { floor: { up: 'u.condense', lv: 1, now: 1 } },
+    moon: { startMana: 400 },
+    // Tier II
+    web: { floor: { up: 'u.ink2', lv: 1, now: 1 } },
+    cube: { floor: { up: 'u.junction', lv: 1, now: 1 } },
+    seven: { burst: { res: 'mana', min: 20 } },
+    eightfold: { floor: { up: 'u.ampT', lv: 2, now: 1 } },
+    lotus: { cut: { layer: 'reforge', frac: 0.1 } },
+    // Tier III
+    ten: { burst: { res: 'aether', min: 30 } },
+    pent5: { floor: { up: 'f.fire', lv: 2, now: 1 } },
+    six: { cut: { layer: 'reforge', frac: 0.2 } },
+    gemini: { floor: { up: 'u.capacity2', lv: 1, now: 1 } },
+    // Tier IV
+    taiji: { cut: { layer: 'ascend', frac: 0.1 } },
+    astroid: { floor: { up: 'f.k', lv: 1, now: 1 } },
+    deltoid: { burst: { res: 'aether', min: 60 } },
+    triskele: { floor: { up: 'f.cap', lv: 1, now: 1 } },
+    clover: { cut: { layer: 'reforge', frac: 0.3 } },
+    // Tier V
+    pentcusp: { floor: { up: 'a.k', lv: 1, now: 1 } },
+    hexcusp: { cut: { layer: 'ascend', frac: 0.15 } },
+    mandala: { cut: { layer: 'unity', frac: 0.1 } },
+    ltrio: { cut: { layer: 'ascend', frac: 0.1 } },
+    lhub: { cut: { layer: 'unity', frac: 0.1 } },
+    // Tier VI
+    hourglass: { cut: { layer: 'unity', frac: 0.15 } },
+    rhomb: { cut: { layer: 'ascend', frac: 0.2 } },
+    peak: { cut: { layer: 'unity', frac: 0.2 } },
+  },
 } as const

@@ -1,0 +1,409 @@
+import { defineLeyNamed, defineNamedSigil } from '../../core/registry'
+import { TAU, angleNear, angleOf, dist, modAngle, nearV, polar, sub, type V2 } from '../../core/math/vec'
+import type { LeyModel } from '../../core/ley/ley'
+import type { CurioReward } from '../../core/sigil/defs'
+import { addShape } from '../../core/sigil/ops'
+import { emptyDoc, type Features, type FeatureShape, type Params, type SigilDoc } from '../../core/sigil/types'
+import { arcInfo } from '../primitives/curves'
+import { BAL } from '../economy/balance'
+
+// R7 — 拾遗 (curios): common, easily stumbled-upon figures. Each pays a constant-size reward once
+// (BAL.curio) and carries no permanent multiplier; the veiled atlas card shows only a cryptic verse.
+// Every curio ships a sample construction used by the atlas thumbnail and the tests.
+
+const P = Math.PI
+const atol = (f: Features) => Math.max(0.01, f.tol * 1.5)
+const par = (f: Features, s: FeatureShape): Params => f.src.get(s.id)!.p
+const of = (f: Features, ...prims: string[]) => f.active.filter(s => prims.includes(s.prim))
+/** Drawn circles (the ward ring excluded). */
+const drawn = (f: Features) => f.circles.filter(c => c.id !== 'ward' && f.byId.get(c.id)?.prim === 'circle')
+const noWard = (ids: string[]) => ids.filter(id => id !== 'ward')
+
+/** Distinct directions (mod TAU) within tolerance. */
+function dirs(angs: number[], tol: number): number[] {
+  const out: number[] = []
+  for (const a of angs) if (!out.some(b => angleNear(a, b, TAU, tol))) out.push(modAngle(a))
+  return out
+}
+/** Exactly k directions, evenly spaced. */
+const even = (ds: number[], k: number, tol: number) => ds.length === k && ds.every(a => angleNear(a, ds[0], TAU / k, tol))
+
+type Pt = { id: string; c: V2; r: number }
+/** Items of equal size whose centres sit evenly on a ring (≥ minK of them). */
+function ring(items: Pt[], f: Features, minK: number, ok: (d: number, r: number) => boolean): string[] | null {
+  const tol = f.tol, at = atol(f)
+  for (const a of items) {
+    const same = items.filter(b => Math.abs(b.r - a.r) <= tol)
+    if (same.length < minK) continue
+    const mean = { x: same.reduce((s, b) => s + b.c.x, 0) / same.length, y: same.reduce((s, b) => s + b.c.y, 0) / same.length }
+    const cands: V2[] = [{ x: 0, y: 0 }, mean, ...items.map(b => b.c)]
+    for (const O of cands) {
+      for (const ref of same) {
+        const d = dist(ref.c, O)
+        if (d < 0.02 || !ok(d, a.r)) continue
+        const mem = same.filter(b => Math.abs(dist(b.c, O) - d) <= tol)
+        if (mem.length < minK) continue
+        const ds = dirs(mem.map(b => angleOf(sub(b.c, O))), at)
+        if (ds.length >= minK && even(ds, ds.length, at)) return mem.map(b => b.id)
+      }
+    }
+  }
+  return null
+}
+
+type Poly = { id: string; prim: string; c: V2; R: number; n: number; rot: number; vs: V2[] }
+const polys = (f: Features, ...prims: string[]): Poly[] =>
+  of(f, ...prims).map(s => ({ id: s.id, prim: s.prim, c: s.geom.center!, R: s.geom.radius!, n: s.geom.star?.n ?? s.geom.sides!, rot: par(f, s).rot, vs: s.geom.vertices }))
+
+/** Two or more concentric equal polygons/stars whose vertex directions together make m even spokes. */
+function union(f: Features, m: number): string[] | null {
+  const ps = polys(f, 'tri', 'square', 'pent', 'hex', 'star')
+  const at = atol(f)
+  for (const a of ps) {
+    const g = ps.filter(b => nearV(b.c, a.c, f.tol) && Math.abs(b.R - a.R) <= f.tol)
+    if (g.length < 2) continue
+    const ds = dirs(g.flatMap(b => b.vs.map(v => angleOf(sub(v, a.c)))), at)
+    if (even(ds, m, at)) return g.map(b => b.id)
+  }
+  return null
+}
+
+/** A circle matching (c, r). */
+const circleAt = (f: Features, c: V2, r: number) => f.circles.find(k => nearV(k.c, c, f.tol) && Math.abs(k.r - r) <= f.tol)
+
+// ── registration ─────────────────────────────────────────────────
+type Detect = (f: Features) => string[] | null
+function curio(key: keyof typeof BAL.curio, tier: number, detect: Detect, sample: () => SigilDoc): void {
+  const id = `named.c.${key}`
+  const reward = BAL.curio[key] as CurioReward & { startMana?: number }
+  defineNamedSigil({
+    id, nameKey: id, descKey: 'named.curio.desc', flavorKey: `flavor.${id}`, difficulty: tier,
+    bonusKey: 'named.curio.reward',
+    bonus: reward.startMana ? [{ stat: 'start.mana', op: 'add', value: reward.startMana, source: id }] : [],
+    minor: { tier, reward },
+    detect, sample,
+  })
+}
+
+// Sample helpers
+type D = SigilDoc
+const add = (d: D, prim: string, p: Params): D => addShape(d, prim, p).doc
+const ngon = (d: D, prim: string, R: number, rot: number, cx = 0, cy = 0, extra: Params = {}) => add(d, prim, { cx, cy, R, rot, ...extra })
+const circ = (d: D, r: number, cx = 0, cy = 0) => add(d, 'circle', { cx, cy, r })
+const seg = (d: D, a: V2, b: V2) => add(d, 'segment', { x1: a.x, y1: a.y, x2: b.x, y2: b.y })
+const build = (...fs: ((d: D) => D)[]) => () => fs.reduce((d, g) => g(d), emptyDoc())
+const times = (n: number, g: (d: D, i: number) => D) => (d: D) => { for (let i = 0; i < n; i++) d = g(d, i); return d }
+
+// ── Tier I ───────────────────────────────────────────────────────
+curio('twelve', 1, f => union(f, 12), build(d => ngon(d, 'hex', 0.8, 0), d => ngon(d, 'hex', 0.8, P / 6)))
+// The player's own clumsy construction: four hexagons turned by quarter-hours.
+curio('solar', 1, f => union(f, 24), build(times(4, (d, i) => ngon(d, 'hex', 1, P / 2 - (i * P) / 4)), d => circ(d, Math.sqrt(3) / 2)))
+curio('eight', 1, f => union(f, 8), build(d => ngon(d, 'square', 0.8, 0), d => ngon(d, 'square', 0.8, P / 4)))
+curio('rings', 1, f => {
+  const cs = drawn(f)
+  for (const a of cs) {
+    const g = cs.filter(b => nearV(b.c, a.c, f.tol))
+    const rs: number[] = []
+    for (const b of g) if (!rs.some(r => Math.abs(r - b.r) <= f.tol * 2)) rs.push(b.r)
+    if (rs.length >= 5) return g.map(b => b.id)
+  }
+  return null
+}, build(times(5, (d, i) => circ(d, 0.2 + 0.15 * i))))
+curio('trio', 1, f => {
+  const cs = drawn(f)
+  for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) for (let k = j + 1; k < cs.length; k++) {
+    const t = [cs[i], cs[j], cs[k]], r = t[0].r
+    if (t.some(c => Math.abs(c.r - r) > f.tol)) continue
+    if ([[0, 1], [1, 2], [0, 2]].every(([a, b]) => Math.abs(dist(t[a].c, t[b].c) - r) <= f.tol)) return t.map(c => c.id)
+  }
+  return null
+}, build(times(3, (d, i) => { const c = polar(0.4 / Math.sqrt(3), P / 2 + (i * TAU) / 3); return circ(d, 0.4, c.x, c.y) })))
+curio('beads', 1, f => ring(drawn(f), f, 8, (d, r) => d > 2.2 * r), build(times(8, (d, i) => { const c = polar(0.6, (i * TAU) / 8); return circ(d, 0.12, c.x, c.y) })))
+curio('medial', 1, f => {
+  const ts = polys(f, 'tri')
+  for (const a of ts) for (const b of ts) {
+    if (a === b || !nearV(a.c, b.c, f.tol) || Math.abs(a.R - 2 * b.R) > f.tol) continue
+    if (angleNear(a.rot + P / 3, b.rot, (2 * P) / 3, atol(f))) return [a.id, b.id]
+  }
+  return null
+}, build(d => ngon(d, 'tri', 0.8, P / 2), d => ngon(d, 'tri', 0.4, -P / 2)))
+curio('squared', 1, f => {
+  const qs = polys(f, 'square')
+  for (const a of qs) for (const b of qs) {
+    if (a === b || !nearV(a.c, b.c, f.tol) || Math.abs(a.R / Math.SQRT2 - b.R) > f.tol) continue
+    if (!angleNear(a.rot + P / 4, b.rot, P / 2, atol(f))) continue
+    const o = circleAt(f, a.c, a.R), m = circleAt(f, a.c, b.R)
+    if (o && m) return noWard([a.id, b.id, o.id, m.id])
+  }
+  return null
+}, build(d => circ(d, 0.8), d => ngon(d, 'square', 0.8, P / 4), d => circ(d, 0.8 / Math.SQRT2), d => ngon(d, 'square', 0.8 / Math.SQRT2, 0)))
+const segs = (f: Features) => of(f, 'segment').map(s => { const p = par(f, s); return { id: s.id, a: { x: p.x1, y: p.y1 }, b: { x: p.x2, y: p.y2 } } })
+curio('cross', 1, f => {
+  const ss = segs(f)
+  for (let i = 0; i < ss.length; i++) for (let j = i + 1; j < ss.length; j++) {
+    const s = ss[i], t = ss[j]
+    const ms = { x: (s.a.x + s.b.x) / 2, y: (s.a.y + s.b.y) / 2 }, mt = { x: (t.a.x + t.b.x) / 2, y: (t.a.y + t.b.y) / 2 }
+    const ls = dist(s.a, s.b), lt = dist(t.a, t.b)
+    if (ls < 0.2 || !nearV(ms, mt, f.tol) || Math.abs(ls - lt) > f.tol) continue
+    if (angleNear(angleOf(sub(s.b, s.a)), angleOf(sub(t.b, t.a)) + P / 2, P, atol(f))) return [s.id, t.id]
+  }
+  return null
+}, build(d => seg(d, { x: -0.7, y: 0 }, { x: 0.7, y: 0 }), d => seg(d, { x: 0, y: -0.7 }, { x: 0, y: 0.7 })))
+curio('sun', 1, f => {
+  const rs = of(f, 'ray').map(s => { const p = par(f, s); return { id: s.id, o: { x: p.x, y: p.y }, a: p.a } })
+  for (const r0 of rs) {
+    const g = rs.filter(r => nearV(r.o, r0.o, f.tol))
+    const ds = dirs(g.map(r => r.a), atol(f))
+    if (ds.length >= 8 && even(ds, ds.length, atol(f))) return g.map(r => r.id)
+  }
+  return null
+}, build(times(8, (d, i) => add(d, 'ray', { x: 0, y: 0, a: (i * TAU) / 8 }))))
+curio('wheel', 1, f => {
+  const ss = segs(f)
+  for (const c of f.circles) {
+    const sp = ss.filter(s => (nearV(s.a, c.c, f.tol) && Math.abs(dist(s.b, c.c) - c.r) <= f.tol) || (nearV(s.b, c.c, f.tol) && Math.abs(dist(s.a, c.c) - c.r) <= f.tol))
+    if (sp.length < 8) continue
+    const ds = dirs(sp.map(s => angleOf(sub(nearV(s.a, c.c, f.tol) ? s.b : s.a, c.c))), atol(f))
+    if (ds.length >= 8 && even(ds, ds.length, atol(f))) return noWard([c.id, ...sp.map(s => s.id)])
+  }
+  return null
+}, build(d => circ(d, 0.7), times(8, (d, i) => seg(d, { x: 0, y: 0 }, polar(0.7, (i * TAU) / 8)))))
+/** Seven equal polygons: one centre, six neighbours at distance k·R along directions rot + off + i·60°. */
+function cell7(f: Features, prim: string, k: number, off: number, n: number): string[] | null {
+  const ps = polys(f, prim)
+  for (const c0 of ps) {
+    const nb = ps.filter(p => p !== c0 && Math.abs(p.R - c0.R) <= f.tol && angleNear(p.rot, c0.rot, TAU / n, atol(f)) && Math.abs(dist(p.c, c0.c) - k * c0.R) <= f.tol * 2)
+    if (nb.length < 6) continue
+    const ds = dirs(nb.map(p => angleOf(sub(p.c, c0.c))), atol(f))
+    if (ds.length === 6 && ds.every(a => angleNear(a, c0.rot + off, P / 3, atol(f)))) return [c0.id, ...nb.map(p => p.id)]
+  }
+  return null
+}
+curio('hive', 1, f => cell7(f, 'hex', Math.sqrt(3), P / 6, 6), build(d => ngon(d, 'hex', 0.25, 0), times(6, (d, i) => { const c = polar(0.25 * Math.sqrt(3), P / 6 + (i * P) / 3); return ngon(d, 'hex', 0.25, 0, c.x, c.y) })))
+curio('grid', 1, f => {
+  const ps = polys(f, 'square')
+  for (const c0 of ps) {
+    const s = c0.R * Math.SQRT2
+    const u = polar(s, c0.rot + P / 4), w = polar(s, c0.rot + (3 * P) / 4)
+    const ids = [c0.id]
+    for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) {
+      if (!i && !j) continue
+      const at = { x: c0.c.x + i * u.x + j * w.x, y: c0.c.y + i * u.y + j * w.y }
+      const q = ps.find(p => nearV(p.c, at, f.tol) && Math.abs(p.R - c0.R) <= f.tol && angleNear(p.rot, c0.rot, P / 2, atol(f)))
+      if (!q) break
+      ids.push(q.id)
+    }
+    if (ids.length === 9) return ids
+  }
+  return null
+}, build(times(9, (d, i) => ngon(d, 'square', 0.2, P / 4, ((i % 3) - 1) * 0.2 * Math.SQRT2, (Math.floor(i / 3) - 1) * 0.2 * Math.SQRT2))))
+/** A star {n/k} framed by a circle through its tips. */
+const framedStar = (n: number) => (f: Features) => {
+  for (const s of polys(f, 'star')) {
+    if (s.n !== n) continue
+    const c = circleAt(f, s.c, s.R)
+    if (c) return noWard([s.id, c.id])
+  }
+  return null
+}
+curio('pentacle', 1, framedStar(5), build(d => ngon(d, 'star', 0.7, P / 2, 0, 0, { n: 5, k: 2 }), d => circ(d, 0.7)))
+curio('eye', 1, f => {
+  const cs = drawn(f)
+  for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+    const a = cs[i], b = cs[j], d = dist(a.c, b.c)
+    if (Math.abs(a.r - b.r) > f.tol || d < 0.05 || d > 1.5 * a.r) continue
+    const m = { x: (a.c.x + b.c.x) / 2, y: (a.c.y + b.c.y) / 2 }
+    const e = cs.find(c => c !== a && c !== b && nearV(c.c, m, f.tol) && c.r < a.r - d / 2 + f.tol)
+    if (e) return [a.id, b.id, e.id]
+  }
+  return null
+}, build(d => circ(d, 0.4, -0.2, 0), d => circ(d, 0.4, 0.2, 0), d => circ(d, 0.15)))
+curio('moon', 1, f => {
+  const cs = drawn(f)
+  for (const a of cs) for (const b of cs) {
+    if (a === b || b.r > a.r * 0.9 || b.r < a.r * 0.3) continue
+    const d = dist(a.c, b.c)
+    if (d > 0.02 && Math.abs(d - (a.r - b.r)) <= f.tol) return [a.id, b.id]
+  }
+  return null
+}, build(d => circ(d, 0.6), d => circ(d, 0.45, 0.15, 0)))
+
+// ── Tier II ──────────────────────────────────────────────────────
+curio('web', 2, f => {
+  const ps = polys(f, 'tri', 'square', 'pent', 'hex')
+  const ss = segs(f)
+  for (const a of ps) {
+    const g = ps.filter(b => b.prim === a.prim && nearV(b.c, a.c, f.tol) && angleNear(b.rot, a.rot, TAU / a.n, atol(f)))
+    const rs: number[] = []
+    for (const b of g) if (!rs.some(r => Math.abs(r - b.R) <= f.tol * 2)) rs.push(b.R)
+    if (rs.length < 3) continue
+    const Rm = Math.max(...rs)
+    const sp = ss.filter(s => (nearV(s.a, a.c, f.tol) && dist(s.b, a.c) >= 0.9 * Rm) || (nearV(s.b, a.c, f.tol) && dist(s.a, a.c) >= 0.9 * Rm))
+    const ds = dirs(sp.map(s => angleOf(sub(nearV(s.a, a.c, f.tol) ? s.b : s.a, a.c))).filter(x => angleNear(x, a.rot, TAU / a.n, atol(f))), atol(f))
+    if (ds.length === a.n) return [...g.map(b => b.id), ...sp.map(s => s.id)]
+  }
+  return null
+}, build(times(3, (d, i) => ngon(d, 'hex', 0.3 + 0.25 * i, 0)), times(6, (d, i) => seg(d, { x: 0, y: 0 }, polar(0.8, (i * P) / 3)))))
+curio('cube', 2, f => {
+  const ss = segs(f)
+  for (const h of polys(f, 'hex')) {
+    const hit = new Set<number>(), ids: string[] = []
+    for (const s of ss) {
+      const far = nearV(s.a, h.c, f.tol) ? s.b : nearV(s.b, h.c, f.tol) ? s.a : null
+      if (!far) continue
+      const k = h.vs.findIndex(v => nearV(v, far, f.tol))
+      if (k >= 0) { hit.add(k); ids.push(s.id) }
+    }
+    if ([0, 1].some(o => [0, 2, 4].every(i => hit.has(i + o)))) return [h.id, ...ids]
+  }
+  return null
+}, build(d => ngon(d, 'hex', 0.7, P / 2), times(3, (d, i) => seg(d, { x: 0, y: 0 }, polar(0.7, P / 2 + (i * TAU) / 3)))))
+curio('seven', 2, framedStar(7), build(d => ngon(d, 'star', 0.7, P / 2, 0, 0, { n: 7, k: 2 }), d => circ(d, 0.7)))
+curio('eightfold', 2, f => {
+  for (const s of polys(f, 'star')) {
+    if (s.n !== 8) continue
+    const qs = polys(f, 'square').filter(q => nearV(q.c, s.c, f.tol) && Math.abs(q.R - s.R) <= f.tol)
+    const a = qs.find(q => angleNear(q.rot, s.rot, P / 2, atol(f))), b = qs.find(q => angleNear(q.rot, s.rot + P / 4, P / 2, atol(f)))
+    if (a && b) return [s.id, a.id, b.id]
+  }
+  return null
+}, build(d => ngon(d, 'star', 0.8, P / 2, 0, 0, { n: 8, k: 3 }), d => ngon(d, 'square', 0.8, P / 2), d => ngon(d, 'square', 0.8, P / 4)))
+curio('lotus', 2, f => ring(drawn(f), f, 12, (d, r) => Math.abs(d - r) <= f.tol), build(times(12, (d, i) => { const c = polar(0.35, (i * TAU) / 12); return circ(d, 0.35, c.x, c.y) })))
+
+// ── Tier III ─────────────────────────────────────────────────────
+curio('ten', 3, f => union(f, 10), build(d => ngon(d, 'pent', 0.8, P / 2), d => ngon(d, 'pent', 0.8, -P / 2)))
+curio('pent5', 3, f => {
+  const ps = polys(f, 'pent')
+  for (const a of ps) {
+    const g = ps.filter(b => nearV(b.c, a.c, f.tol) && angleNear(b.rot, a.rot, TAU / 5, atol(f)))
+    const rs: number[] = []
+    for (const b of g) if (!rs.some(r => Math.abs(r - b.R) <= f.tol * 2)) rs.push(b.R)
+    if (rs.length >= 5) return g.map(b => b.id)
+  }
+  return null
+}, build(times(5, (d, i) => ngon(d, 'pent', 0.2 + 0.15 * i, P / 2))))
+const subs = (f: Features) => of(f, 'sub').map(s => { const p = par(f, s); return { id: s.id, c: { x: p.cx, y: p.cy }, r: p.r, did: p.did } })
+curio('six', 3, f => {
+  const ss = subs(f)
+  for (const a of ss) {
+    const hit = ring(ss.filter(b => b.did === a.did), f, 6, (d, r) => d > 1.5 * r)
+    if (hit) return hit
+  }
+  return null
+}, build(times(6, (d, i) => { const c = polar(0.6, P / 2 + (i * P) / 3); return add(d, 'sub', { cx: c.x, cy: c.y, r: 0.25, rot: 0, did: 1 }) })))
+curio('gemini', 3, f => {
+  const ss = subs(f)
+  for (let i = 0; i < ss.length; i++) for (let j = i + 1; j < ss.length; j++) {
+    const a = ss[i], b = ss[j]
+    if (a.did !== b.did || Math.abs(a.r - b.r) > f.tol) continue
+    if (dist(a.c, { x: 0, y: 0 }) > a.r + f.tol && nearV(a.c, { x: -b.c.x, y: -b.c.y }, f.tol)) return [a.id, b.id]
+  }
+  return null
+}, build(d => add(d, 'sub', { cx: -0.45, cy: 0, r: 0.3, rot: 0, did: 1 }), d => add(d, 'sub', { cx: 0.45, cy: 0, r: 0.3, rot: 0, did: 1 })))
+
+// ── Tier IV ──────────────────────────────────────────────────────
+const arcs = (f: Features) => of(f, 'arc').map(s => ({ id: s.id, ...arcInfo(par(f, s)) }))
+curio('taiji', 4, f => {
+  const as = arcs(f)
+  for (const c of f.circles) {
+    const half = as.filter(a => Math.abs(a.r - c.r / 2) <= f.tol && Math.abs(dist(a.c, c.c) - c.r / 2) <= f.tol && Math.abs(Math.abs(a.sweep) - P) <= 0.05)
+    for (let i = 0; i < half.length; i++) for (let j = i + 1; j < half.length; j++) {
+      const a = half[i], b = half[j]
+      if (!nearV(sub(a.c, c.c), sub(c.c, b.c), f.tol)) continue
+      const ma = a.path[a.path.length >> 1], mb = b.path[b.path.length >> 1]
+      if (nearV(sub(ma, c.c), sub(c.c, mb), f.tol * 2)) return noWard([c.id, a.id, b.id])
+    }
+  }
+  return null
+}, build(d => circ(d, 0.7), d => add(d, 'arc', { x1: 0, y1: 0, x2: 0.7, y2: 0, h: 0.35 }), d => add(d, 'arc', { x1: 0, y1: 0, x2: -0.7, y2: 0, h: 0.35 })))
+/** A hypocycloid of n cusps whose cusps sit on the corners of a matching polygon. */
+const cuspPoly = (n: number, prim: string) => (f: Features) => {
+  for (const s of of(f, 'cycloid')) {
+    const cv = s.geom.curve
+    if (!cv?.cusps || cv.n !== n) continue
+    const p = polys(f, prim).find(q => nearV(q.c, cv.c, f.tol) && Math.abs(q.R - cv.R) <= f.tol && cv.cusps!.every(k => q.vs.some(v => nearV(v, k, f.tol * 2))))
+    if (p) return [s.id, p.id]
+  }
+  return null
+}
+const cuspSample = (n: number, prim: string, rot: number) => build(d => ngon(d, 'cycloid', 0.8, rot, 0, 0, { n }), d => ngon(d, prim, 0.8, rot))
+curio('astroid', 4, cuspPoly(4, 'square'), cuspSample(4, 'square', P / 2))
+curio('deltoid', 4, cuspPoly(3, 'tri'), cuspSample(3, 'tri', P / 2))
+curio('triskele', 4, f => {
+  const sp = of(f, 'spiral').map(s => ({ id: s.id, p: par(f, s) }))
+  for (const a of sp) {
+    const g = sp.filter(b => nearV({ x: b.p.cx, y: b.p.cy }, { x: a.p.cx, y: a.p.cy }, f.tol) && Math.abs(b.p.R - a.p.R) <= f.tol && b.p.q === a.p.q && b.p.w === a.p.w)
+    const ds = dirs(g.map(b => b.p.rot), atol(f))
+    if (ds.length >= 3 && even(ds, ds.length, atol(f))) return g.map(b => b.id)
+  }
+  return null
+}, build(times(3, (d, i) => ngon(d, 'spiral', 0.8, P / 2 + (i * TAU) / 3, 0, 0, { q: 6, w: 1 }))))
+curio('clover', 4, f => {
+  for (const s of of(f, 'rose')) {
+    const cv = s.geom.curve
+    if (!cv || cv.n !== 4) continue
+    const c = circleAt(f, cv.c, cv.R)
+    if (c) return noWard([s.id, c.id])
+  }
+  return null
+}, build(d => ngon(d, 'rose', 0.8, P / 2, 0, 0, { n: 4 }), d => circ(d, 0.8)))
+
+// ── Tier V ───────────────────────────────────────────────────────
+curio('pentcusp', 5, cuspPoly(5, 'pent'), cuspSample(5, 'pent', P / 2))
+curio('hexcusp', 5, cuspPoly(6, 'hex'), cuspSample(6, 'hex', P / 2))
+curio('mandala', 5, f => {
+  for (const r of of(f, 'rose')) {
+    const cv = r.geom.curve
+    if (!cv || cv.n !== 8) continue
+    const s = polys(f, 'star').find(q => q.n === 8 && nearV(q.c, cv.c, f.tol) && Math.abs(q.R - cv.R) <= f.tol)
+    const c = circleAt(f, cv.c, cv.R)
+    if (s && c) return noWard([r.id, s.id, c.id])
+  }
+  return null
+}, build(d => ngon(d, 'rose', 0.8, P / 2, 0, 0, { n: 8 }), d => ngon(d, 'star', 0.8, P / 2, 0, 0, { n: 8, k: 3 }), d => circ(d, 0.8)))
+
+// ── Tier VI ──────────────────────────────────────────────────────
+const itris = (f: Features) => of(f, 'itri').map(s => {
+  const p = par(f, s), A = { x: p.ax, y: p.ay }, u = polar(1, p.rot)
+  return { id: s.id, A, rot: p.rot, h: p.h, w: p.w, M: { x: A.x + u.x * p.h, y: A.y + u.y * p.h } }
+})
+const pairs = <T,>(xs: T[], ok: (a: T, b: T) => boolean): [T, T] | null => {
+  for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) if (ok(xs[i], xs[j])) return [xs[i], xs[j]]
+  return null
+}
+curio('hourglass', 6, f => {
+  const hit = pairs(itris(f), (a, b) => nearV(a.A, b.A, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.h - b.h) <= f.tol && Math.abs(a.w - b.w) <= f.tol)
+  return hit && hit.map(t => t.id)
+}, build(d => add(d, 'itri', { ax: 0, ay: 0, rot: P / 2, h: 0.6, w: 0.35 }), d => add(d, 'itri', { ax: 0, ay: 0, rot: -P / 2, h: 0.6, w: 0.35 })))
+curio('rhomb', 6, f => {
+  const hit = pairs(itris(f), (a, b) => nearV(a.M, b.M, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.w - b.w) <= f.tol)
+  return hit && hit.map(t => t.id)
+}, build(d => add(d, 'itri', { ax: 0, ay: 0.6, rot: -P / 2, h: 0.6, w: 0.4 }), d => add(d, 'itri', { ax: 0, ay: -0.6, rot: P / 2, h: 0.6, w: 0.4 })))
+curio('peak', 6, f => {
+  const ts = itris(f)
+  for (const m of ts) {
+    const u = polar(1, m.rot), n = { x: -u.y, y: u.x }
+    const side = ts.filter(t => t !== m && angleNear(t.rot, m.rot, TAU, atol(f)) && t.h < m.h - f.tol &&
+      Math.abs((t.M.x - m.M.x) * u.x + (t.M.y - m.M.y) * u.y) <= f.tol &&
+      Math.abs(Math.abs((t.M.x - m.M.x) * n.x + (t.M.y - m.M.y) * n.y) - (t.w + m.w)) <= f.tol)
+    const l = side.find(t => (t.M.x - m.M.x) * n.x + (t.M.y - m.M.y) * n.y > 0), r = side.find(t => (t.M.x - m.M.x) * n.x + (t.M.y - m.M.y) * n.y < 0)
+    if (l && r) return [l.id, m.id, r.id]
+  }
+  return null
+}, build(d => add(d, 'itri', { ax: 0, ay: 0.7, rot: -P / 2, h: 1.1, w: 0.3 }), d => add(d, 'itri', { ax: -0.6, ay: 0, rot: -P / 2, h: 0.4, w: 0.3 }), d => add(d, 'itri', { ax: 0.6, ay: 0, rot: -P / 2, h: 0.4, w: 0.3 })))
+
+// ── Ley curios (Chapter V) ───────────────────────────────────────
+function leyCurio(key: 'ltrio' | 'lhub', detect: (m: LeyModel) => boolean): void {
+  const id = `c.${key}`
+  defineLeyNamed({ id, nameKey: `ley.named.${id}`, flavorKey: `ley.named.${id}.flavor`, icon: 'junction', order: 100 + (key === 'ltrio' ? 0 : 1), bonus: 1, minor: { tier: 5, reward: BAL.curio[key] }, detect })
+}
+leyCurio('ltrio', m => {
+  const A = m.active
+  for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) for (let k = j + 1; k < A.length; k++) {
+    const meet = (a: typeof A[0], b: typeof A[0]) => a.members.find(x => b.members.includes(x))
+    const p = meet(A[i], A[j]), q = meet(A[j], A[k]), r = meet(A[i], A[k])
+    if (p && q && r && new Set([p, q, r]).size === 3) return true
+  }
+  return false
+})
+leyCurio('lhub', m => [...m.degree.values()].some(d => d >= 5))

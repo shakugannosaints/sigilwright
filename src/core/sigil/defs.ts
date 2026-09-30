@@ -1,6 +1,6 @@
 import type { V2 } from '../math/vec'
 import type { Modifier } from '../stats/stats'
-import type { AnalyzeContext, Family, Features, Params, RuleHit, RulePhase, ShapeDef, ShapeGeom, Xf } from './types'
+import type { AnalyzeContext, Family, Features, Params, RuleHit, RulePhase, ShapeDef, ShapeGeom, SigilDoc, Xf } from './types'
 
 export interface Handle {
   id: string
@@ -96,8 +96,28 @@ export interface RuleDef {
   evaluate(f: Features, ctx: AnalyzeContext): RuleHit[]
 }
 
+/**
+ * Reward of a minor named figure ("curio"): constant-size time savings only.
+ * - floor: the upgrade gains `now` levels at once and every later run starts at ≥ `lv` levels.
+ * - burst: `min` minutes of the resource's current production, granted at once.
+ * - cut: a fraction of what the prestige layer would pay if performed now.
+ */
+export interface CurioReward {
+  floor?: { up: string; lv: number; now?: number }
+  burst?: { res: string; min: number }
+  cut?: { layer: 'reforge' | 'ascend' | 'unity'; frac: number }
+}
+export interface CurioInfo {
+  /** Chapter (ward tier) the curio belongs to; shown veiled from that tier on. */
+  tier: number
+  reward: CurioReward
+}
 export interface NamedSigilDef {
   id: string
+  /** Minor named figure: constant-size reward, listed apart, no near-miss hint. */
+  minor?: CurioInfo
+  /** Example construction (atlas thumbnail and tests). */
+  sample?: () => SigilDoc
   nameKey: string
   descKey: string
   flavorKey: string
