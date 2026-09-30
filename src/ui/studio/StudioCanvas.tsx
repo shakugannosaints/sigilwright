@@ -87,6 +87,9 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     return { set, points }
   }, [focusRule, focusShapes, hoverShape, analysis])
 
+  const lastClick = useRef<{ x: number; y: number } | null>(null)
+  const [pickInfo, setPickInfo] = useState<{ text: string; x: number; y: number; n: number } | null>(null)
+  useEffect(() => { if (!pickInfo) return; const id = setTimeout(() => setPickInfo(null), 1400); return () => clearTimeout(id) }, [pickInfo])
   const hitShape = (w: V2): string | undefined => {
     let best: string | undefined
     let bd = px(HIT_PX)
@@ -100,6 +103,16 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     return best
   }
 
+  /** Every shape under the pointer, nearest first (for click-to-cycle through overlaps). */
+  const hitAll = (w: V2): string[] => {
+    const out: { id: string; d: number }[] = []
+    for (const { s, g: geom } of geoms) {
+      let d = Infinity
+      for (const c of geom.curves) d = Math.min(d, distToCurve(w, c))
+      if (d < px(HIT_PX)) out.push({ id: s.id, d })
+    }
+    return out.sort((a, b) => a.d - b.d).map(x => x.id)
+  }
   const handlesFor = () => {
     if (selection.length !== 1) return []
     const s = doc.shapes.find(x => x.id === selection[0])
@@ -157,7 +170,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     }
     // Handles first
     for (const h of handlesFor()) {
-      if (dist(w, h.p) <= px(8)) {
+      if (dist(w, h.p) <= px(10)) {
         st.snapshot()
         const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
         const tangent = radialFor(h.shape.prim)
@@ -166,7 +179,20 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
         g.current = ng; setGesture(ng); return
       }
     }
-    const hit = hitShape(w)
+    let hit = hitShape(w)
+    // Clicking the same spot again steps through overlapping shapes.
+    const lc = lastClick.current
+    const all = hitAll(w)
+    if (hit && !e.shiftKey && all.length > 1 && lc && Math.hypot(e.clientX - lc.x, e.clientY - lc.y) < 4 && selection.length === 1 && all.includes(selection[0])) {
+      const i = (all.indexOf(selection[0]) + 1) % all.length
+      hit = all[i]
+      setPickInfo({ text: `${i + 1}/${all.length}`, x: e.clientX, y: e.clientY, n: Date.now() })
+      st.select([hit]); sfx('select')
+      lastClick.current = { x: e.clientX, y: e.clientY }
+      return
+    }
+    lastClick.current = { x: e.clientX, y: e.clientY }
+    if (hit && all.length > 1 && !e.shiftKey && !selection.includes(hit)) setPickInfo({ text: `1/${all.length}`, x: e.clientX, y: e.clientY, n: Date.now() })
     if (hit) {
       let sel = selection
       if (e.shiftKey) sel = selection.includes(hit) ? selection.filter(x => x !== hit) : [...selection, hit]
@@ -305,6 +331,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
 
   return (
     <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>
+      {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
       <svg width={size.w} height={size.h} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
         onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={onWheel}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">

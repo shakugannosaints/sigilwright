@@ -1,4 +1,7 @@
+import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
+import { designDelta, fmtP } from './delta'
+import { statName } from '../kit/ruleText'
 import { ELEMENTS, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t } from '../../i18n'
@@ -21,8 +24,71 @@ function lineValue(l: AnalysisLine): string {
   return ''
 }
 
+function SinceSave({ a }: { a: SigilAnalysis }) {
+  const nf = useUI(s => s.settings.numberFormat)
+  const designId = useStudio(s => s.designId)
+  const trial = useStudio(s => s.trial)
+  const base = !trial && designId && game.state.designs[designId] ? game.analysisFor(designId) : undefined
+  if (!base || a.shapesTotal === 0) return null
+  const d = designDelta(base, a)
+  if (d.same) return null
+  const up = d.pb >= d.pa
+  return (
+    <div className="an-delta">
+      <div className="an-delta-row">
+        <span className="eyebrow">{t('studio.delta')}</span>
+        <Help title={t('studio.delta')}>{t('studio.delta.help')}</Help>
+        <span className="spacer" />
+        <span className={`mono ${up ? 'gold' : 'warn'}`}>{d.pct}</span>
+      </div>
+      <div className="an-delta-row"><span>P</span><span className="spacer" /><span className="mono">{fmtP(d.pa, nf)} → <span className={up ? 'gold' : 'warn'}>{fmtP(d.pb, nf)}</span></span></div>
+      {Math.abs(d.la - d.lb) > 1e-9 && (
+        <div className="an-delta-row dim"><span>{t('studio.load')}</span><span className="spacer" /><span className="mono">{d.la.toFixed(2)} → {d.lb.toFixed(2)}</span></div>
+      )}
+      {(d.added.length > 0 || d.lost.length > 0) && (
+        <div className="an-delta-rules">
+          {d.added.map(l => <span key={`+${l.rule}`} className="chip gold">+{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}{lineValue(l) && ` ${lineValue(l)}`}</span>)}
+          {d.lost.map(l => <span key={`-${l.rule}`} className="chip warn">−{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}</span>)}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** P → /s: resonance (10P)^(k−1), workshop output and element multipliers. */
+function RateBreakdown({ a, total }: { a: SigilAnalysis; total: number }) {
+  const nf = useUI(s => s.settings.numberFormat)
+  if (a.total <= 0 || total <= 0) return null
+  const k = game.stats.get('k')
+  const boost = Math.max(1, 10 * a.total) ** (k - 1)
+  const g = game.stats.get('output.mul')
+  const els = ELEMENTS.filter(e => a.output[e] > 0 && e !== 'aether')
+  const body = (
+    <div className="an-bd">
+      <div><span>{t('studio.bd.boost', { k: k.toFixed(2) })}</span><span className="mono">{fmtMul(boost)}</span></div>
+      <div><span>{statName('output.mul')}</span><span className="mono">{fmtMul(g)}</span></div>
+      {els.map(e => <div key={e}><span>{statName(`${e}.mul`)}</span><span className="mono">{fmtMul(game.stats.get(`${e}.mul`))}</span></div>)}
+    </div>
+  )
+  return (
+    <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} />}>
+      <div className="an-rate-bd mono">P {fmtP(a.total, nf)} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total / a.total, nf)}</div>
+    </Tip>
+  )
+}
+
 function Line({ l }: { l: AnalysisLine }) {
   const set = useStudio(s => s.set)
+  const val = lineValue(l) + (l.active ? 'a' : '')
+  const prev = useRef(val)
+  const [flash, setFlash] = useState(false)
+  useEffect(() => {
+    if (prev.current === val) return
+    prev.current = val
+    setFlash(true)
+    const id = setTimeout(() => setFlash(false), 1000)
+    return () => clearTimeout(id)
+  }, [val])
   const focus = useStudio(s => s.focusRule)
   const focusCodex = useUI(s => s.focusCodex)
   const rule = R.rules.get(l.rule)
@@ -35,7 +101,7 @@ function Line({ l }: { l: AnalysisLine }) {
   return (
     <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : undefined} />}>
-      <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focus === l.rule ? 'focus' : ''}`}
+      <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focus === l.rule ? 'focus' : ''} ${flash ? 'changed' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
         onClick={() => { if (pending) focusCodex(l.rule) }}>
         <span className="an-ico"><Icon name={rule.icon} size={15} /></span>
@@ -121,10 +187,11 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
             {ELEMENTS.filter(e => rates[e] > 0).map(e => (
               <span key={e} className="an-el mono" style={{ color: `var(--${e})` }}>{t(`res.${e}`)} {fmt(rates[e], nf, true)}</span>
             ))}
-            <span className="an-p mono">P {a.total.toFixed(3)}</span>
           </div>
         )}
+        {a.kind === 'generator' && !empty && <RateBreakdown a={a} total={total} />}
       </div>
+      <SinceSave a={a} />
 
       <div className="an-load">
         <div className="an-load-row">

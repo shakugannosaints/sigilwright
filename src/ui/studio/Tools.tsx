@@ -95,6 +95,20 @@ export function Toolbar() {
     slots -= g.prims.length - 1
   }
   const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
+  // Name + hotkey of the active tool, shown briefly beside its button after each change.
+  const [now, setNow] = useState<{ top: number; n: number } | null>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) { first.current = false; return }
+    const root = ref.current
+    const btn = root?.querySelector<HTMLElement>('.tool.on[data-tool]:not([data-tool="guide"]):not([data-tool="snap"]):not([data-tool="symbrush"])')
+    if (!root || !btn) return
+    const top = btn.getBoundingClientRect().top - root.getBoundingClientRect().top
+    setNow({ top: top / scale, n: Date.now() })
+    const id = setTimeout(() => setNow(null), 2000)
+    return () => clearTimeout(id)
+  }, [st.tool, scale])
+  const nowPrim = R.primitives.get(st.tool)
   const flatTool = (p: Prim) => (
     <div key={p.id} className="tool-wrap">
       <Tip content={toolTip(p)}>
@@ -140,6 +154,11 @@ export function Toolbar() {
   }
   return (
     <div ref={ref} className="studio-tools panel" data-guide="toolbar" onPointerLeave={() => setPop(null)}>
+      {now && !pop && (
+        <div key={now.n} className="tool-now" style={{ top: now.top }}>
+          {nowPrim ? toolTip(nowPrim) : <>{t('studio.tool.select')} <span className="kbd">V</span></>}
+        </div>
+      )}
       <Tip content={<>{t('studio.tool.select')} <span className="kbd">V</span></>}>
         <button data-tool="select" data-guide="tool-select" className={`tool ${st.tool === 'select' ? 'on' : ''}`} onClick={() => pick('select')}><Icon name="select" /></button>
       </Tip>

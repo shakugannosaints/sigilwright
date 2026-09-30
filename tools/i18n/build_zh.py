@@ -868,6 +868,23 @@ D['album.help'] = D['album.help'].rstrip() + '图录格位随累计律印依次�
 for _k in [k for k in D if k.startswith('codex.help.')]:
     D[_k] = D[_k].rstrip() + '拖动画布即可浏览；滚轮平移，Shift + 滚轮横移，Ctrl + 滚轮缩放。'
 # ── R6 · 文案收口 ──
-add('', {'stat.tune': '{rule}强度', 'unity.gain': '可得律印', 'common.close': '关闭', 'studio.tool.group': '同组 {n} 种工具，再次点击展开', 'topbar.more': '另外 {n} 种资源', 'up.maxed': '已达最高等级'})
+add('', {'stat.tune': '{rule}强度', 'unity.gain': '可得律印', 'common.close': '关闭', 'studio.tool.group': '同组 {n} 种工具，再次点击展开', 'topbar.more': '另外 {n} 种资源', 'up.maxed': '已达最高等级',
+ 'studio.delta': '相对上次保存',
+ 'studio.delta.help': '与阵图库中已保存版本对比：阵效 P、负荷，以及新增（+）与失去（−）的阵律。保存后，蓝图中的实例同步为新版本。',
+ 'studio.bd.title': '从阵效到产出',
+ 'studio.bd.help': '每秒产出 = 阵效 P 的元素产出 × 工坊倍率。工坊倍率由共鸣、工坊与各元素加成相乘得到。',
+ 'studio.bd.mul': '工坊倍率',
+ 'studio.bd.boost': '共鸣 (10P)^(k−1)，k = {k}',
+ 'studio.saved.delta': 'P {a} → {b}（{d}）',
+ 'studio.saved.delta.synced': 'P {a} → {b}（{d}）· 蓝图中的 {n} 个实例已同步',
+ 'keys.title': '快捷键', 'keys.open': '查看', 'keys.tab.studio': '工坊', 'keys.tab.blueprint': '蓝图',
+ 'keys.undo': '撤销 / 重做', 'keys.pan.k': '空格 拖动', 'keys.pan': '平移画布（也可用中键或右键拖动）', 'keys.wheel.k': '滚轮', 'keys.zoom': '缩放',
+ 'keys.s.select': '选择工具', 'keys.s.hotkey.k': '图形字母', 'keys.s.hotkey': '切换到对应图形（见工具提示）', 'keys.s.esc': '取消预览 / 取消选择 / 回到选择',
+ 'keys.s.delete': '删除所选图形', 'keys.s.save': '存入阵图库', 'keys.s.dup': '复制所选图形', 'keys.s.all': '全选',
+ 'keys.s.nudge': '微移所选（按住 Shift 移动更多）', 'keys.s.shift': '加选 / 减选', 'keys.s.cycle.k': '同处再点', 'keys.s.cycle': '依次选中重叠的图形',
+ 'keys.s.labels': '按住显示图形标注', 'keys.s.fit': '界环适配视图',
+ 'keys.b.palette': '在指针处打开节点面板', 'keys.b.drag.k': '拖出阵图', 'keys.b.drag': '从阵图库放入蓝图', 'keys.b.dbl.k': '双击节点', 'keys.b.dbl': '在工坊中编辑该阵图',
+ 'keys.b.cut.k': '右键连线', 'keys.b.cut': '删除连线（Alt + 单击同效）', 'keys.b.delete': '删除所选节点或连线', 'keys.b.copy': '复制 / 粘贴节点', 'keys.b.dup': '就地复制节点',
+ 'keys.b.multi': '加选', 'keys.b.box.k': '左键拖动空白处', 'keys.b.box': '框选'})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

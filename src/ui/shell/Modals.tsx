@@ -21,7 +21,7 @@ function Shell({ title, children, onClose, wide }: { title: ReactNode; children:
     const el = box.current
     if (el) {
       // first control in the body, else the dialog itself (the close button is a last resort)
-      const body = el.querySelector<HTMLElement>(`.modal-body ${FOCUSABLE.split(', ').join(', .modal-body ')}`)
+      const body = el.querySelector<HTMLElement>('.modal-body [data-autofocus]') ?? el.querySelector<HTMLElement>(`.modal-body ${FOCUSABLE.split(', ').join(', .modal-body ')}`)
       ;(body ?? el).focus({ preventScroll: true })
     }
     return () => { if (back && document.contains(back)) back.focus({ preventScroll: true }) }
@@ -107,6 +107,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('settings.guide.restart')}>
             <button className="btn sm" disabled={!game.state.guide.done.length} onClick={() => { game.state.guide.done = []; p({ guide: true }); game.bus.emit('change', undefined) }}>{t('settings.guide.restart.go')}</button>
           </Row>
+          <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
           <div className="eyebrow">{t('settings.display')}</div>
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
           <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
@@ -270,10 +271,58 @@ function EndingModal({ onClose }: { onClose: () => void }) {
   )
 }
 
+const KEYS: Record<'studio' | 'blueprint', [string, string][]> = {
+  studio: [
+    ['V', 'keys.s.select'], ['keys.s.hotkey.k', 'keys.s.hotkey'], ['Esc', 'keys.s.esc'], ['Delete', 'keys.s.delete'],
+    ['Ctrl Z / Ctrl Y', 'keys.undo'], ['Ctrl S', 'keys.s.save'], ['Ctrl D', 'keys.s.dup'], ['Ctrl A', 'keys.s.all'],
+    ['↑ ↓ ← →', 'keys.s.nudge'], ['Shift', 'keys.s.shift'], ['keys.s.cycle.k', 'keys.s.cycle'], ['Alt', 'keys.s.labels'],
+    ['F', 'keys.s.fit'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.k', 'keys.zoom'],
+  ],
+  blueprint: [
+    ['Tab', 'keys.b.palette'], ['keys.b.drag.k', 'keys.b.drag'], ['keys.b.dbl.k', 'keys.b.dbl'], ['keys.b.cut.k', 'keys.b.cut'],
+    ['Delete', 'keys.b.delete'], ['Ctrl C / Ctrl V', 'keys.b.copy'], ['Ctrl D', 'keys.b.dup'], ['Ctrl Z / Ctrl Y', 'keys.undo'],
+    ['Shift', 'keys.b.multi'], ['keys.b.box.k', 'keys.b.box'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.k', 'keys.zoom'],
+  ],
+}
+function KeysModal({ onClose }: { onClose: () => void }) {
+  const view = useUI(s => s.view)
+  const [tab, setTab] = useState<'studio' | 'blueprint'>(view === 'blueprint' ? 'blueprint' : 'studio')
+  const label = (k: string) => (k.startsWith('keys.') ? t(k) : k)
+  return (
+    <Shell title={t('keys.title')} onClose={onClose} wide>
+      <div className="tabs keys-tabs">
+        {(['studio', 'blueprint'] as const).map(k => <button key={k} data-autofocus={tab === k ? '' : undefined} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`keys.tab.${k}`)}</button>)}
+      </div>
+      <div className="keys-list">
+        {KEYS[tab].map(([k, d]) => (
+          <div key={k + d} className="keys-row">
+            <span className="keys-k">{label(k).split(' / ').map((x, i) => <span key={i} className="kbd">{x}</span>)}</span>
+            <span className="keys-d">{t(d)}</span>
+          </div>
+        ))}
+      </div>
+    </Shell>
+  )
+}
+
 export function Modals() {
   const m = useUI(s => s.modal)
   const close = () => useUI.getState().setModal(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '?' || e.ctrlKey || e.metaKey) return
+      const tg = e.target as HTMLElement | null
+      if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return
+      const ui = useUI.getState()
+      if (ui.modal && ui.modal.kind !== 'keys') return
+      e.preventDefault()
+      ui.setModal(ui.modal ? null : { kind: 'keys' })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   if (!m) return null
+  if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} />
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <ShareModal designId={m.designId} onClose={close} />

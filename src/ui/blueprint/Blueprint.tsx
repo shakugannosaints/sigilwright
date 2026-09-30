@@ -248,7 +248,7 @@ function Canvas() {
         return
       }
       if (e.key === 'Tab') { e.preventDefault(); openPaletteAt(lastMouse.current.x, lastMouse.current.y); return }
-      if (k === 'f' && !ctrl) { rf.fitView({ padding: 0.25, duration: 300, nodes: selRef.current.size ? [...selRef.current].map(id => ({ id })) : undefined }); return }
+      if (k === 'f' && !ctrl) { rf.fitView({ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300, nodes: selRef.current.size ? [...selRef.current].map(id => ({ id })) : undefined }); return }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -300,11 +300,11 @@ function Canvas() {
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
         panOnDrag={[1, 2]} selectionOnDrag panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
-        fitView fitViewOptions={{ padding: 0.3, maxZoom: 1.15 }}
+        fitView fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15 }}
         defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
       >
         <Background variant={BackgroundVariant.Dots} gap={28} size={1} color="rgba(232,196,122,0.11)" />
-        <Controls showInteractive={false} position="bottom-right" />
+        <Controls showInteractive={false} position="bottom-right" fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300 }} />
       </ReactFlow>
       {palette && <Palette state={palette} onClose={() => setPalette(null)} />}
       {empty && (
@@ -322,6 +322,19 @@ function Canvas() {
 function LibraryDock({ onPlace }: { onPlace: (id: string) => void }) {
   return <Library onPlace={onPlace} />
 }
+
+/** Fit padding in px: leave the library (left) and upgrade panel (right) uncovered. */
+function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px`; top: `${number}px`; bottom: `${number}px` } {
+  const flow = document.querySelector('.react-flow')?.getBoundingClientRect()
+  const lib = document.querySelector('.bp-library')?.getBoundingClientRect()
+  const up = document.querySelector('.bp-upgrades')?.getBoundingClientRect()
+  if (!flow) return 0.25
+  const left = lib ? Math.max(0, lib.right - flow.left) : 0
+  const right = up ? Math.max(0, flow.right - up.left) : 0
+  const q = (n: number) => `${Math.round(n)}px` as const
+  return { left: q(left + extra), right: q(right + extra), top: q(extra), bottom: q(extra + 24) }
+}
+export const FIT_MIN_ZOOM = 0.65
 
 export function Blueprint() {
   return (

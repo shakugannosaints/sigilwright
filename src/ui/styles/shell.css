@@ -39,7 +39,7 @@
 .res-nums { display: flex; flex-direction: column; line-height: 1.15; }
 .res-amt { font-size: 13px; color: var(--text-0); }
 .res-item.big .res-amt { font-size: 16px; color: var(--gold); }
-.res-rate { font-size: 10px; color: var(--text-2); }
+.res-rate { font-size: var(--fs-micro); color: var(--text-2); }
 .res-glyph {
   display: inline-grid; place-items: center; flex: none; border-radius: 50%; border: 1px solid;
   font-family: var(--f-serif); line-height: 1; opacity: 0.92;
@@ -81,7 +81,7 @@
 .seg button:hover { color: var(--text-0); }
 .seg button.on { color: var(--gold); background: var(--gold-a1); }
 .slider { display: flex; align-items: center; gap: 10px; }
-.slider span { width: 26px; text-align: right; font-size: 11px; }
+.slider span { width: 26px; text-align: right; font-size: var(--fs-func); }
 .slider input { -webkit-appearance: none; appearance: none; width: 180px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold) var(--v), rgba(237, 231, 216, 0.12) var(--v)); outline: none; }
 .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-0); border: 1px solid var(--gold); cursor: pointer; }
 .slider input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--bg-0); border: 1px solid var(--gold); cursor: pointer; }
@@ -114,7 +114,7 @@
 .modal-body { padding: 16px 18px 18px; overflow: auto; }
 .modal-acts { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 16px; }
 .confirm-body { color: var(--text-1); line-height: 1.8; margin: 0; white-space: pre-line; }
-.field.code { height: 88px; padding: 8px; resize: none; font-size: 11px; line-height: 1.5; word-break: break-all; }
+.field.code { height: 88px; padding: 8px; resize: none; font-size: var(--fs-func); line-height: 1.5; word-break: break-all; }
 
 .set-tabs { display: flex; gap: 6px; margin: -4px 0 12px; border-bottom: 1px solid var(--line-soft); }
 .set-sec { display: flex; flex-direction: column; gap: 4px; }
@@ -143,7 +143,7 @@
 .guide-bar.min { gap: 6px; padding: 0 12px; cursor: pointer; color: var(--text-1); max-width: none; }
 .guide-bar.min:hover { color: var(--text-0); }
 .guide-bar .gb-mark { color: var(--ley); flex: none; }
-.gb-count { font-size: 11px; color: var(--text-2); flex: none; }
+.gb-count { font-size: var(--fs-func); color: var(--text-2); flex: none; }
 .gb-goal { font-size: 13px; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .gb-prog { font-size: 11.5px; color: var(--gold); flex: none; }
 .gb-btn { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }

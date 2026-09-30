@@ -34,3 +34,18 @@ describe('tidyNums', () => {
     expect(tidyNums('+24', 'standard')).toBe('+24')
   })
 })
+
+import { fmtMul } from '../src/core/math/format'
+describe('fmtMul (R6 · B1)', () => {
+  it('stays compact across magnitudes', () => {
+    expect(fmtMul(1.5)).toBe('×1.5')
+    expect(fmtMul(12.34)).toBe('×12.3')
+    expect(fmtMul(640)).toBe('×640')
+    for (const x of [1.0782095262229724e70, 3.2e12, 45678]) {
+      const s = fmtMul(x)
+      expect(s.length).toBeLessThanOrEqual(10)
+      expect(s).not.toMatch(/\d{6,}/)
+    }
+  })
+})
+

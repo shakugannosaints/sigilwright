@@ -9,6 +9,7 @@ import { isDirty, useStudio } from './studioStore'
 import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
 import { ActionBar } from './ActionBar'
+import { designDelta, fmtP } from './delta'
 import { AnalysisPanel } from './AnalysisPanel'
 import { TrialBar } from './TrialBar'
 import { CommandBar, PropsPanel, Toolbar } from './Tools'
@@ -35,10 +36,19 @@ export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
       })
       return
     }
+    const baseA = game.analysisFor(s.designId)
+    const curA = game.analyzeDoc(s.doc, s.designId)
+    const d = baseA ? designDelta(baseA, curA) : undefined
     game.saveDesign(s.designId, s.doc, name)
     s.markSaved(s.designId, name)
     const n = game.instancesOf(s.designId)
-    ui.toast({ tone: 'gold', titleKey: 'studio.saved', bodyKey: n > 0 ? 'studio.saved.synced' : undefined, params: { n } })
+    const nf = ui.settings.numberFormat
+    const moved = d && !d.same && Math.abs(d.pa - d.pb) > 1e-9
+    ui.toast({
+      tone: 'gold', titleKey: 'studio.saved',
+      bodyKey: moved ? (n > 0 ? 'studio.saved.delta.synced' : 'studio.saved.delta') : n > 0 ? 'studio.saved.synced' : undefined,
+      params: { n, a: moved ? fmtP(d!.pa, nf) : '', b: moved ? fmtP(d!.pb, nf) : '', d: moved ? d!.pct : '' },
+    })
   } else {
     const id = game.createDesign(name, s.doc)
     s.markSaved(id, name)

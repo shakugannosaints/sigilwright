@@ -61,7 +61,9 @@ export function fmtRate(value: DecimalSource, format: NumberFormat = 'standard')
 }
 
 /** Format a multiplier such as ×1.4. */
-export function fmtMul(x: number): string {
+export function fmtMul(x: number, format: NumberFormat = 'standard'): string {
+  if (!Number.isFinite(x)) return '×∞'
+  if (x >= 1e4) return `×${fmt(x, format)}`
   if (x >= 100) return `×${Math.round(x)}`
   if (x >= 10) return `×${trimFixed(x, 1)}`
   return `×${trimFixed(x, 2)}`

@@ -28,9 +28,14 @@
   --ley-a3: rgba(111, 227, 255, 0.4);
 
   --text-0: #ede7d8;
-  --text-1: rgba(237, 231, 216, 0.72);
-  --text-2: rgba(237, 231, 216, 0.48);
-  --text-3: rgba(237, 231, 216, 0.28);
+  --text-1: rgba(237, 231, 216, 0.78);
+  --text-2: rgba(237, 231, 216, 0.64);
+  --text-3: rgba(237, 231, 216, 0.44);
+  /* Decoration only: dial numbers, coordinates, attribution. */
+  --text-deco: rgba(237, 231, 216, 0.28);
+  /* Type scale floors (R6 · B5): functional text ≥ 12px; letter-spaced labels / key caps ≥ 11px. */
+  --fs-func: 12px;
+  --fs-micro: 11px;
 
   --line: rgba(232, 196, 122, 0.14);
   --line-2: rgba(232, 196, 122, 0.26);
@@ -158,7 +163,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .field.bad { border-color: rgba(228, 139, 98, 0.6); }
 
 .hairline { height: 1px; background: var(--line-soft); border: 0; margin: 0; }
-.kbd { font-family: var(--f-mono); font-size: 10px; padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line-2); color: var(--text-2); }
+.kbd { font-family: var(--f-mono); font-size: var(--fs-micro); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line-2); color: var(--text-2); }
 
 /* Help "?" and tooltip */
 .help {
