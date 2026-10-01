@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { APP_VERSION } from '../about'
 import { t } from '../../i18n'
 import { game, hasSave, wipeSave } from '../runtime'
 import { useUI } from '../store'
@@ -76,7 +77,7 @@ export function Title() {
         </div>
       </div>
       <div className="ts-foot">
-        <span className="mono faint">v0.8 · {t('title.build')}</span>
+        <span className="mono faint">{APP_VERSION} · {t('title.build')}</span>
         <span className="spacer" />
         {saved && (
           <button className="btn ghost sm" onClick={() => setModal({ kind: 'confirm', titleKey: 'settings.reset', bodyKey: 'settings.reset.body', confirmKey: 'settings.reset.do', danger: true, onConfirm: () => wipeSave() })}>

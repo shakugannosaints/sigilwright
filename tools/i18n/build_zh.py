@@ -1089,5 +1089,16 @@ D.update({
  'up.rw.ins.cap': '改写 · 铭纹', 'up.rw.ins.cap.desc': '每级单系上限 +0.4。',
  'up.rw.ins.deep': '改写 · 真名', 'up.rw.ins.deep.desc': '单系上限 +1。',
 })
+# About page
+D.update({
+ 'settings.tab.about': '关于',
+ 'about.dev': '开发者', 'about.dev.name': '冷筱华',
+ 'about.made': '共同制作', 'about.made.who': 'Manus（AI 智能体）· 程序、美术、音乐与数值',
+ 'about.tech': '技术', 'about.tech.list': 'TypeScript · React · SVG · Web Audio',
+ 'about.support': '支持开发',
+ 'about.support.body': '《法阵工学》是一款免费的单机网页游戏。如果你喜欢它，欢迎在爱发电赞助，支持后续的章节与更新。',
+ 'about.sponsor': '在爱发电赞助',
+ 'flavor.about': '每一座法阵，都始于某人桌上的一张草稿。',
+})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

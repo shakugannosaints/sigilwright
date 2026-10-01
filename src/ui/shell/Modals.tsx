@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { APP_VERSION, SPONSOR_URL } from '../about'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration } from '../../core/math/format'
 import { exportDesign, exportSave, importDesign, importSave } from '../../core/save/save'
@@ -82,7 +83,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
   const setModal = useUI(x => x.setModal)
   const setView = useUI(x => x.setView)
   const toast = useUI(x => x.toast)
-  const [tab, setTab] = useState<'general' | 'save' | 'stats'>('general')
+  const [tab, setTab] = useState<'general' | 'save' | 'stats' | 'about'>('general')
   const [exportText, setExportText] = useState('')
   const [importText, setImportText] = useState('')
   const [importErr, setImportErr] = useState(false)
@@ -92,7 +93,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
   return (
     <Shell title={t('settings.title')} onClose={onClose} wide>
       <div className="set-tabs">
-        {(['general', 'save', 'stats'] as const).map(k => <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`settings.tab.${k}`)}</button>)}
+        {(['general', 'save', 'stats', 'about'] as const).map(k => <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`settings.tab.${k}`)}</button>)}
       </div>
       {tab === 'general' && (
         <div className="set-sec">
@@ -163,6 +164,24 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('stats.rules')}><span className="mono">{Object.values(game.state.rules).filter(x => x === 'mastered').length} / {R.rules.all().filter(r => r.id !== 'ld.settle').length}</span></Row>
           <Row label={t('stats.named')}><span className="mono">{Object.keys(game.state.named).length} / {R.named.all().length}</span></Row>
           <p className="set-flavor serif">{t('flavor.stats')}</p>
+        </div>
+      )}
+      {tab === 'about' && (
+        <div className="set-sec about">
+          <div className="about-head">
+            <div className="about-name serif">{t('game.title')}</div>
+            <div className="about-sub mono faint">SIGILWRIGHT · {APP_VERSION}</div>
+          </div>
+          <Row label={t('about.dev')}><span className="serif">{t('about.dev.name')}</span></Row>
+          <Row label={t('about.made')}><span>{t('about.made.who')}</span></Row>
+          <Row label={t('about.tech')}><span className="mono dim">{t('about.tech.list')}</span></Row>
+          <div className="eyebrow">{t('about.support')}</div>
+          <p className="about-text">{t('about.support.body')}</p>
+          <div className="set-foot">
+            <a className="btn primary" href={SPONSOR_URL} target="_blank" rel="noopener noreferrer"><Icon name="heart" size={14} />{t('about.sponsor')}</a>
+            <span className="mono faint about-url">ifdian.net/a/sigilwright</span>
+          </div>
+          <p className="set-flavor serif">{t('flavor.about')}</p>
         </div>
       )}
     </Shell>

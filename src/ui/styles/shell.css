@@ -213,3 +213,10 @@
 .ctx-hint { margin-left: 16px; font-size: 11px; }
 .ctx-sep { height: 1px; margin: 4px 6px; background: var(--line); }
 .reduce-motion .ctx-menu { animation: none; }
+/* Settings → About */
+.about-head { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 12px; border-bottom: 1px solid var(--line-soft); margin-bottom: 6px; }
+.about-name { font-size: 22px; letter-spacing: 0.3em; color: var(--text-0); padding-left: 0.3em; }
+.about-sub { font-size: 11px; letter-spacing: 0.24em; }
+.about-text { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--text-1); }
+.about-url { align-self: center; font-size: 11.5px; }
+a.btn { text-decoration: none; }
