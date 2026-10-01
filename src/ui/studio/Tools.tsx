@@ -15,6 +15,7 @@ import { sfx } from '../audio/sfx'
 import { SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
 import { numberFormat, useUI } from '../store'
+import { STAR_PAIRS } from '../../content/primitives/shapes'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
@@ -29,7 +30,7 @@ const CURVE_VARIANTS: Record<string, { key: string; values: number[]; label: (v:
   cycloid: { key: 'n', values: [3, 4, 5, 6, 8, 10, 12], label: v => `${v}` },
   spiral: { key: 'q', values: [4, 6, 8, 10], label: v => `${v / 4}` },
 }
-const STAR_VARIANTS = [{ n: 5, k: 2 }, { n: 6, k: 2 }, { n: 7, k: 2 }, { n: 7, k: 3 }, { n: 8, k: 3 }]
+const STAR_VARIANTS = STAR_PAIRS.map(([n, k]) => ({ n, k }))
 const SYM = [1, 2, 3, 4, 6, 8]
 
 const TOOL = 38, SEP = 9, PAD = 10

@@ -102,7 +102,8 @@ export const square = polygon('square', 4, 1.5, 5, 'square', 'r.square', 'Q')
 export const hexagon = polygon('hex', 6, 1.8, 4, 'hex', 'r.hex', 'H')
 export const pentagon = polygon('pent', 5, 1.6, 6, 'pent', 'r.pent', 'G')
 
-export const STAR_PAIRS: [number, number][] = [[5, 2], [7, 2], [7, 3], [8, 3]]
+/** Star polygons {n/k} offered by the star tool. {6/2} is the compound hexagram: its edges form two crossed triangles. */
+export const STAR_PAIRS: [number, number][] = [[5, 2], [6, 2], [7, 2], [7, 3], [8, 3]]
 const validStar = (n: number, k: number) => STAR_PAIRS.some(([a, b]) => a === n && b === k)
 
 export const star = definePrimitive({
@@ -116,7 +117,7 @@ export const star = definePrimitive({
   verb: 'star',
   params: [
     { key: 'cx', kind: 'x' }, { key: 'cy', kind: 'y' }, { key: 'R', kind: 'len', min: 0.01, max: 2 }, { key: 'rot', kind: 'angle' },
-    { key: 'n', kind: 'int', options: [5, 7, 8] }, { key: 'k', kind: 'int', options: [2, 3] },
+    { key: 'n', kind: 'int', options: [5, 6, 7, 8] }, { key: 'k', kind: 'int', options: [2, 3] },
   ],
   create: (a, b, o) => {
     const n = o.variant?.n ?? 5
