@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react'
+import { memo, useId, useMemo, type SVGProps } from 'react'
 import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { R } from '../../core/registry'
 import { ELEMENTS, type Curve, type FeatureShape, type ShapeDef, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
@@ -24,6 +24,45 @@ export function curvesPath(curves: Curve[]): string {
     last = null
   }
   return d
+}
+
+/** Where ray strokes fade out, in the drawing's own units (the ward is r = 1). */
+export interface RayFade { from: number; span: number }
+export const STUDIO_RAY_FADE: RayFade = { from: 1.1, span: 0.55 }
+const MASK_BOX = 8
+/** Smoothstep-like falloff: [position along the fade, opacity]. */
+const FADE_STOPS: [number, number][] = [[0, 1], [0.25, 0.8], [0.5, 0.45], [0.75, 0.15], [1, 0]]
+
+function rayFadeRange(curves: Curve[], fade: RayFade): { from: number; to: number } | null {
+  let o = -1
+  for (const c of curves) if (c.t === 'ray') o = Math.max(o, Math.hypot(c.o.x, c.o.y))
+  if (o < 0) return null
+  // A ray that starts outside the fade radius still shows its first stretch.
+  const from = Math.max(fade.from, o + 0.3)
+  return { from, to: Math.max(from + 0.05, Math.min(from + fade.span, o + RAY_DRAW_LENGTH - 0.05)) }
+}
+
+/**
+ * A shape's stroke path. Rays are drawn to a finite length, so they get a radial
+ * mask that dissolves them softly past the ward instead of ending at a hard tip.
+ */
+export function FadedPath({ curves, fade = STUDIO_RAY_FADE, ...rest }: SVGProps<SVGPathElement> & { curves: Curve[]; fade?: RayFade }) {
+  const id = `rf${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const d = curvesPath(curves)
+  const z = rayFadeRange(curves, fade)
+  if (!z) return <path d={d} {...rest} />
+  const at = (r: number) => Math.min(1, Math.max(0, r / z.to))
+  return (
+    <>
+      <mask id={id} maskUnits="userSpaceOnUse" x={-MASK_BOX} y={-MASK_BOX} width={2 * MASK_BOX} height={2 * MASK_BOX}>
+        <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx={0} cy={0} r={z.to}>
+          {FADE_STOPS.map(([k, o]) => <stop key={k} offset={at(z.from + k * (z.to - z.from))} stopColor="#fff" stopOpacity={o} />)}
+        </radialGradient>
+        <rect x={-MASK_BOX} y={-MASK_BOX} width={2 * MASK_BOX} height={2 * MASK_BOX} fill={`url(#${id}g)`} />
+      </mask>
+      <path d={d} mask={`url(#${id})`} {...rest} />
+    </>
+  )
 }
 
 /** Closed polygon path for core fills. */
@@ -58,7 +97,7 @@ export function NestedContent({ shape, stack = [], opacity = 0.55, width = 1 }: 
         const g = shapeGeom(s.prim, s.p)
         return g && (
           <g key={s.id}>
-            <path d={curvesPath(g.curves)} stroke="var(--gold)" strokeOpacity={opacity} strokeWidth={width * 0.85} vectorEffect="non-scaling-stroke" />
+            <FadedPath curves={g.curves} stroke="var(--gold)" strokeOpacity={opacity} strokeWidth={width * 0.85} vectorEffect="non-scaling-stroke" />
             <NestedContent shape={s} stack={next} opacity={opacity * 0.8} width={width} />
           </g>
         )
@@ -89,11 +128,13 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
   }, [analysis])
   const paths = useMemo(() => doc.shapes.map(s => {
     const g = shapeGeom(s.prim, s.p)
-    return g ? { id: s.id, d: curvesPath(g.curves), guide: !!s.guide } : null
-  }).filter(Boolean) as { id: string; d: string; guide: boolean }[], [doc])
+    return g ? { id: s.id, curves: g.curves, guide: !!s.guide } : null
+  }).filter(Boolean) as { id: string; curves: Curve[]; guide: boolean }[], [doc])
   const cores = analysis?.cores ?? []
   const ins = inscription && ward && doc.ins?.text ? doc.ins : undefined
   const vr = ins ? INS_VIEW_R : 1.12
+  // Thumbnails clip just outside the ward, so rays dissolve inside the frame.
+  const fade: RayFade = { from: ins ? 1.05 : 0.9, span: vr - 0.04 - (ins ? 1.05 : 0.9) }
   return (
     <svg className={className} width={size} height={size} viewBox={`${-vr} ${-vr} ${2 * vr} ${2 * vr}`} aria-hidden>
       <defs>
@@ -109,11 +150,11 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
           const active = !analysis || fs?.active
           // pathLength dashes need user-space widths, so drawing drops non-scaling strokes.
           if (draw) return (
-            <path key={p.id} d={p.d} pathLength={1} className="draw-in" stroke={p.guide ? 'var(--ley)' : 'var(--gold)'} strokeOpacity={p.guide ? 0.35 : active ? 0.92 : 0.3}
+            <FadedPath key={p.id} curves={p.curves} fade={fade} pathLength={1} className="draw-in" stroke={p.guide ? 'var(--ley)' : 'var(--gold)'} strokeOpacity={p.guide ? 0.35 : active ? 0.92 : 0.3}
               strokeWidth={(stroke * 2.24) / size} style={{ animationDelay: `${i * draw.step}ms` }} />
           )
           return (
-            <path key={p.id} d={p.d} stroke={p.guide ? 'var(--ley)' : 'var(--gold)'} strokeOpacity={p.guide ? 0.35 : active ? 0.92 : 0.3}
+            <FadedPath key={p.id} curves={p.curves} fade={fade} stroke={p.guide ? 'var(--ley)' : 'var(--gold)'} strokeOpacity={p.guide ? 0.35 : active ? 0.92 : 0.3}
               strokeDasharray={p.guide ? '0.04 0.04' : undefined} strokeWidth={stroke} vectorEffect="non-scaling-stroke"
               style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
           )

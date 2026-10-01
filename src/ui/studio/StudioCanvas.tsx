@@ -6,8 +6,8 @@ import { distToCurve } from '../../core/geometry/intersect'
 import { applyConstruct, moveShapes, placeShape, shapesFrame, transformShapes, updateShape } from '../../core/sigil/ops'
 import { xfRotate, xfScale } from '../../core/sigil/xf'
 import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
-import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
-import { curvesPath, polyPath, ELEMENT_COLOR, NestedContent } from '../sigil/render'
+import type { Curve, Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedContent, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
 import { embeddable } from './Tools'
 
 /** The design a new sub-sigil embeds: the picked one, or the first embeddable design. */
@@ -98,6 +98,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     return { x: (cx - r.left - ox) / base, y: -(cy - r.top - oy) / base }
   }
   const toScreen = (p: V2) => ({ x: ox + p.x * base, y: oy - p.y * base })
+  // Rays dissolve past the ward, and always before the nearest canvas edge at this zoom.
+  const edgeR = Math.min(ox, size.w - ox, oy, size.h - oy) / base
+  const fadeFrom = Math.min(STUDIO_RAY_FADE.from, Math.max(1, edgeR - 0.3))
+  const rayFade: RayFade = { from: fadeFrom, span: Math.min(STUDIO_RAY_FADE.span, Math.max(0.15, edgeR - 0.02 - fadeFrom)) }
   const px = (n: number) => n / base
 
   const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc])
@@ -447,7 +451,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   }
 
   // ── Draw preview ─────────────────────────────────────────
-  let drawPreview: { d: string; label?: string; at?: V2 } | null = null
+  let drawPreview: { curves: Curve[]; label?: string; at?: V2 } | null = null
   if (gesture?.kind === 'draw' && tool !== 'select') {
     const def = R.primitives.must(tool)
     const b = gesture.moved ? gesture.b.p : null
@@ -459,7 +463,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       const ang = ((Math.atan2(b.y - gesture.a.p.y, b.x - gesture.a.p.x) * 180) / Math.PI + 360) % 360
       label = def.gesture === 'center' ? `r ${r.toFixed(3)} · ${ang.toFixed(0)}°` : `${r.toFixed(3)} · ${ang.toFixed(0)}°`
     }
-    drawPreview = { d: curvesPath(geom.curves), label, at: b ?? undefined }
+    drawPreview = { curves: geom.curves, label, at: b ?? undefined }
   }
 
   const hoverDraw = !gesture && tool !== 'select' && cursor?.snap
@@ -529,7 +533,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
             const color = sel ? 'var(--ley)' : s.guide ? 'var(--ley)' : 'var(--gold)'
             const op = s.guide ? 0.4 : sel ? 1 : !active ? 0.32 : dimmed ? 0.28 : hi ? 1 : 0.9
             return (
-              <path key={s.id} d={curvesPath(geom.curves)} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? 1.6 : 1.25}
+              <FadedPath key={s.id} curves={geom.curves} fade={rayFade} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? 1.6 : 1.25}
                 strokeDasharray={s.guide ? '3 5' : !active ? '2 4' : undefined} vectorEffect="non-scaling-stroke"
                 className={hi && !sel ? 'shape-hi' : undefined} />
             )
@@ -549,10 +553,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           {/* ghost preview from actions */}
           {ghostShapes.map(s => {
             const geom = R.primitives.get(s.prim)?.geom(s.p)
-            return geom && <path key={`gh${s.id}`} d={curvesPath(geom.curves)} stroke="var(--ley)" strokeOpacity={0.75} strokeDasharray="4 5" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+            return geom && <FadedPath key={`gh${s.id}`} curves={geom.curves} fade={rayFade} stroke="var(--ley)" strokeOpacity={0.75} strokeDasharray="4 5" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
           })}
           {/* draw preview */}
-          {drawPreview && <path d={drawPreview.d} stroke="var(--ley)" strokeOpacity={0.9} strokeDasharray="5 4" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />}
+          {drawPreview && <FadedPath curves={drawPreview.curves} fade={rayFade} stroke="var(--ley)" strokeOpacity={0.9} strokeDasharray="5 4" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />}
           {gesture?.kind === 'draw' && gesture.moved && (
             <line x1={gesture.a.p.x} y1={gesture.a.p.y} x2={gesture.b.p.x} y2={gesture.b.p.y} stroke="var(--ley)" strokeOpacity={0.35} strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}

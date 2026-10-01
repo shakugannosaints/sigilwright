@@ -14,6 +14,20 @@ const star = (n: number, k: number, r: number) => {
   for (let s = 0; s < n; s++) { const [x, y] = pts[i]; d += `${s ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`; i = (i + k) % n }
   return d + 'Z'
 }
+/** Hairline gear: `n` flat-topped teeth between radii `ri` and `ro`. */
+const gear = (n: number, ri: number, ro: number) => {
+  const pts: string[] = []
+  const step = (2 * Math.PI) / n
+  for (let i = 0; i < n; i++) {
+    const c = -Math.PI / 2 + i * step
+    // root → flank → tip → tip → flank, with tips slightly narrower than roots
+    for (const [r, da] of [[ri, -0.5], [ro, -0.27], [ro, 0.27], [ri, 0.5]] as const) {
+      const a = c + da * step
+      pts.push(`${(12 + r * Math.cos(a)).toFixed(2)},${(12 + r * Math.sin(a)).toFixed(2)}`)
+    }
+  }
+  return 'M' + pts.join('L') + 'Z'
+}
 const circ = (r: number, cx = 12, cy = 12) => `M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`
 
 const sampled = (f: (t: number) => [number, number], t0: number, t1: number, steps: number) =>
@@ -82,7 +96,7 @@ const P: Record<string, string> = {
   spokes: 'M12 12L12 3.5M12 12l7.4 4.25M12 12l-7.4 4.25' + circ(1.2),
   load: 'M4 16a8 8 0 0 1 16 0M12 16l4-5',
   symcap: star(8, 3, 8.8),
-  settings: circ(3) + 'M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
+  settings: gear(8, 7, 9.3) + circ(3),
   blueprint: 'M4 6h5v4H4ZM15 14h5v4h-5ZM9 8h3v8h3',
   studio: circ(8) + tri(6.6, 12, 12.6),
   codex: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3ZM5 17a3 3 0 0 1 3-3h11M9 8h6',
