@@ -1,3 +1,6 @@
+import { noteMenuOpened } from '../kit/touch'
+import { isMobile, useDevice } from '../kit/device'
+import { MobileSheet } from '../kit/MobileSheet'
 import { openContextMenu, type MenuEntry } from '../kit/ContextMenu'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -201,6 +204,7 @@ function Canvas() {
   }, [])
 
   const openPaletteAt = (clientX: number, clientY: number) => {
+    noteMenuOpened()
     const r = wrap.current!.getBoundingClientRect()
     setPalette({ x: clientX - r.left, y: clientY - r.top, flow: rf.screenToFlowPosition({ x: clientX, y: clientY }) })
   }
@@ -282,6 +286,7 @@ function Canvas() {
   const empty = game.state.designOrder.length === 0
   // Right button: a click acts (cut / palette), a drag pans. Some platforms fire
   // contextmenu on press, others on release, so the decision waits for the release.
+  const mobile = useDevice(d => d.mobile)
   const rbtn = useRef<{ x: number; y: number; down: boolean; moved: boolean } | null>(null)
   const pendingCtx = useRef<(() => void) | null>(null)
   const onRightClick = (fn: () => void) => {
@@ -324,7 +329,7 @@ function Canvas() {
         onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
         onPaneContextMenu={e => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => openPaletteAt(x, y)) }}
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
-        panOnDrag={[1, 2]} selectionOnDrag panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
+        panOnDrag={mobile ? true : [1, 2]} selectionOnDrag={!mobile} panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
         fitView fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15 }}
         defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
@@ -345,13 +350,25 @@ function Canvas() {
   )
 }
 
+/** Desktop: the library rail on the left. Phone: the library and upgrades share one bottom drawer. */
 function LibraryDock({ onPlace }: { onPlace: (id: string) => void }) {
-  return <Library onPlace={onPlace} />
+  const mobile = useDevice(d => d.mobile)
+  if (!mobile) return <Library onPlace={onPlace} />
+  return (
+    <MobileSheet id="bp" tabs={[
+      { id: 'library', label: t('bp.sheet.library'), content: <Library onPlace={onPlace} />, guide: 'sheet-library' },
+      { id: 'upgrades', label: t('bp.sheet.upgrades'), content: <Upgrades />, guide: 'sheet-upgrades' },
+    ]} />
+  )
 }
 
 /** Fit padding in px: leave the library (left) and upgrade panel (right) uncovered. */
 function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px`; top: `${number}px`; bottom: `${number}px` } {
   const flow = document.querySelector('.react-flow')?.getBoundingClientRect()
+  if (isMobile()) {
+    const q = (n: number) => `${Math.round(n)}px` as const
+    return { left: q(16), right: q(16), top: q(24), bottom: q(64) }
+  }
   const lib = document.querySelector('.bp-library')?.getBoundingClientRect()
   const up = document.querySelector('.bp-upgrades')?.getBoundingClientRect()
   if (!flow) return 0.25
@@ -363,6 +380,7 @@ function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px
 export const FIT_MIN_ZOOM = 0.65
 
 export function Blueprint() {
+  const mobile = useDevice(d => d.mobile)
   // Saves that already run a blueprint have had their first deploy.
   useEffect(() => { if (game.state.blueprint.links.length && !game.state.flags[DEPLOY_FLAG]) game.state.flags[DEPLOY_FLAG] = 1 }, [])
   return (
@@ -370,7 +388,7 @@ export function Blueprint() {
       <ReactFlowProvider>
         <Canvas />
       </ReactFlowProvider>
-      <Upgrades />
+      {!mobile && <Upgrades />}
     </div>
   )
 }

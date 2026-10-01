@@ -986,5 +986,42 @@ add('', {
  'flavor.named.sequence.riddle': '一个跟着一个走进螺壳，每一步都缩成黄金之一。',
  'flavor.named.yantra.riddle': '四者向天，五者向地；九重之间，交点即是祷词。',
 })
+# R8 · mobile layout
+D.update({
+ 'settings.layout': '界面布局',
+ 'settings.layout.auto': '自动',
+ 'settings.layout.desktop': '桌面',
+ 'settings.layout.mobile': '手机',
+ 'nav.blueprint.short': '蓝图', 'nav.studio.short': '工坊', 'nav.ley.short': '阵位', 'nav.album.short': '图录', 'nav.codex.short': '阵律', 'nav.stars.short': '星图',
+})
+# R8 · phone wording variants (`key.m` replaces `key` in the phone layout)
+_PAN = '拖动画布即可浏览；滚轮平移，Shift + 滚轮横移，Ctrl + 滚轮缩放。'
+for _k in [k for k in list(D) if k.startswith('codex.help.') and _PAN in D[k]]:
+    D[_k + '.m'] = D[_k].replace(_PAN, '单指拖动浏览，双指缩放。')
+D.update({
+ 'bp.edge.cut.keys.m': '长按连线',
+ 'guide.place.m': '把阵图放进蓝图',
+ 'guide.tip.altar.m': '灵感石台把元素转化为灵感，研究需要它。从阵图节点的输出端口拖出连线接到这里；新连线会替换旧连线，随时可以改回凝华器。',
+ 'guide.tip.circum.m': '外接圆让阵核产出 ×5。点按即可生成。',
+ 'guide.tip.draw.m': '底部工具条就是画笔。选一个图形，在界环中按住拖动：起点定中心，拖动定大小与朝向。双指可以缩放画布。',
+ 'guide.tip.edit.m': '长按阵图节点，选择「编辑」，即可在工坊继续编辑。保存后，蓝图中用到它的节点会一并更新。',
+ 'guide.tip.improve.m': '上拉底部的解析栏，可以看到每条生效的阵律，点按一行，画布会高亮相关几何。试着给三角形加一个内切圆，或再画一个倒置的三角形组成六芒星，保存后看看产出如何变化。',
+ 'guide.tip.ink.m': '魔力用于工坊升级。墨质精炼提升全部法阵的产出；长按可连续购买。',
+ 'guide.tip.place.m': '底部「阵图库」存放你保存的全部阵图。点按一张，它就进入蓝图，成为一个会运转的节点。',
+ 'guide.tip.save.m': '底部解析栏显示这张阵图的产出。保存后，它会进入阵图库，随时可以放进地脉蓝图。',
+ 'guide.tip.undo.m': '想重画时点这里。选中图形后拖动控制点，也能继续微调。',
+ 'ley.tool.delete.help.m': '删除选中的地脉。',
+ 'ley.tool.line.help.m': '从一点拖到另一点，画出一条贯穿圆盘的地脉。端点吸附节点与交点。点选地脉后可删除。',
+ 'studio.analysis.help.m': '实时解析法阵的几何关系。点按条目可高亮相关图形。',
+ 'studio.resonance.help.m': '当几何关系与一条待发现的阵律或具名阵只差一点时，这里会出现迹象。点按条目可高亮相关图形。',
+ 'studio.saved.library.m': '前往地脉蓝图，在底部阵图库点按它即可放入',
+ 'up.help.m': '点按购买一级，长按连续购买。工坊升级在重铸后重新开始。',
+ 'up.shiftHint.m': '长按：连续购买',
+ 'bp.sheet.library': '阵图库',
+ 'bp.sheet.upgrades': '升级',
+ 'codex.detail': '详情',
+ 'studio.saveNew.m': '存入',
+ 'ward.ready': '可推进',
+})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

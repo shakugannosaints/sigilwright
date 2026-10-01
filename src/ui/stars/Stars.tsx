@@ -1,3 +1,4 @@
+import { MobileSheet } from '../kit/MobileSheet'
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
@@ -166,7 +167,7 @@ function WardPanel() {
   const can = game.canAdvanceWard()
   const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : String(v))
   return (
-    <div className="ward-panel panel">
+    <MobileSheet id="ward" peek={<span className="m-peek"><span className="m-peek-title">{t('ward.eyebrow')}</span>{can && <span className="chip gold">{t('ward.ready')}</span>}</span>}><div className="ward-panel panel">
       <div className="wp-head">
         <Icon name="ward" size={16} />
         <span className="eyebrow">{t('ward.eyebrow')}</span>
@@ -186,7 +187,7 @@ function WardPanel() {
         kind: 'confirm', titleKey: 'ward.confirm.title', bodyKey: 'ward.confirm.body', params: { name: t(w.nameKey) }, confirmKey: 'ward.confirm.go',
         onConfirm: () => { if (game.advanceWard()) sfx('star') },
       })}>{t('ward.do')}</button>
-    </div>
+    </div></MobileSheet>
   )
 }
 

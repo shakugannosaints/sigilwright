@@ -10,6 +10,7 @@ import { useGameChange, useTicker, useUI, type View } from '../store'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
+import { useDevice } from '../kit/device'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -66,13 +67,42 @@ const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] =
   { view: 'stars', icon: 'stars', key: 'nav.stars', visible: () => game.state.life.reforges > 0 || game.state.run.manaTotal.gte(1e5) },
 ]
 
+/** View tabs: in the top bar on desktop, in the bottom bar on phones. */
+function NavTabs({ bottom = false }: { bottom?: boolean }) {
+  const view = useUI(s => s.view)
+  const setView = useUI(s => s.setView)
+  const openStudio = useUI(s => s.openStudio)
+  const codexNew = view !== 'codex' && game.codexNews().length > 0
+  return (
+    <nav className={bottom ? 'm-nav' : 'tb-nav'}>
+      {NAV.filter(n => n.visible()).map(n => (
+        <Tip key={n.view} content={t(n.key)} delay={360}>
+          <button data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
+            onClick={() => { sfx('tap'); n.view === 'studio' ? openStudio(useUI.getState().studioDesign) : setView(n.view) }}>
+            <Icon name={n.icon} size={bottom ? 19 : 16} />
+            <span className="tb-tab-label">{t(bottom ? `${n.key}.short` : n.key)}</span>
+            {n.view === 'codex' && codexNew && <i className="tb-dot" />}
+          </button>
+        </Tip>
+      ))}
+    </nav>
+  )
+}
+
+/** Phone layout: the view tabs live in a bar along the bottom edge. */
+export function BottomNav() {
+  useTicker(2)
+  useGameChange()
+  return <NavTabs bottom />
+}
+
 export function TopBar() {
   useTicker(6)
   useGameChange()
   const view = useUI(s => s.view)
   const setView = useUI(s => s.setView)
-  const openStudio = useUI(s => s.openStudio)
   const setModal = useUI(s => s.setModal)
+  const mobile = useDevice(d => d.mobile)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
   // Resource strip, in priority order: mana, the newest prestige currency, insight, elements by rate.
@@ -91,7 +121,7 @@ export function TopBar() {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const GAP = 18, MORE = 46
+  const GAP = mobile ? 12 : 18, MORE = 46
   let used = 0
   let fit = 0
   for (let i = 0; i < order.length; i++) {
@@ -104,25 +134,13 @@ export function TopBar() {
   const visible = order.slice(0, fit)
   const hidden = order.slice(fit)
   const canReforge = game.canReforge()
-  const codexNew = view !== 'codex' && game.codexNews().length > 0
   return (
     <header className="topbar">
       <div className="tb-brand">
         <span className="tb-mark"><Icon name="sigil" size={20} /></span>
         <span className="tb-name serif">{t('game.title')}</span>
       </div>
-      <nav className="tb-nav">
-        {NAV.filter(n => n.visible()).map(n => (
-          <Tip key={n.view} content={t(n.key)} delay={360}>
-            <button data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
-              onClick={() => { sfx('tap'); n.view === 'studio' ? openStudio(useUI.getState().studioDesign) : setView(n.view) }}>
-              <Icon name={n.icon} size={16} />
-              <span className="tb-tab-label">{t(n.key)}</span>
-              {n.view === 'codex' && codexNew && <i className="tb-dot" />}
-            </button>
-          </Tip>
-        ))}
-      </nav>
+      {!mobile && <NavTabs />}
       <div className="tb-res" ref={resRef}>
         {visible.map((id, i) => <ResItem key={id} id={id} big={i === 0} />)}
         {hidden.length > 0 && (
@@ -142,7 +160,7 @@ export function TopBar() {
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(game.reforgeGain(), nf) })} />}>
             <button data-guide="reforge" className={`btn primary sm tb-reforge ${view === 'stars' ? 'on' : ''}`} onClick={() => { sfx('tap'); setView('stars') }}>
-              <Icon name="reforge" size={14} /> {t('reforge.name')} <span className="mono">+{fmt(game.reforgeGain(), nf)}</span>
+              <Icon name="reforge" size={14} />{!mobile && <> {t('reforge.name')}</>} <span className="mono">+{fmt(game.reforgeGain(), nf)}</span>
             </button>
           </Tip>
         )}

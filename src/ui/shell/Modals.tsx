@@ -110,6 +110,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
           <div className="eyebrow">{t('settings.display')}</div>
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
+          <Row label={t('settings.layout')}><Seg value={s.layout} options={(['auto', 'desktop', 'mobile'] as const).map(v => ({ v, label: t(`settings.layout.${v}`) }))} onChange={v => p({ layout: v })} /></Row>
           <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
           <Row label={t('settings.numberFormat')}>
             <Seg value={s.numberFormat} options={[{ v: 'standard', label: t('settings.nf.standard') }, { v: 'scientific', label: t('settings.nf.scientific') }, { v: 'chinese', label: t('settings.nf.chinese') }]} onChange={v => p({ numberFormat: v })} />

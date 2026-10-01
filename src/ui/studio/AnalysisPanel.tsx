@@ -1,3 +1,4 @@
+import { MobileSheet } from '../kit/MobileSheet'
 import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { designDelta, fmtP } from './delta'
@@ -156,7 +157,15 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
   const reasons = [...new Set(inactive.map(s => s.reason).filter(Boolean))] as string[]
   const empty = a.shapesTotal === 0
 
+  const peek = (
+    <span className="m-peek">
+      <span className="m-peek-title">{t('studio.analysis')}</span>
+      <span className="mono gold">{empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}/s` : fmtMul(a.m)}</span>
+      <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t('studio.load')} {a.load.toFixed(1)}/{a.capacity.toFixed(0)}</span>
+    </span>
+  )
   return (
+    <MobileSheet id="studio" peek={peek}>
     <aside className="studio-analysis panel" data-guide="analysis">
       <div className="panel-title">
         <span>{t('studio.analysis')}</span>
@@ -246,5 +255,6 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
         </Tip>
       </div>
     </aside>
+    </MobileSheet>
   )
 }

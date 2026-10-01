@@ -1,3 +1,6 @@
+import { useDevice } from '../kit/device'
+import { openSheet } from '../kit/MobileSheet'
+import { noteMenuOpened } from '../kit/touch'
 import { openContextMenu } from '../kit/ContextMenu'
 import { useState } from 'react'
 import { R } from '../../core/registry'
@@ -22,6 +25,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const setModal = useUI(s => s.setModal)
   const [renaming, setRenaming] = useState<string | null>(null)
   const used = game.slotsUsed(), max = game.slotsMax()
+  const mobile = useDevice(d => d.mobile)
   return (
     <aside className="bp-library panel">
       <div className="panel-title">
@@ -37,7 +41,12 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const a = game.analysisFor(id)
           const n = game.instancesOf(id)
           return (
-            <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
+            <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
+              onClick={e => {
+                // Phone: a tap places the design and lowers the drawer so the new node is in view.
+                if (!mobile || (e.target as Element).closest('button, input') || !game.canAddNode('sigil')) return
+                onPlace(id); openSheet('bp', null)
+              }}
               onDoubleClick={() => openStudio(id)}
               onContextMenu={e => {
                 e.preventDefault()
@@ -104,6 +113,15 @@ function UpgradeRow({ id }: { id: string }) {
     if (e.shiftKey) { while (n < 50 && game.buyUpgrade(id)) n++ } else if (game.buyUpgrade(id)) n = 1
     if (n) sfx('buy')
   }
+  // Touch: a long press on the price buys repeatedly, like Shift + click.
+  const buyMany = (e: React.MouseEvent) => {
+    e.preventDefault()
+    if (!(e.nativeEvent as MouseEvent & { swLongPress?: boolean }).swLongPress) return
+    noteMenuOpened()
+    let n = 0
+    while (n < 50 && game.buyUpgrade(id)) n++
+    if (n) sfx('buy')
+  }
   return (
     <div data-guide={`upg-${id}`} className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
       <Tip content={<TipBody title={t(u.nameKey)} body={t(u.descKey)} extra={<div className="dim" style={{ marginTop: 6 }}>{t('up.shiftHint')}</div>} />}>
@@ -120,7 +138,7 @@ function UpgradeRow({ id }: { id: string }) {
           <button className={`up-fam ${famOn ? 'on' : ''}`} onClick={() => { game.state.familiars[fam.id] = !famOn; game.invalidate('flow'); sfx('toggle') }}><Icon name="moon" size={13} /></button>
         </Tip>
       )}
-      <button className="up-cost" disabled={maxed || !afford} onClick={buy} aria-label={maxed ? t('up.maxed') : undefined}>
+      <button className="up-cost" disabled={maxed || !afford} onClick={buy} onContextMenu={buyMany} aria-label={maxed ? t('up.maxed') : undefined}>
         {maxed ? <Icon name="check" size={14} /> : <><ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
       </button>
     </div>

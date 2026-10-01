@@ -58,6 +58,15 @@ function findAnchor(name: string): HTMLElement | null {
     const r = el.getBoundingClientRect()
     if (r.width > 0 && r.height > 0) return el
   }
+  // Phone: an anchor inside a lowered drawer (or its other tab) points at the drawer tab that reveals it.
+  for (const el of all) {
+    const sheet = el.closest('.m-sheet')
+    const page = el.closest('.m-sheet-page')
+    if (!sheet || !page) continue
+    const idx = [...sheet.querySelectorAll('.m-sheet-page')].indexOf(page)
+    const tab = sheet.querySelectorAll<HTMLElement>('.m-sheet-tab')[idx]
+    if (tab) return tab
+  }
   return null
 }
 
@@ -101,11 +110,15 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
   // Anchors below the goal bar keep their bubble clear of it.
   const reserved = document.querySelector('.guide-bar')?.getBoundingClientRect()
   const minTop = reserved && rect.t > reserved.bottom ? reserved.bottom + 8 : m
-  let side = tip.placement ?? 'bottom'
-  if (side === 'right' && rect.l + rect.w + gap + size.w > vw - m) side = 'left'
-  else if (side === 'left' && rect.l - gap - size.w < m) side = 'right'
-  else if (side === 'top' && rect.t - gap - size.h < minTop) side = 'bottom'
-  else if (side === 'bottom' && rect.t + rect.h + gap + size.h > vh - m) side = 'top'
+  type Side = 'top' | 'bottom' | 'left' | 'right'
+  const fits = (sd: Side) => sd === 'right' ? rect.l + rect.w + gap + size.w <= vw - m
+    : sd === 'left' ? rect.l - gap - size.w >= m
+      : sd === 'top' ? rect.t - gap - size.h >= minTop
+        : rect.t + rect.h + gap + size.h <= vh - m
+  const pref: Side = tip.placement ?? 'bottom'
+  const opposite: Record<Side, Side> = { right: 'left', left: 'right', top: 'bottom', bottom: 'top' }
+  // Preferred side, then its mirror, then above / below (narrow screens have no room beside a wide anchor).
+  const side: Side = ([pref, opposite[pref], 'top', 'bottom'] as Side[]).find(fits) ?? pref
   const cx = rect.l + rect.w / 2
   const cy = rect.t + rect.h / 2
   let x = side === 'right' ? rect.l + rect.w + gap : side === 'left' ? rect.l - gap - size.w : cx - size.w / 2

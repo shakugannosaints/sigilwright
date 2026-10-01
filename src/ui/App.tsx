@@ -5,7 +5,7 @@ import { Album } from './album/Album'
 import { useEffect } from 'react'
 import { useUI } from './store'
 import { applyOffline, onGameReplaced, onOfflineReport, startLoop, type OfflineReport } from './runtime'
-import { TopBar } from './shell/TopBar'
+import { BottomNav, TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
 import { WardRite } from './shell/WardRite'
@@ -20,6 +20,7 @@ import { createBackground, type Background } from './bg/background'
 import { playTrack, setMusicVolume } from './audio/music'
 import { setSfxVolume } from './audio/sfx'
 import { useStudio } from './studio/studioStore'
+import { installDeviceWatch, useDevice } from './kit/device'
 import * as runtime from './runtime'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
@@ -62,7 +63,9 @@ function useShellEffects() {
     setSfxVolume(settings.sfx)
     document.documentElement.style.setProperty('--ui-scale', String(settings.uiScale))
     document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion)
+    useDevice.getState().setPref(settings.layout)
   }, [settings])
+  useEffect(() => installDeviceWatch(), [])
 }
 
 export function App() {
@@ -70,6 +73,7 @@ export function App() {
   useShellEffects()
   useGameToasts()
   const view = useUI(s => s.view)
+  const mobile = useDevice(d => d.mobile)
   return (
     <div className={`app-root view-${view}`}>
       {view !== 'title' && <TopBar />}
@@ -82,6 +86,7 @@ export function App() {
         {view === 'codex' && <Codex />}
         {view === 'stars' && <Stars />}
       </main>
+      {mobile && view !== 'title' && <BottomNav />}
       <Guide />
       <PinPill />
       <Toasts />

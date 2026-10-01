@@ -22,6 +22,7 @@ export function useDismiss<T extends HTMLElement = HTMLDivElement>(open: boolean
   return {
     ref,
     onPointerEnter: clear,
-    onPointerLeave: () => { if (!open) return; clear(); timer.current = window.setTimeout(() => closeRef.current(), leaveMs) },
+    // A lifted finger also "leaves"; touch popovers close by an outside tap instead.
+    onPointerLeave: (e?: { pointerType?: string }) => { if (!open || e?.pointerType === 'touch') return; clear(); timer.current = window.setTimeout(() => closeRef.current(), leaveMs) },
   }
 }

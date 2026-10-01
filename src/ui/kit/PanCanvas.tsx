@@ -6,6 +6,7 @@ import { Icon } from './Icon'
  * A draggable, zoomable canvas for content that can exceed its frame.
  * - Drag anywhere (left or middle button) to pan; a short press still clicks what is under it.
  * - Wheel pans (Shift + wheel pans sideways); Ctrl / ⌘ + wheel zooms around the cursor.
+ * - Touch: one finger pans, two fingers pinch-zoom.
  * - Content narrower than the frame is centred; the view keeps a margin of content in reach.
  * `fill` lays the content out at the frame width (for wrapping grids); otherwise at its natural width.
  * Changing `resetKey` returns the view home; changing `focus` (a CSS selector) centres that element.
@@ -105,7 +106,23 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
   // Drag to pan; a press that travels less than DRAG_PX remains a click.
   const drag = useRef<{ id: number; sx: number; sy: number; vx: number; vy: number; live: boolean } | null>(null)
   const suppressClick = useRef(false)
+  // Two fingers: pinch to zoom around their midpoint, while the midpoint pans.
+  const touches = useRef(new Map<number, { x: number; y: number }>())
+  const pinch = useRef<{ d: number; mx: number; my: number; v: View } | null>(null)
+  const pinchStart = () => {
+    const [a, b] = [...touches.current.values()]
+    const rect = vp.current!.getBoundingClientRect()
+    pinch.current = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2 - rect.left, my: (a.y + b.y) / 2 - rect.top, v: clamp(view) }
+    drag.current = null
+    suppressClick.current = true
+    setGrabbing(true)
+  }
   const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch') {
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (touches.current.size === 2) { vp.current?.setPointerCapture(e.pointerId); pinchStart(); return }
+      if (touches.current.size > 2) return
+    }
     if (e.button !== 0 && e.button !== 1) return
     const tag = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')
     if (tag) return
@@ -114,6 +131,21 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     suppressClick.current = false
   }
   const onPointerMove = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch' && touches.current.has(e.pointerId)) {
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const p = pinch.current
+      if (p && touches.current.size === 2) {
+        const [a, b] = [...touches.current.values()]
+        const rect = vp.current!.getBoundingClientRect()
+        const mx = (a.x + b.x) / 2 - rect.left, my = (a.y + b.y) / 2 - rect.top
+        const k = Math.min(K_MAX, Math.max(K_MIN, p.v.k * (Math.hypot(a.x - b.x, a.y - b.y) / p.d)))
+        // Keep the content point under the starting midpoint under the current midpoint.
+        const cx = (p.mx - p.v.x) / p.v.k, cy = (p.my - p.v.y) / p.v.k
+        setView(clamp({ k, x: mx - cx * k, y: my - cy * k }))
+        setMoved(true)
+        return
+      }
+    }
     const d = drag.current
     if (!d || d.id !== e.pointerId) return
     const dx = e.clientX - d.sx, dy = e.clientY - d.sy
@@ -127,6 +159,13 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     setMoved(true)
   }
   const endDrag = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch') {
+      touches.current.delete(e.pointerId)
+      if (pinch.current) {
+        if (touches.current.size < 2) { pinch.current = null; drag.current = null; setGrabbing(false) }
+        return
+      }
+    }
     const d = drag.current
     if (!d || d.id !== e.pointerId) return
     if (d.live) { suppressClick.current = true; vp.current?.releasePointerCapture(e.pointerId) }

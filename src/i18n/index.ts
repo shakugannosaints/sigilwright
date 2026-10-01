@@ -5,9 +5,15 @@ const missing = new Set<string>()
 
 export type TParams = Record<string, string | number>
 
+/**
+ * Input variant: on phones, `key.m` (touch wording: tap / long-press / bottom bar) replaces `key` when it exists.
+ * Set by the device layer; the engine and tests always read the base text.
+ */
+let variant: string | null = null
+export const setTextVariant = (v: string | null) => { variant = v }
 /** Translate a key. Parameter values that are themselves keys are translated too. */
 export function t(key: string, params?: TParams): string {
-  let s = dict[key]
+  let s = (variant && dict[`${key}.${variant}`]) || dict[key]
   if (s === undefined) {
     if (import.meta.env?.DEV && !missing.has(key)) { missing.add(key); console.warn(`[i18n] missing key ${key}`) }
     s = key

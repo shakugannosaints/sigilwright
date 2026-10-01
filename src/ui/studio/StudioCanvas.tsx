@@ -32,6 +32,9 @@ type Gesture =
 const DEFAULT_SIZE = 0.5
 const SNAP_PX = 14
 const HIT_PX = 7
+const HANDLE_PX = 10
+/** A fingertip covers more than a cursor: snap, hit and handle radii grow by this on touch. */
+const TOUCH_K = 1.8
 
 /** The boundary ring (r = 1) as a closed path. */
 const WARD_PATH = 'M1,0 A1,1 0 1,0 -1,0 A1,1 0 1,0 1,0'
@@ -52,6 +55,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const g = useRef<Gesture | null>(null)
   const space = useRef(false)
+  /** Radius multiplier for the current input (fingers get larger targets). */
+  const tk = useRef(1)
+  const touchPts = useRef(new Map<number, { x: number; y: number }>())
+  const pinch = useRef<{ d: number; mx: number; my: number; v: { zoom: number; px: number; py: number } } | null>(null)
 
   useLayoutEffect(() => {
     const el = wrap.current
@@ -108,7 +115,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   useEffect(() => { if (!pickInfo) return; const id = setTimeout(() => setPickInfo(null), 1400); return () => clearTimeout(id) }, [pickInfo])
   const hitShape = (w: V2): string | undefined => {
     let best: string | undefined
-    let bd = px(HIT_PX)
+    let bd = px(HIT_PX * tk.current)
     for (let i = geoms.length - 1; i >= 0; i--) {
       const { s, g: geom } = geoms[i]
       for (const c of geom.curves) {
@@ -125,7 +132,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     for (const { s, g: geom } of geoms) {
       let d = Infinity
       for (const c of geom.curves) d = Math.min(d, distToCurve(w, c))
-      if (d < px(HIT_PX)) out.push({ id: s.id, d })
+      if (d < px(HIT_PX * tk.current)) out.push({ id: s.id, d })
     }
     return out.sort((a, b) => a.d - b.d).map(x => x.id)
   }
@@ -138,7 +145,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
 
   const snapAt = (w: V2, o: { origin?: V2; idx?: SnapIndex; radial?: { center: V2; tangent: boolean }; prev?: Snap } = {}): Snap => {
     if (!st.snap) return { p: w, kind: 'free' }
-    return snapPoint(w, o.idx ?? snapIdx, { radius: px(SNAP_PX), angles, origin: o.origin, radial: o.radial, prev: o.prev })
+    return snapPoint(w, o.idx ?? snapIdx, { radius: px(SNAP_PX * tk.current), angles, origin: o.origin, radial: o.radial, prev: o.prev })
   }
   /** A soft tick each time the pointer locks onto a new target. */
   const feel = (sn?: Snap) => {
@@ -172,9 +179,37 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     void ids
   }
 
+  /** Two fingers: abandon the stroke in progress and pinch-zoom / pan the view instead. */
+  const startPinch = () => {
+    const cur = g.current
+    if (cur && (cur.kind === 'move' || cur.kind === 'handle')) st.live(cur.base)
+    g.current = null; setGesture(null); setCursor(null)
+    const [a, b] = [...touchPts.current.values()]
+    const r = wrap.current!.getBoundingClientRect()
+    pinch.current = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top, v: view }
+  }
+  const movePinch = () => {
+    const p = pinch.current!
+    const [a, b] = [...touchPts.current.values()]
+    const r = wrap.current!.getBoundingClientRect()
+    const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top
+    const zoom = Math.min(12, Math.max(0.35, p.v.zoom * (Math.hypot(a.x - b.x, a.y - b.y) / p.d)))
+    const unit = Math.min(size.w, size.h) * 0.42
+    const b0 = unit * p.v.zoom, b1 = unit * zoom
+    // The world point under the starting midpoint stays under the fingers.
+    const wx = (p.mx - size.w / 2 - p.v.px) / b0, wy = (p.my - size.h / 2 - p.v.py) / b0
+    setView({ zoom, px: mx - size.w / 2 - wx * b1, py: my - size.h / 2 - wy * b1 })
+  }
+
   const onDown = (e: React.PointerEvent) => {
     const el = e.currentTarget as Element
     el.setPointerCapture(e.pointerId)
+    tk.current = e.pointerType === 'touch' ? TOUCH_K : e.pointerType === 'pen' ? 1.3 : 1
+    if (e.pointerType === 'touch') {
+      touchPts.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (touchPts.current.size === 2) { startPinch(); return }
+      if (touchPts.current.size > 2 || pinch.current) return
+    }
     const w = toWorld(e.clientX, e.clientY)
     if (e.button === 1 || e.button === 2 || (e.button === 0 && space.current)) {
       const ng: Gesture = { kind: 'pan', sx: e.clientX, sy: e.clientY, px: view.px, py: view.py, moved: false }
@@ -188,7 +223,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     }
     // Handles first
     for (const h of handlesFor()) {
-      if (dist(w, h.p) <= px(10)) {
+      if (dist(w, h.p) <= px(HANDLE_PX * tk.current)) {
         st.snapshot()
         const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
         const tangent = radialFor(h.shape.prim)
@@ -232,6 +267,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   }
 
   const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch' && touchPts.current.has(e.pointerId)) {
+      touchPts.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (pinch.current) { if (touchPts.current.size === 2) movePinch(); return }
+    }
     const w = toWorld(e.clientX, e.clientY)
     const cur = g.current
     if (!cur) {
@@ -260,7 +299,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     if (cur.kind === 'move') {
       const raw = { x: w.x - cur.start.x, y: w.y - cur.start.y }
       if (!cur.moved && Math.hypot(raw.x, raw.y) < px(3)) return
-      const r = st.snap ? snapMove(cur.keys, raw, cur.idx, px(SNAP_PX), cur.hit) : { d: raw, hit: undefined }
+      const r = st.snap ? snapMove(cur.keys, raw, cur.idx, px(SNAP_PX * tk.current), cur.hit) : { d: raw, hit: undefined }
       feel(r.hit?.snap)
       g.current = { ...cur, moved: true, hit: r.hit }
       setCursor({ world: w, snap: r.hit?.snap })
@@ -285,7 +324,11 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     }
   }
 
-  const onUp = () => {
+  const onUp = (e?: React.PointerEvent) => {
+    if (e?.pointerType === 'touch') {
+      touchPts.current.delete(e.pointerId)
+      if (pinch.current) { if (touchPts.current.size === 0) pinch.current = null; return }
+    }
     const cur = g.current
     g.current = null
     setGesture(null)
@@ -350,7 +393,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   return (
     <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>
       {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
-      <svg width={size.w} height={size.h} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+      <svg width={size.w} height={size.h} data-longpress="off" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
         onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={onWheel}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* polar grid */}

@@ -1,3 +1,4 @@
+import { MobileSheet } from '../kit/MobileSheet'
 import { placeLabels } from './labels'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
@@ -253,7 +254,7 @@ export function LeyMap() {
         </svg>
       </div>
 
-      <aside className="ley-panel panel">
+      <MobileSheet id="ley" peek={<span className="m-peek"><span className="m-peek-title">{t('ley.title')}</span></span>}><aside className="ley-panel panel">
         <div className="panel-title">
           <Icon name="ley" size={15} />
           <span>{t('ley.title')}</span>
@@ -334,7 +335,7 @@ export function LeyMap() {
             commit(next)
           }}>{t('ley.reset.pos')}</button>
         </div>
-      </aside>
+      </aside></MobileSheet>
     </div>
   )
 }

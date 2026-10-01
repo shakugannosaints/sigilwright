@@ -91,7 +91,7 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
   }
 
   return (
-    <div className="action-bar panel" onPointerLeave={() => { clear(); setOpen(null) }}>
+    <div className="action-bar panel" onPointerLeave={e => { clear(); if (e.pointerType !== 'touch') setOpen(null) }}>
       {constructs.map(c => {
         const variants = VARIANTS[c.id]?.filter(v => !v.unlock || v.unlock())
         const name = t(c.nameKey)

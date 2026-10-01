@@ -1,3 +1,4 @@
+import { MobileSheet } from '../kit/MobileSheet'
 import { useMemo, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
@@ -83,7 +84,7 @@ export function Album() {
           )
         })}
       </div>
-      <aside className="al-panel panel">
+      <MobileSheet id="album" peek={<span className="m-peek"><span className="m-peek-title">{t('album.title')}</span></span>}><aside className="al-panel panel">
         <div className="panel-title">
           <Icon name="album" size={15} />
           <span>{t('album.title')}</span>
@@ -150,7 +151,7 @@ export function Album() {
             )}
           </>
         )}
-      </aside>
+      </aside></MobileSheet>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { useDevice } from '../kit/device'
 import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
@@ -38,6 +39,8 @@ const starVariants = () => [
 const SYM = [1, 2, 3, 4, 6, 8]
 
 const TOOL = 38, SEP = 9, PAD = 10
+/** Phone tool buttons are larger finger targets. */
+const TOOL_M = 44
 /** Last tool used in each group: the collapsed button shows it. */
 const lastInGroup: Record<string, string> = {}
 type Prim = NonNullable<ReturnType<typeof R.primitives.get>>
@@ -75,14 +78,16 @@ export function Toolbar() {
   const st = useStudio()
   const [pop, setPop] = useState<null | string>(null)
   const popDis = useDismiss(pop !== null, () => setPop(null))
-  const [stageH, setStageH] = useState(10000)
+  const [stage, setStage] = useState({ w: 10000, h: 10000 })
   const scale = useUI(s => s.settings.uiScale)
-  const avail = (stageH - 28) / scale
+  // Desktop: a vertical rail along the left edge. Phone: one row along the bottom edge.
+  const mobile = useDevice(d => d.mobile)
+  const avail = mobile ? (stage.w - 16) / scale : (stage.h - 28) / scale
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const stage = ref.current?.parentElement
     if (!stage) return
-    const ro = new ResizeObserver(() => setStageH(stage.clientHeight))
+    const ro = new ResizeObserver(() => setStage({ w: stage.clientWidth, h: stage.clientHeight }))
     ro.observe(stage)
     return () => ro.disconnect()
   }, [])
@@ -92,7 +97,7 @@ export function Toolbar() {
   const symOn = game.isUnlocked('tool', 'symbrush')
   // Adaptive layout: flat while everything fits; collapse the largest groups first.
   const fixed = 1 + (symOn ? 1 : 0) + 2
-  const height = (slots: number) => PAD + slots * TOOL + 2 * SEP
+  const height = (slots: number) => PAD + slots * (mobile ? TOOL_M : TOOL) + 2 * SEP
   const collapsed = new Set<string>()
   let slots = fixed + groups.reduce((n, g) => n + g.prims.length, 0)
   for (const g of [...groups].sort((a, b) => b.prims.length - a.prims.length)) {

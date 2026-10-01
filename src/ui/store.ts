@@ -1,3 +1,4 @@
+import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer } from 'react'
 import { game, onGameReplaced } from './runtime'
@@ -17,6 +18,8 @@ export interface Settings {
   guide: boolean
   /** Ask before saving an edit that changes a design between generator and amplifier. */
   promptKindChange: boolean
+  /** Interface layout: follow the device, or force desktop / phone. */
+  layout: LayoutPref
 }
 
 export interface Toast {
@@ -32,7 +35,9 @@ export interface Toast {
 const SETTINGS_KEY = 'sigilwright.settings.v1'
 /** At most this many notifications are on screen at once; the oldest yields. */
 export const MAX_TOASTS = 3
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true }
+/** Phones keep the stack short so the canvas stays in view. */
+export const MAX_TOASTS_PHONE = 2
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto' }
 
 function loadSettings(): Settings {
   try {
@@ -81,7 +86,8 @@ export const useUI = create<UIState>((set, get) => ({
   },
   toast: t => {
     const id = toastSeq++
-    set(s => ({ toasts: [...s.toasts.slice(-(MAX_TOASTS - 1)), { ttl: 5200, ...t, id }] }))
+    const max = isMobile() ? MAX_TOASTS_PHONE : MAX_TOASTS
+    set(s => ({ toasts: [...s.toasts.slice(-(max - 1)), { ttl: 5200, ...t, id }] }))
     const ttl = t.ttl ?? 5200
     if (ttl > 0) window.setTimeout(() => get().dismiss(id), ttl)
   },

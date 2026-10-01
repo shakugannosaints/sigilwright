@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { create } from 'zustand'
 import { Icon, type IconName } from './Icon'
 import { sfx } from '../audio/sfx'
+import { noteMenuOpened } from './touch'
 
 export interface MenuItem {
   label: string
@@ -21,7 +22,7 @@ interface MenuState {
 }
 export const useContextMenu = create<MenuState>(set => ({
   menu: null,
-  open: (x, y, items, title) => set(s => ({ menu: { x, y, items, title, n: (s.menu?.n ?? 0) + 1 } })),
+  open: (x, y, items, title) => { noteMenuOpened(); set(s => ({ menu: { x, y, items, title, n: (s.menu?.n ?? 0) + 1 } })) },
   close: () => set({ menu: null }),
 }))
 export const openContextMenu = (x: number, y: number, items: MenuEntry[], title?: string) => useContextMenu.getState().open(x, y, items, title)

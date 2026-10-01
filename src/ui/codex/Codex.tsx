@@ -1,3 +1,6 @@
+import { MobileSheet } from '../kit/MobileSheet'
+import { openSheet } from '../kit/MobileSheet'
+import { isMobile } from '../kit/device'
 import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
 import { useEffect, useState } from 'react'
@@ -390,6 +393,8 @@ export function Codex() {
   const focus = useUI(s => s.codexFocus)
   const [tab, setTab] = useState<Tab>('research')
   const [picked, setPicked] = useState<string | undefined>()
+  // Phone: picking an entry raises the detail drawer.
+  useEffect(() => { if (picked && isMobile()) openSheet('codex') }, [picked])
   const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number; align?: 'center' | 'start' } | undefined>()
   const [onlyReady, setOnlyReady] = useState(false)
   const jumpBranch = (b: string) => setFocusOn(f => ({ sel: `[data-branch="${b}"]`, nonce: (f?.nonce ?? 0) + 1, align: 'start' }))
@@ -445,9 +450,9 @@ export function Codex() {
         </PanCanvas>
       </div>
       {side && (
-        <aside className="cx-side panel">
+        <MobileSheet id="codex" peek={<span className="m-peek"><span className="m-peek-title">{t('codex.detail')}</span></span>}><aside className="cx-side panel">
           {tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} /> : <RuleDetail id={picked} onResearch={showResearch} />}
-        </aside>
+        </aside></MobileSheet>
       )}
     </div>
   )
