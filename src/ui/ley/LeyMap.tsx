@@ -40,6 +40,26 @@ function snap(p: LeyVec, lines: LeyLine[], nodes: LeyVec[], skipLines = false): 
   }
   return best
 }
+/** Does segment c0–c1 touch the axis-aligned box? (Liang–Barsky clip) */
+function segHitsBox(c0: LeyVec, c1: LeyVec, lo: LeyVec, hi: LeyVec): boolean {
+  let t0 = 0, t1 = 1
+  const dx = c1.x - c0.x, dy = c1.y - c0.y
+  const clip = (pp: number, q: number) => {
+    if (Math.abs(pp) < 1e-12) return q >= 0
+    const r = q / pp
+    if (pp < 0) { if (r > t1) return false; if (r > t0) t0 = r } else { if (r < t0) return false; if (r < t1) t1 = r }
+    return true
+  }
+  return clip(-dx, c0.x - lo.x) && clip(dx, hi.x - c0.x) && clip(-dy, c0.y - lo.y) && clip(dy, hi.y - c0.y)
+}
+const add = (a: LeyVec, b: LeyVec): LeyVec => ({ x: a.x + b.x, y: a.y + b.y })
+const sub = (a: LeyVec, b: LeyVec): LeyVec => ({ x: a.x - b.x, y: a.y - b.y })
+type Drag =
+  | { kind: 'node'; node: string; cur: LeyVec; snapKind?: string }
+  | { kind: 'draw'; start: LeyVec; cur: LeyVec; snapKind?: string }
+  | { kind: 'move'; ids: string[]; from: LeyVec; cur: LeyVec; moved: boolean }
+  | { kind: 'handle'; id: string; end: 'a' | 'b'; cur: LeyVec; snapKind?: string }
+  | { kind: 'box'; from: LeyVec; cur: LeyVec; base: string[] }
 const clampDisk = (p: LeyVec): LeyVec => {
   const r = Math.hypot(p.x, p.y)
   return r > LIMIT ? { x: (p.x / r) * LIMIT, y: (p.y / r) * LIMIT } : p
@@ -56,8 +76,8 @@ export function LeyMap() {
   useGameChange()
   useTicker(2)
   const [tool, setTool] = useState<Tool>('line')
-  const [sel, setSel] = useState<string | null>(null)
-  const [drag, setDrag] = useState<{ node?: string; start?: LeyVec; cur?: LeyVec; kind?: string } | null>(null)
+  const [sel, setSel] = useState<string[]>([])
+  const [drag, setDrag] = useState<Drag | null>(null)
   const [hoverNode, setHoverNode] = useState<string | null>(null)
   const undo = useRef<LeyState[]>([])
   const redo = useRef<LeyState[]>([])
@@ -82,11 +102,12 @@ export function LeyMap() {
     to.push(clone(game.state.ley))
     game.setLey(s)
   }, [])
-  const removeLine = useCallback((id: string) => {
+  const removeLines = useCallback((ids: string[]) => {
+    if (!ids.length) return
     const next = clone(game.state.ley)
-    next.lines = next.lines.filter(l => l.id !== id)
+    next.lines = next.lines.filter(l => !ids.includes(l.id))
     commit(next)
-    setSel(null)
+    setSel([])
     sfx('tap')
   }, [commit])
 
@@ -95,14 +116,15 @@ export function LeyMap() {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') return
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); step(!e.shiftKey) }
       else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); step(false) }
-      else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) removeLine(sel)
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && sel.length) removeLines(sel)
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); setSel(game.state.ley.lines.map(l => l.id)) }
       else if (e.key.toLowerCase() === 'v') setTool('move')
       else if (e.key.toLowerCase() === 'l') setTool('line')
-      else if (e.key === 'Escape') { setSel(null); setDrag(null) }
+      else if (e.key === 'Escape') { setSel([]); setDrag(null) }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [sel, step, removeLine])
+  }, [sel, step, removeLines])
 
   const toUnit = (e: { clientX: number; clientY: number }): LeyVec => {
     const el = svg.current!
@@ -116,52 +138,110 @@ export function LeyMap() {
     return best
   }
 
+  const capture = (e: React.PointerEvent) => svg.current?.setPointerCapture?.(e.pointerId)
+  const pinAll = (next: LeyState) => { for (const q of pts) next.pos[q.id] = next.pos[q.id] ?? { x: q.x, y: q.y } }
+
   const onDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return
     const p = toUnit(e)
     const hit = nodeAt(p)
-    ;(e.target as Element).setPointerCapture?.(e.pointerId)
-    if (tool === 'move' && hit) { setDrag({ node: hit, cur: { x: pts.find(q => q.id === hit)!.x, y: pts.find(q => q.id === hit)!.y } }); return }
+    capture(e)
+    if (tool === 'move' && hit) { const q = pts.find(x => x.id === hit)!; setDrag({ kind: 'node', node: hit, cur: { x: q.x, y: q.y } }); return }
     if (tool === 'line') {
       const s = snap(p, ley.lines, pts)
-      setDrag({ start: s.p, cur: s.p, kind: s.kind })
+      setDrag({ kind: 'draw', start: s.p, cur: s.p, snapKind: s.kind })
       return
     }
-    setSel(null)
+    // Select tool on empty space: box selection (Shift adds to the current selection).
+    setDrag({ kind: 'box', from: p, cur: p, base: e.shiftKey ? sel : [] })
+    if (!e.shiftKey) setSel([])
+  }
+  const onLineDown = (e: React.PointerEvent, id: string) => {
+    if (e.button === 2) { e.stopPropagation(); removeLines(sel.includes(id) ? sel : [id]); return }
+    if (tool !== 'move' || e.button !== 0) return
+    e.stopPropagation()
+    capture(e)
+    let ids = sel
+    if (e.shiftKey) { ids = sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id]; setSel(ids); return }
+    if (!sel.includes(id)) { ids = [id]; setSel(ids) }
+    const p = toUnit(e)
+    setDrag({ kind: 'move', ids, from: p, cur: p, moved: false })
+  }
+  const onHandleDown = (e: React.PointerEvent, id: string, end: 'a' | 'b') => {
+    if (e.button !== 0) return
+    e.stopPropagation()
+    capture(e)
+    const l = ley.lines.find(x => x.id === id)!
+    setSel([id])
+    setDrag({ kind: 'handle', id, end, cur: l[end] })
   }
   const onMove = (e: React.PointerEvent) => {
     const p = toUnit(e)
     if (!drag) { setHoverNode(nodeAt(p)); return }
-    if (drag.node) {
+    if (drag.kind === 'node') {
       const s = snap(p, ley.lines, [])
-      setDrag({ ...drag, cur: clampDisk(s.p), kind: s.kind })
-    } else if (drag.start) {
+      setDrag({ ...drag, cur: clampDisk(s.p), snapKind: s.kind })
+    } else if (drag.kind === 'draw') {
       const s = snap(p, ley.lines, pts)
-      setDrag({ ...drag, cur: s.p, kind: s.kind })
+      setDrag({ ...drag, cur: s.p, snapKind: s.kind })
+    } else if (drag.kind === 'handle') {
+      const s = snap(p, ley.lines.filter(l => l.id !== drag.id), pts)
+      setDrag({ ...drag, cur: clampDisk(s.p), snapKind: s.kind })
+    } else if (drag.kind === 'move') {
+      setDrag({ ...drag, cur: p, moved: drag.moved || d2(p, drag.from) > 0.01 })
+    } else if (drag.kind === 'box') {
+      setDrag({ ...drag, cur: p })
+      const lo = { x: Math.min(drag.from.x, p.x), y: Math.min(drag.from.y, p.y) }
+      const hi = { x: Math.max(drag.from.x, p.x), y: Math.max(drag.from.y, p.y) }
+      const inBox = ley.lines.filter(l => { const c = chord(l); return !!c && segHitsBox(c[0], c[1], lo, hi) }).map(l => l.id)
+      setSel([...new Set([...drag.base, ...inBox])])
     }
   }
   const onUp = () => {
     if (!drag) return
-    if (drag.node && drag.cur) {
+    if (drag.kind === 'node') {
       const next = clone(ley)
       // Pin every node's current place so later blueprint edits keep the drawing intact.
-      for (const q of pts) next.pos[q.id] = next.pos[q.id] ?? { x: q.x, y: q.y }
+      pinAll(next)
       next.pos[drag.node] = drag.cur
       commit(next)
       sfx('tap')
-    } else if (drag.start && drag.cur && d2(drag.start, drag.cur) > 0.03) {
+    } else if (drag.kind === 'draw' && d2(drag.start, drag.cur) > 0.03) {
       const next = clone(ley)
-      for (const q of pts) next.pos[q.id] = next.pos[q.id] ?? { x: q.x, y: q.y }
+      pinAll(next)
       const id = `l${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`
       next.lines.push({ id, a: drag.start, b: drag.cur })
       commit(next)
+      setSel([id])
       sfx('place')
+    } else if (drag.kind === 'handle') {
+      const l = ley.lines.find(x => x.id === drag.id)
+      const other = l ? (drag.end === 'a' ? l.b : l.a) : null
+      if (l && other && d2(other, drag.cur) > 0.03 && d2(l[drag.end], drag.cur) > 1e-6) {
+        const next = clone(ley)
+        pinAll(next)
+        const nl = next.lines.find(x => x.id === drag.id)!
+        nl[drag.end] = drag.cur
+        commit(next)
+        sfx('tap')
+      }
+    } else if (drag.kind === 'move' && drag.moved) {
+      const dv = sub(drag.cur, drag.from)
+      const next = clone(ley)
+      pinAll(next)
+      for (const l of next.lines) if (drag.ids.includes(l.id)) {
+        const moved = { ...l, a: add(l.a, dv), b: add(l.b, dv) }
+        // A line that would leave the disk entirely keeps its place.
+        if (chord(moved)) { l.a = moved.a; l.b = moved.b }
+      }
+      commit(next)
+      sfx('tap')
     }
     setDrag(null)
   }
 
   // Positions shown (a dragged node follows the pointer).
-  const shown = pts.map(q => (drag?.node === q.id && drag.cur ? { ...q, x: drag.cur.x, y: drag.cur.y } : q))
+  const shown = pts.map(q => (drag?.kind === 'node' && drag.node === q.id ? { ...q, x: drag.cur.x, y: drag.cur.y } : q))
   const info = new Map(an.model.lines.map(l => [l.id, l]))
   const labelAt = useMemo(() => placeLabels(
     shown.map(q => ({ id: q.id, x: q.x, y: -q.y })),
@@ -184,7 +264,19 @@ export function LeyMap() {
     }
     return out
   }, [ley.lines])
-  const preview: LeyLine | null = drag?.start && drag.cur && d2(drag.start, drag.cur) > 0.01 ? { id: 'preview', a: drag.start, b: drag.cur } : null
+  const preview: LeyLine | null = drag?.kind === 'draw' && d2(drag.start, drag.cur) > 0.01 ? { id: 'preview', a: drag.start, b: drag.cur } : null
+  /** Lines as shown: a moved selection or a dragged handle follows the pointer. */
+  const shownLines: LeyLine[] = ley.lines.map(l => {
+    if (drag?.kind === 'move' && drag.moved && drag.ids.includes(l.id)) {
+      const dv = sub(drag.cur, drag.from)
+      const m = { ...l, a: add(l.a, dv), b: add(l.b, dv) }
+      return chord(m) ? m : l
+    }
+    if (drag?.kind === 'handle' && drag.id === l.id) return { ...l, [drag.end]: drag.cur }
+    return l
+  })
+  const snapAt = drag && drag.kind !== 'move' && drag.kind !== 'box' && drag.snapKind && drag.snapKind !== 'free' ? drag.cur : null
+  const handleLine = sel.length === 1 && drag?.kind !== 'move' ? shownLines.find(l => l.id === sel[0]) : undefined
   const seal = game.leySealFactor()
   const namedAll = R.leyNamed.all()
   const unknown = namedAll.filter(n => !n.minor && !game.state.flags[`ley.${n.id}`]).length
@@ -202,7 +294,7 @@ export function LeyMap() {
         <Tip content={t('studio.undo')}><button className="tool" onClick={() => step(true)} disabled={!undo.current.length}><Icon name="undo" /></button></Tip>
         <Tip content={t('studio.redo')}><button className="tool" onClick={() => step(false)} disabled={!redo.current.length}><Icon name="redo" /></button></Tip>
         <Tip content={<TipBody title={t('ley.tool.delete')} body={t('ley.tool.delete.help')} />}>
-          <button className="tool" onClick={() => sel && removeLine(sel)} disabled={!sel}><Icon name="trash" /></button>
+          <button className="tool" onClick={() => removeLines(sel)} disabled={!sel.length}><Icon name="trash" /></button>
         </Tip>
       </div>
 
@@ -218,14 +310,14 @@ export function LeyMap() {
             return <line key={i} className="ley-tick" x1={r0 * Math.cos(a)} y1={r0 * Math.sin(a)} x2={Math.cos(a)} y2={Math.sin(a)} />
           })}
           <g transform="scale(1,-1)">
-            {ley.lines.map(l => {
+            {shownLines.map(l => {
               const c = chord(l)
               if (!c) return null
               const li = info.get(l.id)
               const cls = li?.dormant ? 'dormant' : li?.active ? 'active' : 'idle'
               return (
-                <g key={l.id} className={`ley-line ${cls} ${sel === l.id ? 'sel' : ''} ${hoverLines && !hoverLines.has(l.id) ? 'dim' : ''}`}
-                  onPointerDown={e => { if (tool === 'move' || e.button === 2) { e.stopPropagation(); if (e.button === 2) removeLine(l.id); else setSel(l.id) } }}>
+                <g key={l.id} className={`ley-line ${cls} ${sel.includes(l.id) ? 'sel' : ''} ${hoverLines && !hoverLines.has(l.id) ? 'dim' : ''}`}
+                  onPointerDown={e => onLineDown(e, l.id)}>
                   <line className="hit" x1={c[0].x} y1={c[0].y} x2={c[1].x} y2={c[1].y} />
                   <line className="vis" x1={c[0].x} y1={c[0].y} x2={c[1].x} y2={c[1].y} />
                 </g>
@@ -233,7 +325,6 @@ export function LeyMap() {
             })}
             {preview && (() => { const c = chord(preview); return c ? <line className="ley-preview" x1={c[0].x} y1={c[0].y} x2={c[1].x} y2={c[1].y} /> : null })()}
             {crosses.map((c, i) => <circle key={i} className="ley-cross" cx={c.x} cy={c.y} r={0.008} />)}
-            {drag?.cur && drag.kind && drag.kind !== 'free' && <circle className="ley-snap" cx={drag.cur.x} cy={drag.cur.y} r={0.022} />}
           </g>
           {shown.map(q => {
             const n = game.state.blueprint.nodes.find(x => x.id === q.id)
@@ -250,6 +341,16 @@ export function LeyMap() {
               </g>
             )
           })}
+          <g transform="scale(1,-1)">
+            {handleLine && (['a', 'b'] as const).map(end => (
+              <g key={end} className="ley-handle" onPointerDown={e => onHandleDown(e, handleLine.id, end)}>
+                <circle className="hit" cx={handleLine[end].x} cy={handleLine[end].y} r={0.045} />
+                <circle className="vis" cx={handleLine[end].x} cy={handleLine[end].y} r={0.02} />
+              </g>
+            ))}
+            {snapAt && <circle className="ley-snap" cx={snapAt.x} cy={snapAt.y} r={0.022} />}
+            {drag?.kind === 'box' && <rect className="ley-box" x={Math.min(drag.from.x, drag.cur.x)} y={Math.min(drag.from.y, drag.cur.y)} width={Math.abs(drag.cur.x - drag.from.x)} height={Math.abs(drag.cur.y - drag.from.y)} />}
+          </g>
           {hoverNode && (() => { const q = shown.find(x => x.id === hoverNode); return q ? <text className="ley-label" x={q.x} y={-q.y - 0.07}>{nodeLabel(q.id)}</text> : null })()}
         </svg>
       </div>

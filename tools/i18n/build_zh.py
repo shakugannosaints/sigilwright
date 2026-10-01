@@ -696,11 +696,11 @@ add('', {
  'ley.degree': '{n} 线',
  'ley.points': '{n} 处',
  'ley.tool.move': '移动节点',
- 'ley.tool.move.help': '拖动节点。靠近地脉交点或地脉时自动吸附。快捷键 V。',
+ 'ley.tool.move.help': '拖动节点或地脉线来移动；空白处拖出方框可框选，Shift 加选，Ctrl+A 全选。选中单条地脉时拖动两端圆点可调整方向。快捷键 V。',
  'ley.tool.line': '绘制地脉',
- 'ley.tool.line.help': '从一点拖到另一点，画出一条贯穿圆盘的地脉。端点吸附节点与交点。点选地脉后可删除，右键地脉直接删除。快捷键 L。',
+ 'ley.tool.line.help': '从一点拖到另一点，画出一条贯穿圆盘的地脉。端点吸附节点与交点。刚画好的地脉保持选中，拖动两端圆点即可微调。右键地脉直接删除。快捷键 L。',
  'ley.tool.delete': '删除地脉',
- 'ley.tool.delete.help': '删除选中的地脉（Delete）。撤销 Ctrl+Z，重做 Ctrl+Shift+Z。',
+ 'ley.tool.delete.help': '删除所有选中的地脉（Delete）。撤销 Ctrl+Z，重做 Ctrl+Shift+Z。',
  'ley.reset.pos': '节点重新环列',
  'ley.rule.line': '共线',
  'ley.rule.line.desc': '每条激活的地脉：其上每个节点 × (1 + 40% × (节点数 − 2))。一个节点位于多条地脉时逐条相乘。',
@@ -1109,6 +1109,14 @@ D.update({
 D.update({
  'settings.perf': '画面性能', 'settings.perf.auto': '自动', 'settings.perf.full': '完整', 'settings.perf.saver': '节能',
  'settings.perf.help': '节能：背景星尘静止、面板改为实色、常驻动画停在静帧，显著降低 CPU/GPU 占用与风扇噪音。自动：手机与 4 核及以下的设备使用节能，其余使用完整。',
+})
+# R15 · bulk buy
+D.update({
+ 'up.qty': '购买数量', 'up.qty.max': '最大',
+ 'up.qty.help': '每次点击价格购买的等级数。×10 / ×100 一次买齐对应等级；最大：买到当前资源用尽。Shift + 点击（触屏长按）总是按最大购买。',
+ 'up.fill': '购齐', 'up.fill.help': '一键买下本页所有有上限的升级（扩容、加固一类），从最便宜的一级开始，直到买满或资源用尽。',
+ 'stars.lightAll': '全部点亮', 'stars.lightAll.help': '按价格从低到高，依次点亮本星图中所有买得起的星（先点亮前置星）。',
+ 'up.shiftHint': 'Shift + 点击：买到资源用尽', 'up.shiftHint.m': '长按：买到资源用尽',
 })
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

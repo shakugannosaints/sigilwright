@@ -203,6 +203,11 @@
 .ley-preview { stroke: var(--ley); stroke-width: 0.003; stroke-dasharray: 0.012 0.01; pointer-events: none; }
 .ley-cross { fill: var(--gold-a4); pointer-events: none; }
 .ley-snap { fill: none; stroke: var(--ley); stroke-width: 0.003; pointer-events: none; }
+.ley-svg.tool-move .ley-line .hit { cursor: move; }
+.ley-handle .hit { fill: transparent; cursor: grab; }
+.ley-handle .vis { fill: var(--bg-0, #0b0e1a); stroke: var(--ley); stroke-width: 0.004; pointer-events: none; transition: r 0.15s; }
+.ley-handle:hover .vis { fill: var(--ley); }
+.ley-box { fill: rgba(110, 220, 230, 0.10); stroke: var(--ley); stroke-width: 0.004; stroke-dasharray: 0.014 0.01; pointer-events: none; }
 .ley-node { cursor: grab; }
 .tool-line .ley-node { cursor: crosshair; }
 .ley-node-ring { fill: rgba(8, 12, 26, 0.92); stroke: var(--line); stroke-width: 0.003; transition: stroke 0.2s; }
@@ -360,3 +365,4 @@ body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
   100% { opacity: 1; filter: none; }
 }
 .reduce-motion .ins-rite { animation: none; }
+.st-lightall { margin-top: 8px; height: 26px; padding: 0 10px; font-size: 12px; gap: 4px; pointer-events: auto; }

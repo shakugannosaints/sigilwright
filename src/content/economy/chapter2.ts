@@ -263,7 +263,8 @@ definePrestigeLayer({
   },
   apply: (s, stats) => {
     const keepI = stats.get('keep.skyI') > 0
-    for (const r of R.resources.all()) if (r.id !== 'crown') s.res[r.id] = new Decimal(0)
+    // Ascension clears its own layer and below; crowns and seals (higher layers) carry on.
+    for (const r of R.resources.all()) if (r.id !== 'crown' && r.id !== 'seal') s.res[r.id] = new Decimal(0)
     s.res.stardust = new Decimal(0)
     // Rule rewrites are permanent.
     s.upgrades = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => R.upgrades.get(id)?.group === 'rewrite'))

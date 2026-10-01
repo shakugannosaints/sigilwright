@@ -22,7 +22,12 @@ export interface Settings {
   layout: LayoutPref
   /** Rendering: follow the device, full effects, or power saving. */
   perf: PerfPref
+  /** Levels bought per click on an upgrade (Shift / long press buys the maximum). */
+  buyQty: BuyQty
 }
+export type BuyQty = 1 | 10 | 100 | 'max'
+/** "Max" buys until unaffordable, bounded so a single click stays instant. */
+export const BUY_MAX = 10000
 export type PerfPref = 'auto' | 'full' | 'saver'
 
 export interface Toast {
@@ -40,7 +45,7 @@ const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto' }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1 }
 
 function loadSettings(): Settings {
   try {

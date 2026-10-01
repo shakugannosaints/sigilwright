@@ -272,6 +272,11 @@ export function Stars() {
           <div className="eyebrow">{t(`stars.sky.${sky}.eyebrow`)}</div>
           <div className="st-title serif">{t(`stars.sky.${sky}`)}</div>
           <div className={`st-dust mono ${cur}`}><ResGlyph id={cur} size={16} /> {fmt(s.res[cur] ?? new Decimal(0), nf)}</div>
+          {game.starsReady(sky).length > 1 && (
+            <Tip content={<TipBody title={t('stars.lightAll')} body={t('stars.lightAll.help')} />}>
+              <button className="btn small st-lightall" onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightAll')}</button>
+            </Tip>
+          )}
           {skies.length > 1 && (
             <div className="st-skies">
               {skies.map(k => (

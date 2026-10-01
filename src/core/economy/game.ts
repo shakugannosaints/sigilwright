@@ -57,6 +57,25 @@ export class Game {
     const pin = this.state.pin
     const def = pin ? R.research.get(pin) : undefined
     if (pin && def && this.researchLevel(pin) >= (def.levels ?? 1)) this.state.pin = undefined
+    this.restoreSeals()
+  }
+
+  /**
+   * Saves from before D-129 lost unspent seals on every ascension. Seals are only ever spent on
+   * rewrite upgrades, so the rightful balance is lifetime seals minus those purchases. Runs once.
+   */
+  private restoreSeals(): void {
+    const s = this.state
+    if (s.flags['fix.seals'] || !s.life.sealTotal?.gt(0)) { s.flags['fix.seals'] = 1; return }
+    let spent = new Decimal(0)
+    for (const u of R.upgrades.all()) {
+      if (u.currency !== 'seal') continue
+      const L = s.upgrades[u.id] ?? 0
+      for (let l = 0; l < L; l++) spent = spent.add(this.upgradeCost(u.id, l))
+    }
+    const due = s.life.sealTotal.sub(spent).floor()
+    if (due.gt(s.res.seal ?? 0)) s.res.seal = due
+    s.flags['fix.seals'] = 1
   }
 
   // ── Stats & context ─────────────────────────────────────────
@@ -371,6 +390,53 @@ export class Game {
     return true
   }
 
+  /**
+   * Plan a bulk purchase. `n` = exact count (clamped to the cap): `cost` is the total for those levels.
+   * `n = 'max'`: as many as affordable (scanned up to `limit`), `cost` is their total.
+   */
+  upgradeBulk(id: string, n: number | 'max', limit = 500): { k: number; cost: Decimal } {
+    const u = R.upgrades.must(id)
+    const L = this.state.upgrades[id] ?? 0
+    const room = u.max !== undefined ? Math.max(0, u.max - L) : Infinity
+    const have = this.state.res[u.currency] ?? new Decimal(0)
+    let cost = new Decimal(0), k = 0
+    const want = n === 'max' ? Math.min(room, limit) : Math.min(room, n)
+    while (k < want) {
+      const c = this.upgradeCost(id, L + k)
+      if (n === 'max' && cost.add(c).gt(have)) break
+      cost = cost.add(c); k++
+    }
+    return { k, cost }
+  }
+
+  /** Buy up to `n` levels in one go (one event, one stats refresh). Returns levels bought. */
+  buyUpgradeN(id: string, n: number): number {
+    let k = 0
+    while (k < n && this.buyUpgrade(id, true)) k++
+    if (k) this.bus.emit('upgrade:bought', { id, level: this.state.upgrades[id] ?? 0 })
+    return k
+  }
+
+  /** Fill every capped (one-off) upgrade among `ids`, cheapest level first. Returns levels bought. */
+  buyCapped(ids: string[]): number {
+    let total = 0
+    for (;;) {
+      let best: string | null = null, bc: Decimal | null = null
+      for (const id of ids) {
+        const u = R.upgrades.get(id)
+        if (!u || u.max === undefined || !u.visible(this.state) || this.upgradeMaxed(id)) continue
+        const c = this.upgradeCost(id)
+        if (!this.canAfford({ [u.currency]: c })) continue
+        if (!bc || c.lt(bc)) { best = id; bc = c }
+      }
+      if (!best || !this.buyUpgrade(best, true)) break
+      total++
+      if (total > 10000) break
+    }
+    if (total) this.bus.emit('upgrade:bought', { id: ids[0], level: 0 })
+    return total
+  }
+
   researchVisible(id: string): boolean {
     const r = R.research.get(id)
     if (!r) return false
@@ -441,6 +507,21 @@ export class Game {
     return true
   }
 
+  /** Stars of `sky` that can be lit right now. */
+  starsReady(sky: StarSky): string[] {
+    return R.stars.all().filter(st => (st.sky ?? 'I') === sky && this.starReady(st.id)
+      && this.canAfford({ [this.starCurrency(st.id)]: new Decimal(st.cost) })).map(st => st.id)
+  }
+  /** Light every affordable star of `sky`, cheapest first, following prerequisites. Returns stars lit. */
+  lightAll(sky: StarSky): number {
+    let n = 0
+    for (;;) {
+      const ready = this.starsReady(sky).sort((a, b) => R.stars.must(a).cost - R.stars.must(b).cost)
+      if (!ready.length || !this.lightStar(ready[0])) break
+      n++
+    }
+    return n
+  }
   reforgeGain(): Decimal {
     return R.prestige.must('reforge').gain(this.state, this.stats)
   }

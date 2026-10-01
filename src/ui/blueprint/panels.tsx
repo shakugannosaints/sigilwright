@@ -7,7 +7,7 @@ import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
-import { useGameChange, useTicker, useUI } from '../store'
+import { BUY_MAX, useGameChange, useTicker, useUI, type BuyQty } from '../store'
 import { SigilThumb } from '../sigil/render'
 import { Icon } from '../kit/Icon'
 import { Help, Tip, TipBody } from '../kit/Tip'
@@ -103,14 +103,17 @@ function UpgradeRow({ id }: { id: string }) {
   const u = R.upgrades.must(id)
   const L = game.state.upgrades[id] ?? 0
   const maxed = game.upgradeMaxed(id)
-  const cost = game.upgradeCost(id)
+  const qty = useUI(s => s.settings.buyQty)
+  const plan = qty === 1 ? null : game.upgradeBulk(id, qty)
+  const cost = plan && plan.k > 0 ? plan.cost : game.upgradeCost(id)
   const afford = game.canAfford({ [u.currency]: cost })
   const show = u.show(L)
+  const after = plan && plan.k > 1 ? u.show(L + plan.k - 1).next : show.next
   const fam = R.familiars.all().find(f => f.upgrade === id && game.hasGrant(f.grant))
   const famOn = fam ? game.state.familiars[fam.id] !== false : false
   const buy = (e: React.MouseEvent) => {
-    let n = 0
-    if (e.shiftKey) { while (n < 50 && game.buyUpgrade(id)) n++ } else if (game.buyUpgrade(id)) n = 1
+    const n = e.shiftKey || qty === 'max' ? game.buyUpgradeN(id, BUY_MAX)
+      : afford ? game.buyUpgradeN(id, plan ? plan.k : 1) : 0
     if (n) sfx('buy')
   }
   // Touch: a long press on the price buys repeatedly, like Shift + click.
@@ -118,9 +121,7 @@ function UpgradeRow({ id }: { id: string }) {
     e.preventDefault()
     if (!(e.nativeEvent as MouseEvent & { swLongPress?: boolean }).swLongPress) return
     noteMenuOpened()
-    let n = 0
-    while (n < 50 && game.buyUpgrade(id)) n++
-    if (n) sfx('buy')
+    if (game.buyUpgradeN(id, BUY_MAX)) sfx('buy')
   }
   return (
     <div data-guide={`upg-${id}`} className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
@@ -129,7 +130,7 @@ function UpgradeRow({ id }: { id: string }) {
           <span className="up-ico"><Icon name={u.icon} size={16} /></span>
           <div className="up-text">
             <span className="up-name">{t(u.nameKey)} <span className="up-lv mono">{L > 0 ? `Lv ${L}` : ''}</span></span>
-            <span className="up-eff mono">{maxed ? tidyNums(show.cur, nf) : <>{tidyNums(show.cur, nf)} <span className="dim">→</span> {tidyNums(show.next, nf)}</>}</span>
+            <span className="up-eff mono">{maxed ? tidyNums(show.cur, nf) : <>{tidyNums(show.cur, nf)} <span className="dim">→</span> {tidyNums(after, nf)}</>}</span>
           </div>
         </div>
       </Tip>
@@ -139,8 +140,33 @@ function UpgradeRow({ id }: { id: string }) {
         </Tip>
       )}
       <button className="up-cost" disabled={maxed || !afford} onClick={buy} onContextMenu={buyMany} aria-label={maxed ? t('up.maxed') : undefined}>
-        {maxed ? <Icon name="check" size={14} /> : <><ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
+        {maxed ? <Icon name="check" size={14} /> : <>{plan && plan.k > 1 && <span className="up-qty mono">×{plan.k}</span>}<ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
       </button>
+    </div>
+  )
+}
+
+const QTYS: BuyQty[] = [1, 10, 100, 'max']
+function BuyBar({ ids }: { ids: string[] }) {
+  const qty = useUI(s => s.settings.buyQty)
+  const setSettings = useUI(s => s.setSettings)
+  const capped = ids.filter(id => {
+    const u = R.upgrades.must(id)
+    return u.max !== undefined && !game.upgradeMaxed(id) && game.canAfford({ [u.currency]: game.upgradeCost(id) })
+  })
+  return (
+    <div className="up-buybar">
+      <Tip content={<TipBody title={t('up.qty')} body={t('up.qty.help')} />}>
+        <div className="seg">
+          {QTYS.map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : `×${q}`}</button>)}
+        </div>
+      </Tip>
+      <span className="spacer" />
+      {capped.length > 0 && (
+        <Tip content={<TipBody title={t('up.fill')} body={t('up.fill.help')} />}>
+          <button className="btn small" onClick={() => { if (game.buyCapped(ids)) sfx('buy') }}><Icon name="check" size={13} />{t('up.fill')}</button>
+        </Tip>
+      )}
     </div>
   )
 }
@@ -171,6 +197,7 @@ export function Upgrades() {
       <div className="up-list scroll">
         {groups[cur].map(u => <UpgradeRow key={u.id} id={u.id} />)}
       </div>
+      <BuyBar ids={groups[cur].map(u => u.id)} />
       {fams.length > 0 && (
         <div className="up-fams">
           <span className="eyebrow">{t('up.familiars')}</span>
