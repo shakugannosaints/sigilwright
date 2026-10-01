@@ -227,7 +227,8 @@ export function Stars() {
   const lit = new Set(s.stars)
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
   const cur = SKY_CURRENCY[sky]
-  const showWard = !!game.nextWardTier() && sky === 'I' && (skyILit || s.life.reforges >= 2)
+  // The promotion entry follows the player to every sky (the view opens on the newest one).
+  const showWard = !!game.nextWardTier() && (s.ward >= 2 || skyILit || s.life.reforges >= 2)
   return (
     <div className="view stars">
       <div className="st-chart">
