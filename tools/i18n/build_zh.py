@@ -1023,5 +1023,21 @@ D.update({
  'studio.saveNew.m': '存入',
  'ward.ready': '可推进',
 })
+# R10 · insert a design / clipboard / whole-selection transform
+D.update({
+ 'studio.insert': '插入',
+ 'studio.insert.help': '把一个已保存的阵图整体插入当前阵图，成为可自由编辑的普通图形，位置与原图一致；图形之间的构造关联一并保留。插入后整组处于选中状态，拖动即可移动，拖动外环右侧方块缩放、上方圆点旋转。',
+ 'studio.insert.help.sub': '想让阵图作为一个整体参与计分并随原图更新，请使用「子阵」图元。',
+ 'studio.insert.from': '插入阵图',
+ 'studio.insert.n': '{n} 个图形',
+ 'studio.paste': '粘贴',
+ 'studio.act.copy': '复制',
+ 'studio.act.duplicate': '创建副本',
+ 'studio.xf.scale': '拖动以缩放整组（吸附 1/2、1/√3、1/φ 等常用比例）',
+ 'studio.xf.turn': '拖动以旋转整组（吸附已解锁的角度）',
+ 'cmd.turn': '整体旋转选中图形（a=角度，可用 x= y= 指定中心）',
+ 'cmd.scale': '整体缩放选中图形（f=倍率，可用 x= y= 指定中心）',
+ 'cmd.msg.scale': '倍率需为正数',
+})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

@@ -90,6 +90,7 @@ const P: Record<string, string> = {
   edit: 'M5 19l1-4L16 5l3 3L9 18ZM14 7l3 3',
   share: 'M8 12h8M14 8l4 4-4 4M4 5v14',
   copy: 'M8 8h11v11H8ZM5 16V5h11',
+  insert: circ(8.5) + 'M12 7v8.5M8.6 12.2l3.4 3.4 3.4-3.4',
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12.5l4.5 4.5L19 7',
   chevron: 'M9 6l6 6-6 6',

@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { dist, len, type V2 } from '../../core/math/vec'
+import { TAU, dist, len, type V2 } from '../../core/math/vec'
 import { distToCurve } from '../../core/geometry/intersect'
-import { applyConstruct, moveShapes, placeShape, updateShape } from '../../core/sigil/ops'
+import { applyConstruct, moveShapes, placeShape, shapesFrame, transformShapes, updateShape } from '../../core/sigil/ops'
+import { xfRotate, xfScale } from '../../core/sigil/xf'
 import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, NestedContent } from '../sigil/render'
@@ -28,6 +29,7 @@ type Gesture =
   | { kind: 'handle'; id: string; handle: string; base: SigilDoc; from: { p: Params; at: V2 }; origin: V2; radial?: { center: V2; tangent: boolean }; idx: SnapIndex; last?: Snap }
   | { kind: 'marquee'; a: V2; b: V2; add: boolean }
   | { kind: 'pan'; sx: number; sy: number; px: number; py: number; moved: boolean }
+  | { kind: 'xform'; mode: 'scale' | 'turn'; ids: string[]; base: SigilDoc; c: V2; from: V2; label?: string; f?: number; a?: number; scDeg: number; tnDeg: number }
 
 const DEFAULT_SIZE = 0.5
 const SNAP_PX = 14
@@ -35,6 +37,16 @@ const HIT_PX = 7
 const HANDLE_PX = 10
 /** A fingertip covers more than a cursor: snap, hit and handle radii grow by this on touch. */
 const TOUCH_K = 1.8
+
+/** Ratios a whole-selection scale locks onto (the classic ratios of compass constructions). */
+const NICE_RATIOS: [number, string][] = [
+  [1 / 4, '1/4'], [1 / 3, '1/3'], [1 / 2, '1/2'], [1 / Math.sqrt(3), '1/√3'], [2 / (1 + Math.sqrt(5)), '1/φ'], [2 / 3, '2/3'],
+  [1 / Math.SQRT2, '1/√2'], [3 / 4, '3/4'], [Math.sqrt(3) / 2, '√3/2'], [1, '1'], [2 / Math.sqrt(3), '2/√3'], [Math.SQRT2, '√2'],
+  [3 / 2, '3/2'], [(1 + Math.sqrt(5)) / 2, 'φ'], [Math.sqrt(3), '√3'], [2, '2'], [3, '3'],
+]
+/** Screen gap between the selection and its transform ring, and the rotate knob's stem. */
+const XF_PAD = 14
+const XF_STEM = 22
 
 /** The boundary ring (r = 1) as a closed path. */
 const WARD_PATH = 'M1,0 A1,1 0 1,0 -1,0 A1,1 0 1,0 1,0'
@@ -143,6 +155,27 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     return R.primitives.must(s.prim).handles(s.p).map(h => ({ ...h, shape: s }))
   }
 
+  /** Whole-selection transform ring (two or more shapes): centre, ring radius (world) and knob positions. */
+  const xfFrame = () => {
+    if (tool !== 'select' || selection.length < 2 || (gesture && gesture.kind !== 'xform')) return null
+    const f = shapesFrame(gesture?.kind === 'xform' ? gesture.base : doc, selection, px(8))
+    if (!f) return null
+    const live = gesture?.kind === 'xform' ? gesture : undefined
+    const ring = (f.r + px(XF_PAD)) * (live?.f ?? 1)
+    // Knobs take the first direction that stays clear of the floating bars at the canvas edges.
+    const clear = (q: V2) => { const v = toScreen(q); return v.x > 76 && v.x < size.w - 24 && v.y > 68 && v.y < size.h - 64 }
+    const at = (deg: number, d: number, turn = 0) => {
+      const a = (deg * Math.PI) / 180 + turn
+      return { x: f.c.x + d * Math.cos(a), y: f.c.y + d * Math.sin(a) }
+    }
+    // Knob directions are chosen once per drag (from the base frame), then follow the live scale / turn.
+    const base0 = f.r + px(XF_PAD)
+    const pick = (degs: number[], d: number) => degs.find(x => clear(at(x, d))) ?? degs[0]
+    const scDeg = live ? live.scDeg : pick([0, 180, -30, 30, 210, 150], base0)
+    const tnDeg = live ? live.tnDeg : pick([90, -90, 180, 0, 150, -150, 30, -30, 60, 120, -60, -120].filter(x => x !== scDeg), base0 + px(XF_STEM))
+    const a = live?.a ?? 0
+    return { c: f.c, ring, scDeg, tnDeg, scale: at(scDeg, ring, a), turn: at(tnDeg, ring + px(XF_STEM), a), stem: at(tnDeg, ring, a) }
+  }
   const snapAt = (w: V2, o: { origin?: V2; idx?: SnapIndex; radial?: { center: V2; tangent: boolean }; prev?: Snap } = {}): Snap => {
     if (!st.snap) return { p: w, kind: 'free' }
     return snapPoint(w, o.idx ?? snapIdx, { radius: px(SNAP_PX * tk.current), angles, origin: o.origin, radial: o.radial, prev: o.prev })
@@ -220,6 +253,16 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       const a = snapAt(w, { prev: cursor?.snap })
       const ng: Gesture = { kind: 'draw', a, b: a, moved: false }
       g.current = ng; setGesture(ng); return
+    }
+    // Whole-selection transform knobs
+    const xf = xfFrame()
+    if (xf) {
+      const mode = dist(w, xf.scale) <= px(HANDLE_PX * tk.current) ? 'scale' : dist(w, xf.turn) <= px(HANDLE_PX * tk.current) ? 'turn' : null
+      if (mode) {
+        st.snapshot()
+        const ng: Gesture = { kind: 'xform', mode, ids: selection, base: doc, c: xf.c, from: mode === 'scale' ? xf.scale : xf.turn, scDeg: xf.scDeg, tnDeg: xf.tnDeg }
+        g.current = ng; setGesture(ng); return
+      }
     }
     // Handles first
     for (const h of handlesFor()) {
@@ -318,6 +361,39 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
       st.live(updateShape(cur.base, cur.id, def.drag(cp, cur.handle, to.p, cur.from)))
       return
     }
+    if (cur.kind === 'xform') {
+      let xf
+      let xfAngle = 0
+      let label: string
+      if (cur.mode === 'scale') {
+        let f = Math.max(0.02, dist(w, cur.c) / Math.max(1e-9, dist(cur.from, cur.c)))
+        let name = ''
+        if (st.snap) {
+          const hit = NICE_RATIOS.find(([v]) => Math.abs(Math.log(f / v)) < 0.03)
+          if (hit) { f = hit[0]; name = hit[1] }
+        }
+        feel(name ? { p: cur.c, kind: 'equal', deg: Math.round(f * 1e4) } : undefined)
+        xf = xfScale(f, cur.c)
+        label = `×${f.toFixed(3)}${name && name !== String(Number(f.toFixed(3))) ? `  ${name}` : ''}`
+      } else {
+        let a = Math.atan2(w.y - cur.c.y, w.x - cur.c.x) - Math.atan2(cur.from.y - cur.c.y, cur.from.x - cur.c.x)
+        a = ((a % TAU) + TAU) % TAU
+        let locked = false
+        if (st.snap) {
+          const tol = Math.max((3 * Math.PI) / 180, px(SNAP_PX * tk.current) / Math.max(1e-9, dist(cur.from, cur.c)))
+          for (const b of [...angles, TAU]) if (Math.abs(b - a) < tol) { a = b % TAU; locked = true; break }
+        }
+        feel(locked ? { p: cur.c, kind: 'polar', deg: Math.round((a * 180) / Math.PI) } : undefined)
+        xf = xfRotate(a, cur.c)
+        xfAngle = a
+        const d = (a * 180) / Math.PI
+        label = `${(d > 180 ? d - 360 : d).toFixed(locked ? 0 : 1)}°`
+      }
+      g.current = { ...cur, label, f: cur.mode === 'scale' ? xf.scale : 1, a: cur.mode === 'turn' ? xfAngle : 0 }; setGesture(g.current)
+      setCursor({ world: w })
+      st.live(transformShapes(cur.base, cur.ids, xf))
+      return
+    }
     if (cur.kind === 'marquee') {
       const ng = { ...cur, b: w }
       g.current = ng; setGesture(ng)
@@ -342,6 +418,8 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
     } else if (cur.kind === 'handle') {
       st.commit(useStudio.getState().doc)
       guideFact('handle')
+    } else if (cur.kind === 'xform') {
+      if (cur.label) st.commit(useStudio.getState().doc, cur.ids)
     } else if (cur.kind === 'marquee') {
       const x0 = Math.min(cur.a.x, cur.b.x), x1 = Math.max(cur.a.x, cur.b.x)
       const y0 = Math.min(cur.a.y, cur.b.y), y1 = Math.max(cur.a.y, cur.b.y)
@@ -387,7 +465,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   const ghostShapes = preview ? preview.doc.shapes.filter(s => preview.ids.includes(s.id)) : []
   const firstTime = doc.shapes.length === 0 && game.state.designOrder.length === 0
   const handles = handlesFor()
-  const cursorStyle = gesture?.kind === 'pan' ? 'grabbing' : tool !== 'select' ? 'crosshair' : hoverShape ? 'pointer' : 'default'
+  const cursorStyle = gesture?.kind === 'pan' || gesture?.kind === 'xform' ? 'grabbing' : tool !== 'select' ? 'crosshair' : hoverShape ? 'pointer' : 'default'
   const sw = 1 // non-scaling stroke width baseline
 
   return (
@@ -496,6 +574,23 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
             const q = toScreen({ x: 1.12 * Math.cos(a), y: 1.12 * Math.sin(a) })
             return <text key={d} x={q.x} y={q.y + 3.5} className="bezel-num" textAnchor="middle">{d}°</text>
           })}
+          {(() => {
+            const xf = xfFrame()
+            if (!xf) return null
+            const c = toScreen(xf.c), sc = toScreen(xf.scale), tn = toScreen(xf.turn)
+            const ringPx = xf.ring * base
+            const top = toScreen(xf.stem)
+            return (
+              <g className="xf-ring">
+                <circle cx={c.x} cy={c.y} r={ringPx} className="xf-guide" />
+                <circle cx={c.x} cy={c.y} r={2.5} className="xf-pivot" />
+                <line x1={top.x} y1={top.y} x2={tn.x} y2={tn.y} className="xf-guide" />
+                <circle cx={tn.x} cy={tn.y} r={5} className="handle xf-turn"><title>{t('studio.xf.turn')}</title></circle>
+                <rect x={sc.x - 4.5} y={sc.y - 4.5} width={9} height={9} className="handle xf-scale"><title>{t('studio.xf.scale')}</title></rect>
+                {gesture?.kind === 'xform' && gesture.label && <text x={c.x + 12} y={c.y - 10} className="dim-label">{gesture.label}</text>}
+              </g>
+            )
+          })()}
           {handles.map(h => {
             const q = toScreen(h.p)
             if (h.kind === 'move') return <circle key={h.id} cx={q.x} cy={q.y} r={4} className="handle" />

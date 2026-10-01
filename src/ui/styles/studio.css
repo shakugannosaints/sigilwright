@@ -225,3 +225,10 @@
 .reduce-motion .an-line.revealed { animation: none; }
 /* Invisible bridge across the gap between the library button and its popover. */
 .dm-pop::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+
+/* Whole-selection transform ring (scale knob on the right, turn knob above). */
+.xf-ring .xf-guide { fill: none; stroke: var(--ley); stroke-opacity: 0.38; stroke-width: 1; stroke-dasharray: 3 4; pointer-events: none; }
+.xf-ring .xf-pivot { fill: var(--ley); fill-opacity: 0.7; pointer-events: none; }
+.xf-ring .xf-scale { cursor: nwse-resize; }
+.xf-ring .xf-turn { cursor: grab; }
+.dm-head { padding: 6px 8px 2px; font-size: var(--fs-func); letter-spacing: 0.04em; }

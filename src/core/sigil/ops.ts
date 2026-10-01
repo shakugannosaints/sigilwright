@@ -1,7 +1,7 @@
 import { R } from '../registry'
 import type { V2 } from '../math/vec'
 import { xfTranslate } from './xf'
-import type { Params, ShapeDef, SigilDoc } from './types'
+import type { Params, ShapeDef, SigilDoc, Xf } from './types'
 
 const clone = (d: SigilDoc): SigilDoc => ({ nextSeq: d.nextSeq, shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
 
@@ -173,22 +173,89 @@ export function replacePrim(doc: SigilDoc, id: string, prim: string, p: Params):
   return resolveDoc(next)
 }
 
-/** Duplicate shapes (independent copies) with an offset. */
+/** Duplicate shapes with an offset. Construction links among the copies are kept wherever they still hold. */
 export function duplicateShapes(doc: SigilDoc, ids: string[], d: V2): { doc: SigilDoc; ids: string[] } {
-  let cur = doc
-  const out: string[] = []
-  const xf = xfTranslate(d)
-  for (const id of ids) {
-    const s = findShape(doc, id)
-    if (!s) continue
-    const def = R.primitives.must(s.prim)
-    const r = addShape(cur, s.prim, def.transform(s.p, xf), { guide: s.guide })
-    cur = r.doc
-    out.push(r.id)
-  }
-  return { doc: cur, ids: out }
+  const set = new Set(ids)
+  return insertShapes(doc, doc.shapes.filter(s => set.has(s.id)), xfTranslate(d))
 }
-
 export function cloneDoc(doc: SigilDoc): SigilDoc {
   return clone(doc)
+}
+
+/**
+ * Give shapes new params while keeping every binding that still holds: a bound shape keeps its link when
+ * its construct reproduces the new params from the (new) source; otherwise it becomes independent.
+ */
+function settle(next: SigilDoc, targets: Map<string, Params>): SigilDoc {
+  for (const s of next.shapes) { const t = targets.get(s.id); if (t) s.p = normalize(s.prim, t) }
+  const byId = new Map<string, ShapeDef>()
+  for (const s of next.shapes) {
+    if (targets.has(s.id) && s.bind) {
+      const src = byId.get(s.bind.source)
+      const con = R.constructs.get(s.bind.construct)
+      const d = src && con ? con.derive(src, s.bind.args, s.prim) : null
+      const ok = !!d && d.prim === s.prim && R.primitives.must(s.prim).same(normalize(d.prim, d.p), s.p, 1e-6)
+      if (!ok) delete s.bind
+    }
+    byId.set(s.id, s)
+  }
+  return resolveDoc(next)
+}
+
+/**
+ * Insert copies of `shapes` (from any document) as new shapes, in their order. Bindings between the copied
+ * shapes are kept; bindings to shapes outside the set become independent shapes at their current place.
+ * `xf` optionally transforms the copies (e.g. a paste offset).
+ */
+export function insertShapes(doc: SigilDoc, shapes: readonly ShapeDef[], xf?: Xf): { doc: SigilDoc; ids: string[] } {
+  const next = clone(doc)
+  const map = new Map<string, string>()
+  const targets = new Map<string, Params>()
+  for (const src of shapes) {
+    const def = R.primitives.get(src.prim)
+    if (!def) continue
+    const seq = next.nextSeq++
+    const id = shapeId(seq)
+    map.set(src.id, id)
+    const p = xf ? def.transform(src.p, xf) : { ...src.p }
+    const bind = src.bind && map.has(src.bind.source) ? { construct: src.bind.construct, source: map.get(src.bind.source)!, args: { ...src.bind.args } } : undefined
+    next.shapes.push({ id, seq, prim: src.prim, p: normalize(src.prim, p), ...(src.guide ? { guide: true } : {}), ...(bind ? { bind } : {}) })
+    targets.set(id, p)
+  }
+  return { doc: settle(next, targets), ids: [...map.values()] }
+}
+
+/** Apply a similarity transform (rotate / scale / reflect / translate) to a set of shapes as a whole. */
+export function transformShapes(doc: SigilDoc, ids: string[], xf: Xf): SigilDoc {
+  const next = clone(doc)
+  const targets = new Map<string, Params>()
+  for (const id of ids) {
+    const s = findShape(next, id)
+    if (s) targets.set(id, R.primitives.must(s.prim).transform(s.p, xf))
+  }
+  return settle(next, targets)
+}
+
+/**
+ * Centre and radius of a set of shapes as a whole: the centre of their bounding box (exactly the ward centre
+ * when it lies within `snapTol` of it) and the radius that encloses them from there.
+ */
+export function shapesFrame(doc: SigilDoc, ids: string[], snapTol = 0): { c: V2; r: number } | null {
+  const pts: V2[] = []
+  for (const id of ids) {
+    const s = findShape(doc, id)
+    const g = s && R.primitives.get(s.prim)?.geom(s.p)
+    if (!g) continue
+    for (const c of g.curves) {
+      if (c.t === 'circle') pts.push({ x: c.c.x - c.r, y: c.c.y - c.r }, { x: c.c.x + c.r, y: c.c.y + c.r })
+      else if (c.t === 'seg') pts.push(c.a, c.b)
+      else pts.push(c.o)
+    }
+  }
+  if (!pts.length) return null
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y)
+  let c = { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 }
+  if (Math.hypot(c.x, c.y) <= snapTol) c = { x: 0, y: 0 }
+  const r = Math.max(...pts.map(p => Math.hypot(p.x - c.x, p.y - c.y)))
+  return { c, r }
 }

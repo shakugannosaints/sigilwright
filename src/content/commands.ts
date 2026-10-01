@@ -1,6 +1,7 @@
 import { defineCommand, R } from '../core/registry'
 import { rad } from '../core/math/vec'
-import { applyConstruct, deleteShapes, moveShapes, placeShape, setGuide } from '../core/sigil/ops'
+import { applyConstruct, deleteShapes, moveShapes, placeShape, setGuide, shapesFrame, transformShapes } from '../core/sigil/ops'
+import { xfRotate, xfScale } from '../core/sigil/xf'
 import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
 import type { Params } from '../core/sigil/types'
 
@@ -121,3 +122,28 @@ defineCommand({ id: 'cmd.redo', verbs: ['redo'], syntax: 'redo', descKey: 'cmd.r
 defineCommand({ id: 'cmd.save', verbs: ['save', 's'], syntax: 'save', descKey: 'cmd.save', run: () => ({ ok: true, action: 'save' }) })
 defineCommand({ id: 'cmd.fit', verbs: ['fit', 'f'], syntax: 'fit', descKey: 'cmd.fit', run: () => ({ ok: true, action: 'fit' }) })
 defineCommand({ id: 'cmd.clear', verbs: ['clear'], syntax: 'clear', descKey: 'cmd.clear', run: () => ({ ok: true, action: 'clear' }) })
+
+/** Pivot for whole-selection transforms: x= y= when given, else the centre of the shapes. */
+const pivot = (cmd: ParsedCommand, env: CommandEnv, ids: string[]) => {
+  const f = shapesFrame(env.doc, ids, 1e-6)
+  return { x: num(env, cmd.named.x, f?.c.x ?? 0), y: num(env, cmd.named.y, f?.c.y ?? 0) }
+}
+defineCommand({
+  id: 'cmd.turn', verbs: ['turn', 'tn'], syntax: 'turn #1 a=30', descKey: 'cmd.turn',
+  run(cmd, env) {
+    const ids = targets(cmd, env)
+    if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
+    const a = rad(num(env, cmd.named.a ?? cmd.positional[0], 0))
+    return { ok: true, doc: transformShapes(env.doc, ids, xfRotate(a, pivot(cmd, env, ids))), select: ids }
+  },
+})
+defineCommand({
+  id: 'cmd.scale', verbs: ['scale', 'sc'], syntax: 'scale #1 f=0.5', descKey: 'cmd.scale',
+  run(cmd, env) {
+    const ids = targets(cmd, env)
+    if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
+    const f = num(env, cmd.named.f ?? cmd.positional[0], 1)
+    if (!(f > 0)) return { ok: false, message: { key: 'cmd.msg.scale' } }
+    return { ok: true, doc: transformShapes(env.doc, ids, xfScale(f, pivot(cmd, env, ids))), select: ids }
+  },
+})

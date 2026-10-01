@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { R } from '../../core/registry'
+import { copySelection } from './clipboard'
 import { applyConstruct, deleteShapes, detachShapes, duplicateShapes, setGuide } from '../../core/sigil/ops'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
@@ -137,6 +138,9 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
       )}
       <Tip content={<>{t('studio.act.duplicate')} <span className="kbd">Ctrl D</span></>}>
         <button className="ab-btn" onClick={() => { const r = duplicateShapes(doc, selection, { x: 0.06, y: -0.06 }); st.commit(r.doc, r.ids); sfx('place', { tone: 2 }) }}><Icon name="duplicate" /></button>
+      </Tip>
+      <Tip content={<>{t('studio.act.copy')} <span className="kbd">Ctrl C</span></>}>
+        <button className="ab-btn" onClick={() => copySelection()}><Icon name="copy" /></button>
       </Tip>
       <Tip content={<>{t('studio.act.delete')} <span className="kbd">Del</span></>}>
         <button className="ab-btn danger" onClick={() => { st.commit(deleteShapes(doc, selection), []); sfx('delete') }}><Icon name="trash" /></button>

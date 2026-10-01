@@ -2,6 +2,7 @@ import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
+import { copySelection, cutSelection, hasClip, insertable, insertDesign, pasteClip, useClip } from './clipboard'
 import { emptyDoc } from '../../core/sigil/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
@@ -15,7 +16,7 @@ import { AnalysisPanel } from './AnalysisPanel'
 import { TrialBar } from './TrialBar'
 import { CommandBar, PropsPanel, Toolbar } from './Tools'
 import { Icon } from '../kit/Icon'
-import { Tip } from '../kit/Tip'
+import { Tip, TipBody } from '../kit/Tip'
 import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
@@ -92,6 +93,39 @@ function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
   )
 }
 
+/** Insert a saved design (or the clipboard) into the open one as ordinary, editable shapes. */
+function InsertMenu() {
+  const [open, setOpen] = useState(false)
+  const dis = useDismiss(open, () => setOpen(false))
+  useGameChange()
+  const st = useStudio()
+  const list = insertable(st.designId)
+  const clipN = useClip(c => c.n) > 0
+  return (
+    <div className="design-menu" {...dis}>
+      <Tip content={<TipBody title={t('studio.insert')} body={t('studio.insert.help')} extra={game.isUnlocked('prim', 'sub') ? <div className="dim" style={{ marginTop: 6 }}>{t('studio.insert.help.sub')}</div> : undefined} />}>
+        <button data-guide="insert" className="btn ghost sm" disabled={!list.length && !clipN} onClick={() => setOpen(!open)}><Icon name="insert" size={14} />{t('studio.insert')}<Icon name="chevronDown" size={12} /></button>
+      </Tip>
+      {open && (
+        <div className="dm-pop panel scroll">
+          {clipN && (
+            <button className="dm-row new" onClick={() => { setOpen(false); pasteClip() }}>
+              <Icon name="copy" size={16} /><span>{t('studio.paste')}</span><span className="spacer" /><span className="kbd">Ctrl V</span>
+            </button>
+          )}
+          {list.length > 0 && <div className="dm-head dim">{t('studio.insert.from')}</div>}
+          {list.map(d => (
+            <button key={d.id} className="dm-row" onClick={() => { setOpen(false); insertDesign(d.id) }}>
+              <SigilThumb doc={d.doc} analysis={game.analysisFor(d.id)} size={34} />
+              <span>{d.name}</span><span className="spacer" /><span className="mono dim">{t('studio.insert.n', { n: d.doc.shapes.length })}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function Studio() {
   useGameChange()
   useDiscoveryReveal()
@@ -162,6 +196,9 @@ export function Studio() {
       if (ctrl && k === 'y') { e.preventDefault(); s.redoAct(); return }
       if (ctrl && k === 's') { e.preventDefault(); saveCurrent(); return }
       if (ctrl && k === 'd') { e.preventDefault(); if (s.selection.length) { const r = duplicateShapes(s.doc, s.selection, { x: 0.06, y: -0.06 }); s.commit(r.doc, r.ids) } return }
+      if (ctrl && k === 'c') { if (s.selection.length) { e.preventDefault(); copySelection() } return }
+      if (ctrl && k === 'x') { if (s.selection.length) { e.preventDefault(); cutSelection() } return }
+      if (ctrl && k === 'v') { if (hasClip()) { e.preventDefault(); pasteClip() } return }
       if (ctrl && k === 'a') { e.preventDefault(); s.setTool('select'); s.select(s.doc.shapes.map(x => x.id)); return }
       if (ctrl) return
       if (e.key === 'Delete' || e.key === 'Backspace') { if (s.selection.length) { s.commit(deleteShapes(s.doc, s.selection), []); sfx('delete') } return }
@@ -191,6 +228,7 @@ export function Studio() {
     <div className="view studio">
       <div className="studio-top">
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
+        <InsertMenu />
         <span className="st-sep" />
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />
