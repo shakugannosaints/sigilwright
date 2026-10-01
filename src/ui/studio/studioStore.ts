@@ -16,6 +16,8 @@ interface StudioState {
   name: string
   doc: SigilDoc
   savedJson: string
+  /** Name as last saved (existing designs); a rename alone is a saveable change. */
+  savedName: string
   undo: SigilDoc[]
   redo: SigilDoc[]
   selection: string[]
@@ -64,6 +66,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   name: '',
   doc: emptyDoc(),
   savedJson: JSON.stringify(emptyDoc()),
+  savedName: '',
   undo: [],
   redo: [],
   selection: [],
@@ -80,7 +83,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const d = designId ? game.state.designs[designId] : undefined
     const doc = d ? cloneDoc(d.doc) : emptyDoc()
     set({
-      designId: d?.id, name: d?.name ?? nextDesignName(), doc, savedJson: JSON.stringify(doc),
+      designId: d?.id, name: d?.name ?? nextDesignName(), doc, savedJson: JSON.stringify(doc), savedName: d?.name ?? '',
       undo: [], redo: [], selection: [], preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
       tool: d ? 'select' : 'tri',
     })
@@ -113,9 +116,10 @@ export const useStudio = create<StudioState>((set, get) => ({
     set(s => {
       const before = (JSON.parse(s.savedJson) as SigilDoc).ins?.text ?? ''
       const now = s.doc.ins?.text ?? ''
-      return { designId, name, savedJson: JSON.stringify(s.doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
+      return { designId, name, savedName: name, savedJson: JSON.stringify(s.doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
     })
   },
 }))
 
-export const isDirty = (s: { doc: SigilDoc; savedJson: string }) => JSON.stringify(s.doc) !== s.savedJson
+export const isDirty = (s: { doc: SigilDoc; savedJson: string; designId?: string; name: string; savedName: string }) =>
+  JSON.stringify(s.doc) !== s.savedJson || (!!s.designId && !!s.name.trim() && s.name.trim() !== s.savedName)
