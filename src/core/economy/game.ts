@@ -119,7 +119,11 @@ export class Game {
         sub: this.subResolver(1, []),
         tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
       }
-      this._ctxKey = JSON.stringify([this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, st.get('sub.depth'), rules, [...tunes], [...tuneAdds]])
+      const slots = st.get('ins.slots')
+      if (slots > 0) {
+        this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
+      }
+      this._ctxKey = JSON.stringify([this._ctx.ins?.slots, this._ctx.ins?.cap, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, st.get('sub.depth'), rules, [...tunes], [...tuneAdds]])
     }
     return this._ctx
   }
@@ -152,7 +156,8 @@ export class Game {
       const hit = this.subMemo.get(key)
       if (hit !== undefined) return hit
       if (this.subMemo.size > 400) this.subMemo.clear()
-      const a = analyze(d.doc, { ...ctx, sub: this.subResolver(depth + 1, [...stack, id]) })
+      // Embedded designs contribute their geometry only: the outermost inscription is the one that counts.
+      const a = analyze(d.doc, { ...ctx, ins: undefined, sub: this.subResolver(depth + 1, [...stack, id]) })
       const info: SubInfo | null = a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, sym: a.symmetry.n } : null
       this.subMemo.set(key, info)
       return info
@@ -971,8 +976,11 @@ export class Game {
 }
 
 /** Design quality P: total output for generators, (m − 1) × T for amplifiers. */
+// The ring inscription is excluded: P measures the geometry alone (gates, trials and the album read P).
 export function designP(a: SigilAnalysis): number {
-  return a.kind === 'generator' ? a.total : Math.max(0, a.m - 1) * a.T
+  const total = a.ins?.raw.total ?? a.total
+  const m = a.ins?.raw.m ?? a.m
+  return a.kind === 'generator' ? total : Math.max(0, m - 1) * a.T
 }
 
 /** Default ley position: nodes spread on a ring until the player moves them. */

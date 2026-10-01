@@ -263,4 +263,23 @@ export const BAL = {
     rhomb: { cut: { layer: 'ascend', frac: 0.2 } },
     peak: { cut: { layer: 'unity', frac: 0.2 } },
   },
+  // R11 ring inscription (铭环). House multiplier = 1 + a·s^p (s = weighted glyph count), × grammar,
+  // capped per house. Slots and caps are permanent (research, then rule rewrites).
+  inscription: {
+    a: 0.08, p: 0.7, capRatio: 0.5,
+    research: {
+      'r.ins': { cost: { insight: 3e11, aether: 40 }, slots: 6, cap: 0.3 },
+      'r.ins2': { cost: { insight: 1.5e12, aether: 150 }, slots: 6, cap: 0.2 },
+      'r.ins3': { cost: { insight: 6e12, aether: 400 }, slots: 6, cap: 0.15 },
+      'r.ins4': { cost: { insight: 3e57, aether: 25000 }, slots: 6, cap: 0.15 },
+      'r.ins.layout': { cost: { insight: 1e11 } },
+      'r.ins.free': { cost: { insight: 2e12, aether: 60 } },
+    },
+    rewrite: {
+      slots: { cost: 2, add: 12 },
+      cap: { cost: 1, growth: 2, max: 3, add: 0.4 },
+      deep: { cost: 8, add: 1 },
+    },
+    grammar: { word: 1.5, period: 1.15, mirror: 1.15, close: 1.05 },
+  },
 } as const

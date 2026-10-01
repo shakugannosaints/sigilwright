@@ -38,6 +38,8 @@ interface StudioState {
   reveal?: import('./reveal').Reveal
   preview?: Preview
   showLabels: boolean
+  /** Replays the ring-inscription rite (set when a changed inscription is saved). */
+  insRite?: number
   /** Active trial: the design is analysed and scored under its constraints. */
   trial?: string
   load(designId?: string): void
@@ -107,7 +109,13 @@ export const useStudio = create<StudioState>((set, get) => ({
   select(ids) { set({ selection: ids }) },
   setTool(tool) { set({ tool, preview: undefined, ...(tool !== 'select' ? { selection: [] } : {}) }) },
   set(p) { set(p) },
-  markSaved(designId, name) { set(s => ({ designId, name, savedJson: JSON.stringify(s.doc) })) },
+  markSaved(designId, name) {
+    set(s => {
+      const before = (JSON.parse(s.savedJson) as SigilDoc).ins?.text ?? ''
+      const now = s.doc.ins?.text ?? ''
+      return { designId, name, savedJson: JSON.stringify(s.doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
+    })
+  },
 }))
 
 export const isDirty = (s: { doc: SigilDoc; savedJson: string }) => JSON.stringify(s.doc) !== s.savedJson

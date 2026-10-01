@@ -1,11 +1,12 @@
 import { R } from '../registry'
 import { buildFeatures } from './features'
+import { evalInscription, transliterate, type HouseDef, type InscriptionResult } from './inscription'
 import type { RuleDef } from './defs'
 import {
   ELEMENTS, type AnalysisLine, type AnalyzeContext, type CoreResult, type ElementId, type RulePhase, type SigilAnalysis, type SigilDoc,
 } from './types'
 
-const PHASES: RulePhase[] = ['core', 'structure', 'global', 'load', 'derive']
+const PHASES: RulePhase[] = ['core', 'structure', 'global', 'load', 'derive', 'inscription']
 
 export function sortedRules(): RuleDef[] {
   return [...R.rules.all()].sort((a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase) || a.order - b.order)
@@ -48,6 +49,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   for (const rule of sortedRules()) {
     if ((rule.tier ?? 1) > tier) continue
     if (rule.phase === 'derive') { deriveRules.push(rule); continue }
+    if (rule.phase === 'inscription') continue
     const state = ctx.ruleState(rule.id)
     const hits = rule.evaluate(f, ctx)
     if (hits.length === 0) continue
@@ -98,43 +100,74 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   let load = f.points.length * pointLoad
   for (const s of f.active) load += s.load * (loadMuls.get(s.id) ?? 1)
   load = Math.round(load * 1000) / 1000
-  const eta = load <= ctx.capacity || load === 0 ? 1 : (ctx.capacity / load) ** 2
-
-  const output = Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Record<ElementId, number>
-  const cores: CoreResult[] = []
-  const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
-  const finals = new Map<string, number>()
-  for (const core of [...f.cores, ...f.subCores]) {
-    const muls = coreMuls.get(core.id) ?? []
-    const value = muls.reduce((a, m) => a * m.mul, core.base)
-    cores.push({ core, value, muls })
-    output[core.element] += value * gMul * eta
-    finals.set(core.id, value * gMul * eta)
-  }
-  // Derive phase: rules that read final core values and produce elements directly.
-  for (const rule of deriveRules) {
-    const state = ctx.ruleState(rule.id)
-    const hits = rule.derive?.(f, ctx, finals) ?? []
-    if (hits.length === 0) continue
-    const active = state === 'mastered'
-    if (!active) {
-      if (rule.discovery === 'explore') unknown.push(rule.id)
-      else pending.push(rule.id)
-    }
-    let sum = 0
-    for (const h of hits) for (const [e, v] of Object.entries(h.produce ?? {})) {
-      sum += v ?? 0
-      if (active) output[e as ElementId] += v ?? 0
-    }
-    const highlight = [...new Set(hits.flatMap(h => h.highlight))]
-    lines.push({ rule: rule.id, phase: rule.phase, state, active, highlight, points: hits.flatMap(h => h.points ?? []), count: hits.length, value: sum })
-    if (active) f.applied.add(rule.id)
-  }
   const kind: SigilAnalysis['kind'] = f.cores.length + f.subCores.length > 0 ? 'generator' : 'amplifier'
   const weight = f.active.reduce((a, s) => a + s.weight, 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
-  const m = kind === 'amplifier' ? 1 + ctx.tune('amp.k', 0.3) * weight * S * eta : 1
+  const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
   const T = kind === 'amplifier' ? ctx.tune('amp.T', 2) * tMul : 0
+
+  /** Settle load against a capacity: η, core values, derive-phase production and amplifier m. */
+  const settle = (capacity: number, record: boolean) => {
+    const eta = load <= capacity || load === 0 ? 1 : (capacity / load) ** 2
+    const output = Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Record<ElementId, number>
+    const cores: CoreResult[] = []
+    const finals = new Map<string, number>()
+    for (const core of [...f.cores, ...f.subCores]) {
+      const muls = coreMuls.get(core.id) ?? []
+      const value = muls.reduce((a, m) => a * m.mul, core.base)
+      cores.push({ core, value, muls })
+      output[core.element] += value * gMul * eta
+      finals.set(core.id, value * gMul * eta)
+    }
+    // Derive phase: rules that read final core values and produce elements directly.
+    for (const rule of deriveRules) {
+      const state = ctx.ruleState(rule.id)
+      const hits = rule.derive?.(f, ctx, finals) ?? []
+      if (hits.length === 0) continue
+      const active = state === 'mastered'
+      if (record && !active) {
+        if (rule.discovery === 'explore') unknown.push(rule.id)
+        else pending.push(rule.id)
+      }
+      let sum = 0
+      for (const h of hits) for (const [e, v] of Object.entries(h.produce ?? {})) {
+        sum += v ?? 0
+        if (active) output[e as ElementId] += v ?? 0
+      }
+      if (!record) continue
+      const highlight = [...new Set(hits.flatMap(h => h.highlight))]
+      lines.push({ rule: rule.id, phase: rule.phase, state, active, highlight, points: hits.flatMap(h => h.points ?? []), count: hits.length, value: sum })
+      if (active) f.applied.add(rule.id)
+    }
+    const m = kind === 'amplifier' ? 1 + ctx.tune('amp.k', 0.3) * weight * S * eta : 1
+    return { eta, output, cores, m }
+  }
+
+  // Ring inscription: acts after the geometry is known; one house adds capacity, so settle twice.
+  let ins: InscriptionResult | undefined
+  let fin: ReturnType<typeof settle>
+  let capacity = ctx.capacity
+  const tokens = ctx.ins && doc.ins?.text ? transliterate(doc.ins.text) : []
+  if (ctx.ins && tokens.some(t => t.glyph)) {
+    const raw = settle(ctx.capacity, false)
+    const present = (h: HouseDef) => h.target.kind === 'amp' ? kind === 'amplifier'
+      : h.target.kind === 'capacity' ? f.active.length > 0
+      : kind === 'generator' && h.target.elements.some(e => raw.output[e] > 0)
+    const ev = evalInscription(tokens, ctx.ins, ctx, { symmetry: { n: symmetry.n, mirror: symmetry.mirror }, kind }, present)
+    for (const l of ev.lines) lines.push({ rule: l.rule, phase: 'inscription', state: l.state, active: l.active, mul: l.mul, count: l.count, highlight: [], points: [] })
+    unknown.push(...ev.unknown)
+    pending.push(...ev.pending)
+    capacity = ctx.capacity * ev.result.capacityMul
+    fin = settle(capacity, true)
+    for (const h of ev.result.houses) {
+      if (!h.applies) continue
+      const def = R.houses.get(h.house)
+      if (def?.target.kind === 'element') for (const e of def.target.elements) fin.output[e] *= h.eff
+      if (def?.target.kind === 'amp') fin.m = 1 + (fin.m - 1) * h.eff
+    }
+    ins = { ...ev.result, tokens, raw: { total: ELEMENTS.reduce((a, e) => a + raw.output[e], 0), m: raw.m } }
+  } else fin = settle(ctx.capacity, true)
+  const { eta, output, cores, m } = fin
   const total = ELEMENTS.reduce((a, e) => a + output[e], 0)
 
   const named: SigilAnalysis['named'] = []
@@ -144,8 +177,8 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   }
 
   return {
-    kind, output, total, m, T, load, capacity: ctx.capacity, eta, symmetry, leads, junctions, weight,
-    cores, lines, unknown, pending, named,
+    kind, output, total, m, T, load, capacity, eta, symmetry, leads, junctions, weight,
+    cores, lines, unknown, pending, named, ins,
     shapesActive: f.active.length, shapesTotal: f.shapes.filter(s => s.reason !== 'guide').length, features: f,
   }
 }

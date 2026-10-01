@@ -20,6 +20,7 @@ import { Tip, TipBody } from '../kit/Tip'
 import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
+import { InscriptionMenu } from './InscriptionMenu'
 
 export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
   const s = useStudio.getState()
@@ -229,6 +230,7 @@ export function Studio() {
       <div className="studio-top">
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />
+        <InscriptionMenu analysis={analysis} />
         <span className="st-sep" />
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />

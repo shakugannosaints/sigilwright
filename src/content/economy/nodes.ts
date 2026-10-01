@@ -18,7 +18,8 @@ export function generatorRates(env: NodeEnv): Flow {
   const a = env.analysis
   const out = zeroFlow()
   if (!a || a.kind !== 'generator') return out
-  const boost = Math.max(1, 10 * a.total) ** (env.k - 1)
+  // Resonance reads the geometric total: the ring inscription stays a flat, capped multiplier.
+  const boost = Math.max(1, 10 * (a.ins?.raw.total ?? a.total)) ** (env.k - 1)
   const g = env.stats.getD('output.mul')
   const ley = env.ley ?? 1
   for (const e of ELEMENTS) {

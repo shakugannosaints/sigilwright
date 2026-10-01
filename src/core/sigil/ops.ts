@@ -3,7 +3,7 @@ import type { V2 } from '../math/vec'
 import { xfTranslate } from './xf'
 import type { Params, ShapeDef, SigilDoc, Xf } from './types'
 
-const clone = (d: SigilDoc): SigilDoc => ({ nextSeq: d.nextSeq, shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
+const clone = (d: SigilDoc): SigilDoc => ({ nextSeq: d.nextSeq, ...(d.ins ? { ins: { ...d.ins } } : {}), shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
 
 export const shapeId = (seq: number) => `s${seq}`
 

@@ -4,6 +4,7 @@ import { R } from '../registry'
 import { SCHEMA, initialRuleStates, newState } from '../economy/state'
 import type { GameState } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
+import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 
 type Json = Record<string, unknown>
 
@@ -133,13 +134,30 @@ export const importSave = (code: string): GameState => deserialize(unpack('SW1.'
 const round = (x: number) => Math.round(x * 1e6) / 1e6
 
 export function exportDesign(name: string, doc: SigilDoc): string {
-  const slim = { n: name, s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}) })) }
+  const slim = { n: name, s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
   return pack('SWD1.', JSON.stringify(slim))
 }
 
 export function importDesign(code: string): { name: string; doc: SigilDoc } {
-  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; g?: number; b?: SigilDoc['shapes'][number]['bind'] }[] }
+  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; g?: number; b?: SigilDoc['shapes'][number]['bind'] }[]; w?: unknown }
   const shapes = j.s.filter(x => R.primitives.has(x.p)).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}) }))
   const nextSeq = shapes.reduce((a, s) => Math.max(a, s.seq), 0) + 1
-  return { name: String(j.n ?? '').slice(0, 24), doc: { shapes, nextSeq } }
+  const ins = cleanInscription(j.w)
+  return { name: String(j.n ?? '').slice(0, 24), doc: { shapes, nextSeq, ...(ins ? { ins } : {}) } }
+}
+
+const LAYOUTS = ['mirror', 'ring', 'double', 'inner'] as const
+const clampN = (v: unknown, lo: number, hi: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : undefined)
+/** Validate an inscription read from a save or a share code. */
+export function cleanInscription(w: unknown): InscriptionSpec | undefined {
+  if (!w || typeof w !== 'object') return undefined
+  const o = w as Record<string, unknown>
+  const text = typeof o.text === 'string' ? [...o.text].slice(0, INSCRIPTION_MAX_CHARS).join('') : ''
+  if (!text) return undefined
+  const spec: InscriptionSpec = { text }
+  if (typeof o.layout === 'string' && (LAYOUTS as readonly string[]).includes(o.layout)) spec.layout = o.layout as InscriptionSpec['layout']
+  const start = clampN(o.start, -360, 360); if (start !== undefined) spec.start = start
+  const size = clampN(o.size, 0.7, 1.4); if (size !== undefined) spec.size = size
+  const offset = clampN(o.offset, -0.06, 0.06); if (offset !== undefined) spec.offset = offset
+  return spec
 }

@@ -1,4 +1,5 @@
 import { memo, useMemo } from 'react'
+import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { R } from '../../core/registry'
 import { ELEMENTS, type Curve, type FeatureShape, type ShapeDef, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
@@ -67,7 +68,7 @@ export function NestedContent({ shape, stack = [], opacity = 0.55, width = 1 }: 
 }
 
 /** Static rendering of a design: used by thumbnails, blueprint nodes and the title screen. */
-export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw }: {
+export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true }: {
   doc: SigilDoc
   analysis?: SigilAnalysis
   size?: number
@@ -77,6 +78,8 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
   className?: string
   /** Trace the strokes in drawing order, `step` ms apart (the enshrine rite). */
   draw?: { step: number }
+  /** Draw the ring inscription (when the design carries one). */
+  inscription?: boolean
 }) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
@@ -89,10 +92,12 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
     return g ? { id: s.id, d: curvesPath(g.curves), guide: !!s.guide } : null
   }).filter(Boolean) as { id: string; d: string; guide: boolean }[], [doc])
   const cores = analysis?.cores ?? []
+  const ins = inscription && ward && doc.ins?.text ? doc.ins : undefined
+  const vr = ins ? INS_VIEW_R : 1.12
   return (
-    <svg className={className} width={size} height={size} viewBox="-1.12 -1.12 2.24 2.24" aria-hidden>
+    <svg className={className} width={size} height={size} viewBox={`${-vr} ${-vr} ${2 * vr} ${2 * vr}`} aria-hidden>
       <defs>
-        <clipPath id={clipId}><circle cx="0" cy="0" r="1.1" /></clipPath>
+        <clipPath id={clipId}><circle cx="0" cy="0" r={vr - 0.02} /></clipPath>
       </defs>
       <g transform="scale(1,-1)" clipPath={`url(#${clipId})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
         {cores.map(c => c.core.kind === 'polygon' && (
@@ -114,6 +119,7 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
           )
         })}
         {doc.shapes.map(s => s.prim === 'sub' && <NestedContent key={`n${s.id}`} shape={s} opacity={0.5} width={stroke} />)}
+        {ins && <InscriptionRing spec={ins} counted={analysis?.ins?.counted} detail={size >= 120} stroke={stroke * 0.9} />}
       </g>
     </svg>
   )

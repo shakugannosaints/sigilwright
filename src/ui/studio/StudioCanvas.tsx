@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { InscriptionRing } from '../sigil/InscriptionRing'
 import { R } from '../../core/registry'
 import { TAU, dist, len, type V2 } from '../../core/math/vec'
 import { distToCurve } from '../../core/geometry/intersect'
@@ -512,6 +513,8 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           ))}
           {/* ward */}
           <circle r={1} stroke="var(--gold)" strokeOpacity={highlight.set.has('ward') ? 1 : 0.7} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+          {/* ring inscription */}
+          {st.doc.ins?.text && <InscriptionRing spec={st.doc.ins} counted={analysis.ins?.counted ?? 0} rite={st.insRite} stroke={1.1} />}
           {/* first-time ghost */}
           {firstTime && tool === 'tri' && !gesture && (
             <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />

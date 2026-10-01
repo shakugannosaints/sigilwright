@@ -211,7 +211,7 @@ const ruleKnown = (id: string) => {
 }
 
 function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
-  const phases = ['core', 'structure', 'global', 'load'] as const
+  const phases = ['core', 'structure', 'global', 'load', 'inscription'] as const
   return (
     <div className="cx-rules">
       {phases.map(ph => (

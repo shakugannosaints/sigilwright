@@ -1,3 +1,4 @@
+import type { InscriptionContext, InscriptionResult, InscriptionSpec } from './inscription'
 import type { V2 } from '../math/vec'
 
 /** Numeric parameters of a shape, in ward units (ward radius = 1) and radians. */
@@ -24,6 +25,8 @@ export interface ShapeDef {
 export interface SigilDoc {
   shapes: ShapeDef[]
   nextSeq: number
+  /** Ring inscription (铭环), written around the ward. */
+  ins?: InscriptionSpec
 }
 
 export const emptyDoc = (): SigilDoc => ({ shapes: [], nextSeq: 1 })
@@ -112,7 +115,7 @@ export function fusionOf(a: ElementId, b: ElementId): FusedElementId | undefined
 
 /** 'aware' survives only for loading older saves; discovery now masters a rule directly. */
 export type RuleState = 'unknown' | 'aware' | 'mastered'
-export type RulePhase = 'core' | 'structure' | 'global' | 'load' | 'derive'
+export type RulePhase = 'core' | 'structure' | 'global' | 'load' | 'derive' | 'inscription'
 
 export interface CircleF {
   id: string
@@ -195,6 +198,8 @@ export interface AnalyzeContext {
   sub?(did: number): SubInfo | null
   /** Multiplicative tuning per rule id (e.g. upgrades that strengthen a rule). */
   tune(key: string, fallback: number): number
+  /** Ring inscription limits; absent while the inscription is locked. */
+  ins?: InscriptionContext
 }
 
 export interface RuleHit {
@@ -208,6 +213,8 @@ export interface RuleHit {
   tMul?: number
   /** Elements produced directly (derive phase), per second before resonance. */
   produce?: Partial<Record<ElementId, number>>
+  /** Inscription phase: glyphs (by index) that weigh `w` instead of 1. */
+  insWeight?: { idx: number[]; w: number }
   /** Per-shape load multiplier (load phase). */
   loadMul?: { shape: string; mul: number }
   /** Display value (count, multiplier, etc.). */
@@ -255,6 +262,8 @@ export interface SigilAnalysis {
   /** Rules satisfied while aware but not yet mastered. */
   pending: string[]
   named: { id: string; highlight: string[] }[]
+  /** Ring inscription result (present when the design carries an inscription and it is unlocked). */
+  ins?: InscriptionResult
   shapesActive: number
   shapesTotal: number
   features: Features

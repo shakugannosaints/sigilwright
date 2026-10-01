@@ -1,3 +1,4 @@
+import type { InscriptionInput } from './inscription'
 import type { V2 } from '../math/vec'
 import type { Modifier } from '../stats/stats'
 import type { AnalyzeContext, Family, Features, Params, RuleHit, RulePhase, ShapeDef, ShapeGeom, SigilDoc, Xf } from './types'
@@ -96,6 +97,8 @@ export interface RuleDef {
    * directly (`RuleHit.produce`). `values` maps core id → final per-second output (η and global muls included).
    */
   derive?(f: Features, ctx: AnalyzeContext, values: Map<string, number>): RuleHit[]
+  /** Inscription phase only: evaluates the written glyphs (see core/sigil/inscription). */
+  inscribe?(input: InscriptionInput, ctx: AnalyzeContext): RuleHit[]
   /** Current coefficients for the rule description (e.g. `{ v: 1.6 }` fills "{v}" in descKey). */
   params?(ctx: AnalyzeContext): Record<string, number>
   evaluate(f: Features, ctx: AnalyzeContext): RuleHit[]

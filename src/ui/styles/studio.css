@@ -232,3 +232,35 @@
 .xf-ring .xf-scale { cursor: nwse-resize; }
 .xf-ring .xf-turn { cursor: grab; }
 .dm-head { padding: 6px 8px 2px; font-size: var(--fs-func); letter-spacing: 0.04em; }
+
+/* ── R11 · ring inscription editor ── */
+.ins-pop { width: 330px; max-height: none; padding: 10px 12px 12px; gap: 8px; }
+.ins-head { display: flex; align-items: center; gap: 8px; }
+.ins-head .warn { color: var(--warn, #E8B26A); }
+.ins-input { width: 100%; height: 34px; padding: 0 10px; font-size: 15px; letter-spacing: 0.06em; color: var(--text-0);
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-2); border-radius: var(--r-2); }
+.ins-input:focus { outline: none; border-color: var(--gold-a3); }
+.ins-input::placeholder { color: var(--text-2); }
+.ins-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 1px; min-height: 24px; padding: 3px 2px; }
+.ins-cell { display: inline-flex; padding: 1px; border-radius: 3px; }
+.ins-cell:hover { background: var(--gold-a1); }
+.ins-div { width: 10px; text-align: center; color: var(--text-2); }
+.ins-fx { display: flex; flex-wrap: wrap; gap: 4px; }
+.ins-chip { border-color: color-mix(in srgb, var(--hc, var(--gold)) 45%, transparent); color: var(--hc, var(--gold)); }
+.ins-chip.faint { opacity: 0.45; }
+.ins-chip.gram { --hc: var(--ley); }
+.ins-tools { display: flex; align-items: center; gap: 6px; }
+.btn.on { color: var(--gold); }
+.ins-palette { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 10px; padding: 6px 4px; border-top: 1px solid var(--line-soft); }
+.ins-pal-row { display: flex; align-items: center; gap: 2px; }
+.ins-pal-mark { width: 20px; font-size: 12px; text-align: center; opacity: 0.85; }
+.ins-pal-btn { display: inline-flex; padding: 3px; border-radius: var(--r-2); }
+.ins-pal-btn:hover { background: var(--gold-a1); }
+.ins-pal-div { grid-column: span 2; justify-self: start; margin-left: 22px; }
+.ins-layouts { align-self: flex-start; }
+.ins-free { display: flex; flex-direction: column; gap: 4px; }
+.ins-slider { display: grid; grid-template-columns: 52px 1fr 46px; align-items: center; gap: 8px; font-size: var(--fs-func); }
+.ins-slider input { accent-color: var(--gold); }
+.ins-slider .mono { text-align: right; color: var(--text-1); }
+.glyph-ico { display: block; }
+.ins-mark { font-size: 12px; justify-content: center; }

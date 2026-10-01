@@ -351,3 +351,12 @@ body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
 .cx-curio-tier { font-size: 10px; letter-spacing: 0; }
 .cx-curio-reward { font-size: 12px; color: var(--gold); line-height: 1.5; }
 .cx-curio-verse { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--text-2); font-style: italic; }
+
+/* R11 · ring inscription rite: glyphs light up in writing order when a changed inscription is saved */
+.ins-rite { animation: ins-lit 900ms var(--ease) both; }
+@keyframes ins-lit {
+  0% { opacity: 0; }
+  45% { opacity: 1; filter: drop-shadow(0 0 2.5px rgba(232, 196, 122, 0.85)); }
+  100% { opacity: 1; filter: none; }
+}
+.reduce-motion .ins-rite { animation: none; }

@@ -63,7 +63,8 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
   const nf = useUI(s => s.settings.numberFormat)
   if (a.total <= 0 || !total.gt(0)) return null
   const k = game.stats.get('k')
-  const boost = Math.max(1, 10 * a.total) ** (k - 1)
+  // Resonance reads the geometric total (the inscription is a flat factor on top).
+  const boost = Math.max(1, 10 * (a.ins?.raw.total ?? a.total)) ** (k - 1)
   const g = game.stats.getD('output.mul')
   const els = ELEMENTS.filter(e => a.output[e] > 0 && e !== 'aether')
   const body = (
@@ -227,6 +228,21 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
             </div>
           )
         })}
+        {a.ins && a.ins.houses.some(h => h.applies) && (
+          <div className="an-group">
+            <div className="eyebrow an-eyebrow">{t('studio.phase.inscription')}</div>
+            {a.ins.houses.filter(h => h.applies).map(h => {
+              const hd = R.houses.get(h.house)!
+              const v = hd.target.kind === 'capacity' ? `+${Math.round((a.ins!.capacityMul - 1) * 100)}%` : fmtMul(h.eff)
+              return (
+                <Tip key={h.house} content={t(`ins.fx.${hd.target.kind}`, { house: t(`ins.house.${h.house}`), cap: fmtMul(game.stats.get('ins.cap')) })}>
+                  <div className="an-line active"><span className="an-ico ins-mark" style={{ color: hd.color }}>{hd.mark}</span><span className="an-name">{t(`ins.house.${h.house}`)}</span><span className="spacer" /><span className="mono">{v}</span></div>
+                </Tip>
+              )
+            })}
+            {a.lines.filter(l => l.phase === 'inscription').map(l => <Line key={l.rule} l={l} />)}
+          </div>
+        )}
         {a.named.length > 0 && (
           <div className="an-group">
             <div className="eyebrow an-eyebrow">{t('studio.phase.named')}</div>

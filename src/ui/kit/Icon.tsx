@@ -55,6 +55,7 @@ const P: Record<string, string> = {
   circumcircle: tri(6.4, 12, 12.6) + circ(8.2, 12, 12.4).replace('M', 'M'),
   incircle: tri(9, 12, 13) + circ(4.4, 12, 13.2),
   ring: circ(4) + circ(6.5) + circ(9),
+  ins: circ(9) + circ(6.2) + 'M12 1.2v2.2M12 20.6v2.2M1.2 12h2.2M20.6 12h2.2M10.4 9.6L12 7.4L13.6 9.6ZM10.4 14.4H13.6M12 14.4V16.4',
   inscribe: circ(8.6) + tri(8.2, 12, 12.2),
   rotate: 'M12 4a8 8 0 1 1-7.4 5M4.2 4.6l.4 4.5 4.4-.6M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0',
   mirror: 'M12 3v18M9 6L4 18h5ZM15 6l5 12h-5Z',
