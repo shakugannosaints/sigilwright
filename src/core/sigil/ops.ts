@@ -44,6 +44,18 @@ export function addShape(doc: SigilDoc, prim: string, p: Params, opts: { guide?:
   return { doc: next, id }
 }
 
+/** Place a shape as drawn by a tool or command: drawing shortcuts expand into their component shapes. */
+export function placeShape(doc: SigilDoc, prim: string, p: Params, opts: { guide?: boolean } = {}): { doc: SigilDoc; ids: string[] } {
+  const parts = R.primitives.must(prim).expand?.(p) ?? [{ prim, p }]
+  let next = doc
+  const ids: string[] = []
+  for (const part of parts) {
+    const r = addShape(next, part.prim, part.p, opts)
+    next = r.doc
+    ids.push(r.id)
+  }
+  return { doc: next, ids }
+}
 /** Apply a construct to a source shape, creating derived, bound shapes. */
 export function applyConstruct(doc: SigilDoc, sourceId: string, constructId: string, opts: Params = {}): { doc: SigilDoc; ids: string[] } {
   const next = clone(doc)

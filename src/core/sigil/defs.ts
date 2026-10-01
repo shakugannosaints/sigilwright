@@ -32,6 +32,11 @@ export interface PrimitiveDef {
   params: ParamSpec[]
   create(a: V2, b: V2 | null, opts: { defaultSize: number; rot?: number; variant?: Params }): Params
   normalize?(p: Params): Params
+  /**
+   * Drawing shortcut: when set and it returns parts, placing this shape places those parts instead
+   * (e.g. the compound star {6/2} is two triangles). The document only ever holds the parts.
+   */
+  expand?(p: Params): { prim: string; p: Params }[] | null
   geom(p: Params): ShapeGeom
   load(p: Params): number
   /** Load that depends on the analysis context (sub-sigils); overrides `load` during analysis. */

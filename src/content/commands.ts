@@ -1,6 +1,6 @@
 import { defineCommand, R } from '../core/registry'
 import { rad } from '../core/math/vec'
-import { addShape, applyConstruct, deleteShapes, moveShapes, setGuide } from '../core/sigil/ops'
+import { applyConstruct, deleteShapes, moveShapes, placeShape, setGuide } from '../core/sigil/ops'
 import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
 import type { Params } from '../core/sigil/types'
 
@@ -25,8 +25,11 @@ function primCommand(prim: string, verbs: string[], syntax: string, build: (cmd:
     descKey: `cmd.${prim}`,
     run(cmd, env): CommandResult {
       if (!env.unlocked('prim', prim)) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.primitives.must(prim).nameKey } } }
-      const r = addShape(env.doc, prim, build(cmd, env), { guide: 'guide' in cmd.named })
-      return { ok: true, doc: r.doc, select: [r.id], message: { key: 'cmd.msg.added', params: { seq: r.doc.nextSeq - 1 } } }
+      const params = build(cmd, env)
+      const locked = (R.primitives.must(prim).expand?.(params) ?? []).find(x => !env.unlocked('prim', x.prim))
+      if (locked) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.primitives.must(locked.prim).nameKey } } }
+      const r = placeShape(env.doc, prim, params, { guide: 'guide' in cmd.named })
+      return { ok: true, doc: r.doc, select: r.ids, message: { key: 'cmd.msg.added', params: { seq: r.doc.nextSeq - 1 } } }
     },
   })
 }

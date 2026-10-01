@@ -15,7 +15,7 @@ import { sfx } from '../audio/sfx'
 import { SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
 import { numberFormat, useUI } from '../store'
-import { STAR_PAIRS } from '../../content/primitives/shapes'
+import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
@@ -30,7 +30,11 @@ const CURVE_VARIANTS: Record<string, { key: string; values: number[]; label: (v:
   cycloid: { key: 'n', values: [3, 4, 5, 6, 8, 10, 12], label: v => `${v}` },
   spiral: { key: 'q', values: [4, 6, 8, 10], label: v => `${v / 4}` },
 }
-const STAR_VARIANTS = STAR_PAIRS.map(([n, k]) => ({ n, k }))
+/** True stars plus compound shortcuts (placed as their component polygons, so offered once those are drawable). */
+const starVariants = () => [
+  ...STAR_PAIRS.map(([n, k]) => ({ n, k })),
+  ...STAR_COMPOUNDS.filter(c => game.isUnlocked('prim', c.part)).map(({ n, k }) => ({ n, k })),
+].sort((a, b) => a.n - b.n || a.k - b.k)
 const SYM = [1, 2, 3, 4, 6, 8]
 
 const TOOL = 38, SEP = 9, PAD = 10
@@ -52,7 +56,7 @@ function VariantPicker({ id, inline, onPick }: { id: string; inline?: boolean; o
   const st = useStudio()
   if (id === 'star') return (
     <div className={inline ? 'tool-pop-row' : 'tool-pop panel'}>
-      {STAR_VARIANTS.map(v => (
+      {starVariants().map(v => (
         <button key={`${v.n}${v.k}`} className={`tool-var mono ${st.starVariant.n === v.n && st.starVariant.k === v.k ? 'on' : ''}`}
           onClick={() => { st.set({ starVariant: v, tool: 'star' }); onPick(); sfx('tap') }}>{`{${v.n}/${v.k}}`}</button>
       ))}

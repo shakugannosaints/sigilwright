@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { dist, len, type V2 } from '../../core/math/vec'
 import { distToCurve } from '../../core/geometry/intersect'
-import { addShape, applyConstruct, moveShapes, updateShape } from '../../core/sigil/ops'
+import { applyConstruct, moveShapes, placeShape, updateShape } from '../../core/sigil/ops'
+import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, NestedContent } from '../sigil/render'
 import { embeddable } from './Tools'
@@ -34,6 +35,12 @@ const HIT_PX = 7
 
 /** The boundary ring (r = 1) as a closed path. */
 const WARD_PATH = 'M1,0 A1,1 0 1,0 -1,0 A1,1 0 1,0 1,0'
+
+/** The chosen star variant; a compound shortcut whose component polygon is unavailable (e.g. in a trial) falls back to {5/2}. */
+const starVariantNow = (v: { n: number; k: number }) => {
+  const c = STAR_COMPOUNDS.find(x => x.n === v.n && x.k === v.k)
+  return c && !game.isUnlocked('prim', c.part) ? { n: 5, k: 2 } : v
+}
 
 export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; fitTick: number }) {
   const st = useStudio()
@@ -146,16 +153,18 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
 
   const createFrom = (a: V2, b: V2 | null) => {
     const def = R.primitives.must(tool)
-    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
-    let r = addShape(doc, tool, p, { guide: st.guideMode })
-    let ids = [r.id]
+    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
+    const r = placeShape(doc, tool, p, { guide: st.guideMode })
+    let ids = [...r.ids]
     let next = r.doc
     const center = def.geom(p).center
     const centered = !!center && len(center) < 1e-3 && def.gesture === 'center'
     if (st.symN > 1 && !centered && game.isUnlocked('tool', 'symbrush')) {
-      const rr = applyConstruct(next, r.id, 'rotate', { n: st.symN })
-      next = rr.doc
-      ids = [r.id, ...rr.ids]
+      for (const id of r.ids) {
+        const rr = applyConstruct(next, id, 'rotate', { n: st.symN })
+        next = rr.doc
+        ids = [...ids, ...rr.ids]
+      }
     }
     st.commit(next, [])
     game.state.life.shapesPlaced += ids.length
@@ -320,7 +329,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   if (gesture?.kind === 'draw' && tool !== 'select') {
     const def = R.primitives.must(tool)
     const b = gesture.moved ? gesture.b.p : null
-    const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? st.starVariant : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
+    const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
     const geom = def.geom(p)
     let label: string | undefined
     if (b) {
