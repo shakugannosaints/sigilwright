@@ -120,7 +120,7 @@ FUSED_UP.forEach(([e, stat, icon], i) => {
   const u = U2.fused
   defineUpgrade({
     id: `u.${e}`, nameKey: `up.${e}`, descKey: `up.${e}.desc`, icon, group: 'element', currency: e,
-    baseCost: u.base, growth: u.growth, order: 60 + i, visible: s => s.ward >= 2,
+    baseCost: u.base, growth: u.growth, growth2: u.growth2, order: 60 + i, visible: s => s.ward >= 2,
     mods: L => mulPow(stat, u.eff, L, `u.${e}`),
     show: L => ({ cur: mulText(u.eff, L), next: mulText(u.eff, L + 1) }),
   })

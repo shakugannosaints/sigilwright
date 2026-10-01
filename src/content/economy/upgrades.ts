@@ -56,7 +56,7 @@ defineUpgrade({
 const affinity = (el: 'fire' | 'earth' | 'water' | 'wind', vis: (s: GameState) => boolean) =>
   defineUpgrade({
     id: `u.aff.${el}`, nameKey: `up.aff.${el}`, descKey: 'up.aff.desc', icon: el, group: 'element', currency: el,
-    baseCost: U.affinity.base, growth: U.affinity.growth, order: next(), visible: vis,
+    baseCost: U.affinity.base, growth: U.affinity.growth, growth2: U.affinity.growth2, order: next(), visible: vis,
     mods: L => mulPow(`${el}.mul`, U.affinity.eff, L, `u.aff.${el}`),
     show: L => ({ cur: mulText(U.affinity.eff, L), next: mulText(U.affinity.eff, L + 1) }),
   })

@@ -11,7 +11,7 @@ export const BAL = {
     condense: { base: 500, growth: 3.8, eff: 1.2 },
     insight: { base: 500, growth: 2.7, eff: 1.25 },
     ampT: { base: 5000, growth: 3, eff: 1.5 },
-    affinity: { base: 60, growth: 3.6, eff: 1.5 },
+    affinity: { base: 60, growth: 3.6, growth2: 1.04, eff: 1.5 }, // growth2 (D-126): levels ∝ √log(income), no in-run runaway
     junction: { base: 300, growth: 4, eff: 2, max: 5 },
   },
   // One-shot research: form (primitives), system, and drafting (angle-snap divisions).
@@ -107,7 +107,7 @@ export const BAL = {
     up: {
       ink2: { base: 1e9, growth: 6, eff: 1.2 },
       capacity2: { base: 5e9, growth: 10, max: 10 },
-      fused: { base: 100, growth: 2.6, eff: 1.25 },
+      fused: { base: 100, growth2: 1.04, growth: 2.6, eff: 1.25 },
     },
     /** Star forge: stardust upgrades kept through reforge. */
     forge: {
