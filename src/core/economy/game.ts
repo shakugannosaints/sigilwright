@@ -486,18 +486,18 @@ export class Game {
     return { tol: this.stats.get('ley.tol'), maxLines: Math.floor(this.stats.get('ley.lines')), tune: ctx.tune }
   }
   ley(): LeyAnalysis {
-    if (!this._ley) {
-      this._ley = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
-      for (const id of this._ley.named) {
-        if (!this.state.flags[`ley.${id}`]) {
-          this.state.flags[`ley.${id}`] = 1
-          const m = R.leyNamed.get(id)?.minor
-          if (m) this.grantCurio(m.reward)
-          this.bus.emit('ley:named', { id })
-        }
-      }
+    if (this._ley) return this._ley
+    const a = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+    this._ley = a
+    // Mark first, then reward: a curio reward reads the flow (which reads this analysis) and may invalidate the cache.
+    const fresh = a.named.filter(id => !this.state.flags[`ley.${id}`])
+    for (const id of fresh) this.state.flags[`ley.${id}`] = 1
+    for (const id of fresh) {
+      const m = R.leyNamed.get(id)?.minor
+      if (m) this.grantCurio(m.reward)
+      this.bus.emit('ley:named', { id })
     }
-    return this._ley
+    return a
   }
   setLey(ley: LeyState): void {
     this.state.ley = clone(ley)

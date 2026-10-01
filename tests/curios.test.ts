@@ -124,3 +124,35 @@ describe('R7 curio rewards', () => {
     expect(c.named.every(id => !R.named.get(id)?.minor)).toBe(true)
   })
 })
+
+describe('ley curios in the economy', () => {
+  it('discovering a ley curio rewards once and leaves the ley analysis intact', async () => {
+    const { readFileSync } = await import('node:fs')
+    const { deserialize } = await import('../src/core/save/save')
+    const s = deserialize(readFileSync('tests/fixtures/sim/ch4_120h.txt', 'utf8'))
+    s.ward = 5
+    s.research.push('r.ley')
+    const g = new Game(s)
+    g.invalidate('stats')
+    const pts = g.leyPoints()
+    expect(pts.length).toBeGreaterThanOrEqual(6)
+    // A triangle with a node at each corner and each midpoint: three active lines, pairwise meeting at nodes.
+    const A = { x: -0.6, y: -0.4 }, B = { x: 0.6, y: -0.4 }, C = { x: 0, y: 0.6 }
+    const mid = (p: typeof A, q: typeof A) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 })
+    const at = [A, B, C, mid(A, B), mid(B, C), mid(A, C)]
+    const pos: Record<string, { x: number; y: number }> = {}
+    pts.slice(0, 6).forEach((p, i) => { pos[p.id] = at[i] })
+    const before = g.state.res.mana
+    g.setLey({ pos, lines: [{ id: 'a', a: A, b: B }, { id: 'b', a: B, b: C }, { id: 'c', a: A, b: C }] })
+    const a = g.ley()
+    expect(a).toBeDefined()
+    expect(a.named).toContain('c.ltrio')
+    expect(g.state.flags['ley.c.ltrio']).toBe(1)
+    expect(() => g.flow).not.toThrow()
+    const after = g.state.res.mana
+    g.invalidate('flow')
+    g.ley()
+    expect(g.state.res.mana.eq(after)).toBe(true)
+    expect(after.gte(before)).toBe(true)
+  })
+})
