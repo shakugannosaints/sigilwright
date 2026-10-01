@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
 import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type ElementId } from '../../core/sigil/types'
-import { flowTotal, type Flow } from '../../core/graph/types'
+import { type Flow } from '../../core/graph/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
@@ -22,7 +22,9 @@ export function dominant(f?: Flow): ElementId | undefined {
   if (!f) return undefined
   let best: ElementId | undefined
   let bv = 0
-  for (const e of ELEMENTS) if (f[e] > bv) { bv = f[e]; best = e }
+  // Aether is carried in raw units, element channels in flow units.
+  const inv = game.flowUnit().inv
+  for (const e of ELEMENTS) { const v = e === 'aether' ? f[e] * inv : f[e]; if (v > bv) { bv = v; best = e } }
   return best
 }
 
@@ -61,7 +63,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
           {amp ? (
             <>
               <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(a.m)}</span></div>
-              <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(flow?.info.T ?? 0, nf, true)}/s</span></div>
+              <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
               <div className="gauge thin"><i style={{ width: `${(flow?.info.util ?? 0) * 100}%` }} /></div>
             </>
           ) : outs.map(p => {
@@ -69,7 +71,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
             return (
               <div key={p.id} className="bpn-out">
                 <ResGlyph id={p.element!} size={15} />
-                <span className="mono">{fmt(f ? flowTotal(f) : 0, nf, true)}</span><span className="dim">/s</span>
+                <span className="mono">{fmt(game.flowTotalD(f), nf, true)}</span><span className="dim">/s</span>
               </div>
             )
           })}
@@ -97,7 +99,7 @@ export const CondenserNode = memo(function CondenserNode({ data, selected }: Nod
       </Tip>
       <div className="bpn-sys">
         <ResGlyph id="mana" size={20} />
-        <span className="bpn-big mono">{fmt(flow?.info.mana ?? 0, nf, true)}</span><span className="dim">/s</span>
+        <span className="bpn-big mono">{fmt(game.produceUnit('mana').mul(flow?.info.mana ?? 0), nf, true)}</span><span className="dim">/s</span>
       </div>
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     </Frame>
@@ -117,7 +119,7 @@ export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) 
       </Tip>
       <div className="bpn-sys">
         <ResGlyph id="insight" size={20} />
-        <span className="bpn-big mono">{fmt(flow?.info.insight ?? 0, nf, true)}</span><span className="dim">/s</span>
+        <span className="bpn-big mono">{fmt(game.produceUnit('insight').mul(flow?.info.insight ?? 0), nf, true)}</span><span className="dim">/s</span>
       </div>
       {kinds > 1 && <div className="bpn-note mono">{t('bp.altar.kinds', { n: kinds })}</div>}
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
@@ -147,7 +149,7 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
             <span className="mono">{x}</span>
             <button className="btn sm icon ghost" onClick={() => setW(i, x + 1)}>+</button>
             <span className="mono dim">{fmtPct(x / sw)}</span>
-            <span className="mono">{fmt(flow?.out[`o${i + 1}`] ? flowTotal(flow.out[`o${i + 1}`]) : 0, nf, true)}</span>
+            <span className="mono">{fmt(game.flowTotalD(flow?.out[`o${i + 1}`]), nf, true)}</span>
           </div>
         ))}
         <button className="btn sm ghost nodrag" onClick={() => game.setNodeCfg(node.id, { n: n === 2 ? 3 : 2 })}>{n === 2 ? '+' : '−'} {t('bp.splitter.port')}</button>
@@ -181,7 +183,7 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
       </div>
       <div className="bpn-fuse mono">
         <ResGlyph id={a} size={14} /><span className="dim">+</span><ResGlyph id={b} size={14} /><span className="dim">→</span><ResGlyph id={recipe} size={15} />
-        <span>{fmt(flow?.info.made ?? 0, nf, true)}</span><span className="dim">/s</span>
+        <span>{fmt(game.unitD(flow?.info.made ?? 0), nf, true)}</span><span className="dim">/s</span>
       </div>
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
       <Handle id="out" type="source" position={Position.Right} className="bp-handle out" style={{ ['--h-color' as string]: EL_VAR[recipe], borderColor: EL_VAR[recipe] }} />
@@ -221,12 +223,13 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const hover = useEdgeUI(s => s.hover === id)
   const show = hover || !!selected
   const f = game.flow.links.get(id)
-  const total = f ? flowTotal(f) : 0
+  const total = game.flowTotalD(f)
+  const lg = total.gt(0) ? total.add(1).log10().toNumber() : 0
   const el = dominant(f)
   const color = el ? EL_VAR[el] : 'var(--gold)'
   const [path, lx, ly] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, curvature: 0.35 })
   const first = useEdgeUI(s => s.first === id)
-  const live = total > 0
+  const live = total.gt(0)
   useEffect(() => {
     if (!live || !deployFx.armed.has(id) || game.state.flags[DEPLOY_FLAG]) return
     game.state.flags[DEPLOY_FLAG] = 1
@@ -238,12 +241,12 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
     const b = window.setTimeout(() => { if (useEdgeUI.getState().first === id) useEdgeUI.setState({ first: undefined }) }, deployFx.arriveMs + 700)
     return () => { window.clearTimeout(a); window.clearTimeout(b) }
   }, [live])
-  const width = total > 0 ? Math.min(3, 1 + Math.log10(1 + total) * 0.45) : 1
-  const speed = Math.max(0.6, 3.2 - Math.log10(1 + total) * 0.5)
+  const width = live ? Math.min(3, 1 + lg * 0.45) : 1
+  const speed = Math.max(0.6, 3.2 - lg * 0.5)
   return (
     <>
       <BaseEdge id={id} path={path} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 0.95 : 0.45, strokeWidth: width }} />
-      {total > 0 && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s` }} />}
+      {live && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s` }} />}
       {first && !reduce && <path d={path} pathLength={1} className="bp-edge-first" style={{ animationDuration: `${deployFx.arriveMs}ms` }} />}
       <EdgeLabelRenderer>
         <div className={`bp-edge-ctl nodrag nopan ${show ? 'show' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${lx}px, ${ly}px)` }}

@@ -93,7 +93,7 @@ describe('R7 curio rewards', () => {
     const rate = g.rate('mana')
     const m0 = g.state.res.mana.toNumber()
     g.grantCurio({ burst: { res: 'mana', min: 5 } })
-    expect(g.state.res.mana.toNumber() - m0).toBeCloseTo(rate * 300, 3)
+    expect(g.state.res.mana.toNumber() - m0).toBeCloseTo(rate.toNumber() * 300, 3)
     g.state.run.manaTotal = new Decimal(1e14)
     g.invalidate('stats')
     const want = g.reforgeGain().mul(0.1).floor()

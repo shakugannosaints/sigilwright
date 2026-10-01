@@ -253,7 +253,7 @@ export function runSim(opts: SimOpts = {}) {
 
   const rateOf = (doc: SigilDoc) => {
     const a = g.analyzeDoc(doc)
-    const r = generatorRates({ stats: g.stats, analysis: a, k: g.stats.get('k') })
+    const r = generatorRates({ stats: g.stats, analysis: a, k: g.stats.get('k'), ...g.flowUnit() })
     return { a, r }
   }
 
@@ -448,7 +448,7 @@ export function runSim(opts: SimOpts = {}) {
     if (g.canReforge()) {
       const gain = g.reforgeGain()
       const total = g.state.life.stardustTotal
-      const rate = g.reforgeRate()
+      const rate = g.reforgeRate().toNumber()
       const peak = (g.state.flags['sim.peak'] ?? 0)
       if (rate > peak) g.state.flags['sim.peak'] = rate
       // Past the peak, or after 30 minutes (stardust bought now compounds through the star chart).

@@ -8,7 +8,7 @@ export interface CostRow {
   have: Decimal
   need: Decimal
   gap: Decimal
-  rate: number
+  rate: Decimal
 }
 
 export interface PinInfo {
@@ -44,7 +44,7 @@ export function pinInfo(game: Game): PinInfo | undefined {
   let eta = 0
   for (const r of rows) {
     if (r.gap.lte(0)) continue
-    if (!(r.rate > 0)) { idle.push(r.res); continue }
+    if (!r.rate.gt(0)) { idle.push(r.res); continue }
     const s = r.gap.div(r.rate).toNumber()
     eta = Math.max(eta, Number.isFinite(s) ? s * 1000 : Infinity)
   }

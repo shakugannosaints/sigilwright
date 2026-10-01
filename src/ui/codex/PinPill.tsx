@@ -1,3 +1,4 @@
+import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration } from '../../core/math/format'
 import { pinInfo, togglePin } from '../../core/economy/pin'
@@ -28,7 +29,7 @@ export function PinPill() {
   const missing = info.rows.filter(r => r.gap.gt(0))
   const key = info.idle[0]
     ? missing.find(r => r.res === info.idle[0])
-    : missing.sort((a, b) => b.gap.div(Math.max(1e-300, b.rate)).cmp(a.gap.div(Math.max(1e-300, a.rate))))[0]
+    : missing.sort((a, b) => b.gap.div(Decimal.max(1e-300, b.rate)).cmp(a.gap.div(Decimal.max(1e-300, a.rate))))[0]
   const open = () => { focusCodex(info.id); sfx('tap') }
   return (
     <div className={`pin-pill panel ${info.afford ? 'afford' : ''}`} role="status">

@@ -31,7 +31,11 @@ export function fmt(value: DecimalSource, format: NumberFormat = 'standard', fin
   const neg = d.sign < 0
   const a = d.abs()
   let out: string
-  if (a.lt(1000)) {
+  if (!a.isFinite()) out = '∞'
+  else if (a.gte('1e1000000')) {
+    // Beyond a million digits the mantissa carries no information: show the exponent itself.
+    out = `e${fmt(a.log10(), format)}`
+  } else if (a.lt(1000)) {
     out = plain(a.toNumber(), fine ? 2 : a.lt(100) ? 1 : 0)
     if (!fine && a.lt(10) && !a.eq(a.floor())) out = trimFixed(a.toNumber(), 1)
   } else if (format === 'scientific' || a.gte('1e36')) {
@@ -55,15 +59,24 @@ export function fmt(value: DecimalSource, format: NumberFormat = 'standard', fin
   return neg ? `−${out}` : out
 }
 
+/** Multiplier text for a levelled upgrade: `×base^L`, exact at any level. */
+export function mulText(base: number, L: number): string {
+  const x = base ** L
+  if (Number.isFinite(x) && x < 1e15) return `×${Number(x.toPrecision(3))}`
+  return `×${fmt(Decimal.pow(base, L))}`
+}
+
 /** Format a per-second rate. */
 export function fmtRate(value: DecimalSource, format: NumberFormat = 'standard'): string {
   return fmt(value, format, true)
 }
 
 /** Format a multiplier such as ×1.4. */
-export function fmtMul(x: number, format: NumberFormat = 'standard'): string {
+export function fmtMul(v: DecimalSource, format: NumberFormat = 'standard'): string {
+  const d = v instanceof Decimal ? v : new Decimal(v)
+  if (d.gte(1e4)) return `×${fmt(d, format)}`
+  const x = d.toNumber()
   if (!Number.isFinite(x)) return '×∞'
-  if (x >= 1e4) return `×${fmt(x, format)}`
   if (x >= 100) return `×${Math.round(x)}`
   if (x >= 10) return `×${trimFixed(x, 1)}`
   return `×${trimFixed(x, 2)}`
@@ -91,6 +104,7 @@ export function fmtDuration(ms: number): string {
 export function tidyNums(text: string, format: NumberFormat = 'standard'): string {
   return text.replace(/\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi, m => {
     const v = Number(m)
-    return Number.isFinite(v) && Math.abs(v) >= 1e4 ? fmt(v, format) : m.replace(/e\+/i, 'e')
+    if (!Number.isFinite(v)) return fmt(new Decimal(m), format)
+    return Math.abs(v) >= 1e4 ? fmt(v, format) : m.replace(/e\+/i, 'e')
   })
 }

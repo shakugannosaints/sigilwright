@@ -25,7 +25,7 @@ export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
 function resWidth(id: string, big: boolean, nf: ReturnType<typeof useUI.getState>['settings']['numberFormat']): number {
   const amt = fmt(game.state.res[id] ?? 0, nf).length
   const r = game.rate(id)
-  const rate = r > 0 ? fmt(r, nf, true).length + 3 : 0
+  const rate = r.gt(0) ? fmt(r, nf, true).length + 3 : 0
   return (big ? 22 : 16) + 7 + Math.max(amt * (big ? 9.8 : 8), rate * 6.2) + 4
 }
 
@@ -46,12 +46,12 @@ function ResItem({ id, big }: { id: string; big?: boolean }) {
     return () => { window.removeEventListener('sw:bump', on); window.clearTimeout(tm) }
   }, [id])
   return (
-    <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={rate > 0 ? <div className="mono" style={{ marginTop: 6, color: 'var(--text-0)' }}>{fmtRate(rate, nf)}</div> : undefined} />}>
+    <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={rate.gt(0) ? <div className="mono" style={{ marginTop: 6, color: 'var(--text-0)' }}>{fmtRate(rate, nf)}</div> : undefined} />}>
       <div className={`res-item ${big ? 'big' : ''}`} data-res={id}>
         <ResGlyph id={id} size={big ? 22 : 16} />
         <div className="res-nums">
           <span key={Math.abs(bump)} className={`res-amt mono ${bump > 0 ? 'bump' : ''}`}>{fmt(amount, nf)}</span>
-          {rate > 0 && <span className="res-rate mono">+{fmt(rate, nf, true)}/s</span>}
+          {rate.gt(0) && <span className="res-rate mono">+{fmt(rate, nf, true)}/s</span>}
         </div>
       </div>
     </Tip>
@@ -107,8 +107,8 @@ export function TopBar() {
   const s = game.state
   // Resource strip, in priority order: mana, the newest prestige currency, insight, elements by rate.
   const prestige = ([['seal', s.res.seal?.gt(0) || s.life.unities > 0], ['crown', s.res.crown?.gt(0) || s.life.ascensions > 0], ['stardust', s.res.stardust.gt(0) || s.life.reforges > 0]] as [string, boolean][]).filter(x => x[1]).map(x => x[0])
-  const elems = ELEMENTS.filter(e => s.res[e]?.gt(0) || game.rate(e) > 0).sort((a, b) => game.rate(b) - game.rate(a))
-  const insight = s.res.insight.gt(0) || game.rate('insight') > 0 ? ['insight'] : []
+  const elems = ELEMENTS.filter(e => s.res[e]?.gt(0) || game.rate(e).gt(0)).sort((a, b) => game.rate(b).cmp(game.rate(a)))
+  const insight = s.res.insight.gt(0) || game.rate('insight').gt(0) ? ['insight'] : []
   const order = ['mana', ...prestige.slice(0, 1), ...insight, ...elems, ...prestige.slice(1)]
   const resRef = useRef<HTMLDivElement>(null)
   const [resW, setResW] = useState(2000)

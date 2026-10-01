@@ -49,7 +49,7 @@ describe('blueprint', () => {
     const m0 = g.state.res.mana
     g.simulate(60)
     expect(g.state.res.mana.gt(m0)).toBe(true)
-    expect(g.rate('mana')).toBeGreaterThan(0)
+    expect(g.rate('mana').gt(0)).toBe(true)
   })
   it('detects cycles', () => {
     const g = new Game()

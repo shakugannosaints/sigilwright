@@ -1,3 +1,4 @@
+import Decimal from 'break_eternity.js'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
@@ -58,23 +59,23 @@ function SinceSave({ a }: { a: SigilAnalysis }) {
 }
 
 /** P → /s: resonance (10P)^(k−1), workshop output and element multipliers. */
-function RateBreakdown({ a, total }: { a: SigilAnalysis; total: number }) {
+function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
   const nf = useUI(s => s.settings.numberFormat)
-  if (a.total <= 0 || total <= 0) return null
+  if (a.total <= 0 || !total.gt(0)) return null
   const k = game.stats.get('k')
   const boost = Math.max(1, 10 * a.total) ** (k - 1)
-  const g = game.stats.get('output.mul')
+  const g = game.stats.getD('output.mul')
   const els = ELEMENTS.filter(e => a.output[e] > 0 && e !== 'aether')
   const body = (
     <div className="an-bd">
       <div><span>{t('studio.bd.boost', { k: k.toFixed(2) })}</span><span className="mono">{fmtMul(boost)}</span></div>
       <div><span>{statName('output.mul')}</span><span className="mono">{fmtMul(g)}</span></div>
-      {els.map(e => <div key={e}><span>{statName(`${e}.mul`)}</span><span className="mono">{fmtMul(game.stats.get(`${e}.mul`))}</span></div>)}
+      {els.map(e => <div key={e}><span>{statName(`${e}.mul`)}</span><span className="mono">{fmtMul(game.stats.getD(`${e}.mul`))}</span></div>)}
     </div>
   )
   return (
     <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} />}>
-      <div className="an-rate-bd mono">P {fmtP(a.total, nf)} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total / a.total, nf)}</div>
+      <div className="an-rate-bd mono">P {fmtP(a.total, nf)} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.total), nf)}</div>
     </Tip>
   )
 }
@@ -149,7 +150,7 @@ function Resonance() {
 export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
   const nf = useUI(s => s.settings.numberFormat)
   const rates = designRates(a)
-  const total = ELEMENTS.reduce((s, e) => s + rates[e], 0)
+  const total = ELEMENTS.reduce((s, e) => s.add(rates[e]), new Decimal(0))
   const over = a.load > a.capacity
   const pct = Math.min(1, a.load / Math.max(1e-9, a.capacity))
   const k = game.stats.get('k')
@@ -189,13 +190,13 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
               <div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
             </Tip>
             <Tip content={<TipBody title={t('studio.amp.T')} body={t('studio.amp.T.help')} />}>
-              <div className="an-sub mono">T {fmt(a.T * game.stats.get('ampT.mul'), nf, true)}/s</div>
+              <div className="an-sub mono">T {fmt(game.stats.getD('ampT.mul').mul(a.T), nf, true)}/s</div>
             </Tip>
           </div>
         )}
         {a.kind === 'generator' && !empty && (
           <div className="an-els">
-            {ELEMENTS.filter(e => rates[e] > 0).map(e => (
+            {ELEMENTS.filter(e => rates[e].gt(0)).map(e => (
               <span key={e} className="an-el mono" style={{ color: `var(--${e})` }}>{t(`res.${e}`)} {fmt(rates[e], nf, true)}</span>
             ))}
           </div>

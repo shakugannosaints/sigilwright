@@ -5,10 +5,12 @@ import {
 } from '../../core/registry'
 import { Game } from '../../core/economy/game'
 import type { WardRequirement } from '../../core/economy/types'
-import type { Modifier } from '../../core/stats/stats'
+import { mulPow, type Modifier } from '../../core/stats/stats'
+import { mulText } from '../../core/math/format'
 import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type FusedElementId } from '../../core/sigil/types'
-import { flowTotal, zeroFlow, type Flow } from '../../core/graph/types'
+import { zeroFlow, type Flow } from '../../core/graph/types'
 import { BAL } from './balance'
+import { unitTotal } from './nodes'
 import { FMT, deepen } from './research'
 
 // Chapter II — ward tier II: fused elements, the second constellation, trials, and ascension.
@@ -53,7 +55,7 @@ defineNodeType({
     out[b] -= used
     const made = used * 2 * C2.fusionRatio * env.stats.get('fusion.mul')
     out[recipe] += made
-    return { out: { out }, produce: {}, info: { in: flowTotal(f), made, recipe: RECIPES.indexOf(recipe) } }
+    return { out: { out }, produce: {}, info: { in: unitTotal(f, env), made, recipe: RECIPES.indexOf(recipe) } }
   },
 })
 
@@ -97,14 +99,13 @@ deepen('concord', 'gl.concord', 'gl.concord.per', FMT.pct, 3, 2, T2)
 deepen('confluence', 'dv.confluence', 'dv.confluence.coef', FMT.mul, 4, 2, T2)
 
 // ── Upgrades (ward tier II) ─────────────────────────────────────
-const mul = (x: number) => `×${Number(x.toPrecision(3))}`
 const m = (stat: string, op: Modifier['op'], value: number, source: string): Modifier[] => [{ stat, op, value, source }]
 const U2 = C2.up
 defineUpgrade({
   id: 'u.ink2', nameKey: 'up.ink2', descKey: 'up.ink2.desc', icon: 'ink', group: 'workshop', currency: 'mana',
   baseCost: U2.ink2.base, growth: U2.ink2.growth, order: 50, visible: s => s.ward >= 2,
-  mods: L => (L ? m('output.mul', 'mul', U2.ink2.eff ** L, 'u.ink2') : []),
-  show: L => ({ cur: mul(U2.ink2.eff ** L), next: mul(U2.ink2.eff ** (L + 1)) }),
+  mods: L => mulPow('output.mul', U2.ink2.eff, L, 'u.ink2'),
+  show: L => ({ cur: mulText(U2.ink2.eff, L), next: mulText(U2.ink2.eff, L + 1) }),
 })
 defineUpgrade({
   id: 'u.capacity2', nameKey: 'up.capacity2', descKey: 'up.capacity2.desc', icon: 'capacity', group: 'workshop', currency: 'mana',
@@ -120,8 +121,8 @@ FUSED_UP.forEach(([e, stat, icon], i) => {
   defineUpgrade({
     id: `u.${e}`, nameKey: `up.${e}`, descKey: `up.${e}.desc`, icon, group: 'element', currency: e,
     baseCost: u.base, growth: u.growth, order: 60 + i, visible: s => s.ward >= 2,
-    mods: L => (L ? m(stat, 'mul', u.eff ** L, `u.${e}`) : []),
-    show: L => ({ cur: mul(u.eff ** L), next: mul(u.eff ** (L + 1)) }),
+    mods: L => mulPow(stat, u.eff, L, `u.${e}`),
+    show: L => ({ cur: mulText(u.eff, L), next: mulText(u.eff, L + 1) }),
   })
 })
 
@@ -130,8 +131,8 @@ const F = C2.forge
 defineUpgrade({
   id: 'f.fire', nameKey: 'up.f.fire', descKey: 'up.f.fire.desc', icon: 'star', group: 'forge', currency: 'stardust',
   baseCost: F.fire.base, growth: F.fire.growth, growth2: F.fire.growth2, order: 80, visible: s => s.ward >= 2,
-  mods: L => (L ? m('output.mul', 'mul', F.fire.eff ** L, 'f.fire') : []),
-  show: L => ({ cur: mul(F.fire.eff ** L), next: mul(F.fire.eff ** (L + 1)) }),
+  mods: L => mulPow('output.mul', F.fire.eff, L, 'f.fire'),
+  show: L => ({ cur: mulText(F.fire.eff, L), next: mulText(F.fire.eff, L + 1) }),
 })
 defineUpgrade({
   id: 'f.cap', nameKey: 'up.f.cap', descKey: 'up.f.cap.desc', icon: 'capacity', group: 'forge', currency: 'stardust',
@@ -189,10 +190,12 @@ defineFamiliar({
   // Reforges once the stardust rate of the run has passed its peak.
   act: g => {
     if (!g.canReforge() || g.state.run.time < 30) return
+    // Peak kept as log10 so it stays finite at any magnitude.
     const rate = g.reforgeRate()
-    const peak = g.state.flags['clock.peak'] ?? 0
-    if (rate < peak * C2.clockDrop) { g.state.flags['clock.peak'] = 0; g.reforge() }
-    else if (rate > peak) g.state.flags['clock.peak'] = rate
+    const lg = g.state.flags['clock.peakLg']
+    const peak = lg !== undefined ? Decimal.pow(10, lg) : new Decimal(g.state.flags['clock.peak'] ?? 0)
+    if (peak.gt(0) && rate.lt(peak.mul(C2.clockDrop))) { delete g.state.flags['clock.peakLg']; g.state.flags['clock.peak'] = 0; g.reforge() }
+    else if (rate.gt(0) && rate.gt(peak)) g.state.flags['clock.peakLg'] = rate.log10().toNumber()
   },
 })
 defineFamiliar({
@@ -200,8 +203,8 @@ defineFamiliar({
   // Researches whatever is ready and affordable, cheapest first.
   act: g => {
     const ready = R.research.all().filter(r => g.researchReady(r.id))
-      .map(r => ({ id: r.id, cost: g.researchCost(r.id).insight?.toNumber() ?? 0 }))
-      .sort((a, b) => a.cost - b.cost)
+      .map(r => ({ id: r.id, cost: g.researchCost(r.id).insight ?? new Decimal(0) }))
+      .sort((a, b) => a.cost.cmp(b.cost))
     for (const r of ready) g.research(r.id)
   },
 })

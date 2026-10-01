@@ -1,6 +1,7 @@
 import { defineUpgrade } from '../../core/registry'
 import type { GameState } from '../../core/economy/types'
-import type { Modifier } from '../../core/stats/stats'
+import { mulPow, type Modifier } from '../../core/stats/stats'
+import { mulText } from '../../core/math/format'
 import { BAL } from './balance'
 
 const mul = (x: number) => `×${Number(x.toPrecision(3))}`
@@ -34,20 +35,20 @@ defineUpgrade({
 defineUpgrade({
   id: 'u.condense', nameKey: 'up.condense', descKey: 'up.condense.desc', icon: 'condenser', group: 'workshop', currency: 'mana',
   baseCost: U.condense.base, growth: U.condense.growth, order: next(), visible: s => s.run.manaTotal.gte(100) || s.life.reforges > 0,
-  mods: L => (L ? m('condense.mul', 'mul', U.condense.eff ** L, 'u.condense') : []),
-  show: L => ({ cur: mul(U.condense.eff ** L), next: mul(U.condense.eff ** (L + 1)) }),
+  mods: L => mulPow('condense.mul', U.condense.eff, L, 'u.condense'),
+  show: L => ({ cur: mulText(U.condense.eff, L), next: mulText(U.condense.eff, L + 1) }),
 })
 defineUpgrade({
   id: 'u.insight', nameKey: 'up.insight', descKey: 'up.insight.desc', icon: 'altar', group: 'workshop', currency: 'mana',
   baseCost: U.insight.base, growth: U.insight.growth, order: next(), visible: s => !!s.flags.altar,
-  mods: L => (L ? m('insight.mul', 'mul', U.insight.eff ** L, 'u.insight') : []),
-  show: L => ({ cur: mul(U.insight.eff ** L), next: mul(U.insight.eff ** (L + 1)) }),
+  mods: L => mulPow('insight.mul', U.insight.eff, L, 'u.insight'),
+  show: L => ({ cur: mulText(U.insight.eff, L), next: mulText(U.insight.eff, L + 1) }),
 })
 defineUpgrade({
   id: 'u.ampT', nameKey: 'up.ampT', descKey: 'up.ampT.desc', icon: 'amplifier', group: 'workshop', currency: 'mana',
   baseCost: U.ampT.base, growth: U.ampT.growth, order: next(), visible: s => has(s, 'r.amplifier'),
-  mods: L => (L ? m('ampT.mul', 'mul', U.ampT.eff ** L, 'u.ampT') : []),
-  show: L => ({ cur: mul(U.ampT.eff ** L), next: mul(U.ampT.eff ** (L + 1)) }),
+  mods: L => mulPow('ampT.mul', U.ampT.eff, L, 'u.ampT'),
+  show: L => ({ cur: mulText(U.ampT.eff, L), next: mulText(U.ampT.eff, L + 1) }),
 })
 
 // ── Element upgrades ───────────────────────────────────────────
@@ -56,8 +57,8 @@ const affinity = (el: 'fire' | 'earth' | 'water' | 'wind', vis: (s: GameState) =
   defineUpgrade({
     id: `u.aff.${el}`, nameKey: `up.aff.${el}`, descKey: 'up.aff.desc', icon: el, group: 'element', currency: el,
     baseCost: U.affinity.base, growth: U.affinity.growth, order: next(), visible: vis,
-    mods: L => (L ? m(`${el}.mul`, 'mul', U.affinity.eff ** L, `u.aff.${el}`) : []),
-    show: L => ({ cur: mul(U.affinity.eff ** L), next: mul(U.affinity.eff ** (L + 1)) }),
+    mods: L => mulPow(`${el}.mul`, U.affinity.eff, L, `u.aff.${el}`),
+    show: L => ({ cur: mulText(U.affinity.eff, L), next: mulText(U.affinity.eff, L + 1) }),
   })
 affinity('fire', s => s.flags.altar === 1 || s.life.reforges > 0)
 affinity('earth', s => has(s, 'r.square'))

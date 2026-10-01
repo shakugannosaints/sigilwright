@@ -28,8 +28,8 @@ export interface GameState {
   created: number
   lastSeen: number
   res: Record<string, Decimal>
-  /** `peak`: best stardust-per-minute seen this run (reforge timing hint). */
-  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number }
+  /** `peakLg`: log10 of the best stardust-per-minute seen this run (reforge timing hint); `peak` is the pre-R9 plain value. */
+  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number }
   life: {
     manaTotal: Decimal
     playTime: number
@@ -218,6 +218,13 @@ export interface NodeEnv {
   k: number
   /** Ley-map multiplier for generator output (chapter V). */
   ley?: number
+  /**
+   * Flow unit. Element channels of every Flow are expressed in multiples of `unit` (the global output
+   * multiplier), so plain numbers stay small at any magnitude; the aether channel keeps raw units.
+   * `inv` = 1/unit as a plain number (0 once it underflows). Economy flows are linear in the unit.
+   */
+  unit: Decimal
+  inv: number
 }
 
 export interface NodeTypeDef {

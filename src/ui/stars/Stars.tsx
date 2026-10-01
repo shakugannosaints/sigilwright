@@ -27,8 +27,8 @@ function logProgress(v: Decimal, goal: Decimal) {
 function ReforgeTiming() {
   const nf = useUI(s => s.settings.numberFormat)
   const rate = game.reforgeRate()
-  const peak = Math.max(rate, game.state.run.peak ?? 0)
-  const past = peak > 0 && rate < peak * 0.95
+  const peak = Decimal.max(rate, game.reforgePeak())
+  const past = peak.gt(0) && rate.lt(peak.mul(0.95))
   return (
     <span className={`rf-timing mono ${past ? 'ready' : ''}`}>
       {t('reforge.rate', { r: fmt(rate, nf), p: fmt(peak, nf) })}

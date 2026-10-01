@@ -27,7 +27,7 @@ describe('research pin', () => {
     expect(info.eta).toBeNull()
     expect(info.idle).toContain('insight')
     const gap = new Decimal(need).mul(0.75).toNumber()
-    vi.spyOn(g, 'rate').mockImplementation(r => (r === 'insight' ? gap / 60 : 0))
+    vi.spyOn(g, 'rate').mockImplementation(r => new Decimal(r === 'insight' ? gap / 60 : 0))
     info = pinInfo(g)!
     expect(info.idle).toHaveLength(0)
     expect(info.eta! / 1000).toBeCloseTo(60, 3)

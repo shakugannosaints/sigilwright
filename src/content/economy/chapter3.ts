@@ -3,7 +3,8 @@ import {
 } from '../../core/registry'
 import type { Game } from '../../core/economy/game'
 import type { WardRequirement } from '../../core/economy/types'
-import type { Modifier } from '../../core/stats/stats'
+import { mulPow, type Modifier } from '../../core/stats/stats'
+import { mulText } from '../../core/math/format'
 import { BAL } from './balance'
 import { FMT, deepen } from './research'
 
@@ -58,7 +59,6 @@ deepen('nest', 'st.nest', 'st.nest.mul', FMT.mul, 3, 3, T3)
 deepen('sub', 'core.sub', 'core.sub.eff', FMT.mul, 4, 3, T3)
 
 // ── Aether upgrades (kept through reforge, reset on ascension) ──
-const mul = (x: number) => `×${Number(x.toPrecision(3))}`
 const m = (stat: string, op: Modifier['op'], value: number, source: string): Modifier[] => [{ stat, op, value, source }]
 const A = C3.aether
 const vis = (s: { ward: number }) => s.ward >= 3
@@ -77,8 +77,8 @@ defineUpgrade({
 defineUpgrade({
   id: 'a.eff', nameKey: 'up.a.eff', descKey: 'up.a.eff.desc', icon: 'sub', group: 'aether', currency: 'aether',
   baseCost: A.eff.base, growth: A.eff.growth, growth2: A.eff.growth2, order: 92, visible: vis,
-  mods: L => (L ? m('tune.core.sub.eff', 'mul', A.eff.eff ** L, 'a.eff') : []),
-  show: L => ({ cur: mul(A.eff.eff ** L), next: mul(A.eff.eff ** (L + 1)) }),
+  mods: L => mulPow('tune.core.sub.eff', A.eff.eff, L, 'a.eff'),
+  show: L => ({ cur: mulText(A.eff.eff, L), next: mulText(A.eff.eff, L + 1) }),
 })
 defineUpgrade({
   id: 'a.depth', nameKey: 'up.a.depth', descKey: 'up.a.depth.desc', icon: 'nest', group: 'aether', currency: 'aether',

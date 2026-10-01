@@ -2,12 +2,13 @@ import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { EventBus } from '../events/bus'
-import { StatSheet, type Modifier, type StatDef } from '../stats/stats'
+import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
 import { analyze } from '../sigil/analyze'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
-import type { BPNode, Blueprint } from '../graph/types'
+import type { BPNode, Blueprint, Flow } from '../graph/types'
+import { ELEMENTS } from '../sigil/types'
 import { newState } from './state'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 
@@ -45,6 +46,8 @@ export class Game {
   private _ctxKey = ''
   private _ley?: LeyAnalysis
   private _flow?: FlowSolution
+  private _unit?: { of: StatSheet; unit: Decimal; inv: number }
+  private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
   private cache = new Map<string, { key: string; a: SigilAnalysis }>()
   private famTimer = 0
 
@@ -103,8 +106,8 @@ export class Game {
       for (const m of mods) {
         if (!m.stat.startsWith('tune.')) continue
         const k = m.stat.slice(5)
-        if (m.op === 'mul') tunes.set(k, (tunes.get(k) ?? 1) * m.value)
-        else if (m.op === 'add') tuneAdds.set(k, (tuneAdds.get(k) ?? 0) + m.value)
+        if (m.op === 'mul') tunes.set(k, (tunes.get(k) ?? 1) * modValue(m).toNumber())
+        else if (m.op === 'add') tuneAdds.set(k, (tuneAdds.get(k) ?? 0) + modValue(m).toNumber())
       }
       this._ctx = {
         capacity: st.get('capacity'),
@@ -249,8 +252,52 @@ export class Game {
   }
 
   // ── Flow ────────────────────────────────────────────────────
+  /**
+   * Flow unit: blueprint flows carry element channels in multiples of this (output.mul × the largest
+   * element multiplier), so the per-node plain numbers stay small at any magnitude. See NodeEnv.unit.
+   */
+  flowUnit(): { unit: Decimal; inv: number } {
+    const st = this.stats
+    if (this._unit?.of !== st) {
+      let el = new Decimal(1)
+      for (const e of ELEMENTS) if (e !== 'aether') el = Decimal.max(el, st.getD(`${e}.mul`))
+      const unit = Decimal.max(1, st.getD('output.mul')).mul(el)
+      this._unit = { of: st, unit, inv: new Decimal(1).div(unit).toNumber() }
+    }
+    return this._unit
+  }
+  /** Converts a node-level quantity of `res` (flow units) into the real per-second amount. */
+  produceUnit(res: string): Decimal {
+    if (res === 'aether') return new Decimal(1)
+    const { unit } = this.flowUnit()
+    if (res === 'mana') return unit.mul(this.stats.getD('condense.mul'))
+    if (res === 'insight') return unit.mul(this.stats.getD('insight.mul'))
+    return unit
+  }
+  /** Real total of a flow (element channels × unit + raw aether). */
+  flowTotalD(f: Flow | undefined): Decimal {
+    if (!f) return new Decimal(0)
+    const el = ELEMENTS.reduce((a, e) => (e === 'aether' ? a : a + (f[e] ?? 0)), 0)
+    return this.flowUnit().unit.mul(el).add(f.aether ?? 0)
+  }
+  /** Real value of a node-level flow-unit quantity (flow totals, amplifier T). */
+  unitD(x: number): Decimal {
+    return this.flowUnit().unit.mul(x)
+  }
+  /** Production per second of every resource (exact). */
+  get produce(): Record<string, Decimal> {
+    const flow = this.flow
+    if (this._prod?.of !== flow) {
+      const d: Record<string, Decimal> = {}
+      for (const [k, v] of Object.entries(flow.produce)) d[k] = v > 0 ? this.produceUnit(k).mul(v) : new Decimal(0)
+      this._prod = { of: flow, d }
+    }
+    return this._prod.d
+  }
+
   nodeEnv(node: BPNode): NodeEnv {
-    const env: NodeEnv = { stats: this.stats, k: this.stats.get('k') }
+    const u = this.flowUnit()
+    const env: NodeEnv = { stats: this.stats, k: this.stats.get('k'), unit: u.unit, inv: u.inv }
     if (node.type === 'sigil' && node.design) {
       let a = this.analysisFor(node.design)
       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
@@ -280,8 +327,9 @@ export class Game {
     return this._flow
   }
 
-  rate(res: string): number {
-    return this.flow.produce[res] ?? 0
+  /** Production per second of `res` (exact). */
+  rate(res: string): Decimal {
+    return this.produce[res] ?? new Decimal(0)
   }
 
   // ── Costs & purchases ───────────────────────────────────────
@@ -414,9 +462,14 @@ export class Game {
   }
 
   /** Stardust per minute of the current run if reforged now. */
-  reforgeRate(): number {
+  reforgeRate(): Decimal {
     const min = this.state.run.time / 60
-    return min > 0 ? this.reforgeGain().toNumber() / min : 0
+    return min > 0 ? this.reforgeGain().div(min) : new Decimal(0)
+  }
+  /** Best stardust-per-minute seen this run. */
+  reforgePeak(): Decimal {
+    const r = this.state.run
+    return r.peakLg !== undefined ? Decimal.pow(10, r.peakLg) : new Decimal(r.peak ?? 0)
   }
 
   // ── Ascension ───────────────────────────────────────────────
@@ -842,7 +895,7 @@ export class Game {
         if (lv > cur) this.state.upgrades[u.id] = lv
       }
     }
-    if (r.burst) this.gain(r.burst.res, this.rate(r.burst.res) * 60 * r.burst.min)
+    if (r.burst) this.gain(r.burst.res, this.rate(r.burst.res).mul(60 * r.burst.min))
     if (r.cut) {
       const { layer, frac } = r.cut
       const base = layer === 'reforge' ? this.reforgeGain() : layer === 'ascend' ? this.ascendGain() : this.unityGain()
@@ -856,8 +909,9 @@ export class Game {
     }
     this.invalidate('stats')
   }
-  private gain(res: string, amount: number): void {
-    if (!(amount > 0)) return
+  private gain(res: string, value: Decimal | number): void {
+    const amount = new Decimal(value)
+    if (!amount.gt(0)) return
     const s = this.state
     s.res[res] = (s.res[res] ?? new Decimal(0)).add(amount)
     if (res === 'mana') { s.run.manaTotal = s.run.manaTotal.add(amount); s.life.manaTotal = s.life.manaTotal.add(amount) }
@@ -866,8 +920,7 @@ export class Game {
 
   tick(dt: number): void {
     if (!(dt > 0)) return
-    const produce = this.flow.produce
-    for (const [res, rate] of Object.entries(produce)) this.gain(res, rate * dt)
+    for (const [res, rate] of Object.entries(this.produce)) if (rate.gt(0)) this.gain(res, rate.mul(dt))
     this.state.run.time += dt
     this.state.life.playTime += dt
     this.famTimer += dt
@@ -875,7 +928,7 @@ export class Game {
       this.famTimer = 0
       if (this.canReforge()) {
         const r = this.reforgeRate()
-        if (r > (this.state.run.peak ?? 0)) this.state.run.peak = r
+        if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = r.log10().toNumber(); delete this.state.run.peak }
       }
       this.runFamiliars()
       this.applyCurioFloors()

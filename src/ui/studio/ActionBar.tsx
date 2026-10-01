@@ -66,13 +66,12 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
     const r = applyAll(doc, selection, construct, opts)
     const a = game.analyzeDoc(r.doc, st.designId)
     const rate = designRate(a)
-    const diff = rate - baseRate
     return (
       <>
         <div className="tip-title">{name}</div>
         {a.kind === 'amplifier'
           ? <div className="mono">{fmtMul(analysis.m)} → {fmtMul(a.m)}</div>
-          : <div className="mono" style={{ color: diff > 1e-9 ? 'var(--ok)' : diff < -1e-9 ? 'var(--warn)' : undefined }}>{fmt(baseRate, nf, true)} → {fmt(rate, nf, true)} /s</div>}
+          : <div className="mono" style={{ color: rate.gt(baseRate.mul(1 + 1e-9)) ? 'var(--ok)' : rate.lt(baseRate.mul(1 - 1e-9)) ? 'var(--warn)' : undefined }}>{fmt(baseRate, nf, true)} → {fmt(rate, nf, true)} /s</div>}
         <div className="dim mono">{t('studio.load')} {a.load.toFixed(2)} / {a.capacity.toFixed(0)}</div>
       </>
     )

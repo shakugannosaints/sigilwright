@@ -59,8 +59,8 @@ defineGuideStep({
 })
 defineGuideStep({
   id: 'g.flow', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.flow', ack: true,
-  done: c => c.game.rate('mana') > 0 && (c.fact('ack:g.flow') || upgradesBought(c)),
-  tip: c => c.game.rate('mana') > 0
+  done: c => c.game.rate('mana').gt(0) && (c.fact('ack:g.flow') || upgradesBought(c)),
+  tip: c => c.game.rate('mana').gt(0)
     ? { anchor: 'node-condenser', key: 'guide.tip.flow', placement: 'bottom' }
     : { anchor: 'node-sigil', key: 'guide.tip.connect', placement: 'bottom', ack: false },
 })
