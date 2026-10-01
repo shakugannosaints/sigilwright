@@ -20,7 +20,10 @@ export interface Settings {
   promptKindChange: boolean
   /** Interface layout: follow the device, or force desktop / phone. */
   layout: LayoutPref
+  /** Rendering: follow the device, full effects, or power saving. */
+  perf: PerfPref
 }
+export type PerfPref = 'auto' | 'full' | 'saver'
 
 export interface Toast {
   id: number
@@ -37,7 +40,7 @@ const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto' }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto' }
 
 function loadSettings(): Settings {
   try {

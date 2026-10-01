@@ -73,7 +73,7 @@ function Seg<T extends string | number>({ value, options, onChange }: { value: T
   )
 }
 
-function Row({ label, children }: { label: string; children: ReactNode }) {
+function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return <div className="set-row"><span className="set-label">{label}</span><span className="set-ctrl">{children}</span></div>
 }
 
@@ -111,6 +111,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
           <div className="eyebrow">{t('settings.display')}</div>
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
+          <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>
           <Row label={t('settings.layout')}><Seg value={s.layout} options={(['auto', 'desktop', 'mobile'] as const).map(v => ({ v, label: t(`settings.layout.${v}`) }))} onChange={v => p({ layout: v })} /></Row>
           <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
           <Row label={t('settings.numberFormat')}>

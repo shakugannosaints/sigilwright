@@ -101,7 +101,7 @@
   position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5;
   width: min(560px, calc(100% - 180px)); height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px;
   border-radius: var(--r-3); border: 1px solid var(--line-soft); background: rgba(11, 14, 26, 0.62); color: var(--text-3);
-  backdrop-filter: blur(10px); transition: border-color var(--t-fast), background var(--t-fast); zoom: var(--ui-scale);
+  backdrop-filter: blur(6px); transition: border-color var(--t-fast), background var(--t-fast); zoom: var(--ui-scale);
 }
 .cmdbar.focus { border-color: var(--ley-a3); background: rgba(11, 14, 26, 0.9); color: var(--ley); }
 .cmd-input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; font-size: 12.5px; color: var(--text-0); }

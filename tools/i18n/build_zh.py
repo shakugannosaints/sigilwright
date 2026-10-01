@@ -1105,5 +1105,10 @@ D.update({
  'fam.element': '元灵', 'fam.element.desc': '自动购买元素升级，按所需占存量比例由低到高。点击切换。',
  'star2.aff': '元灵', 'star2.aff.desc': '唤醒使魔元灵：自动购买元素升级。',
 })
+# R13 · performance mode
+D.update({
+ 'settings.perf': '画面性能', 'settings.perf.auto': '自动', 'settings.perf.full': '完整', 'settings.perf.saver': '节能',
+ 'settings.perf.help': '节能：背景星尘静止、面板改为实色、常驻动画停在静帧，显著降低 CPU/GPU 占用与风扇噪音。自动：手机与 4 核及以下的设备使用节能，其余使用完整。',
+})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

@@ -246,7 +246,7 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   return (
     <>
       <BaseEdge id={id} path={path} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 0.95 : 0.45, strokeWidth: width }} />
-      {live && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s` }} />}
+      {live && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s`, animationTimingFunction: `steps(${Math.max(6, Math.round(speed * 20))})` }} />}
       {first && !reduce && <path d={path} pathLength={1} className="bp-edge-first" style={{ animationDuration: `${deployFx.arriveMs}ms` }} />}
       <EdgeLabelRenderer>
         <div className={`bp-edge-ctl nodrag nopan ${show ? 'show' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${lx}px, ${ly}px)` }}

@@ -17,6 +17,11 @@ export function detectPhone(): boolean {
   return (mq('(pointer: coarse)') && short < PHONE_SHORT_SIDE) || window.innerWidth < MOBILE_VW
 }
 
+/** Power saving suits phones and machines with few cores (thin laptops, older desktops). */
+export function detectLowPower(): boolean {
+  const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency : undefined
+  return detectPhone() || (cores !== undefined && cores > 0 && cores <= 4)
+}
 /** Whether the primary input is touch (tablets included). */
 export const detectTouch = () => mq('(pointer: coarse)') || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0 && !mq('(pointer: fine)'))
 

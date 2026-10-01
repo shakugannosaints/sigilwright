@@ -20,7 +20,7 @@ import { createBackground, type Background } from './bg/background'
 import { playTrack, setMusicVolume } from './audio/music'
 import { setSfxVolume } from './audio/sfx'
 import { useStudio } from './studio/studioStore'
-import { installDeviceWatch, useDevice } from './kit/device'
+import { detectLowPower, installDeviceWatch, useDevice } from './kit/device'
 import * as runtime from './runtime'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
@@ -33,6 +33,8 @@ function showReport(r: OfflineReport): void {
   setOfflineReport(r)
   useUI.getState().setModal({ kind: 'offline' })
 }
+/** Without input for this long, ambient motion pauses (resumes on the next input). */
+const IDLE_MS = 90_000
 const INTENSITY: Record<string, number> = { title: 0.9, blueprint: 0.42, studio: 0.22, codex: 0.4, stars: 0.75 }
 
 function useShellEffects() {
@@ -66,6 +68,21 @@ function useShellEffects() {
     useDevice.getState().setPref(settings.layout)
   }, [settings])
   useEffect(() => installDeviceWatch(), [])
+  const mobile = useDevice(s => s.mobile)
+  useEffect(() => {
+    const saver = settings.perf === 'saver' || (settings.perf === 'auto' && (mobile || detectLowPower()))
+    document.documentElement.classList.toggle('power-saver', saver)
+    bg?.setStatic(saver)
+    if (saver) return
+    // Idle quieting: a page left open without input holds still until the player returns.
+    let timer = 0, idle = false
+    const quiet = (on: boolean) => { idle = on; document.documentElement.classList.toggle('idle-still', on); bg?.setStatic(on) }
+    const wake = () => { if (idle) quiet(false); window.clearTimeout(timer); timer = window.setTimeout(() => quiet(true), IDLE_MS) }
+    const evs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'] as const
+    for (const e of evs) window.addEventListener(e, wake, { passive: true })
+    wake()
+    return () => { for (const e of evs) window.removeEventListener(e, wake); window.clearTimeout(timer); if (idle) quiet(false) }
+  }, [settings.perf, mobile])
 }
 
 export function App() {

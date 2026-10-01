@@ -2,11 +2,14 @@ import * as THREE from 'three'
 
 /**
  * Background layer: a sparse field of drifting "ink dust" behind the UI.
- * Deliberately quiet — low density, low opacity, 30 fps, paused when hidden.
+ * Deliberately quiet — low density, low opacity, 24 fps at 0.75× resolution (soft dots upscale
+ * invisibly), paused when hidden; a static mode keeps a single still frame.
  */
 export interface Background {
   setIntensity(v: number): void
   setMotion(on: boolean): void
+  /** Power saving: hold one still frame, re-rendered only when something changes. */
+  setStatic(on: boolean): void
   dispose(): void
 }
 
@@ -50,7 +53,8 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
   } catch {
     return null
   }
-  const dpr = Math.min(2, window.devicePixelRatio || 1)
+  // Soft additive dots: rendering below CSS resolution is visually identical and far cheaper.
+  const dpr = Math.min(1, window.devicePixelRatio || 1) * 0.75
   renderer.setPixelRatio(dpr)
   renderer.setClearColor(0x000000, 0)
   const scene = new THREE.Scene()
@@ -94,6 +98,8 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
 
   let target = 0.5
   let motion = true
+  let still = false
+  let dirty = 1
   let mx = 0, my = 0
   const onMove = (e: PointerEvent) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5 }
   window.addEventListener('pointermove', onMove, { passive: true })
@@ -103,6 +109,7 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    dirty = 1
   }
   resize()
   window.addEventListener('resize', resize)
@@ -112,16 +119,24 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
   let t = Math.random() * 100
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame)
-    if (now - last < 33) return
+    if (now - last < 41) return
     const dt = Math.min(0.1, (now - last) / 1000)
     last = now
     if (document.hidden) return
-    if (motion) t += dt
     const u = mat.uniforms
+    if (still) {
+      // Settle the view-intensity fade, then stop drawing until the next change.
+      const da = target - u.uAlpha.value
+      if (!dirty && Math.abs(da) < 0.004) return
+      u.uAlpha.value = Math.abs(da) < 0.004 ? target : u.uAlpha.value + da * 0.12
+      dirty = 0
+    } else {
+      if (motion) t += dt
+      u.uAlpha.value += (target - u.uAlpha.value) * 0.05
+      camera.position.x += (mx * 4 - camera.position.x) * 0.02
+      camera.position.y += (-my * 3 - camera.position.y) * 0.02
+    }
     u.uTime.value = t
-    u.uAlpha.value += (target - u.uAlpha.value) * 0.05
-    camera.position.x += (mx * 4 - camera.position.x) * 0.02
-    camera.position.y += (-my * 3 - camera.position.y) * 0.02
     camera.lookAt(0, 0, 0)
     renderer.render(scene, camera)
   }
@@ -130,6 +145,7 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
   return {
     setIntensity: v => { target = v },
     setMotion: on => { motion = on },
+    setStatic: on => { still = on; dirty = 1 },
     dispose: () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onMove)
