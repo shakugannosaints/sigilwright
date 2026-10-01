@@ -6,6 +6,10 @@ export const D = (x: DecimalSource): Decimal => new Decimal(x)
 
 export type NumberFormat = 'standard' | 'scientific' | 'chinese'
 
+/** Player's chosen notation; every formatter defaults to it so all displays agree. */
+let current: NumberFormat = 'standard'
+export function setNumberFormat(f: NumberFormat): void { current = f }
+export function numberFormatNow(): NumberFormat { return current }
 const EN_UNITS = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc']
 const ZH_UNITS = ['', '万', '亿', '兆', '京', '垓', '秭', '穰', '沟', '涧', '正', '载']
 
@@ -25,7 +29,7 @@ function plain(x: number, maxDigits = 2): string {
 }
 
 /** Format a value for display. `fine` keeps extra digits for small values (rates). */
-export function fmt(value: DecimalSource, format: NumberFormat = 'standard', fine = false): string {
+export function fmt(value: DecimalSource, format: NumberFormat = current, fine = false): string {
   const d = value instanceof Decimal ? value : new Decimal(value)
   if (d.isNan()) return '—'
   const neg = d.sign < 0
@@ -60,19 +64,19 @@ export function fmt(value: DecimalSource, format: NumberFormat = 'standard', fin
 }
 
 /** Multiplier text for a levelled upgrade: `×base^L`, exact at any level. */
-export function mulText(base: number, L: number): string {
+export function mulText(base: number, L: number, format: NumberFormat = current): string {
   const x = base ** L
-  if (Number.isFinite(x) && x < 1e15) return `×${Number(x.toPrecision(3))}`
-  return `×${fmt(Decimal.pow(base, L))}`
+  if (Number.isFinite(x) && x < 1e4) return `×${Number(x.toPrecision(3))}`
+  return `×${fmt(Decimal.pow(base, L), format)}`
 }
 
 /** Format a per-second rate. */
-export function fmtRate(value: DecimalSource, format: NumberFormat = 'standard'): string {
+export function fmtRate(value: DecimalSource, format: NumberFormat = current): string {
   return fmt(value, format, true)
 }
 
 /** Format a multiplier such as ×1.4. */
-export function fmtMul(v: DecimalSource, format: NumberFormat = 'standard'): string {
+export function fmtMul(v: DecimalSource, format: NumberFormat = current): string {
   const d = v instanceof Decimal ? v : new Decimal(v)
   if (d.gte(1e4)) return `×${fmt(d, format)}`
   const x = d.toNumber()
@@ -101,7 +105,7 @@ export function fmtDuration(ms: number): string {
  * texts built by content) with the player's number format: any number whose
  * magnitude reaches 1e4, written as digits or in JS exponent form, is replaced.
  */
-export function tidyNums(text: string, format: NumberFormat = 'standard'): string {
+export function tidyNums(text: string, format: NumberFormat = current): string {
   return text.replace(/\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi, m => {
     const v = Number(m)
     if (!Number.isFinite(v)) return fmt(new Decimal(m), format)

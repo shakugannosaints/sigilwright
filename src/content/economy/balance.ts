@@ -116,6 +116,8 @@ export const BAL = {
       k: { base: 60, growth: 4, eff: 0.02, max: 10 },
     },
     stars: [200, 600, 2e3, 6e3, 2e4, 6e4, 2e5, 1e6, 5e6, 2e7, 1e8, 1e9],
+    /** 元灵 (element familiar) star: priced like the clock star. */
+    elementStar: 6e3,
     crownStars: [3, 5, 8, 12, 18, 25, 35, 50, 70, 100],
     clockDrop: 0.95,
     trials: { light: 0.5, lines: 0.3, single: 1, ten: 2, circles: 1 },

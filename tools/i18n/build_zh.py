@@ -1100,5 +1100,10 @@ D.update({
  'about.sponsor': '在爱发电赞助',
  'flavor.about': '每一座法阵，都始于某人桌上的一张草稿。',
 })
+# R12 · element familiar
+D.update({
+ 'fam.element': '元灵', 'fam.element.desc': '自动购买元素升级，按所需占存量比例由低到高。点击切换。',
+ 'star2.aff': '元灵', 'star2.aff.desc': '唤醒使魔元灵：自动购买元素升级。',
+})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

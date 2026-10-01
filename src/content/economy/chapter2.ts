@@ -158,6 +158,7 @@ star('s2.fused', S2[2], ['s2.lens'], 640, 470, FUSED_ELEMENTS.map(e => sm('s2.fu
 star('s2.clock', S2[3], ['s2.k1'], 230, 400, [], ['familiar.clock'])
 star('s2.cap', S2[4], ['s2.k1'], 400, 350, [sm('s2.cap', 'capacity', 'add', 2)])
 star('s2.scribe', S2[5], ['s2.fused'], 600, 350, [], ['familiar.scribe'])
+star('s2.aff', C2.elementStar, ['s2.fused'], 790, 520, [], ['familiar.element'])
 star('s2.night', S2[6], ['s2.fused'], 770, 400, [sm('s2.night', 'offline.cap', 'add', 8)])
 star('s2.slot', S2[7], ['s2.cap', 's2.scribe'], 500, 250, [sm('s2.slot', 'slots', 'add', 1)])
 star('s2.k2', S2[8], ['s2.clock'], 190, 250, [sm('s2.k2', 'k', 'add', 0.05)])
@@ -219,6 +220,20 @@ defineFamiliar({
   },
 })
 
+defineFamiliar({
+  id: 'fam.element', nameKey: 'fam.element', descKey: 'fam.element.desc', grant: 'familiar.element',
+  // Each element upgrade has its own currency: buy the one that costs the smallest share of its stock first.
+  act: g => {
+    for (let guard = 0; guard < 60; guard++) {
+      const cands = R.upgrades.all()
+        .filter(u => u.group === 'element' && u.visible(g.state) && !g.upgradeMaxed(u.id))
+        .map(u => ({ id: u.id, cost: g.upgradeCost(u.id), have: g.state.res[u.currency] }))
+        .filter(c => c.have && c.have.gte(c.cost))
+        .sort((a, b) => a.cost.div(a.have!).cmp(b.cost.div(b.have!)))
+      if (!cands.length || !g.buyUpgrade(cands[0].id, true)) break
+    }
+  },
+})
 // ── Trials ──────────────────────────────────────────────────────
 const TR = C2.trials
 defineTrial({ id: 't.light', nameKey: 'trial.light', descKey: 'trial.light.desc', icon: 'capacity', order: 1, tier: 2, capacity: 4, kind: 'generator', ref: TR.light, reward: { stat: 'output.mul', coef: 0.3 } })
