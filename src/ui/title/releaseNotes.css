@@ -1,3 +1,5 @@
+.ts-top { position: sticky; top: 0; z-index: 2; flex-shrink: 0; display: flex; justify-content: flex-end; padding: 8px 18px; background: var(--bg-0); }
+.ts-settings { min-width: 80px; min-height: 44px; }
 .ts-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 530px); align-items: safe center; gap: clamp(24px, 4vw, 72px); width: min(1220px, 100%); margin: auto; padding: 32px 40px 20px; overflow-y: auto; }
 .title-screen .ts-foot { flex-shrink: 0; }
 .ts-layout .ts-center { min-width: 0; gap: 24px; }

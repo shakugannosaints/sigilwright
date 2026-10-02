@@ -70,6 +70,9 @@ export function Title() {
   }
   return (
     <div className="view title-screen">
+      <div className="ts-top">
+        <button className="btn ghost ts-settings" onClick={() => setModal({ kind: 'settings' })}><Icon name="settings" size={16} />{t('settings.title')}</button>
+      </div>
       <div className="ts-layout">
       <div className="ts-center">
         <Emblem />
@@ -102,7 +105,6 @@ export function Title() {
             <Icon name="trash" size={14} />{t('settings.reset')}
           </button>
         )}
-        <button className="btn ghost sm" onClick={() => setModal({ kind: 'settings' })}><Icon name="settings" size={14} />{t('settings.title')}</button>
       </div>
     </div>
   )
