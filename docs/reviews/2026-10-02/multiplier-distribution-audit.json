@@ -1,0 +1,281 @@
+{
+  "revision": "dc85ede6c5cc79d19931851f7c02aaaf1a4acd19",
+  "method": "Actual registered upgrade/star/node definitions; isolated static inputs; no save edited, no resource/unlock injection into a progression run.",
+  "upgrades": [
+    {
+      "id": "u.ink",
+      "L": 0,
+      "stat": "output.mul",
+      "currency": "mana",
+      "nextPrice": 15,
+      "before": 1,
+      "after": 1.5,
+      "gainPercent": 50,
+      "costPerOnePercent": 0.3
+    },
+    {
+      "id": "u.ink",
+      "L": 10,
+      "stat": "output.mul",
+      "currency": "mana",
+      "nextPrice": 9196,
+      "before": 6,
+      "after": 6.5,
+      "gainPercent": 8.333333333333325,
+      "costPerOnePercent": 1103.5200000000011
+    },
+    {
+      "id": "u.ink",
+      "L": 20,
+      "stat": "output.mul",
+      "currency": "mana",
+      "nextPrice": 5638496,
+      "before": 11,
+      "after": 11.5,
+      "gainPercent": 4.545454545454541,
+      "costPerOnePercent": 1240469.120000001
+    },
+    {
+      "id": "u.ink",
+      "L": 30,
+      "stat": "output.mul",
+      "currency": "mana",
+      "nextPrice": 3456999268,
+      "before": 16,
+      "after": 16.5,
+      "gainPercent": 3.125,
+      "costPerOnePercent": 1106239765.76
+    },
+    {
+      "id": "u.ink",
+      "L": 40,
+      "stat": "output.mul",
+      "currency": "mana",
+      "nextPrice": 2119509156808,
+      "before": 21,
+      "after": 21.5,
+      "gainPercent": 2.3809523809523725,
+      "costPerOnePercent": 890193845859.3632
+    },
+    {
+      "id": "u.ink",
+      "L": 60,
+      "stat": "output.mul",
+      "currency": "mana",
+      "nextPrice": 796722929474572400,
+      "before": 31,
+      "after": 31.5,
+      "gainPercent": 1.6129032258064502,
+      "costPerOnePercent": 493968216274235300
+    }
+  ],
+  "sameManaComparison": [
+    {
+      "ink": {
+        "id": "u.ink",
+        "L": 30,
+        "stat": "output.mul",
+        "currency": "mana",
+        "nextPrice": 3456999268,
+        "before": 16,
+        "after": 16.5,
+        "gainPercent": 3.125,
+        "costPerOnePercent": 1106239765.76
+      },
+      "deep": {
+        "id": "u.ink2",
+        "L": 0,
+        "stat": "output.mul",
+        "currency": "mana",
+        "nextPrice": 1000000000,
+        "before": 1,
+        "after": 1.1,
+        "gainPercent": 10.000000000000009,
+        "costPerOnePercent": 99999999.99999991
+      },
+      "inkCostPerPercentDivDeep": 11.062397657600009
+    },
+    {
+      "ink": {
+        "id": "u.ink",
+        "L": 40,
+        "stat": "output.mul",
+        "currency": "mana",
+        "nextPrice": 2119509156808,
+        "before": 21,
+        "after": 21.5,
+        "gainPercent": 2.3809523809523725,
+        "costPerOnePercent": 890193845859.3632
+      },
+      "deep": {
+        "id": "u.ink2",
+        "L": 4,
+        "stat": "output.mul",
+        "currency": "mana",
+        "nextPrice": 1296000000000,
+        "before": 1.4641000000000004,
+        "after": 1.6105100000000006,
+        "gainPercent": 10.000000000000009,
+        "costPerOnePercent": 129599999999.99988
+      },
+      "inkCostPerPercentDivDeep": 6.868779674840772
+    },
+    {
+      "ink": {
+        "id": "u.ink",
+        "L": 60,
+        "stat": "output.mul",
+        "currency": "mana",
+        "nextPrice": 796722929474572400,
+        "before": 31,
+        "after": 31.5,
+        "gainPercent": 1.6129032258064502,
+        "costPerOnePercent": 493968216274235300
+      },
+      "deep": {
+        "id": "u.ink2",
+        "L": 12,
+        "stat": "output.mul",
+        "currency": "mana",
+        "nextPrice": 2176782335999995600,
+        "before": 3.1384283767210026,
+        "after": 3.4522712143931034,
+        "gainPercent": 10.000000000000009,
+        "costPerOnePercent": 217678233599999360
+      },
+      "inkCostPerPercentDivDeep": 2.2692586580886185
+    }
+  ],
+  "resonance": [
+    {
+      "P": 10,
+      "k": 1.5,
+      "delta": 0.05,
+      "oldGainPercent": 25.892541179416728,
+      "currentGainPercent": 3.3333333333333437
+    },
+    {
+      "P": 100,
+      "k": 1.5,
+      "delta": 0.05,
+      "oldGainPercent": 41.25375446227544,
+      "currentGainPercent": 6.336614981727329
+    },
+    {
+      "P": 1000,
+      "k": 1.5,
+      "delta": 0.05,
+      "oldGainPercent": 58.48931924611136,
+      "currentGainPercent": 7.690054113387901
+    },
+    {
+      "P": 1000000,
+      "k": 1.5,
+      "delta": 0.05,
+      "oldGainPercent": 123.87211385683399,
+      "currentGainPercent": 8.925289044527807
+    }
+  ],
+  "capacity": [
+    {
+      "C": 8,
+      "delta": 1,
+      "overloadedEtaGainPercent": 26.5625,
+      "underCapacityFixedDrawingGainPercent": 0
+    },
+    {
+      "C": 32,
+      "delta": 1,
+      "overloadedEtaGainPercent": 6.34765625,
+      "underCapacityFixedDrawingGainPercent": 0
+    },
+    {
+      "C": 60,
+      "delta": 1,
+      "overloadedEtaGainPercent": 3.3611111111111036,
+      "underCapacityFixedDrawingGainPercent": 0
+    },
+    {
+      "C": 100,
+      "delta": 1,
+      "overloadedEtaGainPercent": 2.0100000000000007,
+      "underCapacityFixedDrawingGainPercent": 0
+    }
+  ],
+  "amplifier": [
+    {
+      "input": 50,
+      "m": 4,
+      "T": 100,
+      "nextT": 150,
+      "gainPercent": 0
+    },
+    {
+      "input": 100,
+      "m": 4,
+      "T": 100,
+      "nextT": 150,
+      "gainPercent": 0
+    },
+    {
+      "input": 200,
+      "m": 4,
+      "T": 100,
+      "nextT": 150,
+      "gainPercent": 30.000000000000004
+    },
+    {
+      "input": 1000,
+      "m": 4,
+      "T": 100,
+      "nextT": 150,
+      "gainPercent": 11.538461538461542
+    }
+  ],
+  "fusionRoutes": [
+    {
+      "stars": [],
+      "steamMultiplier": 1,
+      "fusionSteam": 100,
+      "geometricSteam": 100
+    },
+    {
+      "stars": [
+        "s2.fused"
+      ],
+      "steamMultiplier": 2,
+      "fusionSteam": 100,
+      "geometricSteam": 200
+    },
+    {
+      "stars": [
+        "s2.fused",
+        "c.fused"
+      ],
+      "steamMultiplier": 6,
+      "fusionSteam": 100,
+      "geometricSteam": 600
+    },
+    {
+      "stars": [
+        "s2.lens"
+      ],
+      "steamMultiplier": 1,
+      "fusionSteam": 150,
+      "geometricSteam": 100
+    }
+  ],
+  "startDust": {
+    "star": "c2.start",
+    "crownPrice": 460,
+    "grantedDust": 5000,
+    "initialFireLevelsAffordable": 2,
+    "fireMultiplier": 1.44,
+    "dustLeft": 2280
+  },
+  "limitations": [
+    "Marginal capacity examples hold geometry fixed and assume overload; they exclude the value of new constructions.",
+    "Costs in different currencies are not directly comparable.",
+    "Global progression and optimum reset strategy are not inferred from isolated percentage gains."
+  ]
+}
