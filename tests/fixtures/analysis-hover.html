@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>法阵分析悬停诊断</title></head>
+<body><div id="root"></div><script>
+const hoverStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => hoverStorage.get(key) ?? null,
+  setItem: (key, value) => hoverStorage.set(key, value),
+  removeItem: key => hoverStorage.delete(key),
+} });
+</script><script type="module" src="./analysis-hover.tsx"></script></body></html>
