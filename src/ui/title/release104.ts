@@ -3,7 +3,7 @@ export const RELEASE_104 = {
   tags: ['浮窗停驻', '星座形态', '精密工坊'],
   title: '1.0.4 更新',
   date: '2026.10.02',
-  intro: '浮窗停在出现的位置，慢慢移入也能查看和固定。第二至第四章拥有各自的星座形态，界面沿用新的暗色精密工坊外观。',
+  intro: '面筋（划掉）冕晶被怪兽吃掉了！ 别担心，怪兽已经被大魔法师抓走了。',
   community: '609375590',
   sections: [
     { id: 'studio-operations', title: '工坊管理与铭文编辑', icon: 'studio', items: [
