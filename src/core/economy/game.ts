@@ -713,7 +713,7 @@ export class Game {
   unityGain(): Decimal {
     const base = R.prestige.get('unity')?.gain(this.state, this.stats) ?? new Dec(0)
     const f = this.leySealFactor()
-    return f > 1 ? base.mul(f).floor() : base
+    return base.mul(f).floor()
   }
   // ── Ley map (chapter V) ──
   leyOpen(): boolean {

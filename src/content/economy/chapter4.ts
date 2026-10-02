@@ -91,8 +91,9 @@ definePrestigeLayer({
   canReset: s => s.ward >= 4 && s.life.crownTotal.gte(U.crown),
   gain: (s, stats) => {
     if (s.life.crownTotal.lt(U.crown)) return new Decimal(0)
-    const v = Math.floor((s.life.crownTotal.toNumber() / U.crown) ** U.pow * stats.get('seal.mul'))
-    return new Decimal(Number.isFinite(v) ? v : 0)
+    // Keep the fractional base until Game.unityGain applies the ley factor.
+    const v = s.life.crownTotal.div(U.crown).pow(U.pow).mul(stats.getD('seal.mul'))
+    return v.isFinite() ? v : new Decimal(0)
   },
   apply: (s, stats) => {
     const keepI = stats.get('keep.unity.skyI') > 0
@@ -108,13 +109,13 @@ definePrestigeLayer({
 
 /** Every seal ever earned strengthens every later cycle. */
 // Logarithmic in seals: matches the linear form near a dozen seals and keeps unity cycles from compounding.
-export const sealBonus = (seals: number) => {
-  const l = Math.log2(1 + C4.sealMul * seals)
+export const sealBonus = (seals: number | Decimal) => {
+  const l = new Decimal(seals).mul(C4.sealMul).add(1).log2().toNumber()
   return { output: 1 + 0.15 * l, dust: 1, crown: 1 }
 }
 Game.modHooks.push(g => {
-  const n = g.state.life.sealTotal?.toNumber?.() ?? 0
-  if (n <= 0) return []
+  const n = g.state.life.sealTotal ?? new Decimal(0)
+  if (n.lte(0)) return []
   const b = sealBonus(n)
   return [
     { stat: 'output.mul', op: 'mul', value: b.output, source: 'seal' },

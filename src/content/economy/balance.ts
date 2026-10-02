@@ -161,7 +161,7 @@ export const BAL = {
       spiral: { insight: 2e17, aether: 1.2e5 },
     },
     stars: [1e6, 2e6, 4e6, 8e6, 2e7, 4e7, 8e7, 2e8, 4e8, 8e8, 2e9, 4e9],
-    /** Unity (third reset): lifetime crowns ≥ crown, a curve generator with P ≥ designP. Seals = ⌊(crowns / crown)^pow⌋ × seal.mul. */
+    /** Unity: cycle crowns ≥ crown and curve contribution ≥ designP. Seals = floor((crowns / crown)^pow × seal.mul × ley factor). */
     unity: { crown: 1200, designP: 1, pow: 0.75 },
     /** From ward IV, crowns × (1 + crownCurveBonus·Q/(Q + crownCurveDiv)). */
     crownCurveDiv: 5,
