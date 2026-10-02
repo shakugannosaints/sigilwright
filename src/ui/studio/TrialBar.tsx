@@ -25,7 +25,7 @@ export function TrialBar({ id, res }: { id: string; res: TrialResult }) {
   const rewardNow = game.trialReward(id)
   const rewardNext = better ? game.trialReward(id, res.score) : rewardNow
   const rules: string[] = []
-  if (def.capacity !== undefined) rules.push(t('trial.rule.capacity', { n: def.capacity }))
+  rules.push(t('trial.rule.capacity', { n: def.capacity ?? 30 }))
   if (def.prims) rules.push(t('trial.rule.prims', { list: def.prims.map(p => t(R.primitives.get(p)?.nameKey ?? p)).join('、') }))
   if (def.maxShapes !== undefined) rules.push(t('trial.rule.shapes', { n: def.maxShapes }))
   if (def.cores !== undefined) rules.push(t('trial.rule.cores', { n: def.cores }))
@@ -77,7 +77,7 @@ export function TrialBar({ id, res }: { id: string; res: TrialResult }) {
 function ruleIssue(key: string) { return key.replace('trial.issue.', '') }
 function i2k(def: NonNullable<ReturnType<typeof R.trials.get>>, i: number) {
   const order: string[] = []
-  if (def.capacity !== undefined) order.push('capacity')
+  order.push('capacity')
   if (def.prims) order.push('prims')
   if (def.maxShapes !== undefined) order.push('shapes')
   if (def.cores !== undefined) order.push('cores')
