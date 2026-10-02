@@ -29,6 +29,35 @@ describe('chapter II rules', () => {
     expect(t1.cores.some(c => c.core.kind === 'derived')).toBe(false)
   })
 
+  it('retains existing interstices when an eighth rotated triangle exceeds 160 junctions', () => {
+    const ctx = defaultContext({ wardTier: 2, capacity: 100, precision: 0.02 })
+    let d = emptyDoc()
+    for (let i = 0; i < 7; i++) d = poly(d, 'tri', 0, 0, 1, P / 2 + i * P / 12)
+    const seven = analyze(d, ctx)
+    d = poly(d, 'tri', 0, 0, 1, P / 2 + 7 * P / 12)
+    const eight = analyze(d, ctx)
+    expect(seven.features.points.length).toBeLessThan(160)
+    expect(eight.features.points.length).toBeGreaterThan(160)
+    const derived = (a: ReturnType<typeof analyze>) => a.cores.filter(c => c.core.kind === 'derived').map(c => c.core)
+    expect(derived(seven).length).toBeGreaterThan(0)
+    expect(line(eight, 'core.interstice')!.count).toBeGreaterThanOrEqual(derived(seven).length)
+    for (const core of derived(seven)) {
+      expect(derived(eight).some(c => c.sides === core.sides
+        && Math.hypot(c.center.x - core.center.x, c.center.y - core.center.y) < 0.002
+        && Math.abs(c.circumR! - core.circumR!) < 0.002)).toBe(true)
+    }
+    expect(eight.output.water).toBeGreaterThan(0)
+  })
+
+  it('keeps hexagram interstices when circles add hundreds of unrelated junctions', () => {
+    let d = hexagram()
+    for (let i = 0; i < 24; i++) d = circle(d, 0.55 * Math.cos(i * P / 12), 0.55 * Math.sin(i * P / 12), 0.27)
+    const a = analyze(d, T2)
+    expect(a.features.points.length).toBeGreaterThan(160)
+    expect(a.cores.filter(c => c.core.kind === 'derived' && c.core.element === 'fire')).toHaveLength(6)
+    expect(a.cores.filter(c => c.core.kind === 'derived' && c.core.element === 'water')).toHaveLength(1)
+  })
+
   it('chamber rewards a core alone inside a circle', () => {
     const one = circle(poly(emptyDoc(), 'tri', 0, 0, 0.5), 0, 0, 0.5)
     expect(line(analyze(one, T2), 'st.chamber')?.count).toBe(1)

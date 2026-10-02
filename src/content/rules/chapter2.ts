@@ -15,19 +15,44 @@ const DERIVED: Record<number, { element: ElementId; rule: string; base: number }
   4: { element: 'earth', rule: 'core.square', base: 0.08 },
   6: { element: 'water', rule: 'core.hex', base: 0.06 },
 }
-const MAX_POINTS = 160
-
 interface Line { id: string; c: Curve }
 
 /** Every regular 3/4/6-gon whose vertices are junctions or shape vertices and whose edges lie on straight curves. */
 export function findInterstices(f: Features, sides: number[]): { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] {
   const tol = Math.max(f.tol * 2, 2e-3)
   const pts: V2[] = []
-  const addPt = (p: V2) => { if (!pts.some(q => dist(p, q) <= tol)) pts.push(p) }
-  // The existing point limit is monotone: stop collecting as soon as it is exceeded.
-  for (const j of f.points) { addPt(j.p); if (pts.length > MAX_POINTS) return [] }
-  for (const s of f.active) if (s.family !== 'circle') for (const v of s.geom.vertices) { addPt(v); if (pts.length > MAX_POINTS) return [] }
-  if (pts.length > MAX_POINTS || pts.length < 3) return []
+  // Reuse the spatial index for deduplication and polygon lookup. A dense drawing
+  // must not lose all derived cores merely because it crosses a point-count limit.
+  const buckets = new Map<string, number[]>()
+  const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
+  let indexed = Number.isFinite(tol)
+  const find = (p: V2) => {
+    const [x, y] = cell(p)
+    if (indexed && Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
+      let first = -1
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+        for (const i of buckets.get(`${x + dx},${y + dy}`) ?? [])
+          if ((first < 0 || i < first) && dist(p, pts[i]) <= tol) first = i
+      return first
+    }
+    for (let i = 0; i < pts.length; i++) if (dist(p, pts[i]) <= tol) return i
+    return -1
+  }
+  const addPt = (p: V2) => {
+    if (!cell(p).every(Number.isSafeInteger)) indexed = false
+    if (find(p) >= 0) return
+    const i = pts.length
+    pts.push(p)
+    if (indexed) {
+      const key = cell(p).join(',')
+      const bucket = buckets.get(key)
+      if (bucket) bucket.push(i)
+      else buckets.set(key, [i])
+    }
+  }
+  for (const j of f.points) addPt(j.p)
+  for (const s of f.active) if (s.family !== 'circle') for (const v of s.geom.vertices) addPt(v)
+  if (pts.length < 3) return []
   const lines: Line[] = []
   for (const s of f.active) for (const c of s.geom.curves) if (c.t !== 'circle') lines.push({ id: s.id, c })
   // Points on each straight curve → which point pairs share a line.
@@ -42,27 +67,6 @@ export function findInterstices(f: Features, sides: number[]): { sides: number; 
     }
   }
   const lineOf = (i: number, j: number) => share.get(Math.min(i, j) * N + Math.max(i, j))
-  const buckets = new Map<string, number[]>()
-  const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
-  const indexed = Number.isFinite(tol) && pts.every(p => cell(p).every(Number.isSafeInteger))
-  if (indexed) pts.forEach((p, i) => {
-    const key = cell(p).join(',')
-    const bucket = buckets.get(key)
-    if (bucket) bucket.push(i)
-    else buckets.set(key, [i])
-  })
-  const find = (p: V2) => {
-    const [x, y] = cell(p)
-    if (indexed && Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
-      let first = -1
-      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
-        for (const i of buckets.get(`${x + dx},${y + dy}`) ?? [])
-          if ((first < 0 || i < first) && dist(p, pts[i]) <= tol) first = i
-      return first
-    }
-    for (let i = 0; i < N; i++) if (dist(p, pts[i]) <= tol) return i
-    return -1
-  }
   const prims = f.active.filter(s => s.family === 'polygon' && s.geom.center)
   const out: { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] = []
   const seen = new Set<string>()
