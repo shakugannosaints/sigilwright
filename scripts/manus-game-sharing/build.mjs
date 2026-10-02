@@ -4,7 +4,7 @@ import { basename } from 'node:path'
 import { assembleThreejsShareSite, GameSharingValidationError } from './metadata.mjs'
 
 // Publication metadata is public project content; no runtime credentials are embedded here.
-const publicationOrigin = "https://sigilwright-curkhd8w.manus.game"
+const publicationOrigin = "https://sigilwright.manus.game"
 const outputDirectory = "dist"
 const projectTitle = "法阵工学 Sigilwright"
 // Run the original script through the invoking package manager, preserving argument quoting.
