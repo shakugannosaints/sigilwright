@@ -4,7 +4,7 @@ import { R } from '../../core/registry'
 import type { GuideCtx, GuideStepDef, GuideTip } from '../../core/guide/types'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
-import { game } from '../runtime'
+import { game, guideSaveKey } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { useStudio } from '../studio/studioStore'
 import { Icon } from '../kit/Icon'
@@ -13,8 +13,6 @@ import { guideFact, hasGuideFact, onGuideFact } from './facts'
 import { stagePos, stagesCompleted } from '../../core/guide/stages'
 import { designP } from '../../core/economy/game'
 import { fmtMul, fmtRate } from '../../core/math/format'
-
-const MIN_KEY = 'sigilwright.guide.min'
 
 function useGuideCtx(view: string): GuideCtx {
   const doc = useStudio(s => s.doc)
@@ -177,7 +175,7 @@ export function Guide() {
   const modal = useUI(s => s.modal)
   const enabled = useUI(s => s.settings.guide)
   const nf = useUI(s => s.settings.numberFormat)
-  const [min, setMin] = useState(() => localStorage.getItem(MIN_KEY) === '1')
+  const [min, setMin] = useState(() => localStorage.getItem(guideSaveKey()) === '1')
   const [hidden, setHidden] = useState<Set<string>>(() => new Set())
   const ctx = useGuideCtx(view)
   const { step, index, total, newly } = evaluate(ctx)
@@ -213,7 +211,7 @@ export function Guide() {
   }, [active])
   if (!active || !step) return null
 
-  const setMinP = (v: boolean) => { setMin(v); localStorage.setItem(MIN_KEY, v ? '1' : '0'); sfx('tap') }
+  const setMinP = (v: boolean) => { setMin(v); localStorage.setItem(guideSaveKey(), v ? '1' : '0'); sfx('tap') }
   const elsewhere = !!step.view && step.view !== view
   const tip: GuideTip | null = elsewhere
     ? { anchor: `nav-${step.view}`, key: 'guide.go', params: { view: t(`nav.${step.view}`) }, placement: 'bottom' }

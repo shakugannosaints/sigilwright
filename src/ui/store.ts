@@ -1,13 +1,13 @@
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer } from 'react'
-import { game, onGameReplaced } from './runtime'
-import { guideFact } from './guide/facts'
+import { game, onGameReplaced, onSaveSlotsChanged } from './runtime'
+import { clearGuideFacts, guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
 import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
-export type Modal = null | { kind: 'settings' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
+export type Modal = null | { kind: 'settings' } | { kind: 'save-slots' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
 
 export interface Settings {
   music: number
@@ -70,6 +70,8 @@ interface UIState {
   /** Navigation resumes the working canvas; explicit new/edit requests choose a canvas. */
   studioResume: boolean
   studioNonce: number
+  /** Remount view-local selections and history when another game is loaded. */
+  gameNonce: number
   codexFocus?: string
   libraryQuery: LibraryQuery
   setLibraryQuery(p: Partial<LibraryQuery>): void
@@ -92,6 +94,7 @@ export const useUI = create<UIState>((set, get) => ({
   settings: loadSettings(),
   toasts: [],
   studioNonce: 0,
+  gameNonce: 0,
   studioResume: true,
   libraryQuery: defaultLibraryQuery(),
   setLibraryQuery: p => set(s => ({ libraryQuery: { ...s.libraryQuery, ...p } })),
@@ -126,6 +129,12 @@ export function useGameChange(): number {
   return n
 }
 
+/** Refresh the manager and title when slot selection or metadata changes. */
+export function useSaveSlotsChange(): void {
+  const [, bump] = useReducer((x: number) => x + 1, 0)
+  useEffect(() => onSaveSlotsChanged(bump), [])
+}
+
 /** Re-render at a fixed rate while mounted (for live numbers). */
 export function useTicker(hz = 8): number {
   const [n, bump] = useReducer((x: number) => x + 1, 0)
@@ -139,3 +148,12 @@ export function useTicker(hz = 8): number {
 setNumberFormat(useUI.getState().settings.numberFormat)
 useUI.subscribe(s => setNumberFormat(s.settings.numberFormat))
 export const numberFormat = () => useUI.getState().settings.numberFormat
+
+onGameReplaced(() => {
+  clearGuideFacts()
+  useUI.setState(s => ({
+    view: 'title', prevView: 'blueprint', modal: null, toasts: [],
+    studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1,
+    gameNonce: s.gameNonce + 1, codexFocus: undefined, libraryQuery: defaultLibraryQuery(),
+  }))
+})

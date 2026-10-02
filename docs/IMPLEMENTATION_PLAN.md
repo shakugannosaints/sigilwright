@@ -120,6 +120,7 @@ docs/                      设计方案、决策、进度、平衡记录
 
 - 当前版本是浏览器游戏《法阵工学》：入口 `src/main.ts`，外壳 `src/ui/App.tsx`，运行时与本地存档接线 `src/ui/runtime.ts`，界面状态 `src/ui/store.ts`。上文目录与 20 Hz Tick 属于最初计划；当前 Tick 为 10 Hz。
 - `Game` 位于 `src/core/economy/game.ts`，管理经济、阵图、蓝图与地脉；内容统一经 `src/content/index.ts` 注册，核心层保持独立于界面。存档只序列化游戏状态，渲染缓存留在界面层。
+- 三个存档位由 `core/save/slots.ts` 管理：位 1 保留原键 `sigilwright.save.v1`，位 2/3 为 `sigilwright.save.slot2.v1` / `sigilwright.save.slot3.v1`；名称和最后选中位置独立于 GameState，导出仍是当前档的 `SW1.` 格式。每个页面缓存自身活动位，其他标签页改选位置不会重定向本页自动保存。`runtime.switchSaveSlot` 先解析目标、保存来源，再持久化目标和位置，成功后替换 Game 并处理该档离线区间；读档异常保留原串并暂停覆写，写入异常中止切换。替换 Game 会清理界面历史、草稿会话、临时教程事实和旧离线报告；App 按 `gameNonce` 重建各视图。教程收起状态单独按存档位保存，音量和显示设置通用。删除当前档暂停卸载保存后重载，删除非当前档只清理目标键。回归见 `tests/save-slots.test.ts`；`/tests/fixtures/save-slots.html` 使用带前缀的 sessionStorage，复用真实 App 并可刷新验证，隔离玩家存档。
 - 阵图库筛选保存在 `useUI.libraryQuery`，切换页面或桌面/手机布局时保留，不写入游戏存档。分类与元素条件交集，多选元素按产出任一项匹配。生成阵排序使用 `designRate` 的单实例当前每秒总产出，以 Decimal 比较大数；增幅阵按 `analysis.m` 排序。全部分类时生成阵在前、增幅阵在后，各自在组内排序，同值保持保存顺序。筛选排序只派生视图，不改 `designOrder`；回归见 `tests/libraryQuery.test.ts`。
 - 玫瑰线的 `n` 始终表示实际瓣数，沿 `petalOf` 使用的局部余弦逐瓣采样。不要恢复全局有符号余弦绘法，它会将 6/10 瓣折叠成 3/5 瓣。既有阵图保留参数并按修正几何重新解析，6/10 瓣阵图的交点、锚定和阵效可能随之改变。`AnalysisLine` 保留生成产出 `mul`、增幅 `ampMul` 和吞吐 `tMul` 三个渠道；界面按法阵类型显示，增幅阵引线显示吞吐倍率。回归见 `tests/rose-lead.test.ts`。
 - 界面术语以 `src/i18n/zh-CN.json` 为准：几何评分叫“阵效 P”，图形开销叫“负荷”，容纳上限叫“承载”；蓝图并行法阵数量叫“阵位”，阵位图上的直线叫“地脉”；重置层为“重铸 / 升阶 / 归一”，货币为“星尘 / 冕晶 / 律印”；研究分支为“图元 / 体系 / 制图 / 精研”。铭文是文字内容，铭环是铭文所在的环。

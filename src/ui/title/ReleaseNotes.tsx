@@ -39,6 +39,7 @@ export function ReleaseNotes() {
       </section>)}
       <p className="release-save-note"><Icon name="save" size={16} /><span>{release.saveNote}</span></p>
     </div>
+    <div className="release-play-tip"><Icon name="computer" size={17} /><span>推荐使用电脑游玩</span></div>
     <footer className="release-community">
       <div><span className="release-community-label">交流构图 · 反馈建议</span><div className="release-group">QQ群 <strong className="mono">{release.community}</strong></div></div>
       <button className="btn ghost sm" onClick={copyGroup} aria-label="复制 QQ 群号">{copyState === 'copied' ? '已复制' : '复制群号'}<Icon name={copyState === 'copied' ? 'check' : 'copy'} size={14} /></button>

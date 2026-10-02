@@ -32,6 +32,7 @@ export function useGameToasts(): void {
         sfx('discover')
       }
       offs = [
+        () => { window.clearTimeout(flushT); batch = [] },
         game.bus.on('rule:mastered', ({ rule, via }) => {
           if (via !== 'explore') return
           batch.push(rule)

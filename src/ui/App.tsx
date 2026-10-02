@@ -4,7 +4,7 @@ import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
 import { useEffect } from 'react'
 import { useUI } from './store'
-import { applyOffline, onOfflineReport, startLoop, type OfflineReport } from './runtime'
+import { applyOffline, onGameReplaced, onOfflineReport, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
@@ -48,7 +48,8 @@ function useShellEffects() {
     const r = applyOffline()
     if (r && Object.keys(r.gains).length) showReport(r)
     const offR = onOfflineReport(showReport)
-    return offR
+    const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null) })
+    return () => { offR(); offReplace() }
   }, [])
 
   useEffect(() => {
@@ -88,11 +89,12 @@ export function App() {
   useShellEffects()
   useGameToasts()
   const view = useUI(s => s.view)
+  const gameNonce = useUI(s => s.gameNonce)
   const mobile = useDevice(d => d.mobile)
   return (
     <div className={`app-root view-${view}`}>
       {view !== 'title' && <TopBar />}
-      <main className="app-main">
+      <main className="app-main" key={`view-${gameNonce}`}>
         {view === 'title' && <Title />}
         {view === 'blueprint' && <Blueprint />}
         {view === 'studio' && <Studio />}
@@ -102,11 +104,11 @@ export function App() {
         {view === 'stars' && <Stars />}
       </main>
       {mobile && view !== 'title' && <BottomNav />}
-      <Guide />
+      <Guide key={`guide-${gameNonce}`} />
       <PinPill />
       <Toasts />
-      <WardRite />
-      <ContextMenuHost />
+      <WardRite key={`ward-${gameNonce}`} />
+      <ContextMenuHost key={`context-${gameNonce}`} />
       <Modals />
       <TipLayer />
     </div>

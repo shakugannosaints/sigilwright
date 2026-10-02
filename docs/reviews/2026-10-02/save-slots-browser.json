@@ -1,0 +1,76 @@
+{
+  "afterReload": {
+    "active": 3,
+    "mana": "333",
+    "draft": "草稿 3",
+    "slots": [
+      {
+        "id": 1,
+        "mana": "111",
+        "draft": "原有草稿",
+        "shapes": 1
+      },
+      {
+        "id": 2,
+        "mana": "222",
+        "draft": "草稿 2",
+        "shapes": 1
+      },
+      {
+        "id": 3,
+        "mana": "333",
+        "draft": "草稿 3",
+        "shapes": 2
+      }
+    ]
+  },
+  "afterInactiveDelete": {
+    "active": 3,
+    "mana": "333",
+    "draft": "草稿 3",
+    "slots": [
+      {
+        "id": 1,
+        "mana": "111",
+        "draft": "原有草稿",
+        "shapes": 1
+      },
+      {
+        "id": 2,
+        "mana": null,
+        "draft": null,
+        "shapes": 0
+      },
+      {
+        "id": 3,
+        "mana": "333",
+        "draft": "草稿 3",
+        "shapes": 2
+      }
+    ]
+  },
+  "afterActiveDelete": {
+    "active": 3,
+    "mana": "0",
+    "slots": [
+      {
+        "id": 1,
+        "mana": "111",
+        "draft": "原有草稿",
+        "shapes": 1
+      },
+      {
+        "id": 2,
+        "mana": null,
+        "draft": null,
+        "shapes": 0
+      },
+      {
+        "id": 3,
+        "mana": null,
+        "draft": null,
+        "shapes": 0
+      }
+    ]
+  }
+}

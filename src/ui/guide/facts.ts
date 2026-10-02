@@ -10,6 +10,11 @@ export function guideFact(name: string): void {
 
 export const hasGuideFact = (name: string): boolean => facts.has(name)
 
+export function clearGuideFacts(): void {
+  facts.clear()
+  for (const l of listeners) l()
+}
+
 export function onGuideFact(fn: () => void): () => void {
   listeners.add(fn)
   return () => listeners.delete(fn)

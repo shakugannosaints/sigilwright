@@ -6,12 +6,13 @@ import { fmt, fmtDuration } from '../../core/math/format'
 import { exportDesign, exportSave, importDesign, importSave } from '../../core/save/save'
 import { Game } from '../../core/economy/game'
 import { t } from '../../i18n'
-import { game, replaceGame, saveNow, wipeSave, type OfflineReport } from '../runtime'
+import { activeSaveSlot, canPlaySave, game, replaceGame, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { useUI, type Settings } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
+import { SaveSlotsPanel } from './SaveSlots'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
@@ -125,11 +126,13 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
       )}
       {tab === 'save' && (
         <div className="set-sec">
+          <div className="eyebrow">{t('settings.slots.title')}</div>
+          <SaveSlotsPanel />
           <div className="eyebrow">{t('settings.export')}</div>
           <div className="set-code">
             <textarea className="field code" readOnly value={exportText} placeholder={t('settings.export.placeholder')} onFocus={e => e.target.select()} />
             <div className="set-code-acts">
-              <button className="btn" onClick={() => { saveNow(); const c = exportSave(game.state); setExportText(c); void navigator.clipboard?.writeText(c).catch(() => undefined); toast({ tone: 'plain', titleKey: 'settings.export.done' }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
+              <button className="btn" disabled={!canPlaySave()} onClick={() => { saveNow(); const c = exportSave(game.state); setExportText(c); void navigator.clipboard?.writeText(c).catch(() => undefined); toast({ tone: 'plain', titleKey: 'settings.export.done' }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
             </div>
           </div>
           <div className="eyebrow">{t('settings.import')}</div>
@@ -139,17 +142,14 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
               <button className="btn" disabled={!importText.trim()} onClick={() => {
                 try {
                   const st = importSave(importText.trim())
-                  setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', confirmKey: 'settings.import.do', onConfirm: () => { replaceGame(new Game(st)); toast({ tone: 'gold', titleKey: 'settings.import.done' }) } })
+                  setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', params: { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) }, confirmKey: 'settings.import.do', onConfirm: () => {
+                    const ok = replaceGame(new Game(st))
+                    toast({ tone: ok ? 'gold' : 'plain', titleKey: ok ? 'settings.import.done' : 'settings.slots.storage' })
+                  } })
                 } catch { setImportErr(true) }
               }}><Icon name="import" size={14} />{t('settings.import.do')}</button>
               {importErr && <span className="warn">{t('settings.import.bad')}</span>}
             </div>
-          </div>
-          <div className="eyebrow">{t('settings.reset')}</div>
-          <div className="set-foot">
-            <button className="btn danger" onClick={() => setModal({ kind: 'confirm', titleKey: 'settings.reset', bodyKey: 'settings.reset.body', confirmKey: 'settings.reset.do', danger: true, onConfirm: () => { wipeSave(); useUI.getState().setView('title') } })}>
-              <Icon name="trash" size={14} />{t('settings.reset.do')}
-            </button>
           </div>
         </div>
       )}
@@ -346,6 +346,7 @@ export function Modals() {
   if (!m) return null
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} />
+  if (m.kind === 'save-slots') return <Shell title={t('settings.slots.title')} onClose={close} wide><SaveSlotsPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <ShareModal designId={m.designId} onClose={close} />
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
