@@ -1038,6 +1038,7 @@ D.update({
  'cmd.turn': '整体旋转选中图形（a=角度，可用 x= y= 指定中心）',
  'cmd.scale': '整体缩放选中图形（f=倍率，可用 x= y= 指定中心）',
  'cmd.msg.scale': '倍率需为正数',
+ 'cmd.msg.failed': '执行遇到异常，请重试。',
 })
 # R11 · ring inscription (铭环)
 D.update({

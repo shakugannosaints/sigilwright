@@ -13,6 +13,8 @@ export interface CommandEnv {
   selection: string[]
   unlocked(kind: 'prim' | 'construct', id: string): boolean
   num(src: string): number | undefined
+  /** Optional test input handler; deliberately absent from the command registry. */
+  runTestCode?(src: string): boolean
 }
 
 export interface CommandResult {

@@ -135,6 +135,7 @@
  "cmd.move": "平移图形",
  "cmd.msg.added": "已添加 #{seq}",
  "cmd.msg.constructed": "已构造 {count} 个图形",
+ "cmd.msg.failed": "执行遇到异常，请重试。",
  "cmd.msg.fits": "{name}适用于所选之外的图形类型",
  "cmd.msg.pick": "请先选择图形，或以 #n 指定",
  "cmd.msg.research": "研究「{name}」后可用",

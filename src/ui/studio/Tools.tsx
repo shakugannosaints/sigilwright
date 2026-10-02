@@ -8,7 +8,8 @@ import { detachShapes, setGuide, updateShape } from '../../core/sigil/ops'
 import { runCommand, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
 import { t } from '../../i18n'
-import { game } from '../runtime'
+import { game, saveNow } from '../runtime'
+import { executeTestCode } from '../../content/testing/cheats'
 import { useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
@@ -393,6 +394,11 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
       selection: st.selection,
       unlocked: (k, id) => game.isUnlocked(k, id),
       num: s => tryEvaluate(s),
+      runTestCode: code => {
+        if (!executeTestCode(game, code)) return false
+        saveNow()
+        return true
+      },
     })
     if (r.doc) { st.commit(r.doc, r.select ?? st.selection); sfx('place', { tone: 5 }) }
     else if (r.select) st.select(r.select)

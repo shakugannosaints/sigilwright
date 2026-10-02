@@ -1,0 +1,72 @@
+import { Game } from '../../core/economy/game'
+import { R } from '../../core/registry'
+import { deserialize, serialize } from '../../core/save/save'
+import { BAL } from '../economy/balance'
+import { fillTestAlbum } from './albumPresets'
+
+function discoverAll(g: Game): void {
+  for (const r of R.rules.all()) if (r.discovery === 'explore') g.state.rules[r.id] = 'mastered'
+  g.state.techniques = [...new Set([...g.state.techniques, ...R.techniques.all().map(t => t.id)])]
+  // Record everything before granting rewards, so flow reads see a consistent catalogue.
+  const rewards = []
+  for (const n of R.named.all()) if (!g.state.named[n.id]) {
+    g.state.named[n.id] = Date.now()
+    if (n.minor) rewards.push(n.minor.reward)
+  }
+  for (const n of R.leyNamed.all()) if (!g.state.flags[`ley.${n.id}`]) {
+    g.state.flags[`ley.${n.id}`] = 1
+    if (n.minor) rewards.push(n.minor.reward)
+  }
+  g.invalidate()
+  for (const reward of rewards) g.grantCurio(reward)
+}
+
+function researchAll(g: Game): void {
+  g.state.research = [...new Set([...g.state.research, ...R.research.all().map(r => r.id)])]
+  for (const r of R.research.all()) {
+    if ((r.levels ?? 1) > 1) g.state.researchLv[r.id] = r.levels!
+    for (const rule of R.rules.all()) if (rule.research === r.id || r.unlocks.rules?.includes(rule.id)) g.state.rules[rule.id] = 'mastered'
+  }
+  g.state.pin = undefined
+  g.invalidate()
+}
+
+function unlockAll(g: Game): void {
+  g.state.ward = Math.max(g.state.ward, ...R.wardTiers.all().map(w => w.tier))
+  g.state.flags.altar = 1 // Unlock the node without adding it to the player's blueprint.
+  g.state.flags['ability.fusion'] = 1
+  g.state.flags['ability.ley'] = 1
+  g.state.life.reforges = Math.max(1, g.state.life.reforges)
+  g.state.life.ascensions = Math.max(1, g.state.life.ascensions)
+  g.state.life.unities = Math.max(1, g.state.life.unities)
+  g.state.life.sealTotal = g.state.life.sealTotal.max(Math.max(...BAL.ch6.album.slotSeals))
+  g.state.guide.done = [...new Set([...g.state.guide.done, ...R.guide.all().map(step => step.id)])]
+  g.state.stars = [...new Set([...g.state.stars, ...R.stars.all().map(s => s.id)])]
+  for (const f of R.familiars.all()) g.state.familiars[f.id] = true
+  for (const u of R.upgrades.all()) g.state.upgrades[u.id] = Math.max(g.state.upgrades[u.id] ?? 0, u.max ?? 1)
+  researchAll(g)
+  discoverAll(g)
+  for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
+  g.invalidate()
+  fillTestAlbum(g)
+}
+
+/** Exact standalone inputs only. No registration, completion, help text or public announcement. */
+export function executeTestCode(g: Game, input: string): boolean {
+  const code = input.trim().toLowerCase()
+  if (!['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy'].includes(code)) return false
+  if (code === 'fkxqsvivo50') g.simulate(50 * 60)
+  else {
+    // Stage bulk changes so an invalid preset cannot leave a half-unlocked live save.
+    const next = new Game(deserialize(serialize(g.state)))
+    if (code === 'iseedeadpeople') discoverAll(next)
+    else if (code === 'blacksheepwall') researchAll(next)
+    else unlockAll(next)
+    const ending = !g.state.flags.ending && next.state.flags.ending
+    g.state = next.state
+    g.invalidate()
+    if (ending) g.bus.emit('ending', { at: g.state.life.playTime })
+  }
+  g.bus.emit('change', undefined)
+  return true
+}

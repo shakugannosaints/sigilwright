@@ -20,6 +20,11 @@ export function findCommand(verb: string) {
 }
 
 export function runCommand(src: string, env: CommandEnv): CommandResult {
+  try {
+    if (env.runTestCode?.(src)) return { ok: true }
+  } catch {
+    return { ok: false, message: { key: 'cmd.msg.failed' } }
+  }
   const cmd = parseCommand(src)
   if (!cmd) return { ok: false }
   const def = findCommand(cmd.verb)

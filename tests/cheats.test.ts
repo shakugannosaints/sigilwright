@@ -1,0 +1,113 @@
+import { describe, expect, it, vi } from 'vitest'
+import '../src/content'
+import { Game, designP } from '../src/core/economy/game'
+import { R } from '../src/core/registry'
+import { emptyDoc } from '../src/core/sigil/types'
+import { addShape } from '../src/core/sigil/ops'
+import { deserialize, serialize } from '../src/core/save/save'
+import { runCommand, suggest } from '../src/core/commands/parse'
+import { executeTestCode } from '../src/content/testing/cheats'
+import * as albumPresets from '../src/content/testing/albumPresets'
+import { albumSignature, albumThreshold, endingReached } from '../src/content/economy/chapter6'
+
+const run = (g: Game, code: string) => runCommand(code, {
+  doc: emptyDoc(), selection: [], unlocked: (k, id) => g.isUnlocked(k, id), num: Number,
+  runTestCode: input => executeTestCode(g, input),
+})
+
+describe('hidden console test inputs', () => {
+  it('never lists test inputs in the registry or autocomplete, and requires an exact input', () => {
+    for (const code of ['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy']) {
+      expect(suggest(code.slice(0, 4))).toEqual([])
+      expect(R.commands.all().some(c => c.verbs.includes(code))).toBe(false)
+      const g = new Game(), before = serialize(g.state)
+      expect(run(g, code + ' extra').ok).toBe(false)
+      expect(serialize(g.state)).toBe(before)
+    }
+  })
+  it('advances exactly 50 minutes with the same settlement as normal offline simulation', () => {
+    const g = new Game()
+    const id = g.createDesign('test', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.8, rot: Math.PI / 2 }).doc)
+    const node = g.addNode('sigil', 0, 0, id)!
+    expect(g.connect(node, 'fire', 'n1', 'in')).toBeTruthy()
+    const expected = new Game(deserialize(serialize(g.state)))
+    expected.simulate(3000)
+    expect(run(g, ' FKXQSVIVO50 ').ok).toBe(true)
+    expect(g.state.life.playTime).toBe(3000)
+    expect(g.state.run.time).toBe(expected.state.run.time)
+    for (const id of Object.keys(expected.state.res)) expect(g.state.res[id].eq(expected.state.res[id])).toBe(true)
+    expect(g.state.res.mana.gt(0)).toBe(true)
+  })
+  it('discovers every figure, ley configuration, exploration rule and technique only once', () => {
+    const g = new Game(), blueprint = JSON.stringify(g.state.blueprint)
+    expect(run(g, 'iseedeadpeople').ok).toBe(true)
+    expect(R.named.all().every(n => g.state.named[n.id])).toBe(true)
+    expect(R.leyNamed.all().every(n => g.state.flags[`ley.${n.id}`])).toBe(true)
+    expect(R.rules.all().filter(r => r.discovery === 'explore').every(r => g.state.rules[r.id] === 'mastered')).toBe(true)
+    expect(R.techniques.all().every(t => g.hasTechnique(t.id))).toBe(true)
+    expect(g.state.ward).toBe(1)
+    expect(g.state.research).toEqual([])
+    expect(JSON.stringify(g.state.blueprint)).toBe(blueprint)
+    const upgrades = { ...g.state.upgrades }, res = { ...g.state.res }
+    run(g, 'iseedeadpeople')
+    expect(g.state.upgrades).toEqual(upgrades)
+    for (const id of Object.keys(res)) expect(g.state.res[id].eq(res[id])).toBe(true)
+  })
+  it('finishes all research including deepening without charging resources or advancing chapters', () => {
+    const g = new Game(), blueprint = JSON.stringify(g.state.blueprint)
+    run(g, 'blacksheepwall')
+    expect(R.research.all().every(r => g.researchMaxed(r.id))).toBe(true)
+    expect(R.rules.all().filter(r => r.discovery === 'research').every(r => g.state.rules[r.id] === 'mastered')).toBe(true)
+    expect(g.state.ward).toBe(1)
+    expect(g.state.named).toEqual({})
+    expect(JSON.stringify(g.state.blueprint)).toBe(blueprint)
+    expect(Object.values(g.state.res).every(v => v.eq(0))).toBe(true)
+  })
+  it('keeps the live save intact if preset validation fails', () => {
+    const g = new Game(), before = serialize(g.state)
+    const preset = vi.spyOn(albumPresets, 'fillTestAlbum').mockImplementationOnce(() => { throw new Error('invalid preset') })
+    try {
+      expect(run(g, 'whosyourdaddy').ok).toBe(false)
+      expect(serialize(g.state)).toBe(before)
+    } finally { preset.mockRestore() }
+  })
+  it.each([0, 1e30])('completes a genuine preset album with trial record %s, retaining the blueprint and library', record => {
+    const g = new Game()
+    g.state.trials['t.nest'] = record
+    g.invalidate()
+    const did = g.createDesign('existing', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.7, rot: 0.2 }).doc)
+    const node = g.addNode('sigil', 17, 29, did)!
+    expect(g.connect(node, 'fire', 'n1', 'in')).toBeTruthy()
+    const blueprint = JSON.stringify(g.state.blueprint), oldDoc = JSON.stringify(g.state.designs[did].doc)
+    let endings = 0
+    g.bus.on('ending', () => endings++)
+    expect(run(g, 'whosyourdaddy').ok).toBe(true)
+    expect(g.state.flags.ending).toBe(1)
+    expect(g.state.trials['t.nest']).toBe(record)
+    expect(endingReached(g.state.album)).toBe(true)
+    expect(JSON.stringify(g.state.blueprint)).toBe(blueprint)
+    expect(JSON.stringify(g.state.designs[did].doc)).toBe(oldDoc)
+    expect(R.research.all().every(r => g.researchMaxed(r.id))).toBe(true)
+    expect(R.stars.all().every(s => g.state.stars.includes(s.id))).toBe(true)
+    expect(R.primitives.all().every(p => g.isUnlocked('prim', p.id))).toBe(true)
+    expect(R.constructs.all().every(c => g.isUnlocked('construct', c.id))).toBe(true)
+    expect(R.nodes.all().every(n => g.isUnlocked('node', n.id))).toBe(true)
+    expect(R.trials.all().every(t => g.trialOpen(t.id))).toBe(true)
+    for (const [i, entry] of g.state.album.entries()) {
+      const a = g.analyzeDoc(entry.doc, entry.did)
+      expect(albumSignature(a)).toEqual(entry.sig)
+      expect(designP(a)).toBeCloseTo(entry.P)
+      expect(entry.named).toEqual(a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id))
+      expect(entry.sig).toHaveLength(3)
+      expect(entry.P).toBeGreaterThanOrEqual(albumThreshold(i))
+      for (const other of g.state.album.slice(0, i)) expect(entry.sig.filter(r => other.sig.includes(r)).length).toBeLessThanOrEqual(1)
+    }
+    const restored = new Game(deserialize(serialize(g.state)))
+    expect(endingReached(restored.state.album)).toBe(true)
+    expect(JSON.stringify(restored.state.blueprint)).toBe(blueprint)
+    const count = g.state.designOrder.length
+    run(g, 'whosyourdaddy')
+    expect(g.state.designOrder).toHaveLength(count)
+    expect(endings).toBe(1)
+  })
+})
