@@ -33,6 +33,17 @@ function readyRun() {
 }
 readyRun()
 
+function readyResearch() {
+  game.state.research = []
+  game.state.researchLv = {}
+  game.state.researchHistory = []
+  game.state.rules['st.incircle'] = 'mastered'
+  for (const id of Object.keys(game.state.res)) game.state.res[id] = new Decimal(1e30)
+  game.research('r.d.incircle')
+  game.setFamiliarEnabled('fam.scribe', true)
+  game.invalidate('stats')
+}
+
 function Fixture() {
   useGameChange()
   useTicker(2)
@@ -44,6 +55,7 @@ function Fixture() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '16px 0' }}>
           <button className="btn" onClick={() => { game.tick(0.5); game.invalidate('flow') }}>推进一次</button>
           <button className="btn" onClick={readyRun}>准备可升阶轮次</button>
+          <button className="btn" onClick={readyResearch}>准备书灵研究</button>
           <button className="btn" onClick={() => {
             game.ascend()
             game.state.res.stardust = new Decimal(1e10)
@@ -62,6 +74,11 @@ function Fixture() {
           升阶次数: game.state.life.ascensions,
           本轮魔力: game.state.run.manaTotal.toString(),
           钟灵峰值: game.state.run.clockPeakLg ?? null,
+          书灵开启: game.familiarEnabled('fam.scribe'),
+          只研究已点科技: game.state.automation.scribeOnlyKnown,
+          内切精研等级: game.researchLevel('r.d.incircle'),
+          方形科技已研究: game.hasResearch('r.square'),
+          研究历史: game.state.researchHistory,
         }, null, 2)}</pre>
       </section>
       <div style={{ display: 'flex', height: 'min(650px, 90vh)', maxWidth: '100%' }}><Upgrades /></div>

@@ -205,7 +205,7 @@ defineFamiliar({
   id: 'fam.scribe', nameKey: 'fam.scribe', descKey: 'fam.scribe.desc', grant: 'familiar.scribe',
   // Researches whatever is ready and affordable, cheapest first.
   act: g => {
-    const ready = R.research.all().filter(r => g.researchReady(r.id))
+    const ready = R.research.all().filter(r => g.researchReady(r.id) && (!g.state.automation.scribeOnlyKnown || g.hasResearched(r.id)))
       .map(r => ({ id: r.id, cost: g.researchCost(r.id).insight ?? new Decimal(0) }))
       .sort((a, b) => a.cost.cmp(b.cost))
     for (const r of ready) g.research(r.id)

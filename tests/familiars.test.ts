@@ -34,12 +34,14 @@ describe('saved familiar preferences', () => {
     expect(g.familiarEnabled(id)).toBe(false)
   })
 
-  it.each(['reforge', 'ascend', 'unify'] as const)('%s retains on/off preferences and protection through a save and relighting', reset => {
+  it.each(['reforge', 'ascend', 'unify'] as const)('%s retains familiar preferences and research history through a save and relighting', reset => {
     const g = new Game()
     g.state.ward = 4
     g.state.stars = R.stars.all().filter(s => s.sky !== 'crown').map(s => s.id)
     g.state.research = R.research.all().filter(r => r.branch !== 'deepen').map(r => r.id)
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+    g.state.res.insight = new Decimal(1e100)
+    expect(g.research('r.d.incircle')).toBe(true)
     g.state.upgrades['u.capacity'] = 24
     g.state.life.crownTotal = new Decimal(BAL.ch4.unity.crown * 4)
     g.state.run.manaTotal = ascendManaCost(g.state.life.crownTotal).mul(100)
@@ -47,20 +49,29 @@ describe('saved familiar preferences', () => {
     g.state.run.clockPeakLg = 100
     g.createDesign('Reuleaux', R.named.must('named.reuleaux').sample!())
     for (const [i, f] of R.familiars.all().entries()) g.setFamiliarEnabled(f.id, i % 2 === 0)
-    g.setAutomation({ clockProtectAscend: false })
+    g.setAutomation({ clockProtectAscend: false, scribeOnlyKnown: true })
     const prefs = { ...g.state.familiars }
     expect(g[reset]().gt(0)).toBe(true)
     expect(g.state.familiars).toEqual(prefs)
     expect(g.state.run.clockPeakLg).toBeUndefined()
+    expect(g.state.researchHistory).toContain('r.d.incircle')
 
     const back = new Game(importSave(exportSave(g.state)))
     expect(back.state.familiars).toEqual(prefs)
     expect(back.state.automation.clockProtectAscend).toBe(false)
+    expect(back.state.automation.scribeOnlyKnown).toBe(true)
+    expect(back.hasResearched('r.d.incircle')).toBe(true)
     back.state.res.stardust = new Decimal(1e10)
     back.state.res.crown = new Decimal(1e10)
     for (const sky of ['I', 'II', 'crown'] as const) back.lightAll(sky)
     for (const f of R.familiars.all()) expect(back.hasGrant(f.grant)).toBe(true)
     expect(back.state.familiars).toEqual(prefs)
+    back.setFamiliarEnabled('fam.scribe', true)
+    back.state.res.insight = new Decimal(1e100)
+    const level = back.researchLevel('r.d.incircle')
+    back.tick(0.5)
+    expect(back.researchLevel('r.d.incircle')).toBe(level + 1)
+    expect(back.hasResearch('r.d.rotation')).toBe(false)
   })
 
   it('retained enabled preferences cannot run a familiar whose grant has been lost', () => {

@@ -49,6 +49,8 @@ export interface GameState {
   }
   upgrades: Record<string, number>
   research: string[]
+  /** Entries researched at least once, retained through every reset. */
+  researchHistory: string[]
   /** Levels of multi-level research (deepening); one-shot research lives in `research` only. */
   researchLv: Record<string, number>
   /** Learned drafting techniques (hand-made constructions that grant tools). */
@@ -66,7 +68,7 @@ export interface GameState {
   /** Saved on/off preferences, retained even while the granting stars are unlit. Missing means on. */
   familiars: Record<string, boolean>
   /** Automation preferences belong to the save and survive every prestige reset. */
-  automation: { clockProtectAscend: boolean }
+  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean }
   /** Onboarding and feature flags. */
   flags: Record<string, number>
   /** Codex entries the player has already looked at (drives the "new" markers). */

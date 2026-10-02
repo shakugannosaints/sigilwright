@@ -5,6 +5,7 @@ import { openContextMenu } from '../kit/ContextMenu'
 import { useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
+import type { GameState } from '../../core/economy/types'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
@@ -200,6 +201,18 @@ function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
   )
 }
 
+function FamiliarOption({ option, labelKey }: { option: keyof GameState['automation']; labelKey: string }) {
+  return (
+    <Tip content={<TipBody title={t(labelKey)} body={t(`${labelKey}.help`)} />}>
+      <label className="up-fam-option">
+        <input type="checkbox" checked={game.state.automation[option]}
+          onChange={e => { game.setAutomation({ [option]: e.target.checked }); sfx('toggle') }} />
+        <span>{t(labelKey)}</span>
+      </label>
+    </Tip>
+  )
+}
+
 const QTYS: BuyQty[] = [1, 10, 100, 'max']
 function BuyBar({ ids }: { ids: string[] }) {
   const qty = useUI(s => s.settings.buyQty)
@@ -256,15 +269,8 @@ export function Upgrades() {
         <div className="up-fams">
           <span className="eyebrow">{t('up.familiars')} <Help>{t('up.familiars.help')}</Help></span>
           {fams.map(f => <FamiliarButton key={f.id} id={f.id} wide />)}
-          {game.hasGrant('familiar.clock') && (
-            <Tip content={<TipBody title={t('fam.clock.protectAscend')} body={t('fam.clock.protectAscend.help')} />}>
-              <label className="up-fam-option">
-                <input type="checkbox" checked={game.state.automation.clockProtectAscend}
-                  onChange={e => { game.setAutomation({ clockProtectAscend: e.target.checked }); sfx('toggle') }} />
-                <span>{t('fam.clock.protectAscend')}</span>
-              </label>
-            </Tip>
-          )}
+          {game.hasGrant('familiar.clock') && <FamiliarOption option="clockProtectAscend" labelKey="fam.clock.protectAscend" />}
+          {game.hasGrant('familiar.scribe') && <FamiliarOption option="scribeOnlyKnown" labelKey="fam.scribe.onlyKnown" />}
         </div>
       )}
     </aside>

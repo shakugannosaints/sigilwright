@@ -97,6 +97,11 @@ export function deserialize(text: string): GameState {
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
+  // Old saves can recover currently owned entries; history outlives the current research levels.
+  s.researchHistory = [...new Set([
+    ...(Array.isArray(s.researchHistory) ? s.researchHistory.filter(id => typeof id === 'string') : []),
+    ...s.research,
+  ])]
   s.guide = Array.isArray(s.guide?.done) ? s.guide : { done: [] }
   s.ward = Number.isFinite(s.ward) && s.ward >= 1 ? Math.floor(s.ward) : 1
   s.trials = s.trials && typeof s.trials === 'object' ? s.trials : {}
@@ -105,8 +110,9 @@ export function deserialize(text: string): GameState {
   s.life.precisionBest = s.life.precisionBest ?? 1
   s.familiars = s.familiars ?? {}
   s.automation = { ...base.automation, ...s.automation }
-  // Additive preferences need no schema bump; old saves use the safe default.
+  // Additive preferences need no schema bump; each option keeps its own default.
   s.automation.clockProtectAscend = s.automation.clockProtectAscend !== false
+  s.automation.scribeOnlyKnown = s.automation.scribeOnlyKnown === true
   // Move the clock's observations into the run so every reset clears them together.
   if (s.run.clockPeakLg === undefined) {
     const lg = s.flags['clock.peakLg'], peak = s.flags['clock.peak']

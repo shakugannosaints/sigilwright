@@ -283,6 +283,11 @@ export class Game {
     return this.state.research.includes(id)
   }
 
+  /** Ever researched, including entries cleared by ascension or unity. */
+  hasResearched(id: string): boolean {
+    return this.hasResearch(id) || this.state.researchHistory.includes(id)
+  }
+
   /** Level of a research entry: 0 = untouched; one-shot research reads 1 once done. */
   researchLevel(id: string): number {
     if (!this.state.research.includes(id)) return 0
@@ -541,6 +546,7 @@ export class Game {
     const level = this.researchLevel(id) + 1
     if (level === 1) this.state.research.push(id)
     if ((r.levels ?? 1) > 1) this.state.researchLv[id] = level
+    if (!this.state.researchHistory.includes(id)) this.state.researchHistory.push(id)
     // A tracked target stops being tracked once it is fully researched.
     if (this.state.pin === id && level >= (r.levels ?? 1)) this.state.pin = undefined
     for (const rule of R.rules.all()) {

@@ -418,7 +418,9 @@ add('fam.', {
  'clock.protectAscend': '可升阶时暂停自动重铸',
  'clock.protectAscend.help': '满足升阶条件时，钟灵会等待升阶，保留本轮积累。关闭此项后继续按星尘速率自动重铸；此项选择随存档保留。',
  'clock.waitingAscend': '等待升阶',
- 'scribe': '书灵', 'scribe.desc': '自动研究可负担的研究，价格低者优先。点击切换。',
+ 'scribe': '书灵', 'scribe.desc': '自动研究可负担的科技，价格低者优先。可选择只研究已点过的科技。点击切换。',
+ 'scribe.onlyKnown': '只研究已点过的科技',
+ 'scribe.onlyKnown.help': '开启后，书灵只自动研究曾经点过的科技。首次研究由你手动选择；同一科技的后续等级与重置后的重新研究可自动完成。此项选择随存档保留。',
  'workshop': '匠灵', 'workshop.desc': '自动购买工坊升级，价格低者优先。点击切换。',
 })
 add('star2.', {
