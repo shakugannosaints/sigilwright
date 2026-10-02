@@ -307,7 +307,7 @@ function Canvas() {
     else if (!r || !r.moved) fn()
   }
   return (
-    <div className="bp-canvas" ref={wrap}
+    <div className={`bp-canvas${empty ? ' has-empty' : ''}`} ref={wrap}
       onPointerDownCapture={e => { if (e.button === 2) { rbtn.current = { x: e.clientX, y: e.clientY, down: true, moved: false }; pendingCtx.current = null } }}
       onPointerUpCapture={e => {
         const r = rbtn.current

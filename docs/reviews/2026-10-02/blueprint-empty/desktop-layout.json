@@ -1,0 +1,27 @@
+{
+  "banner": {
+    "bottom": 239.5,
+    "height": 187.5,
+    "left": 280,
+    "right": 968,
+    "top": 52,
+    "width": 688
+  },
+  "flow": {
+    "bottom": 720,
+    "height": 480.5,
+    "left": 280,
+    "right": 968,
+    "top": 239.5,
+    "width": 688
+  },
+  "node": {
+    "bottom": 534.0499877929688,
+    "height": 108.67498779296876,
+    "left": 520.5,
+    "right": 727.5,
+    "top": 425.375,
+    "width": 207
+  },
+  "overlap": false
+}

@@ -1,0 +1,31 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 720
+  },
+  "banner": {
+    "left": 0,
+    "top": 82,
+    "right": 390,
+    "bottom": 249.5,
+    "width": 390,
+    "height": 167.5
+  },
+  "node": {
+    "left": 91.5,
+    "top": 421.375,
+    "right": 298.5,
+    "bottom": 530.0499877929688,
+    "width": 207,
+    "height": 108.67498779296875
+  },
+  "flow": {
+    "left": 0,
+    "top": 249.5,
+    "right": 390,
+    "bottom": 666,
+    "width": 390,
+    "height": 416.5
+  },
+  "overlap": false
+}

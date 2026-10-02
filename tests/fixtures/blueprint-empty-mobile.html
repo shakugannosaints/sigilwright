@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>首次蓝图手机布局回归</title>
+<style>body { background: #0b0e1a; color: #dedacb; } iframe { width:390px; height:720px; }</style>
+<iframe title="390×720 新存档蓝图" src="./blueprint-empty.html?blueprint=1"></iframe><pre data-testid="layout"></pre>
+<script>
+const frame = document.querySelector('iframe');
+const timer = setInterval(() => {
+  const doc = frame.contentDocument;
+  if (!doc?.querySelector('.react-flow__node')) return;
+  const rect = selector => { const r = doc.querySelector(selector).getBoundingClientRect(); return { left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height }; };
+  const banner = rect('.bp-empty'), node = rect('.react-flow__node'), flow = rect('.react-flow');
+  if (!flow.height || !node.width) return;
+  document.querySelector('pre').textContent = JSON.stringify({viewport:{width:frame.contentWindow.innerWidth,height:frame.contentWindow.innerHeight},banner,node,flow,overlap:banner.left<node.right&&banner.right>node.left&&banner.top<node.bottom&&banner.bottom>node.top},null,2);
+}, 250);
+addEventListener('pagehide', () => clearInterval(timer));
+</script></html>
