@@ -232,8 +232,8 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
         ids = [...ids, ...rr.ids]
       }
     }
-    st.commit(next, [])
     game.state.life.shapesPlaced += ids.length
+    st.commit(next, [])
     sfx('place', { tone: def.tone })
     void ids
   }

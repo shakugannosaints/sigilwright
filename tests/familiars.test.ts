@@ -34,7 +34,7 @@ describe('saved familiar preferences', () => {
     expect(g.familiarEnabled(id)).toBe(false)
   })
 
-  it.each(['reforge', 'ascend', 'unify'] as const)('%s retains familiar preferences and research history through a save and relighting', reset => {
+  it.each(['reforge', 'ascend', 'unify'] as const)('%s retains familiar preferences, research history and drafts through a save and relighting', reset => {
     const g = new Game()
     g.state.ward = 4
     g.state.stars = R.stars.all().filter(s => s.sky !== 'crown').map(s => s.id)
@@ -47,7 +47,9 @@ describe('saved familiar preferences', () => {
     g.state.run.manaTotal = ascendManaCost(g.state.life.crownTotal).mul(100)
     g.state.run.time = 60
     g.state.run.clockPeakLg = 100
-    g.createDesign('Reuleaux', R.named.must('named.reuleaux').sample!())
+    const did = g.createDesign('Reuleaux', R.named.must('named.reuleaux').sample!())
+    const draft = { designId: did, name: '正在绘制', doc: { ...g.state.designs[did].doc, ins: { text: 'sol' } }, trial: 't.single' }
+    g.state.studioDraft = draft
     for (const [i, f] of R.familiars.all().entries()) g.setFamiliarEnabled(f.id, i % 2 === 0)
     g.setAutomation({ clockProtectAscend: false, scribeOnlyKnown: true })
     const prefs = { ...g.state.familiars }
@@ -55,12 +57,14 @@ describe('saved familiar preferences', () => {
     expect(g.state.familiars).toEqual(prefs)
     expect(g.state.run.clockPeakLg).toBeUndefined()
     expect(g.state.researchHistory).toContain('r.d.incircle')
+    expect(g.state.studioDraft).toEqual(draft)
 
     const back = new Game(importSave(exportSave(g.state)))
     expect(back.state.familiars).toEqual(prefs)
     expect(back.state.automation.clockProtectAscend).toBe(false)
     expect(back.state.automation.scribeOnlyKnown).toBe(true)
     expect(back.hasResearched('r.d.incircle')).toBe(true)
+    expect(back.state.studioDraft).toEqual(draft)
     back.state.res.stardust = new Decimal(1e10)
     back.state.res.crown = new Decimal(1e10)
     for (const sky of ['I', 'II', 'crown'] as const) back.lightAll(sky)

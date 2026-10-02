@@ -67,12 +67,15 @@ interface UIState {
   toasts: Toast[]
   /** Design opened in the studio (undefined = new design). */
   studioDesign?: string
+  /** Navigation resumes the working canvas; explicit new/edit requests choose a canvas. */
+  studioResume: boolean
   studioNonce: number
   codexFocus?: string
   libraryQuery: LibraryQuery
   setLibraryQuery(p: Partial<LibraryQuery>): void
   setView(v: View): void
   openStudio(designId?: string): void
+  resumeStudio(): void
   setModal(m: Modal): void
   setSettings(p: Partial<Settings>): void
   toast(t: Omit<Toast, 'id' | 'ttl'> & { ttl?: number }): void
@@ -89,10 +92,12 @@ export const useUI = create<UIState>((set, get) => ({
   settings: loadSettings(),
   toasts: [],
   studioNonce: 0,
+  studioResume: true,
   libraryQuery: defaultLibraryQuery(),
   setLibraryQuery: p => set(s => ({ libraryQuery: { ...s.libraryQuery, ...p } })),
   setView: v => set(s => ({ view: v, prevView: s.view === v ? s.prevView : s.view })),
-  openStudio: designId => { if (designId) guideFact('edit'); set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioNonce: s.studioNonce + 1 })) },
+  openStudio: designId => { if (designId) guideFact('edit'); set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioResume: false, studioNonce: s.studioNonce + 1 })) },
+  resumeStudio: () => set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: game.state.studioDraft?.designId, studioResume: true, studioNonce: s.studioNonce + 1 })),
   setModal: m => set({ modal: m }),
   setSettings: p => {
     const settings = { ...get().settings, ...p }

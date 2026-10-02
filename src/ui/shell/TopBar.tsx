@@ -71,14 +71,14 @@ const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] =
 function NavTabs({ bottom = false }: { bottom?: boolean }) {
   const view = useUI(s => s.view)
   const setView = useUI(s => s.setView)
-  const openStudio = useUI(s => s.openStudio)
+  const resumeStudio = useUI(s => s.resumeStudio)
   const codexNew = view !== 'codex' && game.codexNews().length > 0
   return (
     <nav className={bottom ? 'm-nav' : 'tb-nav'}>
       {NAV.filter(n => n.visible()).map(n => (
         <Tip key={n.view} content={t(n.key)} delay={360}>
           <button data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
-            onClick={() => { sfx('tap'); n.view === 'studio' ? openStudio(useUI.getState().studioDesign) : setView(n.view) }}>
+            onClick={() => { sfx('tap'); n.view === 'studio' ? resumeStudio() : setView(n.view) }}>
             <Icon name={n.icon} size={bottom ? 19 : 16} />
             <span className="tb-tab-label">{t(bottom ? `${n.key}.short` : n.key)}</span>
             {n.view === 'codex' && codexNew && <i className="tb-dot" />}

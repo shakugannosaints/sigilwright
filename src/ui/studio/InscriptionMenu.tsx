@@ -56,7 +56,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
     const { ins: _old, ...rest } = doc
     return rest
   }
-  const live = (p: Partial<InscriptionSpec>) => st.live(withSpec(useStudio.getState().doc, p))
+  const live = (p: Partial<InscriptionSpec>, persist = false) => st.live(withSpec(useStudio.getState().doc, p), persist)
   const commit = (p: Partial<InscriptionSpec> = {}) => useStudio.getState().commit(withSpec(useStudio.getState().doc, p))
   const append = (s: string) => {
     const text = [...(spec.text + s)].slice(0, INSCRIPTION_MAX_CHARS).join('')
@@ -88,7 +88,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
             <Tip content={<TipBody title={t('ins.title')} body={t('ins.help.full')} />}><span className="help">?</span></Tip>
           </div>
           <input ref={input} className="ins-input serif" value={spec.text} spellCheck={false} maxLength={INSCRIPTION_MAX_CHARS} placeholder={t('ins.placeholder')}
-            onFocus={() => useStudio.getState().snapshot()} onChange={e => live({ text: e.target.value })} onBlur={() => commit()}
+            onFocus={() => useStudio.getState().snapshot()} onChange={e => live({ text: e.target.value }, true)} onBlur={() => commit()}
             onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLInputElement).blur() }} />
           <div className="ins-strip">
             {tokens.length === 0 && <span className="dim">{t('ins.empty')}</span>}

@@ -4,7 +4,7 @@ import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
 import { useEffect } from 'react'
 import { useUI } from './store'
-import { applyOffline, onGameReplaced, onOfflineReport, startLoop, type OfflineReport } from './runtime'
+import { applyOffline, onOfflineReport, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
@@ -19,7 +19,6 @@ import { Stars } from './stars/Stars'
 import { createBackground, type Background } from './bg/background'
 import { playTrack, setMusicVolume } from './audio/music'
 import { setSfxVolume } from './audio/sfx'
-import { useStudio } from './studio/studioStore'
 import { detectLowPower, installDeviceWatch, useDevice } from './kit/device'
 import * as runtime from './runtime'
 
@@ -48,9 +47,8 @@ function useShellEffects() {
     // Offline progress on boot.
     const r = applyOffline()
     if (r && Object.keys(r.gains).length) showReport(r)
-    const off = onGameReplaced(() => useStudio.getState().load(undefined))
     const offR = onOfflineReport(showReport)
-    return () => { off(); offR() }
+    return offR
   }, [])
 
   useEffect(() => {

@@ -133,6 +133,7 @@ function Canvas() {
   useGameChange()
   const rf = useReactFlow()
   const openStudio = useUI(s => s.openStudio)
+  const resumeStudio = useUI(s => s.resumeStudio)
   const snap = useUI(s => s.settings.blueprintSnap)
   const [sel, setSel] = useState<Set<string>>(new Set())
   const [nodes, setNodes] = useState<Node[]>(() => toNodes(new Set()))
@@ -357,7 +358,7 @@ function Canvas() {
         <div className="bp-empty">
           <div className="eyebrow">{t('bp.empty.eyebrow')}</div>
           <div className="bp-empty-title serif">{t('bp.empty.title')}</div>
-          <button className="btn primary" onClick={() => openStudio(undefined)}><Icon name="studio" size={16} />{t('bp.empty.cta')}</button>
+          <button className="btn primary" onClick={resumeStudio}><Icon name="studio" size={16} />{t('bp.empty.cta')}</button>
         </div>
       )}
       <LibraryDock onPlace={id => place(id)} />

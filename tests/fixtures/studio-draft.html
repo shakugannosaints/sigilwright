@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>工坊草稿恢复回归</title></head>
+<body><div id="root"></div>
+<script>
+  // Use real persistent storage under fixture-only keys, keeping the player's save untouched.
+  const draftFixtureStorage = window.localStorage;
+  const draftFixturePrefix = 'sigilwright.fixture.studio-draft.';
+  Object.defineProperty(window, 'localStorage', { value: {
+    getItem: key => draftFixtureStorage.getItem(draftFixturePrefix + key),
+    setItem: (key, value) => draftFixtureStorage.setItem(draftFixturePrefix + key, value),
+    removeItem: key => draftFixtureStorage.removeItem(draftFixturePrefix + key),
+  } });
+</script>
+<script type="module" src="./studio-draft.tsx"></script></body></html>

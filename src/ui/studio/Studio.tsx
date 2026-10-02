@@ -134,6 +134,7 @@ export function Studio() {
   const st = useStudio()
   const nonce = useUI(s => s.studioNonce)
   const want = useUI(s => s.studioDesign)
+  const resume = useUI(s => s.studioResume)
   const setModal = useUI(s => s.setModal)
   const settings = useUI(s => s.settings)
   const [fitTick, setFitTick] = useState(0)
@@ -143,17 +144,16 @@ export function Studio() {
   useEffect(() => {
     if (loaded.current === nonce) return
     const cur = useStudio.getState()
-    const first = loaded.current === -1
     loaded.current = nonce
-    if (!first && cur.designId === want && want !== undefined) return
-    if (first && cur.designId === want && cur.name) return
-    if (!first && isDirty(cur) && cur.doc.shapes.length) {
+    if (resume && cur.savedDoc) return
+    if (!resume && want !== undefined && cur.designId === want && cur.savedDoc) return
+    if (!resume && isDirty(cur) && cur.doc.shapes.length) {
       setModal({ kind: 'confirm', titleKey: 'studio.switch.title', bodyKey: 'studio.switch.body', confirmKey: 'studio.switch.go', onConfirm: () => { useStudio.getState().load(want); setFitTick(x => x + 1) } })
       return
     }
-    cur.load(want)
+    cur.load(want, { resume })
     setFitTick(x => x + 1)
-  }, [nonce, want, setModal])
+  }, [nonce, want, resume, setModal])
 
   const result = usePreview(st.doc, st.designId, st.trial)
   const { analysis, pending, background, hints: workerHints, trial: trialRes } = result

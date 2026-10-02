@@ -20,6 +20,14 @@ export interface Design {
   updated: number
 }
 
+/** The current working canvas, separate from designs published to the library. */
+export interface StudioDraft {
+  designId?: string
+  name: string
+  doc: SigilDoc
+  trial?: string
+}
+
 /** One enshrined work: a frozen snapshot of a generator design and its style signature. */
 export interface AlbumEntry { id: string; did: string; name: string; doc: SigilDoc; P: number; sig: string[]; named: string[]; at: number }
 
@@ -58,6 +66,8 @@ export interface GameState {
   rules: Record<string, RuleState>
   designs: Record<string, Design>
   designOrder: string[]
+  /** Restored when resuming the studio; retained through prestige resets. */
+  studioDraft?: StudioDraft
   blueprint: Blueprint
   /** Ley map (chapter V): node positions and ley lines; kept through every reset. */
   ley: LeyState

@@ -2,7 +2,7 @@ import Decimal from 'break_eternity.js'
 import { strFromU8, strToU8, unzlibSync, zlibSync } from 'fflate'
 import { R } from '../registry'
 import { SCHEMA, initialRuleStates, newState } from '../economy/state'
-import type { GameState } from '../economy/types'
+import type { GameState, StudioDraft } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 
@@ -94,6 +94,7 @@ export function deserialize(text: string): GameState {
   s.blueprint = s.blueprint ?? base.blueprint
   s.designs = s.designs ?? {}
   s.designOrder = (s.designOrder ?? []).filter(id => s.designs[id])
+  s.studioDraft = cleanStudioDraft(s.studioDraft, s.designs)
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
@@ -124,6 +125,21 @@ export function deserialize(text: string): GameState {
   s.ley = s.ley ?? { pos: {}, lines: [] }
   s.album = s.album ?? []
   return s
+}
+
+/** A damaged draft must not prevent the rest of a save from loading. */
+function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDraft | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const draft = raw as StudioDraft, doc = draft.doc
+  const params = (p: unknown) => !!p && typeof p === 'object' && !Array.isArray(p) && Object.values(p).every(v => typeof v === 'number' && Number.isFinite(v))
+  if (typeof draft.name !== 'string' || !doc || !Array.isArray(doc.shapes) || !Number.isInteger(doc.nextSeq) || doc.nextSeq < 1) return undefined
+  if (doc.shapes.some(s => !s || typeof s.id !== 'string' || typeof s.prim !== 'string' || !Number.isInteger(s.seq) || s.seq < 1 || !params(s.p) ||
+    (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' || !params(s.bind.args))))) return undefined
+  return {
+    name: draft.name, doc: { ...doc, ins: cleanInscription(doc.ins) },
+    designId: typeof draft.designId === 'string' && Object.prototype.hasOwnProperty.call(designs, draft.designId) && designs[draft.designId] ? draft.designId : undefined,
+    trial: typeof draft.trial === 'string' && R.trials.has(draft.trial) ? draft.trial : undefined,
+  }
 }
 
 const b64encode = (u8: Uint8Array): string => {

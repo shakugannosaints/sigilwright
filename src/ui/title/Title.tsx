@@ -49,16 +49,16 @@ function Emblem() {
 
 export function Title() {
   const setView = useUI(s => s.setView)
-  const openStudio = useUI(s => s.openStudio)
+  const resumeStudio = useUI(s => s.resumeStudio)
   const setModal = useUI(s => s.setModal)
-  const saved = hasSave() && (game.state.designOrder.length > 0 || game.state.life.playTime > 5)
+  const saved = hasSave() && (game.state.designOrder.length > 0 || !!game.state.studioDraft || game.state.life.playTime > 5)
   const enter = () => {
     audioContext()
     startMusic()
     playTrack('workshop')
     sfx('open')
-    if (saved) setView('blueprint')
-    else openStudio(undefined)
+    if (saved && !(game.state.studioDraft && game.state.designOrder.length === 0)) setView('blueprint')
+    else resumeStudio()
   }
   return (
     <div className="view title-screen">

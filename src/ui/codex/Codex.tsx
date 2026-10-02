@@ -302,7 +302,7 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
 }
 
 function Trials() {
-  const openStudio = useUI(s => s.openStudio)
+  const resumeStudio = useUI(s => s.resumeStudio)
   return (
     <div className="cx-techs">
       {[...R.trials.all()].filter(x => game.trialOpen(x.id)).sort((a, b) => a.order - b.order).map(d => {
@@ -319,7 +319,7 @@ function Trials() {
             <div className="cx-unlocks">
               <span className={`chip ${rec > 0 ? 'gold' : ''}`}>{statName(d.reward.stat)} {fmtMul(game.trialReward(d.id))}</span>
               <span className="spacer" />
-              <button className="btn sm" onClick={() => { useStudio.getState().set({ trial: d.id }); openStudio(useStudio.getState().designId); sfx('tap') }}>
+              <button className="btn sm" onClick={() => { useStudio.getState().set({ trial: d.id }); resumeStudio(); sfx('tap') }}>
                 <Icon name="trial" size={13} />{t('trial.enter')}
               </button>
             </div>
