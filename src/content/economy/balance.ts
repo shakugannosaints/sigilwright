@@ -147,7 +147,7 @@ export const BAL = {
   },
   ch4: {
     /** Ward tier IV: lifetime crowns and a nested generator of quality P. */
-    ward: { crownTotal: 500, designP: 80 },
+    ward: { crownTotal: 500, designP: 100 },
     /** Streamline loops: per-core bonus = (stream + smooth × G1 share) / cores in the loop. */
     streamSmooth: 1.5,
     /** Growth chains: consecutive circumradius ratio φ within this relative tolerance. */

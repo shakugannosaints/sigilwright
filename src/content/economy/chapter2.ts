@@ -163,7 +163,7 @@ star('s2.aff', C2.elementStar, ['s2.fused'], 790, 520, [], ['familiar.element'])
 star('s2.night', S2[6], ['s2.fused'], 770, 400, [sm('s2.night', 'offline.cap', 'add', 8)])
 star('s2.slot', S2[7], ['s2.cap', 's2.scribe'], 500, 250, [sm('s2.slot', 'slots', 'add', 1)])
 star('s2.k2', S2[8], ['s2.clock'], 190, 250, [sm('s2.k2', 'k', 'add', 0.05)])
-star('s2.fine', S2[9], ['s2.night'], 810, 250, [sm('s2.fine', 'precision', 'mul', 0.8)])
+star('s2.fine', S2[9], ['s2.night'], 810, 250, [sm('s2.fine', 'precision', 'mul', 0.75)])
 star('s2.dust', S2[10], ['s2.k2', 's2.slot'], 340, 130, [sm('s2.dust', 'stardust.mul', 'mul', 2)])
 star('s2.gate', S2[11], ['s2.slot', 's2.fine'], 660, 110, [sm('s2.gate', 'k', 'add', 0.05)])
 

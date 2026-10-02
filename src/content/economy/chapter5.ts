@@ -64,14 +64,14 @@ star('s5.line', S5[0], [], 500, 560, [sm('s5.line', 'tune.ley.line', 'add', 0.1)
 star('s5.lines', S5[1], ['s5.line'], 340, 470, [sm('s5.lines', 'ley.lines', 'add', 2)])
 star('s5.cross', S5[2], ['s5.line'], 660, 470, [sm('s5.cross', 'tune.ley.cross', 'add', 0.1)])
 star('s5.slot', S5[3], ['s5.lines'], 210, 360, [sm('s5.slot', 'slots', 'add', 1)])
-star('s5.k', S5[4], ['s5.cross'], 790, 360, [sm('s5.k', 'k', 'add', 0.05)])
+star('s5.k', S5[4], ['s5.cross'], 790, 360, [sm('s5.k', 'k', 'add', 0.07)])
 star('s5.ratio', S5[5], ['s5.lines', 's5.cross'], 500, 390, [sm('s5.ratio', 'tune.ley.ratio', 'add', 0.2)])
 star('s5.lines2', S5[6], ['s5.slot'], 280, 220, [sm('s5.lines2', 'ley.lines', 'add', 2)])
 star('s5.seal', S5[7], ['s5.ratio'], 500, 250, [sm('s5.seal', 'seal.ley', 'add', 0.25)])
 star('s5.slot2', S5[8], ['s5.k'], 720, 220, [sm('s5.slot2', 'slots', 'add', 1)])
-star('s5.dust', S5[9], ['s5.lines2', 's5.seal'], 390, 110, [sm('s5.dust', 'stardust.mul', 'mul', 5)])
-star('s5.crown', S5[10], ['s5.seal', 's5.slot2'], 610, 110, [sm('s5.crown', 'crown.mul', 'mul', 2)])
-star('s5.gate', S5[11], ['s5.dust', 's5.crown'], 500, 30, [sm('s5.gate', 'seal.mul', 'mul', 2)])
+star('s5.dust', S5[9], ['s5.lines2', 's5.seal'], 390, 110, [sm('s5.dust', 'stardust.mul', 'mul', 6.25)])
+star('s5.crown', S5[10], ['s5.seal', 's5.slot2'], 610, 110, [sm('s5.crown', 'crown.mul', 'mul', 2.5)])
+star('s5.gate', S5[11], ['s5.dust', 's5.crown'], 500, 30, [sm('s5.gate', 'seal.mul', 'mul', 2.5)])
 
 // ── Rewrites (seals; visible once the ley map is open) ──────────
 const RW = C5.rewrites
