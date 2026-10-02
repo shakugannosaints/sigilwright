@@ -4,6 +4,11 @@ import type { GameState } from './types'
 
 export const SCHEMA = 4
 
+/** All prestige layers start a fresh run, including automation's per-run observations. */
+export function newRun(now = Date.now()): GameState['run'] {
+  return { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: now, time: 0 }
+}
+
 export function initialRuleStates(): GameState['rules'] {
   const out: GameState['rules'] = {}
   for (const r of R.rules.all()) out[r.id] = r.discovery === 'start' ? 'mastered' : 'unknown'
@@ -18,7 +23,7 @@ export function newState(now = Date.now()): GameState {
     created: now,
     lastSeen: now,
     res,
-    run: { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: now, time: 0 },
+    run: newRun(now),
     life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0, ascensions: 0, crownTotal: new Decimal(0), unities: 0, sealTotal: new Decimal(0), precisionBest: 1 },
     upgrades: {},
     research: [],
@@ -33,6 +38,7 @@ export function newState(now = Date.now()): GameState {
     stars: [],
     named: {},
     familiars: {},
+    automation: { clockProtectAscend: true },
     flags: {},
     seen: [],
     guide: { done: [] },

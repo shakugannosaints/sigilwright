@@ -103,6 +103,18 @@ export function deserialize(text: string): GameState {
   s.life.ascensions = s.life.ascensions ?? 0
   s.life.unities = s.life.unities ?? 0
   s.life.precisionBest = s.life.precisionBest ?? 1
+  s.familiars = s.familiars ?? {}
+  s.automation = { ...base.automation, ...s.automation }
+  // Additive preferences need no schema bump; old saves use the safe default.
+  s.automation.clockProtectAscend = s.automation.clockProtectAscend !== false
+  // Move the clock's observations into the run so every reset clears them together.
+  if (s.run.clockPeakLg === undefined) {
+    const lg = s.flags['clock.peakLg'], peak = s.flags['clock.peak']
+    if (Number.isFinite(lg)) s.run.clockPeakLg = lg
+    else if (Number.isFinite(peak) && peak > 0) s.run.clockPeakLg = Math.log10(peak)
+  }
+  delete s.flags['clock.peakLg']
+  delete s.flags['clock.peak']
   s.ley = s.ley ?? { pos: {}, lines: [] }
   s.album = s.album ?? []
   return s

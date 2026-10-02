@@ -152,7 +152,6 @@ function UpgradeRow({ id }: { id: string }) {
   const show = u.show(L)
   const after = plan && plan.k > 1 ? u.show(L + plan.k - 1).next : show.next
   const fam = R.familiars.all().find(f => f.upgrade === id && game.hasGrant(f.grant))
-  const famOn = fam ? game.state.familiars[fam.id] !== false : false
   const buy = (e: React.MouseEvent) => {
     const n = e.shiftKey || qty === 'max' ? game.buyUpgradeN(id, BUY_MAX)
       : afford ? game.buyUpgradeN(id, plan ? plan.k : 1) : 0
@@ -176,15 +175,28 @@ function UpgradeRow({ id }: { id: string }) {
           </div>
         </div>
       </Tip>
-      {fam && (
-        <Tip content={<TipBody title={t(fam.nameKey)} body={t(fam.descKey)} />}>
-          <button className={`up-fam ${famOn ? 'on' : ''}`} onClick={() => { game.state.familiars[fam.id] = !famOn; game.invalidate('flow'); sfx('toggle') }}><Icon name="moon" size={13} /></button>
-        </Tip>
-      )}
+      {fam && <FamiliarButton id={fam.id} />}
       <button className="up-cost" disabled={maxed || !afford} onClick={buy} onContextMenu={buyMany} aria-label={maxed ? t('up.maxed') : undefined}>
         {maxed ? <Icon name="check" size={14} /> : <>{plan && plan.k > 1 && <span className="up-qty mono">×{plan.k}</span>}<ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
       </button>
     </div>
+  )
+}
+
+/** Both upgrade-row and standalone familiars share the same preference and pause controls. */
+function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
+  const f = R.familiars.must(id)
+  const on = game.familiarEnabled(id)
+  const pause = game.familiarPauseReason(id)
+  return (
+    <Tip content={<TipBody title={t(f.nameKey)} body={t(f.descKey)} extra={pause ? <div className="dim">{t(pause)}</div> : undefined} />}>
+      <button className={`up-fam ${wide ? 'wide' : ''} ${on ? 'on' : ''} ${pause ? 'paused' : ''}`} aria-label={t(f.nameKey)} aria-pressed={on}
+        onClick={() => { game.setFamiliarEnabled(id, !on); sfx('toggle') }}>
+        <Icon name="moon" size={13} />
+        {wide && <span>{t(f.nameKey)}</span>}
+        {wide && pause && <span className="up-fam-status">{t(pause)}</span>}
+      </button>
+    </Tip>
   )
 }
 
@@ -242,17 +254,17 @@ export function Upgrades() {
       <BuyBar ids={groups[cur].map(u => u.id)} />
       {fams.length > 0 && (
         <div className="up-fams">
-          <span className="eyebrow">{t('up.familiars')}</span>
-          {fams.map(f => {
-            const on = game.state.familiars[f.id] !== false
-            return (
-              <Tip key={f.id} content={<TipBody title={t(f.nameKey)} body={t(f.descKey)} />}>
-                <button className={`up-fam wide ${on ? 'on' : ''}`} onClick={() => { game.state.familiars[f.id] = !on; game.invalidate('flow'); sfx('toggle') }}>
-                  <Icon name="moon" size={13} /><span>{t(f.nameKey)}</span>
-                </button>
-              </Tip>
-            )
-          })}
+          <span className="eyebrow">{t('up.familiars')} <Help>{t('up.familiars.help')}</Help></span>
+          {fams.map(f => <FamiliarButton key={f.id} id={f.id} wide />)}
+          {game.hasGrant('familiar.clock') && (
+            <Tip content={<TipBody title={t('fam.clock.protectAscend')} body={t('fam.clock.protectAscend.help')} />}>
+              <label className="up-fam-option">
+                <input type="checkbox" checked={game.state.automation.clockProtectAscend}
+                  onChange={e => { game.setAutomation({ clockProtectAscend: e.target.checked }); sfx('toggle') }} />
+                <span>{t('fam.clock.protectAscend')}</span>
+              </label>
+            </Tip>
+          )}
         </div>
       )}
     </aside>

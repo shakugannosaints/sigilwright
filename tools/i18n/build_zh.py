@@ -414,7 +414,10 @@ add('up.', {
  'f.k': '星律', 'f.k.desc': '每级共鸣指数 +0.02。星炉的升级跨越重铸保留。',
 })
 add('fam.', {
- 'clock': '钟灵', 'clock.desc': '在本轮星尘速率越过峰值时自动重铸。点击切换。',
+ 'clock': '钟灵', 'clock.desc': '在本轮星尘速率越过峰值时自动重铸。可开启升阶保护，在满足升阶条件后暂停重铸。点击切换，开关随存档保留。',
+ 'clock.protectAscend': '可升阶时暂停自动重铸',
+ 'clock.protectAscend.help': '满足升阶条件时，钟灵会等待升阶，保留本轮积累。关闭此项后继续按星尘速率自动重铸；此项选择随存档保留。',
+ 'clock.waitingAscend': '等待升阶',
  'scribe': '书灵', 'scribe.desc': '自动研究可负担的研究，价格低者优先。点击切换。',
  'workshop': '匠灵', 'workshop.desc': '自动购买工坊升级，价格低者优先。点击切换。',
 })
@@ -486,7 +489,7 @@ add('toast.', {
  'trial': '试炼纪录 · {name} P {p}', 'ward': '界环晋阶 · {name}', 'ward.body': '第二星座、试炼与新的阵律已经开放。',
  'ascend': '升阶完成 · 冕晶 +{n}',
 })
-add('up.', {'tab.forge': '星炉', 'forge.help': '以星尘购买。星炉升级跨越重铸保留，升阶时重新开始。', 'familiars': '使魔'})
+add('up.', {'tab.forge': '星炉', 'forge.help': '以星尘购买。星炉升级跨越重铸保留，升阶时重新开始。', 'familiars': '使魔', 'familiars.help': '使魔开关随存档保留，跨越重铸、升阶与归一；重新解锁时沿用上次选择。'})
 add('bp.', {'fusion.recipe': '{a} + {b} → {c}'})
 add('reforge.', {'rate': '星尘/分 {r} · 峰值 {p}', 'state.rising': '上升中', 'state.past': '已过峰值',
  'timing': '重铸时机', 'timing.help': '本轮的星尘/分钟 = 此刻可得星尘 ÷ 本轮时长。它先升后降：越过峰值后重铸，单位时间获得的星尘最多。标记变为金色时，正是重铸的好时机。'})

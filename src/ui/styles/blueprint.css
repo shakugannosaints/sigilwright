@@ -140,6 +140,10 @@
 .up-fams { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--line-soft); }
 .up-fams .eyebrow { width: 100%; margin-bottom: 2px; }
 .up-fam.wide { width: auto; border-radius: 12px; padding: 0 9px; gap: 6px; display: inline-flex; align-items: center; font-size: 12px; }
+.up-fam.paused { color: var(--gold); border-color: var(--gold-a3); background: var(--gold-a1); }
+.up-fam-status { font-size: var(--fs-func); }
+.up-fam-option { width: 100%; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; }
+.up-fam-option input { flex: none; margin: 0; accent-color: var(--ley); }
 
 .bpn-recipes { display: flex; gap: 4px; padding: 8px 12px 4px; }
 .bpn-recipe { width: 28px; height: 24px; display: grid; place-items: center; border-radius: var(--r-1); border: 1px solid var(--line-soft); opacity: 0.55; transition: opacity var(--t-fast), border-color var(--t-fast); }

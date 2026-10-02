@@ -3,6 +3,7 @@ import {
   R, definePrestigeLayer, defineResearch, defineResource, defineStar, defineStat, defineTrial, defineUpgrade, defineWardTier,
 } from '../../core/registry'
 import { Game } from '../../core/economy/game'
+import { newRun } from '../../core/economy/state'
 import type { WardRequirement } from '../../core/economy/types'
 import type { Modifier } from '../../core/stats/stats'
 import { BAL } from './balance'
@@ -100,7 +101,7 @@ definePrestigeLayer({
     s.research = s.research.filter(id => R.research.get(id)?.branch !== 'deepen')
     s.researchLv = {}
     s.life.crownTotal = new Decimal(0)
-    s.run = { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: Date.now(), time: 0 }
+    s.run = newRun()
   },
 })
 

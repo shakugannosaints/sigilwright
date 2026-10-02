@@ -583,7 +583,7 @@ export class Game {
     if (!this.canAfford(cost)) return false
     this.pay(cost)
     this.state.stars.push(id)
-    for (const f of R.familiars.all()) if (s.grants?.includes(f.grant)) this.state.familiars[f.id] = true
+    for (const f of R.familiars.all()) if (s.grants?.includes(f.grant)) this.state.familiars[f.id] ??= true
     this.invalidate('stats')
     this.bus.emit('star:lit', { id })
     return true
@@ -673,8 +673,6 @@ export class Game {
     this.state.life.ascensions++
     layer.apply(this.state, this.stats)
     this.applyCurioFloors()
-    // Familiars follow the stars that remain lit.
-    for (const f of R.familiars.all()) if (!this.state.stars.some(id => R.stars.get(id)?.grants?.includes(f.grant))) delete this.state.familiars[f.id]
     this.invalidate('stats')
     this.state.res.mana = new Decimal(this.stats.get('start.mana'))
     const dust = R.stats.has('start.stardust') ? this.stats.get('start.stardust') : 0
@@ -794,7 +792,6 @@ export class Game {
     this.state.life.unities++
     layer.apply(this.state, this.stats)
     this.applyCurioFloors()
-    for (const f of R.familiars.all()) if (!this.state.stars.some(id => R.stars.get(id)?.grants?.includes(f.grant))) delete this.state.familiars[f.id]
     this.invalidate('stats')
     this.state.res.mana = new Decimal(this.stats.get('start.mana'))
     this.bus.emit('unity', { gain })
@@ -1235,9 +1232,31 @@ export class Game {
     this.bus.emit('tick', dt)
   }
 
+  /** Stored preference, independent of unlocks and temporary pauses. */
+  familiarEnabled(id: string): boolean {
+    return this.state.familiars[id] !== false
+  }
+
+  setFamiliarEnabled(id: string, enabled: boolean): void {
+    if (!R.familiars.has(id)) return
+    this.state.familiars[id] = enabled
+    this.invalidate('flow')
+  }
+
+  setAutomation(options: Partial<GameState['automation']>): void {
+    this.state.automation = { ...this.state.automation, ...options }
+    this.invalidate('flow')
+  }
+
+  familiarPauseReason(id: string): string | undefined {
+    const f = R.familiars.get(id)
+    if (!f || !this.hasGrant(f.grant) || !this.familiarEnabled(id)) return
+    return f.pauseReason?.(this)
+  }
+
   runFamiliars(): void {
     for (const f of R.familiars.all()) {
-      if (!this.hasGrant(f.grant) || this.state.familiars[f.id] === false) continue
+      if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
       if (f.act) f.act(this)
       if (!f.upgrade) continue
       let guard = 0

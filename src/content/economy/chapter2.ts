@@ -4,6 +4,7 @@ import {
   defineTrial, defineUpgrade, defineWardTier,
 } from '../../core/registry'
 import { Game } from '../../core/economy/game'
+import { newRun } from '../../core/economy/state'
 import type { WardRequirement } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
 import { mulText } from '../../core/math/format'
@@ -188,15 +189,16 @@ crown('c.k2', CR[9], ['c.slot', 'c.crown'], ...ring(5), [sm('c.k2', 'k', 'add', 
 // ── Familiars with custom behaviour ─────────────────────────────
 defineFamiliar({
   id: 'fam.clock', nameKey: 'fam.clock', descKey: 'fam.clock.desc', grant: 'familiar.clock',
+  pauseReason: g => g.state.automation.clockProtectAscend && g.canAscend() ? 'fam.clock.waitingAscend' : undefined,
   // Reforges once the stardust rate of the run has passed its peak.
   act: g => {
     if (!g.canReforge() || g.state.run.time < 30) return
     // Peak kept as log10 so it stays finite at any magnitude.
     const rate = g.reforgeRate()
-    const lg = g.state.flags['clock.peakLg']
-    const peak = lg !== undefined ? Decimal.pow(10, lg) : new Decimal(g.state.flags['clock.peak'] ?? 0)
-    if (peak.gt(0) && rate.lt(peak.mul(C2.clockDrop))) { delete g.state.flags['clock.peakLg']; g.state.flags['clock.peak'] = 0; g.reforge() }
-    else if (rate.gt(0) && rate.gt(peak)) g.state.flags['clock.peakLg'] = rate.log10().toNumber()
+    const lg = g.state.run.clockPeakLg
+    const peak = lg !== undefined ? Decimal.pow(10, lg) : new Decimal(0)
+    if (peak.gt(0) && rate.lt(peak.mul(C2.clockDrop))) g.reforge()
+    else if (rate.gt(0) && rate.gt(peak)) g.state.run.clockPeakLg = rate.log10().toNumber()
   },
 })
 defineFamiliar({
@@ -282,7 +284,7 @@ definePrestigeLayer({
     // Deepening restarts; forms, systems and drafting stay.
     s.research = s.research.filter(id => R.research.get(id)?.branch !== 'deepen')
     s.researchLv = {}
-    s.run = { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: Date.now(), time: 0 }
+    s.run = newRun()
   },
 })
 

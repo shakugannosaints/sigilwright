@@ -28,8 +28,8 @@ export interface GameState {
   created: number
   lastSeen: number
   res: Record<string, Decimal>
-  /** `peakLg`: log10 of the best stardust-per-minute seen this run (reforge timing hint); `peak` is the pre-R9 plain value. */
-  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number }
+  /** `peakLg`: best stardust/minute this run (timing hint); `peak` is pre-R9. `clockPeakLg` only tracks the working clock. */
+  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number; clockPeakLg?: number }
   life: {
     manaTotal: Decimal
     playTime: number
@@ -63,7 +63,10 @@ export interface GameState {
   album: AlbumEntry[]
   stars: string[]
   named: Record<string, number>
+  /** Saved on/off preferences, retained even while the granting stars are unlit. Missing means on. */
   familiars: Record<string, boolean>
+  /** Automation preferences belong to the save and survive every prestige reset. */
+  automation: { clockProtectAscend: boolean }
   /** Onboarding and feature flags. */
   flags: Record<string, number>
   /** Codex entries the player has already looked at (drives the "new" markers). */
@@ -167,6 +170,8 @@ export interface FamiliarDef {
   /** Upgrade bought while affordable. */
   upgrade?: string
   grant: string
+  /** A temporary pause reason (i18n key); leaves the player's on/off preference unchanged. */
+  pauseReason?(g: import('./game').Game): string | undefined
   /** Custom behaviour, run twice a second while the familiar works. */
   act?(g: import('./game').Game): void
 }

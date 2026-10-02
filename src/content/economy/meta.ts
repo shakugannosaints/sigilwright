@@ -1,6 +1,7 @@
 import Decimal from 'break_eternity.js'
 import { R, defineFamiliar, definePrestigeLayer, defineStar } from '../../core/registry'
 import { Game } from '../../core/economy/game'
+import { newRun } from '../../core/economy/state'
 import { BAL } from './balance'
 
 // Star positions are in a 1000 × 640 chart space.
@@ -41,7 +42,7 @@ definePrestigeLayer({
     const forge = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => { const g = R.upgrades.get(id)?.group; return g === 'forge' || g === 'aether' || g === 'rewrite' }))
     s.upgrades = forge
     if (keep > 0 && inkLevel > 0) s.upgrades['u.ink'] = Math.floor(inkLevel * keep)
-    s.run = { manaTotal: new Decimal(0), insightTotal: new Decimal(0), start: Date.now(), time: 0 }
+    s.run = newRun()
   },
 })
 
