@@ -168,29 +168,32 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
   const rule = r.branch === 'deepen' && r.gateRule ? R.rules.get(r.gateRule) : undefined
   const eff = r.show?.(L)
   return (
-    <div className="cx-detail">
-      <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
-      <div className="cx-d-title serif">{t(r.nameKey)}</div>
-      <p className="cx-d-desc">{t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined)}</p>
-      {rule && (
-        <button className="cx-rule-ref" onClick={() => onRule(rule.id)}>
-          <Icon name={rule.icon} size={14} /><span className="serif">{t(rule.nameKey)}</span><span className="dim">{ruleDesc(rule)}</span>
-        </button>
-      )}
-      {eff && (
-        <div className="cx-eff mono">
-          <span className="dim">{t('codex.level', { l: L, max })}</span>
-          <span className="cx-eff-v">{tidyNums(eff.cur, nf)}</span>
-          {!maxed && <><Icon name="chevronRight" size={12} /><span className="cx-eff-v next">{tidyNums(eff.next, nf)}</span></>}
-        </div>
-      )}
-      {unlocks.length > 0 && (
-        <div className="cx-unlocks">
-          {unlocks.map((u, i) => <span key={i} className="chip"><Icon name={u.icon} size={12} />{u.label}</span>)}
-        </div>
-      )}
-      {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
-      {!maxed && <CostTable cost={cost} />}
+    <div className="cx-detail cx-detail-layout">
+      <div className="cx-d-content">
+        <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
+        <div className="cx-d-title serif">{t(r.nameKey)}</div>
+        <p className="cx-d-desc">{t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined)}</p>
+        {rule && (
+          <button className="cx-rule-ref" onClick={() => onRule(rule.id)}>
+            <Icon name={rule.icon} size={14} /><span className="serif">{t(rule.nameKey)}</span><span className="dim">{ruleDesc(rule)}</span>
+          </button>
+        )}
+        {eff && (
+          <div className="cx-eff mono">
+            <span className="dim">{t('codex.level', { l: L, max })}</span>
+            <span className="cx-eff-v">{tidyNums(eff.cur, nf)}</span>
+            {!maxed && <><Icon name="chevronRight" size={12} /><span className="cx-eff-v next">{tidyNums(eff.next, nf)}</span></>}
+          </div>
+        )}
+        {unlocks.length > 0 && (
+          <div className="cx-unlocks">
+            {unlocks.map((u, i) => <span key={i} className="chip"><Icon name={u.icon} size={12} />{u.label}</span>)}
+          </div>
+        )}
+        {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
+        {!maxed && <CostTable cost={cost} />}
+        {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
+      </div>
       <div className="cx-d-foot">
         {maxed ? <span className="chip gold"><Icon name="check" size={12} />{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span> : (
           <>
@@ -201,7 +204,6 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
           </>
         )}
       </div>
-      {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
     </div>
   )
 }
@@ -251,11 +253,13 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
   const research = r.research ? R.research.get(r.research) : undefined
   const deep = deepeningOf(r.id)
   return (
-    <div className="cx-detail">
-      <div className="eyebrow">{t(`studio.phase.${r.phase}`)}</div>
-      <div className="cx-d-title serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</div>
-      <p className="cx-d-desc">{known ? ruleDesc(r) : t(r.hintKey ?? `codex.rule.hint.${r.phase}`)}</p>
-      {known && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
+    <div className="cx-detail cx-detail-layout">
+      <div className="cx-d-content">
+        <div className="eyebrow">{t(`studio.phase.${r.phase}`)}</div>
+        <div className="cx-d-title serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</div>
+        <p className="cx-d-desc">{known ? ruleDesc(r) : t(r.hintKey ?? `codex.rule.hint.${r.phase}`)}</p>
+        {known && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
+      </div>
       <div className="cx-d-foot">
         <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(`codex.state.${st}`)}</span>
         {st !== 'mastered' && research && game.researchVisible(research.id) && <span className="dim">{t('codex.via', { name: research.nameKey })}</span>}

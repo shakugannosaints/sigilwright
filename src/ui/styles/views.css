@@ -35,6 +35,7 @@
 .cx-cost-item.short { color: var(--text-2); }
 
 .cx-detail { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+.cx-d-content { display: flex; flex-direction: column; gap: 10px; }
 .cx-detail-empty { padding: 40px 24px; color: var(--text-2); line-height: 2; text-align: center; font-size: 13px; }
 .cx-d-title { font-size: 22px; letter-spacing: 0.16em; color: var(--text-0); }
 .cx-d-desc { margin: 0; color: var(--text-1); line-height: 1.85; font-size: 13px; }

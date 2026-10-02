@@ -168,6 +168,11 @@
 .is-mobile .cx-tabs { overflow-x: auto; scrollbar-width: none; }
 .is-mobile .cx-tabs .tab { flex: none; }
 .is-mobile .cx-body { padding-bottom: var(--sheet-bar); }
+/* Long descriptions scroll inside the drawer; its actions stay above the navigation. */
+.is-mobile .cx-detail-layout { flex: 1; min-height: 0; padding: 0; gap: 0; overflow: hidden; }
+.is-mobile .cx-d-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 14px; }
+.is-mobile .cx-detail-layout > .cx-d-foot { flex: none; margin-top: 0; padding: 10px 20px 12px; }
+.is-mobile .cx-d-foot .btn { min-height: 44px; }
 .is-mobile .st-panels .chip { white-space: nowrap; }
 .is-mobile .m-sheet { background: rgba(11, 14, 26, 0.97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 

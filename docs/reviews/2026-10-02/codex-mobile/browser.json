@@ -1,0 +1,375 @@
+{
+  "surface": "native in-app browser; fixed-size layout containers",
+  "safeBottom": 24,
+  "portrait": {
+    "body": {
+      "bottom": 534,
+      "height": 213.953125,
+      "width": 386,
+      "x": 10,
+      "y": 320.046875
+    },
+    "button": {
+      "bottom": 589,
+      "height": 44,
+      "width": 52,
+      "x": 324,
+      "y": 545
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"竖屏 390×640\",\"level\":0,\"wind\":\"100000000\",\"insight\":\"100000000\"}",
+    "nav": {
+      "bottom": 679,
+      "height": 78,
+      "width": 388,
+      "x": 9,
+      "y": 601
+    },
+    "overflowY": "auto",
+    "scrollClient": 214,
+    "scrollHeight": 367,
+    "scrollTop": 0,
+    "sheet": {
+      "bottom": 601,
+      "height": 328.953125,
+      "width": 388,
+      "x": 9,
+      "y": 272.046875
+    }
+  },
+  "purchased": {
+    "body": {
+      "bottom": 534,
+      "height": 213.953125,
+      "width": 386,
+      "x": 10,
+      "y": 320.046875
+    },
+    "button": {
+      "bottom": 589,
+      "height": 44,
+      "width": 78,
+      "x": 298,
+      "y": 545
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"竖屏 390×640\",\"level\":1,\"wind\":\"99999000\",\"insight\":\"99985000\"}",
+    "nav": {
+      "bottom": 679,
+      "height": 78,
+      "width": 388,
+      "x": 9,
+      "y": 601
+    },
+    "overflowY": "auto",
+    "scrollClient": 214,
+    "scrollHeight": 367,
+    "scrollTop": 0,
+    "sheet": {
+      "bottom": 601,
+      "height": 328.953125,
+      "width": 388,
+      "x": 9,
+      "y": 272.046875
+    }
+  },
+  "scrolled": {
+    "body": {
+      "bottom": 534,
+      "height": 213.953125,
+      "width": 386,
+      "x": 10,
+      "y": 320.046875
+    },
+    "button": {
+      "bottom": 589,
+      "height": 44,
+      "width": 78,
+      "x": 298,
+      "y": 545
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"竖屏 390×640\",\"level\":1,\"wind\":\"99999000\",\"insight\":\"99985000\"}",
+    "nav": {
+      "bottom": 679,
+      "height": 78,
+      "width": 388,
+      "x": 9,
+      "y": 601
+    },
+    "overflowY": "auto",
+    "scrollClient": 214,
+    "scrollHeight": 367,
+    "scrollTop": 153,
+    "sheet": {
+      "bottom": 601,
+      "height": 328.953125,
+      "width": 388,
+      "x": 9,
+      "y": 272.046875
+    }
+  },
+  "small": {
+    "body": {
+      "bottom": 462,
+      "height": 167.875,
+      "width": 316,
+      "x": 10,
+      "y": 294.125
+    },
+    "button": {
+      "bottom": 517,
+      "height": 44,
+      "width": 78,
+      "x": 228,
+      "y": 473
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"小屏 320×568\",\"level\":1,\"wind\":\"99999000\",\"insight\":\"99985000\"}",
+    "nav": {
+      "bottom": 607,
+      "height": 78,
+      "width": 318,
+      "x": 9,
+      "y": 529
+    },
+    "overflowY": "auto",
+    "scrollClient": 168,
+    "scrollHeight": 367,
+    "scrollTop": 153,
+    "sheet": {
+      "bottom": 529,
+      "height": 282.875,
+      "width": 318,
+      "x": 9,
+      "y": 246.125
+    }
+  },
+  "smallPurchased": {
+    "body": {
+      "bottom": 462,
+      "height": 167.875,
+      "width": 316,
+      "x": 10,
+      "y": 294.125
+    },
+    "button": {
+      "bottom": 517,
+      "height": 44,
+      "width": 78,
+      "x": 228,
+      "y": 473
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"小屏 320×568\",\"level\":2,\"wind\":\"99995800\",\"insight\":\"99937000\"}",
+    "nav": {
+      "bottom": 607,
+      "height": 78,
+      "width": 318,
+      "x": 9,
+      "y": 529
+    },
+    "overflowY": "auto",
+    "scrollClient": 168,
+    "scrollHeight": 367,
+    "scrollTop": 153,
+    "sheet": {
+      "bottom": 529,
+      "height": 282.875,
+      "width": 318,
+      "x": 9,
+      "y": 246.125
+    }
+  },
+  "landscape": {
+    "body": {
+      "bottom": 284,
+      "height": 140.65625,
+      "width": 840,
+      "x": 10,
+      "y": 143.34375
+    },
+    "button": {
+      "bottom": 339,
+      "height": 44,
+      "width": 78,
+      "x": 752,
+      "y": 295
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"横屏 844×390\",\"level\":2,\"wind\":\"99995800\",\"insight\":\"99937000\"}",
+    "nav": {
+      "bottom": 429,
+      "height": 78,
+      "width": 842,
+      "x": 9,
+      "y": 351
+    },
+    "overflowY": "auto",
+    "scrollClient": 141,
+    "scrollHeight": 328,
+    "scrollTop": 153,
+    "sheet": {
+      "bottom": 351,
+      "height": 255.65625,
+      "width": 842,
+      "x": 9,
+      "y": 95.34375
+    }
+  },
+  "landscapePurchased": {
+    "body": {
+      "bottom": 284,
+      "height": 141,
+      "width": 840,
+      "x": 10,
+      "y": 143
+    },
+    "button": {
+      "bottom": 339,
+      "height": 44,
+      "width": 78,
+      "x": 752,
+      "y": 295
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"横屏 844×390\",\"level\":3,\"wind\":\"99985560\",\"insight\":\"99783400\"}",
+    "nav": {
+      "bottom": 429,
+      "height": 78,
+      "width": 842,
+      "x": 9,
+      "y": 351
+    },
+    "overflowY": "auto",
+    "scrollClient": 141,
+    "scrollHeight": 328,
+    "scrollTop": 153,
+    "sheet": {
+      "bottom": 351,
+      "height": 256,
+      "width": 842,
+      "x": 9,
+      "y": 95
+    }
+  },
+  "unaffordable": {
+    "body": {
+      "bottom": 284,
+      "height": 141,
+      "width": 840,
+      "x": 10,
+      "y": 143
+    },
+    "button": {
+      "bottom": 339,
+      "height": 44,
+      "width": 78,
+      "x": 752,
+      "y": 295
+    },
+    "enabled": false,
+    "hit": false,
+    "level": "{\"case\":\"横屏 844×390\",\"level\":3,\"wind\":\"0\",\"insight\":\"99783400\"}",
+    "nav": {
+      "bottom": 429,
+      "height": 78,
+      "width": 842,
+      "x": 9,
+      "y": 351
+    },
+    "overflowY": "auto",
+    "scrollClient": 141,
+    "scrollHeight": 328,
+    "scrollTop": 153,
+    "sheet": {
+      "bottom": 351,
+      "height": 256,
+      "width": 842,
+      "x": 9,
+      "y": 95
+    }
+  },
+  "rule": {
+    "buttons": [
+      {
+        "hit": true,
+        "label": "精研 · 3/6",
+        "rect": {
+          "bottom": 339,
+          "height": 44,
+          "y": 295
+        }
+      }
+    ],
+    "footer": "已掌握精研 · 3/6",
+    "title": "引线"
+  },
+  "desktop": {
+    "body": {
+      "bottom": 463.1875,
+      "height": 335.1875,
+      "width": 274,
+      "x": 698,
+      "y": 128
+    },
+    "button": {
+      "bottom": 526.1875,
+      "height": 30,
+      "width": 78,
+      "x": 894,
+      "y": 496.1875
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"桌面 1000×640\",\"level\":3,\"wind\":\"100000000\",\"insight\":\"99783400\"}",
+    "nav": null,
+    "overflowY": "visible",
+    "scrollClient": 335,
+    "scrollHeight": 335,
+    "scrollTop": 0,
+    "sheet": null
+  },
+  "desktopPurchased": {
+    "body": {
+      "bottom": 463.1875,
+      "height": 335.1875,
+      "width": 274,
+      "x": 698,
+      "y": 128
+    },
+    "button": {
+      "bottom": 526.1875,
+      "height": 30,
+      "width": 78,
+      "x": 894,
+      "y": 496.1875
+    },
+    "enabled": true,
+    "hit": true,
+    "level": "{\"case\":\"桌面 1000×640\",\"level\":4,\"wind\":\"99967232\",\"insight\":\"99291880\"}",
+    "nav": null,
+    "overflowY": "visible",
+    "scrollClient": 335,
+    "scrollHeight": 335,
+    "scrollTop": 0,
+    "sheet": null
+  },
+  "singleResearch": {
+    "footer": "已研究",
+    "title": "增幅阵理论"
+  },
+  "maxed": {
+    "footer": "已至满级",
+    "level": "{\"case\":\"小屏 320×568\",\"level\":6,\"wind\":\"99967232\",\"insight\":\"99289380\"}",
+    "primaryButtons": 0,
+    "title": "引线精研"
+  }
+}

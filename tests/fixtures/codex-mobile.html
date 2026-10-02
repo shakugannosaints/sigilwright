@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>手机研究详情回归</title></head>
+<body><div id="root"></div><script>
+// Isolate the fixture from every player save and preference.
+const codexFixtureValues = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => codexFixtureValues.get(key) ?? null,
+  setItem: (key, value) => codexFixtureValues.set(key, value),
+  removeItem: key => codexFixtureValues.delete(key),
+} });
+</script><script type="module" src="./codex-mobile.tsx"></script></body></html>
