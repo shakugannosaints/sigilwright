@@ -1,8 +1,6 @@
 import { cloneDoc, resolveDoc } from './ops'
-import { rotationalOrder } from './symmetry'
-import type { AnalyzeContext, SigilDoc } from './types'
-import { R } from '../registry'
-import { angleNear, TAU } from '../math/vec'
+import { identityRotationOrder } from './symmetry-policy'
+import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from './types'
 
 /** Intern exact, normalized document contents bottom-up; IDs are aliases, not geometry. */
 export function designIdentities(docs: Record<string, { doc: SigilDoc }>) {
@@ -16,7 +14,7 @@ export function designIdentities(docs: Record<string, { doc: SigilDoc }>) {
     const parts = resolveDoc(cloneDoc(d)).shapes.filter(s => !s.guide).map(s => {
       const p: Record<string, number | string> = { ...s.p }
       if (s.prim === 'sub') p.did = visit(`d${p.did}`)
-      const n = s.prim === 'sub' ? symmetry(s.p.did)
+      const n = s.prim === 'sub' ? rotationOrder(s.p.did)
         : ({ tri: 3, square: 4, pent: 5, hex: 6 } as Record<string, number>)[s.prim] ?? (s.prim === 'star' ? Number(p.n) : 1)
       if (typeof p.rot === 'number') {
         const period = Math.PI * 2 / n
@@ -32,24 +30,24 @@ export function designIdentities(docs: Record<string, { doc: SigilDoc }>) {
   }
   const orders = new Map<number, number>()
   const finding = new Set<number>()
-  const symmetry = (did: number): number => {
+  const identity = (did: number): string => visit(`d${did}`)
+  const rotationOrder = (did: number): number => {
     if (orders.has(did)) return orders.get(did)!
     if (finding.has(did)) return 1
     finding.add(did)
     const doc = docs[`d${did}`]?.doc
-    const n = !doc ? 1 : rotationalOrder(resolveDoc(cloneDoc(doc)).shapes.filter(s => !s.guide), 24, (prim, a, b, tol) => {
-      const def = R.primitives.must(prim)
-      if (prim !== 'sub') return def.same(a, b, tol)
-      return visit(`d${a.did}`) === visit(`d${b.did}`)
-        && def.same({ ...a, did: 0, rot: 0 }, { ...b, did: 0, rot: 0 }, tol)
-        && angleNear(a.rot ?? 0, b.rot ?? 0, TAU / symmetry(a.did), tol)
-    })
+    const n = !doc ? 1 : identityRotationOrder(resolveDoc(cloneDoc(doc)).shapes.filter(s => !s.guide), identity, rotationOrder)
     finding.delete(did)
     orders.set(did, n)
     return n
   }
   for (const id of Object.keys(docs)) visit(id)
-  return Object.assign((did: number) => visit(`d${did}`), { symmetry })
+  return { identity, rotationOrder }
+}
+
+/** Export the child's rule-reported order for nesting, not its identity rotation period. */
+export function subInfoFromAnalysis(a: SigilAnalysis): SubInfo | null {
+  return a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad, sym: a.symmetry.n } : null
 }
 
 /** Preserve original shape IDs/merged diagnostics while making content aliases compare equal. */

@@ -62,6 +62,20 @@ docs/                      设计方案、决策、进度、平衡记录
 4. **经济 Tick（20 Hz）**：`资源 += 速率 × dt`；使魔自动购买；累计量驱动解锁与重铸预览。离线收益按 10 秒分段模拟。
 5. **Stat 管线**：阵律与升级都产出 Modifier，任何数字都可展开来源明细。
 
+### 对称判定与嵌套契约
+
+`core/sigil/symmetry.ts` 只负责对指定图形集执行旋转 / 镜像匹配；图形筛选、比较方式与搜索上限集中在 `symmetry-policy.ts`。当前三种口径不同，不能互相替代：
+
+| 入口 | 当前行为与用途 |
+|---|---|
+| `globalRotationOrder` / `globalMirrorAxis` | 检查活动图形；只要已有子阵核，就排除全部子阵引用。旋转使用当前 `symCap`，比较使用图元自身的 `same`。只有已掌握的全局阵律结果写入 `SigilAnalysis.symmetry`，供奖励、铭文与界面使用。 |
+| `nestFrameRotationOrder` | 从活动定义中排除辅助图形和距界环中心不超过 `max(tol, 1e-6)` 的子阵；偏心子阵保留图元的整圈朝向比较。仍使用当前 `symCap`；普通阵核前置条件与子阵阶数相等判断留在 `st.nest`。 |
+| `identityRotationOrder` | 对解析构造后的非辅助定义计算，不筛活动状态，不受阵律掌握情况与奖励上限影响，搜索上限固定为 24。子阵以内容身份和递归旋转周期比较，仅服务内容身份与重叠去重。 |
+
+`designIdentities()` 返回显式的 `identity(did)` / `rotationOrder(did)` 索引。兼容上下文字段 `subSymmetry` 指向去重所用的阶数；`SubInfo.sym` 则沿用子阵解析的全局阵律结果，由 `subInfoFromAnalysis()` 统一导出，普通解析和试炼解析共用此出口。两者可能不同：空壳嵌套的去重阶数可为 3，导出的 `sym` 仍为 1。
+
+这些差异属于保留的现有玩法行为。单纯重构不能把 `SubInfo.sym` 替换为去重阶数，不能把当前对称上限改为仅限制奖励，也不能将子阵内部展开后重新结算阵核或父阵全局倍率。兼容性用例见 `tests/symmetry-policy.test.ts`，相关既有回归见 `chapter3`、`progression-rebalance`、`inscription` 与 `performance` 测试。
+
 ## 4. 扩展约定
 
 - 新图形 = 新增 `content/primitives/*.ts`（参数、几何、吸附点、负荷、解锁）；求交、吸附、渲染、解析自动生效。

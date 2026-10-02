@@ -2,17 +2,14 @@ import { defineRule } from '../../core/registry'
 import { len } from '../../core/math/vec'
 import { BAL } from '../economy/balance'
 import { onAnyCurve } from '../../core/sigil/features'
-import { mirrorAxis, rotationalOrder } from '../../core/sigil/symmetry'
-import type { Features } from '../../core/sigil/types'
-
-const activeDefs = (f: Features) => f.active.filter(s => !f.subCores.length || s.prim !== 'sub').map(s => f.src.get(s.id)!).filter(Boolean)
+import { globalMirrorAxis, globalRotationOrder } from '../../core/sigil/symmetry-policy'
 
 defineRule({
   id: 'gl.rotation', phase: 'global', order: 1, nameKey: 'rule.gl.rotation', descKey: 'rule.gl.rotation.desc', flavorKey: 'flavor.rule.gl.rotation',
   icon: 'rotate', discovery: 'start',
   params: ctx => ({ v: ctx.tune('gl.rotation.k', BAL.rules.rotation.base) * 100 }),
   evaluate(f, ctx) {
-    const n = rotationalOrder(activeDefs(f), ctx.symCap)
+    const n = globalRotationOrder(f, ctx.symCap)
     if (n < 2) return []
     const k = ctx.tune('gl.rotation.k', BAL.rules.rotation.base)
     return [{ mul: 1 + k * (n - 1), value: n, highlight: f.active.map(s => s.id) }]
@@ -23,7 +20,7 @@ defineRule({
   id: 'gl.mirror', phase: 'global', order: 2, nameKey: 'rule.gl.mirror', descKey: 'rule.gl.mirror.desc', flavorKey: 'flavor.rule.gl.mirror',
   icon: 'mirror', discovery: 'start',
   evaluate(f, ctx) {
-    const axis = mirrorAxis(activeDefs(f))
+    const axis = globalMirrorAxis(f)
     if (axis === undefined) return []
     return [{ mul: 1.2 * ctx.tune('gl.mirror.mul', 1), value: axis, highlight: f.active.map(s => s.id) }]
   },

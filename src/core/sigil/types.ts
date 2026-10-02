@@ -153,7 +153,7 @@ export interface Core {
   edges: [V2, V2][]
   circumR: number
   sides: number
-  /** Sub-sigil cores: embedded design number and its rotational order. */
+  /** Embedded design number and its rule-reported order, inherited from SubInfo.sym. */
   sub?: { did: number; sym: number }
 }
 
@@ -182,6 +182,7 @@ export interface SubInfo {
   output: Record<ElementId, number>
   total: number
   load: number
+  /** Child's mastered global rotation result within its reward cap; used by st.nest. */
   sym: number
   /** Undiscounted complexity, so nesting cannot repeatedly discount the same work. */
   expandedLoad?: number
@@ -198,7 +199,9 @@ export interface AnalyzeContext {
   ruleState(id: string): RuleState
   /** Resolves an embedded design (sub-sigil) at the next depth; null when unavailable. */
   sub?(did: number): SubInfo | null
+  /** Content identity for equivalent saved references. */
   subIdentity?(did: number): string
+  /** Recursive rotation period for reference deduplication, distinct from SubInfo.sym. */
   subSymmetry?(did: number): number
   /** Multiplicative tuning per rule id (e.g. upgrades that strengthen a rule). */
   tune(key: string, fallback: number): number
@@ -261,6 +264,7 @@ export interface SigilAnalysis {
   expandedLoad: number
   capacity: number
   eta: number
+  /** Mastered global rule results; not a recursive geometry signature. */
   symmetry: { n: number; mirror: boolean; axis?: number }
   leads: number
   junctions: number

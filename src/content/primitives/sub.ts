@@ -40,7 +40,8 @@ export const subSigil = definePrimitive({
   nested: p => ({ did: p.did, c: center(p), r: p.r, rot: p.rot }),
   weight: () => 1.0,
   transform: (p, xf) => transformCentered(p, xf, 'r', true),
-  // Symmetry treats the embedded ring as a circle; st.nest checks the inner design's own order.
+  // Raw reference equality retains content and full-turn orientation. Identity periods
+  // are normalised by canonicalSubDoc before feature extraction, not by this comparator.
   same: (a, b, tol) => a.did === b.did && nearV(center(a), center(b), tol) && near(a.r, b.r, tol) && angleNear(a.rot ?? 0, b.rot ?? 0, TAU, tol),
   handles: p => centeredHandles(p, 'r', true),
   drag: (p, h, to, from) => centeredDrag(p, h, to, from, 'r', true),

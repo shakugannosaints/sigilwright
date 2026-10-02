@@ -1,6 +1,6 @@
 import { defineRule } from '../../core/registry'
 import { TAU, angleNear, dist } from '../../core/math/vec'
-import { rotationalOrder } from '../../core/sigil/symmetry'
+import { nestFrameRotationOrder } from '../../core/sigil/symmetry-policy'
 import type { Core, ElementId, Features, RuleHit } from '../../core/sigil/types'
 import { ELEMENTS } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
@@ -110,10 +110,7 @@ defineRule({
   evaluate(f, ctx): RuleHit[] {
     if (f.subCores.length === 0) return []
     if (!f.cores.some(k => k.kind !== 'sub' && k.kind !== 'derived')) return []
-    // The frame: every shape except sub-sigils sitting on the ward centre (those are rotation-invariant).
-    const frame = [...f.src.values()].filter(s => !(s.prim === 'sub' && Math.hypot(s.p.cx, s.p.cy) <= Math.max(f.tol, 1e-6)) && !s.guide)
-    if (frame.length === 0) return []
-    const n = rotationalOrder(frame, ctx.symCap)
+    const n = nestFrameRotationOrder(f, ctx.symCap)
     if (n < 2) return []
     const mul = ctx.tune('st.nest.mul', B.nest.base)
     return f.subCores.filter(k => k.sub && k.sub.sym === n).map(k => ({ core: k.id, mul, value: n, highlight: k.shapeIds }))

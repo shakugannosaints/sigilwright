@@ -5,7 +5,7 @@ import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
 import { analyze } from '../sigil/analyze'
 import { sameDoc } from '../sigil/ops'
-import { designIdentities } from '../sigil/sub-contract'
+import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
@@ -165,7 +165,7 @@ export class Game {
         ruleState: id => rules[id] ?? 'unknown',
         sub: this.subResolver(1, []),
         subIdentity: did => this.subIdentity(did),
-        subSymmetry: did => this.subSymmetry(did),
+        subSymmetry: did => this.subIdentityRotationOrder(did),
         tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
       }
       const slots = st.get('ins.slots')
@@ -222,18 +222,18 @@ export class Game {
     return this.subGraphAcyclic
   }
   private identityKey = ''
-  private identityOf?: ReturnType<typeof designIdentities>
+  private identityIndex?: ReturnType<typeof designIdentities>
   private subIdentity(did: number): string {
     const key = this.designsKey()
-    if (!this.identityOf || key !== this.identityKey) {
-      this.identityOf = designIdentities(this.state.designs)
+    if (!this.identityIndex || key !== this.identityKey) {
+      this.identityIndex = designIdentities(this.state.designs)
       this.identityKey = key
     }
-    return this.identityOf(did)
+    return this.identityIndex.identity(did)
   }
-  private subSymmetry(did: number): number {
+  private subIdentityRotationOrder(did: number): number {
     this.subIdentity(did)
-    return this.identityOf!.symmetry(did)
+    return this.identityIndex!.rotationOrder(did)
   }
   /** Resolves embedded designs at `depth` (1 = directly inside the analysed design). */
   subResolver(depth: number, stack: string[]): (did: number) => SubInfo | null {
@@ -255,7 +255,7 @@ export class Game {
       const a = analyze(d.doc, { ...ctx, ins: undefined,
         tune: (k, f) => k === 'core.sub.eff' ? 1 : ctx.tune(k, f),
         sub: this.subResolver(depth + 1, [...stack, id]) })
-      const info: SubInfo | null = a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad, sym: a.symmetry.n } : null
+      const info = subInfoFromAnalysis(a)
       this.subMemo.set(key, info)
       if (this.subMemo.size > 1024) this.subMemo.delete(this.subMemo.keys().next().value!)
       return info
@@ -897,12 +897,12 @@ export class Game {
     const base: AnalyzeContext = { capacity: t.capacity ?? 30, precision: 0.03,
       symCap: 24, junctionCap: 40, wardTier: 6,
       ruleState: () => 'mastered', tune: (_k, f) => f,
-      subIdentity: did => this.subIdentity(did), subSymmetry: did => this.subSymmetry(did) }
+      subIdentity: did => this.subIdentity(did), subSymmetry: did => this.subIdentityRotationOrder(did) }
     const resolve = (depth: number, stack: string[]): NonNullable<AnalyzeContext['sub']> => did => {
       const id = `d${did}`, d = this.state.designs[id]
       if (!d || stack.includes(id) || depth > 3) return null
       const a = analyze(d.doc, { ...base, sub: resolve(depth + 1, [...stack, id]) })
-      return a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad, sym: a.symmetry.n } : null
+      return subInfoFromAnalysis(a)
     }
     return { ...base, sub: resolve(1, []) }
   }
