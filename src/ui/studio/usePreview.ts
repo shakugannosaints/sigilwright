@@ -1,0 +1,105 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { R } from '../../core/registry'
+import { serialize } from '../../core/save/save'
+import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
+import { emptyDoc, type AnalyzeContext, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
+import { game } from '../runtime'
+import { unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
+
+interface Desired { doc: SigilDoc; ctx: AnalyzeContext; version: string; selfId?: string; trial?: string }
+interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
+
+function substantial(doc: SigilDoc): boolean {
+  let weight = 0
+  const seen = new Set<string>(), pending = [doc]
+  while (pending.length) {
+    for (const s of pending.pop()!.shapes) {
+      weight += ['rose', 'cycloid', 'spiral'].includes(s.prim) ? 64 : 1
+      if (weight >= 96) return true
+      const n = R.primitives.get(s.prim)?.nested?.(s.p), id = n ? `d${n.did}` : ''
+      if (id && !seen.has(id)) { seen.add(id); const child = game.state.designs[id]?.doc; if (child) pending.push(child) }
+    }
+  }
+  return false
+}
+
+/** One background job plus the latest desired document; mouse moves never build a job queue. */
+export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
+  const ctx = game.ctx(), version = game.designsKey()
+  const desired = useMemo(() => ({ doc, selfId, trial, ctx, version }), [doc, selfId, trial, ctx, version])
+  const background = useMemo(() => substantial(doc), [doc, version])
+  const latest = useRef(desired); latest.current = desired
+  const [settled, setSettled] = useState<Settled>()
+  const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
+  const synchronous = useMemo(() => {
+    if (background) return undefined
+    const res = trial ? game.trialCheck(trial, doc) : undefined
+    return { analysis: res?.a ?? game.analyzeDoc(doc, selfId), trial: res }
+  }, [background, desired])
+  const empty = useMemo(() => game.analyzeDoc(emptyDoc()), [ctx])
+  const submit = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    if (!background) return
+    const state = work.current
+    state.busy = false; state.sent = undefined; state.fallback = false
+    const fallback = () => {
+      state.worker?.terminate(); state.worker = undefined; state.busy = false; state.fallback = true
+      state.timer = window.setTimeout(() => submit.current(), 80)
+    }
+    try {
+      const worker = new Worker(new URL('./analysis.worker.ts', import.meta.url), { type: 'module' })
+      state.worker = worker
+      worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
+        if (data.type === 'error') { console.warn('[preview]', data.message); fallback(); return }
+        if (data.type === 'hints') {
+          if (data.id === state.seq) setSettled(old => old?.desired === latest.current ? { ...old, hints: data.hints } : old)
+          return
+        }
+        const job = state.job
+        state.busy = false
+        if (job && data.id === state.seq && job.desired === latest.current) {
+          const analysis = unpackPreview(data)
+          const want = job.desired
+          if (want.selfId && !want.trial) game.rememberAnalysis(want.selfId, want.doc, analysis, want.ctx, want.version)
+          setSettled({ desired: job.desired, analysis, trial: data.trial ? { ...data.trial, a: analysis } : undefined, hints: [] })
+        } else {
+          window.clearTimeout(state.timer)
+          state.timer = window.setTimeout(() => submit.current(), Math.max(0, state.quiet + 80 - performance.now()))
+        }
+      }
+      worker.onerror = error => { console.warn('[preview] worker', error.message); fallback() }
+    } catch (error) { console.warn('[preview] worker unavailable', error); fallback() }
+    return () => { window.clearTimeout(state.timer); state.worker?.terminate(); state.worker = undefined; state.job = state.sent = undefined; state.busy = false }
+  }, [background])
+
+  submit.current = () => {
+    const state = work.current, want = latest.current
+    if (state.busy) return
+    if (state.fallback) {
+      const trial = want.trial ? game.trialCheck(want.trial, want.doc) : undefined
+      const analysis = trial?.a ?? game.analyzeDoc(want.doc, want.selfId)
+      const hints = findResonance(want.doc, want.ctx, analysis, { namedFound: id => (game.state.named[id] ?? 0) > 0 })
+      setSettled({ desired: want, analysis, trial, hints }); return
+    }
+    if (!state.worker) return
+    // History is irrelevant to scoring and can dwarf the current geometry.
+    const snapshot = state.sent?.ctx === want.ctx && state.sent.version === want.version ? undefined : serialize({ ...game.state,
+      designs: Object.fromEntries(Object.entries(game.state.designs).map(([id, d]) => [id, { ...d, history: [] }])) })
+    const request: PreviewRequest = { id: state.seq, snapshot, doc: want.doc, selfId: want.selfId, trial: want.trial,
+      namedFound: Object.keys(game.state.named).filter(id => game.state.named[id] > 0) }
+    state.busy = true; state.sent = want; state.job = { id: request.id, desired: want }
+    state.worker.postMessage(request)
+  }
+  useEffect(() => {
+    if (!background) return
+    const state = work.current
+    state.seq++; state.quiet = performance.now()
+    window.clearTimeout(state.timer)
+    state.timer = window.setTimeout(() => submit.current(), 80)
+    return () => window.clearTimeout(state.timer)
+  }, [background, desired])
+  const pending = background && settled?.desired !== desired
+  return { analysis: synchronous?.analysis ?? settled?.analysis ?? empty,
+    trial: background ? (!pending ? settled?.trial : undefined) : synchronous?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending ? settled?.hints : undefined }
+}

@@ -1,4 +1,5 @@
 import type { RuleDef } from '../../core/sigil/defs'
+import type { SigilAnalysis } from '../../core/sigil/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { statNameParts } from '../../core/economy/statName'
@@ -16,4 +17,7 @@ export function ruleParams(rule: RuleDef): Record<string, number> {
 }
 
 /** Rule description with its current coefficients filled in. */
-export const ruleDesc = (rule: RuleDef): string => t(rule.descKey, ruleParams(rule))
+export const ruleDesc = (rule: RuleDef, kind?: SigilAnalysis['kind']): string => t(
+  rule.id === 'gl.lead' && kind ? kind === 'amplifier' ? 'rule.gl.lead.amp.desc' : 'rule.gl.lead.gen.desc' : rule.descKey,
+  ruleParams(rule),
+)

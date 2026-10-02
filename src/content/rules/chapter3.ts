@@ -5,6 +5,7 @@ import type { Core, ElementId, Features, RuleHit } from '../../core/sigil/types'
 import { ELEMENTS } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
 import { polygonCore } from './cores'
+import { compressSubQuality } from '../../core/sigil/sub-contract'
 
 // Chapter III rules (ward tier III). Every rule is discovered by drawing.
 const TIER = 3
@@ -25,7 +26,7 @@ defineRule({
 defineRule({
   id: 'core.sub', phase: 'core', order: 6, tier: TIER, nameKey: 'rule.core.sub', descKey: 'rule.core.sub.desc',
   flavorKey: 'flavor.rule.core.sub', icon: 'sub', discovery: 'explore', hintKey: 'hint.rule.core.sub',
-  params: ctx => ({ v: ctx.tune('core.sub.eff', B.sub.base), p: BAL.ch3.subPow }),
+  params: ctx => ({ v: ctx.tune('core.sub.eff', B.sub.base), q: BAL.ch3.subReference }),
   evaluate(f, ctx): RuleHit[] {
     const eff = ctx.tune('core.sub.eff', B.sub.base)
     const hits: RuleHit[] = []
@@ -35,7 +36,7 @@ defineRule({
       const info = ctx.sub?.(p.did)
       if (!info || info.total <= 0) continue
       // Sublinear in the child's quality: each nesting layer adds less than the one before.
-      const scale = (p.r * p.r * eff * info.total ** BAL.ch3.subPow) / info.total
+      const scale = (p.r * p.r * eff * compressSubQuality(info.total, BAL.ch3.subReference)) / info.total
       const c = s.geom.center!
       for (const e of ELEMENTS as ElementId[]) {
         const v = info.output[e]
@@ -108,6 +109,7 @@ defineRule({
   params: ctx => ({ v: ctx.tune('st.nest.mul', B.nest.base) }),
   evaluate(f, ctx): RuleHit[] {
     if (f.subCores.length === 0) return []
+    if (!f.cores.some(k => k.kind !== 'sub' && k.kind !== 'derived')) return []
     // The frame: every shape except sub-sigils sitting on the ward centre (those are rotation-invariant).
     const frame = [...f.src.values()].filter(s => !(s.prim === 'sub' && Math.hypot(s.p.cx, s.p.cy) <= Math.max(f.tol, 1e-6)) && !s.guide)
     if (frame.length === 0) return []

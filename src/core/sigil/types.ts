@@ -183,6 +183,8 @@ export interface SubInfo {
   total: number
   load: number
   sym: number
+  /** Undiscounted complexity, so nesting cannot repeatedly discount the same work. */
+  expandedLoad?: number
 }
 
 export interface AnalyzeContext {
@@ -196,6 +198,8 @@ export interface AnalyzeContext {
   ruleState(id: string): RuleState
   /** Resolves an embedded design (sub-sigil) at the next depth; null when unavailable. */
   sub?(did: number): SubInfo | null
+  subIdentity?(did: number): string
+  subSymmetry?(did: number): number
   /** Multiplicative tuning per rule id (e.g. upgrades that strengthen a rule). */
   tune(key: string, fallback: number): number
   /** Ring inscription limits; absent while the inscription is locked. */
@@ -230,6 +234,9 @@ export interface AnalysisLine {
   state: RuleState
   active: boolean
   mul?: number
+  /** Actual amplifier channels, kept separate from generator production. */
+  ampMul?: number
+  tMul?: number
   count?: number
   value?: number
   highlight: string[]
@@ -247,8 +254,11 @@ export interface SigilAnalysis {
   output: Record<ElementId, number>
   total: number
   m: number
+  /** Four-element geometry before inscription and economy. */
+  geometricFour: number
   T: number
   load: number
+  expandedLoad: number
   capacity: number
   eta: number
   symmetry: { n: number; mirror: boolean; axis?: number }

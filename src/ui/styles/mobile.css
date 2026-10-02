@@ -83,11 +83,16 @@
 .m-peek-sub { margin-left: auto; color: var(--text-2); }
 
 /* ── Studio ── */
-.is-mobile .studio-top { height: 46px; gap: 4px; padding: 0 6px; }
+.is-mobile .studio-top { height: auto; min-height: 80px; flex-wrap: wrap; align-content: center; gap: 4px; padding: 4px 6px; }
+.is-mobile .studio-top > .spacer { display: none; }
+.is-mobile .studio-top .studio-controls { flex: 0 0 100%; justify-content: flex-end; gap: 4px; }
+.is-mobile .studio-controls > .btn { flex: none; }
 .is-mobile .studio-top .st-sep, .is-mobile .studio-top .st-dot, .is-mobile .studio-top .chip { display: none; }
-.is-mobile .st-name { flex: 1; width: auto; min-width: 0; font-size: 14px; letter-spacing: 0.06em; }
+.is-mobile .st-name { flex: 1; width: auto; min-width: 70px; font-size: 14px; letter-spacing: 0.06em; }
 .is-mobile .studio-top .btn.primary { padding: 0 10px; }
 .is-mobile .studio-top .btn.icon { width: 34px; height: 34px; }
+.is-mobile .studio-top .studio-cleanup { width: 34px; height: 34px; padding: 0; flex: none; }
+.is-mobile .studio-cleanup-label { display: none; }
 .is-mobile .studio-top { position: relative; }
 .is-mobile .studio-top .design-menu { position: static; }
 .is-mobile .dm-pop { left: 8px; top: 44px; width: min(320px, calc(100vw - 16px)); max-height: 60vh; }
@@ -101,6 +106,7 @@
 .is-mobile .studio-tools .tool-sep { width: 1px; height: 22px; margin: 0 4px; }
 .is-mobile .studio-tools .tool-wrap { position: static; }
 .is-mobile .studio-tools .tool-pop { left: 50%; top: auto; bottom: calc(100% + 6px); transform: translateX(-50%); max-width: calc(100vw - 16px); flex-wrap: wrap; justify-content: center; }
+.is-mobile .studio-tools .tool-pop.sub-pick { flex-wrap: nowrap; justify-content: flex-start; }
 .is-mobile .studio-tools .tool-group-pop { align-items: center; }
 .is-mobile .tool-pop .tool-var { min-width: 44px; height: 38px; }
 .is-mobile .tool-now { display: none; }
@@ -124,6 +130,9 @@
 .is-mobile .bp-empty { padding: 0 24px; text-align: center; }
 .is-mobile .palette { max-width: calc(100vw - 16px); }
 .is-mobile .lib-item { min-height: 58px; }
+.is-mobile .m-sheet[data-sheet="bp"].open:has(.m-sheet-tab[data-guide="sheet-library"].on) { height: calc(100% - 8px); }
+.is-mobile .lib-element { min-height: 32px; }
+.is-mobile .lib-filter-selects select { min-height: 34px; }
 .is-mobile .lib-acts { opacity: 1; }
 .is-mobile .lib-acts .btn.sm.icon { width: 32px; height: 32px; }
 .is-mobile .up-row { min-height: 52px; }

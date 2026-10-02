@@ -145,6 +145,7 @@ export interface ResearchDef {
 export type StarSky = 'I' | 'II' | 'III' | 'IV' | 'V' | 'crown'
 
 export interface StarDef {
+  tier?: number
   id: string
   nameKey: string
   descKey: string

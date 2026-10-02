@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-02",
+  "targetedTests": { "passed": 33, "files": 4 },
+  "sourceBuild": "passed",
+  "nativeBrowser": {
+    "roseComparison": { "topRow": [3, 6], "bottomRow": [5, 10], "allPetalsVisible": true },
+    "playerDesign": { "file": "D:/downloads/法阵1.txt", "leads": 24, "display": "引线 24 处 吞吐 ×13", "baseThroughput": 26 },
+    "twelveLeadAmplifier": "引线 12 处 吞吐 ×7",
+    "twelveLeadGenerator": "引线 12 处 ×2.56",
+    "amplifierHelp": "每条引线使本阵吞吐 +50%，总吞吐倍率为 1 + 引线数量 × 50%。",
+    "generatorHelp": "每条引线使本阵产出 +13%，总产出倍率为 1 + 引线数量 × 13%。",
+    "warningsOrErrors": 0,
+    "gameStateRestored": true,
+    "savedDesignsAfterRestore": 10
+  }
+}

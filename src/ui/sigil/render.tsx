@@ -1,8 +1,11 @@
-import { memo, useId, useMemo, type SVGProps } from 'react'
+import { memo, useEffect, useId, useMemo, useState, type ReactNode, type SVGProps } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { R } from '../../core/registry'
 import { ELEMENTS, type Curve, type FeatureShape, type ShapeDef, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
+import { buildNestedDrawing, type NestedUse } from './nested'
+import { bitmapIdentity, cachedBitmap, keepBitmap, nestedLayerBitmap, svgImage, thumbBitmap, type Bitmap } from './bitmap'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
@@ -78,36 +81,72 @@ let clipSeq = 0
 
 /** Looks up saved designs for embedded sub-sigils (set by the runtime). */
 let designLookup: (id: string) => SigilDoc | undefined = () => undefined
-export function setDesignLookup(fn: (id: string) => SigilDoc | undefined): void {
+let designVersion = () => ''
+export function setDesignLookup(fn: (id: string) => SigilDoc | undefined, version = () => ''): void {
   designLookup = fn
+  designVersion = version
 }
-const NEST_DRAW_DEPTH = 3
 
-/** Draws the design embedded in a sub-sigil ring, scaled into it (recursively, cycle-safe). */
-export function NestedContent({ shape, stack = [], opacity = 0.55, width = 1 }: { shape: ShapeDef; stack?: string[]; opacity?: number; width?: number }) {
-  const n = R.primitives.get(shape.prim)?.nested?.(shape.p)
-  if (!n) return null
-  const id = `d${n.did}`
-  const doc = designLookup(id)
-  if (!doc || stack.includes(id) || stack.length > NEST_DRAW_DEPTH) return null
-  const next = [...stack, id]
+/** Shared nested geometry; cycles and depth retain the original drawing rules. */
+function NestedContents({ shapes, stack = [], opacity = 0.55, width = 1 }: { shapes: ShapeDef[]; stack?: string[]; opacity?: number; width?: number }) {
+  const prefix = `nest${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const plan = buildNestedDrawing(shapes, designLookup, stack)
+  const ids = new Map(plan.definitions.map((d, i) => [d.key, `${prefix}-${i}`]))
+  const use = (n: NestedUse) => <use key={n.id} href={`#${ids.get(n.ref)}`}
+    transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)})`} />
+  if (!plan.roots.length) return null
   return (
-    <g transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)})`}>
-      {doc.shapes.filter(s => !s.guide).map(s => {
-        const g = shapeGeom(s.prim, s.p)
-        return g && (
-          <g key={s.id}>
-            <FadedPath curves={g.curves} stroke="var(--gold)" strokeOpacity={opacity} strokeWidth={width * 0.85} vectorEffect="non-scaling-stroke" />
-            <NestedContent shape={s} stack={next} opacity={opacity * 0.8} width={width} />
+    <>
+      <defs>
+        {plan.definitions.map(d => (
+          <g key={d.key} id={ids.get(d.key)}>
+            {d.doc.shapes.filter(s => !s.guide).map(s => {
+              const g = shapeGeom(s.prim, s.p)
+              return g && <FadedPath key={s.id} curves={g.curves} stroke="var(--gold)" strokeOpacity={opacity * 0.8 ** d.depth}
+                strokeWidth={width * 0.85} vectorEffect="non-scaling-stroke" />
+            })}
+            {d.children.map(use)}
           </g>
-        )
-      })}
-    </g>
+        ))}
+      </defs>
+      {plan.roots.map(use)}
+    </>
   )
 }
 
-/** Static rendering of a design: used by thumbnails, blueprint nodes and the title screen. */
-export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true }: {
+/** Standalone nested instance, used by the editable studio canvas. */
+export function NestedContent({ shape, ...props }: { shape: ShapeDef; stack?: string[]; opacity?: number; width?: number }) {
+  return <NestedContents shapes={[shape]} {...props} />
+}
+
+/** Editable outlines stay vector paths; their repeated internals share finite images. */
+export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes, selfId, ppu }: {
+  shapes: ShapeDef[]; selfId?: string; ppu: number
+}) {
+  const version = designVersion()
+  const plan = useMemo(() => buildNestedDrawing(shapes, designLookup, selfId ? [selfId] : []), [shapes, selfId, version])
+  const css = typeof document === 'undefined' ? undefined : getComputedStyle(document.documentElement)
+  const colors = new Map([['--gold', css?.getPropertyValue('--gold').trim() ?? '']])
+  const key = JSON.stringify(['studio', bitmapIdentity(shapes), selfId, version, ppu, [...colors]])
+  const [loaded, setLoaded] = useState<{ key: string; bitmap: Bitmap }>()
+  useEffect(() => {
+    const abort = new AbortController()
+    const timer = window.setTimeout(() => {
+      const hit = cachedBitmap(key)
+      if (hit) { setLoaded({ key, bitmap: hit }); return }
+      void nestedLayerBitmap(plan, colors, { ppu, opacity: 0.55, version, signal: abort.signal })
+        .then(bitmap => { if (bitmap && !abort.signal.aborted) { keepBitmap(key, bitmap); setLoaded({ key, bitmap }) } })
+        .catch(error => { if (!abort.signal.aborted) console.warn('[preview] nested bitmap', error) })
+    }, 60)
+    return () => { window.clearTimeout(timer); abort.abort() }
+    // The key covers colours, resolution, revisions and every instance transform.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, plan])
+  const bitmap = loaded?.key === key ? loaded.bitmap : cachedBitmap(key)
+  return bitmap ? <image href={bitmap.href} x={-bitmap.span} y={-bitmap.span} width={2 * bitmap.span} height={2 * bitmap.span} transform="scale(1,-1)" /> : null
+})
+
+export interface SigilThumbProps {
   doc: SigilDoc
   analysis?: SigilAnalysis
   size?: number
@@ -119,7 +158,12 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
   draw?: { step: number }
   /** Draw the ring inscription (when the design carries one). */
   inscription?: boolean
-}) {
+  /** Internal raster composition: cached children in place of live SVG uses. */
+  nestedContent?: ReactNode
+}
+
+/** Vector renderer, also retained for tracing ceremonies and DOM-free exports. */
+export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent }: SigilThumbProps) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
     const m = new Map<string, FeatureShape>()
@@ -159,9 +203,52 @@ export const SigilThumb = memo(function SigilThumb({ doc, analysis, size = 64, w
               style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
           )
         })}
-        {doc.shapes.map(s => s.prim === 'sub' && <NestedContent key={`n${s.id}`} shape={s} opacity={0.5} width={stroke} />)}
+        {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={0.5} width={stroke} /> : nestedContent}
         {ins && <InscriptionRing spec={ins} counted={analysis?.ins?.counted} detail={size >= 120} stroke={stroke * 0.9} />}
       </g>
     </svg>
   )
 })
+
+const THUMB_COLORS = ['--gold', '--ley', ...ELEMENTS.map(e => `--${e}`)]
+
+/**
+ * A static preview is one image, rather than a live DOM tree of every nested
+ * stroke. Identical instances share one asynchronously composed bitmap.
+ * Images have a shared byte budget; stale work is cancelled on revision / unmount.
+ */
+export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
+  if (props.draw || typeof document === 'undefined') return <SigilVector {...props} />
+  return <CachedThumb {...props} />
+})
+
+function CachedThumb(props: SigilThumbProps) {
+  const { doc, analysis, size = 64, ward = true, glow = false, stroke = 1, inscription = true, className } = props
+  const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? designVersion() : ''
+  const css = getComputedStyle(document.documentElement)
+  const colors = new Map(THUMB_COLORS.map(k => [k, css.getPropertyValue(k).trim()]))
+  const key = JSON.stringify(['thumb', bitmapIdentity(doc), bitmapIdentity(analysis), version, size, ward, glow, stroke, inscription, [...colors.values()]])
+  const hit = cachedBitmap(key)
+  // A failed / cancelled raster keeps this finite immediate drawing. It never
+  // falls back to an exponentially expanded live nested SVG.
+  const placeholder = useMemo(() => svgImage(renderToStaticMarkup(<SigilVector {...props}
+    {...(doc.shapes.length >= 96 ? { doc: { ...doc, shapes: [] }, analysis: undefined } : {})} className={undefined} nestedContent={null} />), colors), [key])
+  const [loaded, setLoaded] = useState<{ key: string; href: string }>()
+  useEffect(() => {
+    const abort = new AbortController()
+    const captured = new Map<string, SigilDoc>()
+    for (const d of buildNestedDrawing(doc.shapes, designLookup).definitions) captured.set(d.key.split('/').at(-1)!, d.doc)
+    const timer = window.setTimeout(() => {
+      const ready = cachedBitmap(key)
+      if (ready) { setLoaded({ key, href: ready.href }); return }
+      void thumbBitmap(props, id => captured.get(id), colors, abort.signal, version).then(bitmap => {
+        if (!abort.signal.aborted) { keepBitmap(key, bitmap); setLoaded({ key, href: bitmap.href }) }
+      }).catch(error => { if (!abort.signal.aborted) console.warn('[preview] thumbnail', error) })
+    }, 0)
+    return () => { window.clearTimeout(timer); abort.abort() }
+  }, [key])
+  const href = loaded?.key === key ? loaded.href : hit?.href ?? placeholder
+  return <svg className={className} width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
+    <image href={href} width={size} height={size} />
+  </svg>
+}

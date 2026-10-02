@@ -7,7 +7,7 @@ import { applyConstruct, moveShapes, placeShape, shapesFrame, transformShapes, u
 import { xfRotate, xfScale } from '../../core/sigil/xf'
 import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Curve, Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
-import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedContent, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
+import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedBitmapContents, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
 import { embeddable } from './Tools'
 
 /** The design a new sub-sigil embeds: the picked one, or the first embeddable design. */
@@ -106,7 +106,28 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
 
   const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc])
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
-  const snapIdx = useMemo(() => buildSnapIndex(doc), [doc])
+  const selectedIds = useMemo(() => new Set(selection), [selection])
+  const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc, geoms, st.snap])
+  const junctionDots = useMemo(() => {
+    const paths = ['', '']
+    const dense = analysis.features.points.length > 2000
+    const cells = new Map<string, { x: number; y: number; strong: boolean }>()
+    const dot = (x: number, y: number, strong: boolean) => {
+      const r = strong ? 2.2 : 1.5
+      paths[strong ? 1 : 0] += `M${(x - r).toFixed(2)},${y.toFixed(2)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`
+    }
+    for (const point of analysis.features.points) {
+      const x = ox + point.p.x * base, y = oy - point.p.y * base, strong = point.ids.length >= 3
+      if (x < -3 || y < -3 || x > size.w + 3 || y > size.h + 3) continue
+      if (!dense) dot(x, y, strong)
+      else {
+        const key = `${Math.floor(x / 3)},${Math.floor(y / 3)}`
+        if (!cells.has(key) || (strong && !cells.get(key)!.strong)) cells.set(key, { x, y, strong })
+      }
+    }
+    for (const { x, y, strong } of cells.values()) dot(x, y, strong)
+    return paths
+  }, [analysis, ox, oy, base, size.w, size.h])
   const snapKey = game.snapSets().map(x => x.id).join()
   const angles = useMemo(() => buildAngles(game.snapSets()), [snapKey])
   const lastFeel = useRef('')
@@ -183,7 +204,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   }
   const snapAt = (w: V2, o: { origin?: V2; idx?: SnapIndex; radial?: { center: V2; tangent: boolean }; prev?: Snap } = {}): Snap => {
     if (!st.snap) return { p: w, kind: 'free' }
-    return snapPoint(w, o.idx ?? snapIdx, { radius: px(SNAP_PX * tk.current), angles, origin: o.origin, radial: o.radial, prev: o.prev })
+    return snapPoint(w, (o.idx ?? snapIdx)!, { radius: px(SNAP_PX * tk.current), angles, origin: o.origin, radial: o.radial, prev: o.prev })
   }
   /** A soft tick each time the pointer locks onto a new target. */
   const feel = (sn?: Snap) => {
@@ -276,7 +297,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
         const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
         const tangent = radialFor(h.shape.prim)
         const radial = h.kind !== 'move' && geom.center && tangent !== undefined ? { center: geom.center, tangent } : undefined
-        const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p, radial, idx: buildSnapIndex(doc, new Set([h.shape.id])) }
+        const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p, radial, idx: buildSnapIndex(doc, new Set([h.shape.id]), geoms) }
         g.current = ng; setGesture(ng); return
       }
     }
@@ -307,7 +328,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
         const geom = sh && R.primitives.get(sh.prim)?.geom(sh.p)
         if (geom) for (const sn of geom.snaps) if (keys.length < 64) keys.push(sn.p)
       }
-      const ng: Gesture = { kind: 'move', start: w, ids: sel, base: doc, moved: false, idx: buildSnapIndex(doc, new Set(sel)), keys }
+      const ng: Gesture = { kind: 'move', start: w, ids: sel, base: doc, moved: false, idx: buildSnapIndex(doc, new Set(sel), geoms), keys }
       g.current = ng; setGesture(ng); return
     }
     const ng: Gesture = { kind: 'marquee', a: w, b: w, add: e.shiftKey }
@@ -526,7 +547,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           {/* shapes */}
           {geoms.map(({ s, g: geom }) => {
             const fs = fsById.get(s.id)
-            const sel = selection.includes(s.id)
+            const sel = selectedIds.has(s.id)
             const hi = highlight.set.has(s.id)
             const dimmed = highlight.set.size > 0 && !hi && !sel
             const active = !!fs?.active
@@ -549,7 +570,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
               })}
             </g>
           )}
-          {geoms.map(({ s }) => s.prim === 'sub' && <NestedContent key={`n${s.id}`} shape={s} stack={st.designId ? [st.designId] : []} opacity={0.55} />)}
+          <NestedBitmapContents shapes={doc.shapes} selfId={st.designId} ppu={base} />
           {/* ghost preview from actions */}
           {ghostShapes.map(s => {
             const geom = R.primitives.get(s.prim)?.geom(s.p)
@@ -564,10 +585,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
 
         {/* screen-space overlays */}
         <g>
-          {analysis.features.points.map((p, i) => {
-            const q = toScreen(p.p)
-            return <circle key={i} cx={q.x} cy={q.y} r={p.ids.length >= 3 ? 2.2 : 1.5} fill="var(--gold)" fillOpacity={p.ids.length >= 3 ? 0.9 : 0.55} />
-          })}
+          {/* Dense dots share paths / screen cells; the full feature graph and
+              exact nearby snapping remain available at every zoom. */}
+          {junctionDots[0] && <path d={junctionDots[0]} fill="var(--gold)" fillOpacity={0.55} />}
+          {junctionDots[1] && <path d={junctionDots[1]} fill="var(--gold)" fillOpacity={0.9} />}
           {revealT && revealT.points.map((p, i) => {
             const q = toScreen(p)
             return <circle key={`rp${reveal!.key}-${i}`} cx={q.x} cy={q.y} r={7} className="reveal-point" style={{ animationDelay: `${revealT.shapes.length * REVEAL_STEP_MS + i * 40}ms` }} />

@@ -39,7 +39,7 @@ export function TrialBar({ id, res }: { id: string; res: TrialResult }) {
       <div className="tr-head">
         <Icon name="trial" size={15} />
         <span className="serif tr-name">{t(def.nameKey)}</span>
-        <Help title={t(def.nameKey)}>{t(def.descKey)}</Help>
+        <Help title={t(def.nameKey)}>{t(def.descKey)} {t('trial.subtitle')}</Help>
         <span className="spacer" />
         <Tip content={t('trial.exit')}>
           <button className="btn ghost icon sm" onClick={() => { useStudio.getState().set({ trial: undefined }); sfx('tap') }}><Icon name="close" size={14} /></button>

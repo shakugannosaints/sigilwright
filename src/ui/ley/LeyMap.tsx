@@ -1,16 +1,16 @@
 import { MobileSheet } from '../kit/MobileSheet'
 import { placeLabels } from './labels'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmtMul } from '../../core/math/format'
 import { chord, lineCross, type LeyLine, type LeyState, type LeyVec } from '../../core/ley/ley'
 import { defaultLeyPos } from '../../core/economy/game'
 import { t } from '../../i18n'
 import { game } from '../runtime'
-import { useGameChange, useTicker } from '../store'
+import { useGameChange } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
-import { SigilThumb } from '../sigil/render'
+import { LeyThumbDef } from './LeyThumb'
 import { curioRewardText } from '../curio'
 import { sfx } from '../audio/sfx'
 
@@ -65,16 +65,10 @@ const clampDisk = (p: LeyVec): LeyVec => {
   return r > LIMIT ? { x: (p.x / r) * LIMIT, y: (p.y / r) * LIMIT } : p
 }
 
-function nodeLabel(id: string): string {
-  const n = game.state.blueprint.nodes.find(x => x.id === id)
-  if (!n) return id
-  if (n.type === 'sigil' && n.design) return game.state.designs[n.design]?.name ?? t('node.sigil')
-  return t(R.nodes.get(n.type)?.nameKey ?? n.type)
-}
-
 export function LeyMap() {
-  useGameChange()
-  useTicker(2)
+  const change = useGameChange()
+  const thumbPrefix = `ley${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const thumbId = (id: string) => `${thumbPrefix}-${id}`
   const [tool, setTool] = useState<Tool>('line')
   const [sel, setSel] = useState<string[]>([])
   const [drag, setDrag] = useState<Drag | null>(null)
@@ -82,11 +76,36 @@ export function LeyMap() {
   const undo = useRef<LeyState[]>([])
   const redo = useRef<LeyState[]>([])
   const svg = useRef<SVGSVGElement>(null)
+  const [thumbSize, setThumbSize] = useState(40)
+
+  useEffect(() => {
+    const el = svg.current!
+    const update = () => {
+      const m = el.getScreenCTM()
+      if (m) setThumbSize(Math.max(1, Math.round(0.088 * Math.hypot(m.a, m.b))))
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   const ley = game.state.ley
   const an = game.ley()
   const pts = an.model.points
   const maxLines = Math.floor(game.stats.get('ley.lines'))
+  const nodesById = useMemo(() => new Map(game.state.blueprint.nodes.map(n => [n.id, n])), [change])
+  const designs = useMemo(() => {
+    const ids = new Set(game.state.blueprint.nodes.flatMap(n => n.type === 'sigil' && n.design ? [n.design] : []))
+    return [...ids].flatMap(id => game.state.designs[id] ? [game.state.designs[id]] : [])
+  }, [change])
+  const version = useMemo(() => game.designsKey(), [change])
+  const nodeLabel = (id: string): string => {
+    const n = nodesById.get(id)
+    if (!n) return id
+    if (n.type === 'sigil' && n.design) return game.state.designs[n.design]?.name ?? t('node.sigil')
+    return t(R.nodes.get(n.type)?.nameKey ?? n.type)
+  }
 
   const commit = useCallback((next: LeyState) => {
     undo.current.push(clone(game.state.ley))
@@ -241,8 +260,8 @@ export function LeyMap() {
   }
 
   // Positions shown (a dragged node follows the pointer).
-  const shown = pts.map(q => (drag?.kind === 'node' && drag.node === q.id ? { ...q, x: drag.cur.x, y: drag.cur.y } : q))
-  const info = new Map(an.model.lines.map(l => [l.id, l]))
+  const shown = useMemo(() => pts.map(q => (drag?.kind === 'node' && drag.node === q.id ? { ...q, x: drag.cur.x, y: drag.cur.y } : q)), [pts, drag])
+  const info = useMemo(() => new Map(an.model.lines.map(l => [l.id, l])), [an])
   const labelAt = useMemo(() => placeLabels(
     shown.map(q => ({ id: q.id, x: q.x, y: -q.y })),
     shown.filter(q => q.gen && (an.mul[q.id] ?? 1) > 1.0001).map(q => q.id),
@@ -302,6 +321,9 @@ export function LeyMap() {
         <svg ref={svg} className={`ley-svg tool-${tool}`} viewBox="-1.12 -1.12 2.24 2.24"
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => setHoverNode(null)}
           onContextMenu={e => e.preventDefault()}>
+          <defs>
+            {designs.map(d => <LeyThumbDef key={d.id} id={thumbId(d.id)} doc={d.doc} version={version} size={thumbSize} />)}
+          </defs>
           <circle className="ley-disk" r={1} />
           <circle className="ley-ring" r={0.5} />
           {Array.from({ length: 24 }, (_, i) => {
@@ -327,7 +349,7 @@ export function LeyMap() {
             {crosses.map((c, i) => <circle key={i} className="ley-cross" cx={c.x} cy={c.y} r={0.008} />)}
           </g>
           {shown.map(q => {
-            const n = game.state.blueprint.nodes.find(x => x.id === q.id)
+            const n = nodesById.get(q.id)
             const mul = an.mul[q.id] ?? 1
             const design = n?.type === 'sigil' && n.design ? game.state.designs[n.design] : undefined
             const on = (an.model.degree.get(q.id) ?? 0) > 0
@@ -335,7 +357,7 @@ export function LeyMap() {
               <g key={q.id} className={`ley-node ${q.gen ? 'gen' : 'aux'} ${on ? 'on' : ''} ${hoverNode === q.id ? 'hover' : ''} ${hoverPeers && !hoverPeers.has(q.id) ? 'dim' : ''}`} transform={`translate(${q.x},${-q.y})`}>
                 <circle className="ley-node-ring" r={0.052} />
                 {design
-                  ? <g className="ley-thumb" transform={`translate(-0.044 -0.044) scale(${0.088 / 40})`}><SigilThumb doc={design.doc} size={40} ward={false} /></g>
+                  ? <use className="ley-thumb" href={`#${thumbId(design.id)}`} transform={`translate(-0.044 -0.044) scale(${0.088 / 40})`} />
                   : <g className="ley-icon" transform={`translate(-0.03 -0.03) scale(${0.06 / 24})`}><Icon name={R.nodes.get(n?.type ?? '')?.icon ?? 'sigil'} size={24} /></g>}
                 {q.gen && mul > 1.0001 && labelAt[q.id] && <text className="ley-mul" x={labelAt[q.id].dx} y={labelAt[q.id].dy + 0.012}>{fmtMul(mul)}</text>}
               </g>

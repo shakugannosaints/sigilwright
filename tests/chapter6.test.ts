@@ -117,8 +117,8 @@ describe('chapter VI · album', () => {
     expect(sig.length).toBeGreaterThanOrEqual(2)
     for (const id of sig) expect(R.rules.get(id)!.phase).toBe('structure')
   })
-  it('the quality floor is flat and the multiplier grows with log P', () => {
-    expect(albumThreshold(5)).toBe(albumThreshold(0))
+  it('the quality floor increases moderately and the multiplier grows with log P', () => {
+    expect(albumThreshold(5)).toBeCloseTo(albumThreshold(0) * 1.08 ** 5)
     expect(albumMul([])).toBe(1)
     expect(albumMul([{ P: 1000 } as never, { P: 100 } as never])).toBeCloseTo(1 + BAL.ch6.album.per * 5, 9)
   })

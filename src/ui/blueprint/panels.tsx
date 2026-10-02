@@ -3,12 +3,15 @@ import { openSheet } from '../kit/MobileSheet'
 import { noteMenuOpened } from '../kit/touch'
 import { openContextMenu } from '../kit/ContextMenu'
 import { useState } from 'react'
+import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { BUY_MAX, useGameChange, useTicker, useUI, type BuyQty } from '../store'
-import { SigilThumb } from '../sigil/render'
+import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
+import { ELEMENTS } from '../../core/sigil/types'
+import { defaultLibraryQuery, queryLibrary, type LibraryQuery } from './libraryQuery'
 import { Icon } from '../kit/Icon'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
@@ -26,6 +29,17 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const [renaming, setRenaming] = useState<string | null>(null)
   const used = game.slotsUsed(), max = game.slotsMax()
   const mobile = useDevice(d => d.mobile)
+  const query = useUI(s => s.libraryQuery)
+  const setQuery = useUI(s => s.setLibraryQuery)
+  const entries = game.state.designOrder.flatMap(id => {
+    const design = game.state.designs[id]
+    if (!design) return []
+    const analysis = game.analysisFor(id)
+    const rate = analysis?.kind === 'generator' ? designRate(analysis) : new Decimal(0)
+    return [{ id, design, analysis, rate }]
+  })
+  const rows = queryLibrary(entries, query)
+  const filtered = query.kind !== 'all' || query.elements.length > 0 || query.sort !== 'saved'
   return (
     <aside className="bp-library panel">
       <div className="panel-title">
@@ -35,10 +49,37 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           <span className={`chip ${used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used}/{max}</span></span>
         </Tip>
       </div>
+      <div className="lib-filters">
+        <div className="lib-filter-selects">
+          <label>{t('bp.filter.kind')}<select className="field" value={query.kind} onChange={e => setQuery({ kind: e.target.value as LibraryQuery['kind'] })}>
+            <option value="all">{t('bp.filter.allKinds')}</option>
+            <option value="generator">{t('studio.kind.generator')}</option>
+            <option value="amplifier">{t('studio.kind.amplifier')}</option>
+          </select></label>
+          <label>{t('bp.filter.sort')}<select className="field" value={query.sort} onChange={e => setQuery({ sort: e.target.value as LibraryQuery['sort'] })}>
+            <option value="saved">{t('bp.filter.saved')}</option>
+            <option value="desc">{t(query.kind === 'amplifier' ? 'bp.filter.ampDesc' : query.kind === 'generator' ? 'bp.filter.rateDesc' : 'bp.filter.valueDesc')}</option>
+            <option value="asc">{t(query.kind === 'amplifier' ? 'bp.filter.ampAsc' : query.kind === 'generator' ? 'bp.filter.rateAsc' : 'bp.filter.valueAsc')}</option>
+          </select></label>
+        </div>
+        <div className="lib-filter-info">
+          <span>{t('bp.filter.elements')}</span>
+          <Help title={t('bp.filter.elements')}>{t('bp.filter.help')}</Help>
+          <span className="spacer" />
+          <button className={`lib-element-all ${query.elements.length === 0 ? 'on' : ''}`} aria-pressed={query.elements.length === 0} onClick={() => setQuery({ elements: [] })}>{t('bp.filter.allElements')}</button>
+        </div>
+        <div className="lib-elements" role="group" aria-label={t('bp.filter.elements')}>
+          {ELEMENTS.map(e => <button key={e} className={`lib-element ${query.elements.includes(e) ? 'on' : ''}`} style={{ color: ELEMENT_COLOR[e] }} aria-pressed={query.elements.includes(e)} aria-label={t('bp.filter.element', { name: t(`res.${e}`) })}
+            onClick={() => setQuery({ elements: query.elements.includes(e) ? query.elements.filter(x => x !== e) : [...query.elements, e] })}>{t(`res.${e}`)}</button>)}
+        </div>
+        <div className="lib-filter-info">
+          <span aria-live="polite">{t('bp.filter.count', { count: rows.length, total: entries.length })}</span>
+          <span className="spacer" />
+          {filtered && <button className="lib-element-all" onClick={() => setQuery(defaultLibraryQuery())}>{t('bp.filter.reset')}</button>}
+        </div>
+      </div>
       <div className="lib-list scroll">
-        {game.state.designOrder.map((id, i) => {
-          const d = game.state.designs[id]
-          const a = game.analysisFor(id)
+        {rows.map(({ id, design: d, analysis: a, rate }, i) => {
           const n = game.instancesOf(id)
           return (
             <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
@@ -70,7 +111,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
                 ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); setRenaming(id) }}>{d.name}</span>}
                 <span className="lib-sub mono">
-                  {a?.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(a ? designRate(a) : 0, nf, true)}/s</>}
+                  {a?.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
               </div>
@@ -89,6 +130,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           )
         })}
         {game.state.designOrder.length === 0 && <div className="lib-empty serif">{t('flavor.library.empty')}</div>}
+        {entries.length > 0 && rows.length === 0 && <div className="lib-empty">{t('bp.filter.empty')}</div>}
       </div>
       <div className="lib-foot">
         <button className="btn primary" onClick={() => openStudio(undefined)}><Icon name="plus" size={15} />{t('studio.new')}</button>

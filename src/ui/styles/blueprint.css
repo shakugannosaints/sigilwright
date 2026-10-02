@@ -7,6 +7,7 @@
 .react-flow__selection, .react-flow__nodesselection-rect { background: rgba(111, 227, 255, 0.04); border: 1px dashed var(--ley-a3); }
 .react-flow__controls { box-shadow: none; display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: var(--r-3); border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(12px); margin: 14px !important; }
 .react-flow__controls-button { width: 28px; height: 28px; border: 0; border-radius: var(--r-2); background: none; color: var(--text-1); display: grid; place-items: center; }
+.react-flow__controls-button[aria-pressed="true"] { color: var(--gold); background: var(--gold-a1); }
 .react-flow__controls-button:hover { background: var(--gold-a1); color: var(--gold); }
 .react-flow__controls-button svg { width: 11px; height: 11px; fill: currentColor; max-width: 11px; max-height: 11px; }
 .react-flow__edge { cursor: pointer; }
@@ -87,7 +88,17 @@
 /* ── Library ────────────────────────────────────────────── */
 .bp-library { position: absolute; left: 12px; top: 12px; bottom: 12px; width: 256px; z-index: 5; display: flex; flex-direction: column; }
 .lib-list { flex: 1; min-height: 0; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
-.lib-item { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: var(--r-2); cursor: grab; transition: background var(--t-fast); }
+.lib-filters { flex: none; padding: 8px 10px 6px; border-bottom: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 6px; }
+.lib-filter-selects { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6px; }
+.lib-filter-selects label { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: var(--fs-func); color: var(--text-2); }
+.lib-filter-selects select { width: 100%; min-width: 0; padding: 4px 5px; font-size: 12px; color: var(--text-0); background: var(--bg-1); }
+.lib-filter-info { display: flex; align-items: center; gap: 4px; font-size: var(--fs-func); color: var(--text-2); }
+.lib-element-all { font-size: var(--fs-func); color: var(--text-2); padding: 2px 0; }
+.lib-element-all:hover, .lib-element-all.on { color: var(--gold); }
+.lib-elements { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.lib-element { min-height: 26px; border: 1px solid var(--line-soft); border-radius: var(--r-2); font-size: 12px; opacity: 0.6; }
+.lib-element:hover, .lib-element.on { opacity: 1; border-color: currentColor; background: var(--gold-a1); }
+.lib-item { position: relative; flex: none; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: var(--r-2); cursor: grab; transition: background var(--t-fast); }
 .lib-item:hover { background: var(--gold-a1); }
 .lib-item:active { cursor: grabbing; }
 .lib-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }

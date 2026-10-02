@@ -1,0 +1,1045 @@
+{
+  "setup": "Controlled late Chapter II: full skies I/II, tier <=2 non-deepening research and mastered rules, initial star fire 10/capacity 12/resonance 10; fixed C12 or basic F1 triangle in 3 slots, no ascension or ward advance, 5-second ticks and greedy mana upgrades. No additional geometry, research, fusion nodes, or third-chapter bonuses.",
+  "results": [
+    {
+      "builder": "C12",
+      "intervalSeconds": 1800,
+      "buyFire": false,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "5.409181196707218e17",
+          "dustTotal": "13889423",
+          "reforges": 2
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "5.409181196707218e17",
+          "dustTotal": "27713683",
+          "reforges": 4
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "5.409181196707218e17",
+          "dustTotal": "55362203",
+          "reforges": 8
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "5.409181196707218e17",
+          "dustTotal": "83010723",
+          "reforges": 12
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "5.409181196707218e17",
+          "dustTotal": "110659243",
+          "reforges": 16
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "5.409181196707218e17",
+          "dustTotal": "165956283",
+          "reforges": 24
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "5.409181196707218e17",
+          "dustTotal": "331847403",
+          "reforges": 48
+        }
+      ]
+    },
+    {
+      "builder": "C12",
+      "intervalSeconds": 1800,
+      "buyFire": true,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": 54505,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 14,
+          "fireMultiplier": "268435455.9999999",
+          "peakRunMana": "2.3977013367429256e19",
+          "dustTotal": "53430831",
+          "reforges": 2
+        },
+        {
+          "hour": 2,
+          "fire": 17,
+          "fireMultiplier": "17179869184.000008",
+          "peakRunMana": "4.363618063252686e22",
+          "dustTotal": "2341316685",
+          "reforges": 4
+        },
+        {
+          "hour": 4,
+          "fire": 22,
+          "fireMultiplier": "17592186044416.03",
+          "peakRunMana": "4.969028569229914e26",
+          "dustTotal": "334291449161",
+          "reforges": 8
+        },
+        {
+          "hour": 6,
+          "fire": 25,
+          "fireMultiplier": "1125899906842622.4",
+          "peakRunMana": "8.221322531306134e29",
+          "dustTotal": "14226997263488",
+          "reforges": 12
+        },
+        {
+          "hour": 8,
+          "fire": 27,
+          "fireMultiplier": "1.8014398509481968e16",
+          "peakRunMana": "3.3354678748772733e31",
+          "dustTotal": "120540728301084",
+          "reforges": 16
+        },
+        {
+          "hour": 12,
+          "fire": 30,
+          "fireMultiplier": "1.1529215046068468e18",
+          "peakRunMana": "1.3930685788675718e33",
+          "dustTotal": "2008102209315480",
+          "reforges": 24
+        },
+        {
+          "hour": 24,
+          "fire": 32,
+          "fireMultiplier": "1.844674407370956e19",
+          "peakRunMana": "3.718027744007339e35",
+          "dustTotal": "8.299076158818268e16",
+          "reforges": 48
+        }
+      ]
+    },
+    {
+      "builder": "C12",
+      "intervalSeconds": 180,
+      "buyFire": false,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "2.0648964168909925e16",
+          "dustTotal": "27249037",
+          "reforges": 20
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "2.0648964168909925e16",
+          "dustTotal": "54513697",
+          "reforges": 40
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "2.0648964168909925e16",
+          "dustTotal": "109043017",
+          "reforges": 80
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "2.0648964168909925e16",
+          "dustTotal": "163572337",
+          "reforges": 120
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "2.0648964168909925e16",
+          "dustTotal": "218101657",
+          "reforges": 160
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "2.0648964168909925e16",
+          "dustTotal": "327160297",
+          "reforges": 240
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "2.0648964168909925e16",
+          "dustTotal": "654336217",
+          "reforges": 480
+        }
+      ]
+    },
+    {
+      "builder": "C12",
+      "intervalSeconds": 180,
+      "buyFire": true,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": 29120,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 20,
+          "fireMultiplier": "1099511627776.0015",
+          "peakRunMana": "2.9204062110770206e24",
+          "dustTotal": "37082820379",
+          "reforges": 20
+        },
+        {
+          "hour": 2,
+          "fire": 25,
+          "fireMultiplier": "1125899906842622.4",
+          "peakRunMana": "3.416862798546648e28",
+          "dustTotal": "10127282901030",
+          "reforges": 40
+        },
+        {
+          "hour": 4,
+          "fire": 29,
+          "fireMultiplier": "2.8823037615171163e17",
+          "peakRunMana": "5.402880268157751e31",
+          "dustTotal": "842050700815099",
+          "reforges": 80
+        },
+        {
+          "hour": 6,
+          "fire": 30,
+          "fireMultiplier": "1.1529215046068468e18",
+          "peakRunMana": "3.393969703168753e32",
+          "dustTotal": "6257369045220049",
+          "reforges": 120
+        },
+        {
+          "hour": 8,
+          "fire": 31,
+          "fireMultiplier": "4.611686018427388e18",
+          "peakRunMana": "2.260550530351185e33",
+          "dustTotal": "2.346504469587896e16",
+          "reforges": 160
+        },
+        {
+          "hour": 12,
+          "fire": 33,
+          "fireMultiplier": "7.378697629483826e19",
+          "peakRunMana": "8.899447795380983e34",
+          "dustTotal": "1.55304976198546e17",
+          "reforges": 240
+        },
+        {
+          "hour": 24,
+          "fire": 35,
+          "fireMultiplier": "1.1805916207174127e21",
+          "peakRunMana": "3.6534111184182145e36",
+          "dustTotal": "2.222789255938717e18",
+          "reforges": 480
+        }
+      ]
+    },
+    {
+      "builder": "C12",
+      "intervalSeconds": 30,
+      "buyFire": false,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "789883308335879.6",
+          "dustTotal": "31975539",
+          "reforges": 120
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "789883308335879.6",
+          "dustTotal": "63970659",
+          "reforges": 240
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "789883308335879.6",
+          "dustTotal": "127960899",
+          "reforges": 480
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "789883308335879.6",
+          "dustTotal": "191951139",
+          "reforges": 720
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "789883308335879.6",
+          "dustTotal": "255941379",
+          "reforges": 960
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "789883308335879.6",
+          "dustTotal": "383921859",
+          "reforges": 1440
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "789883308335879.6",
+          "dustTotal": "767863299",
+          "reforges": 2880
+        }
+      ]
+    },
+    {
+      "builder": "C12",
+      "intervalSeconds": 30,
+      "buyFire": true,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": 47245,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 22,
+          "fireMultiplier": "17592186044416.03",
+          "peakRunMana": "5.317545956432666e24",
+          "dustTotal": "452316592764",
+          "reforges": 120
+        },
+        {
+          "hour": 2,
+          "fire": 27,
+          "fireMultiplier": "1.8014398509481968e16",
+          "peakRunMana": "4.745128851671355e28",
+          "dustTotal": "53321159990162",
+          "reforges": 240
+        },
+        {
+          "hour": 4,
+          "fire": 29,
+          "fireMultiplier": "2.8823037615171163e17",
+          "peakRunMana": "1.4445593921696014e30",
+          "dustTotal": "1811908265542897",
+          "reforges": 480
+        },
+        {
+          "hour": 6,
+          "fire": 31,
+          "fireMultiplier": "4.611686018427388e18",
+          "peakRunMana": "8.40055575324104e31",
+          "dustTotal": "1.4518450705028165e16",
+          "reforges": 720
+        },
+        {
+          "hour": 8,
+          "fire": 32,
+          "fireMultiplier": "1.844674407370956e19",
+          "peakRunMana": "5.493528765353e32",
+          "dustTotal": "5.337009362889146e16",
+          "reforges": 960
+        },
+        {
+          "hour": 12,
+          "fire": 33,
+          "fireMultiplier": "7.378697629483826e19",
+          "peakRunMana": "2.9709874094009514e33",
+          "dustTotal": "2.5677573429859115e17",
+          "reforges": 1440
+        },
+        {
+          "hour": 24,
+          "fire": 35,
+          "fireMultiplier": "1.1805916207174127e21",
+          "peakRunMana": "1.3180464151528706e35",
+          "dustTotal": "3.514071437857952e18",
+          "reforges": 2880
+        }
+      ]
+    },
+    {
+      "builder": "C12",
+      "intervalSeconds": 5,
+      "buyFire": false,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "403052763173.7208",
+          "dustTotal": "4332106",
+          "reforges": 720
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "403052763173.7208",
+          "dustTotal": "8667946",
+          "reforges": 1440
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "403052763173.7208",
+          "dustTotal": "17339626",
+          "reforges": 2880
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "403052763173.7208",
+          "dustTotal": "26011306",
+          "reforges": 4320
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "403052763173.7208",
+          "dustTotal": "34682986",
+          "reforges": 5760
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "403052763173.7208",
+          "dustTotal": "52026346",
+          "reforges": 8640
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "403052763173.7208",
+          "dustTotal": "104056426",
+          "reforges": 17280
+        }
+      ]
+    },
+    {
+      "builder": "C12",
+      "intervalSeconds": 5,
+      "buyFire": true,
+      "designP": 27.79866878481369,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "1612211052694.8838",
+          "dustTotal": "6663007",
+          "reforges": 720
+        },
+        {
+          "hour": 2,
+          "fire": 13,
+          "fireMultiplier": "67108863.99999996",
+          "peakRunMana": "28140411101583.383",
+          "dustTotal": "30116610",
+          "reforges": 1440
+        },
+        {
+          "hour": 4,
+          "fire": 15,
+          "fireMultiplier": "1073741823.9999999",
+          "peakRunMana": "525287673896223.4",
+          "dustTotal": "192683415",
+          "reforges": 2880
+        },
+        {
+          "hour": 6,
+          "fire": 16,
+          "fireMultiplier": "4294967296.000001",
+          "peakRunMana": "2101150695584894.8",
+          "dustTotal": "672551425",
+          "reforges": 4320
+        },
+        {
+          "hour": 8,
+          "fire": 17,
+          "fireMultiplier": "17179869184.000008",
+          "peakRunMana": "9.004931552506696e15",
+          "dustTotal": "1721755173",
+          "reforges": 5760
+        },
+        {
+          "hour": 12,
+          "fire": 18,
+          "fireMultiplier": "68719476736.00005",
+          "peakRunMana": "3.601972621002665e16",
+          "dustTotal": "6175274202",
+          "reforges": 8640
+        },
+        {
+          "hour": 24,
+          "fire": 21,
+          "fireMultiplier": "4398046511104.007",
+          "peakRunMana": "2.612630807767279e18",
+          "dustTotal": "56952172183",
+          "reforges": 17280
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 1800,
+      "buyFire": false,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "323561",
+          "reforges": 2
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "646771",
+          "reforges": 4
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "1293191",
+          "reforges": 8
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "1939611",
+          "reforges": 12
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "2586031",
+          "reforges": 16
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "3878871",
+          "reforges": 24
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "7757391",
+          "reforges": 48
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 1800,
+      "buyFire": true,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "323561",
+          "reforges": 2
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "646771",
+          "reforges": 4
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "1293191",
+          "reforges": 8
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "291442303577788.56",
+          "dustTotal": "1939611",
+          "reforges": 12
+        },
+        {
+          "hour": 8,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "1950688222345012.8",
+          "dustTotal": "3356469",
+          "reforges": 16
+        },
+        {
+          "hour": 12,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "1950688222345012.8",
+          "dustTotal": "6701477",
+          "reforges": 24
+        },
+        {
+          "hour": 24,
+          "fire": 14,
+          "fireMultiplier": "268435455.9999999",
+          "peakRunMana": "8.73862439765916e16",
+          "dustTotal": "50730597",
+          "reforges": 48
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 180,
+      "buyFire": false,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "609228",
+          "reforges": 20
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "1217868",
+          "reforges": 40
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "2435148",
+          "reforges": 80
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "3652428",
+          "reforges": 120
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "4869708",
+          "reforges": 160
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "7304268",
+          "reforges": 240
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "14607948",
+          "reforges": 480
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 180,
+      "buyFire": true,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "609228",
+          "reforges": 20
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "10691589964096.047",
+          "dustTotal": "1217868",
+          "reforges": 40
+        },
+        {
+          "hour": 4,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "70889490139811.61",
+          "dustTotal": "3127350",
+          "reforges": 80
+        },
+        {
+          "hour": 6,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "70889490139811.61",
+          "dustTotal": "6322350",
+          "reforges": 120
+        },
+        {
+          "hour": 8,
+          "fire": 12,
+          "fireMultiplier": "16777215.999999985",
+          "peakRunMana": "521725318701528.94",
+          "dustTotal": "14031698",
+          "reforges": 160
+        },
+        {
+          "hour": 12,
+          "fire": 14,
+          "fireMultiplier": "268435455.9999999",
+          "peakRunMana": "3258304195371211",
+          "dustTotal": "49881642",
+          "reforges": 240
+        },
+        {
+          "hour": 24,
+          "fire": 18,
+          "fireMultiplier": "68719476736.00005",
+          "peakRunMana": "6.514128058750705e18",
+          "dustTotal": "2460683577",
+          "reforges": 480
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 30,
+      "buyFire": false,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "765236",
+          "reforges": 120
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "1530836",
+          "reforges": 240
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "3062036",
+          "reforges": 480
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "4593236",
+          "reforges": 720
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "6124436",
+          "reforges": 960
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "9186836",
+          "reforges": 1440
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "18374036",
+          "reforges": 2880
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 30,
+      "buyFire": true,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "765236",
+          "reforges": 120
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "452300196724.9676",
+          "dustTotal": "1530836",
+          "reforges": 240
+        },
+        {
+          "hour": 4,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "2700152323683.9053",
+          "dustTotal": "4590564",
+          "reforges": 480
+        },
+        {
+          "hour": 6,
+          "fire": 12,
+          "fireMultiplier": "16777215.999999985",
+          "peakRunMana": "22537953647943.66",
+          "dustTotal": "11098314",
+          "reforges": 720
+        },
+        {
+          "hour": 8,
+          "fire": 13,
+          "fireMultiplier": "67108863.99999996",
+          "peakRunMana": "154025585290765.1",
+          "dustTotal": "26026999",
+          "reforges": 960
+        },
+        {
+          "hour": 12,
+          "fire": 14,
+          "fireMultiplier": "268435455.9999999",
+          "peakRunMana": "954790208434850.2",
+          "dustTotal": "116911726",
+          "reforges": 1440
+        },
+        {
+          "hour": 24,
+          "fire": 19,
+          "fireMultiplier": "274877906944.0003",
+          "peakRunMana": "9.865727373693343e18",
+          "dustTotal": "9956211109",
+          "reforges": 2880
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 5,
+      "buyFire": false,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "293521",
+          "reforges": 720
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "587281",
+          "reforges": 1440
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "1174801",
+          "reforges": 2880
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "1762321",
+          "reforges": 4320
+        },
+        {
+          "hour": 8,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "2349841",
+          "reforges": 5760
+        },
+        {
+          "hour": 12,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "3524881",
+          "reforges": 8640
+        },
+        {
+          "hour": 24,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "7050001",
+          "reforges": 17280
+        }
+      ]
+    },
+    {
+      "builder": "F1",
+      "intervalSeconds": 5,
+      "buyFire": true,
+      "designP": 0.84,
+      "firstAscendSeconds": null,
+      "samples": [
+        {
+          "hour": 1,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "293521",
+          "reforges": 720
+        },
+        {
+          "hour": 2,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "587281",
+          "reforges": 1440
+        },
+        {
+          "hour": 4,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "1174801",
+          "reforges": 2880
+        },
+        {
+          "hour": 6,
+          "fire": 10,
+          "fireMultiplier": "1048576.0000000007",
+          "peakRunMana": "1857759761.3665094",
+          "dustTotal": "1762321",
+          "reforges": 4320
+        },
+        {
+          "hour": 8,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "7431039045.46604",
+          "dustTotal": "2703217",
+          "reforges": 5760
+        },
+        {
+          "hour": 12,
+          "fire": 11,
+          "fireMultiplier": "4194304.000000004",
+          "peakRunMana": "7431039045.46604",
+          "dustTotal": "5056177",
+          "reforges": 8640
+        },
+        {
+          "hour": 24,
+          "fire": 12,
+          "fireMultiplier": "16777215.999999985",
+          "peakRunMana": "33026840202.07123",
+          "dustTotal": "17941536",
+          "reforges": 17280
+        }
+      ]
+    }
+  ]
+}

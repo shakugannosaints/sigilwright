@@ -1,0 +1,219 @@
+{
+  "problem": "子阵列表从靠下的按钮向下展开，被画布裁切；125% 缩放时末项还可能被指令栏遮挡。",
+  "before": {
+    "viewport": {
+      "w": 1280,
+      "h": 720
+    },
+    "stageBottom": 720,
+    "popupTop": 487,
+    "popupBottom": 807,
+    "lastRowTop": 814,
+    "lastRowBottom": 852
+  },
+  "fixture": "在测试浏览器副本中临时添加 20 个生成阵，共 29 个可选子阵；验证后恢复浏览器副本。",
+  "checks": [
+    {
+      "label": "short-window-last-visible",
+      "viewport": {
+        "w": 1280,
+        "h": 480
+      },
+      "scale": "1",
+      "mobile": false,
+      "popup": {
+        "x": 64,
+        "y": 149,
+        "width": 220,
+        "height": 320,
+        "top": 149,
+        "right": 284,
+        "bottom": 469,
+        "left": 64
+      },
+      "stage": {
+        "x": 0,
+        "y": 100,
+        "width": 968,
+        "height": 380,
+        "top": 100,
+        "right": 968,
+        "bottom": 480,
+        "left": 0
+      },
+      "rows": 29,
+      "scrollTop": 852,
+      "scrollHeight": 1170,
+      "clientHeight": 318,
+      "lastText": "子阵滚动验证 20\n37",
+      "last": {
+        "x": 71,
+        "y": 424,
+        "width": 198,
+        "height": 38,
+        "top": 424,
+        "right": 269,
+        "bottom": 462,
+        "left": 71
+      },
+      "lastHit": true
+    },
+    {
+      "label": "125-percent-last-clickable",
+      "viewport": {
+        "w": 1280,
+        "h": 480
+      },
+      "scale": "1.25",
+      "mobile": false,
+      "popup": {
+        "x": 79.75,
+        "y": 121,
+        "width": 275,
+        "height": 351,
+        "top": 121,
+        "right": 354.75,
+        "bottom": 472,
+        "left": 79.75
+      },
+      "stage": {
+        "x": 0,
+        "y": 113,
+        "width": 890,
+        "height": 367,
+        "top": 113,
+        "right": 890,
+        "bottom": 480,
+        "left": 0
+      },
+      "rows": 29,
+      "scrollTop": 890.4000244140625,
+      "scrollHeight": 1170,
+      "clientHeight": 279,
+      "lastText": "子阵滚动验证 20\n37",
+      "last": {
+        "x": 88.25,
+        "y": 416.5,
+        "width": 248,
+        "height": 47.5,
+        "top": 416.5,
+        "right": 336.25,
+        "bottom": 464,
+        "left": 88.25
+      },
+      "lastHit": true
+    },
+    {
+      "label": "mobile-last-clickable",
+      "viewport": {
+        "w": 390,
+        "h": 700
+      },
+      "scale": "1.25",
+      "mobile": true,
+      "popup": {
+        "x": 85,
+        "y": 208,
+        "width": 220,
+        "height": 320,
+        "top": 208,
+        "right": 305,
+        "bottom": 528,
+        "left": 85
+      },
+      "stage": {
+        "x": 0,
+        "y": 92,
+        "width": 390,
+        "height": 554,
+        "top": 92,
+        "right": 390,
+        "bottom": 646,
+        "left": 0
+      },
+      "rows": 29,
+      "scrollTop": 852,
+      "scrollHeight": 1170,
+      "clientHeight": 318,
+      "lastText": "子阵滚动验证 20\n37",
+      "last": {
+        "x": 92,
+        "y": 483,
+        "width": 198,
+        "height": 38,
+        "top": 483,
+        "right": 290,
+        "bottom": 521,
+        "left": 92
+      },
+      "lastHit": true
+    },
+    {
+      "label": "original-last-clickable-final",
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "scale": "1",
+      "mobile": false,
+      "popup": {
+        "x": 64,
+        "y": 345,
+        "width": 220,
+        "height": 320,
+        "top": 345,
+        "right": 284,
+        "bottom": 665,
+        "left": 64
+      },
+      "stage": {
+        "x": 0,
+        "y": 100,
+        "width": 968,
+        "height": 620,
+        "top": 100,
+        "right": 968,
+        "bottom": 720,
+        "left": 0
+      },
+      "rows": 9,
+      "scrollTop": 52,
+      "scrollHeight": 370,
+      "clientHeight": 318,
+      "lastText": "阵图 10\n69.4",
+      "last": {
+        "x": 71,
+        "y": 620,
+        "width": 198,
+        "height": 38,
+        "top": 620,
+        "right": 269,
+        "bottom": 658,
+        "left": 71
+      },
+      "lastHit": true
+    }
+  ],
+  "selection": {
+    "desktopOriginal": "#106",
+    "shortWindow": "#127",
+    "zoom125": "#127",
+    "mobile": {
+      "before": "#2",
+      "after": "#127",
+      "popupClosed": true
+    }
+  },
+  "validation": "npm run manus:build-source 通过（TypeScript、Vite 生产构建、产物体积检查）。",
+  "screenshots": [
+    "sub-picker-before.png",
+    "sub-picker-after.png",
+    "sub-picker-short-window.png",
+    "sub-picker-125-percent.png",
+    "sub-picker-mobile.png"
+  ],
+  "fixtureRestored": {
+    "designs": 10,
+    "uiScale": 1
+  }
+}

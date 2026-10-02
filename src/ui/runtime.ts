@@ -28,7 +28,7 @@ const problems = validateRegistry()
 if (problems.length) console.warn('[registry]', problems)
 
 export let game = load()
-setDesignLookup(id => game.state.designs[id]?.doc)
+setDesignLookup(id => game.state.designs[id]?.doc, () => game.designsKey())
 export const hasSave = () => !!localStorage.getItem(SAVE_KEY)
 
 export function saveNow(): void {

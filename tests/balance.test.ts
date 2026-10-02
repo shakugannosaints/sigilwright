@@ -12,7 +12,7 @@ describe('pacing simulator', () => {
     if (process.env.SIM_WRITE) {
       writeFileSync('docs/BALANCE.md', [
         '# 数值校准记录', '',
-        '由 `SIM_WRITE=1 pnpm vitest run tests/balance.test.ts` 生成。模拟器使用真实 Game 类与一套“熟练玩家”策略（参考设计 + 贪心购买），结果代表接近最优的节奏。', '',
+        '由 `SIM_WRITE=1 pnpm vitest run tests/balance.test.ts` 生成。真实 Game、有限参考设计和贪心购买仅验证早期重铸窗口，不能证明全局最优，也不构成六章 200 小时验收。完整审计见 docs/reviews/2026-10-02/progression-rebalance-results.md。', '',
         `首次重铸：**${mm(r.firstReforge)}**；模拟结束累计星尘 ${r.stardust.toString()}，游戏时间 ${mm(r.game.state.life.playTime)}。`, '',
         '| 时间 | 事件 |', '|---|---|', ...lines, '',
       ].join('\n'))

@@ -1,6 +1,6 @@
 import { useDevice } from '../kit/device'
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
@@ -237,8 +237,55 @@ export function embeddable(selfId?: string): { id: string; did: number; name: st
 function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void }) {
   const st = useStudio()
   const list = embeddable(st.designId)
+  const ref = useRef<HTMLDivElement>(null)
+  const mobile = useDevice(d => d.mobile)
+  const scale = useUI(s => s.settings.uiScale)
+  useLayoutEffect(() => {
+    const pop = ref.current
+    const stage = pop?.closest<HTMLElement>('.studio-stage')
+    const rail = pop?.closest<HTMLElement>('.studio-tools')
+    const anchor = pop?.parentElement
+    if (inline || !pop || !stage || !rail || !anchor) return
+    const viewport = window.visualViewport
+    const place = () => {
+      const bounds = stage.getBoundingClientRect()
+      const railBounds = rail.getBoundingClientRect()
+      // Rects use screen pixels; popup offsets and sizes use the rail's CSS zoom.
+      const zoom = Number(getComputedStyle(rail).zoom) || 1
+      const left = Math.max(bounds.left, viewport?.offsetLeft ?? 0) + 8
+      const right = Math.min(bounds.right, (viewport?.offsetLeft ?? 0) + (viewport?.width ?? window.innerWidth)) - 8
+      const top = Math.max(bounds.top, viewport?.offsetTop ?? 0) + 8
+      const bottom = Math.min(bounds.bottom, (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight), mobile ? railBounds.top - 6 : Infinity) - 8
+      if (right <= left || bottom <= top) return
+      pop.style.maxHeight = `${Math.min(320, (bottom - top) / zoom)}px`
+      pop.style.maxWidth = `${(right - left) / zoom}px`
+      pop.style.minWidth = `${Math.min(220, (right - left) / zoom)}px`
+      // Keep the mobile CSS anchor above the rail; center desktop lists on the tool.
+      pop.style.translate = 'none'
+      const box = pop.getBoundingClientRect()
+      const trigger = anchor.getBoundingClientRect()
+      const preferredTop = mobile ? box.top : (trigger.top + trigger.bottom - box.height) / 2
+      const y = Math.max(top, Math.min(preferredTop, bottom - box.height))
+      const x = Math.max(left, Math.min(box.left, right - box.width))
+      pop.style.translate = `${(x - box.left) / zoom}px ${(y - box.top) / zoom}px`
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(stage)
+    ro.observe(rail)
+    ro.observe(pop)
+    window.addEventListener('resize', place)
+    viewport?.addEventListener('resize', place)
+    viewport?.addEventListener('scroll', place)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', place)
+      viewport?.removeEventListener('resize', place)
+      viewport?.removeEventListener('scroll', place)
+    }
+  }, [inline, list.length, mobile, scale])
   return (
-    <div className={inline ? 'tool-pop-row sub-pick' : 'tool-pop panel sub-pick'}>
+    <div ref={ref} className={inline ? 'tool-pop-row sub-pick' : 'tool-pop panel sub-pick'}>
       {list.length === 0 && <span className="sub-pick-empty dim">{t('studio.sub.empty')}</span>}
       {list.map(d => {
         const a = game.analysisFor(d.id)

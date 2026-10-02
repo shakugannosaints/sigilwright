@@ -1,6 +1,6 @@
 import { R } from '../registry'
 import { EPS, dist, len, type V2 } from '../math/vec'
-import { clusterPoints, distToCurve, intersect } from '../geometry/intersect'
+import { PointClusters, distToCurve, intersect } from '../geometry/intersect'
 import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, ShapeDef, SigilDoc } from './types'
 
 export const WARD: CircleF = { id: 'ward', c: { x: 0, y: 0 }, r: 1 }
@@ -13,6 +13,8 @@ export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
 export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS): Features {
   const shapes: FeatureShape[] = []
   const active: FeatureShape[] = []
+  const sourceById = new Map<string, ShapeDef>()
+  for (const s of doc.shapes) if (!sourceById.has(s.id)) sourceById.set(s.id, s)
   for (const s of doc.shapes) {
     const def = R.primitives.get(s.prim)
     if (!def) continue
@@ -22,7 +24,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
     else if (geom.extent > 1 + EPS * 2) { fs.active = false; fs.reason = 'outside' }
     else if (geom.size < ctx.precision - 1e-9) { fs.active = false; fs.reason = 'precision' }
     else {
-      const dup = active.find(a => a.prim === s.prim && def.same(doc.shapes.find(x => x.id === a.id)!.p, s.p, Math.max(EPS, tol)))
+      const dup = active.find(a => a.prim === s.prim && def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol)))
       if (dup || (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
         fs.active = false
         fs.reason = 'merged'
@@ -36,7 +38,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
 
   // Junction points: intersections between curves of different shapes (the ward included).
   const bodies: { id: string; curves: Curve[] }[] = [{ id: WARD.id, curves: [WARD_CURVE] }, ...active.map(a => ({ id: a.id, curves: a.geom.curves }))]
-  const raw: { p: V2; tag: string }[] = []
+  const clusters = new PointClusters<string>(tol === EPS ? EPS * 2 : tol)
   // Bounding boxes (x0, y0, x1, y1) prune pairs of sampled curves that cannot meet.
   type Box = [number, number, number, number]
   const box = (c: Curve): Box =>
@@ -60,13 +62,14 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
           for (const p of intersect(ca, cb, tol)) {
             // Rays extend beyond the ward; junctions count inside the ward only.
             if (len(p) > 1 + EPS * 2) continue
-            raw.push({ p, tag: bodies[i].id }, { p, tag: bodies[j].id })
+            clusters.add(p, bodies[i].id)
+            clusters.add(p, bodies[j].id)
           }
         }
       }
     }
   }
-  const points = clusterPoints(raw, tol === EPS ? EPS * 2 : tol)
+  const points = clusters.values()
     .map(c => ({ p: c.p, ids: [...new Set(c.tags)] }))
     .filter(c => c.ids.length >= 2)
 

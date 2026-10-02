@@ -182,7 +182,7 @@ crown('c.dust', CR[4], ['c.cap'], ...ring(8), [sm('c.dust', 'stardust.mul', 'mul
 crown('c.fused', CR[5], ['c.keep'], ...ring(3), FUSED_ELEMENTS.map(e => sm('c.fused', `${e}.mul`, 'mul', 3)))
 crown('c.insight', CR[6], ['c.dust'], ...ring(7), [sm('c.insight', 'insight.mul', 'mul', 5)])
 crown('c.slot', CR[7], ['c.fused'], ...ring(4), [sm('c.slot', 'slots', 'add', 1)])
-crown('c.crown', CR[8], ['c.insight'], ...ring(6), [sm('c.crown', 'crown.mul', 'mul', 1.5)])
+crown('c.crown', CR[8], ['c.insight'], ...ring(6), [sm('c.crown', 'crown.mul', 'mul', C2.crownGain)])
 crown('c.k2', CR[9], ['c.slot', 'c.crown'], ...ring(5), [sm('c.k2', 'k', 'add', 0.1)])
 
 // ── Familiars with custom behaviour ─────────────────────────────
@@ -245,19 +245,26 @@ defineTrial({ id: 't.circles', nameKey: 'trial.circles', descKey: 'trial.circles
 // Crown resonance: every crown ever earned speeds up the stardust loop.
 Game.modHooks.push(g => {
   const c = g.state.life.crownTotal.toNumber()
-  return c > 0 ? [{ stat: 'stardust.mul', op: 'mul', value: (1 + c) ** C2.crownPow, source: 'crown' }] : []
+  return c > 0 ? [{ stat: 'stardust.mul', op: 'mul', value: 1 + C2.crownLog * Math.log2(1 + c), source: 'crown' }] : []
 })
 
 // ── Ascension ───────────────────────────────────────────────────
 export const ASCEND_THRESHOLD = new Decimal(C2.ascend.threshold)
+/** Ascension rebuild cost grows with already earned crowns in the current unity cycle. */
+export const ascendCostFactor = (crowns: Decimal) => crowns.div(C2.ascend.costScale).add(1).pow(C2.ascend.costPower)
+export const ascendManaCost = (crowns: Decimal) => ASCEND_THRESHOLD.mul(ascendCostFactor(crowns))
 definePrestigeLayer({
   id: 'ascend',
   nameKey: 'ascend.name',
   currency: 'crown',
-  canReset: s => s.ward >= 2 && s.stars.includes('s2.gate') && s.run.manaTotal.gte(ASCEND_THRESHOLD),
+  canReset: s => s.ward >= 2 && s.stars.includes('s2.gate') && s.run.manaTotal.gte(ascendManaCost(s.life.crownTotal)),
   gain: (s, stats) => {
-    if (s.run.manaTotal.lt(ASCEND_THRESHOLD)) return new Decimal(0)
-    const x = s.run.manaTotal.log10().toNumber() - C2.ascend.offset
+    const cost = ascendManaCost(s.life.crownTotal)
+    if (s.run.manaTotal.lt(cost)) return new Decimal(0)
+    // Subtract logs after the exact Decimal comparison: division can round an
+    // exactly affordable rebuild just below the initial threshold.
+    const surplus = Math.max(0, s.run.manaTotal.log10().sub(cost.log10()).toNumber())
+    const x = surplus + ASCEND_THRESHOLD.log10().toNumber() - C2.ascend.offset
     const v = Math.floor(Math.max(0, x) ** C2.ascend.pow * stats.get('crown.mul'))
     return new Decimal(Number.isFinite(v) ? v : 0)
   },

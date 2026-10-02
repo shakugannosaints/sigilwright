@@ -8,20 +8,21 @@ interface Item {
   p: Params
 }
 
-function mapsOntoItself(items: Item[], xf: Xf): boolean {
+type ShapeEquality = (prim: string, a: Params, b: Params, tol: number) => boolean
+function mapsOntoItself(items: Item[], xf: Xf, same?: ShapeEquality): boolean {
   for (const it of items) {
     const def = R.primitives.must(it.prim)
     const t = def.transform(it.p, xf)
-    if (!items.some(o => o.prim === it.prim && def.same(o.p, t, EPS * 2))) return false
+    if (!items.some(o => o.prim === it.prim && (same ? same(it.prim, o.p, t, EPS * 2) : def.same(o.p, t, EPS * 2)))) return false
   }
   return true
 }
 
 /** Largest n in [2, cap] such that rotating by 2π/n about the ward center maps the design onto itself; 1 if none. */
-export function rotationalOrder(shapes: ShapeDef[], cap: number): number {
+export function rotationalOrder(shapes: ShapeDef[], cap: number, same?: ShapeEquality): number {
   const items = shapes.map(s => ({ prim: s.prim, p: s.p }))
   if (items.length === 0) return 1
-  for (let n = Math.floor(cap); n >= 2; n--) if (mapsOntoItself(items, xfRotate(TAU / n))) return n
+  for (let n = Math.floor(cap); n >= 2; n--) if (mapsOntoItself(items, xfRotate(TAU / n), same)) return n
   return 1
 }
 

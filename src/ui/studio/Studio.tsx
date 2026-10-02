@@ -1,13 +1,14 @@
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
+import { cleanOverlaps, deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
 import { copySelection, cutSelection, hasClip, insertable, insertDesign, pasteClip, useClip } from './clipboard'
 import { emptyDoc } from '../../core/sigil/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { isDirty, useStudio } from './studioStore'
+import { usePreview } from './usePreview'
 import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
 import { ActionBar } from './ActionBar'
@@ -154,12 +155,13 @@ export function Studio() {
     setFitTick(x => x + 1)
   }, [nonce, want, setModal])
 
-  const trialRes = useMemo(() => (st.trial ? game.trialCheck(st.trial, st.doc) : undefined), [st.trial, st.doc, game.ctx()])
-  const analysis = useMemo(() => trialRes?.a ?? game.analyzeDoc(st.doc, st.designId), [trialRes, st.doc, st.designId, game.ctx(), game.designsKey()])
+  const result = usePreview(st.doc, st.designId, st.trial)
+  const { analysis, pending, background, hints: workerHints, trial: trialRes } = result
 
   // Discovery + geometry voicing
   const prevSym = useRef(1)
   useEffect(() => {
+    if (pending) return
     const id = window.setTimeout(() => {
       game.notice(analysis)
       const n = analysis.symmetry.n
@@ -169,13 +171,15 @@ export function Studio() {
     // Resonance signs settle once the drawing pauses.
     useStudio.setState({ hints: [] })
     const hid = window.setTimeout(() => {
+      if (background) return
       const doc = useStudio.getState().doc
       if (doc !== st.doc) return
       const hints = findResonance(doc, game.ctx(), analysis, { namedFound: nid => (game.state.named[nid] ?? 0) > 0 })
       useStudio.setState({ hints })
     }, 520)
     return () => { window.clearTimeout(id); window.clearTimeout(hid) }
-  }, [analysis, settings.geometrySound])
+  }, [analysis, settings.geometrySound, pending, background])
+  useEffect(() => { if (background && !pending && workerHints) useStudio.setState({ hints: workerHints }) }, [background, pending, workerHints])
 
   const onAction = (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => {
     const s = useStudio.getState()
@@ -225,6 +229,17 @@ export function Studio() {
 
   const dirty = isDirty(st)
   const exists = !!(st.designId && game.state.designs[st.designId])
+  const clean = () => {
+    const s = useStudio.getState()
+    const r = cleanOverlaps(s.doc)
+    const n = r.replacements.size
+    if (n) {
+      s.commit(r.doc, [...new Set(s.selection.map(id => r.replacements.get(id) ?? id))])
+      s.set({ focusShapes: undefined, hoverShape: undefined })
+      sfx('delete')
+    }
+    useUI.getState().toast({ tone: n ? 'gold' : 'plain', titleKey: n ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n } })
+  }
   return (
     <div className="view studio">
       <div className="studio-top">
@@ -241,15 +256,22 @@ export function Studio() {
           <Tip content={t('studio.instances.help')}><span className="chip">{t('studio.instances', { n: game.instancesOf(st.designId!) })}</span></Tip>
         )}
         <span className="spacer" />
-        <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button data-guide="undo" className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
-        <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
-        <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
-        {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
-        <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
-          <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={() => saveCurrent()}>
-            <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
-          </button>
-        </Tip>
+        <div className="studio-controls">
+          <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button data-guide="undo" className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
+          <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
+          <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
+          <Tip content={<TipBody title={t('studio.cleanup')} body={t('studio.cleanup.help')} />}>
+            <button className="btn ghost sm studio-cleanup" aria-label={t('studio.cleanup')} disabled={st.doc.shapes.length < 2} onClick={clean}>
+              <Icon name="cleanup" size={15} /><span className="studio-cleanup-label">{t('studio.cleanup')}</span>
+            </button>
+          </Tip>
+          {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
+          <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
+            <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={() => saveCurrent()}>
+              <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
+            </button>
+          </Tip>
+        </div>
       </div>
       <div className="studio-body">
         <div className="studio-col">
@@ -262,7 +284,7 @@ export function Studio() {
             <CommandBar onAction={onAction} />
           </div>
         </div>
-        <AnalysisPanel analysis={analysis} />
+        <AnalysisPanel analysis={analysis} pending={pending} />
       </div>
     </div>
   )

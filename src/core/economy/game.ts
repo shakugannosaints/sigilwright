@@ -4,6 +4,8 @@ import { R } from '../registry'
 import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
 import { analyze } from '../sigil/analyze'
+import { sameDoc } from '../sigil/ops'
+import { designIdentities } from '../sigil/sub-contract'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
@@ -48,7 +50,33 @@ export class Game {
   private _flow?: FlowSolution
   private _unit?: { of: StatSheet; unit: Decimal; inv: number }
   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
-  private cache = new Map<string, { key: string; a: SigilAnalysis }>()
+  private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number }>()
+  private cacheWeight = 0
+
+  private dropAnalysis(id: string): void {
+    const old = this.cache.get(id)
+    if (old) this.cacheWeight -= old.weight
+    this.cache.delete(id)
+  }
+
+  private keepAnalysis(designId: string, key: string, a: SigilAnalysis): void {
+    this.dropAnalysis(designId)
+    const weight = a.features.points.length + a.features.shapes.reduce((n, s) => n + 8 + s.geom.curves.length + s.geom.vertices.length, 0)
+    this.cache.set(designId, { key, a, weight })
+    this.cacheWeight += weight
+    // Keep one large current design useful, but bound the library working set.
+    while (this.cache.size > 1 && (this.cache.size > 64 || this.cacheWeight > 100_000)) this.dropAnalysis(this.cache.keys().next().value!)
+  }
+
+  /** Adopt an ordinary background preview only when it is the exact saved context / document. */
+  rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string): boolean {
+    const d = this.state.designs[id]
+    if (!d || this.ctx() !== context || this.designsKey() !== version || !sameDoc(d.doc, doc)) return false
+    const key = `${d.rev}|${this._ctxKey}|${d.doc.shapes.some(s => s.prim === 'sub') ? version : ''}`
+    a.features.ctx = { ...context, sub: this.subResolver(1, [id]) }
+    this.keepAnalysis(id, key, a)
+    return true
+  }
   private famTimer = 0
 
   constructor(state?: GameState) {
@@ -136,6 +164,8 @@ export class Game {
         wardTier: this.state.ward,
         ruleState: id => rules[id] ?? 'unknown',
         sub: this.subResolver(1, []),
+        subIdentity: did => this.subIdentity(did),
+        subSymmetry: did => this.subSymmetry(did),
         tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
       }
       const slots = st.get('ins.slots')
@@ -164,6 +194,47 @@ export class Game {
     return this.state.designOrder.map(id => `${id}:${this.state.designs[id]?.rev ?? 0}`).join(',')
   }
   private subMemo = new Map<string, SubInfo | null>()
+  private subMemoContext = ''
+  private subGraphKey = ''
+  private subGraphAcyclic = false
+
+  private acyclicSubGraph(version: string): boolean {
+    if (version === this.subGraphKey) return this.subGraphAcyclic
+    const edges = new Map<string, string[]>()
+    const degree = new Map(Object.keys(this.state.designs).map(id => [id, 0]))
+    for (const [id, design] of Object.entries(this.state.designs)) {
+      const children = [...new Set(design.doc.shapes.flatMap(s => {
+        const nested = R.primitives.get(s.prim)?.nested?.(s.p)
+        const child = nested ? `d${nested.did}` : ''
+        return degree.has(child) ? [child] : []
+      }))]
+      edges.set(id, children)
+      for (const child of children) degree.set(child, degree.get(child)! + 1)
+    }
+    const ready = [...degree].filter(([, n]) => n === 0).map(([id]) => id)
+    for (let i = 0; i < ready.length; i++) for (const child of edges.get(ready[i]) ?? []) {
+      const n = degree.get(child)! - 1
+      degree.set(child, n)
+      if (n === 0) ready.push(child)
+    }
+    this.subGraphKey = version
+    this.subGraphAcyclic = ready.length === degree.size
+    return this.subGraphAcyclic
+  }
+  private identityKey = ''
+  private identityOf?: ReturnType<typeof designIdentities>
+  private subIdentity(did: number): string {
+    const key = this.designsKey()
+    if (!this.identityOf || key !== this.identityKey) {
+      this.identityOf = designIdentities(this.state.designs)
+      this.identityKey = key
+    }
+    return this.identityOf(did)
+  }
+  private subSymmetry(did: number): number {
+    this.subIdentity(did)
+    return this.identityOf!.symmetry(did)
+  }
   /** Resolves embedded designs at `depth` (1 = directly inside the analysed design). */
   subResolver(depth: number, stack: string[]): (did: number) => SubInfo | null {
     return did => {
@@ -171,14 +242,22 @@ export class Game {
       const d = this.state.designs[id]
       if (!d || stack.includes(id) || depth > this.stats.get('sub.depth')) return null
       const ctx = this.ctx()
-      const key = `${id}|${depth}|${stack.join(',')}|${this.designsKey()}|${this._ctxKey}`
+      const version = this.designsKey()
+      const context = `${version}|${this._ctxKey}`
+      if (context !== this.subMemoContext) { this.subMemo.clear(); this.subMemoContext = context }
+      // In a DAG, intermediate ancestors cannot be reached again. Keep the
+      // edited root: an unsaved document can introduce a prospective cycle.
+      const ancestors = this.acyclicSubGraph(version) ? stack[0] ?? '' : stack.join(',')
+      const key = `${id}|${depth}|${ancestors}`
       const hit = this.subMemo.get(key)
-      if (hit !== undefined) return hit
-      if (this.subMemo.size > 400) this.subMemo.clear()
+      if (hit !== undefined) { this.subMemo.delete(key); this.subMemo.set(key, hit); return hit }
       // Embedded designs contribute their geometry only: the outermost inscription is the one that counts.
-      const a = analyze(d.doc, { ...ctx, ins: undefined, sub: this.subResolver(depth + 1, [...stack, id]) })
-      const info: SubInfo | null = a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, sym: a.symmetry.n } : null
+      const a = analyze(d.doc, { ...ctx, ins: undefined,
+        tune: (k, f) => k === 'core.sub.eff' ? 1 : ctx.tune(k, f),
+        sub: this.subResolver(depth + 1, [...stack, id]) })
+      const info: SubInfo | null = a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad, sym: a.symmetry.n } : null
       this.subMemo.set(key, info)
+      if (this.subMemo.size > 1024) this.subMemo.delete(this.subMemo.keys().next().value!)
       return info
     }
   }
@@ -190,9 +269,12 @@ export class Game {
     const nested = d.doc.shapes.some(s => s.prim === 'sub')
     const key = `${d.rev}|${this._ctxKey}|${nested ? this.designsKey() : ''}`
     const hit = this.cache.get(designId)
-    if (hit && hit.key === key) return hit.a
+    if (hit && hit.key === key) {
+      this.cache.delete(designId); this.cache.set(designId, hit)
+      return hit.a
+    }
     const a = analyze(d.doc, { ...ctx, sub: this.subResolver(1, [designId]) })
-    this.cache.set(designId, { key, a })
+    this.keepAnalysis(designId, key, a)
     return a
   }
 
@@ -491,7 +573,7 @@ export class Game {
 
   starReady(id: string): boolean {
     const s = R.stars.get(id)
-    return !!s && this.skyOpen(s.sky ?? 'I') && !this.state.stars.includes(id) && s.requires.every(q => this.state.stars.includes(q))
+    return !!s && this.state.ward >= (s.tier ?? 1) && this.skyOpen(s.sky ?? 'I') && !this.state.stars.includes(id) && s.requires.every(q => this.state.stars.includes(q))
   }
 
   lightStar(id: string): boolean {
@@ -570,10 +652,11 @@ export class Game {
     const f = this.crownCurveFactor()
     return f > 1 ? g.mul(f).floor() : g
   }
-  /** From ward tier IV, the best curve generator condenses crowns: × (1 + P / crown.curveDiv). */
+  /** Meaningful fixed-baseline curve quality gives a bounded crown multiplier. */
   crownCurveFactor(): number {
     if (this.state.ward < 4 || !R.stats.has('crown.curveDiv')) return 1
-    return 1 + this.bestCurveP() / this.stats.get('crown.curveDiv')
+    const q = this.bestCurveP()
+    return 1 + this.stats.get('crown.curveBonus') * q / (q + this.stats.get('crown.curveDiv'))
   }
 
   canAscend(): boolean {
@@ -652,8 +735,51 @@ export class Game {
     return !!layer && layer.canReset(this.state, this.stats) && this.unityDesignOk() && this.unityGain().gte(1)
   }
   /** Best generator drawn with at least one curve (arc, rose, cycloid, spiral). */
+  private curveKey = ''
+  private curveP = 0
+  private curveScores = new Map<string, { key: string; q: number }>()
+  /** Scalar quality caches depend on referenced children, rather than unrelated library edits. */
+  private referencedDesignKey(doc: SigilDoc): string {
+    const seen = new Set<string>()
+    const revisions: string[] = []
+    const visit = (d: SigilDoc) => {
+      for (const shape of d.shapes) {
+        const nested = R.primitives.get(shape.prim)?.nested?.(shape.p)
+        if (!nested) continue
+        const id = `d${nested.did}`
+        if (seen.has(id)) continue
+        seen.add(id)
+        const child = this.state.designs[id]
+        revisions.push(`${id}:${child?.rev ?? 'missing'}`)
+        if (child) visit(child.doc)
+      }
+    }
+    visit(doc)
+    return revisions.sort().join(',')
+  }
   bestCurveP(): number {
-    return this.bestDesignP('generator', doc => doc.shapes.some(s => R.primitives.get(s.prim)?.family === 'arc' || R.primitives.get(s.prim)?.family === 'curve'))
+    const key = `${this.designsKey()}|${this.state.ward}|${this.state.research.join(',')}`
+    if (key === this.curveKey) return this.curveP
+    let best = 0
+    const ctx = this.trialCtx({ capacity: 80 } as TrialDef)
+    for (const id of this.state.designOrder) {
+      const doc = this.state.designs[id].doc
+      if (!this.documentAvailable(doc)) continue
+      const revision = `${this.state.designs[id].rev}|${this.referencedDesignKey(doc)}`
+      const cached = this.curveScores.get(id)
+      if (cached?.key === revision) { best = Math.max(best, cached.q); continue }
+      const plain = { ...doc, shapes: doc.shapes.filter(s => !['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) }
+      if (plain.shapes.length === doc.shapes.length) {
+        this.curveScores.set(id, { key: revision, q: 0 }); continue
+      }
+      const a = analyze(doc, ctx)
+      this.curveScores.set(id, { key: revision, q: 0 })
+      if (a.kind !== 'generator' || !a.cores.some(c => c.muls.some(h => ['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'].includes(h.rule)))) continue
+      const q = Math.max(0, a.total - analyze(plain, ctx).total)
+      if (q >= a.total * 0.2) { this.curveScores.set(id, { key: revision, q }); best = Math.max(best, q) }
+    }
+    this.curveKey = key; this.curveP = best
+    return best
   }
   unityDesignOk(): boolean {
     const need = R.stats.has('unity.designP') ? this.stats.get('unity.designP') : 0
@@ -701,12 +827,60 @@ export class Game {
   }
 
   /** Best quality P among saved designs of a kind, under the current context. */
+  private qualityScores = new Map<string, { key: string; kind: SigilAnalysis['kind']; p: number }>()
+  designQuality(id: string): number {
+    const d = this.state.designs[id]
+    if (!d) return 0
+    this.ctx()
+    const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
+    let row = this.qualityScores.get(id)
+    if (row?.key !== key) {
+      const a = this.analysisFor(id)
+      if (!a) return 0
+      row = { key, kind: a.kind, p: designP(a) }
+      this.qualityScores.set(id, row)
+    }
+    return row.kind === 'generator' ? row.p : 0
+  }
   bestDesignP(kind: 'generator' | 'amplifier' = 'generator', filter?: (doc: SigilDoc) => boolean): number {
+    this.ctx()
     let best = 0
     for (const id of this.state.designOrder) {
-      if (filter && !filter(this.state.designs[id].doc)) continue
+      const d = this.state.designs[id]
+      if (filter && !filter(d.doc)) continue
+      const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
+      const cached = this.qualityScores.get(id)
+      if (cached?.key === key) { if (cached.kind === kind) best = Math.max(best, cached.p); continue }
       const a = this.analysisFor(id)
-      if (a && a.kind === kind) best = Math.max(best, designP(a))
+      if (a) {
+        this.qualityScores.set(id, { key, kind: a.kind, p: designP(a) })
+        if (a.kind === kind) best = Math.max(best, designP(a))
+      }
+    }
+    return best
+  }
+
+  /** Chapter ability: a real local frame interacting with imported cores. */
+  private nestedScores = new Map<string, { key: string; p: number }>()
+  bestNestedP(): number {
+    this.ctx()
+    let best = 0
+    for (const id of this.state.designOrder) {
+      const d = this.state.designs[id]
+      if (!d.doc.shapes.some(s => s.prim === 'sub')) continue
+      const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
+      const cached = this.nestedScores.get(id)
+      if (cached?.key === key) { best = Math.max(best, cached.p); continue }
+      this.nestedScores.set(id, { key, p: 0 })
+      const a = this.analysisFor(id)
+      if (!a || a.kind !== 'generator') continue
+      const sub = a.cores.filter(c => c.core.kind === 'sub')
+      const local = a.cores.filter(c => c.core.kind !== 'sub' && c.core.kind !== 'derived')
+      if (!local.length || !sub.some(c => c.muls.some(m => ['st.nest', 'st.harmony'].includes(m.rule)))) continue
+      const imported = sub.reduce((n,c) => n+c.value,0), total = a.cores.reduce((n,c) => n+c.value,0)
+      if (imported >= total * 0.1) {
+        this.nestedScores.set(id, { key, p: a.total }); best = Math.max(best, a.total)
+      }
     }
     return best
   }
@@ -719,8 +893,18 @@ export class Game {
 
   /** Analysis context under a trial's constraints. */
   trialCtx(t: TrialDef): AnalyzeContext {
-    const base = this.ctx()
-    return t.capacity !== undefined ? { ...base, capacity: t.capacity } : base
+    // Fixed geometric benchmark, including recursive exports. Economy rewards never feed records.
+    const base: AnalyzeContext = { capacity: t.capacity ?? 30, precision: 0.03,
+      symCap: 24, junctionCap: 40, wardTier: 6,
+      ruleState: () => 'mastered', tune: (_k, f) => f,
+      subIdentity: did => this.subIdentity(did), subSymmetry: did => this.subSymmetry(did) }
+    const resolve = (depth: number, stack: string[]): NonNullable<AnalyzeContext['sub']> => did => {
+      const id = `d${did}`, d = this.state.designs[id]
+      if (!d || stack.includes(id) || depth > 3) return null
+      const a = analyze(d.doc, { ...base, sub: resolve(depth + 1, [...stack, id]) })
+      return a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad, sym: a.symmetry.n } : null
+    }
+    return { ...base, sub: resolve(1, []) }
   }
 
   /** Checks a design against a trial and scores it. */
@@ -729,6 +913,7 @@ export class Game {
     if (!t) return undefined
     const a = analyze(doc, this.trialCtx(t))
     const issues: { key: string; params?: Record<string, number> }[] = []
+    if (!this.documentAvailable(doc)) issues.push({ key: 'trial.issue.locked' })
     const shapes = doc.shapes.filter(s => !s.guide)
     if (t.prims && shapes.some(s => !t.prims!.includes(s.prim))) issues.push({ key: 'trial.issue.prims' })
     if (t.maxShapes !== undefined && shapes.length > t.maxShapes) issues.push({ key: 'trial.issue.shapes', params: { n: t.maxShapes } })
@@ -740,14 +925,39 @@ export class Game {
   }
 
   /** Records a trial result; returns true when it beats the previous record. */
+  private trialScores = new WeakMap<SigilDoc, Map<string, { key: string; score: number }>>()
+  private documentAvailable(doc: SigilDoc): boolean {
+    const checked = new Map<number, boolean>()
+    const available = (d: SigilDoc, seen: Set<number>): boolean => d.shapes.filter(s => !s.guide).every(s => {
+      if (!this.isUnlocked('prim', s.prim)) return false
+      if (s.prim !== 'sub') return true
+      if (seen.has(s.p.did)) return false
+      if (checked.has(s.p.did)) return checked.get(s.p.did)!
+      const child = this.state.designs[`d${s.p.did}`]
+      const ok = !!child && available(child.doc, new Set([...seen, s.p.did]))
+      checked.set(s.p.did, ok)
+      return ok
+    })
+    return available(doc, new Set())
+  }
   submitTrial(id: string, doc: SigilDoc): boolean {
-    const r = this.trialCheck(id, doc)
-    if (!r || r.issues.length || !(r.score > 0)) return false
+    if (!this.trialOpen(id) || !this.documentAvailable(doc)) return false
+    const key = `${JSON.stringify(doc)}|${this.state.ward}|${this.state.research.join(',')}|${this.referencedDesignKey(doc)}`
+    let rows = this.trialScores.get(doc)
+    if (!rows) { rows = new Map(); this.trialScores.set(doc, rows) }
+    let cached = rows.get(id)
+    if (!cached || cached.key !== key) {
+      const r = this.trialCheck(id, doc)
+      cached = { key, score: r?.score ?? 0 }
+      rows.set(id, cached)
+    }
+    const score = cached.score
+    if (!(score > 0)) return false
     const prev = this.state.trials[id] ?? 0
-    if (r.score <= prev * (1 + 1e-9)) return false
-    this.state.trials[id] = r.score
+    if (score <= prev * (1 + 1e-9)) return false
+    this.state.trials[id] = score
     this.invalidate('stats')
-    this.bus.emit('trial:record', { id, score: r.score, prev })
+    this.bus.emit('trial:record', { id, score, prev })
     return true
   }
 
@@ -755,7 +965,7 @@ export class Game {
   trialReward(id: string, score = this.state.trials[id] ?? 0): number {
     const t = R.trials.get(id)
     if (!t || !(score > 0)) return 1
-    return 1 + t.reward.coef * Math.log2(1 + score / t.ref)
+    return Math.min(3, 1 + t.reward.coef * Math.log2(1 + score / t.ref))
   }
 
   // ── Designs ─────────────────────────────────────────────────
@@ -777,6 +987,7 @@ export class Game {
   saveDesign(id: string, doc: SigilDoc, name?: string): void {
     const d = this.state.designs[id]
     if (!d) return
+    this.dropAnalysis(id)
     d.history.unshift({ rev: d.rev, doc: d.doc, at: d.updated })
     d.history = d.history.slice(0, 10)
     d.doc = clone(doc)
@@ -797,6 +1008,7 @@ export class Game {
 
   deleteDesign(id: string): void {
     if (!this.state.designs[id]) return
+    this.dropAnalysis(id)
     delete this.state.designs[id]
     this.state.designOrder = this.state.designOrder.filter(x => x !== id)
     this.removeNodes(this.state.blueprint.nodes.filter(n => n.design === id).map(n => n.id))

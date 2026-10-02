@@ -7,6 +7,7 @@ import { startMusic, playTrack } from '../audio/music'
 import { audioContext, sfx } from '../audio/sfx'
 import { Icon } from '../kit/Icon'
 import { fmtDuration } from '../../core/math/format'
+import { ReleaseNotes } from './ReleaseNotes'
 
 const TAU = Math.PI * 2
 const S = 200
@@ -60,7 +61,8 @@ export function Title() {
     else openStudio(undefined)
   }
   return (
-    <div className="view title-screen" onKeyDown={e => { if (e.key === 'Enter') enter() }}>
+    <div className="view title-screen">
+      <div className="ts-layout">
       <div className="ts-center">
         <Emblem />
         <div className="ts-word">
@@ -75,6 +77,8 @@ export function Title() {
           </button>
           {saved && <span className="ts-meta mono">{t('title.playTime', { t: fmtDuration(game.state.life.playTime * 1000) })}</span>}
         </div>
+      </div>
+      <ReleaseNotes />
       </div>
       <div className="ts-foot">
         <span className="mono faint">{APP_VERSION} · {t('title.build')}</span>

@@ -4,6 +4,7 @@ import { useEffect, useReducer } from 'react'
 import { game, onGameReplaced } from './runtime'
 import { guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
+import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
 export type Modal = null | { kind: 'settings' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
@@ -24,6 +25,8 @@ export interface Settings {
   perf: PerfPref
   /** Levels bought per click on an upgrade (Shift / long press buys the maximum). */
   buyQty: BuyQty
+  /** Snap blueprint node positions to the visible grid. */
+  blueprintSnap: boolean
 }
 export type BuyQty = 1 | 10 | 100 | 'max'
 /** "Max" buys until unaffordable, bounded so a single click stays instant. */
@@ -45,7 +48,7 @@ const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1 }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1, blueprintSnap: false }
 
 function loadSettings(): Settings {
   try {
@@ -66,6 +69,8 @@ interface UIState {
   studioDesign?: string
   studioNonce: number
   codexFocus?: string
+  libraryQuery: LibraryQuery
+  setLibraryQuery(p: Partial<LibraryQuery>): void
   setView(v: View): void
   openStudio(designId?: string): void
   setModal(m: Modal): void
@@ -84,6 +89,8 @@ export const useUI = create<UIState>((set, get) => ({
   settings: loadSettings(),
   toasts: [],
   studioNonce: 0,
+  libraryQuery: defaultLibraryQuery(),
+  setLibraryQuery: p => set(s => ({ libraryQuery: { ...s.libraryQuery, ...p } })),
   setView: v => set(s => ({ view: v, prevView: s.view === v ? s.prevView : s.view })),
   openStudio: designId => { if (designId) guideFact('edit'); set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioNonce: s.studioNonce + 1 })) },
   setModal: m => set({ modal: m }),

@@ -41,6 +41,8 @@ describe('R12 · element familiar', () => {
     expect(g.hasGrant('familiar.element')).toBe(true)
     const els = R.upgrades.all().filter(u => u.group === 'element' && u.visible(g.state) && !g.upgradeMaxed(u.id))
     expect(els.length).toBeGreaterThan(0)
+    for (const f of R.familiars.all()) if (f.id !== 'fam.element') g.state.familiars[f.id] = false
+    g.invalidate()
     const before = Object.fromEntries(els.map(u => [u.id, g.state.upgrades[u.id] ?? 0]))
     for (const u of els) g.state.res[u.currency] = g.upgradeCost(u.id).mul(1e6)
     g.tick(1)

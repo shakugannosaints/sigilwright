@@ -50,7 +50,7 @@ describe('ley map geometry', () => {
     const pts = [P('a', -0.6, 0), P('b', -0.2, 0), P('c', 0.6, 0)]
     const a = run(pts, [through('l', pts[0], pts[2])])
     expect(a.hits.map(h => h.rule)).toContain('ley.ratio')
-    expect(a.mul.a).toBeCloseTo(1.4 * 1.5, 6)
+    expect(a.mul.a).toBeCloseTo(1 + 0.4 + 0.5, 6)
   })
   it('the complete quadrilateral: four lines, six crossing nodes', () => {
     const L = [through('p', { x: -0.8, y: -0.3 }, { x: 0.8, y: -0.1 }), through('q', { x: -0.6, y: -0.8 }, { x: 0.2, y: 0.8 }), through('r', { x: 0.6, y: -0.8 }, { x: -0.2, y: 0.8 }), through('s', { x: -0.8, y: 0.35 }, { x: 0.8, y: 0.2 })]
@@ -59,7 +59,7 @@ describe('ley map geometry', () => {
     const a = run(pts, L)
     expect(a.model.active.length).toBe(4)
     expect(a.named).toContain('quad')
-    expect(a.mul.x01).toBeCloseTo(1.4 * 1.4 * 1.5 * 1.3, 6)
+    expect(a.mul.x01).toBeCloseTo((1 + 0.4 + 0.4 + 0.5) * 1.3, 6)
   })
   it('the 3 × 3 well-field is recognised', () => {
     const pts: LeyPoint[] = []
@@ -83,7 +83,7 @@ describe('ley map geometry', () => {
     expect(a.model.active.length).toBe(9)
     for (const p of pts) expect(a.model.degree.get(p.id)).toBe(3)
     expect(a.named).toContain('pappus')
-    expect(a.mean).toBeGreaterThan(8)
+    expect(a.mean).toBeCloseTo(6.4, 6)
   })
   it('Desargues 10₃: two triangles in perspective', () => {
     const O = { x: 0, y: 0.75 }
@@ -136,13 +136,14 @@ describe('ley map in the economy', () => {
     expect(g.state.ley.pos.n1.x).toBe(0.1)
     expect(g.hasResearch('r.ley')).toBe(true)
   })
-  it('ward V asks for lifetime seals and unities', () => {
+  it('ward V asks for lifetime seals and actual rewrites', () => {
     const w = R.wardTiers.all().find(t => t.tier === 5)!
     const s = fixture()
     s.ward = 4
+    s.upgrades['rw.cap'] = 3
     const g = new Game(s)
     const req = w.requirements(g)
-    expect(req.map(r => r.key)).toEqual(['ward.req.sealTotal', 'ward.req.unities'])
+    expect(req.map(r => r.key)).toEqual(['ward.req.sealTotal', 'ward.req.rewrites'])
     expect(req.every(r => r.ok)).toBe(true)
   })
 })

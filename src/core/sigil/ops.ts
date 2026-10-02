@@ -1,9 +1,42 @@
 import { R } from '../registry'
-import type { V2 } from '../math/vec'
+import { TAU, angleNear, type V2 } from '../math/vec'
 import { xfTranslate } from './xf'
 import type { Params, ShapeDef, SigilDoc, Xf } from './types'
 
 const clone = (d: SigilDoc): SigilDoc => ({ nextSeq: d.nextSeq, ...(d.ins ? { ins: { ...d.ins } } : {}), shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
+
+const sameParams = (a: Params, b: Params): boolean => a === b ||
+  (Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => Object.prototype.hasOwnProperty.call(b, k) && Object.is(a[k], b[k])))
+
+function sameShape(a: ShapeDef, b: ShapeDef): boolean {
+  return a === b || (a.id === b.id && a.seq === b.seq && a.prim === b.prim && a.guide === b.guide && sameParams(a.p, b.p) &&
+    (a.bind === b.bind || (!!a.bind && !!b.bind && a.bind.source === b.bind.source && a.bind.construct === b.bind.construct && sameParams(a.bind.args, b.bind.args))))
+}
+
+const sameIns = (a: SigilDoc, b: SigilDoc) => a.ins === b.ins ||
+  (!!a.ins && !!b.ins && Object.keys(a.ins).length === Object.keys(b.ins).length &&
+    Object.entries(a.ins).every(([k, v]) => Object.is(v, b.ins![k as keyof NonNullable<SigilDoc['ins']>])))
+
+/** Compare immutable editor snapshots without serialising the whole document. */
+export function sameDoc(a: SigilDoc, b: SigilDoc): boolean {
+  return a === b || (a.nextSeq === b.nextSeq && sameIns(a, b) && a.shapes.length === b.shapes.length &&
+    a.shapes.every((s, i) => sameShape(s, b.shapes[i])))
+}
+
+/**
+ * Commands own their mutable copies. Once settled, the editor retains unchanged
+ * shapes by reference, so its undo history pays for edits rather than full copies.
+ */
+export function shareDoc(base: SigilDoc, next: SigilDoc): SigilDoc {
+  if (base === next) return base
+  const byId = new Map(base.shapes.map(s => [s.id, s]))
+  const shapes = next.shapes.map(s => {
+    const old = byId.get(s.id)
+    return old && sameShape(old, s) ? old : s
+  })
+  const shared = { ...next, shapes, ...(sameIns(base, next) && base.ins ? { ins: base.ins } : {}) }
+  return sameDoc(base, shared) ? base : shared
+}
 
 export const shapeId = (seq: number) => `s${seq}`
 
@@ -143,6 +176,44 @@ export function deleteShapes(doc: SigilDoc, ids: string[]): SigilDoc {
   next.shapes = next.shapes.filter(s => !kill.has(s.id))
   for (const s of next.shapes) if (s.bind && kill.has(s.bind.source)) delete s.bind
   return resolveDoc(next)
+}
+
+/** Remove coincident copies individually, keeping the first shape and stable ids/sequence numbers. */
+export function cleanOverlaps(doc: SigilDoc): { doc: SigilDoc; replacements: Map<string, string> } {
+  // Much stricter than analysis/snapping tolerance: only absorb floating-point drift from transforms.
+  const tol = 1e-6
+  const sameGeometry = (prim: string, a: Params, b: Params): boolean => {
+    const def = R.primitives.get(prim)
+    if (!def?.same(a, b, tol)) return false
+    const na = def.nested?.(a), nb = def.nested?.(b)
+    // A sub-sigil's analysis compares its ring; cleanup must also preserve the inner drawing's rotation.
+    return (!na && !nb) || !!(na && nb && na.did === nb.did && angleNear(na.rot, nb.rot, TAU, tol * 2))
+  }
+  const buckets = new Map<string, ShapeDef[]>()
+  const replacements = new Map<string, string>()
+  for (const s of doc.shapes) {
+    const key = `${s.prim}:${s.guide ? 'guide' : 'ink'}`
+    const kept = buckets.get(key) ?? []
+    const match = kept.find(k => sameGeometry(s.prim, k.p, s.p))
+    if (match) replacements.set(s.id, match.id)
+    else { kept.push(s); buckets.set(key, kept) }
+  }
+  if (!replacements.size) return { doc, replacements }
+  const next = clone(doc)
+  next.shapes = next.shapes.filter(s => !replacements.has(s.id))
+  const byId = new Map<string, ShapeDef>()
+  for (const s of next.shapes) {
+    const sourceId = s.bind && replacements.get(s.bind.source)
+    if (s.bind && sourceId) {
+      const src = byId.get(sourceId)
+      const con = R.constructs.get(s.bind.construct)
+      const d = src && con ? con.derive(src, s.bind.args, s.prim) : null
+      if (d && d.prim === s.prim && sameGeometry(s.prim, normalize(d.prim, d.p), s.p)) s.bind.source = sourceId
+      else delete s.bind // Keep the surviving drawing in place when a replacement cannot reproduce it.
+    }
+    byId.set(s.id, s)
+  }
+  return { doc: next, replacements }
 }
 
 /** Make shapes independent of their bindings. */

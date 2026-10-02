@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-01",
+  "environment": {
+    "browser": "Codex in-app Browser",
+    "viewport": [
+      1280,
+      720
+    ],
+    "url": "http://127.0.0.1:3000/"
+  },
+  "terminology": {
+    "quality": "阵效",
+    "capacity": "承载",
+    "parallelDesignLimit": "阵位",
+    "wardPrestige": "升阶 / 冕晶",
+    "researchBranches": [
+      "图元",
+      "体系",
+      "制图",
+      "精研"
+    ]
+  },
+  "leyCacheComparison": {
+    "fixture": "100 instances of one design with six embedded designs of 36 shapes each",
+    "method": "30 requestAnimationFrame intervals while a developer probe dispatches pointermove inside the test page; no per-frame protocol round trips",
+    "before": {
+      "frames": 30,
+      "max": 223.8000000002794,
+      "mean": 105.87666666667596,
+      "p95": 191.39999999990687,
+      "svgElements": 48828,
+      "paths": 25800
+    },
+    "afterSharedCache": {
+      "elements": 332,
+      "frames": 30,
+      "max": 17.700000000186265,
+      "mean": 16.266666666666666,
+      "p95": 17.100000000093132,
+      "paths": 0
+    },
+    "screenshots": [
+      "ley-before.png",
+      "ley-after.png"
+    ]
+  },
+  "finalLeyCacheValidation": {
+    "fixture": "100 instances, 36 concentric circles and six embedded designs of 36 circles each",
+    "cacheImages": 1,
+    "elements": 334,
+    "frames": 30,
+    "max": 16.70000000001164,
+    "mean": 16.66333333333314,
+    "nodes": 100,
+    "p95": 16.70000000001164,
+    "oneSharedBitmap": true,
+    "screenshot": "ley-final-100.png"
+  },
+  "reportedSave": {
+    "path": "D:/downloads/存档2.txt",
+    "sha256": "7f8dea5f4f5eb14d71da31a12b73ec5e163131e48427c5be550e8ac8626a6a76",
+    "fileUnchanged": true,
+    "designs": 10,
+    "blueprintNodes": 22,
+    "links": 18,
+    "leyLines": 11,
+    "cause": "d2 and d102 embed twelve copies of each other; eager recursive SVG rendering expands the same geometry repeatedly",
+    "parseMsApprox": 8,
+    "mainThumb": {
+      "beforePaths": 32419,
+      "beforeStaticRenderMsApprox": 1423,
+      "afterSharedVectorPaths": 607,
+      "afterStaticRenderMsApprox": 100
+    },
+    "nativeBlueprint": {
+      "elements": 1271,
+      "paths": 11,
+      "thumbnailImages": 11,
+      "pngImages": 11,
+      "uniqueImages": 1,
+      "continueAndAccessibilityObservationMs": 2724
+    },
+    "nativeLey": {
+      "definitions": 1,
+      "nodes": 22,
+      "png": 1,
+      "svgElements": 214,
+      "thumbPaths": 0,
+      "uses": 11
+    },
+    "childEditRefresh": true,
+    "studioOpened": true,
+    "screenshots": [
+      "save2-blueprint.png",
+      "save2-ley.png"
+    ]
+  },
+  "validation": {
+    "typecheck": "passed",
+    "productionBuild": "passed; initial transfer 1.14 MB",
+    "relatedTests": {
+      "passed": 80,
+      "skipped": 1,
+      "skipReason": "simulator snapshot export is opt-in via SNAPSHOTS; preview host integration tests passed"
+    },
+    "reportedSaveRegression": {
+      "passed": 4,
+      "source": "SW_LOADING_SAVE environment variable; original file is not committed",
+      "offlineSimulationSeconds": 3600,
+      "serializedStateUnchangedAfterRender": true
+    }
+  }
+}

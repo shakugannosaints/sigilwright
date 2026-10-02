@@ -39,7 +39,7 @@ describe('chapter IV economy', () => {
     const w = g.nextWardTier()
     expect(w?.tier).toBe(4)
     const reqs = g.wardRequirements()
-    expect(reqs.map(r => r.key)).toEqual(['ward.req.crownTotal', 'ward.req.design'])
+    expect(reqs.map(r => r.key)).toEqual(['ward.req.crownTotal', 'ward.req.nested'])
     expect(g.skyOpen('IV')).toBe(false)
     g.state.ward = 4
     expect(g.skyOpen('IV')).toBe(true)
@@ -89,19 +89,20 @@ describe('chapter IV economy', () => {
     R.prestige.must('ascend').apply(s, new Game(s).stats)
     expect(s.upgrades).toEqual({ 'rw.petal': 1 })
   })
-  it('seals multiply output, stardust and crowns', () => {
+  it('seals gently multiply output without dust or crown feedback', () => {
     const s = newState()
     const base = new Game(s).stats.get('output.mul')
     s.life.sealTotal = new Decimal(4)
     const g = new Game(s)
     const b = sealBonus(4)
     expect(g.stats.get('output.mul')).toBeCloseTo(base * b.output, 6)
-    expect(b.crown).toBeCloseTo(1 + 1.5 * Math.log2(1 + BAL.ch4.sealMul * 4), 6)
+    expect(b.crown).toBe(1)
+    expect(b.dust).toBe(1)
   })
   it('from ward IV the best curve generator multiplies ascension crowns', () => {
     const g = new Game(ward4())
     g.bestCurveP = () => BAL.ch4.crownCurveDiv
-    expect(g.crownCurveFactor()).toBeCloseTo(2, 6)
+    expect(g.crownCurveFactor()).toBeCloseTo(1.5, 6)
     g.state.ward = 3
     expect(g.crownCurveFactor()).toBe(1)
   })

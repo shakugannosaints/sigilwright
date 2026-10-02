@@ -19,6 +19,7 @@ defineStat({ id: 'seal.mul', base: 1, nameKey: 'stat.seal' })
 defineStat({ id: 'unity.designP', base: C4.unity.designP })
 defineStat({ id: 'keep.unity.skyI', base: 0 })
 defineStat({ id: 'crown.curveDiv', base: C4.crownCurveDiv })
+defineStat({ id: 'crown.curveBonus', base: C4.crownCurveBonus })
 defineStat({ id: 'precision.keep', base: 0 })
 
 // ── Ward tier IV ────────────────────────────────────────────────
@@ -27,10 +28,10 @@ defineWardTier({
   cost: {},
   requirements: (g): WardRequirement[] => {
     const crowns = g.state.life.crownTotal.toNumber()
-    const p = g.bestDesignP('generator')
+    const p = g.bestNestedP()
     return [
       { key: 'ward.req.crownTotal', params: { n: C4.ward.crownTotal }, progress: Math.min(1, crowns / C4.ward.crownTotal), ok: crowns >= C4.ward.crownTotal },
-      { key: 'ward.req.design', params: { p: C4.ward.designP }, progress: Math.min(1, p / C4.ward.designP), ok: p >= C4.ward.designP },
+      { key: 'ward.req.nested', params: { p: C4.ward.designP }, progress: Math.min(1, p / C4.ward.designP), ok: p >= C4.ward.designP },
     ]
   },
 })
@@ -107,7 +108,7 @@ definePrestigeLayer({
 // Logarithmic in seals: matches the linear form near a dozen seals and keeps unity cycles from compounding.
 export const sealBonus = (seals: number) => {
   const l = Math.log2(1 + C4.sealMul * seals)
-  return { output: (1 + l) ** 2.5, dust: (1 + l) ** 2.5, crown: 1 + 1.5 * l }
+  return { output: 1 + 0.15 * l, dust: 1, crown: 1 }
 }
 Game.modHooks.push(g => {
   const n = g.state.life.sealTotal?.toNumber?.() ?? 0
@@ -135,7 +136,7 @@ rewrite('rw.lock', 'cycloid', 2, L => (L ? m('tune.rw.lock', 'add', 1, 'rw.lock'
 rewrite('rw.keep', 'star', 2, L => (L ? m('keep.unity.skyI', 'add', 1, 'rw.keep') : []), flag, 1, 1, 6)
 // «恒精»: shown once the player has been through unity twice; priced so it lands after several rebuilds.
 defineUpgrade({ id: 'rw.fine', nameKey: 'up.rw.fine', descKey: 'up.rw.fine.desc', icon: 'precision', group: 'rewrite', currency: 'seal', baseCost: C4.fineCost, growth: 1, max: 1, order: 107, visible: s => s.life.unities >= 2, mods: L => (L ? m('precision.keep', 'add', 1, 'rw.fine') : []), show: flag })
-rewrite('rw.seal', 'seal', 2, L => (L ? m('seal.mul', 'mul', 1.5 ** L, 'rw.seal') : []), L => ({ cur: `×${Number((1.5 ** L).toFixed(2))}`, next: `×${Number((1.5 ** (L + 1)).toFixed(2))}` }), 2, 3, 7)
+rewrite('rw.seal', 'seal', 2, L => (L ? m('seal.mul', 'mul', C4.rewriteSeal ** L, 'rw.seal') : []), L => ({ cur: `×${Number((C4.rewriteSeal ** L).toFixed(2))}`, next: `×${Number((C4.rewriteSeal ** (L + 1)).toFixed(2))}` }), 2, 3, 7)
 rewrite('rw.stream', 'arc', 3, L => (L ? m('tune.rw.stream', 'add', 1, 'rw.stream') : []), L => ({ cur: L ? '√m' : 'm', next: '√m' }), 1, 1, 8)
 rewrite('rw.depth', 'nest', 3, L => (L ? m('sub.depth', 'add', 1, 'rw.depth') : []), L => ({ cur: `+${L}`, next: `+${L + 1}` }), 1, 1, 9)
 

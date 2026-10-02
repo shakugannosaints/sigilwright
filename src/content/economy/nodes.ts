@@ -13,13 +13,13 @@ const sumInputs = (input: Record<string, Flow>): Flow => {
 /** Flow total in flow units (element channels are in units already; aether is raw). */
 export const unitTotal = (f: Flow, env: NodeEnv): number => flowTotal(f) - f.aether + f.aether * env.inv
 
-/** Economy rate of a generator design: P × (10·P_total)^(k−1) × multipliers. */
+/** Generator rate: per-element P × logarithmic four-element resonance × economy multipliers. */
 export function generatorRates(env: NodeEnv): Flow {
   const a = env.analysis
   const out = zeroFlow()
   if (!a || a.kind !== 'generator') return out
   // Resonance reads the geometric total: the ring inscription stays a flat, capped multiplier.
-  const boost = Math.max(1, 10 * (a.ins?.raw.total ?? a.total)) ** (env.k - 1)
+  const boost = 1 + Math.max(0, env.k - 1) * Math.log2(1 + a.geometricFour / 10)
   const g = env.stats.getD('output.mul')
   const ley = env.ley ?? 1
   for (const e of ELEMENTS) {

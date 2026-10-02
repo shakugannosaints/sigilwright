@@ -125,7 +125,7 @@ export const arc = definePrimitive({
 
 // ---------------------------------------------------------------- rose
 
-/** Rose frequency for a given petal count: odd n → k = n; even n → k = n / 2 (2k petals). */
+/** Local frequency within each petal. Petals are drawn explicitly, including even counts with odd k. */
 export const roseK = (n: number): number => (n % 2 === 1 ? n : n / 2)
 export const ROSE_PETALS = [3, 4, 5, 6, 8, 10, 12]
 
@@ -133,19 +133,25 @@ function roseGeom(p: Params): ShapeGeom {
   const c = center(p)
   const n = p.n
   const k = roseK(n)
-  const span = k % 2 === 1 ? Math.PI : TAU
-  const steps = Math.max(120, 24 * n)
+  const half = Math.PI / (2 * k)
+  const steps = 2 * Math.ceil(Math.max(24, 120 / n) / 2)
   const path: V2[] = []
-  for (let i = 0; i <= steps; i++) {
-    const th = (span * i) / steps
-    path.push(add(c, polar(p.R * Math.cos(k * th), th + p.rot)))
+  // Trace each lobe from the center through its tip and back. A signed global cosine
+  // folds n=6/10 onto the same 3/5 petals; these sectors also match petalOf exactly.
+  for (let petal = 0; petal < n; petal++) {
+    const axis = p.rot + TAU * petal / n
+    for (let i = 0; i <= steps; i++) {
+      if (petal > 0 && i === 0) continue
+      const delta = -half + 2 * half * i / steps
+      path.push(i === 0 || i === steps ? { ...c } : add(c, polar(p.R * Math.cos(k * delta), axis + delta)))
+    }
   }
   const tips = Array.from({ length: n }, (_, i) => add(c, polar(p.R, p.rot + (TAU * i) / n)))
   return {
     family: 'curve', curves: polyline(path), vertices: tips, anchorPoints: tips, center: c, radius: p.R, sides: n,
     size: p.R * Math.sin(Math.PI / (2 * k)), extent: Math.max(...tips.map(len)),
     snaps: [{ p: c, kind: 'center' }, ...tips.map(q => ({ p: q, kind: 'vertex' as const }))],
-    curve: { kind: 'rose', c, R: p.R, rot: p.rot, n, path, petal: { half: Math.PI / (2 * k), k } },
+    curve: { kind: 'rose', c, R: p.R, rot: p.rot, n, path, petal: { half, k } },
   }
 }
 

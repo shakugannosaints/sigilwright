@@ -1,0 +1,738 @@
+{
+  "name": "sub180-verify-original",
+  "dt": 0.5,
+  "decideEvery": 5,
+  "maxHours": 0.02,
+  "start": "docs/reviews/2026-10-02/full-sim/sub180-ending-ward4.txt",
+  "sourceHashes": {
+    "sim.ts": "348ad74e3f007c6008e6f0de2beac38efd08fe19c30b987f41fdd172b765c4c4",
+    "expert-policy.ts": "3ac86f35df02c7ed10d5a570207e5057e5b4d73130c63c677c9d8987d6be4491",
+    "extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+    "sub-search.ts": "7578766b1b37e1306a3f4c7269b4d45296ae8ebf2c4ce460df6d53bd89350744",
+    "fast-sub-cache.ts": "d525beb064dc788ba4c60932b72e294d3d67043d35b940eb7bfd54fe38cee89e",
+    "fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+    "full-audit.mjs": "099d0fc4f3f7ba79299f5b43afe3c367dc559b40bbd1492fd8debefddaaf8937"
+  },
+  "resets": [],
+  "method": "Fresh Game unless start is specified; finite design pool and heuristic purchase/reset policy; no proof of global optimality.",
+  "ending": false,
+  "hours": 1.2297222222222222,
+  "wallSeconds": 31.018,
+  "stages": [
+    {
+      "ward": 4,
+      "hours": 1.209861111111111,
+      "crowns": "571",
+      "seals": "0"
+    }
+  ],
+  "snapshots": [
+    {
+      "hours": 1.209861111111111,
+      "ward": 4,
+      "manaRate": "1.1522351407542655e16",
+      "runMana": "2836747398051229",
+      "dust": "5.1152656249399815e24",
+      "crown": "571",
+      "seal": "0",
+      "upgrades": {
+        "u.ink": 50,
+        "u.aff.earth": 4,
+        "u.capacity": 24,
+        "u.aff.fire": 11,
+        "u.condense": 21,
+        "u.aff.water": 4,
+        "u.insight": 28,
+        "u.aff.wind": 5,
+        "u.ink2": 8,
+        "u.junction": 4,
+        "u.ampT": 23,
+        "f.fire": 2,
+        "u.capacity2": 5,
+        "u.slots": 5,
+        "u.steam": 3,
+        "u.magma": 4,
+        "u.thunder": 3,
+        "u.dust": 3
+      },
+      "reforges": 13,
+      "ascensions": 3,
+      "unities": 0,
+      "album": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 4359.5,
+      "what": "rule st.nest"
+    },
+    {
+      "t": 4359.5,
+      "what": "design SUB-1 P=4325"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.echo"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.incircle"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.anchor"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.rotation"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.lead"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.junction"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.echo"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.incircle"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.starglow"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.anchor"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.rotation"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.d.lead"
+    },
+    {
+      "t": 4359.5,
+      "what": "research r.precision"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.light 11.9"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.light 13.6"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.light 18.8"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.light 20.8"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.light 83.6"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.light 272"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.single 6.61"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.single 1.29e+4"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.ten 51.1"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.ten 88.2"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.ten 245"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.ten 1.29e+4"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.circles 55.5"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 3.07"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 4.02"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 17.2"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 47.3"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 89.4"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 133"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 176"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.pentad 194"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.bloom 1.29e+4"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.width 1.36e+3"
+    },
+    {
+      "t": 4359.5,
+      "what": "trial t.width 1.79e+3"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.junction"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.echo"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.starglow"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.anchor"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.rotation"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.lead"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.junction"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.starglow"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.anchor"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.lead"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.junction"
+    },
+    {
+      "t": 4364.5,
+      "what": "research r.d.starglow"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.anchor"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.lead"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.junction"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.starglow"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.lead"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.starglow"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4369.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4374.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4379.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.interstice"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.chamber"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.chain"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.pent"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.harmony"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.confluence"
+    },
+    {
+      "t": 4384.5,
+      "what": "research r.d.pentad"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.concord"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.pent"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.nest"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.sub"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.harmony"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.pentad"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.pent"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.nest"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.sub"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.harmony"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.pentad"
+    },
+    {
+      "t": 4389.5,
+      "what": "research r.d.pent"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.nest"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.sub"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.harmony"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.pentad"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.pent"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.nest"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.sub"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.harmony"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.pentad"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.pent"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.nest"
+    },
+    {
+      "t": 4394.5,
+      "what": "research r.d.sub"
+    },
+    {
+      "t": 4399.5,
+      "what": "research r.d.harmony"
+    },
+    {
+      "t": 4399.5,
+      "what": "research r.d.pentad"
+    },
+    {
+      "t": 4399.5,
+      "what": "research r.d.pent"
+    },
+    {
+      "t": 4404.5,
+      "what": "research r.d.nest"
+    },
+    {
+      "t": 4404.5,
+      "what": "research r.d.sub"
+    },
+    {
+      "t": 4409.5,
+      "what": "research r.d.harmony"
+    },
+    {
+      "t": 4414.5,
+      "what": "research r.d.pentad"
+    },
+    {
+      "t": 4419.5,
+      "what": "research r.d.nest"
+    }
+  ],
+  "samples": [
+    "1.2h w4 ins=15.6 alb=0 runM=15.5 dust=1.3 dustTot=24.7 forge=2/0/0 k=1.28 P=4052.5 stars=26 crown=571 reforges=13 aether=2.8 seal=0 un=0 ley=- design="
+  ],
+  "final": {
+    "ward": 4,
+    "resources": {
+      "mana": "5.9541559652468745e31",
+      "fire": "3.0632858720491534e24",
+      "earth": "1588241308421475.5",
+      "water": "1319640223338680.8",
+      "wind": "8462990067597995",
+      "insight": "4.954963807670831e34",
+      "stardust": "20",
+      "steam": "165168273774516.34",
+      "magma": "568074706802837.9",
+      "thunder": "165173078067484.34",
+      "dust": "299473620979268.6",
+      "crown": "95",
+      "aether": "2386636.076481296",
+      "seal": "0"
+    },
+    "upgrades": {
+      "u.ink": 111,
+      "u.aff.earth": 19,
+      "u.capacity": 24,
+      "u.aff.fire": 29,
+      "u.condense": 51,
+      "u.aff.water": 19,
+      "u.insight": 68,
+      "u.aff.wind": 20,
+      "u.ink2": 30,
+      "u.junction": 5,
+      "u.ampT": 60,
+      "f.fire": 2,
+      "u.capacity2": 10,
+      "u.slots": 5,
+      "u.steam": 22,
+      "u.magma": 22,
+      "u.thunder": 22,
+      "u.dust": 22,
+      "a.k": 8,
+      "a.cap": 7,
+      "a.eff": 7,
+      "a.depth": 2
+    },
+    "stars": [
+      "c.hand",
+      "c.k",
+      "c.cap",
+      "c.keep",
+      "s.dawn",
+      "s.ward",
+      "s.ink",
+      "s.k1",
+      "s.insight",
+      "s.condense",
+      "s.ring",
+      "s.night",
+      "s.fine",
+      "s.slot",
+      "s.four",
+      "s.k2",
+      "s.ember",
+      "s.twelve",
+      "s.echo",
+      "c.dust",
+      "c.fused",
+      "c.insight",
+      "c.slot",
+      "c.crown",
+      "c.k2",
+      "c2.keep"
+    ],
+    "album": [],
+    "life": {
+      "manaTotal": "9.584243921215847e73",
+      "playTime": 4427,
+      "reforges": 13,
+      "stardustTotal": "5.1152656249399815e24",
+      "shapesPlaced": 0,
+      "designsSaved": 96,
+      "fastestReforge": 40,
+      "ascensions": 3,
+      "crownTotal": "571",
+      "unities": 0,
+      "sealTotal": "0",
+      "precisionBest": 0.02
+    },
+    "research": [
+      "r.square",
+      "r.splitter",
+      "r.hex",
+      "r.div6",
+      "r.amplifier",
+      "r.segment",
+      "r.div12",
+      "r.ray",
+      "r.star",
+      "r.div5",
+      "r.div7",
+      "r.symcap",
+      "r.div10",
+      "r.div16",
+      "r.div24",
+      "r.fusion",
+      "r.precision",
+      "r.junction2",
+      "r.symcap2",
+      "r.pent",
+      "r.sub",
+      "r.symcap3",
+      "r.ins",
+      "r.ins2",
+      "r.ins3",
+      "r.ins.layout",
+      "r.ins.free",
+      "r.d.incircle",
+      "r.d.echo",
+      "r.d.rotation",
+      "r.d.anchor",
+      "r.d.junction",
+      "r.d.lead",
+      "r.d.starglow",
+      "r.d.interstice",
+      "r.d.chamber",
+      "r.d.chain",
+      "r.d.confluence",
+      "r.d.concord",
+      "r.d.pent",
+      "r.d.harmony",
+      "r.d.pentad",
+      "r.d.nest",
+      "r.d.sub"
+    ],
+    "rates": {
+      "mana": "3.2120231519106017e31",
+      "aether": "495317.9308696203",
+      "insight": "3.383103498251686e33",
+      "fire": "1.8397801329500225e23",
+      "earth": "73817207755703.08",
+      "water": "63271892362031.23",
+      "wind": "448523038991514.06",
+      "steam": "15817973090507.807",
+      "magma": "31635946181015.605",
+      "thunder": "15817973090507.807",
+      "dust": "21090630787343.734"
+    }
+  }
+}

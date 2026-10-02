@@ -76,6 +76,7 @@ const P: Record<string, string> = {
   orbit: circ(3.6) + circ(3.6, 12, 8.4) + circ(3.6, 15.1, 10.2) + circ(3.6, 15.1, 13.8) + circ(3.6, 12, 15.6) + circ(3.6, 8.9, 13.8) + circ(3.6, 8.9, 10.2),
   guide: 'M3 12h3M9 12h2M13 12h2M18 12h3M12 3v3M12 9v2M12 13v2M12 18v3',
   trash: 'M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5.5M13.5 10.5v5.5',
+  cleanup: 'M14 3l-4 8M8 10l7 3-3.5 8-7.5-3ZM7 15l4 1.5M6 17.5l4 1.5M16 19h4',
   undo: 'M9 7L5 11l4 4M5 11h9a5 5 0 0 1 0 10h-3',
   redo: 'M15 7l4 4-4 4M19 11h-9a5 5 0 0 0 0 10h3',
   save: 'M5 5h11l3 3v11H5ZM8 5v5h7V5M8 19v-5h8v5',

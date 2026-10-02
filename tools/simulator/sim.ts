@@ -209,6 +209,28 @@ const TRIAL_DOCS: Record<string, () => SigilDoc> = {
 export interface SimEvent { t: number; what: string }
 
 export interface SimOpts {
+  /** Expert audit: no discovery waiting, cached candidate analysis, all system research. */
+  expert?: boolean
+  evalEvery?: number
+  reforgeSeconds?: number
+  investTools?: boolean
+  /** Compare crown yield per full ascension cycle, keeping eligible upper resets. */
+  peakAscend?: boolean
+  /** Compare prioritizing attainable star-chart unlocks over repeatable upgrades. */
+  starFirst?: boolean
+  /** Do not spend currency on upgrades excluded by this strategy. */
+  skipUpgrades?: string[]
+  firstAscTarget?: number
+  ascendCap?: number
+  unityCap?: number
+  ascendRatio?: number
+  unityRatio?: number
+  goalAware?: boolean
+  stopAtEnding?: boolean
+  /** Extend the bounded design search without granting resources or unlocks. */
+  builders?: Builder[]
+  search?: (g: Game) => Builder[]
+  onDecide?: (g: Game) => void
   /** Hours to simulate (relative to the start save when given). */
   maxHours?: number
   dt?: number
@@ -232,7 +254,13 @@ export function runSim(opts: SimOpts = {}) {
   const log = (what: string) => events.push({ t: g.state.life.playTime, what })
   const docs = new Map<string, SigilDoc>()
   const availSince = new Map<string, number>()
-  for (const b of BUILDERS) docs.set(b.id, b.build())
+  const namedSamples: Builder[] = opts.expert ? R.named.all().filter(n => n.sample).map(n => {
+    const doc = n.sample!()
+    return { id: `SAMPLE-${n.id}`, tier: n.minor?.tier ?? 1,
+      needs: [...new Set(doc.shapes.map(s => R.primitives.must(s.prim).unlock).filter((id): id is string => !!id))], build: () => doc }
+  }) : []
+  const builders = [...BUILDERS, ...(opts.builders ?? []), ...namedSamples]
+  for (const b of builders) docs.set(b.id, b.build())
   g.bus.on('research:done', ({ id }) => log(`research ${id}`))
   g.bus.on('star:lit', ({ id }) => log(`star ${id}`))
   g.bus.on('named:found', ({ id }) => log(`named ${id}`))
@@ -242,6 +270,7 @@ export function runSim(opts: SimOpts = {}) {
   g.bus.on('trial:record', ({ id, score }) => log(`trial ${id} ${score.toPrecision(3)}`))
 
   const RESEARCH_ORDER = ['r.square', 'r.splitter', 'r.hex', 'r.segment', 'r.amplifier', 'r.ray', 'r.star', 'r.symcap', 'r.fusion', 'r.junction2', 'r.symcap2', 'r.pent', 'r.sub', 'r.symcap3', 'r.arc', 'r.rose', 'r.cycloid', 'r.spiral', 'r.ley', 'r.ley2', 'r.itri']
+  if (opts.expert) for (const r of R.research.all()) if (r.branch !== 'deepen' && r.branch !== 'drafting' && !RESEARCH_ORDER.includes(r.id)) RESEARCH_ORDER.push(r.id)
   const trialAt = new Map<string, number>()
   const DRAFTING = R.research.all().filter(r => r.branch === 'drafting').map(r => r.id)
   const DEEPEN = R.research.all().filter(r => r.branch === 'deepen').map(r => r.id)
@@ -251,8 +280,19 @@ export function runSim(opts: SimOpts = {}) {
   let current = ''
   const firstReforge = { t: 0 }
 
+  const candidateIds = new WeakMap<SigilDoc, string>()
+  const extremeCache = new WeakMap<SigilDoc, { key: string; a: ReturnType<Game['analyzeDoc']> }>()
   const rateOf = (doc: SigilDoc) => {
-    const a = g.analyzeDoc(doc)
+    let id = candidateIds.get(doc)
+    const keepSupply = doc.shapes.some(s => s.prim === 'square') && doc.shapes.some(s => s.prim === 'hex')
+    if (opts.expert && keepSupply && !id) { id = g.createDesign('audit candidate', doc); candidateIds.set(doc, id) }
+    const ctx = g.ctx()
+    const key = opts.expert ? JSON.stringify([ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, g.state.ward, g.state.rules,
+      g.modifiers().filter(m => m.stat.startsWith('tune.')), ctx.ins, g.stats.get('sub.depth'),
+      doc.shapes.some(s => s.prim === 'sub') ? g.designsKey() : '']) : ''
+    const cached = extremeCache.get(doc)
+    const a = id ? g.analysisFor(id)! : opts.expert && cached?.key === key ? cached.a : g.analyzeDoc(doc)
+    if (opts.expert) extremeCache.set(doc, { key, a })
     const r = generatorRates({ stats: g.stats, analysis: a, k: g.stats.get('k'), ...g.flowUnit() })
     return { a, r }
   }
@@ -272,7 +312,7 @@ export function runSim(opts: SimOpts = {}) {
     }
     if (!nest.child) {
       nestBuilt = true
-      nest.child = g.createDesign('child', docs.get('C12')!)
+      nest.child = g.createDesign('child', opts.expert && current ? docs.get(current)! : docs.get('C12')!)
       const did = Number(nest.child.slice(1))
       for (const r of [0.45, 0.55, 0.65]) {
         const id = `N12-${r}`
@@ -287,6 +327,16 @@ export function runSim(opts: SimOpts = {}) {
       docs.set(id, nestDoc(Number(nest.child2.slice(1)), 12, 0.55))
       dynamic.push({ id, tier: 3, delay: 1800, needs: ['r.sub'], build: () => docs.get(id)! })
       log('nest child2 saved')
+    }
+    if (opts.expert && nest.child && docs.has('PENT12') && g.hasResearch('r.pent') && g.hasResearch('r.star') && !g.state.flags['sim.child.optimized']) {
+      let pick = docs.get('PENT12')!, value = 0
+      for (const b of builders) if (b.needs.every(n => g.hasResearch(n)) && (b.tier ?? 1) <= g.state.ward && docs.get(b.id)!.shapes.some(s => s.prim === 'pent')) {
+        const doc = docs.get(b.id)!, a = rateOf(doc).a
+        if (a.load <= g.stats.get('capacity') && a.total > value) { value = a.total; pick = doc }
+      }
+      g.saveDesign(nest.child, pick)
+      g.state.flags['sim.child.optimized'] = 1
+      log(`nest child optimized P=${value.toFixed(1)}`)
     }
     // Chapter IV: curve frames around the best available child.
     if (g.state.ward >= 4 && g.hasResearch('r.rose') && !docs.has('RN6')) {
@@ -317,10 +367,36 @@ export function runSim(opts: SimOpts = {}) {
         d = addShape(d, 'sub', { did, cx: 0, cy: 0, r: 0.3, rot: 0 }).doc
         docs.set('PHN', d); dynamic.push({ id: 'PHN', tier: 6, delay: 4800, needs: ['r.pent', 'r.sub'], build: () => docs.get('PHN')! })
       }
+      if (opts.expert) {
+        // A portfolio also optimizes the real imported body's radius. Reusing
+        // only the production preset's small bindu misses legal, stronger works.
+        for (const r of [0.16, 0.32, 0.48, 0.64, 0.85, 0.95]) for (const family of ['VCN', 'RL5', 'RL12', 'PHN', 'YAN'] as const) {
+          let d = family === 'VCN' ? vesicaRingDoc(12, did) : family === 'RL5' ? roseNestDoc(did, 5, true)
+            : family === 'RL12' ? roseNestDoc(did, 12, true) : family === 'YAN' ? yantraDoc({ did, r }) : docs.get('PHN')!
+          d = { ...d, shapes: d.shapes.map(s => s.prim === 'sub' ? { ...s, p: { ...s.p, r } } : s) }
+          const id = `PORT-strong-${family}-${r}`
+          docs.set(id, d); dynamic.push({ id, tier: 6, needs: ['r.itri', 'r.sub', 'r.cycloid'], build: () => docs.get(id)! })
+        }
+        // Production and portfolio have different objectives. Strong nesting can dominate the
+        // three-rule signature, so search weaker children and radii for compatible album styles.
+        const weak = Number(g.createDesign('portfolio weak child', docs.get('F1')!).slice(1))
+        for (const r of [0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64]) for (const family of ['VCN', 'RL5', 'RL12', 'PHN', 'YAN'] as const) {
+          let d = family === 'VCN' ? vesicaRingDoc(12, weak) : family === 'RL5' ? roseNestDoc(weak, 5, true)
+            : family === 'RL12' ? roseNestDoc(weak, 12, true) : family === 'YAN' ? yantraDoc({ did: weak, r }) : docs.get('PHN')!
+          d = { ...d, shapes: d.shapes.map(s => s.prim === 'sub' ? { ...s, p: { ...s.p, did: weak, r } } : s) }
+          const id = `PORT-${family}-${r}`
+          docs.set(id, d); dynamic.push({ id, tier: 6, needs: ['r.itri', 'r.sub', 'r.cycloid'], build: () => docs.get(id)! })
+        }
+      }
     }
   }
 
   let lastEval = -1e9
+  let evalWard = 0
+  let evalResearch = ''
+  let shortlist: string[] = []
+  let searched: Builder[] = []
+  const curveGallery = new Map<string, string>()
   let leySig = ''
   let albumAt = -1e9
   const unlockedAt = new Map<string, number>()
@@ -329,20 +405,36 @@ export function runSim(opts: SimOpts = {}) {
     nestSetup()
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
     let best = { id: '', v: -1 }
-    const evalDue = !current || g.state.life.playTime - lastEval >= 300
-    if (evalDue) lastEval = g.state.life.playTime
-    const pool = opts.naive ? BUILDERS.filter(b => b.id === 'F1' || b.id === 'E1' || b.id === 'W1' || b.id === 'A1') : [...BUILDERS, ...dynamic]
-    for (const b of evalDue ? pool : []) {
+    const researchKey = g.state.research.filter(id => ['form', 'system'].includes(R.research.get(id)?.branch ?? '')).join('/')
+    const changed = opts.expert && (g.state.ward !== evalWard || researchKey !== evalResearch)
+    const evalDue = !current || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
+    const fullEval = !opts.expert || !shortlist.length || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
+    if (evalDue && fullEval) { lastEval = g.state.life.playTime; evalWard = g.state.ward; evalResearch = researchKey }
+    if (evalDue && fullEval && opts.search) {
+      searched = opts.search(g)
+      for (const b of searched) docs.set(b.id, b.build())
+    }
+    const pool = opts.naive ? BUILDERS.filter(b => b.id === 'F1' || b.id === 'E1' || b.id === 'W1' || b.id === 'A1') : [...builders, ...dynamic, ...searched]
+    const ranked: { id: string; v: number }[] = []
+    for (const b of evalDue ? pool.filter(b => fullEval || shortlist.includes(b.id) || b.id === 'F1') : []) {
       if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward) continue
       if (!availSince.has(b.id)) availSince.set(b.id, g.state.life.playTime)
-      if (g.state.life.playTime - availSince.get(b.id)! < (b.delay ?? 0)) continue
+      if (!opts.expert && g.state.life.playTime - availSince.get(b.id)! < (b.delay ?? 0)) continue
       const doc = docs.get(b.id)!
+      // Extra layers below the current precision add no active geometry; their shorter prefix
+      // is already in the sweep. Avoid analyzing these duplicate candidates.
+      if (b.id.startsWith('OPT-') && doc.shapes.some(s => (s.prim === 'tri' || s.prim === 'pent') && s.p.R < g.precision() - 1e-9)) continue
       const { a, r } = rateOf(doc)
       g.notice(a)
+      if (opts.expert && doc.shapes.some(s => ['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) && !curveGallery.has(b.id))
+        curveGallery.set(b.id, g.createDesign(`audit curve ability ${b.id}`, doc))
+      if (b.id.startsWith('OPT-') && a.load > g.stats.get('capacity')) continue
       let v = 0
-      for (const [e, x] of Object.entries(r)) v += x * (R.resources.get(e)?.condense ?? 1)
+      for (const [e, x] of Object.entries(r)) v += x * (R.resources.get(e)?.condense ?? 1) * (e === 'aether' ? g.flowUnit().inv : 1)
+      ranked.push({ id: b.id, v })
       if (v > best.v) best = { id: b.id, v }
     }
+    if (evalDue && fullEval) shortlist = ranked.sort((a, b) => b.v - a.v).slice(0, 6).map(x => x.id)
     if (best.id && best.id !== current) {
       if (!designId) designId = g.createDesign('sim', docs.get(best.id)!)
       else g.saveDesign(designId, docs.get(best.id)!)
@@ -358,7 +450,7 @@ export function runSim(opts: SimOpts = {}) {
     bp.links = []
     const cond = bp.nodes.find(n => n.type === 'condenser')!
     const altar = bp.nodes.find(n => n.type === 'altar')
-    bp.nodes = bp.nodes.filter(n => n.type !== 'sigil' && n.type !== 'splitter')
+    bp.nodes = bp.nodes.filter(n => n.type !== 'sigil' && n.type !== 'splitter' && n.type !== 'fusion')
     const slots = g.slotsMax()
     const elDocs: Record<string, string> = { earth: 'E1', water: 'W1', wind: 'A1', fire: 'F3' }
     const aetherSlot = !opts.naive && g.state.ward >= 3 && g.hasResearch('r.pent') && slots >= 3 ? slots - 1 : -1
@@ -369,6 +461,15 @@ export function runSim(opts: SimOpts = {}) {
     if (aetherSlot >= 0 && g.hasResearch('r.arc') && g.state.designs['el-aether'].name !== 'el-aether4') {
       const a4 = AETHER_DOC4()
       if ((rateOf(a4).r.aether ?? 0) > (rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)) g.saveDesign('el-aether', a4), g.state.designs['el-aether'].name = 'el-aether4'
+    }
+    if (opts.expert && aetherSlot >= 0 && evalDue && fullEval) {
+      let v = rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0
+      for (const b of pool) if (b.needs.every(n => g.hasResearch(n)) && (b.tier ?? 1) <= g.state.ward) {
+        const doc = docs.get(b.id)!, result = rateOf(doc)
+        if (b.id.startsWith('OPT-') && result.a.load > g.stats.get('capacity')) continue
+        const r = result.r.aether ?? 0
+        if (r > v) { v = r; g.saveDesign('el-aether', doc); g.state.designs['el-aether'].name = 'el-aether4' }
+      }
     }
     for (let i = 0; i < slots; i++) {
       let did = i === aetherSlot ? 'el-aether' : designId
@@ -427,12 +528,13 @@ export function runSim(opts: SimOpts = {}) {
     }
     // Drafting aids are conveniences: bought once insight is comfortably spare.
     for (const id of DRAFTING) if (g.researchReady(id) && g.state.res.insight.gte(R.research.must(id).cost.insight * (nextR ? 3 : 1))) g.research(id)
+    if (opts.starFirst) for (const s of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost - b.cost)) g.lightStar(s.id)
     let bought = true
     let guard = 0
     const saving = false
     while (bought && guard++ < 50) {
       bought = false
-      const ups = R.upgrades.all().filter(u => u.visible(g.state) && !g.upgradeMaxed(u.id))
+      const ups = R.upgrades.all().filter(u => !opts.skipUpgrades?.includes(u.id) && u.visible(g.state) && !g.upgradeMaxed(u.id))
         .map(u => ({ u, c: g.upgradeCost(u.id) }))
         .filter(x => g.state.res[x.u.currency].gte(x.c) && !(saving && x.u.currency === 'mana'))
         .sort((a, b) => a.c.cmp(b.c))
@@ -445,16 +547,33 @@ export function runSim(opts: SimOpts = {}) {
       }
     }
     // Reforge policy
-    if (g.canReforge()) {
+    // A lower reset must not erase an already reachable chapter/ascension/unity objective.
+    const plannedUnityRatio = opts.goalAware && g.state.ward < 5 ? 0 : opts.unityRatio ?? 0.35
+    // Pay for the next chapter ability before resetting its working resources.
+    // A logarithmic prestige curve makes a lifetime-share target a poor stopping rule.
+    const focusResearch = opts.investTools && g.state.ward >= 4 && ['r.arc', 'r.rose', 'r.cycloid', 'r.spiral'].some(id => !g.hasResearch(id))
+      || g.state.ward >= 4 && !g.unityDesignOk()
+      || g.state.ward >= 5 && (!g.leyOpen() || !g.hasResearch('r.ley2'))
+      || g.state.ward >= 6 && !g.hasResearch('r.itri')
+      || g.state.ward >= 6 && Boolean(g.state.flags['sim.albumNeedResearch'])
+        && ['r.d.concur', 'r.d.coaxis'].some(id => g.researchReady(id))
+    const savingRun = opts.goalAware && focusResearch && g.canAscend()
+    const needLeyAbility = opts.goalAware && g.state.ward >= 5 && !g.state.flags['ability.ley']
+    const upperReady = !savingRun && !needLeyAbility
+    const holdRun = opts.goalAware && (
+      savingRun || upperReady && g.canAscend() && (opts.peakAscend || g.ascendGain().gte(g.state.life.crownTotal.mul(opts.ascendRatio ?? 0.5).min(opts.ascendCap ?? 30).max(g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3)))
+      || g.canAdvanceWard()
+      || upperReady && g.canUnify() && g.unityGain().gte(g.state.life.sealTotal.mul(plannedUnityRatio).min(opts.unityCap ?? 8).max(1)))
+    if (g.canReforge() && !holdRun) {
       const gain = g.reforgeGain()
       const total = g.state.life.stardustTotal
-      const rate = g.reforgeRate().toNumber()
-      const peak = (g.state.flags['sim.peak'] ?? 0)
+      const rate = g.reforgeRate().max(1e-300).log10().toNumber()
+      const peak = (g.state.flags['sim.peak'] ?? -300)
       if (rate > peak) g.state.flags['sim.peak'] = rate
       // Past the peak, or after 30 minutes (stardust bought now compounds through the star chart).
-      const ch2 = g.state.ward >= 2 && g.state.run.time > 180 && (rate < peak * 0.95 || g.state.run.time > 30 * 60)
+      const ch2 = g.state.ward >= 2 && (opts.reforgeSeconds !== undefined ? g.state.run.time >= opts.reforgeSeconds : g.state.run.time > 180 && (rate < peak + Math.log10(0.95) || g.state.run.time > 30 * 60))
       if (ch2 || (g.state.ward < 2 && (g.state.life.reforges === 0 || gain.gte(total.mul(0.6).max(3)) || g.state.run.time > 40 * 60))) {
-        g.state.flags['sim.peak'] = 0
+        g.state.flags['sim.peak'] = -300
         if (!firstReforge.t) firstReforge.t = g.state.life.playTime
         log(`reforge +${gain.toString()} (run ${(g.state.run.time / 60).toFixed(1)} min)`)
         g.reforge()
@@ -463,25 +582,56 @@ export function runSim(opts: SimOpts = {}) {
     }
     // Ward tier: advance as soon as the gate is met.
     if (g.canAdvanceWard()) g.advanceWard()
-    // Trials: resubmit reference entries every 20 minutes (records improve with stats).
+    // Newly unlocked templates may improve fixed-baseline geometric records.
     if (g.state.ward >= 2) for (const t of R.trials.all()) {
+      if (!g.trialOpen(t.id)) continue
       if (g.state.life.playTime - (trialAt.get(t.id) ?? -1e9) < 1200) continue
       trialAt.set(t.id, g.state.life.playTime)
       const mk = TRIAL_DOCS[t.id]
-      if (mk) g.submitTrial(t.id, mk())
+      if (mk) { const doc = mk(); if (doc.shapes.every(s => g.isUnlocked('prim', s.prim))) g.submitTrial(t.id, doc) }
+      if (opts.expert) for (const b of pool) {
+        if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward) continue
+        const doc = docs.get(b.id)!
+        if (t.maxShapes !== undefined && doc.shapes.length > t.maxShapes) continue
+        if (t.prims && doc.shapes.some(s => !t.prims!.includes(s.prim))) continue
+        if (t.cores !== undefined && doc.shapes.filter(s => ['tri', 'itri', 'square', 'hex', 'pent'].includes(s.prim)).length > t.cores) continue
+        g.submitTrial(t.id, doc)
+      }
     }
     // Unity: as soon as it pays; later cycles when the gain is at least half of all seals so far.
-    if (g.canUnify()) {
+    if (upperReady && g.canUnify()) {
       const gain = g.unityGain()
-      if (gain.gte(g.state.life.sealTotal.mul(0.35).max(1))) { log(`unity +${gain.toString()}`); g.unify(); current = ''; g.state.flags['sim.peak'] = 0 }
+      if (gain.gte(g.state.life.sealTotal.mul(plannedUnityRatio).min(opts.unityCap ?? 8).max(1))) {
+        log(`unity +${gain.toString()}`); g.unify(); current = ''; g.state.flags['sim.peak'] = -300
+        g.state.flags['sim.ascAt'] = g.state.life.playTime
+        delete g.state.flags['sim.ascPeak']; delete g.state.flags['sim.ascReadyAt']
+      }
     }
     // Ascension: when the gain is at least half of everything earned so far (min 3).
-    if (g.canAscend()) {
+    if (upperReady && g.canAscend()) {
       const gain = g.ascendGain()
-      if (gain.gte(g.state.life.crownTotal.mul(0.5).max(3))) { g.ascend(); current = '' }
+      let ready = gain.gte(g.state.life.crownTotal.mul(opts.ascendRatio ?? 0.5).min(opts.ascendCap ?? 30).max(g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3))
+      if (opts.peakAscend) {
+        ready = false
+        const minimum = g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3
+        if (gain.gte(minimum)) {
+          const time = g.state.life.playTime
+          const rate = gain.toNumber() / Math.max(1, time - (g.state.flags['sim.ascAt'] ?? 0))
+          const peak = Math.max(rate, g.state.flags['sim.ascPeak'] ?? 0)
+          g.state.flags['sim.ascPeak'] = peak
+          const at = g.state.flags['sim.ascReadyAt'] ?? time
+          g.state.flags['sim.ascReadyAt'] = at
+          ready = gain.gte(Math.max(minimum, opts.ascendCap ?? 30)) || rate < peak * 0.95 || time - at >= 1800
+        }
+      }
+      if (ready) {
+        g.ascend(); current = ''
+        g.state.flags['sim.ascAt'] = g.state.life.playTime
+        delete g.state.flags['sim.ascPeak']; delete g.state.flags['sim.ascReadyAt']
+      }
     }
     // Album: every 30 minutes, enshrine the strongest eligible library design.
-    if (albumOpen(g) && g.state.life.playTime - albumAt >= 1800) {
+    if (albumOpen(g) && g.state.life.playTime - albumAt >= 300) {
       albumAt = g.state.life.playTime
       // New works first, choosing the style that blocks the fewest other candidates; otherwise
       // replace an enshrined work with a stronger version.
@@ -489,9 +639,9 @@ export function runSim(opts: SimOpts = {}) {
       // find the largest set whose signatures pairwise share at most one rule (with a Sri Yantra),
       // retire works outside that set, then enshrine the missing ones or upgrade existing ones.
       const pool = new Map<string, { did: string; P: number; sig: string[]; yantra: boolean }>()
-      for (const b of [...BUILDERS, ...dynamic]) {
+      for (const b of [...builders, ...dynamic, ...searched]) {
         if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward || !docs.has(b.id)) continue
-        if (g.state.life.playTime - (unlockedAt.get(b.id) ?? g.state.life.playTime) < (b.delay ?? 0)) { if (!unlockedAt.has(b.id)) unlockedAt.set(b.id, g.state.life.playTime); continue }
+        if (!opts.expert && g.state.life.playTime - (unlockedAt.get(b.id) ?? g.state.life.playTime) < (b.delay ?? 0)) { if (!unlockedAt.has(b.id)) unlockedAt.set(b.id, g.state.life.playTime); continue }
         const key = `alb-${b.id}`
         let did = byName(key)
         if (!did) did = g.createDesign(key, docs.get(b.id)!)
@@ -505,22 +655,34 @@ export function runSim(opts: SimOpts = {}) {
         const k = e.sig.slice().sort().join('/')
         if (!pool.has(k)) pool.set(k, { did: e.did, P: e.P, sig: e.sig, yantra: e.named.includes('named.yantra') })
       }
-      const rows = [...pool.entries()].map(([k, v]) => ({ k, ...v }))
+      const rows = [...pool.entries()].map(([k, v]) => ({ k, ...v })).sort((a, b) => Number(b.yantra) - Number(a.yantra) || b.P - a.P)
       const okPair = (x: string[], y: string[]) => x.filter(r => y.includes(r)).length <= C6ALB.overlap
       const have = new Set(g.state.album.map(e => e.sig.slice().sort().join('/')))
       let best: typeof rows = []
       let bestScore = -1
+      const limit = Math.min(albumSlotsOpen(g), opts.stopAtEnding ? C6ALB.ending : C6ALB.slots)
+      let finished = false
+      let visits = 0
       const score = (cur: typeof rows) => cur.length * 1e6 + cur.filter(r => have.has(r.k)).length * 1e3 + cur.reduce((t, r) => t + Math.log10(r.P), 0)
-      const rec = (i: number, cur: typeof rows) => {
-        if (cur.length + (rows.length - i) < best.length) return
-        if (i === rows.length) {
-          if ((cur.some(r => r.yantra) || !rows.some(r => r.yantra)) && cur.length <= albumSlotsOpen(g)) { const sc = score(cur); if (sc > bestScore) { bestScore = sc; best = cur.slice() } }
+      const rec = (remaining: typeof rows, cur: typeof rows) => {
+        if (finished) return
+        // Expert template pools can contain many incompatible signatures. Bound the
+        // search work per decision; every selected entry is still checked by the game.
+        if (opts.expert && ++visits > 100000) return
+        if (cur.length + remaining.length < best.length) return
+        if (!remaining.length || cur.length === limit) {
+          if (cur.some(r => r.yantra) || !rows.some(r => r.yantra)) { const sc = score(cur); if (sc > bestScore) { bestScore = sc; best = cur.slice() } }
+          if (opts.stopAtEnding && cur.length >= C6ALB.ending && cur.some(r => r.yantra)) finished = true
           return
         }
-        if (cur.every(c => okPair(c.sig, rows[i].sig))) { cur.push(rows[i]); rec(i + 1, cur); cur.pop() }
-        rec(i + 1, cur)
+        const [first, ...rest] = remaining
+        cur.push(first); rec(rest.filter(r => okPair(first.sig, r.sig)), cur); cur.pop()
+        rec(rest, cur)
       }
-      rec(0, [])
+      rec(rows, [])
+      // If the existing portfolio cannot finish, preserve workshop resources for
+      // its remaining geometric research instead of repeatedly erasing them.
+      g.state.flags['sim.albumNeedResearch'] = best.length < Math.min(albumSlotsOpen(g), C6ALB.ending) ? 1 : 0
       const want = new Set(best.map(r => r.k))
       if (best.length > g.state.album.length) {
         for (const e of [...g.state.album]) if (!want.has(e.sig.slice().sort().join('/'))) { unenshrine(g, e.id); log(`album -${e.name}`) }
@@ -539,6 +701,7 @@ export function runSim(opts: SimOpts = {}) {
     // Stars cheapest first (each chart pays with its own currency).
     const stars = R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost - b.cost)
     for (const s of stars) g.lightStar(s.id)
+    opts.onDecide?.(g)
   }
 
   let acc = 0
@@ -547,9 +710,15 @@ export function runSim(opts: SimOpts = {}) {
   let nextSample = t0
   while (g.state.life.playTime < maxT) {
     acc += dt
-    if (acc >= every) { acc = 0; decide() }
+    // Decimal tick sizes such as 0.1 must not turn a 5 s decision into 5.1 s.
+    if (acc + 1e-9 >= every) { acc = Math.max(0, acc - every); decide() }
+    // The workshop familiar buys every workshop upgrade, so the player turns it
+    // off when using a selective purchase strategy. Stars may turn it back on.
+    if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'workshop')) g.state.familiars['fam.workshop'] = false
+    if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'element')) g.state.familiars['fam.element'] = false
     g.tick(dt)
     opts.onTick?.(g)
+    if (opts.stopAtEnding && g.state.flags['ending']) break
     if (g.state.life.playTime >= nextSample) {
       nextSample += 1800
       const u = g.state.upgrades

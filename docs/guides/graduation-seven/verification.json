@@ -1,0 +1,479 @@
+[
+  {
+    "profile": "reference",
+    "precision": 0.03779999999999999,
+    "capacity": 95,
+    "checks": [
+      {
+        "id": "d38",
+        "name": "星芒六芒阵",
+        "P": 31.128065514929542,
+        "sig": [
+          "st.circum",
+          "st.incircle",
+          "st.starglow"
+        ],
+        "named": [
+          "named.hexagram"
+        ],
+        "active": [
+          "st.circum",
+          "st.incircle",
+          "st.echo",
+          "st.starglow",
+          "st.harmony"
+        ],
+        "load": 20.11,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d39",
+        "name": "谐比同心阵",
+        "P": 19.24344876928083,
+        "sig": [
+          "st.circum",
+          "st.harmony",
+          "st.echo"
+        ],
+        "named": [],
+        "active": [
+          "st.circum",
+          "st.echo",
+          "st.harmony"
+        ],
+        "load": 8.72,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d40",
+        "name": "定宽五芒阵",
+        "P": 119.80514089577062,
+        "sig": [
+          "st.width",
+          "st.circum",
+          "st.pentad"
+        ],
+        "named": [
+          "named.golden"
+        ],
+        "active": [
+          "st.circum",
+          "st.echo",
+          "st.starglow",
+          "st.pentad",
+          "st.stream",
+          "st.width"
+        ],
+        "load": 7.192,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d41",
+        "name": "十二瓣流线阵",
+        "P": 57.00477287327809,
+        "sig": [
+          "st.petal",
+          "st.stream",
+          "st.lock"
+        ],
+        "named": [],
+        "active": [
+          "st.stream",
+          "st.petal",
+          "st.lock"
+        ],
+        "load": 22.905,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d42",
+        "name": "十二环嵌套阵",
+        "P": 59.68103857224568,
+        "sig": [
+          "st.nest",
+          "st.chamber",
+          "st.echo"
+        ],
+        "named": [],
+        "active": [
+          "st.echo",
+          "st.chamber",
+          "st.nest"
+        ],
+        "load": 40.436,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d43",
+        "name": "双旋黄金阵",
+        "P": 13.9050201312,
+        "sig": [
+          "st.circum",
+          "st.growth",
+          "st.chamber"
+        ],
+        "named": [],
+        "active": [
+          "st.circum",
+          "st.chamber",
+          "st.growth"
+        ],
+        "load": 20.61,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d44",
+        "name": "明点室利耶陀罗",
+        "P": 122.46862695829833,
+        "sig": [
+          "st.concur",
+          "st.coaxis",
+          "st.bindu"
+        ],
+        "named": [
+          "named.yantra"
+        ],
+        "active": [
+          "st.concur",
+          "st.coaxis",
+          "st.bindu"
+        ],
+        "load": 13.16,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      }
+    ],
+    "ending": true
+  },
+  {
+    "profile": "zero-deepen",
+    "precision": 0.03779999999999999,
+    "capacity": 95,
+    "checks": [
+      {
+        "id": "d38",
+        "name": "星芒六芒阵",
+        "P": 14.880763844293673,
+        "sig": [
+          "st.circum",
+          "st.starglow",
+          "st.incircle"
+        ],
+        "named": [
+          "named.hexagram"
+        ],
+        "active": [
+          "st.circum",
+          "st.incircle",
+          "st.echo",
+          "st.starglow",
+          "st.harmony"
+        ],
+        "load": 20.11,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d39",
+        "name": "谐比同心阵",
+        "P": 11.894688087808825,
+        "sig": [
+          "st.circum",
+          "st.harmony",
+          "st.echo"
+        ],
+        "named": [],
+        "active": [
+          "st.circum",
+          "st.echo",
+          "st.harmony"
+        ],
+        "load": 8.72,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d40",
+        "name": "定宽五芒阵",
+        "P": 12.409829518106564,
+        "sig": [
+          "st.circum",
+          "st.width",
+          "st.pentad"
+        ],
+        "named": [
+          "named.golden"
+        ],
+        "active": [
+          "st.circum",
+          "st.echo",
+          "st.starglow",
+          "st.pentad",
+          "st.stream",
+          "st.width"
+        ],
+        "load": 7.192,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d41",
+        "name": "十二瓣流线阵",
+        "P": 27.090003824459846,
+        "sig": [
+          "st.petal",
+          "st.stream",
+          "st.lock"
+        ],
+        "named": [],
+        "active": [
+          "st.stream",
+          "st.petal",
+          "st.lock"
+        ],
+        "load": 22.905,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d42",
+        "name": "十二环嵌套阵",
+        "P": 37.62616665820565,
+        "sig": [
+          "st.nest",
+          "st.chamber",
+          "st.echo"
+        ],
+        "named": [],
+        "active": [
+          "st.echo",
+          "st.chamber",
+          "st.nest"
+        ],
+        "load": 40.436,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d43",
+        "name": "双旋黄金阵",
+        "P": 10.762997731199999,
+        "sig": [
+          "st.circum",
+          "st.growth",
+          "st.chamber"
+        ],
+        "named": [],
+        "active": [
+          "st.circum",
+          "st.chamber",
+          "st.growth"
+        ],
+        "load": 20.61,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d44",
+        "name": "明点室利耶陀罗",
+        "P": 23.555901450591325,
+        "sig": [
+          "st.concur",
+          "st.coaxis",
+          "st.bindu"
+        ],
+        "named": [
+          "named.yantra"
+        ],
+        "active": [
+          "st.concur",
+          "st.coaxis",
+          "st.bindu"
+        ],
+        "load": 13.16,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      }
+    ],
+    "ending": true
+  },
+  {
+    "profile": "max-deepen",
+    "precision": 0.03779999999999999,
+    "capacity": 95,
+    "checks": [
+      {
+        "id": "d38",
+        "name": "星芒六芒阵",
+        "P": 448.14066026329874,
+        "sig": [
+          "st.circum",
+          "st.starglow",
+          "st.incircle"
+        ],
+        "named": [
+          "named.hexagram"
+        ],
+        "active": [
+          "st.circum",
+          "st.incircle",
+          "st.echo",
+          "st.starglow",
+          "st.harmony"
+        ],
+        "load": 17.134,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d39",
+        "name": "谐比同心阵",
+        "P": 44.62745485657083,
+        "sig": [
+          "st.circum",
+          "st.harmony",
+          "st.echo"
+        ],
+        "named": [],
+        "active": [
+          "st.circum",
+          "st.echo",
+          "st.harmony"
+        ],
+        "load": 7.568,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d40",
+        "name": "定宽五芒阵",
+        "P": 400.0435955248117,
+        "sig": [
+          "st.width",
+          "st.circum",
+          "st.pentad"
+        ],
+        "named": [
+          "named.golden"
+        ],
+        "active": [
+          "st.circum",
+          "st.echo",
+          "st.starglow",
+          "st.pentad",
+          "st.stream",
+          "st.width"
+        ],
+        "load": 5.674,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d41",
+        "name": "十二瓣流线阵",
+        "P": 95.5076164368664,
+        "sig": [
+          "st.petal",
+          "st.stream",
+          "st.lock"
+        ],
+        "named": [],
+        "active": [
+          "st.stream",
+          "st.petal",
+          "st.lock"
+        ],
+        "load": 21.597,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d42",
+        "name": "十二环嵌套阵",
+        "P": 470.9265001942316,
+        "sig": [
+          "st.nest",
+          "st.chamber",
+          "st.echo"
+        ],
+        "named": [],
+        "active": [
+          "st.echo",
+          "st.chamber",
+          "st.nest"
+        ],
+        "load": 35.746,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d43",
+        "name": "双旋黄金阵",
+        "P": 41.72172807302399,
+        "sig": [
+          "st.circum",
+          "st.growth",
+          "st.chamber"
+        ],
+        "named": [],
+        "active": [
+          "st.circum",
+          "st.chamber",
+          "st.growth"
+        ],
+        "load": 16.194,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      },
+      {
+        "id": "d44",
+        "name": "明点室利耶陀罗",
+        "P": 222.4493010642016,
+        "sig": [
+          "st.concur",
+          "st.coaxis",
+          "st.bindu"
+        ],
+        "named": [
+          "named.yantra"
+        ],
+        "active": [
+          "st.concur",
+          "st.coaxis",
+          "st.bindu"
+        ],
+        "load": 11.312,
+        "capacity": 95,
+        "issues": [],
+        "ok": true
+      }
+    ],
+    "ending": true
+  }
+]

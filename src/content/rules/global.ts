@@ -5,7 +5,7 @@ import { onAnyCurve } from '../../core/sigil/features'
 import { mirrorAxis, rotationalOrder } from '../../core/sigil/symmetry'
 import type { Features } from '../../core/sigil/types'
 
-const activeDefs = (f: Features) => f.active.map(s => f.src.get(s.id)!).filter(Boolean)
+const activeDefs = (f: Features) => f.active.filter(s => !f.subCores.length || s.prim !== 'sub').map(s => f.src.get(s.id)!).filter(Boolean)
 
 defineRule({
   id: 'gl.rotation', phase: 'global', order: 1, nameKey: 'rule.gl.rotation', descKey: 'rule.gl.rotation.desc', flavorKey: 'flavor.rule.gl.rotation',
@@ -45,7 +45,7 @@ defineRule({
 defineRule({
   id: 'gl.lead', phase: 'global', order: 4, nameKey: 'rule.gl.lead', descKey: 'rule.gl.lead.desc', flavorKey: 'flavor.rule.gl.lead',
   icon: 'ray', discovery: 'explore', hintKey: 'hint.rule.gl.lead',
-  params: ctx => ({ v: ctx.tune('gl.lead.gen', BAL.rules.lead.base) * 100 }),
+  params: ctx => ({ v: ctx.tune('gl.lead.gen', BAL.rules.lead.base) * 100, throughput: ctx.tune('gl.lead.amp', 0.5) * 100 }),
   evaluate(f, ctx) {
     const rays = f.active.filter(s => s.family === 'ray' && len(s.geom.vertices[0]) <= 1)
     if (rays.length === 0) return []

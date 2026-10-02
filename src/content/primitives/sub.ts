@@ -1,5 +1,5 @@
 import { definePrimitive } from '../../core/registry'
-import { dist, len, near, nearV } from '../../core/math/vec'
+import { angleNear, TAU, dist, len, near, nearV } from '../../core/math/vec'
 import type { ShapeGeom } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
 import { center, centeredDrag, centeredHandles, transformCentered } from './shapes'
@@ -35,13 +35,13 @@ export const subSigil = definePrimitive({
   load: () => 1.0,
   loadIn(p, ctx) {
     const info = ctx.sub?.(p.did)
-    return 1.0 + (info ? info.load * p.r * p.r * BAL.ch3.subLoad : 0)
+    return 1.0 + (info ? (info.expandedLoad ?? info.load) * BAL.ch3.subLoad : 0)
   },
   nested: p => ({ did: p.did, c: center(p), r: p.r, rot: p.rot }),
   weight: () => 1.0,
   transform: (p, xf) => transformCentered(p, xf, 'r', true),
   // Symmetry treats the embedded ring as a circle; st.nest checks the inner design's own order.
-  same: (a, b, tol) => a.did === b.did && nearV(center(a), center(b), tol) && near(a.r, b.r, tol),
+  same: (a, b, tol) => a.did === b.did && nearV(center(a), center(b), tol) && near(a.r, b.r, tol) && angleNear(a.rot ?? 0, b.rot ?? 0, TAU, tol),
   handles: p => centeredHandles(p, 'r', true),
   drag: (p, h, to, from) => centeredDrag(p, h, to, from, 'r', true),
   tone: 2,

@@ -11,7 +11,7 @@ import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
-import { ASCEND_THRESHOLD } from '../../content/economy/chapter2'
+import { ascendManaCost } from '../../content/economy/chapter2'
 import type { StarSky } from '../../core/economy/types'
 
 type Sky = StarSky
@@ -89,6 +89,7 @@ function AscendPanel() {
   const can = game.canAscend()
   const gate = s.stars.includes('s2.gate')
   const total = s.run.manaTotal
+  const manaCost = ascendManaCost(s.life.crownTotal)
   return (
     <div className="reforge ascend panel">
       <div className="rf-head">
@@ -101,8 +102,9 @@ function AscendPanel() {
         <div className="rf-col">
           <span className="eyebrow">{t('ascend.need')}</span>
           <span className={`as-req ${gate ? 'ok' : ''}`}><Icon name={gate ? 'check' : 'star'} size={12} />{t('ascend.req.gate', { name: t('star2.gate') })}</span>
-          <span className={`as-req ${total.gte(ASCEND_THRESHOLD) ? 'ok' : ''}`}><Icon name={total.gte(ASCEND_THRESHOLD) ? 'check' : 'reforge'} size={12} />{t('ascend.req.mana', { n: fmt(ASCEND_THRESHOLD, nf) })}</span>
-          {!total.gte(ASCEND_THRESHOLD) && <div className="gauge thin"><i style={{ width: `${logProgress(total, ASCEND_THRESHOLD) * 100}%` }} /></div>}
+          <span className={`as-req ${total.gte(manaCost) ? 'ok' : ''}`}><Icon name={total.gte(manaCost) ? 'check' : 'reforge'} size={12} />{t('ascend.req.mana', { n: fmt(manaCost, nf) })}</span>
+          <span className="as-req"><Icon name="ascend" size={12} />{t('ascend.req.cycle', { claimed: fmt(s.life.crownTotal, nf) })}</span>
+          {!total.gte(manaCost) && <div className="gauge thin"><i style={{ width: `${logProgress(total, manaCost) * 100}%` }} /></div>}
         </div>
         <div className="rf-col right">
           <span className="eyebrow">{t('ascend.gain')}</span>

@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-01",
+  "checks": {
+    "tests": 12,
+    "build": "passed",
+    "consoleWarningsOrErrors": 0,
+    "saveOrderPreserved": true,
+    "pageSwitchPreservesQuery": true,
+    "responsiveSwitchPreservesQuery": true
+  },
+  "generatorDescending": [
+    "阵图 7",
+    "阵图 1",
+    "阵图 9",
+    "阵图 3",
+    "阵图 4",
+    "阵图 2",
+    "阵图 10",
+    "阵图 8",
+    "阵图 6"
+  ],
+  "amplifier": {
+    "name": "阵图 5",
+    "displayedMultiplier": "×75.6",
+    "sortLabel": "增幅倍率 ↓"
+  },
+  "combinedElements": [
+    "炎",
+    "潮"
+  ],
+  "matchedDescending": [
+    "阵图 7",
+    "阵图 1",
+    "阵图 9",
+    "阵图 4",
+    "阵图 10",
+    "阵图 8"
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      700
+    ],
+    "scrollableListHeight": 250
+  },
+  "savedDesignCount": 10
+}

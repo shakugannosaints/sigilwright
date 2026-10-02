@@ -6,27 +6,27 @@ import { BAL } from '../economy/balance'
 const L5 = BAL.ch5.rules
 const PHI = (1 + Math.sqrt(5)) / 2
 
-/** 共线: each active line through a node × (1 + f·(members − 2)); product over the node's lines. */
+/** 共线: useful support saturates; incidences share one additive bonus. */
 defineLeyRule({
   id: 'ley.line', nameKey: 'ley.rule.line', icon: 'segment', order: 0,
   evaluate(m, ctx) {
     const f = ctx.tune('ley.line', L5.line)
     const out: Record<string, number> = {}
     for (const l of m.active) {
-      const v = 1 + f * (l.members.length - 2)
-      for (const id of l.members) out[id] = (out[id] ?? 1) * v
+      const bonus = f * Math.min(BAL.ch5.supportCap, l.members.length - 2)
+      for (const id of l.members) out[id] = (out[id] ?? 1) + bonus
     }
     return out
   },
 })
 
-/** 交汇: a node where n ≥ 2 active lines meet × g^(n − 1). */
+/** 交汇: diminishing structural contribution, rather than an exponent per line. */
 defineLeyRule({
   id: 'ley.cross', nameKey: 'ley.rule.cross', icon: 'junction', order: 1,
   evaluate(m, ctx) {
     const g = ctx.tune('ley.cross', L5.cross)
     const out: Record<string, number> = {}
-    for (const [id, n] of m.degree) if (n >= 2) out[id] = g ** (n - 1)
+    for (const [id, n] of m.degree) if (n >= 2) out[id] = 1 + (g - 1) * Math.min(BAL.ch5.crossCap, n - 1)
     return out
   },
 })
@@ -48,7 +48,7 @@ defineLeyRule({
       }
       if (!hit) continue
       const v = 1 + (h * hit) / Math.max(1, l.members.length - 2)
-      for (const id of l.members) out[id] = (out[id] ?? 1) * v
+      for (const id of l.members) out[id] = (out[id] ?? 1) + v - 1
     }
     return out
   },

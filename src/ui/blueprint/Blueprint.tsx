@@ -4,7 +4,7 @@ import { MobileSheet } from '../kit/MobileSheet'
 import { openContextMenu, type MenuEntry } from '../kit/ContextMenu'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
-  Background, BackgroundVariant, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
+  Background, BackgroundVariant, ControlButton, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
   type Connection, type Edge, type FinalConnectionState, type Node, type NodeChange, type OnConnectStartParams,
 } from '@xyflow/react'
 import '@xyflow/react/dist/base.css'
@@ -20,6 +20,11 @@ import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
+const GRID: [number, number] = [28, 28]
+const placementPosition = (x: number, y: number) => useUI.getState().settings.blueprintSnap
+  ? { x: Math.round(x / GRID[0]) * GRID[0], y: Math.round(y / GRID[1]) * GRID[1] }
+  : { x, y }
+const toggleSnap = () => useUI.getState().setSettings({ blueprintSnap: !useUI.getState().settings.blueprintSnap })
 
 // ── Undo stack for blueprint edits ─────────────────────────────
 const undoStack: BP[] = []
@@ -54,6 +59,7 @@ function toEdges(selected: Set<string>): Edge[] {
 interface PaletteState { x: number; y: number; flow: { x: number; y: number }; from?: { node: string; port: string } }
 
 function Palette({ state, onClose }: { state: PaletteState; onClose: () => void }) {
+  const snap = useUI(s => s.settings.blueprintSnap)
   const [q, setQ] = useState('')
   const [idx, setIdx] = useState(0)
   const box = useRef<HTMLDivElement>(null)
@@ -85,7 +91,8 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
   const pick = (i: (typeof items)[number]) => {
     if (!i.enabled) return
     record()
-    const id = game.addNode(i.type, state.flow.x, state.flow.y - 40, i.design)
+    const p = placementPosition(state.flow.x, state.flow.y - 40)
+    const id = game.addNode(i.type, p.x, p.y, i.design)
     if (id && state.from) {
       const node = game.state.blueprint.nodes.find(n => n.id === id)!
       const port = R.nodes.must(i.type).ports(node, game.nodeEnv(node)).find(p => p.dir === 'in')
@@ -96,6 +103,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
   }
   return (
     <div ref={box} className="palette panel" style={{ left: pos.x, top: pos.y }} onPointerDown={e => e.stopPropagation()}>
+      <button className="pal-row" aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /><span>{t('bp.snap')}</span><span className="pal-tag">{t(snap ? 'bp.snap.on' : 'bp.snap.off')}</span></button>
       <div className="pal-search"><Icon name="search" size={14} />
         <input autoFocus className="pal-input" value={q} placeholder={t('bp.palette.search')}
           onChange={e => { setQ(e.target.value); setIdx(0) }}
@@ -125,6 +133,7 @@ function Canvas() {
   useGameChange()
   const rf = useReactFlow()
   const openStudio = useUI(s => s.openStudio)
+  const snap = useUI(s => s.settings.blueprintSnap)
   const [sel, setSel] = useState<Set<string>>(new Set())
   const [nodes, setNodes] = useState<Node[]>(() => toNodes(new Set()))
   const [palette, setPalette] = useState<PaletteState | null>(null)
@@ -187,7 +196,7 @@ function Canvas() {
     if (!hit?.closest('.react-flow') || hit.closest('.react-flow__node, .react-flow__controls, .panel')) return
     connectEndAt.current = performance.now()
     const r = wrap.current!.getBoundingClientRect()
-    setPalette({ x: pt.clientX - r.left, y: pt.clientY - r.top, flow: rf.screenToFlowPosition({ x: pt.clientX, y: pt.clientY }), from: { node: from.nodeId, port: from.handleId } })
+    setPalette({ x: pt.clientX - r.left, y: pt.clientY - r.top, flow: rf.screenToFlowPosition({ x: pt.clientX, y: pt.clientY }, { snapToGrid: false }), from: { node: from.nodeId, port: from.handleId } })
   }, [rf])
 
   useEffect(() => {
@@ -206,18 +215,18 @@ function Canvas() {
   const openPaletteAt = (clientX: number, clientY: number) => {
     noteMenuOpened()
     const r = wrap.current!.getBoundingClientRect()
-    setPalette({ x: clientX - r.left, y: clientY - r.top, flow: rf.screenToFlowPosition({ x: clientX, y: clientY }) })
+    setPalette({ x: clientX - r.left, y: clientY - r.top, flow: rf.screenToFlowPosition({ x: clientX, y: clientY }, { snapToGrid: false }) })
   }
 
   const place = (designId: string, pos?: { x: number; y: number }) => {
-    const p = pos ?? rf.screenToFlowPosition({ x: (wrap.current!.getBoundingClientRect().left + wrap.current!.clientWidth / 2), y: wrap.current!.getBoundingClientRect().top + wrap.current!.clientHeight / 2 })
+    const p = pos ?? rf.screenToFlowPosition({ x: (wrap.current!.getBoundingClientRect().left + wrap.current!.clientWidth / 2), y: wrap.current!.getBoundingClientRect().top + wrap.current!.clientHeight / 2 }, { snapToGrid: false })
     record()
     // The node lands fully inside the visible working area (the library floats
     // over the left edge), beside rather than on top of existing nodes.
     const W = 230, H = 150, M = 18
     const pane = wrap.current!.querySelector('.react-flow')?.getBoundingClientRect() ?? wrap.current!.getBoundingClientRect()
-    const tl = rf.screenToFlowPosition({ x: pane.left, y: pane.top })
-    const br = rf.screenToFlowPosition({ x: pane.right, y: pane.bottom })
+    const tl = rf.screenToFlowPosition({ x: pane.left, y: pane.top }, { snapToGrid: false })
+    const br = rf.screenToFlowPosition({ x: pane.right, y: pane.bottom }, { snapToGrid: false })
     const clampX = (x: number) => Math.round(Math.max(tl.x + M, Math.min(x, Math.max(tl.x + M, br.x - W - M))))
     const clampY = (y: number) => Math.round(Math.max(tl.y + M, Math.min(y, Math.max(tl.y + M, br.y - H - M))))
     const hit = (ax: number, ay: number) => game.state.blueprint.nodes.some(n => Math.abs(n.x - ax) < 250 && Math.abs(n.y - ay) < 160)
@@ -228,7 +237,8 @@ function Canvas() {
       const cx = clampX(x0 + dx * 260), cy = clampY(y0 + dy * 170)
       if (!hit(cx, cy)) { x = cx; y = cy; break }
     }
-    if (game.addNode('sigil', x, y, designId)) sfx('place', { tone: 3 })
+    const aligned = placementPosition(x, y)
+    if (game.addNode('sigil', aligned.x, aligned.y, designId)) sfx('place', { tone: 3 })
   }
 
   const dupNodes = (ids: string[]) => {
@@ -236,7 +246,7 @@ function Canvas() {
     if (!src.length) return
     record()
     const made: string[] = []
-    for (const n of src) { const id = game.addNode(n.type, n.x + 40, n.y + 40, n.design, n.cfg); if (id) made.push(id) }
+    for (const n of src) { const p = placementPosition(n.x + 40, n.y + 40); const id = game.addNode(n.type, p.x, p.y, n.design, n.cfg); if (id) made.push(id) }
     setSel(new Set(made))
     setNodes(toNodes(new Set(made)))
     if (made.length) sfx('place', { tone: 3 })
@@ -251,6 +261,7 @@ function Canvas() {
     const many = group.length > 1
     const title = many ? t('ctx.sel', { n: group.length }) : bn?.design ? game.state.designs[bn.design]?.name : t(R.nodes.get(bn?.type ?? '')?.nameKey ?? 'node.sigil')
     const items: MenuEntry[] = []
+    items.push({ label: t('bp.snap'), icon: snap ? 'check' : 'snap', hint: t(snap ? 'bp.snap.on' : 'bp.snap.off'), onSelect: toggleSnap }, 'sep')
     if (!many && bn?.design) items.push({ label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(bn.design!) })
     items.push({ label: t('ctx.dup'), icon: 'duplicate', hint: 'Ctrl D', disabled: !group.every(g => { const n = game.state.blueprint.nodes.find(x => x.id === g); return n && game.canAddNode(n.type) }), onSelect: () => dupNodes(group) })
     items.push({ label: t('ctx.unlink'), icon: 'cut', disabled: !links.length, onSelect: () => { record(); game.disconnect(links.map(l => l.id)); sfx('delete') } })
@@ -315,9 +326,10 @@ function Canvas() {
         const id = e.dataTransfer.getData(DND_TYPE)
         if (!id) return
         e.preventDefault()
-        place(id, rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }))
+        place(id, rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }, { snapToGrid: false }))
       }}>
       <ReactFlow
+        snapToGrid={snap} snapGrid={GRID}
         nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
         onNodesChange={onNodesChange} onEdgesChange={onEdgesChange as never}
         onConnect={onConnect} onConnectStart={(_, p) => { connectFrom.current = p }} onConnectEnd={onConnectEnd}
@@ -334,8 +346,11 @@ function Canvas() {
         fitView fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15 }}
         defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
       >
-        <Background variant={BackgroundVariant.Dots} gap={28} size={1} color="rgba(232,196,122,0.11)" />
-        <Controls showInteractive={false} position="bottom-right" fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300 }} />
+        {/* Dots are centered in a pattern tile by default; offset their centers to the snap origin. */}
+        <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'rgba(232,196,122,0.3)' : 'rgba(232,196,122,0.11)'} />
+        <Controls showInteractive={false} position="bottom-right" fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300 }}>
+          <ControlButton title={t('bp.snap.help')} aria-label={t('bp.snap')} aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /></ControlButton>
+        </Controls>
       </ReactFlow>
       {palette && <Palette state={palette} onClose={() => setPalette(null)} />}
       {empty && (

@@ -1,0 +1,203 @@
+{
+  "method": "Synthetic valid late-tier-II gates; varying mana inputs, actual ascend and lightAll. Unity entries use the base layer formula without asserting the curve-design gate. Original save is inspected read-only.",
+  "ringCosts": {
+    "outer": 326,
+    "inner": 5800
+  },
+  "ascension": [
+    {
+      "manaExponent": 34,
+      "gain": "1",
+      "crownsLeft": "1",
+      "starsLit": 0,
+      "innerLit": 0,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 40,
+      "gain": "18",
+      "crownsLeft": "2",
+      "starsLit": 3,
+      "innerLit": 0,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 50,
+      "gain": "70",
+      "crownsLeft": "24",
+      "starsLit": 5,
+      "innerLit": 0,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 80,
+      "gain": "322",
+      "crownsLeft": "96",
+      "starsLit": 9,
+      "innerLit": 0,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 81,
+      "gain": "332",
+      "crownsLeft": "6",
+      "starsLit": 10,
+      "innerLit": 0,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 100,
+      "gain": "548",
+      "crownsLeft": "72",
+      "starsLit": 11,
+      "innerLit": 1,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 250,
+      "gain": "3196",
+      "crownsLeft": "170",
+      "starsLit": 16,
+      "innerLit": 6,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 368,
+      "gain": "6131",
+      "crownsLeft": "5",
+      "starsLit": 18,
+      "innerLit": 8,
+      "ward": 2,
+      "ascensions": 1
+    },
+    {
+      "manaExponent": 804,
+      "gain": "21408",
+      "crownsLeft": "15282",
+      "starsLit": 18,
+      "innerLit": 8,
+      "ward": 2,
+      "ascensions": 1
+    }
+  ],
+  "unity": [
+    {
+      "crownsInCycle": 1200,
+      "baseSeals": "1"
+    },
+    {
+      "crownsInCycle": 10000,
+      "baseSeals": "4"
+    },
+    {
+      "crownsInCycle": 1000000,
+      "baseSeals": "155"
+    },
+    {
+      "crownsInCycle": 1000000000,
+      "baseSeals": "27581"
+    },
+    {
+      "crownsInCycle": 1000000000000,
+      "baseSeals": "4904718"
+    }
+  ],
+  "rewriteCosts": [
+    {
+      "id": "rw.harmony",
+      "max": 1,
+      "totalCost": 1
+    },
+    {
+      "id": "rw.echo",
+      "max": 1,
+      "totalCost": 1
+    },
+    {
+      "id": "rw.k",
+      "max": 3,
+      "totalCost": 7
+    },
+    {
+      "id": "rw.cap",
+      "max": 3,
+      "totalCost": 7
+    },
+    {
+      "id": "rw.petal",
+      "max": 1,
+      "totalCost": 2
+    },
+    {
+      "id": "rw.lock",
+      "max": 1,
+      "totalCost": 2
+    },
+    {
+      "id": "rw.keep",
+      "max": 1,
+      "totalCost": 2
+    },
+    {
+      "id": "rw.fine",
+      "max": 1,
+      "totalCost": 6
+    },
+    {
+      "id": "rw.seal",
+      "max": 2,
+      "totalCost": 8
+    },
+    {
+      "id": "rw.stream",
+      "max": 1,
+      "totalCost": 3
+    },
+    {
+      "id": "rw.depth",
+      "max": 1,
+      "totalCost": 3
+    },
+    {
+      "id": "rw.lines",
+      "max": 3,
+      "totalCost": 21050
+    },
+    {
+      "id": "rw.lens",
+      "max": 1,
+      "totalCost": 500
+    },
+    {
+      "id": "rw.ins.slots",
+      "max": 1,
+      "totalCost": 2
+    },
+    {
+      "id": "rw.ins.cap",
+      "max": 3,
+      "totalCost": 7
+    },
+    {
+      "id": "rw.ins.deep",
+      "max": 1,
+      "totalCost": 8
+    }
+  ],
+  "providedSave": {
+    "ward": 6,
+    "ascensions": 8,
+    "unities": 6,
+    "crownsInCycle": "159954",
+    "crowns": "153828",
+    "curveFactor": 3197162.530679813,
+    "nextAscension": "2690198059677"
+  }
+}

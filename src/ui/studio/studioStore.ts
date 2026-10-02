@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
-import { cloneDoc } from '../../core/sigil/ops'
+import { cloneDoc, sameDoc, shareDoc } from '../../core/sigil/ops'
 import { game } from '../runtime'
 import { t } from '../../i18n'
 import { guideFact } from '../guide/facts'
@@ -16,6 +16,7 @@ interface StudioState {
   name: string
   doc: SigilDoc
   savedJson: string
+  savedDoc?: SigilDoc
   /** Name as last saved (existing designs); a rename alone is a saveable change. */
   savedName: string
   undo: SigilDoc[]
@@ -58,6 +59,17 @@ interface StudioState {
 }
 
 const MAX_UNDO = 120
+// Snapshot arrays still retain one reference per shape; bound those as well.
+const HISTORY_SHAPES = 240_000
+const history = (docs: SigilDoc[], latest: SigilDoc): SigilDoc[] => {
+  const out: SigilDoc[] = [latest]
+  let shapes = latest.shapes.length
+  for (let i = docs.length - 1; i >= 0 && out.length < MAX_UNDO; i--) {
+    if (shapes + docs[i].shapes.length > HISTORY_SHAPES) break
+    out.push(docs[i]); shapes += docs[i].shapes.length
+  }
+  return out.reverse()
+}
 let dragBase: SigilDoc | undefined
 
 export const nextDesignName = () => t('studio.defaultName', { n: game.state.designOrder.length + 1 })
@@ -80,10 +92,11 @@ export const useStudio = create<StudioState>((set, get) => ({
   showLabels: false,
   hints: [],
   load(designId) {
+    dragBase = undefined
     const d = designId ? game.state.designs[designId] : undefined
     const doc = d ? cloneDoc(d.doc) : emptyDoc()
     set({
-      designId: d?.id, name: d?.name ?? nextDesignName(), doc, savedJson: JSON.stringify(doc), savedName: d?.name ?? '',
+      designId: d?.id, name: d?.name ?? nextDesignName(), doc, savedDoc: doc, savedJson: JSON.stringify(doc), savedName: d?.name ?? '',
       undo: [], redo: [], selection: [], preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
       tool: d ? 'select' : 'tri',
     })
@@ -91,35 +104,38 @@ export const useStudio = create<StudioState>((set, get) => ({
   commit(doc, select) {
     const base = dragBase ?? get().doc
     dragBase = undefined
-    if (JSON.stringify(base) === JSON.stringify(doc)) { set({ doc, ...(select ? { selection: select } : {}) }); return }
-    set(s => ({ doc, undo: [...s.undo.slice(-MAX_UNDO), base], redo: [], preview: undefined, ...(select ? { selection: select } : {}) }))
+    const shared = shareDoc(base, doc)
+    if (shared === base) { set({ doc: base, ...(select ? { selection: select } : {}) }); return }
+    set(s => ({ doc: shared, undo: history(s.undo, base), redo: [], preview: undefined, ...(select ? { selection: select } : {}) }))
   },
-  live(doc) { set({ doc }) },
+  live(doc) { set(s => ({ doc: shareDoc(s.doc, doc) })) },
   snapshot() { dragBase = get().doc },
   undoAct() {
     const s = get()
     const prev = s.undo[s.undo.length - 1]
     if (!prev) return
-    set({ doc: prev, undo: s.undo.slice(0, -1), redo: [...s.redo, s.doc], selection: s.selection.filter(id => prev.shapes.some(x => x.id === id)), preview: undefined })
+    dragBase = undefined
+    set({ doc: prev, undo: s.undo.slice(0, -1), redo: history(s.redo, s.doc), selection: s.selection.filter(id => prev.shapes.some(x => x.id === id)), preview: undefined })
     guideFact('undo')
   },
   redoAct() {
     const s = get()
     const nx = s.redo[s.redo.length - 1]
     if (!nx) return
-    set({ doc: nx, redo: s.redo.slice(0, -1), undo: [...s.undo, s.doc], selection: s.selection.filter(id => nx.shapes.some(x => x.id === id)), preview: undefined })
+    dragBase = undefined
+    set({ doc: nx, redo: s.redo.slice(0, -1), undo: history(s.undo, s.doc), selection: s.selection.filter(id => nx.shapes.some(x => x.id === id)), preview: undefined })
   },
   select(ids) { set({ selection: ids }) },
   setTool(tool) { set({ tool, preview: undefined, ...(tool !== 'select' ? { selection: [] } : {}) }) },
   set(p) { set(p) },
   markSaved(designId, name) {
     set(s => {
-      const before = (JSON.parse(s.savedJson) as SigilDoc).ins?.text ?? ''
+      const before = (s.savedDoc ?? JSON.parse(s.savedJson) as SigilDoc).ins?.text ?? ''
       const now = s.doc.ins?.text ?? ''
-      return { designId, name, savedName: name, savedJson: JSON.stringify(s.doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
+      return { designId, name, savedName: name, savedDoc: s.doc, savedJson: JSON.stringify(s.doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
     })
   },
 }))
 
-export const isDirty = (s: { doc: SigilDoc; savedJson: string; designId?: string; name: string; savedName: string }) =>
-  JSON.stringify(s.doc) !== s.savedJson || (!!s.designId && !!s.name.trim() && s.name.trim() !== s.savedName)
+export const isDirty = (s: { doc: SigilDoc; savedDoc?: SigilDoc; savedJson: string; designId?: string; name: string; savedName: string }) =>
+  (s.savedDoc ? !sameDoc(s.doc, s.savedDoc) : JSON.stringify(s.doc) !== s.savedJson) || (!!s.designId && !!s.name.trim() && s.name.trim() !== s.savedName)

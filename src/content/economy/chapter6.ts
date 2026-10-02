@@ -21,7 +21,9 @@ defineWardTier({
   cost: {},
   requirements: (g): WardRequirement[] => {
     const rw = rewriteLevels(g)
-    const ley = Boolean(g.state.flags[`ley.${C6.ward.leyFlag}`])
+    const running = g.leyOpen() && g.ley().named.includes(C6.ward.leyFlag) && g.leyPoints().filter(p => p.gen).length >= 3 && g.ley().mean > 1
+    if (running) g.state.flags['ability.ley'] = 1
+    const ley = Boolean(g.state.flags['ability.ley'])
     return [
       { key: 'ward.req.rewrites', params: { n: C6.ward.rewrites }, progress: Math.min(1, rw / C6.ward.rewrites), ok: rw >= C6.ward.rewrites },
       { key: 'ward.req.sealTotal', params: { n: C6.ward.sealTotal }, progress: Math.min(1, g.state.life.sealTotal.toNumber() / C6.ward.sealTotal), ok: g.state.life.sealTotal.toNumber() >= C6.ward.sealTotal },

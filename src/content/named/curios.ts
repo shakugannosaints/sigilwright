@@ -32,16 +32,42 @@ type Pt = { id: string; c: V2; r: number }
 /** Items of equal size whose centres sit evenly on a ring (≥ minK of them). */
 function ring(items: Pt[], f: Features, minK: number, ok: (d: number, r: number) => boolean): string[] | null {
   const tol = f.tol, at = atol(f)
+  const searched = new Set<number>()
+  const centers = items.map(b => b.c)
   for (const a of items) {
+    if (searched.has(a.r)) continue
+    searched.add(a.r)
     const same = items.filter(b => Math.abs(b.r - a.r) <= tol)
     if (same.length < minK) continue
     const mean = { x: same.reduce((s, b) => s + b.c.x, 0) / same.length, y: same.reduce((s, b) => s + b.c.y, 0) / same.length }
-    const cands: V2[] = [{ x: 0, y: 0 }, mean, ...items.map(b => b.c)]
+    const cands: V2[] = [{ x: 0, y: 0 }, mean, ...centers]
     for (const O of cands) {
-      for (const ref of same) {
-        const d = dist(ref.c, O)
+      const distances = same.map(b => dist(b.c, O))
+      const sorted = distances.map((d, i) => ({ d, i })).sort((a, b) => a.d - b.d)
+      const finite = distances.every(Number.isFinite)
+      const searchedRings = new Set<string>()
+      for (let ref = 0; ref < same.length; ref++) {
+        const d = distances[ref]
         if (d < 0.02 || !ok(d, a.r)) continue
-        const mem = same.filter(b => Math.abs(dist(b.c, O) - d) <= tol)
+        let mem: Pt[]
+        if (!finite) mem = same.filter((_b, i) => Math.abs(distances[i] - d) <= tol)
+        else {
+          // Binary bounds use the original subtraction / tolerance predicate,
+          // including its rounding at the boundary. Restore input order before
+          // direction grouping, and skip only exactly identical member sets.
+          const bound = (before: (x: number) => boolean) => {
+            let lo = 0, hi = sorted.length
+            while (lo < hi) { const mid = (lo + hi) >>> 1; before(sorted[mid].d) ? lo = mid + 1 : hi = mid }
+            return lo
+          }
+          const lo = bound(x => x < d && d - x > tol)
+          const hi = bound(x => x <= d || x - d <= tol)
+          if (hi - lo < minK) continue
+          const key = `${lo}:${hi}`
+          if (searchedRings.has(key)) continue
+          searchedRings.add(key)
+          mem = sorted.slice(lo, hi).sort((a, b) => a.i - b.i).map(({ i }) => same[i])
+        }
         if (mem.length < minK) continue
         const ds = dirs(mem.map(b => angleOf(sub(b.c, O))), at)
         if (ds.length >= minK && even(ds, ds.length, at)) return mem.map(b => b.id)
@@ -285,8 +311,16 @@ curio('pent5', 3, f => {
 const subs = (f: Features) => of(f, 'sub').map(s => { const p = par(f, s); return { id: s.id, c: { x: p.cx, y: p.cy }, r: p.r, did: p.did } })
 curio('six', 3, f => {
   const ss = subs(f)
+  const groups = new Map<number, typeof ss>()
   for (const a of ss) {
-    const hit = ring(ss.filter(b => b.did === a.did), f, 6, (d, r) => d > 1.5 * r)
+    // NaN IDs did not match themselves in the original strict-equality filter.
+    if (Number.isNaN(a.did)) continue
+    let group = groups.get(a.did)
+    if (!group) { group = []; groups.set(a.did, group) }
+    group.push(a)
+  }
+  for (const group of groups.values()) {
+    const hit = ring(group, f, 6, (d, r) => d > 1.5 * r)
     if (hit) return hit
   }
   return null

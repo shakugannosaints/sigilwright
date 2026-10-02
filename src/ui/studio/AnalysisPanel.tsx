@@ -17,12 +17,18 @@ import { ResGlyph } from '../shell/TopBar'
 import { ruleDesc } from '../kit/ruleText'
 import { namedBonusText } from '../curio'
 import type { ResonanceHint } from '../../core/sigil/resonance'
+import { GlobalBonuses } from './GlobalBonuses'
 
 const PHASES = ['core', 'structure', 'global', 'load'] as const
 
-function lineValue(l: AnalysisLine): string {
+function lineValue(l: AnalysisLine, kind: SigilAnalysis['kind']): string {
   if (l.phase === 'core') return l.count && l.count > 1 ? `×${l.count}` : ''
   if (l.phase === 'load') return l.mul !== undefined ? fmtMul(l.mul) : ''
+  if (l.phase === 'global' && kind === 'amplifier') {
+    const mul = l.ampMul ?? l.mul
+    const throughput = l.tMul !== undefined ? t('studio.line.throughput', { mul: fmtMul(l.tMul) }) : ''
+    return throughput ? `${mul !== undefined && mul !== 1 ? `${fmtMul(mul)} · ` : ''}${throughput}` : mul !== undefined ? fmtMul(mul) : ''
+  }
   if (l.mul !== undefined) return fmtMul(l.mul)
   return ''
 }
@@ -50,7 +56,7 @@ function SinceSave({ a }: { a: SigilAnalysis }) {
       )}
       {(d.added.length > 0 || d.lost.length > 0) && (
         <div className="an-delta-rules">
-          {d.added.map(l => <span key={`+${l.rule}`} className="chip gold">+{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}{lineValue(l) && ` ${lineValue(l)}`}</span>)}
+          {d.added.map(l => <span key={`+${l.rule}`} className="chip gold">+{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}{lineValue(l, a.kind) && ` ${lineValue(l, a.kind)}`}</span>)}
           {d.lost.map(l => <span key={`-${l.rule}`} className="chip warn">−{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}</span>)}
         </div>
       )}
@@ -64,7 +70,7 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
   if (a.total <= 0 || !total.gt(0)) return null
   const k = game.stats.get('k')
   // Resonance reads the geometric total (the inscription is a flat factor on top).
-  const boost = Math.max(1, 10 * (a.ins?.raw.total ?? a.total)) ** (k - 1)
+  const boost = 1 + Math.max(0, k - 1) * Math.log2(1 + a.geometricFour / 10)
   const g = game.stats.getD('output.mul')
   const els = ELEMENTS.filter(e => a.output[e] > 0 && e !== 'aether')
   const body = (
@@ -81,9 +87,9 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
   )
 }
 
-function Line({ l }: { l: AnalysisLine }) {
+function Line({ l, kind }: { l: AnalysisLine; kind: SigilAnalysis['kind'] }) {
   const set = useStudio(s => s.set)
-  const val = lineValue(l) + (l.active ? 'a' : '')
+  const val = lineValue(l, kind) + (l.active ? 'a' : '')
   const prev = useRef(val)
   const [flash, setFlash] = useState(false)
   useEffect(() => {
@@ -104,7 +110,7 @@ function Line({ l }: { l: AnalysisLine }) {
   const name = t(rule.nameKey)
   const detail = l.phase === 'core' ? t('studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: l.value }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
-    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
+    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : undefined} />}>
       <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focus === l.rule ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
@@ -113,7 +119,7 @@ function Line({ l }: { l: AnalysisLine }) {
         <span className="an-name">{name}</span>
         {fresh && <span className="chip gold an-new">{t('studio.line.new')}</span>}
         {detail && <span className="an-detail">{detail}</span>}
-        <span className="an-val mono">{pending ? <Icon name="codex" size={13} /> : fresh ? '' : lineValue(l)}</span>
+        <span className="an-val mono">{pending ? <Icon name="codex" size={13} /> : fresh ? '' : lineValue(l, kind)}</span>
       </div>
     </Tip>
   )
@@ -148,7 +154,8 @@ function Resonance() {
   )
 }
 
-export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
+export function AnalysisPanel({ analysis: a, pending = false }: { analysis: SigilAnalysis; pending?: boolean }) {
+  const [tab, setTab] = useState<'sigil' | 'global'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
   const rates = designRates(a)
   const total = ELEMENTS.reduce((s, e) => s.add(rates[e]), new Decimal(0))
@@ -162,13 +169,26 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
   const peek = (
     <span className="m-peek">
       <span className="m-peek-title">{t('studio.analysis')}</span>
-      <span className="mono gold">{empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}/s` : fmtMul(a.m)}</span>
-      <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t('studio.load')} {a.load.toFixed(1)}/{a.capacity.toFixed(0)}</span>
+      <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}/s` : fmtMul(a.m)}</span>
+      {!pending && <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t('studio.load')} {a.load.toFixed(1)}/{a.capacity.toFixed(0)}</span>}
     </span>
   )
   return (
     <MobileSheet id="studio" peek={peek}>
-    <aside className="studio-analysis panel" data-guide="analysis">
+    <aside className="studio-analysis panel" data-guide="analysis" aria-busy={pending}>
+      <div className="an-tabs" role="tablist" aria-label={t('studio.analysis')} onKeyDown={e => {
+        e.stopPropagation()
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
+        e.preventDefault()
+        const next = e.key === 'Home' ? 'sigil' : e.key === 'End' ? 'global' : tab === 'sigil' ? 'global' : 'sigil'
+        setTab(next)
+        document.getElementById(`studio-${next}-tab`)?.focus()
+      }}>
+        <button id="studio-sigil-tab" role="tab" tabIndex={tab === 'sigil' ? 0 : -1} aria-selected={tab === 'sigil'} aria-controls="studio-sigil-panel" onClick={() => setTab('sigil')}>{t('studio.bonuses.tab.sigil')}</button>
+        <button id="studio-global-tab" role="tab" tabIndex={tab === 'global' ? 0 : -1} aria-selected={tab === 'global'} aria-controls="studio-global-panel" onClick={() => setTab('global')}>{t('studio.bonuses.tab.global')}</button>
+      </div>
+      {tab === 'global' ? <GlobalBonuses analysis={a} pending={pending} /> : <div className="an-sigil-page" role="tabpanel" id="studio-sigil-panel" aria-labelledby="studio-sigil-tab">
+      {pending ? <div className="an-head" role="status">{t('studio.analyzing')}</div> : <>
       <div className="panel-title">
         <span>{t('studio.analysis')}</span>
         <span className="spacer" />
@@ -224,7 +244,7 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
           return (
             <div key={ph} className="an-group">
               <div className="eyebrow an-eyebrow">{t(`studio.phase.${ph}`)}</div>
-              {lines.map(l => <Line key={l.rule} l={l} />)}
+              {lines.map(l => <Line key={l.rule} l={l} kind={a.kind} />)}
             </div>
           )
         })}
@@ -240,7 +260,7 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
                 </Tip>
               )
             })}
-            {a.lines.filter(l => l.phase === 'inscription').map(l => <Line key={l.rule} l={l} />)}
+            {a.lines.filter(l => l.phase === 'inscription').map(l => <Line key={l.rule} l={l} kind={a.kind} />)}
           </div>
         )}
         {a.named.length > 0 && (
@@ -271,6 +291,8 @@ export function AnalysisPanel({ analysis: a }: { analysis: SigilAnalysis }) {
           <span className="an-stat"><Icon name="symcap" size={13} /> <span className="mono">{a.symmetry.n}/{game.stats.get('symCap')}</span></span>
         </Tip>
       </div>
+      </>}
+      </div>}
     </aside>
     </MobileSheet>
   )

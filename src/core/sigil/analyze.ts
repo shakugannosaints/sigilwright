@@ -1,5 +1,6 @@
 import { R } from '../registry'
 import { buildFeatures } from './features'
+import { canonicalSubDoc } from './sub-contract'
 import { evalInscription, transliterate, type HouseDef, type InscriptionResult } from './inscription'
 import type { RuleDef } from './defs'
 import {
@@ -31,7 +32,7 @@ export interface AnalyzeOptions {
 }
 
 export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
-  const f = buildFeatures(doc, ctx, opts.tol)
+  const f = buildFeatures(canonicalSubDoc(doc, ctx), ctx, opts.tol)
   f.ctx = ctx
   const tier = ctx.wardTier ?? 1
   const deriveRules: RuleDef[] = []
@@ -75,6 +76,8 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
     } else if (rule.phase === 'global') {
       const h = hits[0]
       line.mul = h.mul
+      line.ampMul = h.ampMul
+      line.tMul = h.tMul
       line.value = h.value
       line.count = h.count
       if (active) {
@@ -98,8 +101,18 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   // Load settlement
   const pointLoad = ctx.tune('load.point', 0.05)
   let load = f.points.length * pointLoad
-  for (const s of f.active) load += s.load * (loadMuls.get(s.id) ?? 1)
+  for (const s of f.active) {
+    const discount = loadMuls.get(s.id) ?? 1
+    // A parent anchor supports the reference ring. It cannot discount the entire
+    // expanded child geometry a second time after the import discount.
+    load += s.prim === 'sub' ? Math.max(0, s.load - 1) + discount : s.load * discount
+  }
   load = Math.round(load * 1000) / 1000
+  const expandedLoad = f.points.length * pointLoad + f.active.reduce((sum, s) => {
+    if (s.prim !== 'sub') return sum + s.load
+    const info = ctx.sub?.(f.src.get(s.id)!.p.did)
+    return sum + 1 + (info?.expandedLoad ?? info?.load ?? 0)
+  }, 0)
   const kind: SigilAnalysis['kind'] = f.cores.length + f.subCores.length > 0 ? 'generator' : 'amplifier'
   const weight = f.active.reduce((a, s) => a + s.weight, 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
@@ -116,8 +129,11 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
       const muls = coreMuls.get(core.id) ?? []
       const value = muls.reduce((a, m) => a * m.mul, core.base)
       cores.push({ core, value, muls })
-      output[core.element] += value * gMul * eta
-      finals.set(core.id, value * gMul * eta)
+      // Imported geometry already carries its own global rewards. Parent globals
+      // reward local cores; explicit structure rules handle parent-child interaction.
+      const global = core.kind === 'sub' ? 1 : gMul
+      output[core.element] += value * global * eta
+      finals.set(core.id, value * global * eta)
     }
     // Derive phase: rules that read final core values and produce elements directly.
     for (const rule of deriveRules) {
@@ -147,9 +163,11 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   let ins: InscriptionResult | undefined
   let fin: ReturnType<typeof settle>
   let capacity = ctx.capacity
+  let geometricFour = 0
   const tokens = ctx.ins && doc.ins?.text ? transliterate(doc.ins.text) : []
   if (ctx.ins && tokens.some(t => t.glyph)) {
     const raw = settle(ctx.capacity, false)
+    geometricFour = ELEMENTS.filter(e => e !== 'aether').reduce((n,e) => n + raw.output[e],0)
     const present = (h: HouseDef) => h.target.kind === 'amp' ? kind === 'amplifier'
       : h.target.kind === 'capacity' ? f.active.length > 0
       : kind === 'generator' && h.target.elements.some(e => raw.output[e] > 0)
@@ -166,7 +184,10 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
       if (def?.target.kind === 'amp') fin.m = 1 + (fin.m - 1) * h.eff
     }
     ins = { ...ev.result, tokens, raw: { total: ELEMENTS.reduce((a, e) => a + raw.output[e], 0), m: raw.m } }
-  } else fin = settle(ctx.capacity, true)
+  } else {
+    fin = settle(ctx.capacity, true)
+    geometricFour = ELEMENTS.filter(e => e !== 'aether').reduce((n,e) => n + fin.output[e],0)
+  }
   const { eta, output, cores, m } = fin
   const total = ELEMENTS.reduce((a, e) => a + output[e], 0)
 
@@ -177,7 +198,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   }
 
   return {
-    kind, output, total, m, T, load, capacity, eta, symmetry, leads, junctions, weight,
+    kind, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,
     cores, lines, unknown, pending, named, ins,
     shapesActive: f.active.length, shapesTotal: f.shapes.filter(s => s.reason !== 'guide').length, features: f,
   }

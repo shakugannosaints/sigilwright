@@ -3,8 +3,7 @@ import {
 } from '../../core/registry'
 import type { Game } from '../../core/economy/game'
 import type { WardRequirement } from '../../core/economy/types'
-import { mulPow, type Modifier } from '../../core/stats/stats'
-import { mulText } from '../../core/math/format'
+import { type Modifier } from '../../core/stats/stats'
 import { BAL } from './balance'
 import { FMT, deepen } from './research'
 
@@ -29,7 +28,11 @@ defineWardTier({
     const asc = g.state.life.ascensions
     const crowns = skyLit(g, 'crown')
     const p = g.bestDesignP('generator')
+    const fused = ['steam', 'magma', 'thunder', 'dust'].filter(id => g.state.res[id]?.gt(0)).length
+    if (g.hasResearch('r.fusion') && fused >= 2) g.state.flags['ability.fusion'] = 1
+    const organized = Boolean(g.state.flags['ability.fusion'])
     return [
+      { key: 'ward.req.fusion', params: {}, progress: organized ? 1 : 0, ok: organized },
       { key: 'ward.req.ascend', params: { n: C3.ward.ascensions }, progress: Math.min(1, asc / C3.ward.ascensions), ok: asc >= C3.ward.ascensions },
       { key: 'ward.req.crown', params: { n: C3.ward.crownStars }, progress: Math.min(1, crowns / C3.ward.crownStars), ok: crowns >= C3.ward.crownStars },
       { key: 'ward.req.design', params: { p: C3.ward.designP }, progress: Math.min(1, p / C3.ward.designP), ok: p >= C3.ward.designP },
@@ -76,9 +79,9 @@ defineUpgrade({
 })
 defineUpgrade({
   id: 'a.eff', nameKey: 'up.a.eff', descKey: 'up.a.eff.desc', icon: 'sub', group: 'aether', currency: 'aether',
-  baseCost: A.eff.base, growth: A.eff.growth, growth2: A.eff.growth2, order: 92, visible: vis,
-  mods: L => mulPow('tune.core.sub.eff', A.eff.eff, L, 'a.eff'),
-  show: L => ({ cur: mulText(A.eff.eff, L), next: mulText(A.eff.eff, L + 1) }),
+  baseCost: A.eff.base, growth: A.eff.growth, growth2: A.eff.growth2, max: A.eff.max, order: 92, visible: vis,
+  mods: L => m('tune.core.sub.eff', 'mul', 1 + A.eff.eff * Math.min(L, A.eff.max), 'a.eff'),
+  show: L => ({ cur: `×${(1 + A.eff.eff * Math.min(L, A.eff.max)).toFixed(2)}`, next: `×${(1 + A.eff.eff * Math.min(L + 1, A.eff.max)).toFixed(2)}` }),
 })
 defineUpgrade({
   id: 'a.depth', nameKey: 'up.a.depth', descKey: 'up.a.depth.desc', icon: 'nest', group: 'aether', currency: 'aether',
@@ -113,11 +116,11 @@ const inner = (i: number): [number, number] => {
   return [500 + 150 * Math.cos(a), 320 - 150 * Math.sin(a) * 0.92]
 }
 const crown = (id: string, cost: number, requires: string[], i: number, mods: Modifier[] = []) =>
-  defineStar({ id, nameKey: `star.${id}`, descKey: `star.${id}.desc`, cost, requires, x: inner(i)[0], y: inner(i)[1], mods, sky: 'crown' })
+  defineStar({ id, nameKey: `star.${id}`, descKey: `star.${id}.desc`, cost, requires, x: inner(i)[0], y: inner(i)[1], mods, sky: 'crown', tier: 3 })
 crown('c2.keep', CR[0], ['c.k2'], 0, [sm('c2.keep', 'keep.skyII', 'add', 1)])
 crown('c2.aether', CR[1], ['c2.keep'], 1, [sm('c2.aether', 'aether.mul', 'mul', 3)])
 crown('c2.k', CR[2], ['c2.keep'], 7, [sm('c2.k', 'k', 'add', 0.05)])
-crown('c2.start', CR[3], ['c2.aether'], 2, [sm('c2.start', 'start.stardust', 'add', 1e6)])
+crown('c2.start', CR[3], ['c2.aether'], 2, [sm('c2.start', 'start.stardust', 'add', 5000)])
 crown('c2.cap', CR[4], ['c2.k'], 6, [sm('c2.cap', 'capacity', 'add', 4)])
 crown('c2.slot', CR[5], ['c2.start'], 3, [sm('c2.slot', 'slots', 'add', 1)])
 crown('c2.crown', CR[6], ['c2.cap'], 5, [sm('c2.crown', 'crown.mul', 'mul', 2)])

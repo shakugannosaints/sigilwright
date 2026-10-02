@@ -1,7 +1,7 @@
 import { R } from '../../core/registry'
 import { TAU, add, angleOf, dist, dot, len, polar, scale, sub, type V2 } from '../../core/math/vec'
-import { closestOnCurve, intersect } from '../../core/geometry/intersect'
-import type { Curve, SigilDoc } from '../../core/sigil/types'
+import { closestOnCurve, distToCurve, intersect } from '../../core/geometry/intersect'
+import type { Curve, ShapeDef, ShapeGeom, SigilDoc } from '../../core/sigil/types'
 
 export type SnapKind = 'center' | 'vertex' | 'intersection' | 'tangent' | 'equal' | 'curve' | 'polar' | 'free'
 
@@ -27,35 +27,50 @@ export interface SnapIndex {
   centers: V2[]
   vertices: V2[]
   points: V2[]
+  /** Query only intersections close enough to acquire, in original pair order. */
+  intersections?(p: V2, radius: number): Iterable<V2>
   curves: Curve[]
   /** Radii of circles and polygon circumcircles (for equal-radius snaps). */
   radii: number[]
 }
 
 /** Build snap candidates from a document, excluding some shapes (e.g. the one being dragged). */
-export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set()): SnapIndex {
+export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), geometry?: { s: ShapeDef; g: ShapeGeom }[]): SnapIndex {
   const centers: V2[] = [O]
   const vertices: V2[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: 0, y: -1 }, { x: -1, y: 0 }]
   const curves: Curve[] = [WARD]
   const bodies: Curve[][] = [[WARD]]
   const radii: number[] = [1]
-  for (const s of doc.shapes) {
-    if (exclude.has(s.id)) continue
+  const geoms = geometry ?? doc.shapes.flatMap(s => {
     const g = R.primitives.get(s.prim)?.geom(s.p)
-    if (!g) continue
+    return g ? [{ s, g }] : []
+  })
+  for (const { s, g } of geoms) {
+    if (exclude.has(s.id)) continue
     for (const sn of g.snaps) (sn.kind === 'center' ? centers : vertices).push(sn.p)
     curves.push(...g.curves)
     bodies.push(g.curves)
     for (const c of g.curves) if (c.t === 'circle') radii.push(c.r)
     if (g.center && g.vertices.length > 2) radii.push(dist(g.center, g.vertices[0]))
   }
-  const points: V2[] = []
-  for (let i = 0; i < bodies.length; i++)
-    for (let j = i + 1; j < bodies.length; j++)
-      for (const a of bodies[i]) for (const b of bodies[j]) for (const p of intersect(a, b, 1e-4)) if (Math.hypot(p.x, p.y) < 1.6) points.push(p)
+  function* intersections(p?: V2, radius = Infinity): Iterable<V2> {
+    // An eligible intersection is on both nearby curves. Include the tolerance
+    // band too: approximate tangencies / segment endpoints must still acquire.
+    const near = p && Number.isFinite(radius) ? bodies.map(body => body.filter(c =>
+      distToCurve(p, c) <= radius + 1e-4 * (c.t === 'ray' ? Math.max(1, len(c.d)) : 1) + 1e-9)) : bodies
+    const occupied = near.flatMap((body, i) => body.length ? [i] : [])
+    for (let i = 0; i < occupied.length; i++) for (let j = i + 1; j < occupied.length; j++)
+      for (const a of near[occupied[i]]) for (const b of near[occupied[j]]) for (const q of intersect(a, b, 1e-4))
+        if (Math.hypot(q.x, q.y) < 1.6 && (!p || dist(p, q) <= radius)) yield q
+  }
   radii.sort((a, b) => a - b)
   const uniq = radii.filter((r, i) => i === 0 || r - radii[i - 1] > 1e-6)
-  return { centers, vertices, points, curves, radii: uniq }
+  return {
+    centers, vertices, curves, radii: uniq, intersections,
+    // Compatibility for exports/tests which explicitly request every point.
+    // Interactive snapping never materialises or retains this quadratic list.
+    get points() { return [...intersections()] },
+  }
 }
 
 /** Sorted list of snap angles (radians, [0, 2π)) from unlocked division sets. */
@@ -115,7 +130,7 @@ function pointSnap(p: V2, idx: SnapIndex, radius: number): Snap | undefined {
   }
   for (const q of idx.centers) consider(q, 'center')
   for (const q of idx.vertices) consider(q, 'vertex')
-  for (const q of idx.points) consider(q, 'intersection')
+  if (!best) for (const q of idx.intersections?.(p, radius) ?? idx.points) consider(q, 'intersection')
   return best
 }
 

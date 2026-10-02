@@ -34,6 +34,8 @@ export interface LeyLineInfo {
 }
 
 export interface LeyModel {
+  /** Co-located blueprint nodes share one geometric point. */
+  aliases: Map<string, string>
   points: LeyPoint[]
   byId: Map<string, LeyPoint>
   lines: LeyLineInfo[]
@@ -84,6 +86,26 @@ const dist = (p: LeyVec, a: LeyVec, b: LeyVec) => {
 
 export function buildLeyModel(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx): LeyModel {
   const byId = new Map(points.map(p => [p.id, p]))
+  const aliases = new Map<string, string>()
+  const unique: LeyPoint[] = []
+  const buckets = new Map<string, number[]>()
+  const eps = 1e-6
+  for (const p of points) {
+    const x = Math.floor(p.x / eps), y = Math.floor(p.y / eps)
+    let first = Infinity
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+      for (const i of buckets.get(`${x + dx},${y + dy}`) ?? [])
+        if (i < first && Math.hypot(unique[i].x - p.x, unique[i].y - p.y) <= eps) first = i
+    if (first === Infinity) {
+      first = unique.length
+      unique.push(p)
+      const key = `${x},${y}`, bucket = buckets.get(key)
+      if (bucket) bucket.push(first)
+      else buckets.set(key, [first])
+    }
+    aliases.set(p.id, unique[first].id)
+  }
+  points = unique
   const infos: LeyLineInfo[] = lines.map((ln, i) => {
     const dx = ln.b.x - ln.a.x, dy = ln.b.y - ln.a.y
     const L = Math.hypot(dx, dy) || 1
@@ -104,7 +126,7 @@ export function buildLeyModel(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx)
   const active = infos.filter(l => l.active)
   const degree = new Map<string, number>()
   for (const l of active) for (const id of l.members) degree.set(id, (degree.get(id) ?? 0) + 1)
-  return { points, byId, lines: infos, active, degree }
+  return { points, byId, aliases, lines: infos, active, degree }
 }
 
 export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, rules: readonly LeyRuleDef[], named: readonly LeyNamedDef[]): LeyAnalysis {
@@ -117,18 +139,20 @@ export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, ru
     const m = r.evaluate(model, ctx)
     let logSum = 0, touched = 0
     for (const p of points) {
-      const v = m[p.id] ?? 1
-      mul[p.id] *= v
+      const v = m[model.aliases.get(p.id) ?? p.id] ?? 1
+      mul[p.id] += v - 1
       if (p.gen) { logSum += Math.log(v); if (v > 1 + 1e-9) touched++ }
     }
     if (touched) hits.push({ rule: r.id, mean: Math.exp(logSum / Math.max(1, gens.length)), points: touched })
   }
   const found: string[] = []
+  let namedBonus = 1
   for (const n of [...named].sort((a, b) => a.order - b.order)) {
     if (!n.detect(model)) continue
     found.push(n.id)
-    for (const p of points) mul[p.id] *= n.bonus
+    namedBonus = Math.max(namedBonus, n.bonus)
   }
+  for (const p of points) mul[p.id] *= namedBonus
   let logSum = 0
   for (const p of gens) logSum += Math.log(mul[p.id])
   return { model, mul, hits, named: found, mean: gens.length ? Math.exp(logSum / gens.length) : 1 }

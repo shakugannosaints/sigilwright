@@ -1,6 +1,6 @@
 # 数值校准记录
 
-由 `SIM_WRITE=1 pnpm vitest run tests/balance.test.ts` 生成。模拟器使用真实 Game 类与一套“熟练玩家”策略（参考设计 + 贪心购买），结果代表接近最优的节奏。
+以下是早期版本的历史校准记录，由 `SIM_WRITE=1 pnpm vitest run tests/balance.test.ts` 等命令生成。它们不代表当前六章约 200 小时的目标已通过验收。当前结构修正与新档模拟见 [增长结构修正与六章节奏校准](reviews/2026-10-02/progression-rebalance-results.md)。有限参考设计和贪心购买不能证明全局最优。
 
 首次重铸：**41:34**；模拟结束累计星尘 51，游戏时间 240:00。
 

@@ -34,10 +34,10 @@ describe('chapter III geometry', () => {
     const full = analyze(subAt(emptyDoc(), 7, 0, 0, 0.9), ctx)
     expect(half.output.fire).toBeGreaterThan(0)
     expect(full.output.fire / half.output.fire).toBeCloseTo((0.9 / 0.5) ** 2, 1)
-    expect(full.load).toBeGreaterThan(half.load)
-    // Sublinear in the child's quality: P^0.7.
+    expect(full.load).toBe(half.load)
+    // Quality uses a continuous logarithmic compression above 100.
     const big = analyze(subAt(emptyDoc(), 7, 0, 0, 0.5), { ...T3, sub: () => fireSub(1000) })
-    expect(big.output.fire / half.output.fire).toBeCloseTo(100 ** 0.7, 1)
+    expect(big.output.fire / half.output.fire).toBeCloseTo(10 * (1 + Math.log(10)), 1)
     const none = analyze(subAt(emptyDoc(), 3, 0, 0, 0.5), ctx)
     expect(none.output.fire).toBe(0)
     expect(analyze(subAt(emptyDoc(), 7, 0, 0, 0.5), defaultContext({ wardTier: 2, capacity: 200, sub: ctx.sub })).output.fire).toBe(0)

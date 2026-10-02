@@ -1,0 +1,77 @@
+import '../../content'
+import { Game } from '../../core/economy/game'
+import { deserialize } from '../../core/save/save'
+import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
+import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+import { R } from '../../core/registry'
+
+export interface PreviewRequest {
+  id: number
+  snapshot?: string
+  doc: SigilDoc
+  selfId?: string
+  trial?: string
+  namedFound: string[]
+}
+export interface PackedPoints {
+  xy: Float64Array
+  offsets: Uint32Array
+  ids: Uint32Array
+  names: string[]
+}
+export interface PreviewResult {
+  id: number
+  analysis: SigilAnalysis
+  trial?: ReturnType<Game['trialCheck']>
+  points: PackedPoints
+}
+export type PreviewReply = ({ type: 'analysis' } & PreviewResult) |
+  { type: 'hints'; id: number; hints: ResonanceHint[] } | { type: 'error'; id: number; message: string }
+
+/** Transfer the quadratic point graph as compact buffers, without cloning its objects. */
+export function packPreview(id: number, a: SigilAnalysis, trial?: ReturnType<Game['trialCheck']>): PreviewResult {
+  const points = a.features.points, xy = new Float64Array(points.length * 2), offsets = new Uint32Array(points.length + 1)
+  const ids = new Uint32Array(points.reduce((n, p) => n + p.ids.length, 0)), names: string[] = [], index = new Map<string, number>()
+  let cursor = 0
+  for (let i = 0; i < points.length; i++) {
+    xy[2 * i] = points[i].p.x; xy[2 * i + 1] = points[i].p.y
+    offsets[i] = cursor
+    for (const name of points[i].ids) {
+      let n = index.get(name)
+      if (n === undefined) { n = names.length; names.push(name); index.set(name, n) }
+      ids[cursor++] = n
+    }
+  }
+  offsets[points.length] = cursor
+  const features = { ...a.features, points: [] }
+  delete features.ctx // Context contains callbacks; the UI consumes the resolved data.
+  const analysis = { ...a, features }
+  return { id, analysis, trial: trial ? { ...trial, a: analysis } : undefined, points: { xy, offsets, ids, names } }
+}
+
+export function unpackPreview(reply: PreviewResult): SigilAnalysis {
+  const { xy, offsets, ids, names } = reply.points
+  const points = Array.from({ length: offsets.length - 1 }, (_, i) => ({
+    p: { x: xy[2 * i], y: xy[2 * i + 1] }, ids: Array.from(ids.subarray(offsets[i], offsets[i + 1]), n => names[n]),
+  }))
+  return { ...reply.analysis, features: { ...reply.analysis.features, points } }
+}
+
+/** Reuse a context snapshot across editor changes; this Game has no tick or save writes. */
+export class PreviewEngine {
+  private game?: Game
+  compute(request: PreviewRequest): PreviewResult {
+    if (request.snapshot !== undefined) this.game = new Game(deserialize(request.snapshot))
+    if (!this.game) throw new Error('Missing preview context')
+    const trial = request.trial ? this.game.trialCheck(request.trial, request.doc) : undefined
+    const a = trial?.a ?? this.game.analyzeDoc(request.doc, request.selfId)
+    return packPreview(request.id, a, trial)
+  }
+  hints(request: PreviewRequest, a: SigilAnalysis): ResonanceHint[] {
+    if (!this.game) return []
+    const t = request.trial ? R.trials.get(request.trial) : undefined
+    const ctx = t ? this.game.trialCtx(t) : this.game.ctx()
+    const found = new Set(request.namedFound)
+    return findResonance(request.doc, request.selfId && !t ? { ...ctx, sub: this.game.subResolver(1, [request.selfId]) } : ctx, a, { namedFound: id => found.has(id) })
+  }
+}

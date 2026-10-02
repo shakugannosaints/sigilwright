@@ -104,19 +104,73 @@ export function distToCurve(p: V2, c: Curve): number {
   return dist(p, closestOnCurve(p, c))
 }
 
-/** Cluster points closer than tol; returns cluster centers with member indices. */
-export function clusterPoints<T>(items: { p: V2; tag: T }[], tol: number): { p: V2; tags: T[] }[] {
-  const out: { p: V2; tags: T[]; n: number }[] = []
-  for (const it of items) {
-    let hit = out.find(c => dist(c.p, it.p) <= tol)
+/** Incremental, ordered clustering. A moving centroid stays indexed in its current cell. */
+export class PointClusters<T> {
+  private out: { p: V2; tags: T[]; n: number }[] = []
+  private buckets = new Map<string, Set<number>>()
+  private indexed: boolean
+  private last?: { x: number; y: number; index: number }
+
+  constructor(private tol: number) { this.indexed = tol > 0 && Number.isFinite(tol) }
+
+  private cell(p: V2): [number, number] { return [Math.floor(p.x / this.tol), Math.floor(p.y / this.tol)] }
+  private key(x: number, y: number): string { return `${x},${y}` }
+  private put(x: number, y: number, i: number): void {
+    const key = this.key(x, y)
+    let bucket = this.buckets.get(key)
+    if (!bucket) { bucket = new Set(); this.buckets.set(key, bucket) }
+    bucket.add(i)
+  }
+
+  add(p: V2, tag: T): void {
+    const [x, y] = this.cell(p)
+    if (this.indexed && (!Number.isSafeInteger(x) || !Number.isSafeInteger(y))) {
+      this.indexed = false
+      this.buckets.clear()
+    }
+    let index = -1
+    if (!this.indexed) index = this.out.findIndex(c => dist(c.p, p) <= this.tol)
+    else if (this.last && this.last.x === p.x && this.last.y === p.y && dist(this.out[this.last.index].p, p) <= this.tol) {
+      // Features adds both shape tags for the same intersection consecutively.
+      // Earlier clusters have not moved; a still-matching winner stays first.
+      index = this.last.index
+    }
+    else {
+      // The first matching cluster wins, exactly as with out.find; bucket order must not decide it.
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        for (const i of this.buckets.get(this.key(x + dx, y + dy)) ?? []) {
+          if ((index < 0 || i < index) && dist(this.out[i].p, p) <= this.tol) index = i
+        }
+      }
+    }
+    let hit = this.out[index]
     if (!hit) {
-      hit = { p: { ...it.p }, tags: [], n: 0 }
-      out.push(hit)
+      index = this.out.length
+      hit = { p: { ...p }, tags: [], n: 0 }
+      this.out.push(hit)
+      if (this.indexed) this.put(x, y, index)
     } else {
-      hit.p = { x: (hit.p.x * hit.n + it.p.x) / (hit.n + 1), y: (hit.p.y * hit.n + it.p.y) / (hit.n + 1) }
+      const [ox, oy] = this.cell(hit.p)
+      hit.p = { x: (hit.p.x * hit.n + p.x) / (hit.n + 1), y: (hit.p.y * hit.n + p.y) / (hit.n + 1) }
+      const [nx, ny] = this.cell(hit.p)
+      if (this.indexed && (ox !== nx || oy !== ny)) {
+        const oldKey = this.key(ox, oy), old = this.buckets.get(oldKey)
+        old?.delete(index)
+        if (!old?.size) this.buckets.delete(oldKey)
+        this.put(nx, ny, index)
+      }
     }
     hit.n++
-    hit.tags.push(it.tag)
+    hit.tags.push(tag)
+    this.last = { x: p.x, y: p.y, index }
   }
-  return out.map(({ p, tags }) => ({ p, tags }))
+
+  values(): { p: V2; tags: T[] }[] { return this.out.map(({ p, tags }) => ({ p, tags })) }
+}
+
+/** Cluster points closer than tol; preserves insertion order and weighted centroids. */
+export function clusterPoints<T>(items: { p: V2; tag: T }[], tol: number): { p: V2; tags: T[] }[] {
+  const clusters = new PointClusters<T>(tol)
+  for (const it of items) clusters.add(it.p, it.tag)
+  return clusters.values()
 }

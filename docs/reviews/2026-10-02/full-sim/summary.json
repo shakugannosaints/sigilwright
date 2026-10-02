@@ -1,0 +1,475 @@
+{
+  "objective": "Fastest ending found in bounded template/policy search; no global optimality proof",
+  "runs": [
+    {
+      "name": "sub30-dt01-ending",
+      "dt": 0.1,
+      "hours": 1.7152777777791481,
+      "stages": [
+        {
+          "ward": 1,
+          "hours": 0.00002777777777777778,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 2,
+          "hours": 0.8944444444439352,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 3,
+          "hours": 1.069444444443776,
+          "crowns": "36",
+          "seals": "0"
+        },
+        {
+          "ward": 4,
+          "hours": 1.118055555554843,
+          "crowns": "955",
+          "seals": "0"
+        },
+        {
+          "ward": 5,
+          "hours": 1.1874999999994502,
+          "crowns": "0",
+          "seals": "687793"
+        },
+        {
+          "ward": 6,
+          "hours": 1.2152777777773291,
+          "crowns": "5131",
+          "seals": "687793"
+        }
+      ],
+      "life": {
+        "manaTotal": "1.3120111342350382e149",
+        "playTime": 6175.000000004933,
+        "reforges": 71,
+        "stardustTotal": "2.5832093005821744e42",
+        "shapesPlaced": 0,
+        "designsSaved": 574,
+        "fastestReforge": 30.000000000000156,
+        "ascensions": 41,
+        "crownTotal": "0",
+        "unities": 15,
+        "sealTotal": "100474582715",
+        "precisionBest": 0.02
+      },
+      "firstCurveReset": {
+        "method": "ascend",
+        "hours": 1.1319166666659415,
+        "ward": 4,
+        "runMana": "1.3138732606086063e101",
+        "curveP": 1735763303.9181828,
+        "curveFactor": 4339409.259795457,
+        "gain": "8153749999",
+        "beforeCrowns": "955",
+        "beforeSeals": "0"
+      },
+      "sourceHashes": {
+        "sim.ts": "348ad74e3f007c6008e6f0de2beac38efd08fe19c30b987f41fdd172b765c4c4",
+        "expert-policy.ts": "3ac86f35df02c7ed10d5a570207e5057e5b4d73130c63c677c9d8987d6be4491",
+        "extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+        "sub-search.ts": "7578766b1b37e1306a3f4c7269b4d45296ae8ebf2c4ce460df6d53bd89350744",
+        "fast-sub-cache.ts": "d525beb064dc788ba4c60932b72e294d3d67043d35b940eb7bfd54fe38cee89e",
+        "fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "full-audit.mjs": "099d0fc4f3f7ba79299f5b43afe3c367dc559b40bbd1492fd8debefddaaf8937"
+      }
+    },
+    {
+      "name": "sub60-dt01-ending",
+      "dt": 0.1,
+      "hours": 1.762500000001542,
+      "stages": [
+        {
+          "ward": 1,
+          "hours": 0.00002777777777777778,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 2,
+          "hours": 0.8944444444439352,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 3,
+          "hours": 1.0624999999993379,
+          "crowns": "45",
+          "seals": "0"
+        },
+        {
+          "ward": 4,
+          "hours": 1.1236111111103935,
+          "crowns": "741",
+          "seals": "0"
+        },
+        {
+          "ward": 5,
+          "hours": 1.219444444444011,
+          "crowns": "0",
+          "seals": "324949"
+        },
+        {
+          "ward": 6,
+          "hours": 1.262499999999723,
+          "crowns": "17165",
+          "seals": "324949"
+        }
+      ],
+      "life": {
+        "manaTotal": "7.273190251213559e125",
+        "playTime": 6345.000000005552,
+        "reforges": 46,
+        "stardustTotal": "2.354548478480812e42",
+        "shapesPlaced": 0,
+        "designsSaved": 481,
+        "fastestReforge": 40.0000000000003,
+        "ascensions": 29,
+        "crownTotal": "698639263459937",
+        "unities": 13,
+        "sealTotal": "107485848857",
+        "precisionBest": 0.02
+      },
+      "firstCurveReset": {
+        "method": "ascend",
+        "hours": 1.1402499999992783,
+        "ward": 4,
+        "runMana": "1.7903131640310888e68",
+        "curveP": 1455382470.485309,
+        "curveFactor": 3638457.1762132724,
+        "gain": "4653586728",
+        "beforeCrowns": "741",
+        "beforeSeals": "0"
+      },
+      "sourceHashes": {
+        "sim.ts": "348ad74e3f007c6008e6f0de2beac38efd08fe19c30b987f41fdd172b765c4c4",
+        "expert-policy.ts": "3ac86f35df02c7ed10d5a570207e5057e5b4d73130c63c677c9d8987d6be4491",
+        "extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+        "sub-search.ts": "7578766b1b37e1306a3f4c7269b4d45296ae8ebf2c4ce460df6d53bd89350744",
+        "fast-sub-cache.ts": "d525beb064dc788ba4c60932b72e294d3d67043d35b940eb7bfd54fe38cee89e",
+        "fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "full-audit.mjs": "099d0fc4f3f7ba79299f5b43afe3c367dc559b40bbd1492fd8debefddaaf8937"
+      }
+    },
+    {
+      "name": "sub180-dt01-ending",
+      "dt": 0.1,
+      "hours": 2.501388888893119,
+      "stages": [
+        {
+          "ward": 1,
+          "hours": 0.00002777777777777778,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 2,
+          "hours": 0.8944444444439352,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 3,
+          "hours": 1.122222222221506,
+          "crowns": "30",
+          "seals": "0"
+        },
+        {
+          "ward": 4,
+          "hours": 1.2055555555550714,
+          "crowns": "545",
+          "seals": "0"
+        },
+        {
+          "ward": 5,
+          "hours": 1.4444444444448294,
+          "crowns": "0",
+          "seals": "427607"
+        },
+        {
+          "ward": 6,
+          "hours": 1.501388888889481,
+          "crowns": "457888429789",
+          "seals": "427607"
+        }
+      ],
+      "life": {
+        "manaTotal": "2.3122310060972464e147",
+        "playTime": 9005.000000015229,
+        "reforges": 34,
+        "stardustTotal": "4.390902715488482e36",
+        "shapesPlaced": 0,
+        "designsSaved": 515,
+        "fastestReforge": 40.0000000000003,
+        "ascensions": 24,
+        "crownTotal": "0",
+        "unities": 19,
+        "sealTotal": "350486938662",
+        "precisionBest": 0.02
+      },
+      "firstCurveReset": {
+        "method": "ascend",
+        "hours": 1.2624722222219453,
+        "ward": 4,
+        "runMana": "4.1449087629333725e114",
+        "curveP": 523948194.7469243,
+        "curveFactor": 1309871.4868673107,
+        "gain": "4661832621",
+        "beforeCrowns": "545",
+        "beforeSeals": "0"
+      },
+      "sourceHashes": {
+        "sim.ts": "348ad74e3f007c6008e6f0de2beac38efd08fe19c30b987f41fdd172b765c4c4",
+        "expert-policy.ts": "3ac86f35df02c7ed10d5a570207e5057e5b4d73130c63c677c9d8987d6be4491",
+        "extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+        "sub-search.ts": "7578766b1b37e1306a3f4c7269b4d45296ae8ebf2c4ce460df6d53bd89350744",
+        "fast-sub-cache.ts": "d525beb064dc788ba4c60932b72e294d3d67043d35b940eb7bfd54fe38cee89e",
+        "fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "full-audit.mjs": "099d0fc4f3f7ba79299f5b43afe3c367dc559b40bbd1492fd8debefddaaf8937"
+      }
+    },
+    {
+      "name": "sub180-ending",
+      "dt": 0.5,
+      "hours": 1.9986111111111111,
+      "stages": [
+        {
+          "ward": 1,
+          "hours": 0.0001388888888888889,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 2,
+          "hours": 0.9069444444444444,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 3,
+          "hours": 1.1069444444444445,
+          "crowns": "30",
+          "seals": "0"
+        },
+        {
+          "ward": 4,
+          "hours": 1.2097222222222221,
+          "crowns": "571",
+          "seals": "0"
+        },
+        {
+          "ward": 5,
+          "hours": 1.4430555555555555,
+          "crowns": "0",
+          "seals": "1932415"
+        },
+        {
+          "ward": 6,
+          "hours": 1.4986111111111111,
+          "crowns": "3462772693571",
+          "seals": "1932415"
+        }
+      ],
+      "life": {
+        "manaTotal": "4.176319717355748e144",
+        "playTime": 7195,
+        "reforges": 26,
+        "stardustTotal": "1.2980338311454882e36",
+        "shapesPlaced": 0,
+        "designsSaved": 459,
+        "fastestReforge": 40,
+        "ascensions": 16,
+        "crownTotal": "0",
+        "unities": 11,
+        "sealTotal": "109557895097",
+        "precisionBest": 0.02
+      },
+      "firstCurveReset": {
+        "method": "ascend",
+        "hours": 1.2651388888888888,
+        "ward": 4,
+        "runMana": "5.012736731646911e114",
+        "curveP": 941805463.0533061,
+        "curveFactor": 2354514.6576332655,
+        "gain": "8351463490",
+        "beforeCrowns": "571",
+        "beforeSeals": "0"
+      },
+      "sourceHashes": {
+        "sim.ts": "91b9c0470c484ee161c66fc77d675fb45ac3262b9a1e859a173e015d1acb667a",
+        "expert-policy.ts": "3ac86f35df02c7ed10d5a570207e5057e5b4d73130c63c677c9d8987d6be4491",
+        "extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+        "sub-search.ts": "7578766b1b37e1306a3f4c7269b4d45296ae8ebf2c4ce460df6d53bd89350744",
+        "fast-sub-cache.ts": "d525beb064dc788ba4c60932b72e294d3d67043d35b940eb7bfd54fe38cee89e",
+        "fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "full-audit.mjs": "099d0fc4f3f7ba79299f5b43afe3c367dc559b40bbd1492fd8debefddaaf8937"
+      }
+    },
+    {
+      "name": "sub600-ending",
+      "dt": 0.5,
+      "hours": 3.1152777777777776,
+      "stages": [
+        {
+          "ward": 1,
+          "hours": 0.0001388888888888889,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 2,
+          "hours": 0.9069444444444444,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 3,
+          "hours": 1.4305555555555556,
+          "crowns": "40",
+          "seals": "0"
+        },
+        {
+          "ward": 4,
+          "hours": 1.7430555555555556,
+          "crowns": "788",
+          "seals": "0"
+        },
+        {
+          "ward": 5,
+          "hours": 2.4430555555555555,
+          "crowns": "0",
+          "seals": "69856488"
+        },
+        {
+          "ward": 6,
+          "hours": 2.6152777777777776,
+          "crowns": "102670610902524",
+          "seals": "69856488"
+        }
+      ],
+      "life": {
+        "manaTotal": "6.9394825789939185e154",
+        "playTime": 11215,
+        "reforges": 19,
+        "stardustTotal": "1.3853551324047149e41",
+        "shapesPlaced": 0,
+        "designsSaved": 444,
+        "fastestReforge": 40,
+        "ascensions": 10,
+        "crownTotal": "0",
+        "unities": 6,
+        "sealTotal": "165131553562",
+        "precisionBest": 0.02
+      },
+      "firstCurveReset": {
+        "method": "ascend",
+        "hours": 1.915138888888889,
+        "ward": 4,
+        "runMana": "5.030021454910497e123",
+        "curveP": 4479886608.194297,
+        "curveFactor": 11199717.520485742,
+        "gain": "46837218670",
+        "beforeCrowns": "788",
+        "beforeSeals": "0"
+      },
+      "sourceHashes": {
+        "sim.ts": "91b9c0470c484ee161c66fc77d675fb45ac3262b9a1e859a173e015d1acb667a",
+        "expert-policy.ts": "3ac86f35df02c7ed10d5a570207e5057e5b4d73130c63c677c9d8987d6be4491",
+        "extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+        "sub-search.ts": "7578766b1b37e1306a3f4c7269b4d45296ae8ebf2c4ce460df6d53bd89350744",
+        "fast-sub-cache.ts": "d525beb064dc788ba4c60932b72e294d3d67043d35b940eb7bfd54fe38cee89e",
+        "fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "full-audit.mjs": "099d0fc4f3f7ba79299f5b43afe3c367dc559b40bbd1492fd8debefddaaf8937"
+      }
+    },
+    {
+      "name": "sub180-noclone-ending",
+      "dt": 0.5,
+      "hours": 2.004166666666667,
+      "stages": [
+        {
+          "ward": 1,
+          "hours": 0.0001388888888888889,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 2,
+          "hours": 0.9069444444444444,
+          "crowns": "0",
+          "seals": "0"
+        },
+        {
+          "ward": 3,
+          "hours": 1.1069444444444445,
+          "crowns": "30",
+          "seals": "0"
+        },
+        {
+          "ward": 4,
+          "hours": 1.2097222222222221,
+          "crowns": "548",
+          "seals": "0"
+        },
+        {
+          "ward": 5,
+          "hours": 1.4430555555555555,
+          "crowns": "0",
+          "seals": "14984"
+        },
+        {
+          "ward": 6,
+          "hours": 1.5041666666666667,
+          "crowns": "0",
+          "seals": "42168"
+        }
+      ],
+      "life": {
+        "manaTotal": "1.0591166976778323e140",
+        "playTime": 7215,
+        "reforges": 26,
+        "stardustTotal": "1.8762472311259881e35",
+        "shapesPlaced": 0,
+        "designsSaved": 381,
+        "fastestReforge": 40,
+        "ascensions": 16,
+        "crownTotal": "0",
+        "unities": 12,
+        "sealTotal": "4574289915",
+        "precisionBest": 0.02
+      },
+      "firstCurveReset": {
+        "method": "ascend",
+        "hours": 1.2651388888888888,
+        "ward": 4,
+        "runMana": "3.8775169206787945e110",
+        "curveP": 1250662.747169843,
+        "curveFactor": 3127.6568679246075,
+        "gain": "10315012",
+        "beforeCrowns": "548",
+        "beforeSeals": "0"
+      },
+      "sourceHashes": {
+        "sim.ts": "91b9c0470c484ee161c66fc77d675fb45ac3262b9a1e859a173e015d1acb667a",
+        "expert-policy.ts": "3ac86f35df02c7ed10d5a570207e5057e5b4d73130c63c677c9d8987d6be4491",
+        "extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+        "sub-search.ts": "7578766b1b37e1306a3f4c7269b4d45296ae8ebf2c4ce460df6d53bd89350744",
+        "fast-sub-cache.ts": "d525beb064dc788ba4c60932b72e294d3d67043d35b940eb7bfd54fe38cee89e",
+        "fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "full-audit.mjs": "099d0fc4f3f7ba79299f5b43afe3c367dc559b40bbd1492fd8debefddaaf8937"
+      }
+    }
+  ],
+  "cacheEquivalence": {
+    "resources": true,
+    "upgrades": true,
+    "research": true,
+    "rates": true,
+    "life": true
+  },
+  "matchedNoCloneAblation": true
+}

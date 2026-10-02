@@ -1,0 +1,241 @@
+{
+  "feature": "工坊顶栏：清理重叠",
+  "criteria": "同图元的完全重合副本，以 1e-6 容差吸收旋转数值误差；辅助线单独整理；子阵额外检查内容和朝向。",
+  "nativeDesign": "d105 / 阵图 9（原存档的浏览器测试副本）",
+  "selection": {
+    "before": 272,
+    "after": 165,
+    "allSelectedExist": true
+  },
+  "checks": [
+    {
+      "label": "cleaned-real-design",
+      "P": 3763741.464274648,
+      "active": 80,
+      "allSelectedExist": true,
+      "kind": "generator",
+      "load": 114.285,
+      "name": "阵图 9",
+      "output": {
+        "aether": 2088949.6562714635,
+        "dust": 0,
+        "earth": 0,
+        "fire": 140491.73795765007,
+        "magma": 0,
+        "steam": 0,
+        "thunder": 0,
+        "water": 813494.7533689148,
+        "wind": 720805.3166766196
+      },
+      "redo": 0,
+      "sameAsBefore": false,
+      "savedShapes": 272,
+      "selection": 0,
+      "shapes": 165,
+      "symmetry": {
+        "axis": 1.5707963267948966,
+        "mirror": true,
+        "n": 24
+      },
+      "undo": 1
+    },
+    {
+      "label": "undo",
+      "P": 3763741.464274648,
+      "active": 80,
+      "allSelectedExist": true,
+      "kind": "generator",
+      "load": 114.285,
+      "name": "阵图 9",
+      "output": {
+        "aether": 2088949.6562714635,
+        "dust": 0,
+        "earth": 0,
+        "fire": 140491.73795765007,
+        "magma": 0,
+        "steam": 0,
+        "thunder": 0,
+        "water": 813494.7533689148,
+        "wind": 720805.3166766196
+      },
+      "redo": 1,
+      "sameAsBefore": true,
+      "savedShapes": 272,
+      "selection": 0,
+      "shapes": 272,
+      "symmetry": {
+        "axis": 1.5707963267948966,
+        "mirror": true,
+        "n": 24
+      },
+      "undo": 0
+    },
+    {
+      "label": "redo",
+      "P": 3763741.464274648,
+      "active": 80,
+      "allSelectedExist": true,
+      "kind": "generator",
+      "load": 114.285,
+      "name": "阵图 9",
+      "output": {
+        "aether": 2088949.6562714635,
+        "dust": 0,
+        "earth": 0,
+        "fire": 140491.73795765007,
+        "magma": 0,
+        "steam": 0,
+        "thunder": 0,
+        "water": 813494.7533689148,
+        "wind": 720805.3166766196
+      },
+      "redo": 0,
+      "sameAsBefore": false,
+      "savedShapes": 272,
+      "selection": 0,
+      "shapes": 165,
+      "symmetry": {
+        "axis": 1.5707963267948966,
+        "mirror": true,
+        "n": 24
+      },
+      "undo": 1
+    },
+    {
+      "label": "second-clean-no-op",
+      "P": 3763741.464274648,
+      "active": 80,
+      "allSelectedExist": true,
+      "kind": "generator",
+      "load": 114.285,
+      "name": "阵图 9",
+      "output": {
+        "aether": 2088949.6562714635,
+        "dust": 0,
+        "earth": 0,
+        "fire": 140491.73795765007,
+        "magma": 0,
+        "steam": 0,
+        "thunder": 0,
+        "water": 813494.7533689148,
+        "wind": 720805.3166766196
+      },
+      "redo": 0,
+      "sameAsBefore": false,
+      "savedShapes": 272,
+      "selection": 0,
+      "shapes": 165,
+      "symmetry": {
+        "axis": 1.5707963267948966,
+        "mirror": true,
+        "n": 24
+      },
+      "undo": 1
+    },
+    {
+      "label": "mobile-before-clean",
+      "P": 3763741.464274648,
+      "active": 80,
+      "allSelectedExist": true,
+      "kind": "generator",
+      "load": 114.285,
+      "name": "阵图 9",
+      "output": {
+        "aether": 2088949.6562714635,
+        "dust": 0,
+        "earth": 0,
+        "fire": 140491.73795765007,
+        "magma": 0,
+        "steam": 0,
+        "thunder": 0,
+        "water": 813494.7533689148,
+        "wind": 720805.3166766196
+      },
+      "redo": 1,
+      "sameAsBefore": true,
+      "savedShapes": 272,
+      "selection": 0,
+      "shapes": 272,
+      "symmetry": {
+        "axis": 1.5707963267948966,
+        "mirror": true,
+        "n": 24
+      },
+      "undo": 0
+    },
+    {
+      "label": "mobile-after-clean",
+      "P": 3763741.464274648,
+      "active": 80,
+      "allSelectedExist": true,
+      "kind": "generator",
+      "load": 114.285,
+      "name": "阵图 9",
+      "output": {
+        "aether": 2088949.6562714635,
+        "dust": 0,
+        "earth": 0,
+        "fire": 140491.73795765007,
+        "magma": 0,
+        "steam": 0,
+        "thunder": 0,
+        "water": 813494.7533689148,
+        "wind": 720805.3166766196
+      },
+      "redo": 0,
+      "sameAsBefore": false,
+      "savedShapes": 272,
+      "selection": 0,
+      "shapes": 165,
+      "symmetry": {
+        "axis": 1.5707963267948966,
+        "mirror": true,
+        "n": 24
+      },
+      "undo": 1
+    }
+  ],
+  "layout": {
+    "desktop": {
+      "viewport": 1280,
+      "cleanupRight": 1147,
+      "clickable": true
+    },
+    "mobile390": {
+      "topWidth": 390,
+      "scrollWidth": 390,
+      "cleanupRight": 273,
+      "saveRight": 384,
+      "clickable": true
+    },
+    "mobile320": {
+      "cleanup": {
+        "bottom": 146,
+        "height": 34,
+        "left": 169,
+        "right": 203,
+        "top": 112,
+        "width": 34,
+        "x": 169,
+        "y": 112
+      },
+      "hit": true,
+      "saveRight": 314,
+      "topScrollWidth": 320,
+      "topWidth": 320,
+      "width": 320
+    }
+  },
+  "tests": {
+    "command": "npm run test -- tests/cleanup.test.ts tests/insert.test.ts tests/i18n.test.ts",
+    "passed": 29,
+    "failed": 0
+  },
+  "build": "npm run manus:build-source 通过：TypeScript、Vite 生产构建、产物体积检查。",
+  "screenshots": [
+    "cleanup-before.png",
+    "cleanup-after.png",
+    "cleanup-mobile.png"
+  ],
+  "saveHandling": "清理仅修改工坊草稿，已保存阵图仍为 272 个图形；原存档文件保持原样，测试后恢复浏览器副本。"
+}
