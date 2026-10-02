@@ -1,12 +1,15 @@
 import { writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { runSim } from '../tools/simulator/sim'
+import { STRATEGIES } from '../tools/simulator/strategy'
+import { EXPERT_BUILDERS, expertPolicy } from '../tools/simulator/expert-policy'
 
 const mm = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 describe('pacing simulator', () => {
   it('first reforge lands in the intended window', () => {
-    const r = runSim({ maxHours: 4 })
+    const r = runSim({ maxHours: 4, expert: true, strategy: STRATEGIES.skilled, builders: EXPERT_BUILDERS,
+      onDecide: expertPolicy({ allocate: true }), decideEvery: 30 })
     const lines = r.events.map(e => `| ${mm(e.t)} | ${e.what} |`)
     if (process.env.SIM_PRINT) console.log(lines.join('\n'))
     if (process.env.SIM_WRITE) {
@@ -17,7 +20,7 @@ describe('pacing simulator', () => {
         '| 时间 | 事件 |', '|---|---|', ...lines, '',
       ].join('\n'))
     }
-    expect(r.firstReforge).toBeGreaterThan(30 * 60)
-    expect(r.firstReforge).toBeLessThan(90 * 60)
+    expect(r.firstReforge).toBeGreaterThanOrEqual(20 * 60)
+    expect(r.firstReforge).toBeLessThanOrEqual(40 * 60)
   }, 120_000)
 })

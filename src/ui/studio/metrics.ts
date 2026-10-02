@@ -6,8 +6,8 @@ import { game } from '../runtime'
 /** Economy output per second of one instance of a design (generators), per element (exact). */
 export function designRates(a: SigilAnalysis): Record<ElementId, Decimal> {
   const u = game.flowUnit()
-  const r = generatorRates({ stats: game.stats, k: game.stats.get('k'), analysis: a, unit: u.unit, inv: u.inv })
-  return Object.fromEntries(ELEMENTS.map(e => [e, e === 'aether' ? new Decimal(r[e]) : u.unit.mul(r[e])])) as Record<ElementId, Decimal>
+  const r = generatorRates({ stats: game.stats, k: game.stats.get('k'), analysis: a, ...u })
+  return Object.fromEntries(ELEMENTS.map(e => [e, (e === 'aether' ? u.aetherUnit : u.unit).mul(r[e])])) as Record<ElementId, Decimal>
 }
 export function designRate(a: SigilAnalysis): Decimal {
   const r = designRates(a)

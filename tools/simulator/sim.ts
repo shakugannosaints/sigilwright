@@ -5,7 +5,7 @@
  */
 import { bestLayout } from './ley_layouts'
 import { yantraDoc } from './yantra'
-import { albumCheck, albumMethodShare, albumOpen, albumSlot, albumSlotsOpen, albumThreshold, enshrine, graduationCount, GRADUATION_TASKS } from '../../src/content/economy/chapter6'
+import { albumCheck, albumMethodShare, albumNextStage, albumOpen, albumSlot, albumSlotsOpen, albumThreshold, enshrine, graduationCount, GRADUATION_TASKS } from '../../src/content/economy/chapter6'
 import { BAL as BAL_ALB } from '../../src/content/economy/balance'
 const C6ALB = BAL_ALB.ch6.album
 import Decimal from 'break_eternity.js'
@@ -16,6 +16,8 @@ import { addShape, applyConstruct } from '../../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import { generatorRates } from '../../src/content/economy/nodes'
 import { deserialize } from '../../src/core/save/save'
+import { graduationHex, graduationSamples } from '../../src/content/testing/graduationPresets'
+import { growthTarget, purchaseForGoals, type StrategyConfig } from './strategy'
 
 const P = Math.PI
 const PHI = (1 + Math.sqrt(5)) / 2
@@ -209,6 +211,7 @@ const TRIAL_DOCS: Record<string, () => SigilDoc> = {
 export interface SimEvent { t: number; what: string }
 
 export interface SimOpts {
+  strategy?: StrategyConfig
   /** Expert audit: no discovery waiting, cached candidate analysis, all system research. */
   expert?: boolean
   evalEvery?: number
@@ -247,9 +250,25 @@ export interface SimOpts {
 export function runSim(opts: SimOpts = {}) {
   const g = new Game(opts.start ? deserialize(opts.start) : undefined)
   const dt = opts.dt ?? 1
-  const every = opts.decideEvery ?? 5
+  const every = opts.decideEvery ?? opts.strategy?.decisionSeconds ?? 5
   const t0 = g.state.life.playTime
   const maxT = t0 + (opts.maxHours ?? 4) * 3600
+  const cachedAnalysis = Boolean(opts.expert || opts.strategy)
+  let restoreCrownLevel = 0
+  const resetPeaks = { ascend: { serial: -1, max: 0, at: t0 }, unity: { serial: -1, max: 0, at: t0 } }
+  const policyReady = (layer: 'ascend' | 'unity') => {
+    const gain = layer === 'ascend' ? g.ascendGain() : g.unityGain()
+    if (opts.strategy?.resetPolicy === 'short') return gain.gte(1)
+    const funded = gain.gte(growthTarget(g, layer))
+    if (opts.strategy?.resetPolicy !== 'peak') return funded
+    const serial = layer === 'ascend' ? g.state.life.ascensions : g.state.life.unities
+    const peak = resetPeaks[layer], now = g.state.life.playTime
+    if (serial !== peak.serial) { peak.serial = serial; peak.max = 0; peak.at = now }
+    const rate = gain.div(Math.max(1, layer === 'ascend' ? g.state.run.time : now - peak.at)).toNumber()
+    const ready = funded && rate < peak.max * .95
+    peak.max = Math.max(peak.max, rate)
+    return ready
+  }
   const events: SimEvent[] = []
   const log = (what: string) => events.push({ t: g.state.life.playTime, what })
   const docs = new Map<string, SigilDoc>()
@@ -270,7 +289,7 @@ export function runSim(opts: SimOpts = {}) {
   g.bus.on('trial:record', ({ id, score }) => log(`trial ${id} ${score.toPrecision(3)}`))
 
   const RESEARCH_ORDER = ['r.square', 'r.splitter', 'r.hex', 'r.segment', 'r.amplifier', 'r.ray', 'r.star', 'r.symcap', 'r.fusion', 'r.junction2', 'r.symcap2', 'r.pent', 'r.sub', 'r.symcap3', 'r.arc', 'r.rose', 'r.cycloid', 'r.spiral', 'r.ley', 'r.ley2', 'r.itri']
-  if (opts.expert) for (const r of R.research.all()) if (r.branch !== 'deepen' && r.branch !== 'drafting' && !RESEARCH_ORDER.includes(r.id)) RESEARCH_ORDER.push(r.id)
+  if (opts.expert || opts.strategy) for (const r of R.research.all()) if (r.branch !== 'deepen' && r.branch !== 'drafting' && !RESEARCH_ORDER.includes(r.id)) RESEARCH_ORDER.push(r.id)
   const trialAt = new Map<string, number>()
   const DRAFTING = R.research.all().filter(r => r.branch === 'drafting').map(r => r.id)
   const DEEPEN = R.research.all().filter(r => r.branch === 'deepen').map(r => r.id)
@@ -287,12 +306,12 @@ export function runSim(opts: SimOpts = {}) {
     const keepSupply = doc.shapes.some(s => s.prim === 'square') && doc.shapes.some(s => s.prim === 'hex')
     if (opts.expert && keepSupply && !id) { id = g.createDesign('audit candidate', doc); candidateIds.set(doc, id) }
     const ctx = g.ctx()
-    const key = opts.expert ? JSON.stringify([ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, g.state.ward, g.state.rules,
+    const key = cachedAnalysis ? JSON.stringify([ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, g.state.ward, g.state.rules,
       g.modifiers().filter(m => m.stat.startsWith('tune.')), ctx.ins, g.stats.get('sub.depth'),
-      doc.shapes.some(s => s.prim === 'sub') ? g.designsKey() : '']) : ''
+      g.referencedDesignKey(doc)]) : ''
     const cached = extremeCache.get(doc)
-    const a = id ? g.analysisFor(id)! : opts.expert && cached?.key === key ? cached.a : g.analyzeDoc(doc)
-    if (opts.expert) extremeCache.set(doc, { key, a })
+    const a = id ? g.analysisFor(id)! : cachedAnalysis && cached?.key === key ? cached.a : g.analyzeDoc(doc)
+    if (cachedAnalysis) extremeCache.set(doc, { key, a })
     const r = generatorRates({ stats: g.stats, analysis: a, k: g.stats.get('k'), ...g.flowUnit() })
     return { a, r }
   }
@@ -328,6 +347,12 @@ export function runSim(opts: SimOpts = {}) {
       dynamic.push({ id, tier: 3, delay: 1800, needs: ['r.sub'], build: () => docs.get(id)! })
       log('nest child2 saved')
     }
+    if (!docs.has('NEST-ability')) {
+      const child = g.createDesign('nesting reference child', graduationHex(4))
+      const doc = graduationSamples(Number(child.slice(1))).find(w => w.slot === 3)!.doc
+      docs.set('NEST-ability', doc)
+      dynamic.push({ id: 'NEST-ability', tier: 3, needs: ['r.sub'], build: () => doc })
+    }
     if (opts.expert && nest.child && docs.has('PENT12') && g.hasResearch('r.pent') && g.hasResearch('r.star') && !g.state.flags['sim.child.optimized']) {
       let pick = docs.get('PENT12')!, value = 0
       for (const b of builders) if (b.needs.every(n => g.hasResearch(n)) && (b.tier ?? 1) <= g.state.ward && docs.get(b.id)!.shapes.some(s => s.prim === 'pent')) {
@@ -354,6 +379,12 @@ export function runSim(opts: SimOpts = {}) {
       docs.set('YAN', yantraDoc()); dynamic.push({ id: 'YAN', tier: 6, delay: 1800, needs: ['r.itri'], build: () => docs.get('YAN')! })
       for (const r of [0.12, 0.18]) { const id = `YANB${r}`; docs.set(id, yantraDoc({ did, r })); dynamic.push({ id, tier: 6, delay: 2400, needs: ['r.itri'], build: () => docs.get(id)! }) }
       log('yantra designs ready')
+      const portfolioChild = g.createDesign('graduation reference child', graduationHex(4))
+      for (const work of graduationSamples(Number(portfolioChild.slice(1)))) {
+        const id = `GRAD-${work.slot}`
+        docs.set(id, work.doc)
+        dynamic.push({ id, tier: 6, needs: ['r.itri', 'r.sub', 'r.rose'], build: () => work.doc })
+      }
       // Album portfolio: styles a player composes for the album (distinct structure-rule triples).
       docs.set('AE4', AETHER_DOC4()); dynamic.push({ id: 'AE4', tier: 6, delay: 3600, needs: ['r.arc'], build: () => docs.get('AE4')! })
       docs.set('RL5', roseNestDoc(did, 5, true)); dynamic.push({ id: 'RL5', tier: 6, delay: 5400, needs: ['r.cycloid'], build: () => docs.get('RL5')! })
@@ -367,7 +398,7 @@ export function runSim(opts: SimOpts = {}) {
         d = addShape(d, 'sub', { did, cx: 0, cy: 0, r: 0.3, rot: 0 }).doc
         docs.set('PHN', d); dynamic.push({ id: 'PHN', tier: 6, delay: 4800, needs: ['r.pent', 'r.sub'], build: () => docs.get('PHN')! })
       }
-      if (opts.expert) {
+      if (opts.expert && !opts.strategy) {
         // A portfolio also optimizes the real imported body's radius. Reusing
         // only the production preset's small bindu misses legal, stronger works.
         for (const r of [0.16, 0.32, 0.48, 0.64, 0.85, 0.95]) for (const family of ['VCN', 'RL5', 'RL12', 'PHN', 'YAN'] as const) {
@@ -397,6 +428,7 @@ export function runSim(opts: SimOpts = {}) {
   let shortlist: string[] = []
   let searched: Builder[] = []
   const curveGallery = new Map<string, string>()
+  const nestedGallery = new Map<string, string>()
   let leySig = ''
   let albumAt = -1e9
   const unlockedAt = new Map<string, number>()
@@ -406,9 +438,9 @@ export function runSim(opts: SimOpts = {}) {
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
     let best = { id: '', v: -1 }
     const researchKey = g.state.research.filter(id => ['form', 'system'].includes(R.research.get(id)?.branch ?? '')).join('/')
-    const changed = opts.expert && (g.state.ward !== evalWard || researchKey !== evalResearch)
+    const changed = cachedAnalysis && (g.state.ward !== evalWard || researchKey !== evalResearch)
     const evalDue = !current || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
-    const fullEval = !opts.expert || !shortlist.length || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
+    const fullEval = !cachedAnalysis || !shortlist.length || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
     if (evalDue && fullEval) { lastEval = g.state.life.playTime; evalWard = g.state.ward; evalResearch = researchKey }
     if (evalDue && fullEval && opts.search) {
       searched = opts.search(g)
@@ -419,25 +451,23 @@ export function runSim(opts: SimOpts = {}) {
     for (const b of evalDue ? pool.filter(b => fullEval || shortlist.includes(b.id) || b.id === 'F1') : []) {
       if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward) continue
       if (!availSince.has(b.id)) availSince.set(b.id, g.state.life.playTime)
-      if (!opts.expert && g.state.life.playTime - availSince.get(b.id)! < (b.delay ?? 0)) continue
+      if (!cachedAnalysis && g.state.life.playTime - availSince.get(b.id)! < (b.delay ?? 0)) continue
       const doc = docs.get(b.id)!
-      // Extra layers below the current precision add no active geometry; their shorter prefix
-      // is already in the sweep. Avoid analyzing these duplicate candidates.
-      if (b.id.startsWith('OPT-') && doc.shapes.some(s => (s.prim === 'tri' || s.prim === 'pent') && s.p.R < g.precision() - 1e-9)) continue
       const { a, r } = rateOf(doc)
       g.notice(a)
+      if (opts.strategy && doc.shapes.some(s => s.prim === 'sub') && !nestedGallery.has(b.id))
+        nestedGallery.set(b.id, g.createDesign(`audit nesting ability ${b.id}`, doc))
       if (opts.expert && doc.shapes.some(s => ['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) && !curveGallery.has(b.id))
         curveGallery.set(b.id, g.createDesign(`audit curve ability ${b.id}`, doc))
-      if (b.id.startsWith('OPT-') && a.load > g.stats.get('capacity')) continue
       let v = 0
-      for (const [e, x] of Object.entries(r)) v += x * (R.resources.get(e)?.condense ?? 1) * (e === 'aether' ? g.flowUnit().inv : 1)
+      for (const [e, x] of Object.entries(r)) v += x * (R.resources.get(e)?.condense ?? 1)
       ranked.push({ id: b.id, v })
       if (v > best.v) best = { id: b.id, v }
     }
     if (evalDue && fullEval) shortlist = ranked.sort((a, b) => b.v - a.v).slice(0, 6).map(x => x.id)
     if (best.id && best.id !== current) {
       if (!designId) designId = g.createDesign('sim', docs.get(best.id)!)
-      else g.saveDesign(designId, docs.get(best.id)!)
+      else if (JSON.stringify(g.state.designs[designId].doc.shapes) !== JSON.stringify(docs.get(best.id)!.shapes)) g.saveDesign(designId, docs.get(best.id)!)
       current = best.id
       if (g.state.ward >= 4) log(`design ${best.id} P=${g.bestDesignP().toFixed(0)}`)
     }
@@ -446,7 +476,9 @@ export function runSim(opts: SimOpts = {}) {
     const needEl = nextR ? Object.keys(nextR.cost).filter(k => k !== 'insight' && g.state.res[k].lt(nextR.cost[k])) : []
     const nextInsight = nextR ? nextR.cost.insight ?? 0 : 0
     // Rebuild the blueprint
-    const bp = g.state.blueprint
+    const bp = { nodes: g.state.blueprint.nodes.map(n => ({ ...n })), links: [] as import('../../src/core/graph/types').BPLink[] }
+    const previousAetherSlots = g.state.blueprint.nodes.filter(n => n.design === 'el-aether').length || 1
+    const previousAetherRate = g.rate('aether'), previousInsightRate = g.rate('insight')
     bp.links = []
     const cond = bp.nodes.find(n => n.type === 'condenser')!
     const altar = bp.nodes.find(n => n.type === 'altar')
@@ -454,6 +486,19 @@ export function runSim(opts: SimOpts = {}) {
     const slots = g.slotsMax()
     const elDocs: Record<string, string> = { earth: 'E1', water: 'W1', wind: 'A1', fire: 'F3' }
     const aetherSlot = !opts.naive && g.state.ward >= 3 && g.hasResearch('r.pent') && slots >= 3 ? slots - 1 : -1
+    let aetherSlots = aetherSlot >= 0 ? 1 : 0
+    if (aetherSlot >= 0 && opts.strategy) {
+      const goal = R.research.all().filter(r => ['system', 'form'].includes(r.branch) && g.researchReady(r.id))
+        .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
+      const cost = goal ? g.researchCost(goal.id) : {}
+      if (cost.aether?.gt(g.state.res.aether)) {
+        const aRate = previousAetherRate.div(previousAetherSlots).max('1e-30')
+        const iRate = previousInsightRate.div(Math.max(1, slots - previousAetherSlots - 1)).max('1e-30')
+        const aTime = cost.aether.sub(g.state.res.aether).div(aRate)
+        const iTime = (cost.insight ?? new Decimal(0)).sub(g.state.res.insight).max(0).div(iRate)
+        aetherSlots = Math.max(1, Math.min(slots - 2, Math.ceil(aTime.div(aTime.add(iTime)).mul(slots - 1).toNumber())))
+      }
+    }
     if (aetherSlot >= 0 && !g.state.designs['el-aether']) {
       g.state.designs['el-aether'] = { id: 'el-aether', name: 'el-aether', doc: AETHER_DOC(), rev: 1, history: [], created: 0, updated: 0 }
       g.state.designOrder.push('el-aether')
@@ -466,16 +511,15 @@ export function runSim(opts: SimOpts = {}) {
       let v = rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0
       for (const b of pool) if (b.needs.every(n => g.hasResearch(n)) && (b.tier ?? 1) <= g.state.ward) {
         const doc = docs.get(b.id)!, result = rateOf(doc)
-        if (b.id.startsWith('OPT-') && result.a.load > g.stats.get('capacity')) continue
         const r = result.r.aether ?? 0
         if (r > v) { v = r; g.saveDesign('el-aether', doc); g.state.designs['el-aether'].name = 'el-aether4' }
       }
     }
     for (let i = 0; i < slots; i++) {
-      let did = i === aetherSlot ? 'el-aether' : designId
+      let did = i >= slots - aetherSlots ? 'el-aether' : designId
       // With two or more slots, slot 0 always carries the main mana line.
       const el = slots === 1 ? needEl[0] : i === 0 ? undefined : needEl[i - 1]
-      if (i !== aetherSlot && el && elDocs[el] && BUILDERS.find(b => b.id === elDocs[el])!.needs.every(n => g.hasResearch(n))) {
+      if (did !== 'el-aether' && el && elDocs[el] && BUILDERS.find(b => b.id === elDocs[el])!.needs.every(n => g.hasResearch(n))) {
         const key = `el-${el}`
         if (!g.state.designs[key]) {
           g.state.designs[key] = { id: key, name: key, doc: docs.get(elDocs[el])!, rev: 1, history: [], created: 0, updated: 0 }
@@ -516,6 +560,8 @@ export function runSim(opts: SimOpts = {}) {
       }
     }
     // Purchases
+    if (opts.strategy) purchaseForGoals(g, opts.strategy)
+    if (!opts.strategy) {
     for (const id of RESEARCH_ORDER) if (g.researchReady(id)) g.research(id)
     // Deepening: cheapest level first while it stays small next to the next main research.
     for (let n = 0; n < 12; n++) {
@@ -546,6 +592,7 @@ export function runSim(opts: SimOpts = {}) {
         if (g.buyUpgrade(x.u.id)) { bought = true; break }
       }
     }
+    }
     // Reforge policy
     // A lower reset must not erase an already reachable chapter/ascension/unity objective.
     const plannedUnityRatio = opts.goalAware && g.state.ward < 5 ? 0 : opts.unityRatio ?? 0.35
@@ -560,6 +607,7 @@ export function runSim(opts: SimOpts = {}) {
     const savingRun = opts.goalAware && focusResearch && g.canAscend()
     const needLeyAbility = opts.goalAware && g.state.ward >= 5 && !g.state.flags['ability.ley']
     const upperReady = !savingRun && !needLeyAbility
+    if (!opts.strategy) {
     const holdRun = opts.goalAware && (
       savingRun || upperReady && g.canAscend() && (opts.peakAscend || g.ascendGain().gte(g.state.life.crownTotal.mul(opts.ascendRatio ?? 0.5).min(opts.ascendCap ?? 30).max(g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3)))
       || g.canAdvanceWard()
@@ -580,6 +628,7 @@ export function runSim(opts: SimOpts = {}) {
         current = ''
       }
     }
+    }
     // Ward tier: advance as soon as the gate is met.
     if (g.canAdvanceWard()) g.advanceWard()
     // Newly unlocked templates may improve fixed-baseline geometric records.
@@ -598,7 +647,29 @@ export function runSim(opts: SimOpts = {}) {
         g.submitTrial(t.id, doc)
       }
     }
+    if (opts.strategy) {
+      const next = R.research.all().filter(r => r.branch === 'system' || r.branch === 'form').filter(r => g.researchReady(r.id))
+        .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
+      const protect = next && g.timeToAfford(g.researchCost(next.id)) <= opts.strategy.reserveResearchSeconds
+      if (!protect && g.canUnify() && policyReady('unity')) {
+        restoreCrownLevel = g.state.upgrades['u.crown.force'] ?? 0
+        log(`unity +${g.unityGain().toString()}`); g.unify(); g.buyUpgrade('u.law.force'); current = ''
+      } else if (!protect && g.canAscend() && policyReady('ascend')) {
+        g.ascend(); g.buyUpgrade('u.crown.force'); current = ''
+      } else if (!protect && g.canReforge() && g.state.run.time >= opts.strategy.reforgeSeconds && !g.canUnify()) {
+        const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, growthTarget(g, 'ascend'), g.crownCurveFactor())
+        const ascendETA = amount && g.rate('mana').gt(0) ? amount.sub(g.state.run.manaTotal).div(g.rate('mana')).toNumber() : Infinity
+        const forgeGain = g.reforgeGain().add(g.state.res.stardust).gte(g.upgradeCost('f.fire').mul(4))
+        const chartGain = R.stars.all().some(s => g.starReady(s.id) && g.starCurrency(s.id) === 'stardust' && g.reforgeGain().add(g.state.res.stardust).gte(s.cost))
+        const helps = g.state.ward < 2 ? chartGain : !g.canAscend() || forgeGain && ascendETA > opts.strategy.reforgeSeconds * 4
+        if (helps) {
+          if (!firstReforge.t) firstReforge.t = g.state.life.playTime
+          log(`reforge +${g.reforgeGain().toString()}`); g.reforge(); current = ''
+        }
+      }
+    }
     // Unity: as soon as it pays; later cycles when the gain is at least half of all seals so far.
+    if (!opts.strategy) {
     if (upperReady && g.canUnify()) {
       const gain = g.unityGain()
       if (gain.gte(g.state.life.sealTotal.mul(plannedUnityRatio).min(opts.unityCap ?? 8).max(1))) {
@@ -630,27 +701,31 @@ export function runSim(opts: SimOpts = {}) {
         delete g.state.flags['sim.ascPeak']; delete g.state.flags['sim.ascReadyAt']
       }
     }
+    }
     // Album: plan explicit assignments by scarcity, then submit through the player checks.
-    if (albumOpen(g) && g.state.life.playTime - albumAt >= 300) {
+    if (albumOpen(g) && g.state.life.playTime - albumAt >= (opts.strategy ? 0 : 300)) {
       albumAt = g.state.life.playTime
-      const rows: { did: string; P: number; shares: number[]; named: string[] }[] = []
-      for (const b of [...builders, ...dynamic, ...searched]) {
+      const rows: { did: string; P: number; shares: number[]; named: string[]; assignment?: number }[] = []
+      for (const b of opts.strategy ? dynamic.filter(b => b.id.startsWith('GRAD-')) : [...builders, ...dynamic, ...searched]) {
         if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward || !docs.has(b.id)) continue
-        if (!opts.expert && g.state.life.playTime - (unlockedAt.get(b.id) ?? g.state.life.playTime) < (b.delay ?? 0)) {
+        if (!cachedAnalysis && g.state.life.playTime - (unlockedAt.get(b.id) ?? g.state.life.playTime) < (b.delay ?? 0)) {
           if (!unlockedAt.has(b.id)) unlockedAt.set(b.id, g.state.life.playTime)
           continue
         }
-        const key = `alb-${b.id}`, did = byName(key) ?? g.createDesign(key, docs.get(b.id)!)
-        const a = g.analysisFor(did)!
+        const key = `alb-${b.id}`, did = byName(key) || g.createDesign(key, docs.get(b.id)!)
+        const a = g.analysisFor(did)
+        if (!a) continue
         if (a.kind !== 'generator') continue
-        rows.push({ did, P: designP(a), shares: GRADUATION_TASKS.map(t => albumMethodShare(a, t.rules)), named: a.named.map(n => n.id) })
+        rows.push({ did, P: designP(a), shares: GRADUATION_TASKS.map(t => albumMethodShare(a, t.rules)), named: a.named.map(n => n.id), assignment: b.id.startsWith('GRAD-') ? Number(b.id.slice(5)) : undefined })
       }
       rows.sort((a, b) => b.P - a.P)
       const limit = Math.min(albumSlotsOpen(g), opts.stopAtEnding ? C6ALB.ending : C6ALB.slots)
       const fits = (row: typeof rows[number], slot: number) => {
+        if (opts.strategy && row.assignment !== slot) return false
         const task = GRADUATION_TASKS[slot]
-        return row.P >= albumThreshold(slot) && (!task || (row.shares[slot] >= C6ALB.methodShare &&
-          (!('named' in task) || row.named.includes(task.named))))
+        const stage = albumNextStage(g, slot)
+        return row.P >= albumThreshold(slot, stage) && (!task || (row.shares[slot] >= C6ALB.stageShares[stage - 1] &&
+          (stage < 3 || !('named' in task) || row.named.includes(task.named))))
       }
       const slots = Array.from({ length: limit }, (_, i) => i).sort((a, b) =>
         Number(Boolean(albumSlot(g.state.album, a))) - Number(Boolean(albumSlot(g.state.album, b))) ||
@@ -658,7 +733,7 @@ export function runSim(opts: SimOpts = {}) {
       for (const slot of slots) {
         const old = albumSlot(g.state.album, slot)
         for (const row of rows) {
-          if (!fits(row, slot) || (old && row.P <= old.P * 1.05)) continue
+          if (!fits(row, slot) || (old && (old.stage ?? 3) === 3 && row.P <= old.P * 1.05)) continue
           if (!albumCheck(g, row.did, slot)?.ok) continue
           if (enshrine(g, row.did, slot)) {
             log(`album ${old ? '~' : '+'}${g.state.designs[row.did].name} slot=${slot + 1} P=${row.P.toFixed(0)} n=${g.state.album.length}`)
@@ -674,19 +749,27 @@ export function runSim(opts: SimOpts = {}) {
     opts.onDecide?.(g)
   }
 
-  let acc = 0
+  let nextDecision = t0 + every
   const milestones: Record<string, number> = {}
   const samples: string[] = []
   let nextSample = t0
-  while (g.state.life.playTime < maxT) {
-    acc += dt
-    // Decimal tick sizes such as 0.1 must not turn a 5 s decision into 5.1 s.
-    if (acc + 1e-9 >= every) { acc = Math.max(0, acc - every); decide() }
+  while (g.state.life.playTime + 1e-7 < maxT) {
     // The workshop familiar buys every workshop upgrade, so the player turns it
     // off when using a selective purchase strategy. Stars may turn it back on.
     if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'workshop')) g.state.familiars['fam.workshop'] = false
     if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'element')) g.state.familiars['fam.element'] = false
-    g.tick(dt)
+    // Decisions occur at the same absolute times in every integration mode.
+    const step = Math.min(dt, nextDecision - g.state.life.playTime, maxT - g.state.life.playTime)
+    g.state.familiars['fam.ascend'] = false
+    g.state.familiars['fam.unity'] = false
+    if (opts.strategy) {
+      g.state.familiars['fam.ascend'] = Boolean(opts.strategy.automaticAscend && g.state.life.unities > 0 &&
+        (g.state.upgrades['u.crown.force'] ?? 0) < restoreCrownLevel && opts.strategy.resetPolicy === 'growth')
+      for (const id of ['fam.clock']) g.state.familiars[id] = false
+      for (const id of ['fam.workshop', 'fam.element', 'fam.scribe', 'fam.forge', 'fam.chart', 'fam.ink', 'fam.condense', 'fam.insight']) g.state.familiars[id] = true
+    }
+    g.tick(step)
+    if (g.state.life.playTime + 1e-7 >= nextDecision) { decide(); nextDecision += every }
     opts.onTick?.(g)
     if (opts.stopAtEnding && g.state.flags['ending']) break
     if (g.state.life.playTime >= nextSample) {

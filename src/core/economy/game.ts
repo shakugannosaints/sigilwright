@@ -13,6 +13,7 @@ import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import type { BPNode, Blueprint, Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
 import { newState } from './state'
+import { chartPermanent, type ResetLayer } from './reset'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
 
@@ -50,10 +51,12 @@ export class Game {
   private _ctxKey = ''
   private _ley?: LeyAnalysis
   private _flow?: FlowSolution
-  private _unit?: { of: StatSheet; unit: Decimal; inv: number }
+  private _unit?: { of: StatSheet; unit: Decimal; aetherUnit: Decimal; inv: number }
   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
   private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number }>()
   private cacheWeight = 0
+  private automating = false
+  private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number }>()
   private readonly speedrunRecorder = new SpeedrunRecorder(() => this.state)
 
   recordAction(type: SpeedrunActionType, data: Record<string, unknown> = {}): void { this.speedrunRecorder.record(type, data) }
@@ -78,15 +81,15 @@ export class Game {
   rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string): boolean {
     const d = this.state.designs[id]
     if (!d || this.ctx() !== context || this.designsKey() !== version || !sameDoc(d.doc, doc)) return false
-    const key = `${d.rev}|${this._ctxKey}|${d.doc.shapes.some(s => s.prim === 'sub') ? version : ''}`
+    const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     a.features.ctx = { ...context, sub: this.subResolver(1, [id]) }
     this.keepAnalysis(id, key, a)
     return true
   }
-  private famTimer = 0
 
   constructor(state?: GameState) {
     this.state = state ?? newState()
+    this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
     // Saves made before auto-unpinning may still track a finished target.
     const pin = this.state.pin
     const def = pin ? R.research.get(pin) : undefined
@@ -256,12 +259,12 @@ export class Game {
       if (!d || stack.includes(id) || depth > this.stats.get('sub.depth')) return null
       const ctx = this.ctx()
       const version = this.designsKey()
-      const context = `${version}|${this._ctxKey}`
+      const context = this._ctxKey
       if (context !== this.subMemoContext) { this.subMemo.clear(); this.subMemoContext = context }
       // In a DAG, intermediate ancestors cannot be reached again. Keep the
       // edited root: an unsaved document can introduce a prospective cycle.
       const ancestors = this.acyclicSubGraph(version) ? stack[0] ?? '' : stack.join(',')
-      const key = `${id}|${depth}|${ancestors}`
+      const key = `${id}|${d.rev}|${depth}|${ancestors}|${this.referencedDesignKey(d.doc)}`
       const hit = this.subMemo.get(key)
       if (hit !== undefined) { this.subMemo.delete(key); this.subMemo.set(key, hit); return hit }
       // Embedded designs contribute their geometry only: the outermost inscription is the one that counts.
@@ -279,8 +282,7 @@ export class Game {
     const d = this.state.designs[designId]
     if (!d) return undefined
     const ctx = this.ctx()
-    const nested = d.doc.shapes.some(s => s.prim === 'sub')
-    const key = `${d.rev}|${this._ctxKey}|${nested ? this.designsKey() : ''}`
+    const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     const hit = this.cache.get(designId)
     if (hit && hit.key === key) {
       this.cache.delete(designId); this.cache.set(designId, hit)
@@ -339,7 +341,11 @@ export class Game {
   }
 
   hasGrant(grant: string): boolean {
-    return this.state.stars.some(s => R.stars.get(s)?.grants?.includes(grant))
+    if (grant === 'familiar.forge') return this.state.life.ascensions > 0
+    if (grant === 'familiar.chart') return this.state.life.unities > 0
+    if (grant === 'familiar.ascend') return this.state.life.unities > 0
+    if (grant === 'familiar.unity') return this.state.ward >= 5
+    return [...this.state.stars, ...this.state.starHistory].some(s => R.stars.get(s)?.grants?.includes(grant))
   }
 
   // ── Drafting aids ───────────────────────────────────────────
@@ -380,19 +386,20 @@ export class Game {
    * Flow unit: blueprint flows carry element channels in multiples of this (output.mul × the largest
    * element multiplier), so the per-node plain numbers stay small at any magnitude. See NodeEnv.unit.
    */
-  flowUnit(): { unit: Decimal; inv: number } {
+  flowUnit(): { unit: Decimal; aetherUnit: Decimal; inv: number } {
     const st = this.stats
     if (this._unit?.of !== st) {
       let el = new Decimal(1)
       for (const e of ELEMENTS) if (e !== 'aether') el = Decimal.max(el, st.getD(`${e}.mul`))
       const unit = Decimal.max(1, st.getD('output.mul')).mul(el)
-      this._unit = { of: st, unit, inv: new Decimal(1).div(unit).toNumber() }
+      this._unit = { of: st, unit, aetherUnit: Decimal.max(1, st.getD('aether.mul')), inv: new Decimal(1).div(unit).toNumber() }
     }
     return this._unit
   }
   /** Converts a node-level quantity of `res` (flow units) into the real per-second amount. */
   produceUnit(res: string): Decimal {
-    if (res === 'aether') return new Decimal(1)
+    if (res === 'aether') return this.flowUnit().aetherUnit
+    if (res === 'insight.aether') return this.flowUnit().aetherUnit.mul(this.stats.getD('insight.mul'))
     const { unit } = this.flowUnit()
     if (res === 'mana') return unit.mul(this.stats.getD('condense.mul'))
     if (res === 'insight') return unit.mul(this.stats.getD('insight.mul'))
@@ -402,7 +409,7 @@ export class Game {
   flowTotalD(f: Flow | undefined): Decimal {
     if (!f) return new Decimal(0)
     const el = ELEMENTS.reduce((a, e) => (e === 'aether' ? a : a + (f[e] ?? 0)), 0)
-    return this.flowUnit().unit.mul(el).add(f.aether ?? 0)
+    return this.flowUnit().unit.mul(el).add(this.flowUnit().aetherUnit.mul(f.aether ?? 0))
   }
   /** Real value of a node-level flow-unit quantity (flow totals, amplifier T). */
   unitD(x: number): Decimal {
@@ -413,7 +420,10 @@ export class Game {
     const flow = this.flow
     if (this._prod?.of !== flow) {
       const d: Record<string, Decimal> = {}
-      for (const [k, v] of Object.entries(flow.produce)) d[k] = v > 0 ? this.produceUnit(k).mul(v) : new Decimal(0)
+      for (const [k, v] of Object.entries(flow.produce)) {
+        const key = k === 'insight.aether' ? 'insight' : k
+        d[key] = (d[key] ?? new Decimal(0)).add(v > 0 ? this.produceUnit(k).mul(v) : 0)
+      }
       this._prod = { of: flow, d }
     }
     return this._prod.d
@@ -421,7 +431,7 @@ export class Game {
 
   nodeEnv(node: BPNode): NodeEnv {
     const u = this.flowUnit()
-    const env: NodeEnv = { stats: this.stats, k: this.stats.get('k'), unit: u.unit, inv: u.inv }
+    const env: NodeEnv = { stats: this.stats, k: this.stats.get('k'), unit: u.unit, aetherUnit: u.aetherUnit, inv: u.inv }
     if (node.type === 'sigil' && node.design) {
       let a = this.analysisFor(node.design)
       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
@@ -461,6 +471,7 @@ export class Game {
     const u = R.upgrades.must(id)
     let c = new Decimal(u.baseCost).mul(Decimal.pow(u.growth, level))
     if (u.growth2) c = c.mul(Decimal.pow(u.growth2, (level * (level - 1)) / 2))
+    if (u.bands) c = c.mul(Decimal.pow(u.bands.factor, Math.floor(level / u.bands.every)))
     return c.floor()
   }
 
@@ -481,7 +492,7 @@ export class Game {
     const u = R.upgrades.get(id)
     if (!u || !u.visible(this.state) || this.upgradeMaxed(id)) return false
     const cost = { [u.currency]: this.upgradeCost(id) }
-    if (!this.canAfford(cost)) return false
+    if (!this.canAfford(cost) || this.automating && !this.canAutomatePurchase(cost, id)) return false
     this.pay(cost)
     const level = (this.state.upgrades[id] ?? 0) + 1
     this.state.upgrades[id] = level
@@ -552,14 +563,14 @@ export class Game {
 
   researchReady(id: string): boolean {
     const r = R.research.get(id)
-    return !!r && this.researchVisible(id) && !this.researchMaxed(id) && r.requires.every(q => this.hasResearch(q))
+    return !!r && this.researchVisible(id) && !this.researchMaxed(id) && r.requires.every(q => this.hasResearch(q)) && (!r.requiresFlag || !!this.state.flags[r.requiresFlag])
   }
 
   research(id: string): boolean {
     const r = R.research.get(id)
     if (!r || !this.researchReady(id)) return false
     const cost = this.researchCost(id)
-    if (!this.canAfford(cost)) return false
+    if (!this.canAfford(cost) || this.automating && !this.canAutomatePurchase(cost, id)) return false
     this.pay(cost)
     const level = this.researchLevel(id) + 1
     if (level === 1) this.state.research.push(id)
@@ -605,9 +616,10 @@ export class Game {
     const s = R.stars.get(id)
     if (!s || !this.starReady(id)) return false
     const cost = { [this.starCurrency(id)]: new Decimal(s.cost) }
-    if (!this.canAfford(cost)) return false
+    if (!this.canAfford(cost) || this.automating && !this.canAutomatePurchase(cost, id)) return false
     this.pay(cost)
     this.state.stars.push(id)
+    if (!this.state.starHistory.includes(id)) this.state.starHistory.push(id)
     for (const f of R.familiars.all()) if (s.grants?.includes(f.grant)) this.state.familiars[f.id] ??= true
     this.invalidate('stats')
     this.recordAction('star', { id, cost: Object.fromEntries(Object.entries(cost).map(([k, v]) => [k, v.toString()])) })
@@ -669,16 +681,220 @@ export class Game {
   }
 
   // ── Ascension ───────────────────────────────────────────────
-  /** Effective precision floor: records the lowest raw floor reached; with «恒精» (stat precision.keep) the floor holds at that record. */
+  /** ETA under delivered rates; separate currencies are never compared by raw amount. */
+  timeToAfford(cost: Record<string, Decimal | number>): number {
+    let seconds = 0
+    for (const [id, amount] of Object.entries(cost)) {
+      const missing = new Decimal(amount).sub(this.state.res[id] ?? 0)
+      if (missing.lte(0)) continue
+      const rate = this.rate(id)
+      if (rate.lte(0)) return Infinity
+      seconds = Math.max(seconds, missing.div(rate).toNumber())
+    }
+    return seconds
+  }
+
+  /** Automatic spending protects a selected purchase in each of its currencies. */
+  private automaticCost(cost: Record<string, Decimal | number>, id?: string): Cost {
+    const out = Object.fromEntries(Object.entries(cost).map(([key, amount]) => [key, new Decimal(amount)]))
+    const selected = this.state.automation.target || this.state.pin
+    if (!selected || selected === id) return out
+    const r = R.research.get(selected), u = R.upgrades.get(selected)
+    const reserve = r && this.researchReady(selected) ? this.researchCost(selected)
+      : u && u.visible(this.state) && !this.upgradeMaxed(selected) ? { [u.currency]: this.upgradeCost(selected) } : {}
+    for (const key of Object.keys(out)) out[key] = out[key].add(reserve[key] ?? 0)
+    return out
+  }
+
+  canAutomatePurchase(cost: Record<string, Decimal | number>, id?: string): boolean {
+    return this.canAfford(this.automaticCost(cost, id))
+  }
+
+  prestigeTarget(layer: 'ascend' | 'unity'): string {
+    const configured = layer === 'ascend' ? this.state.automation.ascendTarget : this.state.automation.unityTarget
+    const fallback = layer === 'ascend' ? 'u.crown.force' : 'u.law.force'
+    const id = configured || fallback, u = R.upgrades.get(id)
+    return u && u.currency === (layer === 'ascend' ? 'crown' : 'seal') && !this.upgradeMaxed(id) ? id : ''
+  }
+
+  automationProtected(layer: ResetLayer): boolean {
+    const selected = this.state.automation.target || this.state.pin
+    if (selected) {
+      const r = R.research.get(selected), u = R.upgrades.get(selected)
+      if (r && !this.researchMaxed(selected) && (this.state.automation.target || this.timeToAfford(this.researchCost(selected)) <= 900)) return true
+      if (u && !this.upgradeMaxed(selected) && !['crown', 'seal'].includes(u.currency)) return true
+    }
+    if (layer === 'reforge' && (this.canAdvanceWard() || this.state.automation.clockProtectAscend && this.canAscend())) return true
+    if (layer === 'ascend' && (this.canAdvanceWard() || this.canUnify() && this.automaticResetReady('unity'))) return true
+    return false
+  }
+
+  automaticResetReady(layer: 'ascend' | 'unity'): boolean {
+    if (layer === 'ascend' ? !this.canAscend() : !this.canUnify()) return false
+    const gain = layer === 'ascend' ? this.ascendGain() : this.unityGain()
+    const currency = layer === 'ascend' ? 'crown' : 'seal'
+    const target = this.prestigeTarget(layer)
+    if (target) {
+      const missing = this.upgradeCost(target).sub(this.state.res[currency] ?? 0)
+      return missing.gt(0) && gain.gte(missing)
+    }
+    return gain.gte(layer === 'ascend' ? this.state.automation.ascendGain : this.state.automation.unityGain)
+  }
+
+  nextPurchaseTime(group: import('./types').UpgradeDef['group']): number {
+    const visibility = group === 'workshop' && this.state.life.reforges === 0 && this.state.run.manaTotal.lt(100) && this.rate('mana').gt(0)
+      ? new Decimal(100).sub(this.state.run.manaTotal).div(this.rate('mana')).toNumber() : Infinity
+    return Math.min(visibility, ...R.upgrades.all().filter(u => u.group === group && u.visible(this.state) && !this.upgradeMaxed(u.id)).map(u => this.timeToAfford(this.automaticCost({ [u.currency]: this.upgradeCost(u.id) }, u.id))))
+  }
+
+  nextResearchTime(): number {
+    return Math.min(Infinity, ...R.research.all().filter(r => this.researchReady(r.id) && (!this.state.automation.scribeOnlyKnown || this.hasResearched(r.id))).map(r => this.timeToAfford(this.automaticCost(this.researchCost(r.id), r.id))))
+  }
+
+  nextChartTime(): number {
+    return Math.min(Infinity, ...this.state.starHistory.filter(id => this.starReady(id) && this.starCurrency(id) === 'stardust')
+      .map(id => this.timeToAfford(this.automaticCost({ stardust: R.stars.must(id).cost }, id))))
+  }
+
+  nextPrestigeTime(layer: 'ascend' | 'unity'): number {
+    const target = this.prestigeTarget(layer), currency = layer === 'ascend' ? 'crown' : 'seal'
+    if (target && this.canAfford({ [currency]: this.upgradeCost(target) })) return 0
+    if (layer === 'unity') return this.automaticResetReady(layer) ? 0 : Infinity
+    if (!this.state.stars.includes('s2.gate')) return Infinity
+    const desired = target ? this.upgradeCost(target).sub(this.state.res[currency] ?? 0).max(1) : new Decimal(this.state.automation.ascendGain)
+    const amount = R.prestige.must('ascend').amountForGain?.(this.state, this.stats, desired, this.crownCurveFactor())
+    if (!amount || this.rate('mana').lte(0)) return Infinity
+    return amount.sub(this.state.run.manaTotal).max(0).div(this.rate('mana')).toNumber()
+  }
+
+  private automationWake(): number {
+    let next = Infinity
+    for (const f of R.familiars.all()) {
+      if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
+      const time = f.nextIn ? f.nextIn(this) : f.upgrade ? this.timeToAfford(this.automaticCost({ [R.upgrades.must(f.upgrade).currency]: this.upgradeCost(f.upgrade) }, f.upgrade)) : 0
+      if (f.upgrade && this.upgradeMaxed(f.upgrade)) continue
+      next = Math.min(next, time)
+    }
+    // The only passive monetary unlock is the altar. Preserve its automation-boundary timestamp.
+    if (!this.state.flags.altar && this.rate('mana').gt(0)) next = Math.min(next, new Decimal(40).sub(this.state.life.manaTotal).max(0).div(this.rate('mana')).toNumber())
+    if (!Number.isFinite(next)) return Infinity
+    return Math.max(1, Math.ceil((next + this.state.automationPhase - 1e-9) / 0.5)) * 0.5 - this.state.automationPhase
+  }
+
+  /** Exact candidates for sqrt-yield/minute on a constant-rate segment, sampled on the same clock. */
+  private observeReforgePeak(span: number): void {
+    const rate = this.rate('mana')
+    if (!rate.gt(0)) return
+    const s = this.state, mana = s.run.manaTotal, time = s.run.time
+    const threshold = R.prestige.must('reforge').threshold ?? 1e8
+    const first = new Decimal(threshold).sub(mana).max(0).div(rate).toNumber()
+    const critical = time - mana.div(rate).mul(2).toNumber()
+    const quantize = (t: number) => Math.max(1, Math.ceil((t + s.automationPhase - 1e-9) / 0.5)) * 0.5 - s.automationPhase
+    for (const offset of new Set([quantize(first), quantize(critical), quantize(critical) - 0.5, span - ((s.automationPhase + span) % 0.5)])) {
+      if (offset <= 0 || offset > span + 1e-9) continue
+      s.run.manaTotal = mana.add(rate.mul(offset)); s.run.time = time + offset
+      if (this.canReforge()) {
+        const r = this.reforgeRate()
+        if (r.gt(this.reforgePeak())) { s.run.peakLg = r.log10().toNumber(); delete s.run.peak }
+      }
+    }
+    s.run.manaTotal = mana; s.run.time = time
+  }
+
+  /** Fixed-build economic forecast. No library, save or real-game events are changed. */
+  private forecastRecovery(layer: ResetLayer, target: string, funded: boolean): number {
+    const stats = this.stats, flow = this.flow, cached = this.recoveryForecasts.get(layer)
+    const payout = layer === 'reforge' ? this.reforgeGain() : layer === 'ascend' ? this.ascendGain() : this.unityGain()
+    const key = `${target}:${funded}:${payout.max(1).log2().floor()}`
+    if (cached?.stats === stats && cached.flow === flow && cached.key === key) return cached.seconds
+    const goal = this.rate('mana')
+    if (goal.lte(0)) return Infinity
+    const state = clone(this.state)
+    state.speedrun = undefined
+    state.res = Object.fromEntries(Object.entries(this.state.res).map(([id, amount]) => [id, new Decimal(amount)]))
+    state.run.manaTotal = new Decimal(this.state.run.manaTotal); state.run.insightTotal = new Decimal(this.state.run.insightTotal)
+    for (const key of ['manaTotal', 'stardustTotal', 'crownTotal', 'sealTotal'] as const) state.life[key] = new Decimal(this.state.life[key])
+    state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, false]))
+    state.automation.target = ''; state.pin = undefined
+    const g = new Game(state)
+    // The forecast has identical drawings and fixed trial baselines. Reuse scalar
+    // geometry records; their revision/context keys still invalidate when needed.
+    // Reanalysing the whole library for every reset preview blocks large saves.
+    g.curveKey = this.curveKey; g.curveP = this.curveP
+    g.curveScores = new Map(this.curveScores)
+    g.qualityScores = new Map(this.qualityScores)
+    g.nestedScores = new Map(this.nestedScores)
+    // Forecast the current geometric quality while rebuilding its economic
+    // investment. Geometry is immutable here; full reanalysis belongs to play.
+    g.analysisFor = id => this.analysisFor(id)
+    g.analyzeDoc = (doc, id) => this.analyzeDoc(doc, id)
+    g.bestCurveP = () => this.bestCurveP()
+    const gain = layer === 'reforge' ? g.reforge() : layer === 'ascend' ? g.ascend() : g.unify()
+    if (gain.lte(0)) return Infinity
+    if (funded && target) g.buyUpgrade(target)
+    const upgrades = Object.entries(this.state.upgrades).filter(([id, level]) => level > (g.state.upgrades[id] ?? 0))
+    let seconds = 0
+    for (let step = 0; step < 256 && seconds <= 900; step++) {
+      for (const [id, level] of upgrades) g.buyUpgradeN(id, Math.max(0, level - (g.state.upgrades[id] ?? 0)))
+      for (const id of this.state.stars) if (!g.state.stars.includes(id)) g.lightStar(id)
+      if (g.rate('mana').gte(goal)) {
+        this.recoveryForecasts.set(layer, { stats, flow, key, seconds }); return seconds
+      }
+      const crown = upgrades.find(([id, level]) => R.upgrades.must(id).currency === 'crown' && (g.state.upgrades[id] ?? 0) < level)
+      const dust = upgrades.find(([id, level]) => R.upgrades.must(id).currency === 'stardust' && (g.state.upgrades[id] ?? 0) < level)
+      if (crown && g.canAscend() && g.ascendGain().add(g.state.res.crown).gte(g.upgradeCost(crown[0]))) { g.ascend(); seconds += .5; continue }
+      if (dust && g.canReforge() && g.reforgeGain().add(g.state.res.stardust).gte(g.upgradeCost(dust[0]))) { g.reforge(); seconds += .5; continue }
+      const times = upgrades.filter(([id, level]) => (g.state.upgrades[id] ?? 0) < level).map(([id]) => g.timeToAfford({ [R.upgrades.must(id).currency]: g.upgradeCost(id) }))
+      if (crown) {
+        const desired = g.upgradeCost(crown[0]).sub(g.state.res.crown).max(1)
+        const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, desired, g.crownCurveFactor())
+        if (amount && g.rate('mana').gt(0)) times.push(amount.sub(g.state.run.manaTotal).max(0).div(g.rate('mana')).toNumber())
+      }
+      if (dust && g.rate('mana').gt(0)) {
+        const desired = g.upgradeCost(dust[0]).sub(g.state.res.stardust).max(1)
+        const amount = R.prestige.must('reforge').amountForGain?.(g.state, g.stats, desired)
+        if (amount) times.push(amount.sub(g.state.run.manaTotal).max(0).div(g.rate('mana')).toNumber())
+      }
+      const eta = Math.min(...times.filter(t => Number.isFinite(t) && t > 1e-9))
+      if (!Number.isFinite(eta)) break
+      const dt = Math.min(900 - seconds, Math.max(.5, Math.ceil(eta * 2) / 2))
+      if (dt <= 0) break
+      g.tick(dt); seconds += dt
+    }
+    this.recoveryForecasts.set(layer, { stats, flow, key, seconds: Infinity })
+    return Infinity
+  }
+
+  /** Shared preview for UI, player buttons and reset policies. */
+  prestigePreview(layer: ResetLayer) {
+    const currency = layer === 'reforge' ? 'stardust' : layer === 'ascend' ? 'crown' : 'seal'
+    const gain = layer === 'reforge' ? this.reforgeGain() : layer === 'ascend' ? this.ascendGain() : this.unityGain()
+    const target = layer === 'reforge' ? 'f.fire' : this.prestigeTarget(layer)
+    const available = (this.state.res[currency] ?? new Decimal(0)).add(gain)
+    const affordable = R.upgrades.all().filter(u => u.currency === currency && !this.upgradeMaxed(u.id) && this.upgradeCost(u.id).lte(available)).map(u => u.id)
+    const targetCost = target ? this.upgradeCost(target) : new Decimal(0)
+    const u = target ? R.upgrades.get(target) : undefined
+    const next = u?.mods((this.state.upgrades[target] ?? 0) + 1).find(m => m.stat === 'output.mul' && m.op === 'mul')
+    const current = u?.mods(this.state.upgrades[target] ?? 0).find(m => m.stat === 'output.mul' && m.op === 'mul')
+    const multiplier = next ? modValue(next).div(current ? modValue(current) : 1) : new Decimal(1)
+    const prospective = { ...this.state, life: { ...this.state.life,
+      ascensions: this.state.life.ascensions + Number(layer === 'ascend'), unities: this.state.life.unities + Number(layer === 'unity') } }
+    const kept = this.state.stars.filter(id => {
+      const st = R.stars.get(id)
+      return st && (layer === 'reforge' || chartPermanent(prospective, st) || layer === 'ascend' && (['III', 'IV', 'V', 'crown'].includes(st.sky ?? 'I') || st.sky === 'II' && this.stats.get('keep.skyII') > 0))
+    }).length
+    const recoverySeconds = this.forecastRecovery(layer, target, affordable.includes(target))
+    return { layer, currency, gain, target, targetCost, affordable, multiplier, keptStars: kept, researchKept: this.state.research.length, recoverySeconds }
+  }
+
+  /** Learned drawing precision is permanent across every reset layer. */
   precision(): number {
     const raw = this.stats.get('precision')
     if (raw < this.state.life.precisionBest) this.state.life.precisionBest = raw
-    return R.stats.has('precision.keep') && this.stats.get('precision.keep') >= 1 ? Math.min(raw, this.state.life.precisionBest) : raw
+    return Math.min(raw, this.state.life.precisionBest)
   }
   ascendGain(): Decimal {
-    const g = R.prestige.get('ascend')?.gain(this.state, this.stats) ?? new Dec(0)
-    const f = this.crownCurveFactor()
-    return f > 1 ? g.mul(f).floor() : g
+    return R.prestige.get('ascend')?.gain(this.state, this.stats, this.crownCurveFactor()) ?? new Dec(0)
   }
   /** Meaningful fixed-baseline curve quality gives a bounded crown multiplier. */
   crownCurveFactor(): number {
@@ -780,7 +996,7 @@ export class Game {
   private curveP = 0
   private curveScores = new Map<string, { key: string; q: number }>()
   /** Scalar quality caches depend on referenced children, rather than unrelated library edits. */
-  private referencedDesignKey(doc: SigilDoc): string {
+  referencedDesignKey(doc: SigilDoc): string {
     const seen = new Set<string>()
     const revisions: string[] = []
     const visit = (d: SigilDoc) => {
@@ -849,15 +1065,17 @@ export class Game {
     return R.wardTiers.all().find(w => w.tier === this.state.ward + 1)
   }
 
+  static wardRequirementHooks: ((g: Game, nextTier: number) => WardRequirement[])[] = []
   wardRequirements(): WardRequirement[] {
-    return this.nextWardTier()?.requirements(this) ?? []
+    const next = this.nextWardTier()
+    return next ? [...next.requirements(this), ...Game.wardRequirementHooks.flatMap(fn => fn(this, next.tier))] : []
   }
 
   canAdvanceWard(): boolean {
     const w = this.nextWardTier()
     if (!w) return false
     const cost = Object.fromEntries(Object.entries(w.cost).map(([k, v]) => [k, new Decimal(v)]))
-    return w.requirements(this).every(r => r.ok) && this.canAfford(cost)
+    return this.wardRequirements().every(r => r.ok) && this.canAfford(cost)
   }
 
   advanceWard(): boolean {
@@ -1307,27 +1525,35 @@ export class Game {
 
   tick(dt: number, onlineSeconds = dt): void {
     if (!(dt > 0)) return
+    this.applyCurioFloors()
     if (this.state.speedrun && Number.isFinite(onlineSeconds) && onlineSeconds > 0) this.state.speedrun.elapsed += onlineSeconds
-    for (const [res, rate] of Object.entries(this.produce)) if (rate.gt(0)) this.gain(res, rate.mul(dt))
-    this.state.run.time += dt
-    this.state.life.playTime += dt
-    this.famTimer += dt
-    if (this.famTimer >= 0.5) {
-      this.famTimer = 0
-      if (this.canReforge()) {
-        const r = this.reforgeRate()
-        if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = r.log10().toNumber(); delete this.state.run.peak }
+    let left = dt
+    while (left > 1e-9) {
+      const wake = this.automationWake()
+      const step = Math.min(left, wake)
+      this.observeReforgePeak(step)
+      for (const [res, rate] of Object.entries(this.produce)) if (rate.gt(0)) this.gain(res, rate.mul(step))
+      this.state.run.time += step
+      this.state.life.playTime += step
+      this.state.automationPhase = (this.state.automationPhase + step) % 0.5
+      left -= step
+      if (Math.abs(step - wake) < 1e-7) {
+        this.state.automationPhase = 0
+        if (this.canReforge()) {
+          const r = this.reforgeRate()
+          if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = r.log10().toNumber(); delete this.state.run.peak }
+        }
+        this.runFamiliars()
+        this.applyCurioFloors()
       }
-      this.runFamiliars()
-      this.applyCurioFloors()
+      this.checkUnlocks()
     }
-    this.checkUnlocks()
     this.bus.emit('tick', dt)
   }
 
   /** Stored preference, independent of unlocks and temporary pauses. */
   familiarEnabled(id: string): boolean {
-    return this.state.familiars[id] !== false
+    return this.state.familiars[id] ?? !['fam.ascend', 'fam.unity'].includes(id)
   }
 
   setFamiliarEnabled(id: string, enabled: boolean): void {
@@ -1353,7 +1579,9 @@ export class Game {
   }
 
   runFamiliars(): void {
-    this.actionBatch(() => {
+    const wasAutomating = this.automating
+    this.automating = true
+    try { this.actionBatch(() => {
       for (const f of R.familiars.all()) {
         if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
         if (f.act) f.act(this)
@@ -1361,7 +1589,7 @@ export class Game {
         let guard = 0
         while (guard++ < 20 && this.buyUpgrade(f.upgrade, true)) { /* buy while affordable */ }
       }
-    }, 'automation')
+    }, 'automation') } finally { this.automating = wasAutomating }
   }
 
   /** Content-registered milestone checks, run every tick. */
@@ -1376,9 +1604,7 @@ export class Game {
     if (this.state.speedrun) return {}
     const before: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) before[k] = v
-    const steps = Math.min(4000, Math.max(1, Math.ceil(seconds / 5)))
-    const dt = seconds / steps
-    for (let i = 0; i < steps; i++) this.tick(dt)
+    this.tick(seconds, 0)
     const out: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) {
       const d = v.sub(before[k] ?? 0)

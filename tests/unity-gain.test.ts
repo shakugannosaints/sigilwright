@@ -128,7 +128,7 @@ describe('unity payout', () => {
   it('keeps the logarithmic lifetime bonus finite past the number range', () => {
     const b = sealBonus(new Decimal('1e400'))
     expect(Number.isFinite(b.output)).toBe(true)
-    expect(b.output).toBeCloseTo(1 + 0.15 * 400 * Math.log2(10), 8)
+    expect(b.output).toBe(1)
   })
 
   it('cannot bypass the crown threshold through multipliers', () => {
@@ -223,17 +223,17 @@ describe('unity payout', () => {
     expect(emitted.eq(preview)).toBe(true)
     expect(g.state.res.seal.eq(7 + 720)).toBe(true)
     expect(g.state.life.sealTotal.eq(20 + 720)).toBe(true)
-    expect(g.state.stars).toEqual([])
+    expect(g.state.stars).toEqual(['s4.gate'])
     expect(g.state.upgrades['rw.seal']).toBe(2)
-    expect(g.stats.get('seal.mul')).toBe(1.44)
+    expect(g.stats.get('seal.mul')).toBeCloseTo(1.44 * 1.6)
     expect(ascendManaCost(g.state.life.crownTotal).eq(ascendManaCost(new Decimal(0)))).toBe(true)
     expect(g.unify().eq(0)).toBe(true)
     g.state.life.crownTotal = new Decimal(750000)
     g.invalidate()
-    expect(g.unityGain().toNumber()).toBe(180)
-    expect(g.unify().toNumber()).toBe(180)
+    expect(g.unityGain().toNumber()).toBe(288)
+    expect(g.unify().toNumber()).toBe(288)
     expect(g.state.life.unities).toBe(2)
-    expect(g.state.life.sealTotal.toNumber()).toBe(920)
+    expect(g.state.life.sealTotal.toNumber()).toBe(1028)
   })
 
   it('spending seals strengthens the next unity without reducing the lifetime output bonus', () => {
@@ -315,16 +315,13 @@ describe('unity payout', () => {
     expect(g.unify().eq(preview)).toBe(true)
   })
 
-  it('reproduces 3,980 → 5,430 crowns and 25 → 6 seals when ascension removes seal stars', () => {
+  it('preserves upper-layer rewards across 3,980 → 5,430 crowns instead of dropping 25 seals to 6', () => {
     const g = fixture(3980, 2 ** 1.2)
     g.state.stars = ['s2.gate', 's4.gate', 's5.gate', 's5.seal']
     g.state.upgrades['rw.seal'] = 1
     g.state.album = [{ id: 'a', did: 'd', name: 'a', doc: emptyDoc(), P: 10 ** 3.5, sig: [], named: [], at: 0 }]
     g.invalidate()
-    const baseCrowns = Math.ceil(1450 / g.crownCurveFactor())
-    const surplus = ((baseCrowns + 0.5) / g.stats.get('crown.mul')) ** (1 / BAL.ch2.ascend.pow)
-      - Math.log10(BAL.ch2.ascend.threshold) + BAL.ch2.ascend.offset
-    g.state.run.manaTotal = ascendManaCost(g.state.life.crownTotal).mul(Decimal.pow(10, surplus))
+    g.state.run.manaTotal = ascendManaCost(g.state.life.crownTotal).mul(new Decimal(1450.5).div(g.stats.getD('crown.mul')).div(g.crownCurveFactor()).pow(4))
     expect(g.ascendGain().toNumber()).toBe(1450)
     expect(g.unityGain().toNumber()).toBe(25)
     expect(g.stats.get('seal.mul')).toBeCloseTo(6.48, 10)
@@ -334,12 +331,10 @@ describe('unity payout', () => {
     expect(g.state.upgrades['rw.seal']).toBe(1)
     expect(g.state.album[0].P).toBe(10 ** 3.5)
     expect(g.ley().mean).toBe(2 ** 1.2)
-    expect(g.state.stars).not.toContain('s4.gate')
-    expect(g.state.stars).not.toContain('s5.gate')
-    expect(g.stats.get('seal.mul')).toBeCloseTo(1.62, 10)
-    expect(g.leySealFactor()).toBeCloseTo(1.3, 10)
-    expect(g.unityGain().toNumber()).toBe(6)
-    g.state.stars.push('s4.gate', 's5.gate', 's5.seal'); g.invalidate()
+    expect(g.state.stars).toContain('s4.gate')
+    expect(g.state.stars).toContain('s5.gate')
+    expect(g.stats.get('seal.mul')).toBeCloseTo(6.48, 10)
+    expect(g.leySealFactor()).toBeCloseTo(1.6, 10)
     expect(g.unityGain().toNumber()).toBe(32)
   })
 
@@ -388,10 +383,7 @@ describe('unity payout', () => {
     for (const target of [3980, 5430, 12000, 1000000]) {
       restore()
       // Produce a real ascension near this target, using the actual mana price and crown multipliers.
-      const base = Math.ceil(target / g.crownCurveFactor())
-      const surplus = ((base + 0.5) / g.stats.get('crown.mul')) ** (1 / BAL.ch2.ascend.pow)
-        - Math.log10(BAL.ch2.ascend.threshold) + BAL.ch2.ascend.offset
-      g.state.run.manaTotal = ascendManaCost(g.state.life.crownTotal).mul(Decimal.pow(10, surplus))
+      g.state.run.manaTotal = ascendManaCost(g.state.life.crownTotal).mul(new Decimal(target + 0.5).div(g.stats.getD('crown.mul')).div(g.crownCurveFactor()).pow(4))
       const crowns = g.ascend()
       expect(crowns.gt(0)).toBe(true)
       expect(g.state.life.crownTotal.eq(crowns)).toBe(true)

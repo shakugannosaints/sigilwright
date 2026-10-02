@@ -1,7 +1,7 @@
 import Decimal from 'break_eternity.js'
 import { strFromU8, strToU8, unzlibSync, zlibSync } from 'fflate'
 import { R } from '../registry'
-import { SCHEMA, initialRuleStates, newState } from '../economy/state'
+import { SCHEMA, ECONOMY_VERSION, initialRuleStates, newState } from '../economy/state'
 import type { GameState, StudioDraft } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
@@ -22,7 +22,7 @@ function storedSpeedrun(run: SpeedrunState) {
     cached = { steps: run.steps, count: run.steps.length, log }
     runLogs.set(run, cached)
   }
-  return { version: run.version, elapsed: run.elapsed, finishedAt: run.finishedAt, stepCount: run.steps.length, log: cached.log }
+  return { version: run.version, economyVersion: run.economyVersion, elapsed: run.elapsed, finishedAt: run.finishedAt, stepCount: run.steps.length, log: cached.log }
 }
 
 /** Accept both plain initial logs and their compressed local-save representation. */
@@ -31,7 +31,7 @@ export function readStoredSpeedrun(raw: unknown): SpeedrunState | undefined {
   if (r && typeof r.log === 'string') {
     const steps = JSON.parse(unpack('SWR1.', r.log))
     if (!Array.isArray(steps) || steps.length !== r.stepCount) throw new Error('bad speedrun count')
-    return readSpeedrun({ version: r.version, elapsed: r.elapsed, finishedAt: r.finishedAt, steps })
+    return readSpeedrun({ version: r.version, economyVersion: r.economyVersion, elapsed: r.elapsed, finishedAt: r.finishedAt, steps })
   }
   return readSpeedrun(raw)
 }
@@ -98,6 +98,37 @@ const migrations: Record<number, (j: Json) => Json> = {
     delete upgrades['u.precision']
     return { ...j, res, upgrades }
   },
+  4: j => {
+    const life = j.life as Record<string, unknown> | undefined
+    const total = new Decimal((life?.sealTotal ?? 0) as string)
+    const marks = [0, 0, 0, 40, 80, 120, 180, 260, 380, 540, 760, 1000]
+    const flags = { ...((j.flags as Record<string, number>) ?? {}) }
+    const res = { ...((j.res as Record<string, string>) ?? {}) }
+    // Finish the old seal repair with the OLD prices before switching economies.
+    if (!flags['fix.seals'] && total.gt(0)) {
+      let spent = new Decimal(0)
+      const levels = (j.upgrades as Record<string, number>) ?? {}
+      for (const u of R.upgrades.all()) if (u.currency === 'seal') {
+        for (let l = 0; l < (levels[u.id] ?? 0); l++) {
+          const price = u.id === 'rw.lines' ? new Decimal(50).mul(Decimal.pow(20, l)) : u.id === 'rw.lens' ? new Decimal(500) : new Decimal(u.baseCost).mul(Decimal.pow(u.growth, l))
+          spent = spent.add(price.floor())
+        }
+      }
+      res.seal = Decimal.max(res.seal ?? 0, total.sub(spent).floor()).toString()
+    }
+    flags['fix.seals'] = 1
+    const stars = Array.isArray(j.stars) ? j.stars as string[] : []
+    for (const e of (j.album as { slot?: number }[] | undefined) ?? []) if (e.slot !== undefined && e.slot < 7) {
+      for (let stage = 1; stage <= 3; stage++) flags[`album.${e.slot}.${stage}`] = 1
+    }
+    if ([0, 1, 2].every(slot => flags[`album.${slot}.3`])) flags['album.first3'] = 1
+    const ward = Number(j.ward ?? 1)
+    const research = [...new Set([...(j.research as string[] ?? []), ...R.research.all().filter(r => r.id.startsWith('r.course.') && (r.tier ?? 1) < ward).map(r => r.id)])]
+    const researchHistory = [...new Set([...(j.researchHistory as string[] ?? []), ...research])]
+    const speedrun = j.speedrun ? { ...(j.speedrun as object), economyVersion: 1 } : undefined
+    return { ...j, res, flags, research, researchHistory, economyVersion: ECONOMY_VERSION, starHistory: stars,
+      legacyAlbumSlots: marks.filter(v => total.gte(v)).length, automationPhase: 0, ...(speedrun ? { speedrun } : {}) }
+  },
 }
 
 export function deserialize(text: string): GameState {
@@ -108,6 +139,10 @@ export function deserialize(text: string): GameState {
   const base = newState()
   const s: GameState = { ...base, ...(j as unknown as GameState) }
   s.schema = SCHEMA
+  s.economyVersion = ECONOMY_VERSION
+  s.starHistory = [...new Set([...(Array.isArray(s.starHistory) ? s.starHistory : []), ...(s.stars ?? [])])]
+  s.legacyAlbumSlots = Math.max(0, Math.min(12, Math.floor(s.legacyAlbumSlots || 0)))
+  s.automationPhase = Number.isFinite(s.automationPhase) ? Math.max(0, s.automationPhase % 0.5) : 0
   s.speedrun = readStoredSpeedrun(j.speedrun)
   s.res = { ...base.res }
   for (const [k, val] of Object.entries((j.res as Json) ?? {})) s.res[k] = new Decimal(val as string)
@@ -142,6 +177,8 @@ export function deserialize(text: string): GameState {
   // Additive preferences need no schema bump; each option keeps its own default.
   s.automation.clockProtectAscend = s.automation.clockProtectAscend !== false
   s.automation.scribeOnlyKnown = s.automation.scribeOnlyKnown === true
+  for (const key of ['target', 'ascendTarget', 'unityTarget'] as const) if (typeof s.automation[key] !== 'string') s.automation[key] = ''
+  for (const key of ['ascendGain', 'unityGain'] as const) if (!Number.isFinite(s.automation[key]) || s.automation[key] < 1) s.automation[key] = 1
   // Move the clock's observations into the run so every reset clears them together.
   if (s.run.clockPeakLg === undefined) {
     const lg = s.flags['clock.peakLg'], peak = s.flags['clock.peak']

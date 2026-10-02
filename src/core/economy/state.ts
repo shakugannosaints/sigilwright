@@ -3,7 +3,8 @@ import { R } from '../registry'
 import type { GameState } from './types'
 import { newSpeedrun, type SaveMode } from './speedrun'
 
-export const SCHEMA = 4
+export const SCHEMA = 5
+export const ECONOMY_VERSION = 2
 
 /** All prestige layers start a fresh run, including automation's per-run observations. */
 export function newRun(now = Date.now()): GameState['run'] {
@@ -21,6 +22,10 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
   for (const r of R.resources.all()) res[r.id] = new Decimal(0)
   return {
     schema: SCHEMA,
+    economyVersion: ECONOMY_VERSION,
+    starHistory: [],
+    legacyAlbumSlots: 0,
+    automationPhase: 0,
     created: now,
     lastSeen: now,
     ...(mode === 'speedrun' ? { speedrun: newSpeedrun() } : {}),
@@ -42,7 +47,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     stars: [],
     named: {},
     familiars: {},
-    automation: { clockProtectAscend: true, scribeOnlyKnown: false },
+    automation: { clockProtectAscend: true, scribeOnlyKnown: false, target: '', ascendTarget: '', unityTarget: '', ascendGain: 1, unityGain: 1 },
     flags: {},
     seen: [],
     guide: { done: [] },

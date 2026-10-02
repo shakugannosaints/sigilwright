@@ -1,0 +1,88 @@
+import Decimal from 'break_eternity.js'
+import { Game } from '../../src/core/economy/game'
+import { R } from '../../src/core/registry'
+import { StatSheet } from '../../src/core/stats/stats'
+
+export type Cohort = 'ordinary' | 'skilled' | 'extreme'
+export interface StrategyConfig {
+  cohort: Cohort
+  decisionSeconds: number
+  evaluationSeconds: number
+  reforgeSeconds: number
+  reserveResearchSeconds: number
+  amplifierCircles: number[]
+  resetPolicy?: 'growth' | 'short' | 'peak'
+  automaticAscend?: boolean
+}
+export const STRATEGIES: Record<Cohort, StrategyConfig> = Object.fromEntries(
+  (['ordinary', 'skilled', 'extreme'] as const).map(cohort => [cohort, {
+    cohort, decisionSeconds: 30, evaluationSeconds: 600, resetPolicy: 'growth', automaticAscend: true,
+    reforgeSeconds: cohort === 'ordinary' ? 300 : 180, reserveResearchSeconds: 900,
+    amplifierCircles: cohort === 'ordinary' ? [1, 4, 8] : [1, 4, 8, 16, 32],
+  }]),
+) as Record<Cohort, StrategyConfig>
+
+/** Compare only prices against their own stock and income. Research is a protected
+ * concrete goal; a cheap purchase in a different currency cannot outrank it by denomination. */
+export function purchaseForGoals(g: Game, config: StrategyConfig) {
+  const research = R.research.all().filter(r => r.branch !== 'drafting' && r.branch !== 'deepen' && g.researchReady(r.id))
+    .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))
+  for (const r of research) g.research(r.id)
+  const goal = research.find(r => g.researchReady(r.id))
+  const goalCost = goal ? g.researchCost(goal.id) : {}
+  const reserve = goal && g.timeToAfford(g.researchCost(goal.id)) <= config.reserveResearchSeconds ? g.researchCost(goal.id) : {}
+  g.state.automation.target = Object.keys(reserve).length ? goal!.id : ''
+  for (const star of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost / Math.max(1, g.state.res[g.starCurrency(a.id)].toNumber()) - b.cost / Math.max(1, g.state.res[g.starCurrency(b.id)].toNumber()))) g.lightStar(star.id)
+  for (const currency of R.resources.all().map(r => r.id)) for (let pass = 0; pass < 80; pass++) {
+    const options = R.upgrades.all().filter(u => u.currency === currency && u.visible(g.state) && !g.upgradeMaxed(u.id)).map(u => {
+      const cost = g.upgradeCost(u.id), stock = g.state.res[u.currency]
+      const spare = stock.sub(reserve[u.currency] ?? 0)
+      const share = cost.div(stock.max(1)).toNumber()
+      // Permanent growth has a visible per-level effect. Capabilities remain valuable
+      // once ordinary production is already beyond their cost interval.
+      const weight = u.group === 'law' || u.group === 'crown' ? 4 : u.resetOn === 'never' ? 2 : 1
+      let eta = Infinity
+      if (['u.ink', 'u.condense', 'u.insight', 'f.fire', 'u.crown.force', 'u.law.force', 'u.law.aether'].includes(u.id) && goal) {
+        // A conservative economic projection, keeping geometry and routing fixed.
+        // Every next decision observes real delivery again. Compare currencies by
+        // completion time, and include the funds consumed by this purchase.
+        const probe = new Game({ ...g.state, upgrades: { ...g.state.upgrades, [u.id]: (g.state.upgrades[u.id] ?? 0) + 1 } })
+        const next = new StatSheet(new Map(R.stats.all().map(s => [s.id, s])), probe.modifiers())
+        const ratio = (id: string) => next.getD(id).div(g.stats.getD(id).max('1e-300'))
+        eta = Math.max(0, ...Object.entries(goalCost).map(([id, amount]) => {
+          const multiplier = id === 'aether' ? ratio('aether.mul') : ratio('output.mul')
+            .mul(id === 'mana' ? ratio('condense.mul') : id === 'insight' ? ratio('insight.mul') : 1)
+          const income = g.rate(id).mul(multiplier)
+          const stockAfter = g.state.res[id].sub(id === u.currency ? cost : 0)
+          return amount.lte(stockAfter) ? 0 : income.gt(0) ? amount.sub(stockAfter).div(income).toNumber() : Infinity
+        }))
+        if (eta >= g.timeToAfford(goalCost)) eta = Infinity
+      }
+      return { u, cost, spare, eta, score: share / weight }
+    }).filter(x => x.spare.gte(x.cost)).sort((a, b) => a.eta - b.eta || a.score - b.score || a.u.id.localeCompare(b.u.id))
+    if (!options.length || !g.buyUpgrade(options[0].u.id)) break
+  }
+  // Geometry research competes within its own resource interval. Keep main research
+  // funds, then buy permanent precision and useful method levels from the surplus.
+  for (let pass = 0; pass < 20; pass++) {
+    const options = R.research.all().filter(r => ['drafting', 'deepen'].includes(r.branch) && g.researchReady(r.id))
+      .filter(r => Object.entries(g.researchCost(r.id)).every(([key, cost]) => g.state.res[key].sub(reserve[key] ?? 0).gte(cost)))
+      .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))
+    if (!options.length || !g.research(options[0].id)) break
+  }
+}
+
+/** A normal cycle pays for the next permanent production level. Secondary growth
+ * and rule purchases happen with remaining stock, so the target never has a low cap. */
+export function growthTarget(g: Game, layer: 'ascend' | 'unity'): Decimal {
+  const id = layer === 'ascend' ? 'u.crown.force' : 'u.law.force'
+  const currency = layer === 'ascend' ? 'crown' : 'seal'
+  let target = g.upgradeCost(id).sub(g.state.res[currency]).max(1)
+  if (layer === 'ascend') {
+    const stars = R.stars.all().filter(s => (s.sky === 'crown') && g.starReady(s.id))
+    if (stars.length) target = target.min(Math.min(...stars.map(s => s.cost)))
+    if (g.state.ward >= 4 && !g.state.life.unities && g.unityDesignOk())
+      target = target.min(new Decimal(1200).sub(g.state.life.crownTotal).max(1))
+  }
+  return target
+}

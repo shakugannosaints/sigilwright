@@ -13,6 +13,7 @@ import { BAL } from '../../content/economy/balance'
 import { ascendManaCost } from '../../content/economy/chapter2'
 import type { StarSky } from '../../core/economy/types'
 import { requestReforge } from '../shell/reforge'
+import { PrestigeForecast } from '../shell/PrestigeForecast'
 
 type Sky = StarSky
 const W = 1000, H = 600
@@ -47,7 +48,7 @@ function ReforgePanel() {
   const total = s.run.manaTotal
   const threshold = new Decimal(BAL.reforge.threshold)
   // Mana needed for the next whole stardust.
-  const mul = game.stats.get('stardust.mul')
+  const mul = game.stats.getD('stardust.mul')
   const nextAt = new Decimal(gain.div(mul).floor().add(1).pow(2).mul(BAL.reforge.div)).max(threshold)
   return (
     <div className="reforge panel">
@@ -72,6 +73,7 @@ function ReforgePanel() {
           <button data-guide="reforge-go" className="btn primary" disabled={!can} onClick={requestReforge}>{t('reforge.do')}</button>
         </div>
       </div>
+      <PrestigeForecast layer="reforge" />
     </div>
   )
 }
@@ -106,11 +108,12 @@ function AscendPanel() {
           <span className="eyebrow">{t('ascend.gain')}</span>
           <span className="mono rf-num crown"><ResGlyph id="crown" size={16} />+{fmt(gain, nf)}</span>
           <button className="btn primary" disabled={!can} onClick={() => setModal({
-            kind: 'confirm', titleKey: 'ascend.confirm.title', bodyKey: 'ascend.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'ascend.confirm.go',
-            onConfirm: () => { game.ascend(); sfx('reforge') },
+            kind: 'confirm', prestige: 'ascend', titleKey: 'ascend.confirm.title', bodyKey: 'ascend.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'ascend.confirm.go',
+            onConfirm: () => { if (game.ascend().gt(0)) sfx('reforge') },
           })}>{t('ascend.do')}</button>
         </div>
       </div>
+      <PrestigeForecast layer="ascend" />
     </div>
   )
 }
@@ -146,11 +149,12 @@ function UnityPanel() {
           <span className="eyebrow">{t('unity.gain')}</span>
           <span className="mono rf-num seal"><ResGlyph id="seal" size={16} />+{fmt(gain, nf)}</span>
           <button className="btn primary" disabled={!can} onClick={() => setModal({
-            kind: 'confirm', titleKey: 'unity.confirm.title', bodyKey: 'unity.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'unity.confirm.go',
-            onConfirm: () => { game.unify(); sfx('reforge') },
+            kind: 'confirm', prestige: 'unity', titleKey: 'unity.confirm.title', bodyKey: 'unity.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'unity.confirm.go',
+            onConfirm: () => { if (game.unify().gt(0)) sfx('reforge') },
           })}>{t('unity.do')}</button>
         </div>
       </div>
+      <PrestigeForecast layer="unity" />
     </div>
   )
 }

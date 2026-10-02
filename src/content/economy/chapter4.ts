@@ -1,9 +1,8 @@
 import Decimal from 'break_eternity.js'
 import {
-  R, definePrestigeLayer, defineResearch, defineResource, defineStar, defineStat, defineTrial, defineUpgrade, defineWardTier,
+  definePrestigeLayer, defineResearch, defineResource, defineStar, defineStat, defineTrial, defineUpgrade, defineWardTier,
 } from '../../core/registry'
-import { Game } from '../../core/economy/game'
-import { newRun } from '../../core/economy/state'
+import { applyReset } from '../../core/economy/reset'
 import type { WardRequirement } from '../../core/economy/types'
 import type { Modifier } from '../../core/stats/stats'
 import { powerGain } from '../../core/math/powerGain'
@@ -97,34 +96,11 @@ definePrestigeLayer({
       ? [new Decimal(seal.base), ...seal.parts.map(p => p.d)] : [seal.d]
     return powerGain(s.life.crownTotal, U.crown, U.pow, [...factors, new Decimal(factor)])
   },
-  apply: (s, stats) => {
-    const keepI = stats.get('keep.unity.skyI') > 0
-    for (const r of R.resources.all()) if (r.id !== 'seal') s.res[r.id] = new Decimal(0)
-    s.upgrades = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => R.upgrades.get(id)?.group === 'rewrite'))
-    s.stars = s.stars.filter(id => keepI && (R.stars.get(id)?.sky ?? 'I') === 'I')
-    s.research = s.research.filter(id => R.research.get(id)?.branch !== 'deepen')
-    s.researchLv = {}
-    s.life.crownTotal = new Decimal(0)
-    s.run = newRun()
-  },
+  apply: (s, stats) => applyReset(s, stats, 'unity'),
 })
 
-/** Every seal ever earned strengthens every later cycle. */
-// Logarithmic in seals: matches the linear form near a dozen seals and keeps unity cycles from compounding.
-export const sealBonus = (seals: number | Decimal) => {
-  const l = new Decimal(seals).mul(C4.sealMul).add(1).log2().toNumber()
-  return { output: 1 + 0.15 * l, dust: 1, crown: 1 }
-}
-Game.modHooks.push(g => {
-  const n = g.state.life.sealTotal ?? new Decimal(0)
-  if (n.lte(0)) return []
-  const b = sealBonus(n)
-  return [
-    { stat: 'output.mul', op: 'mul', value: b.output, source: 'seal' },
-    { stat: 'stardust.mul', op: 'mul', value: b.dust, source: 'seal' },
-    { stat: 'crown.mul', op: 'mul', value: b.crown, source: 'seal' },
-  ]
-})
+/** Permanent economic growth is purchased with seals; geometry rewrites remain independent. */
+export const sealBonus = (_seals: number | Decimal) => ({ output: 1, dust: 1, crown: 1 })
 
 // ── Rule rewrites (seals; permanent) ────────────────────────────
 const m = (stat: string, op: Modifier['op'], value: number, source: string): Modifier[] => [{ stat, op, value, source }]
@@ -138,9 +114,9 @@ rewrite('rw.k', 'resonance', 1, L => (L ? m('k', 'add', 0.05 * L, 'rw.k') : []),
 rewrite('rw.cap', 'capacity', 1, L => (L ? m('capacity', 'add', 4 * L, 'rw.cap') : []), L => ({ cur: `+${4 * L}`, next: `+${4 * (L + 1)}` }), 3, 2, 3)
 rewrite('rw.petal', 'rose', 2, L => (L ? m('tune.rw.petal', 'add', 1, 'rw.petal') : []), L => ({ cur: L ? '2' : '1', next: '2' }), 1, 1, 4)
 rewrite('rw.lock', 'cycloid', 2, L => (L ? m('tune.rw.lock', 'add', 1, 'rw.lock') : []), flag, 1, 1, 5)
-rewrite('rw.keep', 'star', 2, L => (L ? m('keep.unity.skyI', 'add', 1, 'rw.keep') : []), flag, 1, 1, 6)
+rewrite('rw.keep', 'star', 2, L => (L ? m('stardust.mul', 'mul', 4, 'rw.keep') : []), L => ({ cur: L ? '×4' : '×1', next: '×4' }), 1, 1, 6)
 // «恒精»: shown once the player has been through unity twice; priced so it lands after several rebuilds.
-defineUpgrade({ id: 'rw.fine', nameKey: 'up.rw.fine', descKey: 'up.rw.fine.desc', icon: 'precision', group: 'rewrite', currency: 'seal', baseCost: C4.fineCost, growth: 1, max: 1, order: 107, visible: s => s.life.unities >= 2, mods: L => (L ? m('precision.keep', 'add', 1, 'rw.fine') : []), show: flag })
+defineUpgrade({ id: 'rw.fine', nameKey: 'up.rw.fine', descKey: 'up.rw.fine.desc', icon: 'precision', group: 'rewrite', currency: 'seal', baseCost: C4.fineCost, growth: 1, max: 1, order: 107, visible: s => s.life.unities >= 2, mods: L => (L ? m('precision', 'mul', 0.8, 'rw.fine') : []), show: L => ({ cur: L ? '×0.8' : '×1', next: '×0.8' }) })
 rewrite('rw.seal', 'seal', 2, L => (L ? m('seal.mul', 'mul', C4.rewriteSeal ** L, 'rw.seal') : []), L => ({ cur: `×${Number((C4.rewriteSeal ** L).toFixed(2))}`, next: `×${Number((C4.rewriteSeal ** (L + 1)).toFixed(2))}` }), 2, 3, 7)
 rewrite('rw.stream', 'arc', 3, L => (L ? m('tune.rw.stream', 'add', 1, 'rw.stream') : []), L => ({ cur: L ? '√m' : 'm', next: '√m' }), 1, 1, 8)
 rewrite('rw.depth', 'nest', 3, L => (L ? m('sub.depth', 'add', 1, 'rw.depth') : []), L => ({ cur: `+${L}`, next: `+${L + 1}` }), 1, 1, 9)

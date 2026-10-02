@@ -1,6 +1,6 @@
 import { defineNodeType, R } from '../../core/registry'
 import { ELEMENTS, type ElementId } from '../../core/sigil/types'
-import { flowTotal, scaleFlow, zeroFlow, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
+import { scaleFlow, zeroFlow, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
 import type { NodeEnv } from '../../core/economy/types'
 import { BAL } from './balance'
 
@@ -11,7 +11,8 @@ const sumInputs = (input: Record<string, Flow>): Flow => {
 }
 
 /** Flow total in flow units (element channels are in units already; aether is raw). */
-export const unitTotal = (f: Flow, env: NodeEnv): number => flowTotal(f) - f.aether + f.aether * env.inv
+export const unitTotal = (f: Flow, env: NodeEnv): number => ELEMENTS.reduce((sum, e) => e === 'aether' ? sum : sum + f[e], 0) +
+  (env.aetherUnit ? env.aetherUnit.mul(f.aether).div(env.unit).min('1e300').toNumber() : f.aether * env.inv)
 
 /** Generator rate: per-element P × logarithmic four-element resonance × economy multipliers. */
 export function generatorRates(env: NodeEnv): Flow {
@@ -28,7 +29,7 @@ export function generatorRates(env: NodeEnv): Flow {
     out[e] = a.output[e] * boost * ley * g.mul(env.stats.getD(`${e}.mul`)).div(env.unit).toNumber()
   }
   // Aether keeps its own economy (raw units): pentagon geometry × aether multipliers only.
-  out.aether = a.output.aether * env.stats.get('aether.mul')
+  out.aether = env.stats.getD('aether.mul').div(env.aetherUnit ?? 1).mul(a.output.aether * ley).toNumber()
   return out
 }
 
@@ -36,7 +37,7 @@ export function amplifierTerms(env: NodeEnv): { m: number; T: number } {
   const a = env.analysis
   if (!a || a.kind !== 'amplifier') return { m: 1, T: 0 }
   // T in flow units.
-  return { m: a.m, T: a.T * env.stats.getD('ampT.mul').div(env.unit).toNumber() }
+  return { m: a.m, T: a.T * env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).div(env.unit).toNumber() }
 }
 
 defineNodeType({
@@ -66,9 +67,14 @@ defineNodeType({
     const inF = sumInputs(input)
     const tot = unitTotal(inF, env)
     const { m, T } = amplifierTerms(env)
-    const outTot = Math.min(tot, T) * m + Math.max(0, tot - T)
-    // One shared throughput budget, distributed in the same proportions before splitting ports.
-    const amplified = tot > 0 ? scaleFlow(inF, outTot / tot) : zeroFlow()
+    const ordinary = ELEMENTS.reduce((sum, e) => e === 'aether' ? sum : sum + inF[e], 0)
+    const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(inF.aether) : inF.aether)
+    const capacity = env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).mul(a.T)
+    // One shared Decimal budget also works when the independent aether scale is
+    // hundreds of orders below the four-element scale.
+    const factor = raw.gt(0) ? capacity.div(raw).min(1).mul(m - 1).add(1).toNumber() : 1
+    const amplified = scaleFlow(inF, factor)
+    const outTot = tot * factor
     const out = node.cfg?.separate === 1
       ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: amplified[e] }]))
       : { out: amplified }
@@ -88,7 +94,7 @@ defineNodeType({
     const f = sumInputs(input)
     // Mana in flow units; the game applies the unit and condense.mul (see Game.produceUnit).
     let mana = 0
-    for (const e of ELEMENTS) mana += f[e] * (R.resources.get(e)?.condense ?? 1) * (e === 'aether' ? env.inv : 1)
+    for (const e of ELEMENTS) mana += f[e] * (R.resources.get(e)?.condense ?? 1) * (e === 'aether' && !env.aetherUnit ? env.inv : 1)
     // Aether passes through the condenser into storage.
     const produce: Record<string, number> = { mana }
     if (f.aether > 0) produce.aether = f.aether
@@ -106,11 +112,12 @@ defineNodeType({
   ports: () => [{ id: 'in', dir: 'in' }],
   solve(_node, input, env) {
     const f = sumInputs(input)
-    const kinds = ELEMENTS.filter(e => f[e] > (e === 'aether' ? 1e-9 : 1e-9 * env.inv)).length
+    const kinds = ELEMENTS.filter(e => f[e] > (e === 'aether' && !env.aetherUnit ? 1e-9 : 1e-9 * env.inv)).length
     // Insight in flow units; the game applies the unit and insight.mul.
     const tot = unitTotal(f, env)
-    const insight = tot * BAL.altar.ratio * (1 + BAL.altar.perKind * Math.max(0, kinds - 1))
-    return { out: {}, produce: { insight }, info: { in: tot, insight, kinds } }
+    const factor = BAL.altar.ratio * (1 + BAL.altar.perKind * Math.max(0, kinds - 1))
+    const insight = (env.aetherUnit ? ELEMENTS.reduce((sum, e) => e === 'aether' ? sum : sum + f[e], 0) : tot) * factor
+    return { out: {}, produce: { insight, ...(env.aetherUnit ? { 'insight.aether': f.aether * factor } : {}) }, info: { in: tot, insight, kinds } }
   },
 })
 

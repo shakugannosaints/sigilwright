@@ -4,6 +4,7 @@ import '../src/content'
 import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
+import { BAL } from '../src/content/economy/balance'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
 import { buildAngles, buildSnapIndex, snapMove, snapPoint } from '../src/ui/studio/snap'
@@ -29,8 +30,8 @@ describe('angle snap sets', () => {
     const g = new Game(newState())
     g.state.research.push('r.hex', 'r.div6')
     g.state.upgrades['u.ink'] = 5
-    g.state.run.manaTotal = new Decimal(1e7)
-    g.state.life.manaTotal = new Decimal(1e7)
+    g.state.run.manaTotal = new Decimal(BAL.reforge.threshold)
+    g.state.life.manaTotal = new Decimal(BAL.reforge.threshold)
     expect(g.canReforge()).toBe(true)
     g.reforge()
     expect(g.hasResearch('r.div6')).toBe(true)

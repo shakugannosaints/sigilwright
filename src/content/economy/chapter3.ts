@@ -14,7 +14,7 @@ const T3 = 3
 
 // ── Aether ──────────────────────────────────────────────────────
 // Kept through reforge; spent on aether upgrades (which are also kept through reforge).
-defineResource({ id: 'aether', nameKey: 'res.aether', glyph: '玄', color: '#CFC6F2', kind: 'element', element: 'aether', condense: 0, resetOn: 'never' })
+defineResource({ id: 'aether', nameKey: 'res.aether', glyph: '玄', color: '#CFC6F2', kind: 'element', element: 'aether', condense: 0, resetOn: 'ascend' })
 defineStat({ id: 'aether.mul', base: 1, nameKey: 'stat.aether' })
 defineStat({ id: 'sub.depth', base: 1, nameKey: 'stat.subDepth' })
 defineStat({ id: 'keep.skyII', base: 0 })
@@ -72,7 +72,7 @@ defineUpgrade({
   show: L => ({ cur: `+${Number((A.k.eff * L).toFixed(2))}`, next: `+${Number((A.k.eff * (L + 1)).toFixed(2))}` }),
 })
 defineUpgrade({
-  id: 'a.cap', nameKey: 'up.a.cap', descKey: 'up.a.cap.desc', icon: 'capacity', group: 'aether', currency: 'aether',
+  id: 'a.cap', nameKey: 'up.a.cap', descKey: 'up.a.cap.desc', icon: 'capacity', group: 'aether', currency: 'aether', resetOn: 'never',
   baseCost: A.cap.base, growth: A.cap.growth, max: A.cap.max, order: 91, visible: vis,
   mods: L => (L ? m('capacity', 'add', L, 'a.cap') : []),
   show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
@@ -84,7 +84,7 @@ defineUpgrade({
   show: L => ({ cur: `×${(1 + A.eff.eff * Math.min(L, A.eff.max)).toFixed(2)}`, next: `×${(1 + A.eff.eff * Math.min(L + 1, A.eff.max)).toFixed(2)}` }),
 })
 defineUpgrade({
-  id: 'a.depth', nameKey: 'up.a.depth', descKey: 'up.a.depth.desc', icon: 'nest', group: 'aether', currency: 'aether',
+  id: 'a.depth', nameKey: 'up.a.depth', descKey: 'up.a.depth.desc', icon: 'nest', group: 'aether', currency: 'aether', resetOn: 'never',
   baseCost: A.depth.base, growth: A.depth.growth, max: A.depth.max, order: 93, visible: vis,
   mods: L => (L ? m('sub.depth', 'add', L, 'a.depth') : []),
   show: L => ({ cur: `${1 + L}`, next: `${2 + L}` }),

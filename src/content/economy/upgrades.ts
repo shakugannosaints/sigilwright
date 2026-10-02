@@ -1,14 +1,16 @@
+import Decimal from 'break_eternity.js'
 import { defineUpgrade } from '../../core/registry'
 import type { GameState } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
-import { mulText } from '../../core/math/format'
+import { fmtMul, mulText } from '../../core/math/format'
 import { BAL } from './balance'
 
-const mul = (x: number) => `×${Number(x.toPrecision(3))}`
 const has = (s: GameState, r: string) => s.research.includes(r)
 const mastered = (s: GameState, rule: string) => s.rules[rule] === 'mastered'
 const m = (stat: string, op: Modifier['op'], value: number, source: string): Modifier[] => [{ stat, op, value, source }]
 const U = BAL.up
+const economic = (base: number, L: number) => fmtMul(Decimal.pow(base, L).mul(Decimal.pow(BAL.progression.upgradeMilestone.effect, Math.floor(L / BAL.progression.upgradeMilestone.every))))
+const inkEffect = (L: number) => fmtMul(Decimal.pow(BAL.progression.upgradeMilestone.effect, Math.floor(L / BAL.progression.upgradeMilestone.every)).mul(1 + U.ink.eff * L))
 
 let order = 0
 const next = () => ++order
@@ -18,16 +20,16 @@ defineUpgrade({
   id: 'u.ink', nameKey: 'up.ink', descKey: 'up.ink.desc', icon: 'ink', group: 'workshop', currency: 'mana',
   baseCost: U.ink.base, growth: U.ink.growth, order: next(), visible: () => true,
   mods: L => (L ? m('output.mul', 'add', U.ink.eff * L, 'u.ink') : []),
-  show: L => ({ cur: mul(1 + U.ink.eff * L), next: mul(1 + U.ink.eff * (L + 1)) }),
+  show: L => ({ cur: inkEffect(L), next: inkEffect(L + 1) }),
 })
 defineUpgrade({
-  id: 'u.capacity', nameKey: 'up.capacity', descKey: 'up.capacity.desc', icon: 'capacity', group: 'workshop', currency: 'mana',
+  id: 'u.capacity', nameKey: 'up.capacity', descKey: 'up.capacity.desc', icon: 'capacity', group: 'workshop', currency: 'mana', resetOn: 'never',
   baseCost: U.capacity.base, growth: U.capacity.growth, max: U.capacity.max, order: next(), visible: () => true,
   mods: L => (L ? m('capacity', 'add', U.capacity.eff * L, 'u.capacity') : []),
   show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
 })
 defineUpgrade({
-  id: 'u.slots', nameKey: 'up.slots', descKey: 'up.slots.desc', icon: 'slots', group: 'workshop', currency: 'mana',
+  id: 'u.slots', nameKey: 'up.slots', descKey: 'up.slots.desc', icon: 'slots', group: 'workshop', currency: 'mana', resetOn: 'never',
   baseCost: U.slots.base, growth: U.slots.growth, max: U.slots.max, order: next(), visible: s => s.designOrder.length > 0,
   mods: L => (L ? m('slots', 'add', L, 'u.slots') : []),
   show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
@@ -36,13 +38,13 @@ defineUpgrade({
   id: 'u.condense', nameKey: 'up.condense', descKey: 'up.condense.desc', icon: 'condenser', group: 'workshop', currency: 'mana',
   baseCost: U.condense.base, growth: U.condense.growth, order: next(), visible: s => s.run.manaTotal.gte(100) || s.life.reforges > 0,
   mods: L => mulPow('condense.mul', U.condense.eff, L, 'u.condense'),
-  show: L => ({ cur: mulText(U.condense.eff, L), next: mulText(U.condense.eff, L + 1) }),
+  show: L => ({ cur: economic(U.condense.eff, L), next: economic(U.condense.eff, L + 1) }),
 })
 defineUpgrade({
   id: 'u.insight', nameKey: 'up.insight', descKey: 'up.insight.desc', icon: 'altar', group: 'workshop', currency: 'mana',
   baseCost: U.insight.base, growth: U.insight.growth, order: next(), visible: s => !!s.flags.altar,
   mods: L => mulPow('insight.mul', U.insight.eff, L, 'u.insight'),
-  show: L => ({ cur: mulText(U.insight.eff, L), next: mulText(U.insight.eff, L + 1) }),
+  show: L => ({ cur: economic(U.insight.eff, L), next: economic(U.insight.eff, L + 1) }),
 })
 defineUpgrade({
   id: 'u.ampT', nameKey: 'up.ampT', descKey: 'up.ampT.desc', icon: 'amplifier', group: 'workshop', currency: 'mana',
@@ -66,7 +68,7 @@ affinity('water', s => has(s, 'r.hex'))
 affinity('wind', s => has(s, 'r.segment'))
 
 defineUpgrade({
-  id: 'u.junction', nameKey: 'up.junction', descKey: 'up.junction.desc', icon: 'junction', group: 'element', currency: 'wind',
+  id: 'u.junction', nameKey: 'up.junction', descKey: 'up.junction.desc', icon: 'junction', group: 'element', currency: 'wind', resetOn: 'never',
   baseCost: U.junction.base, growth: U.junction.growth, max: U.junction.max, order: next(), visible: s => mastered(s, 'gl.junction'),
   mods: L => (L ? m('junctionCap', 'add', U.junction.eff * L, 'u.junction') : []),
   show: L => ({ cur: `${10 + U.junction.eff * L}`, next: `${10 + U.junction.eff * (L + 1)}` }),

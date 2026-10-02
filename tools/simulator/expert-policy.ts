@@ -6,6 +6,8 @@ import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import type { Blueprint } from '../../src/core/graph/types'
 import type { SimOpts } from './sim'
 import { bestLayout } from './ley_layouts'
+import { analyzeLey } from '../../src/core/ley/ley'
+import { generatorRates } from '../../src/content/economy/nodes'
 import { layeredHexagram, layeredPentad } from './extreme-designs'
 
 function mixed(n: number, pent: boolean): SigilDoc {
@@ -59,10 +61,12 @@ function ampDoc(circles: number, leads: number) {
   return d
 }
 
-export function expertPolicy({ bank = 0.1, amplifiers = true, mixedSupply = true, allocate = false }: { bank?: number; amplifiers?: boolean; mixedSupply?: boolean; allocate?: boolean } = {}) {
+export function expertPolicy({ bank = 0.1, amplifiers = true, mixedSupply = true, allocate = false, amplifierCircles = [1, 4, 8, 16, 32] }: { bank?: number; amplifiers?: boolean; mixedSupply?: boolean; allocate?: boolean; amplifierCircles?: number[] } = {}) {
   let nextSearch = 0
   let amps: string[] = []
   let bestAmp = ''
+  let bestRole: 'main' | 'aether' = 'main'
+  let lastGoal = ''
   let lastTrial = -1e9
   return (g: Game) => {
     // The player disables the optional clock to control reforge timing.
@@ -82,22 +86,33 @@ export function expertPolicy({ bank = 0.1, amplifiers = true, mixedSupply = true
     }
     const base = g.state.blueprint
     const eligible = base.nodes.filter(n => n.type === 'sigil' && n.design === main.id)
+    const aetherNodes = base.nodes.filter(n => n.type === 'sigil' && n.design === 'el-aether')
     if (!eligible.length) return
     const mixedDoc = mixedSupply && eligible.length > 1 ? Object.values(g.state.designs).filter(d => d.name === 'audit candidate' && d.doc.shapes.some(s => s.prim === 'square') && d.doc.shapes.some(s => s.prim === 'hex') && d.doc.shapes.every(s => g.isUnlocked('prim', s.prim)))
       .sort((a, b) => g.designQuality(b.id) - g.designQuality(a.id))[0] : undefined
     if (amplifiers && g.hasResearch('r.ray') && g.hasResearch('r.amplifier') && !amps.length)
-      amps = [1, 4, 8, 16, 32].flatMap(n => [0, 12, 24].map(leads => g.createDesign(`audit amp ${n}/${leads}`, ampDoc(n, leads))))
+      amps = amplifierCircles.flatMap(n => [0, 12, 24].map(leads => g.createDesign(`audit amp ${n}/${leads}`, ampDoc(n, leads))))
 
-    const make = (amp: string): Blueprint => {
+    const make = (amp: string, role: 'main' | 'aether' = 'main'): Blueprint => {
       const bp: Blueprint = { nodes: base.nodes.map(n => ({ ...n })), links: base.links.filter(l => !eligible.some(n => n.id === l.from)).map(l => ({ ...l })) }
       const cond = bp.nodes.find(n => n.type === 'condenser')!
       const altar = bp.nodes.find(n => n.type === 'altar')
       const node = (id: string, type: string, cfg?: Record<string, number>, design?: string) => { bp.nodes.push({ id, type, cfg, design, x: 0, y: 0 }); return id }
-      const link = (from: string, fromPort: string, to: string, toPort = 'in') => bp.links.push({ id: `audit-${bp.links.length}`, from, fromPort, to, toPort })
+      const usedLinks = new Set(bp.links.map(l => l.id))
+      let linkSequence = 0
+      const link = (from: string, fromPort: string, to: string, toPort = 'in') => {
+        let id: string
+        do { id = `audit-${linkSequence++}` } while (usedLinks.has(id))
+        usedLinks.add(id); bp.links.push({ id, from, fromPort, to, toPort })
+      }
       const bottleneck = g.state.ward >= 4 && !g.unityDesignOk()
         || g.state.ward >= 5 && !g.hasResearch('r.ley2')
         || g.state.ward >= 6 && (!g.hasResearch('r.itri') || Boolean(g.state.flags['sim.albumNeedResearch']))
-      const insightShare = altar ? allocate && bottleneck ? 0.65 : 0.08 : 0
+      const goal = R.research.all().filter(r => ['form', 'system'].includes(r.branch) && g.researchReady(r.id))
+        .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
+      const cost = goal ? g.researchCost(goal.id) : {}
+      const insightPending = cost.insight?.gt(g.state.res.insight)
+      const insightShare = altar ? allocate && (bottleneck || insightPending) ? 0.65 : 0.08 : 0
       const fork = node('audit-main', 'splitter', { n: 3, w1: 1 - bank - insightShare, w2: insightShare, w3: bank })
       link(fork, 'o1', cond.id)
       if (altar) link(fork, 'o2', altar.id)
@@ -112,38 +127,91 @@ export function expertPolicy({ bank = 0.1, amplifiers = true, mixedSupply = true
         }
       }
       let input = fork
-      if (amp) {
+      if (amp && role === 'main') {
         const last = eligible[eligible.length - 1]
         const an = bp.nodes.find(n => n.id === last.id)!
         an.design = amp
         input = an.id; link(an.id, 'out', fork)
       }
-      for (const n of eligible.slice(0, eligible.length - (amp ? 1 : 0))) {
+      for (const n of eligible.slice(0, eligible.length - (amp && role === 'main' ? 1 : 0))) {
         const actual = bp.nodes.find(x => x.id === n.id)!
         if (mixedDoc && n.id === eligible[0].id) actual.design = mixedDoc.id
         const ports = R.nodes.must('sigil').ports(actual, g.nodeEnv(actual))
         for (const p of ports) link(n.id, p.id, input)
       }
+      if (amp && role === 'aether') {
+        const last = aetherNodes[aetherNodes.length - 1]
+        bp.links = bp.links.filter(l => !aetherNodes.some(n => n.id === l.from))
+        bp.nodes.find(n => n.id === last.id)!.design = amp
+        link(last.id, 'out', cond.id)
+        for (const n of aetherNodes.slice(0, -1)) {
+          const ports = R.nodes.must('sigil').ports(n, g.nodeEnv(n))
+          for (const p of ports) link(n.id, p.id, p.id === 'aether' ? last.id : cond.id)
+        }
+      }
       return bp
     }
     // Search a discrete choice by actual delivered rates, not by the amplifier multiplier alone.
-    if (g.state.life.playTime >= nextSearch) {
+    const searchGoal = R.research.all().filter(r => ['form', 'system'].includes(r.branch) && g.researchReady(r.id))
+      .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
+    const searchCost = searchGoal ? g.researchCost(searchGoal.id) : {}
+    const searchKey = `${searchGoal?.id}:${Object.entries(searchCost).filter(([id, amount]) => amount.gt(g.state.res[id] ?? 0)).map(([id]) => id).join(',')}:${eligible.length}:${aetherNodes.length}:${g.state.ward}`
+    if (g.state.life.playTime >= nextSearch || searchKey !== lastGoal) {
+      lastGoal = searchKey
       nextSearch = g.state.life.playTime + 600
-      let value = g.state.res.mana.mul(0)
+      let value = -Infinity
+      let bestETA = Infinity
       bestAmp = ''
-      for (const amp of ['', ...(eligible.length > 1 ? amps : [])]) {
-        g.setBlueprint(make(amp))
+      const baseline = g.produce
+      const cost = searchCost
+      const hasDeficit = Object.entries(cost).some(([id, amount]) => amount.gt(g.state.res[id] ?? 0))
+      const choices = [{ amp: '', role: 'main' as const },
+        ...(eligible.length > 1 ? amps.map(amp => ({ amp, role: 'main' as const })) : []),
+        ...(aetherNodes.length > 1 ? amps.map(amp => ({ amp, role: 'aether' as const })) : [])]
+      for (const { amp, role } of choices) {
+        g.setBlueprint(make(amp, role))
         const p = g.produce
-        const score = (p.mana ?? value).add(p.insight ?? 0)
-        if (score.gt(value)) { value = score; bestAmp = amp }
+        // Compare relative delivery in each currency, weighted toward outstanding goals.
+        // Summing raw mana and insight would depend on the arbitrary unit denomination.
+        const score = ['mana', 'insight', 'aether'].reduce((sum, id) => sum +
+          (p[id]?.div(baseline[id]?.max(1) ?? 1).toNumber() ?? 0) *
+          (cost[id]?.gt(g.state.res[id] ?? 0) ? 1 : .1), 0)
+        const eta = hasDeficit ? g.timeToAfford(cost) : 0
+        const tie = eta === bestETA || Math.abs(eta - bestETA) < 1e-6
+        if (eta < bestETA - 1e-6 || tie && score > value) { bestETA = eta; value = score; bestAmp = amp; bestRole = role }
       }
     }
-    if (eligible.length < 2) bestAmp = ''
-    const bp = make(bestAmp)
+    if ((bestRole === 'main' ? eligible : aetherNodes).length < 2) bestAmp = ''
+    const bp = make(bestAmp, bestRole)
     g.setBlueprint(bp)
     if (g.leyOpen()) {
       const lay = bestLayout(Math.floor(g.stats.get('ley.lines')), bp.nodes.length)
-      if (lay) g.setLey({ pos: Object.fromEntries(bp.nodes.map((n, i) => [n.id, lay.pts[i]])), lines: lay.lines })
+      if (lay) {
+        // Evaluate geometric sites first, then give the most productive nodes the strongest sites.
+        const sites = analyzeLey(lay.pts.map((p, i) => ({ id: String(i), ...p, gen: true })), lay.lines,
+          g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+        const orderedSites = lay.pts.map((p, i) => ({ p, mul: sites.mul[String(i)] ?? 1 }))
+          .sort((a, b) => b.mul - a.mul)
+        const goal = R.research.all().filter(r => ['form', 'system'].includes(r.branch) && g.researchReady(r.id))
+          .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
+        const cost = goal ? g.researchCost(goal.id) : {}, units = g.flowUnit()
+        const orderedNodes = bp.nodes.map(n => {
+          const env = g.nodeEnv(n)
+          const amplifier = env.analysis?.kind === 'amplifier' && g.stats.get('ley.lens') >= 1
+          if (env.analysis?.kind !== 'generator' && !amplifier) return { n, weight: 0 }
+          const r = amplifier ? Object.values(g.flow.nodes.get(n.id)?.out ?? {}).reduce((sum, f) => {
+            for (const [id, value] of Object.entries(f)) sum[id] = (sum[id] ?? 0) + value
+            return sum
+          }, {} as Record<string, number>) : generatorRates({ ...env, ley: 1 })
+          const ordinary = Object.entries(r).reduce((sum, [id, value]) => id === 'aether' ? sum : sum + value * (R.resources.get(id)?.condense ?? 0), 0)
+          const aether = units.aetherUnit.mul(r.aether ?? 0).div(g.rate('aether').max(1)).toNumber()
+          const mana = units.unit.mul(ordinary).mul(g.stats.getD('condense.mul')).div(g.rate('mana').max(1)).toNumber()
+          const marginal = amplifier ? Math.max(0, (env.analysis!.m - 1) / env.analysis!.m) : 1
+          return { n, weight: marginal * (aether * (cost.aether?.gt(g.state.res.aether) ? 1 : .1) + mana * .1) }
+        })
+          .sort((a, b) => b.weight - a.weight)
+        g.setLey({ pos: Object.fromEntries(orderedNodes.map(({ n }, i) => [n.id, orderedSites[i].p])), lines: lay.lines })
+      }
     }
     if (g.state.ward >= 2 && g.state.life.playTime - lastTrial >= 1800) {
       lastTrial = g.state.life.playTime

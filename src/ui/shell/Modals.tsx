@@ -8,13 +8,14 @@ import { exportDesign, exportSave, importDesign, importSave } from '../../core/s
 import { Game } from '../../core/economy/game'
 import { t } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, replaceGame, saveNow, saveSlotName, type OfflineReport } from '../runtime'
-import { useUI, type Settings } from '../store'
+import { useUI, useTicker, type Settings } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
 import { SaveSlotsPanel } from './SaveSlots'
 import { SpeedrunPanel } from './Speedrun'
+import { PrestigeForecast } from './PrestigeForecast'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
@@ -257,11 +258,17 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
 }
 
 function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof useUI.getState>['modal']>, { kind: 'confirm' }>; onClose: () => void }) {
+  useTicker(4)
   const [quiet, setQuiet] = useState(false)
   const setSettings = useUI(x => x.setSettings)
+  const nf = useUI(x => x.settings.numberFormat)
+  const preview = m.prestige ? game.prestigePreview(m.prestige) : undefined
+  const params = preview ? { ...m.params, n: fmt(preview.gain, nf) } : m.params
+  const can = !m.prestige || (m.prestige === 'reforge' ? game.canReforge() : m.prestige === 'ascend' ? game.canAscend() : game.canUnify())
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
-      <p className="confirm-body"><GlossaryText>{t(m.bodyKey, m.params)}</GlossaryText></p>
+      <p className="confirm-body"><GlossaryText>{t(m.bodyKey, params)}</GlossaryText></p>
+      {m.prestige && <PrestigeForecast layer={m.prestige} />}
       <div className="modal-acts">
         {m.suppress && (
           <label className="check" onClick={() => { setQuiet(!quiet); sfx('toggle') }}>
@@ -270,7 +277,7 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
           </label>
         )}
         <button className="btn ghost" onClick={onClose}>{t('common.back')}</button>
-        <button className={`btn ${m.danger ? 'danger' : 'primary'}`} onClick={() => { if (m.suppress && quiet) setSettings({ [m.suppress]: false }); onClose(); m.onConfirm() }}>{t(m.confirmKey, m.params)}</button>
+        <button className={`btn ${m.danger ? 'danger' : 'primary'}`} disabled={!can} onClick={() => { if (m.suppress && quiet) setSettings({ [m.suppress]: false }); onClose(); m.onConfirm() }}>{t(m.confirmKey, params)}</button>
       </div>
     </Shell>
   )

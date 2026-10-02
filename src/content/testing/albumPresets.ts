@@ -26,7 +26,10 @@ export function fillTestAlbum(g: Game): void {
   g.invalidate()
   for (const work of graduationSamples(Number(child.slice(1)))) {
     const id = design(String(work.slot), work.name, copy(work.doc))
-    if (!enshrine(g, id, work.slot)) throw new Error(`Invalid test album preset: ${work.name}: ${albumCheck(g, id, work.slot)?.reqs.filter(r => !r.ok).map(r => r.key).join(', ')}`)
+    for (let stage = 1; stage <= 3; stage++) {
+      if (!enshrine(g, id, work.slot)) throw new Error(`Invalid test album preset: ${work.name}: ${albumCheck(g, id, work.slot)?.reqs.filter(r => !r.ok).map(r => r.key).join(', ')}`)
+      if (g.state.album.find(e => e.slot === work.slot)?.stage === 3) break
+    }
   }
   if (!endingReached(g.state.album)) throw new Error('Test album did not reach the ending')
 }

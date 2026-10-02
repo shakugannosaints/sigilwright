@@ -206,10 +206,10 @@ describe('chapter VI · album', () => {
     expect(h.state.album.filter(e => e.slot === undefined)).toHaveLength(6)
     expect(h.state.flags.ending).toBe(1)
   })
-  it('gates each assignment by its own seal mark rather than submission order', () => {
+  it('keeps slots already unlocked in legacy saves', () => {
     const { g, works } = portfolio()
     g.state.life.sealTotal = new Decimal(0)
-    expect(albumCheck(g, works[4].did, 4)!.reqs.find(r => r.key === 'album.req.slot')?.ok).toBe(false)
+    expect(albumCheck(g, works[4].did, 4)!.reqs.find(r => r.key === 'album.req.slot')?.ok).toBe(true)
     expect(enshrine(g, works[1].did, 1)).toBe(true)
     expect(enshrine(g, works[0].did, 0)).toBe(true)
   })
@@ -227,16 +227,22 @@ describe('chapter VI · album', () => {
 })
 
 describe('album slots', () => {
-  it('open one by one with lifetime seals', () => {
+  it('opens graduation slots through research, and free slots after graduation', () => {
     const s = newState(); s.ward = 6
     const g = new Game(s)
     expect(albumSlotsOpen(g)).toBe(3)
     const marks = BAL.ch6.album.slotSeals
     g.state.life.sealTotal = new Decimal(marks[3])
-    expect(albumSlotsOpen(g)).toBe(4)
+    expect(albumSlotsOpen(g)).toBe(3)
     g.state.life.sealTotal = new Decimal(marks[6])
+    expect(albumSlotsOpen(g)).toBe(3)
+    g.state.research.push(...[3, 4, 5, 6].map(i => `r.album.${i}.1`))
+    for (const i of [3, 4, 5, 6]) g.state.researchLv[`r.album.${i}.1`] = BAL.ch6.album.researchLevels
     expect(albumSlotsOpen(g)).toBe(7)
     g.state.life.sealTotal = new Decimal(marks[11])
+    expect(albumSlotsOpen(g)).toBe(7)
+    g.state.flags.ending = 1
+    g.state.life.sealTotal = new Decimal(0)
     expect(albumSlotsOpen(g)).toBe(12)
     expect(marks.length).toBe(BAL.ch6.album.slots)
   })

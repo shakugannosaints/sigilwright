@@ -22,7 +22,7 @@ export function powerGain(amount: Decimal, threshold: number, power: number, fac
   for (const f of factors) raw = raw.mul(f)
   if (!raw.isFinite() || !raw.gt(0)) return new Decimal(0)
   // Layered values no longer retain individual integer units.
-  if (power !== 0.75 || raw.layer !== 0) return raw.floor()
+  if (![0.25, 0.75].includes(power) || raw.layer !== 0) return raw.floor()
 
   const value = raw.toNumber()
   // Decimal.pow uses logarithms. Around an integer, its last few bits can fall on either side.
@@ -35,8 +35,9 @@ export function powerGain(amount: Decimal, threshold: number, power: number, fac
   const [crowns, cost, ...muls] = inputs as Ratio[]
   const mul = muls.reduce((a, b) => ({ n: a.n * b.n, d: a.d * b.d }), { n: 1n, d: 1n })
   // y = (C/T)^(3/4) M; k <= y iff k^4 (C.den T.num)^3 M.den^4 <= (C.num T.den)^3 M.num^4.
-  const numerator = (crowns.n * cost.d) ** 3n * mul.n ** 4n
-  const denominator = (crowns.d * cost.n) ** 3n * mul.d ** 4n
+  const p = power === 0.25 ? 1n : 3n
+  const numerator = (crowns.n * cost.d) ** p * mul.n ** 4n
+  const denominator = (crowns.d * cost.n) ** p * mul.d ** 4n
   let lo = 0n, hi = 1n << 53n
   while (lo + 1n < hi) {
     const mid = (lo + hi) / 2n

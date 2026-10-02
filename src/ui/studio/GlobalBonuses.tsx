@@ -27,7 +27,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const nf = useUI(s => s.settings.numberFormat)
   const focusCodex = useUI(s => s.focusCodex)
   const trial = useStudio(s => s.trial)
-  const stats = ['output.mul', 'k', ...ELEMENTS.map(e => `${e}.mul`), 'ampT.mul']
+  const stats = ['output.mul', 'k', ...ELEMENTS.map(e => `${e}.mul`), 'ampT.mul', 'condense.mul', 'insight.mul', 'stardust.mul', 'crown.mul', 'seal.mul']
   const conditions = ['capacity', 'precision', 'symCap', 'junctionCap', 'sub.depth', 'slots', 'precision.keep', 'ins.slots', 'ins.cap', 'ins.a', 'ins.p', 'ins.capRatio', 'ley.lines', 'ley.tol', 'ley.lens'].filter(id => R.stats.has(id))
   const tunes = game.stats.modifiers().filter(m => m.stat.startsWith('tune.'))
   const trialDef = trial ? R.trials.get(trial) : undefined

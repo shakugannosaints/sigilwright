@@ -1,5 +1,6 @@
 import Decimal from 'break_eternity.js'
 import type { Blueprint } from '../graph/types'
+import { ECONOMY_VERSION } from './state'
 
 export type SaveMode = 'normal' | 'speedrun'
 export type SpeedrunSource = 'player' | 'automation' | 'system'
@@ -8,10 +9,10 @@ export type SpeedrunActionType = 'start' | 'upgrade' | 'research' | 'star' | 're
   'blueprint' | 'ley' | 'trial' | 'album' | 'album-remove' | 'discovery' | 'familiar' | 'automation' | 'pin' | 'ending' | 'import' | 'test-tool'
 export interface SpeedrunAction { type: SpeedrunActionType; data: Record<string, unknown> }
 export interface SpeedrunStep { seq: number; at: number; ward: number; source: SpeedrunSource; actions: SpeedrunAction[] }
-export interface SpeedrunState { version: 1; elapsed: number; finishedAt?: number; steps: SpeedrunStep[] }
+export interface SpeedrunState { version: 1; economyVersion?: number; elapsed: number; finishedAt?: number; steps: SpeedrunStep[] }
 
 export function newSpeedrun(): SpeedrunState {
-  return { version: 1, elapsed: 0, steps: [{ seq: 1, at: 0, ward: 1, source: 'system', actions: [{ type: 'start', data: {} }] }] }
+  return { version: 1, economyVersion: ECONOMY_VERSION, elapsed: 0, steps: [{ seq: 1, at: 0, ward: 1, source: 'system', actions: [{ type: 'start', data: {} }] }] }
 }
 
 /** Keep every completed operation; batches represent a single bulk purchase or automation pass. */

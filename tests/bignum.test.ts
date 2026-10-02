@@ -19,6 +19,8 @@ const endgame = () => new Game(deserialize(readFileSync('tests/fixtures/sim/ch6_
 
 /** Pushes the levelled multipliers of a real end-game save far past the plain-number range. */
 function overdrive(g: Game, L: number): Game {
+  // This test isolates Decimal integration and manual purchasing from auto-buyers.
+  for (const id of Object.keys(g.state.familiars)) g.state.familiars[id] = false
   for (const id of ['u.ink2', 'u.condense', 'u.insight', 'u.ampT', 'f.fire']) g.state.upgrades[id] = L
   g.invalidate('stats')
   return g

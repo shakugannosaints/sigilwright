@@ -5,6 +5,8 @@ import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { BAL } from './balance'
 import { FMT } from './research'
 import { designIdentities } from '../../core/sigil/sub-contract'
+import { mulPow } from '../../core/stats/stats'
+import { mulText } from '../../core/math/format'
 
 // Chapter VI: seven method assignments and five free works. Submission certifies a frozen
 // snapshot's geometric quality and the assigned method's contribution in the root design.
@@ -75,9 +77,32 @@ export const GRADUATION_TASKS = [
   { id: 'yantra', rules: ['st.concur', 'st.bindu'], named: 'named.yantra' },
 ] as const
 
-export const albumThreshold = (slot: number) => C6.album.graduationP[slot] ?? C6.album.p0 * C6.album.pg ** slot
-export const graduationCount = (album: AlbumEntry[]) => GRADUATION_TASKS.filter((_, slot) => album.some(e => e.slot === slot)).length
+for (let slot = 0; slot < GRADUATION_TASKS.length; slot++) for (let stage = 1; stage <= 3; stage++) {
+  const id = `r.album.${slot}.${stage}`
+  defineResearch({ id, branch: 'system', nameKey: `rs.album.${slot}.${stage}`, descKey: 'rs.album.desc', icon: 'album', tier: T6,
+    cost: { insight: C6.album.researchBase * C6.album.researchGrowth ** (slot * 3 + stage - 1),
+      aether: C6.album.researchAether * C6.album.researchAetherGrowth ** (slot * 3 + stage - 1) },
+    levels: C6.album.researchLevels, growth: C6.album.researchLevelGrowth,
+    modsAt: level => ['output.mul', 'aether.mul', 'seal.mul'].flatMap(stat => mulPow(stat, C6.album.researchEffect, level, id)),
+    show: level => ({ cur: mulText(C6.album.researchEffect, level), next: mulText(C6.album.researchEffect, level + 1) }),
+    requires: stage > 1 ? [`r.album.${slot}.${stage - 1}`] : slot >= 3 ? [`r.album.${slot - 1}.3`] : [],
+    requiresFlag: stage > 1 ? `album.${slot}.${stage - 1}` : slot === 3 ? 'album.first3' : slot > 3 ? `album.${slot - 1}.3` : undefined,
+    unlocks: {}, col: 8 + slot, row: stage,
+  })
+}
+
+export const albumThreshold = (slot: number, stage = 3) => (C6.album.graduationP[slot] ?? C6.album.p0 * C6.album.pg ** slot) * (C6.album.stageRatios[stage - 1] ?? 1)
+export const graduationCount = (album: AlbumEntry[]) => GRADUATION_TASKS.filter((_, slot) => album.some(e => e.slot === slot && (e.stage ?? 3) >= 3)).length
 export const albumSlot = (album: AlbumEntry[], slot: number) => album.find(e => e.slot === slot)
+export const albumNextStage = (g: Game, slot: number) => {
+  if (slot >= GRADUATION_TASKS.length) return 3
+  if (slot < g.state.legacyAlbumSlots) return 3
+  const entry = albumSlot(g.state.album, slot)
+  if (entry) return Math.min(3, (entry.stage ?? 3) + 1)
+  // Recognition survives removal of the frozen snapshot; replacing it restores
+  // the recognized grade and never farms the permanent grade reward.
+  return [3, 2, 1].find(stage => g.state.flags[`album.${slot}.${stage}`]) ?? 1
+}
 
 /** Fraction of final core quality gained through these root-level multipliers. Child-only
  * rules cannot satisfy the assignment; decoration on a negligible core cannot carry it. */
@@ -98,6 +123,7 @@ export interface AlbumCheck {
   named: string[]
   slot: number
   methodShare: number
+  stage: number
   /** Existing snapshots of the same source or equivalent geometry. */
   clash: AlbumEntry[]
   replaces?: AlbumEntry
@@ -106,8 +132,14 @@ export interface AlbumCheck {
 
 /** Album slots open so far: every slot whose lifetime-seal mark has been reached. */
 export function albumSlotsOpen(g: Game): number {
-  const total = g.state.life.sealTotal
-  return C6.album.slotSeals.filter(v => total.gte(v)).length
+  if (!albumOpen(g)) return 0
+  let count = 3
+  for (let slot = 3; slot < GRADUATION_TASKS.length; slot++) {
+    if (!g.researchMaxed(`r.album.${slot}.1`)) break
+    count++
+  }
+  if (g.state.flags.ending) count = C6.album.slots
+  return Math.max(count, g.state.legacyAlbumSlots)
 }
 
 export function albumCheck(g: Game, did: string, requestedSlot?: number): AlbumCheck | null {
@@ -121,7 +153,8 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number): AlbumC
   const replaces = albumSlot(g.state.album, slot)
   const legacy = g.state.album.find(e => e.did === did && e.slot === undefined)
   const others = g.state.album.filter(e => e !== replaces && e !== legacy)
-  const need = albumThreshold(slot)
+  const stage = albumNextStage(g, slot)
+  const need = albumThreshold(slot, stage)
   // Compare resolved content, including equivalent child aliases; shape IDs and names are irrelevant.
   const ids = designIdentities({ ...g.state.designs, 'd-1': { doc: d.doc },
     ...Object.fromEntries(others.map((e, i) => [`d${-2 - i}`, { doc: e.doc }])) })
@@ -135,10 +168,14 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number): AlbumC
     { key: 'album.req.distinct', params: {}, ok: clash.length === 0 },
     { key: 'album.req.slot', params: { n: albumSlotsOpen(g) }, ok: Number.isInteger(slot) && slot >= 0 && slot < albumSlotsOpen(g) },
   ]
-  if (task) reqs.splice(2, 0, { key: 'album.req.method', params: { method: `album.task.${task.id}`, n: Math.round(C6.album.methodShare * 100) }, ok: methodShare + 1e-10 >= C6.album.methodShare })
-  if (task && 'named' in task) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: a.named.some(n => n.id === task.named) })
-  if (replaces) reqs.push({ key: 'album.req.better', params: { n: Math.ceil(replaces.P) }, ok: P > replaces.P })
-  return { ok: reqs.every(r => r.ok), P, need, sig, named: a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id), clash, replaces, slot, methodShare, reqs }
+  if (task) {
+    const share = C6.album.stageShares[stage - 1]
+    reqs.splice(2, 0, { key: 'album.req.method', params: { method: `album.task.${task.id}`, n: Math.round(share * 100) }, ok: methodShare + 1e-10 >= share })
+    reqs.push({ key: 'album.req.research', params: { n: stage }, ok: slot < g.state.legacyAlbumSlots || g.researchMaxed(`r.album.${slot}.${stage}`) })
+  }
+  if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: a.named.some(n => n.id === task.named) })
+  if (replaces && stage <= (replaces.stage ?? 3)) reqs.push({ key: 'album.req.better', params: { n: Math.ceil(replaces.P) }, ok: P > replaces.P })
+  return { ok: reqs.every(r => r.ok), P, need, sig, named: a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id), clash, replaces, slot, methodShare, stage, reqs }
 }
 
 export function enshrine(g: Game, did: string, slot?: number): boolean {
@@ -149,10 +186,12 @@ export function enshrine(g: Game, did: string, slot?: number): boolean {
   const entry: AlbumEntry = {
     id: c.replaces?.id ?? `w${Date.now().toString(36)}${g.state.album.length}`, did, name: d.name,
     doc: JSON.parse(JSON.stringify(d.doc)) as SigilDoc, P: c.P, sig: c.sig, named: c.named, at: g.state.life.playTime,
-    slot: c.slot, methodShare: c.methodShare,
+    slot: c.slot, methodShare: c.methodShare, stage: c.stage,
   }
   const kept = g.state.album.filter(e => !(e.slot === undefined && e.did === did))
   g.state.album = c.replaces ? kept.map(e => (e === c.replaces ? entry : e)) : [...kept, entry]
+  if (c.slot < GRADUATION_TASKS.length) for (let stage = 1; stage <= c.stage; stage++) g.state.flags[`album.${c.slot}.${stage}`] = 1
+  if (GRADUATION_TASKS.slice(0, 3).every((_, slot) => g.state.flags[`album.${slot}.3`])) g.state.flags['album.first3'] = 1
   g.recordAction('album', { id: entry.id, did, name: entry.name, slot: entry.slot, P: entry.P, entry, replaces: Boolean(c.replaces) })
   g.invalidate()
   g.bus.emit('album:enshrine', { id: entry.id })
@@ -187,5 +226,15 @@ Game.modHooks.push(g => {
   return [
     { stat: 'output.mul', op: 'mul', value: m, source: 'album' },
     { stat: 'seal.mul', op: 'mul', value: m, source: 'album' },
+  ]
+})
+
+// Review rewards are permanent and cannot be farmed by removing, replacing or renaming works.
+Game.modHooks.push(g => {
+  const stages = Object.keys(g.state.flags).filter(id => /^album\.[0-6]\.[1-3]$/.test(id) && g.state.flags[id]).length
+  return [
+    { stat: 'output.mul', op: 'mul', value: C6.album.stageOutput, exp: stages, source: 'album.reviews' },
+    { stat: 'seal.mul', op: 'mul', value: C6.album.stageSeal, exp: stages, source: 'album.reviews' },
+    { stat: 'aether.mul', op: 'mul', value: C6.album.stageAether, exp: stages, source: 'album.reviews' },
   ]
 })

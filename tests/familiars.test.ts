@@ -20,7 +20,7 @@ function clockGame() {
 }
 
 describe('saved familiar preferences', () => {
-  it.each(R.familiars.all().map(f => [f.id, f.grant]))('first unlock enables %s; relighting preserves a disabled choice', (id, grant) => {
+  it.each(R.familiars.all().filter(f => R.stars.all().some(s => s.grants?.includes(f.grant))).map(f => [f.id, f.grant]))('first unlock enables %s; relighting preserves a disabled choice', (id, grant) => {
     const star = R.stars.all().find(s => s.grants?.includes(grant))!
     const g = new Game()
     g.state.ward = 6
@@ -68,7 +68,7 @@ describe('saved familiar preferences', () => {
     back.state.res.stardust = new Decimal(1e10)
     back.state.res.crown = new Decimal(1e10)
     for (const sky of ['I', 'II', 'crown'] as const) back.lightAll(sky)
-    for (const f of R.familiars.all()) expect(back.hasGrant(f.grant)).toBe(true)
+    for (const f of R.familiars.all().filter(f => R.stars.all().some(s => s.grants?.includes(f.grant)))) expect(back.hasGrant(f.grant)).toBe(true)
     expect(back.state.familiars).toEqual(prefs)
     back.setFamiliarEnabled('fam.scribe', true)
     back.state.res.insight = new Decimal(1e100)

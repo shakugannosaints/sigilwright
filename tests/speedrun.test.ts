@@ -5,6 +5,7 @@ import '../src/content'
 import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
+import { BAL } from '../src/content/economy/balance'
 import { newSpeedrun, speedrunTime } from '../src/core/economy/speedrun'
 import { deserialize, exportSave, importSave, serialize } from '../src/core/save/save'
 import { SaveSlots, saveSlotKey } from '../src/core/save/slots'
@@ -69,7 +70,7 @@ describe('speedrun operations and persistence', () => {
     togglePin(g, 'r.hex')
     expect(steps(g).slice(n).map(s => s.actions[0].type)).toEqual(['familiar', 'automation', 'pin'])
     g.tick(5)
-    g.state.run.manaTotal = new Decimal(1e8)
+    g.state.run.manaTotal = new Decimal(BAL.reforge.threshold)
     expect(g.reforge().gt(0)).toBe(true)
     expect(last(g).actions[0].type).toBe('reforge')
     expect(g.state.speedrun!.elapsed).toBe(5)

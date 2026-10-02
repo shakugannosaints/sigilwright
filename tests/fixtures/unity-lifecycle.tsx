@@ -6,7 +6,6 @@ import { Game } from '../../src/core/economy/game'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc } from '../../src/core/sigil/types'
 import { serialize, deserialize } from '../../src/core/save/save'
-import { BAL } from '../../src/content/economy/balance'
 import { ascendManaCost } from '../../src/content/economy/chapter2'
 import { game, onGameReplaced, replaceGame } from '../../src/ui/runtime'
 import { useGameChange, useTicker, useUI } from '../../src/ui/store'
@@ -51,10 +50,7 @@ function prepare(target: number) {
   restore()
   const extra = target - game.state.life.crownTotal.toNumber()
   if (extra <= 0) return
-  const base = Math.ceil(extra / game.crownCurveFactor())
-  const surplus = ((base + 0.5) / game.stats.get('crown.mul')) ** (1 / BAL.ch2.ascend.pow)
-    - Math.log10(BAL.ch2.ascend.threshold) + BAL.ch2.ascend.offset
-  game.state.run.manaTotal = ascendManaCost(game.state.life.crownTotal).mul(Decimal.pow(10, surplus))
+  game.state.run.manaTotal = ascendManaCost(game.state.life.crownTotal).mul(new Decimal(extra + 0.5).div(game.stats.getD('crown.mul')).div(game.crownCurveFactor()).pow(4))
   if (!game.ascend().gt(0)) throw new Error('ascension did not earn crowns')
   restore()
 }

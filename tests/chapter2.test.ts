@@ -103,6 +103,7 @@ describe('ward, trials and ascension', () => {
     const g = new Game(newState())
     expect(g.canAdvanceWard()).toBe(false)
     g.state.stars = firstSky().slice(0, BAL.ch2.ward.stars)
+    g.state.research.push(...R.research.all().filter(r => r.id.startsWith('r.course.1.')).map(r => r.id))
     let d = poly(emptyDoc(), 'tri', 0, 0, 1)
     d = poly(d, 'tri', 0, 0, 1, -P / 2)
     g.createDesign('x', d)
@@ -138,18 +139,17 @@ describe('ward, trials and ascension', () => {
     const g = new Game(newState())
     g.state.ward = 2
     g.state.stars = [...firstSky(), ...R.stars.all().filter(s => s.sky === 'II').map(s => s.id), 'c.hand']
-    const logM = BAL.ch2.ascend.offset + 3
-    g.state.run.manaTotal = Decimal.pow(10, logM)
+    g.state.run.manaTotal = new Decimal(BAL.ch2.ascend.threshold).mul(256)
     g.state.res.stardust = new Decimal(500)
     g.state.research = ['r.square', 'r.d.incircle']
     g.state.researchLv = { 'r.d.incircle': 3 }
     g.invalidate('stats')
     expect(g.canAscend()).toBe(true)
     const gain = g.ascend()
-    expect(gain.toNumber()).toBe(Math.floor((logM - BAL.ch2.ascend.offset) ** BAL.ch2.ascend.pow))
+    expect(gain.toNumber()).toBe(4)
     expect(g.state.res.crown.toNumber()).toBe(gain.toNumber())
-    expect(g.state.stars).toEqual(['c.hand'])
-    expect(g.state.research).toEqual(['r.square'])
+    expect(g.state.stars).toEqual([...firstSky(), 'c.hand'])
+    expect(g.state.research).toEqual(['r.square', 'r.d.incircle'])
     expect(g.state.ward).toBe(2)
     expect(g.state.res.stardust.toNumber()).toBe(0)
     const back = deserialize(serialize(g.state))
@@ -160,8 +160,8 @@ describe('ward, trials and ascension', () => {
   it('reforge keeps crown', () => {
     const g = new Game(newState())
     g.state.res.crown = new Decimal(7)
-    g.state.run.manaTotal = new Decimal(1e7)
-    g.state.res.mana = new Decimal(1e7)
+    g.state.run.manaTotal = new Decimal(BAL.reforge.threshold)
+    g.state.res.mana = new Decimal(BAL.reforge.threshold)
     expect(g.reforge().toNumber()).toBeGreaterThan(0)
     expect(g.state.res.crown.toNumber()).toBe(7)
   })

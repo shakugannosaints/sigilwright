@@ -201,7 +201,7 @@ function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
   )
 }
 
-function FamiliarOption({ option, labelKey }: { option: keyof GameState['automation']; labelKey: string }) {
+function FamiliarOption({ option, labelKey }: { option: 'clockProtectAscend' | 'scribeOnlyKnown'; labelKey: string }) {
   return (
     <Tip content={<TipBody title={t(labelKey)} body={t(`${labelKey}.help`)} />}>
       <label className="up-fam-option">
@@ -214,6 +214,32 @@ function FamiliarOption({ option, labelKey }: { option: keyof GameState['automat
 }
 
 const QTYS: BuyQty[] = [1, 10, 100, 'max']
+function AutomationTargets() {
+  const options = game.state.automation
+  const reset = (layer: 'ascend' | 'unity') => {
+    const key: keyof GameState['automation'] = layer === 'ascend' ? 'ascendTarget' : 'unityTarget'
+    const gainKey = layer === 'ascend' ? 'ascendGain' : 'unityGain'
+    const currency = layer === 'ascend' ? 'crown' : 'seal'
+    if (!game.hasGrant(`familiar.${layer}`)) return null
+    return <div className="up-auto-target" key={layer}>
+      <label>{t(`auto.${layer}.target`)}<select value={options[key] as string} onChange={e => game.setAutomation({ [key]: e.target.value })}>
+        <option value="">{t('auto.growth')}</option>
+        {R.upgrades.all().filter(u => u.currency === currency && u.visible(game.state) && !game.upgradeMaxed(u.id)).map(u => <option key={u.id} value={u.id}>{t(u.nameKey)}</option>)}
+        <option value="gain">{t('auto.gain')}</option>
+      </select></label>
+      {options[key] === 'gain' && <input aria-label={t('auto.gain')} type="number" min={1} value={options[gainKey]} onChange={e => { const v = Number(e.target.value); if (v >= 1 && Number.isFinite(v)) game.setAutomation({ [gainKey]: v }) }} />}
+    </div>
+  }
+  return <div className="up-auto-targets">
+    <label className="up-auto-target">{t('auto.protect')}<select value={options.target} onChange={e => game.setAutomation({ target: e.target.value })}>
+      <option value="">{t('auto.protect.pinned')}</option>
+      {R.research.all().filter(r => game.researchReady(r.id)).map(r => <option key={r.id} value={r.id}>{t(r.nameKey)}</option>)}
+      {R.upgrades.all().filter(u => u.visible(game.state) && !game.upgradeMaxed(u.id)).map(u => <option key={u.id} value={u.id}>{t(u.nameKey)}</option>)}
+    </select></label>
+    {reset('ascend')}{reset('unity')}
+  </div>
+}
+
 function BuyBar({ ids }: { ids: string[] }) {
   const qty = useUI(s => s.settings.buyQty)
   const setSettings = useUI(s => s.setSettings)
@@ -241,7 +267,7 @@ function BuyBar({ ids }: { ids: string[] }) {
 export function Upgrades() {
   useTicker(4)
   useGameChange()
-  type G = 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite'
+  type G = 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite' | 'crown' | 'law'
   const [tab, setTab] = useState<G>('workshop')
   const visible = R.upgrades.all().filter(u => u.visible(game.state)).sort((a, b) => a.order - b.order)
   const groups: Record<G, typeof visible> = {
@@ -250,8 +276,10 @@ export function Upgrades() {
     forge: visible.filter(u => u.group === 'forge'),
     aether: visible.filter(u => u.group === 'aether'),
     rewrite: visible.filter(u => u.group === 'rewrite'),
+    crown: visible.filter(u => u.group === 'crown'),
+    law: visible.filter(u => u.group === 'law'),
   }
-  const tabs = (['workshop', 'element', 'forge', 'aether', 'rewrite'] as G[]).filter(g => g === 'workshop' || groups[g].length > 0)
+  const tabs = (['workshop', 'element', 'forge', 'aether', 'crown', 'law', 'rewrite'] as G[]).filter(g => g === 'workshop' || groups[g].length > 0)
   const cur: G = tabs.includes(tab) ? tab : 'workshop'
   const fams = R.familiars.all().filter(f => !f.upgrade && game.hasGrant(f.grant))
   return (
@@ -271,6 +299,7 @@ export function Upgrades() {
           {fams.map(f => <FamiliarButton key={f.id} id={f.id} wide />)}
           {game.hasGrant('familiar.clock') && <FamiliarOption option="clockProtectAscend" labelKey="fam.clock.protectAscend" />}
           {game.hasGrant('familiar.scribe') && <FamiliarOption option="scribeOnlyKnown" labelKey="fam.scribe.onlyKnown" />}
+          <AutomationTargets />
         </div>
       )}
     </aside>

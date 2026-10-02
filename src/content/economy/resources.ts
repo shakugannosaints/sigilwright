@@ -6,7 +6,7 @@ defineResource({ id: 'earth', nameKey: 'res.earth', glyph: '磐', color: '#BCC27
 defineResource({ id: 'water', nameKey: 'res.water', glyph: '潮', color: '#72A9E4', kind: 'element', element: 'water', condense: 2, resetOn: 'reforge' })
 defineResource({ id: 'wind', nameKey: 'res.wind', glyph: '岚', color: '#9FD9C8', kind: 'element', element: 'wind', condense: 2.5, resetOn: 'reforge' })
 defineResource({ id: 'insight', nameKey: 'res.insight', glyph: '灵', color: '#B9A9EE', kind: 'currency', resetOn: 'reforge' })
-defineResource({ id: 'stardust', nameKey: 'res.stardust', glyph: '星', color: '#EDE7D9', kind: 'prestige', resetOn: 'never' })
+defineResource({ id: 'stardust', nameKey: 'res.stardust', glyph: '星', color: '#EDE7D9', kind: 'prestige', resetOn: 'ascend' })
 
 // Base values of every tunable stat.
 defineStat({ id: 'capacity', base: 8, nameKey: 'stat.capacity' })

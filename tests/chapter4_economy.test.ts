@@ -25,7 +25,7 @@ const ward4 = () => {
   s.res.crown = new Decimal(50)
   s.res.stardust = new Decimal(1e30)
   s.res.aether = new Decimal(1e5)
-  s.stars = ['s.first', 's4.arc']
+  s.stars = ['s.dawn', 's4.arc']
   s.research = [...s.research, 'r.arc', 'r.d.stream']
   s.researchLv = { 'r.d.stream': 3 }
   s.upgrades = { 'rw.k': 1, 'a.k': 2 }
@@ -39,7 +39,7 @@ describe('chapter IV economy', () => {
     const w = g.nextWardTier()
     expect(w?.tier).toBe(4)
     const reqs = g.wardRequirements()
-    expect(reqs.map(r => r.key)).toEqual(['ward.req.crownTotal', 'ward.req.nested'])
+    expect(reqs.map(r => r.key)).toEqual(['ward.req.crownTotal', 'ward.req.nested', 'ward.req.course'])
     expect(g.skyOpen('IV')).toBe(false)
     g.state.ward = 4
     expect(g.skyOpen('IV')).toBe(true)
@@ -59,11 +59,11 @@ describe('chapter IV economy', () => {
     expect(s.res.stardust.toNumber()).toBe(0)
     expect(s.res.aether.toNumber()).toBe(0)
     expect(s.life.crownTotal.toNumber()).toBe(0)
-    expect(s.stars).toEqual([])
+    expect(s.stars).toEqual(['s.dawn'])
     expect(s.upgrades).toEqual({ 'rw.k': 1 })
     expect(s.research).toContain('r.arc')
-    expect(s.research).not.toContain('r.d.stream')
-    expect(s.researchLv).toEqual({})
+    expect(s.research).toContain('r.d.stream')
+    expect(s.researchLv).toEqual({ 'r.d.stream': 3 })
     expect(s.ward).toBe(4)
     // A second unity waits for new crowns.
     expect(g.canUnify()).toBe(false)
@@ -79,7 +79,7 @@ describe('chapter IV economy', () => {
     const g = new Game(s)
     g.bestCurveP = () => 1e4
     g.unify()
-    expect(g.state.stars).toEqual(['s.first'])
+    expect(g.state.stars).toEqual(['s.dawn'])
   })
   it('rewrites survive reforge and ascension', () => {
     const s = ward4()
@@ -142,12 +142,12 @@ describe('chapter IV economy', () => {
     expect(s.life.precisionBest).toBeCloseTo(low, 9)
     g.bestCurveP = () => 1e4
     g.unify()
-    expect(g.precision()).toBeGreaterThan(low)
+    expect(g.precision()).toBeCloseTo(low, 9)
     expect(R.upgrades.must('rw.fine').visible(g.state)).toBe(false)
     g.state.life.unities = 2
     expect(R.upgrades.must('rw.fine').visible(g.state)).toBe(true)
     g.state.upgrades['rw.fine'] = 1
     g.invalidate('stats')
-    expect(g.precision()).toBeCloseTo(low, 9)
+    expect(g.precision()).toBeCloseTo(low * 0.8, 9)
   })
 })

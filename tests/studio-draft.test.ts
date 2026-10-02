@@ -99,7 +99,7 @@ describe('editor design management and reforge shortcut', () => {
     expect(canvas().doc.ins?.text).toBe('ABC')
   })
   it('reforges through standard confirmation and stays in the blueprint', () => {
-    runtime.game.state.run.manaTotal = new Decimal(1e8)
+    runtime.game.state.run.manaTotal = new Decimal(1e10)
     ui.useUI.setState({ view: 'blueprint' })
     const gain = runtime.game.reforgeGain()
     const before = runtime.game.state.res.stardust

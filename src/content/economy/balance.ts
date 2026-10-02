@@ -3,6 +3,34 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  progression: {
+    // Fixed campaign stages: entering a chapter also accelerates every mastered lower layer.
+    output: [1, 1e2, 1e5, 1e9, 1e14, 1e20],
+    aether: [1, 1, 1, 10, 100, 1e4],
+    firstUnity: { output: 16, crown: 4 },
+    crown: {
+      force: { base: 1, growth: 32, effect: 4 },
+      dust: { base: 2, growth: 32, effect: 2 },
+      yield: { base: 4, growth: 64, effect: 2 },
+    },
+    law: {
+      force: { base: 1, growth: 32, effect: 4 },
+      crown: { base: 2, growth: 32, effect: 2 },
+      aether: { base: 2, growth: 32, effect: 2 },
+    },
+    bands: { every: 8, factor: 4 },
+    upgradeMilestone: { every: 10, effect: 2 },
+    courses: [
+      { chapter: 1, count: 4, base: 1e11, growth: 16, requires: 'r.amplifier' },
+      { chapter: 2, count: 8, base: 1e42, growth: 256, requires: 'r.fusion' },
+      { chapter: 3, count: 10, base: 1e65, growth: 8, requires: 'r.sub' },
+      { chapter: 4, count: 12, base: 1e105, growth: 8, requires: 'r.arc' },
+      { chapter: 5, count: 12, base: 1e145, growth: 8, requires: 'r.ley' },
+    ],
+    courseOutput: 4,
+    courseAether: { 3: { base: 1.5e12, growth: 2 }, 4: { base: 9e19, growth: 4 }, 5: { base: 5e28, growth: 8 } },
+    courseSeal: 4,
+  },
   // Upgrades: cost = base × growth^level; `eff` is the per-level effect.
   up: {
     ink: { base: 15, growth: 1.9, eff: 0.5 }, // output ×(1 + eff·L)
@@ -97,7 +125,7 @@ export const BAL = {
   } as Record<string, { levels: number; growth: number; cost: Record<string, number> }>,
   altar: { ratio: 0.15, perKind: 0.5 },
   altarUnlockMana: 40,
-  reforge: { threshold: 1e6, div: 1e5 },
+  reforge: { threshold: 1e9, div: 1e7 },
   /** Chapter II (ward tier II). */
   ch2: {
     condense: { steam: 4, magma: 3.5, thunder: 6, dust: 5 },
@@ -121,7 +149,7 @@ export const BAL = {
     crownStars: [3, 5, 8, 12, 18, 25, 35, 50, 70, 100],
     clockDrop: 0.95,
     trials: { light: 0.5, lines: 0.3, single: 1, ten: 2, circles: 1 },
-    ascend: { threshold: 1e9, offset: 7, pow: 1.5, costScale: 100, costPower: 4 },
+    ascend: { threshold: 1e16, pow: 0.25 },
     /** Stardust gain × (1 + crownLog × log₂(1 + lifetime crown)). */
     crownLog: 0.1,
     crownGain: 1.25,
@@ -141,7 +169,7 @@ export const BAL = {
       depth: { base: 5000, growth: 60, max: 2 },
       eff: { base: 250, growth: 4.5, growth2: 1.07, eff: 0.08, max: 12 },
     },
-    stars: [2e5, 5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7, 1e8, 2e8, 5e8, 1e9],
+    stars: [1e26, 3e26, 1e27, 3e27, 1e28, 3e28, 1e29, 3e29, 1e30, 3e30, 1e31, 3e31],
     crownStars2: [150, 220, 320, 460, 650, 900, 1300, 1800],
     trials: { pentad: 1, nest: 20, pair: 5 },
   },
@@ -155,12 +183,12 @@ export const BAL = {
     /** Full bloom: every petal of a rose holds one core → × (1 + bloom × petals). */
     bloom: 0.1,
     research: {
-      arc: { insight: 2e16 },
-      rose: { insight: 5e16, aether: 3e4 },
-      cycloid: { insight: 1e17, aether: 6e4 },
-      spiral: { insight: 2e17, aether: 1.2e5 },
+      arc: { insight: 1e78 },
+      rose: { insight: 1e85, aether: 3e4 },
+      cycloid: { insight: 1e90, aether: 6e4 },
+      spiral: { insight: 1e96, aether: 1.2e5 },
     },
-    stars: [1e6, 2e6, 4e6, 8e6, 2e7, 4e7, 8e7, 2e8, 4e8, 8e8, 2e9, 4e9],
+    stars: [1e48, 3e48, 1e49, 3e49, 1e50, 3e50, 1e51, 3e51, 1e52, 3e52, 1e53, 3e53],
     /** Unity: cycle crowns ≥ crown and curve contribution ≥ designP. Seals = floor((crowns / crown)^pow × seal.mul × ley factor). */
     unity: { crown: 1200, designP: 1, pow: 0.75 },
     /** From ward IV, crowns × (1 + crownCurveBonus·Q/(Q + crownCurveDiv)). */
@@ -184,7 +212,7 @@ export const BAL = {
     yantra: { points: 18 },
     /** Bindu: a sub-sigil inside ≥ enclose triangles × (1 + per × concurrence points). */
     bindu: { per: 0.05, enclose: 5 },
-    research: { itri: { insight: 2e21 } },
+    research: { itri: { insight: 1e161 } },
     deepen: {
       concur: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 5e21 } },
       coaxis: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 1e22 } },
@@ -192,6 +220,12 @@ export const BAL = {
     /** Seven assigned graduation works, five free works. Each adds per × log10 P to output and seals. */
     album: { slots: 12, p0: 180, pg: 1.08, per: 0.1, ending: 7,
       methodShare: 0.15,
+      stageRatios: [0.4, 0.7, 1],
+      stageShares: [0.08, 0.12, 0.15],
+      researchBase: 1e180, researchGrowth: 8,
+      researchAether: 2e40, researchAetherGrowth: 48,
+      researchLevels: 3, researchLevelGrowth: 4, researchEffect: 2,
+      stageOutput: 4, stageSeal: 4, stageAether: 2,
       graduationP: [200, 240, 180, 300, 180, 160, 300],
       /** Lifetime seals that open each slot (slot i opens at slotSeals[i]); the first three open with the ward. */
       slotSeals: [0, 0, 0, 40, 80, 120, 180, 260, 380, 540, 760, 1000] },
@@ -211,16 +245,16 @@ export const BAL = {
     /** Unity seals × (1 + sealLey × log₂ mean generator ley multiplier). */
     sealLey: 0.25,
     research: {
-      ley: { insight: 2e18 },
-      ley2: { insight: 1e20 },
+      ley: { insight: 1e120 },
+      ley2: { insight: 1e135 },
     },
     deepen: {
       line: { levels: 8, growth: 30, per: 0.05, cost: { insight: 5e18 } },
       cross: { levels: 8, growth: 30, per: 0.05, cost: { insight: 1e19 } },
       ratio: { levels: 8, growth: 30, per: 0.1, cost: { insight: 2e19 } },
     },
-    stars: [1e7, 3e7, 1e8, 3e8, 1e9, 3e9, 1e10, 3e10, 1e11, 3e11, 1e12, 3e12],
-    rewrites: { lines: 50, lens: 500 },
+    stars: [1e75, 3e75, 1e76, 3e76, 1e77, 3e77, 1e78, 3e78, 1e79, 3e79, 1e80, 3e80],
+    rewrites: { lines: 8, lens: 24 },
   },
   /**
    * R7 拾遗 rewards — constant-size only. floor: upgrade +now at once and every later run starts ≥ lv;

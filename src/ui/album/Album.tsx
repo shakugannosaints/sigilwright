@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
 import { designP } from '../../core/economy/game'
-import { albumCheck, albumMul, albumSlot, albumSlotsOpen, albumThreshold, endingReached, enshrine, graduationCount, GRADUATION_TASKS, unenshrine } from '../../content/economy/chapter6'
+import { albumCheck, albumMul, albumNextStage, albumSlot, albumSlotsOpen, albumThreshold, endingReached, enshrine, graduationCount, GRADUATION_TASKS, unenshrine } from '../../content/economy/chapter6'
 import { BAL } from '../../content/economy/balance'
 import { t } from '../../i18n'
 import { game, saveNow } from '../runtime'
@@ -77,8 +77,8 @@ export function Album() {
                 <span className="al-name serif">{taskName(i)}</span>
                 <span className="al-need mono">P ≥ {fmt(albumThreshold(i), nf)}</span>
                 {sealed && (
-                  <Tip content={<TipBody title={t('album.slot.sealed')} body={t('album.slot.sealed.help', { n: fmt(BAL.ch6.album.slotSeals[i], nf) })} />}>
-                    <span className="al-need mono"><Icon name="seal" size={12} />{fmt(BAL.ch6.album.slotSeals[i], nf)}</span>
+                  <Tip content={<TipBody title={t('album.slot.sealed')} body={t(i < 7 ? 'album.slot.research.help' : 'album.slot.free.help')} />}>
+                    <span className="al-need mono"><Icon name={i < 7 ? 'codex' : 'album'} size={12} />{t(i < 7 ? 'album.slot.research' : 'album.slot.free')}</span>
                   </Tip>
                 )}
               </button>
@@ -88,6 +88,7 @@ export function Album() {
             <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => { setSlot(i); setOpen(open === e.id ? null : e.id) }}>
               <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
               <span className="al-task-name">{taskName(i)}</span>
+              <span className="chip">{t(`album.stage.${e.stage ?? 3}`)}</span>
               <div className="al-thumb"><SigilThumb doc={e.doc} size={120} /></div>
               <span className="al-name serif">{e.name}</span>
               <span className="al-p mono">P {fmt(e.P)}</span>
@@ -114,10 +115,11 @@ export function Album() {
         <div className="al-body scroll">
         <div className="al-assignment">
           <div className="serif">{String(slot + 1).padStart(2, '0')} · {taskName(slot)}</div>
-          <div className="an-sub mono">P ≥ {fmt(albumThreshold(slot), nf)}</div>
+          <div className="an-sub mono">{t(`album.stage.${albumNextStage(game, slot)}`)} · P ≥ {fmt(albumThreshold(slot, albumNextStage(game, slot)), nf)}</div>
           {task && <>
             <div className="an-sub"><GlossaryText>{t(`album.task.${task.id}.desc`)}</GlossaryText></div>
             <Help title={t('album.method.share')}>{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
+            <div className="an-sub gold">{t('album.review.reward', { m: BAL.ch6.album.stageOutput, a: BAL.ch6.album.stageAether, s: BAL.ch6.album.stageSeal })}</div>
           </>}
         </div>
         {opened ? (
@@ -158,7 +160,7 @@ export function Album() {
               <div className="al-check">
                 <div className="al-label">{t('album.candidate')}</div>
                 <Sig ids={check.sig} />
-                {task && <div className="an-sub al-method-value mono">{t('album.method.share')} {Math.round(check.methodShare * 100)}% / {Math.round(BAL.ch6.album.methodShare * 100)}%</div>}
+                {task && <div className="an-sub al-method-value mono">{t('album.method.share')} {Math.round(check.methodShare * 100)}% / {Math.round(BAL.ch6.album.stageShares[check.stage - 1] * 100)}%</div>}
                 {check.clash.map(c => <div key={c.id} className="an-sub clash">{t('album.clash', { name: c.name })}</div>)}
                 <ul className="al-reqs">
                   {check.reqs.map(r => (

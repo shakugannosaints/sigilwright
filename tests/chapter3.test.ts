@@ -129,11 +129,11 @@ describe('chapter III game', () => {
     g.state.ward = 3
     g.state.res.aether = new Decimal(500)
     g.state.upgrades['a.k'] = 2
-    g.state.upgrades['u.fire'] = 3
+    g.state.upgrades['u.aff.fire'] = 3
     R.prestige.get('reforge')!.apply(g.state, g.stats)
     expect(g.state.res.aether.toNumber()).toBe(500)
     expect(g.state.upgrades['a.k']).toBe(2)
-    expect(g.state.upgrades['u.fire']).toBeUndefined()
+    expect(g.state.upgrades['u.aff.fire']).toBeUndefined()
   })
   it('the inner crown ring can keep the second sky through ascension', () => {
     const g = chapter3Game()

@@ -1,7 +1,7 @@
 import Decimal from 'break_eternity.js'
-import { R, defineFamiliar, definePrestigeLayer, defineStar } from '../../core/registry'
+import { defineFamiliar, definePrestigeLayer, defineStar } from '../../core/registry'
 import { Game } from '../../core/economy/game'
-import { newRun } from '../../core/economy/state'
+import { applyReset } from '../../core/economy/reset'
 import { BAL } from './balance'
 
 // Star positions are in a 1000 × 640 chart space.
@@ -30,20 +30,14 @@ definePrestigeLayer({
   id: 'reforge',
   nameKey: 'reforge.name',
   currency: 'stardust',
+  threshold: BAL.reforge.threshold,
   canReset: s => s.run.manaTotal.gte(REFORGE_THRESHOLD),
   gain: (s, stats) => {
     if (s.run.manaTotal.lt(REFORGE_THRESHOLD)) return new Decimal(0)
-    return s.run.manaTotal.div(BAL.reforge.div).sqrt().mul(stats.get('stardust.mul')).floor()
+    return s.run.manaTotal.div(BAL.reforge.div).sqrt().mul(stats.getD('stardust.mul')).floor()
   },
-  apply: (s, stats) => {
-    const keep = stats.get('keep.ink')
-    const inkLevel = s.upgrades['u.ink'] ?? 0
-    for (const id of Object.keys(s.res)) if ((R.resources.get(id)?.resetOn ?? 'reforge') === 'reforge') s.res[id] = new Decimal(0)
-    const forge = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => { const g = R.upgrades.get(id)?.group; return g === 'forge' || g === 'aether' || g === 'rewrite' }))
-    s.upgrades = forge
-    if (keep > 0 && inkLevel > 0) s.upgrades['u.ink'] = Math.floor(inkLevel * keep)
-    s.run = newRun()
-  },
+  amountForGain: (_s, stats, gain) => gain.div(stats.getD('stardust.mul')).pow(2).mul(BAL.reforge.div).max(REFORGE_THRESHOLD),
+  apply: (s, stats) => applyReset(s, stats, 'reforge'),
 })
 
 // The inspiration altar joins the blueprint once the first mana is condensed.

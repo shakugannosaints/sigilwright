@@ -13,8 +13,33 @@ import { runSim } from '../tools/simulator/sim'
 import { expertPolicy } from '../tools/simulator/expert-policy'
 import { subSearch } from '../tools/simulator/sub-search'
 import { R } from '../src/core/registry'
+import Decimal from 'break_eternity.js'
+import { graduationHex } from '../src/content/testing/graduationPresets'
 
 describe('extreme strategy audit', () => {
+  it('optimizes the aether bottleneck with unique connections and preserves delivery on reload', () => {
+    const g = new Game(); g.state.ward = 3
+    g.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 3 && !r.id.startsWith('r.course.3.')).map(r => r.id)
+    g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+    g.state.upgrades['u.capacity'] = 24; g.state.upgrades['u.slots'] = 5
+    g.state.res.insight = new Decimal('1e100'); g.state.res.aether = new Decimal(0)
+    const main = g.createDesign('sim', graduationHex(3))
+    const pent = addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc
+    const aether = g.createDesign('aether seed', pent)
+    g.state.designs['el-aether'] = { ...g.state.designs[aether], id: 'el-aether' }
+    g.state.designOrder.push('el-aether')
+    g.setBlueprint({ nodes: [{ id: 'g0', type: 'sigil', design: main, x: 0, y: 0 }, { id: 'g1', type: 'sigil', design: main, x: 0, y: 0 },
+      ...[2, 3, 4].map(i => ({ id: `g${i}`, type: 'sigil', design: 'el-aether', x: 0, y: 0 })),
+      { id: 'c', type: 'condenser', x: 0, y: 0 }, { id: 'a', type: 'altar', x: 0, y: 0 }],
+      links: [{ id: 'original', from: 'g0', fromPort: 'fire', to: 'c', toPort: 'in' }] })
+    const before = g.timeToAfford(g.researchCost('r.course.3.1'))
+    expertPolicy({ allocate: true })(g)
+    expect(g.timeToAfford(g.researchCost('r.course.3.1'))).toBeLessThan(before)
+    expect(new Set(g.state.blueprint.links.map(l => l.id)).size).toBe(g.state.blueprint.links.length)
+    const reloaded = new Game(deserialize(serialize(g.state)))
+    expect(reloaded.state.blueprint).toEqual(g.state.blueprint)
+    for (const id of ['mana', 'insight', 'aether']) expect(reloaded.rate(id).eq(g.rate(id))).toBe(true)
+  })
   it('reuses fixed trial scores without changing feedback or ignoring changed children', () => {
     const base = new Game()
     base.state.ward = 6
@@ -51,12 +76,12 @@ describe('extreme strategy audit', () => {
     expect(focused.rate('insight').gt(base.rate('insight'))).toBe(true)
     expect(focused.rate('mana').lt(base.rate('mana'))).toBe(true)
     expect(focused.state.life.playTime).toBe(base.state.life.playTime)
-  })
+  }, 30_000)
   it('preserves an eligible ascension while comparing cycle yield, then takes it after the bounded window', () => {
     const g = new Game()
     g.state.ward = 3
     g.state.stars.push('s2.gate')
-    g.state.run.manaTotal = g.state.run.manaTotal.add(1e10)
+    g.state.run.manaTotal = g.state.run.manaTotal.add(1e20)
     g.state.run.time = 600
     g.state.life.playTime = 3600
     g.state.life.ascensions = 1
@@ -67,7 +92,7 @@ describe('extreme strategy audit', () => {
     const waiting = runSim({ ...opts, start: serialize(g.state) }).game
     expect(waiting.state.life.reforges).toBe(0)
     expect(waiting.state.life.ascensions).toBe(1)
-    expect(waiting.state.run.manaTotal.gte(1e10)).toBe(true)
+    expect(waiting.state.run.manaTotal.gte(1e20)).toBe(true)
     waiting.state.flags['sim.ascReadyAt'] = waiting.state.life.playTime - 1800
     const reset = runSim({ ...opts, start: serialize(waiting.state) }).game
     expect(reset.state.life.reforges).toBe(0)

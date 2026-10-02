@@ -36,10 +36,16 @@ export interface AlbumEntry {
   slot?: number
   /** Contribution of the assigned method, certified when the snapshot was submitted. */
   methodShare?: number
+  /** New works pass three reviews; missing means a preserved completed work. */
+  stage?: number
 }
 
 export interface GameState {
   schema: number
+  economyVersion: number
+  /** Learned chart capabilities and old album openings survive resets and migrations. */
+  starHistory: string[]
+  legacyAlbumSlots: number
   created: number
   lastSeen: number
   /** Present only on saves created for a speedrun; survives every reset and import/export. */
@@ -89,7 +95,9 @@ export interface GameState {
   /** Saved on/off preferences, retained even while the granting stars are unlit. Missing means on. */
   familiars: Record<string, boolean>
   /** Automation preferences belong to the save and survive every prestige reset. */
-  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean }
+  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean; target: string; ascendTarget: string; unityTarget: string; ascendGain: number; unityGain: number }
+  /** Phase of the shared half-second automation clock, including offline progress. */
+  automationPhase: number
   /** Onboarding and feature flags. */
   flags: Record<string, number>
   /** Codex entries the player has already looked at (drives the "new" markers). */
@@ -116,7 +124,7 @@ export interface ResourceDef {
   /** Mana per unit in the condenser. */
   condense?: number
   element?: ElementId
-  resetOn: 'reforge' | 'never'
+  resetOn: 'reforge' | 'ascend' | 'unity' | 'never'
 }
 
 export interface UpgradeDef {
@@ -125,12 +133,15 @@ export interface UpgradeDef {
   descKey: string
   icon: string
   /** workshop / element reset on reforge; forge (stardust) stays until ascension. */
-  group: 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite'
+  group: 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite' | 'crown' | 'law'
+  resetOn?: 'reforge' | 'ascend' | 'unity' | 'never'
   currency: string
   baseCost: number
   growth: number
   /** Optional super-exponential factor: cost × growth2^(L(L−1)/2). */
   growth2?: number
+  /** Price growth steepens at fixed level bands, independent of earnings. */
+  bands?: { every: number; factor: number }
   max?: number
   order: number
   visible(s: GameState): boolean
@@ -151,6 +162,7 @@ export interface ResearchDef {
   branch: 'form' | 'system' | 'drafting' | 'deepen'
   /** Shown once the player has discovered this rule. */
   gateRule?: string
+  requiresFlag?: string
   /** Multi-level research: number of levels (default 1). */
   levels?: number
   /** Cost growth per level for multi-level research. */
@@ -184,6 +196,7 @@ export interface StarDef {
   sky?: StarSky
   /** Feature flags granted while the star is lit (e.g. familiars). */
   grants?: string[]
+  resetOn?: 'unity' | 'never'
 }
 
 export interface FamiliarDef {
@@ -197,6 +210,8 @@ export interface FamiliarDef {
   pauseReason?(g: import('./game').Game): string | undefined
   /** Custom behaviour, run twice a second while the familiar works. */
   act?(g: import('./game').Game): void
+  /** Earliest possible action under unchanged rates; omitted actors are polled every half second. */
+  nextIn?(g: import('./game').Game): number
 }
 
 /** A drawing trial: constraints on a design, scored by the design's quality P. Only the best score counts. */
@@ -253,6 +268,8 @@ export interface NodeEnv {
    * `inv` = 1/unit as a plain number (0 once it underflows). Economy flows are linear in the unit.
    */
   unit: Decimal
+  /** Optional normalized aether channel. Legacy standalone node callers use raw aether. */
+  aetherUnit?: Decimal
   inv: number
 }
 
@@ -272,9 +289,11 @@ export interface PrestigeDef {
   id: string
   nameKey: string
   currency: string
+  threshold?: number
   canReset(s: GameState, stats: StatSheet): boolean
   /** Optional final multiplier (unity's ley factor), applied before payout rounding. */
   gain(s: GameState, stats: StatSheet, factor?: number): Decimal
+  amountForGain?(s: GameState, stats: StatSheet, gain: Decimal, factor?: number): Decimal
   apply(s: GameState, stats: StatSheet): void
 }
 

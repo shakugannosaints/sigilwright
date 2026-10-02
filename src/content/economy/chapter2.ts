@@ -4,10 +4,11 @@ import {
   defineTrial, defineUpgrade, defineWardTier,
 } from '../../core/registry'
 import { Game } from '../../core/economy/game'
-import { newRun } from '../../core/economy/state'
+import { applyReset } from '../../core/economy/reset'
+import { powerGain } from '../../core/math/powerGain'
 import type { WardRequirement } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
-import { mulText } from '../../core/math/format'
+import { fmtMul, mulText } from '../../core/math/format'
 import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type FusedElementId } from '../../core/sigil/types'
 import { zeroFlow, type Flow } from '../../core/graph/types'
 import { BAL } from './balance'
@@ -29,7 +30,7 @@ for (const e of FUSED_ELEMENTS) {
   defineResource({ id: e, nameKey: `res.${e}`, glyph: m.glyph, color: m.color, kind: 'element', element: e, condense: m.condense, resetOn: 'reforge' })
   defineStat({ id: `${e}.mul`, base: 1 })
 }
-defineResource({ id: 'crown', nameKey: 'res.crown', glyph: '冕', color: '#F3D9A0', kind: 'prestige', resetOn: 'never' })
+defineResource({ id: 'crown', nameKey: 'res.crown', glyph: '冕', color: '#F3D9A0', kind: 'prestige', resetOn: 'unity' })
 defineStat({ id: 'crown.mul', base: 1, nameKey: 'stat.crown' })
 defineStat({ id: 'fusion.mul', base: 1, nameKey: 'stat.fusion' })
 defineStat({ id: 'keep.skyI', base: 0 })
@@ -110,7 +111,7 @@ defineUpgrade({
   show: L => ({ cur: mulText(U2.ink2.eff, L), next: mulText(U2.ink2.eff, L + 1) }),
 })
 defineUpgrade({
-  id: 'u.capacity2', nameKey: 'up.capacity2', descKey: 'up.capacity2.desc', icon: 'capacity', group: 'workshop', currency: 'mana',
+  id: 'u.capacity2', nameKey: 'up.capacity2', descKey: 'up.capacity2.desc', icon: 'capacity', group: 'workshop', currency: 'mana', resetOn: 'never',
   baseCost: U2.capacity2.base, growth: U2.capacity2.growth, max: U2.capacity2.max, order: 51, visible: s => s.ward >= 2,
   mods: L => (L ? m('capacity', 'add', L, 'u.capacity2') : []),
   show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
@@ -134,10 +135,11 @@ defineUpgrade({
   id: 'f.fire', nameKey: 'up.f.fire', descKey: 'up.f.fire.desc', icon: 'star', group: 'forge', currency: 'stardust',
   baseCost: F.fire.base, growth: F.fire.growth, growth2: F.fire.growth2, order: 80, visible: s => s.ward >= 2,
   mods: L => mulPow('output.mul', F.fire.eff, L, 'f.fire'),
-  show: L => ({ cur: mulText(F.fire.eff, L), next: mulText(F.fire.eff, L + 1) }),
+  show: L => ({ cur: fmtMul(Decimal.pow(F.fire.eff, L).mul(Decimal.pow(BAL.progression.upgradeMilestone.effect, Math.floor(L / BAL.progression.upgradeMilestone.every)))),
+    next: fmtMul(Decimal.pow(F.fire.eff, L + 1).mul(Decimal.pow(BAL.progression.upgradeMilestone.effect, Math.floor((L + 1) / BAL.progression.upgradeMilestone.every)))) }),
 })
 defineUpgrade({
-  id: 'f.cap', nameKey: 'up.f.cap', descKey: 'up.f.cap.desc', icon: 'capacity', group: 'forge', currency: 'stardust',
+  id: 'f.cap', nameKey: 'up.f.cap', descKey: 'up.f.cap.desc', icon: 'capacity', group: 'forge', currency: 'stardust', resetOn: 'never',
   baseCost: F.cap.base, growth: F.cap.growth, max: F.cap.max, order: 81, visible: s => s.ward >= 2,
   mods: L => (L ? m('capacity', 'add', L, 'f.cap') : []),
   show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
@@ -190,7 +192,7 @@ crown('c.k2', CR[9], ['c.slot', 'c.crown'], ...ring(5), [sm('c.k2', 'k', 'add', 
 // ── Familiars with custom behaviour ─────────────────────────────
 defineFamiliar({
   id: 'fam.clock', nameKey: 'fam.clock', descKey: 'fam.clock.desc', grant: 'familiar.clock',
-  pauseReason: g => g.state.automation.clockProtectAscend && g.canAscend() ? 'fam.clock.waitingAscend' : undefined,
+  pauseReason: g => g.automationProtected('reforge') ? 'fam.clock.waitingAscend' : undefined,
   // Reforges once the stardust rate of the run has passed its peak.
   act: g => {
     if (!g.canReforge() || g.state.run.time < 30) return
@@ -204,6 +206,7 @@ defineFamiliar({
 })
 defineFamiliar({
   id: 'fam.scribe', nameKey: 'fam.scribe', descKey: 'fam.scribe.desc', grant: 'familiar.scribe',
+  nextIn: g => g.nextResearchTime(),
   // Researches whatever is ready and affordable, cheapest first.
   act: g => {
     const ready = R.research.all().filter(r => g.researchReady(r.id) && (!g.state.automation.scribeOnlyKnown || g.hasResearched(r.id)))
@@ -214,9 +217,11 @@ defineFamiliar({
 })
 defineFamiliar({
   id: 'fam.workshop', nameKey: 'fam.workshop', descKey: 'fam.workshop.desc', grant: 'familiar.workshop',
+  nextIn: g => g.nextPurchaseTime('workshop'),
   act: g => {
     for (let guard = 0; guard < 40; guard++) {
-      const cands = R.upgrades.all().filter(u => u.group === 'workshop' && u.visible(g.state) && !g.upgradeMaxed(u.id))
+      const cands = R.upgrades.all().filter(u => u.group === 'workshop' && u.visible(g.state) && !g.upgradeMaxed(u.id)
+        && g.canAutomatePurchase({ [u.currency]: g.upgradeCost(u.id) }, u.id))
         .sort((a, b) => g.upgradeCost(a.id).cmp(g.upgradeCost(b.id)))
       if (!cands.length || !g.buyUpgrade(cands[0].id, true)) break
     }
@@ -225,13 +230,14 @@ defineFamiliar({
 
 defineFamiliar({
   id: 'fam.element', nameKey: 'fam.element', descKey: 'fam.element.desc', grant: 'familiar.element',
+  nextIn: g => g.nextPurchaseTime('element'),
   // Each element upgrade has its own currency: buy the one that costs the smallest share of its stock first.
   act: g => {
     for (let guard = 0; guard < 60; guard++) {
       const cands = R.upgrades.all()
         .filter(u => u.group === 'element' && u.visible(g.state) && !g.upgradeMaxed(u.id))
         .map(u => ({ id: u.id, cost: g.upgradeCost(u.id), have: g.state.res[u.currency] }))
-        .filter(c => c.have && c.have.gte(c.cost))
+        .filter(c => c.have && c.have.gte(c.cost) && g.canAutomatePurchase({ [R.upgrades.must(c.id).currency]: c.cost }, c.id))
         .sort((a, b) => a.cost.div(a.have!).cmp(b.cost.div(b.have!)))
       if (!cands.length || !g.buyUpgrade(cands[0].id, true)) break
     }
@@ -253,39 +259,22 @@ Game.modHooks.push(g => {
 
 // ── Ascension ───────────────────────────────────────────────────
 export const ASCEND_THRESHOLD = new Decimal(C2.ascend.threshold)
-/** Ascension rebuild cost grows with already earned crowns in the current unity cycle. */
-export const ascendCostFactor = (crowns: Decimal) => crowns.div(C2.ascend.costScale).add(1).pow(C2.ascend.costPower)
-export const ascendManaCost = (crowns: Decimal) => ASCEND_THRESHOLD.mul(ascendCostFactor(crowns))
+/** Ascension always uses the same mana baseline, independent of crowns already earned. */
+export const ascendCostFactor = (_crowns: Decimal) => new Decimal(1)
+export const ascendManaCost = (_crowns: Decimal) => ASCEND_THRESHOLD
 definePrestigeLayer({
   id: 'ascend',
   nameKey: 'ascend.name',
   currency: 'crown',
   canReset: s => s.ward >= 2 && s.stars.includes('s2.gate') && s.run.manaTotal.gte(ascendManaCost(s.life.crownTotal)),
-  gain: (s, stats) => {
+  gain: (s, stats, factor = 1) => {
     const cost = ascendManaCost(s.life.crownTotal)
     if (s.run.manaTotal.lt(cost)) return new Decimal(0)
-    // Subtract logs after the exact Decimal comparison: division can round an
-    // exactly affordable rebuild just below the initial threshold.
-    const surplus = Math.max(0, s.run.manaTotal.log10().sub(cost.log10()).toNumber())
-    const x = surplus + ASCEND_THRESHOLD.log10().toNumber() - C2.ascend.offset
-    const v = Math.floor(Math.max(0, x) ** C2.ascend.pow * stats.get('crown.mul'))
-    return new Decimal(Number.isFinite(v) ? v : 0)
+    const crown = stats.result('crown.mul')
+    const factors = crown.parts.every(p => p.op === 'mul') ? [new Decimal(crown.base), ...crown.parts.map(p => p.d)] : [crown.d]
+    return powerGain(s.run.manaTotal, C2.ascend.threshold, C2.ascend.pow, [...factors, new Decimal(factor)])
   },
-  apply: (s, stats) => {
-    const keepI = stats.get('keep.skyI') > 0
-    // Ascension clears its own layer and below; crowns and seals (higher layers) carry on.
-    for (const r of R.resources.all()) if (r.id !== 'crown' && r.id !== 'seal') s.res[r.id] = new Decimal(0)
-    s.res.stardust = new Decimal(0)
-    // Rule rewrites are permanent.
-    s.upgrades = Object.fromEntries(Object.entries(s.upgrades).filter(([id]) => R.upgrades.get(id)?.group === 'rewrite'))
-    s.stars = s.stars.filter(id => {
-      const sky = R.stars.get(id)?.sky ?? 'I'
-      return sky === 'crown' || (sky === 'I' && keepI) || (sky === 'II' && stats.get('keep.skyII') > 0)
-    })
-    // Deepening restarts; forms, systems and drafting stay.
-    s.research = s.research.filter(id => R.research.get(id)?.branch !== 'deepen')
-    s.researchLv = {}
-    s.run = newRun()
-  },
+  amountForGain: (_s, stats, gain, factor = 1) => gain.div(stats.getD('crown.mul')).div(factor).pow(1 / C2.ascend.pow).mul(C2.ascend.threshold).max(C2.ascend.threshold),
+  apply: (s, stats) => applyReset(s, stats, 'ascend'),
 })
 

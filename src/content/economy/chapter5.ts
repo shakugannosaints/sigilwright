@@ -78,7 +78,7 @@ const RW = C5.rewrites
 const vis5 = (s: { ward: number }) => s.ward >= 5
 defineUpgrade({
   id: 'rw.lines', nameKey: 'up.rw.lines', descKey: 'up.rw.lines.desc', icon: 'ley', group: 'rewrite', currency: 'seal',
-  baseCost: RW.lines, growth: 20, max: 3, order: 110, visible: vis5,
+  baseCost: RW.lines, growth: 3, max: 3, order: 110, visible: vis5,
   mods: L => (L ? [{ stat: 'ley.lines', op: 'add', value: 2 * L, source: 'rw.lines' }] : []),
   show: L => ({ cur: `+${2 * L}`, next: `+${2 * (L + 1)}` }),
 })
