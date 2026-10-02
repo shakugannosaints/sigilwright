@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>归一周期诊断</title></head>
+<body><div id="root"></div><script>
+const unityStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => unityStorage.get(key) ?? null,
+  setItem: (key, value) => unityStorage.set(key, value),
+  removeItem: key => unityStorage.delete(key),
+} });
+</script><script type="module" src="./unity-lifecycle.tsx"></script></body></html>

@@ -273,7 +273,8 @@ export interface PrestigeDef {
   nameKey: string
   currency: string
   canReset(s: GameState, stats: StatSheet): boolean
-  gain(s: GameState, stats: StatSheet): Decimal
+  /** Optional final multiplier (unity's ley factor), applied before payout rounding. */
+  gain(s: GameState, stats: StatSheet, factor?: number): Decimal
   apply(s: GameState, stats: StatSheet): void
 }
 

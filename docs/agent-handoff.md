@@ -11,6 +11,8 @@
 - 共享法阵绘图参数在 `sigil/appearance.ts`。调整参数须递增外观版本，避免复用旧缓存。详细材料、资源母版和绘图预算见 [美术维护说明](design/workshop-art-maintenance.md)。
 - 当前皮肤保持原布局；`styles/materials.css` 最后加载，只负责外观。新增页面、夹具须保持这一加载顺序。字体是仓库已有子集文件，不新增远程字体。
 - 存档与设计分享码兼容性由核心保存模块控制。本次外观和 Worker 重做未变更这些格式、节点坐标、端口或游戏规则。
+- 归一的地脉发现奖励须先于读取累计冕晶和属性表结算；`PrestigeDef.gain` 的第三参传入地脉倍率，第四章统一结算并取整。`core/math/powerGain.ts` 在整数边界以有理数的四次方比较核对 3/4 次幂，容差只决定是否核对。不要补 epsilon 后直接取整，也不要在调用方再次截断基础收益。拾遗冕晶须同步增加 `life.crownTotal`；升阶清除 IV/V 星位及精研，因此新增冕晶后归一预览仍可能下降。
+- 用户反馈连续归一后收益固定 25，目前核心四周期测试和真实星图界面均未复现；需玩家前后存档核对。`tests/fixtures/unity-lifecycle.html` 可验证升阶、完整重购、确认发放与重载，使用内存存储；排查范围与已修复项目见 `docs/reviews/2026-10-02/unity-final-audit.md`。
 - `pnpm dev -- --host 127.0.0.1` 启动 Vite；`pnpm typecheck`、相关 Vitest、`pnpm build` 做验证。`build` 会本地组装分享元数据和 OG 文件，不代表发布；外部发布与 push 必须由用户授权。
 - `tests/fixtures/*.html` 用于真实浏览器检查。新的美术与子阵夹具使用内存存储，不读写玩家存档。不要在玩家页面直接注入测试状态。
 - Windows 优先复用 PATH / `D:\environment` 的工具，一次性中间文件放 `F:\temp\codex`。浏览器验证优先使用当前应用浏览器；不可用时先说明再切换方式。

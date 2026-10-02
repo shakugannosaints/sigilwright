@@ -247,8 +247,8 @@ defineTrial({ id: 't.circles', nameKey: 'trial.circles', descKey: 'trial.circles
 
 // Crown resonance: every crown ever earned speeds up the stardust loop.
 Game.modHooks.push(g => {
-  const c = g.state.life.crownTotal.toNumber()
-  return c > 0 ? [{ stat: 'stardust.mul', op: 'mul', value: 1 + C2.crownLog * Math.log2(1 + c), source: 'crown' }] : []
+  const c = g.state.life.crownTotal
+  return c.gt(0) ? [{ stat: 'stardust.mul', op: 'mul', value: 1 + C2.crownLog * c.add(1).log2().toNumber(), source: 'crown' }] : []
 })
 
 // ── Ascension ───────────────────────────────────────────────────

@@ -711,9 +711,9 @@ export class Game {
 
   // ── Unity (chapter IV) ──────────────────────────────────────
   unityGain(): Decimal {
-    const base = R.prestige.get('unity')?.gain(this.state, this.stats) ?? new Dec(0)
+    // Ley discovery can grant crowns and invalidate stats; settle it before reading either.
     const f = this.leySealFactor()
-    return base.mul(f).floor()
+    return R.prestige.get('unity')?.gain(this.state, this.stats, f) ?? new Dec(0)
   }
   // ── Ley map (chapter V) ──
   leyOpen(): boolean {
@@ -1290,6 +1290,7 @@ export class Game {
         const res = layer === 'reforge' ? 'stardust' : layer === 'ascend' ? 'crown' : 'seal'
         this.state.res[res] = (this.state.res[res] ?? new Decimal(0)).add(v)
         if (res === 'stardust') this.state.life.stardustTotal = this.state.life.stardustTotal.add(v)
+        if (res === 'crown') this.state.life.crownTotal = this.state.life.crownTotal.add(v)
         if (res === 'seal') this.state.life.sealTotal = this.state.life.sealTotal.add(v)
       }
     }

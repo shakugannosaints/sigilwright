@@ -6,6 +6,7 @@ import { Game } from '../../core/economy/game'
 import { newRun } from '../../core/economy/state'
 import type { WardRequirement } from '../../core/economy/types'
 import type { Modifier } from '../../core/stats/stats'
+import { powerGain } from '../../core/math/powerGain'
 import { BAL } from './balance'
 import { FMT, deepen } from './research'
 
@@ -89,11 +90,12 @@ definePrestigeLayer({
   nameKey: 'unity.name',
   currency: 'seal',
   canReset: s => s.ward >= 4 && s.life.crownTotal.gte(U.crown),
-  gain: (s, stats) => {
-    if (s.life.crownTotal.lt(U.crown)) return new Decimal(0)
-    // Keep the fractional base until Game.unityGain applies the ley factor.
-    const v = s.life.crownTotal.div(U.crown).pow(U.pow).mul(stats.getD('seal.mul'))
-    return v.isFinite() ? v : new Decimal(0)
+  gain: (s, stats, factor = 1) => {
+    const seal = stats.result('seal.mul')
+    // Preserve the individual decimal multipliers for exact integer-boundary comparisons.
+    const factors = seal.parts.every(p => p.op === 'mul')
+      ? [new Decimal(seal.base), ...seal.parts.map(p => p.d)] : [seal.d]
+    return powerGain(s.life.crownTotal, U.crown, U.pow, [...factors, new Decimal(factor)])
   },
   apply: (s, stats) => {
     const keepI = stats.get('keep.unity.skyI') > 0
