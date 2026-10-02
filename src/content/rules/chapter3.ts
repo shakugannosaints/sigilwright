@@ -6,6 +6,7 @@ import { ELEMENTS } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
 import { polygonCore } from './cores'
 import { compressSubQuality } from '../../core/sigil/sub-contract'
+import { subOrbitMembers } from '../../core/sigil/symmetry-geometry'
 
 // Chapter III rules (ward tier III). Every rule is discovered by drawing.
 const TIER = 3
@@ -35,7 +36,7 @@ defineRule({
       const p = f.src.get(s.id)!.p
       const info = ctx.sub?.(p.did)
       if (!info || info.total <= 0) continue
-      // Sublinear in the child's quality: each nesting layer adds less than the one before.
+      // Logarithmic above the reference quality; structural rewards settle separately.
       const scale = (p.r * p.r * eff * compressSubQuality(info.total, BAL.ch3.subReference)) / info.total
       const c = s.geom.center!
       for (const e of ELEMENTS as ElementId[]) {
@@ -110,9 +111,15 @@ defineRule({
   evaluate(f, ctx): RuleHit[] {
     if (f.subCores.length === 0) return []
     if (!f.cores.some(k => k.kind !== 'sub' && k.kind !== 'derived')) return []
-    const n = nestFrameRotationOrder(f, ctx.symCap)
+    const n = nestFrameRotationOrder(f)
     if (n < 2) return []
     const mul = ctx.tune('st.nest.mul', B.nest.base)
-    return f.subCores.filter(k => k.sub && k.sub.sym === n).map(k => ({ core: k.id, mul, value: n, highlight: k.shapeIds }))
+    const eligible = new Set<string>()
+    const refs = [...f.src.values()].filter(s => s.prim === 'sub' && ctx.sub?.(s.p.did)?.sym === n)
+    for (const s of refs) {
+      if (Math.hypot(s.p.cx, s.p.cy) <= Math.max(f.tol, 1e-6)) { eligible.add(s.id); continue }
+      for (const id of subOrbitMembers(s, refs, ctx, n, Math.max(f.tol, 1e-6))) eligible.add(id)
+    }
+    return f.subCores.filter(k => k.shapeIds.some(id => eligible.has(id))).map(k => ({ core: k.id, mul, value: n, highlight: k.shapeIds }))
   },
 })

@@ -9,10 +9,11 @@ defineRule({
   icon: 'rotate', discovery: 'start',
   params: ctx => ({ v: ctx.tune('gl.rotation.k', BAL.rules.rotation.base) * 100 }),
   evaluate(f, ctx) {
-    const n = globalRotationOrder(f, ctx.symCap)
+    const n = globalRotationOrder(f)
     if (n < 2) return []
     const k = ctx.tune('gl.rotation.k', BAL.rules.rotation.base)
-    return [{ mul: 1 + k * (n - 1), value: n, highlight: f.active.map(s => s.id) }]
+    const rewarded = Math.max(1, Math.min(n, Math.floor(ctx.symCap)))
+    return [{ mul: 1 + k * (rewarded - 1), value: n, highlight: f.active.map(s => s.id) }]
   },
 })
 

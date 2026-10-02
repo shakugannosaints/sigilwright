@@ -2,6 +2,7 @@ import { R } from '../registry'
 import { EPS, dist, len, type V2 } from '../math/vec'
 import { PointClusters, distToCurve, intersect } from '../geometry/intersect'
 import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, ShapeDef, SigilDoc } from './types'
+import { sameSubGeometry } from './symmetry-geometry'
 
 export const WARD: CircleF = { id: 'ward', c: { x: 0, y: 0 }, r: 1 }
 export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
@@ -24,7 +25,9 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
     else if (geom.extent > 1 + EPS * 2) { fs.active = false; fs.reason = 'outside' }
     else if (geom.size < ctx.precision - 1e-9) { fs.active = false; fs.reason = 'precision' }
     else {
-      const dup = active.find(a => a.prim === s.prim && def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol)))
+      const dup = active.find(a => a.prim === s.prim && (s.prim === 'sub' && ctx.sub
+        ? sameSubGeometry(sourceById.get(a.id)!.p, s.p, ctx, Math.max(EPS, tol))
+        : def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol))))
       if (dup || (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
         fs.active = false
         fs.reason = 'merged'

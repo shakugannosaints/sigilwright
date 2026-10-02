@@ -144,7 +144,8 @@ function referenceSub(g: Game, depth: number, stack: string[], memo = new Map<st
     if (memo.has(key)) return memo.get(key)!
     const ctx = g.ctx()
     const a = analyze(d.doc, { ...ctx, ins: undefined, tune: (k, f) => k === 'core.sub.eff' && 'subIdentity' in ctx ? 1 : ctx.tune(k, f), sub: referenceSub(g, depth + 1, [...stack, id], memo) })
-    const info = a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: (a as SigilAnalysis & { expandedLoad?: number }).expandedLoad, sym: a.symmetry.n } : null
+    const info = a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad,
+      sym: a.features.geometry!.order, geometry: a.features.geometry } : null
     memo.set(key, info)
     return info
   }

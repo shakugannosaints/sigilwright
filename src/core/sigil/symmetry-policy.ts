@@ -1,32 +1,29 @@
 import { R } from '../registry'
 import { angleNear, TAU } from '../math/vec'
-import { mirrorAxis, rotationalOrder } from './symmetry'
+import { geometryRotationOrder, symmetryGeometry } from './symmetry-geometry'
+import { rotationalOrder } from './symmetry'
 import type { Features, ShapeDef } from './types'
 
-type GlobalFeatures = Pick<Features, 'active' | 'src' | 'subCores'>
-type FrameFeatures = Pick<Features, 'src' | 'tol'>
+type GlobalFeatures = Pick<Features, 'src' | 'ctx' | 'geometry'>
+type FrameFeatures = Pick<Features, 'src' | 'geometry'>
 
-/** Global rewards omit references once embedded cores exist, even when only some resolve. */
-function globalShapes(f: GlobalFeatures): ShapeDef[] {
-  return f.active.filter(s => !f.subCores.length || s.prim !== 'sub').map(s => f.src.get(s.id)!).filter(Boolean)
-}
-
-/** Rule-facing order, searched within the current reward cap; not recursive body symmetry. */
-export function globalRotationOrder(f: GlobalFeatures, cap: number): number {
-  return rotationalOrder(globalShapes(f), cap)
+/** Geometry includes children; progression caps only the global reward. */
+export function globalRotationOrder(f: GlobalFeatures): number {
+  return (f.geometry ?? symmetryGeometry([...f.src.values()], f.ctx)).order
 }
 
 export function globalMirrorAxis(f: GlobalFeatures): number | undefined {
-  return mirrorAxis(globalShapes(f))
+  return (f.geometry ?? symmetryGeometry([...f.src.values()], f.ctx)).axis
 }
 
 /**
- * Nesting excludes centred references only. Off-centre references retain primitive
- * equality (including full-turn orientation), independent of identity canonicalisation.
+ * The independent frame contains only this layer's ordinary active definitions.
+ * No reference can manufacture the symmetry required to reward itself.
  */
-export function nestFrameRotationOrder(f: FrameFeatures, cap: number): number {
-  const frame = [...f.src.values()].filter(s => !(s.prim === 'sub' && Math.hypot(s.p.cx, s.p.cy) <= Math.max(f.tol, 1e-6)) && !s.guide)
-  return rotationalOrder(frame, cap)
+export function nestFrameRotationOrder(f: FrameFeatures): number {
+  const frame = f.geometry?.shapes.filter(s => s.prim !== 'sub')
+  return frame ? geometryRotationOrder({ shapes: frame, order: 1 })
+    : symmetryGeometry([...f.src.values()].filter(s => s.prim !== 'sub' && !s.guide)).order
 }
 
 /**

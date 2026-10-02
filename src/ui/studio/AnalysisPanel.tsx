@@ -108,7 +108,7 @@ function Line({ l, kind }: { l: AnalysisLine; kind: SigilAnalysis['kind'] }) {
   const fresh = !l.active && rule.discovery === 'explore'
   const pending = !l.active && !fresh
   const name = t(rule.nameKey)
-  const detail = l.phase === 'core' ? t('studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: l.value }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
+  const detail = l.phase === 'core' ? t('studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
     <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : undefined} />}>
@@ -288,7 +288,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
           <span className="an-stat"><Icon name="precision" size={13} /> <span className="mono">{fmtPct(game.precision())}</span></span>
         </Tip>
         <Tip content={<TipBody title={t('stat.symCap')} body={t('studio.symcap.help')} />}>
-          <span className="an-stat"><Icon name="symcap" size={13} /> <span className="mono">{a.symmetry.n}/{game.stats.get('symCap')}</span></span>
+          <span className="an-stat"><Icon name="symcap" size={13} /> <span className="mono">{Number.isFinite(a.symmetry.n) ? a.symmetry.n : '∞'}/{game.stats.get('symCap')}</span></span>
         </Tip>
       </div>
       </>}

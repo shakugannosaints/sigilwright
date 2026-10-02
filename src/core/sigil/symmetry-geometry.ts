@@ -1,0 +1,175 @@
+import { R } from '../registry'
+import { EPS, TAU, angleNear, angleOf, len, modAngle, near, nearV } from '../math/vec'
+import { rotationalOrder } from './symmetry'
+import { xfReflect, xfRotate } from './xf'
+import type { AnalyzeContext, Params, ShapeDef, ShapeGeom, SymmetryGeometry, SymmetryShape } from './types'
+
+const TOL = EPS * 2
+const geoms = new WeakMap<SymmetryShape, ShapeGeom>()
+const comparisons = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, Map<string, boolean>>>()
+const reflections = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, number[]>>()
+const geom = (s: SymmetryShape) => {
+  let g = geoms.get(s)
+  if (!g) { g = R.primitives.must(s.prim).geom(s.p); geoms.set(s, g) }
+  return g
+}
+
+/** Match whole references, preserving component boundaries and using each child only once. */
+function itemMatches(a: SymmetryShape, b: SymmetryShape, angle: number, mirror: boolean, tol: number): boolean {
+  if (a.prim !== b.prim) return false
+  const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
+  const p = R.primitives.must(a.prim).transform(a.p, xf)
+  if (a.prim !== 'sub') return R.primitives.must(a.prim).same(p, b.p, tol)
+  if (!nearV({ x: p.cx, y: p.cy }, { x: b.p.cx, y: b.p.cy }, tol) || !near(p.r, b.p.r, tol)) return false
+  if (!a.child || !b.child) return false
+  // In the target reference's local coordinates the relative transform is still
+  // a rotation/reflection about the origin. Never expand child cores or curves.
+  return geometryMatches(a.child, b.child, p.rot - b.p.rot, mirror)
+}
+
+/** Bijective matching prevents one nearby target from satisfying several instances. */
+export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle: number, mirror = false, tol = TOL): boolean {
+  if (a.opaque !== undefined || b.opaque !== undefined) {
+    return !mirror && a.opaque === b.opaque && a.opaque !== undefined
+      && (a.order === Infinity || angleNear(angle, 0, TAU / a.order, tol))
+  }
+  if (a.shapes.length !== b.shapes.length) return false
+  let targets = comparisons.get(a)
+  if (!targets) { targets = new WeakMap(); comparisons.set(a, targets) }
+  let memo = targets.get(b)
+  if (!memo) { memo = new Map(); targets.set(b, memo) }
+  const key = `${mirror}:${modAngle(angle)}:${tol}`
+  const cached = memo.get(key)
+  if (cached !== undefined) return cached
+  const groups = new Map<string, number[]>()
+  b.shapes.forEach((s, i) => { const group = groups.get(s.prim) ?? []; group.push(i); groups.set(s.prim, group) })
+  const owners = new Map<number, number>()
+  const assign = (i: number, visited: Set<number>): boolean => {
+    for (const j of groups.get(a.shapes[i].prim) ?? []) {
+      if (visited.has(j) || !itemMatches(a.shapes[i], b.shapes[j], angle, mirror, tol)) continue
+      visited.add(j)
+      const owner = owners.get(j)
+      if (owner === undefined || assign(owner, visited)) { owners.set(j, i); return true }
+    }
+    return false
+  }
+  const result = a.shapes.every((_s, i) => assign(i, new Set()))
+  if (memo.size >= 256) memo.delete(memo.keys().next().value!)
+  memo.set(key, result)
+  return result
+}
+
+function divisors(n: number): number[] {
+  const result: number[] = []
+  for (let d = 1; d * d <= n; d++) if (n % d === 0) {
+    result.push(d)
+    if (d * d !== n) result.push(n / d)
+  }
+  return result
+}
+
+/** A finite component orbit bounds the group's order, independent of progression caps. */
+function rotationCandidates(body: SymmetryGeometry): number[] | undefined {
+  let best: Set<number> | undefined
+  for (const s of body.shapes) {
+    const g = geom(s), off = !!g.center && len(g.center) > TOL
+    const continuous = !off && (s.prim === 'circle' || s.prim === 'sub' && s.child?.order === Infinity)
+    if (continuous) continue
+    const count = body.shapes.filter(t => t.prim === s.prim && (!off || !!geom(t).center && len(geom(t).center!) > TOL)).length
+    const own = off ? 1 : s.prim === 'sub' ? s.child?.order ?? 1
+      : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, g.sides ?? g.curve?.n ?? 1))
+    const candidates = new Set<number>()
+    // After L turns an instance returns to itself: n must divide L × ownOrder.
+    for (let l = 1; l <= count; l++) for (const n of divisors(l * own)) if (n >= 2) candidates.add(n)
+    if (!best || candidates.size < best.size) best = candidates
+    if (best.size === 0) break
+  }
+  return best ? [...best].sort((a, b) => b - a) : undefined
+}
+
+/** Candidate reflection transforms that map source components to target components. */
+function reflectionAngles(a: SymmetryGeometry, b: SymmetryGeometry): number[] {
+  if (a.opaque !== undefined || b.opaque !== undefined) return []
+  let targets = reflections.get(a)
+  if (!targets) { targets = new WeakMap(); reflections.set(a, targets) }
+  const cached = targets.get(b)
+  if (cached) return cached
+  const candidates = new Set<number>()
+  for (const s of a.shapes) {
+    const g = geom(s)
+    if (s.prim === 'circle' && g.center && len(g.center) <= TOL) continue
+    if (s.prim === 'sub' && g.center && len(g.center) <= TOL && s.child?.order === Infinity) continue
+    for (const t of b.shapes.filter(t => t.prim === s.prim)) {
+      const h = geom(t)
+      if (g.center && len(g.center) > TOL && h.center && len(h.center) > TOL) {
+        candidates.add(modAngle(angleOf(g.center) + angleOf(h.center)))
+      } else if (s.prim === 'sub' && s.child && t.child) {
+        for (const angle of reflectionAngles(s.child, t.child)) candidates.add(modAngle(angle + s.p.rot + t.p.rot))
+      } else if (g.family === 'ray') {
+        candidates.add(modAngle(s.p.a + t.p.a))
+      } else if (typeof s.p.rot === 'number' && (g.sides || g.curve)) {
+        const n = g.sides ?? g.curve?.n ?? 1
+        for (let j = 0; j < n; j++) candidates.add(modAngle(s.p.rot + t.p.rot + j * TAU / n))
+      } else {
+        const p = g.vertices.find(p => len(p) > TOL)
+        if (p) for (const q of h.vertices) if (len(q) > TOL) candidates.add(modAngle(angleOf(p) + angleOf(q)))
+      }
+    }
+    // One non-continuous component must map to one target; its candidates are sufficient.
+    break
+  }
+  if (candidates.size === 0 && a.shapes.length > 0 && rotationCandidates(a) === undefined) candidates.add(0)
+  const result = [...candidates].filter(angle => geometryMatches(a, b, angle, true))
+  targets.set(b, result)
+  return result
+}
+
+/** Rotational facts alone; frame checks reuse the body's already computed shape geometry. */
+export function geometryRotationOrder(body: SymmetryGeometry): number {
+  if (body.shapes.length === 0) return 1
+  const candidates = rotationCandidates(body)
+  return candidates === undefined ? Infinity : candidates.find(n => geometryMatches(body, body, TAU / n)) ?? 1
+}
+
+/** Plain recursive geometry is shared by references; it contains no economic rewards. */
+export function symmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'> = {}, built?: ReadonlyMap<string, ShapeGeom>): SymmetryGeometry {
+  const body: SymmetryGeometry = { shapes: shapes.map(s => {
+    const item: SymmetryShape = { prim: s.prim, p: s.p }
+    const g = built?.get(s.id)
+    if (g) geoms.set(item, g)
+    if (s.prim === 'sub') {
+      const info = ctx.sub?.(s.p.did)
+      item.child = info?.geometry ?? (info ? { shapes: [], order: info.sym, opaque: s.p.did } : undefined)
+    }
+    return item
+  }), order: 1 }
+  if (body.shapes.length === 0) return body
+  body.order = geometryRotationOrder(body)
+  body.axis = reflectionAngles(body, body)[0]
+  if (body.axis !== undefined) body.axis /= 2
+  return body
+}
+
+/** Exact imported geometry at one placement, including different saved aliases. */
+export function sameSubGeometry(a: Params, b: Params, ctx: Pick<AnalyzeContext, 'sub'>, tol: number): boolean {
+  if (!nearV({ x: a.cx, y: a.cy }, { x: b.cx, y: b.cy }, tol) || !near(a.r, b.r, tol)) return false
+  // Identical references remain duplicates even when a cycle/depth cutoff prevents
+  // proving their full body symmetry. An unresolved component cannot manufacture copies.
+  if (a.did === b.did && angleNear(a.rot ?? 0, b.rot ?? 0, TAU, tol)) return true
+  const x = ctx.sub?.(a.did), y = ctx.sub?.(b.did)
+  if (x?.geometry && y?.geometry) return geometryMatches(x.geometry, y.geometry, (a.rot ?? 0) - (b.rot ?? 0))
+  return a.did === b.did && (x?.sym === Infinity || angleNear(a.rot ?? 0, b.rot ?? 0, TAU / (x?.sym ?? 1), tol))
+}
+
+/** One complete orbit, independently of unrelated or misplaced references. */
+export function subOrbitMembers(seed: ShapeDef, shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'>, n: number, tol: number): string[] {
+  if (!Number.isFinite(n) || n > shapes.length) return []
+  const ids: string[] = []
+  for (let i = 0; i < n; i++) {
+    const p = R.primitives.must('sub').transform(seed.p, xfRotate(i * TAU / n))
+    const target = shapes.find(t => !ids.includes(t.id) && sameSubGeometry(p, t.p, ctx, tol))
+    if (!target) return []
+    ids.push(target.id)
+  }
+  return ids
+}

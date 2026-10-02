@@ -1,6 +1,7 @@
 import { R } from '../registry'
 import { buildFeatures } from './features'
 import { canonicalSubDoc } from './sub-contract'
+import { symmetryGeometry } from './symmetry-geometry'
 import { evalInscription, transliterate, type HouseDef, type InscriptionResult } from './inscription'
 import type { RuleDef } from './defs'
 import {
@@ -34,6 +35,7 @@ export interface AnalyzeOptions {
 export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
   const f = buildFeatures(canonicalSubDoc(doc, ctx), ctx, opts.tol)
   f.ctx = ctx
+  f.geometry = symmetryGeometry([...f.src.values()], ctx, new Map(f.active.map(s => [s.id, s.geom])))
   const tier = ctx.wardTier ?? 1
   const deriveRules: RuleDef[] = []
   const lines: AnalysisLine[] = []
@@ -43,7 +45,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   const globalMuls: { rule: string; mul: number; amp: number }[] = []
   const loadMuls = new Map<string, number>()
   let tMul = 1
-  let symmetry: SigilAnalysis['symmetry'] = { n: 1, mirror: false }
+  let symmetry: SigilAnalysis['symmetry'] = { n: f.geometry.order, mirror: f.geometry.axis !== undefined, axis: f.geometry.axis }
   let leads = 0
   let junctions = 0
 

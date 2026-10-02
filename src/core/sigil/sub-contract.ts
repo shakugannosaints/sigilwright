@@ -45,9 +45,10 @@ export function designIdentities(docs: Record<string, { doc: SigilDoc }>) {
   return { identity, rotationOrder }
 }
 
-/** Export the child's rule-reported order for nesting, not its identity rotation period. */
+/** Export true active geometry; reward caps and unknown symmetry rules cannot alter it. */
 export function subInfoFromAnalysis(a: SigilAnalysis): SubInfo | null {
-  return a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad, sym: a.symmetry.n } : null
+  return a.kind === 'generator' ? { output: a.output, total: a.total, load: a.load, expandedLoad: a.expandedLoad,
+    sym: a.features.geometry?.order ?? a.symmetry.n, geometry: a.features.geometry } : null
 }
 
 /** Preserve original shape IDs/merged diagnostics while making content aliases compare equal. */
@@ -59,8 +60,9 @@ export function canonicalSubDoc(doc: SigilDoc, ctx: AnalyzeContext): SigilDoc {
     const key = ctx.subIdentity!(s.p.did)
     const did = aliases.get(key) ?? s.p.did
     if (!s.guide) aliases.set(key, did)
-    const period = Math.PI * 2 / (ctx.subSymmetry?.(s.p.did) ?? 1)
-    const rot = Math.round(((((s.p.rot ?? 0) % period) + period) % period) * 1e9) / 1e9
+    const order = ctx.sub?.(s.p.did)?.geometry?.order ?? ctx.subSymmetry?.(s.p.did) ?? 1
+    const period = Math.PI * 2 / order
+    const rot = order === Infinity ? 0 : Math.round(((((s.p.rot ?? 0) % period) + period) % period) * 1e9) / 1e9
     return did === s.p.did && rot === s.p.rot ? s : { ...s, p: { ...s.p, did, rot } }
   }) }
 }

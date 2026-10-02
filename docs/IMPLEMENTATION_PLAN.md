@@ -64,17 +64,19 @@ docs/                      设计方案、决策、进度、平衡记录
 
 ### 对称判定与嵌套契约
 
-`core/sigil/symmetry.ts` 只负责对指定图形集执行旋转 / 镜像匹配；图形筛选、比较方式与搜索上限集中在 `symmetry-policy.ts`。当前三种口径不同，不能互相替代：
+`core/sigil/symmetry-geometry.ts` 负责活动图形的递归旋转 / 镜像匹配；`symmetry-policy.ts` 规定整体、外框和静态内容身份各自的范围。几何事实与奖励分开，不能用父阵的整体阶数倒推同调资格：
 
 | 入口 | 当前行为与用途 |
 |---|---|
-| `globalRotationOrder` / `globalMirrorAxis` | 检查活动图形；只要已有子阵核，就排除全部子阵引用。旋转使用当前 `symCap`，比较使用图元自身的 `same`。只有已掌握的全局阵律结果写入 `SigilAnalysis.symmetry`，供奖励、铭文与界面使用。 |
-| `nestFrameRotationOrder` | 从活动定义中排除辅助图形和距界环中心不超过 `max(tol, 1e-6)` 的子阵；偏心子阵保留图元的整圈朝向比较。仍使用当前 `symCap`；普通阵核前置条件与子阵阶数相等判断留在 `st.nest`。 |
+| `globalRotationOrder` / `globalMirrorAxis` | 检查全部活动图形，递归考虑子阵本体、朝向、位置与镜像手性。`SigilAnalysis.symmetry` / `Features.geometry` 保存实际几何事实，独立于阵律掌握状态和 `symCap`；连续旋转对称记作 `Infinity`。旋转奖励使用 `min(真实阶数, symCap)`，镜像按本体真实轴判定。 |
+| `nestFrameRotationOrder` | 外框仅含本层普通活动图形，排除所有子阵引用；复用整体解析已有的图形几何，仅求旋转阶。`st.nest` 另要求本层存在普通阵核、子阵真实阶数与外框相等且至少为 2。居中引用直接满足位置要求；偏心引用须组成同阶完整旋转轨道，且每个成员均满足阶数要求。完整轨道可独立获得同调，每个子阵核只结算一次；额外异阶或错位子阵可以破坏全局对称，但不会撤销已有完整轨道的局部同调。 |
 | `identityRotationOrder` | 对解析构造后的非辅助定义计算，不筛活动状态，不受阵律掌握情况与奖励上限影响，搜索上限固定为 24。子阵以内容身份和递归旋转周期比较，仅服务内容身份与重叠去重。 |
 
-`designIdentities()` 返回显式的 `identity(did)` / `rotationOrder(did)` 索引。兼容上下文字段 `subSymmetry` 指向去重所用的阶数；`SubInfo.sym` 则沿用子阵解析的全局阵律结果，由 `subInfoFromAnalysis()` 统一导出，普通解析和试炼解析共用此出口。两者可能不同：空壳嵌套的去重阶数可为 3，导出的 `sym` 仍为 1。
+`designIdentities()` 仍返回静态的 `identity(did)` / `rotationOrder(did)` 索引，兼容字段 `subSymmetry` 服务静态内容身份。`subInfoFromAnalysis()` 在普通和固定试炼解析中统一导出真实 `sym` 与只含图形的 `geometry`；空壳可保留本体阶数，自身仍不能获得同调。活动去重按真实本体与变换匹配，避免未生效装饰、另存身份或固有旋转周期被用来重复导入同一图形；相同引用与变换直接去重，完整本体因循环或深度截断而不可证明时也不能重复导入。
 
-这些差异属于保留的现有玩法行为。单纯重构不能把 `SubInfo.sym` 替换为去重阶数，不能把当前对称上限改为仅限制奖励，也不能将子阵内部展开后重新结算阵核或父阵全局倍率。兼容性用例见 `tests/symmetry-policy.test.ts`，相关既有回归见 `chapter3`、`progression-rebalance`、`inscription` 与 `performance` 测试。
+几何描述保留图元类型与子阵组件边界，使用一对一匹配和共享递归对象，不展开内部曲线再识别阵核。每层在自身坐标中判定活动状态；引用缩放用于位置与面积产出，展开负荷沿用既有契约。未解析引用阻断其对称证明，循环与深度限制仍由 `Game.subResolver` 处理。父阵全局倍率只结算本层普通阵核 / 放大增益，子阵仅享明确的结构奖励；嵌入效率只作用于最终导入，内部铭文不继承。
+
+行为回归见 `tests/symmetry-policy.test.ts` 与 `tests/sub-interaction-economy.test.ts`。收益审计命令：`node tools/simulator/sub-interaction-audit.mjs`；数值、范围和已知平衡边界见 [子阵互动审计](reviews/2026-10-02/sub-interaction-audit.md)。这些是几何与结算验证，完整 200 小时节奏仍按 D-130 的独立验收状态判断。
 
 ## 4. 扩展约定
 

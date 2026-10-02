@@ -165,7 +165,7 @@ export function Studio() {
     const id = window.setTimeout(() => {
       game.notice(analysis)
       const n = analysis.symmetry.n
-      if (settings.geometrySound && n > prevSym.current && n >= 2) resonate(n)
+      if (settings.geometrySound && n > prevSym.current && n >= 2) resonate(Math.min(n, game.stats.get('symCap')))
       prevSym.current = n
     }, 260)
     // Resonance signs settle once the drawing pauses.

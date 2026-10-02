@@ -153,7 +153,7 @@ export interface Core {
   edges: [V2, V2][]
   circumR: number
   sides: number
-  /** Embedded design number and its rule-reported order, inherited from SubInfo.sym. */
+  /** Embedded design number and its uncapped geometric order, inherited from SubInfo.sym. */
   sub?: { did: number; sym: number }
 }
 
@@ -175,6 +175,23 @@ export interface Features {
   applied: Set<string>
   /** Analysis context of this pass (ward tier, precision, rule states). */
   ctx?: AnalyzeContext
+  /** Recursive active geometry, independent of rule mastery and reward caps. */
+  geometry?: SymmetryGeometry
+}
+
+export interface SymmetryShape {
+  prim: string
+  p: Params
+  child?: SymmetryGeometry
+}
+
+export interface SymmetryGeometry {
+  shapes: SymmetryShape[]
+  /** Infinity denotes continuous rotation symmetry, not an arbitrarily high finite order. */
+  order: number
+  axis?: number
+  /** Compatibility for a resolver that supplies only an order, without child geometry. */
+  opaque?: number
 }
 
 /** What a parent sigil sees of an embedded design. */
@@ -182,8 +199,9 @@ export interface SubInfo {
   output: Record<ElementId, number>
   total: number
   load: number
-  /** Child's mastered global rotation result within its reward cap; used by st.nest. */
+  /** Child's uncapped geometric order; used by st.nest, independent of rule mastery. */
   sym: number
+  geometry?: SymmetryGeometry
   /** Undiscounted complexity, so nesting cannot repeatedly discount the same work. */
   expandedLoad?: number
 }
@@ -264,7 +282,7 @@ export interface SigilAnalysis {
   expandedLoad: number
   capacity: number
   eta: number
-  /** Mastered global rule results; not a recursive geometry signature. */
+  /** Actual active geometry; global reward caps and rule mastery do not change it. */
   symmetry: { n: number; mirror: boolean; axis?: number }
   leads: number
   junctions: number

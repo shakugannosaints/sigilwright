@@ -25,16 +25,14 @@ const advanced = () => {
   return g
 }
 
-// Characterise existing behaviour, including scope differences. Changing these results
-// is a gameplay decision, not part of moving symmetry policies out of their callers.
-describe('symmetry policy compatibility', () => {
-  it('excludes all references from global rewards once any embedded core resolves', () => {
+describe('recursive symmetry and independent nesting frames', () => {
+  it('includes child orientation and unresolved references in global symmetry', () => {
     const child = subInfoFromAnalysis(analyze(tri(), ctx))!
-    const doc = embed(embed(tri(), 'd1', 0, 0, 0.35, 0.371), 'd999', 0.5, 0, 0.16)
+    const doc = embed(tri(), 'd1', 0, 0, 0.35, 0.371)
     const valid = analyze(doc, { ...ctx, sub: did => did === 1 ? child : null })
     expect(valid.symmetry.n).toBe(3)
-    expect(valid.symmetry.mirror).toBe(true)
-    expect(line(valid, 'gl.rotation')?.highlight).toEqual(['s1', 's2', 's3'])
+    expect(valid.symmetry.mirror).toBe(false)
+    expect(line(valid, 'gl.rotation')?.highlight).toEqual(['s1', 's2'])
 
     // Without embedded cores, reference orientation still participates in global tests.
     const missing = analyze(doc, { ...ctx, sub: () => null })
@@ -42,16 +40,17 @@ describe('symmetry policy compatibility', () => {
     expect(missing.symmetry.mirror).toBe(false)
   })
 
-  it('keeps shell identity symmetry separate from the order exported to a parent', () => {
+  it('preserves true symmetry across empty shells and rewards a real matching frame', () => {
     const g = advanced(), leaf = g.createDesign('leaf', tri())
     const shell = g.createDesign('shell', embed(emptyDoc(), leaf))
     expect(g.ctx().subSymmetry!(+shell.slice(1))).toBe(3)
-    expect(g.ctx().sub!(+shell.slice(1))?.sym).toBe(1)
+    expect(g.ctx().sub!(+shell.slice(1))?.sym).toBe(3)
     expect(line(g.analyzeDoc(embed(tri(), leaf)), 'st.nest')?.count).toBe(1)
-    expect(line(g.analyzeDoc(embed(tri(), shell)), 'st.nest')).toBeUndefined()
+    expect(line(g.analyzeDoc(embed(tri(), shell)), 'st.nest')?.count).toBe(1)
+    expect(line(g.analysisFor(shell)!, 'st.nest')).toBeUndefined()
   })
 
-  it('preserves full-turn reference comparison in an off-centre nesting frame', () => {
+  it('recognises periodic reference orientation and complete off-centre orbits', () => {
     const g = advanced(), leaf = g.createDesign('leaf', tri())
     let doc = tri()
     for (let i = 0; i < 3; i++) {
@@ -61,11 +60,11 @@ describe('symmetry policy compatibility', () => {
     const id = g.createDesign('orbit', doc), a = g.analysisFor(id)!
     expect(g.ctx().subSymmetry!(+id.slice(1))).toBe(3)
     expect(a.symmetry.n).toBe(3)
-    expect(nestFrameRotationOrder(a.features, g.ctx().symCap)).toBe(1)
-    expect(line(a, 'st.nest')).toBeUndefined()
+    expect(nestFrameRotationOrder(a.features)).toBe(3)
+    expect(line(a, 'st.nest')?.count).toBe(3)
   })
 
-  it('retains the reward cap in child exports and existing nesting eligibility', () => {
+  it('caps rewards without changing child geometry or nesting eligibility', () => {
     const frame = tri(tri(), Math.PI / 3)
     let childDoc = emptyDoc()
     for (let i = 0; i < 4; i++) childDoc = tri(childDoc, i * Math.PI / 6, 0.7)
@@ -77,19 +76,29 @@ describe('symmetry policy compatibility', () => {
     const before = run(6), after = run(12)
     expect(before.symmetry.n).toBe(6)
     expect(after.symmetry.n).toBe(6)
-    expect(line(before, 'st.nest')?.count).toBeGreaterThan(0)
+    expect(line(before, 'st.nest')).toBeUndefined()
     expect(line(after, 'st.nest')).toBeUndefined()
+    const runMatching = (symCap: number) => {
+      const capped = { ...ctx, symCap }, child = analyze(childDoc, capped)
+      expect(child.symmetry.n).toBe(12)
+      return analyze(embed(childDoc, 'd1'), { ...capped, sub: () => subInfoFromAnalysis(child) })
+    }
+    const low = runMatching(6), high = runMatching(12)
+    expect(line(low, 'st.nest')?.count).toBeGreaterThan(0)
+    expect(line(high, 'st.nest')?.count).toBe(line(low, 'st.nest')?.count)
+    expect(line(low, 'gl.rotation')?.mul).toBe(2)
+    expect(line(high, 'gl.rotation')?.mul).toBeCloseTo(3.2)
   })
 
-  it('exports mastered rule results without substituting the identity rotation order', () => {
+  it('exports actual geometry independently of whether the reward rule is mastered', () => {
     const doc = tri(), index = designIdentities({ d1: { doc } })
     const unknown = { ...ctx, ruleState: (id: string) => id === 'gl.rotation' ? 'unknown' as const : 'mastered' as const }
     const child = analyze(doc, unknown), info = subInfoFromAnalysis(child)!
     expect(index.rotationOrder(1)).toBe(3)
-    expect(info.sym).toBe(1)
+    expect(info.sym).toBe(3)
     expect(line(child, 'gl.rotation')?.value).toBe(3)
     expect(line(child, 'gl.rotation')?.active).toBe(false)
-    expect(line(analyze(embed(tri(), 'd1'), { ...ctx, sub: () => info }), 'st.nest')).toBeUndefined()
+    expect(line(analyze(embed(tri(), 'd1'), { ...ctx, sub: () => info }), 'st.nest')?.count).toBe(1)
     expect(subInfoFromAnalysis(analyze(emptyDoc(), ctx))).toBeNull()
   })
 
@@ -127,5 +136,99 @@ describe('symmetry policy compatibility', () => {
     expect(analyze(outside, ctx).symmetry.n).toBe(3)
     expect(index.rotationOrder(1)).toBe(1)
     expect(index.rotationOrder(2)).toBe(3)
+  })
+
+  it('does not let a child lower a six-fold frame into a self-fulfilling match', () => {
+    const g = advanced(), leaf = g.createDesign('leaf', tri())
+    const a = g.analyzeDoc(embed(tri(tri(), Math.PI / 3), leaf))
+    expect(a.symmetry.n).toBe(3)
+    expect(nestFrameRotationOrder(a.features)).toBe(6)
+    expect(line(a, 'st.nest')).toBeUndefined()
+  })
+
+  it('keeps nesting rewards local when another centred child breaks global symmetry', () => {
+    const g = advanced(), leaf = g.createDesign('leaf', tri())
+    const pent = g.createDesign('pent', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: 0.8, rot: 0 }).doc)
+    const a = g.analyzeDoc(embed(embed(tri(), leaf), pent, 0, 0, 0.2))
+    expect(a.symmetry.n).toBe(1)
+    expect(line(a, 'st.nest')?.count).toBe(1)
+    expect(a.cores.filter(c => c.core.kind === 'sub' && c.core.element === 'aether')[0].muls).toEqual([])
+  })
+
+  it('gives placement symmetry to a rotated orbit of asymmetric children without granting nesting', () => {
+    const g = advanced()
+    const leaf = g.createDesign('asymmetric', addShape(emptyDoc(), 'tri', { cx: 0.2, cy: 0, R: 0.6, rot: 0 }).doc)
+    expect(g.ctx().sub!(+leaf.slice(1))?.sym).toBe(1)
+    let doc = tri()
+    for (let i = 0; i < 3; i++) {
+      const angle = i * TAU / 3
+      doc = embed(doc, leaf, 0.5 * Math.cos(angle), 0.5 * Math.sin(angle), 0.16, angle)
+    }
+    const a = g.analyzeDoc(doc)
+    expect(a.symmetry.n).toBe(3)
+    expect(line(a, 'st.nest')).toBeUndefined()
+  })
+
+  it('rejects isolated or incorrectly oriented off-centre references', () => {
+    const g = advanced(), leaf = g.createDesign('leaf', tri())
+    const single = g.analyzeDoc(embed(tri(), leaf, 0.5, 0, 0.16))
+    expect(single.symmetry.n).toBe(1)
+    expect(line(single, 'st.nest')).toBeUndefined()
+    let doc = tri()
+    for (let i = 0; i < 3; i++) {
+      const angle = i * TAU / 3
+      doc = embed(doc, leaf, 0.5 * Math.cos(angle), 0.5 * Math.sin(angle), 0.16, angle + (i === 2 ? 0.2 : 0))
+    }
+    const a = g.analyzeDoc(doc)
+    expect(a.symmetry.n).toBe(1)
+    expect(line(a, 'st.nest')).toBeUndefined()
+  })
+
+  it('rewards a complete orbit once even when a stray child spoils overall symmetry', () => {
+    const g = advanced(), leaf = g.createDesign('leaf', tri())
+    let doc = tri()
+    for (let i = 0; i < 3; i++) {
+      const angle = i * TAU / 3
+      doc = embed(doc, leaf, 0.5 * Math.cos(angle), 0.5 * Math.sin(angle), 0.16, angle)
+    }
+    doc = embed(doc, leaf, 0.3, 0, 0.14)
+    const a = g.analyzeDoc(doc)
+    expect(a.symmetry.n).toBe(1)
+    expect(line(a, 'st.nest')?.count).toBe(3)
+    expect(a.cores.filter(c => c.core.kind === 'sub').every(c => c.muls.filter(m => m.rule === 'st.nest').length <= 1)).toBe(true)
+  })
+
+  it('keeps chiral children chiral through nested references', () => {
+    const g = advanced(), leaf = g.createDesign('chiral', tri(tri(), 0.27, 0.3))
+    const shell = g.createDesign('shell', embed(emptyDoc(), leaf))
+    const a = g.analyzeDoc(embed(tri(), shell))
+    expect(a.symmetry.n).toBe(3)
+    expect(a.symmetry.mirror).toBe(false)
+    expect(line(a, 'gl.mirror')).toBeUndefined()
+  })
+
+  it('recognises mirror pairs with different saved child contents', () => {
+    const g = advanced(), doc = tri(tri(), 0.27, 0.3)
+    const mirrored = { ...doc, shapes: doc.shapes.map(s => ({ ...s, p: { ...s.p, rot: Math.PI - s.p.rot } })) }
+    const left = g.createDesign('left', doc), right = g.createDesign('right', mirrored)
+    const a = g.analyzeDoc(embed(embed(emptyDoc(), left, -0.4, 0, 0.25), right, 0.4, 0, 0.25))
+    expect(a.symmetry.mirror).toBe(true)
+    expect(a.symmetry.axis).toBeCloseTo(Math.PI / 2)
+  })
+
+  it('merges identical effective child geometry despite inactive decorations', () => {
+    const g = advanced(), leaf = g.createDesign('leaf', tri())
+    const marked = g.createDesign('marked', addShape(tri(), 'square', { cx: 1.5, cy: 0, R: 0.4, rot: 0 }).doc)
+    const a = g.analyzeDoc(embed(embed(emptyDoc(), leaf), marked, 0, 0, 0.35, TAU / 3))
+    expect(a.features.active.filter(s => s.prim === 'sub')).toHaveLength(1)
+    expect(a.total).toBeCloseTo(g.analyzeDoc(embed(emptyDoc(), leaf)).total, 12)
+  })
+
+  it('recognises high finite orders beyond the old identity search limit', () => {
+    let doc = emptyDoc()
+    for (let i = 0; i < 16; i++) doc = tri(doc, i * TAU / 48, 0.7)
+    const a = analyze(doc, { ...ctx, symCap: 6 })
+    expect(a.symmetry.n).toBe(48)
+    expect(line(a, 'gl.rotation')?.mul).toBe(2)
   })
 })
