@@ -6,6 +6,7 @@
 - 解析与绘图分离：`studio/usePreview.ts` / `preview.worker.ts` 负责后台解析；`sigil/nested.worker.ts` 只读取有限引用 DAG 和矢量路径，负责大阵的可见区域栅格化。
 - 工坊预览把主阵几何与铭文结算拆开：`core/sigil/inscription-settle.ts` 接收无铭文的分析结果，复算承载、效率和 derive 阶段，保持与完整 `analyze` 一致。新增 derive 规则或改变结算顺序时须同步检查该路径；`tests/inscription-settle.test.ts` 覆盖普通分析与 Worker 数据传输后的等价结果。
 - 铭文 SVG 为独立覆盖层，共用主阵的视图变换；主阵 JSX、吸附索引和子阵位图依赖 `doc.shapes`。`shareDoc` 保留未变化的 shapes 数组引用，不能在铭文编辑时重建该数组，否则几何缓存和位图任务会失效。SVG 事件通过当前回调引用处理，避免保留旧铭文草稿。
+- 工坊主体与编辑控件使用 `useEditorState()`，以浅比较排除悬停、高亮、提示和发现覆盖层状态；需要高亮的画布与分析行直接订阅对应字段。避免恢复控件的 `useStudio()` 全状态订阅，否则悬停会联动整个工坊重新渲染。`tests/fixtures/analysis-hover.html` 可检查编辑订阅、解析请求和组件挂载计数。
 - 共享法阵绘图参数在 `sigil/appearance.ts`。调整参数须递增外观版本，避免复用旧缓存。详细材料、资源母版和绘图预算见 [美术维护说明](design/workshop-art-maintenance.md)。
 - 当前皮肤保持原布局；`styles/materials.css` 最后加载，只负责外观。新增页面、夹具须保持这一加载顺序。字体是仓库已有子集文件，不新增远程字体。
 - 存档与设计分享码兼容性由核心保存模块控制。本次外观和 Worker 重做未变更这些格式、节点坐标、端口或游戏规则。

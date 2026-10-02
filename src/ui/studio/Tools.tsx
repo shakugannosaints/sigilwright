@@ -10,7 +10,7 @@ import type { ParamSpec } from '../../core/sigil/defs'
 import { t } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { executeTestCode } from '../../content/testing/cheats'
-import { useStudio } from './studioStore'
+import { useEditorState } from './studioStore'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
@@ -48,7 +48,7 @@ type Prim = NonNullable<ReturnType<typeof R.primitives.get>>
 const hasVariants = (id: string) => id === 'star' || id === 'sub' || !!CURVE_VARIANTS[id]
 
 function VariantBadge({ id }: { id: string }) {
-  const st = useStudio()
+  const st = useEditorState()
   if (id === 'star') return <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>
   if (id === 'sub') return st.subDid > 0 ? <span className="tool-badge mono">#{st.subDid}</span> : null
   const cv = CURVE_VARIANTS[id]
@@ -57,7 +57,7 @@ function VariantBadge({ id }: { id: string }) {
 }
 
 function VariantPicker({ id, inline, onPick }: { id: string; inline?: boolean; onPick: () => void }) {
-  const st = useStudio()
+  const st = useEditorState()
   if (id === 'star') return (
     <div className={inline ? 'tool-pop-row' : 'tool-pop panel'}>
       {starVariants().map(v => (
@@ -76,7 +76,7 @@ function toolTip(p: Prim) {
 }
 
 export function Toolbar() {
-  const st = useStudio()
+  const st = useEditorState()
   const [pop, setPop] = useState<null | string>(null)
   const popDis = useDismiss(pop !== null, () => setPop(null))
   const [stage, setStage] = useState({ w: 10000, h: 10000 })
@@ -206,7 +206,7 @@ export function Toolbar() {
 }
 
 function CurvePicker({ prim, inline, onPick }: { prim: string; inline?: boolean; onPick: () => void }) {
-  const st = useStudio()
+  const st = useEditorState()
   const spec = CURVE_VARIANTS[prim]
   const cur = st.curveVariant[prim] ?? {}
   const setV = (patch: Record<string, number>, close: boolean) => {
@@ -236,7 +236,7 @@ export function embeddable(selfId?: string): { id: string; did: number; name: st
 }
 
 function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void }) {
-  const st = useStudio()
+  const st = useEditorState()
   const list = embeddable(st.designId)
   const ref = useRef<HTMLDivElement>(null)
   const mobile = useDevice(d => d.mobile)
@@ -329,7 +329,7 @@ function NumField({ spec, value, onCommit }: { spec: ParamSpec; value: number; o
 }
 
 export function PropsPanel() {
-  const st = useStudio()
+  const st = useEditorState()
   if (st.selection.length !== 1) return null
   const s = st.doc.shapes.find(x => x.id === st.selection[0])
   if (!s) return null
@@ -371,7 +371,7 @@ export function PropsPanel() {
 }
 
 export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => void }) {
-  const st = useStudio()
+  const st = useEditorState()
   const [text, setText] = useState('')
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [hist, setHist] = useState<string[]>([])

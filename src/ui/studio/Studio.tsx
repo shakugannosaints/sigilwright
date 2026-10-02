@@ -7,7 +7,7 @@ import { emptyDoc } from '../../core/sigil/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
-import { isDirty, nextDesignName, useStudio } from './studioStore'
+import { isDirty, nextDesignName, useEditorState, useStudio } from './studioStore'
 import { usePreview } from './usePreview'
 import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
@@ -128,8 +128,8 @@ function InsertMenu() {
   const [open, setOpen] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
-  const st = useStudio()
-  const list = insertable(st.designId)
+  const designId = useStudio(s => s.designId)
+  const list = insertable(designId)
   const clipN = useClip(c => c.n) > 0
   return (
     <div className="design-menu" {...dis}>
@@ -159,7 +159,7 @@ function InsertMenu() {
 export function Studio() {
   useGameChange()
   useDiscoveryReveal()
-  const st = useStudio()
+  const st = useEditorState()
   const nonce = useUI(s => s.studioNonce)
   const want = useUI(s => s.studioDesign)
   const resume = useUI(s => s.studioResume)

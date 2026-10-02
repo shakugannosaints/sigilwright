@@ -102,7 +102,7 @@ function Line({ l, kind, ctx }: { l: AnalysisLine; kind: SigilAnalysis['kind']; 
     const id = setTimeout(() => setFlash(false), 1000)
     return () => clearTimeout(id)
   }, [val])
-  const focus = useStudio(s => s.focusRule)
+  const focused = useStudio(s => s.focusRule === l.rule)
   const revealed = useStudio(s => !!s.reveal?.rules.includes(l.rule))
   const focusCodex = useUI(s => s.focusCodex)
   const rule = R.rules.get(l.rule)
@@ -115,7 +115,7 @@ function Line({ l, kind, ctx }: { l: AnalysisLine; kind: SigilAnalysis['kind']; 
   return (
     <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : undefined} />}>
-      <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focus === l.rule ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
+      <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focused ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
         onClick={() => { if (pending) focusCodex(l.rule) }}>
         <span className="an-ico"><Icon name={rule.icon} size={15} /></span>

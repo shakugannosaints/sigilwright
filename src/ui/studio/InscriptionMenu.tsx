@@ -6,7 +6,7 @@ import { fmtMul } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange } from '../store'
-import { useStudio } from './studioStore'
+import { useEditorState, useStudio } from './studioStore'
 import { useDismiss } from '../kit/useDismiss'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
@@ -39,7 +39,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
   const [open, setOpen] = useState(false)
   const [palette, setPalette] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
-  const st = useStudio()
+  const st = useEditorState()
   const input = useRef<HTMLInputElement>(null)
   const spec: InscriptionSpec = st.doc.ins ?? { text: '' }
   const tokens = useMemo(() => transliterate(spec.text), [spec.text])

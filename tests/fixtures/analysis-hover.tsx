@@ -1,11 +1,11 @@
 import { createRoot } from 'react-dom/client'
-import { Profiler, useEffect, useState } from 'react'
+import { memo, Profiler, useEffect, useState } from 'react'
 import { R } from '../../src/core/registry'
-import { addShape } from '../../src/core/sigil/ops'
+import { addShape, moveShapes } from '../../src/core/sigil/ops'
 import { emptyDoc } from '../../src/core/sigil/types'
 import { game } from '../../src/ui/runtime'
 import { useUI } from '../../src/ui/store'
-import { useStudio } from '../../src/ui/studio/studioStore'
+import { useEditorState, useStudio } from '../../src/ui/studio/studioStore'
 import { Studio } from '../../src/ui/studio/Studio'
 import { TipLayer } from '../../src/ui/kit/Tip'
 import '../../src/ui/styles/base.css'
@@ -14,8 +14,10 @@ import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/materials.css'
 
-const counts = { commits: 0, mounts: 0, analyses: 0, curves: 0, jobs: 0, errors: 0, canvasReplaced: 0, panelReplaced: 0 }
+const counts = { commits: 0, mounts: 0, editorRenders: 0, contexts: 0, analyses: 0, curves: 0, jobs: 0, errors: 0, canvasReplaced: 0, panelReplaced: 0 }
 const analyze = game.analyzeDoc.bind(game), curve = game.curveQuality.bind(game)
+const context = game.ctx.bind(game)
+game.ctx = () => { counts.contexts++; return context() }
 game.analyzeDoc = (...args) => { counts.analyses++; return analyze(...args) }
 game.curveQuality = (...args) => { counts.curves++; return curve(...args) }
 const post = Worker.prototype.postMessage
@@ -39,6 +41,12 @@ useUI.setState({ studioDesign: id, studioResume: true })
 let large = doc
 for (let i = 0; i < 96; i++) large = addShape(large, 'segment', { x1: -.9, y1: -.95 + i * .02, x2: -.88, y2: -.95 + i * .02 }, { guide: true }).doc
 
+const EditorProbe = memo(function EditorProbe() {
+  const editor = useEditorState()
+  counts.editorRenders++
+  return <span data-testid="editor-state" data-tool={editor.tool} data-shapes={editor.doc.shapes.length} data-undo={editor.undo.length} hidden>{editor.name}</span>
+})
+
 function Probe() {
   const [text, setText] = useState('')
   useEffect(() => {
@@ -52,9 +60,14 @@ function Probe() {
     }, 200)
     return () => clearInterval(timer)
   }, [])
-  return <header style={{ padding: 8 }}>
+  return <header style={{ padding: 8, height: 72, flexShrink: 0 }}>
     <button className="btn sm" onClick={() => useStudio.getState().live(doc)}>普通法阵</button>
     <button className="btn sm" onClick={() => useStudio.getState().live(large)}>后台解析法阵</button>
+    <button className="btn sm" onClick={() => {
+      const s = useStudio.getState()
+      s.commit(moveShapes(s.doc, [s.doc.shapes[0].id], { x: .05, y: 0 }), [s.doc.shapes[0].id])
+    }}>移动阵核</button>
+    <EditorProbe />
     <output data-testid="hover-counts">{text}</output>
   </header>
 }

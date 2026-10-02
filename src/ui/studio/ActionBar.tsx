@@ -6,7 +6,7 @@ import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
-import { useStudio } from './studioStore'
+import { useEditorState } from './studioStore'
 import { Icon } from '../kit/Icon'
 import { Tip } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
@@ -51,7 +51,7 @@ function applyAll(doc: SigilDoc, ids: string[], construct: string, opts: Params)
 }
 
 export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
-  const st = useStudio()
+  const st = useEditorState()
   const nf = useUI(s => s.settings.numberFormat)
   const [open, setOpen] = useState<string | null>(null)
   const { doc, selection } = st

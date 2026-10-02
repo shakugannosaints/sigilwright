@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useShallow } from 'zustand/react/shallow'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { cloneDoc, sameDoc, shareDoc } from '../../core/sigil/ops'
@@ -163,6 +164,14 @@ export const useStudio = create<StudioState>((set, get) => ({
     saveNow()
   },
 }))
+
+/** Editor controls follow edits, not canvas hover, hint or discovery overlays. */
+export function useEditorState() {
+  return useStudio(useShallow(s => {
+    const { focusRule, focusShapes, hoverShape, hints, reveal, ...editor } = s
+    return editor
+  }))
+}
 
 // Mirror only persisted content, not selection, previews, tool state, or undo history.
 // Live gestures update this snapshot in memory; commits flush once at the end of the operation.
