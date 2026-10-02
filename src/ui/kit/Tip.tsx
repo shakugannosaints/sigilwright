@@ -4,13 +4,13 @@ import { create } from 'zustand'
 import { t } from '../../i18n'
 import { Icon } from './Icon'
 import { glossaryParts, type GlossaryEntry } from './glossary'
+import { inTipRect, inTipTransit, type TipPoint, type TipRect } from './tipTransit'
 
 interface TipWindow { id: number; owner: string; content: ReactNode; x: number; y: number; sticky: boolean }
 interface TipState {
   active: TipWindow | null
   pinned: TipWindow[]
   show(content: ReactNode, x: number, y: number, sticky?: boolean, owner?: string): void
-  move(x: number, y: number, owner: string): void
   hide(owner?: string): void
   pin(id: number, x: number, y: number): void
   close(id: number): void
@@ -19,20 +19,38 @@ interface TipState {
 let nextId = 0
 export const useTipStore = create<TipState>(set => ({
   active: null, pinned: [],
-  show: (content, x, y, sticky = false, owner = 'help') => set(s => ({ active: content ? { id: s.active?.owner === owner ? s.active.id : ++nextId, owner, content, x, y, sticky } : null })),
-  move: (x, y, owner) => set(s => s.active?.owner === owner ? { active: { ...s.active, x, y } } : s),
+  show: (content, x, y, sticky = false, owner = 'help') => set(s => ({ active: content ? { id: s.active?.owner === owner ? s.active.id : ++nextId, owner, content, x: s.active?.owner === owner ? s.active.x : x, y: s.active?.owner === owner ? s.active.y : y, sticky } : null })),
   hide: owner => set(s => !owner || s.active?.owner === owner ? { active: null } : s),
   pin: (id, x, y) => set(s => s.active?.id === id ? { pinned: [...s.pinned, { ...s.active, x, y }], active: null } : s),
   close: id => set(s => ({ active: s.active?.id === id ? null : s.active, pinned: s.pinned.filter(w => w.id !== id) })),
   clear: () => set({ active: null, pinned: [] }),
 }))
 
-// A short crossing interval lets the mouse reach the pin button without losing the bubble.
+// Keep the bubble still and protect slow crossings from its trigger to its controls.
 let dismissTimer: ReturnType<typeof setTimeout> | undefined
-function holdTip() { clearTimeout(dismissTimer) }
-function leaveTip(owner: string) {
+let stopTransit: (() => void) | undefined
+function holdTip() { clearTimeout(dismissTimer); stopTransit?.(); stopTransit = undefined }
+function leaveTip(owner: string, from?: TipPoint, source?: TipRect) {
   holdTip()
-  dismissTimer = setTimeout(() => { useTipStore.getState().hide(owner) }, 240)
+  const dismiss = () => { holdTip(); useTipStore.getState().hide(owner) }
+  const arm = (delay: number) => { clearTimeout(dismissTimer); dismissTimer = setTimeout(dismiss, delay) }
+  if (from && source) {
+    let safe = true
+    const track = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+      if (useTipStore.getState().active?.owner !== owner) { holdTip(); return }
+      const bubble = document.querySelector(`[data-tip-owner="${CSS.escape(owner)}"]`)
+      if (!bubble) { dismiss(); return }
+      const point = { x: event.clientX, y: event.clientY }
+      const nextSafe = inTipRect(point, source) || inTipTransit(point, from, bubble.getBoundingClientRect())
+      if (nextSafe) clearTimeout(dismissTimer)
+      else if (safe) arm(300)
+      safe = nextSafe
+    }
+    document.addEventListener('pointermove', track)
+    stopTransit = () => document.removeEventListener('pointermove', track)
+  }
+  arm(600)
 }
 
 /** Plain text of a tooltip title, also used as the accessible name of icon controls. */
@@ -62,7 +80,7 @@ export function showTouchTip(target: Element): boolean {
   return true
 }
 
-/** Wrap a single element; each trigger can only move or dismiss its own transient window. */
+/** Wrap a single element; each trigger can only dismiss its own transient window. */
 export function Tip({ content, children, delay = 180, label }: { content: ReactNode | (() => ReactNode); children: ReactElement; delay?: number; label?: string }) {
   const owner = useId()
   const timer = useRef<number | undefined>(undefined)
@@ -82,14 +100,10 @@ export function Tip({ content, children, delay = 180, label }: { content: ReactN
       window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => { if (inside.current) useTipStore.getState().show(resolve(), clientX, clientY, false, owner) }, delay)
     },
-    onPointerMove: (e: React.PointerEvent) => {
-      ;(props.onPointerMove as ((e: React.PointerEvent) => void) | undefined)?.(e)
-      if (e.pointerType !== 'touch') useTipStore.getState().move(e.clientX, e.clientY, owner)
-    },
     onPointerLeave: (e: React.PointerEvent) => {
       ;(props.onPointerLeave as ((e: React.PointerEvent) => void) | undefined)?.(e)
       if (e.pointerType === 'touch') return
-      inside.current = false; window.clearTimeout(timer.current); leaveTip(owner)
+      inside.current = false; window.clearTimeout(timer.current); leaveTip(owner, { x: e.clientX, y: e.clientY }, e.currentTarget.getBoundingClientRect())
     },
     onPointerDown: (e: React.PointerEvent) => {
       ;(props.onPointerDown as ((e: React.PointerEvent) => void) | undefined)?.(e)
@@ -156,7 +170,7 @@ function TipWindowView({ window: w, pinned, order }: { window: TipWindow; pinned
     setPos({ left: Math.max(8, Math.min(left, globalThis.innerWidth - width - 8)), top: Math.max(8, Math.min(top, globalThis.innerHeight - height - 8)) })
   }, [w.x, w.y, w.content, pinned, viewport])
   return <div className={`tip${pinned ? ' tip-pinned' : ''}`} data-tip-owner={w.owner} ref={ref} style={{ ...pos, zIndex: 1000 + order }} role={pinned ? 'dialog' : 'tooltip'} aria-label={labelOf(w.content) ?? t('glossary.window')}
-    onPointerEnter={holdTip} onPointerLeave={() => { if (!pinned && !w.sticky) leaveTip(w.owner) }}
+    onPointerEnter={holdTip} onPointerLeave={e => { if (!pinned && !w.sticky) leaveTip(w.owner, { x: e.clientX, y: e.clientY }, e.currentTarget.getBoundingClientRect()) }}
     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); useTipStore.getState().close(w.id) } }}>
     <div className="tip-actions">
       {pinned ? <span className="tip-pin-label">{t('glossary.pinned')}</span> : <button type="button" className="btn ghost sm tip-pin" aria-label={t('glossary.pin')} title={t('glossary.pin')} onClick={() => { holdTip(); useTipStore.getState().pin(w.id, pos.left, pos.top) }}><Icon name="pin" size={14} />{t('glossary.pin.short')}</button>}
@@ -168,6 +182,7 @@ function TipWindowView({ window: w, pinned, order }: { window: TipWindow; pinned
 
 export function TipLayer() {
   const { active, pinned } = useTipStore()
+  useEffect(() => () => holdTip(), [active?.id])
   useEffect(() => {
     if (!active?.sticky) return
     let armed = false

@@ -9,6 +9,7 @@ import '../../src/ui/styles/materials.css'
 function Fixture() {
   const trigger = useRef<HTMLSpanElement>(null)
   const [mobile, setMobile] = useState(new URLSearchParams(location.search).has('mobile'))
+  const [crossing, setCrossing] = useState('')
   const { active, pinned } = useTipStore()
   useEffect(() => {
     document.documentElement.classList.toggle('is-mobile', mobile)
@@ -34,6 +35,28 @@ function Fixture() {
     const r = trigger.current!.getBoundingClientRect()
     trigger.current!.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType, clientX: r.right, clientY: r.bottom, relatedTarget: document.body }))
   }
+  const slowCrossing = async () => {
+    useTipStore.getState().clear()
+    const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+    const source = trigger.current!, r = source.getBoundingClientRect()
+    event('pointerover'); await pause(420)
+    const initial = document.querySelector<HTMLElement>('.tip')?.getBoundingClientRect()
+    if (!initial) { setCrossing('浮窗未出现'); return }
+    source.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: r.right - 3, clientY: r.bottom - 3 }))
+    await pause(80)
+    const moved = document.querySelector('.tip')!.getBoundingClientRect()
+    const still = initial.x === moved.x && initial.y === moved.y
+    event('pointerout')
+    const button = document.querySelector<HTMLElement>('.tip-pin')!, target = button.getBoundingClientRect()
+    const x = target.x + target.width / 2, y = target.y + target.height / 2
+    for (let i = 1; i <= 16; i++) {
+      document.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: r.right + (x - r.right) * i / 16, clientY: r.bottom + (y - r.bottom) * i / 16 }))
+      await pause(80)
+    }
+    const survived = !!document.querySelector('.tip-pin')
+    if (survived) button.click()
+    setCrossing(JSON.stringify({ still, survived, pinned: useTipStore.getState().pinned.length, crossingMs: 1280 }))
+  }
   return <>
     <style>{`html, body { height: auto; overflow: auto; } main { margin: 30px; max-width: 720px; } .fixture-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .fixture-prose { font-size: 15px; line-height: 2.2; } .fixture-trigger { display: inline-block; padding: 10px; border: 1px solid var(--line-2); }`}</style>
     <main>
@@ -44,12 +67,14 @@ function Fixture() {
         <Help title="长说明">{Array.from({ length: 18 }, (_, i) => <p key={i}>{t('ascend.help')}</p>)}</Help>
         <button className="btn" onClick={() => event('pointerover')}>模拟鼠标悬停</button>
         <button className="btn" onClick={() => event('pointerout')}>模拟鼠标离开</button>
+        <button className="btn" onClick={() => void slowCrossing()}>慢速移入并固定</button>
         <button className="btn" onClick={() => event('pointerover', 'touch')}>模拟触摸进入</button>
         <button className="btn" onClick={() => { useTipStore.getState().clear(); setMobile(v => !v); document.documentElement.classList.toggle('is-mobile', !mobile) }}>{mobile ? '切换桌面样式' : '切换手机样式'}</button>
         <button className="btn" onClick={() => useTipStore.getState().clear()}>清空浮窗</button>
       </div>
       <Tip content={<TipBody title="悬停说明" body="共鸣系数提高生成阵产出，玄质使用自己的倍率。" />}><span ref={trigger} className="fixture-trigger" tabIndex={0}>悬停测试入口</span></Tip>
       <p data-testid="tip-status">临时浮窗：{active ? 1 : 0}；固定浮窗：{pinned.length}</p>
+      <p data-testid="crossing-status">{crossing}</p>
       <p>当前布局：{mobile ? '手机' : '桌面'}。长说明正文可滚动，固定与关闭按钮保持可见。</p>
     </main>
     <TipLayer />

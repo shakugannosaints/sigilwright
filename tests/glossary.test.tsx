@@ -60,13 +60,13 @@ describe('independent pinned tooltips', () => {
     store.close(useTipStore.getState().pinned[0].id)
     expect(useTipStore.getState().pinned.map(w => w.content)).toEqual(['星尘解释'])
   })
-  it('only lets the active owner move or dismiss its window', () => {
+  it('holds the first position on reentry and only lets the owner dismiss its window', () => {
     const store = useTipStore.getState()
     store.show('active', 3, 4, true, 'a')
-    store.move(20, 30, 'b'); store.hide('b')
+    store.hide('b')
     expect(useTipStore.getState().active).toMatchObject({ x: 3, y: 4, sticky: true, owner: 'a' })
-    store.move(20, 30, 'a')
-    expect(useTipStore.getState().active).toMatchObject({ x: 20, y: 30 })
+    store.show('refreshed', 20, 30, true, 'a')
+    expect(useTipStore.getState().active).toMatchObject({ x: 3, y: 4, content: 'refreshed' })
     store.hide('a'); expect(useTipStore.getState().active).toBeNull()
   })
   it('ignores a stale pin and clears every window when replacing a save', () => {

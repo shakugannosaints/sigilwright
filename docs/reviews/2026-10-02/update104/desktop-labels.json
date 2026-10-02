@@ -1,0 +1,17 @@
+[
+  {
+    "sky": "II",
+    "labelCount": 26,
+    "overlaps": []
+  },
+  {
+    "sky": "III",
+    "labelCount": 24,
+    "overlaps": []
+  },
+  {
+    "sky": "IV",
+    "labelCount": 24,
+    "overlaps": []
+  }
+]

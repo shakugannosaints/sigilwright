@@ -66,19 +66,19 @@ const S4 = C4.stars
 const sm = (id: string, stat: string, op: Modifier['op'], value: number): Modifier => ({ stat, op, value, source: id })
 const star = (id: string, cost: number, requires: string[], x: number, y: number, mods: Modifier[] = []) =>
   defineStar({ id, nameKey: `star.${id}`, descKey: `star.${id}.desc`, cost, requires, x, y, mods, sky: 'IV' })
-star('s4.arc', S4[0], [], 500, 560, [sm('s4.arc', 'tune.st.stream.per', 'add', 0.2)])
-star('s4.k1', S4[1], ['s4.arc'], 340, 480, [sm('s4.k1', 'k', 'add', 0.06)])
-star('s4.petal', S4[2], ['s4.arc'], 660, 480, [sm('s4.petal', 'tune.st.petal.mul', 'mul', 1.2)])
-star('s4.cap', S4[3], ['s4.k1'], 220, 380, [sm('s4.cap', 'capacity', 'add', 6)])
-star('s4.lock', S4[4], ['s4.petal'], 780, 380, [sm('s4.lock', 'tune.st.lock.per', 'add', 0.1)])
-star('s4.fine', S4[5], ['s4.k1', 's4.petal'], 500, 400, [sm('s4.fine', 'precision', 'mul', 0.7)])
-star('s4.slot', S4[6], ['s4.cap'], 270, 250, [sm('s4.slot', 'slots', 'add', 1)])
-star('s4.width', S4[7], ['s4.fine'], 500, 260, [sm('s4.width', 'tune.st.width.mul', 'mul', 1.25)])
+star('s4.arc', S4[0], [], 500, 300, [sm('s4.arc', 'tune.st.stream.per', 'add', 0.2)])
+star('s4.k1', S4[1], ['s4.arc'], 350, 320, [sm('s4.k1', 'k', 'add', 0.06)])
+star('s4.petal', S4[2], ['s4.arc'], 650, 280, [sm('s4.petal', 'tune.st.petal.mul', 'mul', 1.2)])
+star('s4.cap', S4[3], ['s4.k1'], 250, 430, [sm('s4.cap', 'capacity', 'add', 6)])
+star('s4.lock', S4[4], ['s4.petal'], 770, 180, [sm('s4.lock', 'tune.st.lock.per', 'add', 0.1)])
+star('s4.fine', S4[5], ['s4.k1', 's4.petal'], 500, 410, [sm('s4.fine', 'precision', 'mul', 0.7)])
+star('s4.slot', S4[6], ['s4.cap'], 380, 530, [sm('s4.slot', 'slots', 'add', 1)])
+star('s4.width', S4[7], ['s4.fine'], 650, 460, [sm('s4.width', 'tune.st.width.mul', 'mul', 1.25)])
 // Redistribute IV/V rewards without increasing their combined multiplier.
-star('s4.crown', S4[8], ['s4.lock'], 730, 250, [sm('s4.crown', 'crown.mul', 'mul', 1.6)])
-star('s4.growth', S4[9], ['s4.slot', 's4.width'], 380, 130, [sm('s4.growth', 'tune.st.growth.per', 'add', 0.1)])
-star('s4.dust', S4[10], ['s4.width', 's4.crown'], 620, 130, [sm('s4.dust', 'stardust.mul', 'mul', 4)])
-star('s4.gate', S4[11], ['s4.growth', 's4.dust'], 500, 50, [sm('s4.gate', 'seal.mul', 'mul', 1.6)])
+star('s4.crown', S4[8], ['s4.lock'], 620, 70, [sm('s4.crown', 'crown.mul', 'mul', 1.6)])
+star('s4.growth', S4[9], ['s4.slot', 's4.width'], 700, 540, [sm('s4.growth', 'tune.st.growth.per', 'add', 0.1)])
+star('s4.dust', S4[10], ['s4.width', 's4.crown'], 850, 400, [sm('s4.dust', 'stardust.mul', 'mul', 4)])
+star('s4.gate', S4[11], ['s4.growth', 's4.dust'], 880, 210, [sm('s4.gate', 'seal.mul', 'mul', 1.6)])
 
 // ── Unity (third reset) ─────────────────────────────────────────
 // Clears the whole ascension layer (crowns, charts, upgrades, stardust, aether) and keeps research,

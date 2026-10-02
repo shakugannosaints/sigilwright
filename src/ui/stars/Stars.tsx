@@ -195,6 +195,21 @@ function WardPanel() {
 }
 
 function SkyGrid({ sky }: { sky: Sky }) {
+  if (sky === 'II') return <g className="st-grid">
+    {[110, 190, 280].map(r => <ellipse key={r} cx={500} cy={320} rx={r * 1.4} ry={r * 0.75} />)}
+    <line x1={100} y1={320} x2={900} y2={320} />
+    <line x1={500} y1={70} x2={500} y2={570} />
+  </g>
+  if (sky === 'III') return <g className="st-grid">
+    {[100, 200, 300].map(r => <path key={r} d={`M500 ${300 - r * .85}L${500 + r * 1.2} 300L500 ${300 + r * .85}L${500 - r * 1.2} 300Z`} />)}
+    <line x1={140} y1={300} x2={860} y2={300} />
+    <line x1={500} y1={40} x2={500} y2={560} />
+  </g>
+  if (sky === 'IV') return <g className="st-grid">
+    <path d="M500 300C430 230 280 250 250 400S430 590 700 540S980 280 880 130S500 0 420 150" />
+    <path d="M500 300C570 370 720 350 770 200S650 20 470 80S260 300 330 450" />
+    {[70, 140].map(r => <circle key={r} cx={500} cy={300} r={r} />)}
+  </g>
   if (sky === 'crown') {
     return (
       <g className="st-grid">
@@ -262,7 +277,7 @@ export function Stars() {
                   {on ? <path className="st-state-notch" d={`M${st.x - 3} ${st.y}l2 2 4-4`} pointerEvents="none" />
                     : afford ? <path className="st-state-notch" d={`M${st.x - 10} ${st.y - 5}v-5h5M${st.x + 5} ${st.y + 10}h5v-5`} pointerEvents="none" /> : null}
                   <text x={st.x} y={st.y + 24} className="st-label">{t(st.nameKey)}</text>
-                  {!on && <text x={st.x} y={st.y + 37} className="st-cost">{fmt(new Decimal(st.cost), nf)}</text>}
+                  {!on && <text x={st.x} y={st.y + 44} className="st-cost">{fmt(new Decimal(st.cost), nf)}</text>}
                 </g>
               </Tip>
             )
