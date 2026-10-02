@@ -4,8 +4,32 @@ import { rose, petalOf, ROSE_PETALS } from '../src/content/primitives/curves'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
+import { findInterstices } from '../src/content/rules/chapter2'
 
 describe('rose geometry agrees with petal rules', () => {
+  it.each([2, 3, 6])('keeps %i overlapping roses out of straight-edge derived cores', count => {
+    let doc = emptyDoc()
+    for (let i = 0; i < count; i++) doc = addShape(doc, 'rose', { cx: i * 0.01, cy: i * 0.005, R: 0.65 - i * 0.02, rot: i * 0.05, n: 12 }).doc
+    const a = analyze(doc, defaultContext({ wardTier: 4, capacity: 100, precision: 0.001 }))
+    expect(a.features.points.length).toBeGreaterThan(0)
+    expect(a.cores.filter(c => c.core.kind === 'derived')).toHaveLength(0)
+    // The straight-edge search must return before scanning sampled curve junctions.
+    Object.defineProperty(a.features, 'points', { get: () => { throw new Error('curve-only graph scanned') } })
+    expect(findInterstices(a.features, [3, 4, 6])).toEqual([])
+  })
+
+  it('preserves hexagram derived cores when many roses add unrelated curve junctions', () => {
+    let doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.8, rot: Math.PI / 2 }).doc
+    doc = addShape(doc, 'tri', { cx: 0, cy: 0, R: 0.8, rot: -Math.PI / 2 }).doc
+    const ctx = defaultContext({ wardTier: 4, capacity: 400, precision: 0.03 })
+    const before = analyze(doc, ctx)
+    for (let i = 0; i < 3; i++) doc = addShape(doc, 'rose', { cx: 0, cy: 0, R: 0.85 - i * 0.025, rot: i * 0.15, n: 12 }).doc
+    const after = analyze(doc, ctx)
+    const signature = (a: ReturnType<typeof analyze>) => a.cores.filter(c => c.core.kind === 'derived').map(c => ({ element: c.core.element, center: c.core.center, radius: c.core.circumR })).sort((a,b) => a.center.x - b.center.x || a.center.y - b.center.y)
+    expect(signature(after)).toEqual(signature(before))
+    expect(after.cores.filter(c => c.core.kind === 'derived')).toHaveLength(7)
+  })
+
   it.each(ROSE_PETALS)('draws all %i petals at the declared snap tips', n => {
     const g = rose.geom({ cx: 0.13, cy: -0.2, R: 0.7, rot: 0.37, n })
     const cur = g.curve!

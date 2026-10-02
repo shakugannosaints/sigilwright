@@ -19,6 +19,11 @@ interface Line { id: string; c: Curve }
 
 /** Every regular 3/4/6-gon whose vertices are junctions or shape vertices and whose edges lie on straight curves. */
 export function findInterstices(f: Features, sides: number[]): { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] {
+  // Tessellation segments describe a smooth curve, not straight edges that can enclose a core.
+  const straight = f.active.filter(s => !s.geom.arc && !s.geom.curve)
+  const lines: Line[] = straight.flatMap(s => s.geom.curves.flatMap(c => c.t === 'circle' ? [] : [{ id: s.id, c }]))
+  if (lines.length < 3) return []
+  const straightIds = new Set(lines.map(l => l.id))
   const tol = Math.max(f.tol * 2, 2e-3)
   const pts: V2[] = []
   // Reuse the spatial index for deduplication and polygon lookup. A dense drawing
@@ -50,11 +55,9 @@ export function findInterstices(f: Features, sides: number[]): { sides: number; 
       else buckets.set(key, [i])
     }
   }
-  for (const j of f.points) addPt(j.p)
-  for (const s of f.active) if (s.family !== 'circle') for (const v of s.geom.vertices) addPt(v)
+  for (const j of f.points) if (j.ids.some(id => straightIds.has(id))) addPt(j.p)
+  for (const s of straight) if (straightIds.has(s.id)) for (const v of s.geom.vertices) addPt(v)
   if (pts.length < 3) return []
-  const lines: Line[] = []
-  for (const s of f.active) for (const c of s.geom.curves) if (c.t !== 'circle') lines.push({ id: s.id, c })
   // Points on each straight curve → which point pairs share a line.
   const share = new Map<number, string>()
   const N = pts.length
