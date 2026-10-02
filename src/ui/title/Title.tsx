@@ -87,7 +87,6 @@ export function Title() {
           {saved && <span className="ts-meta mono">{t('title.playTime', { t: fmtDuration(game.state.life.playTime * 1000) })}</span>}
           <SpeedrunBadge />
           <span className="ts-save-label">{t('title.currentSave', { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) })}</span>
-          <button className="btn ghost sm" onClick={() => setModal({ kind: 'save-slots' })}><Icon name="save" size={14} />{t('settings.slots.title')}</button>
           {!canPlaySave() && <span className="ts-save-label warn">{t('settings.slots.unreadable')}</span>}
         </div>
       </div>
