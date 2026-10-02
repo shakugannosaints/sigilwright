@@ -1,0 +1,51 @@
+[
+  {
+    "coldAnalysisMs": 2414,
+    "layers": 4,
+    "mode": "auxiliary",
+    "nestedColdMs": 81.8,
+    "nestedWarmMs": 0.1,
+    "serializeMs": 0.4,
+    "thumbMs": 111.9,
+    "thumbPixels": 128,
+    "uniqueImages": 1,
+    "warmAnalysisMs": 0
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 16.8,
+      "median": 16.7,
+      "p95": 16.8
+    },
+    "framesOver33": 0,
+    "handlerMs": {
+      "count": 120,
+      "max": 0.1,
+      "median": 0,
+      "p95": 0
+    },
+    "kind": "ray",
+    "longTasks": {
+      "count": 0,
+      "max": 0,
+      "median": 0,
+      "p95": 0
+    },
+    "mask": true,
+    "masks": 360,
+    "mode": "idle",
+    "n": 360,
+    "nodes": 3344,
+    "points": 361,
+    "settleMs": 2713.2,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  }
+]

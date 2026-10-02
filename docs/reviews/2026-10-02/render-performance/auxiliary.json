@@ -1,0 +1,14 @@
+[
+  {
+    "coldAnalysisMs": 2414,
+    "layers": 4,
+    "mode": "auxiliary",
+    "nestedColdMs": 81.8,
+    "nestedWarmMs": 0.1,
+    "serializeMs": 0.4,
+    "thumbMs": 111.9,
+    "thumbPixels": 128,
+    "uniqueImages": 1,
+    "warmAnalysisMs": 0
+  }
+]

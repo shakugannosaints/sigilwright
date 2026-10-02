@@ -1,0 +1,1089 @@
+[
+  {
+    "active": 90,
+    "analyzeMs": 20.5,
+    "cloneMs": 0.7,
+    "featureMs": 2.1,
+    "hintsMs": 4.1,
+    "kind": "parallel",
+    "n": 90,
+    "packMs": 0.1,
+    "points": 0,
+    "snapIndexMs": 0.3,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.4,
+        "median": 0.1,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.4
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.1
+      }
+    ],
+    "snapshotMs": 0.1,
+    "symmetryMs": 12.6,
+    "topRules": [
+      [
+        "core.interstice",
+        3.3
+      ],
+      [
+        "core.spokes",
+        3.1
+      ],
+      [
+        "ld.anchor",
+        1.5
+      ],
+      [
+        "core.tri",
+        0
+      ],
+      [
+        "core.square",
+        0
+      ]
+    ],
+    "unpackMs": 0
+  },
+  {
+    "active": 180,
+    "analyzeMs": 44.9,
+    "cloneMs": 1.7,
+    "featureMs": 3.6,
+    "hintsMs": 4,
+    "kind": "parallel",
+    "n": 180,
+    "packMs": 0,
+    "points": 0,
+    "snapIndexMs": 0.1,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0.1,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.2
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0.1,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.2
+      }
+    ],
+    "snapshotMs": 0.1,
+    "symmetryMs": 22.7,
+    "topRules": [
+      [
+        "core.interstice",
+        8
+      ],
+      [
+        "core.spokes",
+        6.4
+      ],
+      [
+        "ld.anchor",
+        2.6
+      ],
+      [
+        "st.stream",
+        0.1
+      ],
+      [
+        "core.tri",
+        0
+      ]
+    ],
+    "unpackMs": 0
+  },
+  {
+    "active": 360,
+    "analyzeMs": 118.4,
+    "cloneMs": 3.8,
+    "featureMs": 5.1,
+    "hintsMs": 3.8,
+    "kind": "parallel",
+    "n": 360,
+    "packMs": 0.1,
+    "points": 0,
+    "snapIndexMs": 0.5,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.2
+      },
+      {
+        "count": 20,
+        "max": 0.3,
+        "median": 0.2,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.3
+      },
+      {
+        "count": 20,
+        "max": 0.3,
+        "median": 0.1,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.3
+      }
+    ],
+    "snapshotMs": 0.1,
+    "symmetryMs": 67.8,
+    "topRules": [
+      [
+        "core.spokes",
+        19.1
+      ],
+      [
+        "core.interstice",
+        12.1
+      ],
+      [
+        "ld.anchor",
+        4.5
+      ],
+      [
+        "core.sub",
+        0.1
+      ],
+      [
+        "st.chain",
+        0.1
+      ]
+    ],
+    "unpackMs": 0
+  },
+  {
+    "active": 84,
+    "analyzeMs": 245.6,
+    "cloneMs": 0.6,
+    "featureMs": 5.5,
+    "hintsMs": 56.7,
+    "kind": "random",
+    "n": 90,
+    "packMs": 0.3,
+    "points": 759,
+    "snapIndexMs": 0.2,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.1
+      }
+    ],
+    "snapshotMs": 0,
+    "symmetryMs": 5.9,
+    "topRules": [
+      [
+        "core.interstice",
+        230.6
+      ],
+      [
+        "core.spokes",
+        2.9
+      ],
+      [
+        "ld.anchor",
+        1
+      ],
+      [
+        "core.pent",
+        0.1
+      ],
+      [
+        "st.starglow",
+        0.1
+      ]
+    ],
+    "unpackMs": 0.8
+  },
+  {
+    "active": 168,
+    "analyzeMs": 1546.7,
+    "cloneMs": 2.2,
+    "featureMs": 16,
+    "hintsMs": 138.4,
+    "kind": "random",
+    "n": 180,
+    "packMs": 0.3,
+    "points": 2645,
+    "snapIndexMs": 0,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.2
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.1
+      }
+    ],
+    "snapshotMs": 0.1,
+    "symmetryMs": 21.1,
+    "topRules": [
+      [
+        "core.interstice",
+        1502.2
+      ],
+      [
+        "core.spokes",
+        5.2
+      ],
+      [
+        "ld.anchor",
+        2.2
+      ],
+      [
+        "gl.junction",
+        0.2
+      ],
+      [
+        "st.vesica",
+        0.1
+      ]
+    ],
+    "unpackMs": 1.6
+  },
+  {
+    "active": 340,
+    "analyzeMs": 12175.8,
+    "cloneMs": 4.1,
+    "featureMs": 44.8,
+    "hintsMs": 634.5,
+    "kind": "random",
+    "n": 360,
+    "packMs": 1.7,
+    "points": 8941,
+    "snapIndexMs": 0.3,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0.1,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0.1,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.2
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0.1,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.2
+      }
+    ],
+    "snapshotMs": 0,
+    "symmetryMs": 66.1,
+    "topRules": [
+      [
+        "core.interstice",
+        12030.4
+      ],
+      [
+        "core.spokes",
+        21.5
+      ],
+      [
+        "ld.anchor",
+        5.2
+      ],
+      [
+        "gl.junction",
+        0.6
+      ],
+      [
+        "core.tri",
+        0.1
+      ]
+    ],
+    "unpackMs": 3.1
+  },
+  {
+    "active": 90,
+    "analyzeMs": 84.5,
+    "cloneMs": 0.7,
+    "featureMs": 4.9,
+    "hintsMs": 87.4,
+    "kind": "radial",
+    "n": 90,
+    "packMs": 0.1,
+    "points": 1,
+    "snapIndexMs": 0,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.1
+      }
+    ],
+    "snapshotMs": 0.1,
+    "symmetryMs": 76.6,
+    "topRules": [
+      [
+        "core.interstice",
+        2.1
+      ],
+      [
+        "core.spokes",
+        0.8
+      ],
+      [
+        "ld.anchor",
+        0.4
+      ],
+      [
+        "st.width",
+        0.1
+      ],
+      [
+        "gl.rotation",
+        0.1
+      ]
+    ],
+    "unpackMs": 0
+  },
+  {
+    "active": 180,
+    "analyzeMs": 643.5,
+    "cloneMs": 2.2,
+    "featureMs": 7.2,
+    "hintsMs": 702.3,
+    "kind": "radial",
+    "n": 180,
+    "packMs": 0,
+    "points": 1,
+    "snapIndexMs": 0.1,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.3,
+        "median": 0.1,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.3
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0.1,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.2
+      }
+    ],
+    "snapshotMs": 0.1,
+    "symmetryMs": 638.6,
+    "topRules": [
+      [
+        "core.interstice",
+        3.8
+      ],
+      [
+        "core.spokes",
+        2.5
+      ],
+      [
+        "ld.anchor",
+        1.2
+      ],
+      [
+        "core.tri",
+        0
+      ],
+      [
+        "core.square",
+        0
+      ]
+    ],
+    "unpackMs": 0.1
+  },
+  {
+    "active": 360,
+    "analyzeMs": 4150.8,
+    "cloneMs": 2.2,
+    "featureMs": 26.6,
+    "hintsMs": 523.9,
+    "kind": "radial",
+    "n": 360,
+    "packMs": 0,
+    "points": 1,
+    "snapIndexMs": 0,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.3,
+        "median": 0.2,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.3
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0.1,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.1
+      }
+    ],
+    "snapshotMs": 0.1,
+    "symmetryMs": 4459.7,
+    "topRules": [
+      [
+        "core.spokes",
+        8.2
+      ],
+      [
+        "core.interstice",
+        8.2
+      ],
+      [
+        "ld.anchor",
+        4
+      ],
+      [
+        "core.tri",
+        0
+      ],
+      [
+        "core.square",
+        0
+      ]
+    ],
+    "unpackMs": 0.1
+  },
+  {
+    "active": 90,
+    "analyzeMs": 45,
+    "cloneMs": 0.7,
+    "featureMs": 3.4,
+    "hintsMs": 44.2,
+    "kind": "ray",
+    "n": 90,
+    "packMs": 0.1,
+    "points": 91,
+    "snapIndexMs": 0,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.2
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.2
+      }
+    ],
+    "snapshotMs": 0,
+    "symmetryMs": 45.3,
+    "topRules": [
+      [
+        "core.interstice",
+        2.3
+      ],
+      [
+        "st.starglow",
+        0.1
+      ],
+      [
+        "gl.junction",
+        0.1
+      ],
+      [
+        "core.tri",
+        0
+      ],
+      [
+        "core.square",
+        0
+      ]
+    ],
+    "unpackMs": 0.1
+  },
+  {
+    "active": 180,
+    "analyzeMs": 324.3,
+    "cloneMs": 0.9,
+    "featureMs": 4.4,
+    "hintsMs": 43.5,
+    "kind": "ray",
+    "n": 180,
+    "packMs": 0.1,
+    "points": 181,
+    "snapIndexMs": 0.1,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.2
+      },
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.1
+      }
+    ],
+    "snapshotMs": 0,
+    "symmetryMs": 327,
+    "topRules": [
+      [
+        "core.interstice",
+        5.3
+      ],
+      [
+        "core.tri",
+        0
+      ],
+      [
+        "core.square",
+        0
+      ],
+      [
+        "core.hex",
+        0
+      ],
+      [
+        "core.spokes",
+        0
+      ]
+    ],
+    "unpackMs": 0.1
+  },
+  {
+    "active": 360,
+    "analyzeMs": 2881,
+    "cloneMs": 2.9,
+    "featureMs": 13.6,
+    "hintsMs": 47.7,
+    "kind": "ray",
+    "n": 360,
+    "packMs": 0.4,
+    "points": 361,
+    "snapIndexMs": 0.3,
+    "snaps": [
+      {
+        "count": 20,
+        "max": 0.1,
+        "median": 0,
+        "p": {
+          "x": 0.012,
+          "y": 0.012
+        },
+        "p95": 0.1
+      },
+      {
+        "count": 20,
+        "max": 0.6,
+        "median": 0.2,
+        "p": {
+          "x": 0.1,
+          "y": 0.05
+        },
+        "p95": 0.6
+      },
+      {
+        "count": 20,
+        "max": 0.2,
+        "median": 0.1,
+        "p": {
+          "x": 0.8,
+          "y": 0.2
+        },
+        "p95": 0.2
+      }
+    ],
+    "snapshotMs": 0,
+    "symmetryMs": 2572.5,
+    "topRules": [
+      [
+        "core.interstice",
+        15.2
+      ],
+      [
+        "core.tri",
+        0.1
+      ],
+      [
+        "core.spokes",
+        0.1
+      ],
+      [
+        "st.harmony",
+        0.1
+      ],
+      [
+        "gl.junction",
+        0.1
+      ]
+    ],
+    "unpackMs": 0.4
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 116.7,
+      "median": 33.3,
+      "p95": 50
+    },
+    "framesOver33": 25,
+    "handlerMs": {
+      "count": 120,
+      "max": 114.7,
+      "median": 0.2,
+      "p95": 0.3
+    },
+    "kind": "ray",
+    "longTasks": {
+      "count": 1,
+      "max": 115,
+      "median": 115,
+      "p95": 115
+    },
+    "mask": true,
+    "masks": 360,
+    "mode": "pointer",
+    "n": 360,
+    "nodes": 3350,
+    "points": 361,
+    "settleMs": 3511.2,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 16.8,
+      "median": 16.7,
+      "p95": 16.8
+    },
+    "framesOver33": 0,
+    "handlerMs": {
+      "count": 120,
+      "max": 0.3,
+      "median": 0.2,
+      "p95": 0.3
+    },
+    "kind": "ray",
+    "longTasks": {
+      "count": 0,
+      "max": 0,
+      "median": 0,
+      "p95": 0
+    },
+    "mask": false,
+    "masks": 360,
+    "mode": "pointer",
+    "n": 360,
+    "nodes": 3350,
+    "points": 361,
+    "settleMs": 2731.4,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 50,
+      "median": 33.3,
+      "p95": 33.4
+    },
+    "framesOver33": 28,
+    "handlerMs": {
+      "count": 120,
+      "max": 0.4,
+      "median": 0.2,
+      "p95": 0.3
+    },
+    "kind": "ray",
+    "longTasks": {
+      "count": 0,
+      "max": 0,
+      "median": 0,
+      "p95": 0
+    },
+    "mask": true,
+    "masks": 360,
+    "mode": "pointer",
+    "n": 360,
+    "nodes": 3350,
+    "points": 361,
+    "settleMs": 2889.7,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 150.2,
+      "median": 100,
+      "p95": 133.4
+    },
+    "framesOver33": 116,
+    "handlerMs": {
+      "count": 120,
+      "max": 0.5,
+      "median": 0.2,
+      "p95": 0.3
+    },
+    "kind": "ray",
+    "longTasks": {
+      "count": 0,
+      "max": 0,
+      "median": 0,
+      "p95": 0
+    },
+    "mask": true,
+    "masks": 360,
+    "mode": "edit",
+    "n": 360,
+    "nodes": 3350,
+    "points": 361,
+    "settleMs": 2836.8,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 16.8,
+      "median": 16.7,
+      "p95": 16.8
+    },
+    "framesOver33": 0,
+    "handlerMs": {
+      "count": 120,
+      "max": 0.5,
+      "median": 0.2,
+      "p95": 0.3
+    },
+    "kind": "ray",
+    "longTasks": {
+      "count": 0,
+      "max": 0,
+      "median": 0,
+      "p95": 0
+    },
+    "mask": false,
+    "masks": 360,
+    "mode": "edit",
+    "n": 360,
+    "nodes": 3350,
+    "points": 361,
+    "settleMs": 2789.5,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 16.8,
+      "median": 16.7,
+      "p95": 16.8
+    },
+    "framesOver33": 0,
+    "handlerMs": {
+      "count": 120,
+      "max": 0.7,
+      "median": 0.2,
+      "p95": 0.3
+    },
+    "kind": "random",
+    "longTasks": {
+      "count": 0,
+      "max": 0,
+      "median": 0,
+      "p95": 0
+    },
+    "mask": false,
+    "masks": 0,
+    "mode": "pointer",
+    "n": 360,
+    "nodes": 470,
+    "points": 8941,
+    "settleMs": 11989.2,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  {
+    "dpr": 1,
+    "frames": {
+      "count": 119,
+      "max": 433.4,
+      "median": 233.3,
+      "p95": 300
+    },
+    "framesOver33": 118,
+    "handlerMs": {
+      "count": 120,
+      "max": 0.3,
+      "median": 0.1,
+      "p95": 0.2
+    },
+    "kind": "random",
+    "longTasks": {
+      "count": 119,
+      "max": 342,
+      "median": 231,
+      "p95": 303
+    },
+    "mask": false,
+    "masks": 0,
+    "mode": "edit",
+    "n": 90,
+    "nodes": 200,
+    "points": 749,
+    "settleMs": 295.6,
+    "settled": true,
+    "snap": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ]
+  }
+]

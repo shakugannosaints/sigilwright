@@ -1,0 +1,7 @@
+{
+  "samples": 3310,
+  "intersticeSelfSamples": 2987,
+  "share": 0.9024169184290031,
+  "mapping": "Or = findInterstices; s = its spatial point lookup; matched production asset render-performance-DYctqycN.js line 9 columns 177861 and 177977 (0-based columns)",
+  "matchedLookupSnippet": "for(let o=-1;o<=1;o++)for(let c=-1;c<=1;c++)for(let l of i.get(`${t+o},${s+c}`)??[])(a<0||l<a)&&U(e,r[l])<=n&&(a=l);return a"
+}
