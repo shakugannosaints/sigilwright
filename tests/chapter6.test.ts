@@ -10,8 +10,9 @@ import { itriVertices } from '../src/content/primitives/itri'
 import { Game, designP } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
 import { BAL } from '../src/content/economy/balance'
-import { yantraDoc as simYantra } from '../tools/simulator/yantra'
-import { endingReached, albumCheck, albumMul, albumSignature, albumSlotsOpen, albumThreshold, enshrine, rewriteLevels } from '../src/content/economy/chapter6'
+import { graduationHex, graduationSamples } from '../src/content/testing/graduationPresets'
+import { deserialize, serialize } from '../src/core/save/save'
+import { endingReached, albumCheck, albumMul, albumSignature, albumSlotsOpen, albumThreshold, albumMethodShare, enshrine, rewriteLevels, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 
 const T6 = defaultContext({ wardTier: 6, capacity: 600, precision: 0.01, symCap: 30 })
 const line = (a: ReturnType<typeof analyze>, id: string) => a.lines.find(l => l.rule === id)
@@ -105,11 +106,18 @@ describe('chapter VI · album', () => {
     g.invalidate()
     return g
   }
-  const binduYantra = (g: Game) => {
-    let child = emptyDoc()
-    child = addShape(child, 'tri', { cx: 0, cy: 0, R: 0.5, rot: Math.PI / 2 }).doc
-    const cid = g.createDesign('child', child)
-    return simYantra({ did: Number(cid.slice(1)), r: 0.12 })
+  const portfolio = () => {
+    const g = new Game(deserialize(readFileSync('tests/fixtures/sim/ch6_220h.txt', 'utf8')))
+    g.state.ward = 6; g.state.album = []
+    g.state.life.sealTotal = new Decimal(1000)
+    for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
+    // This checkpoint had not deepened vesica; two ordinary levels give the new assignment room.
+    if (!g.state.research.includes('r.d.vesica')) g.state.research.push('r.d.vesica')
+    g.state.researchLv['r.d.vesica'] = Math.max(2, g.state.researchLv['r.d.vesica'] ?? 0)
+    g.invalidate()
+    const child = g.createDesign('reference child', graduationHex())
+    const works = graduationSamples(Number(child.slice(1))).map(w => ({ ...w, did: g.createDesign(w.name, w.doc) }))
+    return { g, works, child }
   }
   it('signature uses structure rules only', () => {
     const a = analyze(yantraDoc(), T6)
@@ -117,41 +125,93 @@ describe('chapter VI · album', () => {
     expect(sig.length).toBeGreaterThanOrEqual(2)
     for (const id of sig) expect(R.rules.get(id)!.phase).toBe('structure')
   })
-  it('the quality floor increases moderately and the multiplier grows with log P', () => {
-    expect(albumThreshold(5)).toBeCloseTo(albumThreshold(0) * 1.08 ** 5)
+  it('uses calibrated method floors and logarithmic rewards', () => {
+    expect(GRADUATION_TASKS.map((_, i) => albumThreshold(i))).toEqual([200, 240, 180, 300, 180, 160, 300])
+    expect(albumThreshold(11)).toBeGreaterThan(albumThreshold(7))
     expect(albumMul([])).toBe(1)
     expect(albumMul([{ P: 1000 } as never, { P: 100 } as never])).toBeCloseTo(1 + BAL.ch6.album.per * 5, 9)
   })
-  it('the chronicle ends with seven works including a Sri Yantra', () => {
-    const e = (named: string[] = []) => ({ named }) as never
-    const six = Array.from({ length: 6 }, () => e())
-    expect(endingReached([...six, e()])).toBe(false)
-    expect(endingReached([...six.slice(1), e(['named.yantra'])])).toBe(false)
-    expect(endingReached([...six, e(['named.yantra'])])).toBe(true)
+  it('requires all seven individually certified assignments and a final Sri Yantra', () => {
+    const e = (slot: number, named: string[] = []) => ({ slot, named }) as never
+    const six = Array.from({ length: 6 }, (_, i) => e(i))
+    expect(endingReached([...six, e(6)])).toBe(false)
+    expect(endingReached([...six.slice(1), e(6, ['named.yantra'])])).toBe(false)
+    expect(endingReached([...six, e(6, ['named.yantra'])])).toBe(true)
+    expect(endingReached(Array.from({ length: 7 }, () => e(0, ['named.yantra'])))).toBe(false)
   })
-  it('enshrines a distinct work and refuses a clashing one', () => {
-    const st = newState(); st.ward = 6; st.research = [...st.research, 'r.sub', 'r.itri', 'r.pent']
-    const g = new Game(st)
-    for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
-    g.state.upgrades['u.capacity'] = 40
-    g.invalidate()
-    const p0 = BAL.ch6.album.p0
-    ;(BAL.ch6.album as { p0: number }).p0 = 0.01
-    const doc = binduYantra(g)
-    const did = g.createDesign('yantra', doc)
-    const c = albumCheck(g, did)!
-    expect(c.sig).toContain('st.bindu')
-    expect(c.sig.length).toBe(3)
-    expect(c.ok).toBe(true)
-    expect(enshrine(g, did)).toBe(true)
-    expect(g.state.album.length).toBe(1)
-    expect(g.state.flags['ending']).toBeFalsy()
-    expect(g.stats.get('output.mul')).toBeGreaterThan(1)
-    const did2 = g.createDesign('yantra2', doc)
-    const c2 = albumCheck(g, did2)!
-    expect(c2.clash.length).toBe(1)
-    expect(c2.ok).toBe(false)
-    ;(BAL.ch6.album as { p0: number }).p0 = p0
+  it('accepts a real portfolio without maximum research or signature conflicts, then freezes certification', () => {
+    const { g, works } = portfolio()
+    delete g.state.flags.ending
+    let endings = 0
+    g.bus.on('ending', () => endings++)
+    for (const w of works) {
+      const check = albumCheck(g, w.did, w.slot)!
+      expect(check.reqs.filter(r => !r.ok), w.name + ' P=' + check.P).toEqual([])
+      expect(enshrine(g, w.did, w.slot)).toBe(true)
+    }
+    expect(g.state.album).toHaveLength(7)
+    expect(endingReached(g.state.album)).toBe(true)
+    expect(g.state.flags.ending).toBe(1)
+    expect(endings).toBe(1)
+    const certified = JSON.stringify(g.state.album)
+    g.saveDesign(works[0].did, emptyDoc())
+    expect(JSON.stringify(g.state.album)).toBe(certified)
+    expect(endingReached(g.state.album)).toBe(true)
+    expect(new Game(deserialize(serialize(g.state))).state.album).toEqual(g.state.album)
+  })
+  it('blocks casual geometry, the wrong method, child-only methods, and token decoration', () => {
+    const { g, works, child } = portfolio()
+    let casual = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .8, rot: Math.PI / 2 }).doc
+    casual = addShape(casual, 'circle', { cx: 0, cy: 0, r: .4 }).doc
+    const did = g.createDesign('casual', casual), check = albumCheck(g, did, 0)!
+    expect(check.methodShare).toBeGreaterThan(.15)
+    expect(check.reqs.find(r => r.key === 'album.req.P')?.ok).toBe(false)
+    const wrong = albumCheck(g, works[3].did, 0)!
+    expect(wrong.P).toBeGreaterThan(wrong.need)
+    expect(wrong.methodShare).toBe(0)
+    const sub = addShape(emptyDoc(), 'sub', { did: Number(child.slice(1)), cx: 0, cy: 0, r: .7, rot: 0 }).doc
+    expect(albumMethodShare(g.analyzeDoc(sub), ['st.incircle'])).toBe(0)
+    let token = addShape(sub, 'tri', { cx: .82, cy: 0, R: .1, rot: 0 }).doc
+    token = addShape(token, 'circle', { cx: .82, cy: 0, r: .05 }).doc
+    const tiny = albumCheck(g, g.createDesign('token', token), 0)!
+    expect(tiny.P).toBeGreaterThan(tiny.need)
+    expect(tiny.methodShare).toBeLessThan(.15)
+    expect(tiny.ok).toBe(false)
+  })
+  it('allows shared structure styles, but blocks copies and reuse of the same source', () => {
+    const { g, works } = portfolio()
+    expect(enshrine(g, works[0].did, 0)).toBe(true)
+    const copy = { ...works[0].doc, shapes: works[0].doc.shapes.map((s, i) => ({ ...s, id: 'copy' + i, seq: i + 20 })) }
+    const copied = g.createDesign('renamed copy', copy)
+    expect(albumCheck(g, copied, 1)!.clash).toHaveLength(1)
+    expect(enshrine(g, copied, 1)).toBe(false)
+    expect(enshrine(g, works[0].did, 1)).toBe(false)
+    expect(enshrine(g, works[1].did, 1)).toBe(true)
+    const [a, b] = g.state.album
+    expect(a.sig.filter(r => b.sig.includes(r)).length).toBeGreaterThan(1)
+    expect(albumCheck(g, works[0].did, 0)!.reqs.find(r => r.key === 'album.req.better')?.ok).toBe(false)
+  })
+  it('keeps legacy works/bonuses and completed endings, and recertifies a legacy source in place', () => {
+    const { g, works } = portfolio()
+    g.state.album = works.map(w => ({ id: 'legacy' + w.slot, did: w.did, name: w.name, doc: w.doc, P: 250, sig: [], named: w.slot === 6 ? ['named.yantra'] : [], at: 0 }))
+    delete g.state.flags.ending
+    const previous = albumMul(g.state.album)
+    const h = new Game(deserialize(serialize(g.state)))
+    expect(JSON.stringify(h.state.album)).toBe(JSON.stringify(g.state.album))
+    expect(h.state.flags.ending).toBe(1)
+    expect(endingReached(h.state.album)).toBe(false)
+    expect(albumMul(h.state.album)).toBe(previous)
+    expect(enshrine(h, works[0].did, 0)).toBe(true)
+    expect(h.state.album).toHaveLength(7)
+    expect(h.state.album.filter(e => e.slot === undefined)).toHaveLength(6)
+    expect(h.state.flags.ending).toBe(1)
+  })
+  it('gates each assignment by its own seal mark rather than submission order', () => {
+    const { g, works } = portfolio()
+    g.state.life.sealTotal = new Decimal(0)
+    expect(albumCheck(g, works[4].did, 4)!.reqs.find(r => r.key === 'album.req.slot')?.ok).toBe(false)
+    expect(enshrine(g, works[1].did, 1)).toBe(true)
+    expect(enshrine(g, works[0].did, 0)).toBe(true)
   })
   it('rewrite levels count toward ward VI', () => {
     const g = mk()

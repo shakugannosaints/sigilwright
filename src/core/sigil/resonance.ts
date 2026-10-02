@@ -42,7 +42,7 @@ export function findResonance(doc: SigilDoc, ctx: AnalyzeContext, strict: SigilA
     if (line) found.push({ kind: 'rule', id, shapes: line.highlight.filter(s => s !== 'ward'), deviation: RESONANCE_TOL })
   }
   for (const n of loose.named) {
-    if (strictNamed.has(n.id) || opts.namedFound?.(n.id) || R.named.get(n.id)?.minor) continue
+    if (strictNamed.has(n.id) || opts.namedFound?.(n.id) || R.named.get(n.id)?.minor || R.named.get(n.id)?.hidden) continue
     found.push({ kind: 'named', id: n.id, shapes: n.highlight, deviation: RESONANCE_TOL })
   }
   const max = opts.max ?? 2

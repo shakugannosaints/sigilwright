@@ -21,6 +21,7 @@ import { sfx } from '../audio/sfx'
 import { useStudio } from '../studio/studioStore'
 import { divisionLabel } from '../../content/drafting'
 import { curioRewardText, namedBonusText } from '../curio'
+import { visibleNamed } from '../../core/sigil/named-visibility'
 import { costRows, togglePin } from '../../core/economy/pin'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
@@ -331,10 +332,10 @@ function Trials() {
 }
 
 function NamedAtlas({ fresh }: { fresh: Set<string> }) {
-  const major = R.named.all().filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
+  const major = visibleNamed(game.state.named).filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
   const tier = game.state.ward
   const curios = [
-    ...R.named.all().filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: !!game.state.named[n.id], name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),
+    ...visibleNamed(game.state.named).filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: !!game.state.named[n.id], name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),
     ...R.leyNamed.all().filter(n => n.minor).map(n => ({ id: n.id, key: `ley:${n.id}`, tier: n.minor!.tier, found: !!game.state.flags[`ley.${n.id}`], name: n.nameKey, flavor: n.flavorKey!, reward: n.minor!.reward, doc: undefined })),
   ].sort((a, b) => a.tier - b.tier)
   const shown = curios.filter(c => c.found || c.tier <= tier)

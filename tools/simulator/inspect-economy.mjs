@@ -18,7 +18,7 @@ try {
     console.log('sigil', n.id, a.kind, a.total, a.geometricFour, a.load, a.eta)
   }
   if (process.argv.includes('--album')) {
-    const { albumCheck, albumSignature } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
+    const { albumCheck, albumSignature, GRADUATION_TASKS } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
     const { layeredHexagram, layeredPentad } = await server.ssrLoadModule('/tools/simulator/extreme-designs.ts')
     for (const n of [2, 3, 4, 5]) for (const [id, doc] of [[`basic-hex-${n}`, layeredHexagram(n)], [`basic-pent-${n}`, layeredPentad(n)]]) {
       const a = g.analyzeDoc(doc)
@@ -31,17 +31,14 @@ try {
       const a = g.analyzeDoc(doc)
       console.log('portfolio open probe', JSON.stringify({ id, P: a.ins?.raw.total ?? a.total, sig: albumSignature(a), load: a.load }))
     }
-    const rows = Object.values(g.state.designs).filter(d => d.name.startsWith('alb-')).map(d => {
-      const c = albumCheck(g, d.id)
-      return { name: d.name, P: c?.P, sig: c?.sig, named: c?.named, blocked: c?.reqs.filter(r=>!r.ok).map(r=>r.key) }
-    })
     console.log('album', JSON.stringify(g.state.album))
-    const bySignature = new Map()
-    for (const row of rows) {
-      const key = row.sig?.slice().sort().join('/') ?? ''
-      if (!bySignature.has(key) || row.P > bySignature.get(key).P) bySignature.set(key, row)
+    for (const [slot, task] of GRADUATION_TASKS.entries()) {
+      const rows = Object.values(g.state.designs).filter(d => d.name.startsWith('alb-')).map(d => {
+        const c = albumCheck(g, d.id, slot)
+        return { name: d.name, P: c?.P, need: c?.need, share: c?.methodShare, named: c?.named, blocked: c?.reqs.filter(r=>!r.ok).map(r=>r.key) }
+      }).sort((a,b)=>(b.P??0)-(a.P??0))
+      console.log('album assignment ' + task.id, JSON.stringify(rows))
     }
-    console.log('album best per signature', JSON.stringify([...bySignature.values()].sort((a,b)=>(b.P??0)-(a.P??0))))
     console.log('research', JSON.stringify(g.state.research))
   }
 } finally { await server.close() }

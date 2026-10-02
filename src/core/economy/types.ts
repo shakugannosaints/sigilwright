@@ -1,4 +1,5 @@
 import type { LeyState } from '../ley/ley'
+import type { LeyPreset } from '../ley/presets'
 import type Decimal from 'break_eternity.js'
 import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph/types'
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
@@ -28,8 +29,13 @@ export interface StudioDraft {
   trial?: string
 }
 
-/** One enshrined work: a frozen snapshot of a generator design and its style signature. */
-export interface AlbumEntry { id: string; did: string; name: string; doc: SigilDoc; P: number; sig: string[]; named: string[]; at: number }
+/** One enshrined work. Missing `slot` identifies a preserved pre-1.0.3 snapshot. */
+export interface AlbumEntry {
+  id: string; did: string; name: string; doc: SigilDoc; P: number; sig: string[]; named: string[]; at: number
+  slot?: number
+  /** Contribution of the assigned method, certified when the snapshot was submitted. */
+  methodShare?: number
+}
 
 export interface GameState {
   schema: number
@@ -71,6 +77,8 @@ export interface GameState {
   blueprint: Blueprint
   /** Ley map (chapter V): node positions and ley lines; kept through every reset. */
   ley: LeyState
+  /** Named ley-layout snapshots, retained through every reset. */
+  leyPresets: LeyPreset[]
   /** Album (chapter VI): enshrined works, snapshots kept through every reset. */
   album: AlbumEntry[]
   stars: string[]

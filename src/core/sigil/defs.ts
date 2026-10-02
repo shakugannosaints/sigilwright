@@ -122,6 +122,8 @@ export interface CurioInfo {
 }
 export interface NamedSigilDef {
   id: string
+  /** Secret discoveries have no card, count or near-miss hint before completion. */
+  hidden?: boolean
   /** Minor named figure: constant-size reward, listed apart, no near-miss hint. */
   minor?: CurioInfo
   /** Example construction (atlas thumbnail and tests). */

@@ -189,8 +189,10 @@ export const BAL = {
       concur: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 5e21 } },
       coaxis: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 1e22 } },
     },
-    /** Album: twelve works, each P ≥ p0 × pg^slot; each adds per × log10 P to output and seals. Ending: `ending` works incl. a Sri Yantra. */
-    album: { slots: 12, p0: 100, pg: 1.08, per: 0.1, overlap: 1, ending: 7,
+    /** Seven assigned graduation works, five free works. Each adds per × log10 P to output and seals. */
+    album: { slots: 12, p0: 180, pg: 1.08, per: 0.1, ending: 7,
+      methodShare: 0.15,
+      graduationP: [200, 240, 180, 300, 180, 160, 300],
       /** Lifetime seals that open each slot (slot i opens at slotSeals[i]); the first three open with the ward. */
       slotSeals: [0, 0, 0, 40, 80, 120, 180, 260, 380, 540, 760, 1000] },
   },

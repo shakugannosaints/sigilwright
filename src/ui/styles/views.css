@@ -214,13 +214,17 @@
 .ley-node.gen .ley-node-ring { stroke: var(--gold-a3); }
 .ley-node.on .ley-node-ring { stroke: var(--gold); }
 .ley-node.hover .ley-node-ring { stroke: var(--ley); }
-.ley-node.aux { opacity: 0.85; }
+.ley-node.aux > .ley-node-ring, .ley-node.aux > .ley-node-art, .ley-node.aux > .ley-mul { opacity: 0.85; }
 .ley-thumb, .ley-icon { pointer-events: none; color: var(--text-1); }
 .ley-mul { font-family: var(--f-mono); font-size: 0.036px; fill: var(--gold); text-anchor: middle; pointer-events: none; }
 .ley-label { font-family: var(--f-sans); font-size: 0.036px; fill: var(--text-0); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: rgba(6, 9, 20, 0.9); stroke-width: 0.012px; }
 .ley-panel { position: absolute; right: 14px; top: 14px; bottom: 14px; width: 300px; display: flex; flex-direction: column; overflow: hidden; }
 .ley-count { margin-top: 6px; font-size: var(--fs-func); color: var(--text-2); }
 .ley-foot { padding: 10px 14px; border-top: 1px solid var(--line-soft); display: flex; justify-content: flex-end; }
+.ley-presets .field { margin-bottom: 7px; }
+.ley-presets option { background: var(--bg-1); }
+.ley-preset-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+.ley-presets .an-sub { line-height: 1.6; }
 .an-note { font-size: var(--fs-func); margin-left: 6px; }
 
 /* ── Album (chapter VI) ─────────────────────────────────────── */
@@ -228,6 +232,8 @@
 .al-grid { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 24px 344px 24px 36px; }
 .al-slot { position: relative; min-height: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--glass); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; color: inherit; font: inherit; transition: border-color .2s, background .2s; }
 .al-slot.empty { border-style: dashed; opacity: .55; }
+.al-slot.empty { cursor: pointer; }
+.al-slot.empty:hover { opacity: .9; border-color: var(--gold-a3); }
 .al-slot.empty.next { opacity: .9; border-color: var(--gold-a3); }
 .al-slot.work { cursor: pointer; }
 .al-slot.work:hover, .al-slot.work.on { border-color: var(--gold-a4); background: var(--glass-2); }
@@ -240,6 +246,14 @@
 .al-name { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .al-p { font-size: var(--fs-func); opacity: .7; }
 .al-panel { position: absolute; right: 14px; top: 14px; bottom: 14px; width: 310px; display: flex; flex-direction: column; overflow: hidden; }
+.al-body { flex: 1; min-height: 0; overflow-y: auto; }
+.al-body .al-list { max-height: 190px; flex: none; }
+.al-assignment { padding: 10px 14px; border-block: 1px solid var(--line-soft); line-height: 1.7; }
+.al-task-name { font-size: var(--fs-micro); color: var(--gold); padding-top: 6px; }
+.al-method-value { margin: 0 14px 6px; }
+.al-archive { padding-bottom: 14px; border-top: 1px solid var(--line-soft); }
+.al-archive > .an-sub { margin: 0 14px 8px; }
+.al-archive > .al-row { width: calc(100% - 16px); margin-inline: 8px; }
 .al-label { font-size: var(--fs-func); letter-spacing: .1em; opacity: .6; margin: 12px 14px 6px; text-transform: uppercase; }
 .al-list { flex: 1; min-height: 80px; overflow-y: auto; padding: 0 8px; display: flex; flex-direction: column; gap: 2px; }
 .al-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; border: 1px solid transparent; background: none; color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
@@ -334,9 +348,10 @@ body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
 
 /* R6-4 · ley hover: the hovered node, its lines and their members stay; the rest steps back */
 .ley-line.dim .vis { opacity: 0.18; transition: opacity 0.18s; }
-.ley-node.dim { opacity: 0.3; transition: opacity 0.18s; }
+.ley-node > .ley-node-ring, .ley-node > .ley-node-art, .ley-node > .ley-mul { transition: opacity 0.18s; }
+.ley-node.dim > .ley-node-ring, .ley-node.dim > .ley-node-art, .ley-node.dim > .ley-mul { opacity: 0.3; }
 
-/* R6-4 · works that clash with the picked candidate's style */
+/* Equivalent works already assigned to another slot. */
 .al-slot.work.clash { border-color: rgba(222, 154, 134, 0.75); box-shadow: inset 0 0 0 1px rgba(222, 154, 134, 0.25); }
 .al-slot.work.clash::after { content: '!'; position: absolute; top: 6px; right: 8px; font: 600 12px var(--f-mono); color: var(--clash); }
 .al-sig .chip.clash { color: var(--clash); border-color: rgba(222, 154, 134, 0.5); }

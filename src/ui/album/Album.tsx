@@ -3,10 +3,10 @@ import { useMemo, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
 import { designP } from '../../core/economy/game'
-import { albumCheck, albumMul, albumSlotsOpen, albumThreshold, endingReached, enshrine, unenshrine } from '../../content/economy/chapter6'
+import { albumCheck, albumMul, albumSlot, albumSlotsOpen, albumThreshold, endingReached, enshrine, graduationCount, GRADUATION_TASKS, unenshrine } from '../../content/economy/chapter6'
 import { BAL } from '../../content/economy/balance'
 import { t } from '../../i18n'
-import { game } from '../runtime'
+import { game, saveNow } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
@@ -28,7 +28,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
 }
 
 export function Album() {
-  useGameChange()
+  const change = useGameChange()
   const album = game.state.album
   const slots = BAL.ch6.album.slots
   const openSlots = albumSlotsOpen(game)
@@ -36,47 +36,57 @@ export function Album() {
   const [pick, setPick] = useState<string | null>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [rite, setRite] = useState<string | null>(null)
-  const gens = useMemo(() => game.state.designOrder.filter(id => game.analysisFor(id)?.kind === 'generator'), [game.state.designOrder, album.length])
-  const check = pick ? albumCheck(game, pick) : null
+  const [slot, setSlot] = useState(() => Array.from({ length: slots }, (_, i) => i).find(i => !albumSlot(album, i)) ?? 0)
+  const task = GRADUATION_TASKS[slot]
+  const taskName = (i: number) => t(GRADUATION_TASKS[i] ? `album.task.${GRADUATION_TASKS[i].id}` : 'album.task.free')
+  const legacy = album.filter(e => e.slot === undefined)
+  const gens = useMemo(() => game.state.designOrder.filter(id => game.analysisFor(id)?.kind === 'generator'), [change])
+  const check = pick ? albumCheck(game, pick, slot) : null
   const opened = album.find(e => e.id === open)
   const mul = albumMul(album)
   const doEnshrine = () => {
     if (!pick) return
     const name = game.state.designs[pick]?.name ?? ''
-    if (enshrine(game, pick)) {
+    if (enshrine(game, pick, slot)) {
+      saveNow()
       sfx('star')
       // The rite shows the newest entry (a replaced slot keeps its id).
       const e = game.state.album.find(x => x.did === pick && Math.abs(x.at - game.state.life.playTime) < 1) ?? game.state.album[game.state.album.length - 1]
       if (e) setRite(e.id)
       useUI.getState().toast({ tone: 'gold', titleKey: 'toast.album', bodyKey: 'toast.album.body', params: { name, m: fmtMul(albumMul(game.state.album)) }, ttl: 7000 })
       setPick(null)
+      const next = Array.from({ length: slots }, (_, i) => i).find(i => !albumSlot(game.state.album, i))
+      if (next !== undefined) setSlot(next)
     }
   }
 
   const riteEntry = album.find(e => e.id === rite)
   return (
     <div className="al-view">
-      {riteEntry && <AlbumRite e={riteEntry} n={album.indexOf(riteEntry) + 1} onClose={() => setRite(null)} />}
+      {riteEntry && <AlbumRite e={riteEntry} n={(riteEntry.slot ?? album.indexOf(riteEntry)) + 1} onClose={() => setRite(null)} />}
       <div className="al-grid">
         {Array.from({ length: slots }, (_, i) => {
-          const e = album[i]
+          const e = albumSlot(album, i)
           if (!e) {
             const sealed = i >= openSlots
             return (
-              <div key={i} className={`al-slot empty ${sealed ? 'sealed' : i === album.length ? 'next' : ''}`}>
+              <button key={i} className={`al-slot empty ${sealed ? 'sealed' : ''} ${slot === i && !open ? 'next on' : ''}`} onClick={() => { setSlot(i); setOpen(null) }}>
                 <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
-                {!sealed && i === album.length && <span className="al-need mono">P ≥ {fmt(albumThreshold(i), nf)}</span>}
+                <Icon name={GRADUATION_TASKS[i] ? R.rules.get(GRADUATION_TASKS[i].rules[0])?.icon ?? 'album' : 'album'} size={24} />
+                <span className="al-name serif">{taskName(i)}</span>
+                <span className="al-need mono">P ≥ {fmt(albumThreshold(i), nf)}</span>
                 {sealed && (
                   <Tip content={<TipBody title={t('album.slot.sealed')} body={t('album.slot.sealed.help', { n: fmt(BAL.ch6.album.slotSeals[i], nf) })} />}>
                     <span className="al-need mono"><Icon name="seal" size={12} />{fmt(BAL.ch6.album.slotSeals[i], nf)}</span>
                   </Tip>
                 )}
-              </div>
+              </button>
             )
           }
           return (
-            <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
+            <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => { setSlot(i); setOpen(open === e.id ? null : e.id) }}>
               <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
+              <span className="al-task-name">{taskName(i)}</span>
               <div className="al-thumb"><SigilThumb doc={e.doc} size={120} /></div>
               <span className="al-name serif">{e.name}</span>
               <span className="al-p mono">P {fmt(e.P)}</span>
@@ -95,10 +105,20 @@ export function Album() {
           <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} />}>
             <div className="an-big"><span className="mono">{fmtMul(mul)}</span></div>
           </Tip>
-          <div className="an-sub mono">{t('album.slots', { n: album.length, max: openSlots })}</div>
-          <div className={`an-sub ${endingReached(album) ? 'gold' : ''}`}>{t('album.goal', { n: BAL.ch6.album.ending })}</div>
+          <div className="an-sub mono">{t('album.slots', { n: album.filter(e => e.slot !== undefined).length, max: openSlots })}</div>
+          <div className={`an-sub ${endingReached(album) ? 'gold' : ''}`}>{t('album.goal', { n: graduationCount(album), max: GRADUATION_TASKS.length })}</div>
+          {game.state.flags.ending && !endingReached(album) && <div className="an-sub gold">{t('album.legacy.ending')}</div>}
         </div>
 
+        <div className="al-body scroll">
+        <div className="al-assignment">
+          <div className="serif">{String(slot + 1).padStart(2, '0')} · {taskName(slot)}</div>
+          <div className="an-sub mono">P ≥ {fmt(albumThreshold(slot), nf)}</div>
+          {task && <>
+            <div className="an-sub">{t(`album.task.${task.id}.desc`)}</div>
+            <Help title={t('album.method.share')}>{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
+          </>}
+        </div>
         {opened ? (
           <div className="al-detail">
             <div className="al-detail-thumb"><SigilThumb doc={opened.doc} size={200} /></div>
@@ -109,7 +129,9 @@ export function Album() {
             {opened.named.length > 0 && (
               <div className="al-sig">{opened.named.map(n => <span key={n} className="chip gold"><Icon name="star" size={12} />{t(R.named.get(n)?.nameKey ?? n)}</span>)}</div>
             )}
-            <button className="btn sm" onClick={() => { unenshrine(game, opened.id); setOpen(null) }}><Icon name="trash" size={13} />{t('album.remove')}</button>
+            {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {Math.round(opened.methodShare * 100)}%</div>}
+            <button className="btn sm" onClick={() => setOpen(null)}>{t('album.choose.new')}</button>
+            <button className="btn sm" onClick={() => { unenshrine(game, opened.id); saveNow(); setOpen(null) }}><Icon name="trash" size={13} />{t('album.remove')}</button>
           </div>
         ) : (
           <>
@@ -134,7 +156,8 @@ export function Album() {
             {check && (
               <div className="al-check">
                 <div className="al-label">{t('album.candidate')}</div>
-                <Sig ids={check.sig} hot={check.clash.flatMap(c => c.sig)} />
+                <Sig ids={check.sig} />
+                {task && <div className="an-sub al-method-value mono">{t('album.method.share')} {Math.round(check.methodShare * 100)}% / {Math.round(BAL.ch6.album.methodShare * 100)}%</div>}
                 {check.clash.map(c => <div key={c.id} className="an-sub clash">{t('album.clash', { name: c.name })}</div>)}
                 <ul className="al-reqs">
                   {check.reqs.map(r => (
@@ -151,6 +174,14 @@ export function Album() {
             )}
           </>
         )}
+        {legacy.length > 0 && <div className="al-archive">
+          <div className="al-label">{t('album.legacy.title')}</div>
+          <div className="an-sub">{t('album.legacy.help')}</div>
+          {legacy.map(e => <button key={e.id} className={`al-row ${open === e.id ? 'on' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
+            <span className="al-row-name">{e.name}</span><span className="spacer" /><span className="mono">P {fmt(e.P, nf)}</span>
+          </button>)}
+        </div>}
+        </div>
       </aside></MobileSheet>
     </div>
   )

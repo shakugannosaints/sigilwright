@@ -5,13 +5,13 @@
  */
 import { bestLayout } from './ley_layouts'
 import { yantraDoc } from './yantra'
-import { albumCheck, albumOpen, albumSlotsOpen, enshrine, unenshrine } from '../../src/content/economy/chapter6'
+import { albumCheck, albumMethodShare, albumOpen, albumSlot, albumSlotsOpen, albumThreshold, enshrine, graduationCount, GRADUATION_TASKS } from '../../src/content/economy/chapter6'
 import { BAL as BAL_ALB } from '../../src/content/economy/balance'
 const C6ALB = BAL_ALB.ch6.album
 import Decimal from 'break_eternity.js'
 import '../../src/content'
 import { R } from '../../src/core/registry'
-import { Game } from '../../src/core/economy/game'
+import { Game, designP } from '../../src/core/economy/game'
 import { addShape, applyConstruct } from '../../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import { generatorRates } from '../../src/content/economy/nodes'
@@ -630,73 +630,43 @@ export function runSim(opts: SimOpts = {}) {
         delete g.state.flags['sim.ascPeak']; delete g.state.flags['sim.ascReadyAt']
       }
     }
-    // Album: every 30 minutes, enshrine the strongest eligible library design.
+    // Album: plan explicit assignments by scarcity, then submit through the player checks.
     if (albumOpen(g) && g.state.life.playTime - albumAt >= 300) {
       albumAt = g.state.life.playTime
-      // New works first, choosing the style that blocks the fewest other candidates; otherwise
-      // replace an enshrined work with a stronger version.
-      // A player plans the album as a portfolio: collect every eligible style (best P per signature),
-      // find the largest set whose signatures pairwise share at most one rule (with a Sri Yantra),
-      // retire works outside that set, then enshrine the missing ones or upgrade existing ones.
-      const pool = new Map<string, { did: string; P: number; sig: string[]; yantra: boolean }>()
+      const rows: { did: string; P: number; shares: number[]; named: string[] }[] = []
       for (const b of [...builders, ...dynamic, ...searched]) {
         if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward || !docs.has(b.id)) continue
-        if (!opts.expert && g.state.life.playTime - (unlockedAt.get(b.id) ?? g.state.life.playTime) < (b.delay ?? 0)) { if (!unlockedAt.has(b.id)) unlockedAt.set(b.id, g.state.life.playTime); continue }
-        const key = `alb-${b.id}`
-        let did = byName(key)
-        if (!did) did = g.createDesign(key, docs.get(b.id)!)
-        const c = albumCheck(g, did)
-        if (!c || !c.reqs.filter(r => ['album.req.generator', 'album.req.sig', 'album.req.P'].includes(r.key)).every(r => r.ok)) continue
-        const k = c.sig.slice().sort().join('/')
-        const prev = pool.get(k)
-        if (!prev || c.P > prev.P) pool.set(k, { did, P: c.P, sig: c.sig, yantra: c.named.includes('named.yantra') })
+        if (!opts.expert && g.state.life.playTime - (unlockedAt.get(b.id) ?? g.state.life.playTime) < (b.delay ?? 0)) {
+          if (!unlockedAt.has(b.id)) unlockedAt.set(b.id, g.state.life.playTime)
+          continue
+        }
+        const key = `alb-${b.id}`, did = byName(key) ?? g.createDesign(key, docs.get(b.id)!)
+        const a = g.analysisFor(did)!
+        if (a.kind !== 'generator') continue
+        rows.push({ did, P: designP(a), shares: GRADUATION_TASKS.map(t => albumMethodShare(a, t.rules)), named: a.named.map(n => n.id) })
       }
-      for (const e of g.state.album) {
-        const k = e.sig.slice().sort().join('/')
-        if (!pool.has(k)) pool.set(k, { did: e.did, P: e.P, sig: e.sig, yantra: e.named.includes('named.yantra') })
-      }
-      const rows = [...pool.entries()].map(([k, v]) => ({ k, ...v })).sort((a, b) => Number(b.yantra) - Number(a.yantra) || b.P - a.P)
-      const okPair = (x: string[], y: string[]) => x.filter(r => y.includes(r)).length <= C6ALB.overlap
-      const have = new Set(g.state.album.map(e => e.sig.slice().sort().join('/')))
-      let best: typeof rows = []
-      let bestScore = -1
+      rows.sort((a, b) => b.P - a.P)
       const limit = Math.min(albumSlotsOpen(g), opts.stopAtEnding ? C6ALB.ending : C6ALB.slots)
-      let finished = false
-      let visits = 0
-      const score = (cur: typeof rows) => cur.length * 1e6 + cur.filter(r => have.has(r.k)).length * 1e3 + cur.reduce((t, r) => t + Math.log10(r.P), 0)
-      const rec = (remaining: typeof rows, cur: typeof rows) => {
-        if (finished) return
-        // Expert template pools can contain many incompatible signatures. Bound the
-        // search work per decision; every selected entry is still checked by the game.
-        if (opts.expert && ++visits > 100000) return
-        if (cur.length + remaining.length < best.length) return
-        if (!remaining.length || cur.length === limit) {
-          if (cur.some(r => r.yantra) || !rows.some(r => r.yantra)) { const sc = score(cur); if (sc > bestScore) { bestScore = sc; best = cur.slice() } }
-          if (opts.stopAtEnding && cur.length >= C6ALB.ending && cur.some(r => r.yantra)) finished = true
-          return
-        }
-        const [first, ...rest] = remaining
-        cur.push(first); rec(rest.filter(r => okPair(first.sig, r.sig)), cur); cur.pop()
-        rec(rest, cur)
+      const fits = (row: typeof rows[number], slot: number) => {
+        const task = GRADUATION_TASKS[slot]
+        return row.P >= albumThreshold(slot) && (!task || (row.shares[slot] >= C6ALB.methodShare &&
+          (!('named' in task) || row.named.includes(task.named))))
       }
-      rec(rows, [])
-      // If the existing portfolio cannot finish, preserve workshop resources for
-      // its remaining geometric research instead of repeatedly erasing them.
-      g.state.flags['sim.albumNeedResearch'] = best.length < Math.min(albumSlotsOpen(g), C6ALB.ending) ? 1 : 0
-      const want = new Set(best.map(r => r.k))
-      if (best.length > g.state.album.length) {
-        for (const e of [...g.state.album]) if (!want.has(e.sig.slice().sort().join('/'))) { unenshrine(g, e.id); log(`album -${e.name}`) }
-        for (const r of best) if (!g.state.album.some(e => e.sig.slice().sort().join('/') === r.k)) {
-          if (enshrine(g, r.did)) log(`album +${g.state.designs[r.did].name} P=${r.P.toFixed(0)} n=${g.state.album.length}`)
-        }
-      } else {
-        // Upgrade: a stronger design of an enshrined style replaces its entry.
-        for (const e of g.state.album) {
-          const r = pool.get(e.sig.slice().sort().join('/'))
-          if (r && r.did !== e.did && r.P > e.P * 1.05) { unenshrine(g, e.id); if (enshrine(g, r.did)) log(`album ~${g.state.designs[r.did].name} P=${r.P.toFixed(0)} n=${g.state.album.length}`); break }
-          if (r && r.did === e.did) { const c = albumCheck(g, e.did); if (c?.ok && c.replaces) { enshrine(g, e.did); break } }
+      const slots = Array.from({ length: limit }, (_, i) => i).sort((a, b) =>
+        Number(Boolean(albumSlot(g.state.album, a))) - Number(Boolean(albumSlot(g.state.album, b))) ||
+        rows.filter(r => fits(r, a)).length - rows.filter(r => fits(r, b)).length || a - b)
+      for (const slot of slots) {
+        const old = albumSlot(g.state.album, slot)
+        for (const row of rows) {
+          if (!fits(row, slot) || (old && row.P <= old.P * 1.05)) continue
+          if (!albumCheck(g, row.did, slot)?.ok) continue
+          if (enshrine(g, row.did, slot)) {
+            log(`album ${old ? '~' : '+'}${g.state.designs[row.did].name} slot=${slot + 1} P=${row.P.toFixed(0)} n=${g.state.album.length}`)
+            break
+          }
         }
       }
+      g.state.flags['sim.albumNeedResearch'] = graduationCount(g.state.album) < Math.min(albumSlotsOpen(g), C6ALB.ending) ? 1 : 0
     }
     // Stars cheapest first (each chart pays with its own currency).
     const stars = R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost - b.cost)

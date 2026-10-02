@@ -1,12 +1,12 @@
 import { memo, useEffect } from 'react'
 import { create } from 'zustand'
-import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, type EdgeProps, type NodeProps } from '@xyflow/react'
+import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, useUpdateNodeInternals, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
 import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type ElementId } from '../../core/sigil/types'
 import { type Flow } from '../../core/graph/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t } from '../../i18n'
-import { game } from '../runtime'
+import { game, saveNow } from '../runtime'
 import { useTicker, useUI } from '../store'
 import { SigilThumb } from '../sigil/render'
 import { Icon } from '../kit/Icon'
@@ -42,6 +42,9 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const { node, flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   const openStudio = useUI(s => s.openStudio)
+  const updateNodeInternals = useUpdateNodeInternals()
+  const portKey = flow?.ports.map(p => p.id).join(',') ?? ''
+  useEffect(() => { updateNodeInternals(nodeId) }, [nodeId, portKey, updateNodeInternals])
   if (!node?.design) return null
   const d = game.state.designs[node.design]
   const a = game.analysisFor(node.design)
@@ -51,6 +54,11 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const outs = ports.filter(p => p.dir === 'out')
   const ins = ports.filter(p => p.dir === 'in')
   const amp = a.kind === 'amplifier'
+  const separate = node.cfg?.separate === 1
+  const wires = game.state.blueprint.links.filter(l => l.from === nodeId)
+  const canMerge = !wires.length || (wires.length === ELEMENTS.length && new Set(wires.map(l => `${l.to}:${l.toPort}`)).size === 1)
+  const outputHandle = (p: typeof outs[number]) => <Handle key={p.id} id={p.id} type="source" position={Position.Right} className="bp-handle out"
+    style={{ borderColor: p.element ? EL_VAR[p.element] : undefined, ['--h-color' as string]: p.element ? EL_VAR[p.element] : 'var(--ley)' }} />
   return (
     <Frame kind={amp ? 'sigil amp' : 'sigil'} guide="node-sigil" selected={selected} inactive={!active} onDoubleClick={() => openStudio(node.design)}>
       <div className="bpn-head">
@@ -65,6 +73,10 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
               <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(a.m)}</span></div>
               <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
               <div className="gauge thin"><i style={{ width: `${(flow?.info.util ?? 0) * 100}%` }} /></div>
+              {separate && outs.map(p => <div key={p.id} className="bpn-out">
+                <ResGlyph id={p.element!} size={13} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id]), nf, true)}</span><span className="dim">/s</span>
+                {outputHandle(p)}
+              </div>)}
             </>
           ) : outs.map(p => {
             const f = flow?.out[p.id]
@@ -72,17 +84,20 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
               <div key={p.id} className="bpn-out">
                 <ResGlyph id={p.element!} size={15} />
                 <span className="mono">{fmt(game.flowTotalD(f), nf, true)}</span><span className="dim">/s</span>
+                {outputHandle(p)}
               </div>
             )
           })}
         </div>
       </div>
+      {amp && <Tip content={<TipBody title={t('bp.amp.output')} body={t(separate && !canMerge ? 'bp.amp.merge.help' : 'bp.amp.output.help')} />}>
+        <button className="btn sm ghost nodrag" disabled={separate && !canMerge} onClick={() => {
+          if (game.setAmplifierSeparate(nodeId, !separate)) { saveNow(); sfx('tap') }
+        }}>{t(separate ? 'bp.amp.merge' : 'bp.amp.separate')}</button>
+      </Tip>}
       {!active && <div className="bpn-inactive">{t('bp.slotHint')}</div>}
       {ins.map(p => <Handle key={p.id} id={p.id} type="target" position={Position.Left} className="bp-handle in" />)}
-      {outs.map((p, i) => (
-        <Handle key={p.id} id={p.id} type="source" position={Position.Right} className="bp-handle out"
-          style={{ top: amp ? '50%' : `${(100 * (i + 1)) / (outs.length + 1)}%`, borderColor: p.element ? EL_VAR[p.element] : undefined, ['--h-color' as string]: p.element ? EL_VAR[p.element] : 'var(--ley)' }} />
-      ))}
+      {amp && !separate && outs.map(outputHandle)}
     </Frame>
   )
 })

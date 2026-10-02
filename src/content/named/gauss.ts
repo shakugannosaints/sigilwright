@@ -101,6 +101,7 @@ export function gaussOf(f: Features): string[] | null {
 
 defineNamedSigil({
   id: 'named.gauss', nameKey: 'named.gauss', descKey: 'named.gauss.desc',
+  hidden: true,
   flavorKey: 'flavor.named.gauss', difficulty: 3,
   bonusKey: 'named.gauss.bonus', bonus: [], detect: gaussOf,
   sample: () => {

@@ -8,7 +8,8 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { runCommand, suggest } from '../src/core/commands/parse'
 import { executeTestCode } from '../src/content/testing/cheats'
 import * as albumPresets from '../src/content/testing/albumPresets'
-import { albumSignature, albumThreshold, endingReached } from '../src/content/economy/chapter6'
+import { albumMethodShare, albumSignature, albumThreshold, endingReached, GRADUATION_TASKS } from '../src/content/economy/chapter6'
+import { BAL } from '../src/content/economy/balance'
 
 const run = (g: Game, code: string) => runCommand(code, {
   doc: emptyDoc(), selection: [], unlocked: (k, id) => g.isUnlocked(k, id), num: Number,
@@ -98,9 +99,10 @@ describe('hidden console test inputs', () => {
       expect(albumSignature(a)).toEqual(entry.sig)
       expect(designP(a)).toBeCloseTo(entry.P)
       expect(entry.named).toEqual(a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id))
-      expect(entry.sig).toHaveLength(3)
+      expect(entry.slot).toBe(i)
       expect(entry.P).toBeGreaterThanOrEqual(albumThreshold(i))
-      for (const other of g.state.album.slice(0, i)) expect(entry.sig.filter(r => other.sig.includes(r)).length).toBeLessThanOrEqual(1)
+      expect(albumMethodShare(a, GRADUATION_TASKS[i].rules)).toBeGreaterThanOrEqual(BAL.ch6.album.methodShare)
+      expect(entry.methodShare).toBeCloseTo(albumMethodShare(a, GRADUATION_TASKS[i].rules))
     }
     const restored = new Game(deserialize(serialize(g.state)))
     expect(endingReached(restored.state.album)).toBe(true)

@@ -1,4 +1,5 @@
-/** Validate and consolidate the completed runs used by the October 2 balance audit. */
+/** Validate historical 1.0.2 runs used by the October 2 balance audit.
+ * These recorded runs use the former signature gate; current assignments use graduation-audit.mjs. */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 

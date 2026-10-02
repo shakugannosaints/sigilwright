@@ -11,6 +11,8 @@ import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { add, lerp, polar, sub, type V2 } from '../src/core/math/vec'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
+import { visibleNamed } from '../src/core/sigil/named-visibility'
+import { findResonance } from '../src/core/sigil/resonance'
 
 const ctx = defaultContext({ wardTier: 6, precision: 0.005, capacity: 2000 })
 const vertices = (n = 17, radius = 0.55, center = { x: 0.13, y: -0.08 }) =>
@@ -20,6 +22,14 @@ const outline = (vs: V2[]) => vs.reduce((doc, a, i) => line(doc, a, vs[(i + 1) %
 const hit = (doc: SigilDoc) => gaussOf(buildFeatures(doc, ctx))
 
 describe('高斯：按实际直边识别正十七边形', () => {
+  it('has no card, catalogue count or resonance hint before its first completion', () => {
+    const def = R.named.must('named.gauss'), doc = def.sample!(), a = analyze(doc, ctx)
+    const ordinary = R.named.all().filter(n => !n.hidden)
+    expect(visibleNamed({})).toEqual(ordinary)
+    expect(visibleNamed({ [def.id]: 123 })).toHaveLength(ordinary.length + 1)
+    expect(visibleNamed({ [def.id]: 123 })).toContain(def)
+    expect(findResonance(doc, ctx, { ...a, named: [] }, { max: 100 }).some(h => h.id === def.id)).toBe(false)
+  })
   it('recognises its atlas sample and the two-command construction', () => {
     const def = R.named.must('named.gauss')
     expect(analyze(def.sample!(), ctx).named.map(n => n.id)).toContain(def.id)

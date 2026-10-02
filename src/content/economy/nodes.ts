@@ -46,13 +46,15 @@ defineNodeType({
   icon: 'sigil',
   usesSlot: true,
   unlock: null,
-  ports(_node, env): PortDef[] {
+  ports(node, env): PortDef[] {
     const a = env.analysis
     if (!a) return []
-    if (a.kind === 'amplifier') return [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }]
+    if (a.kind === 'amplifier') return [{ id: 'in', dir: 'in' }, ...(node.cfg?.separate === 1
+      ? ELEMENTS.map(e => ({ id: e, dir: 'out' as const, element: e }))
+      : [{ id: 'out', dir: 'out' as const }])]
     return ELEMENTS.filter(e => a.output[e] > 0).map(e => ({ id: e, dir: 'out' as const, element: e as ElementId }))
   },
-  solve(_node, input, env): NodeSolveResult {
+  solve(node, input, env): NodeSolveResult {
     const a = env.analysis
     if (!a) return { out: {}, produce: {}, info: {} }
     if (a.kind === 'generator') {
@@ -64,9 +66,13 @@ defineNodeType({
     const inF = sumInputs(input)
     const tot = unitTotal(inF, env)
     const { m, T } = amplifierTerms(env)
-    if (tot <= 0) return { out: { out: zeroFlow() }, produce: {}, info: { util: 0, m, T } }
     const outTot = Math.min(tot, T) * m + Math.max(0, tot - T)
-    return { out: { out: scaleFlow(inF, outTot / tot) }, produce: {}, info: { util: Math.min(1, tot / Math.max(T, 1e-9)), m, T, in: tot, total: outTot } }
+    // One shared throughput budget, distributed in the same proportions before splitting ports.
+    const amplified = tot > 0 ? scaleFlow(inF, outTot / tot) : zeroFlow()
+    const out = node.cfg?.separate === 1
+      ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: amplified[e] }]))
+      : { out: amplified }
+    return { out, produce: {}, info: { util: Math.min(1, tot / Math.max(T, 1e-9)), m, T, in: tot, total: outTot } }
   },
 })
 

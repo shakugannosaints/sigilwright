@@ -5,6 +5,7 @@ import { SCHEMA, initialRuleStates, newState } from '../economy/state'
 import type { GameState, StudioDraft } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
+import { cleanLeyPresets } from '../ley/presets'
 
 type Json = Record<string, unknown>
 
@@ -123,7 +124,11 @@ export function deserialize(text: string): GameState {
   delete s.flags['clock.peakLg']
   delete s.flags['clock.peak']
   s.ley = s.ley ?? { pos: {}, lines: [] }
+  s.leyPresets = cleanLeyPresets(j.leyPresets)
   s.album = s.album ?? []
+  // Grandfather completed 1.0.2 portfolios. Their snapshots and bonus remain intact;
+  // missing slots form a separate archive and never consume a new assignment slot.
+  if (s.album.filter(e => e.slot === undefined).length >= 7 && s.album.some(e => e.slot === undefined && e.named.includes('named.yantra'))) s.flags.ending = 1
   return s
 }
 

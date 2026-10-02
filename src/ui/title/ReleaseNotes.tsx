@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Icon } from '../kit/Icon'
 import { RELEASE_101 } from './release101'
 import { RELEASE_102 } from './release102'
+import { RELEASE_103 } from './release103'
 import './releaseNotes.css'
 
 // Latest first. Add future announcements here and keep the historical copy.
-const releases = [RELEASE_102, RELEASE_101] as const
+const releases = [RELEASE_103, RELEASE_102, RELEASE_101] as const
 
 export function ReleaseNotes() {
   const [page, setPage] = useState(0)

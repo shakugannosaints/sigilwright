@@ -35,6 +35,7 @@ export function newState(now = Date.now()): GameState {
     designOrder: [],
     blueprint: { nodes: [{ id: 'n1', type: 'condenser', x: 520, y: 220 }], links: [] },
     ley: { pos: {}, lines: [] },
+    leyPresets: [],
     album: [],
     stars: [],
     named: {},

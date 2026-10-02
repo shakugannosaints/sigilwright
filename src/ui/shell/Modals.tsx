@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION, SPONSOR_URL } from '../about'
 import { R } from '../../core/registry'
+import { visibleNamed } from '../../core/sigil/named-visibility'
 import { fmt, fmtDuration } from '../../core/math/format'
 import { exportDesign, exportSave, importDesign, importSave } from '../../core/save/save'
 import { Game } from '../../core/economy/game'
@@ -163,7 +164,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('stats.shapes')}><span className="mono">{L.shapesPlaced}</span></Row>
           <Row label={t('stats.designs')}><span className="mono">{game.state.designOrder.length}</span></Row>
           <Row label={t('stats.rules')}><span className="mono">{Object.values(game.state.rules).filter(x => x === 'mastered').length} / {R.rules.all().filter(r => r.id !== 'ld.settle').length}</span></Row>
-          <Row label={t('stats.named')}><span className="mono">{Object.keys(game.state.named).length} / {R.named.all().length}</span></Row>
+          <Row label={t('stats.named')}><span className="mono">{visibleNamed(game.state.named).filter(n => game.state.named[n.id]).length} / {visibleNamed(game.state.named).length}</span></Row>
           <p className="set-flavor serif">{t('flavor.stats')}</p>
         </div>
       )}

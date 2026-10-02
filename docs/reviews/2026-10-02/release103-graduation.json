@@ -1,0 +1,149 @@
+{
+  "version": "1.0.3",
+  "source": "tests/fixtures/sim/ch6_220h.txt",
+  "adjustments": {
+    "discoveredMethods": "all",
+    "vesicaDeepen": 2,
+    "sealTotal": 1000,
+    "previousAlbum": "cleared"
+  },
+  "context": {
+    "capacity": 95,
+    "precision": 0.03779999999999999,
+    "symCap": 30,
+    "researchLv": {
+      "r.d.incircle": 6,
+      "r.d.pent": 8,
+      "r.d.harmony": 8,
+      "r.d.pentad": 8,
+      "r.d.nest": 8,
+      "r.d.sub": 7,
+      "r.d.stream": 7,
+      "r.d.ley.line": 8,
+      "r.d.ley.cross": 8,
+      "r.d.ley.ratio": 8,
+      "r.d.width": 7,
+      "r.d.petal": 6,
+      "r.d.lock": 6,
+      "r.d.concur": 12,
+      "r.d.coaxis": 12,
+      "r.d.growth": 5,
+      "r.d.vesica": 2
+    }
+  },
+  "child": {
+    "shapes": 13,
+    "P": 293.4749758014311
+  },
+  "works": [
+    {
+      "slot": 1,
+      "name": "内切六芒阵",
+      "shapes": 13,
+      "P": 293.4749758014311,
+      "need": 200,
+      "methodShare": 0.5621521394054461,
+      "load": 16.34,
+      "eta": 1,
+      "named": [
+        "named.hexagram"
+      ],
+      "blocked": []
+    },
+    {
+      "slot": 2,
+      "name": "谐比六芒阵",
+      "shapes": 17,
+      "P": 326.9198149615085,
+      "need": 240,
+      "methodShare": 0.6765856534714578,
+      "load": 26.8,
+      "eta": 1,
+      "named": [
+        "named.hexagram"
+      ],
+      "blocked": []
+    },
+    {
+      "slot": 3,
+      "name": "双鱼六芒阵",
+      "shapes": 16,
+      "P": 237.92447148225602,
+      "need": 180,
+      "methodShare": 0.5833333333333334,
+      "load": 14.18,
+      "eta": 1,
+      "named": [
+        "named.hexagram"
+      ],
+      "blocked": []
+    },
+    {
+      "slot": 4,
+      "name": "六环同调阵",
+      "shapes": 13,
+      "P": 582.6910773979354,
+      "need": 300,
+      "methodShare": 0.5607980019119857,
+      "load": 27.355,
+      "eta": 1,
+      "named": [],
+      "blocked": []
+    },
+    {
+      "slot": 5,
+      "name": "六瓣曲线阵",
+      "shapes": 25,
+      "P": 192.083705856,
+      "need": 180,
+      "methodShare": 0.8204022988505746,
+      "load": 29.08,
+      "eta": 1,
+      "named": [],
+      "blocked": []
+    },
+    {
+      "slot": 6,
+      "name": "三旋共点阵",
+      "shapes": 27,
+      "P": 195.90381140723687,
+      "need": 160,
+      "methodShare": 0.6667919128880898,
+      "load": 49.01,
+      "eta": 1,
+      "named": [],
+      "blocked": []
+    },
+    {
+      "slot": 7,
+      "name": "明点室利耶陀罗",
+      "shapes": 26,
+      "P": 1728.5801037015272,
+      "need": 300,
+      "methodShare": 0.9306856062226251,
+      "load": 53.395,
+      "eta": 1,
+      "named": [
+        "named.yantra"
+      ],
+      "blocked": []
+    }
+  ],
+  "casual": {
+    "P": 0.432768,
+    "methodShare": 0.5652173913043478,
+    "blocked": [
+      "album.req.P"
+    ]
+  },
+  "submitted": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "ending": true
+}

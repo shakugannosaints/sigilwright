@@ -1,4 +1,5 @@
 import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState } from '../ley/ley'
+import { captureLey, LEY_PRESET_LIMIT } from '../ley/presets'
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { EventBus } from '../events/bus'
@@ -729,6 +730,19 @@ export class Game {
     this.state.ley = clone(ley)
     this.invalidate('flow')
   }
+  saveLeyPreset(name: string, replaceId?: string): string | null {
+    const label = name.trim().slice(0, 40)
+    const old = replaceId ? this.state.leyPresets.find(p => p.id === replaceId) : undefined
+    if (!label || (replaceId && !old) || (!old && this.state.leyPresets.length >= LEY_PRESET_LIMIT)) return null
+    const preset = { id: old?.id ?? this.uid('lp'), name: label, layout: captureLey(this.state.ley, this.leyPoints()) }
+    this.state.leyPresets = old ? this.state.leyPresets.map(p => p === old ? preset : p) : [...this.state.leyPresets, preset]
+    this.bus.emit('change', undefined)
+    return preset.id
+  }
+  removeLeyPreset(id: string): void {
+    this.state.leyPresets = this.state.leyPresets.filter(p => p.id !== id)
+    this.bus.emit('change', undefined)
+  }
   /** From ward V, unity seals × (1 + log₂ of the mean generator ley multiplier). */
   leySealFactor(): number {
     if (!this.leyOpen()) return 1
@@ -1044,6 +1058,7 @@ export class Game {
   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
     if (!this.canAddNode(type)) return null
     const id = this.uid('n')
+    if (type === 'sigil' && design && this.analysisFor(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
     this.state.blueprint.nodes.push({ id, type, x, y, ...(design ? { design } : {}), ...(cfg ? { cfg } : {}) })
     this.blueprintChanged()
     return id
@@ -1070,6 +1085,22 @@ export class Game {
     const ports = R.nodes.get(n.type)?.ports(n, this.nodeEnv(n)) ?? []
     this.state.blueprint.links = this.state.blueprint.links.filter(l => l.from !== id || ports.some(p => p.id === l.fromPort))
     this.blueprintChanged()
+  }
+
+  /** Convert a legacy combined wire to per-element wires without changing its destination. */
+  setAmplifierSeparate(id: string, separate: boolean): boolean {
+    const n = this.state.blueprint.nodes.find(n => n.id === id)
+    if (n?.type !== 'sigil' || !n.design || this.analysisFor(n.design)?.kind !== 'amplifier') return false
+    if ((n.cfg?.separate === 1) === separate) return true
+    const bp = this.state.blueprint, wires = bp.links.filter(l => l.from === id)
+    // Merging is lossless only with no wires, or all channels routed to one input.
+    if (!separate && wires.length && (wires.length !== ELEMENTS.length || new Set(wires.map(l => `${l.to}:${l.toPort}`)).size !== 1)) return false
+    const converted = separate ? wires.flatMap(l => ELEMENTS.map((e, i) => ({ ...l, id: i === 0 ? l.id : this.uid('l'), fromPort: e })))
+      : wires.slice(0, 1).map(l => ({ ...l, fromPort: 'out' }))
+    bp.links = [...bp.links.filter(l => l.from !== id), ...converted]
+    n.cfg = { ...n.cfg, separate: separate ? 1 : 0 }
+    this.blueprintChanged()
+    return true
   }
 
   canConnect(from: string, fromPort: string, to: string, toPort: string): boolean {

@@ -6,7 +6,8 @@ import { fmtMul } from '../../core/math/format'
 import { chord, lineCross, type LeyLine, type LeyState, type LeyVec } from '../../core/ley/ley'
 import { defaultLeyPos } from '../../core/economy/game'
 import { t } from '../../i18n'
-import { game } from '../runtime'
+import { game, saveNow } from '../runtime'
+import { LEY_PRESET_LIMIT, restoreLey } from '../../core/ley/presets'
 import { useGameChange } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
@@ -77,6 +78,9 @@ export function LeyMap() {
   const redo = useRef<LeyState[]>([])
   const svg = useRef<SVGSVGElement>(null)
   const [thumbSize, setThumbSize] = useState(40)
+  const [presetId, setPresetId] = useState('')
+  const [presetName, setPresetName] = useState('')
+  const [presetNote, setPresetNote] = useState('')
 
   useEffect(() => {
     const el = svg.current!
@@ -112,6 +116,7 @@ export function LeyMap() {
     if (undo.current.length > 80) undo.current.shift()
     redo.current = []
     game.setLey(next)
+    saveNow()
   }, [])
   const step = useCallback((back: boolean) => {
     const from = back ? undo.current : redo.current
@@ -120,6 +125,7 @@ export function LeyMap() {
     if (!s) return
     to.push(clone(game.state.ley))
     game.setLey(s)
+    saveNow()
   }, [])
   const removeLines = useCallback((ids: string[]) => {
     if (!ids.length) return
@@ -132,7 +138,7 @@ export function LeyMap() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.tagName === 'INPUT') return
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) return
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); step(!e.shiftKey) }
       else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); step(false) }
       else if ((e.key === 'Delete' || e.key === 'Backspace') && sel.length) removeLines(sel)
@@ -322,6 +328,7 @@ export function LeyMap() {
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => setHoverNode(null)}
           onContextMenu={e => e.preventDefault()}>
           <defs>
+            <clipPath id={`${thumbPrefix}-art`} clipPathUnits="userSpaceOnUse"><rect x={-0.044} y={-0.044} width={0.088} height={0.088} /></clipPath>
             {designs.map(d => <LeyThumbDef key={d.id} id={thumbId(d.id)} doc={d.doc} version={version} size={thumbSize} />)}
           </defs>
           <circle className="ley-disk" r={1} />
@@ -356,9 +363,10 @@ export function LeyMap() {
             return (
               <g key={q.id} className={`ley-node ${q.gen ? 'gen' : 'aux'} ${on ? 'on' : ''} ${hoverNode === q.id ? 'hover' : ''} ${hoverPeers && !hoverPeers.has(q.id) ? 'dim' : ''}`} transform={`translate(${q.x},${-q.y})`}>
                 <circle className="ley-node-ring" r={0.052} />
-                {design
+                {/* Bound nested SVG/use paint to the node before applying hover opacity. */}
+                <g className="ley-node-art" clipPath={`url(#${thumbPrefix}-art)`}>{design
                   ? <use className="ley-thumb" href={`#${thumbId(design.id)}`} transform={`translate(-0.044 -0.044) scale(${0.088 / 40})`} />
-                  : <g className="ley-icon" transform={`translate(-0.03 -0.03) scale(${0.06 / 24})`}><Icon name={R.nodes.get(n?.type ?? '')?.icon ?? 'sigil'} size={24} /></g>}
+                  : <g className="ley-icon" transform={`translate(-0.03 -0.03) scale(${0.06 / 24})`}><Icon name={R.nodes.get(n?.type ?? '')?.icon ?? 'sigil'} size={24} /></g>}</g>
                 {q.gen && mul > 1.0001 && labelAt[q.id] && <text className="ley-mul" x={labelAt[q.id].dx} y={labelAt[q.id].dy + 0.012}>{fmtMul(mul)}</text>}
               </g>
             )
@@ -403,6 +411,39 @@ export function LeyMap() {
           <div className="ley-count mono">{t('ley.active', { n: an.model.active.length })}</div>
         </div>
         <div className="an-lines scroll">
+          <div className="an-group ley-presets">
+            <div className="an-eyebrow eyebrow">{t('ley.presets')}</div>
+            <select className="field" aria-label={t('ley.presets')} value={presetId} onChange={e => {
+              const id = e.target.value
+              setPresetId(id)
+              setPresetName(game.state.leyPresets.find(p => p.id === id)?.name ?? '')
+              setPresetNote('')
+            }}>
+              <option value="">{t('ley.preset.new')}</option>
+              {game.state.leyPresets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+            <input className="field" aria-label={t('ley.preset.name')} placeholder={t('ley.preset.name')} maxLength={40} value={presetName} onChange={e => setPresetName(e.target.value)} />
+            <div className="ley-preset-actions">
+              <button className="btn sm" disabled={!presetName.trim() || (!presetId && game.state.leyPresets.length >= LEY_PRESET_LIMIT)} onClick={() => {
+                const id = game.saveLeyPreset(presetName, presetId || undefined)
+                if (id) { setPresetId(id); setPresetNote(t('ley.preset.saved')); saveNow(); sfx('tap') }
+              }}>{t(presetId ? 'ley.preset.update' : 'ley.preset.save')}</button>
+              <button className="btn sm" disabled={!presetId} onClick={() => {
+                const preset = game.state.leyPresets.find(p => p.id === presetId)
+                if (!preset) return
+                const restored = restoreLey(preset, game.leyPoints())
+                commit(restored.layout)
+                setSel([]); setDrag(null)
+                setPresetNote(t('ley.preset.restored', { missing: restored.missing, added: restored.added }))
+                sfx('tap')
+              }}>{t('ley.preset.restore')}</button>
+              <button className="btn sm ghost" disabled={!presetId} onClick={() => {
+                game.removeLeyPreset(presetId); saveNow()
+                setPresetId(''); setPresetName(''); setPresetNote(''); sfx('tap')
+              }}>{t('ley.preset.delete')}</button>
+            </div>
+            <div className="an-sub">{presetNote || t('ley.preset.help', { n: LEY_PRESET_LIMIT })}</div>
+          </div>
           <div className="an-group">
             <div className="an-eyebrow eyebrow">{t('ley.rules')}</div>
             {R.leyRules.all().map(r => {
