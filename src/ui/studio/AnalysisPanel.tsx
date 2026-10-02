@@ -273,7 +273,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
             </div>
           )
         })}
-        {a.ins && a.ins.houses.some(h => h.applies) && (
+        {a.ins && (a.ins.houses.some(h => h.applies) || a.lines.some(l => l.phase === 'inscription')) && (
           <div className="an-group">
             <div className="eyebrow an-eyebrow">{t('studio.phase.inscription')}</div>
             {a.ins.houses.filter(h => h.applies).map(h => {

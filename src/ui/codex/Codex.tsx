@@ -211,8 +211,8 @@ const ruleKnown = (id: string) => {
   return (game.state.rules[id] ?? 'unknown') !== 'unknown' || r.discovery !== 'explore'
 }
 
-function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
-  const phases = ['core', 'structure', 'global', 'load', 'inscription'] as const
+export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
+  const phases = ['core', 'structure', 'global', 'load', 'derive', 'inscription'] as const
   return (
     <div className="cx-rules">
       {phases.map(ph => (

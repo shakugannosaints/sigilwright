@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>阵律显示回归</title></head>
+<body><div id="root"></div><script>
+// Keep the fixture independent from all player save slots and settings.
+const ruleFixtureStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => ruleFixtureStorage.get(key) ?? null,
+  setItem: (key, value) => ruleFixtureStorage.set(key, value),
+  removeItem: key => ruleFixtureStorage.delete(key),
+} });
+</script><script type="module" src="./rule-display.tsx"></script></body></html>
