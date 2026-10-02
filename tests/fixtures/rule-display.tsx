@@ -16,7 +16,6 @@ import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/blueprint.css'
 import '../../src/ui/styles/mobile.css'
-import '../../src/ui/styles/materials.css'
 
 const seeded = new Game()
 seeded.state.ward = 4

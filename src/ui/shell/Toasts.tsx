@@ -6,7 +6,6 @@ import { curioRewardText } from '../curio'
 import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
-import { ProgressStamp } from '../art/Emblem'
 import { sfx } from '../audio/sfx'
 import { ruleParams } from '../kit/ruleText'
 
@@ -91,7 +90,6 @@ export function Toasts() {
     <div className="toasts">
       {toasts.map(x => (
         <div key={x.id} className={`toast panel ${x.tone}`}>
-          <ProgressStamp kind="event" size={13} />
           <div className="toast-main">
             <div className="toast-title serif">{t(x.titleKey, x.params)}</div>
             {x.bodyKey && <div className="toast-body">{t(x.bodyKey, x.params)}</div>}

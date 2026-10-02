@@ -12,7 +12,6 @@ import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/blueprint.css'
 import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/mobile.css'
-import '../../src/ui/styles/materials.css'
 
 const tri = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.6, rot: 0 }).doc
 if (!localStorage.getItem('seeded')) {

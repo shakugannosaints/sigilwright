@@ -21,7 +21,6 @@ import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/views.css'
-import '../../src/ui/styles/materials.css'
 
 // Isolated storage and no runtime loop: all data is synthetic, never a player save.
 game.state.ward = 4

@@ -4,7 +4,7 @@
 .title-screen .ts-foot { flex-shrink: 0; }
 .ts-layout .ts-center { min-width: 0; gap: 24px; }
 .ts-layout .emblem { width: min(36vh, 330px); height: min(36vh, 330px); }
-.release-notes { position: relative; min-height: 0; max-height: min(760px, calc(100dvh - 112px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--gold-a3); border-radius: 14px; background: linear-gradient(145deg, rgba(47, 47, 39, .96), rgba(30, 33, 28, .94)); box-shadow: var(--shadow), inset 0 1px 0 var(--gold-a1); }
+.release-notes { position: relative; min-height: 0; max-height: min(760px, calc(100dvh - 112px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--gold-a3); border-radius: 14px; background: linear-gradient(145deg, rgba(28, 31, 48, .96), rgba(12, 17, 32, .94)); box-shadow: var(--shadow), inset 0 1px 0 var(--gold-a1); }
 .release-header { flex-shrink: 0; padding: 24px 28px 20px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 100% 0%, var(--gold-a1), transparent 75%); }
 .release-kicker { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: .16em; color: var(--gold); }
 .release-kicker time { color: var(--text-2); letter-spacing: .06em; }
@@ -30,7 +30,7 @@
 .release-save-note { display: flex; align-items: flex-start; gap: 9px; margin: 10px 0 0; padding: 14px; border: 1px solid var(--gold-a2); border-radius: 6px; background: var(--gold-a1); color: var(--text-1); font-size: 12px; line-height: 1.9; }
 .release-save-note svg { flex-shrink: 0; margin-top: 4px; color: var(--gold); }
 .release-play-tip { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 20px; border-top: 1px solid var(--gold-a2); background: var(--gold-a1); color: var(--gold); font-size: 13px; letter-spacing: .04em; }
-.release-community { position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 28px; border-top: 1px solid var(--gold-a2); background: rgba(185, 151, 91, .035); }
+.release-community { position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 28px; border-top: 1px solid var(--gold-a2); background: rgba(232, 196, 122, .035); }
 .release-community-label { color: var(--text-2); font-size: 11px; letter-spacing: .05em; }
 .release-group { margin-top: 5px; color: var(--text-1); font-size: 12px; }
 .release-group strong { margin-left: 6px; color: var(--gold); font-size: 16px; font-weight: 500; letter-spacing: .05em; user-select: text; }

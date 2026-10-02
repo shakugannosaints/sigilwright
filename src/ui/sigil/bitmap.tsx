@@ -69,7 +69,7 @@ let rasterTail: Promise<unknown> = Promise.resolve()
 export function svgImage(markup: string, colors: Map<string, string>): string {
   const svg = markup.replace(/<svg\b[^>]*>/, tag => /\bxmlns\s*=/.test(tag)
     ? tag : tag.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'))
-    .replace(/var\((--[\w-]+)\)/g, (match, name: string) => colors.get(name) || (name === '--ink' ? A.fallbackInk : match))
+    .replace(/var\((--[\w-]+)\)/g, (match, name: string) => colors.get(name) || (name === A.inkToken ? A.fallbackInk : match))
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }
 

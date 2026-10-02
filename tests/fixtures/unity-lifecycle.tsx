@@ -16,7 +16,6 @@ import { TipLayer } from '../../src/ui/kit/Tip'
 import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/views.css'
-import '../../src/ui/styles/materials.css'
 
 game.state.ward = 5
 game.state.research = ['r.arc', 'r.ley']

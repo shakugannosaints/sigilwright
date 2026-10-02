@@ -13,7 +13,6 @@ import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/views.css'
-import '../../src/ui/styles/materials.css'
 
 // No game loop, discovery animations or beforeunload save.
 game.state.ward = 4

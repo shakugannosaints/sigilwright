@@ -4,7 +4,7 @@
 .bp-canvas .react-flow { background: transparent; position: absolute !important; left: 280px; top: 0; right: 0; bottom: 0; width: auto !important; height: auto !important; }
 .react-flow__pane { cursor: default; }
 .react-flow__pane.dragging { cursor: grabbing; }
-.react-flow__selection, .react-flow__nodesselection-rect { background: rgba(127, 182, 170, 0.04); border: 1px dashed var(--ley-a3); }
+.react-flow__selection, .react-flow__nodesselection-rect { background: rgba(111, 227, 255, 0.04); border: 1px dashed var(--ley-a3); }
 .react-flow__controls { box-shadow: none; display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: var(--r-3); border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(12px); margin: 14px !important; }
 .react-flow__controls-button { width: 28px; height: 28px; border: 0; border-radius: var(--r-2); background: none; color: var(--text-1); display: grid; place-items: center; }
 .react-flow__controls-button[aria-pressed="true"] { color: var(--gold); background: var(--gold-a1); }
@@ -16,11 +16,11 @@
 /* ── Nodes ──────────────────────────────────────────────── */
 .bp-node {
   position: relative; min-width: 210px; border-radius: var(--r-3); border: 1px solid var(--line);
-  background: rgba(34, 37, 34, 0.88); box-shadow: 0 10px 28px rgba(8, 10, 8, 0.45);
+  background: rgba(16, 20, 40, 0.88); box-shadow: 0 10px 28px rgba(3, 5, 12, 0.45);
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 .bp-node:hover { border-color: var(--line-2); }
-.bp-node.sel { border-color: var(--ley-a3); box-shadow: 0 0 0 1px var(--ley-a2), 0 10px 28px rgba(8, 10, 8, 0.45); }
+.bp-node.sel { border-color: var(--ley-a3); box-shadow: 0 0 0 1px var(--ley-a2), 0 10px 28px rgba(3, 5, 12, 0.45); }
 .bp-node.inactive { opacity: 0.55; }
 .bpn-head { display: flex; align-items: center; gap: 7px; padding: 9px 12px 7px; border-bottom: 1px solid var(--line-soft); color: var(--gold); }
 .bpn-title { flex: 1; font-size: 13px; letter-spacing: 0.1em; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -44,7 +44,7 @@
 .bpn-split-row { display: grid; grid-template-columns: 24px 14px 24px 1fr auto; align-items: center; gap: 4px; height: 30px; font-size: 12px; }
 .bpn-split-row .mono.dim { text-align: right; padding-right: 8px; }
 .bpn-split > .btn { align-self: flex-start; margin-top: 2px; }
-.bp-node.amp { border-color: rgba(127, 182, 170, 0.18); }
+.bp-node.amp { border-color: rgba(111, 227, 255, 0.18); }
 .bp-node.amp > .btn { margin: 0 12px 10px; }
 .bp-node.amp .bpn-ports { gap: 5px; }
 .bp-node.amp .bpn-out { font-size: 11.5px; }
@@ -110,7 +110,7 @@
 .lib-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .lib-name { font-size: 13px; letter-spacing: 0.06em; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lib-sub { font-size: var(--fs-func); color: var(--gold-a4); }
-.lib-acts { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; gap: 0; padding: 2px; border-radius: var(--r-2); background: rgba(34, 37, 34, 0.96); opacity: 0; transition: opacity var(--t-fast); }
+.lib-acts { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; gap: 0; padding: 2px; border-radius: var(--r-2); background: rgba(16, 20, 40, 0.96); opacity: 0; transition: opacity var(--t-fast); }
 .lib-item:hover .lib-acts { opacity: 1; }
 .lib-empty { padding: 26px 14px; font-size: 12.5px; line-height: 1.9; color: var(--text-2); text-align: center; }
 .lib-foot { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line-soft); }
@@ -121,7 +121,7 @@
 .bp-upgrades .panel-title { padding-top: 8px; padding-bottom: 6px; gap: 2px; }
 .up-list { flex: 1; min-height: 0; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
 .up-row { display: flex; align-items: center; gap: 6px; padding: 7px 6px 7px 8px; border-radius: var(--r-2); transition: background var(--t-fast); }
-.up-row:hover { background: rgba(233, 225, 206, 0.03); }
+.up-row:hover { background: rgba(237, 231, 216, 0.03); }
 .up-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; cursor: default; }
 .up-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: var(--r-2); border: 1px solid var(--line-soft); color: var(--text-2); }
 .up-row.afford .up-ico { color: var(--gold); border-color: var(--gold-a2); }
@@ -161,7 +161,7 @@
 
 /* R6-4 · first deploy (level 3): one light runs the link, then the figure lifts */
 .bp-edge-first { fill: none; stroke: #f6e2a8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.14 1.2; stroke-dashoffset: 0.14;
-  filter: drop-shadow(0 0 4px rgba(185, 151, 91, 0.8)); pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(232, 196, 120, 0.8)); pointer-events: none;
   animation: bp-first cubic-bezier(.45, .05, .35, 1) forwards; }
 @keyframes bp-first { 0% { stroke-dashoffset: 0.14; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
 .reduce-motion .bp-edge-first { display: none; }

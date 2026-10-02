@@ -13,14 +13,11 @@ import { sfx } from '../audio/sfx'
 import { useDevice } from '../kit/device'
 import { SpeedrunBadge } from './Speedrun'
 import { requestReforge } from './reforge'
-import { BrandMark } from '../art/BrandMark'
-import { SystemEmblem, type SystemEmblemName } from '../art/Emblem'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
-  const color = `var(--${id}, ${def?.color ?? 'currentColor'})`
   return (
-    <span className="res-glyph" style={{ width: size, height: size, fontSize: size * 0.6, color, borderColor: color }}>
+    <span className="res-glyph" style={{ width: size, height: size, fontSize: size * 0.6, color: def?.color, borderColor: def?.color }}>
       {def?.glyph}
     </span>
   )
@@ -81,7 +78,7 @@ function NavTabs({ bottom = false }: { bottom?: boolean }) {
   return (
     <nav className={bottom ? 'm-nav' : 'tb-nav'}>
       {NAV.filter(n => n.visible()).map(n => (
-        <Tip key={n.view} content={<div className="system-tip"><SystemEmblem name={n.view as SystemEmblemName} /><span>{t(n.key)}</span></div>} delay={360}>
+        <Tip key={n.view} content={t(n.key)} delay={360}>
           <button data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
             onClick={() => { sfx('tap'); n.view === 'studio' ? resumeStudio() : setView(n.view) }}>
             <Icon name={n.icon} size={bottom ? 19 : 16} />
@@ -142,7 +139,7 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="tb-brand">
-        <span className="tb-mark"><BrandMark size={20} /></span>
+        <span className="tb-mark"><Icon name="sigil" size={20} /></span>
         <span className="tb-name serif">{t('game.title')}</span>
       </div>
       {!mobile && <NavTabs />}

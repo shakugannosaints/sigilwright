@@ -1,15 +1,20 @@
 /** One paint contract for the studio, vector export, worker and cached images.
- * Bump version when a stroke, opacity or material-facing colour changes. */
+ * Bump version when a stroke, opacity or colour changes. */
 export const SIGIL_APPEARANCE = Object.freeze({
-  version: 'workshop-1',
-  ink: 'var(--ink)',
+  version: 'classic-2',
+  inkToken: '--gold',
+  ink: 'var(--gold)',
   brass: 'var(--gold)',
   selection: 'var(--ley)',
-  fallbackInk: '#d7bd82',
-  activeOpacity: .94,
+  fallbackInk: '#e8c47a',
+  activeOpacity: .9,
   inactiveOpacity: .32,
-  guideOpacity: .38,
-  wardOpacity: .78,
+  guideOpacity: .4,
+  wardOpacity: .7,
+  thumbActiveOpacity: .92,
+  thumbInactiveOpacity: .3,
+  thumbGuideOpacity: .35,
+  thumbWardOpacity: .55,
   nestedOpacity: .55,
   nestedThumbOpacity: .5,
   nestedDepthOpacity: .8,
@@ -18,7 +23,7 @@ export const SIGIL_APPEARANCE = Object.freeze({
   selectedStroke: 1.6,
   wardStroke: 1.6,
   thumbWardStroke: 1.2,
-  gridOpacity: .035,
+  gridOpacity: .045,
 })
 
-export const SIGIL_COLOR_TOKENS = ['--ink', '--gold', '--ley', '--fire', '--earth', '--water', '--wind', '--steam', '--magma', '--thunder', '--dust', '--aether']
+export const SIGIL_COLOR_TOKENS = ['--gold', '--ley', '--fire', '--earth', '--water', '--wind', '--steam', '--magma', '--thunder', '--dust', '--aether']

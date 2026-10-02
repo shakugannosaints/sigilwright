@@ -12,7 +12,6 @@ import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/views.css'
-import '../../src/ui/styles/materials.css'
 
 const counts = { commits: 0, mounts: 0, editorRenders: 0, contexts: 0, analyses: 0, curves: 0, jobs: 0, errors: 0, canvasReplaced: 0, panelReplaced: 0 }
 const analyze = game.analyzeDoc.bind(game), curve = game.curveQuality.bind(game)

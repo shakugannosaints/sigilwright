@@ -205,7 +205,7 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
   if (!viewport || failed || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
     return <LegacyNestedBitmapContents shapes={shapes} selfId={selfId} ppu={ppu} />
   }
-  const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || A.fallbackInk
+  const ink = getComputedStyle(document.documentElement).getPropertyValue(A.inkToken).trim() || A.fallbackInk
   return <TiledNested key={selfId ?? 'draft'} plan={packed} view={{ ...viewport, ppu, dpr: window.devicePixelRatio || 1 }} ink={ink} onError={fail} />
 })
 
@@ -251,19 +251,19 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
         {cores.map(c => c.core.kind === 'polygon' && (
           <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={0.07} stroke="none" />
         ))}
-        {ward && <circle cx="0" cy="0" r="1" stroke={A.brass} strokeOpacity={A.wardOpacity} strokeWidth={stroke * A.thumbWardStroke} vectorEffect="non-scaling-stroke" />}
+        {ward && <circle cx="0" cy="0" r="1" stroke={A.brass} strokeOpacity={A.thumbWardOpacity} strokeWidth={stroke * A.thumbWardStroke} vectorEffect="non-scaling-stroke" />}
         {paths.map((p, i) => {
           const fs = byId.get(p.id)
           const active = !analysis || fs?.active
           // pathLength dashes need user-space widths, so drawing drops non-scaling strokes.
           if (draw) return (
-            <FadedPath key={p.id} curves={p.curves} fade={fade} pathLength={1} className="draw-in" stroke={p.guide ? 'var(--ley)' : A.ink} strokeOpacity={p.guide ? A.guideOpacity : active ? A.activeOpacity : A.inactiveOpacity}
+            <FadedPath key={p.id} curves={p.curves} fade={fade} pathLength={1} className="draw-in" stroke={p.guide ? 'var(--ley)' : A.ink} strokeOpacity={p.guide ? A.thumbGuideOpacity : active ? A.thumbActiveOpacity : A.thumbInactiveOpacity}
               strokeWidth={(stroke * 2.24) / size} style={{ animationDelay: `${i * draw.step}ms` }} />
           )
           return (
-            <FadedPath key={p.id} curves={p.curves} fade={fade} stroke={p.guide ? 'var(--ley)' : A.ink} strokeOpacity={p.guide ? A.guideOpacity : active ? A.activeOpacity : A.inactiveOpacity}
+            <FadedPath key={p.id} curves={p.curves} fade={fade} stroke={p.guide ? 'var(--ley)' : A.ink} strokeOpacity={p.guide ? A.thumbGuideOpacity : active ? A.thumbActiveOpacity : A.thumbInactiveOpacity}
               strokeDasharray={p.guide ? '0.04 0.04' : undefined} strokeWidth={stroke} vectorEffect="non-scaling-stroke"
-              style={glow && active ? { opacity: 1 } : undefined} />
+              style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
           )
         })}
         {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} /> : nestedContent}

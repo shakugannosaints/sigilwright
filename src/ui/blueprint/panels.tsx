@@ -14,7 +14,6 @@ import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
 import { ELEMENTS } from '../../core/sigil/types'
 import { defaultLibraryQuery, queryLibrary, type LibraryQuery } from './libraryQuery'
 import { Icon } from '../kit/Icon'
-import { FamiliarEmblem } from '../art/Emblem'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
 import { designRate } from '../studio/metrics'
@@ -190,14 +189,11 @@ function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
   const f = R.familiars.must(id)
   const on = game.familiarEnabled(id)
   const pause = game.familiarPauseReason(id)
-  const emblem = id === 'fam.clock' ? 'clock' : id === 'fam.scribe' ? 'book' : id === 'fam.workshop' ? 'craft' : undefined
   return (
-    <Tip content={<TipBody title={emblem ? <span className="system-tip"><FamiliarEmblem kind={emblem} size={48} />{t(f.nameKey)}</span> : t(f.nameKey)} body={t(f.descKey)} extra={pause ? <div className="dim">{t(pause)}</div> : undefined} />}>
+    <Tip content={<TipBody title={t(f.nameKey)} body={t(f.descKey)} extra={pause ? <div className="dim">{t(pause)}</div> : undefined} />}>
       <button className={`up-fam ${wide ? 'wide' : ''} ${on ? 'on' : ''} ${pause ? 'paused' : ''}`} aria-label={t(f.nameKey)} aria-pressed={on}
         onClick={() => { game.setFamiliarEnabled(id, !on); sfx('toggle') }}>
-        {emblem
-          ? <FamiliarEmblem kind={emblem} size={13} />
-          : <Icon name="moon" size={13} />}
+        <Icon name="moon" size={13} />
         {wide && <span>{t(f.nameKey)}</span>}
         {wide && pause && <span className="up-fam-status">{t(pause)}</span>}
       </button>

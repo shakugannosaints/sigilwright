@@ -21,7 +21,6 @@ import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/blueprint.css'
-import '../../src/ui/styles/materials.css'
 
 const seeded = new Game(deserialize(checkpoint))
 seeded.state.album = []

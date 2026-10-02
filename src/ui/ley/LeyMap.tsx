@@ -363,7 +363,6 @@ export function LeyMap() {
             const on = (an.model.degree.get(q.id) ?? 0) > 0
             return (
               <g key={q.id} className={`ley-node ${q.gen ? 'gen' : 'aux'} ${on ? 'on' : ''} ${hoverNode === q.id ? 'hover' : ''} ${hoverPeers && !hoverPeers.has(q.id) ? 'dim' : ''}`} transform={`translate(${q.x},${-q.y})`}>
-                <circle className="ley-node-seat" r={0.058} pointerEvents="none" />
                 <circle className="ley-node-ring" r={0.052} />
                 {/* Bound nested SVG/use paint to the node before applying hover opacity. */}
                 <g className="ley-node-art" clipPath={`url(#${thumbPrefix}-art)`}>{design

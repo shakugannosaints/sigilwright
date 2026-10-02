@@ -37,7 +37,7 @@ async function render(job: TileRequest) {
   ctx.strokeStyle = job.ink
   const normalized = String(ctx.strokeStyle)
   const hex = /^#([\da-f]{6})$/i.exec(normalized)
-  const rgb = hex ? [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16)) : normalized.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [215, 189, 130]
+  const rgb = hex ? [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16)) : normalized.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [232, 196, 122]
   const fadeColors = fadeStops.map(([at, alpha]) => [at, `rgba(${rgb.join(',')},${alpha})`] as const)
   let slice = performance.now()
   const stale = () => latest !== job.id

@@ -9,7 +9,6 @@ import { BitmapContents, nestedBitmaps, svgImage } from '../../src/ui/sigil/bitm
 import { SIGIL_COLOR_TOKENS, SIGIL_APPEARANCE as A } from '../../src/ui/sigil/appearance'
 import { NestedTileClient } from '../../src/ui/sigil/tile-client'
 import '../../src/ui/styles/base.css'
-import '../../src/ui/styles/materials.css'
 
 const size = 360, extent = 1.25, ppu = size / (2 * extent)
 const query = new URLSearchParams(location.search)

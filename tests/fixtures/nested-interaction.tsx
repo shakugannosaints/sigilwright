@@ -5,7 +5,6 @@ import '../../src/content'
 import { nestedPattern } from './nested-pattern'
 import { curvesPath, shapeGeom, LegacyNestedBitmapContents, NestedBitmapContents, setDesignLookup } from '../../src/ui/sigil/render'
 import '../../src/ui/styles/base.css'
-import '../../src/ui/styles/materials.css'
 
 const { g, id } = nestedPattern()
 setDesignLookup(key => g.state.designs[key]?.doc)
@@ -62,9 +61,9 @@ function Fixture() {
   const Renderer = mode === 'legacy' ? LegacyNestedBitmapContents : NestedBitmapContents
   return <main style={{ height: '100vh', overflow: 'auto', padding: 16 }}>
     <div style={{ display: 'flex', gap: 8 }}>{(['legacy','current'] as const).flatMap(m => (['edit','camera'] as const).map(action => <button className="btn" key={m + action} disabled={busy} onClick={() => void run(m, action)}>{m} · {action}</button>))}</div>
-    <svg id="probe" width={880} height={620} style={{ background: '#151817' }}>
+    <svg id="probe" width={880} height={620} style={{ background: 'var(--bg-0)' }}>
       <g transform={`translate(${ox} ${oy}) scale(${ppu} ${-ppu})`} fill="none">
-        {shapes.map(s => <path key={s.id} d={curvesPath(shapeGeom(s.prim, s.p)!.curves)} stroke="var(--ink)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />)}
+        {shapes.map(s => <path key={s.id} d={curvesPath(shapeGeom(s.prim, s.p)!.curves)} stroke="var(--gold)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />)}
         <Renderer shapes={shapes} selfId={id} ppu={ppu} viewport={{ width: 880, height: 620, ox, oy }} />
       </g>
     </svg>
