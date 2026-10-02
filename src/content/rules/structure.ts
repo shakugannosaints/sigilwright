@@ -86,17 +86,27 @@ defineRule({
   evaluate(f, ctx) {
     const per = ctx.tune('st.starglow.per', BAL.rules.starglow.base)
     const stars = f.active.filter(s => s.family === 'star' && s.geom.star)
+      .map(s => ({ ids: [s.id], n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
+    // The {6/2} tool expands into two ordinary triangles. Recognise the same
+    // geometry when drawn by hand; their intersection is the inner hexagon.
+    const triangles = f.active.filter(s => s.prim === 'tri')
+    for (let i = 0; i < triangles.length; i++) for (let j = i + 1; j < triangles.length; j++) {
+      const a = triangles[i], b = triangles[j]
+      const c = a.geom.center!
+      if (!nearV(c, b.geom.center!, f.tol)) continue
+      if (!a.geom.vertices.every(v => b.geom.vertices.some(w => nearV(w, { x: 2 * c.x - v.x, y: 2 * c.y - v.y }, f.tol)))) continue
+      stars.push({ ids: [a.id, b.id], n: 6, regions: [a.geom.vertices, b.geom.vertices] })
+    }
     const hits: RuleHit[] = []
     for (const core of f.cores) {
-      let best: { id: string; n: number } | undefined
+      let best: { ids: string[]; n: number } | undefined
       for (const s of stars) {
-        if (core.shapeIds.includes(s.id)) continue
-        if (core.vertices.every(v => inConvexPolygon(v, s.geom.star!.inner, f.tol))) {
-          const n = s.geom.star!.n
-          if (!best || n > best.n) best = { id: s.id, n }
+        if (s.ids.some(id => core.shapeIds.includes(id))) continue
+        if (core.vertices.every(v => s.regions.every(region => inConvexPolygon(v, region, f.tol)))) {
+          if (!best || s.n > best.n) best = s
         }
       }
-      if (best) hits.push({ core: core.id, mul: 1 + per * best.n, value: best.n, highlight: [...core.shapeIds, best.id] })
+      if (best) hits.push({ core: core.id, mul: 1 + per * best.n, value: best.n, highlight: [...core.shapeIds, ...best.ids] })
     }
     return hits
   },

@@ -5,6 +5,7 @@ import { STAR_COMPOUNDS, STAR_PAIRS } from '../src/content/primitives/shapes'
 import { addShape, placeShape } from '../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
+import { BAL } from '../src/content/economy/balance'
 
 const P = Math.PI
 const star = () => R.primitives.must('star')
@@ -15,6 +16,46 @@ const sig = (d: SigilDoc) => {
 }
 
 describe('star tool variants', () => {
+  const hexagram = (rot = P / 2, cx = 0, cy = 0) => placeShape(emptyDoc(), 'star', { cx, cy, R: 0.8, rot, n: 6, k: 2 }).doc
+  const withHex = (d: SigilDoc, R = 0.4, rot = P / 2, cx = 0, cy = 0) => addShape(d, 'hex', { cx, cy, R, rot }).doc
+  it('starglow recognises the screenshot hexagon on the hexagram inner boundary', () => {
+    const d = withHex(hexagram())
+    const a = analyze(d, C)
+    const hex = a.cores.find(c => c.core.shapeIds.includes(d.shapes[2].id))!
+    expect(hex.muls.find(m => m.rule === 'st.starglow')?.mul).toBeCloseTo(1 + 6 * BAL.rules.starglow.base)
+    expect(a.lines.find(l => l.rule === 'st.starglow')?.highlight).toEqual(expect.arrayContaining(d.shapes.map(s => s.id)))
+    expect(a.cores.filter(c => c.core.shapeIds.includes(d.shapes[0].id) || c.core.shapeIds.includes(d.shapes[1].id)).every(c => !c.muls.some(m => m.rule === 'st.starglow'))).toBe(true)
+  })
+  it('starglow recognises a rotated, translated, hand-drawn hexagram', () => {
+    const rot = 0.21, cx = 0.05, cy = -0.07
+    let d = addShape(emptyDoc(), 'tri', { cx, cy, R: 0.8, rot }).doc
+    d = addShape(d, 'tri', { cx, cy, R: 0.8, rot: rot + P }).doc
+    d = withHex(d, 0.3, rot, cx, cy)
+    expect(analyze(d, C).lines.some(l => l.rule === 'st.starglow')).toBe(true)
+  })
+  it('starglow includes the full intersection hexagon boundary', () => {
+    const a = analyze(withHex(hexagram(), 0.8 / Math.sqrt(3), 0), C)
+    expect(a.lines.some(l => l.rule === 'st.starglow')).toBe(true)
+  })
+  it('starglow keeps the corner bonuses of every single-stroke star variant', () => {
+    for (const [n, k] of STAR_PAIRS) {
+      const d = withHex(placeShape(emptyDoc(), 'star', { cx: 0, cy: 0, R: 0.8, rot: P / 2, n, k }).doc, 0.05)
+      expect(analyze(d, C).cores[0].muls.find(m => m.rule === 'st.starglow')?.mul, `${n}/${k}`).toBeCloseTo(1 + n * BAL.rules.starglow.base)
+    }
+  })
+  it('a guide triangle cannot complete a starglow hexagram', () => {
+    const d = withHex(hexagram())
+    d.shapes[1].guide = true
+    expect(analyze(d, C).lines.some(l => l.rule === 'st.starglow')).toBe(false)
+  })
+  it('starglow rejects oversized cores and incomplete or misaligned hexagrams', () => {
+    expect(analyze(withHex(hexagram(), 0.5), C).lines.some(l => l.rule === 'st.starglow')).toBe(false)
+    for (const second of [null, { cx: 0.04, cy: 0, R: 0.8, rot: -P / 2 }, { cx: 0, cy: 0, R: 0.75, rot: -P / 2 }, { cx: 0, cy: 0, R: 0.8, rot: -P / 2 + 0.1 }]) {
+      let d = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.8, rot: P / 2 }).doc
+      if (second) d = addShape(d, 'tri', second).doc
+      expect(analyze(withHex(d, 0.2), C).lines.some(l => l.rule === 'st.starglow')).toBe(false)
+    }
+  })
   it('every true star {n/k} survives creation and normalisation', () => {
     for (const [n, k] of STAR_PAIRS) {
       const p = star().create({ x: 0, y: 0 }, { x: 0, y: 0.8 }, { defaultSize: 0.5, variant: { n, k } })
