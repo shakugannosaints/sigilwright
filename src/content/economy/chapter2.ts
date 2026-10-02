@@ -54,7 +54,8 @@ defineNodeType({
     const out: Flow = { ...f }
     out[a] -= used
     out[b] -= used
-    const made = used * 2 * C2.fusionRatio * env.stats.get('fusion.mul')
+    // Apply the product's element bonus once, only to newly fused material.
+    const made = used * 2 * C2.fusionRatio * env.stats.get('fusion.mul') * env.stats.get(`${recipe}.mul`)
     out[recipe] += made
     return { out: { out }, produce: {}, info: { in: unitTotal(f, env), made, recipe: RECIPES.indexOf(recipe) } }
   },

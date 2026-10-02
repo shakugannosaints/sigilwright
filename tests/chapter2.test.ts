@@ -7,7 +7,7 @@ import { newState } from '../src/core/economy/state'
 import { deserialize, serialize } from '../src/core/save/save'
 import { addShape } from '../src/core/sigil/ops'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
-import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
+import { emptyDoc, FUSED_ELEMENTS, FUSIONS, type SigilDoc } from '../src/core/sigil/types'
 import { zeroFlow } from '../src/core/graph/types'
 import { BAL } from '../src/content/economy/balance'
 
@@ -176,5 +176,41 @@ describe('ward, trials and ascension', () => {
     expect(out.fire).toBeCloseTo(3, 9)
     expect(out.water).toBeCloseTo(0, 9)
     expect(out.earth).toBeCloseTo(2, 9)
+  })
+
+  it.each(FUSED_ELEMENTS)('applies fused-element stars to newly produced %s with real flow normalization', e => {
+    const recipe = FUSED_ELEMENTS.indexOf(e)
+    const [a, b] = FUSIONS[e]
+    for (const [stars, expected] of [
+      [[], 100], [['s2.fused'], 200], [['c.fused'], 300],
+      [['s2.fused', 'c.fused'], 600], [['s2.lens'], 150],
+      [['s2.lens', 's2.fused', 'c.fused'], 900],
+    ] as [string[], number][]) {
+      const g = new Game(newState())
+      g.state.stars = stars
+      g.invalidate('stats')
+      const node = { id: 'fusion', type: 'fusion', x: 0, y: 0, cfg: { recipe } }
+      const env = g.nodeEnv(node)
+      const unit = env.unit.toNumber()
+      // Existing product is already boosted upstream and must pass through unchanged.
+      const input = { ...zeroFlow(), [a]: 150 / unit, [b]: 100 / unit, [e]: 37 / unit }
+      const result = R.nodes.must('fusion').solve(node, { in: input }, env)
+      expect(result.info.made * unit).toBeCloseTo(expected, 9)
+      expect(result.out.out[e] * unit).toBeCloseTo(expected + 37, 9)
+      expect(result.out.out[a] * unit).toBeCloseTo(50, 9)
+      expect(result.out.out[b]).toBe(0)
+
+      // A second furnace with no raw ingredients must not multiply existing product.
+      const passed = R.nodes.must('fusion').solve(node, { in: { ...zeroFlow(), [e]: result.out.out[e] } }, env)
+      expect(passed.info.made).toBe(0)
+      expect(passed.out.out[e]).toBeCloseTo(result.out.out[e], 9)
+
+      const condensed = R.nodes.must('condenser').solve(
+        { id: 'condenser', type: 'condenser', x: 0, y: 0 },
+        { in: { ...zeroFlow(), [e]: result.out.out[e] } }, env,
+      )
+      const mana = g.produceUnit('mana').mul(condensed.produce.mana).toNumber()
+      expect(mana).toBeCloseTo((expected + 37) * R.resources.must(e).condense!, 8)
+    }
   })
 })
