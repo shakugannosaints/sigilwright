@@ -1,3 +1,4 @@
+import { SIGIL_APPEARANCE as A } from '../sigil/appearance'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { InscriptionRing } from '../sigil/InscriptionRing'
 import { R } from '../../core/registry'
@@ -501,7 +502,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
         onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={onWheel}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* polar grid */}
-          <g stroke="var(--text-0)" strokeOpacity={0.045} strokeWidth={sw}>
+          <g stroke="var(--text-0)" strokeOpacity={A.gridOpacity} strokeWidth={sw}>
             {[0.25, 0.5, 0.75].map(r => <circle key={r} r={r} vectorEffect="non-scaling-stroke" />)}
             {Array.from({ length: 8 }, (_, i) => {
               const a = (i * Math.PI) / 4
@@ -537,7 +538,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
             <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={highlight.set.size && !c.core.shapeIds.some(id => highlight.set.has(id)) ? 0.02 : 0.07} stroke="none" />
           ))}
           {/* ward */}
-          <circle r={1} stroke="var(--gold)" strokeOpacity={highlight.set.has('ward') ? 1 : 0.7} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+          <circle r={1} stroke="var(--gold)" strokeOpacity={highlight.set.has('ward') ? 1 : A.wardOpacity} strokeWidth={A.wardStroke} vectorEffect="non-scaling-stroke" />
           {/* ring inscription */}
           {st.doc.ins?.text && <InscriptionRing spec={st.doc.ins} counted={analysis.ins?.counted ?? 0} rite={st.insRite} stroke={1.1} />}
           {/* first-time ghost */}
@@ -551,10 +552,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
             const hi = highlight.set.has(s.id)
             const dimmed = highlight.set.size > 0 && !hi && !sel
             const active = !!fs?.active
-            const color = sel ? 'var(--ley)' : s.guide ? 'var(--ley)' : 'var(--gold)'
-            const op = s.guide ? 0.4 : sel ? 1 : !active ? 0.32 : dimmed ? 0.28 : hi ? 1 : 0.9
+            const color = sel ? 'var(--ley)' : s.guide ? A.selection : A.ink
+            const op = s.guide ? A.guideOpacity : sel ? 1 : !active ? A.inactiveOpacity : dimmed ? 0.28 : hi ? 1 : A.activeOpacity
             return (
-              <FadedPath key={s.id} curves={geom.curves} fade={rayFade} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? 1.6 : 1.25}
+              <FadedPath key={s.id} curves={geom.curves} fade={rayFade} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? A.selectedStroke : A.studioStroke}
                 strokeDasharray={s.guide ? '3 5' : !active ? '2 4' : undefined} vectorEffect="non-scaling-stroke"
                 className={hi && !sel ? 'shape-hi' : undefined} />
             )
@@ -570,7 +571,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
               })}
             </g>
           )}
-          <NestedBitmapContents shapes={doc.shapes} selfId={st.designId} ppu={base} />
+          <NestedBitmapContents shapes={doc.shapes} selfId={st.designId} ppu={base} viewport={{ width: size.w, height: size.h, ox, oy }} />
           {/* ghost preview from actions */}
           {ghostShapes.map(s => {
             const geom = R.primitives.get(s.prim)?.geom(s.p)

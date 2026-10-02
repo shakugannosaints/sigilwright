@@ -1,0 +1,13 @@
+# 技术交接
+
+《法阵工学》是浏览器优先的确定性几何增量游戏。`core/` 管理几何、规则、经济、蓝图和存档；`content/` 通过注册表声明图元及进度；`ui/` 使用 React / Zustand / SVG / React Flow。避免让 UI 纹理、装饰或截图坐标进入核心判定。
+
+- 入口 `src/main.ts`。`ui/runtime.ts` 持有活动 `Game` 并连接经济时钟、存档和 UI 订阅；`studio/studioStore.ts` 是编辑草稿状态。
+- 解析与绘图分离：`studio/usePreview.ts` / `preview.worker.ts` 负责后台解析；`sigil/nested.worker.ts` 只读取有限引用 DAG 和矢量路径，负责大阵的可见区域栅格化。
+- 共享法阵绘图参数在 `sigil/appearance.ts`。调整参数须递增外观版本，避免复用旧缓存。详细材料、资源母版和绘图预算见 [美术维护说明](design/workshop-art-maintenance.md)。
+- 当前皮肤保持原布局；`styles/materials.css` 最后加载，只负责外观。新增页面、夹具须保持这一加载顺序。字体是仓库已有子集文件，不新增远程字体。
+- 存档与设计分享码兼容性由核心保存模块控制。本次外观和 Worker 重做未变更这些格式、节点坐标、端口或游戏规则。
+- `pnpm dev -- --host 127.0.0.1` 启动 Vite；`pnpm typecheck`、相关 Vitest、`pnpm build` 做验证。`build` 会本地组装分享元数据和 OG 文件，不代表发布；外部发布与 push 必须由用户授权。
+- `tests/fixtures/*.html` 用于真实浏览器检查。新的美术与子阵夹具使用内存存储，不读写玩家存档。不要在玩家页面直接注入测试状态。
+- Windows 优先复用 PATH / `D:\environment` 的工具，一次性中间文件放 `F:\temp\codex`。浏览器验证优先使用当前应用浏览器；不可用时先说明再切换方式。
+- 极大嵌套图案仍可能需要较长后台细化。编辑轮廓实时更新，内部像素保留上次完成帧；不支持 Worker 的浏览器采用兼容位图。工程验收不能替代玩家对“AI感”的实际反馈。

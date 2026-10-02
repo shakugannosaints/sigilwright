@@ -1,0 +1,209 @@
+/* Appearance layer only. Dimensions, layout, hit areas and responsive rules
+   belong to the existing surface styles. Texture contrast is deliberately low. */
+.app-root {
+  background: linear-gradient(rgba(21, 24, 23, .84), rgba(21, 24, 23, .84)), var(--mat-graphite);
+  background-size: auto, 512px 512px;
+}
+.topbar, .studio-top, .m-nav, .m-sheet-head {
+  background: linear-gradient(180deg, rgba(43, 45, 40, .97), rgba(29, 32, 28, .98)), var(--mat-metal);
+  box-shadow: inset 0 1px rgba(233, 225, 206, .05), 0 1px 0 #101310;
+  backdrop-filter: none;
+}
+.tb-brand { color: var(--gold); }
+.res-glyph { opacity: 1; }
+.tb-name { text-shadow: 0 1px #090b09; }
+.tb-tab.on { color: var(--ley); background: rgba(127, 182, 170, .055); }
+.tb-tab.on::after { background: var(--ley); height: 2px; }
+.tb-dot, .new-dot, .st-dot.dirty { box-shadow: none; }
+.tb-reforge::after { animation: none; }
+.panel-title, .an-tabs, .modal-head, .rf-head {
+  background: linear-gradient(180deg, rgba(233, 225, 206, .035), transparent);
+  box-shadow: inset 0 1px rgba(233, 225, 206, .025);
+}
+.panel-title > svg, .rf-head > svg { color: var(--text-2); }
+.btn { box-shadow: inset 0 1px rgba(233, 225, 206, .07), 0 1px 1px #131613; }
+.btn:hover { border-color: var(--text-2); background: #35392f; }
+.btn.primary { border-color: var(--gold); color: var(--ink); background: linear-gradient(rgba(43, 40, 30, .94), rgba(37, 35, 27, .96)), var(--mat-brass); }
+.btn.primary:hover { border-color: var(--ink); background: #3b3526; }
+.btn.ley, .btn.on, .btn.sm.on { border-color: var(--ley); }
+.btn.danger:hover { color: var(--clash); border-color: var(--clash); }
+.btn.ghost { box-shadow: none; }
+.btn.ghost:hover { background: #30342d; }
+.field::placeholder, input::placeholder { color: var(--text-3); opacity: 1; }
+.field:disabled { border-style: dashed; color: var(--text-3); background: #222522; }
+.seg, .toggle { border-color: var(--control-edge); }
+.check i { border-color: var(--control-edge); }
+.seg button.on { color: var(--ley); background: #273830; box-shadow: inset 0 -2px var(--ley); }
+.toggle { background: #141815; box-shadow: inset 0 1px 3px #080b09; border-radius: 3px; }
+.toggle i { border-radius: 1px; box-shadow: inset 0 1px #eee1bc; }
+.toggle.on { border-color: var(--ley); background: #273b33; }
+.toggle.on i { background: var(--ley); }
+.slider input { background: linear-gradient(90deg, var(--ley) var(--v), var(--control-edge) var(--v)); }
+.slider input::-webkit-slider-thumb { border-color: var(--text-0); background: var(--gold-2); border-radius: 2px; }
+.slider input::-moz-range-thumb { border-color: var(--text-0); background: var(--gold-2); border-radius: 2px; }
+.slider input:focus-visible { outline: 2px solid var(--ley); outline-offset: 5px; }
+.tip, .ctx-menu, .m-sheet, .modal { background-color: var(--glass-2); box-shadow: var(--shadow); }
+.tip { background: #292c26; border-color: var(--control-edge); }
+.modal-back { background: rgba(12, 15, 12, .7); backdrop-filter: blur(2px); }
+.m-sheet, .m-drawer, .m-sheet-head { border-radius: 4px; }
+.chip, .up-fam.wide, .cx-jump, .pin-pill, .pin-act, .bp-edge-ctl { border-radius: 3px; }
+.help { border-color: var(--control-edge); }
+.tab.on, .an-tabs button[aria-selected="true"] { color: var(--ley); border-bottom-color: var(--ley); background: rgba(127, 182, 170, .06); }
+.tab:focus-visible, .an-tabs button:focus-visible { outline: 2px solid var(--ley); outline-offset: -3px; }
+.lib-sub, .up-lv, .up-row.maxed .up-cost, .bpn-kind, .cx-done-label,
+.cx-rule-state.mastered, .release-index, .ts-eyebrow { color: var(--gold); }
+
+/* Graphite engraving desk and recessed tool trays. */
+.studio-stage {
+  background: linear-gradient(rgba(21, 24, 23, .64), rgba(21, 24, 23, .64)), var(--mat-graphite);
+  background-size: auto, 512px 512px;
+  box-shadow: inset 1px 1px #101310, inset -1px -1px rgba(233, 225, 206, .035);
+}
+.studio-tools, .action-bar { background: linear-gradient(rgba(37, 40, 34, .86), rgba(29, 32, 27, .92)), var(--mat-metal); }
+.tool { box-shadow: inset 0 -1px rgba(0, 0, 0, .28); }
+.tool:hover { background: #353a32; }
+.tool.on, .tool.on.ley { color: var(--ley); background: #273b33; box-shadow: inset 2px 0 var(--ley), inset 0 1px #121a15; }
+.tool.on .tool-badge { color: var(--ley); }
+.tool-var.on { color: var(--ley); background: #273b33; }
+.studio-analysis { background: linear-gradient(rgba(34, 37, 34, .97), rgba(34, 37, 34, .97)), var(--mat-metal); }
+.an-head { background: #20231f; box-shadow: inset 3px 0 var(--gold-2), inset 0 -1px #131613; }
+.an-big .mono { color: var(--text-0); text-shadow: 0 1px #0b0e0b; }
+.an-line.active .an-ico { color: var(--text-1); }
+.an-val { color: var(--ink); }
+.an-line:hover, .an-line.focus { background: #30362e; }
+.an-line.named .an-name { letter-spacing: .08em; }
+.an-group + .an-group { box-shadow: 0 -1px var(--line-soft); }
+.gauge { background: #101610; box-shadow: inset 0 1px 2px #080a08; border-radius: 1px; }
+.gauge i { border-radius: 1px; background: var(--ley); }
+.cmdbar { background: #1b1e1a; border-color: var(--control-edge); backdrop-filter: none; box-shadow: inset 0 2px 4px #10130f; }
+.cmdbar.focus { background: #1b211c; border-color: var(--ley); }
+.st-name { font-family: var(--f-serif); }
+.shape-hi { filter: none; }
+
+/* Wiring bench: separate device bodies, nameplates and port collars. */
+.bp-canvas { background: linear-gradient(rgba(21, 24, 23, .78), rgba(21, 24, 23, .78)), var(--mat-graphite); background-size: auto, 512px 512px; }
+.bp-node { background: linear-gradient(rgba(39, 42, 36, .91), rgba(32, 35, 29, .96)), var(--mat-metal); border-color: var(--control-edge); box-shadow: inset 0 1px rgba(233, 225, 206, .12), inset 0 -2px #11150f, 0 5px 8px #10140e; }
+.bp-node:hover { border-color: var(--text-2); }
+.bp-node .bpn-head { background: #191f1a; border-bottom-color: #595d4e; box-shadow: inset 3px 0 var(--gold-2); }
+.bpn-title { font-family: var(--f-serif); text-shadow: 0 1px #080c09; }
+.bp-node.amp { border-color: #65887b; }
+.bp-node.amp .bpn-head { box-shadow: inset 3px 0 var(--ley); }
+.bp-node.condenser .bpn-head { box-shadow: inset 3px 0 var(--water); }
+.bp-node.altar .bpn-head { box-shadow: inset 3px 0 var(--insight); }
+.bp-node.splitter .bpn-head { box-shadow: inset 3px 0 var(--text-2); }
+.bp-node.sel { border-color: var(--ley); box-shadow: 0 0 0 1px var(--ley), inset 0 1px var(--text-2), 0 5px 8px #10140e; }
+.bp-node.inactive { opacity: 1; border-style: dashed; }
+.bp-node.inactive .bpn-head { box-shadow: inset 3px 0 var(--text-3); }
+.bp-handle { box-shadow: 0 0 0 2px #131913, 0 0 0 3px #737665; border-color: var(--control-edge) !important; }
+.bp-handle.in { border-radius: 2px !important; }
+.bp-handle:hover { background: var(--ley) !important; }
+.bpn-body > svg { background: #161c17; border-radius: 50%; box-shadow: 0 0 0 1px #5e624f, inset 0 2px 4px #0e140d; }
+.bp-edge-flow { stroke-width: 1.65; }
+.react-flow__controls { backdrop-filter: none; box-shadow: var(--shadow); }
+.lib-item { box-shadow: inset 0 -1px rgba(233, 225, 206, .055); }
+.lib-item:hover { background: #30352d; }
+.lib-acts { background: #242922; }
+.up-ico { background: #191e18; border-color: #555e4c; }
+.up-fam { border-radius: 3px; }
+.up-fam, .bpn-recipe, .bp-edge-cut, .lib-filter-selects select { border-color: var(--control-edge); }
+.up-fam:hover, .bpn-recipe:hover, .bp-edge-cut:hover { border-color: var(--text-2); }
+.up-fam.on { border-color: var(--ley); }
+.up-cost { border-color: var(--control-edge); }
+.up-row.afford .up-cost { border-color: var(--gold); }
+.up-fam .art-emblem { flex: none; }
+.art-emblem { display: inline-block; object-fit: contain; vertical-align: middle; pointer-events: none; }
+.system-tip { display: flex; align-items: center; gap: 8px; font-family: var(--f-serif); color: var(--text-0); }
+.brand-mark .em-draw, .brand-mark .em-node { animation: none; opacity: 1; }
+.brand-mark .em-line { stroke: var(--ink); }
+.ley-disk { fill: #1a211b; stroke: var(--gold-2); }
+.ley-tick { stroke: var(--gold); }
+
+/* Technical archives and specimen drawers use a paper/lining surface. */
+.cx-main, .cx-side, .cx-tech, .cx-named-card, .cx-curio, .al-panel, .release-notes {
+  background: linear-gradient(rgba(36, 38, 31, .95), rgba(36, 38, 31, .95)), var(--mat-paper);
+  background-size: auto, 384px 384px;
+}
+.cx-node { background: #272b24; border-color: var(--control-edge); border-radius: 2px; box-shadow: inset 3px 0 #64654f, 0 2px 3px #101610; }
+.cx-node:hover { border-color: var(--text-2); }
+.cx-node.done { background: #2c3026; border-color: var(--control-edge); box-shadow: inset 3px 0 var(--gold-2), 0 2px 3px #101610; }
+.cx-node.afford { border-color: var(--ley); box-shadow: inset 3px 0 var(--ley); }
+.cx-node.picked, .cx-rule.picked { outline: 1px solid var(--ley); outline-offset: -3px; }
+.cx-node.locked .cx-node-head, .cx-node.locked .cx-cost { opacity: 1; }
+.cx-tech.locked, .cx-node.muted { opacity: 1; border-style: dashed; }
+.cx-node.muted .cx-node-head { color: var(--text-3); }
+.cx-check { color: var(--ink); }
+.cx-check, .cx-rule-state.mastered { text-shadow: 0 1px #11160e; }
+.cx-rule { background: #22271f; border-radius: 2px; }
+.cx-rule.mastered { box-shadow: inset 2px 0 var(--gold-2); }
+.cx-named-fig, .cx-curio-fig, .al-detail-thumb { background: #171e17; box-shadow: inset 0 1px 4px #10160f, 0 0 0 1px #5c624d; border-radius: 3px; }
+.al-slot { border-radius: 3px; border-color: var(--control-edge); background: #252b22; box-shadow: inset 0 0 0 5px #1b2119, inset 0 0 0 6px #535a45, 0 3px 5px #10150f; }
+.al-slot.empty { background: linear-gradient(rgba(28, 33, 25, .9), rgba(28, 33, 25, .9)), var(--mat-metal); border-style: solid; opacity: 1; }
+.al-slot.empty > svg { color: var(--control-edge); filter: drop-shadow(0 1px #080c07); }
+.al-slot.work { background: linear-gradient(rgba(26, 32, 24, .96), rgba(26, 32, 24, .96)), var(--mat-paper); }
+.al-slot.on, .al-slot.next { border-color: var(--ley); outline: 1px solid var(--ley); outline-offset: -4px; }
+.al-slot.sealed { opacity: 1; border-style: dashed; }
+.al-no { color: var(--ink); text-shadow: 0 1px #090d08; }
+.al-no, .al-p, .al-label, .al-slot.empty.next { opacity: 1; }
+.al-label { color: var(--text-2); }
+.lib-element { opacity: 1; border-color: var(--control-edge); }
+.lib-element.on { box-shadow: inset 0 -2px currentColor; }
+.bpn-recipe { opacity: 1; }
+.al-name { color: var(--text-0); }
+.al-need, .al-slot.sealed .al-need, .al-task-name { color: var(--text-2); }
+.al-reqs, .al-reqs li, .ending-stats { opacity: 1; }
+.al-slot .art-stamp { position: absolute; right: 11px; bottom: 10px; color: var(--gold); }
+.al-rite-work { filter: none; }
+.al-rite-plate { background: #292c23; box-shadow: inset 0 1px var(--gold-2), inset 0 -1px #10170d; animation-name: stamp-in; }
+.al-rite-plate .art-stamp { vertical-align: middle; margin-right: 8px; }
+
+/* Astronomical/survey plates: tracks, connections and seats are independent. */
+.st-chart, .ley-stage { background: linear-gradient(rgba(21, 26, 22, .8), rgba(21, 26, 22, .8)), var(--mat-graphite); background-size: auto, 512px 512px; }
+.st-grid circle, .st-grid line { stroke: var(--gold); stroke-opacity: .2; }
+.st-far circle { fill: var(--text-2); }
+.st-link { stroke: var(--control-edge); stroke-opacity: .45; }
+.st-link.half { stroke: var(--text-2); stroke-opacity: .65; }
+.st-link.on { stroke: var(--ley); stroke-opacity: .9; }
+.st-core { fill: #222b23; stroke: var(--control-edge); stroke-width: 1.5; }
+.st-star.locked .st-core { opacity: 1; stroke-dasharray: 2 3; }
+.st-star.locked .st-glyph { opacity: 1; }
+.st-star.ready .st-core, .st-star.afford .st-core { stroke: var(--ley); animation: none; }
+.st-star.on .st-core { fill: var(--gold); stroke: var(--ink); }
+.st-star.afford .st-glyph { fill: var(--ley); }
+.st-state-notch { fill: none; stroke: var(--ley); stroke-width: 1.5; }
+.st-star.on .st-state-notch { stroke: #1e281c; }
+.st-halo { fill: var(--gold-a1); }
+.ley-ward { fill: #1a211b; stroke: var(--gold-2); }
+.ley-node-ring { fill: #171d16; stroke: var(--control-edge); stroke-width: .009; }
+.ley-node-seat { fill: #2c3429; stroke: var(--gold-2); stroke-width: .003; }
+.ley-node.on .ley-node-ring, .ley-node.sel .ley-node-ring { stroke: var(--ley); }
+.ley-line .vis { stroke: var(--ley); }
+.ley-mul { fill: var(--text-0); }
+
+/* Maker's plate. The actual hexagram geometry remains the brand. */
+.emblem { background: linear-gradient(rgba(29, 33, 27, .76), rgba(21, 25, 20, .85)), var(--mat-metal); background-size: 256px; border-radius: 50%; box-shadow: inset 0 0 0 1px #5c604c, inset 0 2px 3px #8c8158, 0 5px 8px #10140d; }
+.em-bezel { animation: none; }
+.em-ward { stroke: var(--gold); stroke-width: 2.4; }
+.em-line { stroke: var(--ink); stroke-width: 1.65; stroke-opacity: .96; }
+.em-fine { stroke: var(--text-2); stroke-width: .9; stroke-opacity: .55; }
+.em-tick { stroke: var(--gold); stroke-width: 1.4; stroke-opacity: .7; }
+.ts-name { text-shadow: 0 2px #080d08; }
+.ts-word { position: relative; }
+.ts-word::after { content: ''; position: absolute; bottom: -12px; left: 18%; right: 18%; height: 1px; background: var(--gold-2); }
+.release-notes { border-radius: 3px; border-color: #757258; box-shadow: 0 8px 15px #10150e, inset 3px 0 #625e44; }
+.release-header { background: rgba(7, 13, 7, .1); border-bottom-style: double; }
+.release-kicker { color: var(--text-1); }
+.release-tags span { background: #2c3126; border-color: #777357; color: var(--ink); border-radius: 1px; }
+.release-section h3 { color: var(--text-0); }
+.release-save-note { border-radius: 2px; background: #292e22; }
+
+/* Short event marks. No perpetual ornament on the workbench. */
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+.toast { animation: stamp-in 180ms ease-out; }
+.toast > .art-stamp { position: absolute; right: 7px; bottom: 5px; color: var(--gold); pointer-events: none; }
+.st-dot.saved { background: var(--ley); }
+.wr-held { stroke: var(--gold-2); }
+.wr-new { stroke: var(--ink); }
+.ghost-breathe { animation: none; }
+.reduce-motion .toast, .reduce-motion .al-rite-plate, .power-saver .toast, .idle-still .toast { animation: none; opacity: 1; }
+.reduce-motion .em-draw, .power-saver .em-draw { animation: none; stroke-dashoffset: 0 !important; }
+.power-saver .panel, .power-saver .topbar, .power-saver .modal, .power-saver .m-sheet { background-color: var(--glass); }

@@ -150,10 +150,10 @@ const P: Record<string, string> = {
 
 export type IconName = keyof typeof P | string
 
-export function Icon({ name, size = 18, stroke = 1.25, style, className }: { name: IconName; size?: number; stroke?: number; style?: CSSProperties; className?: string }) {
+export function Icon({ name, size = 18, stroke, style, className }: { name: IconName; size?: number; stroke?: number; style?: CSSProperties; className?: string }) {
   const d = P[name] ?? P.sigil
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" style={style} className={className} aria-hidden>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke ?? (size <= 14 ? 1.15 : 1.35)} strokeLinecap="round" strokeLinejoin="round" style={style} className={className} aria-hidden>
       <path d={d} vectorEffect="non-scaling-stroke" />
     </svg>
   )

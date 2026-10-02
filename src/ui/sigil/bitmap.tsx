@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { useId } from 'react'
+import { SIGIL_APPEARANCE as A } from './appearance'
 import { INS_VIEW_R } from './InscriptionRing'
 import { buildNestedDrawing, type NestedUse } from './nested'
 import { FadedPath, SigilVector, shapeGeom, STUDIO_RAY_FADE, type SigilThumbProps } from './render'
@@ -68,7 +69,7 @@ let rasterTail: Promise<unknown> = Promise.resolve()
 export function svgImage(markup: string, colors: Map<string, string>): string {
   const svg = markup.replace(/<svg\b[^>]*>/, tag => /\bxmlns\s*=/.test(tag)
     ? tag : tag.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'))
-    .replace(/var\((--[\w-]+)\)/g, (match, name: string) => colors.get(name) || match)
+    .replace(/var\((--[\w-]+)\)/g, (match, name: string) => colors.get(name) || (name === '--ink' ? A.fallbackInk : match))
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }
 
@@ -155,7 +156,7 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
     // of instance scales. Strokes differ by at most one eighth of an octave.
     ppu = 2 ** (Math.ceil(Math.log2(Math.max(0.5, Math.min(4096, ppu))) * 8) / 8)
     const d = byKey.get(key)!
-    const cacheKey = JSON.stringify(['nested', bitmapIdentity(d.doc), key, ppu, stroke, opacity, version, [...colors]])
+    const cacheKey = JSON.stringify(['nested', A.version, bitmapIdentity(d.doc), key, ppu, stroke, opacity, version, [...colors]])
     const ready = pool.get(cacheKey)
     if (ready) return Promise.resolve(ready)
     const hit = memo.get(cacheKey)
@@ -180,8 +181,8 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
       const markup = renderToStaticMarkup(
         <svg xmlns="http://www.w3.org/2000/svg" width={displaySize} height={displaySize} viewBox={`${-span} ${-span} ${2 * span} ${2 * span}`}>
           <g transform="scale(1,-1)" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {paths.map(p => <FadedPath key={p.id} curves={p.g.curves} stroke="var(--gold)" strokeOpacity={opacity * 0.8 ** d.depth}
-              strokeWidth={stroke * 0.85} vectorEffect="non-scaling-stroke" />)}
+            {paths.map(p => <FadedPath key={p.id} curves={p.g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
+              strokeWidth={stroke * A.nestedStroke} vectorEffect="non-scaling-stroke" />)}
             <BitmapContents layers={children.map(({ n, b }) => ({ n, bitmap: b }))} />
           </g>
         </svg>,

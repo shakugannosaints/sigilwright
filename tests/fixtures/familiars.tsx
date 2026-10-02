@@ -14,6 +14,7 @@ import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/blueprint.css'
 import '../../src/ui/styles/mobile.css'
+import '../../src/ui/styles/materials.css'
 
 // The fixture does not start the runtime loop or call saveNow/replaceGame; browser saves stay intact.
 const seeded = new Game()

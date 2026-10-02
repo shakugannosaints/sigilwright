@@ -37,10 +37,10 @@ export function ratio(a: RGBA, b: RGBA): number {
   return (x + 0.05) / (y + 0.05)
 }
 
-/** Minimum ratios: functional text (text-0…2, accents) 4.5:1; hints and placeholders (text-3) 3:1. text-deco is decoration only. */
+/** All functional text, including hints/placeholders, is 4.5:1. */
 export const TIERS: Record<string, number> = {
   'text-0': 4.5, 'text-1': 4.5, 'gold': 4.5, 'ley': 4.5, 'warn': 4.5,
-  'text-2': 4.5, 'text-3': 3,
+  'text-2': 4.5, 'text-3': 4.5, 'control-edge': 3, 'ink': 4.5,
 }
 
 export function report(tokens = readTokens()) {

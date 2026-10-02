@@ -11,6 +11,7 @@ import { game, saveNow } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
+import { ProgressStamp } from '../art/Emblem'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 
@@ -91,6 +92,7 @@ export function Album() {
               <div className="al-thumb"><SigilThumb doc={e.doc} size={120} /></div>
               <span className="al-name serif">{e.name}</span>
               <span className="al-p mono">P {fmt(e.P)}</span>
+              <ProgressStamp kind="collection" size={20} />
             </button>
           )
         })}

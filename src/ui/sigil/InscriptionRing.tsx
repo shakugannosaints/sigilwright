@@ -1,3 +1,4 @@
+import { SIGIL_APPEARANCE as A } from './appearance'
 import { memo, useMemo } from 'react'
 import { R } from '../../core/registry'
 import { transliterate, type InscriptionSpec, type InsToken } from '../../core/sigil/inscription'
@@ -86,12 +87,12 @@ export const InscriptionRing = memo(function InscriptionRing({ spec, counted, de
   const limit = counted ?? Infinity
   return (
     <g transform="scale(1,-1)" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={opacity} className="ins-ring">
-      {bands.has('outer') && <circle r={INS_BAND.outer + off + h * 0.78} stroke="var(--gold)" strokeOpacity={0.32} strokeWidth={stroke * 0.8} vectorEffect="non-scaling-stroke" />}
-      {bands.has('inner') && <circle r={INS_BAND.inner + off - h * 0.78} stroke="var(--gold)" strokeOpacity={0.32} strokeWidth={stroke * 0.8} vectorEffect="non-scaling-stroke" />}
+      {bands.has('outer') && <circle r={INS_BAND.outer + off + h * 0.78} stroke={A.ink} strokeOpacity={0.32} strokeWidth={stroke * 0.8} vectorEffect="non-scaling-stroke" />}
+      {bands.has('inner') && <circle r={INS_BAND.inner + off - h * 0.78} stroke={A.ink} strokeOpacity={0.32} strokeWidth={stroke * 0.8} vectorEffect="non-scaling-stroke" />}
       {ornaments.map(a => {
         const r = INS_BAND.outer + off
         return <path key={a} d="M6 2.2L9.8 6L6 9.8L2.2 6Z" transform={`${diamond(r * Math.cos(rad(a)), r * Math.sin(rad(a)), s * 0.8, a)} translate(-6 -6)`}
-          stroke="var(--gold)" strokeOpacity={0.55} strokeWidth={stroke * 0.9} vectorEffect="non-scaling-stroke" />
+          stroke={A.ink} strokeOpacity={0.55} strokeWidth={stroke * 0.9} vectorEffect="non-scaling-stroke" />
       })}
       <g key={rite ?? 0}>
         {places.map((p, i) => {
@@ -103,13 +104,13 @@ export const InscriptionRing = memo(function InscriptionRing({ spec, counted, de
             if (!p.glyph) return null
             const r0 = Math.hypot(p.x, p.y)
             const k0 = (r0 - h * 0.35) / r0, k1 = (r0 + h * 0.35) / r0
-            return <line key={i} x1={p.x * k0} y1={p.y * k0} x2={p.x * k1} y2={p.y * k1} stroke="var(--gold)" strokeOpacity={op * 0.8} strokeWidth={stroke} vectorEffect="non-scaling-stroke" />
+            return <line key={i} x1={p.x * k0} y1={p.y * k0} x2={p.x * k1} y2={p.y * k1} stroke={A.ink} strokeOpacity={op * 0.8} strokeWidth={stroke} vectorEffect="non-scaling-stroke" />
           }
           const d = p.glyph ? R.glyphs.get(p.glyph)?.d : DOT
           if (!d) return null
           return (
             <path key={i} d={d} className={cls} style={style} transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${s}) translate(-6 -6)`}
-              stroke="var(--gold)" strokeOpacity={p.glyph ? op : op * 0.8} strokeWidth={stroke * 1.05} vectorEffect="non-scaling-stroke" />
+              stroke={A.ink} strokeOpacity={p.glyph ? op : op * 0.8} strokeWidth={stroke * 1.05} vectorEffect="non-scaling-stroke" />
           )
         })}
       </g>

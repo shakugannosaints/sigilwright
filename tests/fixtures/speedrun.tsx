@@ -16,6 +16,7 @@ import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/blueprint.css'
 import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/mobile.css'
+import '../../src/ui/styles/materials.css'
 
 useUI.setState(s => ({ settings: { ...s.settings, guide: false, reduceMotion: true, geometrySound: false, music: 0, sfx: 0 } }))
 const tri = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.6, rot: Math.PI / 2 }).doc

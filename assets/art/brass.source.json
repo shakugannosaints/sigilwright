@@ -1,0 +1,43 @@
+{
+  "asset": "brass",
+  "createdOn": "2026-10-02",
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: photorealistic-natural\nAsset type: seamless square tiling old instrument brass material texture, used at low opacity on narrow brass nameplates and engraved instrument rings in a precision arcane workshop interface.\nPrimary request: Produce only a flat, perfectly orthographic overhead view of one uninterrupted old brass surface, square, full bleed to all four edges, with matching opposite edges for seamless repetition at 512 by 512 pixels.\nColor palette: restrained warm antique brass-brown, centered near #B9975B, with very fine darker material grain near #806C48. Keep overall brightness and hue extremely even across the whole tile.\nMaterials/textures: solid satin old instrument brass with very fine authentic short brushed marks and tiny metal pores. The fine surface finish should be visible but unobtrusive, nearly no large-scale variation. Solid precisely manufactured brass, naturally dulled by time, low sheen.\nLighting: perfectly uniform broad diffuse soft illumination, no hotspots, specular streaks, cast shadows, vignette, perspective, depth of field, or surface edges.\nConstraints: one continuous material, visually seamless in both axes. No mottled corrosion, tarnish patches, rust, verdigris, stains, deep scratches, scratches shaped as symbols, text, engraving, letters, instrument parts, objects, icons, diagrams, geometry, sigils, scales, frames, borders, watermark, glitter, foil, crinkled gold leaf, gold flake, mirror polish, or sharp highlights.",
+  "references": [],
+  "generatedSource": "D:/CodexData/.codex/generated_images/01a0fc9c-af04-7fe2-b619-7648843d5308/exec-463a0927-d711-430f-a83a-21bd1b5cdced.png",
+  "master": {
+    "path": "assets/art/masters/brass.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2628238
+  },
+  "runtime": {
+    "path": "src/ui/art/textures/brass.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 41020
+  },
+  "processing": {
+    "tool": "ffmpeg",
+    "operation": "Lanczos resize to 512x512; libwebp quality 85; compression_level 6; no repaint, color correction, or geometric edits"
+  },
+  "intendedUse": [
+    "low-opacity material on narrow brass nameplates",
+    "low-opacity instrument-ring material"
+  ],
+  "observations": {
+    "visual": "Full generated master and final WebP inspected. Even matte warm brass with very fine horizontal brushing and tiny pores, without symbols, borders, parts, large tarnish patches, or polished highlights.",
+    "sampledMasterMeanRGB": [
+      173.52,
+      138.16,
+      78.25
+    ],
+    "masterOppositeEdgeMeanAbsoluteChannelDifference": {
+      "horizontal": 7.93,
+      "vertical": 8.91
+    },
+    "masterInteriorAdjacentColumnMeanAbsoluteChannelDifference": 4.75,
+    "tiling": "Low-amplitude edge mismatch remains at the microtexture level. Intended for restrained low-opacity repetition; exact pixel-periodicity is not claimed.",
+    "color": "Slightly darker and warmer than #B9975B; the authored UI tint remains the source of the final brass color."
+  }
+}

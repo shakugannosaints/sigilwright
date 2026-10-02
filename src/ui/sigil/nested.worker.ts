@@ -1,0 +1,102 @@
+import { SIGIL_APPEARANCE as A } from './appearance'
+import { compose, IDENTITY, intersectsTile, tileLayout, type PaintDefinition, type PaintPath, type PaintTile, type TileRequest, type TileResponse, type Transform } from './tile-plan'
+
+const host = self as unknown as { onmessage: ((e: MessageEvent<TileRequest | { kind: 'cancel'; id: number }>) => void) | null; postMessage: (m: TileResponse) => void }
+let latest = 0, pending: TileRequest | undefined, running = false
+const yieldTask = () => new Promise<void>(resolve => setTimeout(resolve, 0))
+const fadeStops = [[0, 1], [.25, .8], [.5, .45], [.75, .15], [1, 0]] as const
+
+host.onmessage = ({ data }) => {
+  latest = data.id
+  pending = data.kind === 'render' ? data : undefined
+  if (!running) void drain()
+}
+
+async function drain() {
+  running = true
+  while (pending) {
+    const job = pending; pending = undefined
+    try { await render(job) } catch (error) {
+      if (latest === job.id) host.postMessage({ kind: 'error', id: job.id, message: String(error) })
+    }
+  }
+  running = false
+}
+
+async function render(job: TileRequest) {
+  const began = performance.now(), layout = tileLayout(job.view)
+  const defs = new Map(job.plan.definitions.map(d => [d.key, d]))
+  const paths = new Map<PaintPath, Path2D>()
+  for (const d of job.plan.definitions) for (const p of d.paths) paths.set(p, new Path2D(p.d))
+  const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0 }
+  // Canvas supersampling occurs once, directly from the original paths. The
+  // two-pixel gutter prevents neighbouring tile edges becoming visible seams.
+  const ss = 2, gutter = 2 * ss
+  const canvas = new OffscreenCanvas(1, 1), out = new OffscreenCanvas(1, 1)
+  const ctx = canvas.getContext('2d')!, output = out.getContext('2d')!
+  ctx.strokeStyle = job.ink
+  const normalized = String(ctx.strokeStyle)
+  const hex = /^#([\da-f]{6})$/i.exec(normalized)
+  const rgb = hex ? [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16)) : normalized.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [215, 189, 130]
+  const fadeColors = fadeStops.map(([at, alpha]) => [at, `rgba(${rgb.join(',')},${alpha})`] as const)
+  let slice = performance.now()
+  const stale = () => latest !== job.id
+  const paint = (d: PaintDefinition, t: Transform, tile: PaintTile) => {
+    const scale = job.view.ppu * Math.hypot(t.a, t.b)
+    if (scale <= 0) return
+    const k = layout.ratio * ss, p = job.view.ppu * k
+    ctx.setTransform(p * t.a, -p * t.b, -p * t.b, -p * t.a,
+      (job.view.ox + job.view.ppu * t.x - tile.x) * k + gutter,
+      (job.view.oy - job.view.ppu * t.y - tile.y) * k + gutter)
+    ctx.lineWidth = job.stroke * A.nestedStroke / scale
+    ctx.lineCap = ctx.lineJoin = 'round'
+    ctx.globalAlpha = job.opacity * A.nestedDepthOpacity ** d.depth
+  }
+  try {
+    for (const tile of layout.tiles) {
+      if (stale()) return
+      canvas.width = tile.pixelsW * ss + gutter * 2; canvas.height = tile.pixelsH * ss + gutter * 2
+      // Stack frames are iterators, not expanded child lists: memory is O(depth).
+      const stack = [{ uses: job.plan.roots, i: 0, t: IDENTITY }]
+      while (stack.length) {
+        const f = stack[stack.length - 1]
+        if (f.i >= f.uses.length) { stack.pop(); continue }
+        const n = f.uses[f.i++], d = defs.get(n.ref)
+        if (!d) continue
+        const t = compose(f.t, n)
+        if (!intersectsTile(t, d.extent, job.view, tile)) { stats.culled++; continue }
+        paint(d, t, tile)
+        for (const path of d.paths) {
+          ctx.strokeStyle = job.ink
+          if (path.fade) {
+            const g = ctx.createRadialGradient(0, 0, path.fade.from, 0, 0, path.fade.to)
+            // Canvas understands CSS colour tokens only after resolution on the
+            // main thread. A solid path / gradient share exactly the same ink.
+            for (const [at, color] of fadeColors) g.addColorStop(at, color)
+            ctx.strokeStyle = g
+          }
+          ctx.stroke(paths.get(path)!)
+          stats.paths++
+          if (performance.now() - slice > 6) {
+            await yieldTask(); slice = performance.now()
+            if (stale()) return
+          }
+        }
+        if (d.children.length) stack.push({ uses: d.children, i: 0, t })
+        if (performance.now() - slice > 6) {
+          await yieldTask(); slice = performance.now()
+          if (stale()) return
+        }
+      }
+      out.width = tile.pixelsW; out.height = tile.pixelsH
+      output.imageSmoothingEnabled = true; output.imageSmoothingQuality = 'high'
+      output.drawImage(canvas, gutter, gutter, tile.pixelsW * ss, tile.pixelsH * ss, 0, 0, tile.pixelsW, tile.pixelsH)
+      const blob = await out.convertToBlob({ type: 'image/png' })
+      if (stale()) return
+      host.postMessage({ kind: 'tile', id: job.id, tile, blob }); stats.tiles++
+      await yieldTask(); slice = performance.now()
+    }
+    stats.ms = performance.now() - began
+    if (!stale()) host.postMessage({ kind: 'done', id: job.id, stats })
+  } finally { canvas.width = canvas.height = out.width = out.height = 0 }
+}

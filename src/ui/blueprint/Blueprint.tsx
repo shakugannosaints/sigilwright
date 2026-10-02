@@ -348,7 +348,7 @@ function Canvas() {
         defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
       >
         {/* Dots are centered in a pattern tile by default; offset their centers to the snap origin. */}
-        <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'rgba(232,196,122,0.3)' : 'rgba(232,196,122,0.11)'} />
+        <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'rgba(185, 151, 91,0.3)' : 'rgba(185, 151, 91,0.11)'} />
         <Controls showInteractive={false} position="bottom-right" fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300 }}>
           <ControlButton title={t('bp.snap.help')} aria-label={t('bp.snap')} aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /></ControlButton>
         </Controls>

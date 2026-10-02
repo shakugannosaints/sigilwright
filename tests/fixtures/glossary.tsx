@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { GlossaryText, Help, Tip, TipBody, TipLayer, useTipStore } from '../../src/ui/kit/Tip'
 import { t } from '../../src/i18n'
 import '../../src/ui/styles/base.css'
+import '../../src/ui/styles/materials.css'
 
 // No game runtime or storage: this fixture exercises production tooltip components in isolation.
 function Fixture() {

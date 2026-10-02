@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>工坊美术校准</title></head>
+<body><canvas id="game"></canvas><div id="ui"></div><script>
+// A disposable in-memory store: no player saves, preferences or progress are read.
+const artFixtureStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => artFixtureStorage.get(key) ?? null,
+  setItem: (key, value) => artFixtureStorage.set(key, value),
+  removeItem: key => artFixtureStorage.delete(key),
+} });
+</script><script type="module" src="./art-workshop.tsx"></script></body></html>

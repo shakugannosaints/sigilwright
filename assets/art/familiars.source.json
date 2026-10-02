@@ -1,0 +1,79 @@
+{
+  "asset": "familiars",
+  "generatedOn": "2026-10-02",
+  "generationTool": "image_gen.imagegen",
+  "generationMode": "built-in",
+  "transparentBackground": true,
+  "prompt": "Use case: logo-brand\nAsset type: transparent raster icon atlas for a dark precision-workshop fantasy game.\nPrimary request: exactly THREE separate small instrument emblems on one wide horizontal TRANSPARENT canvas, arranged left-to-right in three equal-width square cells. Canvas aspect ratio 3:1. Each emblem is centered in its own cell, same visual scale, with generous transparent margin, no overlap and no divider lines. These are physical workshop objects, NOT characters.\nLeft cell / CLOCK familiar: a compact antique workshop timekeeper, a simple solid blackened-metal and aged-brass upright mechanism, a clearly readable vertical mechanical pendulum hanging below a plain circular clock dial, and a small brass bell perched above. The clock dial has no numbers, no ticks, and no face. A very simple two-hand dial is allowed. Strong simple silhouette.\nMiddle cell / BOOK familiar: one thick open book seen almost front-on, open pages forming two clear broad planes, with a plain small circular reading lens set into one page and a single simple bookmark. No writing, no glyphs, no page lines. Strong unmistakable open-book silhouette.\nRight cell / CRAFT familiar: one short-handled engraving mallet and one pair of robust workshop pliers, neatly crossed into a compact artisan-tool emblem. Each of the two tools must remain clearly recognizable. No additional tools.\nStyle and materials: restrained etched instrument emblems, broad dark aged-brass bodies, warm-white incised highlight edges, quiet charcoal recesses. Consistent frontal view with only slight material depth and a subtle upper-left light. Readable, large simple contours suitable for 24 to 48 pixel UI display. Restrict tiny internal detail; no photoreal micro-texture.\nColor palette: antique brass #B9975B, warm ivory #E9E1CE, charcoal #222522.\nConstraints: genuinely transparent background with clean alpha edges. No text, no numbers, no lettering, no pseudo-writing. No humans, animals, eyes, mouths, faces, cartoon features, wings, feathers. No surrounding circle, badge border, crest frame, decorative scrollwork, magical aura, stars, sparkles, smoke, ground plane, drop shadow outside the objects, or decorative corner elements. Only exactly the three requested separate object emblems.",
+  "originalGeneratedFile": "D:/CodexData/.codex/generated_images/01a0fc9c-8e8e-7331-af70-986f1dafbe7e/exec-cb44963a-0395-4082-a818-2f9764efe91e.png",
+  "master": {
+    "path": "assets/art/masters/familiars.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 1261478,
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  "processing": {
+    "method": "Mechanical equal-third crop followed by Lanczos downsampling and WebP encoding; no redrawing, compositing, or alpha replacement.",
+    "encoder": "FFmpeg libwebp",
+    "quality": 88,
+    "compressionLevel": 6,
+    "outputWidth": 128,
+    "outputHeight": 128,
+    "alphaPreserved": true
+  },
+  "outputs": [
+    {
+      "id": "familiar-clock",
+      "path": "src/ui/art/emblems/familiar-clock.webp",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 724,
+        "height": 724
+      },
+      "bytes": 4804,
+      "depiction": "Upright brass clock with two plain hands, bell, mechanical pendulum, dark frame."
+    },
+    {
+      "id": "familiar-book",
+      "path": "src/ui/art/emblems/familiar-book.webp",
+      "crop": {
+        "x": 724,
+        "y": 0,
+        "width": 724,
+        "height": 724
+      },
+      "bytes": 4924,
+      "depiction": "Open thick book with plain ivory pages, a bookmark, and a brass reading lens."
+    },
+    {
+      "id": "familiar-craft",
+      "path": "src/ui/art/emblems/familiar-craft.webp",
+      "crop": {
+        "x": 1448,
+        "y": 0,
+        "width": 724,
+        "height": 724
+      },
+      "bytes": 6286,
+      "depiction": "Crossed short-handled engraving mallet and blackened workshop pliers."
+    }
+  ],
+  "totalProductionBytes": 16014,
+  "review": {
+    "inspectedSizes": [
+      128,
+      48,
+      24
+    ],
+    "smallSizeBackground": "#222522",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "observations": "All three silhouettes remain distinguishable at 24px. Clock retains bell and pendulum, book retains page opening and circular lens, craft retains crossed mallet and pliers. At 48px the incised warm highlights are visible. No lettering, numerals, faces, wings, external decorative frames, or sparkles observed.",
+    "limitation": "Fine surface texture is intentionally subordinate and becomes invisible at the smallest display size; item identity is carried by silhouette."
+  }
+}

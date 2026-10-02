@@ -8,6 +8,7 @@ import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
+import { ProgressStamp } from '../art/Emblem'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
@@ -171,7 +172,7 @@ function WardPanel() {
   return (
     <MobileSheet id="ward" peek={<span className="m-peek"><span className="m-peek-title">{t('ward.eyebrow')}</span>{can && <span className="chip gold">{t('ward.ready')}</span>}</span>}><div className="ward-panel panel">
       <div className="wp-head">
-        <Icon name="ward" size={16} />
+        <ProgressStamp tier={game.state.ward} size={16} />
         <span className="eyebrow">{t('ward.eyebrow')}</span>
         <span className="spacer" />
         <Help title={t(w.nameKey)}>{t(w.descKey)}</Help>
@@ -258,6 +259,8 @@ export function Stars() {
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
                   <path d={`M${st.x},${st.y - 7} L${st.x + 1.6},${st.y - 1.6} L${st.x + 7},${st.y} L${st.x + 1.6},${st.y + 1.6} L${st.x},${st.y + 7} L${st.x - 1.6},${st.y + 1.6} L${st.x - 7},${st.y} L${st.x - 1.6},${st.y - 1.6}Z`} className="st-core" />
+                  {on ? <path className="st-state-notch" d={`M${st.x - 3} ${st.y}l2 2 4-4`} pointerEvents="none" />
+                    : afford ? <path className="st-state-notch" d={`M${st.x - 10} ${st.y - 5}v-5h5M${st.x + 5} ${st.y + 10}h5v-5`} pointerEvents="none" /> : null}
                   <text x={st.x} y={st.y + 24} className="st-label">{t(st.nameKey)}</text>
                   {!on && <text x={st.x} y={st.y + 37} className="st-cost">{fmt(new Decimal(st.cost), nf)}</text>}
                 </g>

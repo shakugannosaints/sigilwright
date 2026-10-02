@@ -66,7 +66,7 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
   const size = new Float32Array(N)
   const phase = new Float32Array(N)
   const col = new Float32Array(N * 3)
-  const palette = [new THREE.Color('#e8c47a'), new THREE.Color('#ede7d8'), new THREE.Color('#6fe3ff'), new THREE.Color('#b9a9ee')]
+  const palette = [new THREE.Color('#b9975b'), new THREE.Color('#e9e1ce'), new THREE.Color('#7fb6aa'), new THREE.Color('#b4a8c4')]
   const weights = [0.5, 0.3, 0.12, 0.08]
   for (let i = 0; i < N; i++) {
     // Disc distribution with a soft ring bias.
@@ -122,7 +122,7 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
     if (now - last < 41) return
     const dt = Math.min(0.1, (now - last) / 1000)
     last = now
-    if (document.hidden) return
+    if (document.hidden || target === 0) return
     const u = mat.uniforms
     if (still) {
       // Settle the view-intensity fade, then stop drawing until the next change.
@@ -143,7 +143,7 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
   raf = requestAnimationFrame(frame)
 
   return {
-    setIntensity: v => { target = v },
+    setIntensity: v => { target = v; canvas.style.visibility = v > 0 ? 'visible' : 'hidden'; dirty = 1 },
     setMotion: on => { motion = on },
     setStatic: on => { still = on; dirty = 1 },
     dispose: () => {

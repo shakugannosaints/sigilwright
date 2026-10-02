@@ -260,7 +260,7 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const speed = Math.max(0.6, 3.2 - lg * 0.5)
   return (
     <>
-      <BaseEdge id={id} path={path} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 0.95 : 0.45, strokeWidth: width }} />
+      <BaseEdge id={id} path={path} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 1 : live ? 0.78 : 0.6, strokeWidth: width }} />
       {live && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s`, animationTimingFunction: `steps(${Math.max(6, Math.round(speed * 20))})` }} />}
       {first && !reduce && <path d={path} pathLength={1} className="bp-edge-first" style={{ animationDuration: `${deployFx.arriveMs}ms` }} />}
       <EdgeLabelRenderer>

@@ -15,6 +15,7 @@ import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/blueprint.css'
 import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/mobile.css'
+import '../../src/ui/styles/materials.css'
 
 // No runtime loop or beforeunload save: reload recovery relies on per-operation writes.
 game.state.ward = Math.max(3, game.state.ward)

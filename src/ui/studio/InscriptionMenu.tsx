@@ -17,7 +17,8 @@ const MODE_KEY = ['ins.mode.0', 'ins.mode.1', 'ins.mode.2']
 /** Inline glyph (editor and tooltips). */
 export function GlyphIcon({ id, size = 18, color, dim }: { id?: string; size?: number; color?: string; dim?: boolean }) {
   const g = id ? R.glyphs.get(id) : undefined
-  const c = color ?? (g ? R.houses.get(g.house)?.color : undefined) ?? 'var(--gold)'
+  const house = g ? R.houses.get(g.house) : undefined
+  const c = color ?? (house ? `var(--${house.id === 'amp' ? 'gold' : house.id === 'fused' ? 'magma' : house.id === 'bal' ? 'text-1' : house.id}, ${house.color})` : 'var(--gold)')
   return (
     <svg width={size} height={size} viewBox="-1 -1 14 14" className="glyph-ico" aria-hidden style={{ opacity: dim ? 0.3 : 1 }}>
       <path d={g ? g.d : 'M6.7 6A0.7 0.7 0 1 1 5.3 6A0.7 0.7 0 1 1 6.7 6'} fill="none" stroke={c} strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" />
