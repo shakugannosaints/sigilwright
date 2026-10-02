@@ -9,6 +9,10 @@
 .release-header p { margin: 0; font-size: 12.5px; line-height: 1.9; color: var(--text-1); }
 .release-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .release-tags span { padding: 3px 9px; border: 1px solid var(--gold-a2); border-radius: 4px; background: var(--gold-a1); color: var(--gold); font-size: 11px; }
+.release-pagination { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 28px; border-bottom: 1px solid var(--line); }
+.release-page { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--gold); font-size: 12px; }
+.release-page small { color: var(--text-2); font-size: 10px; }
+.release-pagination .btn:disabled { opacity: .35; cursor: default; }
 .release-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 4px 28px 24px; }
 .release-content:focus-visible { outline: 1px solid var(--ley); outline-offset: -3px; }
 .release-section { padding: 22px 0 4px; }
@@ -42,6 +46,7 @@
   .ts-layout .emblem { width: 150px; height: 150px; }
   .release-header { padding: 20px; }
   .release-content { padding: 2px 20px 20px; }
+  .release-pagination { padding: 10px 20px; }
   .release-community { padding: 16px 20px; }
   .release-copy-status { right: 20px; }
   .release-header h2 { font-size: 27px; }

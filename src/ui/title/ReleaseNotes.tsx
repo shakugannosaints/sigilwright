@@ -1,9 +1,15 @@
 import { useState } from 'react'
 import { Icon } from '../kit/Icon'
-import { RELEASE_102 as release } from './release102'
+import { RELEASE_101 } from './release101'
+import { RELEASE_102 } from './release102'
 import './releaseNotes.css'
 
+// Latest first. Add future announcements here and keep the historical copy.
+const releases = [RELEASE_102, RELEASE_101] as const
+
 export function ReleaseNotes() {
+  const [page, setPage] = useState(0)
+  const release = releases[page]
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle')
   const copyGroup = async () => {
     try {
@@ -15,12 +21,17 @@ export function ReleaseNotes() {
   }
   return <aside className="release-notes" aria-labelledby="release-title">
     <header className="release-header">
-      <div className="release-kicker"><span>更新公告</span><time dateTime="2026-10-02" className="mono">{release.date}</time></div>
-      <h2 className="serif" id="release-title">{release.title}</h2>
+      <div className="release-kicker"><span>更新公告</span><time dateTime={release.date.replaceAll('.', '-')} className="mono">{release.date}</time></div>
+      <h2 className="serif" id="release-title" aria-live="polite">{release.title}</h2>
       <p>{release.intro}</p>
-      <div className="release-tags" aria-label="更新重点"><span>草稿保存</span><span>使魔控制</span><span>几何与成长</span></div>
+      <div className="release-tags" aria-label="更新重点">{release.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
     </header>
-    <div className="release-content" tabIndex={0} role="region" aria-label="1.0.2 更新详情">
+    <nav className="release-pagination" aria-label="更新公告版本翻页">
+      <button className="btn ghost sm" disabled={page === 0} onClick={() => setPage(p => Math.max(0, p - 1))}><Icon name="chevronLeft" size={14} />上一页</button>
+      <span className="release-page mono" aria-live="polite">v{release.version}<small>{page + 1} / {releases.length}</small></span>
+      <button className="btn ghost sm" disabled={page === releases.length - 1} onClick={() => setPage(p => Math.min(releases.length - 1, p + 1))}>下一页<Icon name="chevronRight" size={14} /></button>
+    </nav>
+    <div key={release.version} className="release-content" tabIndex={0} role="region" aria-label={`${release.version} 更新详情`}>
       {release.sections.map((section, i) => <section className="release-section" key={section.id}>
         <h3><span className="release-index mono">0{i + 1}</span><Icon name={section.icon} size={18} /><span className="serif">{section.title}</span></h3>
         <ul>{section.items.map(([title, body]) => <li key={title}><strong>{title}</strong><p>{body}</p></li>)}</ul>

@@ -118,6 +118,7 @@ const P: Record<string, string> = {
   cut: 'M3 12h6M15 12h6M10.5 16.5l3-9',
   goal: 'M12 3.5l8.5 8.5-8.5 8.5L3.5 12Z' + circ(2),
   chevronRight: 'M9.5 6l6 6-6 6',
+  chevronLeft: 'M14.5 6l-6 6 6 6',
   detach: 'M9 15l6-6M7 12l-2 2a3 3 0 0 0 4 4l2-2M17 12l2-2a3 3 0 0 0-4-4l-2 2',
   sigil: circ(8.5) + tri(7.4, 12, 12.4) + circ(3.4, 12, 12.6),
   play: 'M8 5l11 7-11 7Z',

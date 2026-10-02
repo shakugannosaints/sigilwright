@@ -1,5 +1,7 @@
 /** Player-facing changes after c1c30c8 through 72ad625; internal audits are in CHANGELOG.md. */
 export const RELEASE_102 = {
+  version: '1.0.2',
+  tags: ['草稿保存', '使魔控制', '几何与成长'],
   title: '1.0.2 更新',
   date: '2026.10.02',
   intro: '工坊会记住还没画完的草稿，使魔也会记住你的选择。这次还修正了几处几何判定，并调整了星位奖励与嵌套进阶要求。',
