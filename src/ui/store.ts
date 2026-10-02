@@ -5,6 +5,7 @@ import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused } from './r
 import { clearGuideFacts, guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
 import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
+import type { StarSky } from '../core/economy/types'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
 export type Modal = null | { kind: 'settings' } | { kind: 'save-slots' } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
@@ -60,6 +61,8 @@ function loadSettings(): Settings {
 }
 
 interface UIState {
+  /** Retain the chosen sky across views, and reset it when another save is loaded. */
+  starSky?: StarSky
   view: View
   prevView: View
   modal: Modal
@@ -159,7 +162,7 @@ onGameReplaced(() => {
   clearGuideFacts()
   useUI.setState(s => ({
     view: 'title', prevView: 'blueprint', modal: null, toasts: [],
-    studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1,
+    studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1, starSky: undefined,
     gameNonce: s.gameNonce + 1, codexFocus: undefined, libraryQuery: defaultLibraryQuery(),
   }))
 })

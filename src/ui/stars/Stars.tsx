@@ -1,5 +1,4 @@
 import { MobileSheet } from '../kit/MobileSheet'
-import { useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import Decimal from 'break_eternity.js'
@@ -235,13 +234,14 @@ export function Stars() {
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
   const skies = (['I', 'II', 'III', 'IV', 'V', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
-  const [pick, setPick] = useState<Sky | null>(null)
+  const pick = useUI(s => s.starSky)
   const work = skies.filter(k => k !== 'crown')
   const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'
   const all = R.stars.all().filter(x => (x.sky ?? 'I') === sky)
   const lit = new Set(s.stars)
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
   const cur = SKY_CURRENCY[sky]
+  const canLightAll = game.starsReady(sky).length > 0
   // The promotion entry follows the player to every sky (the view opens on the newest one).
   const showWard = !!game.nextWardTier() && (s.ward >= 2 || skyILit || s.life.reforges >= 2)
   return (
@@ -289,15 +289,13 @@ export function Stars() {
           <div className="eyebrow">{t(`stars.sky.${sky}.eyebrow`)}</div>
           <div className="st-title serif">{t(`stars.sky.${sky}`)}</div>
           <div className={`st-dust mono ${cur}`}><ResGlyph id={cur} size={16} /> {fmt(s.res[cur] ?? new Decimal(0), nf)}</div>
-          {game.starsReady(sky).length > 1 && (
-            <Tip content={<TipBody title={t('stars.lightAll')} body={t('stars.lightAll.help')} />}>
-              <button className="btn small st-lightall" onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightAll')}</button>
-            </Tip>
-          )}
+          <Tip content={<TipBody title={t('stars.lightAll')} body={t('stars.lightAll.help')} />}>
+            <button className="btn small st-lightall" disabled={!canLightAll} onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightAll')}</button>
+          </Tip>
           {skies.length > 1 && (
             <div className="st-skies">
               {skies.map(k => (
-                <button key={k} className={`tab ${k === sky ? 'on' : ''}`} onClick={() => { setPick(k); sfx('tap') }}>{t(`stars.sky.${k}.short`)}</button>
+                <button key={k} className={`tab ${k === sky ? 'on' : ''}`} onClick={() => { useUI.setState({ starSky: k }); sfx('tap') }}>{t(`stars.sky.${k}.short`)}</button>
               ))}
             </div>
           )}

@@ -81,6 +81,11 @@ if (query.get('state') === 'partial') {
   game.state.stars = game.state.stars.slice(0, 2)
   game.invalidate()
 }
+if (query.get('state') === 'fresh-stars') {
+  game.state.stars = []
+  game.state.res.stardust = new Decimal(1e9)
+  game.invalidate()
+}
 useUI.setState(s => ({ settings: { ...s.settings, guide: false, reduceMotion: query.get('motion') !== 'on', music: 0, sfx: 0, geometrySound: false,
   uiScale: Number(query.get('scale') ?? 1), layout: query.get('mobile') === '1' ? 'mobile' : 'auto' } }))
 const view = query.get('view') ?? 'studio'
