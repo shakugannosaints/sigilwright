@@ -1,0 +1,87 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "overflow": false,
+    "errors": [],
+    "workers": 0,
+    "scroll": {
+      "height": 380,
+      "scroll": 180,
+      "overflow": true
+    },
+    "flow": "流线\n\n首尾相接的圆弧围成闭合回路：回路内的阵核获得 +135%，每个平滑（相切）接缝的比例再提供至多 +150%，由回路内的阵核平分。\n\n系数（%）\n135\n平滑加成（%）\n150",
+    "footer": "同心回响\n×1.17\n独室\n×1.6\n流线\n×3.85\n全局\n镜像对称\n×1.2\n协律\n4 处\n×1.2\n负荷\n锚定\n3 处\n×0.88\n4/4\n8%\n1/20"
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "overflow": false,
+    "errors": [],
+    "workers": 0,
+    "scroll": {
+      "height": 126,
+      "scroll": 414,
+      "overflow": true
+    },
+    "flow": "流线\n\n首尾相接的圆弧围成闭合回路：回路内的阵核获得 +135%，每个平滑（相切）接缝的比例再提供至多 +150%，由回路内的阵核平分。\n\n系数（%）\n135\n平滑加成（%）\n150",
+    "footer": "同心回响\n×1.17\n独室\n×1.6\n流线\n×3.85\n全局\n镜像对称\n×1.2\n协律\n4 处\n×1.2\n负荷\n锚定\n3 处\n×0.88\n4/4\n8%\n1/20"
+  },
+  {
+    "name": "trial",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "overflow": false,
+    "errors": [],
+    "workers": 0,
+    "scroll": {
+      "height": 404,
+      "scroll": 156,
+      "overflow": true
+    },
+    "flow": "流线\n\n首尾相接的圆弧围成闭合回路：回路内的阵核获得 +100%，每个平滑（相切）接缝的比例再提供至多 +150%，由回路内的阵核平分。\n\n系数（%）\n100\n平滑加成（%）\n150",
+    "footer": "\n同心回响\n×1.12\n独室\n×1.5\n流线\n×3.5\n全局\n镜像对称\n×1.2\n协律\n4 处\n×1.16\n负荷\n锚定\n3 处\n×0.9\n4/4\n3%\n1/24"
+  },
+  {
+    "name": "derive",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "overflow": false,
+    "errors": [],
+    "workers": 0,
+    "scroll": {
+      "height": 380,
+      "scroll": 90,
+      "overflow": true
+    },
+    "flow": "",
+    "footer": "础 0.10/s\n方阵核\n基础 0.08/s\n结构\n独室\n2 处\n×1.6\n衍生产出\n交融\n+0.1 P\n负荷\n锚定\n2 处\n×0.88\n4/4\n8%\n1/20"
+  },
+  {
+    "name": "worker",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "overflow": false,
+    "errors": [],
+    "workers": 1,
+    "scroll": {
+      "height": 356,
+      "scroll": 204,
+      "overflow": true
+    },
+    "flow": "",
+    "footer": "同心回响\n×1.17\n独室\n×1.6\n流线\n×3.85\n全局\n镜像对称\n×1.2\n协律\n4 处\n×1.2\n负荷\n锚定\n4 处\n×0.88\n6/6\n8%\n1/20"
+  }
+]

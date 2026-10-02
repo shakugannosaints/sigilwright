@@ -65,7 +65,7 @@ export class PreviewEngine {
     if (!this.game) throw new Error('Missing preview context')
     const trial = request.trial ? this.game.trialCheck(request.trial, request.doc) : undefined
     const a = trial?.a ?? this.game.analyzeDoc(request.doc, request.selfId)
-    return packPreview(request.id, a, trial)
+    return packPreview(request.id, { ...a, curveQuality: this.game.curveQuality(request.doc) }, trial)
   }
   hints(request: PreviewRequest, a: SigilAnalysis): ResonanceHint[] {
     if (!this.game) return []

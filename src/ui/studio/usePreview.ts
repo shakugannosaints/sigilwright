@@ -36,7 +36,7 @@ export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
   const synchronous = useMemo(() => {
     if (background) return undefined
     const res = trial ? game.trialCheck(trial, doc) : undefined
-    return { analysis: res?.a ?? game.analyzeDoc(doc, selfId), trial: res }
+    return { analysis: { ...(res?.a ?? game.analyzeDoc(doc, selfId)), curveQuality: game.curveQuality(doc) }, trial: res }
   }, [background, desired])
   const empty = useMemo(() => game.analyzeDoc(emptyDoc()), [ctx])
   const previous = useRef<{ desired: Desired; analysis: SigilAnalysis; game: typeof game } | undefined>(undefined)
@@ -90,7 +90,7 @@ export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
       const trial = want.trial ? game.trialCheck(want.trial, want.doc) : undefined
       const analysis = trial?.a ?? game.analyzeDoc(want.doc, want.selfId)
       const hints = findResonance(want.doc, want.ctx, analysis, { namedFound: id => (game.state.named[id] ?? 0) > 0 })
-      setSettled({ desired: want, analysis, trial, hints }); return
+      setSettled({ desired: want, analysis: { ...analysis, curveQuality: game.curveQuality(want.doc) }, trial, hints }); return
     }
     if (!state.worker) return
     // History is irrelevant to scoring and can dwarf the current geometry.

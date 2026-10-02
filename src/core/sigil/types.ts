@@ -271,6 +271,8 @@ export interface CoreResult {
 }
 
 export interface SigilAnalysis {
+  /** Editor-only fixed curve benchmark; populated by preview, including its worker. */
+  curveQuality?: { contribution: number; share: number; total: number; eligible: boolean }
   kind: 'generator' | 'amplifier'
   output: Record<ElementId, number>
   total: number

@@ -283,3 +283,11 @@
 .ins-slider .mono { text-align: right; color: var(--text-1); }
 .glyph-ico { display: block; }
 .ins-mark { font-size: 12px; justify-content: center; }
+
+/* Geometry details stay in the scrolling rule area on short viewports. */
+.an-geometry { padding: 4px 8px 10px; border-bottom: 1px solid var(--line-soft); margin-bottom: 8px; }
+.an-geometry summary { cursor: pointer; }
+.an-geometry .an-bonus-sources { margin: 6px 0; }
+.an-curve { border-top: 1px solid var(--line-soft); margin-top: 8px; padding-top: 4px; }
+.an-bonus-sources > div { gap: 8px; }
+.an-bonus-sources .mono { flex-shrink: 0; }

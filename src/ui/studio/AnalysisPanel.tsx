@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { designDelta, fmtP } from './delta'
 import { statName } from '../kit/ruleText'
-import { ELEMENTS, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
+import { ELEMENTS, type AnalyzeContext, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
@@ -19,10 +19,11 @@ import { namedBonusText } from '../curio'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { GlobalBonuses } from './GlobalBonuses'
 
-const PHASES = ['core', 'structure', 'global', 'load'] as const
+const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
 function lineValue(l: AnalysisLine, kind: SigilAnalysis['kind']): string {
   if (l.phase === 'core') return l.count && l.count > 1 ? `×${l.count}` : ''
+  if (l.phase === 'derive') return l.value !== undefined ? `+${fmt(l.value)} P` : ''
   if (l.phase === 'load') return l.mul !== undefined ? fmtMul(l.mul) : ''
   if (l.phase === 'global' && kind === 'amplifier') {
     const mul = l.ampMul ?? l.mul
@@ -77,7 +78,7 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
     <div className="an-bd">
       <div><span>{t('studio.bd.boost', { k: k.toFixed(2) })}</span><span className="mono">{fmtMul(boost)}</span></div>
       <div><span>{statName('output.mul')}</span><span className="mono">{fmtMul(g)}</span></div>
-      {els.map(e => <div key={e}><span>{statName(`${e}.mul`)}</span><span className="mono">{fmtMul(game.stats.getD(`${e}.mul`))}</span></div>)}
+      {els.map(e => <div key={e}><span>{t('studio.bonuses.element', { name: `res.${e}` })}</span><span className="mono">{fmtMul(game.stats.getD(`${e}.mul`))}</span></div>)}
     </div>
   )
   return (
@@ -87,7 +88,7 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
   )
 }
 
-function Line({ l, kind }: { l: AnalysisLine; kind: SigilAnalysis['kind'] }) {
+function Line({ l, kind, ctx }: { l: AnalysisLine; kind: SigilAnalysis['kind']; ctx?: AnalyzeContext }) {
   const set = useStudio(s => s.set)
   const val = lineValue(l, kind) + (l.active ? 'a' : '')
   const prev = useRef(val)
@@ -110,7 +111,7 @@ function Line({ l, kind }: { l: AnalysisLine; kind: SigilAnalysis['kind'] }) {
   const name = t(rule.nameKey)
   const detail = l.phase === 'core' ? t('studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
-    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
+    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : undefined} />}>
       <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focus === l.rule ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
@@ -157,7 +158,10 @@ function Resonance() {
 export function AnalysisPanel({ analysis: a, pending = false }: { analysis: SigilAnalysis; pending?: boolean }) {
   const [tab, setTab] = useState<'sigil' | 'global'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
-  const rates = designRates(a)
+  const trial = useStudio(s => s.trial)
+  const trialDef = trial ? R.trials.get(trial) : undefined
+  const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
+  const rates = trial ? Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(a.output[e])])) as Record<typeof ELEMENTS[number], Decimal> : designRates(a)
   const total = ELEMENTS.reduce((s, e) => s.add(rates[e]), new Decimal(0))
   const over = a.load > a.capacity
   const pct = Math.min(1, a.load / Math.max(1e-9, a.capacity))
@@ -169,7 +173,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
   const peek = (
     <span className="m-peek">
       <span className="m-peek-title">{t('studio.analysis')}</span>
-      <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}/s` : fmtMul(a.m)}</span>
+      <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}${trial ? ' P' : '/s'}` : fmtMul(a.m)}</span>
       {!pending && <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t('studio.load')} {a.load.toFixed(1)}/{a.capacity.toFixed(0)}</span>}
     </span>
   )
@@ -201,9 +205,9 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
           {a.kind === 'generator' && ELEMENTS.filter(e => a.output[e] > 0).map(e => <ResGlyph key={e} id={e} size={16} />)}
         </div>
         {a.kind === 'generator' || empty ? (
-          <Tip content={<TipBody title={t('studio.output')} body={t('studio.output.help', { p: a.total.toFixed(3), k: k.toFixed(2) })} />}>
+          <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: a.total.toFixed(3), k: k.toFixed(2) })} />}>
             <div className="an-big">
-              <span className="mono">{empty ? '—' : fmt(total, nf, true)}</span><small>/s</small>
+              <span className="mono">{empty ? '—' : fmt(total, nf, true)}</span><small>{trial ? 'P' : '/s'}</small>
             </div>
           </Tip>
         ) : (
@@ -212,7 +216,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
               <div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
             </Tip>
             <Tip content={<TipBody title={t('studio.amp.T')} body={t('studio.amp.T.help')} />}>
-              <div className="an-sub mono">T {fmt(game.stats.getD('ampT.mul').mul(a.T), nf, true)}/s</div>
+              <div className="an-sub mono">T {fmt(trial ? new Decimal(a.T) : game.stats.getD('ampT.mul').mul(a.T), nf, true)}/s</div>
             </Tip>
           </div>
         )}
@@ -223,7 +227,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
             ))}
           </div>
         )}
-        {a.kind === 'generator' && !empty && <RateBreakdown a={a} total={total} />}
+        {!trial && a.kind === 'generator' && !empty && <RateBreakdown a={a} total={total} />}
       </div>
       <SinceSave a={a} />
 
@@ -239,13 +243,33 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
       </div>
 
       <div className="an-lines scroll">
+        {!empty && <div className="an-geometry">
+          <div className="an-load-row"><span>{t('studio.geometry.quality')}</span><span className="spacer" /><span className="mono">{fmtP(a.total, nf)}</span></div>
+          {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
+            <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtP(a.curveQuality.contribution, nf)}</span></div>
+            <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : `${(a.curveQuality.share * 100).toFixed(2)}%`}</span></div>
+            <p className={`an-bonus-note ${!pending && a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}>
+              {pending ? t('studio.analyzing') : t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { p: fmtP(game.stats.get('unity.designP'), nf) })}
+            </p>
+          </div>}
+          <details>
+            <summary className="eyebrow an-eyebrow">{t('studio.geometry')}</summary>
+            <div className="an-bonus-sources">
+              <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
+              <div><span>{t('studio.geometry.expandedLoad')}</span><span className="mono">{a.expandedLoad.toFixed(2)}</span></div>
+              <div><span>{t('studio.geometry.cores')}</span><span className="mono">{a.cores.length}</span></div>
+              <div><span>{t('studio.geometry.junctions')}</span><span className="mono">{a.junctions} / {ctx.junctionCap}</span></div>
+              {a.kind === 'amplifier' && <div><span>{t('studio.geometry.weight')}</span><span className="mono">{fmt(a.weight, nf)}</span></div>}
+            </div>
+          </details>
+        </div>}
         {PHASES.map(ph => {
           const lines = a.lines.filter(l => l.phase === ph && !(ph === 'load' && l.rule === 'ld.settle'))
           if (!lines.length) return null
           return (
             <div key={ph} className="an-group">
               <div className="eyebrow an-eyebrow">{t(`studio.phase.${ph}`)}</div>
-              {lines.map(l => <Line key={l.rule} l={l} kind={a.kind} />)}
+              {lines.map(l => <Line key={l.rule} l={l} kind={a.kind} ctx={ctx} />)}
             </div>
           )
         })}
@@ -261,7 +285,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
                 </Tip>
               )
             })}
-            {a.lines.filter(l => l.phase === 'inscription').map(l => <Line key={l.rule} l={l} kind={a.kind} />)}
+            {a.lines.filter(l => l.phase === 'inscription').map(l => <Line key={l.rule} l={l} kind={a.kind} ctx={ctx} />)}
           </div>
         )}
         {a.named.length > 0 && (
@@ -286,10 +310,10 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
           <span className="an-stat"><Icon name="studio" size={13} /> <span className="mono">{a.shapesActive}/{a.shapesTotal}</span></span>
         </Tip>
         <Tip content={<TipBody title={t('stat.precision')} body={t('studio.precision.help')} />}>
-          <span className="an-stat"><Icon name="precision" size={13} /> <span className="mono">{fmtPct(game.precision())}</span></span>
+          <span className="an-stat"><Icon name="precision" size={13} /> <span className="mono">{fmtPct(ctx.precision)}</span></span>
         </Tip>
         <Tip content={<TipBody title={t('stat.symCap')} body={t('studio.symcap.help')} />}>
-          <span className="an-stat"><Icon name="symcap" size={13} /> <span className="mono">{Number.isFinite(a.symmetry.n) ? a.symmetry.n : '∞'}/{game.stats.get('symCap')}</span></span>
+          <span className="an-stat"><Icon name="symcap" size={13} /> <span className="mono">{Number.isFinite(a.symmetry.n) ? a.symmetry.n : '∞'}/{ctx.symCap}</span></span>
         </Tip>
       </div>
       </>

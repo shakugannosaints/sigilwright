@@ -761,26 +761,30 @@ export class Game {
     visit(doc)
     return revisions.sort().join(',')
   }
+  /** Fixed benchmark used by unity; independent of workshop upgrades and inscription. */
+  curveQuality(doc: SigilDoc): { contribution: number; share: number; total: number; eligible: boolean } {
+    const plain = { ...doc, shapes: doc.shapes.filter(s => !['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) }
+    if (plain.shapes.length === doc.shapes.length) return { contribution: 0, share: 0, total: 0, eligible: false }
+    const ctx = this.trialCtx({ capacity: 80 } as TrialDef)
+    const a = analyze(doc, ctx)
+    const hasRule = a.kind === 'generator' && a.cores.some(c => c.muls.some(h => ['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'].includes(h.rule)))
+    const contribution = Math.max(0, a.total - analyze(plain, ctx).total)
+    const share = a.total > 0 ? contribution / a.total : 0
+    return { contribution, share, total: a.total, eligible: hasRule && share >= 0.2 }
+  }
   bestCurveP(): number {
     const key = `${this.designsKey()}|${this.state.ward}|${this.state.research.join(',')}`
     if (key === this.curveKey) return this.curveP
     let best = 0
-    const ctx = this.trialCtx({ capacity: 80 } as TrialDef)
     for (const id of this.state.designOrder) {
       const doc = this.state.designs[id].doc
       if (!this.documentAvailable(doc)) continue
       const revision = `${this.state.designs[id].rev}|${this.referencedDesignKey(doc)}`
       const cached = this.curveScores.get(id)
       if (cached?.key === revision) { best = Math.max(best, cached.q); continue }
-      const plain = { ...doc, shapes: doc.shapes.filter(s => !['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) }
-      if (plain.shapes.length === doc.shapes.length) {
-        this.curveScores.set(id, { key: revision, q: 0 }); continue
-      }
-      const a = analyze(doc, ctx)
-      this.curveScores.set(id, { key: revision, q: 0 })
-      if (a.kind !== 'generator' || !a.cores.some(c => c.muls.some(h => ['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'].includes(h.rule)))) continue
-      const q = Math.max(0, a.total - analyze(plain, ctx).total)
-      if (q >= a.total * 0.2) { this.curveScores.set(id, { key: revision, q }); best = Math.max(best, q) }
+      const quality = this.curveQuality(doc)
+      const q = quality.eligible ? quality.contribution : 0
+      this.curveScores.set(id, { key: revision, q }); best = Math.max(best, q)
     }
     this.curveKey = key; this.curveP = best
     return best
