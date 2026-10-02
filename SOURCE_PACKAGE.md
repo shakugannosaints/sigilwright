@@ -1,0 +1,30 @@
+# 法阵工学 1.0.2 源码包
+
+包含游戏源码、资源、依赖锁文件、测试、开发工具与设计／审计文档。更新内容和提交范围见 `CHANGELOG.md`，首页公告位于 `src/ui/title/release102.ts`。
+
+源码通过 `git archive` 从 1.0.2 打包提交导出，不包含 `.git`、`node_modules` 和 `dist`。解压后需安装依赖再运行；本包是源码包。
+
+## 开发与构建
+
+使用支持 Vite 8 的 Node.js（20.19+ 或 22.12+）与 pnpm 10.18.0。项目采用 TypeScript、React 与 Vite。
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm typecheck
+pnpm manus:build-source
+```
+
+`pnpm dev` 启动本地开发服务；`pnpm manus:build-source` 执行类型检查、生产构建与包体检查，输出到 `dist`；`pnpm preview` 在 4173 端口预览构建结果。`pnpm build` 在相同构建基础上附加已有分享元数据，不执行部署。
+
+## 代码入口
+
+- `src/main.ts`、`src/ui/App.tsx`：启动与界面外壳。
+- `src/core/`：几何解析、经济与生产链、存档。
+- `src/content/`：阵律、图元、具名阵和成长配置。
+- `src/ui/`：工坊、蓝图、阵图库及其他游戏界面。
+- `public/`、`assets/`：运行与分享资源；字体位于 `src/ui/styles/fonts/`。
+- `tests/`：回归检查；`tools/`：模拟器和辅助工具。
+- `docs/IMPLEMENTATION_PLAN.md`：当前架构、运行约束与 agent 交接信息。
+
+根目录 `README.md` 保留了项目最初的模板说明；当前游戏的入口和开发方法以本文及 `docs/IMPLEMENTATION_PLAN.md` 为准。

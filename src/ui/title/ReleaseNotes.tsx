@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Icon } from '../kit/Icon'
-import { RELEASE_101 as release } from './release101'
+import { RELEASE_102 as release } from './release102'
 import './releaseNotes.css'
 
 export function ReleaseNotes() {
@@ -18,9 +18,9 @@ export function ReleaseNotes() {
       <div className="release-kicker"><span>更新公告</span><time dateTime="2026-10-02" className="mono">{release.date}</time></div>
       <h2 className="serif" id="release-title">{release.title}</h2>
       <p>{release.intro}</p>
-      <div className="release-tags" aria-label="更新重点"><span>工坊新功能</span><span>性能优化</span><span>成长平衡</span></div>
+      <div className="release-tags" aria-label="更新重点"><span>草稿保存</span><span>使魔控制</span><span>几何与成长</span></div>
     </header>
-    <div className="release-content" tabIndex={0} role="region" aria-label="1.0.1 更新详情">
+    <div className="release-content" tabIndex={0} role="region" aria-label="1.0.2 更新详情">
       {release.sections.map((section, i) => <section className="release-section" key={section.id}>
         <h3><span className="release-index mono">0{i + 1}</span><Icon name={section.icon} size={18} /><span className="serif">{section.title}</span></h3>
         <ul>{section.items.map(([title, body]) => <li key={title}><strong>{title}</strong><p>{body}</p></li>)}</ul>
