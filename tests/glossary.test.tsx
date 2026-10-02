@@ -80,6 +80,56 @@ describe('independent pinned tooltips', () => {
   })
 })
 
+describe('linked tooltip chain', () => {
+  beforeEach(() => useTipStore.getState().clear())
+  it('keeps three levels, retains their positions, and collapses only descendants on return', () => {
+    const store = useTipStore.getState()
+    store.show('root', 10, 20, false, 'root')
+    const root = useTipStore.getState().active!
+    store.show('child', 30, 40, false, 'child', root.id)
+    const child = useTipStore.getState().active!
+    store.show('grandchild', 50, 60, false, 'grandchild', child.id)
+    expect(useTipStore.getState().ancestors.map(w => w.content)).toEqual(['root', 'child'])
+    store.show('root refreshed', 999, 999, false, 'root')
+    expect(useTipStore.getState().active?.content).toBe('grandchild')
+    expect(useTipStore.getState().ancestors[0]).toMatchObject({ x: 10, y: 20 })
+    store.returnTo(child.id)
+    expect(useTipStore.getState().active?.content).toBe('child')
+    expect(useTipStore.getState().ancestors.map(w => w.content)).toEqual(['root refreshed'])
+    store.returnTo(root.id)
+    expect(useTipStore.getState().ancestors).toEqual([])
+    store.hide()
+    expect(useTipStore.getState().active).toBeNull()
+  })
+  it('replaces sibling explanations and ignores delayed events from closed windows', () => {
+    const store = useTipStore.getState()
+    store.show('root', 0, 0, false, 'root')
+    const root = useTipStore.getState().active!
+    store.show('old child', 0, 0, false, 'old', root.id)
+    const old = useTipStore.getState().active!
+    store.show('new child', 0, 0, false, 'new', root.id)
+    store.show('stale', 0, 0, false, 'stale', old.id)
+    store.hide('old')
+    expect(useTipStore.getState().active?.content).toBe('new child')
+    store.close(root.id)
+    expect(useTipStore.getState()).toMatchObject({ active: null, ancestors: [] })
+  })
+  it('keeps a pinned root on group dismissal, and closes all descendants with its root', () => {
+    const store = useTipStore.getState()
+    store.show('root', 0, 0, false, 'root')
+    const root = useTipStore.getState().active!
+    store.pin(root.id, 0, 0)
+    store.show('child', 0, 0, false, 'child', root.id)
+    store.show('grandchild', 0, 0, false, 'grandchild', useTipStore.getState().active!.id)
+    store.hide()
+    expect(useTipStore.getState().pinned).toHaveLength(1)
+    store.show('child', 0, 0, false, 'child', root.id)
+    store.show('grandchild', 0, 0, false, 'grandchild', useTipStore.getState().active!.id)
+    store.close(root.id)
+    expect(useTipStore.getState()).toMatchObject({ active: null, ancestors: [], pinned: [] })
+  })
+})
+
 describe('mechanical wording', () => {
   it('distinguishes additive reset floors and ascension-only starting stardust', () => {
     expect(t('named.curio.r.floor', { up: '墨质精炼', now: 1, lv: 2 })).toContain('每次重置后从 2 级开始')
