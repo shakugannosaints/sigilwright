@@ -13,6 +13,7 @@ describe('speedrun save creation and offline boundaries', () => {
   const documentEvents = new EventTarget(), windowEvents = new EventTarget()
   let hidden = false, failKey: string | undefined
   let runtime: typeof import('../src/ui/runtime')
+  let ui: typeof import('../src/ui/store')
   const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined)
   beforeAll(async () => {
     vi.stubGlobal('localStorage', {
@@ -33,6 +34,7 @@ describe('speedrun save creation and offline boundaries', () => {
       removeEventListener: documentEvents.removeEventListener.bind(documentEvents),
     })
     runtime = await import('../src/ui/runtime')
+    ui = await import('../src/ui/store')
   })
   beforeEach(() => {
     failKey = undefined; hidden = false
@@ -141,5 +143,57 @@ describe('speedrun save creation and offline boundaries', () => {
     runtime.switchSaveSlot(1)
     expect(runtime.game.state.speedrun!.steps).toHaveLength(1)
     expect(useStudio.getState().doc.shapes).toHaveLength(1)
+  })
+  it('pauses settings at the exact opening boundary, including production and automation', () => {
+    runtime.createSaveSlot(1, 'speedrun')
+    deployed()
+    runtime.startLoop()
+    vi.advanceTimersByTime(2350)
+    ui.useUI.getState().setModal({ kind: 'settings' })
+    expect(runtime.game.state.speedrun!.elapsed).toBeCloseTo(2.35)
+    const tick = vi.spyOn(runtime.game, 'tick')
+    const mana = runtime.game.state.res.mana.toString(), count = runtime.game.state.speedrun!.steps.length
+    const playTime = runtime.game.state.life.playTime
+    vi.advanceTimersByTime(60000)
+    expect(tick).not.toHaveBeenCalled()
+    expect(runtime.game.state.speedrun!.elapsed).toBeCloseTo(2.35)
+    expect(runtime.game.state.res.mana.toString()).toBe(mana)
+    expect(runtime.game.state.life.playTime).toBe(playTime)
+    expect(runtime.game.state.speedrun!.steps.length).toBe(count)
+    expect(deserialize(values.get(saveSlotKey(1))!).speedrun!.elapsed).toBeCloseTo(2.35)
+    ui.useUI.getState().setModal(null)
+    vi.advanceTimersByTime(700)
+    expect(runtime.game.state.speedrun!.elapsed).toBeCloseTo(3)
+    expect(runtime.game.state.res.mana.gt(mana)).toBe(true)
+    tick.mockRestore()
+  })
+  it('keeps direct records and save management paused across tab hiding and modal transitions', () => {
+    runtime.createSaveSlot(1, 'speedrun')
+    deployed()
+    runtime.startLoop()
+    vi.advanceTimersByTime(1000)
+    ui.useUI.getState().setModal({ kind: 'speedrun' })
+    vi.advanceTimersByTime(50)
+    visibility(true)
+    vi.advanceTimersByTime(3600000)
+    visibility(false)
+    ui.useUI.getState().setModal({ kind: 'save-slots' })
+    vi.advanceTimersByTime(5000)
+    expect(runtime.game.state.speedrun!.elapsed).toBeCloseTo(1)
+    ui.useUI.getState().setModal(null)
+    vi.advanceTimersByTime(1000)
+    expect(runtime.game.state.speedrun!.elapsed).toBeCloseTo(1.95)
+  })
+  it('continues normal saves while settings are open and clears pause on save replacement', () => {
+    deployed()
+    runtime.startLoop()
+    ui.useUI.getState().setModal({ kind: 'settings' })
+    vi.advanceTimersByTime(2000)
+    expect(runtime.game.state.life.playTime).toBeCloseTo(2)
+    expect(runtime.game.state.res.mana.gt(0)).toBe(true)
+    runtime.replaceGame(new Game(newState(Date.now(), 'speedrun')))
+    expect(ui.useUI.getState().modal).toBeNull()
+    vi.advanceTimersByTime(1000)
+    expect(runtime.game.state.speedrun!.elapsed).toBeCloseTo(1)
   })
 })

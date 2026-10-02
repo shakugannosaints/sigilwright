@@ -3,6 +3,7 @@
 《法阵工学》是浏览器优先的确定性几何增量游戏。`core/` 管理几何、规则、经济、蓝图和存档；`content/` 通过注册表声明图元及进度；`ui/` 使用 React / Zustand / SVG / React Flow。避免让 UI 纹理、装饰或截图坐标进入核心判定。
 
 - 入口 `src/main.ts`。`ui/runtime.ts` 持有活动 `Game` 并连接经济时钟、存档和 UI 订阅；`studio/studioStore.ts` 是编辑草稿状态。
+- 速通存档的设置、速通记录及存档管理窗口由 `store.ts` 的同步订阅通知 `runtime.setSettingsOpen` 暂停。进入时结算最后一小段前台时间，退出时重置时钟基准；计时、收益和自动化一起暂停，visibilitychange 同样检查暂停状态。普通存档不受影响；替换存档清除模态窗口与暂停状态。
 - 解析与绘图分离：`studio/usePreview.ts` / `preview.worker.ts` 负责后台解析；`sigil/nested.worker.ts` 只读取有限引用 DAG 和矢量路径，负责大阵的可见区域栅格化。
 - 工坊预览把主阵几何与铭文结算拆开：`core/sigil/inscription-settle.ts` 接收无铭文的分析结果，复算承载、效率和 derive 阶段，保持与完整 `analyze` 一致。新增 derive 规则或改变结算顺序时须同步检查该路径；`tests/inscription-settle.test.ts` 覆盖普通分析与 Worker 数据传输后的等价结果。
 - 铭文 SVG 为独立覆盖层，共用主阵的视图变换；主阵 JSX、吸附索引和子阵位图依赖 `doc.shapes`。`shareDoc` 保留未变化的 shapes 数组引用，不能在铭文编辑时重建该数组，否则几何缓存和位图任务会失效。SVG 事件通过当前回调引用处理，避免保留旧铭文草稿。

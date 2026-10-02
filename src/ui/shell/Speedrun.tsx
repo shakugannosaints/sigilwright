@@ -68,7 +68,7 @@ export function SpeedrunPanel() {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   return <div className="speedrun-panel">
-    <div className="speedrun-summary"><span className="chip gold">{t(run.finishedAt === undefined ? 'speedrun.running' : 'speedrun.finished')}</span><strong className="mono">{speedrunTime(run.finishedAt ?? run.elapsed)}</strong><span className="dim">{t('speedrun.steps', { n: run.steps.length })}</span></div>
+    <div className="speedrun-summary"><span className="chip gold">{t(run.finishedAt === undefined ? 'speedrun.paused' : 'speedrun.finished')}</span><strong className="mono">{speedrunTime(run.finishedAt ?? run.elapsed)}</strong><span className="dim">{t('speedrun.steps', { n: run.steps.length })}</span></div>
     <p className="speedrun-help dim"><GlossaryText>{t('speedrun.help')}</GlossaryText></p>
     <p className="speedrun-help dim"><GlossaryText>{t('speedrun.scope')}</GlossaryText></p>
     <button className="btn sm" onClick={download}>{t('speedrun.export')}</button>

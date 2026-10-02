@@ -4,6 +4,7 @@ import Decimal from 'break_eternity.js'
 import '../../src/content'
 import { R } from '../../src/core/registry'
 import { Game } from '../../src/core/economy/game'
+import { newSpeedrun } from '../../src/core/economy/speedrun'
 import { deserialize } from '../../src/core/save/save'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc } from '../../src/core/sigil/types'
@@ -41,6 +42,7 @@ if (query.has('operations')) {
   }
 }
 const seeded = new Game(deserialize(checkpoint))
+if (query.has('speedrun')) seeded.state.speedrun = newSpeedrun()
 seeded.state.album = []
 delete seeded.state.flags.ending
 seeded.state.ward = 6
@@ -117,7 +119,7 @@ document.body.dataset.artFixture = view
 function FrozenApp() {
   // The production shell starts its loop in a child effect; freeze only this
   // isolated fixture afterwards so before/after frames have identical values.
-  useEffect(() => { stopLoop() }, [])
+  useEffect(() => { if (!query.has('live')) stopLoop() }, [])
   return <App />
 }
 // A screenshot may otherwise race font swaps and the responsive canvas fit.

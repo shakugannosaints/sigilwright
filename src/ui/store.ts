@@ -1,7 +1,7 @@
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer } from 'react'
-import { game, onGameReplaced, onSaveSlotsChanged } from './runtime'
+import { game, onGameReplaced, onSaveSlotsChanged, setSettingsOpen } from './runtime'
 import { clearGuideFacts, guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
 import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
@@ -144,6 +144,10 @@ export function useTicker(hz = 8): number {
   }, [hz])
   return n
 }
+
+useUI.subscribe((s, prev) => {
+  if (s.modal?.kind !== prev.modal?.kind) setSettingsOpen(['settings', 'speedrun', 'save-slots'].includes(s.modal?.kind ?? ''))
+})
 
 setNumberFormat(useUI.getState().settings.numberFormat)
 useUI.subscribe(s => setNumberFormat(s.settings.numberFormat))
