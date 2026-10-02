@@ -5,7 +5,7 @@ import { R } from '../../core/registry'
 import { ELEMENTS, type Curve, type FeatureShape, type ShapeDef, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 import { buildNestedDrawing, type NestedUse } from './nested'
-import { bitmapIdentity, cachedBitmap, keepBitmap, nestedLayerBitmap, svgImage, thumbBitmap, type Bitmap } from './bitmap'
+import { bitmapIdentity, cachedBitmap, keepBitmap, nestedLayerBitmap, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
@@ -227,7 +227,7 @@ function CachedThumb(props: SigilThumbProps) {
   const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? designVersion() : ''
   const css = getComputedStyle(document.documentElement)
   const colors = new Map(THUMB_COLORS.map(k => [k, css.getPropertyValue(k).trim()]))
-  const key = JSON.stringify(['thumb', bitmapIdentity(doc), bitmapIdentity(analysis), version, size, ward, glow, stroke, inscription, [...colors.values()]])
+  const key = JSON.stringify(['thumb', bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, [...colors.values()]])
   const hit = cachedBitmap(key)
   // A failed / cancelled raster keeps this finite immediate drawing. It never
   // falls back to an exponentially expanded live nested SVG.
@@ -247,7 +247,9 @@ function CachedThumb(props: SigilThumbProps) {
     }, 0)
     return () => { window.clearTimeout(timer); abort.abort() }
   }, [key])
-  const href = loaded?.key === key ? loaded.href : hit?.href ?? placeholder
+  // Keep the last complete image during a genuine visual update. In particular,
+  // a nested preview must not briefly lose its children while raster work waits.
+  const href = loaded?.key === key ? loaded.href : hit?.href ?? loaded?.href ?? placeholder
   return <svg className={className} width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
     <image href={href} width={size} height={size} />
   </svg>

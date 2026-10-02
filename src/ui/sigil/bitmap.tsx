@@ -3,7 +3,7 @@ import { useId } from 'react'
 import { INS_VIEW_R } from './InscriptionRing'
 import { buildNestedDrawing, type NestedUse } from './nested'
 import { FadedPath, SigilVector, shapeGeom, STUDIO_RAY_FADE, type SigilThumbProps } from './render'
-import type { SigilDoc } from '../../core/sigil/types'
+import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 
 const f = (x: number) => String(x)
 export interface Bitmap { href: string; span: number; pixels: number }
@@ -45,6 +45,22 @@ export function bitmapIdentity(value?: object): number {
 }
 export const cachedBitmap = (key: string) => pool.get(key)
 export const keepBitmap = (key: string, bitmap: Bitmap) => pool.set(key, bitmap)
+
+const analysisKeys = new WeakMap<SigilAnalysis, string>()
+/** Only fields painted by SigilVector: recalculated rates / scores are not pixels. */
+export function thumbAnalysisKey(analysis?: SigilAnalysis): string {
+  if (!analysis) return ''
+  let key = analysisKeys.get(analysis)
+  if (key === undefined) {
+    key = JSON.stringify([
+      analysis.features.shapes.map(s => [s.id, s.active]),
+      analysis.cores.filter(c => c.core.kind === 'polygon').map(c => [c.core.element, c.core.vertices]),
+      analysis.ins?.counted,
+    ])
+    analysisKeys.set(analysis, key)
+  }
+  return key
+}
 
 const check = (signal?: AbortSignal) => { if (signal?.aborted) throw new DOMException('Preview cancelled', 'AbortError') }
 let rasterTail: Promise<unknown> = Promise.resolve()
