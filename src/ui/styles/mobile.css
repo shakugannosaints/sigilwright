@@ -85,7 +85,7 @@
 /* ── Studio ── */
 .is-mobile .studio-top { height: auto; min-height: 80px; flex-wrap: wrap; align-content: center; gap: 4px; padding: 4px 6px; }
 .is-mobile .studio-top > .spacer { display: none; }
-.is-mobile .studio-top .studio-controls { flex: 0 0 100%; justify-content: flex-end; gap: 4px; }
+.is-mobile .studio-top .studio-controls { flex: 0 0 100%; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .is-mobile .studio-controls > .btn { flex: none; }
 .is-mobile .studio-top .st-sep, .is-mobile .studio-top .st-dot, .is-mobile .studio-top .chip { display: none; }
 .is-mobile .st-name { flex: 1; width: auto; min-width: 70px; font-size: 14px; letter-spacing: 0.06em; }

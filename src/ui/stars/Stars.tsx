@@ -14,6 +14,7 @@ import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
 import { ascendManaCost } from '../../content/economy/chapter2'
 import type { StarSky } from '../../core/economy/types'
+import { requestReforge } from '../shell/reforge'
 
 type Sky = StarSky
 const W = 1000, H = 600
@@ -42,7 +43,6 @@ function ReforgeTiming() {
 function ReforgePanel() {
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
-  const setModal = useUI(s => s.setModal)
   const s = game.state
   const gain = game.reforgeGain()
   const can = game.canReforge()
@@ -71,10 +71,7 @@ function ReforgePanel() {
         <div className="rf-col right">
           <span className="eyebrow">{t('reforge.gain')}</span>
           <span className="mono rf-num gold"><ResGlyph id="stardust" size={16} />+{fmt(gain, nf)}</span>
-          <button data-guide="reforge-go" className="btn primary" disabled={!can} onClick={() => setModal({
-            kind: 'confirm', titleKey: 'reforge.confirm.title', bodyKey: 'reforge.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'reforge.confirm.go',
-            onConfirm: () => { game.reforge(); sfx('reforge') },
-          })}>{t('reforge.do')}</button>
+          <button data-guide="reforge-go" className="btn primary" disabled={!can} onClick={requestReforge}>{t('reforge.do')}</button>
         </div>
       </div>
     </div>

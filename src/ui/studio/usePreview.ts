@@ -6,6 +6,7 @@ import { emptyDoc, type AnalyzeContext, type SigilAnalysis, type SigilDoc } from
 import { game } from '../runtime'
 import { useUI } from '../store'
 import { unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
+import { settleInscription } from '../../core/sigil/inscription-settle'
 
 interface Desired { doc: SigilDoc; ctx: AnalyzeContext; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
@@ -25,7 +26,8 @@ function substantial(doc: SigilDoc): boolean {
 }
 
 /** One background job plus the latest desired document; mouse moves never build a job queue. */
-export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
+export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string) {
+  const doc = useMemo<SigilDoc>(() => ({ shapes: sourceDoc.shapes, nextSeq: sourceDoc.nextSeq }), [sourceDoc.shapes, sourceDoc.nextSeq])
   const ctx = game.ctx(), version = game.designsKey()
   const epoch = useUI(s => s.studioNonce)
   const desired = useMemo(() => ({ doc, selfId, trial, ctx, version, epoch }), [doc, selfId, trial, ctx, version, epoch])
@@ -110,6 +112,9 @@ export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
     return () => window.clearTimeout(state.timer)
   }, [background, desired])
   const pending = background && settled?.desired !== desired
-  return { analysis: complete ?? retained ?? empty,
+  const geometry = complete ?? retained ?? empty
+  const inscriptionCtx = useMemo(() => trial ? ctx : selfId ? { ...ctx, sub: game.subResolver(1, [selfId]) } : ctx, [ctx, selfId, trial])
+  const analysis = useMemo(() => trial ? geometry : settleInscription(geometry, sourceDoc, inscriptionCtx), [geometry, sourceDoc.ins, inscriptionCtx, trial])
+  return { analysis, geometry,
     trial: background ? (!pending ? settled?.trial : undefined) : synchronous?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending ? settled?.hints : undefined }
 }

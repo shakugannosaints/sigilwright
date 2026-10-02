@@ -88,7 +88,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
             <Tip content={t('ins.slots.help', { n: slots })}><span className={`mono ${glyphs > slots ? 'warn' : 'dim'}`}>{t('ins.count', { n: Math.min(glyphs, slots), m: slots })}</span></Tip>
             <Tip content={<TipBody title={t('ins.title')} body={t('ins.help.full')} />}><span className="help">?</span></Tip>
           </div>
-          <input ref={input} className="ins-input serif" value={spec.text} spellCheck={false} maxLength={INSCRIPTION_MAX_CHARS} placeholder={t('ins.placeholder')}
+          <input ref={input} aria-label={t('ins.title')} className="ins-input serif" value={spec.text} spellCheck={false} maxLength={INSCRIPTION_MAX_CHARS} placeholder={t('ins.placeholder')}
             onFocus={() => useStudio.getState().snapshot()} onChange={e => live({ text: e.target.value }, true)} onBlur={() => commit()}
             onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLInputElement).blur() }} />
           <div className="ins-strip">

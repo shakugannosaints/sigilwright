@@ -12,6 +12,7 @@ import { Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
 import { useDevice } from '../kit/device'
 import { SpeedrunBadge } from './Speedrun'
+import { requestReforge } from './reforge'
 import { BrandMark } from '../art/BrandMark'
 import { SystemEmblem, type SystemEmblemName } from '../art/Emblem'
 
@@ -164,7 +165,7 @@ export function TopBar() {
         <SpeedrunBadge />
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(game.reforgeGain(), nf) })} />}>
-            <button data-guide="reforge" className={`btn primary sm tb-reforge ${view === 'stars' ? 'on' : ''}`} onClick={() => { sfx('tap'); setView('stars') }}>
+            <button data-guide="reforge" className={`btn primary sm tb-reforge ${view === 'stars' ? 'on' : ''}`} onClick={e => { sfx('tap'); if (e.shiftKey) requestReforge(); else setView('stars') }} onContextMenu={e => { e.preventDefault(); requestReforge() }}>
               <Icon name="reforge" size={14} />{!mobile && <> {t('reforge.name')}</>} <span className="mono">+{fmt(game.reforgeGain(), nf)}</span>
             </button>
           </Tip>

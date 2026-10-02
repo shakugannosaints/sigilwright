@@ -26,6 +26,20 @@ import '../../src/ui/styles/mobile.css'
 import '../../src/ui/styles/materials.css'
 
 const query = new URLSearchParams(location.search)
+let geometryChanges = 0, inscriptionChanges = 0, analysisJobs = 0, bitmapJobs = 0
+const NativeWorkerForCleanup = window.Worker
+if (query.has('operations')) {
+  window.Worker = class extends NativeWorkerForCleanup {
+    private fixturePath: string
+    constructor(url: string | URL, options?: WorkerOptions) { super(url, options); this.fixturePath = String(url) }
+    postMessage(message: unknown, transferOrOptions: Transferable[] | StructuredSerializeOptions = []) {
+      if (this.fixturePath.includes('analysis.worker')) analysisJobs++
+      if (this.fixturePath.includes('nested.worker')) bitmapJobs++
+      if (Array.isArray(transferOrOptions)) super.postMessage(message, transferOrOptions)
+      else super.postMessage(message, transferOrOptions)
+    }
+  }
+}
 const seeded = new Game(deserialize(checkpoint))
 seeded.state.album = []
 delete seeded.state.flags.ending
@@ -71,6 +85,7 @@ const view = query.get('view') ?? 'studio'
 if (view === 'studio' && query.get('drawing') === 'dense') {
   const pattern = nestedPattern(2, query.has('rays'))
   replaceGame(pattern.g)
+  if (query.has('inscribed')) game.saveDesign(pattern.id, { ...game.state.designs[pattern.id].doc, ins: { text: 'ASTRA 123', layout: 'double' } })
   useUI.getState().openStudio(pattern.id)
 } else if (view === 'studio') useUI.getState().openStudio(works[query.get('drawing') === 'simple' ? 0 : 4].id)
 else if (view !== 'components') useUI.getState().setView(view as View)
@@ -111,4 +126,29 @@ void document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimatio
 })))
 const root = createRoot(document.getElementById('ui')!)
 root.render(view === 'components' ? <Components /> : <FrozenApp />)
+if (query.has('operations')) {
+  const report = document.createElement('aside')
+  report.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:3000;padding:8px;background:#15191d;color:white;font:12px monospace'
+  const start = document.createElement('button'), read = document.createElement('button'), shift = document.createElement('button'), status = document.createElement('output')
+  start.textContent = '开始渲染测量'; read.textContent = '读取渲染统计'; shift.textContent = '模拟 Shift 点击重铸'
+  const writeReport = () => { status.textContent = JSON.stringify({ geometryChanges, inscriptionChanges, analysisJobs, bitmapJobs, view: useUI.getState().view, reforges: game.state.life.reforges, designs: game.state.designOrder.length }) }
+  start.onclick = () => {
+    observer.disconnect()
+    geometryChanges = inscriptionChanges = analysisJobs = bitmapJobs = 0
+    for (const svg of document.querySelectorAll('[data-studio-layer]')) observer.observe(svg, { subtree: true, childList: true, attributes: true, characterData: true })
+    writeReport()
+  }
+  const observer = new MutationObserver(records => {
+    for (const r of records) {
+      const target = r.target instanceof Element ? r.target : r.target.parentElement
+      if (target?.closest('[data-studio-layer="geometry"]')) geometryChanges++
+      if (target?.closest('[data-studio-layer="inscription"]')) inscriptionChanges++
+    }
+  })
+  read.onclick = writeReport
+  shift.onclick = () => { document.querySelector('[data-guide="reforge"]')?.dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true })); writeReport() }
+  status.setAttribute('data-testid', 'operation-report')
+  report.append(start, read, shift, status); document.body.append(report)
+  if (import.meta.hot) import.meta.hot.dispose(() => { observer.disconnect(); report.remove(); window.Worker = NativeWorkerForCleanup })
+}
 if (import.meta.hot) import.meta.hot.dispose(() => { root.unmount(); stopLoop() })

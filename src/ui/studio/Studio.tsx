@@ -7,7 +7,7 @@ import { emptyDoc } from '../../core/sigil/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
-import { isDirty, useStudio } from './studioStore'
+import { isDirty, nextDesignName, useStudio } from './studioStore'
 import { usePreview } from './usePreview'
 import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
@@ -70,6 +70,29 @@ function guideRunning(): boolean {
   return useUI.getState().settings.guide && R.guide.all().some(s => !game.state.guide.done.includes(s.id))
 }
 
+export function deleteStudioDesign(id: string): void {
+  const d = game.state.designs[id]
+  if (!d) return
+  const current = useStudio.getState()
+  useUI.getState().setModal({ kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: current.designId === id && isDirty(current) ? 'studio.delete.body' : 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+    onConfirm: () => {
+      game.deleteDesign(id)
+      if (useStudio.getState().designId === id) { useStudio.getState().load(undefined); useUI.getState().openStudio(undefined) }
+      sfx('delete')
+    },
+  })
+}
+
+export function copyStudioDesign(): void {
+  const s = useStudio.getState()
+  if (!s.doc.shapes.length) return
+  const name = t('studio.copyDesign.name', { name: s.name.trim() || nextDesignName() })
+  const id = game.createDesign(name, s.doc)
+  s.markSaved(id, name)
+  useUI.getState().openStudio(id)
+  sfx('save')
+}
+
 function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
   const [open, setOpen] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
@@ -83,12 +106,17 @@ function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
           {game.state.designOrder.map(id => {
             const d = game.state.designs[id]
             return (
-              <button key={id} className="dm-row" onClick={() => { setOpen(false); onPick(id) }}>
-                <SigilThumb doc={d.doc} analysis={game.analysisFor(id)} size={34} />
-                <span>{d.name}</span>
-              </button>
+              <div key={id} className="dm-item">
+                <button className="dm-row" onClick={() => { setOpen(false); onPick(id) }}>
+                  <SigilThumb doc={d.doc} analysis={game.analysisFor(id)} size={34} />
+                  <span>{d.name}</span>
+                </button>
+                <button className="btn ghost icon" aria-label={t('share.title')} onClick={() => { setOpen(false); useUI.getState().setModal({ kind: 'share', designId: id }) }}><Icon name="share" size={14} /></button>
+                <button className="btn ghost icon danger" aria-label={t('bp.delete.title')} onClick={() => { setOpen(false); deleteStudioDesign(id) }}><Icon name="trash" size={14} /></button>
+              </div>
             )
           })}
+          <button className="dm-row new" onClick={() => { setOpen(false); useUI.getState().setModal({ kind: 'import-design' }) }}><Icon name="import" size={16} /><span>{t('share.import')}</span></button>
         </div>
       )}
     </div>
@@ -168,17 +196,21 @@ export function Studio() {
       if (settings.geometrySound && n > prevSym.current && n >= 2) resonate(Math.min(n, game.stats.get('symCap')))
       prevSym.current = n
     }, 260)
-    // Resonance signs settle once the drawing pauses.
+    return () => window.clearTimeout(id)
+  }, [analysis, settings.geometrySound, pending])
+  // Geometry hints do not need to be rebuilt while writing an inscription.
+  useEffect(() => {
+    if (pending || background) return
+    const shapes = useStudio.getState().doc.shapes
     useStudio.setState({ hints: [] })
     const hid = window.setTimeout(() => {
-      if (background) return
       const doc = useStudio.getState().doc
-      if (doc !== st.doc) return
-      const hints = findResonance(doc, game.ctx(), analysis, { namedFound: nid => (game.state.named[nid] ?? 0) > 0 })
+      if (doc.shapes !== shapes) return
+      const hints = findResonance(doc, game.ctx(), result.geometry, { namedFound: nid => (game.state.named[nid] ?? 0) > 0 })
       useStudio.setState({ hints })
     }, 520)
-    return () => { window.clearTimeout(id); window.clearTimeout(hid) }
-  }, [analysis, settings.geometrySound, pending, background])
+    return () => window.clearTimeout(hid)
+  }, [result.geometry, pending, background])
   useEffect(() => { if (background && !pending && workerHints) useStudio.setState({ hints: workerHints }) }, [background, pending, workerHints])
 
   const onAction = (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => {
@@ -266,6 +298,8 @@ export function Studio() {
             </button>
           </Tip>
           {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
+          <Tip content={t('studio.copyDesign')}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!st.doc.shapes.length} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
+          {exists && <Tip content={t('bp.delete.title')}><button aria-label={t('bp.delete.title')} className="btn ghost icon danger" onClick={() => deleteStudioDesign(st.designId!)}><Icon name="trash" /></button></Tip>}
           <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
             <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={() => saveCurrent()}>
               <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
@@ -277,7 +311,7 @@ export function Studio() {
         <div className="studio-col">
           {st.trial && trialRes && <TrialBar id={st.trial} res={trialRes} />}
           <div className="studio-stage">
-            <StudioCanvas analysis={analysis} fitTick={fitTick} />
+            <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} />
             <Toolbar />
             <ActionBar analysis={analysis} />
             <PropsPanel />

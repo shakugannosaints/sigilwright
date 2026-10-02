@@ -4,6 +4,7 @@ import { Game } from '../src/core/economy/game'
 import { addShape, applyConstruct, cloneDoc, deleteShapes, setGuide, updateShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { deserialize, exportSave, importSave, serialize } from '../src/core/save/save'
+import Decimal from 'break_eternity.js'
 
 const SAVE_KEY = 'sigilwright.save.v1'
 const storage = new Map<string, string>()
@@ -11,6 +12,8 @@ const write = vi.fn((key: string, value: string) => storage.set(key, value))
 let runtime: typeof import('../src/ui/runtime')
 let studio: typeof import('../src/ui/studio/studioStore')
 let ui: typeof import('../src/ui/store')
+let actions: typeof import('../src/ui/studio/Studio')
+let reforge: typeof import('../src/ui/shell/reforge')
 const saved = () => deserialize(storage.get(SAVE_KEY)!)
 const canvas = () => studio.useStudio.getState()
 const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.7, rot: 0 }).doc
@@ -20,6 +23,8 @@ beforeAll(async () => {
   runtime = await import('../src/ui/runtime')
   studio = await import('../src/ui/studio/studioStore')
   ui = await import('../src/ui/store')
+  actions = await import('../src/ui/studio/Studio')
+  reforge = await import('../src/ui/shell/reforge')
 })
 beforeEach(() => {
   runtime.replaceGame(new Game())
@@ -28,6 +33,91 @@ beforeEach(() => {
   write.mockClear()
 })
 afterAll(() => { vi.unstubAllGlobals() })
+
+describe('editor design management and reforge shortcut', () => {
+  it('deletes the current design and all its instances only after confirmation', () => {
+    const id = runtime.game.createDesign('原阵', triangle())
+    runtime.game.setBlueprint({ nodes: [{ id: 'placed', type: 'sigil', design: id, x: 0, y: 0 }], links: [] })
+    canvas().load(id)
+    canvas().commit({ ...canvas().doc, ins: { text: 'ABC' } })
+    actions.deleteStudioDesign(id)
+    expect(runtime.game.state.designs[id]).toBeDefined()
+    expect(canvas().doc.ins?.text).toBe('ABC')
+    const modal = ui.useUI.getState().modal
+    expect(modal?.kind).toBe('confirm')
+    if (modal?.kind !== 'confirm') throw new Error('Missing confirmation')
+    expect(modal.bodyKey).toBe('studio.delete.body')
+    modal.onConfirm()
+    expect(runtime.game.state.designs[id]).toBeUndefined()
+    expect(runtime.game.state.blueprint.nodes).toEqual([])
+    expect(canvas().designId).toBeUndefined()
+    expect(canvas().doc.shapes).toEqual([])
+    expect(canvas().undo).toEqual([])
+    expect(ui.useUI.getState().view).toBe('studio')
+    expect(saved().studioDraft?.designId).toBeUndefined()
+  })
+  it('deleting a library design preserves the other design being edited', () => {
+    const current = runtime.game.createDesign('正在编辑', triangle())
+    const other = runtime.game.createDesign('待删', triangle())
+    canvas().load(current)
+    canvas().commit({ ...canvas().doc, ins: { text: 'XYZ' } })
+    const doc = canvas().doc
+    actions.deleteStudioDesign(other)
+    const modal = ui.useUI.getState().modal
+    if (modal?.kind !== 'confirm') throw new Error('Missing confirmation')
+    modal.onConfirm()
+    expect(canvas().doc).toBe(doc)
+    expect(canvas().designId).toBe(current)
+  })
+  it('copies the complete latest draft and keeps the original saved design', () => {
+    const original = runtime.game.createDesign('原阵', triangle())
+    canvas().load(original)
+    canvas().commit({ ...canvas().doc, ins: { text: 'ABC' } })
+    actions.copyStudioDesign()
+    const copy = canvas().designId!
+    expect(copy).not.toBe(original)
+    expect(runtime.game.state.designs[copy].doc.ins?.text).toBe('ABC')
+    expect(runtime.game.state.designs[original].doc.ins).toBeUndefined()
+    expect(studio.isDirty(canvas())).toBe(false)
+    expect(ui.useUI.getState().studioDesign).toBe(copy)
+  })
+  it('preserves the geometry array through inscription input, commit, undo and redo', () => {
+    canvas().commit(triangle())
+    const shapes = canvas().doc.shapes
+    canvas().snapshot()
+    for (const text of ['A', 'AB', 'ABC']) {
+      canvas().live({ ...canvas().doc, ins: { text } }, true)
+      expect(canvas().doc.shapes).toBe(shapes)
+    }
+    canvas().commit(canvas().doc)
+    expect(canvas().doc.shapes).toBe(shapes)
+    canvas().undoAct()
+    expect(canvas().doc.shapes).toBe(shapes)
+    expect(canvas().doc.ins).toBeUndefined()
+    canvas().redoAct()
+    expect(canvas().doc.shapes).toBe(shapes)
+    expect(canvas().doc.ins?.text).toBe('ABC')
+  })
+  it('reforges through standard confirmation and stays in the blueprint', () => {
+    runtime.game.state.run.manaTotal = new Decimal(1e8)
+    ui.useUI.setState({ view: 'blueprint' })
+    const gain = runtime.game.reforgeGain()
+    const before = runtime.game.state.res.stardust
+    reforge.requestReforge()
+    expect(runtime.game.state.life.reforges).toBe(0)
+    const modal = ui.useUI.getState().modal
+    if (modal?.kind !== 'confirm') throw new Error('Missing confirmation')
+    expect(modal.titleKey).toBe('reforge.confirm.title')
+    modal.onConfirm()
+    expect(runtime.game.state.res.stardust.eq(before.add(gain))).toBe(true)
+    expect(runtime.game.state.life.reforges).toBe(1)
+    expect(ui.useUI.getState().view).toBe('blueprint')
+  })
+  it('does not open a reset confirmation before reforge is available', () => {
+    reforge.requestReforge()
+    expect(ui.useUI.getState().modal).toBeNull()
+  })
+})
 
 describe('quiet per-operation draft saves', () => {
   it('writes every drawing operation immediately, including bindings, guides and numbering', () => {

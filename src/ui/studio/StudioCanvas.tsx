@@ -59,7 +59,7 @@ const starVariantNow = (v: { n: number; k: number }) => {
   return c && !game.isUnlocked('prim', c.part) ? { n: 5, k: 2 } : v
 }
 
-export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; fitTick: number }) {
+export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick }: { analysis: SigilAnalysis; inscriptionAnalysis?: SigilAnalysis; fitTick: number }) {
   const st = useStudio()
   const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape, showLabels } = st
   const wrap = useRef<HTMLDivElement>(null)
@@ -105,10 +105,10 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   const rayFade: RayFade = { from: fadeFrom, span: Math.min(STUDIO_RAY_FADE.span, Math.max(0.15, edgeR - 0.02 - fadeFrom)) }
   const px = (n: number) => n / base
 
-  const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc])
+  const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc.shapes])
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const selectedIds = useMemo(() => new Set(selection), [selection])
-  const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc, geoms, st.snap])
+  const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc.shapes, geoms, st.snap])
   const junctionDots = useMemo(() => {
     const paths = ['', '']
     const dense = analysis.features.points.length > 2000
@@ -148,7 +148,7 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   const geomById = useMemo(() => new Map(geoms.map(x => [x.s.id, x.g])), [geoms])
   const reveal = useStudio(s => s.reveal)
   const reduceMotion = useUI(s => s.settings.reduceMotion)
-  const revealT = useMemo(() => (reveal && !reduceMotion ? revealTargets(analysis, reveal, doc.shapes.map(x => x.id)) : undefined), [reveal, reduceMotion, analysis, doc])
+  const revealT = useMemo(() => (reveal && !reduceMotion ? revealTargets(analysis, reveal, doc.shapes.map(x => x.id)) : undefined), [reveal, reduceMotion, analysis, doc.shapes])
   const lastClick = useRef<{ x: number; y: number } | null>(null)
   const [pickInfo, setPickInfo] = useState<{ text: string; x: number; y: number; n: number } | null>(null)
   useEffect(() => { if (!pickInfo) return; const id = setTimeout(() => setPickInfo(null), 1400); return () => clearTimeout(id) }, [pickInfo])
@@ -495,11 +495,12 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
   const cursorStyle = gesture?.kind === 'pan' || gesture?.kind === 'xform' ? 'grabbing' : tool !== 'select' ? 'crosshair' : hoverShape ? 'pointer' : 'default'
   const sw = 1 // non-scaling stroke width baseline
 
-  return (
-    <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>
-      {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
-      <svg width={size.w} height={size.h} data-longpress="off" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-        onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={onWheel}>
+  const drawingEvents = useRef({ onDown, onMove, onUp, onWheel })
+  drawingEvents.current = { onDown, onMove, onUp, onWheel }
+  // Markup and nested bitmap jobs depend on geometry and interaction, not inscription text.
+  const drawing = useMemo(() => (
+      <svg data-studio-layer="geometry" width={size.w} height={size.h} data-longpress="off" onPointerDown={e => drawingEvents.current.onDown(e)} onPointerMove={e => drawingEvents.current.onMove(e)} onPointerUp={e => drawingEvents.current.onUp(e)} onPointerCancel={e => drawingEvents.current.onUp(e)}
+        onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={e => drawingEvents.current.onWheel(e)}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* polar grid */}
           <g stroke="var(--text-0)" strokeOpacity={A.gridOpacity} strokeWidth={sw}>
@@ -539,8 +540,6 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           ))}
           {/* ward */}
           <circle r={1} stroke="var(--gold)" strokeOpacity={highlight.set.has('ward') ? 1 : A.wardOpacity} strokeWidth={A.wardStroke} vectorEffect="non-scaling-stroke" />
-          {/* ring inscription */}
-          {st.doc.ins?.text && <InscriptionRing spec={st.doc.ins} counted={analysis.ins?.counted ?? 0} rite={st.insRite} stroke={1.1} />}
           {/* first-time ghost */}
           {firstTime && tool === 'tri' && !gesture && (
             <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />
@@ -669,6 +668,17 @@ export function StudioCanvas({ analysis, fitTick }: { analysis: SigilAnalysis; f
           })()}
         </g>
       </svg>
+  ), [doc.shapes, analysis, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview,
+    focusRule, focusShapes, hoverShape, showLabels, st.snap, st.symN, st.designId,
+    st.starVariant, st.curveVariant, st.subDid, reveal, reduceMotion, cursor, gesture, firstTime, snapKey])
+
+  return (
+    <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>
+      {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
+      {drawing}
+      {doc.ins?.text && <svg className="studio-inscription-layer" data-studio-layer="inscription" width={size.w} height={size.h} aria-hidden="true">
+        <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`}><InscriptionRing spec={doc.ins} counted={inscriptionAnalysis.ins?.counted ?? 0} rite={st.insRite} stroke={1.1} /></g>
+      </svg>}
       {cursor && (
         <div className="coord-readout mono">
           x {cursor.world.x.toFixed(3)}  y {cursor.world.y.toFixed(3)}  r {Math.hypot(cursor.world.x, cursor.world.y).toFixed(3)}

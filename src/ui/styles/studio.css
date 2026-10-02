@@ -19,6 +19,10 @@
 .studio-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; }
 .studio-canvas { position: absolute; inset: 0; }
 .studio-canvas svg { display: block; touch-action: none; }
+.studio-inscription-layer { position: absolute; inset: 0; pointer-events: none; }
+.dm-item { display: flex; align-items: center; min-width: 0; }
+.dm-item .dm-row { flex: 1; min-width: 0; }
+.dm-item .dm-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .design-menu { position: relative; }
 .dm-pop { position: absolute; top: 34px; left: 0; z-index: 40; width: 250px; max-height: 360px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }

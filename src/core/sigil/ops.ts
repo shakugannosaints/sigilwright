@@ -29,12 +29,14 @@ export function sameDoc(a: SigilDoc, b: SigilDoc): boolean {
  */
 export function shareDoc(base: SigilDoc, next: SigilDoc): SigilDoc {
   if (base === next) return base
+  if (base.shapes === next.shapes) return sameDoc(base, next) ? base : next
   const byId = new Map(base.shapes.map(s => [s.id, s]))
   const shapes = next.shapes.map(s => {
     const old = byId.get(s.id)
     return old && sameShape(old, s) ? old : s
   })
-  const shared = { ...next, shapes, ...(sameIns(base, next) && base.ins ? { ins: base.ins } : {}) }
+  const sameShapes = shapes.length === base.shapes.length && shapes.every((s, i) => s === base.shapes[i])
+  const shared = { ...next, shapes: sameShapes ? base.shapes : shapes, ...(sameIns(base, next) && base.ins ? { ins: base.ins } : {}) }
   return sameDoc(base, shared) ? base : shared
 }
 

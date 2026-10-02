@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import '../src/content'
+import { R } from '../src/core/registry'
+import { BAL } from '../src/content/economy/balance'
+import { analyze, defaultContext } from '../src/core/sigil/analyze'
+import { settleInscription } from '../src/core/sigil/inscription-settle'
+import { addShape } from '../src/core/sigil/ops'
+import { ELEMENTS, emptyDoc, type AnalyzeContext, type ElementId, type SigilDoc } from '../src/core/sigil/types'
+import { packPreview, unpackPreview } from '../src/ui/studio/preview'
+
+const ins = { slots: 36, cap: 3, a: BAL.inscription.a, p: BAL.inscription.p, capRatio: BAL.inscription.capRatio }
+const ctx = defaultContext({ wardTier: 6, capacity: 2000, precision: .005, symCap: 40, ins })
+const shape = (d: SigilDoc, prim: string, p: Record<string, number>) => addShape(d, prim, p).doc
+const amp = shape(shape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .5 }), 'circle', { cx: 0, cy: 0, r: .7 })
+let fusion = shape(shape(emptyDoc(), 'circle', { cx: -.25, cy: 0, r: .5 }), 'circle', { cx: .25, cy: 0, r: .5 })
+fusion = shape(shape(fusion, 'tri', { cx: -.45, cy: 0, R: .18, rot: Math.PI / 2 }), 'square', { cx: .45, cy: 0, R: .18, rot: Math.PI / 2 })
+
+function equivalent(doc: SigilDoc, context: AnalyzeContext, text: string, worker = false) {
+  const geometry = analyze(doc, context)
+  const base = worker ? unpackPreview(structuredClone(packPreview(1, geometry))) : geometry
+  const applied = [...base.features.applied]
+  const result = settleInscription(base, { ...doc, ins: { text } }, context)
+  const expected = analyze({ ...doc, ins: { text } }, context)
+  for (const key of ['output', 'total', 'm', 'capacity', 'eta', 'geometricFour', 'ins', 'lines', 'unknown', 'pending', 'cores', 'named'] as const) {
+    expect(result[key], key).toEqual(expected[key])
+  }
+  expect(result.features.points).toBe(base.features.points)
+  expect([...base.features.applied]).toEqual(applied)
+}
+
+describe('inscription settlement reuses geometry without changing scoring', () => {
+  for (const [name, doc] of [['generator', R.named.get('named.hexagram')!.sample!()], ['amplifier', amp], ['confluence', fusion]] as const) {
+    it(`${name}: every house, grammar and over-capacity results equal full analysis`, () => {
+      for (const capacity of [2000, .2]) for (const text of ['ABC DEF GHI KLM NOP QRS TUV XYZ', 'ABCABCABCABC', 'XYZXYZ', 'TUVTUV', '', '…']) {
+        equivalent(doc, { ...ctx, capacity }, text)
+      }
+    })
+    it(`${name}: worker transfer and undiscovered rules keep the same result`, () => {
+      equivalent(doc, { ...ctx, capacity: .2, ruleState: id => id.startsWith('ins.') || id === 'dv.confluence' ? 'unknown' : 'mastered' }, 'ABC DEF GHI KLM NOP QRS TUV XYZ', true)
+    })
+  }
+  it('keeps locked inscriptions inert', () => {
+    equivalent(fusion, { ...ctx, ins: undefined }, 'XYZABC')
+  })
+  it('settles imported cores once, without multiplying parent globals twice', () => {
+    const sub: AnalyzeContext['sub'] = () => ({ output: Object.fromEntries(ELEMENTS.map(e => [e, e === 'fire' ? 8 : 0])) as Record<ElementId, number>, total: 8, load: 3, expandedLoad: 3, sym: 1 })
+    const doc = shape(amp, 'sub', { cx: 0, cy: 0, r: .3, rot: 0, did: 1 })
+    equivalent(doc, { ...ctx, sub, capacity: .2 }, 'XYZABC', true)
+  })
+})
