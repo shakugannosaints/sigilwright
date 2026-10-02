@@ -1,0 +1,44 @@
+{
+  "desktop1": {
+    "dpr": 1,
+    "stage": {
+      "bottom": 768,
+      "height": 668,
+      "left": 0,
+      "right": 1054,
+      "top": 100,
+      "width": 1054,
+      "x": 0,
+      "y": 100
+    },
+    "state": "<g data-nested-renderer=\"worker\" data-state=\"ready\" data-paint-ms=\"665.40\" data-paint-paths=\"37436\" data-pixels=\"704072\" transform=\"translate(-1.8783860849729113 1.1904761904761905) scale(0.0035642999714856002 -0.0035642"
+  },
+  "desktop2": {
+    "dpr": 2,
+    "stage": {
+      "bottom": 768,
+      "height": 668,
+      "left": 0,
+      "right": 1054,
+      "top": 100,
+      "width": 1054,
+      "x": 0,
+      "y": 100
+    },
+    "state": "<g data-nested-renderer=\"worker\" data-state=\"ready\" data-paint-ms=\"1172.70\" data-paint-paths=\"26214\" data-pixels=\"2816288\" transform=\"translate(-1.8783860849729113 1.1904761904761905) scale(0.0035642999714856002 -0.00356"
+  },
+  "mobile2": {
+    "dpr": 2,
+    "stage": {
+      "bottom": 790,
+      "height": 664,
+      "left": 0,
+      "right": 390,
+      "top": 126,
+      "width": 390,
+      "x": 0,
+      "y": 126
+    },
+    "state": "<g data-nested-renderer=\"worker\" data-state=\"ready\" data-paint-ms=\"491.50\" data-paint-paths=\"26068\" data-pixels=\"1035840\" transform=\"translate(-1.1904761904761907 2.026862026862027) scale(0.006105006105006106 -0.00610500"
+  }
+}

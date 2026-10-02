@@ -1,0 +1,118 @@
+[
+  {
+    "mode": "legacy",
+    "motion": "edit",
+    "settleMs": 308.20000000298023,
+    "frames": {
+      "count": 119,
+      "median": 16.69999999999709,
+      "p95": 19.599999999998545,
+      "max": 20.30000000000291
+    },
+    "handlerMs": {
+      "count": 120,
+      "median": 2,
+      "p95": 2.8999999910593033,
+      "max": 3.5
+    },
+    "longTasks": [],
+    "missingImageFrames": 0,
+    "refineMs": 0.8999999910593033,
+    "ready": true,
+    "heapBefore": 31590944,
+    "heapAfter": 35210434,
+    "dpr": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "retainedPixels": null
+  },
+  {
+    "mode": "current",
+    "motion": "edit",
+    "settleMs": 402.8999999910593,
+    "frames": {
+      "count": 119,
+      "median": 16.69999999999709,
+      "p95": 16.90000000000873,
+      "max": 20.40000000000873
+    },
+    "handlerMs": {
+      "count": 120,
+      "median": 1.7000000029802322,
+      "p95": 2.1000000089406967,
+      "max": 2.6000000089406967
+    },
+    "longTasks": [],
+    "missingImageFrames": 0,
+    "refineMs": 403.29999999701977,
+    "ready": true,
+    "heapBefore": 36141923,
+    "heapAfter": 32469056,
+    "dpr": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "retainedPixels": "545600"
+  },
+  {
+    "mode": "legacy",
+    "motion": "camera",
+    "settleMs": 100.29999999701977,
+    "frames": {
+      "count": 119,
+      "median": 16.699999999982538,
+      "p95": 16.79999999998836,
+      "max": 16.800000000017462
+    },
+    "handlerMs": {
+      "count": 120,
+      "median": 1.7000000029802322,
+      "p95": 2.3999999910593033,
+      "max": 2.7999999970197678
+    },
+    "longTasks": [],
+    "missingImageFrames": 0,
+    "refineMs": 0.5999999940395355,
+    "ready": true,
+    "heapBefore": 33218435,
+    "heapAfter": 33026776,
+    "dpr": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "retainedPixels": null
+  },
+  {
+    "mode": "current",
+    "motion": "camera",
+    "settleMs": 505.29999999701977,
+    "frames": {
+      "count": 119,
+      "median": 16.70000000001164,
+      "p95": 20.300000000017462,
+      "max": 20.400000000023283
+    },
+    "handlerMs": {
+      "count": 120,
+      "median": 1.300000011920929,
+      "p95": 1.699999988079071,
+      "max": 1.8999999910593033
+    },
+    "longTasks": [],
+    "missingImageFrames": 0,
+    "refineMs": 405.20000000298023,
+    "ready": true,
+    "heapBefore": 34108191,
+    "heapAfter": 33611349,
+    "dpr": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "retainedPixels": "545600"
+  }
+]

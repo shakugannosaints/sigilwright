@@ -1,0 +1,140 @@
+[
+  {
+    "id": "studio",
+    "before": 37,
+    "after": 37,
+    "diffs": []
+  },
+  {
+    "id": "title",
+    "before": 10,
+    "after": 10,
+    "diffs": []
+  },
+  {
+    "id": "blueprint",
+    "before": 257,
+    "after": 257,
+    "diffs": []
+  },
+  {
+    "id": "ley",
+    "before": 19,
+    "after": 19,
+    "diffs": []
+  },
+  {
+    "id": "stars",
+    "before": 20,
+    "after": 20,
+    "diffs": []
+  },
+  {
+    "id": "codex",
+    "before": 82,
+    "after": 82,
+    "diffs": []
+  },
+  {
+    "id": "album",
+    "before": 69,
+    "after": 69,
+    "diffs": []
+  },
+  {
+    "id": "components",
+    "before": 7,
+    "after": 7,
+    "diffs": []
+  },
+  {
+    "id": "settings",
+    "before": 285,
+    "after": 285,
+    "diffs": []
+  },
+  {
+    "id": "title-1920",
+    "before": 10,
+    "after": 10,
+    "diffs": []
+  },
+  {
+    "id": "studio-1920",
+    "before": 43,
+    "after": 43,
+    "diffs": []
+  },
+  {
+    "id": "blueprint-1920",
+    "before": 257,
+    "after": 257,
+    "diffs": []
+  },
+  {
+    "id": "title-mobile",
+    "before": 10,
+    "after": 10,
+    "diffs": []
+  },
+  {
+    "id": "studio-mobile",
+    "before": 31,
+    "after": 31,
+    "diffs": []
+  },
+  {
+    "id": "blueprint-mobile",
+    "before": 30,
+    "after": 30,
+    "diffs": []
+  },
+  {
+    "id": "ley-mobile",
+    "before": 16,
+    "after": 16,
+    "diffs": []
+  },
+  {
+    "id": "stars-mobile",
+    "before": 21,
+    "after": 21,
+    "diffs": []
+  },
+  {
+    "id": "codex-mobile",
+    "before": 84,
+    "after": 84,
+    "diffs": []
+  },
+  {
+    "id": "album-mobile",
+    "before": 24,
+    "after": 24,
+    "diffs": []
+  },
+  {
+    "id": "settings-mobile",
+    "before": 58,
+    "after": 58,
+    "diffs": []
+  },
+  {
+    "id": "studio-125",
+    "before": 38,
+    "after": 38,
+    "diffs": []
+  },
+  {
+    "id": "blueprint-125",
+    "before": 258,
+    "after": 258,
+    "diffs": []
+  },
+  {
+    "id": "blueprint-fit",
+    "before": 257,
+    "after": 257,
+    "diffs": []
+  }
+]

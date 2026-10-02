@@ -1,0 +1,40 @@
+{
+  "original": {
+    "empty": 76825,
+    "meanAlpha": 0.35723786613410796,
+    "edgeContrast": 0.0128425303888191,
+    "ms": 286.79999999701977
+  },
+  "bitmap": {
+    "empty": 74903,
+    "meanAlpha": 0.35699452311788915,
+    "edgeContrast": 0.008807690207002021,
+    "ms": 1270.3999999910593
+  },
+  "direct": {
+    "empty": 76937,
+    "meanAlpha": 0.3562751755022997,
+    "edgeContrast": 0.014012993002834064,
+    "paths": 24892,
+    "culled": 0,
+    "tiles": 1,
+    "pixels": 129600,
+    "ms": 287.5,
+    "totalMs": 313.79999999701977
+  },
+  "compare": {
+    "meanAlphaError": 0.0009626906318082606,
+    "retainedEdgeContrast": 1.0911395635110965,
+    "oldRetainedEdgeContrast": 0.6858220257489233
+  },
+  "frames": {
+    "count": 8,
+    "p95": 183.60000000000014,
+    "max": 183.60000000000014,
+    "longTasks": []
+  },
+  "heapBefore": 61897443,
+  "heapAfter": 66932803,
+  "dpr": 1,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法阵工学 · 外观验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7e7e3;color:#242522;font:15px/1.7 system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:36px 24px}h1{font-size:28px;margin:0 0 8px}p{margin:8px 0 20px}a{color:#265c55}nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:22px}select{font:inherit;padding:6px 14px}#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}figure{margin:0;background:#f8f8f4;padding:12px;border:1px solid #c1c2bb}figure.phone img{max-height:760px;width:auto;max-width:100%;margin:auto}img{display:block;width:100%;height:auto}figcaption{padding:10px 4px 2px}small{color:#5c5e57}.wide{grid-column:1/-1}figure[hidden]{display:none}@media(max-width:800px){#gallery{grid-template-columns:1fr}main{padding:20px 12px}}
+</style>
+<main>
+<h1>法阵工学 · 暗色精密工坊</h1>
+<p>真实应用截图。保留现有布局与交互，改造材料、配色、字标、徽记、控件和法阵绘图。工程验收完成，玩家反馈待收集。</p>
+<nav><a href="README.md">验收记录与数据</a><a href="player-comparison.html">匿名 A/B 对照</a><a href="player-comparison.zip" download>下载玩家对照包</a><a href="../../design/workshop-art-maintenance.md">美术维护规范</a></nav>
+<p><label>画面筛选 <select id="filter"><option value="all">全部</option><option value="main">主要画面</option><option value="mobile">手机与缩放</option><option value="state">内容与控件状态</option><option value="quality">复杂子阵</option></select></label> <small>点击图片查看原尺寸。</small></p>
+<div id="gallery"></div>
+</main>
+<script>
+const items = [
+ ['studio','阵图工坊 · 石墨刻绘台','main'],['blueprint-fit','地脉蓝图 · 器件与导线','main'],['title','标题 · 工坊厂牌与技术公报','main'],['ley','阵位图 · 测绘盘','main'],['stars-partial','星图 · 刻盘与不同星位状态','main'],['codex','阵律典 · 研究索引','main'],['album-collected','图录 · 藏匣与收录印','main'],['settings','设置 · 仪器附属面板','main'],
+ ['studio-mobile','工坊 · 390 × 844','mobile'],['blueprint-mobile','蓝图 · 390 × 844','mobile'],['title-mobile','标题 · 390 × 844','mobile'],['ley-mobile','阵位图 · 390 × 844','mobile'],['stars-mobile','星图 · 390 × 844','mobile'],['codex-mobile','阵律典 · 390 × 844','mobile'],['album-mobile','图录 · 390 × 844','mobile'],['settings-mobile','设置 · 390 × 844','mobile'],['studio-mobile-sheet','工坊抽屉展开','mobile'],['studio-125','工坊 · 125% 界面缩放','mobile'],['blueprint-125','蓝图 · 125% 界面缩放','mobile'],
+ ['blueprint-empty','蓝图空状态','state'],['studio-simple','简单阵','state'],['studio-inscribed','铭文阵','state'],['codex-rules','阵律档案','state'],['codex-techniques','手法记录','state'],['codex-atlas','作品图谱','state'],['codex-trials','试炼记录','state'],['components-focus','组件与徽记 · 输入焦点／禁用／错误','state'],['components-pressed','按钮悬停／按下／键盘焦点状态板','state'],
+ ['no-rays','原 SVG / 旧位图 / 新 Worker · 密集嵌套','quality'],['rays','原 SVG / 旧位图 / 新 Worker · 射线淡出','quality'],['studio-dense-rays','真实工坊 · 密集射线阵','quality'],['studio-dense-dpr2','真实工坊 · DPR 2','quality'],['studio-dense-mobile-dpr2','手机密集阵 · DPR 2','quality']
+];
+const gallery=document.querySelector('#gallery');
+for(const [id,label,group] of items){const f=document.createElement('figure');f.dataset.group=group;if(id.includes('mobile'))f.className='phone';const a=document.createElement('a');a.href='views/'+id+'.webp';a.target='_blank';const img=document.createElement('img');img.src=a.href;img.alt=label;img.loading='lazy';a.append(img);const caption=document.createElement('figcaption');caption.textContent=label;f.append(a,caption);gallery.append(f);}
+document.querySelector('#filter').onchange=e=>{for(const f of gallery.children)f.hidden=e.target.value!=='all'&&f.dataset.group!==e.target.value;};
+</script></html>
