@@ -1,4 +1,4 @@
-import { createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { useState } from 'react'
 import { addShape, moveShapes } from '../../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
@@ -36,9 +36,9 @@ function Fixture() {
   const [status, setStatus] = useState('等待诊断')
   const [busy, setBusy] = useState(false)
   const [samples, setSamples] = useState<Sample[]>([])
-  const run = async (scenario: 'nested-edit' | 'threshold' | 'panel-edit' | 'plain-edit') => {
+  const run = async (scenario: 'nested-edit' | 'nested-transform' | 'threshold' | 'panel-edit' | 'plain-edit') => {
     setBusy(true)
-    const start: SigilDoc = scenario === 'nested-edit' ? nested : scenario === 'plain-edit' ? triangle() : threshold
+    const start: SigilDoc = scenario.startsWith('nested-') ? nested : scenario === 'plain-edit' ? triangle() : threshold
     useStudio.getState().live(start)
     await pause(800)
     const rows: Sample[] = [], began = performance.now()
@@ -47,7 +47,7 @@ function Fixture() {
       const probe = document.getElementById('probe')!
       rows.push({ time: Math.round(performance.now() - began), images: document.querySelectorAll('.studio-canvas image').length,
         cores: Number(probe.dataset.cores), pending: probe.dataset.pending === 'true', analysisShapes: Number(probe.dataset.shapes),
-        placeholders: document.querySelectorAll('.studio-analysis [role="status"]').length })
+        placeholders: document.querySelectorAll('.studio-analysis .an-head[role="status"]').length })
       if (running) requestAnimationFrame(frame)
     }
     requestAnimationFrame(frame)
@@ -59,7 +59,9 @@ function Fixture() {
         for (let i = 0; i < 10; i++) { useStudio.getState().live(moveShapes(background, [background.shapes[0].id], { x: .01 * i, y: 0 })); await pause(50) }
       }
     } else for (let i = 1; i <= 10; i++) {
-      useStudio.getState().live(moveShapes(start, [start.shapes[0].id], { x: .01 * i, y: 0 }))
+      useStudio.getState().live(scenario === 'nested-transform' ? { ...start, shapes: start.shapes.map(s => s.prim === 'sub'
+        ? { ...s, p: { ...s.p, cx: .2 + .01 * i, r: .5 + .01 * i, rot: .1 * i } } : s) }
+        : moveShapes(start, [start.shapes[0].id], { x: .01 * i, y: 0 }))
       await pause(50)
     }
     await pause(800)
@@ -67,12 +69,14 @@ function Fixture() {
     setSamples(rows)
     setStatus(JSON.stringify({ scenario, frames: rows.length, missingImages: rows.filter(r => r.images === 0).length,
       emptyAnalysis: rows.filter(r => r.analysisShapes === 0).length, pendingFrames: rows.filter(r => r.pending).length,
-      placeholderFrames: rows.filter(r => r.placeholders > 0).length, final: rows.at(-1) }))
+      placeholderFrames: rows.filter(r => r.placeholders > 0).length, final: rows.at(-1),
+      referenceTransform: document.querySelector('.studio-canvas image')?.parentElement?.getAttribute('transform') }))
     setBusy(false)
   }
   return <main style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
     <header style={{ padding: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {(['nested-edit', 'threshold', 'panel-edit', 'plain-edit'] as const).map(s => <button className="btn sm" disabled={busy} key={s} onClick={() => void run(s)}>{s}</button>)}
+      {(['nested-edit', 'nested-transform', 'threshold', 'panel-edit', 'plain-edit'] as const).map(s => <button className="btn sm" disabled={busy} key={s} onClick={() => void run(s)}>{s}</button>)}
+      <button className="btn sm" disabled={busy} onClick={() => { useStudio.getState().live(triangle()); setStatus('已删除子阵') }}>删除子阵</button>
       <output data-testid="result">{status}</output>
     </header>
     <div id="probe" data-pending={result.pending} data-cores={result.analysis.cores.length} data-shapes={result.analysis.features.shapes.length} />
@@ -82,4 +86,6 @@ function Fixture() {
     <details><summary>逐帧记录</summary><pre data-testid="samples">{JSON.stringify(samples)}</pre></details>
   </main>
 }
-createRoot(document.getElementById('root')!).render(<Fixture />)
+const root = (import.meta.hot?.data.root as Root | undefined) ?? createRoot(document.getElementById('root')!)
+if (import.meta.hot) import.meta.hot.data.root = root
+root.render(<Fixture />)

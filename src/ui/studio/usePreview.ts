@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { serialize } from '../../core/save/save'
 import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type AnalyzeContext, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { game } from '../runtime'
+import { useUI } from '../store'
 import { unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
 
-interface Desired { doc: SigilDoc; ctx: AnalyzeContext; version: string; selfId?: string; trial?: string }
+interface Desired { doc: SigilDoc; ctx: AnalyzeContext; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
 
 function substantial(doc: SigilDoc): boolean {
@@ -26,7 +27,8 @@ function substantial(doc: SigilDoc): boolean {
 /** One background job plus the latest desired document; mouse moves never build a job queue. */
 export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
   const ctx = game.ctx(), version = game.designsKey()
-  const desired = useMemo(() => ({ doc, selfId, trial, ctx, version }), [doc, selfId, trial, ctx, version])
+  const epoch = useUI(s => s.studioNonce)
+  const desired = useMemo(() => ({ doc, selfId, trial, ctx, version, epoch }), [doc, selfId, trial, ctx, version, epoch])
   const background = useMemo(() => substantial(doc), [doc, version])
   const latest = useRef(desired); latest.current = desired
   const [settled, setSettled] = useState<Settled>()
@@ -37,6 +39,14 @@ export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
     return { analysis: res?.a ?? game.analyzeDoc(doc, selfId), trial: res }
   }, [background, desired])
   const empty = useMemo(() => game.analyzeDoc(emptyDoc()), [ctx])
+  const previous = useRef<{ desired: Desired; analysis: SigilAnalysis; game: typeof game } | undefined>(undefined)
+  const complete = synchronous?.analysis ?? (settled?.desired === desired ? settled.analysis : undefined)
+  useLayoutEffect(() => {
+    if (complete) previous.current = { desired, analysis: complete, game }
+  }, [complete, desired])
+  const old = previous.current
+  const retained = old?.game === game && old.desired.selfId === selfId && old.desired.trial === trial
+    && old.desired.epoch === epoch && doc.shapes.length > 0 ? old.analysis : undefined
   const submit = useRef<() => void>(() => {})
 
   useEffect(() => {
@@ -100,6 +110,6 @@ export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
     return () => window.clearTimeout(state.timer)
   }, [background, desired])
   const pending = background && settled?.desired !== desired
-  return { analysis: synchronous?.analysis ?? settled?.analysis ?? empty,
+  return { analysis: complete ?? retained ?? empty,
     trial: background ? (!pending ? settled?.trial : undefined) : synchronous?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending ? settled?.hints : undefined }
 }

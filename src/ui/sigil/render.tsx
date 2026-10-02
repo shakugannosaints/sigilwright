@@ -5,7 +5,7 @@ import { R } from '../../core/registry'
 import { ELEMENTS, type Curve, type FeatureShape, type ShapeDef, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 import { buildNestedDrawing, type NestedUse } from './nested'
-import { bitmapIdentity, cachedBitmap, keepBitmap, nestedLayerBitmap, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
+import { bitmapIdentity, cachedBitmap, keepBitmap, nestedBitmaps, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
@@ -127,23 +127,32 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
   const plan = useMemo(() => buildNestedDrawing(shapes, designLookup, selfId ? [selfId] : []), [shapes, selfId, version])
   const css = typeof document === 'undefined' ? undefined : getComputedStyle(document.documentElement)
   const colors = new Map([['--gold', css?.getPropertyValue('--gold').trim() ?? '']])
-  const key = JSON.stringify(['studio', bitmapIdentity(shapes), selfId, version, ppu, [...colors]])
-  const [loaded, setLoaded] = useState<{ key: string; bitmap: Bitmap }>()
+  // Position and rotation are live SVG transforms, not raster content. Ordinary
+  // shapes cannot invalidate these images, and zoom/scale keeps the last pixels.
+  const key = JSON.stringify(['studio', selfId, version, ppu, [...colors],
+    plan.roots.map(n => [n.id, n.ref, n.r]), plan.definitions.map(d => [d.key, bitmapIdentity(d.doc)])])
+  const [loaded, setLoaded] = useState<{ selfId?: string; layers: { n: NestedUse; bitmap: Bitmap }[] }>()
   useEffect(() => {
     const abort = new AbortController()
     const timer = window.setTimeout(() => {
-      const hit = cachedBitmap(key)
-      if (hit) { setLoaded({ key, bitmap: hit }); return }
-      void nestedLayerBitmap(plan, colors, { ppu, opacity: 0.55, version, signal: abort.signal })
-        .then(bitmap => { if (bitmap && !abort.signal.aborted) { keepBitmap(key, bitmap); setLoaded({ key, bitmap }) } })
+      void nestedBitmaps(plan, colors, { ppu, opacity: 0.55, version, signal: abort.signal })
+        .then(layers => { if (!abort.signal.aborted) setLoaded({ selfId, layers }) })
         .catch(error => { if (!abort.signal.aborted) console.warn('[preview] nested bitmap', error) })
     }, 60)
     return () => { window.clearTimeout(timer); abort.abort() }
-    // The key covers colours, resolution, revisions and every instance transform.
+    // The key covers content and resolution; live transforms do not restart work.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, plan])
-  const bitmap = loaded?.key === key ? loaded.bitmap : cachedBitmap(key)
-  return bitmap ? <image href={bitmap.href} x={-bitmap.span} y={-bitmap.span} width={2 * bitmap.span} height={2 * bitmap.span} transform="scale(1,-1)" /> : null
+  }, [key])
+  const layers = new Map(loaded && loaded.selfId === selfId ? loaded.layers.map(l => [l.n.id, l]) : [])
+  return <g>{plan.roots.map(n => {
+    const layer = layers.get(n.id)
+    // Removed references and cycle/depth cutoffs disappear immediately.
+    if (!layer || layer.n.ref !== n.ref) return null
+    const b = layer.bitmap
+    return <g key={n.id} transform={`translate(${n.c.x} ${n.c.y}) rotate(${n.rot * 180 / Math.PI}) scale(${n.r})`}>
+      <image href={b.href} x={-b.span} y={-b.span} width={2 * b.span} height={2 * b.span} transform="scale(1,-1)" />
+    </g>
+  })}</g>
 })
 
 export interface SigilThumbProps {

@@ -188,10 +188,11 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
         <button id="studio-global-tab" role="tab" tabIndex={tab === 'global' ? 0 : -1} aria-selected={tab === 'global'} aria-controls="studio-global-panel" onClick={() => setTab('global')}>{t('studio.bonuses.tab.global')}</button>
       </div>
       {tab === 'global' ? <GlobalBonuses analysis={a} pending={pending} /> : <div className="an-sigil-page" role="tabpanel" id="studio-sigil-panel" aria-labelledby="studio-sigil-tab">
-      {pending ? <div className="an-head" role="status">{t('studio.analyzing')}</div> : <>
+      <>
       <div className="panel-title">
         <span>{t('studio.analysis')}</span>
         <span className="spacer" />
+        <span className="an-updating dim" role="status">{pending ? t('studio.analyzing') : ''}</span>
         <Help title={t('studio.analysis')}>{t('studio.analysis.help')}</Help>
       </div>
       <div className="an-head">
@@ -291,7 +292,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
           <span className="an-stat"><Icon name="symcap" size={13} /> <span className="mono">{Number.isFinite(a.symmetry.n) ? a.symmetry.n : '∞'}/{game.stats.get('symCap')}</span></span>
         </Tip>
       </div>
-      </>}
+      </>
       </div>}
     </aside>
     </MobileSheet>
