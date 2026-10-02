@@ -1,0 +1,86 @@
+{
+  "revision": "f682a54",
+  "conditions": "Isolated in-memory save; actual StudioCanvas, usePreview and AnalysisPanel; discovery and motion disabled; no game loop.",
+  "results": [
+    {
+      "scenario": "nested-edit",
+      "frames": 80,
+      "missingImages": 34,
+      "emptyAnalysis": 0,
+      "pendingFrames": 0,
+      "placeholderFrames": 0,
+      "final": {
+        "time": 1301,
+        "images": 1,
+        "cores": 2,
+        "pending": false,
+        "analysisShapes": 2,
+        "placeholders": 0
+      }
+    },
+    {
+      "scenario": "threshold",
+      "frames": 49,
+      "missingImages": 49,
+      "emptyAnalysis": 8,
+      "pendingFrames": 8,
+      "placeholderFrames": 8,
+      "final": {
+        "time": 790,
+        "images": 0,
+        "cores": 1,
+        "pending": false,
+        "analysisShapes": 96,
+        "placeholders": 0
+      }
+    },
+    {
+      "scenario": "panel-edit",
+      "frames": 79,
+      "missingImages": 79,
+      "emptyAnalysis": 0,
+      "pendingFrames": 30,
+      "placeholderFrames": 30,
+      "final": {
+        "time": 2106,
+        "images": 0,
+        "cores": 1,
+        "pending": false,
+        "analysisShapes": 96,
+        "placeholders": 0
+      }
+    },
+    {
+      "scenario": "plain-edit",
+      "frames": 80,
+      "missingImages": 80,
+      "emptyAnalysis": 0,
+      "pendingFrames": 0,
+      "placeholderFrames": 0,
+      "final": {
+        "time": 1305,
+        "images": 0,
+        "cores": 1,
+        "pending": false,
+        "analysisShapes": 1,
+        "placeholders": 0
+      }
+    }
+  ],
+  "repeatedNested": {
+    "scenario": "nested-edit",
+    "frames": 80,
+    "missingImages": 33,
+    "emptyAnalysis": 0,
+    "pendingFrames": 0,
+    "placeholderFrames": 0,
+    "final": {
+      "time": 1304,
+      "images": 1,
+      "cores": 2,
+      "pending": false,
+      "analysisShapes": 2,
+      "placeholders": 0
+    }
+  }
+}
