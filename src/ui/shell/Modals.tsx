@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION, SPONSOR_URL } from '../about'
 import { R } from '../../core/registry'
@@ -182,7 +183,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('about.made')}><span>{t('about.made.who')}</span></Row>
           <Row label={t('about.tech')}><span className="mono dim">{t('about.tech.list')}</span></Row>
           <div className="eyebrow">{t('about.support')}</div>
-          <p className="about-text">{t('about.support.body')}</p>
+          <p className="about-text"><GlossaryText>{t('about.support.body')}</GlossaryText></p>
           <div className="set-foot">
             <a className="btn primary" href={SPONSOR_URL} target="_blank" rel="noopener noreferrer"><Icon name="heart" size={14} />{t('about.sponsor')}</a>
             <span className="mono faint about-url">ifdian.net/a/sigilwright</span>
@@ -203,7 +204,7 @@ function OfflineModal({ onClose }: { onClose: () => void }) {
   if (!r) return null
   return (
     <Shell title={t('offline.title')} onClose={onClose}>
-      <p className="off-time"><span className="mono">{fmtDuration(r.seconds * 1000)}</span>{r.capped && <span className="dim"> · {t('offline.capped')}</span>}</p>
+      <p className="off-time"><GlossaryText><span className="mono">{fmtDuration(r.seconds * 1000)}</span>{r.capped && <span className="dim"> · {t('offline.capped')}</span>}</GlossaryText></p>
       <div className="off-gains">
         {Object.entries(r.gains).map(([k, v]) => (
           <div key={k} className="off-row"><ResGlyph id={k} size={18} /><span>{t(`res.${k}`)}</span><span className="spacer" /><span className="mono">+{fmt(v, nf)}</span></div>
@@ -260,7 +261,7 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   const setSettings = useUI(x => x.setSettings)
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
-      <p className="confirm-body">{t(m.bodyKey, m.params)}</p>
+      <p className="confirm-body"><GlossaryText>{t(m.bodyKey, m.params)}</GlossaryText></p>
       <div className="modal-acts">
         {m.suppress && (
           <label className="check" onClick={() => { setQuiet(!quiet); sfx('toggle') }}>
@@ -286,7 +287,7 @@ function EndingModal({ onClose }: { onClose: () => void }) {
           <path d="M0 0.82L-0.62 -0.36H0.62Z" />
           <circle r={0.06} />
         </svg>
-        <p>{t('ending.body')}</p>
+        <p><GlossaryText>{t('ending.body')}</GlossaryText></p>
         <div className="ending-stats mono">
           <span>{t('ending.time', { t: fmtDuration(s.life.playTime * 1000) })}</span>
           <span>{t('ending.works', { n: s.album.length })}</span>

@@ -9,7 +9,7 @@ import { BottomNav, TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
 import { WardRite } from './shell/WardRite'
-import { TipLayer } from './kit/Tip'
+import { TipLayer, useTipStore } from './kit/Tip'
 import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
 import { Blueprint } from './blueprint/Blueprint'
@@ -48,7 +48,7 @@ function useShellEffects() {
     const r = applyOffline()
     if (r && Object.keys(r.gains).length) showReport(r)
     const offR = onOfflineReport(showReport)
-    const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null) })
+    const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null); useTipStore.getState().clear() })
     return () => { offR(); offReplace() }
   }, [])
 

@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import Decimal from 'break_eternity.js'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useEffect, useRef, useState } from 'react'
@@ -249,9 +250,9 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
             <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtP(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : `${(a.curveQuality.share * 100).toFixed(2)}%`}</span></div>
-            <p className={`an-bonus-note ${!pending && a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}>
+            <p className={`an-bonus-note ${!pending && a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}><GlossaryText>
               {pending ? t('studio.analyzing') : t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { p: fmtP(game.stats.get('unity.designP'), nf) })}
-            </p>
+            </GlossaryText></p>
           </div>}
           <details>
             <summary className="eyebrow an-eyebrow">{t('studio.geometry')}</summary>
@@ -273,7 +274,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
                 <div><span>{t('studio.geometry.globalFactor')}</span><span className="mono">{fmtMul(c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1, nf)}</span></div>
                 <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
               </div>
-              <p className="an-bonus-note">{t(c.core.kind === 'sub' ? 'studio.geometry.coreSub.help' : 'studio.geometry.coreBreakdown.help')}</p>
+              <p className="an-bonus-note"><GlossaryText>{t(c.core.kind === 'sub' ? 'studio.geometry.coreSub.help' : 'studio.geometry.coreBreakdown.help')}</GlossaryText></p>
             </details>)}
           </details>}
           {a.kind === 'amplifier' && a.factors && <details className="an-bonus-section">
@@ -286,7 +287,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
               <div><span>{t('studio.geometry.baseT')}</span><span className="mono">{fmt(a.factors.ampBaseT, nf)}</span></div>
               <div><span>{t('studio.geometry.throughputFactor')}</span><span className="mono">{fmtMul(a.factors.throughput, nf)}</span></div>
             </div>
-            <p className="an-bonus-note">{t('studio.geometry.ampBreakdown.help')}</p>
+            <p className="an-bonus-note"><GlossaryText>{t('studio.geometry.ampBreakdown.help')}</GlossaryText></p>
           </details>}
         </div>}
         {PHASES.map(ph => {

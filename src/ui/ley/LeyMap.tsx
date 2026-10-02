@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { placeLabels } from './labels'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
@@ -442,7 +443,7 @@ export function LeyMap() {
                 setPresetId(''); setPresetName(''); setPresetNote(''); sfx('tap')
               }}>{t('ley.preset.delete')}</button>
             </div>
-            <div className="an-sub">{presetNote || t('ley.preset.help', { n: LEY_PRESET_LIMIT })}</div>
+            <div className="an-sub"><GlossaryText>{presetNote || t('ley.preset.help', { n: LEY_PRESET_LIMIT })}</GlossaryText></div>
           </div>
           <div className="an-group">
             <div className="an-eyebrow eyebrow">{t('ley.rules')}</div>

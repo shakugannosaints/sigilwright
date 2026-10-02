@@ -41,7 +41,10 @@ defineRule({
 defineRule({
   id: 'st.echo', phase: 'structure', order: 3, nameKey: 'rule.st.echo', descKey: 'rule.st.echo.desc', flavorKey: 'flavor.rule.st.echo',
   icon: 'ring', discovery: 'explore', hintKey: 'hint.rule.st.echo',
-  params: ctx => ({ a: ctx.tune('st.echo.a', BAL.rules.echo.base), v: 1 + ctx.tune('st.echo.a', BAL.rules.echo.base) }),
+  params: ctx => {
+    const a = ctx.tune('st.echo.a', BAL.rules.echo.base), d = ctx.tune('st.echo.decay', 0.6)
+    return { a, d, v: 1 + a * 0.4 / (1 - d) }
+  },
   evaluate(f, ctx) {
     const a = ctx.tune('st.echo.a', BAL.rules.echo.base)
     // Each ring pays decay× the previous one (normalised so 0.6 matches the classic curve); «长回响» raises it.

@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>窄屏浮窗边界回归</title>
+<style>body { margin: 16px; background: #0b0e1b; color: #dedacb; font-family: sans-serif; } iframe { border: 1px solid #7a6950; width: 390px; height: 568px; }</style></head>
+<body><p>390×568 真实子视窗：生产帮助浮窗的长正文滚动，操作栏独立显示。</p><iframe title="手机名词解释样例" src="./glossary.html?mobile=1&amp;long=1"></iframe><pre data-testid="mobile-layout"></pre>
+<script>addEventListener('message', event => { if (event.source === document.querySelector('iframe').contentWindow && event.data?.type === 'glossary-layout') document.querySelector('[data-testid="mobile-layout"]').textContent = JSON.stringify(event.data, null, 2); });</script></body></html>

@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { openSheet } from '../kit/MobileSheet'
 import { isMobile } from '../kit/device'
@@ -157,7 +158,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
   const nf = useUI(s => s.settings.numberFormat)
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.research')}</div>
   const r = R.research.must(id)
-  if (!game.researchVisible(id)) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim">{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</p></div>
+  if (!game.researchVisible(id)) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim"><GlossaryText>{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</GlossaryText></p></div>
   const L = game.researchLevel(id)
   const max = levelsOf(r)
   const maxed = L >= max
@@ -172,7 +173,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
       <div className="cx-d-content">
         <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
         <div className="cx-d-title serif">{t(r.nameKey)}</div>
-        <p className="cx-d-desc">{t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined)}</p>
+        <p className="cx-d-desc"><GlossaryText>{t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined)}</GlossaryText></p>
         {rule && (
           <button className="cx-rule-ref" onClick={() => onRule(rule.id)}>
             <Icon name={rule.icon} size={14} /><span className="serif">{t(rule.nameKey)}</span><span className="dim">{ruleDesc(rule)}</span>
@@ -257,7 +258,7 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
       <div className="cx-d-content">
         <div className="eyebrow">{t(`studio.phase.${r.phase}`)}</div>
         <div className="cx-d-title serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</div>
-        <p className="cx-d-desc">{known ? ruleDesc(r) : t(r.hintKey ?? `codex.rule.hint.${r.phase}`)}</p>
+        <p className="cx-d-desc"><GlossaryText>{known ? ruleDesc(r) : t(r.hintKey ?? `codex.rule.hint.${r.phase}`)}</GlossaryText></p>
         {known && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
       </div>
       <div className="cx-d-foot">
@@ -292,7 +293,7 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
               <span className="spacer" />
               <span className={`cx-rule-state ${learned ? 'mastered' : ''}`}>{t(learned ? 'codex.tech.learned' : 'codex.tech.open')}</span>
             </div>
-            <p className="cx-tech-body">{t(learned ? d.descKey : d.hintKey)}</p>
+            <p className="cx-tech-body"><GlossaryText>{t(learned ? d.descKey : d.hintKey)}</GlossaryText></p>
             <div className="cx-unlocks">
               {grants.map((g, i) => <span key={i} className={`chip ${learned ? 'gold' : ''}`}><Icon name={g.icon} size={12} />{g.label}</span>)}
             </div>
@@ -320,7 +321,7 @@ function Trials() {
               <span className="spacer" />
               <span className={`cx-rule-state ${rec > 0 ? 'mastered' : ''}`}>{rec > 0 ? `P ${rec >= 100 ? rec.toFixed(0) : rec.toFixed(2)}` : t('trial.none')}</span>
             </div>
-            <p className="cx-tech-body">{t(d.descKey)}</p>
+            <p className="cx-tech-body"><GlossaryText>{t(d.descKey)}</GlossaryText></p>
             <div className="cx-unlocks">
               <span className={`chip ${rec > 0 ? 'gold' : ''}`}>{statName(d.reward.stat)} {fmtMul(game.trialReward(d.id))}</span>
               <span className="spacer" />
@@ -354,7 +355,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
           <div key={n.id} className={`cx-named-card panel ${found ? 'found' : ''}`}>
             <div className="cx-named-fig">{found && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
             <div className="cx-named-name serif">{found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
-            {found ? <div className="cx-named-bonus mono">{namedBonusText(n.id)}</div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
+            {found ? <div className="cx-named-bonus mono"><GlossaryText>{namedBonusText(n.id)}</GlossaryText></div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
             <p className="cx-flavor serif">{t(found ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
           </div>
         )
@@ -367,7 +368,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
             <div className="cx-curio-fig">{c.found && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found ? '◇' : '？'}</span>}</div>
             <div className="cx-curio-text">
               <div className="cx-curio-name serif">{c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
-              {c.found && <div className="cx-curio-reward">{curioRewardText(c.reward)}</div>}
+              {c.found && <div className="cx-curio-reward"><GlossaryText>{curioRewardText(c.reward)}</GlossaryText></div>}
               <p className="cx-curio-verse serif">{t(c.found ? c.flavor : `${c.flavor}.riddle`)}</p>
             </div>
           </div>

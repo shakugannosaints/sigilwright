@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useMemo, useState } from 'react'
 import { R } from '../../core/registry'
@@ -115,7 +116,7 @@ export function Album() {
           <div className="serif">{String(slot + 1).padStart(2, '0')} · {taskName(slot)}</div>
           <div className="an-sub mono">P ≥ {fmt(albumThreshold(slot), nf)}</div>
           {task && <>
-            <div className="an-sub">{t(`album.task.${task.id}.desc`)}</div>
+            <div className="an-sub"><GlossaryText>{t(`album.task.${task.id}.desc`)}</GlossaryText></div>
             <Help title={t('album.method.share')}>{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
           </>}
         </div>
@@ -137,7 +138,7 @@ export function Album() {
           <>
             <div className="al-label">{t('album.pick')}</div>
             <div className="al-list">
-              {gens.length === 0 && <div className="an-sub">{t('album.empty')}</div>}
+              {gens.length === 0 && <div className="an-sub"><GlossaryText>{t('album.empty')}</GlossaryText></div>}
               {gens.map(id => {
                 const d = game.state.designs[id]
                 const a = game.analysisFor(id)
@@ -176,7 +177,7 @@ export function Album() {
         )}
         {legacy.length > 0 && <div className="al-archive">
           <div className="al-label">{t('album.legacy.title')}</div>
-          <div className="an-sub">{t('album.legacy.help')}</div>
+          <div className="an-sub"><GlossaryText>{t('album.legacy.help')}</GlossaryText></div>
           {legacy.map(e => <button key={e.id} className={`al-row ${open === e.id ? 'on' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
             <span className="al-row-name">{e.name}</span><span className="spacer" /><span className="mono">P {fmt(e.P, nf)}</span>
           </button>)}

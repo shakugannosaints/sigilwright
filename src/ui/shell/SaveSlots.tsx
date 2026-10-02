@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { useState } from 'react'
 import { t } from '../../i18n'
 import { fmtDuration } from '../../core/math/format'
@@ -31,10 +32,10 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         setMessage(renameSaveSlot(info.id, name) ? 'settings.slots.renamed' : 'settings.slots.storage')
       }}>{t('settings.slots.rename')}</button>
     </div>
-    <p className={`save-slot-summary ${info.damaged ? 'warn' : 'dim'}`}>{info.damaged ? t('settings.slots.unreadable') : info.exists ? t('settings.slots.summary', { ward: progress.ward, n: progress.designs, time: fmtDuration(progress.playTime * 1000) }) : t('settings.slots.new')}</p>
-    {run && <p className="save-slot-speedrun mono">{t('speedrun.name')} · {speedrunTime(run.time)} · {t('speedrun.steps', { n: run.steps })}</p>}
+    <p className={`save-slot-summary ${info.damaged ? 'warn' : 'dim'}`}><GlossaryText>{info.damaged ? t('settings.slots.unreadable') : info.exists ? t('settings.slots.summary', { ward: progress.ward, n: progress.designs, time: fmtDuration(progress.playTime * 1000) }) : t('settings.slots.new')}</GlossaryText></p>
+    {run && <p className="save-slot-speedrun mono"><GlossaryText>{t('speedrun.name')} · {speedrunTime(run.time)} · {t('speedrun.steps', { n: run.steps })}</GlossaryText></p>}
     {fresh && !info.damaged && <label className="save-slot-mode"><input type="checkbox" checked={speedrun} onChange={e => setSpeedrun(e.target.checked)} />{t('speedrun.create')}</label>}
-    {info.exists && info.lastSeen > 0 && <p className="save-slot-date faint">{t('settings.slots.last', { time: new Date(info.lastSeen).toLocaleString('zh-CN') })}</p>}
+    {info.exists && info.lastSeen > 0 && <p className="save-slot-date faint"><GlossaryText>{t('settings.slots.last', { time: new Date(info.lastSeen).toLocaleString('zh-CN') })}</GlossaryText></p>}
     <div className="save-slot-actions">
       <button className={`btn sm ${active && !fresh ? 'ghost' : 'primary'}`} disabled={(active && !fresh) || info.damaged} onClick={() => {
         const result = fresh ? createSaveSlot(info.id, speedrun ? 'speedrun' : 'normal') : switchSaveSlot(info.id)
@@ -49,7 +50,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         },
       })}><Icon name="trash" size={14} />{t('settings.slots.delete')}</button>}
     </div>
-    <p className="save-slot-status" role="status">{message && t(message)}</p>
+    <p className="save-slot-status" role="status"><GlossaryText>{message && t(message)}</GlossaryText></p>
   </section>
 }
 
@@ -57,7 +58,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
 export function SaveSlotsPanel() {
   useSaveSlotsChange()
   return <div className="save-slots">
-    <p className="save-slots-help dim">{t('settings.slots.help')}</p>
+    <p className="save-slots-help dim"><GlossaryText>{t('settings.slots.help')}</GlossaryText></p>
     {saveSlotInfos().map(info => <SlotCard key={info.id} info={info} />)}
   </div>
 }

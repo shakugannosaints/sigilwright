@@ -2,7 +2,7 @@ import { R } from '../core/registry'
 import type { CurioReward } from '../core/sigil/defs'
 import { t } from '../i18n'
 
-/** Concrete wording of a curio reward, e.g. "墨质精炼立即 +1 级；此后每轮至少 2 级". */
+/** Concrete wording of a curio reward, e.g. "墨质精炼发现时提升 1 级；每次重置后从 2 级开始". */
 export function curioRewardText(r: CurioReward & { startMana?: number }): string {
   const parts: string[] = []
   if (r.floor) {

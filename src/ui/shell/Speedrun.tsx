@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { speedrunTime, type SpeedrunAction } from '../../core/economy/speedrun'
@@ -53,7 +54,7 @@ export function SpeedrunPanel() {
   const [page, setPage] = useState(0)
   const [latest, setLatest] = useState(true)
   const run = game.state.speedrun
-  if (!run) return <p className="dim">{t('speedrun.normal')}</p>
+  if (!run) return <p className="dim"><GlossaryText>{t('speedrun.normal')}</GlossaryText></p>
   const pages = Math.max(1, Math.ceil(run.steps.length / 20))
   const current = latest ? pages - 1 : Math.min(page, pages - 1)
   const jump = (p: number) => { setLatest(p === pages - 1); setPage(p) }
@@ -68,8 +69,8 @@ export function SpeedrunPanel() {
   }
   return <div className="speedrun-panel">
     <div className="speedrun-summary"><span className="chip gold">{t(run.finishedAt === undefined ? 'speedrun.running' : 'speedrun.finished')}</span><strong className="mono">{speedrunTime(run.finishedAt ?? run.elapsed)}</strong><span className="dim">{t('speedrun.steps', { n: run.steps.length })}</span></div>
-    <p className="speedrun-help dim">{t('speedrun.help')}</p>
-    <p className="speedrun-help dim">{t('speedrun.scope')}</p>
+    <p className="speedrun-help dim"><GlossaryText>{t('speedrun.help')}</GlossaryText></p>
+    <p className="speedrun-help dim"><GlossaryText>{t('speedrun.scope')}</GlossaryText></p>
     <button className="btn sm" onClick={download}>{t('speedrun.export')}</button>
     <div className="speedrun-pages">
       <button className="btn ghost sm" disabled={current === 0} onClick={() => jump(current - 1)}>{t('speedrun.prev')}</button>

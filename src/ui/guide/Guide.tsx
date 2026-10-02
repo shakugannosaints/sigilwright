@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { R } from '../../core/registry'
@@ -135,7 +136,7 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
       <div ref={box} className={`guide-tip panel side-${side}`} style={{ left: x, top: y }} role="dialog">
         <i className="gt-arrow" style={arrow} />
         <button className="gt-close" onClick={onHide} aria-label={t('guide.hideTip')}><Icon name="close" size={11} /></button>
-        <div className="gt-text">{t(tip.key, tip.params)}</div>
+        <div className="gt-text"><GlossaryText>{t(tip.key, tip.params)}</GlossaryText></div>
         {ack && <div className="gt-foot"><button className="btn sm primary" onClick={onAck}>{t('guide.ack')}</button></div>}
       </div>
     </>,
@@ -232,7 +233,7 @@ export function Guide() {
           <Icon name="goal" size={15} className="gb-mark" />
           {pos ? <span className="gb-count"><span className="gb-stage">{t(`guide.stage.${pos.stage}`)}</span><span className="mono"> · {pos.index}/{pos.total}</span></span>
             : <span className="gb-count mono">{index}/{total}</span>}
-          <span className="gb-goal">{t(step.goalKey, step.goalParams?.(ctx))}</span>
+          <span className="gb-goal"><GlossaryText>{t(step.goalKey, step.goalParams?.(ctx))}</GlossaryText></span>
           {prog && <span className="gb-prog mono">{fmt(Math.min(prog.cur, prog.max), nf)} / {fmt(prog.max, nf)}</span>}
           {hidden.has(step.id) && tip && (
             <button className="gb-btn" onClick={() => setHidden(h => { const n = new Set(h); n.delete(step.id); return n })} aria-label={t('guide.showTip')}><Icon name="eye" size={14} /></button>

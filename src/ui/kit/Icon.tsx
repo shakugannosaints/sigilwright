@@ -110,6 +110,7 @@ const P: Record<string, string> = {
   copy: 'M8 8h11v11H8ZM5 16V5h11',
   insert: circ(8.5) + 'M12 7v8.5M8.6 12.2l3.4 3.4 3.4-3.4',
   close: 'M6 6l12 12M18 6L6 18',
+  pin: 'M8 3h8M9 3v6l-3 4v2h12v-2l-3-4V3M12 15v7',
   check: 'M5 12.5l4.5 4.5L19 7',
   chevron: 'M9 6l6 6-6 6',
   deepen: 'M12 3l7 9-7 9-7-9z M9 13.5l3-3 3 3 M9 17l3-3 3 3',

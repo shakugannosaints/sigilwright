@@ -1,3 +1,4 @@
+import { GlossaryText } from '../kit/Tip'
 import { useState } from 'react'
 import { Icon } from '../kit/Icon'
 import { RELEASE_101 } from './release101'
@@ -24,7 +25,7 @@ export function ReleaseNotes() {
     <header className="release-header">
       <div className="release-kicker"><span>更新公告</span><time dateTime={release.date.replaceAll('.', '-')} className="mono">{release.date}</time></div>
       <h2 className="serif" id="release-title" aria-live="polite">{release.title}</h2>
-      <p>{release.intro}</p>
+      <p><GlossaryText>{release.intro}</GlossaryText></p>
       <div className="release-tags" aria-label="更新重点">{release.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
     </header>
     <nav className="release-pagination" aria-label="更新公告版本翻页">
@@ -35,9 +36,9 @@ export function ReleaseNotes() {
     <div key={release.version} className="release-content" tabIndex={0} role="region" aria-label={`${release.version} 更新详情`}>
       {release.sections.map((section, i) => <section className="release-section" key={section.id}>
         <h3><span className="release-index mono">0{i + 1}</span><Icon name={section.icon} size={18} /><span className="serif">{section.title}</span></h3>
-        <ul>{section.items.map(([title, body]) => <li key={title}><strong>{title}</strong><p>{body}</p></li>)}</ul>
+        <ul>{section.items.map(([title, body]) => <li key={title}><strong>{title}</strong><p><GlossaryText>{body}</GlossaryText></p></li>)}</ul>
       </section>)}
-      <p className="release-save-note"><Icon name="save" size={16} /><span>{release.saveNote}</span></p>
+      <p className="release-save-note"><GlossaryText><Icon name="save" size={16} /><span>{release.saveNote}</span></GlossaryText></p>
     </div>
     <div className="release-play-tip"><Icon name="computer" size={17} /><span>推荐使用电脑游玩</span></div>
     <footer className="release-community">

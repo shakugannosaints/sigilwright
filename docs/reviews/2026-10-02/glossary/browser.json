@@ -1,0 +1,75 @@
+{
+  "desktop": [
+    {
+      "name": "重铸说明",
+      "rect": {
+        "bottom": 310.953125,
+        "height": 153.546875,
+        "left": 37.5,
+        "right": 377.5,
+        "top": 157.40625,
+        "width": 340,
+        "x": 37.5,
+        "y": 157.40625
+      },
+      "role": "dialog",
+      "terms": 18
+    },
+    {
+      "name": "改写",
+      "rect": {
+        "bottom": 402.75,
+        "height": 115.171875,
+        "left": 326.5,
+        "right": 666.5,
+        "top": 287.578125,
+        "width": 340,
+        "x": 326.5,
+        "y": 287.578125
+      },
+      "role": "dialog",
+      "terms": 2
+    }
+  ],
+  "mobile": {
+    "type": "glossary-layout",
+    "viewport": {
+      "width": 390,
+      "height": 568
+    },
+    "tip": {
+      "x": 8,
+      "y": 8,
+      "width": 340,
+      "height": 552,
+      "top": 8,
+      "right": 348,
+      "bottom": 560,
+      "left": 8
+    },
+    "body": {
+      "client": 488,
+      "scroll": 2666
+    },
+    "pin": {
+      "x": 15,
+      "y": 15,
+      "width": 58,
+      "height": 40,
+      "top": 15,
+      "right": 73,
+      "bottom": 55,
+      "left": 15
+    }
+  },
+  "interactions": {
+    "helpClick": true,
+    "parentPin": true,
+    "nestedTermClick": true,
+    "childPin": true,
+    "independentClose": true,
+    "mouseEvents": "fixture-dispatched to production handlers",
+    "touchEntrySuppressed": true,
+    "mobileStyleTermClick": true
+  }
+}
