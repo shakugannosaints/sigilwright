@@ -1,0 +1,4382 @@
+{
+  "revision": "2a3682f3ef7efdb1a6f0baae1e0452a7677466df",
+  "method": "Actual registered star modifiers and reforge gain at fixed run mana 1e12. No prerequisite buying or natural progression; price currencies separated. Partial inverse comparisons do not automatically imply dominance.",
+  "stars": [
+    {
+      "id": "s.dawn",
+      "name": "启明",
+      "description": "每轮以 100 魔力开始；全局产出 ×1.5。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 1,
+      "requires": [],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "start.mana",
+          "op": "add",
+          "value": 100
+        },
+        {
+          "stat": "output.mul",
+          "op": "mul",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "s.ward",
+      "name": "宽环",
+      "description": "承载 +2。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 2,
+      "requires": [
+        "s.dawn"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "capacity",
+          "op": "add",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s.ink",
+      "name": "墨灵",
+      "description": "唤醒使魔墨灵，自动购买墨质精炼；全局产出 ×1.25。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 3,
+      "requires": [
+        "s.dawn"
+      ],
+      "grants": [
+        "familiar.ink"
+      ],
+      "mods": [
+        {
+          "stat": "output.mul",
+          "op": "mul",
+          "value": 1.25
+        }
+      ]
+    },
+    {
+      "id": "s.k1",
+      "name": "共鸣 I",
+      "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 3,
+      "requires": [
+        "s.ward"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "s.insight",
+      "name": "灵思",
+      "description": "灵感 ×3。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 4,
+      "requires": [
+        "s.ward"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "insight.mul",
+          "op": "mul",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "s.condense",
+      "name": "凝华",
+      "description": "凝华倍率 ×2。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 4,
+      "requires": [
+        "s.ink"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "condense.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s.ring",
+      "name": "环灵",
+      "description": "唤醒使魔环灵，自动购买界环扩容；凝华倍率 ×1.5。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 6,
+      "requires": [
+        "s.ink"
+      ],
+      "grants": [
+        "familiar.capacity"
+      ],
+      "mods": [
+        {
+          "stat": "condense.mul",
+          "op": "mul",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "s.fine",
+      "name": "细笔",
+      "description": "精度下限 ×0.75。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 6,
+      "requires": [
+        "s.k1"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "precision",
+          "op": "mul",
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "id": "s.night",
+      "name": "长夜",
+      "description": "离线时长上限 +8 小时。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 5,
+      "requires": [
+        "s.insight"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "offline.cap",
+          "op": "add",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "s.slot",
+      "name": "阵位",
+      "description": "阵位 +1。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 8,
+      "requires": [
+        "s.condense"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "s.four",
+      "name": "四象",
+      "description": "全部元素产出 ×2。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 8,
+      "requires": [
+        "s.slot",
+        "s.ring"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "fire.mul",
+          "op": "mul",
+          "value": 2
+        },
+        {
+          "stat": "earth.mul",
+          "op": "mul",
+          "value": 2
+        },
+        {
+          "stat": "water.mul",
+          "op": "mul",
+          "value": 2
+        },
+        {
+          "stat": "wind.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s.k2",
+      "name": "共鸣 II",
+      "description": "共鸣指数 +0.08。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 8,
+      "requires": [
+        "s.fine",
+        "s.night"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "id": "s.ember",
+      "name": "余烬",
+      "description": "重铸后保留 25% 的墨质精炼等级。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 10,
+      "requires": [
+        "s.four"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "keep.ink",
+          "op": "add",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s.twelve",
+      "name": "十二律",
+      "description": "对称阶上限 +4。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 10,
+      "requires": [
+        "s.k2"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "symCap",
+          "op": "add",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "s.echo",
+      "name": "回声",
+      "description": "星尘获取 ×1.5。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 12,
+      "requires": [
+        "s.twelve",
+        "s.ember"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "s2.lens",
+      "name": "透镜",
+      "description": "熔合效率 ×1.5。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 100,
+      "requires": [],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "fusion.mul",
+          "op": "mul",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "s2.k1",
+      "name": "共鸣 III",
+      "description": "共鸣指数 +0.05。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 300,
+      "requires": [
+        "s2.lens"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "s2.fused",
+      "name": "四熔",
+      "description": "汽、熔、霆、砂产出 ×2。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 800,
+      "requires": [
+        "s2.lens"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "steam.mul",
+          "op": "mul",
+          "value": 2
+        },
+        {
+          "stat": "magma.mul",
+          "op": "mul",
+          "value": 2
+        },
+        {
+          "stat": "thunder.mul",
+          "op": "mul",
+          "value": 2
+        },
+        {
+          "stat": "dust.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s2.clock",
+      "name": "钟灵",
+      "description": "唤醒使魔钟灵：在星尘速率越过峰值时自动重铸。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 2000,
+      "requires": [
+        "s2.k1"
+      ],
+      "grants": [
+        "familiar.clock"
+      ],
+      "mods": []
+    },
+    {
+      "id": "s2.cap",
+      "name": "广环",
+      "description": "承载 +2。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 5000,
+      "requires": [
+        "s2.k1"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "capacity",
+          "op": "add",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s2.scribe",
+      "name": "书灵",
+      "description": "唤醒使魔书灵：自动研究。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 12000,
+      "requires": [
+        "s2.fused"
+      ],
+      "grants": [
+        "familiar.scribe"
+      ],
+      "mods": []
+    },
+    {
+      "id": "s2.aff",
+      "name": "元灵",
+      "description": "唤醒使魔元灵：自动购买元素升级。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 6000,
+      "requires": [
+        "s2.fused"
+      ],
+      "grants": [
+        "familiar.element"
+      ],
+      "mods": []
+    },
+    {
+      "id": "s2.night",
+      "name": "长夜",
+      "description": "离线收益上限 +8 小时。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 20000,
+      "requires": [
+        "s2.fused"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "offline.cap",
+          "op": "add",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "s2.slot",
+      "name": "第四座",
+      "description": "节点槽 +1。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 40000,
+      "requires": [
+        "s2.cap",
+        "s2.scribe"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "s2.k2",
+      "name": "共鸣 IV",
+      "description": "共鸣指数 +0.05。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 60000,
+      "requires": [
+        "s2.clock"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "s2.fine",
+      "name": "细笔",
+      "description": "精度下限 ×0.8。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 100000,
+      "requires": [
+        "s2.night"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "precision",
+          "op": "mul",
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "id": "s2.dust",
+      "name": "星潮",
+      "description": "星尘收益 ×2。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 200000,
+      "requires": [
+        "s2.k2",
+        "s2.slot"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s2.gate",
+      "name": "冕门",
+      "description": "共鸣指数 +0.05；点亮后可以升阶。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 300000,
+      "requires": [
+        "s2.slot",
+        "s2.fine"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "c.hand",
+      "name": "匠灵",
+      "description": "唤醒使魔匠灵：自动购买工坊升级。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 3,
+      "requires": [],
+      "grants": [
+        "familiar.workshop"
+      ],
+      "mods": []
+    },
+    {
+      "id": "c.k",
+      "name": "冕律",
+      "description": "共鸣指数 +0.05。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 5,
+      "requires": [
+        "c.hand"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "c.cap",
+      "name": "冕环",
+      "description": "承载 +3。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 8,
+      "requires": [
+        "c.hand"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "capacity",
+          "op": "add",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "c.keep",
+      "name": "恒星",
+      "description": "升阶时保留第一星座。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 12,
+      "requires": [
+        "c.k"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "keep.skyI",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "c.dust",
+      "name": "星源",
+      "description": "星尘收益 ×3；每次升阶后获得 20 星尘。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 18,
+      "requires": [
+        "c.cap"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 3
+        },
+        {
+          "stat": "start.stardust",
+          "op": "add",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "c.fused",
+      "name": "冕熔",
+      "description": "汽、熔、霆、砂产出 ×3。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 25,
+      "requires": [
+        "c.keep"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "steam.mul",
+          "op": "mul",
+          "value": 3
+        },
+        {
+          "stat": "magma.mul",
+          "op": "mul",
+          "value": 3
+        },
+        {
+          "stat": "thunder.mul",
+          "op": "mul",
+          "value": 3
+        },
+        {
+          "stat": "dust.mul",
+          "op": "mul",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "c.insight",
+      "name": "冕灵",
+      "description": "灵感产出 ×5。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 35,
+      "requires": [
+        "c.dust"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "insight.mul",
+          "op": "mul",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "c.slot",
+      "name": "冕座",
+      "description": "节点槽 +1。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 50,
+      "requires": [
+        "c.fused"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "c.crown",
+      "name": "冕辉",
+      "description": "冕晶收益 ×1.25。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 70,
+      "requires": [
+        "c.insight"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "crown.mul",
+          "op": "mul",
+          "value": 1.25
+        }
+      ]
+    },
+    {
+      "id": "c.k2",
+      "name": "归一之前",
+      "description": "共鸣指数 +0.1。",
+      "sky": "crown",
+      "tier": 2,
+      "currency": "crown",
+      "cost": 100,
+      "requires": [
+        "c.slot",
+        "c.crown"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s3.aether",
+      "name": "玄光",
+      "description": "玄质产出 ×3。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 200000,
+      "requires": [],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "aether.mul",
+          "op": "mul",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "s3.k1",
+      "name": "共鸣 V",
+      "description": "共鸣指数 +0.05。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 500000,
+      "requires": [
+        "s3.aether"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "s3.sub",
+      "name": "镜中镜",
+      "description": "子阵核产出 ×1.5。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 1000000,
+      "requires": [
+        "s3.aether"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.core.sub.eff",
+          "op": "mul",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "s3.cap",
+      "name": "深环",
+      "description": "承载 +4。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 2000000,
+      "requires": [
+        "s3.k1"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "capacity",
+          "op": "add",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "s3.depth",
+      "name": "重渊",
+      "description": "嵌套深度 +1。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 5000000,
+      "requires": [
+        "s3.sub"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "sub.depth",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "s3.fine",
+      "name": "毫芒",
+      "description": "精度下限 ×0.75。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 10000000,
+      "requires": [
+        "s3.k1",
+        "s3.sub"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "precision",
+          "op": "mul",
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "id": "s3.slot",
+      "name": "第五座",
+      "description": "节点槽 +1。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 20000000,
+      "requires": [
+        "s3.cap"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "s3.sym",
+      "name": "万象",
+      "description": "对称阶上限 +6。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 50000000,
+      "requires": [
+        "s3.fine"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "symCap",
+          "op": "add",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "s3.dust",
+      "name": "星海",
+      "description": "星尘收益 ×3。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 100000000,
+      "requires": [
+        "s3.depth"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "s3.k2",
+      "name": "共鸣 VI",
+      "description": "共鸣指数 +0.05。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 200000000,
+      "requires": [
+        "s3.slot",
+        "s3.sym"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "s3.crown",
+      "name": "冕影",
+      "description": "冕晶收益 ×1.5。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 500000000,
+      "requires": [
+        "s3.sym",
+        "s3.dust"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "crown.mul",
+          "op": "mul",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "s3.gate",
+      "name": "玄门",
+      "description": "共鸣指数 +0.1。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 1000000000,
+      "requires": [
+        "s3.k2",
+        "s3.crown"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "c2.keep",
+      "name": "次恒",
+      "description": "三阶界环开放冕环内圈。点亮后，二阶星座跨升阶保留。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 150,
+      "requires": [
+        "c.k2"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "keep.skyII",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "c2.aether",
+      "name": "冕玄",
+      "description": "玄质产出 ×3。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 220,
+      "requires": [
+        "c2.keep"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "aether.mul",
+          "op": "mul",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "c2.k",
+      "name": "内律",
+      "description": "共鸣指数 +0.05。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 320,
+      "requires": [
+        "c2.keep"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "c2.start",
+      "name": "余烬",
+      "description": "每轮开始时获得 5000 星尘。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 460,
+      "requires": [
+        "c2.aether"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "start.stardust",
+          "op": "add",
+          "value": 5000
+        }
+      ]
+    },
+    {
+      "id": "c2.cap",
+      "name": "内环",
+      "description": "承载 +4。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 650,
+      "requires": [
+        "c2.k"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "capacity",
+          "op": "add",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "c2.slot",
+      "name": "内座",
+      "description": "节点槽 +1。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 900,
+      "requires": [
+        "c2.start"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "c2.crown",
+      "name": "冕心",
+      "description": "冕晶收益 ×2。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 1300,
+      "requires": [
+        "c2.cap"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "crown.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "c2.k2",
+      "name": "归一",
+      "description": "共鸣指数 +0.1。",
+      "sky": "crown",
+      "tier": 3,
+      "currency": "crown",
+      "cost": 1800,
+      "requires": [
+        "c2.slot",
+        "c2.crown"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s4.arc",
+      "name": "弧光",
+      "description": "流线基础加成 +20%。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 1000000,
+      "requires": [],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.st.stream.per",
+          "op": "add",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s4.k1",
+      "name": "共鸣 VII",
+      "description": "共鸣指数 +0.05。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 2000000,
+      "requires": [
+        "s4.arc"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "s4.petal",
+      "name": "花冠",
+      "description": "花室倍率 ×1.2。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 4000000,
+      "requires": [
+        "s4.arc"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.st.petal.mul",
+          "op": "mul",
+          "value": 1.2
+        }
+      ]
+    },
+    {
+      "id": "s4.cap",
+      "name": "曲环",
+      "description": "承载 +6。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 8000000,
+      "requires": [
+        "s4.k1"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "capacity",
+          "op": "add",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "s4.lock",
+      "name": "星钥",
+      "description": "尖锁每个顶点 +10%。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 20000000,
+      "requires": [
+        "s4.petal"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.st.lock.per",
+          "op": "add",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s4.fine",
+      "name": "游丝",
+      "description": "精度下限 ×0.7。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 40000000,
+      "requires": [
+        "s4.k1",
+        "s4.petal"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "precision",
+          "op": "mul",
+          "value": 0.7
+        }
+      ]
+    },
+    {
+      "id": "s4.slot",
+      "name": "第六座",
+      "description": "节点槽 +1。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 80000000,
+      "requires": [
+        "s4.cap"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "s4.width",
+      "name": "定衡",
+      "description": "定宽倍率 ×1.25。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 200000000,
+      "requires": [
+        "s4.fine"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.st.width.mul",
+          "op": "mul",
+          "value": 1.25
+        }
+      ]
+    },
+    {
+      "id": "s4.crown",
+      "name": "冕曲",
+      "description": "冕晶收益 ×2。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 400000000,
+      "requires": [
+        "s4.lock"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "crown.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s4.growth",
+      "name": "螺光",
+      "description": "黄金生长每个链节 +10%。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 800000000,
+      "requires": [
+        "s4.slot",
+        "s4.width"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.st.growth.per",
+          "op": "add",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s4.dust",
+      "name": "星河",
+      "description": "星尘收益 ×5。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 2000000000,
+      "requires": [
+        "s4.width",
+        "s4.crown"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "s4.gate",
+      "name": "律门",
+      "description": "律印收益 ×2。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 4000000000,
+      "requires": [
+        "s4.growth",
+        "s4.dust"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "seal.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s5.line",
+      "name": "引脉",
+      "description": "共线的每节点加成 +10%。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 10000000,
+      "requires": [],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.ley.line",
+          "op": "add",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s5.lines",
+      "name": "脉络",
+      "description": "地脉上限 +2。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 30000000,
+      "requires": [
+        "s5.line"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "ley.lines",
+          "op": "add",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s5.cross",
+      "name": "会点",
+      "description": "交汇底数 +0.1。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 100000000,
+      "requires": [
+        "s5.line"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.ley.cross",
+          "op": "add",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s5.slot",
+      "name": "脉座",
+      "description": "阵位 +1。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 300000000,
+      "requires": [
+        "s5.lines"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "s5.k",
+      "name": "脉共鸣",
+      "description": "共鸣指数 k +0.05。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 1000000000,
+      "requires": [
+        "s5.cross"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "k",
+          "op": "add",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "s5.ratio",
+      "name": "分寸",
+      "description": "间距命中加成 +20%。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 3000000000,
+      "requires": [
+        "s5.lines",
+        "s5.cross"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "tune.ley.ratio",
+          "op": "add",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s5.lines2",
+      "name": "脉海",
+      "description": "地脉上限 +2。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 10000000000,
+      "requires": [
+        "s5.slot"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "ley.lines",
+          "op": "add",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s5.seal",
+      "name": "脉印",
+      "description": "地脉对律印的加成系数 +0.25。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 30000000000,
+      "requires": [
+        "s5.ratio"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "seal.ley",
+          "op": "add",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s5.slot2",
+      "name": "脉座 · 二",
+      "description": "阵位 +1。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 100000000000,
+      "requires": [
+        "s5.k"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "slots",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "s5.dust",
+      "name": "脉尘",
+      "description": "星尘 ×5。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 300000000000,
+      "requires": [
+        "s5.lines2",
+        "s5.seal"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "s5.crown",
+      "name": "脉冕",
+      "description": "冕晶 ×2。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 1000000000000,
+      "requires": [
+        "s5.seal",
+        "s5.slot2"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "crown.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "s5.gate",
+      "name": "脉门",
+      "description": "律印 ×2。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 3000000000000,
+      "requires": [
+        "s5.dust",
+        "s5.crown"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "seal.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "inversions": [
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k2",
+        "name": "共鸣 II",
+        "description": "共鸣指数 +0.08。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.fine",
+          "s.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.08
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.k1",
+        "name": "共鸣 III",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300,
+        "requires": [
+          "s2.lens"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k2",
+        "name": "共鸣 II",
+        "description": "共鸣指数 +0.08。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.fine",
+          "s.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.08
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.k2",
+        "name": "共鸣 IV",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 60000,
+        "requires": [
+          "s2.clock"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k2",
+        "name": "共鸣 II",
+        "description": "共鸣指数 +0.08。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.fine",
+          "s.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.08
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.gate",
+        "name": "冕门",
+        "description": "共鸣指数 +0.05；点亮后可以升阶。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300000,
+        "requires": [
+          "s2.slot",
+          "s2.fine"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k2",
+        "name": "共鸣 II",
+        "description": "共鸣指数 +0.08。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.fine",
+          "s.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.08
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k1",
+        "name": "共鸣 V",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 500000,
+        "requires": [
+          "s3.aether"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k2",
+        "name": "共鸣 II",
+        "description": "共鸣指数 +0.08。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.fine",
+          "s.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.08
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k2",
+        "name": "共鸣 VI",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 200000000,
+        "requires": [
+          "s3.slot",
+          "s3.sym"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k2",
+        "name": "共鸣 II",
+        "description": "共鸣指数 +0.08。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.fine",
+          "s.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.08
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s3.gate",
+        "name": "玄门",
+        "description": "共鸣指数 +0.1。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s3.k2",
+          "s3.crown"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k2",
+        "name": "共鸣 II",
+        "description": "共鸣指数 +0.08。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.fine",
+          "s.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.08
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s3.gate",
+        "name": "玄门",
+        "description": "共鸣指数 +0.1。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s3.k2",
+          "s3.crown"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:precision:mul",
+      "lower": {
+        "id": "s.fine",
+        "name": "细笔",
+        "description": "精度下限 ×0.75。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 6,
+        "requires": [
+          "s.k1"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "precision",
+            "op": "mul",
+            "value": 0.75
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.fine",
+        "name": "细笔",
+        "description": "精度下限 ×0.8。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 100000,
+        "requires": [
+          "s2.night"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "precision",
+            "op": "mul",
+            "value": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "key": "crown:k:add",
+      "lower": {
+        "id": "c.k2",
+        "name": "归一之前",
+        "description": "共鸣指数 +0.1。",
+        "sky": "crown",
+        "tier": 2,
+        "currency": "crown",
+        "cost": 100,
+        "requires": [
+          "c.slot",
+          "c.crown"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.1
+          }
+        ]
+      },
+      "higher": {
+        "id": "c2.k",
+        "name": "内律",
+        "description": "共鸣指数 +0.05。",
+        "sky": "crown",
+        "tier": 3,
+        "currency": "crown",
+        "cost": 320,
+        "requires": [
+          "c2.keep"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    }
+  ],
+  "equalRewards": [
+    {
+      "key": "stardust:capacity:add",
+      "lower": {
+        "id": "s.ward",
+        "name": "宽环",
+        "description": "承载 +2。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 2,
+        "requires": [
+          "s.dawn"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "capacity",
+            "op": "add",
+            "value": 2
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.cap",
+        "name": "广环",
+        "description": "承载 +2。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 5000,
+        "requires": [
+          "s2.k1"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "capacity",
+            "op": "add",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k1",
+        "name": "共鸣 I",
+        "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 3,
+        "requires": [
+          "s.ward"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.k1",
+        "name": "共鸣 III",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300,
+        "requires": [
+          "s2.lens"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k1",
+        "name": "共鸣 I",
+        "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 3,
+        "requires": [
+          "s.ward"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.k2",
+        "name": "共鸣 IV",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 60000,
+        "requires": [
+          "s2.clock"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k1",
+        "name": "共鸣 I",
+        "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 3,
+        "requires": [
+          "s.ward"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.gate",
+        "name": "冕门",
+        "description": "共鸣指数 +0.05；点亮后可以升阶。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300000,
+        "requires": [
+          "s2.slot",
+          "s2.fine"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k1",
+        "name": "共鸣 I",
+        "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 3,
+        "requires": [
+          "s.ward"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k1",
+        "name": "共鸣 V",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 500000,
+        "requires": [
+          "s3.aether"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k1",
+        "name": "共鸣 III",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300,
+        "requires": [
+          "s2.lens"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k1",
+        "name": "共鸣 V",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 500000,
+        "requires": [
+          "s3.aether"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k2",
+        "name": "共鸣 IV",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 60000,
+        "requires": [
+          "s2.clock"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k1",
+        "name": "共鸣 V",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 500000,
+        "requires": [
+          "s3.aether"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.gate",
+        "name": "冕门",
+        "description": "共鸣指数 +0.05；点亮后可以升阶。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300000,
+        "requires": [
+          "s2.slot",
+          "s2.fine"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k1",
+        "name": "共鸣 V",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 500000,
+        "requires": [
+          "s3.aether"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k1",
+        "name": "共鸣 I",
+        "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 3,
+        "requires": [
+          "s.ward"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k2",
+        "name": "共鸣 VI",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 200000000,
+        "requires": [
+          "s3.slot",
+          "s3.sym"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k1",
+        "name": "共鸣 III",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300,
+        "requires": [
+          "s2.lens"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k2",
+        "name": "共鸣 VI",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 200000000,
+        "requires": [
+          "s3.slot",
+          "s3.sym"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k2",
+        "name": "共鸣 IV",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 60000,
+        "requires": [
+          "s2.clock"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k2",
+        "name": "共鸣 VI",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 200000000,
+        "requires": [
+          "s3.slot",
+          "s3.sym"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.gate",
+        "name": "冕门",
+        "description": "共鸣指数 +0.05；点亮后可以升阶。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300000,
+        "requires": [
+          "s2.slot",
+          "s2.fine"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.k2",
+        "name": "共鸣 VI",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 200000000,
+        "requires": [
+          "s3.slot",
+          "s3.sym"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k1",
+        "name": "共鸣 I",
+        "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 3,
+        "requires": [
+          "s.ward"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k1",
+        "name": "共鸣 III",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300,
+        "requires": [
+          "s2.lens"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k2",
+        "name": "共鸣 IV",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 60000,
+        "requires": [
+          "s2.clock"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.gate",
+        "name": "冕门",
+        "description": "共鸣指数 +0.05；点亮后可以升阶。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300000,
+        "requires": [
+          "s2.slot",
+          "s2.fine"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s3.k1",
+        "name": "共鸣 V",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 500000,
+        "requires": [
+          "s3.aether"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s.k1",
+        "name": "共鸣 I",
+        "description": "共鸣指数 +0.05：几何产出越高，放大越显著。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 3,
+        "requires": [
+          "s.ward"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k1",
+        "name": "共鸣 III",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300,
+        "requires": [
+          "s2.lens"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.k2",
+        "name": "共鸣 IV",
+        "description": "共鸣指数 +0.05。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 60000,
+        "requires": [
+          "s2.clock"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s2.gate",
+        "name": "冕门",
+        "description": "共鸣指数 +0.05；点亮后可以升阶。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 300000,
+        "requires": [
+          "s2.slot",
+          "s2.fine"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s3.k1",
+        "name": "共鸣 V",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 500000,
+        "requires": [
+          "s3.aether"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s3.k2",
+        "name": "共鸣 VI",
+        "description": "共鸣指数 +0.05。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 200000000,
+        "requires": [
+          "s3.slot",
+          "s3.sym"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:k:add",
+      "lower": {
+        "id": "s4.k1",
+        "name": "共鸣 VII",
+        "description": "共鸣指数 +0.05。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000,
+        "requires": [
+          "s4.arc"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.k",
+        "name": "脉共鸣",
+        "description": "共鸣指数 k +0.05。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000,
+        "requires": [
+          "s5.cross"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:precision:mul",
+      "lower": {
+        "id": "s.fine",
+        "name": "细笔",
+        "description": "精度下限 ×0.75。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 6,
+        "requires": [
+          "s.k1"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "precision",
+            "op": "mul",
+            "value": 0.75
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.fine",
+        "name": "毫芒",
+        "description": "精度下限 ×0.75。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 10000000,
+        "requires": [
+          "s3.k1",
+          "s3.sub"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "precision",
+            "op": "mul",
+            "value": 0.75
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:offline.cap:add",
+      "lower": {
+        "id": "s.night",
+        "name": "长夜",
+        "description": "离线时长上限 +8 小时。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 5,
+        "requires": [
+          "s.insight"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "offline.cap",
+            "op": "add",
+            "value": 8
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.night",
+        "name": "长夜",
+        "description": "离线收益上限 +8 小时。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 20000,
+        "requires": [
+          "s2.fused"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "offline.cap",
+            "op": "add",
+            "value": 8
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s.slot",
+        "name": "阵位",
+        "description": "阵位 +1。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.condense"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s2.slot",
+        "name": "第四座",
+        "description": "节点槽 +1。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 40000,
+        "requires": [
+          "s2.cap",
+          "s2.scribe"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s.slot",
+        "name": "阵位",
+        "description": "阵位 +1。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.condense"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.slot",
+        "name": "第五座",
+        "description": "节点槽 +1。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 20000000,
+        "requires": [
+          "s3.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s2.slot",
+        "name": "第四座",
+        "description": "节点槽 +1。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 40000,
+        "requires": [
+          "s2.cap",
+          "s2.scribe"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s3.slot",
+        "name": "第五座",
+        "description": "节点槽 +1。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 20000000,
+        "requires": [
+          "s3.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s.slot",
+        "name": "阵位",
+        "description": "阵位 +1。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.condense"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.slot",
+        "name": "第六座",
+        "description": "节点槽 +1。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 80000000,
+        "requires": [
+          "s4.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s2.slot",
+        "name": "第四座",
+        "description": "节点槽 +1。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 40000,
+        "requires": [
+          "s2.cap",
+          "s2.scribe"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.slot",
+        "name": "第六座",
+        "description": "节点槽 +1。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 80000000,
+        "requires": [
+          "s4.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s3.slot",
+        "name": "第五座",
+        "description": "节点槽 +1。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 20000000,
+        "requires": [
+          "s3.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s4.slot",
+        "name": "第六座",
+        "description": "节点槽 +1。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 80000000,
+        "requires": [
+          "s4.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s.slot",
+        "name": "阵位",
+        "description": "阵位 +1。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.condense"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot",
+        "name": "脉座",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 300000000,
+        "requires": [
+          "s5.lines"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s2.slot",
+        "name": "第四座",
+        "description": "节点槽 +1。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 40000,
+        "requires": [
+          "s2.cap",
+          "s2.scribe"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot",
+        "name": "脉座",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 300000000,
+        "requires": [
+          "s5.lines"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s3.slot",
+        "name": "第五座",
+        "description": "节点槽 +1。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 20000000,
+        "requires": [
+          "s3.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot",
+        "name": "脉座",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 300000000,
+        "requires": [
+          "s5.lines"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s4.slot",
+        "name": "第六座",
+        "description": "节点槽 +1。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 80000000,
+        "requires": [
+          "s4.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot",
+        "name": "脉座",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 300000000,
+        "requires": [
+          "s5.lines"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s.slot",
+        "name": "阵位",
+        "description": "阵位 +1。",
+        "sky": "I",
+        "tier": 1,
+        "currency": "stardust",
+        "cost": 8,
+        "requires": [
+          "s.condense"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot2",
+        "name": "脉座 · 二",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 100000000000,
+        "requires": [
+          "s5.k"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s2.slot",
+        "name": "第四座",
+        "description": "节点槽 +1。",
+        "sky": "II",
+        "tier": 2,
+        "currency": "stardust",
+        "cost": 40000,
+        "requires": [
+          "s2.cap",
+          "s2.scribe"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot2",
+        "name": "脉座 · 二",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 100000000000,
+        "requires": [
+          "s5.k"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s3.slot",
+        "name": "第五座",
+        "description": "节点槽 +1。",
+        "sky": "III",
+        "tier": 3,
+        "currency": "stardust",
+        "cost": 20000000,
+        "requires": [
+          "s3.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot2",
+        "name": "脉座 · 二",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 100000000000,
+        "requires": [
+          "s5.k"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:slots:add",
+      "lower": {
+        "id": "s4.slot",
+        "name": "第六座",
+        "description": "节点槽 +1。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 80000000,
+        "requires": [
+          "s4.cap"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.slot2",
+        "name": "脉座 · 二",
+        "description": "阵位 +1。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 100000000000,
+        "requires": [
+          "s5.k"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:stardust.mul:mul",
+      "lower": {
+        "id": "s4.dust",
+        "name": "星河",
+        "description": "星尘收益 ×5。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 2000000000,
+        "requires": [
+          "s4.width",
+          "s4.crown"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "stardust.mul",
+            "op": "mul",
+            "value": 5
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.dust",
+        "name": "脉尘",
+        "description": "星尘 ×5。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 300000000000,
+        "requires": [
+          "s5.lines2",
+          "s5.seal"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "stardust.mul",
+            "op": "mul",
+            "value": 5
+          }
+        ]
+      }
+    },
+    {
+      "key": "crown:k:add",
+      "lower": {
+        "id": "c.k",
+        "name": "冕律",
+        "description": "共鸣指数 +0.05。",
+        "sky": "crown",
+        "tier": 2,
+        "currency": "crown",
+        "cost": 5,
+        "requires": [
+          "c.hand"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      },
+      "higher": {
+        "id": "c2.k",
+        "name": "内律",
+        "description": "共鸣指数 +0.05。",
+        "sky": "crown",
+        "tier": 3,
+        "currency": "crown",
+        "cost": 320,
+        "requires": [
+          "c2.keep"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "key": "crown:k:add",
+      "lower": {
+        "id": "c.k2",
+        "name": "归一之前",
+        "description": "共鸣指数 +0.1。",
+        "sky": "crown",
+        "tier": 2,
+        "currency": "crown",
+        "cost": 100,
+        "requires": [
+          "c.slot",
+          "c.crown"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.1
+          }
+        ]
+      },
+      "higher": {
+        "id": "c2.k2",
+        "name": "归一",
+        "description": "共鸣指数 +0.1。",
+        "sky": "crown",
+        "tier": 3,
+        "currency": "crown",
+        "cost": 1800,
+        "requires": [
+          "c2.slot",
+          "c2.crown"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "k",
+            "op": "add",
+            "value": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "key": "crown:slots:add",
+      "lower": {
+        "id": "c.slot",
+        "name": "冕座",
+        "description": "节点槽 +1。",
+        "sky": "crown",
+        "tier": 2,
+        "currency": "crown",
+        "cost": 50,
+        "requires": [
+          "c.fused"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      },
+      "higher": {
+        "id": "c2.slot",
+        "name": "内座",
+        "description": "节点槽 +1。",
+        "sky": "crown",
+        "tier": 3,
+        "currency": "crown",
+        "cost": 900,
+        "requires": [
+          "c2.start"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "slots",
+            "op": "add",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:crown.mul:mul",
+      "lower": {
+        "id": "s4.crown",
+        "name": "冕曲",
+        "description": "冕晶收益 ×2。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 400000000,
+        "requires": [
+          "s4.lock"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "crown.mul",
+            "op": "mul",
+            "value": 2
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.crown",
+        "name": "脉冕",
+        "description": "冕晶 ×2。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 1000000000000,
+        "requires": [
+          "s5.seal",
+          "s5.slot2"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "crown.mul",
+            "op": "mul",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "stardust:seal.mul:mul",
+      "lower": {
+        "id": "s4.gate",
+        "name": "律门",
+        "description": "律印收益 ×2。",
+        "sky": "IV",
+        "tier": 4,
+        "currency": "stardust",
+        "cost": 4000000000,
+        "requires": [
+          "s4.growth",
+          "s4.dust"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "seal.mul",
+            "op": "mul",
+            "value": 2
+          }
+        ]
+      },
+      "higher": {
+        "id": "s5.gate",
+        "name": "脉门",
+        "description": "律印 ×2。",
+        "sky": "V",
+        "tier": 5,
+        "currency": "stardust",
+        "cost": 3000000000000,
+        "requires": [
+          "s5.dust",
+          "s5.crown"
+        ],
+        "grants": [],
+        "mods": [
+          {
+            "stat": "seal.mul",
+            "op": "mul",
+            "value": 2
+          }
+        ]
+      }
+    }
+  ],
+  "dust": [
+    {
+      "id": "s.echo",
+      "name": "回声",
+      "description": "星尘获取 ×1.5。",
+      "sky": "I",
+      "tier": 1,
+      "currency": "stardust",
+      "cost": 12,
+      "requires": [
+        "s.twelve",
+        "s.ember"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 1.5
+        }
+      ],
+      "ids": [
+        "s.echo"
+      ],
+      "multiplier": 1.5,
+      "stardust": 4743
+    },
+    {
+      "id": "s2.dust",
+      "name": "星潮",
+      "description": "星尘收益 ×2。",
+      "sky": "II",
+      "tier": 2,
+      "currency": "stardust",
+      "cost": 200000,
+      "requires": [
+        "s2.k2",
+        "s2.slot"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 2
+        }
+      ],
+      "ids": [
+        "s2.dust"
+      ],
+      "multiplier": 2,
+      "stardust": 6324
+    },
+    {
+      "id": "s3.dust",
+      "name": "星海",
+      "description": "星尘收益 ×3。",
+      "sky": "III",
+      "tier": 3,
+      "currency": "stardust",
+      "cost": 100000000,
+      "requires": [
+        "s3.depth"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 3
+        }
+      ],
+      "ids": [
+        "s3.dust"
+      ],
+      "multiplier": 3,
+      "stardust": 9486
+    },
+    {
+      "id": "s4.dust",
+      "name": "星河",
+      "description": "星尘收益 ×5。",
+      "sky": "IV",
+      "tier": 4,
+      "currency": "stardust",
+      "cost": 2000000000,
+      "requires": [
+        "s4.width",
+        "s4.crown"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 5
+        }
+      ],
+      "ids": [
+        "s4.dust"
+      ],
+      "multiplier": 5,
+      "stardust": 15811
+    },
+    {
+      "id": "s5.dust",
+      "name": "脉尘",
+      "description": "星尘 ×5。",
+      "sky": "V",
+      "tier": 5,
+      "currency": "stardust",
+      "cost": 300000000000,
+      "requires": [
+        "s5.lines2",
+        "s5.seal"
+      ],
+      "grants": [],
+      "mods": [
+        {
+          "stat": "stardust.mul",
+          "op": "mul",
+          "value": 5
+        }
+      ],
+      "ids": [
+        "s5.dust"
+      ],
+      "multiplier": 5,
+      "stardust": 15811
+    }
+  ],
+  "stackedDust": {
+    "ids": [
+      "s.echo",
+      "s2.dust",
+      "s3.dust",
+      "s4.dust",
+      "s5.dust"
+    ],
+    "multiplier": 225,
+    "stardust": 711512
+  },
+  "resonance": [
+    {
+      "id": "s.k2",
+      "increment": 0.08,
+      "actualFixedProductionGainPercent": 12.304086581420659
+    },
+    {
+      "id": "s2.k2",
+      "increment": 0.05,
+      "actualFixedProductionGainPercent": 7.690054113387901
+    },
+    {
+      "id": "s3.k2",
+      "increment": 0.05,
+      "actualFixedProductionGainPercent": 7.690054113387901
+    },
+    {
+      "id": "s4.k1",
+      "increment": 0.05,
+      "actualFixedProductionGainPercent": 7.690054113387901
+    },
+    {
+      "id": "s5.k",
+      "increment": 0.05,
+      "actualFixedProductionGainPercent": 7.690054113387901
+    }
+  ],
+  "precision": [
+    {
+      "ids": [],
+      "floor": 0.12
+    },
+    {
+      "ids": [
+        "s.fine"
+      ],
+      "floor": 0.09
+    },
+    {
+      "ids": [
+        "s2.fine"
+      ],
+      "floor": 0.096
+    },
+    {
+      "ids": [
+        "s.fine",
+        "s2.fine"
+      ],
+      "floor": 0.072
+    }
+  ],
+  "scope": "Same-effect numeric stars across constellations I-V and outer/inner crown rings; special unlocks and different geometry conditions are not ranked as equivalent rewards."
+}
