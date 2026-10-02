@@ -183,22 +183,22 @@ export const onOfflineReport = (fn: ReportListener) => { reportListeners.add(fn)
 let last = performance.now()
 let hiddenAt = 0
 let clockHidden = false
-let settingsOpen = false
+let speedrunPaused = true
 let loopId: number | undefined
 let saveId: number | undefined
 
-/** Pause speedrun time, production and automation together while settings are open. */
-export function setSettingsOpen(open: boolean): void {
-  if (open === settingsOpen) return
+/** Title and management views pause speedrun time, production and automation together. */
+export function setSpeedrunPaused(paused: boolean): void {
+  if (paused === speedrunPaused) return
   const now = performance.now()
   if (game.state.speedrun) {
-    if (open && loopId !== undefined && !document.hidden && !clockHidden) {
+    if (paused && loopId !== undefined && !document.hidden && !clockHidden) {
       const elapsed = Math.max(0, (now - last) / 1000)
       if (elapsed > 0) game.tick(Math.min(5, elapsed), elapsed)
     }
     last = now
   }
-  settingsOpen = open
+  speedrunPaused = paused
 }
 
 export function startLoop(): void {
@@ -208,7 +208,7 @@ export function startLoop(): void {
   hiddenAt = clockHidden ? Date.now() : 0
   loopId = window.setInterval(() => {
     const now = performance.now()
-    if (document.hidden || (game.state.speedrun && settingsOpen)) { last = now; return }
+    if (document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
     const elapsed = Math.max(0, (now - last) / 1000)
     const dt = Math.min(5, elapsed)
     last = now
@@ -221,7 +221,7 @@ export function startLoop(): void {
 
 function onVisibilityChange(): void {
   if (document.visibilityState === 'hidden') {
-    if (!clockHidden && !(game.state.speedrun && settingsOpen)) {
+    if (!clockHidden && !(game.state.speedrun && speedrunPaused)) {
       const elapsed = Math.max(0, (performance.now() - last) / 1000)
       game.tick(Math.min(5, elapsed), elapsed)
     }
