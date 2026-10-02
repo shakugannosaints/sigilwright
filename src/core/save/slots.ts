@@ -1,4 +1,5 @@
 import { SCHEMA } from '../economy/state'
+import { readStoredSpeedrun } from './save'
 
 export const SAVE_SLOT_IDS = [1, 2, 3] as const
 export type SaveSlotId = typeof SAVE_SLOT_IDS[number]
@@ -20,6 +21,7 @@ export interface SaveSlotInfo {
   playTime: number
   designs: number
   lastSeen: number
+  speedrun?: { time: number; steps: number; completed: boolean }
 }
 type Storage = Pick<globalThis.Storage, 'getItem' | 'setItem' | 'removeItem'>
 
@@ -29,7 +31,8 @@ export function saveHeader(raw: string): Record<string, unknown> {
   const schema = Number(j?.schema ?? 1)
   if (!j || typeof j !== 'object' || Array.isArray(j) || !Number.isInteger(schema) || schema < 1 || schema > SCHEMA ||
     !j.life || !j.res || !Array.isArray(j.designOrder) || !j.designs || !Array.isArray(j.blueprint?.nodes)) throw new Error('unreadable save')
-  return j
+  const speedrun = readStoredSpeedrun(j.speedrun)
+  return speedrun ? { ...j, speedrun } : j
 }
 
 /** The active ID is local to this page; another tab cannot redirect its autosave. */
@@ -76,6 +79,8 @@ export class SaveSlots {
         info.playTime = Math.max(0, Number(life.playTime) || 0)
         info.designs = (j.designOrder as unknown[]).length
         info.lastSeen = Number(j.lastSeen) || 0
+        const run = j.speedrun as { version?: number; elapsed?: number; finishedAt?: number; steps?: unknown[] } | undefined
+        if (run) info.speedrun = { time: run.finishedAt ?? run.elapsed ?? 0, steps: run.steps?.length ?? 0, completed: run.finishedAt !== undefined }
       } catch { info.damaged = true }
       return info
     })

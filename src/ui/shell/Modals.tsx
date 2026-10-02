@@ -13,6 +13,7 @@ import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
 import { SaveSlotsPanel } from './SaveSlots'
+import { SpeedrunPanel } from './Speedrun'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
@@ -85,7 +86,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
   const setModal = useUI(x => x.setModal)
   const setView = useUI(x => x.setView)
   const toast = useUI(x => x.toast)
-  const [tab, setTab] = useState<'general' | 'save' | 'stats' | 'about'>('general')
+  const [tab, setTab] = useState<'general' | 'save' | 'stats' | 'about' | 'speedrun'>('general')
   const [exportText, setExportText] = useState('')
   const [importText, setImportText] = useState('')
   const [importErr, setImportErr] = useState(false)
@@ -96,7 +97,9 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
     <Shell title={t('settings.title')} onClose={onClose} wide>
       <div className="set-tabs">
         {(['general', 'save', 'stats', 'about'] as const).map(k => <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`settings.tab.${k}`)}</button>)}
+        {game.state.speedrun && <button className={`tab ${tab === 'speedrun' ? 'on' : ''}`} onClick={() => setTab('speedrun')}>{t('settings.tab.speedrun')}</button>}
       </div>
+      {tab === 'speedrun' && <SpeedrunPanel />}
       {tab === 'general' && (
         <div className="set-sec">
           <div className="eyebrow">{t('settings.audio')}</div>
@@ -144,6 +147,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
                   const st = importSave(importText.trim())
                   setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', params: { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) }, confirmKey: 'settings.import.do', onConfirm: () => {
                     const ok = replaceGame(new Game(st))
+                    if (ok) { game.recordAction('import'); saveNow() }
                     toast({ tone: ok ? 'gold' : 'plain', titleKey: ok ? 'settings.import.done' : 'settings.slots.storage' })
                   } })
                 } catch { setImportErr(true) }
@@ -347,6 +351,7 @@ export function Modals() {
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} />
   if (m.kind === 'save-slots') return <Shell title={t('settings.slots.title')} onClose={close} wide><SaveSlotsPanel /></Shell>
+  if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <ShareModal designId={m.designId} onClose={close} />
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />

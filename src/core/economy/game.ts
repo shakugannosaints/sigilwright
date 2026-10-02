@@ -14,6 +14,7 @@ import type { BPNode, Blueprint, Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
 import { newState } from './state'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
+import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
 
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
@@ -53,6 +54,10 @@ export class Game {
   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
   private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number }>()
   private cacheWeight = 0
+  private readonly speedrunRecorder = new SpeedrunRecorder(() => this.state)
+
+  recordAction(type: SpeedrunActionType, data: Record<string, unknown> = {}): void { this.speedrunRecorder.record(type, data) }
+  actionBatch<T>(fn: () => T, source?: SpeedrunSource): T { return this.speedrunRecorder.batch(fn, source) }
 
   private dropAnalysis(id: string): void {
     const old = this.cache.get(id)
@@ -87,6 +92,13 @@ export class Game {
     const def = pin ? R.research.get(pin) : undefined
     if (pin && def && this.researchLevel(pin) >= (def.levels ?? 1)) this.state.pin = undefined
     this.restoreSeals()
+    for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => this.recordAction(type, { gain: e.gain.toString() }))
+    this.bus.on('ward:advance', e => this.recordAction('ward', e))
+    this.bus.on('ley:named', e => this.actionBatch(() => this.recordAction('discovery', { ley: [e.id] }), 'system'))
+    this.bus.on('ending', () => {
+      const run = this.state.speedrun
+      if (run && run.finishedAt === undefined) { run.finishedAt = run.elapsed; this.recordAction('ending') }
+    })
   }
 
   /**
@@ -473,6 +485,7 @@ export class Game {
     this.pay(cost)
     const level = (this.state.upgrades[id] ?? 0) + 1
     this.state.upgrades[id] = level
+    this.recordAction('upgrade', { id, from: level - 1, to: level, cost: { [u.currency]: cost[u.currency].toString() } })
     this.invalidate('stats')
     if (!silent) this.bus.emit('upgrade:bought', { id, level })
     return true
@@ -499,30 +512,34 @@ export class Game {
 
   /** Buy up to `n` levels in one go (one event, one stats refresh). Returns levels bought. */
   buyUpgradeN(id: string, n: number): number {
-    let k = 0
-    while (k < n && this.buyUpgrade(id, true)) k++
-    if (k) this.bus.emit('upgrade:bought', { id, level: this.state.upgrades[id] ?? 0 })
-    return k
+    return this.actionBatch(() => {
+      let k = 0
+      while (k < n && this.buyUpgrade(id, true)) k++
+      if (k) this.bus.emit('upgrade:bought', { id, level: this.state.upgrades[id] ?? 0 })
+      return k
+    })
   }
 
   /** Fill every capped (one-off) upgrade among `ids`, cheapest level first. Returns levels bought. */
   buyCapped(ids: string[]): number {
-    let total = 0
-    for (;;) {
-      let best: string | null = null, bc: Decimal | null = null
-      for (const id of ids) {
-        const u = R.upgrades.get(id)
-        if (!u || u.max === undefined || !u.visible(this.state) || this.upgradeMaxed(id)) continue
-        const c = this.upgradeCost(id)
-        if (!this.canAfford({ [u.currency]: c })) continue
-        if (!bc || c.lt(bc)) { best = id; bc = c }
+    return this.actionBatch(() => {
+      let total = 0
+      for (;;) {
+        let best: string | null = null, bc: Decimal | null = null
+        for (const id of ids) {
+          const u = R.upgrades.get(id)
+          if (!u || u.max === undefined || !u.visible(this.state) || this.upgradeMaxed(id)) continue
+          const c = this.upgradeCost(id)
+          if (!this.canAfford({ [u.currency]: c })) continue
+          if (!bc || c.lt(bc)) { best = id; bc = c }
+        }
+        if (!best || !this.buyUpgrade(best, true)) break
+        total++
+        if (total > 10000) break
       }
-      if (!best || !this.buyUpgrade(best, true)) break
-      total++
-      if (total > 10000) break
-    }
-    if (total) this.bus.emit('upgrade:bought', { id: ids[0], level: 0 })
-    return total
+      if (total) this.bus.emit('upgrade:bought', { id: ids[0], level: 0 })
+      return total
+    })
   }
 
   researchVisible(id: string): boolean {
@@ -559,6 +576,7 @@ export class Game {
       }
     }
     this.invalidate('stats')
+    this.recordAction('research', { id, level, cost: Object.fromEntries(Object.entries(cost).map(([k, v]) => [k, v.toString()])) })
     this.bus.emit('research:done', { id, level })
     return true
   }
@@ -592,6 +610,7 @@ export class Game {
     this.state.stars.push(id)
     for (const f of R.familiars.all()) if (s.grants?.includes(f.grant)) this.state.familiars[f.id] ??= true
     this.invalidate('stats')
+    this.recordAction('star', { id, cost: Object.fromEntries(Object.entries(cost).map(([k, v]) => [k, v.toString()])) })
     this.bus.emit('star:lit', { id })
     return true
   }
@@ -603,13 +622,15 @@ export class Game {
   }
   /** Light every affordable star of `sky`, cheapest first, following prerequisites. Returns stars lit. */
   lightAll(sky: StarSky): number {
-    let n = 0
-    for (;;) {
-      const ready = this.starsReady(sky).sort((a, b) => R.stars.must(a).cost - R.stars.must(b).cost)
-      if (!ready.length || !this.lightStar(ready[0])) break
-      n++
-    }
-    return n
+    return this.actionBatch(() => {
+      let n = 0
+      for (;;) {
+        const ready = this.starsReady(sky).sort((a, b) => R.stars.must(a).cost - R.stars.must(b).cost)
+        if (!ready.length || !this.lightStar(ready[0])) break
+        n++
+      }
+      return n
+    })
   }
   reforgeGain(): Decimal {
     return R.prestige.must('reforge').gain(this.state, this.stats)
@@ -727,7 +748,9 @@ export class Game {
     return a
   }
   setLey(ley: LeyState): void {
+    if (JSON.stringify(this.state.ley) === JSON.stringify(ley)) return
     this.state.ley = clone(ley)
+    this.recordAction('ley', { layout: this.state.ley })
     this.invalidate('flow')
   }
   saveLeyPreset(name: string, replaceId?: string): string | null {
@@ -978,6 +1001,7 @@ export class Game {
     if (score <= prev * (1 + 1e-9)) return false
     this.state.trials[id] = score
     this.invalidate('stats')
+    this.recordAction('trial', { id, score, prev, doc })
     this.bus.emit('trial:record', { id, score, prev })
     return true
   }
@@ -1000,6 +1024,7 @@ export class Game {
     this.state.designs[id] = { id, name, doc: clone(doc), rev: 1, history: [], created: now, updated: now }
     this.state.designOrder.push(id)
     this.state.life.designsSaved++
+    this.recordAction('design-create', { id, name, revision: 1, doc: this.state.designs[id].doc })
     this.invalidate('flow')
     this.bus.emit('design:saved', { id, created: true })
     return id
@@ -1008,6 +1033,7 @@ export class Game {
   saveDesign(id: string, doc: SigilDoc, name?: string): void {
     const d = this.state.designs[id]
     if (!d) return
+    const changed = !sameDoc(d.doc, doc)
     this.dropAnalysis(id)
     d.history.unshift({ rev: d.rev, doc: d.doc, at: d.updated })
     d.history = d.history.slice(0, 10)
@@ -1016,6 +1042,7 @@ export class Game {
     d.updated = Date.now()
     if (name) d.name = name
     this.state.life.designsSaved++
+    if (changed) this.recordAction('design-save', { id, name: d.name, revision: d.rev, doc: d.doc })
     this.invalidate('flow')
     this.pruneLinks()
     this.blueprintChanged()
@@ -1029,11 +1056,15 @@ export class Game {
 
   deleteDesign(id: string): void {
     if (!this.state.designs[id]) return
-    this.dropAnalysis(id)
-    delete this.state.designs[id]
-    this.state.designOrder = this.state.designOrder.filter(x => x !== id)
-    this.removeNodes(this.state.blueprint.nodes.filter(n => n.design === id).map(n => n.id))
-    this.invalidate('flow')
+    this.actionBatch(() => {
+      const name = this.state.designs[id].name
+      this.dropAnalysis(id)
+      delete this.state.designs[id]
+      this.state.designOrder = this.state.designOrder.filter(x => x !== id)
+      this.removeNodes(this.state.blueprint.nodes.filter(n => n.design === id).map(n => n.id))
+      this.invalidate('flow')
+      this.recordAction('design-delete', { id, name })
+    })
   }
 
   instancesOf(id: string): number {
@@ -1060,6 +1091,7 @@ export class Game {
     const id = this.uid('n')
     if (type === 'sigil' && design && this.analysisFor(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
     this.state.blueprint.nodes.push({ id, type, x, y, ...(design ? { design } : {}), ...(cfg ? { cfg } : {}) })
+    this.recordAction('node-add', { id, type, design, name: design ? this.state.designs[design]?.name : undefined, cfg })
     this.blueprintChanged()
     return id
   }
@@ -1067,8 +1099,11 @@ export class Game {
   removeNodes(ids: string[]): void {
     const set = new Set(ids)
     const bp = this.state.blueprint
+    const removed = bp.nodes.filter(n => set.has(n.id)).map(n => ({ id: n.id, type: n.type, name: n.design ? this.state.designs[n.design]?.name : undefined }))
+    if (!removed.length) return
     bp.nodes = bp.nodes.filter(n => !set.has(n.id))
     bp.links = bp.links.filter(l => !set.has(l.from) && !set.has(l.to))
+    this.recordAction('node-remove', { nodes: removed })
     this.blueprintChanged()
   }
 
@@ -1080,10 +1115,12 @@ export class Game {
   setNodeCfg(id: string, cfg: Record<string, number>): void {
     const n = this.state.blueprint.nodes.find(n => n.id === id)
     if (!n) return
+    if (Object.entries(cfg).every(([key, value]) => n.cfg?.[key] === value)) return
     n.cfg = { ...(n.cfg ?? {}), ...cfg }
     // Drop links from ports that no longer exist.
     const ports = R.nodes.get(n.type)?.ports(n, this.nodeEnv(n)) ?? []
     this.state.blueprint.links = this.state.blueprint.links.filter(l => l.from !== id || ports.some(p => p.id === l.fromPort))
+    this.recordAction('node-config', { id, type: n.type, cfg: n.cfg })
     this.blueprintChanged()
   }
 
@@ -1099,6 +1136,7 @@ export class Game {
       : wires.slice(0, 1).map(l => ({ ...l, fromPort: 'out' }))
     bp.links = [...bp.links.filter(l => l.from !== id), ...converted]
     n.cfg = { ...n.cfg, separate: separate ? 1 : 0 }
+    this.recordAction('node-config', { id, type: n.type, cfg: n.cfg, links: converted })
     this.blueprintChanged()
     return true
   }
@@ -1117,22 +1155,30 @@ export class Game {
   connect(from: string, fromPort: string, to: string, toPort: string): string | null {
     if (!this.canConnect(from, fromPort, to, toPort)) return null
     const bp = this.state.blueprint
+    const previous = bp.links.find(l => l.from === from && l.fromPort === fromPort)
+    if (previous?.to === to && previous.toPort === toPort) return previous.id
     // One link per output port: a new link replaces the old one.
     bp.links = bp.links.filter(l => !(l.from === from && l.fromPort === fromPort))
     const id = this.uid('l')
     bp.links.push({ id, from, fromPort, to, toPort })
+    this.recordAction('connect', { id, from, fromPort, to, toPort })
     this.blueprintChanged()
     return id
   }
 
   disconnect(linkIds: string[]): void {
     const set = new Set(linkIds)
+    const removed = this.state.blueprint.links.filter(l => set.has(l.id))
+    if (!removed.length) return
     this.state.blueprint.links = this.state.blueprint.links.filter(l => !set.has(l.id))
+    this.recordAction('disconnect', { links: removed })
     this.blueprintChanged()
   }
 
   setBlueprint(bp: Blueprint): void {
+    const changed = blueprintMeaning(this.state.blueprint) !== blueprintMeaning(bp)
     this.state.blueprint = clone(bp)
+    if (changed) this.recordAction('blueprint', { blueprint: this.state.blueprint })
     this.blueprintChanged()
   }
 
@@ -1169,10 +1215,12 @@ export class Game {
    */
   notice(a: SigilAnalysis): void {
     let changed = false
+    const found = { rules: [] as string[], techniques: [] as string[], named: [] as string[] }
     for (const id of a.unknown) {
       const rule = R.rules.get(id)
       if (!rule || rule.discovery !== 'explore' || this.state.rules[id] === 'mastered') continue
       this.state.rules[id] = 'mastered'
+      found.rules.push(id)
       this.bus.emit('rule:mastered', { rule: id, via: 'explore' })
       changed = true
     }
@@ -1182,6 +1230,7 @@ export class Game {
       for (const id of this.techniquesOpen()) {
         if (!R.techniques.must(id).detect(a.features)) continue
         this.state.techniques.push(id)
+        found.techniques.push(id)
         this.bus.emit('technique:learned', { id })
         learned = changed = true
       }
@@ -1190,12 +1239,13 @@ export class Game {
     for (const n of a.named) {
       if (this.state.named[n.id]) continue
       this.state.named[n.id] = Date.now()
+      found.named.push(n.id)
       const m = R.named.get(n.id)?.minor
       if (m) this.grantCurio(m.reward)
       this.bus.emit('named:found', { id: n.id })
       changed = true
     }
-    if (changed) this.invalidate('stats')
+    if (changed) { this.recordAction('discovery', found); this.invalidate('stats') }
   }
 
   // ── Time ────────────────────────────────────────────────────
@@ -1254,8 +1304,9 @@ export class Game {
     if (res === 'insight') s.run.insightTotal = s.run.insightTotal.add(amount)
   }
 
-  tick(dt: number): void {
+  tick(dt: number, onlineSeconds = dt): void {
     if (!(dt > 0)) return
+    if (this.state.speedrun && Number.isFinite(onlineSeconds) && onlineSeconds > 0) this.state.speedrun.elapsed += onlineSeconds
     for (const [res, rate] of Object.entries(this.produce)) if (rate.gt(0)) this.gain(res, rate.mul(dt))
     this.state.run.time += dt
     this.state.life.playTime += dt
@@ -1280,12 +1331,17 @@ export class Game {
 
   setFamiliarEnabled(id: string, enabled: boolean): void {
     if (!R.familiars.has(id)) return
+    if (this.state.familiars[id] === enabled) return
+    const changed = this.familiarEnabled(id) !== enabled
     this.state.familiars[id] = enabled
+    if (changed) this.recordAction('familiar', { id, enabled })
     this.invalidate('flow')
   }
 
   setAutomation(options: Partial<GameState['automation']>): void {
+    if (Object.entries(options).every(([key, value]) => this.state.automation[key as keyof GameState['automation']] === value)) return
     this.state.automation = { ...this.state.automation, ...options }
+    this.recordAction('automation', { ...this.state.automation })
     this.invalidate('flow')
   }
 
@@ -1296,24 +1352,27 @@ export class Game {
   }
 
   runFamiliars(): void {
-    for (const f of R.familiars.all()) {
-      if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
-      if (f.act) f.act(this)
-      if (!f.upgrade) continue
-      let guard = 0
-      while (guard++ < 20 && this.buyUpgrade(f.upgrade, true)) { /* buy while affordable */ }
-    }
+    this.actionBatch(() => {
+      for (const f of R.familiars.all()) {
+        if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
+        if (f.act) f.act(this)
+        if (!f.upgrade) continue
+        let guard = 0
+        while (guard++ < 20 && this.buyUpgrade(f.upgrade, true)) { /* buy while affordable */ }
+      }
+    }, 'automation')
   }
 
   /** Content-registered milestone checks, run every tick. */
   static unlockChecks: ((g: Game) => void)[] = []
 
   checkUnlocks(): void {
-    for (const fn of Game.unlockChecks) fn(this)
+    this.actionBatch(() => { for (const fn of Game.unlockChecks) fn(this) }, 'system')
   }
 
   /** Simulate elapsed time in chunks (offline progress). Returns resource gains. */
   simulate(seconds: number): Record<string, Decimal> {
+    if (this.state.speedrun) return {}
     const before: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) before[k] = v
     const steps = Math.min(4000, Math.max(1, Math.ceil(seconds / 5)))

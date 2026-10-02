@@ -11,6 +11,7 @@ import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
 import { useDevice } from '../kit/device'
+import { SpeedrunBadge } from './Speedrun'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -157,6 +158,7 @@ export function TopBar() {
         )}
       </div>
       <div className="tb-right">
+        <SpeedrunBadge />
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(game.reforgeGain(), nf) })} />}>
             <button data-guide="reforge" className={`btn primary sm tb-reforge ${view === 'stars' ? 'on' : ''}`} onClick={() => { sfx('tap'); setView('stars') }}>

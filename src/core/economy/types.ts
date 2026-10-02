@@ -4,6 +4,7 @@ import type Decimal from 'break_eternity.js'
 import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph/types'
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
+import type { SpeedrunState } from './speedrun'
 
 export interface DesignRevision {
   rev: number
@@ -41,6 +42,8 @@ export interface GameState {
   schema: number
   created: number
   lastSeen: number
+  /** Present only on saves created for a speedrun; survives every reset and import/export. */
+  speedrun?: SpeedrunState
   res: Record<string, Decimal>
   /** `peakLg`: best stardust/minute this run (timing hint); `peak` is pre-R9. `clockPeakLg` only tracks the working clock. */
   run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number; clockPeakLg?: number }

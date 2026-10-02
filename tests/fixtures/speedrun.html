@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>速通与加成回归</title></head>
+<body><div id="root"></div><script>
+// This tab's independent session storage survives refresh without accessing any player save.
+const speedrunFixturePrefix = 'sigilwright.fixture.speedrun.';
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => sessionStorage.getItem(speedrunFixturePrefix + key),
+  setItem: (key, value) => sessionStorage.setItem(speedrunFixturePrefix + key, value),
+  removeItem: key => sessionStorage.removeItem(speedrunFixturePrefix + key),
+} });
+</script><script type="module" src="./speedrun.tsx"></script></body></html>

@@ -94,7 +94,7 @@ export function usePreview(doc: SigilDoc, selfId?: string, trial?: string) {
     }
     if (!state.worker) return
     // History is irrelevant to scoring and can dwarf the current geometry.
-    const snapshot = state.sent?.ctx === want.ctx && state.sent.version === want.version ? undefined : serialize({ ...game.state,
+    const snapshot = state.sent?.ctx === want.ctx && state.sent.version === want.version ? undefined : serialize({ ...game.state, speedrun: undefined,
       designs: Object.fromEntries(Object.entries(game.state.designs).map(([id, d]) => [id, { ...d, history: [] }])) })
     const request: PreviewRequest = { id: state.seq, snapshot, doc: want.doc, selfId: want.selfId, trial: want.trial,
       namedFound: Object.keys(game.state.named).filter(id => game.state.named[id] > 0) }

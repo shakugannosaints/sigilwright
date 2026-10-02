@@ -18,6 +18,7 @@ import { ruleDesc } from '../kit/ruleText'
 import { namedBonusText } from '../curio'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { GlobalBonuses } from './GlobalBonuses'
+import { designP } from '../../core/economy/game'
 
 const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
@@ -65,7 +66,7 @@ function SinceSave({ a }: { a: SigilAnalysis }) {
   )
 }
 
-/** P → /s: resonance (10P)^(k−1), workshop output and element multipliers. */
+/** P → /s: logarithmic resonance, workshop output and element multipliers. */
 function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
   const nf = useUI(s => s.settings.numberFormat)
   if (a.total <= 0 || !total.gt(0)) return null
@@ -244,7 +245,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
 
       <div className="an-lines scroll">
         {!empty && <div className="an-geometry">
-          <div className="an-load-row"><span>{t('studio.geometry.quality')}</span><span className="spacer" /><span className="mono">{fmtP(a.total, nf)}</span></div>
+          <div className="an-load-row"><span>{t('studio.geometry.quality')}</span><Help title={t('studio.geometry.quality')}>{t('studio.geometry.quality.help')}</Help><span className="spacer" /><span className="mono">{fmtP(designP(a), nf)}</span></div>
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
             <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtP(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : `${(a.curveQuality.share * 100).toFixed(2)}%`}</span></div>
@@ -262,6 +263,31 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
               {a.kind === 'amplifier' && <div><span>{t('studio.geometry.weight')}</span><span className="mono">{fmt(a.weight, nf)}</span></div>}
             </div>
           </details>
+          {a.kind === 'generator' && a.cores.length > 0 && <details className="an-bonus-section">
+            <summary className="eyebrow an-eyebrow">{t('studio.geometry.coreBreakdown')}</summary>
+            {a.cores.map((c, i) => <details className="an-bonus" key={c.core.id}>
+              <summary><span>{t('studio.geometry.coreIndex', { n: i + 1, element: `res.${c.core.element}` })}</span><span className="mono">{fmtP(c.value * (c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1) * a.eta, nf)} P</span></summary>
+              <div className="an-bonus-sources">
+                <div><span>{t('studio.parameter.base')}</span><span className="mono">{fmt(c.core.base, nf)}</span></div>
+                {c.muls.map((m, j) => <div key={j}><span>{t(R.rules.must(m.rule).nameKey)}</span><span className="mono">{fmtMul(m.mul, nf)}</span></div>)}
+                <div><span>{t('studio.geometry.globalFactor')}</span><span className="mono">{fmtMul(c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1, nf)}</span></div>
+                <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
+              </div>
+              <p className="an-bonus-note">{t(c.core.kind === 'sub' ? 'studio.geometry.coreSub.help' : 'studio.geometry.coreBreakdown.help')}</p>
+            </details>)}
+          </details>}
+          {a.kind === 'amplifier' && a.factors && <details className="an-bonus-section">
+            <summary className="eyebrow an-eyebrow">{t('studio.geometry.ampBreakdown')}</summary>
+            <div className="an-bonus-sources">
+              <div><span>{t('studio.geometry.ampCoefficient')}</span><span className="mono">{fmt(a.factors.ampK, nf)}</span></div>
+              <div><span>{t('studio.geometry.weight')}</span><span className="mono">{fmt(a.weight, nf)}</span></div>
+              <div><span>{t('studio.geometry.ampFactor')}</span><span className="mono">{fmtMul(a.factors.amp, nf)}</span></div>
+              <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
+              <div><span>{t('studio.geometry.baseT')}</span><span className="mono">{fmt(a.factors.ampBaseT, nf)}</span></div>
+              <div><span>{t('studio.geometry.throughputFactor')}</span><span className="mono">{fmtMul(a.factors.throughput, nf)}</span></div>
+            </div>
+            <p className="an-bonus-note">{t('studio.geometry.ampBreakdown.help')}</p>
+          </details>}
         </div>}
         {PHASES.map(ph => {
           const lines = a.lines.filter(l => l.phase === ph && !(ph === 'load' && l.rule === 'ld.settle'))

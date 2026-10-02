@@ -6,13 +6,39 @@ import type { GameState, StudioDraft } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 import { cleanLeyPresets } from '../ley/presets'
+import { readSpeedrun } from '../economy/speedrun'
+import type { SpeedrunState } from '../economy/speedrun'
 
 type Json = Record<string, unknown>
 
 const DEC_FIELDS: [keyof GameState, string][] = [['run', 'manaTotal'], ['run', 'insightTotal'], ['life', 'manaTotal'], ['life', 'stardustTotal'], ['life', 'crownTotal'], ['life', 'sealTotal']]
+const runLogs = new WeakMap<SpeedrunState, { steps: SpeedrunState['steps']; count: number; log: string }>()
+
+/** Compress immutable, append-only operation history; elapsed time remains cheap to save. */
+function storedSpeedrun(run: SpeedrunState) {
+  let cached = runLogs.get(run)
+  if (!cached || cached.steps !== run.steps || cached.count !== run.steps.length) {
+    const log = 'SWR1.' + b64encode(zlibSync(strToU8(JSON.stringify(run.steps)), { level: 1 }))
+    cached = { steps: run.steps, count: run.steps.length, log }
+    runLogs.set(run, cached)
+  }
+  return { version: run.version, elapsed: run.elapsed, finishedAt: run.finishedAt, stepCount: run.steps.length, log: cached.log }
+}
+
+/** Accept both plain initial logs and their compressed local-save representation. */
+export function readStoredSpeedrun(raw: unknown): SpeedrunState | undefined {
+  const r = raw as Record<string, unknown> | undefined
+  if (r && typeof r.log === 'string') {
+    const steps = JSON.parse(unpack('SWR1.', r.log))
+    if (!Array.isArray(steps) || steps.length !== r.stepCount) throw new Error('bad speedrun count')
+    return readSpeedrun({ version: r.version, elapsed: r.elapsed, finishedAt: r.finishedAt, steps })
+  }
+  return readSpeedrun(raw)
+}
 
 export function serialize(s: GameState): string {
   const out: Json = { ...s, res: Object.fromEntries(Object.entries(s.res).map(([k, v]) => [k, v.toString()])) }
+  if (s.speedrun) out.speedrun = storedSpeedrun(s.speedrun)
   for (const a of new Set(DEC_FIELDS.map(f => f[0]))) out[a] = { ...(s[a] as object) }
   for (const [a, b] of DEC_FIELDS) (out[a] as Json)[b] = ((s[a] as unknown as Json)[b] as Decimal).toString()
   return JSON.stringify(out)
@@ -82,6 +108,7 @@ export function deserialize(text: string): GameState {
   const base = newState()
   const s: GameState = { ...base, ...(j as unknown as GameState) }
   s.schema = SCHEMA
+  s.speedrun = readStoredSpeedrun(j.speedrun)
   s.res = { ...base.res }
   for (const [k, val] of Object.entries((j.res as Json) ?? {})) s.res[k] = new Decimal(val as string)
   for (const a of new Set(DEC_FIELDS.map(f => f[0]))) (s as unknown as Json)[a] = { ...(base[a] as object), ...(((j[a] as Json) ?? {}) as Json) }

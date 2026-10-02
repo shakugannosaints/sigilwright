@@ -1,6 +1,7 @@
 import { R } from '../../core/registry'
+import { useMemo } from 'react'
 import { ELEMENTS, type SigilAnalysis } from '../../core/sigil/types'
-import { fmt, fmtMul } from '../../core/math/format'
+import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { modValue, type StatResult } from '../../core/stats/stats'
 import { hasKey, t } from '../../i18n'
 import { game } from '../runtime'
@@ -26,13 +27,14 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const focusCodex = useUI(s => s.focusCodex)
   const trial = useStudio(s => s.trial)
   const stats = ['output.mul', 'k', ...ELEMENTS.map(e => `${e}.mul`), 'ampT.mul']
+  const conditions = ['capacity', 'precision', 'symCap', 'junctionCap', 'sub.depth', 'slots', 'precision.keep', 'ins.slots', 'ins.cap', 'ins.a', 'ins.p', 'ins.capRatio', 'ley.lines', 'ley.tol', 'ley.lens'].filter(id => R.stats.has(id))
   const tunes = game.stats.modifiers().filter(m => m.stat.startsWith('tune.'))
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
   const tier = ctx.wardTier ?? game.state.ward
   const gates = gatedBonusRules(a, tier)
   const rates = designRates(a)
-  const futureStars = R.stars.all().filter(s => !game.state.stars.includes(s.id) && s.mods?.some(m => stats.includes(m.stat) || m.stat.startsWith('tune.')))
+  const futureStars = R.stars.all().filter(s => !game.state.stars.includes(s.id) && s.mods?.some(m => stats.includes(m.stat) || conditions.includes(m.stat) || m.stat.startsWith('tune.')))
   const isRelevant = (id: string) => a.kind === 'amplifier' ? id === 'ampT.mul' : id === 'output.mul' || id === 'k' ? ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) : ELEMENTS.some(e => id === `${e}.mul` && a.output[e] > 0)
   const renderStat = (id: string) => {
       const result = game.stats.result(id)
@@ -51,7 +53,27 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       <div className="eyebrow an-eyebrow">{t('studio.bonuses.effective')}</div>
       <p className="an-bonus-note">{t('studio.bonuses.effective.help')}</p>
       <div className="an-bonus-sources">{ELEMENTS.filter(e => a.output[e] > 0).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(a.output[e]), nf)}</span></div>)}</div>
+      {ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) && <div className="an-bonus-sources">
+        <div><span>{t('studio.bonuses.resonance')}</span><span className="mono gold">{fmtMul(1 + Math.max(0, game.stats.get('k') - 1) * Math.log2(1 + a.geometricFour / 10), nf)}</span></div>
+        <div><span>{t('studio.bonuses.resonanceBase')}</span><span className="mono">{fmt(a.geometricFour, nf)} P</span></div>
+      </div>}
     </>}
+    <details className="an-bonus-section">
+    <summary className="eyebrow an-eyebrow">{t('studio.bonuses.conditions')}</summary>
+    {conditions.filter(id => !id.startsWith('ins.') || ctx.ins || game.stats.result(id).parts.length).filter(id => id !== 'precision.keep' || game.stats.get(id) > 0).map(id => {
+      const result = game.stats.result(id)
+      const key = `studio.bonuses.condition.${id}`
+      const effective = id === 'precision' ? ctx.precision : id === 'capacity' ? a.capacity : id === 'symCap' ? ctx.symCap : id === 'junctionCap' ? ctx.junctionCap : result.value
+      return <details className="an-bonus" key={id}>
+        <summary><span>{hasKey(key) ? t(key) : statName(id)}</span><span className="mono gold">{['precision', 'ins.a', 'ins.capRatio'].includes(id) ? fmtPct(effective) : fmt(effective, nf)}</span></summary>
+        <p className="an-bonus-note">{t(trial ? 'studio.bonuses.conditions.trial' : id.startsWith('ins.') && !ctx.ins ? 'studio.bonuses.ins.reserve' : 'studio.bonuses.conditions.help')}</p>
+        {id === 'precision' && !trial && effective < result.value && <p className="an-bonus-note">{t('studio.bonuses.precisionBest', { v: fmtPct(game.state.life.precisionBest) })}</p>}
+        {id === 'capacity' && a.ins && a.ins.capacityMul !== 1 && <div className="an-bonus-sources"><div><span>{t('studio.bonuses.insCapacity')}</span><span className="mono">{fmtMul(a.ins.capacityMul, nf)}</span></div></div>}
+        <Sources parts={result.parts} />
+      </details>
+    })}
+    </details>
+    {!trial && <InstanceBonuses />}
     <div className="eyebrow an-eyebrow">{t('studio.bonuses.production')}</div>
     {stats.filter(isRelevant).map(renderStat)}
     <details className="an-bonus-section">
@@ -99,4 +121,41 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
     </details>) : <p className="an-bonus-note">{t('studio.bonuses.future.done')}</p>}
     </details>
   </div>
+}
+
+/** Saved instances can have different positions and slot eligibility from the editor draft. */
+export function InstanceBonuses() {
+  const designId = useStudio(s => s.designId)
+  const nf = useUI(s => s.settings.numberFormat)
+  const nodes = game.state.blueprint.nodes.filter(n => n.type === 'sigil' && n.design === designId)
+  const layout = nodes.length && game.leyOpen() ? game.ley() : undefined
+  const leyParts = useMemo(() => layout ? R.leyRules.all().map(rule => ({ rule, mul: rule.evaluate(layout.model, game.leyCtx()) })) : [], [layout])
+  const named = layout?.named.map(id => R.leyNamed.must(id)).sort((a, b) => b.bonus - a.bonus)[0]
+  if (!nodes.length) return null
+  const active = game.activeSigilNodes()
+  return <details className="an-bonus-section" open>
+    <summary className="eyebrow an-eyebrow">{t('studio.bonuses.instances')}</summary>
+    <p className="an-bonus-note">{t('studio.bonuses.instances.help')}</p>
+    {nodes.map((node, i) => {
+      const env = game.nodeEnv(node), a = env.analysis
+      if (!a) return null
+      const amp = a.kind === 'amplifier'
+      const eligible = !amp || game.stats.get('ley.lens') >= 1
+      const ley = layout && eligible ? layout.mul[node.id] ?? 1 : 1
+      const alias = layout?.model.aliases.get(node.id) ?? node.id
+      return <details className="an-bonus" key={node.id}>
+        <summary><span>{t('studio.bonuses.instance', { n: i + 1 })}</span><span className={active.has(node.id) ? 'gold' : 'dim'}>{t(active.has(node.id) ? 'studio.bonuses.instance.active' : 'studio.bonuses.instance.inactive')}</span></summary>
+        <div className="an-bonus-sources">
+          <div><span>{t(amp ? 'studio.bonuses.leyLens' : 'studio.bonuses.ley')}</span><span className="mono">{fmtMul(ley, nf)}</span></div>
+          {eligible && leyParts.filter(p => (p.mul[alias] ?? 1) > 1).map(p => <div key={p.rule.id}><span>{t(p.rule.nameKey)}</span><span className="mono">+{fmtPct(p.mul[alias] - 1)}</span></div>)}
+          {eligible && named && named.bonus > 1 && <div><span>{t(named.nameKey)}</span><span className="mono">{fmtMul(named.bonus, nf)}</span></div>}
+          {amp && <div><span>{t('studio.amp.m')}</span><span className="mono">{fmtMul(a.m, nf)}</span></div>}
+          {amp && <div><span>{t('studio.amp.T')}</span><span className="mono">{fmt(game.stats.getD('ampT.mul').mul(a.T), nf)}/s</span></div>}
+        </div>
+        {!amp && <p className="an-bonus-note">{t('studio.bonuses.ley.help')}</p>}
+        {layout && eligible && <p className="an-bonus-note">{t('studio.bonuses.ley.sum')}</p>}
+        {!active.has(node.id) && <p className="an-bonus-note">{t('studio.bonuses.instance.inactive.help')}</p>}
+      </details>
+    })}
+  </details>
 }

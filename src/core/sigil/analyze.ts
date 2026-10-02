@@ -201,6 +201,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
 
   return {
     kind, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,
+    factors: { global: gMul, amp: S, ampK: ctx.tune('amp.k', 0.3), ampBaseT: ctx.tune('amp.T', 2), throughput: tMul },
     cores, lines, unknown, pending, named, ins,
     shapesActive: f.active.length, shapesTotal: f.shapes.filter(s => s.reason !== 'guide').length, features: f,
   }

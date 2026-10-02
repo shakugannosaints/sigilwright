@@ -153,6 +153,7 @@ export function enshrine(g: Game, did: string, slot?: number): boolean {
   }
   const kept = g.state.album.filter(e => !(e.slot === undefined && e.did === did))
   g.state.album = c.replaces ? kept.map(e => (e === c.replaces ? entry : e)) : [...kept, entry]
+  g.recordAction('album', { id: entry.id, did, name: entry.name, slot: entry.slot, P: entry.P, entry, replaces: Boolean(c.replaces) })
   g.invalidate()
   g.bus.emit('album:enshrine', { id: entry.id })
   if (endingReached(g.state.album) && !g.state.flags['ending']) {
@@ -168,7 +169,10 @@ export const endingReached = (album: AlbumEntry[]) => graduationCount(album) ===
   Boolean(albumSlot(album, 6)?.named.includes('named.yantra'))
 
 export function unenshrine(g: Game, id: string): void {
+  const entry = g.state.album.find(e => e.id === id)
+  if (!entry) return
   g.state.album = g.state.album.filter(e => e.id !== id)
+  g.recordAction('album-remove', { id, name: entry.name, slot: entry.slot })
   g.invalidate()
   g.bus.emit('change', undefined)
 }

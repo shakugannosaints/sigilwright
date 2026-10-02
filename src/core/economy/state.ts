@@ -1,6 +1,7 @@
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import type { GameState } from './types'
+import { newSpeedrun, type SaveMode } from './speedrun'
 
 export const SCHEMA = 4
 
@@ -15,13 +16,14 @@ export function initialRuleStates(): GameState['rules'] {
   return out
 }
 
-export function newState(now = Date.now()): GameState {
+export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState {
   const res: Record<string, Decimal> = {}
   for (const r of R.resources.all()) res[r.id] = new Decimal(0)
   return {
     schema: SCHEMA,
     created: now,
     lastSeen: now,
+    ...(mode === 'speedrun' ? { speedrun: newSpeedrun() } : {}),
     res,
     run: newRun(now),
     life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0, ascensions: 0, crownTotal: new Decimal(0), unities: 0, sealTotal: new Decimal(0), precisionBest: 1 },

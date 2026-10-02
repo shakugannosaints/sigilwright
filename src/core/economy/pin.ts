@@ -54,5 +54,6 @@ export function pinInfo(game: Game): PinInfo | undefined {
 /** Pin (or unpin, when already pinned) a research entry. */
 export function togglePin(game: Game, id: string): void {
   game.state.pin = game.state.pin === id ? undefined : id
+  game.recordAction('pin', { id, enabled: game.state.pin === id })
   game.bus.emit('change', undefined)
 }

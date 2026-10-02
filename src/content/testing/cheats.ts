@@ -56,6 +56,7 @@ function unlockAll(g: Game): void {
 export function executeTestCode(g: Game, input: string): boolean {
   const code = input.trim().toLowerCase()
   if (!['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy'].includes(code)) return false
+  g.recordAction('test-tool', { tool: code })
   if (code === 'fkxqsvivo50') g.simulate(50 * 60)
   else {
     // Stage bulk changes so an invalid preset cannot leave a half-unlocked live save.

@@ -106,6 +106,10 @@ docs/                      设计方案、决策、进度、平衡记录
 
 ## 7. 当前代码维护要点
 
+- 可选的 `GameState.speedrun` 只在新建时创建，旧档仍为普通档。速通采用前台 `performance.now()` 时间差计时，与经济 Tick 的 5 秒上限分开；`applyOffline`、后台返回、切档载入与 `Game.simulate` 均跳过离线结算。进阶只修改既有 state，累计时间和操作记录跨全部重置保留。完整有效动作由 `core/economy/speedrun.ts` 的 recorder 汇总，批量购买和一轮使魔执行合并；草稿、名称和蓝图视觉坐标略过，地脉坐标会影响产出，完成提交后记录。新增有进度影响的命令应接入 `recordAction` 或 `actionBatch`，避免在鼠标移动或只读页面里记录普通交互。
+- 速通历史在内存中保留完整步骤和快照；存储层以 `SWR1.` 压缩日志写入 `speedrun.log`，同时保留计时、结束用时和步骤数量。读取兼容初始明文步骤；无效标记或损坏记录应拒绝载入并保留原数据，不能降级为有离线收益的普通档。压缩缓存以追加式日志为前提，已提交的步骤不可原地编辑。Worker 的经济快照显式去除速通记录，避免每次绘图传输长日志；操作 JSON 导出使用完整明文。回归入口为 `tests/speedrun.test.ts`、`tests/speedrun-runtime.test.ts`、`tests/fixtures/speedrun.html`。
+- 右侧栏中的品质必须调用 `designP`，与进阶和图录共用几何口径，铭文另列。解析器的 `factors` 提供实际全阵、增幅和吞吐因子，随 Worker 一起传递；各阵核的结构乘区须读取各自 `muls`，嵌套核不再乘父全局因子。实例加成读取已保存阵图的 `nodeEnv` 与地脉分析，不能把其位置倍率直接乘入未保存的编辑预览。地脉规则增益相加，具名阵位只取最大倍率；`ley.lens` 当前实际作用于整个增幅倍率 `m`。覆盖检查见 `tests/sidebar-bonuses.test.ts`。
+
 - 六章目标是熟练优化玩家约 200 小时，极限构图可更短；预算记录于 `tools/simulator/pacing-target.ts`，不是章节等待门槛。平衡优先修重复越级的反馈，其次调节乘区强度，最后调整价格；独立经济乘区保留。当前实施与验收状态见 `docs/reviews/2026-10-02/progression-rebalance-results.md`。
 - 本轮用户允许为发布前校准加速模拟，整体偏差不超过 30%。`AUDIT_EVAL` 控制整批构图搜索间隔，默认 300 秒。仅价格候选的 `5 / 30 / 1800`（Tick / 决策 / 构图搜索秒数）完整新档总时长偏差 37%，已否决；当前快速对照使用 `AUDIT_DT=5`、`AUDIT_DECIDE=15`、`AUDIT_EVAL=900`。精细参照设 `AUDIT_DT=0.5`、`AUDIT_DECIDE=5`、`AUDIT_EVAL=300`。使用 `node tools/simulator/compare-pacing.mjs 精细结果.json 快速结果.json` 比较同规则、同重置参数的新档通关与各章时刻。没有完整通关的前缀只能提供局部证据，不能认证全程精度；策略池仍是有限启发式。
 - 快速配置的误差须按具体参数重新验收：`costPower=4.5` 的 `5 / 15 / 900` 在第四章开启时已比精细参照晚 33.32%，该轮提前停止，改试 `2 / 10 / 600`。`AUDIT_H` 表示本次追加的模拟小时数；有 `AUDIT_START` 时终止时间为存档原有 `playTime + AUDIT_H × 3600`，不能把它当作绝对总时长。恢复分支用于诊断，不计作新档全程验收。

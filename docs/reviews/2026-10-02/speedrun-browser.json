@@ -1,0 +1,449 @@
+{
+  "saved": {
+    "active": 1,
+    "speedrun": true,
+    "elapsed": 33.085500000000025,
+    "steps": 3,
+    "actions": [
+      [
+        "start"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "discovery"
+      ]
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "speedrun": true,
+        "steps": 3
+      },
+      {
+        "id": 2,
+        "speedrun": false
+      },
+      {
+        "id": 3,
+        "speedrun": false
+      }
+    ]
+  },
+  "bulk": {
+    "active": 1,
+    "speedrun": true,
+    "elapsed": 33.58450000000003,
+    "steps": 5,
+    "actions": [
+      [
+        "start"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "discovery"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "upgrade"
+      ]
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "speedrun": true,
+        "steps": 3
+      },
+      {
+        "id": 2,
+        "speedrun": false
+      },
+      {
+        "id": 3,
+        "speedrun": false
+      }
+    ]
+  },
+  "offline": {
+    "active": 1,
+    "speedrun": true,
+    "elapsed": 34.085500000000025,
+    "steps": 30,
+    "actions": [
+      [
+        "start"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "discovery"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ]
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "speedrun": true,
+        "steps": 30
+      },
+      {
+        "id": 2,
+        "speedrun": false
+      },
+      {
+        "id": 3,
+        "speedrun": false
+      }
+    ],
+    "offline": {
+      "before": {
+        "time": 33.985299999997046,
+        "mana": "1e100",
+        "steps": 30
+      },
+      "after": {
+        "time": 33.985299999997046,
+        "mana": "1e100",
+        "steps": 30
+      },
+      "report": null
+    }
+  },
+  "latestPage": "- banner:\n  - navigation:\n    - button \"地脉蓝图\":\n    - button \"阵图工坊\":\n    - button \"阵位图\":\n  - generic: 魔\n  - generic: \"1e100\"\n  - generic: 炎\n  - generic: 22.1K\n  - button \"查看速通计时与操作记录\": 速通存档 · 00:09:31.1\n  - button \"设置\":\n- main:\n  - application:\n    - generic \"凝华器\":\n      - generic: 凝华器\n    - generic: 魔\n    - generic: \"0\"\n    - generic: /s\n    - generic: 增幅明细\n    - generic: 增幅阵\n    - generic: m\n    - generic: ×1.86\n    - generic: T\n    - generic: 2/s\n    - generic: 炎\n    - generic: \"0\"\n    - generic: /s\n    - generic: 磐\n    - generic: \"0\"\n    - generic: /s\n    - generic: 潮\n    - generic: \"0\"\n    - generic: /s\n    - generic: 岚\n    - generic: \"0\"\n    - generic: /s\n    - generic: 汽\n    - generic: \"0\"\n    - generic: /s\n    - generic: 熔\n    - generic: \"0\"\n    - generic: /s\n    - generic: 霆\n    - generic: \"0\"\n    - generic: /s\n    - generic: 砂\n    - generic: \"0\"\n    - generic: /s\n    - generic: 玄\n    - generic: \"0\"\n    - generic: /s\n    - button \"增幅阵输出\": 合并输出\n    - generic: 增幅明细\n    - generic: 增幅阵\n    - generic: m\n    - generic: ×1.86\n    - generic: T\n    - generic: 2/s\n    - generic: 炎\n    - generic: \"0\"\n    - generic: /s\n    - generic: 磐\n    - generic: \"0\"\n    - generic: /s\n    - generic: 潮\n    - generic: \"0\"\n    - generic: /s\n    - generic: 岚\n    - generic: \"0\"\n    - generic: /s\n    - generic: 汽\n    - generic: \"0\"\n    - generic: /s\n    - generic: 熔\n    - generic: \"0\"\n    - generic: /s\n    - generic: 霆\n    - generic: \"0\"\n    - generic: /s\n    - generic: 砂\n    - generic: \"0\"\n    - generic: /s\n    - generic: 玄\n    - generic: \"0\"\n    - generic: /s\n    - button \"增幅阵输出\": 合并输出\n    - generic \"Control Panel\":\n      - button \"Zoom In\":\n      - button \"Zoom Out\":\n      - button \"Fit View\":\n      - button \"对齐网格\":\n    - link \"React Flow attribution\":\n      - /url: https://reactflow.dev/attribution\n      - text: React Flow\n  - complementary:\n    - generic: 阵图库\n    - generic \"阵位\":\n      - generic: 2/4\n    - text: 法阵分类\n    - combobox \"法阵分类\":\n      - option \"全部法阵\" [selected]\n      - option \"生成阵\"\n      - option \"增幅阵\"\n    - text: 排序\n    - combobox \"排序\":\n      - option \"保存顺序\" [selected]\n      - option \"产出 / 增幅 ↓\"\n      - option \"产出 / 增幅 ↑\"\n    - generic: 产出元素 · 多选\n    - button \"产出元素 · 多选 · ?\": \"?\"\n    - button \"全部元素\" [pressed]\n    - group \"产出元素 · 多选\":\n      - button \"筛选炎元素\": 炎\n      - button \"筛选磐元素\": 磐\n      - button \"筛选潮元素\": 潮\n      - button \"筛选岚元素\": 岚\n      - button \"筛选汽元素\": 汽\n      - button \"筛选熔元素\": 熔\n      - button \"筛选霆元素\": 霆\n      - button \"筛选砂元素\": 砂\n      - button \"筛选玄质元素\": 玄质\n    - generic: 6 / 6 幅\n    - generic: 速通阵图\n    - generic: 3.49/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 47.7/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 8.11/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 8.11/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 8.11/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 增幅明细\n    - text: ×1.86\n    - generic: · ×2\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - button \"新建阵图\":\n      - text: 新建阵图\n    - button \"导入阵图\":\n  - complementary:\n    - button \"工坊\"\n    - button \"元素\"\n    - button \"星炉\"\n    - button \"玄质\"\n    - button \"改写\"\n    - button \"工坊 · ?\": \"?\"\n    - generic \"墨质精炼\":\n      - text: 墨质精炼\n      - generic: Lv 35\n      - generic: ×18.5 → ×19\n    - button \"魔 85.6B\":\n      - generic: 魔\n      - generic: 85.6B\n    - generic \"界环扩容\":\n      - text: 界环扩容\n      - generic: Lv 4\n      - generic: +4 → +5\n    - button \"魔 2.34K\":\n      - generic: 魔\n      - generic: 2.34K\n    - generic \"阵位扩展\":\n      - text: 阵位扩展\n      - generic: Lv 3\n      - generic: +3 → +4\n    - button \"魔 549K\":\n      - generic: 魔\n      - generic: 549K\n    - generic \"地脉拓宽\":\n      - generic: 地脉拓宽\n      - generic: ×1 → ×1.5\n    - button \"魔 5K\":\n      - generic: 魔\n      - generic: 5K\n    - generic \"深墨\":\n      - generic: 深墨\n      - generic: ×1 → ×1.1\n    - button \"魔 1B\":\n      - generic: 魔\n      - generic: 1B\n    - generic \"界环加固\":\n      - generic: 界环加固\n      - generic: +0 → +1\n    - button \"魔 5B\":\n      - generic: 魔\n      - generic: 5B\n    - generic \"购买数量\":\n      - button \"×1\"\n      - button \"×10\"\n      - button \"×100\"\n      - button \"最大\"\n    - button \"购齐\":\n      - text: 购齐\n- dialog \"速通存档\":\n  - generic: 速通存档\n  - button \"关闭\":\n  - generic: 速通进行中\n  - strong: 00:09:31.1\n  - generic: 58 步操作\n  - paragraph: 仅统计网页在前台运行的时间；离线期间暂停计时与收益。首次通关时保留通关用时，之后仍可继续游玩。记录随存档保存，导入后可继续。\n  - paragraph: 记录购买、研究、星位、进阶、成品阵图、节点与连线、地脉提交、试炼、图录、发现及自动化设置。每次批量购买或自动化执行合并为一步；绘图过程、页面浏览和重复操作略过。\n  - button \"导出完整操作记录（JSON）\"\n  - button \"上一页\"\n  - generic: 3 / 3\n  - button \"下一页\" [disabled]\n  - button \"最新记录\" [disabled]\n  - list:\n    - generic: 00:05:20.2\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 使用测试工具\n    - generic: 00:05:20.2\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 移除节点 · 4\n    - generic: 00:05:20.2\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 保存新阵图 · 铭文内切\n    - generic: 00:05:20.2\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 放置节点 · 铭文内切\n    - generic: 00:05:20.2\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 放置节点 · 铭文内切\n    - generic: 00:05:20.2\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 提交地脉布局\n    - generic: 00:06:58.7\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 使用测试工具\n    - generic: 00:06:58.7\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 移除节点 · 2\n    - generic: 00:06:58.7\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 保存新阵图 · 铭文内切\n    - generic: 00:06:58.7\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 放置节点 · 铭文内切\n    - generic: 00:06:58.7\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 放置节点 · 铭文内切\n    - generic: 00:06:58.7\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 提交地脉布局\n    - generic: 00:07:30.6\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 使用测试工具\n    - generic: 00:07:30.6\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 移除节点 · 2\n    - generic: 00:07:30.6\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 保存新阵图 · 增幅明细\n    - generic: 00:07:30.6\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 放置节点 · 增幅明细\n    - generic: 00:07:30.6\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 放置节点 · 增幅明细\n    - generic: 00:07:30.6\n    - generic: 玩家\n    - generic: 第 5 阶界环\n    - paragraph: 提交地脉布局\n- complementary:\n  - button \"放入完整草稿\"\n  - button \"保存成品\"\n  - button \"准备购买资源\"\n  - button \"批量购买十级\"\n  - button \"增加二十五步\"\n  - button \"离线一小时检查\"\n  - button \"产出加成实例\"\n  - button \"增幅加成实例\"\n  - status: \"{\\\"active\\\":1,\\\"speedrun\\\":true,\\\"elapsed\\\":571.1208999999998,\\\"steps\\\":58,\\\"actions\\\":[[\\\"start\\\"],[\\\"design-create\\\"],[\\\"discovery\\\"],[\\\"test-tool\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"]],\\\"slots\\\":[{\\\"id\\\":1,\\\"speedrun\\\":true,\\\"steps\\\":58},{\\\"id\\\":2,\\\"speedrun\\\":false},{\\\"id\\\":3,\\\"speedrun\\\":true,\\\"steps\\\":1}]}\"",
+  "firstPage": "- banner:\n  - navigation:\n    - button \"地脉蓝图\":\n    - button \"阵图工坊\":\n    - button \"阵位图\":\n  - generic: 魔\n  - generic: \"1e100\"\n  - generic: 炎\n  - generic: 22.1K\n  - button \"查看速通计时与操作记录\": 速通存档 · 00:08:43.1\n  - button \"设置\":\n- main:\n  - application:\n    - generic \"凝华器\":\n      - generic: 凝华器\n    - generic: 魔\n    - generic: \"0\"\n    - generic: /s\n    - generic: 增幅明细\n    - generic: 增幅阵\n    - generic: m\n    - generic: ×1.86\n    - generic: T\n    - generic: 2/s\n    - generic: 炎\n    - generic: \"0\"\n    - generic: /s\n    - generic: 磐\n    - generic: \"0\"\n    - generic: /s\n    - generic: 潮\n    - generic: \"0\"\n    - generic: /s\n    - generic: 岚\n    - generic: \"0\"\n    - generic: /s\n    - generic: 汽\n    - generic: \"0\"\n    - generic: /s\n    - generic: 熔\n    - generic: \"0\"\n    - generic: /s\n    - generic: 霆\n    - generic: \"0\"\n    - generic: /s\n    - generic: 砂\n    - generic: \"0\"\n    - generic: /s\n    - generic: 玄\n    - generic: \"0\"\n    - generic: /s\n    - button \"增幅阵输出\": 合并输出\n    - generic: 增幅明细\n    - generic: 增幅阵\n    - generic: m\n    - generic: ×1.86\n    - generic: T\n    - generic: 2/s\n    - generic: 炎\n    - generic: \"0\"\n    - generic: /s\n    - generic: 磐\n    - generic: \"0\"\n    - generic: /s\n    - generic: 潮\n    - generic: \"0\"\n    - generic: /s\n    - generic: 岚\n    - generic: \"0\"\n    - generic: /s\n    - generic: 汽\n    - generic: \"0\"\n    - generic: /s\n    - generic: 熔\n    - generic: \"0\"\n    - generic: /s\n    - generic: 霆\n    - generic: \"0\"\n    - generic: /s\n    - generic: 砂\n    - generic: \"0\"\n    - generic: /s\n    - generic: 玄\n    - generic: \"0\"\n    - generic: /s\n    - button \"增幅阵输出\": 合并输出\n    - generic \"Control Panel\":\n      - button \"Zoom In\":\n      - button \"Zoom Out\":\n      - button \"Fit View\":\n      - button \"对齐网格\":\n    - link \"React Flow attribution\":\n      - /url: https://reactflow.dev/attribution\n      - text: React Flow\n  - complementary:\n    - generic: 阵图库\n    - generic \"阵位\":\n      - generic: 2/4\n    - text: 法阵分类\n    - combobox \"法阵分类\":\n      - option \"全部法阵\" [selected]\n      - option \"生成阵\"\n      - option \"增幅阵\"\n    - text: 排序\n    - combobox \"排序\":\n      - option \"保存顺序\" [selected]\n      - option \"产出 / 增幅 ↓\"\n      - option \"产出 / 增幅 ↑\"\n    - generic: 产出元素 · 多选\n    - button \"产出元素 · 多选 · ?\": \"?\"\n    - button \"全部元素\" [pressed]\n    - group \"产出元素 · 多选\":\n      - button \"筛选炎元素\": 炎\n      - button \"筛选磐元素\": 磐\n      - button \"筛选潮元素\": 潮\n      - button \"筛选岚元素\": 岚\n      - button \"筛选汽元素\": 汽\n      - button \"筛选熔元素\": 熔\n      - button \"筛选霆元素\": 霆\n      - button \"筛选砂元素\": 砂\n      - button \"筛选玄质元素\": 玄质\n    - generic: 6 / 6 幅\n    - generic: 速通阵图\n    - generic: 3.49/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 47.7/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 8.11/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 8.11/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 铭文内切\n    - generic: 8.11/s\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - generic: 增幅明细\n    - text: ×1.86\n    - generic: · ×2\n    - button \"放入蓝图\":\n    - button \"编辑\":\n    - button \"分享码\":\n    - button \"删除\":\n    - button \"新建阵图\":\n      - text: 新建阵图\n    - button \"导入阵图\":\n  - complementary:\n    - button \"工坊\"\n    - button \"元素\"\n    - button \"星炉\"\n    - button \"玄质\"\n    - button \"改写\"\n    - button \"工坊 · ?\": \"?\"\n    - generic \"墨质精炼\":\n      - text: 墨质精炼\n      - generic: Lv 35\n      - generic: ×18.5 → ×19\n    - button \"魔 85.6B\":\n      - generic: 魔\n      - generic: 85.6B\n    - generic \"界环扩容\":\n      - text: 界环扩容\n      - generic: Lv 4\n      - generic: +4 → +5\n    - button \"魔 2.34K\":\n      - generic: 魔\n      - generic: 2.34K\n    - generic \"阵位扩展\":\n      - text: 阵位扩展\n      - generic: Lv 3\n      - generic: +3 → +4\n    - button \"魔 549K\":\n      - generic: 魔\n      - generic: 549K\n    - generic \"地脉拓宽\":\n      - generic: 地脉拓宽\n      - generic: ×1 → ×1.5\n    - button \"魔 5K\":\n      - generic: 魔\n      - generic: 5K\n    - generic \"深墨\":\n      - generic: 深墨\n      - generic: ×1 → ×1.1\n    - button \"魔 1B\":\n      - generic: 魔\n      - generic: 1B\n    - generic \"界环加固\":\n      - generic: 界环加固\n      - generic: +0 → +1\n    - button \"魔 5B\":\n      - generic: 魔\n      - generic: 5B\n    - generic \"购买数量\":\n      - button \"×1\"\n      - button \"×10\"\n      - button \"×100\"\n      - button \"最大\"\n    - button \"购齐\":\n      - text: 购齐\n- dialog \"速通存档\":\n  - generic: 速通存档\n  - button \"关闭\":\n  - generic: 速通进行中\n  - strong: 00:08:43.1\n  - generic: 58 步操作\n  - paragraph: 仅统计网页在前台运行的时间；离线期间暂停计时与收益。首次通关时保留通关用时，之后仍可继续游玩。记录随存档保存，导入后可继续。\n  - paragraph: 记录购买、研究、星位、进阶、成品阵图、节点与连线、地脉提交、试炼、图录、发现及自动化设置。每次批量购买或自动化执行合并为一步；绘图过程、页面浏览和重复操作略过。\n  - button \"导出完整操作记录（JSON）\"\n  - button \"上一页\" [disabled]\n  - generic: 1 / 3\n  - button \"下一页\"\n  - button \"最新记录\"\n  - list:\n    - generic: 00:00:00.0\n    - generic: 进度事件\n    - generic: 第 1 阶界环\n    - paragraph: 开始速通\n    - generic: 00:00:00.4\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 保存新阵图 · 速通阵图\n    - generic: 00:00:00.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 取得新发现 · 同心回响\n    - generic: 00:00:33.1\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 使用测试工具\n    - generic: 00:00:33.4\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.0 → 10\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.10 → 11\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.11 → 12\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.12 → 13\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.13 → 14\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.14 → 15\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.15 → 16\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.16 → 17\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.17 → 18\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.18 → 19\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.19 → 20\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.20 → 21\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.21 → 22\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.22 → 23\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.23 → 24\n    - generic: 00:00:33.7\n    - generic: 玩家\n    - generic: 第 1 阶界环\n    - paragraph: 购买强化 · 墨质精炼 Lv.24 → 25\n- complementary:\n  - button \"放入完整草稿\"\n  - button \"保存成品\"\n  - button \"准备购买资源\"\n  - button \"批量购买十级\"\n  - button \"增加二十五步\"\n  - button \"离线一小时检查\"\n  - button \"产出加成实例\"\n  - button \"增幅加成实例\"\n  - status: \"{\\\"active\\\":1,\\\"speedrun\\\":true,\\\"elapsed\\\":523.1210000000096,\\\"steps\\\":58,\\\"actions\\\":[[\\\"start\\\"],[\\\"design-create\\\"],[\\\"discovery\\\"],[\\\"test-tool\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"]],\\\"slots\\\":[{\\\"id\\\":1,\\\"speedrun\\\":true,\\\"steps\\\":58},{\\\"id\\\":2,\\\"speedrun\\\":false},{\\\"id\\\":3,\\\"speedrun\\\":true,\\\"steps\\\":1}]}\"",
+  "generator": "- banner:\n  - navigation:\n    - button \"地脉蓝图\":\n    - button \"阵图工坊\":\n    - button \"阵位图\":\n  - generic: 魔\n  - generic: \"1e100\"\n  - generic: 炎\n  - generic: 21.4K\n  - generic: +22.7/s\n  - button \"查看速通计时与操作记录\": 速通存档 · 00:06:59.5\n  - button \"设置\":\n- main:\n  - button \"阵图库\":\n    - text: 阵图库\n  - button \"插入\":\n    - text: 插入\n  - button \"铭环\":\n    - text: 铭文\n  - textbox: 铭文内切\n  - generic \"已保存\"\n  - generic \"保存后，蓝图中的全部实例同步更新。\": 2 个实例\n  - button \"撤销\" [disabled]:\n  - button \"重做\" [disabled]:\n  - button \"适应视图\":\n  - button \"清理重叠\":\n    - generic: 清理重叠\n  - button \"分享码\":\n  - button \"保存\" [disabled]:\n    - text: 保存\n  - button \"选择\":\n  - button \"圆\":\n  - button \"正三角形\":\n  - button \"正方形\":\n  - button \"辅助线模式\":\n  - button \"智能吸附\":\n  - textbox \"输入指令，例如 circle r=0.5\"\n  - generic \"指令栏\": \"?\"\n  - complementary:\n    - tablist \"解析\":\n      - tab \"法阵分析\"\n      - tab \"全局加成\" [selected]\n    - tabpanel \"全局加成\":\n      - paragraph: 展开属性查看倍率来源。全局加成随工坊升级、研究、星图和永久奖励实时更新。\n      - generic: 当前法阵的产出倍率\n      - paragraph: 每个元素的几何产出 P 换算为每秒产出时的总倍率，包含共鸣和全局属性。放入蓝图后还会受到节点位置与连接的影响。\n      - generic: 炎\n      - generic: ×18.6\n      - generic: 实际共鸣倍率\n      - generic: ×1\n      - generic: 共鸣读取的几何量\n      - generic: 0.3 P\n      - generic \"解析条件与强化来源\"\n      - text: › › › › › › › › › › › › › ›\n      - generic \"当前蓝图中的已保存版本\"\n      - paragraph: 以下按已保存阵图及各实例的阵位显示。保存当前修改后，蓝图中的实例会同步更新；实际流量还取决于连接与上下游供需。\n      - generic \"⌄ 实例 1 阵位生效\" [active]:\n        - text: ⌄\n        - generic: 实例 1\n        - generic: 阵位生效\n      - generic: 地脉产出倍率\n      - generic: ×1.4\n      - generic: 共线\n      - generic: +40%\n      - paragraph: 地脉倍率作用于四元及其融合元素；以太使用独立产出倍率。\n      - paragraph: 地脉阵律的增益相加后，乘以当前具名阵位的最高倍率。\n      - generic \"› 实例 2 阵位生效\":\n        - text: ›\n        - generic: 实例 2\n        - generic: 阵位生效\n      - generic: 产出与吞吐\n      - generic \"› 全局产出 ×18.5\":\n        - text: ›\n        - generic: 全局产出\n        - generic: ×18.5\n      - generic \"› 共鸣指数 1.1\":\n        - text: ›\n        - generic: 共鸣指数\n        - generic: \"1.1\"\n      - generic \"› 炎产出 ×1\":\n        - text: ›\n        - generic: 炎产出\n        - generic: ×1\n      - generic \"其他储备加成\"\n      - text: › › › › › › › › ›\n      - generic \"当前阵律最终参数\"\n      - paragraph: 以下系数已合并精研、星座与永久强化。\n      - generic \"› 内切\":\n        - text: ›\n        - generic: 内切\n      - generic \"› 同心回响\":\n        - text: ›\n        - generic: 同心回响\n      - generic \"› 旋转对称\":\n        - text: ›\n        - generic: 旋转对称\n      - generic \"› 同律\":\n        - text: ›\n        - generic: 同律\n      - generic \"› 闭环\":\n        - text: ›\n        - generic: 闭环\n      - generic: 规则与界环门槛\n      - paragraph: 当前分析界环为 5 阶。达到所需阶级后，还需发现或研究规则，并满足其构图条件。\n      - generic \"› 交融 阶级已满足\":\n        - text: ›\n        - generic: 交融\n        - generic: 阶级已满足\n      - generic \"› 独室 阶级已满足\":\n        - text: ›\n        - generic: 独室\n        - generic: 阶级已满足\n      - generic \"› 链环 阶级已满足\":\n        - text: ›\n        - generic: 链环\n        - generic: 阶级已满足\n      - generic \"› 协律 阶级已满足\":\n        - text: ›\n        - generic: 协律\n        - generic: 阶级已满足\n      - generic \"› 和声 阶级已满足\":\n        - text: ›\n        - generic: 和声\n        - generic: 阶级已满足\n      - generic \"› 五芒 阶级已满足\":\n        - text: ›\n        - generic: 五芒\n        - generic: 阶级已满足\n      - generic \"› 同调 阶级已满足\":\n        - text: ›\n        - generic: 同调\n        - generic: 阶级已满足\n      - generic \"› 流线 阶级已满足\":\n        - text: ›\n        - generic: 流线\n        - generic: 阶级已满足\n      - generic \"› 定宽 阶级已满足\":\n        - text: ›\n        - generic: 定宽\n        - generic: 阶级已满足\n      - generic \"› 花室 阶级已满足\":\n        - text: ›\n        - generic: 花室\n        - generic: 阶级已满足\n      - generic \"› 尖锁 阶级已满足\":\n        - text: ›\n        - generic: 尖锁\n        - generic: 阶级已满足\n      - generic \"› 黄金生长 阶级已满足\":\n        - text: ›\n        - generic: 黄金生长\n        - generic: 阶级已满足\n      - generic \"› 三线共点 6 阶解锁\":\n        - text: ›\n        - generic: 三线共点\n        - generic: 6 阶解锁\n      - generic \"› 同轴 6 阶解锁\":\n        - text: ›\n        - generic: 同轴\n        - generic: 6 阶解锁\n      - generic \"› 明点 6 阶解锁\":\n        - text: ›\n        - generic: 明点\n        - generic: 6 阶解锁\n      - generic \"待点亮的星图加成\"\n      - text: › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › ›\n- complementary:\n  - button \"放入完整草稿\"\n  - button \"保存成品\"\n  - button \"准备购买资源\"\n  - button \"批量购买十级\"\n  - button \"增加二十五步\"\n  - button \"离线一小时检查\"\n  - button \"产出加成实例\"\n  - button \"增幅加成实例\"\n  - status: \"{\\\"active\\\":1,\\\"speedrun\\\":true,\\\"elapsed\\\":419.58519999999896,\\\"steps\\\":52,\\\"actions\\\":[[\\\"start\\\"],[\\\"design-create\\\"],[\\\"discovery\\\"],[\\\"test-tool\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"]],\\\"slots\\\":[{\\\"id\\\":1,\\\"speedrun\\\":true,\\\"steps\\\":52},{\\\"id\\\":2,\\\"speedrun\\\":false},{\\\"id\\\":3,\\\"speedrun\\\":false}]}\"",
+  "core": "- banner:\n  - navigation:\n    - button \"地脉蓝图\":\n    - button \"阵图工坊\":\n    - button \"阵位图\":\n  - generic: 魔\n  - generic: \"1e100\"\n  - generic: 炎\n  - generic: 22.1K\n  - generic: +22.7/s\n  - button \"查看速通计时与操作记录\": 速通存档 · 00:07:30.5\n  - button \"设置\":\n- main:\n  - button \"阵图库\":\n    - text: 阵图库\n  - button \"插入\":\n    - text: 插入\n  - button \"铭环\":\n    - text: 铭文\n  - textbox: 铭文内切\n  - generic \"已保存\"\n  - generic \"保存后，蓝图中的全部实例同步更新。\": 2 个实例\n  - button \"撤销\" [disabled]:\n  - button \"重做\" [disabled]:\n  - button \"适应视图\":\n  - button \"清理重叠\":\n    - generic: 清理重叠\n  - button \"分享码\":\n  - button \"保存\" [disabled]:\n    - text: 保存\n  - button \"选择\":\n  - button \"圆\":\n  - button \"正三角形\":\n  - button \"正方形\":\n  - button \"辅助线模式\":\n  - button \"智能吸附\":\n  - textbox \"输入指令，例如 circle r=0.5\"\n  - generic \"指令栏\": \"?\"\n  - complementary:\n    - tablist \"解析\":\n      - tab \"法阵分析\" [selected]\n      - tab \"全局加成\"\n    - tabpanel \"法阵分析\":\n      - generic: 解析\n      - status\n      - button \"解析 · ?\": \"?\"\n      - generic: 生成阵\n      - generic: 炎\n      - generic \"产出\":\n        - generic: \"8.11\"\n        - generic: /s\n      - generic: 炎 8.11\n      - generic \"从阵效到产出\": P 0.437 × 工坊倍率 ×18.6\n      - generic: 负荷\n      - button \"负荷 · ?\": \"?\"\n      - generic: 2.35 / 12\n      - generic: 法阵品质 P\n      - button \"法阵品质 P · ?\": \"?\"\n      - generic: \"0.263\"\n      - generic: 曲线贡献品质\n      - button \"曲线贡献品质 · ?\": \"?\"\n      - generic: \"0.000\"\n      - generic: 曲线贡献占比\n      - generic: 0.00%\n      - paragraph: 要求：曲线阵律生效，贡献 ≥ 1.000，占比 ≥ 20%。\n      - generic \"几何明细\"\n      - generic \"各阵核的实际加成\"\n      - generic \"⌄ 阵核 1 · 炎 0.263 P\" [active]:\n        - text: ⌄\n        - generic: 阵核 1 · 炎\n        - generic: 0.263 P\n      - generic: 基础值\n      - generic: \"0.1\"\n      - generic: 内切\n      - generic: ×1.4\n      - generic: 同心回响\n      - generic: ×1.12\n      - generic: 全阵律合计\n      - generic: ×1.68\n      - generic: 效率\n      - generic: 100%\n      - paragraph: 此处列出该阵核的结构倍率、全阵律与承载效率。铭文及交融产出列于对应阵律。\n      - generic: 阵核\n      - generic: 三角阵核\n      - generic: 基础 0.10/s\n      - generic: 结构\n      - generic: 内切\n      - generic: ×1.4\n      - generic: 同心回响\n      - generic: ×1.12\n      - generic: 全局\n      - generic: 旋转对称\n      - generic: 3 重\n      - generic: ×1.4\n      - generic: 镜像对称\n      - generic: ×1.2\n      - generic: 铭环\n      - generic \"炎系：提高本阵对应元素的产出，单系最高 ×1.8。\":\n        - generic: 炎\n        - generic: 炎系\n        - generic: ×1.66\n      - generic: 同律\n      - generic: ×1.15\n      - generic: 闭环\n      - generic: ×1.05\n      - generic \"参与图形\":\n        - generic: 2/2\n      - generic \"精度下限\":\n        - generic: 12%\n      - generic \"对称阶上限\":\n        - generic: 3/8\n- complementary:\n  - button \"放入完整草稿\"\n  - button \"保存成品\"\n  - button \"准备购买资源\"\n  - button \"批量购买十级\"\n  - button \"增加二十五步\"\n  - button \"离线一小时检查\"\n  - button \"产出加成实例\"\n  - button \"增幅加成实例\"\n  - status: \"{\\\"active\\\":1,\\\"speedrun\\\":true,\\\"elapsed\\\":450.58539999998675,\\\"steps\\\":52,\\\"actions\\\":[[\\\"start\\\"],[\\\"design-create\\\"],[\\\"discovery\\\"],[\\\"test-tool\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"]],\\\"slots\\\":[{\\\"id\\\":1,\\\"speedrun\\\":true,\\\"steps\\\":52},{\\\"id\\\":2,\\\"speedrun\\\":false},{\\\"id\\\":3,\\\"speedrun\\\":false}]}\"",
+  "amplifier": "- banner:\n  - navigation:\n    - button \"地脉蓝图\":\n    - button \"阵图工坊\":\n    - button \"阵位图\":\n  - generic: 魔\n  - generic: \"1e100\"\n  - generic: 炎\n  - generic: 22.1K\n  - button \"查看速通计时与操作记录\": 速通存档 · 00:07:31.0\n  - button \"设置\":\n- main:\n  - button \"阵图库\":\n    - text: 阵图库\n  - button \"插入\":\n    - text: 插入\n  - button \"铭环\":\n    - text: 铭文\n  - textbox: 增幅明细\n  - generic \"已保存\"\n  - generic \"保存后，蓝图中的全部实例同步更新。\": 2 个实例\n  - button \"撤销\" [disabled]:\n  - button \"重做\" [disabled]:\n  - button \"适应视图\":\n  - button \"清理重叠\" [disabled]:\n    - generic: 清理重叠\n  - button \"分享码\":\n  - button \"保存\" [disabled]:\n    - text: 保存\n  - button \"选择\":\n  - button \"圆\":\n  - button \"正三角形\":\n  - button \"正方形\":\n  - button \"辅助线模式\":\n  - button \"智能吸附\":\n  - textbox \"输入指令，例如 circle r=0.5\"\n  - generic \"指令栏\": \"?\"\n  - complementary:\n    - tablist \"解析\":\n      - tab \"法阵分析\" [selected]\n      - tab \"全局加成\"\n    - tabpanel \"法阵分析\":\n      - generic: 解析\n      - status\n      - button \"解析 · ?\": \"?\"\n      - generic: 增幅阵\n      - generic \"倍率 m\":\n        - generic: ×1.86\n      - generic \"吞吐 T\": T 2/s\n      - generic: 负荷\n      - button \"负荷 · ?\": \"?\"\n      - generic: 1.00 / 12\n      - generic: 法阵品质 P\n      - button \"法阵品质 P · ?\": \"?\"\n      - generic: \"1.728\"\n      - generic \"几何明细\"\n      - generic \"增幅计算明细\" [active]\n      - generic: 增幅系数\n      - generic: \"0.3\"\n      - generic: 增幅权重\n      - generic: \"1\"\n      - generic: 增幅阵律合计\n      - generic: ×2.88\n      - generic: 效率\n      - generic: 100%\n      - generic: 基础吞吐\n      - generic: \"2\"\n      - generic: 阵律吞吐合计\n      - generic: ×1\n      - paragraph: 几何增幅倍率 = 1 + 系数 × 权重 × 阵律合计 × 承载效率。吞吐 = 基础吞吐 × 阵律吞吐合计，再乘工坊吞吐倍率；铭文加成另列。\n      - generic: 全局\n      - generic: 旋转对称\n      - generic: ∞ 重\n      - generic: ×2.4\n      - generic: 镜像对称\n      - generic: ×1.2\n      - generic \"参与图形\":\n        - generic: 1/1\n      - generic \"精度下限\":\n        - generic: 12%\n      - generic \"对称阶上限\":\n        - generic: ∞/8\n- complementary:\n  - button \"放入完整草稿\"\n  - button \"保存成品\"\n  - button \"准备购买资源\"\n  - button \"批量购买十级\"\n  - button \"增加二十五步\"\n  - button \"离线一小时检查\"\n  - button \"产出加成实例\"\n  - button \"增幅加成实例\"\n  - status: \"{\\\"active\\\":1,\\\"speedrun\\\":true,\\\"elapsed\\\":451.0844999999957,\\\"steps\\\":58,\\\"actions\\\":[[\\\"start\\\"],[\\\"design-create\\\"],[\\\"discovery\\\"],[\\\"test-tool\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"]],\\\"slots\\\":[{\\\"id\\\":1,\\\"speedrun\\\":true,\\\"steps\\\":58},{\\\"id\\\":2,\\\"speedrun\\\":false},{\\\"id\\\":3,\\\"speedrun\\\":false}]}\"",
+  "lens": "- banner:\n  - navigation:\n    - button \"地脉蓝图\":\n    - button \"阵图工坊\":\n    - button \"阵位图\":\n  - generic: 魔\n  - generic: \"1e100\"\n  - generic: 炎\n  - generic: 22.1K\n  - button \"查看速通计时与操作记录\": 速通存档 · 00:07:31.6\n  - button \"设置\":\n- main:\n  - button \"阵图库\":\n    - text: 阵图库\n  - button \"插入\":\n    - text: 插入\n  - button \"铭环\":\n    - text: 铭文\n  - textbox: 增幅明细\n  - generic \"已保存\"\n  - generic \"保存后，蓝图中的全部实例同步更新。\": 2 个实例\n  - button \"撤销\" [disabled]:\n  - button \"重做\" [disabled]:\n  - button \"适应视图\":\n  - button \"清理重叠\" [disabled]:\n    - generic: 清理重叠\n  - button \"分享码\":\n  - button \"保存\" [disabled]:\n    - text: 保存\n  - button \"选择\":\n  - button \"圆\":\n  - button \"正三角形\":\n  - button \"正方形\":\n  - button \"辅助线模式\":\n  - button \"智能吸附\":\n  - textbox \"输入指令，例如 circle r=0.5\"\n  - generic \"指令栏\": \"?\"\n  - complementary:\n    - tablist \"解析\":\n      - tab \"法阵分析\"\n      - tab \"全局加成\" [selected]\n    - tabpanel \"全局加成\":\n      - paragraph: 展开属性查看倍率来源。全局加成随工坊升级、研究、星图和永久奖励实时更新。\n      - generic \"解析条件与强化来源\"\n      - text: › › › › › › › › › › › › › ›\n      - generic \"当前蓝图中的已保存版本\"\n      - paragraph: 以下按已保存阵图及各实例的阵位显示。保存当前修改后，蓝图中的实例会同步更新；实际流量还取决于连接与上下游供需。\n      - generic \"⌄ 实例 1 阵位生效\" [active]:\n        - text: ⌄\n        - generic: 实例 1\n        - generic: 阵位生效\n      - generic: 地镜增幅倍率\n      - generic: ×1.4\n      - generic: 共线\n      - generic: +40%\n      - generic: 倍率 m\n      - generic: ×2.61\n      - generic: 吞吐 T\n      - generic: 2/s\n      - paragraph: 地脉阵律的增益相加后，乘以当前具名阵位的最高倍率。\n      - generic \"› 实例 2 阵位生效\":\n        - text: ›\n        - generic: 实例 2\n        - generic: 阵位生效\n      - generic: 产出与吞吐\n      - generic \"› 增幅吞吐 ×1\":\n        - text: ›\n        - generic: 增幅吞吐\n        - generic: ×1\n      - generic \"其他储备加成\"\n      - text: › › › › › › › › › › ›\n      - generic \"当前阵律最终参数\"\n      - paragraph: 以下系数已合并精研、星座与永久强化。\n      - generic \"› 旋转对称\":\n        - text: ›\n        - generic: 旋转对称\n      - generic: 规则与界环门槛\n      - paragraph: 当前分析界环为 5 阶。达到所需阶级后，还需发现或研究规则，并满足其构图条件。\n      - generic \"› 交融 阶级已满足\":\n        - text: ›\n        - generic: 交融\n        - generic: 阶级已满足\n      - generic \"› 独室 阶级已满足\":\n        - text: ›\n        - generic: 独室\n        - generic: 阶级已满足\n      - generic \"› 链环 阶级已满足\":\n        - text: ›\n        - generic: 链环\n        - generic: 阶级已满足\n      - generic \"› 协律 阶级已满足\":\n        - text: ›\n        - generic: 协律\n        - generic: 阶级已满足\n      - generic \"› 和声 阶级已满足\":\n        - text: ›\n        - generic: 和声\n        - generic: 阶级已满足\n      - generic \"› 五芒 阶级已满足\":\n        - text: ›\n        - generic: 五芒\n        - generic: 阶级已满足\n      - generic \"› 同调 阶级已满足\":\n        - text: ›\n        - generic: 同调\n        - generic: 阶级已满足\n      - generic \"› 流线 阶级已满足\":\n        - text: ›\n        - generic: 流线\n        - generic: 阶级已满足\n      - generic \"› 定宽 阶级已满足\":\n        - text: ›\n        - generic: 定宽\n        - generic: 阶级已满足\n      - generic \"› 花室 阶级已满足\":\n        - text: ›\n        - generic: 花室\n        - generic: 阶级已满足\n      - generic \"› 尖锁 阶级已满足\":\n        - text: ›\n        - generic: 尖锁\n        - generic: 阶级已满足\n      - generic \"› 黄金生长 阶级已满足\":\n        - text: ›\n        - generic: 黄金生长\n        - generic: 阶级已满足\n      - generic \"› 三线共点 6 阶解锁\":\n        - text: ›\n        - generic: 三线共点\n        - generic: 6 阶解锁\n      - generic \"› 同轴 6 阶解锁\":\n        - text: ›\n        - generic: 同轴\n        - generic: 6 阶解锁\n      - generic \"› 明点 6 阶解锁\":\n        - text: ›\n        - generic: 明点\n        - generic: 6 阶解锁\n      - generic \"待点亮的星图加成\"\n      - text: › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › › ›\n- complementary:\n  - button \"放入完整草稿\"\n  - button \"保存成品\"\n  - button \"准备购买资源\"\n  - button \"批量购买十级\"\n  - button \"增加二十五步\"\n  - button \"离线一小时检查\"\n  - button \"产出加成实例\"\n  - button \"增幅加成实例\"\n  - status: \"{\\\"active\\\":1,\\\"speedrun\\\":true,\\\"elapsed\\\":451.5850999999898,\\\"steps\\\":58,\\\"actions\\\":[[\\\"start\\\"],[\\\"design-create\\\"],[\\\"discovery\\\"],[\\\"test-tool\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"upgrade\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"],[\\\"test-tool\\\"],[\\\"node-remove\\\"],[\\\"design-create\\\"],[\\\"node-add\\\"],[\\\"node-add\\\"],[\\\"ley\\\"]],\\\"slots\\\":[{\\\"id\\\":1,\\\"speedrun\\\":true,\\\"steps\\\":58},{\\\"id\\\":2,\\\"speedrun\\\":false},{\\\"id\\\":3,\\\"speedrun\\\":false}]}\"",
+  "normalSlot": {
+    "active": 2,
+    "speedrun": false,
+    "slots": [
+      {
+        "id": 1,
+        "speedrun": true,
+        "steps": 58
+      },
+      {
+        "id": 2,
+        "speedrun": false
+      },
+      {
+        "id": 3,
+        "speedrun": false
+      }
+    ]
+  },
+  "thirdSlot": {
+    "active": 3,
+    "speedrun": true,
+    "elapsed": 0,
+    "steps": 1,
+    "actions": [
+      [
+        "start"
+      ]
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "speedrun": true,
+        "steps": 58
+      },
+      {
+        "id": 2,
+        "speedrun": false
+      },
+      {
+        "id": 3,
+        "speedrun": true,
+        "steps": 1
+      }
+    ]
+  },
+  "shortWindow": "- main:\n  - generic: Sigilwright\n  - heading \"法阵工学\" [level=1]\n  - generic: 以几何为文法，以星辰为墨\n  - button \"继续\":\n    - text: 继续\n  - generic: 已游玩 4 分 41 秒\n  - button \"查看速通计时与操作记录\": 速通存档 · 00:04:41.4\n  - generic: 当前：存档位 3\n  - button \"存档管理\":\n    - text: 存档管理\n  - complementary \"1.0.3 更新\":\n    - generic: 更新公告\n    - time: 2026.10.02\n    - heading \"1.0.3 更新\" [level=2]\n    - paragraph: 阵位图可以保存多份方案，增幅阵的元素也能独立接入下游。毕业设计改为七个明确课题，每件作品都有指定方法和阵效要求。\n    - generic \"更新重点\":\n      - generic: 速通存档\n      - generic: 阵位方案\n      - generic: 元素分流\n      - generic: 毕业课题\n    - navigation \"更新公告版本翻页\":\n      - button \"上一页\" [disabled]:\n        - text: 上一页\n      - text: v1.0.3\n      - generic: 1 / 3\n      - button \"下一页\":\n        - text: 下一页\n    - region \"1.0.3 更新详情\":\n      - heading \"01 存档与主界面\" [level=3]:\n        - generic: \"01\"\n        - generic: 存档与主界面\n      - list:\n        - strong: 三个独立存档位\n        - paragraph: 首页和设置中均可管理存档，支持命名、切换和单独删除。每个存档分别保存资源、阵图库、蓝图、阵位方案、图录和绘图草稿，切换前自动保存当前进度。\n        - strong: 速通存档\n        - paragraph: 新建时可选择速通模式，按网页前台运行时间计时，离线期间暂停计时与收益。首次通关保留用时，之后可以继续游玩。\n        - strong: 有效操作记录\n        - paragraph: 记录购买、研究、星位、进阶、成品阵图、蓝图连接、地脉提交、试炼与图录等已生效变更；批量购买与自动化执行分别合并记录。点击速通计时或进入设置可翻页查看，并导出完整记录。\n        - strong: 原有进度保留\n        - paragraph: 原本的存档保留在存档位 1；导入与导出作用于当前存档位。切换后回到主界面，载入该存档自己的草稿和离线收益。\n        - strong: 推荐使用电脑游玩\n        - paragraph: 更新公告栏固定显示电脑游玩建议，翻页或滚动公告正文时仍可查看。\n      - heading \"02 阵位图\" [level=3]:\n        - generic: \"02\"\n        - generic: 阵位图\n      - list:\n        - strong: 保存阵位方案\n        - paragraph: 最多保存十二份命名方案，记录全部节点的位置与地脉线。方案随存档保留，并跨重铸、升阶与归一使用。\n        - strong: 恢复与调整\n        - paragraph: 恢复方案时按节点匹配，新节点保留当前位置，已移除节点会被跳过；恢复后的布置支持撤销和重做。\n        - strong: 缩略图显示范围\n        - paragraph: 缩略图限定在各自节点内，悬停时单独调整图像、节点环和倍率的透明度，改善复杂阵位图的显示稳定性。\n      - heading \"03 增幅阵\" [level=3]:\n        - generic: \"03\"\n        - generic: 增幅阵\n      - list:\n        - strong: 按元素输出\n        - paragraph: 新放置的增幅阵为每种元素提供独立输出口，可以连接不同的下游节点。所有元素共用吞吐量 T，并按输入比例获得增幅。\n        - strong: 原线路继续运行\n        - paragraph: 已有增幅阵沿用原来的混合输出，也可转换成分元素输出，各元素继续送往原目标。元素输入暂时中断时，连接保持。\n      - heading \"04 毕业设计\" [level=3]:\n        - generic: \"04\"\n        - generic: 毕业设计\n      - list:\n        - strong: 七个指定课题\n        - paragraph: 前七格依次要求内切、和声、双鱼、同调嵌套、曲线、共点和室利耶陀罗；各课题的阵效 P 门槛依次为 200、240、180、300、180、160、300。其余五格自由收录。\n        - strong: 方法实际参与产出\n        - paragraph: 指定方法在本层带来的增益须占阵效至少 15%。曲线课题可使用流线、定宽、花室、尖锁或生长；室利课题须完成具名阵，并以本层共点或明点满足贡献要求。\n        - strong: 每件作品完成一个课题\n        - paragraph: 不同作品可以共享结构阵律。每件阵图单独归入一个格位，完成七个课题即达成毕业设计。\n      - heading \"05 绘图信息\" [level=3]:\n        - generic: \"05\"\n        - generic: 绘图信息\n      - list:\n        - strong: 法阵明细\n        - paragraph: 右侧栏补充品质、曲线贡献和几何明细，按产出结果、阵核与阵律顺序阅读。试炼沿用固定条件显示品质，日常绘图显示实际产速。\n        - strong: 全局加成\n        - paragraph: 显示实际共鸣倍率、解析条件与强化来源，并按已部署实例显示地脉与地镜倍率。阵核的结构倍率及增幅计算也可逐项展开；储备属性和未来星座保留。\n        - strong: 品质口径统一\n        - paragraph: 法阵品质 P 与进阶、图录采用相同几何基准，铭文与工坊产速加成分别显示；增幅阵按几何增益乘以吞吐显示品质。\n        - strong: 阵律显示补全\n        - paragraph: 阵律典补入衍生产出分组，发现交融后可查看说明和精研入口；成词、同律、回文与闭环在符合构造时显示于工坊明细。已掌握阵律的统计与卡片范围保持一致。\n      - paragraph:\n        - generic: 存档说明：已有资源、进度、蓝图线路与旧图录作品保留。旧版作品继续提供图录倍率，并额外珍藏；可以选择原作品按新课题重新收录。已完成的毕业记录保留。\n    - generic: 推荐使用电脑游玩\n    - text: 交流构图 · 反馈建议\n    - text: QQ群\n    - strong: \"609375590\"\n    - button \"复制 QQ 群号\":\n      - text: 复制群号\n    - status\n  - generic: v1.0.3 · 第六章 · 图录\n  - button \"删除存档\":\n    - text: 删除存档\n  - button \"设置\":\n    - text: 设置\n- dialog \"存档管理\":\n  - generic: 存档管理\n  - button \"关闭\":\n  - paragraph: 三个存档位各自保存进度、阵图与绘图草稿。切换前自动保存当前进度，载入后回到主界面。音量与显示设置通用。\n  - group \"存档位 1\":\n    - strong: 存档位 1\n    - generic: 已有进度\n    - textbox \"存档位 1 名称\" [active]:\n      - /placeholder: 存档位 1\n    - button \"保存名称\" [disabled]\n    - paragraph: 第 5 章 · 阵图 6 张 · 游玩 8 分 31 秒\n    - paragraph: 速通存档 · 00:08:31.6 · 58 步操作\n    - paragraph: 上次保存：2026/10/2 18:50:49\n    - button \"切换存档\":\n      - text: 切换存档\n    - button \"删除此存档\":\n      - text: 删除此存档\n    - status\n  - group \"存档位 2\":\n    - strong: 存档位 2\n    - generic: 已有进度\n    - textbox \"存档位 2 名称\":\n      - /placeholder: 存档位 2\n    - button \"保存名称\" [disabled]\n    - paragraph: 第 1 章 · 阵图 0 张 · 游玩 1 分 23 秒\n    - paragraph: 上次保存：2026/10/2 18:52:12\n    - button \"切换存档\":\n      - text: 切换存档\n    - button \"删除此存档\":\n      - text: 删除此存档\n    - status\n  - group \"存档位 3\":\n    - strong: 存档位 3\n    - generic: 当前存档\n    - textbox \"存档位 3 名称\":\n      - /placeholder: 存档位 3\n    - button \"保存名称\" [disabled]\n    - paragraph: 第 1 章 · 阵图 0 张 · 游玩 4 分 41 秒\n    - paragraph: 速通存档 · 00:04:41.2 · 1 步操作\n    - paragraph: 上次保存：2026/10/2 18:56:50\n    - button \"当前存档\" [disabled]:\n      - text: 当前存档\n    - button \"删除此存档\":\n      - text: 删除此存档\n    - status\n- complementary:\n  - button \"放入完整草稿\"\n  - button \"保存成品\"\n  - button \"准备购买资源\"\n  - button \"批量购买十级\"\n  - button \"增加二十五步\"\n  - button \"离线一小时检查\"\n  - button \"产出加成实例\"\n  - button \"增幅加成实例\"\n  - status: \"{\\\"active\\\":3,\\\"speedrun\\\":true,\\\"elapsed\\\":281.26599999999934,\\\"steps\\\":1,\\\"actions\\\":[[\\\"start\\\"]],\\\"slots\\\":[{\\\"id\\\":1,\\\"speedrun\\\":true,\\\"steps\\\":58},{\\\"id\\\":2,\\\"speedrun\\\":false},{\\\"id\\\":3,\\\"speedrun\\\":true,\\\"steps\\\":1}]}\"",
+  "returned": {
+    "active": 1,
+    "speedrun": true,
+    "elapsed": 511.6846999999981,
+    "steps": 58,
+    "actions": [
+      [
+        "start"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "discovery"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "upgrade"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "ley"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "ley"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "node-remove"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "ley"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "node-remove"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "ley"
+      ],
+      [
+        "test-tool"
+      ],
+      [
+        "node-remove"
+      ],
+      [
+        "design-create"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "node-add"
+      ],
+      [
+        "ley"
+      ]
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "speedrun": true,
+        "steps": 58
+      },
+      {
+        "id": 2,
+        "speedrun": false
+      },
+      {
+        "id": 3,
+        "speedrun": true,
+        "steps": 1
+      }
+    ]
+  }
+}

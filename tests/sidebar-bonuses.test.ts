@@ -1,0 +1,143 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import '../src/content'
+import { R } from '../src/core/registry'
+import { Game, designP } from '../src/core/economy/game'
+import { newState } from '../src/core/economy/state'
+import { serialize } from '../src/core/save/save'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc, type SigilAnalysis } from '../src/core/sigil/types'
+import { PreviewEngine, unpackPreview } from '../src/ui/studio/preview'
+import { fmtMul, fmtPct } from '../src/core/math/format'
+import { t } from '../src/i18n'
+
+// SSR reads Zustand's initial snapshot; these scenarios must render the current editor selection.
+vi.mock('../src/ui/studio/studioStore', async importOriginal => {
+  const actual = await importOriginal<typeof import('../src/ui/studio/studioStore')>()
+  return { ...actual, useStudio: Object.assign((selector: (s: ReturnType<typeof actual.useStudio.getState>) => unknown) => selector(actual.useStudio.getState()), actual.useStudio) }
+})
+
+let runtime: typeof import('../src/ui/runtime')
+let studio: typeof import('../src/ui/studio/studioStore')
+let GlobalBonuses: typeof import('../src/ui/studio/GlobalBonuses')['GlobalBonuses']
+let InstanceBonuses: typeof import('../src/ui/studio/GlobalBonuses')['InstanceBonuses']
+let AnalysisPanel: typeof import('../src/ui/studio/AnalysisPanel')['AnalysisPanel']
+beforeAll(async () => {
+  const values = new Map<string, string>()
+  vi.stubGlobal('localStorage', { getItem: (k: string) => values.get(k) ?? null, setItem: (k: string, v: string) => { values.set(k, v) }, removeItem: (k: string) => { values.delete(k) } })
+  runtime = await import('../src/ui/runtime')
+  studio = await import('../src/ui/studio/studioStore')
+  ;({ GlobalBonuses, InstanceBonuses } = await import('../src/ui/studio/GlobalBonuses'))
+  ;({ AnalysisPanel } = await import('../src/ui/studio/AnalysisPanel'))
+})
+beforeEach(() => {
+  const g = new Game()
+  g.state.ward = 5
+  for (const rule of R.rules.all()) g.state.rules[rule.id] = 'mastered'
+  runtime.replaceGame(g)
+  studio.useStudio.getState().set({ trial: undefined, designId: undefined })
+})
+afterAll(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
+const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.6, rot: Math.PI / 2 }).doc
+const global = (a: SigilAnalysis) => renderToStaticMarkup(createElement(GlobalBonuses, { analysis: a, pending: false }))
+const local = (a: SigilAnalysis) => renderToStaticMarkup(createElement(AnalysisPanel, { analysis: a }))
+const instances = () => renderToStaticMarkup(createElement(InstanceBonuses))
+
+describe('editor contribution coverage', () => {
+  it('shows parsing limits, retained precision and all owned modifier sources', () => {
+    const g = runtime.game
+    g.state.research = ['r.symcap', 'r.symcap2', 'r.ins', 'r.ins2']
+    g.state.upgrades = { 'u.capacity': 3, 'rw.fine': 1, 'a.depth': 2 }
+    g.state.stars = ['s.twelve']
+    g.state.life.precisionBest = 0.035
+    g.invalidate()
+    const a = g.analyzeDoc(triangle()), html = global(a)
+    for (const id of ['capacity', 'symCap', 'junctionCap', 'sub.depth', 'slots', 'ins.slots', 'ins.cap']) {
+      const def = R.stats.must(id)
+      expect(html).toContain(t(def.nameKey!))
+    }
+    for (const id of ['u.capacity', 'rw.fine', 'a.depth']) expect(html).toContain(t(R.upgrades.must(id).nameKey))
+    expect(html).toContain(t('studio.bonuses.precisionBest', { v: fmtPct(0.035) }))
+    expect(html).toContain(fmtPct(g.ctx().precision))
+    expect(html).toContain(t(R.stars.must('s.twelve').nameKey))
+  })
+  it('includes future stars which change parsing rather than economic output', () => {
+    const html = global(runtime.game.analyzeDoc(triangle()))
+    for (const id of ['s.twelve', 's3.depth', 's3.sym']) expect(html).toContain(t(R.stars.must(id).nameKey))
+  })
+  it('shows the real logarithmic resonance and its geometric base', () => {
+    const g = runtime.game
+    g.state.stars = ['s.k1', 's.k2']
+    g.invalidate()
+    const a = g.analyzeDoc(triangle()), html = global(a)
+    const boost = 1 + Math.max(0, g.stats.get('k') - 1) * Math.log2(1 + a.geometricFour / 10)
+    expect(html).toContain(t('studio.bonuses.resonance'))
+    expect(html).toContain(fmtMul(boost))
+    expect(html).toContain(t('studio.bonuses.resonanceBase'))
+  })
+  it('uses geometry quality for an inscribed generator and nonzero amplifier quality', () => {
+    const g = runtime.game
+    g.state.research.push('r.ins', 'r.ins2', 'r.ins3', 'r.ins4')
+    g.invalidate()
+    const a = g.analyzeDoc({ ...triangle(), ins: { text: 'ABCABCABC' } })
+    expect(a.ins).toBeDefined()
+    expect(a.total).toBeGreaterThan(designP(a))
+    const html = local(a)
+    expect(html).toMatch(new RegExp(t('studio.geometry.quality') + '[\\s\\S]*?class="mono">' + designP(a).toFixed(3)))
+    const amp = g.analyzeDoc(addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: 0.6 }).doc)
+    expect(amp.total).toBe(0)
+    expect(designP(amp)).toBeGreaterThan(0)
+    expect(local(amp)).toContain(t('studio.geometry.ampBreakdown'))
+    expect(local(amp)).toMatch(new RegExp(t('studio.geometry.quality') + '[\\s\\S]*?class="mono">' + designP(amp).toFixed(3)))
+  })
+  it('carries actual core and amplifier factors through the worker, matching settled outputs', () => {
+    const state = newState(); state.ward = 4
+    state.research.push('r.ins')
+    for (const rule of R.rules.all()) state.rules[rule.id] = 'mastered'
+    const doc = addShape(triangle(), 'circle', { cx: 0, cy: 0, r: 0.6 }).doc
+    const engine = new PreviewEngine()
+    const a = unpackPreview(structuredClone(engine.compute({ id: 1, snapshot: serialize(state), doc, namedFound: [] })))
+    const expected = new Game(state).analyzeDoc(doc)
+    expect(a.factors).toEqual(expected.factors)
+    const coreTotal = a.cores.reduce((n, c) => n + c.value * (c.core.kind === 'sub' ? 1 : a.factors!.global) * a.eta, 0)
+    expect(coreTotal).toBeCloseTo(a.total)
+    expect(local(a)).toContain(t('studio.geometry.coreBreakdown'))
+  })
+  it('shows saved per-instance ley bonuses and slot eligibility without applying them to drafts', () => {
+    const g = runtime.game
+    g.state.research.push('r.ley')
+    g.state.upgrades['u.slots'] = 1
+    g.invalidate()
+    const did = g.createDesign('炎', triangle())
+    const node = g.addNode('sigil', 0, 0, did)!
+    const other = g.addNode('sigil', 100, 0, did)!
+    g.state.upgrades['u.slots'] = 0
+    g.invalidate()
+    g.setLey({ pos: { [node]: { x: -0.5, y: 0 }, [other]: { x: 0, y: 0 }, n1: { x: 0.5, y: 0 } }, lines: [{ id: 'ley1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
+    studio.useStudio.getState().set({ designId: did })
+    const html = instances()
+    expect(g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!).ley).toBeCloseTo(1.4)
+    expect(html).toContain(fmtMul(1.4))
+    expect(html).toContain(t('studio.bonuses.instance.active'))
+    expect(html).toContain(t('studio.bonuses.instance.inactive'))
+    expect(html).toContain(t(R.leyRules.all().find(r => r.evaluate(g.ley().model, g.leyCtx())[node] > 1)!.nameKey))
+    studio.useStudio.getState().set({ designId: undefined })
+    expect(instances()).toBe('')
+  })
+  it('matches the actual amplifier lens multiplier and throughput', () => {
+    const g = runtime.game
+    g.state.research.push('r.ley', 'r.amplifier')
+    g.state.upgrades['rw.lens'] = 1
+    g.state.upgrades['u.slots'] = 1
+    g.invalidate()
+    const did = g.createDesign('增幅', addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: 0.6 }).doc)
+    const node = g.addNode('sigil', 0, 0, did)!, second = g.addNode('sigil', 100, 0, did)!
+    g.setLey({ pos: { [node]: { x: -0.5, y: 0 }, [second]: { x: 0, y: 0 }, n1: { x: 0.5, y: 0 } }, lines: [{ id: 'ley1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
+    studio.useStudio.getState().set({ designId: did })
+    const env = g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!)
+    expect(instances()).toContain(fmtMul(env.analysis!.m))
+    expect(instances()).toContain(t('studio.bonuses.leyLens'))
+    expect(env.analysis!.m).toBeCloseTo(g.analysisFor(did)!.m * 1.4)
+  })
+})

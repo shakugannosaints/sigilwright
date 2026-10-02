@@ -271,6 +271,8 @@ export interface CoreResult {
 }
 
 export interface SigilAnalysis {
+  /** Resolved geometry factors, shared with the preview worker and the editor breakdown. */
+  factors?: { global: number; amp: number; ampK: number; ampBaseT: number; throughput: number }
   /** Editor-only fixed curve benchmark; populated by preview, including its worker. */
   curveQuality?: { contribution: number; share: number; total: number; eligible: boolean }
   kind: 'generator' | 'amplifier'
