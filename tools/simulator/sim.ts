@@ -475,7 +475,7 @@ export function runSim(opts: SimOpts = {}) {
   const decide = () => {
     nestSetup()
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
-    let best = { id: '', v: -1 }
+    let best = { id: '', v: new Decimal(-1) }
     const researchKey = g.state.research.filter(id => ['form', 'system'].includes(R.research.get(id)?.branch ?? '')).join('/')
     const changed = cachedAnalysis && (g.state.ward !== evalWard || researchKey !== evalResearch)
     const evalDue = !current || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
@@ -491,7 +491,7 @@ export function runSim(opts: SimOpts = {}) {
       if (!docs.has(id)) docs.set(id, { ...docs.get(b.id)!, ins: { text: `${word} `.repeat(12) } })
       return { ...b, id, build: () => docs.get(id)! }
     })])
-    const ranked: { id: string; v: number }[] = []
+    const ranked: { id: string; v: Decimal }[] = []
     for (const b of evalDue ? pool.filter(b => fullEval || shortlist.includes(b.id) || b.id === 'F1') : []) {
       if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward) continue
       if (!availSince.has(b.id)) availSince.set(b.id, g.state.life.playTime)
@@ -503,12 +503,12 @@ export function runSim(opts: SimOpts = {}) {
         nestedGallery.set(b.id, g.createDesign(`audit nesting ability ${b.id}`, doc))
       if (opts.expert && doc.shapes.some(s => ['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) && !curveGallery.has(b.id))
         curveGallery.set(b.id, g.createDesign(`audit curve ability ${b.id}`, doc))
-      let v = 0
-      for (const [e, x] of Object.entries(r)) v += x * (R.resources.get(e)?.condense ?? 1)
+      let v = new Decimal(0)
+      for (const [e, x] of Object.entries(r)) v = v.add(new Decimal(x).mul(R.resources.get(e)?.condense ?? 1))
       ranked.push({ id: b.id, v })
-      if (v > best.v) best = { id: b.id, v }
+      if (v.gt(best.v)) best = { id: b.id, v }
     }
-    if (evalDue && fullEval) shortlist = ranked.sort((a, b) => b.v - a.v).slice(0, 6).map(x => x.id)
+    if (evalDue && fullEval) shortlist = ranked.sort((a, b) => b.v.cmp(a.v)).slice(0, 6).map(x => x.id)
     if (best.id && best.id !== current) {
       if (!designId) designId = g.createDesign('sim', docs.get(best.id)!)
       else if (JSON.stringify(g.state.designs[designId].doc.shapes) !== JSON.stringify(docs.get(best.id)!.shapes)) g.saveDesign(designId, docs.get(best.id)!)
@@ -552,11 +552,11 @@ export function runSim(opts: SimOpts = {}) {
       if ((rateOf(a4).r.aether ?? 0) > (rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)) g.saveDesign('el-aether', a4), g.state.designs['el-aether'].name = 'el-aether4'
     }
     if (opts.expert && aetherSlot >= 0 && evalDue && fullEval) {
-      let v = rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0
+      let v = new Decimal(rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)
       for (const b of pool) if (b.needs.every(n => g.hasResearch(n)) && (b.tier ?? 1) <= g.state.ward) {
         const doc = docs.get(b.id)!, result = rateOf(doc)
         const r = result.r.aether ?? 0
-        if (r > v) { v = r; g.saveDesign('el-aether', doc); g.state.designs['el-aether'].name = 'el-aether4' }
+        if (new Decimal(r).gt(v)) { v = new Decimal(r); g.saveDesign('el-aether', doc); g.state.designs['el-aether'].name = 'el-aether4' }
       }
     }
     for (let i = 0; i < slots; i++) {

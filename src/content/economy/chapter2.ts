@@ -10,7 +10,7 @@ import type { WardRequirement } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
 import { fmtMul, mulText } from '../../core/math/format'
 import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type FusedElementId } from '../../core/sigil/types'
-import { zeroFlow, type Flow } from '../../core/graph/types'
+import { compact, plus, times, zeroFlow, type Flow } from '../../core/graph/types'
 import { BAL } from './balance'
 import { unitTotal } from './nodes'
 import { FMT, deepen } from './research'
@@ -48,16 +48,16 @@ defineNodeType({
   ports: () => [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }],
   solve(node, input, env) {
     const f = zeroFlow()
-    for (const v of Object.values(input)) for (const e of ELEMENTS) f[e] += v[e]
+    for (const v of Object.values(input)) for (const e of ELEMENTS) f[e] = plus(f[e], v[e])
     const recipe = RECIPES[Math.max(0, Math.min(RECIPES.length - 1, node.cfg?.recipe ?? 0))]
     const [a, b] = FUSIONS[recipe]
-    const used = Math.min(f[a], f[b])
+    const used = Decimal.min(f[a], f[b])
     const out: Flow = { ...f }
-    out[a] -= used
-    out[b] -= used
+    out[a] = compact(new Decimal(out[a]).sub(used))
+    out[b] = compact(new Decimal(out[b]).sub(used))
     // Apply the product's element bonus once, only to newly fused material.
-    const made = used * 2 * C2.fusionRatio * env.stats.get('fusion.mul') * env.stats.get(`${recipe}.mul`)
-    out[recipe] += made
+    const made = times(compact(used.mul(2 * C2.fusionRatio)), compact(env.stats.getD('fusion.mul').mul(env.stats.getD(`${recipe}.mul`))))
+    out[recipe] = plus(out[recipe], made)
     return { out: { out }, produce: {}, info: { in: unitTotal(f, env), made, recipe: RECIPES.indexOf(recipe) } }
   },
 })

@@ -9,7 +9,6 @@ import { emptyDoc } from '../src/core/sigil/types'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { layeredHexagram, layeredPentad } from '../tools/simulator/extreme-designs'
 import { generatorRates } from '../src/content/economy/nodes'
-import { zeroFlow } from '../src/core/graph/types'
 import zh from '../src/i18n/zh-CN.json'
 
 const numbered = ['s.k1', 's.k2', 's2.k1', 's2.k2', 's3.k1', 's3.k2', 's4.k1', 's5.k']
@@ -23,8 +22,8 @@ describe('star reward distribution', () => {
     const current = new StatSheet(defs, mods(numbered))
     const previous = new StatSheet(defs, [{ stat: 'k', op: 'add', value: .43, source: 'previous-total' }])
     const rates = (stats: StatSheet) => generatorRates({ stats, k: stats.get('k'), unit: new Decimal(1), inv: 1,
-      analysis: { ...analyze(layeredHexagram(1), defaultContext()), kind: 'generator', output: { ...zeroFlow(), fire: 1000 }, geometricFour: 1000 } })
-    expect(rates(current).fire).toBeCloseTo(rates(previous).fire, 10)
+      analysis: { ...analyze(layeredHexagram(1), defaultContext()), kind: 'generator', output: { ...analyze(emptyDoc(), defaultContext()).output, fire: 1000 }, geometricFour: 1000 } })
+    expect(rates(current).fire).toBeCloseTo(Number(rates(previous).fire), 10)
   })
   it.each([
     ['stardust.mul', 's4.dust', 's5.dust', 25],

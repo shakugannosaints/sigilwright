@@ -1,5 +1,6 @@
 /** Bounded legal strategy search. Uses purchased unlocks and the actual graph solver. */
 import { Game } from '../../src/core/economy/game'
+import Decimal from 'break_eternity.js'
 import { R } from '../../src/core/registry'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
@@ -202,10 +203,10 @@ export function expertPolicy({ bank = 0.1, amplifiers = true, mixedSupply = true
           const amplifier = env.analysis?.kind === 'amplifier' && g.stats.get('ley.lens') >= 1
           if (env.analysis?.kind !== 'generator' && !amplifier) return { n, weight: 0 }
           const r = amplifier ? Object.values(g.flow.nodes.get(n.id)?.out ?? {}).reduce((sum, f) => {
-            for (const [id, value] of Object.entries(f)) sum[id] = (sum[id] ?? 0) + value
+            for (const [id, value] of Object.entries(f)) sum[id] = (sum[id] ?? new Decimal(0)).add(value)
             return sum
-          }, {} as Record<string, number>) : generatorRates({ ...env, ley: 1 })
-          const ordinary = Object.entries(r).reduce((sum, [id, value]) => id === 'aether' ? sum : sum + value * (R.resources.get(id)?.condense ?? 0), 0)
+          }, {} as Record<string, Decimal>) : generatorRates({ ...env, ley: 1 })
+          const ordinary = Object.entries(r).reduce((sum, [id, value]) => id === 'aether' ? sum : sum.add(new Decimal(value).mul(R.resources.get(id)?.condense ?? 0)), new Decimal(0))
           const aether = units.aetherUnit.mul(r.aether ?? 0).div(g.rate('aether').max(1)).toNumber()
           const mana = units.unit.mul(ordinary).mul(g.stats.getD('condense.mul')).div(g.rate('mana').max(1)).toNumber()
           const marginal = amplifier ? Math.max(0, (env.analysis!.m - 1) / env.analysis!.m) : 1

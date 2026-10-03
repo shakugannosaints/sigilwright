@@ -13,7 +13,7 @@ import type { DecimalSource } from '../math/format'
 import { curveCost, sumCosts, affordableCount } from './cost'
 import { actGoal, goalStatus, type ProgressGoal } from './goals'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
-import type { BPNode, Blueprint, Flow } from '../graph/types'
+import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
 import { newState } from './state'
 import { chartPermanent, type ResetLayer } from './reset'
@@ -415,11 +415,11 @@ export class Game {
   /** Real total of a flow (element channels × unit + raw aether). */
   flowTotalD(f: Flow | undefined): Decimal {
     if (!f) return new Decimal(0)
-    const el = ELEMENTS.reduce((a, e) => (e === 'aether' ? a : a + (f[e] ?? 0)), 0)
+    const el = ELEMENTS.reduce<FlowAmount>((a, e) => (e === 'aether' ? a : plus(a, f[e] ?? 0)), 0)
     return this.flowUnit().unit.mul(el).add(this.flowUnit().aetherUnit.mul(f.aether ?? 0))
   }
   /** Real value of a node-level flow-unit quantity (flow totals, amplifier T). */
-  unitD(x: number): Decimal {
+  unitD(x: DecimalSource): Decimal {
     return this.flowUnit().unit.mul(x)
   }
   /** Production per second of every resource (exact). */
@@ -429,7 +429,7 @@ export class Game {
       const d: Record<string, Decimal> = {}
       for (const [k, v] of Object.entries(flow.produce)) {
         const key = k === 'insight.aether' ? 'insight' : k
-        d[key] = (d[key] ?? new Decimal(0)).add(v > 0 ? this.produceUnit(k).mul(v) : 0)
+        d[key] = (d[key] ?? new Decimal(0)).add(new Decimal(v).gt(0) ? this.produceUnit(k).mul(v) : 0)
       }
       this._prod = { of: flow, d }
     }
@@ -744,23 +744,27 @@ export class Game {
     if (!u || !Object.keys(target).length || before === 0 || this.upgradeMaxed(id)) return false
     const wait = this.timeToAfford(price)
     if (!Number.isFinite(wait) || wait >= before) return false
+    const rates = this.investmentRates(id)
+    let after = wait
+    for (const [cur, amount] of Object.entries(target)) {
+      const held = (this.state.res[cur] ?? new Decimal(0)).add(this.rate(cur).mul(wait)).sub(price[cur] ?? 0)
+      const missing = amount.sub(held).max(0), rate = rates[cur] ?? new Decimal(0)
+      if (missing.gt(0) && rate.lte(0)) return false
+      after = Math.max(after, wait + (missing.gt(0) ? missing.div(rate).toNumber() : 0))
+    }
+    return Number.isFinite(after) && after < before - .5
+  }
+
+  investmentRates(id: string): Record<string, Decimal> {
     const flow = this.flow
     let prediction = this.investmentForecasts.get(id)
     if (prediction?.flow !== flow) {
       const s = this.economicSnapshot()
       s.upgrades[id] = (s.upgrades[id] ?? 0) + 1
-      const g = new Game(s)
-      prediction = { flow, rates: g.produce }
+      prediction = { flow, rates: new Game(s).produce }
       this.investmentForecasts.set(id, prediction)
     }
-    let after = wait
-    for (const [cur, amount] of Object.entries(target)) {
-      const held = (this.state.res[cur] ?? new Decimal(0)).add(this.rate(cur).mul(wait)).sub(price[cur] ?? 0)
-      const missing = amount.sub(held).max(0), rate = prediction.rates[cur] ?? new Decimal(0)
-      if (missing.gt(0) && rate.lte(0)) return false
-      after = Math.max(after, wait + (missing.gt(0) ? missing.div(rate).toNumber() : 0))
-    }
-    return Number.isFinite(after) && after < before - .5
+    return prediction.rates
   }
 
   private economicSnapshot(): GameState {

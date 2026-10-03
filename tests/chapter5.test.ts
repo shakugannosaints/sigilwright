@@ -120,7 +120,7 @@ describe('ley map in the economy', () => {
     g.setLey({ pos, lines: [{ id: 'l1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
     expect(g.ley().model.active.length).toBe(1)
     expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.4, 6)
-    expect(g.flow.produce.mana ?? 0).toBeGreaterThan(before)
+    expect(g.flow.produce.mana ?? 0).toBeGreaterThan(Number(before))
     expect(g.leySealFactor()).toBeGreaterThan(1)
   })
   it('the ley map is kept through unity', () => {

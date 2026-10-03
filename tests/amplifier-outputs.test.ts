@@ -24,7 +24,7 @@ describe('amplifier element outputs', () => {
     expect(result.out.fire.fire).toBe(150)
     expect(result.out.water.water).toBe(150)
     for (const e of ELEMENTS) expect(result.out[e][e]).toBe(mixed.out.out[e])
-    expect(Object.values(result.out.fire).filter(v => v > 0)).toEqual([150])
+    expect(Object.values(result.out.fire).filter(v => new Decimal(v).gt(0))).toEqual([150])
     expect(type.ports(split, env).filter(p => p.dir === 'out')).toHaveLength(ELEMENTS.length)
     expect(Object.keys(type.solve(split, {}, env).out)).toEqual(ELEMENTS)
     const rawAether = type.solve(split, { in: { ...zeroFlow(), fire: 100, aether: 1000 } }, { ...env, unit: new Decimal(10), inv: .1 })

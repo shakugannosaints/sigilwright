@@ -169,7 +169,7 @@ describe('ward, trials and ascension', () => {
   it('the fusion node turns element pairs into fused elements and passes the rest through', () => {
     const def = R.nodes.must('fusion')
     const f = { ...zeroFlow(), fire: 4, water: 1, earth: 2 }
-    const env = { stats: { get: () => 1 } } as unknown as Parameters<typeof def.solve>[2]
+    const env = { stats: { get: () => 1, getD: () => new Decimal(1) } } as unknown as Parameters<typeof def.solve>[2]
     const r = def.solve({ id: 'n', type: 'fusion', x: 0, y: 0, cfg: { recipe: 0 } }, { in: f }, env)
     const out = r.out.out
     expect(out.steam).toBeCloseTo(2 * BAL.ch2.fusionRatio, 9)
@@ -195,15 +195,15 @@ describe('ward, trials and ascension', () => {
       // Existing product is already boosted upstream and must pass through unchanged.
       const input = { ...zeroFlow(), [a]: 150 / unit, [b]: 100 / unit, [e]: 37 / unit }
       const result = R.nodes.must('fusion').solve(node, { in: input }, env)
-      expect(result.info.made * unit).toBeCloseTo(expected, 9)
-      expect(result.out.out[e] * unit).toBeCloseTo(expected + 37, 9)
-      expect(result.out.out[a] * unit).toBeCloseTo(50, 9)
+      expect(Number(result.info.made) * unit).toBeCloseTo(expected, 9)
+      expect(Number(result.out.out[e]) * unit).toBeCloseTo(expected + 37, 9)
+      expect(Number(result.out.out[a]) * unit).toBeCloseTo(50, 9)
       expect(result.out.out[b]).toBe(0)
 
       // A second furnace with no raw ingredients must not multiply existing product.
       const passed = R.nodes.must('fusion').solve(node, { in: { ...zeroFlow(), [e]: result.out.out[e] } }, env)
       expect(passed.info.made).toBe(0)
-      expect(passed.out.out[e]).toBeCloseTo(result.out.out[e], 9)
+      expect(passed.out.out[e]).toBeCloseTo(Number(result.out.out[e]), 9)
 
       const condensed = R.nodes.must('condenser').solve(
         { id: 'condenser', type: 'condenser', x: 0, y: 0 },

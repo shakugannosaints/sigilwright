@@ -1,18 +1,19 @@
 import { defineNodeType, R } from '../../core/registry'
 import { ELEMENTS, type ElementId } from '../../core/sigil/types'
-import { scaleFlow, zeroFlow, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
+import { compact, plus, times, scaleFlow, zeroFlow, type FlowAmount, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
+import Decimal from 'break_eternity.js'
 import type { NodeEnv } from '../../core/economy/types'
 import { BAL } from './balance'
 
 const sumInputs = (input: Record<string, Flow>): Flow => {
   const f = zeroFlow()
-  for (const v of Object.values(input)) for (const e of ELEMENTS) f[e] += v[e]
+  for (const v of Object.values(input)) for (const e of ELEMENTS) f[e] = plus(f[e], v[e])
   return f
 }
 
 /** Flow total in flow units (element channels are in units already; aether is raw). */
-export const unitTotal = (f: Flow, env: NodeEnv): number => ELEMENTS.reduce((sum, e) => e === 'aether' ? sum : sum + f[e], 0) +
-  (env.aetherUnit ? env.aetherUnit.mul(f.aether).div(env.unit).min('1e300').toNumber() : f.aether * env.inv)
+export const unitTotal = (f: Flow, env: NodeEnv): FlowAmount => plus(ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, f[e]), 0),
+  env.aetherUnit ? compact(env.aetherUnit.mul(f.aether).div(env.unit)) : times(f.aether, env.inv))
 
 /** Generator rate: per-element P × logarithmic four-element resonance × economy multipliers. */
 export function generatorRates(env: NodeEnv): Flow {
@@ -26,18 +27,18 @@ export function generatorRates(env: NodeEnv): Flow {
   for (const e of ELEMENTS) {
     if (e === 'aether' || !(a.output[e] > 0)) continue
     // output.mul × element mul, expressed in flow units (exact for any magnitude).
-    out[e] = a.output[e] * boost * ley * g.mul(env.stats.getD(`${e}.mul`)).div(env.unit).toNumber()
+    out[e] = times(a.output[e] * boost * ley, compact(g.mul(env.stats.getD(`${e}.mul`)).div(env.unit)))
   }
   // Aether keeps its own economy (raw units): pentagon geometry × aether multipliers only.
-  out.aether = env.stats.getD('aether.mul').div(env.aetherUnit ?? 1).mul(a.output.aether * ley).toNumber()
+  out.aether = compact(env.stats.getD('aether.mul').div(env.aetherUnit ?? 1).mul(a.output.aether * ley))
   return out
 }
 
-export function amplifierTerms(env: NodeEnv): { m: number; T: number } {
+export function amplifierTerms(env: NodeEnv): { m: number; T: FlowAmount } {
   const a = env.analysis
   if (!a || a.kind !== 'amplifier') return { m: 1, T: 0 }
   // T in flow units.
-  return { m: a.m, T: a.T * env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).div(env.unit).toNumber() }
+  return { m: a.m, T: compact(env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).div(env.unit).mul(a.T)) }
 }
 
 defineNodeType({
@@ -67,18 +68,18 @@ defineNodeType({
     const inF = sumInputs(input)
     const tot = unitTotal(inF, env)
     const { m, T } = amplifierTerms(env)
-    const ordinary = ELEMENTS.reduce((sum, e) => e === 'aether' ? sum : sum + inF[e], 0)
+    const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, inF[e]), 0)
     const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(inF.aether) : inF.aether)
     const capacity = env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).mul(a.T)
     // One shared Decimal budget also works when the independent aether scale is
     // hundreds of orders below the four-element scale.
-    const factor = raw.gt(0) ? capacity.div(raw).min(1).mul(m - 1).add(1).toNumber() : 1
+    const factor = raw.gt(0) ? compact(capacity.div(raw).min(1).mul(m - 1).add(1)) : 1
     const amplified = scaleFlow(inF, factor)
-    const outTot = tot * factor
+    const outTot = times(tot, factor)
     const out = node.cfg?.separate === 1
       ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: amplified[e] }]))
       : { out: amplified }
-    return { out, produce: {}, info: { util: Math.min(1, tot / Math.max(T, 1e-9)), m, T, in: tot, total: outTot } }
+    return { out, produce: {}, info: { util: new Decimal(tot).div(new Decimal(T).max('1e-9')).min(1).toNumber(), m, T, in: tot, total: outTot } }
   },
 })
 
@@ -93,11 +94,11 @@ defineNodeType({
   solve(_node, input, env) {
     const f = sumInputs(input)
     // Mana in flow units; the game applies the unit and condense.mul (see Game.produceUnit).
-    let mana = 0
-    for (const e of ELEMENTS) mana += f[e] * (R.resources.get(e)?.condense ?? 1) * (e === 'aether' && !env.aetherUnit ? env.inv : 1)
+    let mana: FlowAmount = 0
+    for (const e of ELEMENTS) mana = plus(mana, times(f[e], (R.resources.get(e)?.condense ?? 1) * (e === 'aether' && !env.aetherUnit ? env.inv : 1)))
     // Aether passes through the condenser into storage.
-    const produce: Record<string, number> = { mana }
-    if (f.aether > 0) produce.aether = f.aether
+    const produce: Record<string, FlowAmount> = { mana }
+    if (new Decimal(f.aether).gt(0)) produce.aether = f.aether
     return { out: {}, produce, info: { in: unitTotal(f, env), mana } }
   },
 })
@@ -112,12 +113,12 @@ defineNodeType({
   ports: () => [{ id: 'in', dir: 'in' }],
   solve(_node, input, env) {
     const f = sumInputs(input)
-    const kinds = ELEMENTS.filter(e => f[e] > (e === 'aether' && !env.aetherUnit ? 1e-9 : 1e-9 * env.inv)).length
+    const kinds = ELEMENTS.filter(e => new Decimal(f[e]).mul(e === 'aether' ? env.aetherUnit ?? 1 : env.unit).gt('1e-9')).length
     // Insight in flow units; the game applies the unit and insight.mul.
     const tot = unitTotal(f, env)
     const factor = BAL.altar.ratio * (1 + BAL.altar.perKind * Math.max(0, kinds - 1))
-    const insight = (env.aetherUnit ? ELEMENTS.reduce((sum, e) => e === 'aether' ? sum : sum + f[e], 0) : tot) * factor
-    return { out: {}, produce: { insight, ...(env.aetherUnit ? { 'insight.aether': f.aether * factor } : {}) }, info: { in: tot, insight, kinds } }
+    const insight = times(env.aetherUnit ? ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, f[e]), 0) : tot, factor)
+    return { out: {}, produce: { insight, ...(env.aetherUnit ? { 'insight.aether': times(f.aether, factor) } : {}) }, info: { in: tot, insight, kinds } }
   },
 })
 

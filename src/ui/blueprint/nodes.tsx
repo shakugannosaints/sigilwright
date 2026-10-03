@@ -4,6 +4,7 @@ import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, useUpdate
 import { R } from '../../core/registry'
 import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type ElementId } from '../../core/sigil/types'
 import { type Flow } from '../../core/graph/types'
+import Decimal from 'break_eternity.js'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game, saveNow } from '../runtime'
@@ -21,10 +22,10 @@ const EL_VAR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, 
 export function dominant(f?: Flow): ElementId | undefined {
   if (!f) return undefined
   let best: ElementId | undefined
-  let bv = 0
+  let bv = new Decimal(0)
   // Aether is carried in raw units, element channels in flow units.
-  const inv = game.flowUnit().inv
-  for (const e of ELEMENTS) { const v = e === 'aether' ? f[e] * inv : f[e]; if (v > bv) { bv = v; best = e } }
+  const units = game.flowUnit()
+  for (const e of ELEMENTS) { const v = new Decimal(f[e]).mul(e === 'aether' ? units.aetherUnit : units.unit); if (v.gt(bv)) { bv = v; best = e } }
   return best
 }
 
@@ -72,7 +73,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
             <>
               <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(a.m)}</span></div>
               <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
-              <div className="gauge thin"><i style={{ width: `${(flow?.info.util ?? 0) * 100}%` }} /></div>
+              <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
               {separate && outs.map(p => <div key={p.id} className="bpn-out">
                 <ResGlyph id={p.element!} size={13} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id]), nf, true)}</span><span className="dim">/s</span>
                 {outputHandle(p)}
@@ -136,7 +137,7 @@ export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) 
         <ResGlyph id="insight" size={20} />
         <span className="bpn-big mono">{fmt(game.produceUnit('insight').mul(flow?.info.insight ?? 0), nf, true)}</span><span className="dim">/s</span>
       </div>
-      {kinds > 1 && <div className="bpn-note mono">{t('bp.altar.kinds', { n: kinds })}</div>}
+      {Number(kinds) > 1 && <div className="bpn-note mono">{t('bp.altar.kinds', { n: Number(kinds) })}</div>}
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     </Frame>
   )

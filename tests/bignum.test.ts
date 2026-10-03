@@ -62,7 +62,7 @@ describe('economy past the plain-number range', () => {
     expect(g.rate('insight').gt(0)).toBe(true)
     expect(Number.isFinite(lg)).toBe(true)
     // Node-level plain numbers stay in flow units (small), whatever the real magnitude.
-    for (const v of Object.values(g.flow.produce)) expect(Math.abs(v)).toBeLessThan(1e30)
+    for (const v of Object.values(g.flow.produce)) expect(new Decimal(v).abs().toNumber()).toBeLessThan(1e30)
   })
   it('flows, ticks, purchases, reforge and saves stay exact at ~1e1000', () => {
     const g = overdrive(endgame(), 12000)
@@ -71,7 +71,7 @@ describe('economy past the plain-number range', () => {
     const insight = g.rate('insight')
     expect(mana.isFinite() && mana.log10().toNumber() > 400).toBe(true)
     expect(insight.isFinite() && insight.log10().toNumber() > 400).toBe(true)
-    for (const v of Object.values(g.flow.produce)) expect(Number.isFinite(v)).toBe(true)
+    for (const v of Object.values(g.flow.produce)) expect(new Decimal(v).isFinite()).toBe(true)
     const m0 = g.state.res.mana
     g.simulate(120)
     expect(g.state.res.mana.gt(m0)).toBe(true)

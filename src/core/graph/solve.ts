@@ -1,5 +1,5 @@
 import type { NodeEnv, NodeTypeDef } from '../economy/types'
-import { addFlow, zeroFlow, type BPLink, type BPNode, type Blueprint, type Flow, type NodeSolveResult, type PortDef } from './types'
+import { addFlow, plus, zeroFlow, type FlowAmount, type BPLink, type BPNode, type Blueprint, type Flow, type NodeSolveResult, type PortDef } from './types'
 
 export interface NodeFlow extends NodeSolveResult {
   input: Record<string, Flow>
@@ -11,7 +11,7 @@ export interface FlowSolution {
   nodes: Map<string, NodeFlow>
   links: Map<string, Flow>
   /** Resource production per second, including stored (unconnected) element outputs. */
-  produce: Record<string, number>
+  produce: Record<string, FlowAmount>
   /** Element flow per second stored from unconnected outputs. */
   stored: Flow
 }
@@ -62,7 +62,7 @@ export function wouldCycle(bp: Blueprint, from: string, to: string): boolean {
 export function solveBlueprint(bp: Blueprint, opt: SolveOptions): FlowSolution {
   const nodes = new Map<string, NodeFlow>()
   const links = new Map<string, Flow>()
-  const produce: Record<string, number> = {}
+  const produce: Record<string, FlowAmount> = {}
   let stored = zeroFlow()
   const inLinks = new Map<string, BPLink[]>()
   const outLinks = new Map<string, BPLink[]>()
@@ -84,7 +84,7 @@ export function solveBlueprint(bp: Blueprint, opt: SolveOptions): FlowSolution {
     const active = opt.active(node)
     const res: NodeSolveResult = active ? type.solve(node, input, env) : { out: {}, produce: {}, info: {} }
     nodes.set(node.id, { ...res, input, ports, active })
-    for (const [k, v] of Object.entries(res.produce)) produce[k] = (produce[k] ?? 0) + v
+    for (const [k, v] of Object.entries(res.produce)) produce[k] = plus(produce[k] ?? 0, v)
     const outs = outLinks.get(node.id) ?? []
     for (const p of ports) {
       if (p.dir !== 'out') continue
@@ -94,6 +94,6 @@ export function solveBlueprint(bp: Blueprint, opt: SolveOptions): FlowSolution {
       else stored = addFlow(stored, f)
     }
   }
-  for (const [e, v] of Object.entries(stored)) produce[e] = (produce[e] ?? 0) + v
+  for (const [e, v] of Object.entries(stored)) produce[e] = plus(produce[e] ?? 0, v)
   return { nodes, links, produce, stored }
 }
