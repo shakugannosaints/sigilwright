@@ -1,0 +1,233 @@
+{
+  "boundary": "Recorded partial-run diagnostic only. Candidate configurations are not proof that every actionable opportunity was searched.",
+  "input": "docs/reviews/2026-10-04/economy-v3/data/v3-fixed-iv-a.json.gz",
+  "sha256": "34dbfbb5c13e4412ba8f12e2caf1875754f9c0f022d8cad5db39c072f6ba59d5",
+  "economyVersion": 3,
+  "hours": 85.59166666666667,
+  "termination": "stage_stop",
+  "ending": false,
+  "criteria": "Same filtering as report.mjs: restoration stars and automatic supply changes excluded; material blueprint/design/ley changes and new capabilities included.",
+  "counts": {
+    "growth": 1978,
+    "meaningfulConfigurations": 180,
+    "capabilities": 321
+  },
+  "maximumEmptySeconds": 2622.5,
+  "recordedNo60MinuteEmptyInterval": true,
+  "longestEmptyIntervals": [
+    {
+      "seconds": 2622.5,
+      "fromHours": 56.77152777777778,
+      "toHours": 57.5
+    },
+    {
+      "seconds": 2618,
+      "fromHours": 48.16444444444444,
+      "toHours": 48.891666666666666
+    },
+    {
+      "seconds": 2601.5,
+      "fromHours": 50.060694444444444,
+      "toHours": 50.78333333333333
+    },
+    {
+      "seconds": 2600.5,
+      "fromHours": 52.269305555555555,
+      "toHours": 52.99166666666667
+    },
+    {
+      "seconds": 2597.5,
+      "fromHours": 56.05,
+      "toHours": 56.77152777777778
+    },
+    {
+      "seconds": 2589.5,
+      "fromHours": 51.55,
+      "toHours": 52.269305555555555
+    },
+    {
+      "seconds": 2579,
+      "fromHours": 53.666666666666664,
+      "toHours": 54.38305555555556
+    },
+    {
+      "seconds": 2572,
+      "fromHours": 47.45,
+      "toHours": 48.16444444444444
+    },
+    {
+      "seconds": 1950,
+      "fromHours": 54.75,
+      "toHours": 55.291666666666664
+    },
+    {
+      "seconds": 1767.5,
+      "fromHours": 68.90069444444444,
+      "toHours": 69.39166666666667
+    },
+    {
+      "seconds": 1458.5,
+      "fromHours": 61.26402777777778,
+      "toHours": 61.66916666666667
+    },
+    {
+      "seconds": 1448.5,
+      "fromHours": 55.64763888888889,
+      "toHours": 56.05
+    }
+  ],
+  "longestGrowthIntervals": [
+    {
+      "seconds": 4046,
+      "fromHours": 55.64763888888889,
+      "toHours": 56.77152777777778
+    },
+    {
+      "seconds": 3983,
+      "fromHours": 51.16291666666667,
+      "toHours": 52.269305555555555
+    },
+    {
+      "seconds": 3903.5,
+      "fromHours": 56.77152777777778,
+      "toHours": 57.85583333333334
+    },
+    {
+      "seconds": 3693,
+      "fromHours": 52.269305555555555,
+      "toHours": 53.295138888888886
+    },
+    {
+      "seconds": 3680,
+      "fromHours": 53.36083333333333,
+      "toHours": 54.38305555555556
+    },
+    {
+      "seconds": 3061,
+      "fromHours": 68.90069444444444,
+      "toHours": 69.75097222222222
+    },
+    {
+      "seconds": 2912.5,
+      "fromHours": 47.35541666666666,
+      "toHours": 48.16444444444444
+    },
+    {
+      "seconds": 2768,
+      "fromHours": 54.74444444444445,
+      "toHours": 55.513333333333335
+    },
+    {
+      "seconds": 2739.5,
+      "fromHours": 50.060694444444444,
+      "toHours": 50.821666666666665
+    },
+    {
+      "seconds": 2733,
+      "fromHours": 48.16444444444444,
+      "toHours": 48.923611111111114
+    },
+    {
+      "seconds": 2605,
+      "fromHours": 68.17708333333333,
+      "toHours": 68.90069444444444
+    },
+    {
+      "seconds": 2602,
+      "fromHours": 63.69166666666667,
+      "toHours": 64.41444444444444
+    }
+  ],
+  "windows": {
+    "growth10m": [
+      {
+        "ward": 1,
+        "seconds": 600,
+        "count": 101,
+        "occupied": 101,
+        "coverage": 1
+      },
+      {
+        "ward": 2,
+        "seconds": 600,
+        "count": 991,
+        "occupied": 991,
+        "coverage": 1
+      },
+      {
+        "ward": 3,
+        "seconds": 600,
+        "count": 1487,
+        "occupied": 774,
+        "coverage": 0.5205110961667787
+      },
+      {
+        "ward": 4,
+        "seconds": 600,
+        "count": 2519,
+        "occupied": 1036,
+        "coverage": 0.4112743152044462
+      }
+    ],
+    "opportunity30m": [
+      {
+        "ward": 1,
+        "seconds": 1800,
+        "count": 81,
+        "occupied": 45,
+        "coverage": 0.5555555555555556
+      },
+      {
+        "ward": 2,
+        "seconds": 1800,
+        "count": 971,
+        "occupied": 458,
+        "coverage": 0.47167868177136973
+      },
+      {
+        "ward": 3,
+        "seconds": 1800,
+        "count": 1467,
+        "occupied": 1464,
+        "coverage": 0.9979550102249489
+      },
+      {
+        "ward": 4,
+        "seconds": 1800,
+        "count": 2499,
+        "occupied": 2024,
+        "coverage": 0.8099239695878351
+      }
+    ],
+    "capability4h": [
+      {
+        "ward": 1,
+        "seconds": 14400,
+        "count": 0,
+        "occupied": 0,
+        "coverage": null
+      },
+      {
+        "ward": 2,
+        "seconds": 14400,
+        "count": 761,
+        "occupied": 761,
+        "coverage": 1
+      },
+      {
+        "ward": 3,
+        "seconds": 14400,
+        "count": 1257,
+        "occupied": 1257,
+        "coverage": 1
+      },
+      {
+        "ward": 4,
+        "seconds": 14400,
+        "count": 2289,
+        "occupied": 2289,
+        "coverage": 1
+      }
+    ]
+  }
+}

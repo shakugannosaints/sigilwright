@@ -1,0 +1,258 @@
+{
+  "boundary": "Diagnostic only. Partial, training, resumed and source-drift runs cannot certify the current complete campaign.",
+  "source": "data/v3-fixed-iv-a.json.gz",
+  "sha256": "34dbfbb5c13e4412ba8f12e2caf1875754f9c0f022d8cad5db39c072f6ba59d5",
+  "economyVersion": 3,
+  "cohort": "skilled",
+  "strategy": {
+    "cohort": "skilled",
+    "decisionSeconds": 30,
+    "evaluationSeconds": 600,
+    "resetPolicy": "growth",
+    "automaticAscend": true,
+    "growthSearch": true,
+    "reforgeSeconds": 180,
+    "reserveResearchSeconds": 900,
+    "amplifierCircles": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "freshSave": true,
+  "priceDesign": false,
+  "priceMap": null,
+  "tuning": null,
+  "dt": 30,
+  "hours": 85.59166666666667,
+  "termination": "stage_stop",
+  "ending": false,
+  "chapters": [
+    {
+      "ward": 1,
+      "hours": 0.008333333333333333,
+      "manaRate": "98.36778631680001",
+      "aetherRate": "0",
+      "duration": 1.8333333333333333
+    },
+    {
+      "ward": 2,
+      "hours": 1.8416666666666666,
+      "manaRate": "8.259601868432574e18",
+      "aetherRate": "0",
+      "duration": 16.666666666666668
+    },
+    {
+      "ward": 3,
+      "hours": 18.508333333333333,
+      "manaRate": "1.5617339702503492e64",
+      "aetherRate": "0",
+      "duration": 24.94166666666667
+    },
+    {
+      "ward": 4,
+      "hours": 43.45,
+      "manaRate": "5.654189598770373e138",
+      "aetherRate": "0",
+      "duration": 42.141666666666666
+    },
+    {
+      "ward": 5,
+      "hours": 85.59166666666667,
+      "manaRate": "2.3632169202327318e258",
+      "aetherRate": "0",
+      "duration": 0
+    }
+  ],
+  "sourceDrift": [
+    "src/core/economy/game.ts",
+    "src/core/economy/types.ts",
+    "src/core/save/save.ts",
+    "src/content/economy/nodes.ts",
+    "src/content/economy/research.ts"
+  ],
+  "operationCounts": {
+    "policyDecisions": 10271,
+    "productionDesignChanges": 21,
+    "blueprintChanges": 271,
+    "leyChanges": 1,
+    "manualPurchaseGroups": 279,
+    "automatedLevels": 131373,
+    "automaticSupplyChanges": 352
+  },
+  "valuablePurchases": 2411,
+  "maximumGrowthGapSeconds": 4046,
+  "firstReforge": {
+    "method": "reforge",
+    "t": 2100,
+    "ward": 1,
+    "gain": "28",
+    "before": "16260936.669542445",
+    "crownRate": "0",
+    "permanentForce": 0,
+    "permanentCrown": 0,
+    "permanentAether": 0,
+    "target": "u.crown.force",
+    "after": "1608.55295576976"
+  },
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "t": 6630,
+      "before": "538296308899859.06",
+      "after": "5.382963088998574e17",
+      "referenceBefore": "538296308899859.06",
+      "restoredAfter": "5.382963088998574e17",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "999.9999999999959",
+      "previousPeakRatio": "3999.9999999999845"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "t": 66630,
+      "before": "1.5617339702503747e47",
+      "after": "1.5617339702503492e64",
+      "referenceBefore": "1.5617339702503747e47",
+      "restoredAfter": "1.5617339702503492e64",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "9.999999999999837e16",
+      "previousPeakRatio": "1.2464119605805037e20"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "t": 156420,
+      "before": "2.9684283463582104e108",
+      "after": "2.968428346358307e138",
+      "referenceBefore": "2.9684283463582104e108",
+      "restoredAfter": "2.968428346358307e138",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1.0000000000000326e30",
+      "previousPeakRatio": "1.2375016085454538e31"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "t": 308130,
+      "before": "2.3632169202327318e208",
+      "after": "2.3632169202327318e258",
+      "referenceBefore": "2.3632169202327318e208",
+      "restoredAfter": "2.3632169202327318e258",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1e50",
+      "previousPeakRatio": "1.6155518219752443e51"
+    }
+  ],
+  "unities": 14,
+  "checkpoints": [
+    {
+      "file": "data/v3-fixed-iv-a-ward1.txt.gz",
+      "sha256": "ecd497a4054c7a806bee26e6c3d4db1b2c0a3d1dd4b5ddaa96ac88bdf490d90c",
+      "bytes": 3673
+    },
+    {
+      "file": "data/v3-fixed-iv-a-checkpoint.txt.gz",
+      "sha256": "5d675185a259103507b58da466c342e78d18ade9285fd1f8a2e6b2f920df60aa",
+      "bytes": 5520406
+    },
+    {
+      "file": "data/v3-fixed-iv-a-before-reforge.txt.gz",
+      "sha256": "67e9e0f0484907ca3eb023a89a2b6b95bb186169147a4eb5c049876bfda28880",
+      "bytes": 36278
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward1-middle.txt.gz",
+      "sha256": "b187fc7390de7e46a9c3704ec3c8be444f54c18837eabc78998100d73a07039e",
+      "bytes": 51903
+    },
+    {
+      "file": "data/v3-fixed-iv-a-before-ward2.txt.gz",
+      "sha256": "d51837eb2c89450a6214441d06e072f903b8d098e322dd46cc39d3884ad97471",
+      "bytes": 51972
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward2.txt.gz",
+      "sha256": "bb4176455d766d3b46f244ab21fdae05719a4553cbab55de59d3048046514832",
+      "bytes": 52072
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward2-middle.txt.gz",
+      "sha256": "4433a94066445a54b7f686c60cefa2a81f752a04d39fcdaf91d9eb316c501402",
+      "bytes": 233837
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward2-late.txt.gz",
+      "sha256": "6288808b2fef1bf456cc0dfffe53dbaccf69d45e108ea434781d0f6df9f76032",
+      "bytes": 352272
+    },
+    {
+      "file": "data/v3-fixed-iv-a-before-ascend.txt.gz",
+      "sha256": "293fe4b578c2206b75e4d380bff1f4f9edf3be09196402b79f27b8d76e223b79",
+      "bytes": 434938
+    },
+    {
+      "file": "data/v3-fixed-iv-a-before-ward3.txt.gz",
+      "sha256": "3b951b16d653526037144fe14506125b1d061cdc9e9ecf551ac6eb36ebc53c4a",
+      "bytes": 435418
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward3.txt.gz",
+      "sha256": "b6d322b7cd1f7c9d4400d4fe4cc40268ff8008bc1921285227cab504705ca33d",
+      "bytes": 435531
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward3-middle.txt.gz",
+      "sha256": "b99ed6a2982ae4b009be953a9b15d3cbb063c3d2816a32f15c49a044ab8b6c0c",
+      "bytes": 1511812
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward3-late.txt.gz",
+      "sha256": "31beb14214a6749f8f8a18cd9f2e322a639c567a8c7dc9246173400290b51023",
+      "bytes": 2059298
+    },
+    {
+      "file": "data/v3-fixed-iv-a-before-ward4.txt.gz",
+      "sha256": "573c342b868bed8d8025648f2d00dcc569a388775c541c2e3c27694f9f57fec2",
+      "bytes": 2304091
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward4.txt.gz",
+      "sha256": "140f55221e15f10b22e9f6004271d6dbf18028aa0b2ec847fe1b77896d4b060e",
+      "bytes": 2304183
+    },
+    {
+      "file": "data/v3-fixed-iv-a-before-unify.txt.gz",
+      "sha256": "04932fb5c925f4de15c7910fd7634f0f452735ad439965705fb77fca9a426aa7",
+      "bytes": 2520604
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward4-middle.txt.gz",
+      "sha256": "32e55f9c907090f1a5f66b48e5fd26c07a9e3695abb31a0e63b4404a5bd33e3a",
+      "bytes": 3989972
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward4-late.txt.gz",
+      "sha256": "d5471b59b6b78da8e305b6677544c09a0f3c768753745a72cca0ac1b881bf020",
+      "bytes": 5045816
+    },
+    {
+      "file": "data/v3-fixed-iv-a-before-ward5.txt.gz",
+      "sha256": "ae4549405cc9e64540746fa6d9398db68d5450c09c0ae010ed47a8764377a494",
+      "bytes": 5520406
+    },
+    {
+      "file": "data/v3-fixed-iv-a-ward5.txt.gz",
+      "sha256": "5d675185a259103507b58da466c342e78d18ade9285fd1f8a2e6b2f920df60aa",
+      "bytes": 5520406
+    },
+    {
+      "file": "data/v3-fixed-iv-a-final.txt.gz",
+      "sha256": "5d675185a259103507b58da466c342e78d18ade9285fd1f8a2e6b2f920df60aa",
+      "bytes": 5520406
+    }
+  ]
+}

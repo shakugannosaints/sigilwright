@@ -1,5 +1,5 @@
 /** Frozen-state analytic check: no campaign clock, currency grants or strategy imports. */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
@@ -7,6 +7,10 @@ import { simulationLoader } from '../simulator/loader.mjs'
 
 const [destination, ...files] = process.argv.slice(2)
 if (!destination || !files.length) throw new Error('node tools/audits/v3-state-audit.mjs <output.json> <checkpoint.txt[.gz]> ...')
+const sourceHashes = Object.fromEntries(['src/core', 'src/content'].flatMap(root =>
+  readdirSync(root, { recursive: true }).filter(p => p.endsWith('.ts')).map(p => `${root}/${p.replaceAll('\\', '/')}`))
+  .concat(['tools/audits/manual-economy-model.ts', 'tools/audits/v3-state-audit.mjs'])
+  .map(path => [path, createHash('sha256').update(readFileSync(path)).digest('hex')]))
 const server = await simulationLoader()
 try {
   await server.ssrLoadModule('/src/content/index.ts')
@@ -15,6 +19,18 @@ try {
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const H = await server.ssrLoadModule('/tools/audits/manual-economy-model.ts')
   const { Decimal } = H
+  const priceMapPath = process.env.AUDIT_PRICE_MAP
+  const priceMapBytes = priceMapPath ? readFileSync(priceMapPath) : null
+  const prices = priceMapBytes ? JSON.parse(priceMapBytes.toString('utf8')) : null
+  if (prices) {
+    const original = Game.prototype.researchCost
+    Game.prototype.researchCost = function(id) {
+      if (!/^r\.(course|album)\./.test(id)) return original.call(this, id)
+      const row = prices[id]?.[this.researchLevel(id)]
+      if (!row) throw new Error(`No observed diagnostic price ${id}:${this.researchLevel(id)}`)
+      return Object.fromEntries(Object.entries(row).map(([currency, value]) => [currency, new Decimal(value)]))
+    }
+  }
   const stringify = values => Object.fromEntries(Object.entries(values).map(([id, v]) => [id, v.toString()]))
   const eta = (g, cost, rates) => Object.entries(cost).reduce((wait, [id, value]) => {
     const missing = value.sub(g.state.res[id] ?? 0).max(0), rate = rates[id] ?? new Decimal(0)
@@ -126,5 +142,8 @@ try {
     rows.push(row); console.log(JSON.stringify({ path, ward: row.ward, hours: row.hours, eta: row.eta, hand, maxError: Math.max(...Object.values(errors)) }))
   }
   const target = resolve(destination); mkdirSync(resolve(target, '..'), { recursive: true })
-  writeFileSync(target, JSON.stringify({ economicVersion: 3, method: 'Independent Decimal DAG delivery and fixed-state hand-built families; no time advance or funding. Finite family optimum only.', rows }, null, 2))
+  writeFileSync(target, JSON.stringify({ economicVersion: 3, method: 'Independent Decimal DAG delivery and fixed-state hand-built families; no time advance or funding. Finite family optimum only.',
+    sourceHashes,
+    pricing: priceMapPath ? { kind: 'offline-training-diagnostic', path: priceMapPath,
+      sha256: createHash('sha256').update(priceMapBytes).digest('hex') } : { kind: 'fixed-balance-table' }, rows }, null, 2))
 } finally { await server.close() }
