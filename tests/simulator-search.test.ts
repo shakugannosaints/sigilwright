@@ -15,11 +15,13 @@ import { subSearch } from '../tools/simulator/sub-search'
 import { R } from '../src/core/registry'
 import Decimal from 'break_eternity.js'
 import { graduationHex } from '../src/content/testing/graduationPresets'
+import { STRATEGIES } from '../tools/simulator/strategy'
 
 describe('extreme strategy audit', () => {
   it('optimizes the aether bottleneck with unique connections and preserves delivery on reload', () => {
     const g = new Game(); g.state.ward = 3
     g.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 3 && !r.id.startsWith('r.course.3.')).map(r => r.id)
+    for (const id of g.state.research) if (id.startsWith('r.course.')) g.state.researchLv[id] = R.research.must(id).levels ?? 1
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
     g.state.upgrades['u.capacity'] = 24; g.state.upgrades['u.slots'] = 5
     g.state.res.insight = new Decimal('1e100'); g.state.res.aether = new Decimal(0)
@@ -105,6 +107,20 @@ describe('extreme strategy audit', () => {
       expect(calls).toBe(2)
     }
   })
+  it('changes familiar policy only at the same decision boundaries in coarse and fine simulations', () => {
+    const source = new Game(); source.state.ward = 2
+    source.state.research = ['r.square', 'r.fusion']; source.state.stars = ['s.dawn', 's.ink', 's2.gate']
+    source.state.life.ascensions = 1; source.state.life.unities = 1
+    source.state.upgrades['u.law.force'] = 10; source.invalidate()
+    const start = serialize(source.state)
+    const options = { start, strategy: STRATEGIES.skilled, maxHours: 120 / 3600, decideEvery: 30, expert: true }
+    const coarse = runSim({ ...options, dt: 30 }).game, fine = runSim({ ...options, dt: 5 }).game
+    expect(fine.state.life.ascensions).toBe(coarse.state.life.ascensions)
+    expect(fine.state.life.reforges).toBe(coarse.state.life.reforges)
+    expect(fine.state.familiars).toEqual(coarse.state.familiars)
+    expect(fine.state.upgrades).toEqual(coarse.state.upgrades)
+    for (const id of Object.keys(coarse.state.res)) expect(fine.state.res[id].sub(coarse.state.res[id]).abs().div(coarse.state.res[id].max(1)).toNumber(), id).toBeLessThan(1e-8)
+  }, 30_000)
   it('preserves ordered cluster membership and moving centroids exactly', () => {
     let seed = 1729
     const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32 }

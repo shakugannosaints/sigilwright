@@ -255,18 +255,23 @@ export function runSim(opts: SimOpts = {}) {
   const maxT = t0 + (opts.maxHours ?? 4) * 3600
   const cachedAnalysis = Boolean(opts.expert || opts.strategy)
   let restoreCrownLevel = 0
-  const resetPeaks = { ascend: { serial: -1, max: 0, at: t0 }, unity: { serial: -1, max: 0, at: t0 } }
+  let restoreManaRate = new Decimal(0)
+  const resetPeaks = { ascend: { serial: -1, max: new Decimal(0), at: t0 }, unity: { serial: -1, max: new Decimal(0), at: t0 } }
   const policyReady = (layer: 'ascend' | 'unity') => {
+    if (g.automationProtected(layer)) return false
     const gain = layer === 'ascend' ? g.ascendGain() : g.unityGain()
     if (opts.strategy?.resetPolicy === 'short') return gain.gte(1)
+    if (layer === 'ascend' && g.state.life.unities > 0 && (g.crownRebuildCost().gt(0) || !g.recoveryInvestmentsReady()))
+      return g.automaticResetReady('ascend')
+    if (layer === 'unity' && !g.recoveryInvestmentsReady()) return false
     const funded = gain.gte(growthTarget(g, layer))
     if (opts.strategy?.resetPolicy !== 'peak') return funded
     const serial = layer === 'ascend' ? g.state.life.ascensions : g.state.life.unities
     const peak = resetPeaks[layer], now = g.state.life.playTime
-    if (serial !== peak.serial) { peak.serial = serial; peak.max = 0; peak.at = now }
-    const rate = gain.div(Math.max(1, layer === 'ascend' ? g.state.run.time : now - peak.at)).toNumber()
-    const ready = funded && rate < peak.max * .95
-    peak.max = Math.max(peak.max, rate)
+    if (serial !== peak.serial) { peak.serial = serial; peak.max = new Decimal(0); peak.at = now }
+    const rate = gain.div(Math.max(1, layer === 'ascend' ? g.state.run.time : now - peak.at))
+    const ready = funded && rate.lt(peak.max.mul(.95))
+    peak.max = peak.max.max(rate)
     return ready
   }
   const events: SimEvent[] = []
@@ -310,7 +315,7 @@ export function runSim(opts: SimOpts = {}) {
       g.modifiers().filter(m => m.stat.startsWith('tune.')), ctx.ins, g.stats.get('sub.depth'),
       g.referencedDesignKey(doc)]) : ''
     const cached = extremeCache.get(doc)
-    const a = id ? g.analysisFor(id)! : cachedAnalysis && cached?.key === key ? cached.a : g.analyzeDoc(doc)
+    const a = cachedAnalysis && cached?.key === key ? cached.a : id ? g.analysisFor(id)! : g.analyzeDoc(doc)
     if (cachedAnalysis) extremeCache.set(doc, { key, a })
     const r = generatorRates({ stats: g.stats, analysis: a, k: g.stats.get('k'), ...g.flowUnit() })
     return { a, r }
@@ -433,6 +438,18 @@ export function runSim(opts: SimOpts = {}) {
   let albumAt = -1e9
   const unlockedAt = new Map<string, number>()
   g.bus.on('ending', () => log('ENDING'))
+  const configureFamiliars = () => {
+    if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'workshop')) g.state.familiars['fam.workshop'] = false
+    if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'element')) g.state.familiars['fam.element'] = false
+    g.state.familiars['fam.ascend'] = false
+    g.state.familiars['fam.unity'] = false
+    if (opts.strategy) {
+      g.state.familiars['fam.ascend'] = Boolean(opts.strategy.automaticAscend && g.state.life.unities > 0 &&
+        (!g.recoveryInvestmentsReady() || (g.state.upgrades['u.crown.force'] ?? 0) < restoreCrownLevel || g.rate('mana').lt(restoreManaRate)))
+      g.state.familiars['fam.clock'] = false
+      for (const id of ['fam.workshop', 'fam.element', 'fam.scribe', 'fam.forge', 'fam.chart', 'fam.ink', 'fam.condense', 'fam.insight']) g.state.familiars[id] = true
+    }
+  }
   const decide = () => {
     nestSetup()
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
@@ -593,6 +610,10 @@ export function runSim(opts: SimOpts = {}) {
       }
     }
     }
+    // Finish real routing and allocation before comparing resets and chapter
+    // gates. A temporary generator-only candidate is not the player's stable
+    // blueprint, and cannot serve as a recovery reference.
+    opts.onDecide?.(g)
     // Reforge policy
     // A lower reset must not erase an already reachable chapter/ascension/unity objective.
     const plannedUnityRatio = opts.goalAware && g.state.ward < 5 ? 0 : opts.unityRatio ?? 0.35
@@ -650,17 +671,20 @@ export function runSim(opts: SimOpts = {}) {
     if (opts.strategy) {
       const next = R.research.all().filter(r => r.branch === 'system' || r.branch === 'form').filter(r => g.researchReady(r.id))
         .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
-      const protect = next && g.timeToAfford(g.researchCost(next.id)) <= opts.strategy.reserveResearchSeconds
+      const protect = g.recoveryInvestmentsReady() && next && g.timeToAfford(g.researchCost(next.id)) <= opts.strategy.reserveResearchSeconds
       if (!protect && g.canUnify() && policyReady('unity')) {
         restoreCrownLevel = g.state.upgrades['u.crown.force'] ?? 0
-        log(`unity +${g.unityGain().toString()}`); g.unify(); g.buyUpgrade('u.law.force'); current = ''
+        restoreManaRate = g.rate('mana')
+        const targets = g.prestigeTargets('unity')
+        log(`unity +${g.unityGain().toString()}`); g.unify(); for (const target of targets) g.buyUpgrade(target); current = ''
       } else if (!protect && g.canAscend() && policyReady('ascend')) {
-        g.ascend(); g.buyUpgrade('u.crown.force'); current = ''
-      } else if (!protect && g.canReforge() && g.state.run.time >= opts.strategy.reforgeSeconds && !g.canUnify()) {
+        const target = g.prestigeTarget('ascend')
+        g.ascend(); if (target) g.buyUpgrade(target); current = ''
+      } else if (!protect && g.canReforge() && g.state.run.time >= opts.strategy.reforgeSeconds) {
         const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, growthTarget(g, 'ascend'), g.crownCurveFactor())
         const ascendETA = amount && g.rate('mana').gt(0) ? amount.sub(g.state.run.manaTotal).div(g.rate('mana')).toNumber() : Infinity
         const forgeGain = g.reforgeGain().add(g.state.res.stardust).gte(g.upgradeCost('f.fire').mul(4))
-        const chartGain = R.stars.all().some(s => g.starReady(s.id) && g.starCurrency(s.id) === 'stardust' && g.reforgeGain().add(g.state.res.stardust).gte(s.cost))
+        const chartGain = R.stars.all().some(s => g.starReady(s.id) && g.starCurrency(s.id) === 'stardust' && g.reforgeGain().add(g.state.res.stardust).gte(g.starCost(s.id)))
         const helps = g.state.ward < 2 ? chartGain : !g.canAscend() || forgeGain && ascendETA > opts.strategy.reforgeSeconds * 4
         if (helps) {
           if (!firstReforge.t) firstReforge.t = g.state.life.playTime
@@ -746,28 +770,18 @@ export function runSim(opts: SimOpts = {}) {
     // Stars cheapest first (each chart pays with its own currency).
     const stars = R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost - b.cost)
     for (const s of stars) g.lightStar(s.id)
-    opts.onDecide?.(g)
+    configureFamiliars()
   }
 
   let nextDecision = t0 + every
   const milestones: Record<string, number> = {}
   const samples: string[] = []
   let nextSample = t0
+  configureFamiliars()
   while (g.state.life.playTime + 1e-7 < maxT) {
-    // The workshop familiar buys every workshop upgrade, so the player turns it
-    // off when using a selective purchase strategy. Stars may turn it back on.
-    if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'workshop')) g.state.familiars['fam.workshop'] = false
-    if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'element')) g.state.familiars['fam.element'] = false
-    // Decisions occur at the same absolute times in every integration mode.
+    // Strategy controls, including familiar toggles, only change on the fixed
+    // decision clock. Fine integration must not gain extra control opportunities.
     const step = Math.min(dt, nextDecision - g.state.life.playTime, maxT - g.state.life.playTime)
-    g.state.familiars['fam.ascend'] = false
-    g.state.familiars['fam.unity'] = false
-    if (opts.strategy) {
-      g.state.familiars['fam.ascend'] = Boolean(opts.strategy.automaticAscend && g.state.life.unities > 0 &&
-        (g.state.upgrades['u.crown.force'] ?? 0) < restoreCrownLevel && opts.strategy.resetPolicy === 'growth')
-      for (const id of ['fam.clock']) g.state.familiars[id] = false
-      for (const id of ['fam.workshop', 'fam.element', 'fam.scribe', 'fam.forge', 'fam.chart', 'fam.ink', 'fam.condense', 'fam.insight']) g.state.familiars[id] = true
-    }
     g.tick(step)
     if (g.state.life.playTime + 1e-7 >= nextDecision) { decide(); nextDecision += every }
     opts.onTick?.(g)

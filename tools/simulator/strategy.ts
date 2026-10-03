@@ -30,8 +30,14 @@ export function purchaseForGoals(g: Game, config: StrategyConfig) {
   for (const r of research) g.research(r.id)
   const goal = research.find(r => g.researchReady(r.id))
   const goalCost = goal ? g.researchCost(goal.id) : {}
-  const reserve = goal && g.timeToAfford(g.researchCost(goal.id)) <= config.reserveResearchSeconds ? g.researchCost(goal.id) : {}
+  const reserve = goal && g.recoveryInvestmentsReady() && g.timeToAfford(g.researchCost(goal.id)) <= config.reserveResearchSeconds ? g.researchCost(goal.id) : {}
   g.state.automation.target = Object.keys(reserve).length ? goal!.id : ''
+  // Match the permanent investment to the actual currency bottleneck. This is
+  // the same selectable target used by the player preview and upper familiar.
+  const aetherETA = goalCost.aether?.sub(g.state.res.aether).max(0).div(g.rate('aether').max('1e-300')) ?? new Decimal(0)
+  const ordinaryETA = new Decimal(Math.max(0, ...Object.entries(goalCost).filter(([id]) => id !== 'aether')
+    .map(([id, cost]) => cost.sub(g.state.res[id] ?? 0).max(0).div(g.rate(id).max('1e-300')).toNumber())))
+  g.state.automation.unityTarget = aetherETA.gt(ordinaryETA) ? 'u.law.aether' : 'u.law.force'
   for (const star of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost / Math.max(1, g.state.res[g.starCurrency(a.id)].toNumber()) - b.cost / Math.max(1, g.state.res[g.starCurrency(b.id)].toNumber()))) g.lightStar(star.id)
   for (const currency of R.resources.all().map(r => r.id)) for (let pass = 0; pass < 80; pass++) {
     const options = R.upgrades.all().filter(u => u.currency === currency && u.visible(g.state) && !g.upgradeMaxed(u.id)).map(u => {
@@ -75,12 +81,11 @@ export function purchaseForGoals(g: Game, config: StrategyConfig) {
 /** A normal cycle pays for the next permanent production level. Secondary growth
  * and rule purchases happen with remaining stock, so the target never has a low cap. */
 export function growthTarget(g: Game, layer: 'ascend' | 'unity'): Decimal {
-  const id = layer === 'ascend' ? 'u.crown.force' : 'u.law.force'
   const currency = layer === 'ascend' ? 'crown' : 'seal'
-  let target = g.upgradeCost(id).sub(g.state.res[currency]).max(1)
+  let target = g.prestigeTargetCost(layer).sub(g.state.res[currency]).max(1)
   if (layer === 'ascend') {
     const stars = R.stars.all().filter(s => (s.sky === 'crown') && g.starReady(s.id))
-    if (stars.length) target = target.min(Math.min(...stars.map(s => s.cost)))
+    if (stars.length) target = target.min(stars.reduce((cost, s) => cost.min(g.starCost(s.id)), new Decimal(Infinity)))
     if (g.state.ward >= 4 && !g.state.life.unities && g.unityDesignOk())
       target = target.min(new Decimal(1200).sub(g.state.life.crownTotal).max(1))
   }

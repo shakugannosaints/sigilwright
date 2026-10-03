@@ -265,17 +265,18 @@ export function Stars() {
           {all.map(st => {
             const on = lit.has(st.id)
             const ready = game.starReady(st.id)
-            const afford = ready && (s.res[cur]?.gte(st.cost) ?? false)
+            const cost = game.starCost(st.id)
+            const afford = ready && (s.res[cur]?.gte(cost) ?? false)
             return (
               <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey)}
-                extra={!on ? <div className="mono" style={{ marginTop: 6 }}><ResGlyph id={cur} size={12} /> {fmt(new Decimal(st.cost), nf)}</div> : undefined} />}>
+                extra={!on ? <div className="mono" style={{ marginTop: 6 }}><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div> : undefined} />}>
                 <g data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
                   onClick={() => { if (game.lightStar(st.id)) sfx('star') }}>
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
                   <path d={`M${st.x},${st.y - 7} L${st.x + 1.6},${st.y - 1.6} L${st.x + 7},${st.y} L${st.x + 1.6},${st.y + 1.6} L${st.x},${st.y + 7} L${st.x - 1.6},${st.y + 1.6} L${st.x - 7},${st.y} L${st.x - 1.6},${st.y - 1.6}Z`} className="st-core" />
                   <text x={st.x} y={st.y + 24} className="st-label">{t(st.nameKey)}</text>
-                  {!on && <text x={st.x} y={st.y + 44} className="st-cost">{fmt(new Decimal(st.cost), nf)}</text>}
+                  {!on && <text x={st.x} y={st.y + 44} className="st-cost">{fmt(cost, nf)}</text>}
                 </g>
               </Tip>
             )

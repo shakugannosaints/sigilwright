@@ -75,6 +75,7 @@ export function validateRegistry(): string[] {
   for (const r of R.rules.all()) if (r.research) need(R.research, r.research, `rule ${r.id}`)
   for (const r of R.research.all()) {
     for (const q of r.requires) need(R.research, q, `research ${r.id}`)
+    for (const q of Object.keys(r.requiresLevels ?? {})) need(R.research, q, `research ${r.id}`)
     if (r.gateRule) need(R.rules, r.gateRule, `research ${r.id}`)
     for (const id of r.unlocks.prims ?? []) need(R.primitives, id, `research ${r.id}`)
     for (const id of r.unlocks.constructs ?? []) need(R.constructs, id, `research ${r.id}`)

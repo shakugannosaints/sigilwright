@@ -37,7 +37,8 @@ export function readStoredSpeedrun(raw: unknown): SpeedrunState | undefined {
 }
 
 export function serialize(s: GameState): string {
-  const out: Json = { ...s, res: Object.fromEntries(Object.entries(s.res).map(([k, v]) => [k, v.toString()])) }
+  const out: Json = { ...s, res: Object.fromEntries(Object.entries(s.res).map(([k, v]) => [k, v.toString()])),
+    starCosts: Object.fromEntries(Object.entries(s.starCosts ?? {}).map(([id, v]) => [id, v.toString()])) }
   if (s.speedrun) out.speedrun = storedSpeedrun(s.speedrun)
   for (const a of new Set(DEC_FIELDS.map(f => f[0]))) out[a] = { ...(s[a] as object) }
   for (const [a, b] of DEC_FIELDS) (out[a] as Json)[b] = ((s[a] as unknown as Json)[b] as Decimal).toString()
@@ -118,6 +119,14 @@ const migrations: Record<number, (j: Json) => Json> = {
     }
     flags['fix.seals'] = 1
     const stars = Array.isArray(j.stars) ? j.stars as string[] : []
+    const starCosts = { ...((j.starCosts as Record<string, string>) ?? {}) }
+    const legacyPrices = {
+      IV: [1e6, 2e6, 4e6, 8e6, 2e7, 4e7, 8e7, 2e8, 4e8, 8e8, 2e9, 4e9],
+      V: [1e7, 3e7, 1e8, 3e8, 1e9, 3e9, 1e10, 3e10, 1e11, 3e11, 1e12, 3e12],
+    }
+    for (const [sky, prices] of Object.entries(legacyPrices)) R.stars.all().filter(st => st.sky === sky).forEach((st, i) => {
+      if (stars.includes(st.id) && starCosts[st.id] === undefined) starCosts[st.id] = String(prices[i] ?? st.cost)
+    })
     for (const e of (j.album as { slot?: number }[] | undefined) ?? []) if (e.slot !== undefined && e.slot < 7) {
       for (let stage = 1; stage <= 3; stage++) flags[`album.${e.slot}.${stage}`] = 1
     }
@@ -126,7 +135,7 @@ const migrations: Record<number, (j: Json) => Json> = {
     const research = [...new Set([...(j.research as string[] ?? []), ...R.research.all().filter(r => r.id.startsWith('r.course.') && (r.tier ?? 1) < ward).map(r => r.id)])]
     const researchHistory = [...new Set([...(j.researchHistory as string[] ?? []), ...research])]
     const speedrun = j.speedrun ? { ...(j.speedrun as object), economyVersion: 1 } : undefined
-    return { ...j, res, flags, research, researchHistory, economyVersion: ECONOMY_VERSION, starHistory: stars,
+    return { ...j, res, flags, research, researchHistory, economyVersion: ECONOMY_VERSION, starHistory: stars, starCosts,
       legacyAlbumSlots: marks.filter(v => total.gte(v)).length, automationPhase: 0, ...(speedrun ? { speedrun } : {}) }
   },
 }
@@ -141,6 +150,8 @@ export function deserialize(text: string): GameState {
   s.schema = SCHEMA
   s.economyVersion = ECONOMY_VERSION
   s.starHistory = [...new Set([...(Array.isArray(s.starHistory) ? s.starHistory : []), ...(s.stars ?? [])])]
+  s.starCosts = Object.fromEntries(Object.entries((j.starCosts as Json) ?? {}).map(([id, value]) => [id, new Decimal(value as string).max(0)]))
+  for (const id of s.starHistory) if (s.starCosts[id] === undefined && R.stars.has(id)) s.starCosts[id] = new Decimal(R.stars.must(id).cost)
   s.legacyAlbumSlots = Math.max(0, Math.min(12, Math.floor(s.legacyAlbumSlots || 0)))
   s.automationPhase = Number.isFinite(s.automationPhase) ? Math.max(0, s.automationPhase % 0.5) : 0
   s.speedrun = readStoredSpeedrun(j.speedrun)
@@ -171,6 +182,41 @@ export function deserialize(text: string): GameState {
   s.trials = s.trials && typeof s.trials === 'object' ? s.trials : {}
   s.life.ascensions = s.life.ascensions ?? 0
   s.life.unities = s.life.unities ?? 0
+  const oldAlbumSteps = s.flags['fix.albumSteps'] || (s.flags['fix.courseGranularity'] ? 6 : 3)
+  const oldFifthSteps = s.flags['fix.courseSteps.5'] || (s.flags['fix.courseGranularity'] ? 6 : 3)
+  if (!s.flags['fix.courseStages']) {
+    for (const id of s.research) if (id.startsWith('r.course.')) s.researchLv[id] = R.research.get(id)?.levels ?? 1
+    s.flags['fix.courseStages'] = 1
+  }
+  if (!s.flags['fix.courseGranularity']) {
+    for (const id of s.research) {
+      const oldSteps = id.startsWith('r.course.2.') ? 2 : /^r\.course\.[34]\./.test(id) ? 3 : 1
+      const steps = R.research.get(id)?.levels ?? 1
+      if (oldSteps > 1) s.researchLv[id] = Math.min(steps, Math.ceil((s.researchLv[id] ?? 1) * steps / oldSteps))
+    }
+    s.flags['fix.courseGranularity'] = 1
+  }
+  const albumSteps = R.research.get('r.album.0.1')?.levels ?? 1
+  if (oldAlbumSteps !== albumSteps) for (const id of s.research) if (id.startsWith('r.album.'))
+    s.researchLv[id] = Math.min(albumSteps, Math.ceil((s.researchLv[id] ?? 1) * albumSteps / oldAlbumSteps))
+  s.flags['fix.albumSteps'] = albumSteps
+  const fifthSteps = R.research.get('r.course.5.1')?.levels ?? 1
+  if (oldFifthSteps !== fifthSteps) for (const id of s.research) if (id.startsWith('r.course.5.'))
+    s.researchLv[id] = Math.min(fifthSteps, Math.ceil((s.researchLv[id] ?? 1) * fifthSteps / oldFifthSteps))
+  s.flags['fix.courseSteps.5'] = fifthSteps
+  if (!s.flags['fix.crownRebuild']) {
+    if (s.life.unities > 0) for (const [id, level] of Object.entries(s.upgrades)) {
+      if (R.upgrades.get(id)?.rebuildGrowth) s.flags[`rebuild.${id}`] = Math.max(s.flags[`rebuild.${id}`] ?? 0, level)
+    }
+    s.flags['fix.crownRebuild'] = 1
+  }
+  if (!s.flags['fix.investmentRebuild']) {
+    if (s.life.unities > 0) for (const [id, level] of Object.entries(s.upgrades)) {
+      const u = R.upgrades.get(id)
+      if (u?.rebuildGrowth && u.group !== 'crown') s.flags[`rebuild.${id}`] = Math.max(s.flags[`rebuild.${id}`] ?? 0, level)
+    }
+    s.flags['fix.investmentRebuild'] = 1
+  }
   s.life.precisionBest = s.life.precisionBest ?? 1
   s.familiars = s.familiars ?? {}
   s.automation = { ...base.automation, ...s.automation }

@@ -117,6 +117,7 @@ describe('progression feedback contracts', () => {
     expect(g.submitTrial('t.nest', doc)).toBe(true)
     expect(calls).toBe(1)
     g.createDesign('unrelated', layeredHexagram(2))
+    g.state.research.push('r.course.3.1'); g.invalidate()
     expect(g.submitTrial('t.nest', doc)).toBe(false)
     expect(calls).toBe(1)
     g.saveDesign(leaf, layeredHexagram(2))

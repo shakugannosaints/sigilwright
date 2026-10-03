@@ -219,6 +219,8 @@ defineFamiliar({
   id: 'fam.workshop', nameKey: 'fam.workshop', descKey: 'fam.workshop.desc', grant: 'familiar.workshop',
   nextIn: g => g.nextPurchaseTime('workshop'),
   act: g => {
+    for (const u of R.upgrades.all().filter(u => u.group === 'workshop' && u.visible(g.state)))
+      g.buyUpgradeN(u.id, Math.max(0, (g.state.flags[`rebuild.${u.id}`] ?? 0) - (g.state.upgrades[u.id] ?? 0)))
     for (let guard = 0; guard < 40; guard++) {
       const cands = R.upgrades.all().filter(u => u.group === 'workshop' && u.visible(g.state) && !g.upgradeMaxed(u.id)
         && g.canAutomatePurchase({ [u.currency]: g.upgradeCost(u.id) }, u.id))
@@ -230,9 +232,13 @@ defineFamiliar({
 
 defineFamiliar({
   id: 'fam.element', nameKey: 'fam.element', descKey: 'fam.element.desc', grant: 'familiar.element',
-  nextIn: g => g.nextPurchaseTime('element'),
+  nextIn: g => Math.min(g.nextPurchaseTime('element'), ...R.upgrades.all().filter(u => u.group === 'aether'
+    && (g.state.upgrades[u.id] ?? 0) < (g.state.flags[`rebuild.${u.id}`] ?? 0))
+    .map(u => g.timeToAfford({ [u.currency]: g.upgradeCost(u.id) }))),
   // Each element upgrade has its own currency: buy the one that costs the smallest share of its stock first.
   act: g => {
+    for (const u of R.upgrades.all().filter(u => ['element', 'aether'].includes(u.group) && u.visible(g.state)))
+      g.buyUpgradeN(u.id, Math.max(0, (g.state.flags[`rebuild.${u.id}`] ?? 0) - (g.state.upgrades[u.id] ?? 0)))
     for (let guard = 0; guard < 60; guard++) {
       const cands = R.upgrades.all()
         .filter(u => u.group === 'element' && u.visible(g.state) && !g.upgradeMaxed(u.id))

@@ -58,6 +58,7 @@ describe('star reward distribution', () => {
     const g = new Game()
     g.state.ward = 3; g.state.life.crownTotal = new Decimal(500)
     g.state.research.push(...R.research.all().filter(r => r.id.startsWith('r.course.3.')).map(r => r.id))
+    for (const r of R.research.all().filter(r => r.id.startsWith('r.course.3.'))) g.state.researchLv[r.id] = r.levels ?? 1
     const quality = vi.spyOn(g, 'bestNestedP').mockReturnValue(99.99)
     expect(g.wardRequirements().find(r => r.key === 'ward.req.nested')?.params).toEqual({ p: 100 })
     expect(g.advanceWard()).toBe(false)
@@ -69,6 +70,7 @@ describe('star reward distribution', () => {
     const g = new Game()
     g.state.ward = 3
     g.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 3 && r.branch !== 'deepen').map(r => r.id)
+    for (const id of g.state.research) if (id.startsWith('r.course.')) g.state.researchLv[id] = R.research.must(id).levels ?? 1
     g.state.research.push('r.d.nest'); g.state.researchLv['r.d.nest'] = 3
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
     g.state.upgrades = { 'u.capacity': 24, 'a.cap': 4, 'a.depth': 1, 'a.eff': 4 }

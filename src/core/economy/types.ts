@@ -45,6 +45,8 @@ export interface GameState {
   economyVersion: number
   /** Learned chart capabilities and old album openings survive resets and migrations. */
   starHistory: string[]
+  /** Price actually paid for a chart entry; rebuilding never reprices old purchases. */
+  starCosts: Record<string, Decimal>
   legacyAlbumSlots: number
   created: number
   lastSeen: number
@@ -128,6 +130,8 @@ export interface ResourceDef {
 }
 
 export interface UpgradeDef {
+  /** Unity records paid levels; rebuilding those levels uses this slower price growth. */
+  rebuildGrowth?: number
   id: string
   nameKey: string
   descKey: string
@@ -158,6 +162,8 @@ export interface ResearchDef {
   icon: string
   cost: Record<string, number>
   requires: string[]
+  /** Explicit minimum levels for multi-stage prerequisites. */
+  requiresLevels?: Record<string, number>
   /** Codex section. */
   branch: 'form' | 'system' | 'drafting' | 'deepen'
   /** Shown once the player has discovered this rule. */

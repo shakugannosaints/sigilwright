@@ -6,6 +6,10 @@ import { mulText } from '../../core/math/format'
 import { BAL } from './balance'
 
 const P = BAL.progression
+// Once paid, a production recipe can be rebuilt quickly after unity. New levels
+// retain their complete price curve; geometric skills have their own retention.
+for (const u of R.upgrades.all()) if (['workshop', 'element', 'forge', 'aether'].includes(u.group) && u.resetOn !== 'never')
+  u.rebuildGrowth = P.investmentRebuildGrowth
 for (const course of P.courses) for (let level = 1; level <= course.count; level++) {
   const id = `r.course.${course.chapter}.${level}`
   const aether = P.courseAether[course.chapter as keyof typeof P.courseAether]
@@ -13,16 +17,23 @@ for (const course of P.courses) for (let level = 1; level <= course.count; level
     nameKey: `rs.course.${course.chapter}.${level}`, descKey: `rs.course.${course.chapter}.desc`, icon: 'research',
     cost: { insight: course.base * course.growth ** (level - 1), ...(aether ? { aether: aether.base * aether.growth ** (level - 1) } : {}) },
     requires: level === 1 ? [course.requires] : [`r.course.${course.chapter}.${level - 1}`],
+    requiresLevels: level === 1 ? undefined : { [`r.course.${course.chapter}.${level - 1}`]: course.steps },
+    levels: course.steps, growth: course.stepGrowth,
     requiresFlag: course.chapter === 4 && level === 4 ? 'milestone.unity' : undefined,
-    unlocks: {}, mods: [{ stat: 'output.mul', op: 'mul', value: P.courseOutput, source: id },
-      ...(course.chapter >= 3 ? [{ stat: 'aether.mul', op: 'mul' as const, value: 2, source: id }] : []),
-      ...(course.chapter >= 4 ? [{ stat: 'seal.mul', op: 'mul' as const, value: P.courseSeal, source: id }] : [])],
+    unlocks: {}, modsAt: L => [
+      ...mulPow('output.mul', P.courseOutput, L / course.steps, id),
+      ...(course.chapter >= 2 ? [{ stat: 'capacity', op: 'add' as const,
+        value: course.chapter === 5 ? Math.floor(L / (course.steps / 4))
+          : Math.floor(L / (course.steps / 2)) * P.courseCapacity / 2, source: id }] : []),
+      ...(course.chapter >= 3 ? mulPow('aether.mul', 2, L / course.steps, id) : []),
+      ...(course.chapter >= 4 ? mulPow('seal.mul', P.courseSeal, L / course.steps, id) : [])],
+    show: L => ({ cur: mulText(P.courseOutput, L / course.steps), next: mulText(P.courseOutput, (L + 1) / course.steps) }),
   })
 }
 Game.wardRequirementHooks.push((g, nextTier) => {
   const course = P.courses.find(c => c.chapter === nextTier - 1)
   if (!course) return []
-  const done = Array.from({ length: course.count }, (_, i) => g.hasResearch(`r.course.${course.chapter}.${i + 1}`)).filter(Boolean).length
+  const done = Array.from({ length: course.count }, (_, i) => g.researchMaxed(`r.course.${course.chapter}.${i + 1}`)).filter(Boolean).length
   return [{ key: 'ward.req.course', params: { n: course.count }, progress: done / course.count, ok: done === course.count }]
 })
 Game.unlockChecks.push(g => { if (g.state.life.unities > 0) g.state.flags['milestone.unity'] = 1 })
@@ -31,7 +42,8 @@ for (const [group, currency, tree] of [['crown', 'crown', P.crown], ['law', 'sea
     const stat = group === 'crown' ? { force: 'output.mul', dust: 'stardust.mul', yield: 'crown.mul' }[key] : { force: 'output.mul', crown: 'crown.mul', aether: 'aether.mul' }[key]
     const id = `u.${group}.${key}`
     defineUpgrade({ id, nameKey: `up.${group}.${key}`, descKey: `up.${group}.${key}.desc`, icon: key === 'force' ? 'ink' : currency,
-      group, currency, baseCost: d.base, growth: d.growth, bands: P.bands, order: 80 + (key === 'force' ? 0 : 1),
+      group, currency, baseCost: d.base, growth: d.growth, bands: P.bands,
+      ...(group === 'crown' ? { rebuildGrowth: P.crownRebuildGrowth } : {}), order: 80 + (key === 'force' ? 0 : 1),
       visible: s => group === 'crown' ? s.life.ascensions > 0 : s.life.unities > 0,
       mods: L => mulPow(stat!, d.effect, L, id), show: L => ({ cur: mulText(d.effect, L), next: mulText(d.effect, L + 1) }),
     })
@@ -59,15 +71,45 @@ Game.modHooks.push(g => {
 defineFamiliar({ id: 'fam.ascend', grant: 'familiar.ascend', nameKey: 'fam.ascend', descKey: 'fam.ascend.desc',
   nextIn: g => g.nextPrestigeTime('ascend'),
   pauseReason: g => g.automationProtected('ascend') ? 'fam.target.pause' : undefined,
-  act: g => { const target = g.prestigeTarget('ascend'); if (target) g.buyUpgrade(target); if (g.automaticResetReady('ascend')) g.ascend() },
+  act: g => {
+    for (const u of R.upgrades.all().filter(u => u.group === 'crown'))
+      g.buyUpgradeN(u.id, Math.max(0, (g.state.flags[`rebuild.${u.id}`] ?? 0) - (g.state.upgrades[u.id] ?? 0)))
+    for (const id of [...g.state.starHistory].sort((a, b) => (R.stars.get(a)?.cost ?? 0) - (R.stars.get(b)?.cost ?? 0)))
+      if (g.starCurrency(id) === 'crown' && g.starReady(id)) g.lightStar(id)
+    if (!g.recoveryInvestmentsReady()) {
+      if (g.automaticResetReady('ascend')) g.ascend()
+      return
+    }
+    const target = g.prestigeTarget('ascend')
+    // Restore paid crown investments on the familiar clock, including the
+    // dust/yield lanes needed by the next lower recovery. Prioritize the goal.
+    for (let pass = 0; pass < 60; pass++) {
+      const ready = R.upgrades.all().filter(u => u.group === 'crown' && u.visible(g.state) && !g.upgradeMaxed(u.id)
+        && g.canAutomatePurchase({ crown: g.upgradeCost(u.id) }, u.id))
+        .sort((a, b) => Number(b.id === target) - Number(a.id === target) || g.upgradeCost(a.id).cmp(g.upgradeCost(b.id)))
+      if (!ready.length || !g.buyUpgrade(ready[0].id, true)) break
+    }
+    if (g.automaticResetReady('ascend')) g.ascend()
+  },
 })
 
 defineFamiliar({ id: 'fam.forge', grant: 'familiar.forge', nameKey: 'fam.forge', descKey: 'fam.forge.desc',
-  nextIn: g => g.nextPurchaseTime('forge'),
+  nextIn: g => Math.min(g.nextPurchaseTime('forge'), g.nextForgeRecoveryTime()),
   act: g => {
+    const rebuild = g.stardustRebuildCost()
+    // A tiny positive ETA is still future income. Only settled Decimal funds
+    // can pay the rebuild; treating nanoseconds as zero creates a reset storm.
+    if (g.state.life.unities > 0 && rebuild.gt(g.state.res.stardust)
+      && g.reforgeGain().add(g.state.res.stardust).gte(rebuild) && !g.automationProtected('reforge') && g.canReforge()) {
+      g.reforge()
+    }
+    for (const u of R.upgrades.all().filter(u => u.group === 'forge' && u.visible(g.state)))
+      g.buyUpgradeN(u.id, Math.max(0, (g.state.flags[`rebuild.${u.id}`] ?? 0) - (g.state.upgrades[u.id] ?? 0)))
+    // The chart familiar runs after the forge. Reserve its entire learned chart
+    // budget before buying new levels, otherwise every pulse repeats the reforge.
     for (let pass = 0; pass < 60; pass++) {
       const ready = R.upgrades.all().filter(u => u.group === 'forge' && u.visible(g.state) && !g.upgradeMaxed(u.id)
-        && g.canAutomatePurchase({ [u.currency]: g.upgradeCost(u.id) }, u.id))
+        && g.canAutomatePurchase({ [u.currency]: g.upgradeCost(u.id).add(u.currency === 'stardust' ? g.stardustRebuildCost() : 0) }, u.id))
         .sort((a, b) => g.upgradeCost(a.id).cmp(g.upgradeCost(b.id)))
       if (!ready.length || !g.buyUpgrade(ready[0].id, true)) break
     }
@@ -77,12 +119,16 @@ defineFamiliar({ id: 'fam.forge', grant: 'familiar.forge', nameKey: 'fam.forge',
 defineFamiliar({ id: 'fam.chart', grant: 'familiar.chart', nameKey: 'fam.chart', descKey: 'fam.chart.desc',
   nextIn: g => g.nextChartTime(),
   act: g => {
-    for (const id of [...g.state.starHistory].sort((a, b) => (R.stars.get(a)?.cost ?? Infinity) - (R.stars.get(b)?.cost ?? Infinity)))
+    for (const id of [...g.state.starHistory].sort((a, b) => g.starCost(a).cmp(g.starCost(b))))
       if (g.starCurrency(id) === 'stardust' && g.starReady(id)) g.lightStar(id)
   },
 })
 defineFamiliar({ id: 'fam.unity', grant: 'familiar.unity', nameKey: 'fam.unity', descKey: 'fam.unity.desc',
   nextIn: g => g.nextPrestigeTime('unity'),
   pauseReason: g => g.automationProtected('unity') ? 'fam.target.pause' : undefined,
-  act: g => { const target = g.prestigeTarget('unity'); if (target) g.buyUpgrade(target); if (g.automaticResetReady('unity')) g.unify() },
+  act: g => {
+    const targets = g.prestigeTargets('unity')
+    if (g.state.res.seal.gte(g.prestigeTargetCost('unity'))) for (const target of targets) g.buyUpgrade(target)
+    if (g.automaticResetReady('unity')) g.unify()
+  },
 })

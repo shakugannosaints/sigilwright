@@ -21,6 +21,10 @@ export function chartPermanent(s: GameState, star: StarDef): boolean {
 export function applyReset(s: GameState, stats: StatSheet, layer: ResetLayer): void {
   s.starHistory = [...new Set([...s.starHistory, ...s.stars])]
   const ink = s.upgrades['u.ink'] ?? 0
+  if (layer === 'unity') for (const [id, level] of Object.entries(s.upgrades)) {
+    if (R.upgrades.get(id)?.rebuildGrowth) s.flags[`rebuild.${id}`] = Math.max(s.flags[`rebuild.${id}`] ?? 0, level)
+  }
+  if (layer === 'unity') s.flags['rebuild.f.fire'] = Math.max(s.flags['rebuild.f.fire'] ?? 0, s.upgrades['f.fire'] ?? 0)
   for (const r of R.resources.all()) {
     const clear = DEPTH[r.resetOn] <= DEPTH[layer]
     if (clear) s.res[r.id] = new Decimal(0)

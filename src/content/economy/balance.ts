@@ -5,9 +5,12 @@
 export const BAL = {
   progression: {
     // Fixed campaign stages: entering a chapter also accelerates every mastered lower layer.
-    output: [1, 1e2, 1e5, 1e9, 1e14, 1e20],
+    output: [1, 1e3, 1e6, 1e10, 1e15, 1e21],
     aether: [1, 1, 1, 10, 100, 1e4],
     firstUnity: { output: 16, crown: 4 },
+    // Previously learned crown levels rebuild cheaply; their next new level keeps its full price.
+    crownRebuildGrowth: 1.2,
+    investmentRebuildGrowth: 1.2,
     crown: {
       force: { base: 1, growth: 32, effect: 4 },
       dust: { base: 2, growth: 32, effect: 2 },
@@ -21,14 +24,15 @@ export const BAL = {
     bands: { every: 8, factor: 4 },
     upgradeMilestone: { every: 10, effect: 2 },
     courses: [
-      { chapter: 1, count: 4, base: 1e11, growth: 16, requires: 'r.amplifier' },
-      { chapter: 2, count: 8, base: 1e42, growth: 256, requires: 'r.fusion' },
-      { chapter: 3, count: 10, base: 1e65, growth: 8, requires: 'r.sub' },
-      { chapter: 4, count: 12, base: 1e105, growth: 8, requires: 'r.arc' },
-      { chapter: 5, count: 12, base: 1e145, growth: 8, requires: 'r.ley' },
+      { chapter: 1, count: 4, steps: 1, stepGrowth: 1, base: 1e11, growth: 16, requires: 'r.amplifier' },
+      { chapter: 2, count: 8, steps: 16, stepGrowth: Math.SQRT2, base: 1.6e42, growth: 256, requires: 'r.fusion' },
+      { chapter: 3, count: 10, steps: 6, stepGrowth: Math.SQRT2, base: 8.2842712474619e64, growth: 8, requires: 'r.sub' },
+      { chapter: 4, count: 12, steps: 6, stepGrowth: Math.SQRT2, base: 8.2842712474619e104, growth: 8, requires: 'r.arc' },
+      { chapter: 5, count: 12, steps: 12, stepGrowth: 2 ** .25, base: 3.78414230005442e144, growth: 8, requires: 'r.ley' },
     ],
     courseOutput: 4,
-    courseAether: { 3: { base: 1.5e12, growth: 2 }, 4: { base: 9e19, growth: 4 }, 5: { base: 5e28, growth: 8 } },
+    courseCapacity: 2,
+    courseAether: { 3: { base: 1.4e11, growth: 2 }, 4: { base: 3.2e20, growth: 4 }, 5: { base: 2.512339877423309e31, growth: 5.5 } },
     courseSeal: 4,
   },
   // Upgrades: cost = base × growth^level; `eff` is the per-level effect.
@@ -183,10 +187,10 @@ export const BAL = {
     /** Full bloom: every petal of a rose holds one core → × (1 + bloom × petals). */
     bloom: 0.1,
     research: {
-      arc: { insight: 1e78 },
-      rose: { insight: 1e85, aether: 3e4 },
-      cycloid: { insight: 1e90, aether: 6e4 },
-      spiral: { insight: 1e96, aether: 1.2e5 },
+      arc: { insight: 1e79 },
+      rose: { insight: 1e86, aether: 3e4 },
+      cycloid: { insight: 1e91, aether: 6e4 },
+      spiral: { insight: 1e97, aether: 1.2e5 },
     },
     stars: [1e48, 3e48, 1e49, 3e49, 1e50, 3e50, 1e51, 3e51, 1e52, 3e52, 1e53, 3e53],
     /** Unity: cycle crowns ≥ crown and curve contribution ≥ designP. Seals = floor((crowns / crown)^pow × seal.mul × ley factor). */
@@ -212,7 +216,7 @@ export const BAL = {
     yantra: { points: 18 },
     /** Bindu: a sub-sigil inside ≥ enclose triangles × (1 + per × concurrence points). */
     bindu: { per: 0.05, enclose: 5 },
-    research: { itri: { insight: 1e161 } },
+    research: { itri: { insight: 1e162 } },
     deepen: {
       concur: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 5e21 } },
       coaxis: { levels: 12, growth: 2.5, per: 0.05, cost: { insight: 1e22 } },
@@ -222,9 +226,10 @@ export const BAL = {
       methodShare: 0.15,
       stageRatios: [0.4, 0.7, 1],
       stageShares: [0.08, 0.12, 0.15],
-      researchBase: 1e180, researchGrowth: 8,
-      researchAether: 2e40, researchAetherGrowth: 48,
-      researchLevels: 3, researchLevelGrowth: 4, researchEffect: 2,
+      researchBase: 1e181, researchGrowth: 8,
+      researchAether: 2.278174593052023e41, researchAetherGrowth: 84,
+      researchLevels: 12, researchLevelGrowth: Math.SQRT2, researchEffect: 8 ** (1 / 12),
+      researchCapacity: 2, researchJunction: 1,
       stageOutput: 4, stageSeal: 4, stageAether: 2,
       graduationP: [200, 240, 180, 300, 180, 160, 300],
       /** Lifetime seals that open each slot (slot i opens at slotSeals[i]); the first three open with the ward. */
@@ -245,8 +250,8 @@ export const BAL = {
     /** Unity seals × (1 + sealLey × log₂ mean generator ley multiplier). */
     sealLey: 0.25,
     research: {
-      ley: { insight: 1e120 },
-      ley2: { insight: 1e135 },
+      ley: { insight: 1e121 },
+      ley2: { insight: 1e136 },
     },
     deepen: {
       line: { levels: 8, growth: 30, per: 0.05, cost: { insight: 5e18 } },

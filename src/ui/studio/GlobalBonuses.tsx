@@ -36,7 +36,9 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const gates = gatedBonusRules(a, tier)
   const rates = designRates(a)
   const futureStars = R.stars.all().filter(s => !game.state.stars.includes(s.id) && s.mods?.some(m => stats.includes(m.stat) || conditions.includes(m.stat) || m.stat.startsWith('tune.')))
-  const isRelevant = (id: string) => a.kind === 'amplifier' ? id === 'ampT.mul' : id === 'output.mul' || id === 'k' ? ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) : ELEMENTS.some(e => id === `${e}.mul` && a.output[e] > 0)
+  const isRelevant = (id: string) => ['condense.mul', 'insight.mul', 'stardust.mul', 'crown.mul', 'seal.mul'].includes(id)
+    ? a.kind === 'generator' && a.total > 0
+    : a.kind === 'amplifier' ? id === 'ampT.mul' : id === 'output.mul' || id === 'k' ? ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) : ELEMENTS.some(e => id === `${e}.mul` && a.output[e] > 0)
   const renderStat = (id: string) => {
       const result = game.stats.result(id)
       const relevant = isRelevant(id)

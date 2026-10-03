@@ -88,7 +88,9 @@ export function expertPolicy({ bank = 0.1, amplifiers = true, mixedSupply = true
     const eligible = base.nodes.filter(n => n.type === 'sigil' && n.design === main.id)
     const aetherNodes = base.nodes.filter(n => n.type === 'sigil' && n.design === 'el-aether')
     if (!eligible.length) return
-    const mixedDoc = mixedSupply && eligible.length > 1 ? Object.values(g.state.designs).filter(d => d.name === 'audit candidate' && d.doc.shapes.some(s => s.prim === 'square') && d.doc.shapes.some(s => s.prim === 'hex') && d.doc.shapes.every(s => g.isUnlocked('prim', s.prim)))
+    const restoringMaterials = R.upgrades.all().some(u => R.resources.get(u.currency)?.kind === 'element' && u.currency !== 'aether'
+      && (g.state.upgrades[u.id] ?? 0) < (g.state.flags[`rebuild.${u.id}`] ?? 0))
+    const mixedDoc = mixedSupply && (eligible.length > 1 || restoringMaterials) ? Object.values(g.state.designs).filter(d => d.name === 'audit candidate' && d.doc.shapes.some(s => s.prim === 'square') && d.doc.shapes.some(s => s.prim === 'hex') && d.doc.shapes.every(s => g.isUnlocked('prim', s.prim)))
       .sort((a, b) => g.designQuality(b.id) - g.designQuality(a.id))[0] : undefined
     if (amplifiers && g.hasResearch('r.ray') && g.hasResearch('r.amplifier') && !amps.length)
       amps = amplifierCircles.flatMap(n => [0, 12, 24].map(leads => g.createDesign(`audit amp ${n}/${leads}`, ampDoc(n, leads))))

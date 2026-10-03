@@ -20,6 +20,175 @@ function production() {
   return g
 }
 describe('economy version 2', () => {
+  it('awards each research stage immediately and requires the entire previous course', () => {
+    const g = production(); g.state.ward = 3; g.state.research.push('r.sub')
+    g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100'); g.invalidate()
+    const before = g.rate('mana'), output = g.stats.getD('output.mul'), id = g.state.designOrder[0], P = g.designQuality(id)
+    expect(g.research('r.course.3.1')).toBe(true)
+    const steps = R.research.must('r.course.3.1').levels!
+    expect(g.rate('mana').div(before).toNumber()).toBeCloseTo(4 ** (1 / steps))
+    expect(g.designQuality(id)).toBe(P)
+    expect(g.researchReady('r.course.3.2')).toBe(false)
+    for (let i = 1; i < steps; i++) expect(g.research('r.course.3.1')).toBe(true)
+    expect(g.stats.getD('output.mul').div(output).toNumber()).toBeCloseTo(4)
+    expect(g.rate('mana').div(before).toNumber()).toBeGreaterThanOrEqual(4)
+    expect(g.researchReady('r.course.3.2')).toBe(true)
+    delete g.state.flags['fix.courseStages']; delete g.state.researchLv['r.course.3.1']
+    const legacy = deserialize(serialize(g.state))
+    expect(legacy.researchLv['r.course.3.1']).toBe(steps)
+    expect(serialize(deserialize(serialize(legacy)))).toBe(serialize(legacy))
+  })
+  it('learns paid production recipes without retaining investment or discounting new levels', () => {
+    const g = production(); g.state.ward = 4; g.state.life.unities = 1
+    const ids = ['u.ink', 'u.condense', 'u.aff.fire', 'u.ink2', 'f.fire']
+    for (const id of ids) g.state.upgrades[id] = 30
+    const full = Object.fromEntries(ids.map(id => [id, g.upgradeCost(id, 30)]))
+    R.prestige.must('unity').apply(g.state, g.stats); g.invalidate()
+    for (const id of ids) {
+      expect(g.state.upgrades[id]).toBeUndefined(); expect(g.state.flags[`rebuild.${id}`]).toBe(30)
+      expect(g.upgradeCost(id, 29).lt(full[id])).toBe(true)
+      expect(g.upgradeCost(id, 30).eq(full[id])).toBe(true)
+    }
+    const seed = serialize(g.state); expect(serialize(deserialize(seed))).toBe(seed)
+  })
+  it('keeps paid fractions and completed work research when increasing research granularity', () => {
+    const g = new Game(); g.state.research = ['r.course.2.1', 'r.course.3.1', 'r.album.0.1']
+    g.state.researchLv = { 'r.course.2.1': 1, 'r.course.3.1': 3, 'r.album.0.1': 3 }
+    delete g.state.flags['fix.courseGranularity']
+    delete g.state.flags['fix.albumSteps']
+    const state = deserialize(serialize(g.state))
+    expect(state.researchLv['r.course.2.1']).toBe(8)
+    expect(state.researchLv['r.course.3.1']).toBe(6)
+    expect(state.researchLv['r.album.0.1']).toBe(R.research.must('r.album.0.1').levels)
+    expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
+  })
+  it('expands learned drawing budgets without changing fixed trial scoring', () => {
+    const g = production(); g.state.ward = 3; g.state.research.push('r.sub')
+    const doc = g.state.designs[g.state.designOrder[0]].doc
+    const capacity = g.stats.get('capacity'), trial = g.trialCheck('t.light', doc)?.score
+    g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100')
+    while (!g.researchMaxed('r.course.3.1')) expect(g.research('r.course.3.1')).toBe(true)
+    expect(g.stats.get('capacity')).toBe(capacity + BAL.progression.courseCapacity)
+    expect(g.trialCheck('t.light', doc)?.score).toBe(trial)
+    R.prestige.must('unity').apply(g.state, g.stats); g.invalidate()
+    expect(g.stats.get('capacity')).toBe(capacity + BAL.progression.courseCapacity)
+  })
+  it('funds the entire forge rebuild before resetting and respects selected research', () => {
+    const g = production(); g.state.ward = 4; g.state.life.unities = 1
+    g.state.flags['rebuild.f.fire'] = 12; g.state.automation.clockProtectAscend = false
+    const total = g.upgradeBulk('f.fire', 12).cost
+    const amount = R.prestige.must('reforge').amountForGain!(g.state, g.stats, total)
+    g.state.run.manaTotal = amount.div(4)
+    expect(g.nextForgeRecoveryTime()).toBeGreaterThan(0)
+    g.state.run.manaTotal = amount.mul(1.01)
+    expect(g.nextForgeRecoveryTime()).toBe(0)
+    g.state.automation.target = 'r.course.4.1'
+    expect(g.nextForgeRecoveryTime()).toBe(Infinity)
+    g.state.automation.target = ''
+    R.familiars.must('fam.forge').act!(g)
+    expect(g.state.life.reforges).toBe(1)
+    expect(g.state.upgrades['f.fire']).toBeGreaterThanOrEqual(12)
+  })
+  it('funds the full crown rebuild and completes the working foundation before ascending again', () => {
+    const g = production(); g.state.ward = 4; g.state.life.unities = 1
+    g.state.stars = ['s2.gate']; g.state.upgrades['u.law.force'] = 20
+    for (const id of ['u.crown.force', 'u.crown.dust', 'u.crown.yield']) g.state.flags[`rebuild.${id}`] = 8
+    g.state.flags['rebuild.u.ink'] = 100; g.invalidate()
+    g.state.run.manaTotal = new Decimal(BAL.ch2.ascend.threshold).mul(10 ** 4)
+    expect(g.canAscend()).toBe(true); expect(g.automaticResetReady('ascend')).toBe(false)
+    g.state.run.manaTotal = new Decimal(BAL.ch2.ascend.threshold).mul(100 ** 4)
+    R.familiars.must('fam.ascend').act!(g)
+    expect(g.state.life.ascensions).toBe(1)
+    R.familiars.must('fam.ascend').act!(g)
+    expect(g.crownRebuildCost().eq(0)).toBe(true)
+    expect(g.state.upgrades['u.crown.force']).toBe(8)
+    g.state.run.manaTotal = new Decimal('1e100')
+    R.familiars.must('fam.ascend').act!(g)
+    expect(g.state.life.ascensions).toBe(1)
+    expect(g.automaticResetReady('ascend')).toBe(false)
+    g.state.upgrades['u.ink'] = 100; g.invalidate()
+    expect(g.automaticResetReady('ascend')).toBe(true)
+  })
+  it('reserves paid chart recovery funds before buying new forge levels', () => {
+    const g = production(); g.state.ward = 4; g.state.life.unities = 1
+    g.state.research.push('r.arc'); g.state.automation.clockProtectAscend = false
+    g.state.starHistory = R.stars.all().filter(s => s.sky === 'IV').map(s => s.id)
+    g.state.flags['rebuild.f.fire'] = 12; g.invalidate()
+    const budget = g.stardustRebuildCost()
+    g.state.run.manaTotal = R.prestige.must('reforge').amountForGain!(g.state, g.stats, budget).mul(1.000001)
+    R.familiars.must('fam.forge').act!(g)
+    expect(g.state.life.reforges).toBe(1)
+    expect(g.state.upgrades['f.fire']).toBeGreaterThanOrEqual(12)
+    expect(g.state.res.stardust.gte(g.stardustRebuildCost())).toBe(true)
+    R.familiars.must('fam.chart').act!(g)
+    expect(g.state.stars).toEqual(expect.arrayContaining(g.state.starHistory))
+    expect(g.stardustRebuildCost().eq(0)).toBe(true)
+    R.familiars.must('fam.forge').act!(g)
+    expect(g.state.life.reforges).toBe(1)
+  })
+  it('preserves historical chart prices and migrates them only once', () => {
+    const g = new Game(); g.state.ward = 5
+    const fifth = R.stars.all().find(s => s.sky === 'V')!.id
+    g.state.stars = ['s4.arc', fifth]; g.state.starHistory = [...g.state.stars]
+    const old = JSON.parse(serialize(g.state)); old.schema = 4; delete old.starCosts
+    const restored = new Game(deserialize(JSON.stringify(old)))
+    expect(restored.starCost('s4.arc').toNumber()).toBe(1e6)
+    expect(restored.starCost(fifth).toNumber()).toBe(1e7)
+    const before = serialize(restored.state)
+    expect(serialize(deserialize(before))).toBe(before)
+    restored.state.stars = []; restored.state.research.push('r.arc')
+    restored.state.res.stardust = new Decimal(1e6); restored.invalidate()
+    expect(restored.lightStar('s4.arc')).toBe(true)
+    expect(restored.state.res.stardust.eq(0)).toBe(true)
+    expect(restored.starCost('s4.arc').toNumber()).toBe(1e6)
+  })
+  it('waits for earned dust even when the remaining rebuild ETA is below a nanosecond', () => {
+    const g = production(); g.state.ward = 4; g.state.life.unities = 1
+    g.state.starHistory = ['s4.arc']; g.state.upgrades['u.law.force'] = 180
+    g.state.automation.clockProtectAscend = false
+    g.state.run.manaTotal = new Decimal('1e10'); g.invalidate()
+    expect(g.nextForgeRecoveryTime()).toBeGreaterThan(0)
+    expect(g.nextForgeRecoveryTime()).toBeLessThan(1e-9)
+    expect(g.reforgeGain().lt(g.stardustRebuildCost())).toBe(true)
+    R.familiars.must('fam.forge').act!(g)
+    expect(g.state.life.reforges).toBe(0)
+    g.tick(.5)
+    R.familiars.must('fam.forge').act!(g)
+    expect(g.state.life.reforges).toBe(1)
+    R.familiars.must('fam.chart').act!(g)
+    expect(g.state.stars).toContain('s4.arc')
+  })
+  it('records only paid crown levels at unity, discounts rebuilding and preserves the next new price', () => {
+    const g = new Game(); g.state.ward = 4; g.state.life.unities = 1
+    g.state.upgrades['u.crown.force'] = 9
+    const next = g.upgradeCost('u.crown.force', 9)
+    R.prestige.must('unity').apply(g.state, g.stats); g.invalidate()
+    expect(g.state.upgrades['u.crown.force']).toBeUndefined()
+    expect(g.state.flags['rebuild.u.crown.force']).toBe(9)
+    expect(g.upgradeCost('u.crown.force', 8).eq(Decimal.pow(BAL.progression.crownRebuildGrowth, 8).floor())).toBe(true)
+    expect(g.upgradeCost('u.crown.force', 0).toNumber()).toBe(1)
+    expect(g.upgradeCost('u.crown.force', 9).eq(next)).toBe(true)
+    const seed = serialize(g.state)
+    expect(serialize(deserialize(seed))).toBe(seed)
+    g.state.upgrades['u.crown.force'] = 10
+    expect(deserialize(serialize(g.state)).flags['rebuild.u.crown.force']).toBe(9)
+  })
+  it('invalidates cached geometry when inscription coefficients change', () => {
+    const g = production(), id = g.state.designOrder[0]
+    g.saveDesign(id, { ...g.state.designs[id].doc, ins: { text: 'ABC'.repeat(8) } })
+    let coefficient = .1
+    const hook = () => [{ stat: 'ins.slots', op: 'set' as const, value: 1, source: 'test' },
+      { stat: 'ins.cap', op: 'set' as const, value: 24, source: 'test' },
+      { stat: 'ins.a', op: 'set' as const, value: coefficient, source: 'test' }]
+    Game.modHooks.push(hook)
+    try {
+      g.invalidate(); const prior = g.analysisFor(id)
+      coefficient = .5; g.invalidate()
+      const current = g.analysisFor(id)!
+      expect(current).not.toBe(prior)
+      expect(current.total).toBeCloseTo(g.analyzeDoc(g.state.designs[id].doc, id).total, 10)
+    } finally { Game.modHooks.splice(Game.modHooks.indexOf(hook), 1) }
+  })
   it('keeps ordinary element flow when raw aether is much larger than flow units', () => {
     const g = production()
     const flow = { ...zeroFlow(), fire: 100, water: 50, aether: 1e50 }
@@ -37,15 +206,15 @@ describe('economy version 2', () => {
   })
   it('retains permanent skills and higher rewards, clearing only corresponding investments', () => {
     const s = newState(); s.ward = 5; s.life.unities = 1; s.life.ascensions = 1
-    s.upgrades = { 'u.ink': 5, 'u.capacity': 4, 'f.fire': 3, 'u.crown.force': 2, 'u.law.force': 1 }
+    s.upgrades = { 'u.ink': 5, 'u.capacity': 4, 'f.fire': 3, 'a.eff': 2, 'u.crown.force': 2, 'u.law.force': 1 }
     s.stars = ['s.dawn', 's2.clock', 's3.gate', 's4.gate', 's5.seal']
     s.research.push('r.sub', 'r.d.nest'); s.researchLv['r.d.nest'] = 3
     const g = new Game(s), sealed = g.stats.get('seal.mul')
     R.prestige.must('ascend').apply(s, g.stats); g.invalidate()
     expect(g.stats.get('seal.mul')).toBe(sealed)
-    expect(s.upgrades).toEqual({ 'u.capacity': 4, 'f.fire': 3, 'u.crown.force': 2, 'u.law.force': 1 })
+    expect(s.upgrades).toEqual({ 'u.capacity': 4, 'f.fire': 3, 'a.eff': 2, 'u.crown.force': 2, 'u.law.force': 1 })
     R.prestige.must('unity').apply(s, g.stats); g.invalidate()
-    expect(s.upgrades).toEqual({ 'u.capacity': 4, 'u.law.force': 1 })
+    expect(s.upgrades).toEqual({ 'u.capacity': 4, 'a.eff': 2, 'u.law.force': 1 })
     expect(s.stars).toContain('s4.gate'); expect(s.stars).not.toContain('s5.seal')
     expect(s.researchLv['r.d.nest']).toBe(3)
   })
@@ -150,6 +319,11 @@ describe('economy version 2', () => {
     const protectedGame = new Game(deserialize(seed))
     protectedGame.setAutomation({ target: 'r.course.5.1' }); protectedGame.tick(5)
     expect(protectedGame.state.life.unities).toBe(1); expect(protectedGame.state.life.ascensions).toBe(0)
+    const rebuilding = new Game(deserialize(seed))
+    rebuilding.state.flags['rebuild.u.ink'] = 100
+    expect(rebuilding.recoveryInvestmentsReady()).toBe(false)
+    expect(rebuilding.automaticResetReady('unity')).toBe(false)
+    expect(rebuilding.unify().gt(0)).toBe(true)
   })
   it('protects research money from automatic purchases while allowing manual spending', () => {
     const g = production(); g.state.flags.altar = 1
@@ -168,6 +342,21 @@ describe('economy version 2', () => {
     g.rate('mana') // Precision recognition belongs to ordinary analysis, before the forecast.
     const before = serialize(g.state), preview = g.prestigePreview('ascend')
     expect(preview.recoverySeconds).toBeGreaterThanOrEqual(0)
+    expect(serialize(g.state)).toBe(before)
+  })
+  it('projects rebuilds when working purchases take less than a nanosecond', () => {
+    const g = production(); g.state.ward = 4; g.state.life.unities = 1
+    g.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 4).map(r => r.id)
+    g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+    g.state.stars = ['s2.gate']; g.state.starHistory = [...g.state.stars]
+    g.state.upgrades = { 'u.law.force': 40, 'u.crown.force': 4, 'f.fire': 10, 'u.ink': 100, 'u.condense': 30 }
+    g.state.life.crownTotal = new Decimal(1200)
+    g.createDesign('curve', graduationSamples(1)[4].doc); g.invalidate()
+    expect(g.canUnify()).toBe(true)
+    g.rate('mana')
+    const before = serialize(g.state), forecast = g.prestigePreview('unity')
+    expect(Number.isFinite(forecast.recoverySeconds)).toBe(true)
+    expect(forecast.recoverySeconds).toBeLessThan(900)
     expect(serialize(g.state)).toBe(before)
   })
   it('delivers aether through an amplifier even below the four-element floating-point scale', () => {

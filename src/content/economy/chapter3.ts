@@ -78,7 +78,7 @@ defineUpgrade({
   show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
 })
 defineUpgrade({
-  id: 'a.eff', nameKey: 'up.a.eff', descKey: 'up.a.eff.desc', icon: 'sub', group: 'aether', currency: 'aether',
+  id: 'a.eff', nameKey: 'up.a.eff', descKey: 'up.a.eff.desc', icon: 'sub', group: 'aether', currency: 'aether', resetOn: 'never',
   baseCost: A.eff.base, growth: A.eff.growth, growth2: A.eff.growth2, max: A.eff.max, order: 92, visible: vis,
   mods: L => m('tune.core.sub.eff', 'mul', 1 + A.eff.eff * Math.min(L, A.eff.max), 'a.eff'),
   show: L => ({ cur: `×${(1 + A.eff.eff * Math.min(L, A.eff.max)).toFixed(2)}`, next: `×${(1 + A.eff.eff * Math.min(L + 1, A.eff.max)).toFixed(2)}` }),

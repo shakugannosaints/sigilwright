@@ -83,7 +83,11 @@ for (let slot = 0; slot < GRADUATION_TASKS.length; slot++) for (let stage = 1; s
     cost: { insight: C6.album.researchBase * C6.album.researchGrowth ** (slot * 3 + stage - 1),
       aether: C6.album.researchAether * C6.album.researchAetherGrowth ** (slot * 3 + stage - 1) },
     levels: C6.album.researchLevels, growth: C6.album.researchLevelGrowth,
-    modsAt: level => ['output.mul', 'aether.mul', 'seal.mul'].flatMap(stat => mulPow(stat, C6.album.researchEffect, level, id)),
+    modsAt: level => [
+      ...['output.mul', 'aether.mul', 'seal.mul'].flatMap(stat => mulPow(stat, C6.album.researchEffect, level, id)),
+      { stat: 'junctionCap', op: 'add', value: Math.floor(level / (C6.album.researchLevels / 2)) * C6.album.researchJunction, source: id },
+      { stat: 'capacity', op: 'add', value: Math.floor(level / C6.album.researchLevels) * C6.album.researchCapacity, source: id },
+    ],
     show: level => ({ cur: mulText(C6.album.researchEffect, level), next: mulText(C6.album.researchEffect, level + 1) }),
     requires: stage > 1 ? [`r.album.${slot}.${stage - 1}`] : slot >= 3 ? [`r.album.${slot - 1}.3`] : [],
     requiresFlag: stage > 1 ? `album.${slot}.${stage - 1}` : slot === 3 ? 'album.first3' : slot > 3 ? `album.${slot - 1}.3` : undefined,
