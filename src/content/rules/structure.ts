@@ -4,6 +4,47 @@ import { BAL } from '../economy/balance'
 import type { Core, Features, RuleHit } from '../../core/sigil/types'
 
 const circleIds = (f: Features, core: Core) => f.circles.filter(c => !core.shapeIds.includes(c.id))
+type StarglowFact = { core: number; ids: string[]; n: number }
+const starglowCache = new Map<string, StarglowFact[]>()
+let starglowWeight = 0
+
+/** Pure enclosure relations; the current research coefficient is applied later. */
+export function starglowFactsUncached(f: Features): StarglowFact[] {
+  const stars = f.active.filter(s => s.family === 'star' && s.geom.star)
+    .map(s => ({ ids: [s.id], n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
+  const triangles = f.active.filter(s => s.prim === 'tri')
+  for (let i = 0; i < triangles.length; i++) for (let j = i + 1; j < triangles.length; j++) {
+    const a = triangles[i], b = triangles[j], c = a.geom.center!
+    if (!nearV(c, b.geom.center!, f.tol)) continue
+    if (!a.geom.vertices.every(v => b.geom.vertices.some(w => nearV(w, { x: 2 * c.x - v.x, y: 2 * c.y - v.y }, f.tol)))) continue
+    stars.push({ ids: [a.id, b.id], n: 6, regions: [a.geom.vertices, b.geom.vertices] })
+  }
+  const facts: StarglowFact[] = []
+  for (const [index, core] of f.cores.entries()) {
+    let best: { ids: string[]; n: number } | undefined
+    for (const s of stars) {
+      if (s.ids.some(id => core.shapeIds.includes(id))) continue
+      if (core.vertices.every(v => s.regions.every(region => inConvexPolygon(v, region, f.tol))))
+        if (!best || s.n > best.n) best = s
+    }
+    if (best) facts.push({ core: index, ids: best.ids, n: best.n })
+  }
+  return facts
+}
+
+function starglowFacts(f: Features): StarglowFact[] {
+  const key = JSON.stringify([f.tol, f.cores.map(c => [c.shapeIds, c.vertices]),
+    f.active.filter(s => s.prim === 'tri' || s.family === 'star').map(s => [s.id, s.prim, s.family, s.geom.center, s.geom.vertices, s.geom.star])])
+  const cached = starglowCache.get(key)
+  if (cached) { starglowCache.delete(key); starglowCache.set(key, cached); return cached }
+  const facts = starglowFactsUncached(f)
+  starglowCache.set(key, facts); starglowWeight += key.length * 2
+  while (starglowCache.size > 1 && (starglowCache.size > 1024 || starglowWeight > 16 * 1024 * 1024)) {
+    const first = starglowCache.keys().next().value!
+    starglowWeight -= first.length * 2; starglowCache.delete(first)
+  }
+  return facts
+}
 
 defineRule({
   id: 'st.circum', phase: 'structure', order: 1, nameKey: 'rule.st.circum', descKey: 'rule.st.circum.desc', flavorKey: 'flavor.rule.st.circum',
@@ -88,29 +129,9 @@ defineRule({
   params: ctx => ({ v: ctx.tune('st.starglow.per', BAL.rules.starglow.base) * 100 }),
   evaluate(f, ctx) {
     const per = ctx.tune('st.starglow.per', BAL.rules.starglow.base)
-    const stars = f.active.filter(s => s.family === 'star' && s.geom.star)
-      .map(s => ({ ids: [s.id], n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
-    // The {6/2} tool expands into two ordinary triangles. Recognise the same
-    // geometry when drawn by hand; their intersection is the inner hexagon.
-    const triangles = f.active.filter(s => s.prim === 'tri')
-    for (let i = 0; i < triangles.length; i++) for (let j = i + 1; j < triangles.length; j++) {
-      const a = triangles[i], b = triangles[j]
-      const c = a.geom.center!
-      if (!nearV(c, b.geom.center!, f.tol)) continue
-      if (!a.geom.vertices.every(v => b.geom.vertices.some(w => nearV(w, { x: 2 * c.x - v.x, y: 2 * c.y - v.y }, f.tol)))) continue
-      stars.push({ ids: [a.id, b.id], n: 6, regions: [a.geom.vertices, b.geom.vertices] })
-    }
-    const hits: RuleHit[] = []
-    for (const core of f.cores) {
-      let best: { ids: string[]; n: number } | undefined
-      for (const s of stars) {
-        if (s.ids.some(id => core.shapeIds.includes(id))) continue
-        if (core.vertices.every(v => s.regions.every(region => inConvexPolygon(v, region, f.tol)))) {
-          if (!best || s.n > best.n) best = s
-        }
-      }
-      if (best) hits.push({ core: core.id, mul: 1 + per * best.n, value: best.n, highlight: [...core.shapeIds, ...best.ids] })
-    }
-    return hits
+    return starglowFacts(f).map(s => {
+      const core = f.cores[s.core]
+      return { core: core.id, mul: 1 + per * s.n, value: s.n, highlight: [...core.shapeIds, ...s.ids] }
+    })
   },
 })

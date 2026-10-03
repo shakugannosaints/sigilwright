@@ -99,15 +99,40 @@ const circleAt = (f: Features, c: V2, r: number) => f.circles.find(k => nearV(k.
 
 // ── registration ─────────────────────────────────────────────────
 type Detect = (f: Features) => string[] | null
+const curioFacts = new Map<string, Map<Detect, string[] | null>>()
+let curioWeight = 0
+const uncachedCurios = new Map<string, Detect>()
+
+/** These detectors read only drawn geometry, source parameters and tolerance. */
+function cachedCurio(detect: Detect, f: Features): string[] | null {
+  const key = JSON.stringify([f.tol, f.active.map(s => [s.id, s.prim, s.family, s.geom, f.src.get(s.id)?.p]),
+    f.circles.map(c => [c, f.byId.get(c.id)?.prim])])
+  let row = curioFacts.get(key)
+  if (row) { curioFacts.delete(key); curioFacts.set(key, row) }
+  else {
+    row = new Map(); curioFacts.set(key, row); curioWeight += key.length * 2
+    while (curioFacts.size > 1 && (curioFacts.size > 2048 || curioWeight > 32 * 1024 * 1024)) {
+      const first = curioFacts.keys().next().value!
+      curioWeight -= first.length * 2; curioFacts.delete(first)
+    }
+  }
+  if (!row.has(detect)) row.set(detect, detect(f)?.slice() ?? null)
+  return row.get(detect)?.slice() ?? null
+}
+
+export function detectCurioUncached(id: string, f: Features): string[] | null {
+  return uncachedCurios.get(id)?.(f) ?? null
+}
 function curio(key: keyof typeof BAL.curio, tier: number, detect: Detect, sample: () => SigilDoc): void {
   const id = `named.c.${key}`
+  uncachedCurios.set(id, detect)
   const reward = BAL.curio[key] as CurioReward & { startMana?: number }
   defineNamedSigil({
     id, nameKey: id, descKey: 'named.curio.desc', flavorKey: `flavor.${id}`, difficulty: tier,
     bonusKey: 'named.curio.reward',
     bonus: reward.startMana ? [{ stat: 'start.mana', op: 'add', value: reward.startMana, source: id }] : [],
     minor: { tier, reward },
-    detect, sample,
+    detect: f => cachedCurio(detect, f), sample,
   })
 }
 

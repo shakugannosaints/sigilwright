@@ -8,6 +8,23 @@ const TOL = EPS * 2
 const geoms = new WeakMap<SymmetryShape, ShapeGeom>()
 const comparisons = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, Map<string, boolean>>>()
 const reflections = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, number[]>>()
+const symmetryFacts = new Map<string, { order: number; axis?: number }>()
+let symmetryWeight = 0
+
+/** Serialize the resolved DAG, preserving unresolved identities and aliased bodies.
+ * Local indices avoid expanding a referenced body once for every placement. */
+function bodyKey(root: SymmetryGeometry): string {
+  const indices = new Map<SymmetryGeometry, number>(), bodies: unknown[] = []
+  const visit = (body: SymmetryGeometry): number => {
+    const previous = indices.get(body)
+    if (previous !== undefined) return previous
+    const index = bodies.length; indices.set(body, index); bodies.push(null)
+    bodies[index] = [body.opaque ?? null, String(body.order),
+      body.shapes.map(s => [s.prim, s.p, s.child ? visit(s.child) : null])]
+    return index
+  }
+  visit(root); return JSON.stringify(bodies)
+}
 const geom = (s: SymmetryShape) => {
   let g = geoms.get(s)
   if (!g) { g = R.primitives.must(s.prim).geom(s.p); geoms.set(s, g) }
@@ -133,6 +150,14 @@ export function geometryRotationOrder(body: SymmetryGeometry): number {
 
 /** Plain recursive geometry is shared by references; it contains no economic rewards. */
 export function symmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'> = {}, built?: ReadonlyMap<string, ShapeGeom>): SymmetryGeometry {
+  return buildSymmetryGeometry(shapes, ctx, built, true)
+}
+
+export function symmetryGeometryUncached(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'> = {}, built?: ReadonlyMap<string, ShapeGeom>): SymmetryGeometry {
+  return buildSymmetryGeometry(shapes, ctx, built, false)
+}
+
+function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'>, built: ReadonlyMap<string, ShapeGeom> | undefined, cached: boolean): SymmetryGeometry {
   const body: SymmetryGeometry = { shapes: shapes.map(s => {
     const item: SymmetryShape = { prim: s.prim, p: s.p }
     const g = built?.get(s.id)
@@ -144,9 +169,22 @@ export function symmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, '
     return item
   }), order: 1 }
   if (body.shapes.length === 0) return body
+  const key = cached ? bodyKey(body) : ''
+  const facts = cached ? symmetryFacts.get(key) : undefined
+  if (facts) {
+    symmetryFacts.delete(key); symmetryFacts.set(key, facts)
+    body.order = facts.order; body.axis = facts.axis; return body
+  }
   body.order = geometryRotationOrder(body)
   body.axis = reflectionAngles(body, body)[0]
   if (body.axis !== undefined) body.axis /= 2
+  if (cached) {
+    symmetryFacts.set(key, { order: body.order, axis: body.axis }); symmetryWeight += key.length * 2
+    while (symmetryFacts.size > 1 && (symmetryFacts.size > 2048 || symmetryWeight > 16 * 1024 * 1024)) {
+      const first = symmetryFacts.keys().next().value!
+      symmetryWeight -= first.length * 2; symmetryFacts.delete(first)
+    }
+  }
   return body
 }
 
