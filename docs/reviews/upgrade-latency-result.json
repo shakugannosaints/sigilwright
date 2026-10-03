@@ -1,0 +1,342 @@
+[
+  {
+    "name": "historical:before-ascend",
+    "designs": 22,
+    "nodes": 17,
+    "ascensions": 1,
+    "rows": [
+      {
+        "name": "warm-flow",
+        "ms": 114.277,
+        "ruleEvaluations": 57
+      },
+      {
+        "name": "warm-library",
+        "ms": 65.618,
+        "ruleEvaluations": 361
+      },
+      {
+        "name": "warm-library-again",
+        "ms": 0.109,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "ascend",
+        "ms": 1.613,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "post-ascend-flow",
+        "ms": 0.906,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "post-ascend-library",
+        "ms": 0.049,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.ink",
+        "ms": 0.378,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.ink",
+        "ms": 0.66,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library:u.ink",
+        "ms": 0.03,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library-again:u.ink",
+        "ms": 0.028,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.condense",
+        "ms": 0.094,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.condense",
+        "ms": 0.755,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library:u.condense",
+        "ms": 0.037,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library-again:u.condense",
+        "ms": 0.033,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.capacity",
+        "skipped": "hidden or maxed"
+      }
+    ]
+  },
+  {
+    "name": "historical:ward4",
+    "designs": 35,
+    "nodes": 20,
+    "ascensions": 21,
+    "rows": [
+      {
+        "name": "warm-flow",
+        "ms": 121.035,
+        "ruleEvaluations": 116
+      },
+      {
+        "name": "warm-library",
+        "ms": 158.143,
+        "ruleEvaluations": 1102
+      },
+      {
+        "name": "warm-library-again",
+        "ms": 0.147,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "ascend",
+        "ms": 1.608,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "post-ascend-flow",
+        "ms": 0.852,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "post-ascend-library",
+        "ms": 0.072,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.ink",
+        "ms": 0.075,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.ink",
+        "ms": 0.888,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library:u.ink",
+        "ms": 0.083,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library-again:u.ink",
+        "ms": 0.059,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.condense",
+        "ms": 0.068,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.condense",
+        "ms": 0.956,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library:u.condense",
+        "ms": 0.062,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library-again:u.condense",
+        "ms": 0.055,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.capacity",
+        "skipped": "hidden or maxed"
+      }
+    ]
+  },
+  {
+    "name": "synthetic-136-shapes-x8",
+    "designs": 8,
+    "nodes": 3,
+    "ascensions": 1,
+    "rows": [
+      {
+        "name": "warm-flow",
+        "ms": 0.198,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "warm-library",
+        "ms": 180.785,
+        "ruleEvaluations": 203
+      },
+      {
+        "name": "warm-library-again",
+        "ms": 0.116,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "ascend",
+        "ms": 0.56,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "post-ascend-flow",
+        "ms": 0.529,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "post-ascend-library",
+        "ms": 0.048,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.ink",
+        "ms": 0.099,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.ink",
+        "ms": 0.475,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library:u.ink",
+        "ms": 0.037,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "library-again:u.ink",
+        "ms": 0.032,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "buy:u.condense",
+        "skipped": "hidden or maxed"
+      },
+      {
+        "name": "buy:u.capacity",
+        "ms": 0.054,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.capacity",
+        "ms": 22.953,
+        "ruleEvaluations": 29
+      },
+      {
+        "name": "library:u.capacity",
+        "ms": 171.626,
+        "ruleEvaluations": 203
+      },
+      {
+        "name": "library-again:u.capacity",
+        "ms": 0.055,
+        "ruleEvaluations": 0
+      }
+    ]
+  },
+  {
+    "name": "synthetic-136-shapes-x80",
+    "designs": 80,
+    "nodes": 3,
+    "ascensions": 1,
+    "rows": [
+      {
+        "name": "warm-flow",
+        "ms": 0.115,
+        "ruleEvaluations": 0
+      },
+      {
+        "name": "warm-library",
+        "ms": 2045.691,
+        "ruleEvaluations": 2291
+      },
+      {
+        "name": "warm-library-again",
+        "ms": 2545.315,
+        "ruleEvaluations": 2320
+      },
+      {
+        "name": "ascend",
+        "ms": 0.783,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "post-ascend-flow",
+        "ms": 28.22,
+        "ruleEvaluations": 29
+      },
+      {
+        "name": "post-ascend-library",
+        "ms": 2573.232,
+        "ruleEvaluations": 2291
+      },
+      {
+        "name": "buy:u.ink",
+        "ms": 0.142,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.ink",
+        "ms": 36.806,
+        "ruleEvaluations": 29
+      },
+      {
+        "name": "library:u.ink",
+        "ms": 2452.833,
+        "ruleEvaluations": 2291
+      },
+      {
+        "name": "library-again:u.ink",
+        "ms": 2526.22,
+        "ruleEvaluations": 2320
+      },
+      {
+        "name": "buy:u.condense",
+        "skipped": "hidden or maxed"
+      },
+      {
+        "name": "buy:u.capacity",
+        "ms": 0.12,
+        "ruleEvaluations": 0,
+        "success": true
+      },
+      {
+        "name": "flow:u.capacity",
+        "ms": 34.8,
+        "ruleEvaluations": 29
+      },
+      {
+        "name": "library:u.capacity",
+        "ms": 2440.497,
+        "ruleEvaluations": 2291
+      },
+      {
+        "name": "library-again:u.capacity",
+        "ms": 2428.392,
+        "ruleEvaluations": 2320
+      }
+    ]
+  }
+]
