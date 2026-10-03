@@ -16,9 +16,37 @@ const DERIVED: Record<number, { element: ElementId; rule: string; base: number }
   6: { element: 'water', rule: 'core.hex', base: 0.06 },
 }
 interface Line { id: string; c: Curve }
+type Interstice = { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }
+const intersticeCache = new Map<string, { value: Interstice[]; weight: number }>()
+let intersticeWeight = 0
+
+/** Cache only exact geometric facts. Tuning and output settlement still run every time. */
+export function findInterstices(f: Features, sides: number[]): Interstice[] {
+  const straight = f.active.filter(s => !s.geom.arc && !s.geom.curve)
+  if (straight.reduce((n, s) => n + s.geom.curves.filter(c => c.t !== 'circle').length, 0) < 3) return []
+  const ids = new Set(straight.filter(s => s.geom.curves.some(c => c.t !== 'circle')).map(s => s.id))
+  // Read actual features, including hand-edited geometry, rather than source-document identity.
+  const key = JSON.stringify([f.tol, f.ctx?.precision, sides,
+    straight.map(s => [s.id, s.family, s.geom]), f.points.filter(p => p.ids.some(id => ids.has(id)))])
+  let entry = intersticeCache.get(key)
+  if (!entry) {
+    const value = findIntersticesUncached(f, sides)
+    const weight = key.length * 2 + value.reduce((n, p) => n + 80 + p.vertices.length * 16 + p.lines.reduce((n, id) => n + id.length * 2, 0), 0)
+    entry = { value, weight }
+    if (weight <= 8_000_000) {
+      intersticeCache.set(key, entry); intersticeWeight += weight
+      while (intersticeCache.size > 512 || intersticeWeight > 8_000_000) {
+        const first = intersticeCache.keys().next().value!
+        intersticeWeight -= intersticeCache.get(first)!.weight; intersticeCache.delete(first)
+      }
+    }
+  } else { intersticeCache.delete(key); intersticeCache.set(key, entry) }
+  // Rules sort the list and expose vectors in highlights; callers must not mutate cached facts.
+  return entry.value.map(p => ({ ...p, center: { ...p.center }, vertices: p.vertices.map(v => ({ ...v })), lines: [...p.lines] }))
+}
 
 /** Every regular 3/4/6-gon whose vertices are junctions or shape vertices and whose edges lie on straight curves. */
-export function findInterstices(f: Features, sides: number[]): { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] {
+export function findIntersticesUncached(f: Features, sides: number[]): Interstice[] {
   // Tessellation segments describe a smooth curve, not straight edges that can enclose a core.
   const straight = f.active.filter(s => !s.geom.arc && !s.geom.curve)
   const lines: Line[] = straight.flatMap(s => s.geom.curves.flatMap(c => c.t === 'circle' ? [] : [{ id: s.id, c }]))

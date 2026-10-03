@@ -8,7 +8,8 @@ import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { isDirty, nextDesignName, useEditorState, useStudio } from './studioStore'
-import { usePreview } from './usePreview'
+import { substantial, usePreview } from './usePreview'
+import { prepareSave } from './savePreview'
 import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
 import { ActionBar } from './ActionBar'
@@ -22,27 +23,36 @@ import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
 import { InscriptionMenu } from './InscriptionMenu'
+import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
+import { summariesFor } from '../blueprint/librarySummaries'
+import type { SigilAnalysis } from '../../core/sigil/types'
 
-export function saveCurrent(opts: { confirmed?: boolean } = {}): void {
+export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: string; analysis: SigilAnalysis } } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
   if (!s.doc.shapes.length) return
+  const baseline = s.designId && opts.baseline && opts.baseline.key === game.savedAnalysisKey(s.designId) ? opts.baseline.analysis : undefined
+  const saved = s.designId ? game.state.designs[s.designId] : undefined
+  if (typeof Worker !== 'undefined' && (substantial(s.doc) && !game.draftAnalysis(s.doc, s.designId)
+    || saved && substantial(saved.doc) && !baseline && !game.peekAnalysis(saved.id))) {
+    prepareSave(s.doc, s.designId, base => saveCurrent({ ...opts, baseline: base })); return
+  }
   const name = s.name.trim() || t('studio.defaultName', { n: game.state.designOrder.length + 1 })
   if (s.designId && game.state.designs[s.designId]) {
-    const before = game.analysisFor(s.designId)?.kind
-    const after = game.analyzeDoc(s.doc, s.designId).kind
+    const baseA = baseline ?? game.analysisFor(s.designId)
+    const curA = game.analyzeDoc(s.doc, s.designId)
+    const before = baseA?.kind
+    const after = curA.kind
     if (!opts.confirmed && before && before !== after && ui.settings.promptKindChange) {
       const n = game.instancesOf(s.designId)
       ui.setModal({
         kind: 'confirm', titleKey: 'studio.kindChange.title', confirmKey: 'studio.kindChange.go', suppress: 'promptKindChange',
         bodyKey: n > 0 ? 'studio.kindChange.body.placed' : 'studio.kindChange.body',
         params: { name, from: t(`studio.kind.${before}`), to: t(`studio.kind.${after}`), n },
-        onConfirm: () => saveCurrent({ confirmed: true }),
+        onConfirm: () => saveCurrent({ ...opts, confirmed: true }),
       })
       return
     }
-    const baseA = game.analysisFor(s.designId)
-    const curA = game.analyzeDoc(s.doc, s.designId)
     const d = baseA ? designDelta(baseA, curA) : undefined
     game.saveDesign(s.designId, s.doc, name)
     s.markSaved(s.designId, name)
@@ -97,6 +107,7 @@ function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
   const [open, setOpen] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
+  const summaries = summariesFor(game)
   return (
     <div className="design-menu" {...dis}>
       <button className="btn ghost sm" onClick={() => setOpen(!open)}><Icon name="codex" size={14} />{t('studio.library')}<Icon name="chevronDown" size={12} /></button>
@@ -108,7 +119,7 @@ function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
             return (
               <div key={id} className="dm-item">
                 <button className="dm-row" onClick={() => { setOpen(false); onPick(id) }}>
-                  <SigilThumb doc={d.doc} analysis={game.analysisFor(id)} size={34} />
+                  <SigilThumb doc={d.doc} analysis={summaries.get(id)} size={34} />
                   <span>{d.name}</span>
                 </button>
                 <button className="btn ghost icon" aria-label={t('share.title')} onClick={() => { setOpen(false); useUI.getState().setModal({ kind: 'share', designId: id }) }}><Icon name="share" size={14} /></button>
@@ -128,6 +139,7 @@ function InsertMenu() {
   const [open, setOpen] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
+  const summaries = summariesFor(game)
   const designId = useStudio(s => s.designId)
   const list = insertable(designId)
   const clipN = useClip(c => c.n) > 0
@@ -146,7 +158,7 @@ function InsertMenu() {
           {list.length > 0 && <div className="dm-head dim">{t('studio.insert.from')}</div>}
           {list.map(d => (
             <button key={d.id} className="dm-row" onClick={() => { setOpen(false); insertDesign(d.id) }}>
-              <SigilThumb doc={d.doc} analysis={game.analysisFor(d.id)} size={34} />
+              <SigilThumb doc={d.doc} analysis={summaries.get(d.id)} size={34} />
               <span>{d.name}</span><span className="spacer" /><span className="mono dim">{t('studio.insert.n', { n: d.doc.shapes.length })}</span>
             </button>
           ))}
@@ -157,6 +169,7 @@ function InsertMenu() {
 }
 
 export function Studio() {
+  useLibrarySummaries(game)
   useGameChange()
   useDiscoveryReveal()
   const st = useEditorState()

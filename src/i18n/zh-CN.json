@@ -1,4 +1,8 @@
 {
+ "analysis.updating": "正在更新分析…",
+ "analysis.retry": "重新分析",
+ "analysis.failed": "分析未完成，请重试。",
+ "studio.save.pending": "正在准备保存…",
  "bp.snap": "对齐网格",
  "bp.snap.on": "已开启",
  "bp.snap.off": "已关闭",
@@ -1772,6 +1776,8 @@
  "speedrun.enabled": "开启",
  "speedrun.disabled": "关闭",
  "studio.geometry.quality.help": "几何品质 P 用于进阶与图录判定。生成阵取几何元素总量；增幅阵取（几何倍率 − 1）× 几何吞吐。子阵进阶还要求本层普通阵核、对子阵生效的同调或和声，以及至少 10% 的子阵核产出占比。归一另按固定基准核算曲线贡献，试炼另按试炼基准评分。铭文效果和工坊产速加成列在对应栏目。",
+ "studio.geometry.previousPage": "上一页",
+ "studio.geometry.nextPage": "下一页",
  "studio.geometry.coreBreakdown": "各阵核的实际加成",
  "studio.geometry.coreIndex": "阵核 {n} · {element}",
  "studio.geometry.globalFactor": "全阵律合计",

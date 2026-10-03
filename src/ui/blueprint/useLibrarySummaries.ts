@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from 'react'
 import type { Game } from '../../core/economy/game'
-import { serialize } from '../../core/save/save'
+import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { computeSummary, summariesFor, type SummaryResult } from './librarySummaries'
 
 /** Requests depend on drawing semantics, never ordinary income / purchase notifications. */
@@ -27,13 +27,16 @@ export function useLibrarySummaries(g: Game) {
         worker.onmessage = event => {
           clearTimeout(timer)
           if (event.data.error) fail()
-          else { accept(event.data.results); worker?.terminate() }
+          else {
+            accept(event.data.results)
+            if (event.data.done) worker?.terminate()
+            else timer = setTimeout(fail, 30000)
+          }
         }
         worker.onerror = () => { clearTimeout(timer); fail() }
         timer = setTimeout(fail, 30000)
         // Analysis reads current drawings, never undo history or the speedrun log.
-        const designs = Object.fromEntries(g.state.designOrder.filter(id=>g.state.designs[id]).map(id=>[id,{...g.state.designs[id],history:[]}]))
-        worker.postMessage({ snapshot: serialize({ ...g.state, designs, speedrun: undefined }), requests })
+        worker.postMessage({ snapshot: analysisSnapshot(g), requests })
       } catch { fail() }
     } else {
       // Compatibility branch: one design per task instead of a synchronous full-library scan.

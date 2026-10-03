@@ -151,6 +151,21 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return { set, points }
   }, [focusRule, focusShapes, hoverShape, analysis])
 
+  // A rule can expose thousands of shared vertices. Keep every visible location
+  // exact, but draw the rings in one path instead of creating thousands of nodes.
+  const highlightPointsPath = useMemo(() => {
+    const seen = new Set<string>(), rings: string[] = []
+    for (const p of highlight.points) {
+      const x = ox + p.x * base, y = oy - p.y * base
+      if (x < -6 || y < -6 || x > size.w + 6 || y > size.h + 6) continue
+      const key = `${x},${y}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      rings.push(`M${x - 5},${y}a5,5 0 1,0 10,0a5,5 0 1,0 -10,0`)
+    }
+    return rings.join('')
+  }, [highlight.points, ox, oy, base, size.w, size.h])
+
   const geomById = useMemo(() => new Map(geoms.map(x => [x.s.id, x.g])), [geoms])
   const paintEmphasis = useMemo(()=>new Set([...selection,...highlight.set]),[selection,highlight])
   // Large selections stay in the painter too; only a small immediate overlay is SVG.
@@ -228,6 +243,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }
 
   const createFrom = (a: V2, b: V2 | null, shift = shiftGuide) => {
+    if (tool === 'sub' && !subTarget(st.subDid, st.designId)) return
     const def = R.primitives.must(tool)
     const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
     const r = placeShape(doc, tool, p, { guide: st.guideMode || shift })
@@ -484,7 +500,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
 
   // ── Draw preview ─────────────────────────────────────────
   let drawPreview: { curves: Curve[]; label?: string; at?: V2 } | null = null
-  if (gesture?.kind === 'draw' && tool !== 'select') {
+  if (gesture?.kind === 'draw' && tool !== 'select' && (tool !== 'sub' || subTarget(st.subDid, st.designId))) {
     const def = R.primitives.must(tool)
     const b = gesture.moved ? gesture.b.p : null
     const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
@@ -606,10 +622,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             const q = toScreen(p)
             return <circle key={`rp${reveal!.key}-${i}`} cx={q.x} cy={q.y} r={7} className="reveal-point" style={{ animationDelay: `${revealT.shapes.length * REVEAL_STEP_MS + i * 40}ms` }} />
           })}
-          {highlight.points.map((p, i) => {
-            const q = toScreen(p)
-            return <circle key={`hp${i}`} cx={q.x} cy={q.y} r={5} fill="none" stroke="var(--ley)" strokeWidth={1} />
-          })}
+          {highlightPointsPath && <path data-rule-points d={highlightPointsPath} fill="none" stroke="var(--ley)" strokeWidth={1} />}
           {[0, 90, 180, 270].map(d => {
             const a = (d * Math.PI) / 180
             const q = toScreen({ x: 1.12 * Math.cos(a), y: 1.12 * Math.sin(a) })

@@ -44,6 +44,8 @@ export interface GameEvents extends Record<string, unknown> {
 }
 
 export type Cost = Record<string, Decimal>
+export interface CurveScoreRequest { id: string; key: string }
+export interface CurveScoreResult extends CurveScoreRequest { q: number }
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 
@@ -59,6 +61,7 @@ export class Game {
   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
   private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number }>()
   private cacheWeight = 0
+  private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis }
   private automating = false
   private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number }>()
   private investmentForecasts = new Map<string, { flow: FlowSolution; rates: Record<string, Decimal> }>()
@@ -86,14 +89,36 @@ export class Game {
     while (this.cache.size > 1 && (this.cache.size > 64 || this.cacheWeight > 100_000)) this.dropAnalysis(this.cache.keys().next().value!)
   }
 
-  /** Adopt an ordinary background preview only when it is the exact saved context / document. */
-  rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string): boolean {
+  /** Current semantic key without performing analysis. */
+  savedAnalysisKey(id: string): string | undefined {
     const d = this.state.designs[id]
-    if (!d || this.ctx() !== context || this.designsKey() !== version || !sameDoc(d.doc, doc)) return false
+    return d ? `${d.rev}|${this.geometryContextKey()}|${this.referencedDesignKey(d.doc)}` : undefined
+  }
+  peekAnalysis(id: string): SigilAnalysis | undefined {
+    const cached = this.cache.get(id)
+    return cached && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
+  }
+  /** Adopt an ordinary background preview only when it is the exact saved context / document. */
+  rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string, contextKey?: string): boolean {
+    const d = this.state.designs[id]
+    if (!d || (contextKey ? this.geometryContextKey() !== contextKey : this.ctx() !== context) || this.designsKey() !== version || !sameDoc(d.doc, doc)) return false
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     a.features.ctx = { ...context, sub: this.subResolver(1, [id]) }
     this.keepAnalysis(id, key, a)
     return true
+  }
+
+  /** A single editor result, never a queue. Trial previews must not be registered here. */
+  rememberDraftAnalysis(doc: SigilDoc, id: string | undefined, analysis: SigilAnalysis, context: string, version: string): boolean {
+    if (this.geometryContextKey() !== context || this.designsKey() !== version) return false
+    analysis.features.ctx = id ? { ...this.ctx(), sub: this.subResolver(1, [id]) } : this.ctx()
+    this.draftPreview = { doc: JSON.stringify(doc), id, analysis, context, version }
+    return true
+  }
+  draftAnalysis(doc: SigilDoc, id?: string): SigilAnalysis | undefined {
+    const p = this.draftPreview
+    return p && p.id === id && p.context === this.geometryContextKey() && p.version === this.designsKey()
+      && p.doc === JSON.stringify(doc) ? p.analysis : undefined
   }
 
   constructor(state?: GameState) {
@@ -216,6 +241,8 @@ export class Game {
 
   /** Analyses a document; `selfId` is the design being edited (it may embed other designs, never itself). */
   analyzeDoc(doc: SigilDoc, selfId?: string): SigilAnalysis {
+    const preview = this.draftAnalysis(doc, selfId)
+    if (preview) return preview
     const ctx = this.ctx()
     return analyze(doc, selfId ? { ...ctx, sub: this.subResolver(1, [selfId]) } : ctx)
   }
@@ -1126,7 +1153,7 @@ export class Game {
   }
 
   /** Shared preview for UI, player buttons and reset policies. */
-  prestigePreview(layer: ResetLayer) {
+  prestigePreview(layer: ResetLayer, options: { recovery?: boolean } = {}) {
     const currency = layer === 'reforge' ? 'stardust' : layer === 'ascend' ? 'crown' : 'seal'
     const gain = layer === 'reforge' ? this.reforgeGain() : layer === 'ascend' ? this.ascendGain() : this.unityGain()
     const target = layer === 'reforge' ? 'f.fire' : this.prestigeTarget(layer)
@@ -1145,7 +1172,7 @@ export class Game {
       const st = R.stars.get(id)
       return st && (layer === 'reforge' || chartPermanent(prospective, st) || layer === 'ascend' && (['III', 'IV', 'V', 'crown'].includes(st.sky ?? 'I') || st.sky === 'II' && this.stats.get('keep.skyII') > 0))
     }).length
-    const recoverySeconds = this.forecastRecovery(layer, target, available.gte(targetCost))
+    const recoverySeconds = options.recovery === false ? Infinity : this.forecastRecovery(layer, target, available.gte(targetCost))
     const rebuilding = layer === 'ascend' && this.state.life.unities > 0 && this.crownRebuildCost().gt(0)
     return { layer, currency, gain, target, targets, targetCost, affordable, multiplier, keptStars: kept, researchKept: this.state.research.length, recoverySeconds, rebuilding }
   }
@@ -1258,6 +1285,31 @@ export class Game {
   private curveKey = ''
   private curveP = 0
   private curveScores = new Map<string, { key: string; q: number }>()
+  private curveBenchmarks = new Map<string, ReturnType<Game['curveQuality']>>()
+  private curveBenchmarkWeight = 0
+  curveScoreKey(id: string): string {
+    const d = this.state.designs[id]
+    return `${d.rev}|${this.referencedDesignKey(d.doc)}`
+  }
+  pendingCurveScores(): CurveScoreRequest[] {
+    const live = new Set(this.state.designOrder)
+    for (const id of this.curveScores.keys()) if (!live.has(id)) this.curveScores.delete(id)
+    return this.state.designOrder.filter(id => this.state.designs[id] && this.documentAvailable(this.state.designs[id].doc)).flatMap(id => {
+      const key = this.curveScoreKey(id)
+      return this.curveScores.get(id)?.key === key ? [] : [{ id, key }]
+    })
+  }
+  rememberCurveScore(result: CurveScoreResult): boolean {
+    if (!this.state.designs[result.id] || this.curveScoreKey(result.id) !== result.key || !Number.isFinite(result.q) || result.q < 0) return false
+    this.curveScores.set(result.id, { key: result.key, q: result.q }); this.curveKey = ''
+    return true
+  }
+  curveScoreSnapshot(): CurveScoreResult[] {
+    return this.state.designOrder.flatMap(id => {
+      const row = this.curveScores.get(id)
+      return row && this.state.designs[id] && row.key === this.curveScoreKey(id) ? [{ id, ...row }] : []
+    })
+  }
   /** Scalar quality caches depend on referenced children, rather than unrelated library edits. */
   referencedDesignKey(doc: SigilDoc): string {
     const seen = new Set<string>()
@@ -1281,12 +1333,23 @@ export class Game {
   curveQuality(doc: SigilDoc): { contribution: number; share: number; total: number; eligible: boolean } {
     const plain = { ...doc, shapes: doc.shapes.filter(s => !['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) }
     if (plain.shapes.length === doc.shapes.length) return { contribution: 0, share: 0, total: 0, eligible: false }
+    const key = `${JSON.stringify(doc)}|${this.referencedDesignKey(doc)}`
+    const cached = this.curveBenchmarks.get(key)
+    if (cached) { this.curveBenchmarks.delete(key); this.curveBenchmarks.set(key, cached); return { ...cached } }
     const ctx = this.trialCtx({ capacity: 80 } as TrialDef)
     const a = analyze(doc, ctx)
     const hasRule = a.kind === 'generator' && a.cores.some(c => c.muls.some(h => ['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'].includes(h.rule)))
     const contribution = Math.max(0, a.total - analyze(plain, ctx).total)
     const share = a.total > 0 ? contribution / a.total : 0
-    return { contribution, share, total: a.total, eligible: hasRule && share >= 0.2 }
+    const quality = { contribution, share, total: a.total, eligible: hasRule && share >= 0.2 }
+    if (key.length * 2 <= 4_000_000) {
+      this.curveBenchmarks.set(key, quality); this.curveBenchmarkWeight += key.length * 2
+      while (this.curveBenchmarks.size > 256 || this.curveBenchmarkWeight > 4_000_000) {
+        const first = this.curveBenchmarks.keys().next().value!
+        this.curveBenchmarkWeight -= first.length * 2; this.curveBenchmarks.delete(first)
+      }
+    }
+    return { ...quality }
   }
   bestCurveP(): number {
     const key = `${this.designsKey()}|${this.state.ward}|${this.state.research.join(',')}`
@@ -1295,7 +1358,7 @@ export class Game {
     for (const id of this.state.designOrder) {
       const doc = this.state.designs[id].doc
       if (!this.documentAvailable(doc)) continue
-      const revision = `${this.state.designs[id].rev}|${this.referencedDesignKey(doc)}`
+      const revision = this.curveScoreKey(id)
       const cached = this.curveScores.get(id)
       if (cached?.key === revision) { best = Math.max(best, cached.q); continue }
       const quality = this.curveQuality(doc)
@@ -1353,6 +1416,10 @@ export class Game {
 
   /** Best quality P among saved designs of a kind, under the current context. */
   private qualityScores = new Map<string, { key: string; kind: SigilAnalysis['kind']; p: number }>()
+  rememberDesignQuality(id: string, key: string, kind: SigilAnalysis['kind'], p: number): boolean {
+    if (this.savedAnalysisKey(id) !== key || !Number.isFinite(p) || p < 0) return false
+    this.qualityScores.set(id, { key, kind, p }); return true
+  }
   designQuality(id: string): number {
     const d = this.state.designs[id]
     if (!d) return 0
@@ -1470,7 +1537,11 @@ export class Game {
     return available(doc, new Set())
   }
   submitTrial(id: string, doc: SigilDoc): boolean {
-    if (!this.trialOpen(id) || !this.documentAvailable(doc)) return false
+    if (!this.trialOpen(id)) return false
+    const t = R.trials.must(id), shapes = doc.shapes.filter(s => !s.guide)
+    // These violations are independent of analysis. Keep trialCheck's full diagnostic result.
+    if (t.prims && shapes.some(s => !t.prims!.includes(s.prim)) || t.maxShapes !== undefined && shapes.length > t.maxShapes) return false
+    if (!this.documentAvailable(doc)) return false
     const key = `${JSON.stringify(doc)}|${this.referencedDesignKey(doc)}`
     let rows = this.trialScores.get(doc)
     if (!rows) { rows = new Map(); this.trialScores.set(doc, rows) }
@@ -1507,6 +1578,7 @@ export class Game {
   }
 
   createDesign(name: string, doc: SigilDoc): string {
+    const preview = this.draftAnalysis(doc)
     const id = this.uid('d')
     const now = Date.now()
     this.state.designs[id] = { id, name, doc: clone(doc), rev: 1, history: [], created: now, updated: now }
@@ -1514,6 +1586,10 @@ export class Game {
     this.state.life.designsSaved++
     this.recordAction('design-create', { id, name, revision: 1, doc: this.state.designs[id].doc })
     this.invalidate('flow')
+    if (preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
+      this.rememberAnalysis(id, doc, preview, this.ctx(), this.designsKey())
+      if (preview.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id), q: preview.curveQuality.eligible ? preview.curveQuality.contribution : 0 })
+    }
     this.bus.emit('design:saved', { id, created: true })
     return id
   }
@@ -1521,6 +1597,7 @@ export class Game {
   saveDesign(id: string, doc: SigilDoc, name?: string): void {
     const d = this.state.designs[id]
     if (!d) return
+    const preview = this.draftAnalysis(doc, id)
     const changed = !sameDoc(d.doc, doc)
     this.dropAnalysis(id)
     d.history.unshift({ rev: d.rev, doc: d.doc, at: d.updated })
@@ -1532,6 +1609,10 @@ export class Game {
     this.state.life.designsSaved++
     if (changed) this.recordAction('design-save', { id, name: d.name, revision: d.rev, doc: d.doc })
     this.invalidate('flow')
+    if (preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
+      this.rememberAnalysis(id, doc, preview, this.ctx(), this.designsKey())
+      if (preview.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id), q: preview.curveQuality.eligible ? preview.curveQuality.contribution : 0 })
+    }
     this.pruneLinks()
     this.blueprintChanged()
     this.bus.emit('design:saved', { id, created: false })
@@ -1547,6 +1628,7 @@ export class Game {
     this.actionBatch(() => {
       const name = this.state.designs[id].name
       this.dropAnalysis(id)
+      this.curveScores.delete(id); this.qualityScores.delete(id); this.nestedScores.delete(id)
       delete this.state.designs[id]
       this.state.designOrder = this.state.designOrder.filter(x => x !== id)
       this.removeNodes(this.state.blueprint.nodes.filter(n => n.design === id).map(n => n.id))

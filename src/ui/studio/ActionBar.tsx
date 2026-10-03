@@ -13,6 +13,7 @@ import { sfx } from '../audio/sfx'
 import { designRate } from './metrics'
 import { useUI } from '../store'
 import { fmt } from '../../core/math/format'
+import { useDocumentAnalysis } from './useDocumentAnalysis'
 
 interface Variant { key: string; label: string; icon?: string; opts: Params; unlock?: () => boolean }
 
@@ -50,32 +51,32 @@ function applyAll(doc: SigilDoc, ids: string[], construct: string, opts: Params)
   return { doc: d, ids: made }
 }
 
+function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc; id?: string; before: SigilAnalysis }) {
+  const nf = useUI(s => s.settings.numberFormat), a = useDocumentAnalysis(game, doc, id)
+  if (!a) return <><div className="tip-title">{name}</div><div role="status">{t('analysis.updating')}</div></>
+  const rate = designRate(a), baseRate = designRate(before)
+  return <>
+    <div className="tip-title">{name}</div>
+    {a.kind === 'amplifier' ? <div className="mono">{fmtMul(before.m)} → {fmtMul(a.m)}</div>
+      : <div className="mono" style={{ color: rate.gt(baseRate.mul(1 + 1e-9)) ? 'var(--ok)' : rate.lt(baseRate.mul(1 - 1e-9)) ? 'var(--warn)' : undefined }}>{fmt(baseRate, nf, true)} → {fmt(rate, nf, true)} /s</div>}
+    <div className="dim mono">{t('studio.load')} {a.load.toFixed(2)} / {a.capacity.toFixed(0)}</div>
+  </>
+}
+
 export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
   const st = useEditorState()
-  const nf = useUI(s => s.settings.numberFormat)
   const [open, setOpen] = useState<string | null>(null)
   const { doc, selection } = st
   const shapes = doc.shapes.filter(s => selection.includes(s.id))
   if (!shapes.length) return null
 
-  const baseRate = designRate(analysis)
   const constructs = R.constructs.all().filter(c => game.isUnlocked('construct', c.id) && shapes.some(s => c.accepts(s, R.primitives.must(s.prim).family)))
   const bound = shapes.some(s => s.bind)
   const allGuide = shapes.every(s => s.guide)
 
   const deltaTip = (name: string, construct: string, opts: Params): ReactNode => {
     const r = applyAll(doc, selection, construct, opts)
-    const a = game.analyzeDoc(r.doc, st.designId)
-    const rate = designRate(a)
-    return (
-      <>
-        <div className="tip-title">{name}</div>
-        {a.kind === 'amplifier'
-          ? <div className="mono">{fmtMul(analysis.m)} → {fmtMul(a.m)}</div>
-          : <div className="mono" style={{ color: rate.gt(baseRate.mul(1 + 1e-9)) ? 'var(--ok)' : rate.lt(baseRate.mul(1 - 1e-9)) ? 'var(--warn)' : undefined }}>{fmt(baseRate, nf, true)} → {fmt(rate, nf, true)} /s</div>}
-        <div className="dim mono">{t('studio.load')} {a.load.toFixed(2)} / {a.capacity.toFixed(0)}</div>
-      </>
-    )
+    return <ConstructDelta name={name} doc={r.doc} id={st.designId} before={analysis} />
   }
   const preview = (construct: string, opts: Params) => {
     const r = applyAll(doc, selection, construct, opts)

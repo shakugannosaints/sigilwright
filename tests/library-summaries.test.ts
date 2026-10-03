@@ -22,6 +22,8 @@ describe('independent blueprint library summaries', () => {
     fill(cache,g)
     expect(g.analysisFor(first)).toBe(active)
     expect(cache.pending(g)).toEqual([])
+    const score = vi.spyOn(g, 'analysisFor')
+    g.bestDesignP(); expect(score).not.toHaveBeenCalled(); score.mockRestore()
     const a = cache.get(first)!
     expect(a.features.shapes[0]).toEqual({id:'s1',active:true})
     expect(Object.keys(a.features)).toEqual(['shapes'])

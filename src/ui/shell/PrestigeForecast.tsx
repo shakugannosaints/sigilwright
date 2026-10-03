@@ -6,10 +6,12 @@ import { game } from '../runtime'
 import { useUI } from '../store'
 import { Help } from '../kit/Tip'
 import { modValue } from '../../core/stats/stats'
+import { useRecoveryEstimate } from './useRecoveryEstimate'
 
 /** Shared live explanation beside buttons and inside their confirmation. */
 export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
-  const nf = useUI(s => s.settings.numberFormat), p = game.prestigePreview(layer)
+  const nf = useUI(s => s.settings.numberFormat), estimate = useRecoveryEstimate(game, layer), p = estimate.preview
+  if (!p) return <div className="rf-forecast dim" role="status">{t('analysis.updating')}{estimate.error && <button className="btn sm" onClick={estimate.retry}>{t('analysis.retry')}</button>}</div>
   // Resource growth has its own contribution; a production-only ratio would
   // misleadingly label a crown/dust/aether investment as ×1.
   const upgrade = p.target ? R.upgrades.get(p.target) : undefined
@@ -21,6 +23,8 @@ export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
   return <div className="rf-forecast dim">
     {p.rebuilding ? <div>{t('prestige.rebuild', { cost: fmt(p.targetCost, nf) })}</div> : p.target && <div>{t('prestige.target', { name: p.targets.map(id => t(R.upgrades.get(id)?.nameKey ?? id)).join(' + '), cost: fmt(p.targetCost, nf), m: fmtMul(multiplier) })}{effect}</div>}
     <div>{t('prestige.affordable', { n: p.affordable.length })} · {t('prestige.kept', { n: p.keptStars, r: p.researchKept })}</div>
-    <div>{Number.isFinite(p.recoverySeconds) ? t('prestige.recovery', { t: fmtDuration(p.recoverySeconds * 1000) }) : t('prestige.recovery.pending')}<Help>{t('prestige.recovery.help')}</Help></div>
+    <div>{estimate.seconds !== undefined && Number.isFinite(estimate.seconds) ? t('prestige.recovery', { t: fmtDuration(estimate.seconds * 1000) }) : t('prestige.recovery.pending')}<Help>{t('prestige.recovery.help')}</Help></div>
+    {estimate.pending && <div role="status">{t('analysis.updating')}</div>}
+    {estimate.error && <button className="btn sm" onClick={estimate.retry}>{t('analysis.retry')}</button>}
   </div>
 }

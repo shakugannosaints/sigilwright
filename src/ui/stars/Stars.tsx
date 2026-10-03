@@ -14,6 +14,7 @@ import { ascendManaCost } from '../../content/economy/chapter2'
 import type { StarSky } from '../../core/economy/types'
 import { requestReforge } from '../shell/reforge'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
+import { useCurveScores } from './useCurveScores'
 
 type Sky = StarSky
 const W = 1000, H = 600
@@ -237,6 +238,7 @@ export function Stars() {
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
+  const curves = useCurveScores(game)
   const skies = (['I', 'II', 'III', 'IV', 'V', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
   const pick = useUI(s => s.starSky)
   const work = skies.filter(k => k !== 'crown')
@@ -306,8 +308,13 @@ export function Stars() {
       </div>
       <div className="st-panels">
         <ReforgePanel />
-        {s.ward >= 2 && <AscendPanel />}
-        {s.ward >= 4 && <UnityPanel />}
+        {curves.pending ? <div className="panel" role="status" aria-busy="true">
+          {t('analysis.updating')}
+          {curves.error && <button className="btn sm" onClick={curves.retry}>{t('analysis.retry')}</button>}
+        </div> : <>
+          {s.ward >= 2 && <AscendPanel />}
+          {s.ward >= 4 && <UnityPanel />}
+        </>}
       </div>
     </div>
   )

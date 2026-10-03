@@ -1,0 +1,53 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { CurveScores } from '../src/ui/stars/curveScores'
+
+class FakeWorker {
+  static instances: FakeWorker[] = []
+  onmessage?: (event: { data: unknown }) => void
+  onerror?: () => void
+  postMessage = vi.fn()
+  terminate = vi.fn()
+  constructor() { FakeWorker.instances.push(this) }
+  emit(data: unknown) { this.onmessage?.({ data }) }
+}
+beforeEach(() => { vi.useFakeTimers(); FakeWorker.instances = []; vi.stubGlobal('Worker', FakeWorker) })
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
+const setup = () => {
+  const g = new Game(); g.state.ward = 4
+  const id = g.createDesign('circle', { nextSeq: 2, shapes: [{ id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .5 } }] })
+  return { g, id, cache: new CurveScores(g) }
+}
+
+it('shares a single in-flight job and adopts only current design revisions', () => {
+  const { g, id, cache } = setup()
+  cache.start(); cache.start()
+  expect(FakeWorker.instances).toHaveLength(1)
+  const worker = FakeWorker.instances[0], request = worker.postMessage.mock.calls[0][0].requests[0]
+  g.saveDesign(id, { nextSeq: 2, shapes: [{ id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .6 } }] })
+  worker.emit({ result: { ...request, q: 12 } })
+  expect(g.pendingCurveScores()).toHaveLength(1)
+  worker.emit({ done: true }); vi.runOnlyPendingTimers()
+  expect(FakeWorker.instances).toHaveLength(2)
+  const next = FakeWorker.instances[1], fresh = next.postMessage.mock.calls[0][0].requests[0]
+  next.emit({ result: { ...fresh, q: 0 } }); next.emit({ done: true })
+  expect(g.pendingCurveScores()).toEqual([])
+  cache.dispose()
+})
+
+it('ignores queued replies from a disposed game and supports timeout retry', () => {
+  const { g, cache } = setup()
+  cache.start()
+  const worker = FakeWorker.instances[0], request = worker.postMessage.mock.calls[0][0].requests[0]
+  cache.dispose(); worker.emit({ result: { ...request, q: 12 } }); worker.emit({ done: true })
+  vi.runOnlyPendingTimers()
+  expect(FakeWorker.instances).toHaveLength(1)
+  expect(g.pendingCurveScores()).toHaveLength(1)
+  cache.start(); vi.advanceTimersByTime(30000)
+  expect(cache.error).toBe(true)
+  expect(FakeWorker.instances[1].terminate).toHaveBeenCalled()
+  cache.retry(); expect(FakeWorker.instances).toHaveLength(3)
+  expect(cache.error).toBe(false)
+  cache.dispose()
+})

@@ -7,6 +7,7 @@ import type { SaveMode } from '../core/economy/speedrun'
 import { deserialize, serialize } from '../core/save/save'
 import { SaveSlots, guideSlotKey, isSaveSlotId, saveHeader, type SaveSlotId } from '../core/save/slots'
 import { setDesignLookup } from './sigil/render'
+import { curveScoresFor } from './stars/curveScores'
 
 const slots = new SaveSlots({
   getItem: key => localStorage.getItem(key),
@@ -37,6 +38,7 @@ const problems = validateRegistry()
 if (problems.length) console.warn('[registry]', problems)
 
 export let game = load()
+if (typeof Worker !== 'undefined') curveScoresFor(game).watch()
 setDesignLookup(id => game.state.designs[id]?.doc, () => game.designsKey())
 export const activeSaveSlot = () => slots.active
 export const saveSlotName = (id = slots.active) => slots.name(id)
@@ -81,7 +83,9 @@ const replaceListeners = new Set<Listener>()
 export const onGameReplaced = (fn: Listener) => { replaceListeners.add(fn); return () => replaceListeners.delete(fn) }
 
 function installGame(next: Game): void {
+  curveScoresFor(game).dispose()
   game = next
+  if (typeof Worker !== 'undefined') curveScoresFor(game).watch()
   loadBlocked = false
   last = performance.now()
   hiddenAt = typeof document !== 'undefined' && document.hidden ? Date.now() : 0

@@ -20,6 +20,7 @@ import { namedBonusText } from '../curio'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { GlobalBonuses } from './GlobalBonuses'
 import { designP } from '../../core/economy/game'
+import { useDocumentAnalysis } from './useDocumentAnalysis'
 
 const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
@@ -40,7 +41,8 @@ function SinceSave({ a }: { a: SigilAnalysis }) {
   const nf = useUI(s => s.settings.numberFormat)
   const designId = useStudio(s => s.designId)
   const trial = useStudio(s => s.trial)
-  const base = !trial && designId && game.state.designs[designId] ? game.analysisFor(designId) : undefined
+  const doc = designId ? game.state.designs[designId]?.doc : undefined
+  const base = useDocumentAnalysis(game, doc, designId, !trial && a.shapesTotal > 0)
   if (!base || a.shapesTotal === 0) return null
   const d = designDelta(base, a)
   if (d.same) return null
@@ -157,6 +159,33 @@ function Resonance() {
   )
 }
 
+function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters<typeof fmt>[1]> }) {
+  const [open, setOpen] = useState(false), [page, setPage] = useState(0)
+  const pages = Math.ceil(a.cores.length / 40), current = Math.min(page, Math.max(0, pages - 1))
+  return <details className="an-bonus-section" onToggle={e => {
+    if (e.target === e.currentTarget) setOpen(e.currentTarget.open)
+  }}>
+    <summary className="eyebrow an-eyebrow">{t('studio.geometry.coreBreakdown')}</summary>
+    {open && <>
+      {pages > 1 && <div className="an-bonus-sources">
+        <button className="btn sm" disabled={current === 0} onClick={() => setPage(current - 1)}>{t('studio.geometry.previousPage')}</button>
+        <span className="mono">{current + 1} / {pages}</span>
+        <button className="btn sm" disabled={current + 1 >= pages} onClick={() => setPage(current + 1)}>{t('studio.geometry.nextPage')}</button>
+      </div>}
+      {a.cores.slice(current * 40, (current + 1) * 40).map((c, i) => <details className="an-bonus" key={c.core.id}>
+        <summary><span>{t('studio.geometry.coreIndex', { n: current * 40 + i + 1, element: `res.${c.core.element}` })}</span><span className="mono">{fmtP(c.value * (c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1) * a.eta, nf)} P</span></summary>
+        <div className="an-bonus-sources">
+          <div><span>{t('studio.parameter.base')}</span><span className="mono">{fmt(c.core.base, nf)}</span></div>
+          {c.muls.map((m, j) => <div key={j}><span>{t(R.rules.must(m.rule).nameKey)}</span><span className="mono">{fmtMul(m.mul, nf)}</span></div>)}
+          <div><span>{t('studio.geometry.globalFactor')}</span><span className="mono">{fmtMul(c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1, nf)}</span></div>
+          <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
+        </div>
+        <p className="an-bonus-note"><GlossaryText>{t(c.core.kind === 'sub' ? 'studio.geometry.coreSub.help' : 'studio.geometry.coreBreakdown.help')}</GlossaryText></p>
+      </details>)}
+    </>}
+  </details>
+}
+
 export function AnalysisPanel({ analysis: a, pending = false }: { analysis: SigilAnalysis; pending?: boolean }) {
   const [tab, setTab] = useState<'sigil' | 'global'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
@@ -264,19 +293,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
               {a.kind === 'amplifier' && <div><span>{t('studio.geometry.weight')}</span><span className="mono">{fmt(a.weight, nf)}</span></div>}
             </div>
           </details>
-          {a.kind === 'generator' && a.cores.length > 0 && <details className="an-bonus-section">
-            <summary className="eyebrow an-eyebrow">{t('studio.geometry.coreBreakdown')}</summary>
-            {a.cores.map((c, i) => <details className="an-bonus" key={c.core.id}>
-              <summary><span>{t('studio.geometry.coreIndex', { n: i + 1, element: `res.${c.core.element}` })}</span><span className="mono">{fmtP(c.value * (c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1) * a.eta, nf)} P</span></summary>
-              <div className="an-bonus-sources">
-                <div><span>{t('studio.parameter.base')}</span><span className="mono">{fmt(c.core.base, nf)}</span></div>
-                {c.muls.map((m, j) => <div key={j}><span>{t(R.rules.must(m.rule).nameKey)}</span><span className="mono">{fmtMul(m.mul, nf)}</span></div>)}
-                <div><span>{t('studio.geometry.globalFactor')}</span><span className="mono">{fmtMul(c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1, nf)}</span></div>
-                <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
-              </div>
-              <p className="an-bonus-note"><GlossaryText>{t(c.core.kind === 'sub' ? 'studio.geometry.coreSub.help' : 'studio.geometry.coreBreakdown.help')}</GlossaryText></p>
-            </details>)}
-          </details>}
+          {a.kind === 'generator' && a.cores.length > 0 && <CoreBreakdown a={a} nf={nf} />}
           {a.kind === 'amplifier' && a.factors && <details className="an-bonus-section">
             <summary className="eyebrow an-eyebrow">{t('studio.geometry.ampBreakdown')}</summary>
             <div className="an-bonus-sources">

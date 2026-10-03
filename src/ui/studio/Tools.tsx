@@ -17,6 +17,7 @@ import { sfx } from '../audio/sfx'
 import { SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
 import { numberFormat, useUI } from '../store'
+import { summariesFor } from '../blueprint/librarySummaries'
 import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
@@ -233,8 +234,9 @@ function CurvePicker({ prim, inline, onPick }: { prim: string; inline?: boolean;
 
 /** Saved generator designs that can be embedded in the design being edited. */
 export function embeddable(selfId?: string): { id: string; did: number; name: string }[] {
+  const cache = summariesFor(game), context = game.geometryContextKey()
   return game.state.designOrder
-    .filter(id => id !== selfId && game.state.designs[id] && game.analysisFor(id)?.kind === 'generator')
+    .filter(id => id !== selfId && cache.current(game, id, context)?.kind === 'generator')
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 
@@ -290,15 +292,15 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
   }, [inline, list.length, mobile, scale])
   return (
     <div ref={ref} className={inline ? 'tool-pop-row sub-pick' : 'tool-pop panel sub-pick'}>
-      {list.length === 0 && <span className="sub-pick-empty dim">{t('studio.sub.empty')}</span>}
+      {list.length === 0 && <span className="sub-pick-empty dim">{t(summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
       {list.map(d => {
-        const a = game.analysisFor(d.id)
+        const a = summariesFor(game).get(d.id)
         return (
           <button key={d.id} className={`sub-pick-row ${st.subDid === d.did ? 'on' : ''}`}
             onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
             <SigilThumb doc={game.state.designs[d.id].doc} analysis={a} size={30} />
             <span className="sub-pick-name">{d.name}</span>
-            <span className="mono dim">{fmtRate(a?.total ?? 0, numberFormat())}</span>
+            <span className="mono dim">{fmtRate(a ? Object.values(a.output).reduce((n, v) => n + v, 0) : 0, numberFormat())}</span>
           </button>
         )
       })}
@@ -400,7 +402,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
       selection: st.selection,
       unlocked: (k, id) => game.isUnlocked(k, id),
       num: s => tryEvaluate(s),
-      canEmbed: did => embeddable(st.designId).some(d => d.did === did),
+      canEmbed: did => `d${did}` !== st.designId && game.analysisFor(`d${did}`)?.kind === 'generator',
       runTestCode: code => {
         if (!executeTestCode(game, code)) return false
         saveNow()

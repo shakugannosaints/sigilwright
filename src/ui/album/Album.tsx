@@ -1,9 +1,9 @@
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
-import { designP } from '../../core/economy/game'
+import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { albumCheck, albumMul, albumNextStage, albumSlot, albumSlotsOpen, albumThreshold, endingReached, enshrine, graduationCount, GRADUATION_TASKS, unenshrine } from '../../content/economy/chapter6'
 import { BAL } from '../../content/economy/balance'
 import { t } from '../../i18n'
@@ -41,17 +41,11 @@ export function Album() {
   const task = GRADUATION_TASKS[slot]
   const taskName = (i: number) => t(GRADUATION_TASKS[i] ? `album.task.${GRADUATION_TASKS[i].id}` : 'album.task.free')
   const legacy = album.filter(e => e.slot === undefined)
-  // Economic purchases refresh the screen but do not change geometric quality.
-  // Keep scalar catalog rows so a large library cannot evict the bounded engine
-  // cache and reanalyse every drawing twice on each resource update.
-  const ctx = game.ctx()
-  const geometryKey = JSON.stringify([game.designsKey(), ctx.wardTier, ctx.capacity, ctx.precision,
-    ctx.symCap, ctx.junctionCap, ctx.ins, game.stats.get('sub.depth'), game.state.rules,
-    game.stats.modifiers().filter(m => m.stat.startsWith('tune.'))])
-  const gens = useMemo(() => game.state.designOrder.flatMap(id => {
-    const a = game.analysisFor(id)
-    return a?.kind === 'generator' ? [{ id, P: designP(a) }] : []
-  }), [game, geometryKey])
+  const summaries = useLibrarySummaries(game)
+  const gens = game.state.designOrder.flatMap(id => {
+    const a = summaries.cache.get(id)
+    return a?.kind === 'generator' ? [{ id, P: a.P, analysis: a }] : []
+  })
   const check = pick ? albumCheck(game, pick, slot) : null
   const opened = album.find(e => e.id === open)
   const savedCheck = opened?.slot !== undefined && opened.slot < GRADUATION_TASKS.length && (opened.stage ?? 3) < 3
@@ -161,14 +155,16 @@ export function Album() {
         ) : (
           <>
             <div className="al-label">{t('album.pick')}</div>
-            <div className="al-list">
-              {gens.length === 0 && <div className="an-sub"><GlossaryText>{t('album.empty')}</GlossaryText></div>}
-              {gens.map(({ id, P }) => {
+            <div className="al-list" aria-busy={summaries.pending}>
+              {summaries.pending && <div className="an-sub" role="status">{t('analysis.updating')}</div>}
+              {summaries.error && <button className="btn sm" onClick={summaries.retry}>{t('analysis.retry')}</button>}
+              {!summaries.pending && gens.length === 0 && <div className="an-sub"><GlossaryText>{t('album.empty')}</GlossaryText></div>}
+              {gens.map(({ id, P, analysis }) => {
                 const d = game.state.designs[id]
                 const inAlbum = album.some(e => e.did === id)
                 return (
                   <button key={id} className={`al-row ${pick === id ? 'on' : ''}`} onClick={() => setPick(pick === id ? null : id)}>
-                    <SigilThumb doc={d.doc} size={34} ward={false} />
+                    <SigilThumb doc={d.doc} analysis={analysis} size={34} ward={false} />
                     <span className="al-row-name">{d.name}</span>
                     {inAlbum && <Icon name="album" size={12} />}
                     <span className="spacer" />

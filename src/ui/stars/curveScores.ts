@@ -1,0 +1,81 @@
+import type { Game, CurveScoreResult } from '../../core/economy/game'
+import { analysisSnapshot } from '../sigil/analysisSnapshot'
+
+/** One job per Game, shared by views and confirmations. Only scalar facts enter the main Game. */
+export class CurveScores {
+  private listeners = new Set<() => void>()
+  private worker?: Worker
+  private timer?: ReturnType<typeof setTimeout>
+  private busy = false
+  private revision = 0
+  private generation = 0
+  private off?: () => void
+  error = false
+  constructor(private g: Game) {}
+  subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener) } }
+  snapshot = () => this.revision
+  private changed() { this.revision++; for (const listener of this.listeners) listener() }
+  pending() { return this.g.state.ward >= 4 && this.g.pendingCurveScores().length > 0 }
+  start = () => {
+    if (this.busy || this.error || !this.pending()) return
+    const requests = this.g.pendingCurveScores()
+    const generation = ++this.generation
+    this.busy = true
+    const finish = () => {
+      if (generation !== this.generation) return
+      clearTimeout(this.timer); this.worker?.terminate(); this.worker = undefined; this.busy = false
+      this.changed()
+      // Edits made while running invalidate individual replies and become the next bounded job.
+      if (!this.error) this.timer = setTimeout(this.start, 0)
+    }
+    const fail = () => { if (generation === this.generation) { this.error = true; finish() } }
+    if (typeof Worker !== 'undefined') {
+      try {
+        this.worker = new Worker(new URL('./curve.worker.ts', import.meta.url), { type: 'module' })
+        this.worker.onmessage = ({ data }: MessageEvent<{ result?: CurveScoreResult; done?: boolean; error?: string }>) => {
+          if (generation !== this.generation) return
+          clearTimeout(this.timer)
+          if (data.error) { fail(); return }
+          if (data.result) { this.g.rememberCurveScore(data.result); this.changed() }
+          if (data.done) finish()
+          else this.timer = setTimeout(fail, 30000)
+        }
+        this.worker.onerror = fail
+        this.timer = setTimeout(fail, 30000)
+        this.worker.postMessage({ snapshot: analysisSnapshot(this.g), requests })
+      } catch { fail() }
+    } else {
+      let i = 0
+      const next = () => {
+        if (generation !== this.generation) return
+        try {
+          const request = requests[i++], d = this.g.state.designs[request.id]
+          if (d && this.g.curveScoreKey(request.id) === request.key) {
+            const q = this.g.curveQuality(d.doc)
+            this.g.rememberCurveScore({ ...request, q: q.eligible ? q.contribution : 0 })
+          }
+          this.changed()
+          if (i < requests.length) this.timer = setTimeout(next, 0)
+          else finish()
+        } catch { fail() }
+      }
+      this.timer = setTimeout(next, 0)
+    }
+  }
+  retry = () => { this.error = false; this.changed(); this.start() }
+  watch() {
+    this.off ??= this.g.bus.on('change', () => {
+      // Notifications can fire during an API mutation; take the snapshot after it finishes.
+      if (!this.busy) { clearTimeout(this.timer); this.timer = setTimeout(this.start, 0) }
+      this.changed()
+    })
+    this.timer = setTimeout(this.start, 0)
+  }
+  dispose() { this.generation++; clearTimeout(this.timer); this.worker?.terminate(); this.worker = undefined; this.busy = false; this.error = false; this.off?.(); this.off = undefined }
+}
+const caches = new WeakMap<Game, CurveScores>()
+export function curveScoresFor(g: Game): CurveScores {
+  let cache = caches.get(g)
+  if (!cache) { cache = new CurveScores(g); caches.set(g, cache) }
+  return cache
+}

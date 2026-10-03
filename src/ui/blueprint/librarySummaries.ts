@@ -20,8 +20,13 @@ export class LibrarySummaries {
     })
   }
   get(id: string): LibraryAnalysis | undefined { return this.entries.get(id)?.analysis }
+  current(g: Game, id: string, context = g.geometryContextKey()): LibraryAnalysis | undefined {
+    const entry = this.entries.get(id)
+    return g.state.designs[id] && entry?.key === this.key(g, id, context) ? entry.analysis : undefined
+  }
   accept(g: Game, result: SummaryResult): boolean {
     if (!g.state.designs[result.id] || this.key(g, result.id) !== result.key) return false
+    g.rememberDesignQuality(result.id, g.savedAnalysisKey(result.id)!, result.analysis.kind, result.analysis.P)
     this.entries.set(result.id, result); return true
   }
 }

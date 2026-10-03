@@ -16,6 +16,7 @@ import { sfx } from '../audio/sfx'
 import { SaveSlotsPanel } from './SaveSlots'
 import { SpeedrunPanel } from './Speedrun'
 import { PrestigeForecast } from './PrestigeForecast'
+import { useCurveScores } from '../stars/useCurveScores'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
@@ -262,9 +263,10 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   const [quiet, setQuiet] = useState(false)
   const setSettings = useUI(x => x.setSettings)
   const nf = useUI(x => x.settings.numberFormat)
-  const preview = m.prestige ? game.prestigePreview(m.prestige) : undefined
+  const curves = useCurveScores(game, !!m.prestige)
+  const preview = m.prestige && !curves.pending ? game.prestigePreview(m.prestige, { recovery: false }) : undefined
   const params = preview ? { ...m.params, n: fmt(preview.gain, nf) } : m.params
-  const can = !m.prestige || (m.prestige === 'reforge' ? game.canReforge() : m.prestige === 'ascend' ? game.canAscend() : game.canUnify())
+  const can = !m.prestige || !curves.pending && (m.prestige === 'reforge' ? game.canReforge() : m.prestige === 'ascend' ? game.canAscend() : game.canUnify())
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
       <p className="confirm-body"><GlossaryText>{t(m.bodyKey, params)}</GlossaryText></p>
