@@ -1,0 +1,37 @@
+import type { Game } from '../../core/economy/game'
+import { libraryAnalysis, type LibraryAnalysis } from '../sigil/presentation'
+
+export interface SummaryRequest { id: string; key: string }
+export interface SummaryResult extends SummaryRequest { analysis: LibraryAnalysis }
+
+/** One compact entry per saved design. Full production analyses are never inserted or evicted. */
+export class LibrarySummaries {
+  private entries = new Map<string, SummaryResult>()
+  key(g: Game, id: string, context = g.geometryContextKey()): string {
+    const d = g.state.designs[id]
+    return `${context}|${d.rev}|${g.referencedDesignKey(d.doc)}`
+  }
+  pending(g: Game): SummaryRequest[] {
+    const context = g.geometryContextKey(), live = new Set(g.state.designOrder)
+    for (const id of this.entries.keys()) if (!live.has(id)) this.entries.delete(id)
+    return g.state.designOrder.filter(id => g.state.designs[id]).flatMap(id => {
+      const key = this.key(g, id, context)
+      return this.entries.get(id)?.key === key ? [] : [{ id, key }]
+    })
+  }
+  get(id: string): LibraryAnalysis | undefined { return this.entries.get(id)?.analysis }
+  accept(g: Game, result: SummaryResult): boolean {
+    if (!g.state.designs[result.id] || this.key(g, result.id) !== result.key) return false
+    this.entries.set(result.id, result); return true
+  }
+}
+
+export function computeSummary(g: Game, request: SummaryRequest): SummaryResult {
+  return { ...request, analysis: libraryAnalysis(g.analyzeDoc(g.state.designs[request.id].doc, request.id)) }
+}
+const caches = new WeakMap<Game, LibrarySummaries>()
+export function summariesFor(g: Game): LibrarySummaries {
+  let cache = caches.get(g)
+  if (!cache) { cache = new LibrarySummaries(); caches.set(g, cache) }
+  return cache
+}

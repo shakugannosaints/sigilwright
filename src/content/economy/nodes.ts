@@ -1,5 +1,5 @@
 import { defineNodeType, R } from '../../core/registry'
-import { ELEMENTS, type ElementId } from '../../core/sigil/types'
+import { ELEMENTS, type ElementId, type SigilAnalysis } from '../../core/sigil/types'
 import { compact, plus, times, scaleFlow, zeroFlow, type FlowAmount, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
 import Decimal from 'break_eternity.js'
 import type { NodeEnv } from '../../core/economy/types'
@@ -20,7 +20,7 @@ export const unitTotal = (f: Flow, env: NodeEnv): FlowAmount => plus(ELEMENTS.re
   env.aetherUnit ? compact(env.aetherUnit.mul(f.aether).div(env.unit)) : times(f.aether, env.inv))
 
 /** Generator rate: per-element P × logarithmic four-element resonance × economy multipliers. */
-export function generatorRates(env: NodeEnv): Flow {
+export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> }): Flow {
   const a = env.analysis
   const out = zeroFlow()
   if (!a || a.kind !== 'generator') return out

@@ -5,7 +5,8 @@ import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { TiledNested } from './TiledNested'
 import { expandedPaths, SMALL_VECTOR_PATHS, type PaintDefinition, type PaintPath, type PaintPlan, type PaintView } from './tile-plan'
 import { R } from '../../core/registry'
-import { ELEMENTS, type Curve, type FeatureShape, type ShapeDef, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
+import { ELEMENTS, type Curve, type ShapeDef, type SigilDoc } from '../../core/sigil/types'
+import type { ThumbnailAnalysis } from './presentation'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 import { buildNestedDrawing, type NestedUse } from './nested'
 import { bitmapIdentity, cachedBitmap, keepBitmap, nestedBitmaps, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
@@ -229,7 +230,7 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
 
 export interface SigilThumbProps {
   doc: SigilDoc
-  analysis?: SigilAnalysis
+  analysis?: ThumbnailAnalysis
   size?: number
   ward?: boolean
   glow?: boolean
@@ -247,7 +248,7 @@ export interface SigilThumbProps {
 export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent }: SigilThumbProps) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
-    const m = new Map<string, FeatureShape>()
+    const m = new Map<string, { id: string; active: boolean }>()
     if (analysis) for (const s of analysis.features.shapes) m.set(s.id, s)
     return m
   }, [analysis])

@@ -15,6 +15,7 @@ import { useGameChange, useTicker, useUI, type BuyQty } from '../store'
 import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
 import { ELEMENTS } from '../../core/sigil/types'
 import { defaultLibraryQuery, queryLibrary, type LibraryQuery } from './libraryQuery'
+import { useLibrarySummaries } from './useLibrarySummaries'
 import { Icon } from '../kit/Icon'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
@@ -34,10 +35,11 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const mobile = useDevice(d => d.mobile)
   const query = useUI(s => s.libraryQuery)
   const setQuery = useUI(s => s.setLibraryQuery)
+  const summaries = useLibrarySummaries(game)
   const entries = game.state.designOrder.flatMap(id => {
     const design = game.state.designs[id]
     if (!design) return []
-    const analysis = game.analysisFor(id)
+    const analysis = summaries.cache.get(id)
     const rates = analysis?.kind === 'generator' ? designRates(analysis) : undefined
     const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
     return [{ id, design, analysis, rate, rates }]
@@ -45,9 +47,10 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const rows = queryLibrary(entries, query)
   const filtered = query.kind !== 'all' || query.elements.length > 0 || query.sort !== 'saved'
   return (
-    <aside className="bp-library panel">
+    <aside className="bp-library panel" aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}>
       <div className="panel-title">
         <span>{t('bp.library')}</span>
+        {summaries.error ? <button className="btn sm" onClick={summaries.retry}>重试列表分析</button> : summaries.pending && <span className="dim" style={{fontSize:11}}>更新中…</span>}
         <span className="spacer" />
         <Tip content={<TipBody title={t('bp.slots')} body={t('bp.slots.help')} />}>
           <span className={`chip ${used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used}/{max}</span></span>
@@ -115,7 +118,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
                 ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); setRenaming(id) }}>{d.name}</span>}
                 <span className="lib-sub mono">
-                  {a?.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
+                  {!a ? '…' : a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
               </div>
