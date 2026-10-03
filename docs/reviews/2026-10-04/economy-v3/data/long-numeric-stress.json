@@ -1,0 +1,103 @@
+{
+  "boundary": "Synthetic numeric stress; injected permanent investment, no timing acceptance.",
+  "simulatedSeconds": 315360000,
+  "simulatedYears": 10,
+  "partitions": 120,
+  "wallSeconds": 0.08922659999999996,
+  "queuedLevels": 800,
+  "resourceRows": [
+    {
+      "currency": "mana",
+      "whole": "4.426853334051298e1204316",
+      "split": "4.426853336424589e1204316",
+      "relative": 5.361122657065549e-10
+    },
+    {
+      "currency": "fire",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "earth",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "water",
+      "whole": "3.8739407980358522e1204314",
+      "split": "3.87394080011272e1204314",
+      "relative": 5.361122657065549e-10
+    },
+    {
+      "currency": "wind",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "insight",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "stardust",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "steam",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "magma",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "thunder",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "dust",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "crown",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "aether",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    },
+    {
+      "currency": "seal",
+      "whole": "0",
+      "split": "0",
+      "relative": 0
+    }
+  ],
+  "zeroTimeStable": true,
+  "saveIdempotent": true,
+  "sourceHashes": {
+    "src/core/economy/game.ts": "a53b8b6121a996391d8805b37b6072f221cd94cfb173619178b11bdd0e9627ec",
+    "src/core/economy/cost.ts": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+    "src/core/graph/types.ts": "9e148674924a4966fc1d8b4b8f236b168f656ba0c4cda54177fc712b72513190",
+    "src/content/economy/nodes.ts": "69d5f9c7a9094c55322fd13e89497bf7982a153cd6bc550a112c552adcd914a7",
+    "tools/audits/v3-long-stress.mjs": "a428b028cf6fe506ed26c578ac66ca4cbec8e4bfc448a5b4ea917c5386aa06fd"
+  }
+}

@@ -430,8 +430,8 @@ export class Game {
 
   // ── Flow ────────────────────────────────────────────────────
   /**
-   * Flow unit: blueprint flows carry element channels in multiples of this (output.mul × the largest
-   * element multiplier), so the per-node plain numbers stay small at any magnitude. See NodeEnv.unit.
+   * Ordinary flow uses output.mul × the largest element multiplier as its unit.
+   * Multiple exponent layers use raw Decimal channels to preserve smaller resources.
    */
   flowUnit(): { unit: Decimal; aetherUnit: Decimal; inv: number } {
     const st = this.stats
