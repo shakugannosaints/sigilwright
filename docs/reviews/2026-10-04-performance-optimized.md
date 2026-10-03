@@ -34,11 +34,23 @@
 
 界面夹具初始状态构造仍有约 0.2–0.6 秒任务，不把它当成页面切换耗时。另一会话同期运行校准，原始绝对耗时与 CPU 冷计算不能用于严格跨版本比较。
 
-保存复测的旧页面曾出现 1.2–2.4 秒长任务；重新加载的两次保存复测未再出现，其中一次时钟运行至 172 秒，保存修订为 2。后续高亮压力测试再次捕捉到秒级任务：高亮圆节点和折叠状态下仍创建的数千个阵核明细均已处理。最终单页高亮／放大／分页复测仍记录到约 946 ms 的一次长任务，未能从 Game 方法计时定位来源；保留原始记录，不宣称所有主线程停顿已消除。阵核明细折叠时为 0 行，展开及翻页均为 40 行，第二页从第 41 个阵核开始。
+保存复测的旧页面曾出现 1.2–2.4 秒长任务；重新加载的两次保存复测未再出现，其中一次时钟运行至 172 秒，保存修订为 2。后续高亮压力测试再次捕捉到秒级任务：高亮圆节点和折叠状态下仍创建的数千个阵核明细均已处理。最终单页高亮／放大／分页复测仍记录到约 946 ms 的一次长任务，当时未能从 Game 方法计时定位来源；后续归因见下节。阵核明细折叠时为 0 行，展开及翻页均为 40 行，第二页从第 41 个阵核开始。
 
 阶段性的核心模块测量中，普通九份法阵重复分析约从 110 ms 降到 22 ms，.003 精度重复分析约从 1,867 ms 降到 979 ms；冷精细分析仍约 2.5 秒。主要交互改善来自避免同步全库扫描、复用已完成分析及后台处理，而不是承诺所有冷计算都已变快。
 
 原始只读证据保存在 `F:/temp/codex/sigilwright-performance-audit-20261004/`：`report.md`、`result.json`、`followup.json`、`browser-result.json`。优化后的证据为 `browser-optimized-201.json`、`browser-optimized-save.json`、`browser-optimized-save-longtasks.json`、`browser-highlight-before.json`、`browser-highlight-after.json`、`album-optimized.png`、`studio-optimized.png`。`result-optimized.json` / `followup-optimized.json` 是实施期间的采样，不能当作最终提交的严格冷启动对比。原法阵和四／九份夹具，以及临时浏览器服务器脚本也在该目录。
+
+## 946 ms 长任务归因复查
+
+在同一 1224 图元／.003 精度夹具中启用浏览器 Long Animation Frame 归因和 JavaScript Self-Profiling，复现到 1002 ms 长任务。任务发生在后台分析消息接纳之后、点击高亮和放大之前：调用链是 React 开发版 `performWorkUntilDeadline → flushPassiveEffects → commitPassiveMountOnFiber → logComponentRender → addObjectDiffToProperties`，不是 Game 数值结算或绘图 Worker。采样中可见的 47 个 JavaScript 栈均落在 React 性能日志链上；React 组件渲染本身的计时明显短于这项任务。
+
+去掉夹具显式 `<Profiler>` 后再次复现 980 ms，排除了该测试组件的影响。临时包装 `performance.measure` 捕捉到规则明细 `Line` 的调试记录：`detail.devtools.properties` 有 **1,019,037 项**，单次原生 `performance.measure` 就耗时 **456.9 ms**，其余主要是日志属性差异的递归构造。该组件接收完整 `AnalysisLine`（包含高亮图元和交点数组），后台结果替换对象后，开发版会递归生成属性差异及浏览器调试轨道记录。相关实现位于安装版本的 `react-dom_client.js`：`logComponentRender`、`addObjectDiffToProperties`；普通 `react-dom-client.production.js` 不包含这两个函数。
+
+使用相同夹具、相同 Game 和 UI 源码生成独立 Vite 生产构建，再执行工坊打开、高亮、中心放大、编辑和保存。运行至 47 秒，实际保存修订 1 → 2、按钮显示已保存。记录到的长任务为 133、69、81、98、117、185、123 ms，未复现接近 1 秒的任务。按钮事件分别约 62.5、6.3、0.4、18.2、2.8 ms；仍是事件处理计时，不代表冷分析已完成或稳定帧率。
+
+结论：先前残留的约 0.95 秒任务已经定位为 **React 开发版性能日志生成开销**。生产版本没有这条调试路径，本轮不改游戏计算、不关闭正式分析、不修改 React 依赖或全局性能 API。压力验收应优先复测生产构建，开发服务器结果要注明环境；生产复测仍有百毫秒级分析结果接纳开销，不能据此承诺零卡顿。
+
+证据位于上述临时目录：`longtask-attribution.json`（含采样栈）、`longtask-attribution-dev-no-profiler.json`（含 Line 日志计时）、`longtask-attribution-production.json`（生产构建完整复测）；临时夹具、构建和服务脚本一并保留。没有修改生产源文件。
 
 ## 验证与边界
 
