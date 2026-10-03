@@ -1,0 +1,96 @@
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { createHash } from 'node:crypto'
+import { describe, expect, it } from 'vitest'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { deserialize } from '../src/core/save/save'
+import { ELEMENTS, type SigilAnalysis } from '../src/core/sigil/types'
+import { BAL } from '../src/content/economy/balance'
+import { Decimal, amplify, independentProduction, physicalGenerator, fastestPlan, fireStack, circleAmp, manualWorks, installManualLey } from '../tools/audits/manual-economy-model'
+import { albumMethodShare, GRADUATION_TASKS } from '../src/content/economy/chapter6'
+import { concurrences, yantraOf } from '../src/content/rules/chapter6'
+
+const directory = new URL('../docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/', import.meta.url)
+const read = (name: string) => gunzipSync(readFileSync(new URL(`${name}.txt.gz`, directory))).toString()
+const load = (name: string) => new Game(deserialize(read(name)))
+const phases = ['ward1', 'before-reforge', 'before-ward2', 'ward2', 'before-ascend', 'before-ward3', 'ward3',
+  'before-ward4', 'ward4', 'before-unify', 'before-ward5', 'ward5', 'before-ward6', 'ward6-entry', 'ward6', 'final']
+
+describe('independent hand-designed economy audit', () => {
+  it.each(phases)('recomputes the untouched checkpoint %s without the flow solver', name => {
+    const g = load(name), expected = g.produce, actual = independentProduction(g)
+    for (const id of new Set([...Object.keys(expected), ...Object.keys(actual)])) {
+      const a = expected[id] ?? new Decimal(0), b = actual[id] ?? new Decimal(0)
+      expect(a.sub(b).abs().div(a.abs().max(1)).toNumber(), id).toBeLessThan(1e-8)
+    }
+  })
+  it('charges a single amplifier budget for the sum of ordinary and aether input', () => {
+    const g = new Game(), a = { T: 100, m: 4 } as SigilAnalysis
+    const f = Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(e === 'fire' || e === 'aether' ? 150 : 0)]))
+    const out = amplify(g, f, a)
+    expect(out.capacity.toNumber()).toBe(100)
+    expect(out.multiplier.toNumber()).toBe(2)
+    expect(out.flow.fire.toNumber()).toBe(300); expect(out.flow.aether.toNumber()).toBe(300)
+    f.fire = new Decimal(10); f.aether = new Decimal(10)
+    expect(amplify(g, f, a).multiplier.toNumber()).toBe(4)
+    f.fire = f.aether = new Decimal(0)
+    expect(amplify(g, f, a).multiplier.toNumber()).toBe(1)
+  })
+  it('balances two prices by independent income times rather than comparing currencies', () => {
+    const g = load('before-reforge'), main = g.analyzeDoc(fireStack(3)), f = physicalGenerator(g, main)
+    const plan = fastestPlan(g, main, undefined, [], { mana: new Decimal(1000), insight: new Decimal(500) }, false, 1)
+    const full = Object.values(f).reduce((s, x) => s.add(x), new Decimal(0)).mul(g.slotsMax())
+    const M = full.mul(g.stats.getD('condense.mul'))
+    const kinds = Object.values(f).filter(x=>x.gt(1e-9)).length
+    const I = full.mul(BAL.altar.ratio * (1 + BAL.altar.perKind * (kinds - 1))).mul(g.stats.getD('insight.mul'))
+    const expected = new Decimal(1000).div(M).add(new Decimal(500).div(I)).toNumber()
+    expect(plan.seconds).toBeCloseTo(expected, 10)
+    expect(1000 / plan.rates.mana.toNumber()).toBeCloseTo(500 / plan.rates.insight.toNumber(), 10)
+  })
+  it('uses a circle count at the effective capacity peak, not an unbounded exponential', () => {
+    const g = load('before-ward3'), C = Math.floor(g.ctx().capacity)
+    const [below, at, over] = [C - 1, C, C + 1].map(n => g.analyzeDoc(circleAmp(n)))
+    expect(at.m).toBeGreaterThan(below.m); expect(at.m).toBeGreaterThan(over.m)
+    expect(at.load).toBe(C); expect(over.eta).toBeLessThan(1)
+  })
+  it('can devote every slot to aether once the insight stock covers the target', () => {
+    const g = load('ward6-entry'), main = g.analyzeDoc(fireStack(5))
+    const ether = g.analysisFor('el-aether')!, amp = g.analyzeDoc(circleAmp(32, 24))
+    const p = fastestPlan(g, main, ether, [{ name: '32 circles', a: amp }], {
+      insight: new Decimal('1e200'), aether: new Decimal('1e82'),
+    }, true)
+    expect(p.p.main).toBe(0); expect(p.p.aether).toBe(1)
+    expect(p.p.aetherAmps).toBe(g.slotsMax() - 1)
+  })
+  it('checks seven distinct hand-built methods, including actual triple intersections', () => {
+    const g = load('ward6-entry'); expect(g.research('r.itri')).toBe(true)
+    const works = manualWorks(g)
+    for (let pass = 0; pass < 3; pass++) for (const w of works) g.notice(g.analyzeDoc(w.doc))
+    for (const id of ['r.d.concur', 'r.d.coaxis']) while (!g.researchMaxed(id)) expect(g.research(id)).toBe(true)
+    for (const [slot, w] of works.entries()) {
+      const a = g.analyzeDoc(w.doc), P = a.ins?.raw.total ?? a.total
+      expect(P, w.name).toBeGreaterThanOrEqual(BAL.ch6.album.graduationP[slot])
+      expect(albumMethodShare(a, GRADUATION_TASKS[slot].rules), w.name).toBeGreaterThanOrEqual(.15)
+      expect(w.doc.shapes.every(s=>g.isUnlocked('prim',s.prim))).toBe(true)
+    }
+    const a = g.analyzeDoc(works[6].doc)
+    expect(concurrences(a.features).points.length).toBeGreaterThanOrEqual(18)
+    expect(yantraOf(a.features)?.length).toBe(9)
+  })
+  it('counts co-located production as one site on the 25-site ley grid', () => {
+    const g = load('before-ward6'), previous = JSON.stringify(g.state.upgrades)
+    const ley = installManualLey(g)!
+    expect(ley.model.points).toHaveLength(25)
+    expect(ley.model.active).toHaveLength(12)
+    expect(ley.named).toContain('pappus')
+    expect(JSON.stringify(g.state.upgrades)).toBe(previous)
+    expect(new Set(g.state.blueprint.nodes.map(n=>n.id)).size).toBe(g.state.blueprint.nodes.length)
+  })
+  it('preserves the actual simulation chapter VI entry instead of the UI seed', () => {
+    const data = read('ward6-entry'), g = load('ward6-entry')
+    expect(createHash('sha256').update(data).digest('hex')).toBe('0e024fb5c44489469c80857d2cce66c3bcc24b9e59edfef43100aa8704949dc2')
+    expect(g.state.life.playTime / 3600).toBe(129.2)
+    expect(g.state.album).toHaveLength(0)
+  })
+})
