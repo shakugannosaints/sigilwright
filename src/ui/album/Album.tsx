@@ -54,20 +54,23 @@ export function Album() {
   }), [game, geometryKey])
   const check = pick ? albumCheck(game, pick, slot) : null
   const opened = album.find(e => e.id === open)
+  const savedCheck = opened?.slot !== undefined && opened.slot < GRADUATION_TASKS.length && (opened.stage ?? 3) < 3
+    ? albumCheck(game, opened.did, opened.slot) : null
   const mul = albumMul(album)
-  const doEnshrine = () => {
-    if (!pick) return
-    const name = game.state.designs[pick]?.name ?? ''
-    if (enshrine(game, pick, slot)) {
+  const doEnshrine = (did = pick, targetSlot = slot) => {
+    if (!did) return
+    const name = game.state.designs[did]?.name ?? ''
+    if (enshrine(game, did, targetSlot)) {
       saveNow()
       sfx('star')
       // The rite shows the newest entry (a replaced slot keeps its id).
-      const e = game.state.album.find(x => x.did === pick && Math.abs(x.at - game.state.life.playTime) < 1) ?? game.state.album[game.state.album.length - 1]
+      const e = game.state.album.find(x => x.did === did && Math.abs(x.at - game.state.life.playTime) < 1) ?? game.state.album[game.state.album.length - 1]
       if (e) setRite(e.id)
       useUI.getState().toast({ tone: 'gold', titleKey: 'toast.album', bodyKey: 'toast.album.body', params: { name, m: fmtMul(albumMul(game.state.album)) }, ttl: 7000 })
       setPick(null)
       const next = Array.from({ length: slots }, (_, i) => i).find(i => !albumSlot(game.state.album, i))
-      if (next !== undefined) setSlot(next)
+      if (open) setSlot(targetSlot)
+      else if (next !== undefined) setSlot(next)
     }
   }
 
@@ -143,6 +146,15 @@ export function Album() {
               <div className="al-sig">{opened.named.map(n => <span key={n} className="chip gold"><Icon name="star" size={12} />{t(R.named.get(n)?.nameKey ?? n)}</span>)}</div>
             )}
             {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {Math.round(opened.methodShare * 100)}%</div>}
+            {savedCheck && <>
+              <button className="btn primary" disabled={!savedCheck.ok} onClick={() => doEnshrine(opened.did, opened.slot!)}>
+                {t('album.review.saved')} · {t(`album.stage.${savedCheck.stage}`)}
+              </button>
+              {game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: opened.did, slot: opened.slot!, stage: savedCheck.stage })}>
+                {t('album.review.queue')}
+              </button>}
+              {!savedCheck.ok && <ul className="al-reqs">{savedCheck.reqs.filter(r => !r.ok).map(r => <li key={r.key}>{t(r.key, { ...r.params, n: typeof r.params.n === 'number' ? fmt(r.params.n) : r.params.n ?? '' })}</li>)}</ul>}
+            </>}
             <button className="btn sm" onClick={() => setOpen(null)}>{t('album.choose.new')}</button>
             <button className="btn sm" onClick={() => { unenshrine(game, opened.id); saveNow(); setOpen(null) }}><Icon name="trash" size={13} />{t('album.remove')}</button>
           </div>
@@ -179,8 +191,8 @@ export function Album() {
                     </li>
                   ))}
                 </ul>
-                {task && game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: pick!, slot, stage: check.stage })}>研修与作品认可加入队列</button>}
-                <button className="btn primary" disabled={!check.ok} onClick={doEnshrine}>
+                {task && game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: pick!, slot, stage: check.stage })}>{t('album.review.queue')}</button>}
+                <button className="btn primary" disabled={!check.ok} onClick={() => doEnshrine()}>
                   <Icon name="album" size={14} />{t(check.replaces ? 'album.replace' : 'album.enshrine')}
                 </button>
               </div>

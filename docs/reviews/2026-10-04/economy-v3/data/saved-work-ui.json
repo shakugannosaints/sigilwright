@@ -1,0 +1,21 @@
+{
+  "boundary": "Native in-app browser; memory-only migrated v2 checkpoint. Research funded by explicit fixture buttons, so this verifies UI and once-only recognition, not v3 campaign duration.",
+  "before": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  type: 'value',\n  value: 'Browser tab: 2, Title: \"增量经济验收\", URL: \"http://127.0.0.1:5173/tests/fixtures/economy-v2.html\".\\n' +\n    'The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.\\n' +\n    'Removed element IDs: 154-401\\n' +\n    '~\\t\\t\\t58 text 第  6  章 ·  181.00833333333333  小时 · 经济 v 3  · 存档  6  · 归一  68  次 · 法力/秒  2.8711917363225163e486  · 玄质/秒  3.8377299536070537e78\\n' +\n    '~\\t\\t\\t\\t153 text 07  ·  室利耶陀罗 毕业  · P ≥  300 完成室利耶陀罗，并让本层共点或\\n' +\n    '+\\t\\t\\t\\t154 button 查看明点的解释\\n' +\n    '+\\t\\t\\t\\t155 text 贡献达到课题要求。\\n' +\n    '+\\t\\t\\t\\t156 button 方法贡献 · ?\\n' +\n    '+\\t\\t\\t\\t157 text 每档首次认可：产出 ×4，玄质 ×2，归一收益 ×4。 alb-GRAD-6 P  7.6K  ·  收录于 177 小时 20 分 风格\\n' +\n    '+\\t\\t\\t\\t158 container 三线共点\\n' +\n    '+\\t\\t\\t\\t\\t159 text 三线共点\\n' +\n    '+\\t\\t\\t\\t160 container 同轴\\n' +\n    '+\\t\\t\\t\\t\\t161 text 同轴\\n' +\n    '+\\t\\t\\t\\t162 container 外接\\n' +\n    '+\\t\\t\\t\\t\\t163 text 外接\\n' +\n    '+\\t\\t\\t\\t164 text 室利耶陀罗 方法贡献 89 %\\n' +\n    '+\\t\\t\\t\\t165 button 认可保存作品 · 毕业\\n' +\n    '+\\t\\t\\t\\t\\t166 text 认可保存作品\\n' +\n    '+\\t\\t\\t\\t\\t167 text  · \\n' +\n    '+\\t\\t\\t\\t\\t168 text 毕业\\n' +\n    '+\\t\\t\\t\\t169 button 研修与作品认可加入队列\\n' +\n    '+\\t\\t\\t\\t170 button 选择新版作品\\n' +\n    '+\\t\\t\\t\\t171 button 移出图录\\n' +\n    'The focused UI element is 104 button 07 室利耶陀罗 进阶 alb-GRAD-6 P 7.6K'\n}"
+      }
+    ],
+    "isError": false
+  },
+  "after": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  type: 'value',\n  value: 'Browser tab: 2, Title: \"增量经济验收\", URL: \"http://127.0.0.1:5173/tests/fixtures/economy-v2.html\".\\n' +\n    'The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.\\n' +\n    'Removed element IDs: 116-117, 123-124, 130-131, 137-138, 144-145, 165-169\\n' +\n    '~\\t\\t\\t58 text 第  6  章 ·  181.00833333333333  小时 · 经济 v 3  · 存档  6  · 归一  68  次 · 法力/秒  1.1487592476067698e487  · 玄质/秒  7.675459907214108e78\\n' +\n    '+\\t\\t\\t172 container alb-GRAD-6\\n' +\n    '+\\t\\t\\t\\t173 text alb-GRAD-6\\n' +\n    '+\\t\\t\\t\\t174 text P 7.74K · 图录第 7 幅 · 历时 181 小时 0 分\\n' +\n    '+\\t\\t\\t\\t175 button 收起\\n' +\n    '~\\t\\t\\t104 button 07 室利耶陀罗 毕业 alb-GRAD-6 P 7.74K\\n' +\n    '~\\t\\t\\t\\t107 text 毕业\\n' +\n    '~\\t\\t\\t\\t110 text 7.74K\\n' +\n    '~\\t\\t\\t111 button 08 自由收录 P ≥ 308\\n' +\n    '~\\t\\t\\t118 button 09 自由收录 P ≥ 333\\n' +\n    '~\\t\\t\\t125 button 10 自由收录 P ≥ 360\\n' +\n    '~\\t\\t\\t132 button 11 自由收录 P ≥ 389\\n' +\n    '~\\t\\t\\t139 button 12 自由收录 P ≥ 420\\n' +\n    '~\\t\\t\\t150 text 7 / 12 件（已开放）\\n' +\n    '~\\t\\t\\t151 text 毕业设计：已完成 7 / 7 个课题\\n' +\n    '~\\t\\t\\t\\t157 text 每档首次认可：产出 ×4，玄质 ×2，归一收益 ×4。 alb-GRAD-6 P  7.74K  ·  收录于 181 小时 0 分 风格\\n' +\n    'The focused UI element is 1 AXWebArea 增量经济验收, URL: 127.0.0.1:5173/tests/fixtures/economy-v2.html'\n}"
+      }
+    ],
+    "isError": false
+  }
+}
