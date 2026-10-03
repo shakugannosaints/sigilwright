@@ -2,7 +2,7 @@ import { R } from '../registry'
 import { EPS, dist, len, type V2 } from '../math/vec'
 import { PointClusters, distToCurve, intersect } from '../geometry/intersect'
 import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, ShapeDef, SigilDoc } from './types'
-import { sameSubGeometry } from './symmetry-geometry'
+import { sameSubGeometry, symmetryGeometry } from './symmetry-geometry'
 
 export const WARD: CircleF = { id: 'ward', c: { x: 0, y: 0 }, r: 1 }
 export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
@@ -11,7 +11,32 @@ export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
  * `tol` is the relation tolerance in ward units. The strict pass uses EPS; the resonance
  * pass rebuilds the same features with a wider tolerance to find near-misses.
  */
+const geometryCache = new Map<string, { f: Features; weight: number }>()
+let geometryWeight = 0
+
 export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS): Features {
+  // Nested geometry and context-dependent primitive loads are resolved normally.
+  // Ordinary intersections depend only on the drawing, precision and tolerance.
+  if (doc.shapes.some(s => R.primitives.get(s.prim)?.loadIn || R.primitives.get(s.prim)?.nested)) return buildFeaturesUncached(doc, ctx, tol)
+  const key = JSON.stringify([ctx.precision, tol, doc.shapes])
+  let entry = geometryCache.get(key)
+  if (!entry) {
+    const frozen = { ...doc, shapes: doc.shapes.map(s => ({ ...s, p: { ...s.p } })) }
+    const f = buildFeaturesUncached(frozen, ctx, tol)
+    f.geometry = symmetryGeometry([...f.src.values()], {}, new Map(f.active.map(s => [s.id, s.geom])))
+    entry = { f, weight: f.points.length + f.shapes.reduce((n, s) => n + 8 + s.geom.curves.length + s.geom.vertices.length, 0) }
+    geometryCache.set(key, entry); geometryWeight += entry.weight
+    while (geometryCache.size > 1 && (geometryCache.size > 512 || geometryWeight > 400_000)) {
+      const first = geometryCache.keys().next().value!
+      geometryWeight -= geometryCache.get(first)!.weight; geometryCache.delete(first)
+    }
+  }
+  const f = entry.f
+  return { ...f, shapes: [...f.shapes], active: [...f.active], circles: [...f.circles], points: [...f.points],
+    src: new Map(f.src), byId: new Map(f.byId), cores: [], subCores: [], applied: new Set() }
+}
+
+export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS): Features {
   const shapes: FeatureShape[] = []
   const active: FeatureShape[] = []
   const sourceById = new Map<string, ShapeDef>()

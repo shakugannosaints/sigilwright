@@ -64,6 +64,18 @@ describe('projects, queues and legacy rights', () => {
     expect(after.hasGrant('familiar.unity')).toBe(true)
     expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
   })
+  it('keeps affordable drawing capabilities available while saving for a distant project', () => {
+    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub')
+    const did = g.createDesign('small', graduationHex(1))
+    g.setBlueprint({ nodes: [{ id: 'g', type: 'sigil', design: did, x: 0, y: 0 }], links: [] })
+    g.state.res.aether = new Decimal('1e20'); g.state.res.insight = new Decimal('1e40')
+    g.enqueueGoal({ kind: 'research', id: 'r.course.3.1' })
+    const rate = g.rate('mana'), state = serialize(g.state)
+    g.investmentRates('u.ink')
+    expect(serialize(g.state)).toBe(state)
+    expect(g.rate('mana').eq(rate)).toBe(true)
+    expect(g.canAutomatePurchase({ aether: g.upgradeCost('a.cap') }, 'a.cap')).toBe(true)
+  })
   it('copies internal routing and independent configuration within the actual slot budget', () => {
     const g = new Game(); g.state.research.push('r.splitter')
     const n = g.addNode('splitter', 0, 0, undefined, { n: 2, w1: 2, w2: 1 })!

@@ -1,4 +1,5 @@
 import Decimal from 'break_eternity.js'
+import { buildFeatures, buildFeaturesUncached } from '../src/core/sigil/features'
 import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
@@ -9,6 +10,20 @@ import { graduationHex } from '../src/content/testing/graduationPresets'
 import { generatorRates } from '../src/content/economy/nodes'
 
 describe('extreme delivery keeps independent channel scales', () => {
+  it('reuses only exact immutable geometry across economic and method contexts', () => {
+    const doc = graduationHex(2), ctx = defaultContext({ precision: .02 })
+    const first = buildFeatures(doc, ctx), raw = buildFeaturesUncached(doc, ctx)
+    expect(first.points).toEqual(raw.points)
+    first.applied.add('st.fake'); first.cores.push({ id: 'fake' } as never)
+    const next = buildFeatures(doc, defaultContext({ precision: .02, capacity: 1000, tune: (_k, f) => f * 4 }))
+    expect(next.applied.size).toBe(0); expect(next.cores).toEqual([])
+    expect(next.points).toEqual(raw.points)
+    doc.shapes[0].p.R = .4
+    expect(buildFeatures(doc, ctx).points).toEqual(buildFeaturesUncached(doc, ctx).points)
+    expect(buildFeatures(graduationHex(2), ctx).points).toEqual(raw.points)
+    const coarser = defaultContext({ precision: .7 })
+    expect(buildFeatures(doc, coarser).points).toEqual(buildFeaturesUncached(doc, coarser).points)
+  })
   it.each(['1e1000000', 'ee6'])('retains small ordinary channels beside %s', magnitude => {
     const stats = new StatSheet(new Map(R.stats.all().map(s => [s.id, s])), [])
     const getD = stats.getD.bind(stats)

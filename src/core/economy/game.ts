@@ -16,7 +16,7 @@ import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
 import { newState } from './state'
-import { chartPermanent, type ResetLayer } from './reset'
+import { CAPABILITIES, chartPermanent, type ResetLayer } from './reset'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
 
@@ -744,6 +744,13 @@ export class Game {
     if (!u || !Object.keys(target).length || before === 0 || this.upgradeMaxed(id)) return false
     const wait = this.timeToAfford(price)
     if (!Number.isFinite(wait) || wait >= before) return false
+    // Drawing capacity and nesting research can improve the next configuration
+    // even when the current drawing does not use the new budget. Allow a small
+    // affordable capability investment, with less than five seconds of target
+    // income spent, rather than freezing it behind an enormous queued bill.
+    const capability = u.mods((this.state.upgrades[id] ?? 0) + 1).some(m => CAPABILITIES.has(m.stat) || m.stat === 'tune.core.sub.eff')
+    if (capability && Object.entries(price).every(([cur, amount]) => amount.lte((this.state.res[cur] ?? new Decimal(0)).mul(.01))
+      && (!target[cur] || amount.lte(this.rate(cur).gt(0) ? this.rate(cur).mul(5) : target[cur].mul('1e-6'))))) return true
     const rates = this.investmentRates(id)
     let after = wait
     for (const [cur, amount] of Object.entries(target)) {
@@ -761,14 +768,21 @@ export class Game {
     if (prediction?.flow !== flow) {
       const s = this.economicSnapshot()
       s.upgrades[id] = (s.upgrades[id] ?? 0) + 1
-      prediction = { flow, rates: new Game(s).produce }
+      const probe = new Game(s)
+      // Geometry is immutable here. Keys still invalidate changed drawing budgets
+      // or rules; economic levels reuse the existing exact geometric analyses.
+      probe.cache = new Map(this.cache); probe.cacheWeight = this.cacheWeight
+      probe.subMemo = new Map(this.subMemo); probe.subMemoContext = this.subMemoContext
+      prediction = { flow, rates: probe.produce }
       this.investmentForecasts.set(id, prediction)
     }
     return prediction.rates
   }
 
   private economicSnapshot(): GameState {
-    const s = clone({ ...this.state, speedrun: undefined })
+    const s: GameState = clone({ ...this.state, speedrun: undefined, designs: {}, designOrder: [] })
+    // Forecasts only read drawings. Mutable economic state is isolated above.
+    s.designs = this.state.designs; s.designOrder = this.state.designOrder
     s.res = Object.fromEntries(Object.entries(this.state.res).map(([id, n]) => [id, new Decimal(n)]))
     s.starCosts = Object.fromEntries(Object.entries(this.state.starCosts).map(([id, n]) => [id, new Decimal(n)]))
     s.run.manaTotal = new Decimal(this.state.run.manaTotal); s.run.insightTotal = new Decimal(this.state.run.insightTotal)
