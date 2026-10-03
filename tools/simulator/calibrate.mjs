@@ -29,7 +29,6 @@ try {
   const { GROWTH_BUILDERS, budgetGrowthSearch } = await server.ssrLoadModule('/tools/simulator/growth-designs.ts')
   const { subSearch } = await server.ssrLoadModule('/tools/simulator/sub-search.ts')
   const { growthPolicy, nextGrowthResearch } = await server.ssrLoadModule('/tools/simulator/growth-search.ts')
-  const { retainCandidateAnalyses } = await server.ssrLoadModule('/tools/simulator/retained-analysis.ts')
   const { serialize, deserialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { productionConfiguration, productionBenchmark } = await server.ssrLoadModule('/tools/simulator/benchmark.ts')
@@ -320,7 +319,6 @@ try {
     onConfigure: strategy.growthSearch ? (() => {
       const configure = growthPolicy(strategy)
       return g => { try {
-        retainCandidateAnalyses(g)
         configure(g)
         // Offline price design only. These runs are never acceptance evidence:
         // freeze the current state once, then export a fixed bill for a fresh rerun.

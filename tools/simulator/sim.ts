@@ -20,6 +20,7 @@ import { deserialize } from '../../src/core/save/save'
 import { graduationHex, graduationSamples } from '../../src/content/testing/graduationPresets'
 import { growthTarget, purchaseForGoals, type StrategyConfig } from './strategy'
 import { growthPortfolio } from './growth-designs'
+import { retainCandidateAnalyses } from './retained-analysis'
 
 const P = Math.PI
 const PHI = (1 + Math.sqrt(5)) / 2
@@ -270,6 +271,7 @@ export interface SimOpts {
 
 export function runSim(opts: SimOpts = {}) {
   const g = new Game(opts.start ? deserialize(opts.start) : undefined)
+  if (opts.expert || opts.strategy) retainCandidateAnalyses(g)
   const abilityLibrary = compactAbilityLibrary(g)
   const dt = opts.dt ?? 1
   const every = opts.decideEvery ?? opts.strategy?.decisionSeconds ?? 5
