@@ -370,7 +370,7 @@ try {
       const fraction = chapterProjects.reduce((sum, p) => sum + projectProgress(g, p).fraction, 0) / chapterProjects.length
       for (const [phase, limit] of [['middle', .45], ['late', .85]]) {
         const key = `${g.state.ward}:${phase}`
-        if (fraction >= limit && !captures.has(key)) {
+        if (fraction >= limit && !captures.has(key) && g.recoveryInvestmentsReady()) {
           captures.add(key)
           const file = `${label}-ward${g.state.ward}-${phase}.txt`
           writeFileSync(`${out}/${file}`, serialize(g.state))

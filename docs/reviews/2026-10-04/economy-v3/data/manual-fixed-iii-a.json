@@ -1,0 +1,432 @@
+{
+  "economicVersion": 3,
+  "method": "Independent Decimal DAG delivery and fixed-state hand-built families; no time advance or funding. Finite family optimum only.",
+  "rows": [
+    {
+      "path": "F:/temp/codex/sigilwright-v3/v3-fixed-iii-a-ward3.txt",
+      "sha256": "ff502be3886a580ba385cb5a0d2132990a97d846a36bd9c6f093491beed95c83",
+      "ward": 3,
+      "hours": 18.508333333333333,
+      "goal": "r.pent",
+      "cost": {
+        "insight": "50000000000"
+      },
+      "rates": {
+        "mana": "2.703001102356308e64",
+        "insight": "0",
+        "fire": "1.3901927346328695e56",
+        "earth": "2.531192331070863e53",
+        "water": "2.7229007923643174e53",
+        "wind": "8.533099661707233e49",
+        "steam": "2.723327447347376e53",
+        "magma": "2.5316189860539584e53",
+        "thunder": "1.2799649492560852e50",
+        "dust": "1.2799649492560852e50",
+        "aether": "0"
+      },
+      "eta": "Infinity",
+      "fundingETA": "Infinity",
+      "foundationRestored": false,
+      "supply": [],
+      "errors": {
+        "mana": 3.26405569239794e-14,
+        "insight": 0,
+        "fire": 1.6431300764452203e-14,
+        "earth": 0,
+        "water": 1.6431300764452203e-14,
+        "wind": 1.643130076445247e-14,
+        "steam": 1.6431300764452203e-14,
+        "magma": 0,
+        "thunder": 1.643130076445247e-14,
+        "dust": 1.643130076445247e-14,
+        "aether": 0
+      },
+      "hand": {
+        "source": "共圆六芒 7 层/2 组",
+        "mode": "joint",
+        "phases": [
+          {
+            "currency": "joint",
+            "plan": {
+              "main": 1,
+              "aether": 0,
+              "mainAmps": 7,
+              "aetherAmps": 0,
+              "share": 1,
+              "amp": "32 圆/24 导线"
+            },
+            "rates": {
+              "mana": "0",
+              "aether": "0",
+              "insight": "1.5959546766360362e63"
+            },
+            "deliveryError": 1.6431300764452203e-14,
+            "seconds": "3.13292104919861e-53"
+          }
+        ],
+        "eta": "3.13292104919861e-53",
+        "speedup": null
+      }
+    },
+    {
+      "path": "F:/temp/codex/sigilwright-v3/v3-fixed-iii-a-ward3-middle.txt",
+      "sha256": "43393366e946fbd4f72f05bd66a1877a2e96c33b427b7e093807a8ce7d506bd7",
+      "ward": 3,
+      "hours": 28.075,
+      "goal": "r.course.3.5",
+      "cost": {
+        "insight": "1.3119839641648916e106",
+        "aether": "7.611058120503304e38"
+      },
+      "rates": {
+        "insight": "0",
+        "mana": "0",
+        "aether": "8.456731245003388e35",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0"
+      },
+      "eta": "Infinity",
+      "fundingETA": "1566.6184854559433",
+      "foundationRestored": true,
+      "supply": [
+        {
+          "currency": "insight",
+          "rates": {
+            "insight": "1.9265455811032954e103",
+            "fire": "1.5748110868745946e88",
+            "earth": "1.4762199549163668e85",
+            "water": "1.1071649661872753e85",
+            "wind": "0",
+            "steam": "3.321494898561827e85",
+            "magma": "4.428659864749102e85",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0",
+            "mana": "8.787400296229116e100"
+          },
+          "error": 6.550315845288437e-14
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "8.45673124500325e35",
+            "mana": "0"
+          },
+          "error": 1.643130076445207e-14
+        }
+      ],
+      "errors": {
+        "insight": 0,
+        "mana": 0,
+        "aether": 1.643130076445207e-14,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
+        "wind": 0,
+        "steam": 0,
+        "magma": 0,
+        "thunder": 0,
+        "dust": 0
+      },
+      "hand": {
+        "source": "已保存 d2",
+        "ether": "已保存 el-aether",
+        "mode": "time-shared",
+        "phases": [
+          {
+            "currency": "insight",
+            "plan": {
+              "main": 1,
+              "aether": 0,
+              "mainAmps": 10,
+              "aetherAmps": 0,
+              "share": 1,
+              "amp": "同心 104 圆／TUVW"
+            },
+            "rates": {
+              "mana": "0",
+              "aether": "0",
+              "insight": "2.4081819763791183e103"
+            },
+            "deliveryError": 0,
+            "seconds": "544.6412625268948"
+          },
+          {
+            "currency": "aether",
+            "plan": {
+              "main": 0,
+              "aether": 1,
+              "mainAmps": 0,
+              "aetherAmps": 10,
+              "share": 0,
+              "amp": "同心 104 圆／TUVW"
+            },
+            "rates": {
+              "insight": "0",
+              "mana": "0",
+              "aether": "8.45673124500325e35"
+            },
+            "deliveryError": 1.643130076445207e-14,
+            "seconds": "885.8169072973249"
+          }
+        ],
+        "eta": "1430.4581698242196",
+        "speedup": null
+      }
+    },
+    {
+      "path": "F:/temp/codex/sigilwright-v3/v3-fixed-iii-a-ward3-late.txt",
+      "sha256": "1ea87dd635737c59bce4ad1ca3fdf0da6950030da454a26141d89e146ecb0f88",
+      "ward": 3,
+      "hours": 39.06666666666667,
+      "goal": "r.course.3.9",
+      "cost": {
+        "insight": "8.232143431018775e110",
+        "aether": "2.5526011394161072e40"
+      },
+      "rates": {
+        "insight": "0",
+        "mana": "0",
+        "aether": "2.8362234882402095e37",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0"
+      },
+      "eta": "Infinity",
+      "fundingETA": "1.9016470726276549e51",
+      "foundationRestored": false,
+      "supply": [
+        {
+          "currency": "insight",
+          "rates": {
+            "insight": "4.32895438355119e59",
+            "fire": "5.029541557598112e57",
+            "earth": "6.130072495027515e54",
+            "water": "4.597554371270637e54",
+            "wind": "0",
+            "steam": "1.3792663113811916e55",
+            "magma": "1.8390217485082552e55",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0",
+            "mana": "4.325103684771356e58"
+          },
+          "error": 0
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.8362234882402095e37",
+            "mana": "0"
+          },
+          "error": 0
+        }
+      ],
+      "errors": {
+        "insight": 0,
+        "mana": 0,
+        "aether": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
+        "wind": 0,
+        "steam": 0,
+        "magma": 0,
+        "thunder": 0,
+        "dust": 0
+      },
+      "hand": {
+        "source": "已保存 d2",
+        "ether": "已保存 el-aether",
+        "mode": "time-shared",
+        "phases": [
+          {
+            "currency": "insight",
+            "plan": {
+              "main": 11,
+              "aether": 0,
+              "mainAmps": 0,
+              "aetherAmps": 0,
+              "share": 1,
+              "amp": "无放大器"
+            },
+            "rates": {
+              "mana": "0",
+              "aether": "0",
+              "insight": "5.839600935128207e60"
+            },
+            "deliveryError": 1.6431300764452203e-14,
+            "seconds": "1.4097099309471979e50"
+          },
+          {
+            "currency": "aether",
+            "plan": {
+              "main": 0,
+              "aether": 1,
+              "mainAmps": 0,
+              "aetherAmps": 10,
+              "share": 0,
+              "amp": "同心 112 圆／TUVW"
+            },
+            "rates": {
+              "insight": "0",
+              "mana": "0",
+              "aether": "2.8362234882402095e37"
+            },
+            "deliveryError": 0,
+            "seconds": "876.734632384342"
+          }
+        ],
+        "eta": "1.4097099309471979e50",
+        "speedup": null
+      }
+    },
+    {
+      "path": "F:/temp/codex/sigilwright-v3/v3-fixed-iii-a-ward4.txt",
+      "sha256": "9d3a2c58b2da038370df45213760f4cbd14ccc2e686f5f408787495f74f28ee8",
+      "ward": 4,
+      "hours": 43.30833333333333,
+      "cost": {
+        "mana": "2.1755486103268766e110"
+      },
+      "rates": {
+        "mana": "5.654189598770373e138",
+        "insight": "0",
+        "fire": "2.4148068969077445e124",
+        "earth": "2.382692545130069e121",
+        "water": "1.7870194088475522e121",
+        "wind": "0",
+        "steam": "5.361058226542658e121",
+        "magma": "7.1480776353902105e121",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "eta": "2.2064005893637377e-29",
+      "fundingETA": "2.2064005893637377e-29",
+      "foundationRestored": true,
+      "supply": [
+        {
+          "currency": "insight",
+          "rates": {
+            "insight": "7.629033325550955e139",
+            "fire": "2.3886503875242378e124",
+            "earth": "2.356883889376057e121",
+            "water": "1.767662917032043e121",
+            "wind": "0",
+            "steam": "5.302988751096131e121",
+            "magma": "7.070651668128174e121",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0",
+            "mana": "6.214383340792973e137"
+          },
+          "error": 3.26405569239794e-14
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.573172953734613e38",
+            "mana": "0"
+          },
+          "error": 1.643130076445207e-14
+        },
+        {
+          "currency": "mana",
+          "rates": {
+            "insight": "0",
+            "fire": "2.4148068969078236e124",
+            "earth": "2.3826925451301473e121",
+            "water": "1.7870194088476106e121",
+            "wind": "0",
+            "steam": "5.361058226542833e121",
+            "magma": "7.148077635390444e121",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0",
+            "mana": "5.654189598770373e138"
+          },
+          "error": 3.26405569239794e-14
+        }
+      ],
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "fire": 3.26405569239794e-14,
+        "earth": 3.26405569239794e-14,
+        "water": 3.26405569239794e-14,
+        "wind": 0,
+        "steam": 3.26405569239794e-14,
+        "magma": 3.26405569239794e-14,
+        "thunder": 0,
+        "dust": 0,
+        "aether": 0
+      },
+      "hand": {
+        "source": "已保存 d2",
+        "ether": "已保存 el-aether",
+        "mode": "joint",
+        "phases": [
+          {
+            "currency": "joint",
+            "plan": {
+              "main": 1,
+              "aether": 0,
+              "mainAmps": 10,
+              "aetherAmps": 0,
+              "share": 0,
+              "amp": "同心 115 圆／TUVW"
+            },
+            "rates": {
+              "mana": "6.282432887522632e138",
+              "aether": "0",
+              "insight": "0"
+            },
+            "deliveryError": 0,
+            "seconds": "1.9857605304273656e-29"
+          }
+        ],
+        "eta": "1.9857605304273656e-29",
+        "speedup": "1.1111111111111103"
+      }
+    }
+  ]
+}

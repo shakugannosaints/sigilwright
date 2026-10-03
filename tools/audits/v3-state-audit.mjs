@@ -38,6 +38,27 @@ try {
     const cost = research ? g.researchCost(research.id) : { mana: g.upgradeCost('u.condense') }
     const originalETA = eta(g, cost, independent), coreETA = g.affordability(cost).eta
     if (!originalETA.eq(coreETA) && H.relativeError(originalETA, coreETA) > 1e-8) throw new Error(`Independent funding mismatch: ${path}`)
+    const foundationRestored = g.recoveryInvestmentsReady()
+    const supply = g.state.automation.supply && g.hasGrant('automation.queue') ? Object.entries(g.state.supplyPlans ?? {})
+      .filter(([,p]) => g.supplyPlanValid(p)).map(([currency,p]) => {
+        const state = g.economicSnapshot(); state.blueprint = p.blueprint; state.ley = p.ley
+        const probe = new Game(state), rates = H.independentProduction(probe), actualRates = g.supplyRates(p)
+        const error = Math.max(0, ...Object.keys(actualRates).map(id => H.relativeError(actualRates[id], rates[id] ?? new Decimal(0))))
+        if (error > 1e-8) throw new Error(`Independent supply delivery mismatch: ${path}/${currency}`)
+        return { currency, rates, error }
+      }) : []
+    const needs = Object.entries(cost).map(([id,n]) => ({id,n:n.sub(g.state.res[id]??0).max(0)})).filter(x => x.n.gt(0))
+    const peaks = Object.fromEntries(needs.map(({id}) => [id,supply.reduce((r,p) => r.max(p.rates[id]??0),new Decimal(0))]))
+    const candidates = supply.flatMap(p => needs.flatMap(focus => {
+      const rate = p.rates[focus.id] ?? new Decimal(0)
+      if (!rate.gt(0) || needs.some(({id}) => !peaks[id].gt(0))) return []
+      const phase = focus.n.div(rate)
+      const remaining = needs.reduce((wait,{id,n}) => wait.add(n.sub((p.rates[id]??new Decimal(0)).mul(phase)).max(0).div(peaks[id])),new Decimal(0))
+      return [phase.add(remaining).min(eta(g,cost,p.rates))]
+    }))
+    const fundingETA = candidates.reduce((wait,n) => wait.min(n),originalETA), coreFundingETA = g.goalFunding(cost).eta
+    if (!fundingETA.eq(coreFundingETA) && H.relativeError(fundingETA,coreFundingETA) > 1e-6)
+      throw new Error(`Independent scheduled funding mismatch: ${path}`)
     let hand
     if (process.env.AUDIT_BUILDS !== '0') {
       const families = H.manualFamilies(g), minimum = Math.max(.01, g.precision())
@@ -45,7 +66,13 @@ try {
         const depth = Math.max(1, Math.floor(Math.log(minimum / .94) / Math.log(ratio)) + 1)
         families.push({ name: `手工共圆 ${ratio}/${depth}/${copies}`, doc: H.fireStack(depth, ratio, copies, .94, minimum) })
       }
-      for (const id of ['el-aether', Object.values(g.state.designs).find(d => d.name === 'sim')?.id])
+      // A supply phase can currently show only aether. Include every actually
+      // saved production phase, rather than mistaking that temporary source for
+      // the campaign's best ordinary source.
+      const saved = new Set(['el-aether', ...Object.values(g.state.designs).filter(d => d.name === 'sim').map(d => d.id),
+        ...[g.state.blueprint, ...Object.values(g.state.supplyPlans ?? {}).map(p => p.blueprint)]
+          .flatMap(bp => bp.nodes.filter(n => n.design).map(n => n.design))])
+      for (const id of saved)
         if (id && g.state.designs[id]) families.push({ name: `已保存 ${id}`, doc: g.state.designs[id].doc })
       const evaluated = families.map(f => ({ ...f, a: g.analyzeDoc(f.doc) })).filter(f => f.a.kind === 'generator')
       const ordinary = [...evaluated].sort((a,b) => {
@@ -55,7 +82,8 @@ try {
       }).slice(0, 3)
       const ether = evaluated.filter(f=>H.physicalGenerator(g,f.a).aether.gt(0))
         .sort((a,b)=>H.physicalGenerator(g,b.a).aether.cmp(H.physicalGenerator(g,a.a).aether))[0]
-      const amps = H.manualAmps(g).map(f => ({ name: f.name, a: g.analyzeDoc(f.doc), doc: f.doc })).filter(f => f.a.kind === 'amplifier')
+      const amps = [...H.manualAmps(g), ...[...saved].filter(id => g.state.designs[id]).map(id => ({ name: `已保存放大器 ${id}`, doc: g.state.designs[id].doc }))]
+        .map(f => ({ name: f.name, a: g.analyzeDoc(f.doc), doc: f.doc })).filter(f => f.a.kind === 'amplifier')
         .filter((a,i,all)=>!all.some((b,j)=>j!==i && b.a.m >= a.a.m && b.a.T >= a.a.T && (b.a.m>a.a.m || b.a.T>a.a.T || j<i)))
       const candidates = ordinary.map(source => {
         const plan=H.fastestPlan(g,source.a,ether?.a,amps,cost,true,1), schedule=H.fastestSchedule(g,source.a,ether?.a,amps,cost)
@@ -92,7 +120,9 @@ try {
     if (originalInvestments !== JSON.stringify(g.state.upgrades) || JSON.stringify(originalCurrencies) !== JSON.stringify(stringify(g.state.res)))
       throw new Error('Analytic design audit modified investment or currency')
     const row = { path, sha256: createHash('sha256').update(plain).digest('hex'), ward: g.state.ward, hours: g.state.life.playTime / 3600,
-      goal: research?.id, cost: stringify(cost), rates: stringify(actual), eta: originalETA.toString(), errors, hand }
+      goal: research?.id, cost: stringify(cost), rates: stringify(actual), eta: originalETA.toString(),
+      fundingETA: fundingETA.toString(), foundationRestored,
+      supply: supply.map(p => ({currency:p.currency,rates:stringify(p.rates),error:p.error})), errors, hand }
     rows.push(row); console.log(JSON.stringify({ path, ward: row.ward, hours: row.hours, eta: row.eta, hand, maxError: Math.max(...Object.values(errors)) }))
   }
   const target = resolve(destination); mkdirSync(resolve(target, '..'), { recursive: true })
