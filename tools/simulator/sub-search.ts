@@ -2,9 +2,11 @@ import type { Game } from '../../src/core/economy/game'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import type { SimOpts } from './sim'
+import { plainGeneratorQuality } from './plain-kind-cache'
 
 /** Exploit-inclusive audit: pure shells, maximum unlocked depth, and identity-distinct clones. */
 export function subSearch({ clones = true, feedback = true, cacheTrials = true } = {}) {
+  const quality=plainGeneratorQuality()
   let leaf = '', leafP = 0, leafContext = ''
   let best: { d: Game['state']['designs'][string]; a: NonNullable<ReturnType<Game['analysisFor']>> } | undefined
   const layers: string[] = []
@@ -13,14 +15,35 @@ export function subSearch({ clones = true, feedback = true, cacheTrials = true }
   const curveDocs = new Map<string, { key: string; doc: SigilDoc }>()
   const trialScores = new Map<string, number>()
   let lastFeedback = 0
+  let restored = false
   const sub = (did: string) => addShape(emptyDoc(), 'sub', { did: Number(did.slice(1)), cx: 0, cy: 0, r: 0.95, rot: 0 }).doc
   return (g: Game): NonNullable<SimOpts['builders']> => {
     if (!g.hasResearch('r.sub')) return []
+    if (!restored) {
+      restored = true
+      // A resumed diagnostic already owns these drawings. Bind the same valid
+      // family instead of adding another leaf/shell/frame set on every resume.
+      const old = g.state.designOrder.map(id => g.state.designs[id]).reverse()
+      const frozen = old.find(d => d.name === 'audit frozen leaf' && !d.doc.shapes.some(s => s.prim === 'sub'))
+      if (frozen) {
+        leaf = frozen.id; leafP = g.analysisFor(leaf)?.total ?? 0
+        for (let i = 0; i < Math.floor(g.stats.get('sub.depth')); i++) {
+          const doc = sub(i ? layers[i - 1] : leaf)
+          const shell = old.find(d => d.name === `audit shell ${i + 1}` && JSON.stringify(d.doc) === JSON.stringify(doc))
+          if (!shell) break
+          layers.push(shell.id)
+        }
+        for (const r of [.35, .48, .96 / Math.SQRT2, .9]) {
+          const frame = old.find(d => d.name === `audit ability SUB-frame-${r}` && d.doc.shapes.some(s => s.prim === 'sub' && s.p.did === Number(leaf.slice(1))))
+          if (frame) frames.set(r, frame.id)
+        }
+      }
+    }
     // Freeze a legal, non-nested leaf. Library copies cost no game currency.
     const pure = Object.values(g.state.designs).filter(d => !d.doc.shapes.some(s => s.prim === 'sub') && d.doc.shapes.every(s => g.isUnlocked('prim', s.prim)))
     const key = `${g.geometryContextKey()}|${pure.map(d => `${d.id}:${d.rev}`).join(',')}`
     if (key !== leafContext) {
-      const highest = pure.map(d => ({ d, p: g.designQuality(d.id) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p)[0]
+      const highest = pure.map(d => ({ d, p: quality(g,d.id) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p)[0]
       best = highest ? { d: highest.d, a: g.analysisFor(highest.d.id)! } : undefined
       leafContext = key
     }

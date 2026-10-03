@@ -2,12 +2,28 @@ import { describe,expect,it } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
-import { compactAbilityLibrary,keepAbilityDesign } from '../tools/simulator/ability-library'
+import { compactAbilityLibrary,keepAbilityDesign,keepProductionDesign } from '../tools/simulator/ability-library'
 import { fireStack,roseChambers } from '../tools/simulator/growth-designs'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
+import { plainGeneratorQuality } from '../tools/simulator/plain-kind-cache'
 
 describe('simulator fixed-benchmark gallery',()=>{
+  it('reuses zero generator quality across capacity changes, then rechecks edited geometry',()=>{
+    const g=new Game(),quality=plainGeneratorQuality(),id=g.createDesign('amp',addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.7}).doc)
+    expect(quality(g,id)).toBe(0)
+    let calls=0;const analyze=g.analysisFor.bind(g);g.analysisFor=did=>{calls++;return analyze(did)}
+    g.state.upgrades['u.capacity']=3;g.invalidate()
+    expect(quality(g,id)).toBe(0);expect(calls).toBe(0)
+    g.saveDesign(id,fireStack(2));expect(quality(g,id)).toBe(g.designQuality(id));expect(quality(g,id)).toBeGreaterThan(0)
+  })
+  it('reuses identical production candidates while preserving different inscriptions',()=>{
+    const g=new Game(),library=compactAbilityLibrary(g),doc=fireStack(3)
+    const id=keepProductionDesign(g,library,{...doc,ins:{text:'ABC'}})
+    expect(keepProductionDesign(g,library,JSON.parse(JSON.stringify({...doc,ins:{text:'ABC'}})))).toBe(id)
+    expect(keepProductionDesign(g,library,{...doc,ins:{text:'XYZ'}})).not.toBe(id)
+    expect(g.state.designOrder).toHaveLength(2)
+  })
   it('shares identical geometry without changing production candidates',()=>{
     const g=new Game(),library=compactAbilityLibrary(g),doc=roseChambers(3)
     const id=keepAbilityDesign(g,library,'audit curve ability plain',doc)

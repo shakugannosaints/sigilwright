@@ -1,7 +1,7 @@
 import { defineRule } from '../../core/registry'
 import { len } from '../../core/math/vec'
 import { BAL } from '../economy/balance'
-import { onAnyCurve } from '../../core/sigil/features'
+import { anchoredShapes } from '../../core/sigil/features'
 import { globalMirrorAxis, globalRotationOrder } from '../../core/sigil/symmetry-policy'
 
 defineRule({
@@ -58,8 +58,7 @@ defineRule({
   params: ctx => ({ v: ctx.tune('ld.anchor.mul', BAL.rules.anchor.base) }),
   evaluate(f, ctx) {
     const mul = ctx.tune('ld.anchor.mul', BAL.rules.anchor.base)
-    return f.active
-      .filter(s => s.geom.anchorPoints.length > 0 && s.geom.anchorPoints.every(p => onAnyCurve(p, f, s.id)))
+    return anchoredShapes(f)
       .map(s => ({ loadMul: { shape: s.id, mul }, highlight: [s.id], points: s.geom.anchorPoints }))
   },
 })

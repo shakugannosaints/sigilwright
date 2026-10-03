@@ -60,6 +60,39 @@ export const HARMONIC_RATIOS = [2, PHI, Math.SQRT2, Math.sqrt(3)]
 export const EXTRA_RATIOS = [1.5, 5 / 3]
 const isHarmonic = (q: number, tol: number, extra = false) => (extra ? [...HARMONIC_RATIOS, ...EXTRA_RATIOS] : HARMONIC_RATIOS).some(h => Math.abs(q - h) <= Math.max(2e-3, tol * 4))
 const ringCores = (f: Features) => f.cores.filter(k => k.kind !== 'spokes' && k.circumR > 0)
+const harmonyCache = new Map<string, number[][]>()
+let harmonyWeight = 0
+function harmonicPartners(cores: Core[], tol: number, extra: boolean): number[][] {
+  const identities = new Map<Core, number>()
+  const key = JSON.stringify([tol, extra, cores.map((k, i) => {
+    if (!identities.has(k)) identities.set(k, i)
+    return [k.id, k.center, k.circumR, k.shapeIds, identities.get(k)]
+  })])
+  const cached = harmonyCache.get(key)
+  if (cached) return cached
+  const distance = Math.max(tol, 1e-6)
+  const cells = cores.map(k => [Math.floor(k.center.x / distance), Math.floor(k.center.y / distance)])
+  const indexed = cells.every(p => p.every(n => Number.isSafeInteger(n) && Math.abs(n) < Number.MAX_SAFE_INTEGER / 4))
+  const buckets = new Map<string, number[]>()
+  if (indexed) cells.forEach(([x, y], i) => { const cell = `${x},${y}`, ids = buckets.get(cell) ?? []; ids.push(i); buckets.set(cell, ids) })
+  const result = cores.map((k, i) => {
+    let candidates: number[]
+    if (indexed) {
+      const [x, y] = cells[i]; candidates = []
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+        for (const id of buckets.get(`${x + dx},${y + dy}`) ?? []) candidates.push(id)
+      candidates.sort((a, b) => a - b)
+    } else candidates = cores.map((_, j) => j)
+    return candidates.filter(j => cores[j] !== k && dist(cores[j].center, k.center) <= distance &&
+      isHarmonic(Math.max(cores[j].circumR, k.circumR) / Math.min(cores[j].circumR, k.circumR), tol, extra))
+  })
+  harmonyCache.set(key, result); harmonyWeight += key.length + result.reduce((n, ids) => n + ids.length * 8, 0)
+  while (harmonyCache.size > 1 && (harmonyCache.size > 512 || harmonyWeight > 8_000_000)) {
+    const first = harmonyCache.keys().next().value!, old = harmonyCache.get(first)!
+    harmonyWeight -= first.length + old.reduce((n, ids) => n + ids.length * 8, 0); harmonyCache.delete(first)
+  }
+  return result
+}
 defineRule({
   id: 'st.harmony', phase: 'structure', order: 10, tier: TIER, nameKey: 'rule.st.harmony', descKey: 'rule.st.harmony.desc',
   flavorKey: 'flavor.rule.st.harmony', icon: 'harmony', discovery: 'explore', hintKey: 'hint.rule.st.harmony',
@@ -68,10 +101,10 @@ defineRule({
     const per = ctx.tune('st.harmony.per', B.harmony.base)
     const cores = ringCores(f)
     const extra = ctx.tune('rw.harmony', 0) >= 1
+    const paired = harmonicPartners(cores, f.tol, extra)
     const hits: RuleHit[] = []
-    for (const k of cores) {
-      const partners = cores.filter(o => o !== k && dist(o.center, k.center) <= Math.max(f.tol, 1e-6) &&
-        isHarmonic(Math.max(o.circumR, k.circumR) / Math.min(o.circumR, k.circumR), f.tol, extra))
+    for (const [i, k] of cores.entries()) {
+      const partners = paired[i].map(j => cores[j])
       if (partners.length === 0) continue
       const n = Math.min(BAL.ch3.harmonyCap, partners.length)
       hits.push({ core: k.id, mul: 1 + per * n, value: n, highlight: [...k.shapeIds, ...partners.flatMap(o => o.shapeIds)] })

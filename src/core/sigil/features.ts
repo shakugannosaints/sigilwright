@@ -117,3 +117,21 @@ export function onAnyCurve(p: V2, f: Features, exceptId: string): boolean {
   }
   return false
 }
+
+const anchorCache = new Map<string, boolean[]>()
+let anchorWeight = 0
+
+/** Pure anchor membership, separate from the current rule's load multiplier. */
+export function anchoredShapes(f: Features): FeatureShape[] {
+  const key = JSON.stringify([f.tol, f.active.map(s => [s.id, s.geom.curves, s.geom.anchorPoints])])
+  let membership = anchorCache.get(key)
+  if (!membership) {
+    membership = f.active.map(s => s.geom.anchorPoints.length > 0 && s.geom.anchorPoints.every(p => onAnyCurve(p, f, s.id)))
+    anchorCache.set(key, membership); anchorWeight += key.length
+    while (anchorCache.size > 1 && (anchorCache.size > 512 || anchorWeight > 4_000_000)) {
+      const first = anchorCache.keys().next().value!
+      anchorWeight -= first.length; anchorCache.delete(first)
+    }
+  }
+  return f.active.filter((_, i) => membership[i])
+}

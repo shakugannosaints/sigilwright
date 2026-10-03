@@ -9,7 +9,7 @@ import { albumCheck, albumMethodShare, albumNextStage, albumOpen, albumSlot, alb
 import { BAL as BAL_ALB } from '../../src/content/economy/balance'
 const C6ALB = BAL_ALB.ch6.album
 import Decimal from 'break_eternity.js'
-import { compactAbilityLibrary, keepAbilityDesign } from './ability-library'
+import { compactAbilityLibrary, keepAbilityDesign, keepProductionDesign } from './ability-library'
 import '../../src/content'
 import { R } from '../../src/core/registry'
 import { Game, designP } from '../../src/core/economy/game'
@@ -331,7 +331,7 @@ export function runSim(opts: SimOpts = {}) {
   const rateOf = (doc: SigilDoc) => {
     let id = candidateIds.get(doc)
     const keepSupply = doc.shapes.some(s => s.prim === 'square') && doc.shapes.some(s => s.prim === 'hex')
-    if (opts.expert && keepSupply && !id) { id = g.createDesign('audit candidate', doc); candidateIds.set(doc, id) }
+    if (opts.expert && keepSupply && !id) { id = keepProductionDesign(g,abilityLibrary,doc); candidateIds.set(doc, id) }
     const ctx = g.ctx()
     const key = cachedAnalysis ? JSON.stringify([ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, g.state.ward, g.state.rules,
       g.modifiers().filter(m => m.stat.startsWith('tune.')), ctx.ins, g.stats.get('sub.depth'),

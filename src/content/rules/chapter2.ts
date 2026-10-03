@@ -29,11 +29,16 @@ export function findInterstices(f: Features, sides: number[]): { sides: number; 
   // Reuse the spatial index for deduplication and polygon lookup. A dense drawing
   // must not lose all derived cores merely because it crosses a point-count limit.
   const buckets = new Map<number, Map<number, number[]>>()
+  let neighborhoods: Map<number, Map<number, number[]>> | undefined
   const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
   let indexed = Number.isFinite(tol)
   const find = (p: V2) => {
     const [x, y] = cell(p)
     if (indexed && Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
+      if(neighborhoods){
+        for(const i of neighborhoods.get(x)?.get(y)??[])if(dist(p,pts[i])<=tol)return i
+        return -1
+      }
       let first = -1
       for (let dx = -1; dx <= 1; dx++) {
         const column=buckets.get(x+dx)
@@ -66,6 +71,21 @@ export function findInterstices(f: Features, sides: number[]): { sides: number; 
   for (const j of f.points) if (j.ids.some(id => straightIds.has(id))) addPt(j.p)
   for (const s of straight) if (straightIds.has(s.id)) for (const v of s.geom.vertices) addPt(v)
   if (pts.length < 3) return []
+  // Enumeration does not add more points. Reuse each cell's ordered neighbours
+  // rather than rebuilding nine bucket lookups for every candidate vertex.
+  if(indexed){
+    neighborhoods=new Map()
+    for(const [x,column] of buckets)for(const [y,indices] of column)
+      for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+        const nx=x+dx,ny=y+dy
+        let target=neighborhoods.get(nx)
+        if(!target){target=new Map();neighborhoods.set(nx,target)}
+        const existing=target.get(ny)
+        if(existing)existing.push(...indices)
+        else target.set(ny,[...indices])
+      }
+    for(const column of neighborhoods.values())for(const indices of column.values())indices.sort((a,b)=>a-b)
+  }
   // Points on each straight curve → which point pairs share a line.
   const share = new Map<number, string>()
   const N = pts.length
@@ -90,7 +110,7 @@ export function findInterstices(f: Features, sides: number[]): { sides: number; 
         for (let n = 2; n < k && ok; n++) {
           const a = pts[idx[n - 2]], b = pts[idx[n - 1]]
           const next = find(add(b, rotate(sub(b, a), (sign * TAU) / k)))
-          if (next < 0 || idx.includes(next)) ok = false
+          if (next < 0 || idx.includes(next) || !lineOf(idx[n-1],next)) ok = false
           else idx.push(next)
         }
         if (!ok) continue

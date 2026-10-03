@@ -50,18 +50,38 @@ function cover(a: V2, b: V2, edges: Edge[], tol: number): string[] | null {
   return null
 }
 
+const recognition = new Map<string, string[] | null>()
+let recognitionWeight = 0
+
+/** Cache geometric recognition only; mutable feature edits produce a new key. */
 export function gaussOf(f: Features): string[] | null {
   const edges = edgesOf(f)
   if (edges.length < N) return null
+  const key = JSON.stringify([f.tol, edges.map(e => [e.id, e.a, e.d, e.end])])
+  if (recognition.has(key)) return recognition.get(key)?.slice() ?? null
+  const found = recognize(edges, f.tol)
+  recognition.set(key, found); recognitionWeight += key.length
+  while (recognition.size > 1 && (recognition.size > 512 || recognitionWeight > 4_000_000)) {
+    const first = recognition.keys().next().value!
+    recognitionWeight -= first.length; recognition.delete(first)
+  }
+  return found?.slice() ?? null
+}
+
+export function gaussOfUncached(f: Features): string[] | null { return recognize(edgesOf(f), f.tol) }
+
+function recognize(edges: Edge[], tolerance: number): string[] | null {
+  if (edges.length < N) return null
+  const angles = edges.map(e => angleOf(e.d))
   // Adjacent supporting lines must meet at the seventeen-gon's exterior angle.
   // This avoids enumerating arbitrary cycles in a heavily intersecting drawing.
   for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) {
     const a = edges[i], b = edges[j]
-    if (!angleNear(angleOf(a.d) - angleOf(b.d), TURN, Math.PI, f.tol * 2) &&
-        !angleNear(angleOf(a.d) - angleOf(b.d), -TURN, Math.PI, f.tol * 2)) continue
+    if (!angleNear(angles[i] - angles[j], TURN, Math.PI, tolerance * 2) &&
+        !angleNear(angles[i] - angles[j], -TURN, Math.PI, tolerance * 2)) continue
     const t = cross(sub(b.a, a.a), b.d) / cross(a.d, b.d)
     const p = add(a.a, scale(a.d, t))
-    if (len(p) > 1 + EPS * 2 || !contains(a, p, f.tol) || !contains(b, p, f.tol)) continue
+    if (len(p) > 1 + EPS * 2 || !contains(a, p, tolerance) || !contains(b, p, tolerance)) continue
     for (const e of [a, b]) if (!e.corners.some(q => nearV(p, q, 1e-8))) e.corners.push(p)
   }
   for (const e of edges) {
@@ -85,7 +105,7 @@ export function gaussOf(f: Features): string[] | null {
         if (vs.some(v => len(v) > 1 + EPS * 2)) continue
         const ids = new Set<string>()
         // Keep tolerance small relative to the side, so tiny gaps cannot erase a side.
-        const tol = Math.min(f.tol, side * 0.01)
+        const tol = Math.min(tolerance, side * 0.01)
         let complete = true
         for (let k = 0; k < N; k++) {
           const covered = cover(vs[k], vs[(k + 1) % N], edges, tol)

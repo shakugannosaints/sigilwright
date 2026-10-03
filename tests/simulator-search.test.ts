@@ -18,6 +18,17 @@ import { graduationHex } from '../src/content/testing/graduationPresets'
 import { STRATEGIES } from '../tools/simulator/strategy'
 
 describe('extreme strategy audit', () => {
+  it('rebinds the existing leaf, shell and frame family when a diagnostic resumes', () => {
+    const g = new Game(); g.state.ward = 3
+    g.state.research = ['r.sub']; g.createDesign('leaf', layeredHexagram(1)); g.invalidate()
+    const first = subSearch({ clones: false, feedback: false })(g).map(b => b.build())
+    const restored = new Game(deserialize(serialize(g.state))), before = [...restored.state.designOrder]
+    const resumed = subSearch({ clones: false, feedback: false })(restored).map(b => b.build())
+    expect(resumed).toEqual(first)
+    expect(restored.state.designOrder).toEqual(before)
+    expect(restored.state.life).toEqual(g.state.life)
+    expect(restored.state.upgrades).toEqual(g.state.upgrades)
+  })
   it('optimizes the aether bottleneck with unique connections and preserves delivery on reload', () => {
     const g = new Game(); g.state.ward = 3
     g.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 3 && !r.id.startsWith('r.course.3.')).map(r => r.id)

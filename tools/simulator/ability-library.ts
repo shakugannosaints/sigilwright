@@ -4,6 +4,7 @@ import { R } from '../../src/core/registry'
 
 const ability = (name: string) => /^audit (nesting|curve) ability /.test(name)
 const geometry = (doc: SigilDoc) => JSON.stringify({ ...doc, ins: undefined })
+const candidate = (doc: SigilDoc) => `production:${JSON.stringify(doc)}`
 
 /** These are the simulator's benchmark gallery, never a player's drawings.
  * Inscription variants are still evaluated for production; their fixed geometric
@@ -21,8 +22,8 @@ export function compactAbilityLibrary(g: Game): Map<string, string> {
   const library = new Map<string, string>()
   for (const id of [...g.state.designOrder]) {
     const d = g.state.designs[id]
-    if (!d || !ability(d.name)) continue
-    const key = geometry(d.doc), previous = library.get(key)
+    if (!d || !ability(d.name) && d.name !== 'audit candidate') continue
+    const key = ability(d.name) ? geometry(d.doc) : candidate(d.doc), previous = library.get(key)
     if (!previous) library.set(key, id)
     else if (!held.has(id)) g.deleteDesign(id)
     else if (!held.has(previous)) { g.deleteDesign(previous); library.set(key, id) }
@@ -31,7 +32,16 @@ export function compactAbilityLibrary(g: Game): Map<string, string> {
 }
 
 export function keepAbilityDesign(g: Game, library: Map<string, string>, name: string, doc: SigilDoc): string {
-  const key = geometry(doc), previous = library.get(key)
+  return keepDesign(g,library,name,doc,geometry(doc))
+}
+
+/** Production includes the complete inscription; only byte-equivalent candidate documents share an ID. */
+export function keepProductionDesign(g: Game, library: Map<string, string>, doc: SigilDoc): string {
+  return keepDesign(g,library,'audit candidate',doc,candidate(doc))
+}
+
+function keepDesign(g: Game,library:Map<string,string>,name:string,doc:SigilDoc,key:string):string {
+  const previous = library.get(key)
   if (previous && g.state.designs[previous]) return previous
   const id = g.createDesign(name, doc)
   library.set(key, id)
