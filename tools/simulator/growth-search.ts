@@ -34,13 +34,25 @@ export function nextGrowthResearch(g: Game) {
 }
 
 /** Physical channels let ordinary and aether share one real amplifier budget. */
-function source(g: Game, id: string, ley: number): Source {
+const sourceTables = new WeakMap<Game, { stats: Game['stats']; version: string; ley: number; sources: Map<string, Source> }>()
+export function growthSource(g: Game, id: string, ley: number, cached = true): Source {
+  const stats = g.stats, version = g.designsKey()
+  let table = sourceTables.get(g)
+  if (!table || table.stats !== stats || table.version !== version || table.ley !== ley) {
+    table = { stats, version, ley, sources: new Map() }
+    if (cached) sourceTables.set(g, table)
+  }
+  const hit = cached ? table.sources.get(id) : undefined
+  if (hit) return hit
   const a = g.analysisFor(id)!, f = zero()
   const boost = 1 + Math.max(0, g.stats.get('k') - 1) * Math.log2(1 + a.geometricFour / 10)
   for (const e of ELEMENTS) f[e] = new Decimal(a.output[e]).mul(ley).mul(e === 'aether'
     ? g.stats.getD('aether.mul') : g.stats.getD('output.mul').mul(g.stats.getD(`${e}.mul`)).mul(boost))
-  return { id, analysis: a, flow: f }
+  const result = { id, analysis: a, flow: f }
+  if (cached) table.sources.set(id, result)
+  return result
 }
+const source = growthSource
 
 function delivery(g: Game, f: Rates, bank: number, insight: number, fusion: boolean): Rates {
   const ether = f.aether, ordinary: Rates = { ...f, aether: new Decimal(0) }, sum = total(ordinary)

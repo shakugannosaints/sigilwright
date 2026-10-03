@@ -6,7 +6,7 @@ import Decimal from 'break_eternity.js'
 import { Game } from '../src/core/economy/game'
 import { deserialize, serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
-import { growthPolicy,searchGrowthPlan } from '../tools/simulator/growth-search'
+import { growthPolicy, growthSource, searchGrowthPlan } from '../tools/simulator/growth-search'
 import { STRATEGIES } from '../tools/simulator/strategy'
 import { GROWTH_BUILDERS, fireStack, roseChambers } from '../tools/simulator/growth-designs'
 import { independentProduction } from '../tools/audits/manual-economy-model'
@@ -17,6 +17,25 @@ import { findInterstices } from '../src/content/rules/chapter2'
 const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
 
 describe('goal-directed growth search', () => {
+  it('reuses supply analysis only until investments, library geometry or ley changes', () => {
+    const g = load('before-ward3'), id = Object.values(g.state.designs).find(d => d.name === 'sim')!.id
+    const compare = (ley = 3) => {
+      const first = growthSource(g, id, ley)
+      expect(growthSource(g, id, ley)).toBe(first)
+      expect(first).toEqual(growthSource(g, id, ley, false))
+      return first
+    }
+    const first = compare()
+    g.state.res.mana = new Decimal('1e1000000')
+    expect(compare()).toBe(first)
+    g.state.upgrades['u.ink']++; g.invalidate()
+    const upgraded = compare()
+    expect(upgraded).not.toBe(first)
+    g.saveDesign(id, fireStack(2))
+    const redrawn = compare()
+    expect(redrawn).not.toBe(upgraded)
+    expect(compare(5)).not.toBe(redrawn)
+  })
   it('reuses only physical candidates and recomputes decisions after stock, goals and geometry change',()=>{
     const g=load('before-ward4'),main=Object.values(g.state.designs).find(d=>d.name==='sim')!
     const analysis=g.analysisFor(main.id)!,flow=Object.fromEntries(Object.entries(analysis.output).map(([id,n])=>[id,new Decimal(n).mul('1e1000')]))
