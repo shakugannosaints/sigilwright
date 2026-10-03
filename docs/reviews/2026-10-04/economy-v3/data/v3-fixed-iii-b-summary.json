@@ -1,0 +1,214 @@
+{
+  "boundary": "Diagnostic only. Partial, training, resumed and source-drift runs cannot certify the current complete campaign.",
+  "source": "data/v3-fixed-iii-b.json.gz",
+  "sha256": "f78d182f5bc4d6203ee7771df802b7f950b0408e7ae4c99e0cd6b010d29965e1",
+  "economyVersion": 3,
+  "cohort": "skilled",
+  "strategy": {
+    "cohort": "skilled",
+    "decisionSeconds": 30,
+    "evaluationSeconds": 600,
+    "resetPolicy": "growth",
+    "automaticAscend": true,
+    "growthSearch": true,
+    "reforgeSeconds": 180,
+    "reserveResearchSeconds": 900,
+    "amplifierCircles": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "freshSave": true,
+  "priceDesign": false,
+  "priceMap": null,
+  "tuning": null,
+  "dt": 30,
+  "hours": 43.45,
+  "termination": "stage_stop",
+  "ending": false,
+  "chapters": [
+    {
+      "ward": 1,
+      "hours": 0.008333333333333333,
+      "manaRate": "98.36778631680001",
+      "aetherRate": "0",
+      "duration": 1.8333333333333333
+    },
+    {
+      "ward": 2,
+      "hours": 1.8416666666666666,
+      "manaRate": "8.259601868432574e18",
+      "aetherRate": "0",
+      "duration": 16.666666666666668
+    },
+    {
+      "ward": 3,
+      "hours": 18.508333333333333,
+      "manaRate": "1.5617339702503492e64",
+      "aetherRate": "0",
+      "duration": 24.94166666666667
+    },
+    {
+      "ward": 4,
+      "hours": 43.45,
+      "manaRate": "5.654189598770373e138",
+      "aetherRate": "0",
+      "duration": 0
+    }
+  ],
+  "sourceDrift": [
+    "src/core/economy/game.ts",
+    "src/core/sigil/symmetry-geometry.ts",
+    "src/content/named/curios.ts",
+    "src/content/rules/chapter2.ts",
+    "src/content/rules/structure.ts"
+  ],
+  "operationCounts": {
+    "policyDecisions": 5214,
+    "productionDesignChanges": 17,
+    "blueprintChanges": 149,
+    "leyChanges": 1,
+    "manualPurchaseGroups": 217,
+    "automatedLevels": 32995,
+    "automaticSupplyChanges": 135
+  },
+  "valuablePurchases": 1301,
+  "maximumGrowthGapSeconds": 1999.5,
+  "firstReforge": {
+    "method": "reforge",
+    "t": 2100,
+    "ward": 1,
+    "gain": "28",
+    "before": "16260936.669542445",
+    "crownRate": "0",
+    "permanentForce": 0,
+    "permanentCrown": 0,
+    "permanentAether": 0,
+    "target": "u.crown.force",
+    "after": "1608.55295576976"
+  },
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "t": 6630,
+      "before": "538296308899859.06",
+      "after": "5.382963088998574e17",
+      "referenceBefore": "538296308899859.06",
+      "restoredAfter": "5.382963088998574e17",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "999.9999999999959",
+      "previousPeakRatio": "3999.9999999999845"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "t": 66630,
+      "before": "1.5617339702503747e47",
+      "after": "1.5617339702503492e64",
+      "referenceBefore": "1.5617339702503747e47",
+      "restoredAfter": "1.5617339702503492e64",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "9.999999999999837e16",
+      "previousPeakRatio": "1.2464119605805037e20"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "t": 156420,
+      "before": "2.9684283463582104e108",
+      "after": "2.968428346358307e138",
+      "referenceBefore": "2.9684283463582104e108",
+      "restoredAfter": "2.968428346358307e138",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1.0000000000000326e30",
+      "previousPeakRatio": "1.2375016085454538e31"
+    }
+  ],
+  "unities": 0,
+  "checkpoints": [
+    {
+      "file": "data/v3-fixed-iii-b-ward1.txt.gz",
+      "sha256": "7a3f29d1fedfaa94b4da593f445a5099fd674fdc8f138a591d500259fceb7d95",
+      "bytes": 3673
+    },
+    {
+      "file": "data/v3-fixed-iii-b-checkpoint.txt.gz",
+      "sha256": "fa8455cc365acd3c12135920d3ee96c52675e97e388c2046965a9bce6a9045c0",
+      "bytes": 2304183
+    },
+    {
+      "file": "data/v3-fixed-iii-b-before-reforge.txt.gz",
+      "sha256": "937699dc5eda3da497fb2c9abf5a620295030b88c2bf97c673ad188efe519640",
+      "bytes": 36278
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward1-middle.txt.gz",
+      "sha256": "bde266a8739a9099942be5b86e034dce6491e7f8b9a01b381619837d9f3b4ecf",
+      "bytes": 51903
+    },
+    {
+      "file": "data/v3-fixed-iii-b-before-ward2.txt.gz",
+      "sha256": "737057964c947c5923d582332eab17361e12a68529b6f3e448228f88026aad2c",
+      "bytes": 51972
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward2.txt.gz",
+      "sha256": "e8992aeb786cba9ea3da0c8c7e6fd57de01ca8ade1c1de23de4ede5fea86134f",
+      "bytes": 52072
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward2-middle.txt.gz",
+      "sha256": "30e0f65aabefd604df49e57d0b213788194daa024862afb42c2ae338193d082b",
+      "bytes": 233837
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward2-late.txt.gz",
+      "sha256": "a405fe0a93815bc451315aaa20d9aa22a3a316a4f4d1fc591fe5836596052ee0",
+      "bytes": 352272
+    },
+    {
+      "file": "data/v3-fixed-iii-b-before-ascend.txt.gz",
+      "sha256": "49c3670931d42196fd9aa8959a1fbc43469113dd2c15c739a82bfc543934e9ec",
+      "bytes": 434938
+    },
+    {
+      "file": "data/v3-fixed-iii-b-before-ward3.txt.gz",
+      "sha256": "566e19ae6fe0aedec80d6557c50a1aa03ab360c2d90ee6531d593591817899d2",
+      "bytes": 435418
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward3.txt.gz",
+      "sha256": "ae751bf43793d71b9face040f580bd250a9ee9970ff94a3869a54a095ac4087f",
+      "bytes": 435531
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward3-middle.txt.gz",
+      "sha256": "8afe8018ad9ded3d9e108ec72e75c5c18813da77034a78b52f39a83712e993bf",
+      "bytes": 1511812
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward3-late.txt.gz",
+      "sha256": "75ad2f8cf6043d94a87fadd4e28b5f421c2d4a6b9753776e9eb4c738eb165b01",
+      "bytes": 2059298
+    },
+    {
+      "file": "data/v3-fixed-iii-b-before-ward4.txt.gz",
+      "sha256": "c26bf516691315104c5c132af2fe203f9f53567ea933d212719e28812ad8551a",
+      "bytes": 2304091
+    },
+    {
+      "file": "data/v3-fixed-iii-b-ward4.txt.gz",
+      "sha256": "fa8455cc365acd3c12135920d3ee96c52675e97e388c2046965a9bce6a9045c0",
+      "bytes": 2304183
+    },
+    {
+      "file": "data/v3-fixed-iii-b-final.txt.gz",
+      "sha256": "fa8455cc365acd3c12135920d3ee96c52675e97e388c2046965a9bce6a9045c0",
+      "bytes": 2304183
+    }
+  ]
+}
