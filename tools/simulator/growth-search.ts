@@ -63,19 +63,29 @@ function delivery(g: Game, f: Rates, bank: number, insight: number, fusion: bool
   return result
 }
 
-export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefined, amps: Amp[], cost: Rates,
-  ley = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1, useStock = true, manaReserve = .1): GrowthPlan {
+type GrowthCell = { main:number; aether:number; mainAmps:number; aetherAmps:number; ampDesign?:string;
+  fullM:Decimal; fullI:Decimal; rates:Rates }
+const physicalTables = new WeakMap<Game,{stats:Game['stats']; tables:Map<string,GrowthCell[]>}>()
+
+function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:number,minimumMain:number,bank:number,
+  material:Source|undefined,minimumGenerators:number,cached:boolean):GrowthCell[] {
   const slots = g.slotsMax() - (material ? 1 : 0), altar = g.isUnlocked('node', 'altar'), splitter = g.hasResearch('r.splitter'), fusion = g.hasResearch('r.fusion')
-  let best: GrowthPlan | undefined
+  const stats=g.stats,key=JSON.stringify([slots,altar,splitter,fusion,ley,minimumMain,bank,minimumGenerators,
+    [main.id,main.flow],ether&&[ether.id,ether.flow],material&&[material.id,material.flow],
+    amps.map(a=>[a.id,a.analysis.m,a.analysis.T]),ELEMENTS.map(e=>R.resources.must(e).condense),
+    BAL.altar.ratio,BAL.altar.perKind,BAL.ch2.fusionRatio])
+  let memo=physicalTables.get(g)
+  if(!memo||memo.stats!==stats){memo={stats,tables:new Map()};if(cached)physicalTables.set(g,memo)}
+  const hit=cached?memo.tables.get(key):undefined
+  if(hit){memo.tables.delete(key);memo.tables.set(key,hit);return hit}
+  const cells:GrowthCell[]=[]
   const pool: (Amp | undefined)[] = [undefined, ...amps]
-  const gap = (id: string) => (cost[id] ?? new Decimal(0)).sub(useStock ? g.state.res[id] ?? 0 : 0).max(0)
-  const manaGap = gap('mana'), insightGap = gap('insight'), etherGap = gap('aether')
   for (const amp of pool) {
     const capacity = g.stats.getD('output.mul').mul(g.stats.getD('ampT.mul')).mul(amp?.analysis.T ?? 0)
     const multiplier = (amp?.analysis.m ?? 1) * (g.stats.get('ley.lens') >= 1 ? ley : 1)
     for (let m = minimumMain; m <= slots; m++) for (let e = 0; e <= (ether ? slots - m : 0); e++) {
       if (m + e + (material ? 1 : 0) < minimumGenerators) continue
-      if (!m && !e || etherGap.gt(0) && !e && main.flow.aether.eq(0)) continue
+      if (!m && !e) continue
       const spare = slots - m - e
       if (!amp && spare !== 0) continue
       const f = Object.fromEntries(ELEMENTS.map(id => [id, main.flow[id].mul(m).add(ether?.flow[id].mul(e) ?? 0).add(material?.flow[id] ?? 0)]))
@@ -94,23 +104,41 @@ export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefine
         const factor = mainFactor[ma]
         const fullM = initial.mana.div(altar ? (1 - bank) / 2 : 1 - bank).mul(factor)
         const fullI = altar ? initial.insight.div((1 - bank) / 2).mul(factor) : new Decimal(0)
-        const mt = manaGap.eq(0) ? new Decimal(0) : manaGap.div(fullM.max('1e-300'))
-        const it = insightGap.eq(0) ? new Decimal(0) : insightGap.div(fullI.max('1e-300'))
-        const share = altar ? splitter ? Math.min(1 - bank - manaReserve, Math.max(0, mt.add(it).gt(0) ? it.div(mt.add(it)).mul(1 - bank).toNumber() : .08))
-          : insightGap.gt(0) && manaGap.eq(0) ? 1 : 0 : 0
-        const rates = Object.fromEntries(Object.entries(initial).map(([id, v]) => [id, id === 'aether' ? etherFlows[spare - ma] :
-          id === 'mana' ? fullM.mul(1 - bank - share) : id === 'insight' ? fullI.mul(share) : v.mul(factor)]))
-        const eta = Object.keys(cost).reduce((s, id) => gap(id).eq(0) ? s : s.max((rates[id] ?? new Decimal(0)).gt(0) ? gap(id).div(rates[id]) : Infinity), new Decimal(0))
-        // Compare Decimal waits exactly, including below one second; no low-yield ceiling.
-        const tie = best && eta.eq(best.eta)
-        const score = rates.mana.mul(rates.insight.max(1)).mul(rates.aether.max(1))
-        const bestScore = best?.rates.mana.mul(best.rates.insight.max(1)).mul(best.rates.aether.max(1))
-        if (!best || eta.lt(best.eta) || tie && score.gt(bestScore!)) best = {
-          main: m, aether: e, mainAmps: ma, aetherAmps: spare - ma, insight: share, bank,
-          mainDesign: main.id, aetherDesign: ether?.id, ampDesign: amp?.id, materialDesign: material?.id, eta, rates,
-        }
+        const rates=Object.fromEntries(Object.entries(initial).map(([id,v])=>[id,id==='aether'?etherFlows[spare-ma]:v.mul(factor)]))
+        cells.push({main:m,aether:e,mainAmps:ma,aetherAmps:spare-ma,ampDesign:amp?.id,fullM,fullI,rates})
       }
     }
+  }
+  if(cached){memo.tables.set(key,cells);while(memo.tables.size>8)memo.tables.delete(memo.tables.keys().next().value!)}
+  return cells
+}
+
+export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefined, amps: Amp[], cost: Rates,
+  ley = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1, useStock = true, manaReserve = .1,cached=true): GrowthPlan {
+  const altar=g.isUnlocked('node','altar'),splitter=g.hasResearch('r.splitter')
+  const gap=(id:string)=>(cost[id]??new Decimal(0)).sub(useStock?g.state.res[id]??0:0).max(0)
+  const manaGap=gap('mana'),insightGap=gap('insight'),etherGap=gap('aether')
+  const gaps=Object.entries(cost).map(([id])=>({id,amount:gap(id)}))
+  let best:GrowthPlan|undefined
+  for(const cell of physicalCells(g,main,ether,amps,ley,minimumMain,bank,material,minimumGenerators,cached)){
+        if(etherGap.gt(0)&&!cell.aether&&main.flow.aether.eq(0))continue
+        const mt=manaGap.eq(0)?new Decimal(0):manaGap.div(cell.fullM.max('1e-300'))
+        const it=insightGap.eq(0)?new Decimal(0):insightGap.div(cell.fullI.max('1e-300'))
+        const share=altar?splitter?Math.min(1-bank-manaReserve,Math.max(0,mt.add(it).gt(0)?it.div(mt.add(it)).mul(1-bank).toNumber():.08))
+          :insightGap.gt(0)&&manaGap.eq(0)?1:0:0
+        const rates:Rates={...cell.rates,mana:cell.fullM.mul(1-bank-share),insight:cell.fullI.mul(share)}
+        const eta = gaps.reduce((s, {id,amount}) => amount.eq(0) ? s : s.max((rates[id] ?? new Decimal(0)).gt(0) ? amount.div(rates[id]) : Infinity), new Decimal(0))
+        // Compare Decimal waits exactly, including below one second; no low-yield ceiling.
+        if (best && !eta.lt(best.eta)) {
+          if (!eta.eq(best.eta)) continue
+          const score=rates.mana.mul(rates.insight.max(1)).mul(rates.aether.max(1))
+          const bestScore=best.rates.mana.mul(best.rates.insight.max(1)).mul(best.rates.aether.max(1))
+          if(!score.gt(bestScore))continue
+        }
+        best = {
+          main: cell.main, aether: cell.aether, mainAmps: cell.mainAmps, aetherAmps: cell.aetherAmps, insight: share, bank,
+          mainDesign: main.id, aetherDesign: ether?.id, ampDesign: cell.ampDesign, materialDesign: material?.id, eta, rates,
+        }
   }
   if (!best) throw new Error('No legal growth plan')
   return best

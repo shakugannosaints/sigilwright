@@ -6,7 +6,7 @@ import Decimal from 'break_eternity.js'
 import { Game } from '../src/core/economy/game'
 import { deserialize, serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
-import { growthPolicy } from '../tools/simulator/growth-search'
+import { growthPolicy,searchGrowthPlan } from '../tools/simulator/growth-search'
 import { STRATEGIES } from '../tools/simulator/strategy'
 import { GROWTH_BUILDERS, fireStack, roseChambers } from '../tools/simulator/growth-designs'
 import { independentProduction } from '../tools/audits/manual-economy-model'
@@ -17,6 +17,23 @@ import { findInterstices } from '../src/content/rules/chapter2'
 const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
 
 describe('goal-directed growth search', () => {
+  it('reuses only physical candidates and recomputes decisions after stock, goals and geometry change',()=>{
+    const g=load('before-ward4'),main=Object.values(g.state.designs).find(d=>d.name==='sim')!
+    const analysis=g.analysisFor(main.id)!,flow=Object.fromEntries(Object.entries(analysis.output).map(([id,n])=>[id,new Decimal(n).mul('1e1000')]))
+    const source={id:main.id,analysis,flow},ether={...source,id:'ether',flow:{...flow,aether:new Decimal('1e2000')}}
+    const amps=[{id:'test-amp',analysis:{...analysis,m:1000,T:200}}]
+    const compare=(cost:Record<string,Decimal>)=>{
+      const args=[g,source,ether,amps,cost,3,0,.1,undefined,1,true,.1] as const
+      expect(searchGrowthPlan(...args)).toEqual(searchGrowthPlan(...args,false))
+    }
+    compare({insight:new Decimal('1e1100'),aether:new Decimal('1e2100')})
+    g.state.res.insight=new Decimal('1e1200')
+    compare({insight:new Decimal('1e1100'),aether:new Decimal('1e2100')})
+    compare({mana:new Decimal('1e1800')})
+    amps[0].analysis.m=1.3;compare({insight:new Decimal('1e1300')})
+    source.flow.fire=source.flow.fire.mul(100);compare({insight:new Decimal('1e1300')})
+    g.state.upgrades['u.condense']++;g.invalidate();compare({mana:new Decimal('1e1600')})
+  })
   it('caches exact interstice geometry across economic and method changes without sharing sort order', () => {
     clearGeometryCache()
     const g = load('before-ward3'), doc = fireStack(4, .5, 2)
