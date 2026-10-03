@@ -3,7 +3,7 @@
   "simulatedSeconds": 315360000,
   "simulatedYears": 10,
   "partitions": 120,
-  "wallSeconds": 0.08922659999999996,
+  "wallSeconds": 0.08390770000000008,
   "queuedLevels": 800,
   "resourceRows": [
     {
@@ -94,10 +94,10 @@
   "zeroTimeStable": true,
   "saveIdempotent": true,
   "sourceHashes": {
-    "src/core/economy/game.ts": "a53b8b6121a996391d8805b37b6072f221cd94cfb173619178b11bdd0e9627ec",
+    "src/core/economy/game.ts": "874cb09e897b1d9116139189a63cc6095a53c08b0977f2a9442bed15d3951f42",
     "src/core/economy/cost.ts": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
     "src/core/graph/types.ts": "9e148674924a4966fc1d8b4b8f236b168f656ba0c4cda54177fc712b72513190",
-    "src/content/economy/nodes.ts": "69d5f9c7a9094c55322fd13e89497bf7982a153cd6bc550a112c552adcd914a7",
+    "src/content/economy/nodes.ts": "19f034879446bc2599d7dbef56be71721f7479635cce7074b70fb24c6e7df709",
     "tools/audits/v3-long-stress.mjs": "a428b028cf6fe506ed26c578ac66ca4cbec8e4bfc448a5b4ea917c5386aa06fd"
   }
 }
