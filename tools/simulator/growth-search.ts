@@ -205,7 +205,8 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
           b.analysis.m >= a.analysis.m && b.analysis.T >= a.analysis.T && (b.analysis.m > a.analysis.m || b.analysis.T > a.analysis.T || j < i)))
       }
     }
-    const goal = nextGrowthResearch(g), cost = objective?.(g) ?? (goal ? g.researchCost(goal.id) : { mana: g.upgradeCost('u.condense').max(100) })
+    const goal = nextGrowthResearch(g), requested = objective?.(g) ?? (goal ? g.researchCost(goal.id) : { mana: g.upgradeCost('u.condense').max(100) })
+    const cost = objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? requested : g.supplyGoalCost(requested)
     const signature = JSON.stringify([key, g.slotsMax(), main.id, main.rev, g.state.designs['el-aether']?.rev,
       goal?.id, cost, Object.keys(cost).map(id => need(g, cost, id).gt(0)),
       ['output.mul', 'aether.mul', 'ampT.mul', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])

@@ -6,6 +6,19 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { BAL } from '../src/content/economy/balance'
 
 describe('named ley-layout presets', () => {
+  it('recomputes node multipliers when a blueprint changes under identical ley coordinates', () => {
+    const g = new Game()
+    const ley = {pos:{a:{x:-.6,y:0},b:{x:0,y:0},c:{x:.6,y:0},next:{x:0,y:0}},
+      lines:[{id:'line',a:{x:-.6,y:0},b:{x:.6,y:0}}]}
+    const blueprint = (centre:string) => ({nodes:['a',centre,'c'].map(id=>({id,type:'splitter',x:0,y:0})),links:[]})
+    g.setBlueprint(blueprint('b'));g.setLey(ley)
+    expect(g.ley().mul.b).toBeGreaterThan(1)
+    g.setBlueprint(blueprint('next'));g.setLey(ley)
+    expect(g.ley().mul.b).toBeUndefined()
+    expect(g.ley().mul.next).toBeGreaterThan(1)
+    const restored = new Game(deserialize(serialize(g.state)))
+    expect(g.ley().mul).toEqual(restored.ley().mul)
+  })
   it('snapshots resolved positions and lines independently from subsequent edits', () => {
     const g = new Game()
     g.setLey({ pos: {}, lines: [{ id: 'line', a: { x: -.6, y: 0 }, b: { x: .6, y: 0 } }] })

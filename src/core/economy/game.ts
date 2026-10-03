@@ -770,7 +770,8 @@ export class Game {
     // affordable capability investment, with less than five seconds of target
     // income spent, rather than freezing it behind an enormous queued bill.
     const capability = u.mods((this.state.upgrades[id] ?? 0) + 1).some(m => CAPABILITIES.has(m.stat) || m.stat === 'tune.core.sub.eff')
-    if (capability && Object.entries(price).every(([cur, amount]) => amount.lte((this.state.res[cur] ?? new Decimal(0)).mul(.01))
+    const rebuilding = !!u.rebuildGrowth && (this.state.upgrades[id] ?? 0) < (this.state.flags[`rebuild.${id}`] ?? 0)
+    if ((capability || rebuilding) && Object.entries(price).every(([cur, amount]) => amount.lte((this.state.res[cur] ?? new Decimal(0)).mul(.01))
       && (!target[cur] || amount.lte(this.rate(cur).gt(0) ? this.rate(cur).mul(5) : target[cur].mul('1e-6'))))) return true
     const rates = this.investmentRates(id)
     let after = wait
@@ -922,6 +923,36 @@ export class Game {
       .add(this.rebuildStars().filter(id => this.starCurrency(id) === 'crown').reduce((sum, id) => sum.add(this.starCost(id)), new Decimal(0)))
   }
 
+  /** Earn the currencies needed to restore paid rights before a pure supply
+   * phase can leave the working economy at zero. No currency is awarded. */
+  recoveryFundingCost(): Cost {
+    const costs: Cost = {}
+    for (const u of R.upgrades.all()) {
+      if (!u.rebuildGrowth || !u.visible(this.state)) continue
+      const levels = Math.max(0, (this.state.flags[`rebuild.${u.id}`] ?? 0) - (this.state.upgrades[u.id] ?? 0))
+      if (levels && !['crown', 'stardust', 'seal'].includes(u.currency))
+        costs[u.currency] = (costs[u.currency] ?? new Decimal(0)).add(this.upgradeBulk(u.id, levels).cost)
+    }
+    // Restore ordinary production first: it funds subsequent resets and materials.
+    if (costs.mana?.gt(this.state.res.mana)) return { mana: costs.mana }
+    for (const [layer, currency, bill] of [
+      ['ascend', 'crown', this.crownRebuildCost()], ['reforge', 'stardust', this.stardustRebuildCost()],
+    ] as const) {
+      const missing = bill.sub(this.state.res[currency]).max(0)
+      if (!missing.gt(0)) continue
+      const amount = R.prestige.must(layer).amountForGain?.(this.state, this.stats, missing, layer === 'ascend' ? this.crownCurveFactor() : undefined)
+      const deficit = amount?.sub(this.state.run.manaTotal).max(0)
+      if (deficit?.gt(0)) return { mana: this.state.res.mana.add(deficit) }
+    }
+    return Object.fromEntries(Object.entries(costs).filter(([id, amount]) => amount.gt(this.state.res[id] ?? 0)))
+  }
+
+  supplyGoalCost(cost: Cost): Cost {
+    if (this.canAfford(cost) || this.recoveryInvestmentsReady()) return cost
+    const rebuild = this.recoveryFundingCost()
+    return Object.keys(rebuild).length ? rebuild : cost
+  }
+
   nextPurchaseTime(group: import('./types').UpgradeDef['group']): number {
     const visibility = group === 'workshop' && this.state.life.reforges === 0 && this.state.run.manaTotal.lt(100) && this.rate('mana').gt(0)
       ? new Decimal(100).sub(this.state.run.manaTotal).div(this.rate('mana')).toNumber() : Infinity
@@ -975,8 +1006,8 @@ export class Game {
     if (goal && this.state.automation.supply && this.familiarEnabled('fam.queue')) {
       const status = goalStatus(this,goal)
       if (status.ready) {
-        const choice=scheduleSupply(this,status.cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
-        if(choice && choice.eta.lte(this.affordability(status.cost).eta))
+        const cost=this.supplyGoalCost(status.cost),choice=scheduleSupply(this,cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
+        if(choice && choice.eta.lte(this.affordability(cost).eta))
           next=Math.min(next,plan && blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)?0:choice.phase.toNumber())
       }
     }
@@ -1676,6 +1707,9 @@ export class Game {
 
   private blueprintChanged(): void {
     this._flow = undefined
+    // Ley multipliers belong to node ids and their generator roles. A replacement
+    // blueprint can keep identical coordinates while changing those identities.
+    this._ley = undefined
     this.bus.emit('blueprint:change', undefined)
     this.bus.emit('change', undefined)
   }
@@ -1907,8 +1941,8 @@ export class Game {
     if (!this.state.automation.supply || !this.familiarEnabled('fam.queue')) return
     const goal=this.activeGoal();if (!goal) return
     const status=goalStatus(this,goal);if (!status.ready || status.complete) return
-    const choice=scheduleSupply(this,status.cost), plan=choice?.currency ? this.state.supplyPlans[choice.currency] : undefined
-    if (!plan || choice!.eta.gt(this.affordability(status.cost).eta)) return
+    const cost=this.supplyGoalCost(status.cost),choice=scheduleSupply(this,cost), plan=choice?.currency ? this.state.supplyPlans[choice.currency] : undefined
+    if (!plan || choice!.eta.gt(this.affordability(cost).eta)) return
     this.state.automation.supplyCurrency=choice!.currency
     if (blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)) this.setBlueprint(plan.blueprint)
     if (JSON.stringify(plan.ley)!==JSON.stringify(this.state.ley)) this.setLey(plan.ley)

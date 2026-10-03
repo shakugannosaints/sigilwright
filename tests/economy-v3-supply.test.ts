@@ -29,6 +29,24 @@ function setup() {
   g.enqueueGoal({kind:'research',id:goal});return g
 }
 describe('goal-directed supply configurations',()=>{
+  it('uses a plan by its real delivery and restores paid mana investment before pure aether funding',()=>{
+    const g=setup(),main=g.state.supplyPlans.insight.blueprint.nodes[0].design!
+    g.state.research.push('r.fusion');g.state.familiars['fam.workshop']=true;g.state.life.reforges=1
+    const paid=3;g.state.flags['rebuild.u.condense']=paid;g.invalidate()
+    const bp={nodes:[{id:'g',type:'sigil',design:main,x:0,y:0},{id:'c',type:'condenser',x:1,y:0}],
+      links:[{id:'l',from:'g',fromPort:'fire',to:'c',toPort:'in'}]}
+    // The saved label is insight; its actual legal delivery is mana.
+    g.setBlueprint(bp);expect(g.saveSupplyPlan('insight','恢复生产')).toBe(true)
+    g.setBlueprint(g.state.supplyPlans.aether.blueprint)
+    R.research.must(goal).cost={aether:g.rate('aether').mul(1000)}
+    expect(g.rate('mana').eq(0)).toBe(true)
+    expect(g.supplyGoalCost(g.researchCost(goal)).mana.gt(0)).toBe(true)
+    g.setAutomation({supply:true});g.tick(100)
+    expect(g.state.upgrades['u.condense']).toBeGreaterThanOrEqual(paid)
+    expect(g.recoveryInvestmentsReady()).toBe(true)
+    expect(g.state.res.aether.gt(0)).toBe(true)
+    expect(g.hasResearch(goal)).toBe(false)
+  })
   it('leaves manual production unchanged until explicitly enabled',()=>{
     const g=setup(),rate=g.rate('insight'),before=serialize(g.state)
     expect(g.state.automation.supply).toBe(false)

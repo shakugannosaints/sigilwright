@@ -19,14 +19,14 @@ export function scheduleSupply(g: Game, cost: Record<string, Decimal>): SupplySc
   const rates = Object.fromEntries(needs.map(({id})=>[id,plans.reduce((best,p)=>best.max(p.rates[id]??0),new Decimal(0))]))
   const missing = needs.filter(({id})=>!rates[id].gt(0)).map(({id})=>id)
   if (missing.length) return {currency:'',eta:new Decimal(Infinity),phase:new Decimal(Infinity),missing}
-  const choices = plans.flatMap(p=> {
-    const focus=needs.find(n=>n.id===p.currency), rate=p.rates[p.currency]??new Decimal(0)
-    if (!focus || !rate.gt(0)) return []
+  const choices = plans.flatMap(p=> needs.flatMap(focus=> {
+    const rate=p.rates[focus.id]??new Decimal(0)
+    if (!rate.gt(0)) return []
     const phase=focus.n.div(rate)
     const remaining=needs.reduce((t,{id,n})=>t.add(n.sub((p.rates[id]??new Decimal(0)).mul(phase)).max(0).div(rates[id])),new Decimal(0))
     const together=needs.reduce((t,{id,n})=>t.max((p.rates[id]??new Decimal(0)).gt(0)?n.div(p.rates[id]):Infinity),new Decimal(0))
     return [{currency:p.currency,eta:phase.add(remaining).min(together),phase,missing:[]}]
-  }).sort((a,b)=>a.eta.cmp(b.eta))
+  })).sort((a,b)=>a.eta.cmp(b.eta))
   const best=choices[0]
   // Retain the chosen phase while it remains equally good, so two pure resource
   // plans cannot bounce between incomplete currencies every half second.
