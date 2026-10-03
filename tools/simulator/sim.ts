@@ -18,9 +18,25 @@ import { generatorRates } from '../../src/content/economy/nodes'
 import { deserialize } from '../../src/core/save/save'
 import { graduationHex, graduationSamples } from '../../src/content/testing/graduationPresets'
 import { growthTarget, purchaseForGoals, type StrategyConfig } from './strategy'
+import { growthPortfolio } from './growth-designs'
 
 const P = Math.PI
 const PHI = (1 + Math.sqrt(5)) / 2
+
+/** A newly earned work reward is a concrete higher-layer goal, before any reset. */
+export function claimableAlbumReward(g: Game): boolean {
+  if (!albumOpen(g)) return false
+  return Object.values(g.state.designs).some(d => {
+    const match = /^alb-GRAD-(\d+)(?:-|$)/.exec(d.name)
+    if (!match) return false
+    const slot = Number(match[1])
+    if (slot >= GRADUATION_TASKS.length) return false
+    const stage = albumNextStage(g, slot)
+    if (g.state.flags[`album.${slot}.${stage}`] || slot >= g.state.legacyAlbumSlots && !g.researchMaxed(`r.album.${slot}.${stage}`)) return false
+    const check = albumCheck(g, d.id, slot)
+    return Boolean(check?.ok && !g.state.flags[`album.${slot}.${check.stage}`])
+  })
+}
 
 type Builder = { id: string; needs: string[]; build: () => SigilDoc; delay?: number; tier?: number }
 
@@ -234,6 +250,8 @@ export interface SimOpts {
   builders?: Builder[]
   search?: (g: Game) => Builder[]
   onDecide?: (g: Game) => void
+  /** Configure real delivery before evaluating purchases and reset goals. */
+  onConfigure?: (g: Game) => void
   /** Hours to simulate (relative to the start save when given). */
   maxHours?: number
   dt?: number
@@ -313,7 +331,7 @@ export function runSim(opts: SimOpts = {}) {
     const ctx = g.ctx()
     const key = cachedAnalysis ? JSON.stringify([ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, g.state.ward, g.state.rules,
       g.modifiers().filter(m => m.stat.startsWith('tune.')), ctx.ins, g.stats.get('sub.depth'),
-      g.referencedDesignKey(doc)]) : ''
+      g.stats.get('sub.eff'), g.referencedDesignKey(doc)]) : ''
     const cached = extremeCache.get(doc)
     const a = cachedAnalysis && cached?.key === key ? cached.a : id ? g.analysisFor(id)! : g.analyzeDoc(doc)
     if (cachedAnalysis) extremeCache.set(doc, { key, a })
@@ -390,6 +408,10 @@ export function runSim(opts: SimOpts = {}) {
         docs.set(id, work.doc)
         dynamic.push({ id, tier: 6, needs: ['r.itri', 'r.sub', 'r.rose'], build: () => work.doc })
       }
+      if (opts.strategy?.growthSearch) for (const [slot, doc] of growthPortfolio(g).entries()) {
+        const id = `GRAD-${slot}-manual`
+        docs.set(id, doc); dynamic.push({ id, tier: 6, needs: ['r.itri', 'r.sub', 'r.rose'], build: () => doc })
+      }
       // Album portfolio: styles a player composes for the album (distinct structure-rule triples).
       docs.set('AE4', AETHER_DOC4()); dynamic.push({ id: 'AE4', tier: 6, delay: 3600, needs: ['r.arc'], build: () => docs.get('AE4')! })
       docs.set('RL5', roseNestDoc(did, 5, true)); dynamic.push({ id: 'RL5', tier: 6, delay: 5400, needs: ['r.cycloid'], build: () => docs.get('RL5')! })
@@ -463,7 +485,12 @@ export function runSim(opts: SimOpts = {}) {
       searched = opts.search(g)
       for (const b of searched) docs.set(b.id, b.build())
     }
-    const pool = opts.naive ? BUILDERS.filter(b => b.id === 'F1' || b.id === 'E1' || b.id === 'W1' || b.id === 'A1') : [...builders, ...dynamic, ...searched]
+    let pool = opts.naive ? BUILDERS.filter(b => b.id === 'F1' || b.id === 'E1' || b.id === 'W1' || b.id === 'A1') : [...builders, ...dynamic, ...searched]
+    if (opts.strategy?.growthSearch && g.hasResearch('r.ins')) pool = pool.flatMap(b => [b, ...['ABC', 'QRS', 'XYZ'].map(word => {
+      const id = `${b.id}-INS-${word}`
+      if (!docs.has(id)) docs.set(id, { ...docs.get(b.id)!, ins: { text: `${word} `.repeat(12) } })
+      return { ...b, id, build: () => docs.get(id)! }
+    })])
     const ranked: { id: string; v: number }[] = []
     for (const b of evalDue ? pool.filter(b => fullEval || shortlist.includes(b.id) || b.id === 'F1') : []) {
       if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward) continue
@@ -576,6 +603,7 @@ export function runSim(opts: SimOpts = {}) {
         }
       }
     }
+    opts.onConfigure?.(g)
     // Purchases
     if (opts.strategy) purchaseForGoals(g, opts.strategy)
     if (!opts.strategy) {
@@ -672,7 +700,17 @@ export function runSim(opts: SimOpts = {}) {
       const next = R.research.all().filter(r => r.branch === 'system' || r.branch === 'form').filter(r => g.researchReady(r.id))
         .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
       const protect = g.recoveryInvestmentsReady() && next && g.timeToAfford(g.researchCost(next.id)) <= opts.strategy.reserveResearchSeconds
-      if (!protect && g.canUnify() && policyReady('unity')) {
+        || opts.strategy.growthSearch && claimableAlbumReward(g)
+      // The first charts can already make a reset worthwhile before a fixed interval.
+      // Preserve a research purchasable by the next decision; otherwise fund the
+      // concrete reachable star instead of imposing a three-minute reset floor.
+      const earlyChart = opts.strategy.growthSearch && g.state.ward === 1 && g.canReforge() &&
+        (!next || g.timeToAfford(g.researchCost(next.id)) > opts.strategy.decisionSeconds) &&
+        R.stars.all().some(s => g.starReady(s.id) && g.starCurrency(s.id) === 'stardust' && g.reforgeGain().gte(g.starCost(s.id)))
+      if (earlyChart) {
+        if (!firstReforge.t) firstReforge.t = g.state.life.playTime
+        log(`reforge chart +${g.reforgeGain().toString()}`); g.reforge(); current = ''
+      } else if (!protect && g.canUnify() && policyReady('unity')) {
         restoreCrownLevel = g.state.upgrades['u.crown.force'] ?? 0
         restoreManaRate = g.rate('mana')
         const targets = g.prestigeTargets('unity')
@@ -740,7 +778,7 @@ export function runSim(opts: SimOpts = {}) {
         const a = g.analysisFor(did)
         if (!a) continue
         if (a.kind !== 'generator') continue
-        rows.push({ did, P: designP(a), shares: GRADUATION_TASKS.map(t => albumMethodShare(a, t.rules)), named: a.named.map(n => n.id), assignment: b.id.startsWith('GRAD-') ? Number(b.id.slice(5)) : undefined })
+        rows.push({ did, P: designP(a), shares: GRADUATION_TASKS.map(t => albumMethodShare(a, t.rules)), named: a.named.map(n => n.id), assignment: b.id.startsWith('GRAD-') ? Number.parseInt(b.id.slice(5), 10) : undefined })
       }
       rows.sort((a, b) => b.P - a.P)
       const limit = Math.min(albumSlotsOpen(g), opts.stopAtEnding ? C6ALB.ending : C6ALB.slots)

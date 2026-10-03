@@ -1,0 +1,146 @@
+[
+  {
+    "file": "checkpoints/extreme-growth-dt30-final.txt.gz",
+    "sha256": "7bffe4aca32929bb5bc224707b937748601c1b5596567f136f4cbf1ee98bb6c7",
+    "rawSha256": "38e7f92ca6dac7eb02a68251946f4295ca0a47debcb4c69930484f212efa46e2",
+    "hours": 1.0583333333333333,
+    "ward": 6,
+    "ending": true
+  },
+  {
+    "file": "checkpoints/ordinary-growth-dt30-final.txt.gz",
+    "sha256": "c4fad1fd74662f1bef5c0f745ce23bf2906ab78d93404e06194b5e76d690282e",
+    "rawSha256": "8fc7fe4c4fc25583461f219c1cde13b5af73868a1005825e1cd2a12b159649e6",
+    "hours": 2.075,
+    "ward": 6,
+    "ending": true
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-ascend.txt.gz",
+    "sha256": "adfa472d4b4570cf4d581b32ba38a32ee1a06f0b639a2c686f8968fc3aca2f67",
+    "rawSha256": "1bd76bf2288e0574b98f0e575ea6041227ed1984c2f1cdc74383dd0a238e229f",
+    "hours": 1.8166666666666667,
+    "ward": 2,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-reforge.txt.gz",
+    "sha256": "6012e60433a89ed38416f358131877968f6dd95d6c02ef182859ba88b914346c",
+    "rawSha256": "7e8333e3a7351fa3980848131fd8298eb16d7e55c33e809bf21bc345c8579bb3",
+    "hours": 0.23333333333333334,
+    "ward": 1,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-unify.txt.gz",
+    "sha256": "a40bdbfa5c246f2974f66e75362db455d77c60de9e4dca674f2b9f5ded55a4da",
+    "rawSha256": "76919fa605a4c73c97b3f5d66f5632c05dd451fcd7337bd3e2934c7913bfb3a8",
+    "hours": 1.875,
+    "ward": 4,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-ward2.txt.gz",
+    "sha256": "60be08f78851679e34f1cebf7684a8e78c358744060245bac3566ecabdff6352",
+    "rawSha256": "2200e9e51e27bb977957b9963d31a97dfcf3418be9b25c7cd60b6b222450990e",
+    "hours": 0.6833333333333333,
+    "ward": 1,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-ward3.txt.gz",
+    "sha256": "796dbf195e41b63e3d9d5128a52988ad7d6b05aed09b9cc32e52018fcd1aefeb",
+    "rawSha256": "589eec0eeda780dcd2d3dd5da56bc2c9aebb5a5bf1cf155504b9882c3a225e2b",
+    "hours": 1.825,
+    "ward": 2,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-ward4.txt.gz",
+    "sha256": "b1cb0f97d88d785549f90c2b7ce0ae1f5c3452309a05ec2c17ad359d3ec9e3ea",
+    "rawSha256": "c3d0d97e877df63f558e1c49dfeb94bfd2b4552759720f8ea3ac6cb86f13438b",
+    "hours": 1.85,
+    "ward": 3,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-ward5.txt.gz",
+    "sha256": "d857f01ca3c66f39666bf56b0b81afb0675241b372093a8ffed3c3936da094c9",
+    "rawSha256": "252a845192ef6ad26653e731e12626bfd012668ccb5da4303c53cc2b5d9509ca",
+    "hours": 1.8916666666666666,
+    "ward": 4,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-before-ward6.txt.gz",
+    "sha256": "5cd6434b2753990b45de40838d859a008290f2293e77dc51fe380d126776e5d9",
+    "rawSha256": "8d54d19d49534cadc871075766de2c5d2c63cd5383afa93f3f062ea11d7cb6c2",
+    "hours": 1.9416666666666667,
+    "ward": 5,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-final.txt.gz",
+    "sha256": "6531b558a7f2044f74c34afce4d0a9065f375aaf1c48541a08f112575f9fbbbc",
+    "rawSha256": "68409aa67b25ebb5a3d51a56178929bd3a0e679986fc6c9355b4f51b631ffc61",
+    "hours": 2.075,
+    "ward": 6,
+    "ending": true
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-ward1.txt.gz",
+    "sha256": "7c2cac80a8c474b650c57e150d36554a09c68885fcbcc7c90641b5e753b1b525",
+    "rawSha256": "d71662f1aae9fbfaf479a8e531db2ff4993b75ff8f1020b7b6086cd78739023b",
+    "hours": 0.008333333333333333,
+    "ward": 1,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-ward2.txt.gz",
+    "sha256": "16523d21c3f525fa54152b675340ef6090821c11c9073dcaa50da5970e0d03a6",
+    "rawSha256": "7c6b4ed5dabd239a2d71d48a0a1e84c132d0edbd87b76951b4bda4b446eaed13",
+    "hours": 0.6833333333333333,
+    "ward": 2,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-ward3.txt.gz",
+    "sha256": "71bba0d2035e874167d3612344b4d467a54b4206aefff8fe1162c71a4f06f0dc",
+    "rawSha256": "5e0da19301d6d67f499992d58ed3ea6aa8fbd30344b8dd259860b19d0f9541bb",
+    "hours": 1.825,
+    "ward": 3,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-ward4.txt.gz",
+    "sha256": "8dbf1a626aee0460eebe5b287356b8dd8a84559c6f60ff5090f1f39ccf499733",
+    "rawSha256": "d144cba41c2bea50d8d0cb84fc09a44bd71d689ea2b0539937b3041f3c0539f8",
+    "hours": 1.85,
+    "ward": 4,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-ward5.txt.gz",
+    "sha256": "63faaa7715f4ad59e5963bbc716c5c022f63704e4d70d6541ee400f820c249e8",
+    "rawSha256": "fc300bd517aaf87d3da82db8166a87abb955b40bef346ee63ad0319405f60469",
+    "hours": 1.8916666666666666,
+    "ward": 5,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt30-ward6.txt.gz",
+    "sha256": "751b0d7a92e9a394f03d837d05c7937a0ac9359156b27694927d98641e1cda3e",
+    "rawSha256": "7d96a357a4fb513e9f550ae6ab94ffab4f15798ac55b5c1762944b469a5ec28e",
+    "hours": 1.9416666666666667,
+    "ward": 6,
+    "ending": false
+  },
+  {
+    "file": "checkpoints/skilled-growth-dt5-final.txt.gz",
+    "sha256": "fdcb001a3f5ebd74b2867e2eaf1a73af17115900daa79ba0a4ec246205363a8e",
+    "rawSha256": "9a152c2c6e9494ab84eeac078b72b29476ae63b6fd962bd3a9e05afb27d80fd6",
+    "hours": 2.075,
+    "ward": 6,
+    "ending": true
+  }
+]

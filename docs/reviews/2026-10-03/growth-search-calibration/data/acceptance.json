@@ -1,0 +1,3518 @@
+{
+  "generatedAt": "2026-10-03T14:35:20.103Z",
+  "sourceHashes": {
+    "src/core/commands/parse.ts": "cd989d4ae8ddf98a48c16f0185fe1f2a1a4364b027c80345e685dff5319e7f30",
+    "src/core/commands/types.ts": "5a817a69fb64c0582d560f0e7c9f8ecf4f21201fdb30ace0682bc6a2a4189584",
+    "src/core/economy/game.ts": "25574573765612006de18e41d4ff6228080beb88b6d9a4516e286eec4fa14d30",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/reset.ts": "b69bb424b1e8e592c82c01b4866dfed43803e5c1b52a125a7892bfa59ee4e0f5",
+    "src/core/economy/speedrun.ts": "8ef49bfe245c1eec95a924231d8ce8448b6c00064e954c432d84e704304aeb98",
+    "src/core/economy/state.ts": "6e11b5f661118c936a8c09f98ca53df02850f2541eb47a00839aad62080ec562",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/types.ts": "4361324a0f7b1cf797a984e3dfab27b079e8c35f57d8d18f98d65e97d5224873",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/solve.ts": "a26516bbf5601ad9814d63dbed9e3606df2bfe8791896a35646f078a7acfa350",
+    "src/core/graph/types.ts": "4f23436ccfaa4fda1799fae137d31418dc6ade2b64d61f386255da01a1f2ba90",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "de5adf70f9a2da380225b99482c3381b12422407c2c6f4a029dd9fa2779846b1",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "4dba7db681dd189d181d3f92862da66b8656e77ad835ebb26c29dde63f5dd59d",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "9698c9c6c024bb7045ef52946e112aca0939ff6cba57743d8cb6cb980e11ca6c",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/save.ts": "1840cec9bc431893c2698abb351f2776e9eec308cc4595a171dae23801db7b95",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "aa657124c1fd2c06c1244629ef09bf56bb22196653ccd33dc51f93983454566b",
+    "src/core/sigil/defs.ts": "ccf4e4ea603646fc0e473c7c8a8da7875680084dc60341b8e62e5b85529ccc78",
+    "src/core/sigil/features.ts": "13307691cedcdba9f33ab3f7ff4bf3b6f48dd5a78e9febbcc0caed55fa01dd55",
+    "src/core/sigil/inscription-settle.ts": "7a95be231ac3cce0b2b1709631e4265e45a399eb46fc2ab97f75813d45eff1e4",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "6d3d842a5607b421de9534400bbbac6bd94d68a7c29d3402f5b1be70f0f419c6",
+    "src/core/sigil/ops.ts": "baf2c4966284d61a99287217448edf406996f1ae2c0ed8521742435af9a51eee",
+    "src/core/sigil/patterns.ts": "82286a95124614563d4908937e605a92ae5d5e978c26ca23aee3ae69aa7649cc",
+    "src/core/sigil/resonance.ts": "d7c350abc81f178545367dafb25b70eb4af8e26c7d47cc0f3ee5cf577974938c",
+    "src/core/sigil/sub-contract.ts": "6578d3cef835262fb8bb5e2b640e13fc0a50559dcbacb3d71c5904d44d419e49",
+    "src/core/sigil/symmetry-geometry.ts": "ab48408276f74d6aa6e2a83aa9a7e3677bfadafc1d9bc8f1827d7692c79766ac",
+    "src/core/sigil/symmetry-policy.ts": "8dd3b74e84355ee81c33835f2b7d952a0458ba38c4856ec6071e87c458353bcb",
+    "src/core/sigil/symmetry.ts": "3e5460a9be98340babaffff8303186676217bff93b9524056fab296996975971",
+    "src/core/sigil/types.ts": "b78bfdcf5b1d1f0be6fe626a149bce0fe8e5895c37baa66e74808cb73f176424",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0da1f91b25685556d3dc420360ebbfb3381c3f3d442e0783eba05eeb48aa30c1",
+    "src/content/commands.ts": "167377b093ee891a3f42964e65200efb617e2b8fc4126bd426a3fbe9eb2da484",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/guide.ts": "99c64a5d653ae7c211d8e4af16527c52370433e409d83922a33008e1acb274b5",
+    "src/content/index.ts": "d70a0d3ec45b4894cbc220f6ffb9ec6c6d7b07b25ec1e329606e7ad0a37e3b30",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/constructs/index.ts": "490f213b7d08f3e367bb6682bb416ba05ad346baab10bd7777c9e04bd3dfd973",
+    "src/content/economy/balance.ts": "8d8737bef489b5b7993be030a601a6f43e04d98071d6aee9761d044ebbe51631",
+    "src/content/economy/chapter2.ts": "7e92a7f266d21fb49e01885a9e0d365f5efd22820b36845f99df032152f77cdf",
+    "src/content/economy/chapter3.ts": "f6f62a74bdbddd377443fb4a7e888f13e75042df3777c1af0a8c5a3b697e8ee0",
+    "src/content/economy/chapter4.ts": "fab783190838dea32c391442c6f970bb1e1650655085b2af188c1ae66f9b5623",
+    "src/content/economy/chapter5.ts": "51ececc5f27ba67c44877ed403e2ef80a210e90305a6a0b3ed7ec8e416bf430e",
+    "src/content/economy/chapter6.ts": "cdee51c59ed3b2772c85684a61f947f5f95cbb1bfdc7465357ec52df869ebc2e",
+    "src/content/economy/meta.ts": "bced1a71efde5e2bdacf3ce249951e10601d579b66dbfb1cebcec95c9989462d",
+    "src/content/economy/nodes.ts": "830fd0ad4db44bc2937cec978b475adc9532fe45d99a3169fdcfc68f177865f0",
+    "src/content/economy/progression.ts": "1447c5db633e9ee8b6077cead4a69082df9f8187965fff401a14040ed24246dd",
+    "src/content/economy/research.ts": "69294cc81b18c007793ab21d5a864cce05ef0f1069d039bf8fb33da9277fc94f",
+    "src/content/economy/resources.ts": "923bbb01f299ada17641868b8e45703160789acc8dfcc7caa4095c2cbfa2699f",
+    "src/content/economy/upgrades.ts": "d57bd74f367fc7de0f139b91a898762bf4ac4a87fc9229fe2dcead737c5acb3a",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "5bfbeea48175597596959c98ffe3cfa33316c3b4f17e5f8371d8864f86d07dd1",
+    "src/content/named/curios.ts": "b53735a3b9e842b0ada957f5a47f78f4022b3e7be637da60ee1fbffe9ed968b8",
+    "src/content/named/gauss.ts": "3c6880573746fb45140d9f48287d61e5aea8d0f40da7901ff6b3e8e38064d8c1",
+    "src/content/named/index.ts": "b7262395ca02ff65fa6cb81ed021df75f1523f3977e3c728959420a67672e02e",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "877804ca03beeadcfaca6babe69853ce1476d016fd8f0ec24e018b7170c05cfc",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "5d819405e550e2793b407d5bcdb7f7070133ea8645e778e02315ab1dd70fae56",
+    "src/content/primitives/sub.ts": "f98bb383ecd21ec6832af0033881d4e05ba9cee352c6d63ae54203cafd8bf071",
+    "src/content/rules/chapter2.ts": "f3cef7ca131c9edbf0e0ce95fbd554b9da4342c6ff619cd26006694a26b623ae",
+    "src/content/rules/chapter3.ts": "d27673f1f274bbef1d057bd434422472950e8fdc26d14b103a28b556f3267e0b",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "2bb36e3f6022d87e7467d106b1a6008ae612fd3c7fc4d8e8718ced05c8f73f1a",
+    "src/content/rules/cores.ts": "020f47c363a656f0863446b569a84542f89b6e2e09232cdc74cae9100a680335",
+    "src/content/rules/global.ts": "a59f564ad8fbc3a34bfaf0f628db9ea916d8093627e62f9d09a0889e3f5d65ab",
+    "src/content/rules/structure.ts": "9beb6fc3a29451358b899e809b3bd90401505b7f583f0c63024764d5fe451bcc",
+    "src/content/testing/albumPresets.ts": "e7638de180c3e2d81d2ef065cad05bdb481eee29f0da674910c1f156f9fcb142",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "tools/simulator/calibrate.mjs": "1df4ca606a741f6411ae4e45a04d5a7acb578e7d989c72a1156a24f68bf5853d",
+    "tools/simulator/ch2-forge-audit.mjs": "41d5e4032915438a47dcce198bab2f63d3c340b64d0a20e3ad3d6003bfbfd9a5",
+    "tools/simulator/compare-pacing.mjs": "acb2506e9cd7e3082d0d6c02376cdb43ec8adbc71cf77e9c2275378810ba3c10",
+    "tools/simulator/expert-policy.ts": "e90e514cc10fc3ed4a17847f6083ac389123d0f4d968cc0ef597e4b62ca5e18b",
+    "tools/simulator/extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+    "tools/simulator/fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+    "tools/simulator/fast-sub-cache.ts": "10cd9bb0a52d72e4796448b34e61238654408f0861d55f129884accacf326017",
+    "tools/simulator/full-audit.mjs": "e54bede12d49804db1a0add26bfaea1429513f97f424b800dfc08d1ca0d66329",
+    "tools/simulator/geometry-cache.ts": "766fbbff9ec3b7232a03350dc304361c9d9e4af0a14125433425f0f90f26fd52",
+    "tools/simulator/graduation-audit.mjs": "8f913bd61eb004925c9fbb11768d786cd81351102b323a17242fab3f86482117",
+    "tools/simulator/growth-designs.ts": "83a8a8822642ffc6b61d5522799ee183e39c5c99edd8f692b34b8cefec86c993",
+    "tools/simulator/growth-preflight.mjs": "babe023e4984c9703cb9a3d68cdb9891f3c1e219e32a32ca8980943f829e39ee",
+    "tools/simulator/growth-search.ts": "2b195caca3ca34f157770b6f02fe8360a2f08733d4726bf5f93e0a3a1fb7e1e3",
+    "tools/simulator/inspect-economy.mjs": "44be2471fa02d2bf77e544a784b9baa76632ae33775598e44dd36130b1c2823f",
+    "tools/simulator/inspect.mjs": "2f687123457ee6debd78b2f8140e858ff2126970de664fa825ad7f4f4977e942",
+    "tools/simulator/ley_layouts.ts": "39879f83bbbf5dfc609841531d65f9388908b29329f25d090d487a206199337d",
+    "tools/simulator/multiplier-audit.mjs": "e46439d9bdf2853fb4151a7ccd55a28293c76dac029c1d022b23b2aab188f1f7",
+    "tools/simulator/nesting-audit.mjs": "514f436bf76433967ac98930af3e1b0e0acfb92e8e85bf56965cdeeb2a4e9e1c",
+    "tools/simulator/pacing-target.ts": "b6cfe3ac8afb4529a175203186b7db18fad647e524ea0bce5dd2234675390bfc",
+    "tools/simulator/portfolio-check.mjs": "7f010fea6361230d7e354c30a0e1bb0acf753b34f4e185549d7b0ef2a7bb0746",
+    "tools/simulator/reset-economy-audit.mjs": "3062718d6b0b23bb1df0072c053b5fefb6a4d083115676c512b4ad147fc08d1c",
+    "tools/simulator/reset-frequency.mjs": "30fd2c65c102f24a2e283688ec43d960b9de5f48ce9714a219ce6b0ff0c3ad4a",
+    "tools/simulator/sim.ts": "e85d71ba9f8ed103010e9f3618b306c9f86ab6b998cd42802b3146dc8c56c232",
+    "tools/simulator/star-tier-audit.mjs": "9e3629337f4249dcee91fbd23289456c6725c5d679f26aee9d269331fcdd0294",
+    "tools/simulator/strategy.ts": "a9758ff63cc154dbc70e7bb309a8c194b150b96229cf739e73a232eea604854a",
+    "tools/simulator/sub-interaction-audit.mjs": "50ab19f8ed922338185f3f653f0b47010fcfc71d650221cb5605fe01e5d473f9",
+    "tools/simulator/sub-search.ts": "35a2c99a4eadeffedc5b94e58aea79412dc9d7e249a8d2a97a4ef3b0827fdd0c",
+    "tools/simulator/summarize-audit.mjs": "8b3a0cf39d8c725303d37dcaf761590121b8e5a0cfabfdc50ebae1e8f9675772",
+    "tools/simulator/yantra.ts": "9f394b3261219eabdbd7e62f023260521192f140557435d21c41e007efb8ab62"
+  },
+  "checks": [
+    {
+      "name": "三类新档实际毕业",
+      "passed": true,
+      "detail": "ordinary: graduated; skilled: graduated; extreme: graduated"
+    },
+    {
+      "name": "熟练策略 180–220 小时",
+      "passed": false,
+      "detail": 2.075
+    },
+    {
+      "name": "同一规则与策略源码",
+      "passed": true,
+      "detail": "10bd85407c9b6d2ac900ab31766ec1b2d75ebeeb6c13a3042df32a002f860411"
+    },
+    {
+      "name": "实测规则与当前工作区一致",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "单章占比 ≤35%",
+      "passed": false,
+      "detail": [
+        0.3253012048192771,
+        0.5502008032128514,
+        0.0120481927710844,
+        0.02008032128514049,
+        0.024096385542168693,
+        0.06425702811244989
+      ]
+    },
+    {
+      "name": "章节基准跃迁 ≥100 倍",
+      "passed": false,
+      "detail": [
+        {
+          "from": 1,
+          "to": 2,
+          "t": 2460,
+          "before": "1296627088188924.2",
+          "after": "1.2966270881889215e18",
+          "sameBuildRatio": "999.9999999999959",
+          "previousPeakRatio": "4649.056603773582"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "t": 6570,
+          "before": "7.814097394482386e45",
+          "after": "7.814097394482386e48",
+          "sameBuildRatio": "1000",
+          "previousPeakRatio": "6.774840902846121e-12"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "t": 6660,
+          "before": "1.8070898468627967e99",
+          "after": "1.8070898468627967e103",
+          "sameBuildRatio": "10000",
+          "previousPeakRatio": "1.9966408438642305e28"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "t": 6810,
+          "before": "1.9109467101594186e164",
+          "after": "1.9109467101594186e169",
+          "sameBuildRatio": "100000",
+          "previousPeakRatio": "1.538185932317019e42"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "t": 6990,
+          "before": "7.6504541676750835e252",
+          "after": "7.6504541676750835e258",
+          "sameBuildRatio": "1000000",
+          "previousPeakRatio": "21782972080653.605"
+        }
+      ]
+    },
+    {
+      "name": "快速/精细总时差 ≤5%",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "快速/精细各章时差 ≤10%",
+      "passed": true,
+      "detail": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "相同事件状态资源差 ≤1%",
+      "passed": true,
+      "detail": {
+        "comparisons": 40,
+        "max": 8.171241461240434e-14
+      }
+    },
+    {
+      "name": "首次归一同构筑恢复 ≤15 分钟",
+      "passed": true,
+      "detail": {
+        "method": "unify",
+        "t": 6750,
+        "ward": 4,
+        "gain": "5.853625253878266e17",
+        "before": "4.615298713578744e129",
+        "crownRate": "1.7318846892317836e27",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "u.law.force",
+        "beforeCrownRate": "3.364320460919574e32",
+        "requiredGrowthCost": "1",
+        "growthFunded": true,
+        "after": "5.784954505273291e35",
+        "cycle": 1,
+        "unitySerial": 1,
+        "recovery": 2,
+        "overlappingCycles": 0,
+        "recoveredRate": "1.0034671300150104e132",
+        "fixedBuildPermanentGain": 4,
+        "permanentCrownGain": 1,
+        "fixedRecovery": 31,
+        "fixedRecoveredRate": "1.6014338099514316e138",
+        "fixedCrownRate": "3.761530564705052e38",
+        "fixedOverlappingCycles": 0
+      }
+    },
+    {
+      "name": "正常归一能购买永久成长",
+      "passed": false,
+      "detail": {
+        "normal": 0,
+        "total": 1
+      }
+    },
+    {
+      "name": "成熟正常归一同构筑恢复 ≤5 分钟",
+      "passed": false,
+      "detail": []
+    },
+    {
+      "name": "正常归一恢复占周期 ≤10%",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "正常归一同构筑恢复产量 ×3–10",
+      "passed": false,
+      "detail": []
+    },
+    {
+      "name": "正常归一的冠冕获取速度同步改善",
+      "passed": false,
+      "detail": []
+    },
+    {
+      "name": "没有连续三轮正常归一双重停滞",
+      "passed": true,
+      "detail": [
+        false
+      ]
+    },
+    {
+      "name": "有价值购买的最长间隔 ≤60 分钟",
+      "passed": true,
+      "detail": {
+        "median": 0.5,
+        "p95": 30,
+        "maximum": 180
+      }
+    },
+    {
+      "name": "构筑配置或能力变化的最长间隔 ≤4 小时",
+      "passed": true,
+      "detail": {
+        "changes": 325,
+        "maximum": 690
+      }
+    },
+    {
+      "name": "同构筑永久生产档位 ×3–10",
+      "passed": true,
+      "detail": {
+        "purchases": 48,
+        "min": 4.000000000000001,
+        "max": 4.000000000000001
+      }
+    },
+    {
+      "name": "第五章实际购买地镜及线路",
+      "passed": true,
+      "detail": [
+        {
+          "id": "rw.lines",
+          "hours": 1.9,
+          "ward": 5,
+          "level": 1
+        },
+        {
+          "id": "rw.lens",
+          "hours": 1.9,
+          "ward": 5,
+          "level": 1
+        },
+        {
+          "id": "rw.lines",
+          "hours": 1.9,
+          "ward": 5,
+          "level": 2
+        },
+        {
+          "id": "rw.lines",
+          "hours": 1.9,
+          "ward": 5,
+          "level": 3
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "cohort": "ordinary",
+      "dt": 30,
+      "hours": 2.075,
+      "ending": true,
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333,
+          "manaRate": "98.36778631680001",
+          "aetherRate": "0",
+          "duration": 0.675
+        },
+        {
+          "ward": 2,
+          "hours": 0.6833333333333333,
+          "manaRate": "2.11220378200574e19",
+          "aetherRate": "0",
+          "duration": 1.1416666666666666
+        },
+        {
+          "ward": 3,
+          "hours": 1.825,
+          "manaRate": "2.2900173361265144e48",
+          "aetherRate": "0",
+          "duration": 0.025000000000000133
+        },
+        {
+          "ward": 4,
+          "hours": 1.85,
+          "manaRate": "2.006613785671711e103",
+          "aetherRate": "0",
+          "duration": 0.04166666666666652
+        },
+        {
+          "ward": 5,
+          "hours": 1.8916666666666666,
+          "manaRate": "1.0874290676309952e168",
+          "aetherRate": "0",
+          "duration": 0.050000000000000044
+        },
+        {
+          "ward": 6,
+          "hours": 1.9416666666666667,
+          "manaRate": "2.4941512715701153e258",
+          "aetherRate": "0",
+          "duration": 0.13333333333333353
+        }
+      ],
+      "operations": {
+        "policyDecisions": 249,
+        "productionDesignChanges": 7,
+        "blueprintChanges": 76,
+        "leyChanges": 7,
+        "manualPurchaseGroups": 545,
+        "automatedLevels": 11447
+      },
+      "rulesHash": "10bd85407c9b6d2ac900ab31766ec1b2d75ebeeb6c13a3042df32a002f860411"
+    },
+    {
+      "cohort": "skilled",
+      "dt": 30,
+      "hours": 2.075,
+      "ending": true,
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333,
+          "manaRate": "98.36778631680001",
+          "aetherRate": "0",
+          "duration": 0.675
+        },
+        {
+          "ward": 2,
+          "hours": 0.6833333333333333,
+          "manaRate": "2.11220378200574e19",
+          "aetherRate": "0",
+          "duration": 1.1416666666666666
+        },
+        {
+          "ward": 3,
+          "hours": 1.825,
+          "manaRate": "7.814097394482386e48",
+          "aetherRate": "0",
+          "duration": 0.025000000000000133
+        },
+        {
+          "ward": 4,
+          "hours": 1.85,
+          "manaRate": "1.9409920221173202e104",
+          "aetherRate": "0",
+          "duration": 0.04166666666666652
+        },
+        {
+          "ward": 5,
+          "hours": 1.8916666666666666,
+          "manaRate": "1.9109467101594186e169",
+          "aetherRate": "0",
+          "duration": 0.050000000000000044
+        },
+        {
+          "ward": 6,
+          "hours": 1.9416666666666667,
+          "manaRate": "7.6504541676750835e258",
+          "aetherRate": "0",
+          "duration": 0.13333333333333353
+        }
+      ],
+      "operations": {
+        "policyDecisions": 249,
+        "productionDesignChanges": 7,
+        "blueprintChanges": 77,
+        "leyChanges": 7,
+        "manualPurchaseGroups": 550,
+        "automatedLevels": 11820
+      },
+      "rulesHash": "10bd85407c9b6d2ac900ab31766ec1b2d75ebeeb6c13a3042df32a002f860411"
+    },
+    {
+      "cohort": "extreme",
+      "dt": 30,
+      "hours": 1.0583333333333333,
+      "ending": true,
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333,
+          "manaRate": "90.72504604800001",
+          "aetherRate": "0",
+          "duration": 0.6583333333333333
+        },
+        {
+          "ward": 2,
+          "hours": 0.6666666666666666,
+          "manaRate": "2.2851140263829897e19",
+          "aetherRate": "0",
+          "duration": 0.14166666666666672
+        },
+        {
+          "ward": 3,
+          "hours": 0.8083333333333333,
+          "manaRate": "6.4472680624772165e44",
+          "aetherRate": "0",
+          "duration": 0.025000000000000022
+        },
+        {
+          "ward": 4,
+          "hours": 0.8333333333333334,
+          "manaRate": "8.99482765465366e90",
+          "aetherRate": "0",
+          "duration": 0.04166666666666663
+        },
+        {
+          "ward": 5,
+          "hours": 0.875,
+          "manaRate": "4.646979765197078e166",
+          "aetherRate": "0",
+          "duration": 0.050000000000000044
+        },
+        {
+          "ward": 6,
+          "hours": 0.925,
+          "manaRate": "2.164293426638049e257",
+          "aetherRate": "0",
+          "duration": 0.1333333333333333
+        }
+      ],
+      "operations": {
+        "policyDecisions": 127,
+        "productionDesignChanges": 11,
+        "blueprintChanges": 59,
+        "leyChanges": 8,
+        "manualPurchaseGroups": 261,
+        "automatedLevels": 19582
+      },
+      "rulesHash": "10bd85407c9b6d2ac900ab31766ec1b2d75ebeeb6c13a3042df32a002f860411"
+    },
+    {
+      "cohort": "skilled",
+      "dt": 5,
+      "hours": 2.075,
+      "ending": true,
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333,
+          "manaRate": "98.36778631680001",
+          "aetherRate": "0",
+          "duration": 0.675
+        },
+        {
+          "ward": 2,
+          "hours": 0.6833333333333333,
+          "manaRate": "2.11220378200574e19",
+          "aetherRate": "0",
+          "duration": 1.1416666666666666
+        },
+        {
+          "ward": 3,
+          "hours": 1.825,
+          "manaRate": "7.814097394482386e48",
+          "aetherRate": "0",
+          "duration": 0.025000000000000133
+        },
+        {
+          "ward": 4,
+          "hours": 1.85,
+          "manaRate": "1.9409920221173202e104",
+          "aetherRate": "0",
+          "duration": 0.04166666666666652
+        },
+        {
+          "ward": 5,
+          "hours": 1.8916666666666666,
+          "manaRate": "1.9109467101594186e169",
+          "aetherRate": "0",
+          "duration": 0.050000000000000044
+        },
+        {
+          "ward": 6,
+          "hours": 1.9416666666666667,
+          "manaRate": "7.6504541676750835e258",
+          "aetherRate": "0",
+          "duration": 0.13333333333333353
+        }
+      ],
+      "operations": {
+        "policyDecisions": 249,
+        "productionDesignChanges": 7,
+        "blueprintChanges": 77,
+        "leyChanges": 7,
+        "manualPurchaseGroups": 550,
+        "automatedLevels": 11820
+      },
+      "rulesHash": "10bd85407c9b6d2ac900ab31766ec1b2d75ebeeb6c13a3042df32a002f860411"
+    }
+  ],
+  "recovery": {
+    "total": 1,
+    "observed": 1,
+    "overlapping": 0,
+    "missing": 0,
+    "median": 2,
+    "p95": 2,
+    "max": 2,
+    "fractionsMedian": null,
+    "fractionsP95": null,
+    "fractionsMax": 0
+  },
+  "cycles": [
+    {
+      "method": "unify",
+      "t": 6750,
+      "ward": 4,
+      "gain": "5.853625253878266e17",
+      "before": "4.615298713578744e129",
+      "crownRate": "1.7318846892317836e27",
+      "permanentForce": 0,
+      "permanentCrown": 0,
+      "permanentAether": 0,
+      "target": "u.law.force",
+      "beforeCrownRate": "3.364320460919574e32",
+      "requiredGrowthCost": "1",
+      "growthFunded": true,
+      "after": "5.784954505273291e35",
+      "cycle": 1,
+      "unitySerial": 1,
+      "recovery": 2,
+      "overlappingCycles": 0,
+      "recoveredRate": "1.0034671300150104e132",
+      "fixedBuildPermanentGain": 4,
+      "permanentCrownGain": 1,
+      "fixedRecovery": 31,
+      "fixedRecoveredRate": "1.6014338099514316e138",
+      "fixedCrownRate": "3.761530564705052e38",
+      "fixedOverlappingCycles": 0,
+      "bought": [
+        {
+          "id": "u.law.force",
+          "level": 1,
+          "cost": {
+            "seal": "1"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 1,
+          "cost": {
+            "seal": "2"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 2,
+          "cost": {
+            "seal": "64"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 3,
+          "cost": {
+            "seal": "2048"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 4,
+          "cost": {
+            "seal": "65536"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 5,
+          "cost": {
+            "seal": "2097152"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 6,
+          "cost": {
+            "seal": "67108864"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 7,
+          "cost": {
+            "seal": "2147483647"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 8,
+          "cost": {
+            "seal": "68719476736"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 9,
+          "cost": {
+            "seal": "8796093022208"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 2,
+          "cost": {
+            "seal": "32"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 10,
+          "cost": {
+            "seal": "281474976710656"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 11,
+          "cost": {
+            "seal": "9.00719925474102e15"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 3,
+          "cost": {
+            "seal": "1024"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 12,
+          "cost": {
+            "seal": "2.8823037615171163e17"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 1,
+          "cost": {
+            "seal": "2"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 2,
+          "cost": {
+            "seal": "64"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 3,
+          "cost": {
+            "seal": "2048"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 4,
+          "cost": {
+            "seal": "32768"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 4,
+          "cost": {
+            "seal": "65536"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 5,
+          "cost": {
+            "seal": "1048576"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 5,
+          "cost": {
+            "seal": "2097152"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 6,
+          "cost": {
+            "seal": "33554432"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 6,
+          "cost": {
+            "seal": "67108864"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 7,
+          "cost": {
+            "seal": "1073741823"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 7,
+          "cost": {
+            "seal": "2147483647"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 8,
+          "cost": {
+            "seal": "34359738368"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 8,
+          "cost": {
+            "seal": "68719476736"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 9,
+          "cost": {
+            "seal": "4398046511104"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 9,
+          "cost": {
+            "seal": "8796093022208"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 10,
+          "cost": {
+            "seal": "140737488355328"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 10,
+          "cost": {
+            "seal": "281474976710656"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 11,
+          "cost": {
+            "seal": "4503599627370508"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 11,
+          "cost": {
+            "seal": "9.00719925474102e15"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 12,
+          "cost": {
+            "seal": "1.441151880758558e17"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 13,
+          "cost": {
+            "seal": "4.611686018427388e18"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 14,
+          "cost": {
+            "seal": "1.4757395258967654e20"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 15,
+          "cost": {
+            "seal": "4.722366482869652e21"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 16,
+          "cost": {
+            "seal": "1.5111572745182897e23"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 17,
+          "cost": {
+            "seal": "1.9342813113834127e25"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 18,
+          "cost": {
+            "seal": "6.189700196426925e26"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 19,
+          "cost": {
+            "seal": "1.9807040628566173e28"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 20,
+          "cost": {
+            "seal": "6.3382530011411795e29"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 21,
+          "cost": {
+            "seal": "2.0282409603651788e31"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 22,
+          "cost": {
+            "seal": "6.490371073168523e32"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 23,
+          "cost": {
+            "seal": "2.0769187434139287e34"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 24,
+          "cost": {
+            "seal": "6.646139978924577e35"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 25,
+          "cost": {
+            "seal": "8.507059173023466e37"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 26,
+          "cost": {
+            "seal": "2.722258935367511e39"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 27,
+          "cost": {
+            "seal": "8.711228593176042e40"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 28,
+          "cost": {
+            "seal": "2.787593149816335e42"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 29,
+          "cost": {
+            "seal": "8.920298079412278e43"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 30,
+          "cost": {
+            "seal": "2.854495385411931e45"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 12,
+          "cost": {
+            "seal": "2.8823037615171163e17"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 13,
+          "cost": {
+            "seal": "9.223372036854778e18"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 13,
+          "cost": {
+            "seal": "9.223372036854778e18"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 14,
+          "cost": {
+            "seal": "2.951479051793531e20"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 14,
+          "cost": {
+            "seal": "2.951479051793531e20"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 15,
+          "cost": {
+            "seal": "9.444732965739306e21"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 15,
+          "cost": {
+            "seal": "9.444732965739306e21"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 16,
+          "cost": {
+            "seal": "3.02231454903658e23"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 16,
+          "cost": {
+            "seal": "3.02231454903658e23"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 17,
+          "cost": {
+            "seal": "3.868562622766826e25"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 17,
+          "cost": {
+            "seal": "3.868562622766826e25"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 18,
+          "cost": {
+            "seal": "1.2379400392853852e27"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 18,
+          "cost": {
+            "seal": "1.2379400392853852e27"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 19,
+          "cost": {
+            "seal": "3.961408125713235e28"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 19,
+          "cost": {
+            "seal": "3.961408125713235e28"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 20,
+          "cost": {
+            "seal": "1.267650600228236e30"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 20,
+          "cost": {
+            "seal": "1.267650600228236e30"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 21,
+          "cost": {
+            "seal": "4.056481920730358e31"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 21,
+          "cost": {
+            "seal": "4.056481920730358e31"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 22,
+          "cost": {
+            "seal": "1.2980742146337048e33"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 22,
+          "cost": {
+            "seal": "1.2980742146337048e33"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 23,
+          "cost": {
+            "seal": "4.153837486827858e34"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 23,
+          "cost": {
+            "seal": "4.153837486827858e34"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 24,
+          "cost": {
+            "seal": "1.3292279957849156e36"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 24,
+          "cost": {
+            "seal": "1.3292279957849156e36"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 25,
+          "cost": {
+            "seal": "1.7014118346046936e38"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 25,
+          "cost": {
+            "seal": "1.7014118346046936e38"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 26,
+          "cost": {
+            "seal": "5.444517870735023e39"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 26,
+          "cost": {
+            "seal": "5.444517870735023e39"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 27,
+          "cost": {
+            "seal": "1.7422457186352085e41"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 27,
+          "cost": {
+            "seal": "1.7422457186352085e41"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 28,
+          "cost": {
+            "seal": "5.575186299632671e42"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 28,
+          "cost": {
+            "seal": "5.575186299632671e42"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 29,
+          "cost": {
+            "seal": "1.784059615882456e44"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 29,
+          "cost": {
+            "seal": "1.784059615882456e44"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 30,
+          "cost": {
+            "seal": "5.7089907708238625e45"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 31,
+          "cost": {
+            "seal": "1.8268770466636373e47"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 32,
+          "cost": {
+            "seal": "5.8460065493236435e48"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 33,
+          "cost": {
+            "seal": "7.48288838313427e50"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 34,
+          "cost": {
+            "seal": "2.3945242826029682e52"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 35,
+          "cost": {
+            "seal": "7.662477704329503e53"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 36,
+          "cost": {
+            "seal": "2.4519928653854426e55"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 37,
+          "cost": {
+            "seal": "7.846377169233421e56"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 38,
+          "cost": {
+            "seal": "2.510840694154697e58"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 39,
+          "cost": {
+            "seal": "8.034690221295035e59"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 40,
+          "cost": {
+            "seal": "2.571100870814413e61"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 41,
+          "cost": {
+            "seal": "3.2910091146424514e63"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 42,
+          "cost": {
+            "seal": "1.053122916685568e65"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 43,
+          "cost": {
+            "seal": "3.3699933333938197e66"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 44,
+          "cost": {
+            "seal": "1.078397866686023e68"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 45,
+          "cost": {
+            "seal": "3.450873173395276e69"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 46,
+          "cost": {
+            "seal": "1.104279415486489e71"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 47,
+          "cost": {
+            "seal": "3.533694129556767e72"
+          }
+        },
+        {
+          "id": "u.law.aether",
+          "level": 48,
+          "cost": {
+            "seal": "1.1307821214581664e74"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 30,
+          "cost": {
+            "seal": "5.7089907708238625e45"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 31,
+          "cost": {
+            "seal": "9.134385233318184e46"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 31,
+          "cost": {
+            "seal": "1.8268770466636373e47"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 32,
+          "cost": {
+            "seal": "2.9230032746618213e48"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 32,
+          "cost": {
+            "seal": "5.8460065493236435e48"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 33,
+          "cost": {
+            "seal": "3.7414441915671346e50"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 33,
+          "cost": {
+            "seal": "7.48288838313427e50"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 34,
+          "cost": {
+            "seal": "1.197262141301484e52"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 34,
+          "cost": {
+            "seal": "2.3945242826029682e52"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 35,
+          "cost": {
+            "seal": "3.831238852164751e53"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 35,
+          "cost": {
+            "seal": "7.662477704329503e53"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 36,
+          "cost": {
+            "seal": "1.225996432692721e55"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 36,
+          "cost": {
+            "seal": "2.4519928653854426e55"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 37,
+          "cost": {
+            "seal": "3.9231885846167103e56"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 37,
+          "cost": {
+            "seal": "7.846377169233421e56"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 38,
+          "cost": {
+            "seal": "1.2554203470773482e58"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 38,
+          "cost": {
+            "seal": "2.510840694154697e58"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 39,
+          "cost": {
+            "seal": "4.017345110647517e59"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 39,
+          "cost": {
+            "seal": "8.034690221295035e59"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 40,
+          "cost": {
+            "seal": "1.2855504354072063e61"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 40,
+          "cost": {
+            "seal": "2.571100870814413e61"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 41,
+          "cost": {
+            "seal": "1.6455045573212255e63"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 41,
+          "cost": {
+            "seal": "3.2910091146424514e63"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 42,
+          "cost": {
+            "seal": "5.265614583427839e64"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 42,
+          "cost": {
+            "seal": "1.053122916685568e65"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 43,
+          "cost": {
+            "seal": "1.6849966666969096e66"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 43,
+          "cost": {
+            "seal": "3.3699933333938197e66"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 44,
+          "cost": {
+            "seal": "5.391989333430114e67"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 44,
+          "cost": {
+            "seal": "1.078397866686023e68"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 45,
+          "cost": {
+            "seal": "1.7254365866976378e69"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 45,
+          "cost": {
+            "seal": "3.450873173395276e69"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 46,
+          "cost": {
+            "seal": "5.521397077432445e70"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 46,
+          "cost": {
+            "seal": "1.104279415486489e71"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 47,
+          "cost": {
+            "seal": "1.7668470647783834e72"
+          }
+        },
+        {
+          "id": "u.law.crown",
+          "level": 47,
+          "cost": {
+            "seal": "3.533694129556767e72"
+          }
+        },
+        {
+          "id": "u.law.force",
+          "level": 48,
+          "cost": {
+            "seal": "5.653910607290831e73"
+          }
+        }
+      ],
+      "forceLevels": 48,
+      "workRewards": [],
+      "normal": false,
+      "fixedRatio": 346983783.5717605,
+      "fixedCrownRatio": 1118065.478125383,
+      "recoveryFraction": null
+    }
+  ],
+  "cadence": {
+    "valuable": 1096,
+    "valuableGaps": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      60,
+      60,
+      90,
+      30,
+      30,
+      30,
+      30,
+      180,
+      150,
+      120,
+      90,
+      60,
+      60,
+      60,
+      60,
+      5,
+      25,
+      30,
+      30,
+      30,
+      90,
+      60,
+      30,
+      60,
+      30,
+      30,
+      18.5,
+      11.5,
+      30,
+      30,
+      60,
+      60,
+      30,
+      30,
+      30,
+      30,
+      12.5,
+      17.5,
+      30,
+      0.5,
+      10,
+      19.5,
+      0.5,
+      29.5,
+      5,
+      25,
+      15.5,
+      14.5,
+      0.5,
+      29.5,
+      0.5,
+      29.5,
+      0.5,
+      29.5,
+      0.5,
+      29.5,
+      2.5,
+      27.5,
+      30,
+      4,
+      26,
+      30,
+      30,
+      30,
+      16.5,
+      13.5,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      18,
+      12,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      6,
+      24,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29.5,
+      0.5,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      0.5,
+      2,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      1,
+      1,
+      0.5,
+      0.5,
+      2.5,
+      1,
+      4.5,
+      1,
+      0.5,
+      1,
+      8,
+      2.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      25.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      2.5,
+      0.5,
+      1,
+      4,
+      5.5,
+      2.5,
+      4,
+      3.5,
+      0.5,
+      1,
+      1.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      2.5,
+      1,
+      3,
+      1,
+      3.5,
+      9.5,
+      1,
+      2.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      22.5,
+      1.5,
+      1,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      0.5,
+      1,
+      0.5,
+      0.5,
+      0.5,
+      2,
+      3,
+      2,
+      1.5,
+      2.5,
+      5.5,
+      2,
+      1,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      3,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      0.5,
+      1,
+      0.5,
+      1,
+      0.5,
+      1,
+      3,
+      1.5,
+      4.5,
+      3,
+      2.5,
+      3,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      4,
+      1,
+      1,
+      1.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      2,
+      1,
+      1.5,
+      1.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      3,
+      2.5,
+      2,
+      5,
+      3,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      24.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      0.5,
+      0.5,
+      1.5,
+      0.5,
+      2,
+      2,
+      2.5,
+      1.5,
+      1,
+      4.5,
+      2,
+      3.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.5,
+      0.5,
+      1.5,
+      1,
+      0.5,
+      0.5,
+      1,
+      7.5,
+      2.5,
+      6.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      3,
+      0.5,
+      0.5,
+      2,
+      1.5,
+      0.5,
+      2.5,
+      1.5,
+      2.5,
+      3,
+      1,
+      4.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      0.5,
+      2,
+      3,
+      1.5,
+      1.5,
+      2,
+      3,
+      3.5,
+      5.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      4,
+      1.5,
+      6.5,
+      3.5,
+      7,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.5,
+      2,
+      2,
+      1.5,
+      5.5,
+      2,
+      9,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      2,
+      1,
+      2,
+      3.5,
+      2.5,
+      12.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      1.5,
+      0.5,
+      2.5,
+      4,
+      1,
+      6,
+      3,
+      2,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.5,
+      0.5,
+      2.5,
+      1.5,
+      1.5,
+      10.5,
+      4,
+      1.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      0.5,
+      1.5,
+      1.5,
+      1,
+      1.5,
+      1,
+      2,
+      1,
+      4.5,
+      2,
+      4,
+      0.5,
+      2.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.5,
+      1,
+      1,
+      3.5,
+      2,
+      2,
+      5.5,
+      2.5,
+      2,
+      3.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.5,
+      1.5,
+      1,
+      2,
+      2.5,
+      1.5,
+      12,
+      2,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      0.5,
+      0.5,
+      2.5,
+      1,
+      5.5,
+      4.5,
+      3,
+      6,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      0.5,
+      0.5,
+      1.5,
+      2,
+      6,
+      4,
+      2.5,
+      2.5
+    ],
+    "configurations": 80,
+    "capabilities": 527,
+    "changeGaps": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      60,
+      30,
+      30,
+      60,
+      30,
+      30,
+      390,
+      30,
+      114,
+      36,
+      228,
+      42,
+      38,
+      10.5,
+      28,
+      43.5,
+      7,
+      23,
+      26,
+      4,
+      690,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      150,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      30,
+      180,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      210,
+      30,
+      30,
+      30,
+      0.5,
+      29.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      25.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      24,
+      26.5,
+      3.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      22.5,
+      30,
+      2,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      2.5,
+      1,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      25.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      0.5,
+      0.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      8,
+      0.5,
+      2.5,
+      27,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24,
+      3,
+      3,
+      24
+    ]
+  },
+  "bottlenecks": [
+    {
+      "seconds": 180,
+      "from": 0.24166666666666667,
+      "to": 0.2916666666666667,
+      "next": [
+        {
+          "id": "s.insight",
+          "ward": 1,
+          "cost": {
+            "stardust": "4"
+          }
+        },
+        {
+          "id": "s.condense",
+          "ward": 1,
+          "cost": {
+            "stardust": "4"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 150,
+      "from": 0.2916666666666667,
+      "to": 0.3333333333333333,
+      "next": [
+        {
+          "id": "s.night",
+          "ward": 1,
+          "cost": {
+            "stardust": "5"
+          }
+        },
+        {
+          "id": "s.ring",
+          "ward": 1,
+          "cost": {
+            "stardust": "6"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 120,
+      "from": 0.3333333333333333,
+      "to": 0.36666666666666664,
+      "next": [
+        {
+          "id": "s.fine",
+          "ward": 1,
+          "cost": {
+            "stardust": "6"
+          }
+        },
+        {
+          "id": "s.slot",
+          "ward": 1,
+          "cost": {
+            "stardust": "8"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 90,
+      "from": 0.18333333333333332,
+      "to": 0.20833333333333334,
+      "next": [
+        {
+          "id": "u.aff.fire",
+          "ward": 1,
+          "level": 9,
+          "cost": {
+            "fire": "14602809"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 90,
+      "from": 0.36666666666666664,
+      "to": 0.39166666666666666,
+      "next": [
+        {
+          "id": "s.four",
+          "ward": 1,
+          "cost": {
+            "stardust": "8"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 90,
+      "from": 0.49166666666666664,
+      "to": 0.5166666666666667,
+      "next": [
+        {
+          "id": "u.insight",
+          "ward": 1,
+          "level": 19,
+          "cost": {
+            "mana": "29074868501"
+          }
+        },
+        {
+          "id": "u.insight",
+          "ward": 1,
+          "level": 20,
+          "cost": {
+            "mana": "78502144954"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 60,
+      "from": 0.15,
+      "to": 0.16666666666666666,
+      "next": [
+        {
+          "id": "u.condense",
+          "ward": 1,
+          "level": 9,
+          "cost": {
+            "mana": "21738960"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 60,
+      "from": 0.16666666666666666,
+      "to": 0.18333333333333332,
+      "next": [
+        {
+          "id": "u.insight",
+          "ward": 1,
+          "level": 13,
+          "cost": {
+            "mana": "75047317"
+          }
+        },
+        {
+          "id": "r.d.starglow",
+          "ward": 1,
+          "level": 6,
+          "cost": {
+            "insight": "10066329",
+            "fire": "6710886"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 60,
+      "from": 0.39166666666666666,
+      "to": 0.4083333333333333,
+      "next": [
+        {
+          "id": "s.k2",
+          "ward": 1,
+          "cost": {
+            "stardust": "8"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 60,
+      "from": 0.4083333333333333,
+      "to": 0.425,
+      "next": [
+        {
+          "id": "s.ember",
+          "ward": 1,
+          "cost": {
+            "stardust": "10"
+          }
+        },
+        {
+          "id": "s.twelve",
+          "ward": 1,
+          "cost": {
+            "stardust": "10"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 60,
+      "from": 0.425,
+      "to": 0.44166666666666665,
+      "next": [
+        {
+          "id": "s.echo",
+          "ward": 1,
+          "cost": {
+            "stardust": "12"
+          }
+        }
+      ]
+    },
+    {
+      "seconds": 60,
+      "from": 0.44166666666666665,
+      "to": 0.4583333333333333,
+      "next": [
+        {
+          "id": "u.insight",
+          "ward": 1,
+          "level": 15,
+          "cost": {
+            "mana": "547094945"
+          }
+        }
+      ]
+    }
+  ],
+  "unusedMechanisms": [
+    {
+      "cohort": "ordinary",
+      "mechanisms": []
+    },
+    {
+      "cohort": "skilled",
+      "mechanisms": []
+    },
+    {
+      "cohort": "extreme",
+      "mechanisms": []
+    }
+  ],
+  "policySummary": [
+    {
+      "policy": "growth",
+      "hours": 2.075,
+      "ending": true,
+      "termination": "graduated",
+      "ascensions": 3,
+      "unities": 1,
+      "lastWard": 6,
+      "operations": {
+        "policyDecisions": 249,
+        "productionDesignChanges": 7,
+        "blueprintChanges": 77,
+        "leyChanges": 7,
+        "manualPurchaseGroups": 550,
+        "automatedLevels": 11820
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "hours": 0.008333333333333333,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 0.008333333333333333,
+      "id": "insight",
+      "error": 0
+    },
+    {
+      "hours": 0.008333333333333333,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 0.008333333333333333,
+      "id": "crown",
+      "error": 0
+    },
+    {
+      "hours": 0.008333333333333333,
+      "id": "seal",
+      "error": 0
+    },
+    {
+      "hours": 0.6833333333333333,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 0.6833333333333333,
+      "id": "insight",
+      "error": 1.8630370018186693e-15
+    },
+    {
+      "hours": 0.6833333333333333,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 0.6833333333333333,
+      "id": "crown",
+      "error": 0
+    },
+    {
+      "hours": 0.6833333333333333,
+      "id": "seal",
+      "error": 0
+    },
+    {
+      "hours": 1.0083333333333333,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 1.0083333333333333,
+      "id": "insight",
+      "error": 0
+    },
+    {
+      "hours": 1.0083333333333333,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 1.0083333333333333,
+      "id": "crown",
+      "error": 0
+    },
+    {
+      "hours": 1.0083333333333333,
+      "id": "seal",
+      "error": 0
+    },
+    {
+      "hours": 1.825,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 1.825,
+      "id": "insight",
+      "error": 0
+    },
+    {
+      "hours": 1.825,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 1.825,
+      "id": "crown",
+      "error": 0
+    },
+    {
+      "hours": 1.825,
+      "id": "seal",
+      "error": 0
+    },
+    {
+      "hours": 1.85,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 1.85,
+      "id": "insight",
+      "error": 0
+    },
+    {
+      "hours": 1.85,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 1.85,
+      "id": "crown",
+      "error": 0
+    },
+    {
+      "hours": 1.85,
+      "id": "seal",
+      "error": 0
+    },
+    {
+      "hours": 1.8916666666666666,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 1.8916666666666666,
+      "id": "insight",
+      "error": 0
+    },
+    {
+      "hours": 1.8916666666666666,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 1.8916666666666666,
+      "id": "crown",
+      "error": 0
+    },
+    {
+      "hours": 1.8916666666666666,
+      "id": "seal",
+      "error": 0
+    },
+    {
+      "hours": 1.9416666666666667,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 1.9416666666666667,
+      "id": "insight",
+      "error": 0
+    },
+    {
+      "hours": 1.9416666666666667,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 1.9416666666666667,
+      "id": "crown",
+      "error": 8.171241461240434e-14
+    },
+    {
+      "hours": 1.9416666666666667,
+      "id": "seal",
+      "error": 0
+    },
+    {
+      "hours": 2.0083333333333333,
+      "id": "mana",
+      "error": 0
+    },
+    {
+      "hours": 2.0083333333333333,
+      "id": "insight",
+      "error": 0
+    },
+    {
+      "hours": 2.0083333333333333,
+      "id": "aether",
+      "error": 0
+    },
+    {
+      "hours": 2.0083333333333333,
+      "id": "crown",
+      "error": 0
+    },
+    {
+      "hours": 2.0083333333333333,
+      "id": "seal",
+      "error": 0
+    }
+  ]
+}

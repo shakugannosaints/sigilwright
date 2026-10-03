@@ -1,0 +1,141 @@
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { describe, expect, it } from 'vitest'
+import '../src/content'
+import Decimal from 'break_eternity.js'
+import { Game } from '../src/core/economy/game'
+import { deserialize, serialize } from '../src/core/save/save'
+import { R } from '../src/core/registry'
+import { growthPolicy } from '../tools/simulator/growth-search'
+import { STRATEGIES } from '../tools/simulator/strategy'
+import { GROWTH_BUILDERS, fireStack, roseChambers } from '../tools/simulator/growth-designs'
+import { independentProduction } from '../tools/audits/manual-economy-model'
+import { claimableAlbumReward, runSim } from '../tools/simulator/sim'
+import { clearGeometryCache, memoizedInterstices } from '../tools/simulator/geometry-cache'
+import { findInterstices } from '../src/content/rules/chapter2'
+
+const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
+
+describe('goal-directed growth search', () => {
+  it('caches exact interstice geometry across economic and method changes without sharing sort order', () => {
+    clearGeometryCache()
+    const g = load('before-ward3'), doc = fireStack(4, .5, 2)
+    let calls = 0
+    const scan = (f: Parameters<typeof findInterstices>[0], sides: number[]) => { calls++; return findInterstices(f, sides) }
+    const first = g.analyzeDoc(doc).features, expected = findInterstices(first, [3, 4, 6])
+    memoizedInterstices(first, [3, 4, 6], scan).reverse()
+    g.state.upgrades['u.ink'] = (g.state.upgrades['u.ink'] ?? 0) + 1; g.invalidate()
+    const economic = g.analyzeDoc(doc).features
+    expect(memoizedInterstices(economic, [3, 4, 6], scan)).toEqual(expected)
+    expect(calls).toBe(1)
+    expect(memoizedInterstices(economic, [3], scan)).toEqual(findInterstices(economic, [3]))
+    expect(calls).toBe(2)
+    g.state.upgrades['u.ink']++; g.state.researchLv['r.d.incircle'] = 12; g.invalidate()
+    const tuned = g.analyzeDoc(doc).features
+    expect(memoizedInterstices(tuned, [3, 4, 6], scan)).toEqual(findInterstices(tuned, [3, 4, 6]))
+    expect(calls).toBe(2)
+  })
+  it('admits unlocked concentric designs during chapter I', () => {
+    const g = new Game(), early = GROWTH_BUILDERS.filter(b => (b.tier ?? 1) === 1)
+    expect(early.length).toBeGreaterThan(8)
+    expect(early.every(b => b.build().shapes.every(s => g.isUnlocked('prim', s.prim)))).toBe(true)
+    expect(g.analyzeDoc(fireStack(2)).output.fire).toBeGreaterThan(g.analyzeDoc(fireStack(1)).output.fire)
+  })
+  it.each(['before-reforge', 'before-ward2', 'before-ward3', 'before-ward4', 'before-unify', 'before-ward5', 'before-ward6', 'ward6-entry'])('finds legal serial delivery at %s', name => {
+    const g = load(name), upgrades = JSON.stringify(g.state.upgrades), res = JSON.stringify(g.state.res)
+    const main = Object.values(g.state.designs).find(d => d.name === 'sim')!
+    g.saveDesign(main.id, fireStack(7, 1 / Math.SQRT2, 2))
+    growthPolicy(STRATEGIES.skilled)(g)
+    expect(JSON.stringify(g.state.upgrades)).toBe(upgrades)
+    expect(JSON.stringify(g.state.res)).toBe(res)
+    expect(g.activeSigilNodes().size).toBe(g.slotsMax())
+    expect(new Set(g.state.blueprint.links.map(l => l.id)).size).toBe(g.state.blueprint.links.length)
+    expect(g.state.blueprint.nodes.every(n => g.isUnlocked('node', n.type))).toBe(true)
+    expect(g.state.blueprint.links.every(l => g.canConnect(l.from, l.fromPort, l.to, l.toPort))).toBe(true)
+    const independent = independentProduction(g), restored = new Game(deserialize(serialize(g.state)))
+    for (const id of ['mana', 'insight', 'aether']) {
+      expect(g.rate(id).sub(independent[id] ?? 0).abs().div(g.rate(id).abs().max(1)).toNumber(), id).toBeLessThan(1e-8)
+      expect(restored.rate(id).eq(g.rate(id)), id).toBe(true)
+    }
+  }, 30_000)
+  it('finds the audited aether chain instead of adding an idle generator to every slot', () => {
+    const g = load('ward6-entry'), main = Object.values(g.state.designs).find(d => d.name === 'sim')!
+    g.saveDesign(main.id, fireStack(7, 1 / Math.SQRT2, 2))
+    g.saveDesign('el-aether', { ...roseChambers(12, true), ins: { text: 'QRS '.repeat(12) } })
+    const base = g.rate('aether')
+    growthPolicy(STRATEGIES.skilled)(g)
+    expect(g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length).toBeGreaterThanOrEqual(10)
+    expect(g.rate('aether').div(base).gt('1e20')).toBe(true)
+    expect(g.ley().model.points.length).toBeGreaterThanOrEqual(25)
+    expect(g.ley().named).toContain('pappus')
+  }, 30_000)
+  it('protects mixed currency recovery in the real source/slot budget', () => {
+    const g = load('before-ward4'), main = Object.values(g.state.designs).find(d => d.name === 'sim')!
+    g.saveDesign(main.id, fireStack(1, .5, .5))
+    g.state.flags['rebuild.u.aff.water'] = (g.state.upgrades['u.aff.water'] ?? 0) + 1
+    growthPolicy(STRATEGIES.skilled)(g)
+    expect(g.state.blueprint.nodes.some(n => n.id === 'growth-material')).toBe(true)
+    expect(g.rate('water').gt(0)).toBe(true)
+    expect(g.activeSigilNodes().size).toBe(g.slotsMax())
+  })
+  it('earns the chapter V ley capability with three real generators before optimizing throughput', () => {
+    const g = load('before-ward6')
+    delete g.state.flags['ability.ley']; g.invalidate()
+    growthPolicy(STRATEGIES.skilled)(g)
+    expect(g.leyPoints().filter(p => p.gen).length).toBeGreaterThanOrEqual(3)
+    expect(g.ley().named).toContain('desargues')
+    expect(g.ley().mean).toBeGreaterThan(1)
+    expect(g.state.flags['ability.ley']).toBe(1)
+    expect(g.canAdvanceWard()).toBe(true)
+  }, 30_000)
+  it('includes fused thunder and dust when selecting a source for paid investment recovery', () => {
+    const g = load('before-ward6'), main = Object.values(g.state.designs).find(d => d.name === 'sim')!
+    g.saveDesign(main.id, fireStack(5))
+    for (const id of ['u.aff.wind', 'u.thunder', 'u.dust'])
+      g.state.flags[`rebuild.${id}`] = (g.state.upgrades[id] ?? 0) + 1
+    for (const id of ['wind', 'thunder', 'dust']) g.state.res[id] = new Decimal(0)
+    g.invalidate(); const resources = JSON.stringify(g.state.res)
+    growthPolicy(STRATEGIES.skilled)(g)
+    expect(g.state.blueprint.nodes.some(n => n.id === 'growth-material')).toBe(true)
+    expect(g.activeSigilNodes().size).toBe(g.slotsMax())
+    for (const id of ['wind', 'thunder', 'dust']) expect(g.rate(id).gt(0), id).toBe(true)
+    expect(JSON.stringify(g.state.res)).toBe(resources)
+    g.tick(.5)
+    for (const id of ['u.aff.wind', 'u.thunder', 'u.dust'])
+      expect((g.state.upgrades[id] ?? 0) >= g.state.flags[`rebuild.${id}`] || g.canAfford({ [R.upgrades.must(id).currency]: g.upgradeCost(id) }), id).toBe(true)
+  }, 30_000)
+  it('stores aether without counting its large balance as mana output', () => {
+    const g = load('ward6-entry')
+    g.state.upgrades['u.law.aether'] = 1000
+    g.state.res.aether = new Decimal(0); g.invalidate()
+    growthPolicy(STRATEGIES.skilled)(g)
+    const independent = independentProduction(g)
+    expect(g.rate('aether').gt(g.rate('mana'))).toBe(true)
+    expect(g.rate('mana').sub(independent.mana ?? 0).abs().div(g.rate('mana').max(1)).toNumber()).toBeLessThan(1e-8)
+  }, 30_000)
+  it('claims funded work stages before resetting and does not protect an already paid reward', () => {
+    const g = load('final')
+    g.state.album = []; delete g.state.flags.ending
+    for (const id of Object.keys(g.state.flags)) if (/^album\./.test(id)) delete g.state.flags[id]
+    g.invalidate()
+    expect(claimableAlbumReward(g)).toBe(true)
+    const initialUnities = g.state.life.unities
+    const result = runSim({ start: serialize(g.state), strategy: STRATEGIES.skilled,
+      maxHours: 30 / 3600, dt: 30, decideEvery: 30 }).game
+    expect(result.state.life.unities).toBe(initialUnities)
+    expect(result.state.album.filter(e => e.stage === 1).length).toBeGreaterThanOrEqual(3)
+    result.state.album = []
+    for (const id of Object.keys(result.state.researchLv)) if (id.startsWith('r.album.')) result.state.researchLv[id] = 0
+    for (let slot = 0; slot < 3; slot++) result.state.researchLv[`r.album.${slot}.1`] = 12
+    result.invalidate()
+    expect(claimableAlbumReward(result)).toBe(false)
+  }, 60_000)
+  it('keeps delivery and purchases on the same decision clock at different tick sizes', () => {
+    const options = { strategy: STRATEGIES.skilled, expert: true, builders: GROWTH_BUILDERS, maxHours: 180 / 3600, decideEvery: 30 }
+    const coarse = runSim({ ...options, dt: 30, onConfigure: growthPolicy(STRATEGIES.skilled) }).game
+    const fine = runSim({ ...options, dt: 5, onConfigure: growthPolicy(STRATEGIES.skilled) }).game
+    expect(fine.state.upgrades).toEqual(coarse.state.upgrades)
+    expect(fine.state.research).toEqual(coarse.state.research)
+    for (const id of R.resources.all().map(r => r.id)) expect(new Decimal(fine.state.res[id]).sub(coarse.state.res[id]).abs().div(coarse.state.res[id].max(1)).toNumber(), id).toBeLessThan(1e-8)
+  }, 30_000)
+})

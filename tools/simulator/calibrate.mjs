@@ -10,6 +10,8 @@ const out = resolve(process.env.SIM_OUT ?? 'F:/temp/codex/sigilwright-economy-v2
 mkdirSync(out, { recursive: true })
 const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom',
   plugins: [{ name: 'exact-cluster-index', transform(code, id) {
+    if (id.replaceAll('\\', '/').endsWith('/src/content/rules/chapter2.ts')) return code.replace('export function findInterstices(', 'function findIntersticesOriginal(') +
+      '\nimport { memoizedInterstices } from "../../../tools/simulator/geometry-cache"\nexport function findInterstices(f, sides) { return memoizedInterstices(f, sides, findIntersticesOriginal) }\n'
     if (!id.replaceAll('\\', '/').endsWith('/src/core/geometry/intersect.ts')) return
     return code.replace(/export function clusterPoints(?:<T>)?\(/, 'export function clusterPointsOriginal(') +
       '\nexport { clusterPointsFast as clusterPoints } from "../../../tools/simulator/fast-cluster"\n'
@@ -31,6 +33,8 @@ try {
   const { STRATEGIES } = await server.ssrLoadModule('/tools/simulator/strategy.ts')
   const { EXPERT_BUILDERS, expertPolicy } = await server.ssrLoadModule('/tools/simulator/expert-policy.ts')
   const { EXTREME_BUILDERS } = await server.ssrLoadModule('/tools/simulator/extreme-designs.ts')
+  const { GROWTH_BUILDERS } = await server.ssrLoadModule('/tools/simulator/growth-designs.ts')
+  const { growthPolicy } = await server.ssrLoadModule('/tools/simulator/growth-search.ts')
   const { serialize, deserialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { ECONOMY_VERSION } = await server.ssrLoadModule('/src/core/economy/state.ts')
@@ -49,10 +53,12 @@ try {
   const campaignPeak = new Map()
   const highestLevels = new Map(), valuablePurchases = []
   const performanceTimers = {}
+  let lastTrace = performance.now()
   if (process.env.SIM_TRACE) for (const method of ['tick', 'runFamiliars', 'analyzeDoc', 'analysisFor', 'submitTrial', 'modifiers',
     'upgradeBulk', 'stardustRebuildCost', 'crownRebuildCost', 'recoveryInvestmentsReady', 'checkUnlocks', 'nextPrestigeTime', 'nextForgeRecoveryTime', 'automationWake', 'observeReforgePeak']) {
     const original = Game.prototype[method]
     Game.prototype[method] = function (...args) {
+      if (performance.now() - lastTrace > 5000) { lastTrace = performance.now(); console.log(`ENTER ${method} ${this.state.life.playTime}s`) }
       const t = performance.now(), result = original.apply(this, args), elapsed = performance.now() - t
       const sample = performanceTimers[method] ??= { calls: 0, milliseconds: 0, maximum: 0 }
       sample.calls++; sample.milliseconds += elapsed; sample.maximum = Math.max(sample.maximum, elapsed)
@@ -211,11 +217,14 @@ try {
     'MIX6', 'MIX12', 'CURVE-petals-3-0', 'CURVE-petals-6-12'].includes(b.id))
   const options = { strategy, expert: true, evalEvery: strategy.evaluationSeconds, maxHours, dt,
     decideEvery: strategy.decisionSeconds, stopAtEnding: true, goalAware: true,
-    builders: cohort === 'ordinary' ? ordinaryBuilders : [...EXPERT_BUILDERS, ...(cohort === 'extreme' ? EXTREME_BUILDERS : [])],
+    builders: [...(cohort === 'ordinary' ? ordinaryBuilders : [...EXPERT_BUILDERS, ...(cohort === 'extreme' ? EXTREME_BUILDERS : [])]),
+      ...GROWTH_BUILDERS.filter(b => cohort !== 'ordinary' || !b.id.startsWith('GROW-H-7') && !b.id.startsWith('GROW-H-5') && !b.id.startsWith('GROW-P-7'))],
+    onConfigure: strategy.growthSearch ? growthPolicy(strategy) : undefined,
     onDecide: (() => {
       const policy = expertPolicy({ allocate: true, amplifierCircles: strategy.amplifierCircles })
       return g => {
-        policy(g); operationCounts.policyDecisions++
+        if (!strategy.growthSearch) policy(g)
+        operationCounts.policyDecisions++
         const blueprint = blueprintMeaning(g.state.blueprint), ley = JSON.stringify(g.state.ley)
         const design = Object.values(g.state.designs).find(d => d.name === 'sim')
         const identity = design ? JSON.stringify(design.doc) : ''
@@ -229,7 +238,10 @@ try {
         if (ley !== finalLey) { operationCounts.leyChanges++; finalLey = ley }
         if (identity !== finalDesign) { operationCounts.productionDesignChanges++; finalDesign = identity }
         if (changed) configurations.push({ t: g.state.life.playTime, ward: g.state.ward, design: digest(identity), blueprint: digest(blueprint), ley: digest(ley),
-          aetherSlots: g.state.blueprint.nodes.filter(n => n.design === 'el-aether').length })
+          aetherSlots: g.state.blueprint.nodes.filter(n => n.design === 'el-aether').length,
+          mainAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-main-amp')).length,
+          aetherAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length,
+          leySites: g.leyOpen() ? g.ley().model.points.length : 0, leyMultiplier: g.leyOpen() ? g.ley().mean : 1 })
       }
     })(),
     ...(process.env.SIM_START ? { start: readFileSync(process.env.SIM_START, 'utf8') } : {}),
@@ -239,14 +251,15 @@ try {
       const peak = campaignPeak.get(g.state.ward)
       if (!peak || g.rate('mana').gt(peak)) campaignPeak.set(g.state.ward, g.rate('mana'))
       recover(g, true)
-      if (g.state.ward !== lastWard) {
+      const enteredChapter = g.state.ward !== lastWard
+      if (enteredChapter) {
         lastWard = g.state.ward
         const row = { ward: lastWard, hours: g.state.life.playTime / 3600, manaRate: g.rate('mana').toString(), aetherRate: g.rate('aether').toString() }
         stages.push(row); writeFileSync(`${out}/${label}-ward${lastWard}.txt`, serialize(g.state))
         console.log(`${label} chapter ${lastWard} ${row.hours.toFixed(3)}h wall=${((Date.now() - started) / 1000).toFixed(1)}s`)
       }
-      if (g.state.life.playTime < nextSample) return
-      nextSample = g.state.life.playTime + 3600
+      if (g.state.life.playTime < nextSample && !enteredChapter) return
+      if (g.state.life.playTime >= nextSample) nextSample = g.state.life.playTime + 3600
       const row = { hours: g.state.life.playTime / 3600, ward: g.state.ward, resources: { ...g.state.res }, rates: g.produce,
         eventState: digest(JSON.stringify({ upgrades: Object.entries(g.state.upgrades).sort(), stars: [...g.state.stars].sort(),
           research: [...g.state.research].sort(), researchLevels: Object.entries(g.state.researchLv).sort(),
@@ -260,6 +273,7 @@ try {
       console.log(`${label} ${row.hours.toFixed(1)}h w${row.ward} mana/s=${g.rate('mana')} law=${JSON.stringify(row.growth)} album=${row.album.length} wall=${((Date.now() - started) / 1000).toFixed(1)}s`)
     },
   }
+  if (process.env.SIM_TRACE) console.log(`START ${label}`)
   const result = runSim(options), g = result.game
   const chapters = stages.map((s, i) => ({ ...s, duration: (stages[i + 1]?.hours ?? g.state.life.playTime / 3600) - s.hours }))
   const waits = purchases.slice(1).map((p, i) => ({ seconds: p.t - purchases[i].t, after: purchases[i].id, before: p.id })).sort((a, b) => b.seconds - a.seconds)

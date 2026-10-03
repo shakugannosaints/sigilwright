@@ -1,0 +1,98 @@
+[
+  {
+    "label": "ordinary-growth-dt30",
+    "hours": 2.075,
+    "chapterMinutes": [
+      40.5,
+      68.5,
+      1.500000000000008,
+      2.499999999999991,
+      3.0000000000000027,
+      8.00000000000001
+    ],
+    "rewards": 21,
+    "unityCount": 1,
+    "researchPurchases": 1057,
+    "operations": {
+      "policyDecisions": 249,
+      "productionDesignChanges": 7,
+      "blueprintChanges": 76,
+      "leyChanges": 7,
+      "manualPurchaseGroups": 545,
+      "automatedLevels": 11447
+    },
+    "wallSeconds": 455.986
+  },
+  {
+    "label": "skilled-growth-dt30",
+    "hours": 2.075,
+    "chapterMinutes": [
+      40.5,
+      68.5,
+      1.500000000000008,
+      2.499999999999991,
+      3.0000000000000027,
+      8.00000000000001
+    ],
+    "rewards": 21,
+    "unityCount": 1,
+    "researchPurchases": 1057,
+    "operations": {
+      "policyDecisions": 249,
+      "productionDesignChanges": 7,
+      "blueprintChanges": 77,
+      "leyChanges": 7,
+      "manualPurchaseGroups": 550,
+      "automatedLevels": 11820
+    },
+    "wallSeconds": 466.443
+  },
+  {
+    "label": "extreme-growth-dt30",
+    "hours": 1.0583333333333333,
+    "chapterMinutes": [
+      39.5,
+      8.500000000000004,
+      1.5000000000000013,
+      2.499999999999998,
+      3.0000000000000027,
+      7.999999999999998
+    ],
+    "rewards": 21,
+    "unityCount": 1,
+    "researchPurchases": 1057,
+    "operations": {
+      "policyDecisions": 127,
+      "productionDesignChanges": 11,
+      "blueprintChanges": 59,
+      "leyChanges": 8,
+      "manualPurchaseGroups": 261,
+      "automatedLevels": 19582
+    },
+    "wallSeconds": 662.596
+  },
+  {
+    "label": "skilled-growth-dt5",
+    "hours": 2.075,
+    "chapterMinutes": [
+      40.5,
+      68.5,
+      1.500000000000008,
+      2.499999999999991,
+      3.0000000000000027,
+      8.00000000000001
+    ],
+    "rewards": 21,
+    "unityCount": 1,
+    "researchPurchases": 1057,
+    "operations": {
+      "policyDecisions": 249,
+      "productionDesignChanges": 7,
+      "blueprintChanges": 77,
+      "leyChanges": 7,
+      "manualPurchaseGroups": 550,
+      "automatedLevels": 11820
+    },
+    "wallSeconds": 468.913
+  }
+]

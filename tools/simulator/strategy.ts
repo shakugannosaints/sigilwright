@@ -11,12 +11,14 @@ export interface StrategyConfig {
   reforgeSeconds: number
   reserveResearchSeconds: number
   amplifierCircles: number[]
+  /** Search source counts, serial amplifier chains and concentrated ley sites. */
+  growthSearch?: boolean
   resetPolicy?: 'growth' | 'short' | 'peak'
   automaticAscend?: boolean
 }
 export const STRATEGIES: Record<Cohort, StrategyConfig> = Object.fromEntries(
   (['ordinary', 'skilled', 'extreme'] as const).map(cohort => [cohort, {
-    cohort, decisionSeconds: 30, evaluationSeconds: 600, resetPolicy: 'growth', automaticAscend: true,
+    cohort, decisionSeconds: 30, evaluationSeconds: 600, resetPolicy: 'growth', automaticAscend: true, growthSearch: true,
     reforgeSeconds: cohort === 'ordinary' ? 300 : 180, reserveResearchSeconds: 900,
     amplifierCircles: cohort === 'ordinary' ? [1, 4, 8] : [1, 4, 8, 16, 32],
   }]),

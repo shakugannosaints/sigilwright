@@ -3,6 +3,17 @@ import { chord, lineCross, type LeyLine, type LeyVec } from '../../src/core/ley/
 /** A ley layout: preferred node places (best first) and the lines through them. */
 export interface LeyLayout { id: string; pts: LeyVec[]; lines: LeyLine[] }
 
+/** Twenty-five distinct support sites; the first four lines share the production centre. */
+export function concentratedGrid(): LeyLayout {
+  const pts = Array.from({ length: 25 }, (_, i) => ({ x: -.6 + Math.floor(i / 5) * .3, y: -.6 + i % 5 * .3 }))
+  const lines = [L('gc-h', { x: -.6, y: 0 }, { x: .6, y: 0 }), L('gc-v', { x: 0, y: -.6 }, { x: 0, y: .6 }),
+    L('gc-d1', { x: -.6, y: -.6 }, { x: .6, y: .6 }), L('gc-d2', { x: -.6, y: .6 }, { x: .6, y: -.6 })]
+  for (const t of [-.6, -.3, .3, .6]) {
+    lines.push(L(`gc-h${t}`, { x: -.6, y: t }, { x: .6, y: t }), L(`gc-v${t}`, { x: t, y: -.6 }, { x: t, y: .6 }))
+  }
+  return { id: 'concentrated-grid', pts, lines }
+}
+
 const L = (id: string, a: LeyVec, b: LeyVec): LeyLine => ({ id, a: { ...a }, b: { ...b } })
 const X = (a: LeyVec, b: LeyVec, c: LeyVec, d: LeyVec) => lineCross(L('', a, b), L('', c, d))!
 const fit = (pts: LeyVec[], r = 0.9) => {
