@@ -1,0 +1,25 @@
+{
+  "boundary": "813 passing / 6 skipped joint regression and successful typecheck after fe1ff9c. After the 42-curve II–V candidate update, 33 cost, queue, preservation and supply regressions and the production build passed. This does not certify campaign timing.",
+  "rows": [
+    {
+      "file": "data/joined-routing-regression.log.gz",
+      "bytes": 275,
+      "sha256": "1179cd7d8b167235a2b7f28bfcf024b505b0a8f7e45cee77c987915477914e6a"
+    },
+    {
+      "file": "data/joined-routing-types.log.gz",
+      "bytes": 72,
+      "sha256": "d4bc72c0341e4f2578f796d9cfeeadbd0f05aeed7ef7cf1a93034de5a4ac0c3e"
+    },
+    {
+      "file": "data/ii-v-fixed-regression.log.gz",
+      "bytes": 440,
+      "sha256": "ca27f8898f32d30b74ff08d5418d94e8ad3c4293faa252b8efeabed129abd927"
+    },
+    {
+      "file": "data/ii-v-fixed-build.log.gz",
+      "bytes": 1342,
+      "sha256": "59e46cde4e8c3a48f277848cb537f83b60960192d1f75dcace34ae4741f77b32"
+    }
+  ]
+}
