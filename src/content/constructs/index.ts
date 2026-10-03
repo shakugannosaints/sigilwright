@@ -12,6 +12,20 @@ const apothemFactor = (s: ShapeDef) => {
 }
 const withCenter = (p: Params, c: { x: number; y: number }): Params => ({ ...p, cx: c.x, cy: c.y })
 
+// Free isosceles triangles store an apex and dimensions, rather than cx/cy/R.
+function triangleCircle(p: Params, inner: boolean): Params {
+  const r = inner ? p.h * p.w / (p.w + Math.hypot(p.h, p.w)) : (p.h * p.h + p.w * p.w) / (2 * p.h)
+  const offset = inner ? p.h - r : r
+  return { cx: p.ax + Math.cos(p.rot) * offset, cy: p.ay + Math.sin(p.rot) * offset, r }
+}
+
+function inverseTriangleCircle(p: Params, next: Params, inner: boolean): Params {
+  const circle = triangleCircle(p, inner)
+  const scale = next.r / circle.r
+  // Scale about the old circle center, then translate it to the requested center.
+  return { ...p, ax: next.cx + (p.ax - circle.cx) * scale, ay: next.cy + (p.ay - circle.cy) * scale, h: p.h * scale, w: p.w * scale }
+}
+
 defineConstruct({
   id: 'circumcircle',
   nameKey: 'construct.circumcircle',
@@ -20,8 +34,8 @@ defineConstruct({
   group: false,
   accepts: (_s, fam) => fam === 'polygon' || fam === 'star',
   spawn: () => [{ prim: 'circle', args: {} }],
-  derive: src => ({ prim: 'circle', p: { cx: src.p.cx, cy: src.p.cy, r: src.p.R } }),
-  inverse: (src, _a, _prim, next) => ({ source: { ...src.p, cx: next.cx, cy: next.cy, R: next.r } }),
+  derive: src => ({ prim: 'circle', p: src.prim === 'itri' ? triangleCircle(src.p, false) : { cx: src.p.cx, cy: src.p.cy, r: src.p.R } }),
+  inverse: (src, _a, _prim, next) => ({ source: src.prim === 'itri' ? inverseTriangleCircle(src.p, next, false) : { ...src.p, cx: next.cx, cy: next.cy, R: next.r } }),
 })
 
 defineConstruct({
@@ -32,8 +46,8 @@ defineConstruct({
   group: false,
   accepts: (_s, fam) => fam === 'polygon' || fam === 'star',
   spawn: () => [{ prim: 'circle', args: {} }],
-  derive: src => ({ prim: 'circle', p: { cx: src.p.cx, cy: src.p.cy, r: src.p.R * apothemFactor(src) } }),
-  inverse: (src, _a, _prim, next) => ({ source: { ...src.p, cx: next.cx, cy: next.cy, R: next.r / apothemFactor(src) } }),
+  derive: src => ({ prim: 'circle', p: src.prim === 'itri' ? triangleCircle(src.p, true) : { cx: src.p.cx, cy: src.p.cy, r: src.p.R * apothemFactor(src) } }),
+  inverse: (src, _a, _prim, next) => ({ source: src.prim === 'itri' ? inverseTriangleCircle(src.p, next, true) : { ...src.p, cx: next.cx, cy: next.cy, R: next.r / apothemFactor(src) } }),
 })
 
 defineConstruct({
