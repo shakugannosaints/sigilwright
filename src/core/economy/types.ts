@@ -1,6 +1,8 @@
 import type { LeyState } from '../ley/ley'
 import type { LeyPreset } from '../ley/presets'
 import type Decimal from 'break_eternity.js'
+import type { DecimalSource } from '../math/format'
+import type { CostCurve } from './cost'
 import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph/types'
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
@@ -140,7 +142,8 @@ export interface UpgradeDef {
   group: 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite' | 'crown' | 'law'
   resetOn?: 'reforge' | 'ascend' | 'unity' | 'never'
   currency: string
-  baseCost: number
+  baseCost: DecimalSource
+  costCurve?: CostCurve
   growth: number
   /** Optional super-exponential factor: cost × growth2^(L(L−1)/2). */
   growth2?: number
@@ -160,7 +163,8 @@ export interface ResearchDef {
   descKey: string
   flavorKey?: string
   icon: string
-  cost: Record<string, number>
+  cost: Record<string, DecimalSource>
+  costCurves?: Record<string, CostCurve>
   requires: string[]
   /** Explicit minimum levels for multi-stage prerequisites. */
   requiresLevels?: Record<string, number>
@@ -193,7 +197,7 @@ export interface StarDef {
   id: string
   nameKey: string
   descKey: string
-  cost: number
+  cost: DecimalSource
   requires: string[]
   x: number
   y: number
@@ -258,7 +262,7 @@ export interface WardTierDef {
   descKey: string
   requirements(g: import('./game').Game): WardRequirement[]
   /** Paid on advancing. */
-  cost: Record<string, number>
+  cost: Record<string, DecimalSource>
 }
 
 export interface NodeEnv {

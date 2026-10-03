@@ -614,12 +614,12 @@ export function runSim(opts: SimOpts = {}) {
         .filter(x => g.canAfford(x.c)).sort((a, b) => a.c.insight.cmp(b.c.insight))
       const pick = opts[0]
       if (!pick) break
-      if (nextR && pick.c.insight.gt(Math.max(nextInsight * 0.25, 1)) && g.state.res.insight.sub(pick.c.insight).lt(nextInsight)) break
+      if (nextR && pick.c.insight.gt(new Decimal(nextInsight).mul(.25).max(1)) && g.state.res.insight.sub(pick.c.insight).lt(nextInsight)) break
       g.research(pick.id)
     }
     // Drafting aids are conveniences: bought once insight is comfortably spare.
-    for (const id of DRAFTING) if (g.researchReady(id) && g.state.res.insight.gte(R.research.must(id).cost.insight * (nextR ? 3 : 1))) g.research(id)
-    if (opts.starFirst) for (const s of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost - b.cost)) g.lightStar(s.id)
+    for (const id of DRAFTING) if (g.researchReady(id) && g.state.res.insight.gte(new Decimal(R.research.must(id).cost.insight).mul(nextR ? 3 : 1))) g.research(id)
+    if (opts.starFirst) for (const s of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => g.starCost(a.id).cmp(g.starCost(b.id)))) g.lightStar(s.id)
     let bought = true
     let guard = 0
     const saving = false
@@ -806,7 +806,7 @@ export function runSim(opts: SimOpts = {}) {
       g.state.flags['sim.albumNeedResearch'] = graduationCount(g.state.album) < Math.min(albumSlotsOpen(g), C6ALB.ending) ? 1 : 0
     }
     // Stars cheapest first (each chart pays with its own currency).
-    const stars = R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost - b.cost)
+    const stars = R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => g.starCost(a.id).cmp(g.starCost(b.id)))
     for (const s of stars) g.lightStar(s.id)
     configureFamiliars()
   }

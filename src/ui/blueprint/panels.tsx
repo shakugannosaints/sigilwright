@@ -9,7 +9,7 @@ import type { GameState } from '../../core/economy/types'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
-import { BUY_MAX, useGameChange, useTicker, useUI, type BuyQty } from '../store'
+import { useGameChange, useTicker, useUI, type BuyQty } from '../store'
 import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
 import { ELEMENTS } from '../../core/sigil/types'
 import { defaultLibraryQuery, queryLibrary, type LibraryQuery } from './libraryQuery'
@@ -154,7 +154,7 @@ function UpgradeRow({ id }: { id: string }) {
   const after = plan && plan.k > 1 ? u.show(L + plan.k - 1).next : show.next
   const fam = R.familiars.all().find(f => f.upgrade === id && game.hasGrant(f.grant))
   const buy = (e: React.MouseEvent) => {
-    const n = e.shiftKey || qty === 'max' ? game.buyUpgradeN(id, BUY_MAX)
+    const n = e.shiftKey || qty === 'max' ? game.buyUpgradeN(id, game.upgradeBulk(id, 'max').k)
       : afford ? game.buyUpgradeN(id, plan ? plan.k : 1) : 0
     if (n) sfx('buy')
   }
@@ -163,7 +163,7 @@ function UpgradeRow({ id }: { id: string }) {
     e.preventDefault()
     if (!(e.nativeEvent as MouseEvent & { swLongPress?: boolean }).swLongPress) return
     noteMenuOpened()
-    if (game.buyUpgradeN(id, BUY_MAX)) sfx('buy')
+    if (game.buyUpgradeN(id, game.upgradeBulk(id, 'max').k)) sfx('buy')
   }
   return (
     <div data-guide={`upg-${id}`} className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
@@ -213,7 +213,7 @@ function FamiliarOption({ option, labelKey }: { option: 'clockProtectAscend' | '
   )
 }
 
-const QTYS: BuyQty[] = [1, 10, 100, 'max']
+const QTYS: BuyQty[] = [1, 10, 100, 'milestone', 'max']
 function AutomationTargets() {
   const options = game.state.automation
   const reset = (layer: 'ascend' | 'unity') => {
@@ -251,7 +251,7 @@ function BuyBar({ ids }: { ids: string[] }) {
     <div className="up-buybar">
       <Tip content={<TipBody title={t('up.qty')} body={t('up.qty.help')} />}>
         <div className="seg">
-          {QTYS.map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : `×${q}`}</button>)}
+          {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? '下一档' : `×${q}`}</button>)}
         </div>
       </Tip>
       <span className="spacer" />

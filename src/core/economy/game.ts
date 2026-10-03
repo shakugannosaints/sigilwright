@@ -9,6 +9,8 @@ import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
+import type { DecimalSource } from '../math/format'
+import { curveCost, sumCosts, affordableCount } from './cost'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import type { BPNode, Blueprint, Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
@@ -320,7 +322,8 @@ export class Game {
     const r = R.research.must(id)
     const f = Decimal.pow(r.growth ?? 1, this.researchLevel(id))
     const out: Record<string, Decimal> = {}
-    for (const [k, v] of Object.entries(r.cost)) out[k] = f.mul(v).floor()
+    for (const [k, v] of Object.entries(r.cost)) out[k] = r.costCurves?.[k]
+      ? curveCost(r.costCurves[k], this.researchLevel(id)) : f.mul(v).floor()
     return out
   }
 
@@ -473,15 +476,16 @@ export class Game {
     let c = new Decimal(u.baseCost).mul(Decimal.pow(u.growth, level))
     if (u.growth2) c = c.mul(Decimal.pow(u.growth2, (level * (level - 1)) / 2))
     if (u.bands) c = c.mul(Decimal.pow(u.bands.factor, Math.floor(level / u.bands.every)))
+    if (u.costCurve) c = curveCost(u.costCurve, level)
     if (u.rebuildGrowth && level < (this.state.flags[`rebuild.${id}`] ?? 0)) c = new Decimal(u.baseCost).mul(Decimal.pow(u.rebuildGrowth, level)).max(1)
     return c.floor()
   }
 
-  canAfford(cost: Record<string, Decimal | number>): boolean {
+  canAfford(cost: Record<string, DecimalSource>): boolean {
     return Object.entries(cost).every(([k, v]) => (this.state.res[k] ?? new Decimal(0)).gte(v))
   }
 
-  private pay(cost: Record<string, Decimal | number>): void {
+  private pay(cost: Record<string, DecimalSource>): void {
     for (const [k, v] of Object.entries(cost)) this.state.res[k] = this.state.res[k].sub(v)
   }
 
@@ -506,30 +510,35 @@ export class Game {
 
   /**
    * Plan a bulk purchase. `n` = exact count (clamped to the cap): `cost` is the total for those levels.
-   * `n = 'max'`: as many as affordable (scanned up to `limit`), `cost` is their total.
+   * `n = 'max'`: every affordable level; 'milestone' reaches the next ten-level reward.
    */
-  upgradeBulk(id: string, n: number | 'max', limit = 500): { k: number; cost: Decimal } {
+  upgradeBulk(id: string, n: number | 'max' | 'milestone', _chunk = 500): { k: number; cost: Decimal } {
     const u = R.upgrades.must(id)
     const L = this.state.upgrades[id] ?? 0
-    const room = u.max !== undefined ? Math.max(0, u.max - L) : Infinity
+    const room = u.max !== undefined ? Math.max(0, u.max - L) : Number.MAX_SAFE_INTEGER - L
     const have = this.state.res[u.currency] ?? new Decimal(0)
-    let cost = new Decimal(0), k = 0
-    const want = n === 'max' ? Math.min(room, limit) : Math.min(room, n)
-    while (k < want) {
-      const c = this.upgradeCost(id, L + k)
-      if (n === 'max' && cost.add(c).gt(have)) break
-      cost = cost.add(c); k++
-    }
-    return { k, cost }
+    const price = (level: number) => this.upgradeCost(id, level)
+    if (n === 'max') return affordableCount(price, L, have, room)
+    const k = Math.max(0, Math.min(room, n === 'milestone' ? 10 - L % 10 : Math.floor(n)))
+    return { k, cost: sumCosts(price, L, k) }
   }
 
   /** Buy up to `n` levels in one go (one event, one stats refresh). Returns levels bought. */
   buyUpgradeN(id: string, n: number): number {
     return this.actionBatch(() => {
-      let k = 0
-      while (k < n && this.buyUpgrade(id, true)) k++
-      if (k) this.bus.emit('upgrade:bought', { id, level: this.state.upgrades[id] ?? 0 })
-      return k
+      const u = R.upgrades.get(id)
+      if (!u || !u.visible(this.state) || n < 1) return 0
+      const level = this.state.upgrades[id] ?? 0
+      const available = this.automating ? this.state.res[u.currency].sub(this.automaticCost({ [u.currency]: 0 }, id)[u.currency]) : this.state.res[u.currency]
+      const room = Math.max(0, Math.min(Math.floor(n), u.max === undefined ? Number.MAX_SAFE_INTEGER - level : u.max - level))
+      const p = affordableCount(l => this.upgradeCost(id, l), level, available, room)
+      if (!p.k) return 0
+      this.pay({ [u.currency]: p.cost })
+      this.state.upgrades[id] = level + p.k
+      this.recordAction('upgrade', { id, from: level, to: level + p.k, cost: { [u.currency]: p.cost.toString() } })
+      this.invalidate('stats')
+      this.bus.emit('upgrade:bought', { id, level: level + p.k })
+      return p.k
     })
   }
 
@@ -692,7 +701,7 @@ export class Game {
 
   // ── Ascension ───────────────────────────────────────────────
   /** ETA under delivered rates; separate currencies are never compared by raw amount. */
-  timeToAfford(cost: Record<string, Decimal | number>): number {
+  timeToAfford(cost: Record<string, DecimalSource>): number {
     let seconds = 0
     for (const [id, amount] of Object.entries(cost)) {
       const missing = new Decimal(amount).sub(this.state.res[id] ?? 0)
@@ -705,7 +714,7 @@ export class Game {
   }
 
   /** Automatic spending protects a selected purchase in each of its currencies. */
-  private automaticCost(cost: Record<string, Decimal | number>, id?: string): Cost {
+  private automaticCost(cost: Record<string, DecimalSource>, id?: string): Cost {
     const out = Object.fromEntries(Object.entries(cost).map(([key, amount]) => [key, new Decimal(amount)]))
     const selected = this.state.automation.target || this.state.pin
     if (!selected || selected === id) return out
@@ -716,7 +725,7 @@ export class Game {
     return out
   }
 
-  canAutomatePurchase(cost: Record<string, Decimal | number>, id?: string): boolean {
+  canAutomatePurchase(cost: Record<string, DecimalSource>, id?: string): boolean {
     return this.canAfford(this.automaticCost(cost, id))
   }
 

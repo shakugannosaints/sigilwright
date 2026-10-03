@@ -40,7 +40,7 @@ export function purchaseForGoals(g: Game, config: StrategyConfig) {
   const ordinaryETA = new Decimal(Math.max(0, ...Object.entries(goalCost).filter(([id]) => id !== 'aether')
     .map(([id, cost]) => cost.sub(g.state.res[id] ?? 0).max(0).div(g.rate(id).max('1e-300')).toNumber())))
   g.state.automation.unityTarget = aetherETA.gt(ordinaryETA) ? 'u.law.aether' : 'u.law.force'
-  for (const star of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => a.cost / Math.max(1, g.state.res[g.starCurrency(a.id)].toNumber()) - b.cost / Math.max(1, g.state.res[g.starCurrency(b.id)].toNumber()))) g.lightStar(star.id)
+  for (const star of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => g.starCost(a.id).div(g.state.res[g.starCurrency(a.id)].max(1)).cmp(g.starCost(b.id).div(g.state.res[g.starCurrency(b.id)].max(1))))) g.lightStar(star.id)
   for (const currency of R.resources.all().map(r => r.id)) for (let pass = 0; pass < 80; pass++) {
     const options = R.upgrades.all().filter(u => u.currency === currency && u.visible(g.state) && !g.upgradeMaxed(u.id)).map(u => {
       const cost = g.upgradeCost(u.id), stock = g.state.res[u.currency]

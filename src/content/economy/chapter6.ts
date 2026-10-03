@@ -1,4 +1,5 @@
 import { R, defineResearch, defineWardTier } from '../../core/registry'
+import Decimal from 'break_eternity.js'
 import type { AlbumEntry, WardRequirement } from '../../core/economy/types'
 import { Game, designP } from '../../core/economy/game'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
@@ -80,8 +81,8 @@ export const GRADUATION_TASKS = [
 for (let slot = 0; slot < GRADUATION_TASKS.length; slot++) for (let stage = 1; stage <= 3; stage++) {
   const id = `r.album.${slot}.${stage}`
   defineResearch({ id, branch: 'system', nameKey: `rs.album.${slot}.${stage}`, descKey: 'rs.album.desc', icon: 'album', tier: T6,
-    cost: { insight: C6.album.researchBase * C6.album.researchGrowth ** (slot * 3 + stage - 1),
-      aether: C6.album.researchAether * C6.album.researchAetherGrowth ** (slot * 3 + stage - 1) },
+    cost: { insight: new Decimal(C6.album.researchBase).mul(Decimal.pow(C6.album.researchGrowth, slot * 3 + stage - 1)),
+      aether: new Decimal(C6.album.researchAether).mul(Decimal.pow(C6.album.researchAetherGrowth, slot * 3 + stage - 1)) },
     levels: C6.album.researchLevels, growth: C6.album.researchLevelGrowth,
     modsAt: level => [
       ...['output.mul', 'aether.mul', 'seal.mul'].flatMap(stat => mulPow(stat, C6.album.researchEffect, level, id)),

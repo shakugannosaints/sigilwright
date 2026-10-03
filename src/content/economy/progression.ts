@@ -4,6 +4,7 @@ import { CAPABILITIES } from '../../core/economy/reset'
 import { mulPow, type Modifier } from '../../core/stats/stats'
 import { mulText } from '../../core/math/format'
 import { BAL } from './balance'
+import Decimal from 'break_eternity.js'
 
 const P = BAL.progression
 // Once paid, a production recipe can be rebuilt quickly after unity. New levels
@@ -15,7 +16,7 @@ for (const course of P.courses) for (let level = 1; level <= course.count; level
   const aether = P.courseAether[course.chapter as keyof typeof P.courseAether]
   defineResearch({ id, branch: 'system', tier: course.chapter, col: course.chapter * 2 + Math.floor((level - 1) / 4), row: 6 + (level - 1) % 4,
     nameKey: `rs.course.${course.chapter}.${level}`, descKey: `rs.course.${course.chapter}.desc`, icon: 'research',
-    cost: { insight: course.base * course.growth ** (level - 1), ...(aether ? { aether: aether.base * aether.growth ** (level - 1) } : {}) },
+    cost: { insight: new Decimal(course.base).mul(Decimal.pow(course.growth, level - 1)), ...(aether ? { aether: new Decimal(aether.base).mul(Decimal.pow(aether.growth, level - 1)) } : {}) },
     requires: level === 1 ? [course.requires] : [`r.course.${course.chapter}.${level - 1}`],
     requiresLevels: level === 1 ? undefined : { [`r.course.${course.chapter}.${level - 1}`]: course.steps },
     levels: course.steps, growth: course.stepGrowth,
@@ -74,7 +75,7 @@ defineFamiliar({ id: 'fam.ascend', grant: 'familiar.ascend', nameKey: 'fam.ascen
   act: g => {
     for (const u of R.upgrades.all().filter(u => u.group === 'crown'))
       g.buyUpgradeN(u.id, Math.max(0, (g.state.flags[`rebuild.${u.id}`] ?? 0) - (g.state.upgrades[u.id] ?? 0)))
-    for (const id of [...g.state.starHistory].sort((a, b) => (R.stars.get(a)?.cost ?? 0) - (R.stars.get(b)?.cost ?? 0)))
+    for (const id of [...g.state.starHistory].sort((a, b) => g.starCost(a).cmp(g.starCost(b))))
       if (g.starCurrency(id) === 'crown' && g.starReady(id)) g.lightStar(id)
     if (!g.recoveryInvestmentsReady()) {
       if (g.automaticResetReady('ascend')) g.ascend()

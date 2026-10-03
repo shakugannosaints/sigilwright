@@ -30,7 +30,7 @@ export interface Settings {
   /** Snap blueprint node positions to the visible grid. */
   blueprintSnap: boolean
 }
-export type BuyQty = 1 | 10 | 100 | 'max'
+export type BuyQty = 1 | 10 | 100 | 'max' | 'milestone'
 /** "Max" buys until unaffordable, bounded so a single click stays instant. */
 export const BUY_MAX = 10000
 export type PerfPref = 'auto' | 'full' | 'saver'
