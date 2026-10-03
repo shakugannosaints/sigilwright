@@ -58,6 +58,17 @@ describe('direct nested drawing', () => {
 })
 
 afterEach(() => vi.unstubAllGlobals())
+it('terminates a stuck painter without affecting the caller event loop', async () => {
+  vi.useFakeTimers()
+  let terminated=false
+  class StuckWorker { postMessage() {} terminate(){terminated=true} }
+  vi.stubGlobal('Worker',StuckWorker)
+  const client=new NestedTileClient()
+  const request={plan:{roots:[],definitions:[]},view:{width:10,height:10,ox:5,oy:5,ppu:3,dpr:1},ink:'#e8c47a',opacity:1,stroke:1}
+  const waiting=client.render(request,undefined,100), checked=expect(waiting).rejects.toThrow('Drawing timed out')
+  await vi.advanceTimersByTimeAsync(100);await checked
+  expect(terminated).toBe(true);client.dispose();vi.useRealTimers()
+})
 it('cancels superseded and aborted jobs, rejects stale results and terminates its Worker', async () => {
   let worker: FakeWorker
   class FakeWorker {

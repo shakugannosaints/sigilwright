@@ -1,0 +1,32 @@
+import { useCallback, useMemo, useState } from 'react'
+import { TiledNested } from './TiledNested'
+import { SIGIL_APPEARANCE as A } from './appearance'
+import { curvesPath, polyPath, rayFadeRange, type RayFade } from './render'
+import { R } from '../../core/registry'
+import type { ShapeDef, ShapeGeom, SigilAnalysis } from '../../core/sigil/types'
+import type { PaintPath, PaintPlan, PaintView } from './tile-plan'
+
+const cachedPaths = new WeakMap<ShapeGeom, string>()
+export function studioPaintPlan(geoms: {s: ShapeDef; g: ShapeGeom}[], analysis: SigilAnalysis, fade: RayFade, colors: Record<string,string>, emphasis = new Set<string>(), dim = false, selected = new Set<string>(), direct = new Set<string>()): PaintPlan {
+  const active = new Set(analysis.features.shapes.filter(s=>s.active).map(s=>s.id))
+  const paths: PaintPath[] = []
+  for(const c of analysis.cores) if(c.core.kind==='polygon') paths.push({d:polyPath(c.core.vertices),fade:null,fill:colors[c.core.element],opacity:dim&&!c.core.shapeIds.some(id=>emphasis.has(id))?.02:.07})
+  let extent=1
+  for(const {s,g} of geoms) {
+    let d=cachedPaths.get(g); if(!d) { d=curvesPath(g.curves); cachedPaths.set(g,d) }
+    const f=rayFadeRange(g.curves,fade)
+    extent=Math.max(extent,g.extent,f?.to??0)
+    const sel=selected.has(s.id),hi=emphasis.has(s.id)
+    paths.push({d,fade:f,ink:sel?colors.ley:s.guide?colors.ley:colors.gold,opacity:direct.has(s.id)?0:s.guide?A.guideOpacity:sel?1:!active.has(s.id)?A.inactiveOpacity:hi?1:dim?.28:A.activeOpacity,width:hi||sel?A.selectedStroke:A.studioStroke,dash:s.guide?[3,5]:active.has(s.id)?undefined:[2,4]})
+  }
+  return {roots:[{id:'studio',ref:'studio',c:{x:0,y:0},r:1,rot:0}],definitions:[{key:'studio',depth:0,paths,extent,children:[]}]}
+}
+
+/** The painter owns no Game state and never blocks production or input on a frame. */
+export function StudioPaint({geoms,analysis,fade,view,emphasis,dim,selected,direct}: {geoms:{s:ShapeDef;g:ShapeGeom}[];analysis:SigilAnalysis;fade:RayFade;view:PaintView;emphasis:Set<string>;dim:boolean;selected:Set<string>;direct:Set<string>}) {
+  const [failed,setFailed]=useState(false), [attempt,setAttempt]=useState(0)
+  const onError=useCallback(()=>setFailed(true),[])
+  const colors=useMemo(()=>{const css=getComputedStyle(document.documentElement); return Object.fromEntries(['gold','ley',...R.resources.all().map(r=>r.id)].map(k=>[k,css.getPropertyValue(`--${k}`).trim()||A.fallbackInk]))},[])
+  const plan=useMemo(()=>studioPaintPlan(geoms,analysis,fade,colors,emphasis,dim,selected,direct),[geoms,analysis,fade.from,fade.span,colors,emphasis,dim,selected,direct])
+  return <><TiledNested key={attempt} plan={plan} view={view} ink={colors.gold} onError={onError} renderer="studio-worker" timeoutMs={15000}/>{failed&&<g transform={`translate(${-view.ox/view.ppu} ${view.oy/view.ppu}) scale(${1/view.ppu} ${-1/view.ppu})`}><foreignObject x={80} y={65} width={240} height={72}><div style={{color:'var(--text-1)',background:'var(--bg-1)',padding:8,fontSize:12}}>阵图显示暂不可用 <button className="btn sm" onClick={()=>{setFailed(false);setAttempt(x=>x+1)}}>重试绘图</button></div></foreignObject></g>}</>
+}

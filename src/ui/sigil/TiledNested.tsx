@@ -6,7 +6,7 @@ import type { PaintPlan, PaintStats, PaintTile, PaintView } from './tile-plan'
 interface Frame { view: PaintView; tiles: { tile: PaintTile; url: string }[]; stats: PaintStats }
 function release(frame?: Frame) { frame?.tiles.forEach(t => URL.revokeObjectURL(t.url)) }
 
-export function TiledNested({ plan, view, ink, onError }: { plan: PaintPlan; view: PaintView; ink: string; onError: () => void }) {
+export function TiledNested({ plan, view, ink, onError, renderer = 'worker', timeoutMs }: { plan: PaintPlan; view: PaintView; ink: string; onError: () => void; renderer?: string; timeoutMs?: number }) {
   const client = useRef<NestedTileClient | null>(null)
   const retained = useRef<Frame | undefined>(undefined)
   const owned = useRef(new Set<Frame>())
@@ -23,7 +23,7 @@ export function TiledNested({ plan, view, ink, onError }: { plan: PaintPlan; vie
     const abort = new AbortController()
     setPending(true)
     const timer = window.setTimeout(() => {
-      void client.current?.render({ plan, view, ink, opacity: A.nestedOpacity, stroke: 1 }, abort.signal).then(async result => {
+      void client.current?.render({ plan, view, ink, opacity: A.nestedOpacity, stroke: 1 }, abort.signal, timeoutMs).then(async result => {
         if (abort.signal.aborted) return
         const next: Frame = { ...result, view, tiles: result.tiles.map(t => ({ tile: t.tile, url: URL.createObjectURL(t.blob) })) }
         owned.current.add(next)
@@ -40,7 +40,7 @@ export function TiledNested({ plan, view, ink, onError }: { plan: PaintPlan; vie
       }).catch(error => { if (!abort.signal.aborted && error?.name !== 'AbortError') { console.warn('[preview] direct drawing', error); onError() } })
     }, 60)
     return () => { window.clearTimeout(timer); abort.abort() }
-  }, [plan, viewKey, ink, onError])
+  }, [plan, viewKey, ink, onError, timeoutMs])
   useEffect(() => {
     release(retained.current)
     if (retained.current) owned.current.delete(retained.current)
@@ -48,11 +48,11 @@ export function TiledNested({ plan, view, ink, onError }: { plan: PaintPlan; vie
   }, [frame])
   const tiles = useMemo(() => frame?.tiles.map(({ tile, url }) => <image key={`${tile.x},${tile.y}`} href={url}
     x={tile.x} y={tile.y} width={tile.width} height={tile.height} />), [frame])
-  if (!frame) return <g data-nested-renderer="worker" data-state="pending" />
+  if (!frame) return <g data-nested-renderer={renderer} data-state="pending" />
   // The last complete frame follows the live camera immediately. Original
   // editable outlines / handles remain SVG while detail refines in the Worker.
   const v = frame.view
-  return <g data-nested-renderer="worker" data-state={pending ? 'refining' : 'ready'}
+  return <g data-nested-renderer={renderer} data-state={pending ? 'refining' : 'ready'}
     data-paint-ms={frame.stats.ms.toFixed(2)} data-paint-paths={frame.stats.paths} data-pixels={frame.stats.pixels}
     transform={`translate(${-v.ox / v.ppu} ${v.oy / v.ppu}) scale(${1 / v.ppu} ${-1 / v.ppu})`} pointerEvents="none">
     {tiles}

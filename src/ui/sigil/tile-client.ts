@@ -6,12 +6,13 @@ export class NestedTileClient {
   private worker = new Worker(new URL('./nested.worker.ts', import.meta.url), { type: 'module' })
   private id = 0
   private reject?: (reason: Error) => void
-  render(request: Omit<TileRequest, 'id' | 'kind'>, signal?: AbortSignal): Promise<{ tiles: PaintedTile[]; stats: PaintStats }> {
+  render(request: Omit<TileRequest, 'id' | 'kind'>, signal?: AbortSignal, timeoutMs?: number): Promise<{ tiles: PaintedTile[]; stats: PaintStats }> {
     this.cancel()
     const id = ++this.id
     return new Promise((resolve, reject) => {
       const tiles: PaintedTile[] = []
-      const cleanup = () => { signal?.removeEventListener('abort', abort); this.reject = undefined }
+      let watchdog: ReturnType<typeof setTimeout> | undefined
+      const cleanup = () => { if (watchdog !== undefined) clearTimeout(watchdog); signal?.removeEventListener('abort', abort); this.reject = undefined }
       const abort = () => { this.worker.postMessage({ kind: 'cancel', id: ++this.id }); cleanup(); reject(new DOMException('Drawing cancelled', 'AbortError')) }
       this.reject = error => { cleanup(); reject(error) }
       if (signal?.aborted) { abort(); return }
@@ -23,6 +24,7 @@ export class NestedTileClient {
         else { cleanup(); reject(new Error(data.message)) }
       }
       this.worker.onerror = e => { cleanup(); reject(new Error(e.message)) }
+      if (timeoutMs) watchdog = setTimeout(() => { cleanup(); this.worker.terminate(); reject(new Error('Drawing timed out')) }, timeoutMs)
       this.worker.postMessage({ ...request, kind: 'render', id } satisfies TileRequest)
     })
   }

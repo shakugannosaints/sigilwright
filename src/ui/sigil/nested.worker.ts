@@ -67,15 +67,23 @@ async function render(job: TileRequest) {
         if (!intersectsTile(t, d.extent, job.view, tile)) { stats.culled++; continue }
         paint(d, t, tile)
         for (const path of d.paths) {
-          ctx.strokeStyle = job.ink
+          const ink = path.ink ?? job.ink
+          ctx.strokeStyle = ink
+          ctx.globalAlpha = path.opacity ?? job.opacity * A.nestedDepthOpacity ** d.depth
+          ctx.lineWidth = (path.width ?? job.stroke * A.nestedStroke) / (job.view.ppu * Math.hypot(t.a, t.b))
+          ctx.setLineDash((path.dash ?? []).map(x => x / (job.view.ppu * Math.hypot(t.a, t.b))))
           if (path.fade) {
             const g = ctx.createRadialGradient(0, 0, path.fade.from, 0, 0, path.fade.to)
             // Canvas understands CSS colour tokens only after resolution on the
             // main thread. A solid path / gradient share exactly the same ink.
-            for (const [at, color] of fadeColors) g.addColorStop(at, color)
+            // Studio paths can carry their own resolved ink.
+            const channels = /^#([\da-f]{6})$/i.exec(ink)
+            const colors = channels ? fadeStops.map(([at, alpha]) => [at, `rgba(${[0,2,4].map(i=>parseInt(channels[1].slice(i,i+2),16)).join(',')},${alpha})`] as const) : fadeColors
+            for (const [at, color] of colors) g.addColorStop(at, color)
             ctx.strokeStyle = g
           }
-          ctx.stroke(paths.get(path)!)
+          if (path.fill) { ctx.fillStyle = path.fill; ctx.fill(paths.get(path)!) }
+          else ctx.stroke(paths.get(path)!)
           stats.paths++
           if (performance.now() - slice > 6) {
             await yieldTask(); slice = performance.now()

@@ -18,3 +18,13 @@
 - `tests/fixtures/nested-interaction.html`：120 帧连续编辑／镜头变化，记录处理耗时、帧间隔、空帧、细化时间与浏览器堆内存。
 - `pnpm test tests/render.test.ts tests/thumbnail.test.ts tests/nested-tiles.test.ts tests/performance.test.ts`。
 - [历史画质与性能记录](../reviews/2026-10-02_nested-renderer/README.md)。
+
+## 工坊普通图元的后台绘图
+
+工坊文档达到 24 个图元且浏览器支持 Worker / OffscreenCanvas 时，`StudioPaint` 将原始曲线路径、阵核填色和外观参数打包，复用分块绘图 Worker；绘图计划没有 Game 状态，也不参与结算。较小文档和不支持这些 API 的环境继续使用 SVG。几何分析、输入、编辑手柄与铭文覆盖层仍由原流程负责。
+
+选择／高亮不超过 8 个图元时，保留即时 SVG 覆盖层；大范围选择的颜色和线宽交给 Worker，避免全选恢复大量 SVG。镜头立即变换上一张完整帧，最新图像在后台完成后替换。普通图元绘图有 15 秒超时，超时销毁该 Worker、保留已完成画面，并提供局部重试；重试创建新 Worker。普通图元和复杂子阵各自拥有绘图客户端，共用上述每帧像素预算与资源释放规则。
+
+这项隔离针对路径绘制的 CPU 工作。路径打包、React / DOM 更新、游戏逻辑以及浏览器 GPU 合成仍有各自耗时，不能据此承诺浏览器或显卡故障也只影响画布。兼容 SVG 分支不提供线程隔离。
+
+`tests/fixtures/center-zoom.html` 提供用户样例、缩放测量和独立绘图 Worker 压力验收。压力按钮提交百万路径的有限引用图，记录主线程心跳、真实游戏时钟与可点击探针；测试使用内存存档。结果与边界见 [渲染隔离验收](../reviews/2026-10-04-render-isolation.md)。

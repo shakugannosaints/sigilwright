@@ -1,6 +1,6 @@
 import type { NestedUse } from './nested'
 
-export interface PaintPath { d: string; fade: { from: number; to: number } | null }
+export interface PaintPath { d: string; fade: { from: number; to: number } | null; ink?: string; opacity?: number; width?: number; dash?: number[]; fill?: string }
 export interface PaintDefinition { key: string; depth: number; paths: PaintPath[]; extent: number; children: NestedUse[] }
 export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[] }
 export interface PaintView { width: number; height: number; ox: number; oy: number; ppu: number; dpr: number }

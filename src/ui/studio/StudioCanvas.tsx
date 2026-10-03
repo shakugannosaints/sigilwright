@@ -10,6 +10,7 @@ import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Curve, Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedBitmapContents, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
 import { embeddable } from './Tools'
+import { StudioPaint } from '../sigil/StudioPaint'
 
 /** The design a new sub-sigil embeds: the picked one, or the first embeddable design. */
 const subTarget = (did: number, selfId?: string) => {
@@ -151,6 +152,9 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }, [focusRule, focusShapes, hoverShape, analysis])
 
   const geomById = useMemo(() => new Map(geoms.map(x => [x.s.id, x.g])), [geoms])
+  const paintEmphasis = useMemo(()=>new Set([...selection,...highlight.set]),[selection,highlight])
+  // Large selections stay in the painter too; only a small immediate overlay is SVG.
+  const directPaint = useMemo(()=>paintEmphasis.size<=8?paintEmphasis:new Set<string>(),[paintEmphasis])
   const reveal = useStudio(s => s.reveal)
   const reduceMotion = useUI(s => s.settings.reduceMotion)
   const revealT = useMemo(() => (reveal && !reduceMotion ? revealTargets(analysis, reveal, doc.shapes.map(x => x.id)) : undefined), [reveal, reduceMotion, analysis, doc.shapes])
@@ -500,6 +504,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const handles = handlesFor()
   const cursorStyle = gesture?.kind === 'pan' || gesture?.kind === 'xform' ? 'grabbing' : tool !== 'select' ? 'crosshair' : hoverShape ? 'pointer' : 'default'
   const sw = 1 // non-scaling stroke width baseline
+  const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
 
   const drawingEvents = useRef({ onDown, onMove, onUp, onWheel })
   drawingEvents.current = { onDown, onMove, onUp, onWheel }
@@ -541,7 +546,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             </g>
           )}
           {/* core fills */}
-          {analysis.cores.map(c => c.core.kind === 'polygon' && (
+          {!workerPaint && analysis.cores.map(c => c.core.kind === 'polygon' && (
             <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={highlight.set.size && !c.core.shapeIds.some(id => highlight.set.has(id)) ? 0.02 : 0.07} stroke="none" />
           ))}
           {/* ward */}
@@ -551,10 +556,12 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}
           {/* shapes */}
+          {workerPaint && <StudioPaint geoms={geoms} analysis={analysis} fade={rayFade} emphasis={highlight.set} selected={selectedIds} direct={directPaint} dim={highlight.set.size>0} view={{width:size.w,height:size.h,ox,oy,ppu:base,dpr:window.devicePixelRatio||1}} />}
           {geoms.map(({ s, g: geom }) => {
             const fs = fsById.get(s.id)
             const sel = selectedIds.has(s.id)
             const hi = highlight.set.has(s.id)
+            if (workerPaint && !directPaint.has(s.id)) return null
             const dimmed = highlight.set.size > 0 && !hi && !sel
             const active = !!fs?.active
             const color = sel ? 'var(--ley)' : s.guide ? A.selection : A.ink
