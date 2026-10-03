@@ -64,7 +64,7 @@ function delivery(g: Game, f: Rates, bank: number, insight: number, fusion: bool
 }
 
 export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefined, amps: Amp[], cost: Rates,
-  ley = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1, useStock = true): GrowthPlan {
+  ley = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1, useStock = true, manaReserve = .1): GrowthPlan {
   const slots = g.slotsMax() - (material ? 1 : 0), altar = g.isUnlocked('node', 'altar'), splitter = g.hasResearch('r.splitter'), fusion = g.hasResearch('r.fusion')
   let best: GrowthPlan | undefined
   const pool: (Amp | undefined)[] = [undefined, ...amps]
@@ -96,7 +96,7 @@ export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefine
         const fullI = altar ? initial.insight.div((1 - bank) / 2).mul(factor) : new Decimal(0)
         const mt = manaGap.eq(0) ? new Decimal(0) : manaGap.div(fullM.max('1e-300'))
         const it = insightGap.eq(0) ? new Decimal(0) : insightGap.div(fullI.max('1e-300'))
-        const share = altar ? splitter ? Math.min(1 - bank, Math.max(0, mt.add(it).gt(0) ? it.div(mt.add(it)).mul(1 - bank).toNumber() : .08))
+        const share = altar ? splitter ? Math.min(1 - bank - manaReserve, Math.max(0, mt.add(it).gt(0) ? it.div(mt.add(it)).mul(1 - bank).toNumber() : .08))
           : insightGap.gt(0) && manaGap.eq(0) ? 1 : 0 : 0
         const rates = Object.fromEntries(Object.entries(initial).map(([id, v]) => [id, id === 'aether' ? etherFlows[spare - ma] :
           id === 'mana' ? fullM.mul(1 - bank - share) : id === 'insight' ? fullI.mul(share) : v.mul(factor)]))
@@ -235,7 +235,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       const phases = Object.keys(cost).map(id => {
         const missing = need(g,cost,id)
         const plan = searchGrowthPlan(g,m,e,amps,{ [id]: missing.max(cost[id]).max(1) },ley.multiplier,
-          id === 'aether' && !material ? 0 : 1, bank, material, minimumGenerators, false)
+          id === 'aether' && !material ? 0 : 1, bank, material, minimumGenerators, false, objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? 0 : .1)
         const rate=plan.rates[id]??new Decimal(0)
         return { id, plan, seconds: missing.eq(0)?new Decimal(0):rate.gt(0)?missing.div(rate):new Decimal(Infinity) }
       })

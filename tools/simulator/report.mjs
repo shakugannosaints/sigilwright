@@ -65,7 +65,8 @@ const cycles = unities.map((row, i) => {
   const next = unities[i + 1]
   const bought = skilled.purchases.filter(p => p.unitySerial === row.unitySerial && ['buyUpgrade', 'buyUpgradeN'].includes(p.method) && p.id.startsWith('u.law.'))
   const force = bought.filter(p => p.id === 'u.law.force').reduce((sum, p) => sum + (p.levels ?? 1), 0)
-  const rateRatio = row.fixedRecoveredRate ? new Decimal(row.fixedRecoveredRate).div(row.before).toNumber() : null
+  const referenceBefore=new Decimal(row.referenceBefore??row.before)
+  const rateRatio = row.fixedRecoveredRate && referenceBefore.gt(0) ? new Decimal(row.fixedRecoveredRate).div(referenceBefore).toNumber() : null
   const crownRatio = row.fixedCrownRate && new Decimal(row.beforeCrownRate ?? 0).gt(0) ? new Decimal(row.fixedCrownRate).div(row.beforeCrownRate).toNumber() : null
   // A work can be certified in the same decision immediately after unity;
   // its real ×4 reward belongs to that combined burst, not to one growth tier.

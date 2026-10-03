@@ -31,6 +31,7 @@ try {
   const { growthPolicy, nextGrowthResearch } = await server.ssrLoadModule('/tools/simulator/growth-search.ts')
   const { serialize, deserialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
+  const { productionConfiguration, productionBenchmark } = await server.ssrLoadModule('/tools/simulator/benchmark.ts')
   const { ECONOMY_VERSION } = await server.ssrLoadModule('/src/core/economy/state.ts')
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { sumCosts } = await server.ssrLoadModule('/src/core/economy/cost.ts')
@@ -117,6 +118,11 @@ try {
   let finalBlueprint = '', finalLey = '', finalDesign = '', finalAlbum = '', purchaseGroup = ''
   const campaignPeak = new Map()
   const highestLevels = new Map(), valuablePurchases = []
+  let lastManaBuild
+  const rememberManaBuild=g=>{
+    if(!g.rate('mana').gt(0))return
+    lastManaBuild={serial:g.state.life.unities,t:g.state.life.playTime,configuration:productionConfiguration(g)}
+  }
   const performanceTimers = {}
   let lastTrace = performance.now()
   if (process.env.SIM_TRACE) for (const method of ['tick', 'runFamiliars', 'analyzeDoc', 'analysisFor', 'submitTrial', 'modifiers',
@@ -249,12 +255,20 @@ try {
   Game.prototype.advanceWard = function (...args) {
     const ward = this.state.ward, before = this.rate('mana')
     const prior = this.canAdvanceWard() ? serialize(this.state) : null
+    const previous=!before.gt(0)&&lastManaBuild?.serial===this.state.life.unities?lastManaBuild:undefined
+    const reference=prior?productionBenchmark(this,previous?.configuration):null
+    const referenceBefore=reference?.rate('mana')
     const result = advance.apply(this, args)
     if (this.state.ward > ward) {
+      reference.state={...this.economicSnapshot(),...productionConfiguration(reference)}
+      reference.invalidate('stats')
+      const restoredAfter=reference.rate('mana'),previousPeak=campaignPeak.get(ward)??referenceBefore
       writeFileSync(`${out}/${label}-before-ward${this.state.ward}.txt`, prior)
       transitions.push({ from: ward, to: this.state.ward, t: this.state.life.playTime,
-        before: before.toString(), after: this.rate('mana').toString(), sameBuildRatio: this.rate('mana').div(before).toString(),
-        previousPeakRatio: this.rate('mana').div(campaignPeak.get(ward) ?? before).toString() })
+        before: before.toString(), after: this.rate('mana').toString(), referenceBefore:referenceBefore.toString(),
+        restoredAfter:restoredAfter.toString(), referenceMode:previous?'last-mana-configuration':'current-configuration',
+        sameBuildRatio:referenceBefore.gt(0)?restoredAfter.div(referenceBefore).toString():null,
+        previousPeakRatio:previousPeak.gt(0)?restoredAfter.div(previousPeak).toString():null })
     }
     return result
   }
@@ -269,27 +283,28 @@ try {
       const row = { method, t: this.state.life.playTime, ward: this.state.ward, gain: gain.toString(), before: before.toString(), crownRate: this.ascendGain().div(Math.max(1, this.state.run.time)).toString(), permanentForce: this.state.upgrades['u.law.force'] ?? 0, permanentCrown: this.state.upgrades['u.law.crown'] ?? 0, permanentAether: this.state.upgrades['u.law.aether'] ?? 0, target: method === 'unify' ? this.prestigeTarget('unity') : this.prestigeTarget('ascend'),
         ...(method === 'unify' ? { beforeCrownRate: crownPotential(this, before).toString(),
           requiredGrowthCost: this.prestigeTargetCost('unity').toString(), growthFunded: gain.add(this.state.res.seal).gte(this.prestigeTargetCost('unity')) } : {}) }
-      const reference = method === 'unify' && gain.gt(0) ? new Game({ ...this.state,
-        life: { ...this.state.life }, flags: { ...this.state.flags },
-        designs: { ...this.state.designs }, designOrder: [...this.state.designOrder],
-        blueprint: structuredClone(this.state.blueprint), ley: structuredClone(this.state.ley) }) : null
+      // A snapshot must own its mutable economic tables: the live reset clears
+      // upgrades in place. A zero-mana aether phase uses a previously delivered
+      // mana configuration from this cycle; its instant rate stays in row.before.
+      const previous=!before.gt(0)&&lastManaBuild?.serial===this.state.life.unities?lastManaBuild:undefined
+      const reference=method==='unify'&&gain.gt(0)?productionBenchmark(this,previous?.configuration):null
       if (reference) {
         // Hold geometric evaluation fixed as well as the drawings. A newly
         // purchased precision/rewrite option may alter the old pattern's rule
         // matches; that is separate from its permanent economic growth.
-        const analysis = new Map([...new Set(reference.state.blueprint.nodes.map(n => n.design).filter(Boolean))]
-          .map(id => [id, this.analysisFor(id)]))
-        reference.analysisFor = id => analysis.get(id) ?? null
-        const curveQuality = this.bestCurveP()
-        reference.bestCurveP = () => curveQuality
+        row.referenceBefore=reference.rate('mana').toString()
+        row.referenceMode=previous?'last-mana-configuration':'current-configuration'
+        row.referenceTime=previous?.t??row.t
+        row.beforeCrownRate=crownPotential(reference,reference.rate('mana')).toString()
       }
+      const paidUpgrades=reference?{...reference.state.upgrades}:undefined,paidStars=reference?[...reference.state.stars]:undefined
       const result = original.apply(this, args)
       if (result.gt(0)) {
         row.after = this.rate('mana').toString(); resets.push(row)
         if (method === 'unify') { row.cycle = resets.filter(r => r.method === 'unify').length; row.unitySerial = this.state.life.unities }
-        if (reference) pendingRecoveries.push({ row, before, at: row.t, reference, designs: reference.state.designs,
+        if (reference) pendingRecoveries.push({ row, before:new Decimal(row.referenceBefore), at: row.t, reference, designs: reference.state.designs,
           designOrder: reference.state.designOrder, blueprint: reference.state.blueprint, ley: reference.state.ley,
-          upgrades: { ...reference.state.upgrades }, stars: [...reference.state.stars] })
+          upgrades:paidUpgrades, stars:paidStars })
       }
       return result
     }
@@ -341,6 +356,7 @@ try {
           aetherAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length,
           leySites: g.leyOpen() ? g.ley().model.points.length : 0, leyMultiplier: g.leyOpen() ? g.ley().mean : 1 })
         automaticConfiguration=false;manualConfiguration=false
+        rememberManaBuild(g)
       }
     })(),
     ...(process.env.SIM_START ? { start: readFileSync(process.env.SIM_START, 'utf8') } : {}),

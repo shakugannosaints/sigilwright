@@ -62,6 +62,27 @@ describe('goal-directed supply configurations',()=>{
     g.setAutomation({supply:true})
     expect(goalStatus(g,g.activeGoal()!).missing).toContain('aether')
   })
+  it('invalidates cached validity and delivery when a referenced drawing changes',()=>{
+    const g=setup(),plan=g.state.supplyPlans.insight,id=plan.blueprint.nodes[0].design!
+    const initial=g.supplyRates(plan).insight
+    expect(g.supplyRates(plan)).toBe(g.supplyRates(plan))
+    const changed=addShape(addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.8,rot:0}).doc,'tri',{cx:0,cy:0,R:.8,rot:Math.PI/3}).doc
+    g.saveDesign(id,changed)
+    expect(g.supplyRates(plan).insight.eq(initial)).toBe(false)
+    g.saveDesign(id,addShape(emptyDoc(),'rose',{cx:0,cy:0,R:.8,rot:0,n:5}).doc)
+    expect(g.supplyPlanValid(plan)).toBe(false)
+  })
+  it('keeps a faster simultaneous configuration and skips rejected half-second switches',()=>{
+    const g=setup(),i=g.state.supplyPlans.insight.blueprint,a=g.state.supplyPlans.aether.blueprint
+    g.state.upgrades['u.slots']=1;g.invalidate()
+    g.setBlueprint({nodes:[...i.nodes,...a.nodes.map(n=>({...n,id:`a-${n.id}`}))],
+      links:[...i.links,...a.links.map(l=>({...l,id:`a-${l.id}`,from:`a-${l.from}`,to:`a-${l.to}`}))]})
+    const current=JSON.stringify(g.state.blueprint);g.setAutomation({supply:true})
+    expect(goalStatus(g,g.activeGoal()!).eta.toNumber()).toBeCloseTo(10,8)
+    let pulses=0;const act=g.runFamiliars.bind(g);g.runFamiliars=()=>{pulses++;act()}
+    g.tick(9);expect(pulses).toBe(0);expect(JSON.stringify(g.state.blueprint)).toBe(current)
+    g.tick(1);expect(g.hasResearch(goal)).toBe(true);expect(pulses).toBeLessThanOrEqual(2)
+  })
   it('keeps enormous funding horizons in Decimal instead of reporting missing income',()=>{
     const g=setup();g.setAutomation({supply:true})
     R.research.must(goal).cost={insight:'1e1000000',aether:'1e1000000'}
@@ -69,4 +90,20 @@ describe('goal-directed supply configurations',()=>{
     expect(status.eta.isFinite()).toBe(true);expect(status.eta.gt('1e999990')).toBe(true)
     expect(status.missing).toEqual([]);expect(status.seconds).toBe(Infinity)
   })
+  it('finishes a thousand huge-number goals in one accelerated year without capping funds',()=>{
+    const g=setup(),id='test.supply-long'
+    g.state.upgrades['u.insight']=20_000_000;g.invalidate()
+    const insight=g.supplyRates(g.state.supplyPlans.insight).insight,aether=g.supplyRates(g.state.supplyPlans.aether).aether
+    expect(insight.gt('1e100000')).toBe(true)
+    defineResearch({id,nameKey:id,descKey:id,branch:'system',tier:3,col:0,row:0,icon:'research',
+      cost:{insight:insight.mul(3),aether:aether.mul(4)},levels:1000,requires:[],unlocks:{},mods:[]})
+    g.setAutomation({queue:[{kind:'research',id}],supply:true})
+    g.tick(365*86400)
+    expect(g.researchLevel(id)).toBe(1000);expect(g.state.automation.queue).toEqual([])
+    expect(g.state.life.playTime).toBe(365*86400)
+    expect(Object.values(g.state.res).every(n=>n.isFinite()&&!n.isNan())).toBe(true)
+    const saved=serialize(g.state),restored=serialize(deserialize(saved))
+    expect(serialize(deserialize(restored))).toBe(restored)
+    expect(new Game(deserialize(saved)).rate('insight').eq(g.rate('insight'))).toBe(true)
+  },30_000)
 })

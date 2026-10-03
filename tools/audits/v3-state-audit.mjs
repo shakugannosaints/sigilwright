@@ -29,9 +29,12 @@ try {
     const errors = Object.fromEntries(Object.keys(actual).map(id => [id, H.relativeError(new Decimal(actual[id]), independent[id] ?? new Decimal(0))]))
     if (Math.max(0, ...Object.values(errors)) > 1e-8) throw new Error(`Independent delivery mismatch: ${path}`)
     const active = g.activeGoal()
-    const research = active?.kind === 'research' && g.researchReady(active.id) ? R.research.get(active.id)
-      : R.research.all().filter(r => ['system', 'form'].includes(r.branch) && g.researchReady(r.id))
-        .sort((a,b) => eta(g, g.researchCost(a.id), independent).cmp(eta(g, g.researchCost(b.id), independent)))[0]
+    const selected=active?.kind==='research'?active.id:g.state.automation.target||g.state.pin
+    const ready=R.research.all().filter(r=>['system','form'].includes(r.branch)&&g.researchReady(r.id))
+    const engineering=ready.filter(r=>r.id.startsWith(`r.course.${g.state.ward}.`)||r.id.startsWith('r.album.'))
+      .sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))
+    const research=selected&&g.researchReady(selected)?R.research.get(selected):engineering[0]
+      ??ready.filter(r=>!g.canAfford(g.researchCost(r.id))).sort((a,b)=>eta(g,g.researchCost(a.id),independent).cmp(eta(g,g.researchCost(b.id),independent)))[0]
     const cost = research ? g.researchCost(research.id) : { mana: g.upgradeCost('u.condense') }
     const originalETA = eta(g, cost, independent), coreETA = g.affordability(cost).eta
     if (!originalETA.eq(coreETA) && H.relativeError(originalETA, coreETA) > 1e-8) throw new Error(`Independent funding mismatch: ${path}`)
@@ -50,7 +53,8 @@ try {
         return Object.entries(y).filter(([id])=>id!=='aether').reduce((s,[,v])=>s.add(v),new Decimal(0))
           .cmp(Object.entries(x).filter(([id])=>id!=='aether').reduce((s,[,v])=>s.add(v),new Decimal(0)))
       }).slice(0, 3)
-      const ether = [...evaluated].sort((a,b)=>H.physicalGenerator(g,b.a).aether.cmp(H.physicalGenerator(g,a.a).aether))[0]
+      const ether = evaluated.filter(f=>H.physicalGenerator(g,f.a).aether.gt(0))
+        .sort((a,b)=>H.physicalGenerator(g,b.a).aether.cmp(H.physicalGenerator(g,a.a).aether))[0]
       const amps = H.manualAmps(g).map(f => ({ name: f.name, a: g.analyzeDoc(f.doc), doc: f.doc })).filter(f => f.a.kind === 'amplifier')
         .filter((a,i,all)=>!all.some((b,j)=>j!==i && b.a.m >= a.a.m && b.a.T >= a.a.T && (b.a.m>a.a.m || b.a.T>a.a.T || j<i)))
       const candidates = ordinary.map(source => {

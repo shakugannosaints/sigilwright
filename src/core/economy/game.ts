@@ -63,6 +63,9 @@ export class Game {
   private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number }>()
   private investmentForecasts = new Map<string, { flow: FlowSolution; rates: Record<string, Decimal> }>()
   private supplyForecasts = new Map<string, { stats: StatSheet; designs: string; rates: Record<string, Decimal> }>()
+  private supplyPlanForecasts = new WeakMap<SupplyPlan, { stats: StatSheet; designs: string; rates: Record<string, Decimal> }>()
+  private supplyValidity = new WeakMap<SupplyPlan, { stats: StatSheet; designs: string; valid: boolean }>()
+  private designKeyCache?: { library: GameState['designs']; order: string[]; length: number; value: string }
   private readonly speedrunRecorder = new SpeedrunRecorder(() => this.state)
 
   recordAction(type: SpeedrunActionType, data: Record<string, unknown> = {}): void { this.speedrunRecorder.record(type, data) }
@@ -204,6 +207,7 @@ export class Game {
   geometryContextKey(): string { this.ctx(); return this._ctxKey }
 
   invalidate(what: 'stats' | 'flow' = 'stats'): void {
+    this.designKeyCache = undefined
     if (what === 'stats') { this._stats = undefined; this._ctx = undefined }
     this._flow = undefined
     this._ley = undefined
@@ -217,7 +221,11 @@ export class Game {
   }
   /** Revision signature of every design (embedded designs change their parents). */
   designsKey(): string {
-    return this.state.designOrder.map(id => `${id}:${this.state.designs[id]?.rev ?? 0}`).join(',')
+    const { designs: library, designOrder: order } = this.state, cached = this.designKeyCache
+    if (cached?.library === library && cached.order === order && cached.length === order.length) return cached.value
+    const value = order.map(id => `${id}:${library[id]?.rev ?? 0}`).join(',')
+    this.designKeyCache = { library, order, length: order.length, value }
+    return value
   }
   private subMemo = new Map<string, SubInfo | null>()
   private subMemoContext = ''
@@ -792,7 +800,8 @@ export class Game {
     return prediction.rates
   }
 
-  private economicSnapshot(): GameState {
+  /** Own mutable economic tables; geometry stays shared and must remain read-only. */
+  economicSnapshot(): GameState {
     const s: GameState = clone({ ...this.state, speedrun: undefined, designs: {}, designOrder: [] })
     // Forecasts only read drawings. Mutable economic state is isolated above.
     s.designs = this.state.designs; s.designOrder = this.state.designOrder
@@ -967,7 +976,8 @@ export class Game {
       const status = goalStatus(this,goal)
       if (status.ready) {
         const choice=scheduleSupply(this,status.cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
-        next=Math.min(next,plan && blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)?0:choice?.phase.toNumber()??Infinity)
+        if(choice && choice.eta.lte(this.affordability(status.cost).eta))
+          next=Math.min(next,plan && blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)?0:choice.phase.toNumber())
       }
     }
     for (const f of R.familiars.all()) {
@@ -1382,11 +1392,14 @@ export class Game {
       symCap: 24, junctionCap: 40, wardTier: 6,
       ruleState: () => 'mastered', tune: (_k, f) => f,
       subIdentity: did => this.subIdentity(did), subSymmetry: did => this.subIdentityRotationOrder(did) }
+    const imported=new Map<string,SubInfo|null>()
     const resolve = (depth: number, stack: string[]): NonNullable<AnalyzeContext['sub']> => did => {
+      const key=JSON.stringify([depth,stack,did])
+      if(imported.has(key))return imported.get(key)!
       const id = `d${did}`, d = this.state.designs[id]
       if (!d || stack.includes(id) || depth > 3) return null
       const a = analyze(d.doc, { ...base, sub: resolve(depth + 1, [...stack, id]) })
-      return subInfoFromAnalysis(a)
+      const info=subInfoFromAnalysis(a);imported.set(key,info);return info
     }
     return { ...base, sub: resolve(1, []) }
   }
@@ -1860,21 +1873,27 @@ export class Game {
   }
 
   supplyPlanValid(plan: SupplyPlan): boolean {
-    return plan.blueprint.nodes.filter(n=>R.nodes.get(n.type)?.usesSlot).length<=this.slotsMax()
+    const stats=this.stats,designs=this.designsKey(),cached=this.supplyValidity.get(plan)
+    if(cached?.stats===stats && cached.designs===designs)return cached.valid
+    const valid=plan.blueprint.nodes.filter(n=>R.nodes.get(n.type)?.usesSlot).length<=this.slotsMax()
       && plan.blueprint.nodes.every(n=>R.nodes.has(n.type) && this.isUnlocked('node',n.type) && (n.type!=='sigil'
         || !!this.state.designs[n.design??''] && this.state.designs[n.design!].doc.shapes.every(s=>this.isUnlocked('prim',s.prim))))
+    this.supplyValidity.set(plan,{stats,designs,valid});return valid
   }
 
   supplyRates(plan: SupplyPlan): Record<string,Decimal> {
-    const key=JSON.stringify([plan.blueprint,plan.ley]),stats=this.stats,designs=this.designsKey()
+    const stats=this.stats,designs=this.designsKey(),direct=this.supplyPlanForecasts.get(plan)
+    if(direct?.stats===stats && direct.designs===designs)return direct.rates
+    const key=JSON.stringify([plan.blueprint,plan.ley])
     const cached=this.supplyForecasts.get(key)
-    if (cached?.stats===stats && cached.designs===designs) return cached.rates
+    if (cached?.stats===stats && cached.designs===designs) {this.supplyPlanForecasts.set(plan,cached);return cached.rates}
     const state=this.economicSnapshot();state.blueprint=plan.blueprint;state.ley=plan.ley
     const probe=new Game(state)
     probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
     probe.subMemo=new Map(this.subMemo);probe.subMemoContext=this.subMemoContext
     const rates=probe.produce
-    this.supplyForecasts.set(key,{stats,designs,rates})
+    const prediction={stats,designs,rates}
+    this.supplyForecasts.set(key,prediction);this.supplyPlanForecasts.set(plan,prediction)
     if (this.supplyForecasts.size>R.resources.all().length*2) this.supplyForecasts.delete(this.supplyForecasts.keys().next().value!)
     return rates
   }

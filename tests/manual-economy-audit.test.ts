@@ -10,6 +10,7 @@ import { BAL } from '../src/content/economy/balance'
 import { Decimal, amplify, independentProduction, physicalGenerator, fastestPlan, fastestSchedule, fireStack, circleAmp, manualWorks, installManualLey } from '../tools/audits/manual-economy-model'
 import { albumMethodShare, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 import { concurrences, yantraOf } from '../src/content/rules/chapter6'
+import { productionBenchmark, productionConfiguration } from '../tools/simulator/benchmark'
 
 const directory = new URL('../docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/', import.meta.url)
 const read = (name: string) => gunzipSync(readFileSync(new URL(`${name}.txt.gz`, directory))).toString()
@@ -18,6 +19,20 @@ const phases = ['ward1', 'before-reforge', 'before-ward2', 'ward2', 'before-asce
   'before-ward4', 'ward4', 'before-unify', 'before-ward5', 'ward5', 'before-ward6', 'ward6-entry', 'ward6', 'final']
 
 describe('independent hand-designed economy audit', () => {
+  it('keeps pre-reset paid investment and the last delivered mana configuration independently',()=>{
+    const g=load('before-unify'),configuration=productionConfiguration(g),reference=productionBenchmark(g)
+    const levels={...g.state.upgrades},stars=[...g.state.stars],rate=reference.rate('mana')
+    expect(rate.gt(0)).toBe(true)
+    expect(g.unify().gt(0)).toBe(true)
+    expect(reference.state.upgrades).toEqual(levels);expect(reference.state.stars).toEqual(stars)
+    expect(reference.rate('mana').eq(rate)).toBe(true)
+    g.setBlueprint({nodes:[],links:[]})
+    expect(g.rate('mana').eq(0)).toBe(true)
+    const fallback=productionBenchmark(g,configuration)
+    expect(fallback.state.blueprint).toEqual(configuration.blueprint)
+    expect(fallback.state.upgrades).not.toBe(g.state.upgrades)
+    expect(fallback.state.stars).not.toBe(g.state.stars)
+  })
   it.each(phases)('recomputes the untouched checkpoint %s without the flow solver', name => {
     const g = load(name), expected = g.produce, actual = independentProduction(g)
     for (const id of new Set([...Object.keys(expected), ...Object.keys(actual)])) {
@@ -36,6 +51,16 @@ describe('independent hand-designed economy audit', () => {
     expect(amplify(g, f, a).multiplier.toNumber()).toBe(4)
     f.fire = f.aether = new Decimal(0)
     expect(amplify(g, f, a).multiplier.toNumber()).toBe(1)
+  })
+  it('reuses fixed-benchmark imports within one evaluation and invalidates edited children',()=>{
+    const g=load('before-ward4'), child=g.createDesign('benchmark child',fireStack(2)),did=Number(child.slice(1))
+    const ctx=g.trialCtx({capacity:80} as Parameters<Game['trialCtx']>[0])
+    const first=ctx.sub!(did)
+    expect(first).not.toBeNull();expect(ctx.sub!(did)).toBe(first)
+    const output=first!.output.fire
+    g.saveDesign(child,fireStack(4))
+    const changed=g.trialCtx({capacity:80} as Parameters<Game['trialCtx']>[0]).sub!(did)!
+    expect(changed.output.fire).toBeGreaterThan(output)
   })
   it('balances two prices by independent income times rather than comparing currencies', () => {
     const g = load('before-reforge'), main = g.analyzeDoc(fireStack(3)), f = physicalGenerator(g, main)
