@@ -21,11 +21,11 @@ const circle = (d: SigilDoc, r: number, cx = 0, cy = 0) => put(d, 'circle', { cx
 const poly = (d: SigilDoc, prim: string, r: number, rot = P / 2, cx = 0, cy = 0) => put(d, prim, { cx, cy, R: r, rot })
 
 /** Shared incircle/circumcircle at dyadic radii, with real, distinct triangle pairs. */
-export function fireStack(depth: number, q = .5, copies = 1, outer = .94) {
+export function fireStack(depth: number, q = .5, copies = 1, outer = .94, minimum = .025) {
   let d = emptyDoc(); const rings = new Set<number>()
   for (let j = 0; j < depth; j++) {
     const r = outer * q ** j
-    if (r < .025) break
+    if (r < minimum) break
     for (let k = 0; k < 2 * copies; k++) d = poly(d, 'tri', r, P / 2 + k * P / (3 * copies))
     for (const radius of [r, r / 2]) {
       const key = Math.round(radius * 1e9)
@@ -275,7 +275,7 @@ export function fastestPlan(g: Game, main: ReturnType<Game['analyzeDoc']>, aethe
     }
     return { mf: mf.map(v => ({ mana: condenser(g, v), insight: altar(g, v) })), ef: ef.map(v => v.aether) }
   })))
-  let best: { p: Plan; rates: ReturnType<typeof planRates>; seconds: number } | undefined
+  let best: { p: Plan; rates: ReturnType<typeof planRates>; seconds: number; eta: Decimal } | undefined
   for (const [ai, amp] of pool.entries()) for (let m = 0; m <= S; m++) for (let e = 0; e <= S - m; e++) {
     if (m + e === 0) continue
     if (e && !aether || need('aether').gt(0) && !e && mg.aether.eq(0)) continue
@@ -288,12 +288,40 @@ export function fastestPlan(g: Game, main: ReturnType<Game['analyzeDoc']>, aethe
       const mt = need('mana').div(r.mana.mul(2).max('1e-300')), it = need('insight').div(r.insight.mul(2).max('1e-300'))
       p.share = Math.min(maxInsightShare, mt.add(it).gt(0) ? it.div(mt.add(it)).toNumber() : 0)
       const rates: Record<string, Decimal> & ReturnType<typeof planRates> = { mana: r.mana.mul(2 * (1 - p.share)), insight: r.insight.mul(2 * p.share), aether: r.aether }
-      const wait = Object.entries(cost).map(([id]) => need(id).eq(0) ? 0 : need(id).div(rates[id]?.max('1e-300') ?? '1e-300').toNumber())
-      const seconds = Math.max(0, ...wait)
-      if (!best || seconds < best.seconds) best = { p, rates, seconds }
+      const eta = Object.entries(cost).reduce((wait, [id]) => {
+        if (need(id).eq(0)) return wait
+        const income = rates[id] ?? new Decimal(0)
+        return wait.max(income.gt(0) ? need(id).div(income) : Infinity)
+      }, new Decimal(0))
+      if (!best || eta.lt(best.eta)) best = { p, rates, seconds: eta.toNumber(), eta }
     }
   }
   return best!
+}
+
+/** Independent time-sharing comparison. Each pure phase uses the complete real
+ * slot budget; permutations account for useful by-products from earlier phases. */
+export function fastestSchedule(g: Game, main: SigilAnalysis, aether: SigilAnalysis | undefined,
+  amps: { name: string; a: SigilAnalysis }[], cost: Record<string, Decimal>) {
+  const deficits = Object.fromEntries(Object.entries(cost).map(([id,c])=>[id,c.sub(g.state.res[id]??0).max(0)]))
+  const phases = Object.entries(deficits).filter(([,n])=>n.gt(0)).map(([id,n])=>({ id,
+    plan: fastestPlan(g,main,aether,amps,{[id]:n},false,1) }))
+  const permutations = <T,>(xs:T[]):T[][] => xs.length ? xs.flatMap((x,i)=>permutations(xs.filter((_,j)=>i!==j)).map(rest=>[x,...rest])) : [[]]
+  let best: {eta:Decimal; phases:{currency:string;seconds:Decimal;plan:Plan;rates:Record<string,Decimal>}[]} | undefined
+  for (const order of permutations(phases)) {
+    const remaining={...deficits}, schedule=[];let eta=new Decimal(0)
+    for (const phase of order) {
+      const rate=phase.plan?.rates[phase.id as keyof typeof phase.plan.rates]??new Decimal(0)
+      const seconds=remaining[phase.id].eq(0)?new Decimal(0):rate.gt(0)?remaining[phase.id].div(rate):new Decimal(Infinity)
+      if (!seconds.isFinite()) { eta=seconds;break }
+      const rates:Record<string,Decimal>={...phase.plan.rates}
+      for (const id of Object.keys(remaining)) remaining[id]=remaining[id].sub((rates[id]??new Decimal(0)).mul(seconds)).max(0)
+      if (seconds.gt(0)) schedule.push({currency:phase.id,seconds,plan:phase.plan.p,rates})
+      eta=eta.add(seconds)
+    }
+    if (!best || eta.lt(best.eta)) best={eta,phases:schedule}
+  }
+  return best
 }
 
 /** Materialize the hand-calculated optimum and check it through ordinary player graph APIs. */

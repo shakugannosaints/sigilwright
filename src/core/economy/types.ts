@@ -4,6 +4,7 @@ import type Decimal from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
 import type { CostCurve } from './cost'
 import type { ProgressGoal } from './goals'
+import type { SupplyPlan } from './supply'
 import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph/types'
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
@@ -89,6 +90,7 @@ export interface GameState {
   /** Restored when resuming the studio; retained through prestige resets. */
   studioDraft?: StudioDraft
   blueprint: Blueprint
+  supplyPlans: Record<string, SupplyPlan>
   /** Ley map (chapter V): node positions and ley lines; kept through every reset. */
   ley: LeyState
   /** Named ley-layout snapshots, retained through every reset. */
@@ -100,7 +102,7 @@ export interface GameState {
   /** Saved on/off preferences, retained even while the granting stars are unlit. Missing means on. */
   familiars: Record<string, boolean>
   /** Automation preferences belong to the save and survive every prestige reset. */
-  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean; target: string; ascendTarget: string; unityTarget: string; ascendGain: DecimalSource; unityGain: DecimalSource; queue: ProgressGoal[] }
+  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean; target: string; ascendTarget: string; unityTarget: string; ascendGain: DecimalSource; unityGain: DecimalSource; queue: ProgressGoal[]; supply: boolean; supplyCurrency: string }
   /** Phase of the shared half-second automation clock, including offline progress. */
   automationPhase: number
   /** Onboarding and feature flags. */
@@ -305,7 +307,8 @@ export interface PrestigeDef {
   id: string
   nameKey: string
   currency: string
-  threshold?: number
+  threshold?: DecimalSource
+  thresholdForState?(s: GameState): DecimalSource
   canReset(s: GameState, stats: StatSheet): boolean
   /** Optional final multiplier (unity's ley factor), applied before payout rounding. */
   gain(s: GameState, stats: StatSheet, factor?: number): Decimal

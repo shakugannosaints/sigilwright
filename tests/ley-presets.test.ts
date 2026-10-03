@@ -3,6 +3,7 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { cleanLeyPresets, LEY_PRESET_LIMIT, restoreLey } from '../src/core/ley/presets'
 import { deserialize, serialize } from '../src/core/save/save'
+import { BAL } from '../src/content/economy/balance'
 
 describe('named ley-layout presets', () => {
   it('snapshots resolved positions and lines independently from subsequent edits', () => {
@@ -45,7 +46,7 @@ describe('named ley-layout presets', () => {
     expect(g.saveLeyPreset('更新', g.state.leyPresets[0].id)).toBeTruthy()
     const p = g.state.leyPresets[0]
     expect(cleanLeyPresets([null, { ...p, layout: { pos: { n1: { x: NaN, y: 0 } }, lines: [] } }, p, p])).toEqual([p])
-    g.state.res.mana = g.state.res.mana.add(1e9); g.state.run.manaTotal = g.state.run.manaTotal.add(1e9)
+    g.state.res.mana = g.state.res.mana.add(BAL.reforge.firstThreshold); g.state.run.manaTotal = g.state.run.manaTotal.add(BAL.reforge.firstThreshold)
     expect(g.reforge().gt(0)).toBe(true)
     expect(g.state.leyPresets).toHaveLength(LEY_PRESET_LIMIT)
   })

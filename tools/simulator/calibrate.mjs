@@ -1,22 +1,15 @@
-/** Reproducible economy-v2 campaign audit. All progress uses player Game APIs. */
-import { createServer } from 'vite'
+/** Reproducible economy-v3 campaign audit. All progress uses player Game APIs. */
+import Decimal from 'break_eternity.js'
+import { simulationLoader } from './loader.mjs'
 import { mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 
 const cohort = process.argv[2] ?? 'skilled'
 if (!['ordinary', 'skilled', 'extreme'].includes(cohort)) throw new Error('cohort: ordinary | skilled | extreme')
-const out = resolve(process.env.SIM_OUT ?? 'F:/temp/codex/sigilwright-economy-v2')
+const out = resolve(process.env.SIM_OUT ?? 'F:/temp/codex/sigilwright-v3')
 mkdirSync(out, { recursive: true })
-const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom',
-  plugins: [{ name: 'exact-cluster-index', transform(code, id) {
-    if (id.replaceAll('\\', '/').endsWith('/src/content/rules/chapter2.ts')) return code.replace('export function findInterstices(', 'function findIntersticesOriginal(') +
-      '\nimport { memoizedInterstices } from "../../../tools/simulator/geometry-cache"\nexport function findInterstices(f, sides) { return memoizedInterstices(f, sides, findIntersticesOriginal) }\n'
-    if (!id.replaceAll('\\', '/').endsWith('/src/core/geometry/intersect.ts')) return
-    return code.replace(/export function clusterPoints(?:<T>)?\(/, 'export function clusterPointsOriginal(') +
-      '\nexport { clusterPointsFast as clusterPoints } from "../../../tools/simulator/fast-cluster"\n'
-  } }],
-})
+const server = await simulationLoader()
 try {
   // Optional explicit candidate prices for segmented tuning. Final acceptance runs
   // omit this flag and use the committed balance table with an unfunded new save.
@@ -33,22 +26,94 @@ try {
   const { STRATEGIES } = await server.ssrLoadModule('/tools/simulator/strategy.ts')
   const { EXPERT_BUILDERS, expertPolicy } = await server.ssrLoadModule('/tools/simulator/expert-policy.ts')
   const { EXTREME_BUILDERS } = await server.ssrLoadModule('/tools/simulator/extreme-designs.ts')
-  const { GROWTH_BUILDERS } = await server.ssrLoadModule('/tools/simulator/growth-designs.ts')
-  const { growthPolicy } = await server.ssrLoadModule('/tools/simulator/growth-search.ts')
+  const { GROWTH_BUILDERS, budgetGrowthSearch } = await server.ssrLoadModule('/tools/simulator/growth-designs.ts')
+  const { subSearch } = await server.ssrLoadModule('/tools/simulator/sub-search.ts')
+  const { growthPolicy, nextGrowthResearch } = await server.ssrLoadModule('/tools/simulator/growth-search.ts')
   const { serialize, deserialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { ECONOMY_VERSION } = await server.ssrLoadModule('/src/core/economy/state.ts')
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
+  const { sumCosts } = await server.ssrLoadModule('/src/core/economy/cost.ts')
+  const { projectProgress } = await server.ssrLoadModule('/src/content/economy/projects.ts')
+  const designPrices = process.env.SIM_PRICE_DESIGN === '1'
+  const priceSamples = process.env.SIM_PRICE_MAP ? JSON.parse(readFileSync(process.env.SIM_PRICE_MAP, 'utf8')) : {}
+  const researchCost = Game.prototype.researchCost
+  Game.prototype.researchCost = function(id) {
+    const row = priceSamples[id]?.[this.researchLevel(id)]
+    return row ? Object.fromEntries(Object.entries(row).map(([c, v]) => [c, new Decimal(v)])) : researchCost.call(this, id)
+  }
+  // Before a diagnostic bill exists, it must not reserve the old fallback bill
+  // and block the paid foundation needed to measure it. Fixed-price campaigns
+  // never enter this branch, and retain the ordinary goal protection contract.
+  const awaitingQuote = g => {
+    const goal = g.activeGoal()
+    return designPrices && goal?.kind === 'research' && /^r\.(course|album)\./.test(goal.id)
+      && !priceSamples[goal.id]?.[g.researchLevel(goal.id)]
+      && !String(process.env.SIM_PRICE_SKIP ?? '').split(',').includes(String(g.state.ward))
+  }
+  const automaticCost = Game.prototype.automaticCost, protectReset = Game.prototype.automationProtected
+  Game.prototype.automaticCost = function(cost, id) {
+    const u = R.upgrades.get(id)
+    if (awaitingQuote(this) && u?.rebuildGrowth && (this.state.upgrades[id] ?? 0) < (this.state.flags[`rebuild.${id}`] ?? 0)) return { ...cost }
+    return automaticCost.call(this, cost, id)
+  }
+  Game.prototype.automationProtected = function(layer) {
+    if (awaitingQuote(this) && !this.recoveryInvestmentsReady()) return false
+    return protectReset.call(this, layer)
+  }
   const { blueprintMeaning } = await server.ssrLoadModule('/src/core/economy/speedrun.ts')
   const hashes = Object.fromEntries(['src/core', 'src/content', 'tools/simulator'].flatMap(root =>
     readdirSync(root, { recursive: true }).filter(p => /\.(ts|mjs)$/.test(p) && p !== 'report.mjs').map(p => `${root}/${p.replaceAll('\\', '/')}`))
     .map(p => [p, createHash('sha256').update(readFileSync(p)).digest('hex')]))
   const strategy = { ...STRATEGIES[cohort], ...(process.env.SIM_RESET_POLICY ? { resetPolicy: process.env.SIM_RESET_POLICY } : {}) }, dt = Number(process.env.SIM_DT ?? 30), maxHours = Number(process.env.SIM_HOURS ?? 320)
   const label = process.env.SIM_LABEL ?? `${cohort}-dt${dt}`
+  // Every internal level is frozen before purchase, including automation actions
+  // between policy decisions. Missing delivery of a banked secondary currency
+  // retains its original fixed demand instead of skipping the whole price row.
+  const quotePrice = (g, id) => {
+    if (!designPrices || !/^r\.(course|album)\./.test(id) || !g.researchReady(id)
+      || String(process.env.SIM_PRICE_SKIP ?? '').split(',').includes(String(g.state.ward))) return
+    if (!g.recoveryInvestmentsReady()) return
+    const level = g.researchLevel(id), samples = priceSamples[id] ??= []
+    if (samples[level]) return
+    const original = researchCost.call(g, id)
+    const budgets = [2, 18, 30, 40, 50, 60], counts = [4, 128, 60, 72, 288, 252]
+    const span = budgets[g.state.ward - 1] * 3600 / counts[g.state.ward - 1] * Number(process.env.SIM_PRICE_SPAN ?? 2)
+    // Measure independent peaks with one physical chain shared in time, then
+    // allocate the target interval across currencies. This is offline training;
+    // never award resources, investments or drawings to the campaign.
+    const probe = new Game(deserialize(serialize(g.state)))
+    probe.pricingProbe = true
+    probe.state.automation.supply=false
+    // Funding stock is irrelevant to sustainable delivery. Removing it only
+    // inside this isolated probe also prevents a tiny Decimal addition to a
+    // huge bank balance from rounding to zero and hiding a required currency.
+    probe.state.res = Object.fromEntries(Object.keys(probe.state.res).map(currency => [currency, new Decimal(0)]))
+    const inherited = new Set(g.state.designOrder)
+    const probeAnalysis = probe.analysisFor.bind(probe)
+    probe.analysisFor = did => inherited.has(did) ? g.analysisFor(did) : probeAnalysis(did)
+    probe.analyzeDoc = doc => g.analyzeDoc(doc)
+    let demand = {}
+    const configureProbe = growthPolicy(strategy, () => demand)
+    const peaks = {}
+    for (const currency of Object.keys(original)) {
+      demand = { [currency]: probe.state.res[currency].add(Decimal.max(original[currency], 1)) }
+      configureProbe(probe); peaks[currency] = probe.rate(currency)
+    }
+    if (Object.values(peaks).some(rate => !rate.gt(0))) return
+    const bill = {}
+    for (const [currency, amount] of Object.entries(original)) {
+      const previous = samples[level - 1]?.[currency] ?? 0
+      bill[currency] = peaks[currency].mul(span / Object.keys(original).length).max(new Decimal(previous).mul(1.001)).max(1).floor().toString()
+    }
+    samples[level] = bill
+    writeFileSync(`${out}/${label}-price-map.json`, JSON.stringify(priceSamples, null, 2))
+  }
   const started = Date.now(), stages = [], snapshots = [], resets = [], actions = {}, purchases = [], growthPurchases = [], configurations = [], capabilities = []
   let lastWard = 0, nextSample = 0
-  const pendingRecoveries = [], transitions = [], captures = new Set()
-  const operationCounts = { policyDecisions: 0, productionDesignChanges: 0, blueprintChanges: 0, leyChanges: 0, manualPurchaseGroups: 0, automatedLevels: 0 }
+  const pendingRecoveries = [], transitions = [], captures = new Set(), frozenStates = []
+  const operationCounts = { policyDecisions: 0, productionDesignChanges: 0, blueprintChanges: 0, leyChanges: 0, manualPurchaseGroups: 0, automatedLevels: 0, automaticSupplyChanges: 0 }
+  let automaticConfiguration=false, manualConfiguration=false
   let finalBlueprint = '', finalLey = '', finalDesign = '', finalAlbum = '', purchaseGroup = ''
   const campaignPeak = new Map()
   const highestLevels = new Map(), valuablePurchases = []
@@ -58,6 +123,7 @@ try {
     'upgradeBulk', 'stardustRebuildCost', 'crownRebuildCost', 'recoveryInvestmentsReady', 'checkUnlocks', 'nextPrestigeTime', 'nextForgeRecoveryTime', 'automationWake', 'observeReforgePeak']) {
     const original = Game.prototype[method]
     Game.prototype[method] = function (...args) {
+      if (this.pricingProbe) return original.apply(this, args)
       if (performance.now() - lastTrace > 5000) { lastTrace = performance.now(); console.log(`ENTER ${method} ${this.state.life.playTime}s`) }
       const t = performance.now(), result = original.apply(this, args), elapsed = performance.now() - t
       const sample = performanceTimers[method] ??= { calls: 0, milliseconds: 0, maximum: 0 }
@@ -78,8 +144,8 @@ try {
         p.row.recovery = g.state.life.playTime - p.at
         p.row.overlappingCycles = resets.filter(r => r.method === 'unify' && r.t > p.at && r.t <= g.state.life.playTime).length
         p.row.recoveredRate = rate.toString()
-        p.row.fixedBuildPermanentGain = 4 ** ((g.state.upgrades['u.law.force'] ?? 0) - p.row.permanentForce)
-        p.row.permanentCrownGain = 2 ** ((g.state.upgrades['u.law.crown'] ?? 0) - p.row.permanentCrown)
+        p.row.fixedBuildPermanentGain = Decimal.pow(4, (g.state.upgrades['u.law.force'] ?? 0) - p.row.permanentForce).toString()
+        p.row.permanentCrownGain = Decimal.pow(2, (g.state.upgrades['u.law.crown'] ?? 0) - p.row.permanentCrown).toString()
       }
       if (fixed && p.row.fixedRecovery === undefined) {
         const restored = Object.entries(p.upgrades).every(([id, level]) => (g.state.upgrades[id] ?? 0) >= level)
@@ -112,43 +178,58 @@ try {
       if (p.row.recovery !== undefined && p.row.fixedRecovery !== undefined) pendingRecoveries.splice(i, 1)
     }
   }
-  for (const method of ['buyUpgrade', 'research', 'lightStar', 'createDesign', 'saveDesign', 'setBlueprint', 'setLey', 'submitTrial']) {
+  for (const method of ['buyUpgrade', 'buyUpgradeN', 'research', 'lightStar', 'createDesign', 'saveDesign', 'setBlueprint', 'setLey', 'submitTrial']) {
     const original = Game.prototype[method]
     Game.prototype[method] = function (...args) {
-      const upgrade = method === 'buyUpgrade' ? R.upgrades.get(args[0]) : null
-      const cost = method === 'research' ? this.researchCost(args[0]) : upgrade ? { [upgrade.currency]: this.upgradeCost(args[0]) }
+      if (this.pricingProbe) return original.apply(this, args)
+      if (method === 'research') {
+        quotePrice(this, args[0])
+        if (designPrices && /^r\.(course|album)\./.test(args[0])
+          && !String(process.env.SIM_PRICE_SKIP ?? '').split(',').includes(String(this.state.ward))
+          && !priceSamples[args[0]]?.[this.researchLevel(args[0])]) return false
+      }
+      const isUpgrade = method === 'buyUpgrade' || method === 'buyUpgradeN'
+      const upgrade = isUpgrade ? R.upgrades.get(args[0]) : null
+      let cost = method === 'research' ? this.researchCost(args[0]) : upgrade ? { [upgrade.currency]: this.upgradeCost(args[0]) }
         : method === 'lightStar' ? { [this.starCurrency(args[0])]: this.starCost(args[0]) } : undefined
       const rate = method === 'research' ? this.rate('insight').toString() : undefined
       const researchRates = method === 'research' ? Object.fromEntries(Object.keys(cost).map(id => [id, this.rate(id).toString()])) : undefined
-      const growth = method === 'buyUpgrade' && args[0].startsWith('u.law.')
+      const stocks = cost && Object.fromEntries(Object.keys(cost).map(id => [id, this.state.res[id].toString()]))
+      const growth = isUpgrade && args[0].startsWith('u.law.')
       const before = growth ? this.rate('mana') : null
-      const oldLevel = method === 'buyUpgrade' ? this.state.upgrades[args[0]] ?? 0 : this.researchLevel(args[0])
+      const oldLevel = isUpgrade ? this.state.upgrades[args[0]] ?? 0 : this.researchLevel(args[0])
+      const previousConfiguration=method==='setBlueprint'?blueprintMeaning(this.state.blueprint):method==='setLey'?JSON.stringify(this.state.ley):undefined
       const result = original.apply(this, args)
-      if (result !== false) actions[method] = (actions[method] ?? 0) + 1
-      if (result === true && ['buyUpgrade', 'research', 'lightStar'].includes(method)) {
+      if(previousConfiguration!==undefined && previousConfiguration!==(method==='setBlueprint'?blueprintMeaning(this.state.blueprint):JSON.stringify(this.state.ley))){
+        if(this.automating){automaticConfiguration=true;operationCounts.automaticSupplyChanges++}else manualConfiguration=true
+      }
+      if (result !== false && result !== 0) actions[method] = (actions[method] ?? 0) + 1
+      if ((result === true || method === 'buyUpgradeN' && result > 0) && (isUpgrade || ['research', 'lightStar'].includes(method))) {
+        if (method === 'buyUpgradeN') cost = { [upgrade.currency]: sumCosts(l => this.upgradeCost(args[0], l), oldLevel, result) }
         const automated = this.automating
-        purchases.push({ t: this.state.life.playTime, method, id: args[0], ward: this.state.ward, cost, rate, researchRates, automated,
+        purchases.push({ t: this.state.life.playTime, method, id: args[0], ward: this.state.ward, cost, stocks, rate, researchRates, automated,
           unitySerial: this.state.life.unities,
-          level: method === 'buyUpgrade' ? this.state.upgrades[args[0]] : method === 'research' ? this.researchLevel(args[0]) : undefined })
-        const level = method === 'buyUpgrade' ? this.state.upgrades[args[0]] : this.researchLevel(args[0])
+          level: isUpgrade ? this.state.upgrades[args[0]] : method === 'research' ? this.researchLevel(args[0]) : undefined,
+          levels: isUpgrade ? this.state.upgrades[args[0]] - oldLevel : undefined })
+        const level = isUpgrade ? this.state.upgrades[args[0]] : this.researchLevel(args[0])
         const high = highestLevels.get(args[0]) ?? 0
-        const meaningful = method !== 'buyUpgrade' || level > high && (
+        const meaningful = !isUpgrade || level > high && (
           ['law', 'crown'].includes(upgrade.group) || ['u.slots', 'a.depth', 'f.cap', 'a.cap', 'u.capacity2'].includes(args[0])
           || ['u.condense', 'u.insight', 'f.fire', 'u.ink2', 'u.steam', 'u.magma', 'u.thunder', 'u.dust'].includes(args[0])
-          || args[0].startsWith('u.aff.') || args[0] === 'u.ink' && level % 10 === 0)
+          || args[0].startsWith('u.aff.') || args[0] === 'u.ink' && Math.floor(level / 10) > Math.floor(high / 10))
         if (meaningful) valuablePurchases.push(purchases.at(-1))
         const research = method === 'research' ? R.research.get(args[0]) : null
         const newAbility = method === 'research' && (['drafting', 'deepen', 'form'].includes(research.branch) || Object.keys(research.unlocks ?? {}).length > 0)
           || method === 'research' && /^r\.course\.[2345]\./.test(args[0]) && level % (research.levels / (args[0].startsWith('r.course.5.') ? 8 : 2)) === 0
           || method === 'research' && args[0].startsWith('r.album.') && level % (research.levels / 2) === 0
-          || method === 'buyUpgrade' && level > high && ['u.capacity', 'u.capacity2', 'u.slots', 'a.depth', 'f.cap', 'a.cap', 'a.eff'].includes(args[0])
+          || isUpgrade && level > high && ['u.capacity', 'u.capacity2', 'u.slots', 'a.depth', 'f.cap', 'a.cap', 'a.eff'].includes(args[0])
         if (newAbility) capabilities.push({ t: this.state.life.playTime, ward: this.state.ward, id: args[0], level, kind: 'learned' })
         highestLevels.set(args[0], Math.max(high, level))
         if (growth) growthPurchases.push({ t: this.state.life.playTime, cycle: this.state.life.unities, id: args[0], oldLevel,
           level: this.state.upgrades[args[0]], before: before.toString(), after: this.rate('mana').toString(), ratio: this.rate('mana').div(before.max('1e-300')).toString() })
-        if (automated && method === 'buyUpgrade') operationCounts.automatedLevels++
+        if (automated && isUpgrade) operationCounts.automatedLevels += level - oldLevel
         if (!automated) {
-          const group = `${this.state.life.playTime}:${method}:${method === 'buyUpgrade' ? R.upgrades.must(args[0]).currency : args[0]}`
+          const group = `${this.state.life.playTime}:${isUpgrade ? 'upgrade' : method}:${isUpgrade ? R.upgrades.must(args[0]).currency : args[0]}`
           if (group !== purchaseGroup) { operationCounts.manualPurchaseGroups++; purchaseGroup = group }
         }
       }
@@ -217,9 +298,25 @@ try {
     'MIX6', 'MIX12', 'CURVE-petals-3-0', 'CURVE-petals-6-12'].includes(b.id))
   const options = { strategy, expert: true, evalEvery: strategy.evaluationSeconds, maxHours, dt,
     decideEvery: strategy.decisionSeconds, stopAtEnding: true, goalAware: true,
+    stopAtWard: Number(process.env.SIM_STOP_WARD) || undefined,
     builders: [...(cohort === 'ordinary' ? ordinaryBuilders : [...EXPERT_BUILDERS, ...(cohort === 'extreme' ? EXTREME_BUILDERS : [])]),
       ...GROWTH_BUILDERS.filter(b => cohort !== 'ordinary' || !b.id.startsWith('GROW-H-7') && !b.id.startsWith('GROW-H-5') && !b.id.startsWith('GROW-P-7'))],
-    onConfigure: strategy.growthSearch ? growthPolicy(strategy) : undefined,
+    onConfigure: strategy.growthSearch ? (() => {
+      const configure = growthPolicy(strategy)
+      return g => { try {
+        configure(g)
+        // Offline price design only. These runs are never acceptance evidence:
+        // freeze the current state once, then export a fixed bill for a fresh rerun.
+        if (designPrices && g.recoveryInvestmentsReady()) {
+          for (const goal of R.research.all().filter(r => /^r\.(course|album)\./.test(r.id) && g.researchReady(r.id))) quotePrice(g, goal.id)
+          configure(g)
+        }
+      } catch (error) { writeFileSync(`${out}/${label}-failure.txt`, serialize(g.state)); throw error } }
+    })() : undefined,
+    search: process.env.SIM_GENERATIVE === '0' ? undefined : (() => {
+      const budget = budgetGrowthSearch(), nested = subSearch({ clones: false, feedback: true })
+      return g => [...budget(g), ...nested(g)]
+    })(),
     onDecide: (() => {
       const policy = expertPolicy({ allocate: true, amplifierCircles: strategy.amplifierCircles })
       return g => {
@@ -234,14 +331,16 @@ try {
           finalAlbum = album
         }
         const changed = blueprint !== finalBlueprint || ley !== finalLey || identity !== finalDesign
-        if (blueprint !== finalBlueprint) { operationCounts.blueprintChanges++; finalBlueprint = blueprint }
-        if (ley !== finalLey) { operationCounts.leyChanges++; finalLey = ley }
+        const automated=automaticConfiguration&&!manualConfiguration&&identity===finalDesign
+        if (blueprint !== finalBlueprint) { if(!automated)operationCounts.blueprintChanges++; finalBlueprint = blueprint }
+        if (ley !== finalLey) { if(!automated)operationCounts.leyChanges++; finalLey = ley }
         if (identity !== finalDesign) { operationCounts.productionDesignChanges++; finalDesign = identity }
-        if (changed) configurations.push({ t: g.state.life.playTime, ward: g.state.ward, design: digest(identity), blueprint: digest(blueprint), ley: digest(ley),
+        if (changed) configurations.push({ t: g.state.life.playTime, ward: g.state.ward, automated, design: digest(identity), blueprint: digest(blueprint), ley: digest(ley),
           aetherSlots: g.state.blueprint.nodes.filter(n => n.design === 'el-aether').length,
           mainAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-main-amp')).length,
           aetherAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length,
           leySites: g.leyOpen() ? g.ley().model.points.length : 0, leyMultiplier: g.leyOpen() ? g.ley().mean : 1 })
+        automaticConfiguration=false;manualConfiguration=false
       }
     })(),
     ...(process.env.SIM_START ? { start: readFileSync(process.env.SIM_START, 'utf8') } : {}),
@@ -251,6 +350,17 @@ try {
       const peak = campaignPeak.get(g.state.ward)
       if (!peak || g.rate('mana').gt(peak)) campaignPeak.set(g.state.ward, g.rate('mana'))
       recover(g, true)
+      const chapterProjects = R.projects.all().filter(p => p.chapter === g.state.ward)
+      const fraction = chapterProjects.reduce((sum, p) => sum + projectProgress(g, p).fraction, 0) / chapterProjects.length
+      for (const [phase, limit] of [['middle', .45], ['late', .85]]) {
+        const key = `${g.state.ward}:${phase}`
+        if (fraction >= limit && !captures.has(key)) {
+          captures.add(key)
+          const file = `${label}-ward${g.state.ward}-${phase}.txt`
+          writeFileSync(`${out}/${file}`, serialize(g.state))
+          frozenStates.push({ file, ward: g.state.ward, phase, fraction, hours: g.state.life.playTime / 3600 })
+        }
+      }
       const enteredChapter = g.state.ward !== lastWard
       if (enteredChapter) {
         lastWard = g.state.ward
@@ -269,7 +379,7 @@ try {
         album: g.state.album.map(e => ({ slot: e.slot, stage: e.stage, P: e.P })), research: [...g.state.research], researchLevels: { ...g.state.researchLv } }
       snapshots.push(row)
       writeFileSync(`${out}/${label}-checkpoint.txt`, serialize(g.state))
-      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ stages, transitions, snapshots, resets, actions, sourceHashes: hashes }))
+      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, operationCounts, sourceHashes: hashes }))
       console.log(`${label} ${row.hours.toFixed(1)}h w${row.ward} mana/s=${g.rate('mana')} law=${JSON.stringify(row.growth)} album=${row.album.length} wall=${((Date.now() - started) / 1000).toFixed(1)}s`)
     },
   }
@@ -277,9 +387,10 @@ try {
   const result = runSim(options), g = result.game
   const chapters = stages.map((s, i) => ({ ...s, duration: (stages[i + 1]?.hours ?? g.state.life.playTime / 3600) - s.hours }))
   const waits = purchases.slice(1).map((p, i) => ({ seconds: p.t - purchases[i].t, after: purchases[i].id, before: p.id })).sort((a, b) => b.seconds - a.seconds)
-  const report = { cohort, economyVersion: ECONOMY_VERSION, strategy, dt, maxHours, tuning, freshSave: !process.env.SIM_START,
-    hours: g.state.life.playTime / 3600, ending: Boolean(g.state.flags.ending), termination: g.state.flags.ending ? 'graduated' : 'time_budget',
-    wallSeconds: (Date.now() - started) / 1000, chapters, transitions, snapshots, resets, actions, operationCounts, purchases, valuablePurchases, growthPurchases, configurations, capabilities,
+  const report = { cohort, economyVersion: ECONOMY_VERSION, strategy, dt, maxHours, tuning, priceDesign: designPrices,
+    priceMap: process.env.SIM_PRICE_MAP ?? null, generativeSearch: process.env.SIM_GENERATIVE !== '0', freshSave: !process.env.SIM_START,
+    hours: g.state.life.playTime / 3600, ending: Boolean(g.state.flags.ending), termination: g.state.flags.ending ? 'graduated' : options.stopAtWard && g.state.ward >= options.stopAtWard ? 'stage_stop' : 'time_budget',
+    wallSeconds: (Date.now() - started) / 1000, chapters, transitions, snapshots, resets, actions, operationCounts, purchases, valuablePurchases, growthPurchases, configurations, capabilities, frozenStates,
     constructionSet: g.state.designOrder.map(id => ({ id, name: g.state.designs[id].name, doc: g.state.designs[id].doc })), longestPurchaseWaits: waits.slice(0, 30), events: result.events,
     unavailableMechanisms: R.upgrades.all().filter(u => u.visible(g.state) && !purchases.some(p => p.id === u.id)).map(u => ({ id: u.id, cost: g.upgradeCost(u.id).toString(), currency: u.currency })),
     sourceHashes: hashes, performanceTimers, operationModel: 'Instant drawing economic simulation; actions count API decisions and bulk purchases, not measured human seconds.',

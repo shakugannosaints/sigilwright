@@ -5,9 +5,11 @@ import type { StageProjectDef } from '../../core/economy/types'
 
 const research = (id: string): ProgressGoal => ({ kind: 'research', id })
 const upgrade = (id: string): ProgressGoal => ({ kind: 'upgrade', id, level: 1 })
-const add = (chapter: number, title: string, description: string, goals: ProgressGoal[]) => R.projects.register({
-  id: `project.${chapter}.${R.projects.all().filter(p => p.chapter === chapter).length + 1}`, chapter, title, description, goals,
-})
+const ordinals = new Map<number, number>()
+const add = (chapter: number, title: string, description: string, goals: ProgressGoal[]) => {
+  const n = (ordinals.get(chapter) ?? 0) + 1; ordinals.set(chapter, n)
+  return R.projects.register({ id: `project.${chapter}.${n}`, chapter, title, description, goals })
+}
 const course = (chapter: number, n: number) => research(`r.course.${chapter}.${n}`)
 
 for (const [i, title] of ['元素供给', '分流与储备', '放大回路', '星尘基础'].entries())
@@ -16,9 +18,14 @@ for (const [title, ids] of [
   ['融合供给', [1]], ['星炉发展', [2]], ['串联配置', [3, 4]], ['冕晶投资', [5]], ['资源回响', [6]], ['持续共振', [7, 8]],
 ] as [string, number[]][]) add(2, title, '研究等级立即增加实际产出；工程中段和完成时提高绘图预算。', ids.map(n => course(2, n)))
 const third = ['黄金阵核', '玄质支路', '匹配子阵', '嵌套供给', '铭文配置', '子阵效率', '双路分配', '嵌套预算', '高阶承载', '嵌套整合']
-third.forEach((title, i) => add(3, title, '同步发展普通产出与玄质；扩大绘图预算并配置下一项研究的资源供给。', [course(3, i + 1)]))
+third.forEach((title, i) => add(3, title, i === 2 ? '提高普通产出与玄质，完成后可投资第二层嵌套。'
+  : i === 6 ? '发展双路配送，完成后可投资第三层嵌套。'
+    : '同步发展普通产出与玄质；中段和完成时扩大绘图预算。', [course(3, i + 1)]))
 const fourth = ['流线构筑', '花瓣供给', '归一基础', '永久灌注', '冠冕循环', '玄质循环', '规则容量', '曲线匹配', '铭文发展', '规则深度', '复合曲线', '永久整合']
-fourth.forEach((title, i) => add(4, title, '发展曲线经济、归一收益与绘图预算，永久投资推动后续循环。', [course(4, i + 1)]))
+fourth.forEach((title, i) => add(4, title, i === 0 ? '发展曲线经济与归一收益，完成后开放玫瑰线研究。'
+  : i === 3 ? '永久投资推动后续循环，完成后开放摆线研究。'
+    : i === 7 ? '匹配曲线与嵌套支路，完成后开放螺旋线研究。'
+      : '发展曲线经济、归一收益与绘图预算，永久投资推动后续循环。', [course(4, i + 1)]))
 add(5, '地脉入门', '解锁地脉配置，让真实生产节点获得布局奖励。', [research('r.ley')])
 for (let i = 1; i <= 12; i++) {
   add(5, ['集中供给', '交汇支路', '比例配置', '地脉承载', '交轴布局', '多点联动', '嵌套地脉', '高产中心', '曲线支路', '律印回响', '高级布局', '地脉整合'][i - 1],
@@ -35,7 +42,7 @@ export function projectProgress(g: Game, p: StageProjectDef): { fraction: number
   const values = p.goals.map(goal => goal.kind === 'research' ? Math.min(1, g.researchLevel(goal.id) / (R.research.get(goal.id)?.levels ?? 1)) : Number(goalStatus(g, goal).complete))
   const reviewed = p.chapter !== 6 || Boolean(g.state.flags[`album.${Number(p.goals[0].id.split('.')[2])}.${Number(p.goals[0].id.split('.')[3])}`])
   const fraction = values.reduce((a, b) => a + b, 0) / values.length
-      return { fraction: reviewed ? fraction : fraction * .9, complete: reviewed && values.every(v => v === 1) }
+  return { fraction: reviewed ? fraction : fraction * .9, complete: reviewed && values.every(v => v === 1) }
 }
 
 Game.grantChecks.push((g, grant) => {

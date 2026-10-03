@@ -194,6 +194,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
         )}
         {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
         {!maxed && <CostTable cost={cost} />}
+        {!maxed && !ready && Object.keys(r.requiresLevels ?? {}).length > 0 && <div className="cx-req dim">阶段工程：{Object.entries(r.requiresLevels ?? {}).map(([id, level]) => `${t(R.research.must(id).nameKey)} ${level}级`).join('、')}</div>}
         {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
       </div>
       <div className="cx-d-foot">

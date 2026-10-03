@@ -170,7 +170,7 @@ describe('clock ascension protection', () => {
     expect(g.hasGrant('familiar.clock')).toBe(true)
     expect(g.familiarPauseReason('fam.clock')).toBeUndefined()
     expect(g.state.run.clockPeakLg).toBeUndefined()
-    g.state.run.manaTotal = new Decimal(BAL.reforge.threshold * 10)
+    g.state.run.manaTotal = new Decimal(BAL.reforge.firstThreshold * 10)
     g.state.run.time = 30
     g.tick(0.5)
     expect(g.state.life.reforges).toBe(0)

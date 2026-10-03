@@ -246,6 +246,8 @@ export interface SimOpts {
   unityRatio?: number
   goalAware?: boolean
   stopAtEnding?: boolean
+  /** Diagnostic stage stop; never counted as full campaign acceptance. */
+  stopAtWard?: number
   /** Extend the bounded design search without granting resources or unlocks. */
   builders?: Builder[]
   search?: (g: Game) => Builder[]
@@ -279,7 +281,7 @@ export function runSim(opts: SimOpts = {}) {
     if (g.automationProtected(layer)) return false
     const gain = layer === 'ascend' ? g.ascendGain() : g.unityGain()
     if (opts.strategy?.resetPolicy === 'short') return gain.gte(1)
-    if (layer === 'ascend' && g.state.life.unities > 0 && (g.crownRebuildCost().gt(0) || !g.recoveryInvestmentsReady()))
+    if (layer === 'ascend' && (g.crownRebuildCost().gt(0) || !g.recoveryInvestmentsReady()))
       return g.automaticResetReady('ascend')
     if (layer === 'unity' && !g.recoveryInvestmentsReady()) return false
     const funded = gain.gte(growthTarget(g, layer))
@@ -718,7 +720,7 @@ export function runSim(opts: SimOpts = {}) {
       } else if (!protect && g.canAscend() && policyReady('ascend')) {
         const target = g.prestigeTarget('ascend')
         g.ascend(); if (target) g.buyUpgrade(target); current = ''
-      } else if (!protect && g.canReforge() && g.state.run.time >= opts.strategy.reforgeSeconds) {
+      } else if (!protect && !g.automationProtected('reforge') && g.canReforge() && g.state.run.time >= opts.strategy.reforgeSeconds) {
         const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, growthTarget(g, 'ascend'), g.crownCurveFactor())
         const ascendETA = amount && g.rate('mana').gt(0) ? amount.sub(g.state.run.manaTotal).div(g.rate('mana')).toNumber() : Infinity
         const forgeGain = g.reforgeGain().add(g.state.res.stardust).gte(g.upgradeCost('f.fire').mul(4))
@@ -824,6 +826,7 @@ export function runSim(opts: SimOpts = {}) {
     if (g.state.life.playTime + 1e-7 >= nextDecision) { decide(); nextDecision += every }
     opts.onTick?.(g)
     if (opts.stopAtEnding && g.state.flags['ending']) break
+    if (opts.stopAtWard && g.state.ward >= opts.stopAtWard) break
     if (g.state.life.playTime >= nextSample) {
       nextSample += 1800
       const u = g.state.upgrades

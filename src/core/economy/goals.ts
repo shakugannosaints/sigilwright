@@ -6,10 +6,10 @@ export type ProgressGoal = { kind: 'research' | 'upgrade' | 'star'; id: string; 
   | { kind: 'album'; id: string; slot: number; stage: number }
 export interface GoalStatus {
   complete: boolean; ready: boolean; cost: Record<string, Decimal>
-  seconds: number; missing: string[]
+  seconds: number; eta: Decimal; missing: string[]
 }
 export interface GoalHandler {
-  status(g: Game, goal: ProgressGoal): Omit<GoalStatus, 'seconds' | 'missing'>
+  status(g: Game, goal: ProgressGoal): Omit<GoalStatus, 'seconds' | 'eta' | 'missing'>
   act(g: Game, goal: ProgressGoal): boolean
 }
 /** Content supplies its own settlement API; core does not import chapter modules. */
@@ -35,8 +35,9 @@ export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
     const custom = GOAL_HANDLERS.get(goal.kind)?.status(g, goal)
     if (custom) ({ complete, ready, cost } = custom)
   }
-  const missing = Object.keys(cost).filter(id => cost[id].gt(g.state.res[id] ?? 0) && g.rate(id).lte(0))
-  return { complete, ready, cost, missing, seconds: complete ? 0 : ready ? g.timeToAfford(cost) : Infinity }
+  const { eta, missing } = g.goalFunding(cost)
+  return { complete, ready, cost, missing, eta: complete ? new Decimal(0) : eta,
+    seconds: complete ? 0 : ready ? eta.toNumber() : Infinity }
 }
 
 export function actGoal(g: Game, goal: ProgressGoal): boolean {

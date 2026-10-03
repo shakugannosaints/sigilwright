@@ -5,7 +5,8 @@ import type { SimOpts } from './sim'
 
 /** Exploit-inclusive audit: pure shells, maximum unlocked depth, and identity-distinct clones. */
 export function subSearch({ clones = true, feedback = true, cacheTrials = true } = {}) {
-  let leaf = '', leafP = 0
+  let leaf = '', leafP = 0, leafContext = ''
+  let best: { d: Game['state']['designs'][string]; a: NonNullable<ReturnType<Game['analysisFor']>> } | undefined
   const layers: string[] = []
   const copies: string[] = []
   const frames = new Map<number, string>()
@@ -17,12 +18,16 @@ export function subSearch({ clones = true, feedback = true, cacheTrials = true }
     if (!g.hasResearch('r.sub')) return []
     // Freeze a legal, non-nested leaf. Library copies cost no game currency.
     const pure = Object.values(g.state.designs).filter(d => !d.doc.shapes.some(s => s.prim === 'sub') && d.doc.shapes.every(s => g.isUnlocked('prim', s.prim)))
-      .map(d => ({ d, p: g.designQuality(d.id) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p)
-    const best = pure[0] ? { d: pure[0].d, a: g.analysisFor(pure[0].d.id)! } : undefined
+    const key = `${g.geometryContextKey()}|${pure.map(d => `${d.id}:${d.rev}`).join(',')}`
+    if (key !== leafContext) {
+      const highest = pure.map(d => ({ d, p: g.designQuality(d.id) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p)[0]
+      best = highest ? { d: highest.d, a: g.analysisFor(highest.d.id)! } : undefined
+      leafContext = key
+    }
     if (!leaf && best) { leaf = g.createDesign('audit frozen leaf', best.d.doc); leafP = best.a.total }
     else if (best && best.a.total > leafP * 1.2 && best.d.id !== leaf) { g.saveDesign(leaf, best.d.doc); leafP = best.a.total }
     if (!leaf) return []
-    const depth = Math.min(5, Math.floor(g.stats.get('sub.depth')))
+    const depth = Math.max(0, Math.floor(g.stats.get('sub.depth')))
     for (let i = layers.length; i < depth; i++) layers.push(g.createDesign(`audit shell ${i + 1}`, sub(i ? layers[i - 1] : leaf)))
     const rows: NonNullable<SimOpts['builders']> = []
     // Search real frames as well as exploit probes; legal noncoincident embeddings remain useful.

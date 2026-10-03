@@ -9,7 +9,13 @@ export default defineConfig(({ mode }) => {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT')
   return {
     base: './',
-    plugins: [react()],
+    plugins: [{ name: 'reload-game-rules', enforce: 'pre', handleHotUpdate({ file, server }) {
+      // Registries and Game hooks are process-wide. Reload content atomically;
+      // React HMR alone would accumulate hooks and alter the measured economy.
+      if (/\/src\/(core|content)\//.test(file.replaceAll('\\', '/'))) {
+        server.ws.send({ type: 'full-reload' }); return []
+      }
+    } }, react()],
     server: {
       host: env.HOST ?? '127.0.0.1', port, strictPort: true,
       allowedHosts: ['.manuspre.computer', '.manus.computer', '.manus-asia.computer', '.manuscomputer.ai', '.manusvm.computer', 'localhost', '127.0.0.1'],

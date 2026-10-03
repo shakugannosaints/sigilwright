@@ -1,4 +1,5 @@
 import Decimal from 'break_eternity.js'
+import type { DecimalSource } from '../math/format'
 
 /**
  * Unified Stat / Modifier pipeline. Every tunable number in the game is a Stat with a base value
@@ -10,7 +11,7 @@ export type ModOp = 'set' | 'add' | 'mul' | 'pow'
 export interface Modifier {
   stat: string
   op: ModOp
-  value: number
+  value: DecimalSource
   /** Repeat count: the modifier applies as `value ^ exp` (levelled upgrades). Evaluated in Decimal, so it never overflows. */
   exp?: number
   /** Content ID that produced this modifier (upgrade / research / star / named sigil …). */
@@ -41,7 +42,7 @@ export function modValue(m: Modifier): Decimal {
 }
 
 /** `value ^ L` as one modifier — the shape every levelled multiplicative upgrade uses. */
-export function mulPow(stat: string, value: number, L: number, source: string): Modifier[] {
+export function mulPow(stat: string, value: DecimalSource, L: number, source: string): Modifier[] {
   return L ? [{ stat, op: 'mul', value, exp: L, source }] : []
 }
 

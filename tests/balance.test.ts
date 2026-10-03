@@ -2,14 +2,19 @@ import { writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { runSim } from '../tools/simulator/sim'
 import { STRATEGIES } from '../tools/simulator/strategy'
-import { EXPERT_BUILDERS, expertPolicy } from '../tools/simulator/expert-policy'
+import { EXPERT_BUILDERS } from '../tools/simulator/expert-policy'
+import { GROWTH_BUILDERS, budgetGrowthSearch } from '../tools/simulator/growth-designs'
+import { growthPolicy } from '../tools/simulator/growth-search'
+import { subSearch } from '../tools/simulator/sub-search'
 
 const mm = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 describe('pacing simulator', () => {
   it('first reforge lands in the intended window', () => {
-    const r = runSim({ maxHours: 4, expert: true, strategy: STRATEGIES.skilled, builders: EXPERT_BUILDERS,
-      onDecide: expertPolicy({ allocate: true }), decideEvery: 30 })
+    const budget = budgetGrowthSearch(), nested = subSearch({ clones: false, feedback: true })
+    const r = runSim({ maxHours: 2, expert: true, strategy: STRATEGIES.skilled, builders: [...EXPERT_BUILDERS, ...GROWTH_BUILDERS],
+      onConfigure: growthPolicy(STRATEGIES.skilled), search: g => [...budget(g), ...nested(g)],
+      decideEvery: 30 })
     const lines = r.events.map(e => `| ${mm(e.t)} | ${e.what} |`)
     if (process.env.SIM_PRINT) console.log(lines.join('\n'))
     if (process.env.SIM_WRITE) {

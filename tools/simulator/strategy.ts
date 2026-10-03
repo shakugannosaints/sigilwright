@@ -1,7 +1,6 @@
 import Decimal from 'break_eternity.js'
 import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
-import { StatSheet } from '../../src/core/stats/stats'
 
 export type Cohort = 'ordinary' | 'skilled' | 'extreme'
 export interface StrategyConfig {
@@ -28,17 +27,20 @@ export const STRATEGIES: Record<Cohort, StrategyConfig> = Object.fromEntries(
  * concrete goal; a cheap purchase in a different currency cannot outrank it by denomination. */
 export function purchaseForGoals(g: Game, config: StrategyConfig) {
   const research = R.research.all().filter(r => r.branch !== 'drafting' && r.branch !== 'deepen' && g.researchReady(r.id))
-    .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))
-  for (const r of research) g.research(r.id)
-  const goal = research.find(r => g.researchReady(r.id))
+    .sort((a, b) => g.affordability(g.researchCost(a.id)).eta.cmp(g.affordability(g.researchCost(b.id)).eta))
+  const queued = g.hasGrant('automation.queue')
+  if (!queued) for (const r of research) g.research(r.id)
+  const active = g.activeGoal()
+  const goal = active?.kind === 'research' && g.researchReady(active.id) ? R.research.get(active.id) : research.find(r => g.researchReady(r.id))
+  if (queued && goal && !active) g.enqueueGoal({ kind: 'research', id: goal.id })
   const goalCost = goal ? g.researchCost(goal.id) : {}
   const reserve = goal && g.recoveryInvestmentsReady() && g.timeToAfford(g.researchCost(goal.id)) <= config.reserveResearchSeconds ? g.researchCost(goal.id) : {}
   g.state.automation.target = Object.keys(reserve).length ? goal!.id : ''
   // Match the permanent investment to the actual currency bottleneck. This is
   // the same selectable target used by the player preview and upper familiar.
   const aetherETA = goalCost.aether?.sub(g.state.res.aether).max(0).div(g.rate('aether').max('1e-300')) ?? new Decimal(0)
-  const ordinaryETA = new Decimal(Math.max(0, ...Object.entries(goalCost).filter(([id]) => id !== 'aether')
-    .map(([id, cost]) => cost.sub(g.state.res[id] ?? 0).max(0).div(g.rate(id).max('1e-300')).toNumber())))
+  const ordinaryETA = Object.entries(goalCost).filter(([id]) => id !== 'aether')
+    .reduce((eta, [id, cost]) => eta.max(cost.sub(g.state.res[id] ?? 0).max(0).div(g.rate(id).max('1e-300'))), new Decimal(0))
   g.state.automation.unityTarget = aetherETA.gt(ordinaryETA) ? 'u.law.aether' : 'u.law.force'
   for (const star of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => g.starCost(a.id).div(g.state.res[g.starCurrency(a.id)].max(1)).cmp(g.starCost(b.id).div(g.state.res[g.starCurrency(b.id)].max(1))))) g.lightStar(star.id)
   for (const currency of R.resources.all().map(r => r.id)) for (let pass = 0; pass < 80; pass++) {
@@ -54,20 +56,16 @@ export function purchaseForGoals(g: Game, config: StrategyConfig) {
         // A conservative economic projection, keeping geometry and routing fixed.
         // Every next decision observes real delivery again. Compare currencies by
         // completion time, and include the funds consumed by this purchase.
-        const probe = new Game({ ...g.state, upgrades: { ...g.state.upgrades, [u.id]: (g.state.upgrades[u.id] ?? 0) + 1 } })
-        const next = new StatSheet(new Map(R.stats.all().map(s => [s.id, s])), probe.modifiers())
-        const ratio = (id: string) => next.getD(id).div(g.stats.getD(id).max('1e-300'))
+        const rates = g.investmentRates(u.id)
         eta = Math.max(0, ...Object.entries(goalCost).map(([id, amount]) => {
-          const multiplier = id === 'aether' ? ratio('aether.mul') : ratio('output.mul')
-            .mul(id === 'mana' ? ratio('condense.mul') : id === 'insight' ? ratio('insight.mul') : 1)
-          const income = g.rate(id).mul(multiplier)
+          const income = rates[id] ?? new Decimal(0)
           const stockAfter = g.state.res[id].sub(id === u.currency ? cost : 0)
           return amount.lte(stockAfter) ? 0 : income.gt(0) ? amount.sub(stockAfter).div(income).toNumber() : Infinity
         }))
         if (eta >= g.timeToAfford(goalCost)) eta = Infinity
       }
       return { u, cost, spare, eta, score: share / weight }
-    }).filter(x => x.spare.gte(x.cost)).sort((a, b) => a.eta - b.eta || a.score - b.score || a.u.id.localeCompare(b.u.id))
+    }).filter(x => queued ? g.canAutomatePurchase({ [x.u.currency]: x.cost }, x.u.id) : x.spare.gte(x.cost)).sort((a, b) => a.eta - b.eta || a.score - b.score || a.u.id.localeCompare(b.u.id))
     if (!options.length || !g.buyUpgrade(options[0].u.id)) break
   }
   // Geometry research competes within its own resource interval. Keep main research
@@ -75,7 +73,7 @@ export function purchaseForGoals(g: Game, config: StrategyConfig) {
   for (let pass = 0; pass < 20; pass++) {
     const options = R.research.all().filter(r => ['drafting', 'deepen'].includes(r.branch) && g.researchReady(r.id))
       .filter(r => Object.entries(g.researchCost(r.id)).every(([key, cost]) => g.state.res[key].sub(reserve[key] ?? 0).gte(cost)))
-      .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))
+      .sort((a, b) => g.affordability(g.researchCost(a.id)).eta.cmp(g.affordability(g.researchCost(b.id)).eta))
     if (!options.length || !g.research(options[0].id)) break
   }
 }

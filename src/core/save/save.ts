@@ -8,6 +8,7 @@ import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscriptio
 import { cleanLeyPresets } from '../ley/presets'
 import { readSpeedrun } from '../economy/speedrun'
 import { cleanGoal } from '../economy/goals'
+import { cleanSupplyPlans } from '../economy/supply'
 import type { SpeedrunState } from '../economy/speedrun'
 
 type Json = Record<string, unknown>
@@ -50,6 +51,7 @@ export function serialize(s: GameState): string {
 const migrations: Record<number, (j: Json) => Json> = {
   5: j => {
     const flags = { ...(j.flags as Record<string, number> ?? {}) }
+    flags['legacy.economy2'] = 1
     if (Number(j.ward ?? 1) >= 5) flags['legacy.familiar.unity'] = 1
     for (const p of R.projects.all()) if (p.chapter < Number(j.ward ?? 1)) flags[`legacy.project.${p.id}`] = 1
     const upgrades = j.upgrades as Record<string, number> ?? {}
@@ -233,6 +235,8 @@ export function deserialize(text: string): GameState {
   // Additive preferences need no schema bump; each option keeps its own default.
   s.automation.clockProtectAscend = s.automation.clockProtectAscend !== false
   s.automation.scribeOnlyKnown = s.automation.scribeOnlyKnown === true
+  s.automation.supply = s.automation.supply === true
+  s.automation.supplyCurrency = typeof s.automation.supplyCurrency === 'string' ? s.automation.supplyCurrency : ''
   for (const key of ['target', 'ascendTarget', 'unityTarget'] as const) if (typeof s.automation[key] !== 'string') s.automation[key] = ''
   for (const key of ['ascendGain', 'unityGain'] as const) {
     const n = new Decimal(s.automation[key]); s.automation[key] = n.isFinite() && n.gte(1) ? n.toString() : '1'
@@ -248,6 +252,7 @@ export function deserialize(text: string): GameState {
   delete s.flags['clock.peak']
   s.ley = s.ley ?? { pos: {}, lines: [] }
   s.leyPresets = cleanLeyPresets(j.leyPresets)
+  s.supplyPlans = cleanSupplyPlans(j.supplyPlans)
   s.album = s.album ?? []
   // Grandfather completed 1.0.2 portfolios. Their snapshots and bonus remain intact;
   // missing slots form a separate archive and never consume a new assignment slot.

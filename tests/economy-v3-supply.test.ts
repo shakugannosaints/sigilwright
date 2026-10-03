@@ -1,0 +1,72 @@
+import { describe,expect,it } from 'vitest'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { R,defineResearch } from '../src/core/registry'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc } from '../src/core/sigil/types'
+import { serialize,deserialize } from '../src/core/save/save'
+import { goalStatus } from '../src/core/economy/goals'
+import { cleanSupplyPlans } from '../src/core/economy/supply'
+
+const goal='test.supply-goal'
+defineResearch({id:goal,nameKey:goal,descKey:goal,branch:'system',tier:3,col:0,row:0,icon:'research',cost:{},requires:[],unlocks:{},mods:[]})
+function setup() {
+  const g=new Game();g.state.ward=3;g.state.flags.altar=1
+  g.state.research=['r.pent','r.splitter','r.amplifier','r.sub']
+  g.state.rules=Object.fromEntries(R.rules.all().map(r=>[r.id,'mastered']))
+  for (const f of R.familiars.all()) g.state.familiars[f.id]=false
+  g.state.familiars['fam.queue']=true;g.invalidate()
+  const main=g.createDesign('main',addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.8,rot:0}).doc)
+  const ether=g.createDesign('ether',addShape(emptyDoc(),'pent',{cx:0,cy:0,R:.8,rot:0}).doc)
+  const plan=(design:string,to:string,port:string)=>({nodes:[{id:'g',type:'sigil',design,x:0,y:0},{id:'c',type:to,x:1,y:0}],
+    links:[{id:'l',from:'g',fromPort:port,to:'c',toPort:'in'}]})
+  g.setBlueprint(plan(main,'altar','fire'));expect(g.saveSupplyPlan('insight','洞见')).toBe(true)
+  g.setBlueprint(plan(ether,'condenser','aether'));expect(g.saveSupplyPlan('aether','玄质')).toBe(true)
+  g.setBlueprint(g.state.supplyPlans.insight.blueprint)
+  const i=g.supplyRates(g.state.supplyPlans.insight).insight,a=g.supplyRates(g.state.supplyPlans.aether).aether
+  expect(i.gt(0)).toBe(true);expect(a.gt(0)).toBe(true)
+  R.research.must(goal).cost={insight:i.mul(10),aether:a.mul(10)}
+  g.enqueueGoal({kind:'research',id:goal});return g
+}
+describe('goal-directed supply configurations',()=>{
+  it('leaves manual production unchanged until explicitly enabled',()=>{
+    const g=setup(),rate=g.rate('insight'),before=serialize(g.state)
+    expect(g.state.automation.supply).toBe(false)
+    g.goalFunding(g.researchCost(goal));g.supplyRates(g.state.supplyPlans.aether)
+    expect(serialize(g.state)).toBe(before)
+    expect(g.rate('insight').eq(rate)).toBe(true)
+    g.tick(20);expect(g.hasResearch(goal)).toBe(false);expect(g.state.res.aether.eq(0)).toBe(true)
+  })
+  it('shares one full chain in time and uses the same online/offline clock',()=>{
+    const g=setup();g.setAutomation({supply:true})
+    const expected=goalStatus(g,g.activeGoal()!).eta.toNumber()
+    expect(expected).toBeGreaterThan(10);expect(expected).toBeLessThanOrEqual(20)
+    expect(goalStatus(g,g.activeGoal()!).missing).toEqual([])
+    const coarse=new Game(deserialize(serialize(g.state))),fine=new Game(deserialize(serialize(g.state)))
+    const a:number[]=[],b:number[]=[]
+    coarse.bus.on('research:done',()=>a.push(coarse.state.life.playTime));fine.bus.on('research:done',()=>b.push(fine.state.life.playTime))
+    coarse.tick(21);for(let i=0;i<42;i++)fine.tick(.5)
+    expect(coarse.hasResearch(goal)).toBe(true);expect(fine.hasResearch(goal)).toBe(true)
+    expect(coarse.state.res.insight.eq(fine.state.res.insight)).toBe(true)
+    expect(coarse.state.res.aether.sub(fine.state.res.aether).abs().div(coarse.state.res.aether.max(1)).lt(1e-12)).toBe(true)
+    expect(a).toEqual(b)
+    expect(coarse.state.upgrades).toEqual(fine.state.upgrades)
+  })
+  it('suspends a deleted source and cleans damaged optional configurations',()=>{
+    const g=setup(),p=g.state.supplyPlans.aether
+    expect(cleanSupplyPlans({aether:p,bad:p})).toEqual({aether:p})
+    expect(cleanSupplyPlans({aether:{...p,blueprint:{nodes:[null],links:[]}}})).toEqual({})
+    expect(cleanSupplyPlans({aether:{...p,blueprint:{nodes:p.blueprint.nodes,links:[...p.blueprint.links,{id:'cycle',from:'c',to:'g',fromPort:'out',toPort:'in'}]}}})).toEqual({})
+    g.deleteDesign(p.blueprint.nodes[0].design!)
+    expect(g.supplyPlanValid(p)).toBe(false)
+    g.setAutomation({supply:true})
+    expect(goalStatus(g,g.activeGoal()!).missing).toContain('aether')
+  })
+  it('keeps enormous funding horizons in Decimal instead of reporting missing income',()=>{
+    const g=setup();g.setAutomation({supply:true})
+    R.research.must(goal).cost={insight:'1e1000000',aether:'1e1000000'}
+    const status=goalStatus(g,g.activeGoal()!)
+    expect(status.eta.isFinite()).toBe(true);expect(status.eta.gt('1e999990')).toBe(true)
+    expect(status.missing).toEqual([]);expect(status.seconds).toBe(Infinity)
+  })
+})

@@ -17,6 +17,7 @@ import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '.
 import { ELEMENTS } from '../sigil/types'
 import { newState } from './state'
 import { CAPABILITIES, chartPermanent, type ResetLayer } from './reset'
+import { scheduleSupply, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
 
@@ -61,6 +62,7 @@ export class Game {
   private automating = false
   private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number }>()
   private investmentForecasts = new Map<string, { flow: FlowSolution; rates: Record<string, Decimal> }>()
+  private supplyForecasts = new Map<string, { stats: StatSheet; designs: string; rates: Record<string, Decimal> }>()
   private readonly speedrunRecorder = new SpeedrunRecorder(() => this.state)
 
   recordAction(type: SpeedrunActionType, data: Record<string, unknown> = {}): void { this.speedrunRecorder.record(type, data) }
@@ -197,6 +199,9 @@ export class Game {
     }
     return this._ctx
   }
+
+  /** Exact semantic geometry key, shared by independent search and cached checks. */
+  geometryContextKey(): string { this.ctx(); return this._ctxKey }
 
   invalidate(what: 'stats' | 'flow' = 'stats'): void {
     if (what === 'stats') { this._stats = undefined; this._ctx = undefined }
@@ -705,15 +710,23 @@ export class Game {
   // ── Ascension ───────────────────────────────────────────────
   /** ETA under delivered rates; separate currencies are never compared by raw amount. */
   timeToAfford(cost: Record<string, DecimalSource>): number {
-    let seconds = 0
+    return this.affordability(cost).eta.toNumber()
+  }
+
+  affordability(cost: Record<string, DecimalSource>): { eta: Decimal; missing: string[] } {
+    let eta = new Decimal(0)
+    const missingIncome: string[] = []
     for (const [id, amount] of Object.entries(cost)) {
-      const missing = new Decimal(amount).sub(this.state.res[id] ?? 0)
+      const price = new Decimal(amount)
+      if (!price.isFinite() || price.lt(0)) throw new Error(`Invalid economic price: ${id}`)
+      const missing = price.sub(this.state.res[id] ?? 0)
       if (missing.lte(0)) continue
       const rate = this.rate(id)
-      if (rate.lte(0)) return Infinity
-      seconds = Math.max(seconds, missing.div(rate).toNumber())
+      if (!rate.isFinite() || rate.lt(0)) throw new Error(`Invalid economic income: ${id}`)
+      if (rate.eq(0)) { missingIncome.push(id); continue }
+      eta = eta.max(missing.div(rate))
     }
-    return seconds
+    return { eta: missingIncome.length ? new Decimal(Infinity) : eta, missing: missingIncome }
   }
 
   /** Automatic spending protects a selected purchase in each of its currencies. */
@@ -740,10 +753,10 @@ export class Game {
   /** A funded target takes priority. While saving, allow one auxiliary level only
    * when its actual delivered rates shorten the target's completion time. */
   private investmentHelpsGoal(id: string, price: Cost, target: Cost): boolean {
-    const u = R.upgrades.get(id), before = this.timeToAfford(target)
-    if (!u || !Object.keys(target).length || before === 0 || this.upgradeMaxed(id)) return false
-    const wait = this.timeToAfford(price)
-    if (!Number.isFinite(wait) || wait >= before) return false
+    const u = R.upgrades.get(id), before = this.affordability(target).eta
+    if (!u || !Object.keys(target).length || before.eq(0) || this.upgradeMaxed(id)) return false
+    const wait = this.affordability(price).eta
+    if (!wait.isFinite() || wait.gte(before)) return false
     // Drawing capacity and nesting research can improve the next configuration
     // even when the current drawing does not use the new budget. Allow a small
     // affordable capability investment, with less than five seconds of target
@@ -757,9 +770,9 @@ export class Game {
       const held = (this.state.res[cur] ?? new Decimal(0)).add(this.rate(cur).mul(wait)).sub(price[cur] ?? 0)
       const missing = amount.sub(held).max(0), rate = rates[cur] ?? new Decimal(0)
       if (missing.gt(0) && rate.lte(0)) return false
-      after = Math.max(after, wait + (missing.gt(0) ? missing.div(rate).toNumber() : 0))
+      after = after.max(wait.add(missing.gt(0) ? missing.div(rate) : 0))
     }
-    return Number.isFinite(after) && after < before - .5
+    return after.isFinite() && after.lt(before.sub(.5))
   }
 
   investmentRates(id: string): Record<string, Decimal> {
@@ -824,11 +837,12 @@ export class Game {
     if (this.canAdvanceWard() || Game.readyGoalChecks.some(check => check(this))) return true
     const queued = this.activeGoal()
     const queuedStatus = queued && goalStatus(this, queued)
+    if (queuedStatus?.ready && this.resetDelaysFundedGoal(layer, queuedStatus.cost, queuedStatus.eta)) return true
     if (queuedStatus && queuedStatus.seconds <= 900 && Object.keys(queuedStatus.cost).some(id => R.resources.get(id)?.resetOn === layer || layer === 'unity' && id !== 'seal')) return true
     const selected = this.state.automation.target || this.state.pin
     if (selected) {
       const r = R.research.get(selected), u = R.upgrades.get(selected)
-      if (r && !this.researchMaxed(selected) && (this.state.automation.target || this.timeToAfford(this.researchCost(selected)) <= 900)) return true
+      if (r && this.researchReady(selected) && (this.state.automation.target || this.timeToAfford(this.researchCost(selected)) <= 900)) return true
       if (u && !this.upgradeMaxed(selected) && !['crown', 'seal'].includes(u.currency)) return true
     }
     if (layer === 'reforge' && (this.canAdvanceWard() || this.state.automation.clockProtectAscend && this.automaticResetReady('ascend'))) return true
@@ -838,12 +852,31 @@ export class Game {
     return false
   }
 
+  /** Protect accumulated research money when resetting would move its ETA back.
+   * A stronger permanent investment is still allowed to outweigh the loss. */
+  private resetDelaysFundedGoal(layer: ResetLayer, cost: Cost, before: Decimal): boolean {
+    if (!before.gt(0) || !before.isFinite()) return false
+    const depth = { reforge: 0, ascend: 1, unity: 2, never: 3 }
+    const cleared = (id: string) => depth[R.resources.get(id)?.resetOn ?? 'never'] <= depth[layer]
+    if (!Object.entries(cost).some(([id, amount]) => cleared(id) && amount.gt(0) && (this.state.res[id] ?? new Decimal(0)).gte(amount.mul(.5)))) return false
+    const target = layer === 'reforge' ? 'f.fire' : this.prestigeTarget(layer)
+    const rates = target ? this.investmentRates(target) : this.produce
+    let after = new Decimal(0)
+    for (const [id, amount] of Object.entries(cost)) {
+      const held = cleared(id) ? new Decimal(0) : this.state.res[id] ?? new Decimal(0)
+      const needed = amount.sub(held).max(0), rate = rates[id] ?? new Decimal(0)
+      if (needed.gt(0) && rate.lte(0)) return true
+      after = after.max(needed.gt(0) ? needed.div(rate) : 0)
+    }
+    return after.gte(before)
+  }
+
   automaticResetReady(layer: 'ascend' | 'unity'): boolean {
     if (this.automationProtected(layer)) return false
     if (layer === 'unity' && !this.recoveryInvestmentsReady()) return false
     if (layer === 'ascend' ? !this.canAscend() : !this.canUnify()) return false
     const gain = layer === 'ascend' ? this.ascendGain() : this.unityGain()
-    if (layer === 'ascend' && this.state.life.unities > 0) {
+    if (layer === 'ascend') {
       const rebuild = this.crownRebuildCost()
       if (rebuild.gt(0)) return rebuild.gt(this.state.res.crown) && gain.add(this.state.res.crown).gte(rebuild)
       // After restoring crowns, finish the working foundation before another
@@ -864,7 +897,7 @@ export class Game {
   recoveryInvestmentsReady(): boolean {
     return R.upgrades.all().filter(u => u.rebuildGrowth && u.visible(this.state))
       .every(u => (this.state.upgrades[u.id] ?? 0) >= (this.state.flags[`rebuild.${u.id}`] ?? 0))
-      && (!this.state.life.unities || this.rebuildStars().length === 0)
+      && (!(this.state.life.ascensions || this.state.life.unities) || this.rebuildStars().length === 0)
   }
 
   private rebuildStars(): string[] {
@@ -894,7 +927,7 @@ export class Game {
   }
 
   nextForgeRecoveryTime(): number {
-    if (!this.state.life.unities || this.automationProtected('reforge')) return Infinity
+    if (!(this.state.life.ascensions || this.state.life.unities) || this.automationProtected('reforge')) return Infinity
     // A single profitable rebuild restores the entire old foundation. Resetting
     // for each next fire level would repeatedly wipe the working mana economy.
     const desired = this.stardustRebuildCost().sub(this.state.res.stardust).max(0)
@@ -930,6 +963,13 @@ export class Game {
     let next = Infinity
     const goal = this.activeGoal()
     if (goal && this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) next = goalStatus(this, goal).seconds
+    if (goal && this.state.automation.supply && this.familiarEnabled('fam.queue')) {
+      const status = goalStatus(this,goal)
+      if (status.ready) {
+        const choice=scheduleSupply(this,status.cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
+        next=Math.min(next,plan && blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)?0:choice?.phase.toNumber()??Infinity)
+      }
+    }
     for (const f of R.familiars.all()) {
       if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
       const time = f.nextIn ? f.nextIn(this) : f.upgrade ? this.timeToAfford(this.automaticCost({ [R.upgrades.must(f.upgrade).currency]: this.upgradeCost(f.upgrade) }, f.upgrade)) : 0
@@ -947,7 +987,8 @@ export class Game {
     const rate = this.rate('mana')
     if (!rate.gt(0)) return
     const s = this.state, mana = s.run.manaTotal, time = s.run.time
-    const threshold = R.prestige.must('reforge').threshold ?? 1e8
+    const reforge = R.prestige.must('reforge')
+    const threshold = reforge.thresholdForState?.(s) ?? reforge.threshold ?? 1e8
     const first = new Decimal(threshold).sub(mana).max(0).div(rate).toNumber()
     const critical = time - mana.div(rate).mul(2).toNumber()
     const quantize = (t: number) => Math.max(1, Math.ceil((t + s.automationPhase - 1e-9) / 0.5)) * 0.5 - s.automationPhase
@@ -1369,6 +1410,7 @@ export class Game {
 
   /** Records a trial result; returns true when it beats the previous record. */
   private trialScores = new WeakMap<SigilDoc, Map<string, { key: string; score: number }>>()
+  private fixedTrialScores = new Map<string,number>()
   private documentAvailable(doc: SigilDoc): boolean {
     const checked = new Map<number, boolean>()
     const available = (d: SigilDoc, seen: Set<number>): boolean => d.shapes.filter(s => !s.guide).every(s => {
@@ -1390,8 +1432,11 @@ export class Game {
     if (!rows) { rows = new Map(); this.trialScores.set(doc, rows) }
     let cached = rows.get(id)
     if (!cached || cached.key !== key) {
-      const r = this.trialCheck(id, doc)
-      cached = { key, score: r?.score ?? 0 }
+      const fixedKey=`${id}|${key}`, previous=this.fixedTrialScores.get(fixedKey)
+      const score=previous??this.trialCheck(id,doc)?.score??0
+      cached = { key, score }
+      this.fixedTrialScores.set(fixedKey,score)
+      if(this.fixedTrialScores.size>2048)this.fixedTrialScores.delete(this.fixedTrialScores.keys().next().value!)
       rows.set(id, cached)
     }
     const score = cached.score
@@ -1785,6 +1830,7 @@ export class Game {
     const wasAutomating = this.automating
     this.automating = true
     try { this.actionBatch(() => {
+      this.runSupplyGoal()
       if (this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) this.runGoalQueue()
       for (const f of R.familiars.all()) {
         if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
@@ -1804,6 +1850,49 @@ export class Game {
 
   activeGoal(): ProgressGoal | undefined {
     return this.state.automation.queue.find(goal => !goalStatus(this, goal).complete)
+  }
+
+  saveSupplyPlan(currency: string, name: string, blueprint = this.state.blueprint, ley = this.state.ley): boolean {
+    const plan={name:name.trim().slice(0,80),blueprint:clone(blueprint),ley:clone(ley)}
+    if (!R.resources.has(currency) || !plan.name || !this.supplyPlanValid(plan)) return false
+    this.state.supplyPlans[currency]=plan
+    this.bus.emit('change',undefined); return true
+  }
+
+  supplyPlanValid(plan: SupplyPlan): boolean {
+    return plan.blueprint.nodes.filter(n=>R.nodes.get(n.type)?.usesSlot).length<=this.slotsMax()
+      && plan.blueprint.nodes.every(n=>R.nodes.has(n.type) && this.isUnlocked('node',n.type) && (n.type!=='sigil'
+        || !!this.state.designs[n.design??''] && this.state.designs[n.design!].doc.shapes.every(s=>this.isUnlocked('prim',s.prim))))
+  }
+
+  supplyRates(plan: SupplyPlan): Record<string,Decimal> {
+    const key=JSON.stringify([plan.blueprint,plan.ley]),stats=this.stats,designs=this.designsKey()
+    const cached=this.supplyForecasts.get(key)
+    if (cached?.stats===stats && cached.designs===designs) return cached.rates
+    const state=this.economicSnapshot();state.blueprint=plan.blueprint;state.ley=plan.ley
+    const probe=new Game(state)
+    probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
+    probe.subMemo=new Map(this.subMemo);probe.subMemoContext=this.subMemoContext
+    const rates=probe.produce
+    this.supplyForecasts.set(key,{stats,designs,rates})
+    if (this.supplyForecasts.size>R.resources.all().length*2) this.supplyForecasts.delete(this.supplyForecasts.keys().next().value!)
+    return rates
+  }
+
+  goalFunding(cost: Cost): {eta:Decimal;missing:string[]} {
+    const current=this.affordability(cost), planned=scheduleSupply(this,cost)
+    return planned && planned.eta.lt(current.eta) ? {eta:planned.eta,missing:planned.missing} : current
+  }
+
+  private runSupplyGoal(): void {
+    if (!this.state.automation.supply || !this.familiarEnabled('fam.queue')) return
+    const goal=this.activeGoal();if (!goal) return
+    const status=goalStatus(this,goal);if (!status.ready || status.complete) return
+    const choice=scheduleSupply(this,status.cost), plan=choice?.currency ? this.state.supplyPlans[choice.currency] : undefined
+    if (!plan || choice!.eta.gt(this.affordability(status.cost).eta)) return
+    this.state.automation.supplyCurrency=choice!.currency
+    if (blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)) this.setBlueprint(plan.blueprint)
+    if (JSON.stringify(plan.ley)!==JSON.stringify(this.state.ley)) this.setLey(plan.ley)
   }
 
   enqueueGoal(goal: ProgressGoal): void {

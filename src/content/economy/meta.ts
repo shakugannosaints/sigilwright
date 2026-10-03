@@ -25,18 +25,20 @@ defineFamiliar({ id: 'fam.ink', nameKey: 'fam.ink', descKey: 'fam.ink.desc', upg
 defineFamiliar({ id: 'fam.capacity', nameKey: 'fam.capacity', descKey: 'fam.capacity.desc', upgrade: 'u.capacity', grant: 'familiar.capacity' })
 
 export const REFORGE_THRESHOLD = new Decimal(BAL.reforge.threshold)
+const reforgeThreshold = (s: { life: { reforges: number }; flags: Record<string, number> }) => s.life.reforges || s.flags['legacy.economy2'] ? REFORGE_THRESHOLD : new Decimal(BAL.reforge.firstThreshold)
 
 definePrestigeLayer({
   id: 'reforge',
   nameKey: 'reforge.name',
   currency: 'stardust',
   threshold: BAL.reforge.threshold,
-  canReset: s => s.run.manaTotal.gte(REFORGE_THRESHOLD),
+  thresholdForState: reforgeThreshold,
+  canReset: s => s.run.manaTotal.gte(reforgeThreshold(s)),
   gain: (s, stats) => {
-    if (s.run.manaTotal.lt(REFORGE_THRESHOLD)) return new Decimal(0)
+    if (s.run.manaTotal.lt(reforgeThreshold(s))) return new Decimal(0)
     return s.run.manaTotal.div(BAL.reforge.div).sqrt().mul(stats.getD('stardust.mul')).floor()
   },
-  amountForGain: (_s, stats, gain) => gain.div(stats.getD('stardust.mul')).pow(2).mul(BAL.reforge.div).max(REFORGE_THRESHOLD),
+  amountForGain: (s, stats, gain) => gain.div(stats.getD('stardust.mul')).pow(2).mul(BAL.reforge.div).max(reforgeThreshold(s)),
   apply: (s, stats) => applyReset(s, stats, 'reforge'),
 })
 

@@ -46,7 +46,8 @@ function ReforgePanel() {
   const gain = game.reforgeGain()
   const can = game.canReforge()
   const total = s.run.manaTotal
-  const threshold = new Decimal(BAL.reforge.threshold)
+  const prestige = R.prestige.must('reforge')
+  const threshold = new Decimal(prestige.thresholdForState?.(s) ?? prestige.threshold)
   // Mana needed for the next whole stardust.
   const mul = game.stats.getD('stardust.mul')
   const nextAt = new Decimal(gain.div(mul).floor().add(1).pow(2).mul(BAL.reforge.div)).max(threshold)

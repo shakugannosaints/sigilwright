@@ -160,8 +160,8 @@ describe('ward, trials and ascension', () => {
   it('reforge keeps crown', () => {
     const g = new Game(newState())
     g.state.res.crown = new Decimal(7)
-    g.state.run.manaTotal = new Decimal(BAL.reforge.threshold)
-    g.state.res.mana = new Decimal(BAL.reforge.threshold)
+    g.state.run.manaTotal = new Decimal(BAL.reforge.firstThreshold)
+    g.state.res.mana = new Decimal(BAL.reforge.firstThreshold)
     expect(g.reforge().toNumber()).toBeGreaterThan(0)
     expect(g.state.res.crown.toNumber()).toBe(7)
   })

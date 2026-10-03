@@ -100,7 +100,7 @@ defineFamiliar({ id: 'fam.forge', grant: 'familiar.forge', nameKey: 'fam.forge',
     const rebuild = g.stardustRebuildCost()
     // A tiny positive ETA is still future income. Only settled Decimal funds
     // can pay the rebuild; treating nanoseconds as zero creates a reset storm.
-    if (g.state.life.unities > 0 && rebuild.gt(g.state.res.stardust)
+    if ((g.state.life.ascensions > 0 || g.state.life.unities > 0) && rebuild.gt(g.state.res.stardust)
       && g.reforgeGain().add(g.state.res.stardust).gte(rebuild) && !g.automationProtected('reforge') && g.canReforge()) {
       g.reforge()
     }

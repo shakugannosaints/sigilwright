@@ -9,21 +9,35 @@ import { useGameChange, useTicker } from '../store'
 
 export function GoalQueue() {
   useGameChange(); useTicker(4)
+  const [currency,setCurrency]=useState('insight')
   if (!game.hasGrant('automation.queue')) return null
   const queue = game.state.automation.queue
   const move = (i: number) => {
     const copy = [...queue]; [copy[i - 1], copy[i]] = [copy[i], copy[i - 1]]; game.setAutomation({ queue: copy })
   }
   return <details className="project-queue"><summary>目标队列 · {queue.length} 项</summary>
+    <div className="supply-controls">
+      <label><input type="checkbox" checked={game.state.automation.supply} onChange={e=>game.setAutomation({supply:e.target.checked,supplyCurrency:''})} /> 供给方案自动切换</label>
+      <p className="dim">按目标资金缺口切换已保存的蓝图，完整放大回路可依次供给不同资源。</p>
+      <select className="field" aria-label="供给方案资源" value={currency} onChange={e=>setCurrency(e.target.value)}>
+        {R.resources.all().filter(r=>!['stardust','crown','seal'].includes(r.id)).map(r=><option key={r.id} value={r.id}>{t(r.nameKey)}</option>)}
+      </select>
+      <button className="btn small" onClick={()=>game.saveSupplyPlan(currency,`${t(R.resources.must(currency).nameKey)}供给`)}>保存当前供给方案</button>
+      {Object.entries(game.state.supplyPlans).map(([id,p])=><div className="project-queue-row" key={id}>
+        <span>{p.name}</span><span className="mono dim">{fmt(game.supplyPlanValid(p)?game.supplyRates(p)[id]??0:0)}/秒</span>
+        <button className="btn small" disabled={!game.supplyPlanValid(p)} onClick={()=>{game.setAutomation({supply:false});game.setBlueprint(p.blueprint);game.setLey(p.ley)}}>载入</button>
+        <button className="btn small" aria-label={`移除 ${p.name}`} onClick={()=>{delete game.state.supplyPlans[id];game.setAutomation({supplyCurrency:''})}}>×</button>
+      </div>)}
+    </div>
     {queue.length === 0 && <p className="dim">选择研究或阶段工程加入队列，使魔按顺序完成投资。</p>}
     {queue.map((goal, i) => {
       const status = goalStatus(game, goal)
       const name = goal.kind === 'research' ? t(R.research.get(goal.id)?.nameKey ?? goal.id)
-        : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id) : game.state.designs[goal.id]?.name ?? goal.id
+        : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id) : goal.kind === 'star' ? t(R.stars.get(goal.id)?.nameKey ?? goal.id) : game.state.designs[goal.id]?.name ?? goal.id
       return <div className="project-queue-row" key={`${goal.kind}-${goal.id}-${i}`}>
         <span>{name}</span><span className="dim mono">{status.complete ? '已完成' : !status.ready ? '待前置完成'
           : status.missing.length ? `待供给：${status.missing.map(id => t(R.resources.must(id).nameKey)).join('、')}`
-          : Number.isFinite(status.seconds) ? fmtDuration(status.seconds * 1000) : '待配置供给'}</span>
+          : Number.isFinite(status.seconds) ? fmtDuration(status.seconds * 1000) : `${fmt(status.eta.div(3600))} 小时`}</span>
         {i > 0 && <button className="btn small" aria-label={`上移 ${name}`} onClick={() => move(i)}>↑</button>}
         <button className="btn small" aria-label={`移除 ${name}`} onClick={() => game.setAutomation({ queue: queue.filter((_, j) => j !== i) })}>×</button>
       </div>

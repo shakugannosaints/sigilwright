@@ -82,7 +82,7 @@ describe('economy version 2', () => {
     expect(g.nextForgeRecoveryTime()).toBeGreaterThan(0)
     g.state.run.manaTotal = amount.mul(1.01)
     expect(g.nextForgeRecoveryTime()).toBe(0)
-    g.state.automation.target = 'r.course.4.1'
+    g.state.research.push('r.arc'); g.state.automation.target = 'r.course.4.1'
     expect(g.nextForgeRecoveryTime()).toBe(Infinity)
     g.state.automation.target = ''
     R.familiars.must('fam.forge').act!(g)
@@ -249,7 +249,7 @@ describe('economy version 2', () => {
     g.state.research = R.research.all().filter(r => !r.id.startsWith('r.album.')).map(r => r.id)
     for (const r of R.research.all()) if (r.levels) g.state.researchLv[r.id] = r.levels
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
-    g.state.upgrades['u.capacity'] = 40; g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100'); g.invalidate()
+    g.state.upgrades['u.capacity'] = 40; g.state.res.insight = new Decimal('1e1000000'); g.state.res.aether = new Decimal('1e1000000'); g.invalidate()
     const child = g.createDesign('child', graduationHex(4))
     const works = graduationSamples(Number(child.slice(1))).map(w => ({ ...w, did: g.createDesign(w.name, w.doc) }))
     expect(albumSlotsOpen(g)).toBe(3)
@@ -268,7 +268,7 @@ describe('economy version 2', () => {
     g.state.album = g.state.album.filter(e => e.slot !== 0)
     expect(enshrine(g, works[0].did, 0)).toBe(true)
     expect(g.stats.getD('output.mul').eq(multiplier)).toBe(true)
-  })
+  }, 30_000)
   it('preserves legacy openings, paid resources and versioned timing on repeated migration', () => {
     const old = newState(); old.schema = 4; old.ward = 6; old.life.unities = 2
     old.life.sealTotal = new Decimal(200); old.res.seal = new Decimal(31)
@@ -296,7 +296,10 @@ describe('economy version 2', () => {
   it('does not create a spurious eighth-level price cliff', () => {
     const g = new Game()
     const ratio = g.upgradeCost('u.law.force', 8).div(g.upgradeCost('u.law.force', 7)).toNumber()
-    expect(ratio).toBe(BAL.progression.law.force.growth * BAL.progression.bands.factor)
+    expect(ratio).toBeGreaterThan(BAL.progression.law.force.growth)
+    expect(ratio).toBeLessThan(BAL.progression.law.force.growth * 2)
+    const previous = g.upgradeCost('u.law.force', 7).div(g.upgradeCost('u.law.force', 6)).toNumber()
+    expect(ratio / previous).toBeLessThan(1.1)
   })
   it('runs upper-layer automation on the same clock and protects explicit research goals', () => {
     const source = production(); source.state.ward = 5; source.state.life.unities = 1

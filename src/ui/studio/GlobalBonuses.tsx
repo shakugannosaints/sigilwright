@@ -101,7 +101,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       <div className="eyebrow an-eyebrow">{t('studio.bonuses.tunings')}</div>
       {[...new Set(tunes.map(m => m.stat))].sort().map(id => <details className="an-bonus" key={id}>
         <summary><span>{statName(id) === id ? t('studio.bonuses.parameter') : statName(id)} · {t(hasKey(`studio.parameter.${id.split('.').at(-1)}`) ? `studio.parameter.${id.split('.').at(-1)}` : 'studio.bonuses.parameter')}</span></summary>
-        <Sources parts={tunes.filter(m => m.stat === id).map(m => ({ ...m, d: modValue(m) }))} />
+        <Sources parts={tunes.filter(m => m.stat === id).map(m => ({ ...m, value: modValue(m).toNumber(), d: modValue(m) }))} />
       </details>)}
     </>}
     <div className="eyebrow an-eyebrow">{t('studio.bonuses.gates')}</div>

@@ -3,9 +3,26 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  v3: {
+    upgradeQuadratic: .005,
+    upgradeKnots: [],
+    researchQuadratic: .002,
+    projectPriceLog: [0, 0, 0, 0, 0, 0],
+    // Fixed per-chapter price adjustments; candidate search changes this table only.
+    courseLog: [-3, -1, 26.08, 54.08, 125.42],
+    courseAetherLog: [0, 0, 20.35, 16.49, 20.71],
+    courseSlope: [2.63, .104, .2, .2, .075],
+    courseAetherSlope: [0, 0, .07, .08, .055],
+    courseQuadratic: [0, .0002, .0002, .0002, .00005],
+    albumLog: 249,
+    albumAetherLog: 14.46,
+    albumSlope: .285,
+    albumAetherSlope: .1,
+    albumQuadratic: .00005,
+  },
   progression: {
     // Fixed campaign stages: entering a chapter also accelerates every mastered lower layer.
-    output: [1, 1e3, 1e6, 1e10, 1e15, 1e21],
+    output: [1, 1e3, 1e20, 1e50, 1e100, 1e160],
     aether: [1, 1, 1, 10, 100, 1e4],
     firstUnity: { output: 16, crown: 4 },
     // Previously learned crown levels rebuild cheaply; their next new level keeps its full price.
@@ -17,9 +34,9 @@ export const BAL = {
       yield: { base: 4, growth: 64, effect: 2 },
     },
     law: {
-      force: { base: 1, growth: 32, effect: 4 },
-      crown: { base: 2, growth: 32, effect: 2 },
-      aether: { base: 2, growth: 32, effect: 2 },
+      force: { base: '1e18', growth: 32, effect: 4 },
+      crown: { base: '2e17', growth: 32, effect: 2 },
+      aether: { base: '2e17', growth: 32, effect: 2 },
     },
     bands: { every: 8, factor: 4 },
     upgradeMilestone: { every: 10, effect: 2 },
@@ -129,7 +146,7 @@ export const BAL = {
   } as Record<string, { levels: number; growth: number; cost: Record<string, number> }>,
   altar: { ratio: 0.15, perKind: 0.5 },
   altarUnlockMana: 40,
-  reforge: { threshold: 1e9, div: 1e7 },
+  reforge: { threshold: 1e9, firstThreshold: 8e9, div: 1e7 },
   /** Chapter II (ward tier II). */
   ch2: {
     condense: { steam: 4, magma: 3.5, thunder: 6, dust: 5 },

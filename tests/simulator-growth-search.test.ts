@@ -63,7 +63,7 @@ describe('goal-directed growth search', () => {
     g.saveDesign(main.id, fireStack(7, 1 / Math.SQRT2, 2))
     g.saveDesign('el-aether', { ...roseChambers(12, true), ins: { text: 'QRS '.repeat(12) } })
     const base = g.rate('aether')
-    growthPolicy(STRATEGIES.skilled)(g)
+    growthPolicy(STRATEGIES.skilled, () => ({ aether: base.mul('1e30') }))(g)
     expect(g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length).toBeGreaterThanOrEqual(10)
     expect(g.rate('aether').div(base).gt('1e20')).toBe(true)
     expect(g.ley().model.points.length).toBeGreaterThanOrEqual(25)
@@ -106,12 +106,19 @@ describe('goal-directed growth search', () => {
   }, 30_000)
   it('stores aether without counting its large balance as mana output', () => {
     const g = load('ward6-entry')
-    g.state.upgrades['u.law.aether'] = 1000
+    g.state.upgrades['u.law.aether'] = 2000
     g.state.res.aether = new Decimal(0); g.invalidate()
-    growthPolicy(STRATEGIES.skilled)(g)
+    growthPolicy(STRATEGIES.skilled, () => ({ aether: new Decimal('1e10000') }))(g)
     const independent = independentProduction(g)
     expect(g.rate('aether').gt(g.rate('mana'))).toBe(true)
     expect(g.rate('mana').sub(independent.mana ?? 0).abs().div(g.rate('mana').max(1)).toNumber()).toBeLessThan(1e-8)
+  }, 30_000)
+  it('uses every available slot for aether when the ordinary goal is already funded', () => {
+    const g = load('ward6-entry'), cost = g.state.res.insight
+    growthPolicy(STRATEGIES.skilled, () => ({ insight: cost, aether: g.state.res.aether.add('1e1000') }))(g)
+    expect(g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-main-gen'))).toHaveLength(0)
+    expect(g.rate('aether').gt(0)).toBe(true)
+    expect(g.activeSigilNodes().size).toBe(g.slotsMax())
   }, 30_000)
   it('claims funded work stages before resetting and does not protect an already paid reward', () => {
     const g = load('final')

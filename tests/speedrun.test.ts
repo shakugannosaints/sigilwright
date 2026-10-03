@@ -70,7 +70,7 @@ describe('speedrun operations and persistence', () => {
     togglePin(g, 'r.hex')
     expect(steps(g).slice(n).map(s => s.actions[0].type)).toEqual(['familiar', 'automation', 'pin'])
     g.tick(5)
-    g.state.run.manaTotal = new Decimal(BAL.reforge.threshold)
+    g.state.run.manaTotal = new Decimal(BAL.reforge.firstThreshold)
     expect(g.reforge().gt(0)).toBe(true)
     expect(last(g).actions[0].type).toBe('reforge')
     expect(g.state.speedrun!.elapsed).toBe(5)
@@ -165,7 +165,7 @@ describe('speedrun operations and persistence', () => {
   })
   it('preserves all entries and mode through save export, import and slot summaries', () => {
     const g = fresh()
-    g.state.res.mana = new Decimal('1e300')
+    g.state.res.mana = new Decimal('1e1000000')
     for (let i = 0; i < 500; i++) expect(g.buyUpgrade('u.ink')).toBe(true)
     expect(steps(g)).toHaveLength(501)
     const restored = importSave(exportSave(g.state))

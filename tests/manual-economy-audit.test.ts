@@ -7,7 +7,7 @@ import { Game } from '../src/core/economy/game'
 import { deserialize } from '../src/core/save/save'
 import { ELEMENTS, type SigilAnalysis } from '../src/core/sigil/types'
 import { BAL } from '../src/content/economy/balance'
-import { Decimal, amplify, independentProduction, physicalGenerator, fastestPlan, fireStack, circleAmp, manualWorks, installManualLey } from '../tools/audits/manual-economy-model'
+import { Decimal, amplify, independentProduction, physicalGenerator, fastestPlan, fastestSchedule, fireStack, circleAmp, manualWorks, installManualLey } from '../tools/audits/manual-economy-model'
 import { albumMethodShare, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 import { concurrences, yantraOf } from '../src/content/rules/chapter6'
 
@@ -53,6 +53,18 @@ describe('independent hand-designed economy audit', () => {
     const [below, at, over] = [C - 1, C, C + 1].map(n => g.analyzeDoc(circleAmp(n)))
     expect(at.m).toBeGreaterThan(below.m); expect(at.m).toBeGreaterThan(over.m)
     expect(at.load).toBe(C); expect(over.eta).toBeLessThan(1)
+  })
+  it('includes time-sharing the complete amplifier budget when two resources compete',()=>{
+    const g=load('ward6-entry'), main=g.analyzeDoc(fireStack(5)), ether=g.analysisFor('el-aether')!
+    const getD=g.stats.getD.bind(g.stats)
+    g.stats.getD=id=>id==='ampT.mul'?new Decimal('1e1000000'):getD(id)
+    const amps=[{name:'32 circles',a:g.analyzeDoc(circleAmp(32,24))}]
+    const cost={insight:new Decimal('1e300'),aether:new Decimal('1e300')}
+    g.state.res.insight=new Decimal(0);g.state.res.aether=new Decimal(0)
+    const joint=fastestPlan(g,main,ether,amps,cost,true,1), sharing=fastestSchedule(g,main,ether,amps,cost)!
+    expect(sharing.eta.lt(joint.eta.div(10))).toBe(true)
+    expect(sharing.phases.map(p=>p.currency).sort()).toEqual(['aether','insight'])
+    expect(sharing.phases.every(p=>p.plan.main+p.plan.aether+p.plan.mainAmps+p.plan.aetherAmps===g.slotsMax())).toBe(true)
   })
   it('can devote every slot to aether once the insight stock covers the target', () => {
     const g = load('ward6-entry'), main = g.analyzeDoc(fireStack(5))

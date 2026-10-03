@@ -8,6 +8,8 @@ import { game, replaceGame } from '../../src/ui/runtime'
 import { useGameChange, useUI } from '../../src/ui/store'
 import { Stars } from '../../src/ui/stars/Stars'
 import { Upgrades } from '../../src/ui/blueprint/panels'
+import { togglePin } from '../../src/core/economy/pin'
+import { Projects } from '../../src/ui/codex/Projects'
 import { Album } from '../../src/ui/album/Album'
 import { Modals } from '../../src/ui/shell/Modals'
 import { TipLayer } from '../../src/ui/kit/Tip'
@@ -36,6 +38,7 @@ function Fixture() {
       <button className="btn" onClick={() => setPage('stars')}>重置与星图</button>
       <button className="btn" onClick={() => setPage('upgrades')}>成长与自动化</button>
       <button className="btn" onClick={() => setPage('album')}>作品验收</button>
+      <button className="btn" onClick={() => setPage('projects')}>阶段工程与队列</button>
       <button className="btn" onClick={() => game.tick(60)}>推进 60 秒</button>
       <button className="btn" onClick={() => game.tick(1800)}>推进 30 分钟</button>
       <button className="btn" onClick={() => { for (const r of R.research.all()) game.research(r.id) }}>购买就绪研究</button>
@@ -60,9 +63,9 @@ function Fixture() {
       </>}
     </nav>
     <output style={{ padding: 12, display: 'block' }}>第 {game.state.ward} 章 · {game.state.life.playTime / 3600} 小时 ·
-      归一 {game.state.life.unities} 次 · 法力/秒 {game.rate('mana').toString()} · 玄质/秒 {game.rate('aether').toString()} {error}</output>
+      经济 v{game.state.economyVersion} · 存档 {game.state.schema} · 归一 {game.state.life.unities} 次 · 法力/秒 {game.rate('mana').toString()} · 玄质/秒 {game.rate('aether').toString()} {error}</output>
     <div style={{ position: 'relative', height: 'calc(100vh - 130px)', minHeight: 600 }}>
-      {page === 'stars' ? <Stars /> : page === 'upgrades' ? <Upgrades /> : <Album />}
+      {page === 'stars' ? <Stars /> : page === 'upgrades' ? <Upgrades /> : page === 'projects' ? <Projects onPick={id => { togglePin(game, id); setPage('upgrades') }} /> : <Album />}
     </div><Modals /><TipLayer />
   </>
 }

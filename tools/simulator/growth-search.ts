@@ -24,11 +24,13 @@ const total = (f: Rates) => Object.values(f).reduce((s, x) => s.add(x), new Deci
 const need = (g: Game, cost: Rates, id: string) => (cost[id] ?? new Decimal(0)).sub(g.state.res[id] ?? 0).max(0)
 
 export function nextGrowthResearch(g: Game) {
+  const goal = g.activeGoal()
+  if (goal?.kind === 'research' && g.researchReady(goal.id)) return R.research.must(goal.id)
   const ready = R.research.all().filter(r => ['system', 'form'].includes(r.branch) && g.researchReady(r.id)
     && (g.hasResearch('r.pent') || !g.researchCost(r.id).aether?.gt(0)))
   const pending = ready.filter(r => !g.canAfford(g.researchCost(r.id)))
   return (pending.length ? pending : ready).sort((a, b) =>
-    g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)) || a.id.localeCompare(b.id))[0]
+    g.affordability(g.researchCost(a.id)).eta.cmp(g.affordability(g.researchCost(b.id)).eta) || a.id.localeCompare(b.id))[0]
 }
 
 /** Physical channels let ordinary and aether share one real amplifier budget. */
@@ -62,11 +64,12 @@ function delivery(g: Game, f: Rates, bank: number, insight: number, fusion: bool
 }
 
 export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefined, amps: Amp[], cost: Rates,
-  ley = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1): GrowthPlan {
+  ley = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1, useStock = true): GrowthPlan {
   const slots = g.slotsMax() - (material ? 1 : 0), altar = g.isUnlocked('node', 'altar'), splitter = g.hasResearch('r.splitter'), fusion = g.hasResearch('r.fusion')
   let best: GrowthPlan | undefined
   const pool: (Amp | undefined)[] = [undefined, ...amps]
-  const manaGap = need(g, cost, 'mana'), insightGap = need(g, cost, 'insight'), etherGap = need(g, cost, 'aether')
+  const gap = (id: string) => (cost[id] ?? new Decimal(0)).sub(useStock ? g.state.res[id] ?? 0 : 0).max(0)
+  const manaGap = gap('mana'), insightGap = gap('insight'), etherGap = gap('aether')
   for (const amp of pool) {
     const capacity = g.stats.getD('output.mul').mul(g.stats.getD('ampT.mul')).mul(amp?.analysis.T ?? 0)
     const multiplier = (amp?.analysis.m ?? 1) * (g.stats.get('ley.lens') >= 1 ? ley : 1)
@@ -93,11 +96,11 @@ export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefine
         const fullI = altar ? initial.insight.div((1 - bank) / 2).mul(factor) : new Decimal(0)
         const mt = manaGap.eq(0) ? new Decimal(0) : manaGap.div(fullM.max('1e-300'))
         const it = insightGap.eq(0) ? new Decimal(0) : insightGap.div(fullI.max('1e-300'))
-        const share = altar ? splitter ? Math.min(1 - bank - .1, Math.max(0, mt.add(it).gt(0) ? it.div(mt.add(it)).mul(1 - bank).toNumber() : .08))
+        const share = altar ? splitter ? Math.min(1 - bank, Math.max(0, mt.add(it).gt(0) ? it.div(mt.add(it)).mul(1 - bank).toNumber() : .08))
           : insightGap.gt(0) && manaGap.eq(0) ? 1 : 0 : 0
         const rates = Object.fromEntries(Object.entries(initial).map(([id, v]) => [id, id === 'aether' ? etherFlows[spare - ma] :
           id === 'mana' ? fullM.mul(1 - bank - share) : id === 'insight' ? fullI.mul(share) : v.mul(factor)]))
-        const eta = Object.keys(cost).reduce((s, id) => need(g, cost, id).eq(0) ? s : s.max(need(g, cost, id).div(rates[id]?.max('1e-300') ?? '1e-300')), new Decimal(0))
+        const eta = Object.keys(cost).reduce((s, id) => gap(id).eq(0) ? s : s.max((rates[id] ?? new Decimal(0)).gt(0) ? gap(id).div(rates[id]) : Infinity), new Decimal(0))
         // Compare Decimal waits exactly, including below one second; no low-yield ceiling.
         const tie = best && eta.eq(best.eta)
         const score = rates.mana.mul(rates.insight.max(1)).mul(rates.aether.max(1))
@@ -167,6 +170,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
   let geometryKey = '', amps: Amp[] = [], lastSignature = '', nextSearch = 0
   const ampIds = new Map<string, string>()
   let chosen: GrowthPlan | undefined
+  let supply: { id:string; plan:GrowthPlan; seconds:Decimal }[]=[]
   return (g: Game) => {
     const main = Object.values(g.state.designs).find(d => d.name === 'sim')
     if (!main) return
@@ -190,7 +194,11 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
         }
         const options = variants.filter(v => v.n > 0).map(v => {
           const name = JSON.stringify(v); let id = ampIds.get(name)
-          if (!id) { id = g.createDesign(`growth amp ${name}`, circleAmp(v.n, v.leads, v.text)); ampIds.set(name, id) }
+          if (!id) {
+            id = Object.values(g.state.designs).find(d => d.name === `growth amp ${name}`)?.id
+              ?? g.createDesign(`growth amp ${name}`, circleAmp(v.n, v.leads, v.text))
+            ampIds.set(name, id)
+          }
           return { id, analysis: g.analysisFor(id)! }
         })
         amps = options.filter((a, i) => a.analysis.kind === 'amplifier' && !options.some((b, j) => i !== j &&
@@ -204,7 +212,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
     if (!chosen || signature !== lastSignature || g.state.life.playTime >= nextSearch) {
       lastSignature = signature; nextSearch = g.state.life.playTime + config.decisionSeconds
       const m = source(g, main.id, ley.multiplier), e = g.state.designs['el-aether'] ? source(g, 'el-aether', ley.multiplier) : undefined
-      const bank = g.hasResearch('r.splitter') ? .1 : 0
+      const bank = g.hasResearch('r.splitter') ? (Object.keys(cost).some(id => !['mana', 'insight', 'aether'].includes(id)) ? .4 : .1) : 0
       const banked = (s: Source) => delivery(g, s.flow, bank, 0, g.hasResearch('r.fusion'))
       const mainMaterials = banked(m)
       const missing = R.upgrades.all().filter(u => u.visible(g.state) && !g.upgradeMaxed(u.id) && !['mana', 'insight', 'aether', 'crown', 'seal', 'stardust'].includes(u.currency)
@@ -215,23 +223,68 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
         .sort((a, b) => total(b.flow).cmp(total(a.flow)))
       const material = missing.length && g.slotsMax() > 1 ? alternatives[0] : undefined
       const minimumGenerators = g.state.ward === 5 && !g.state.flags['ability.ley'] ? 3 : 1
-      chosen = searchGrowthPlan(g, m, e, amps, cost, ley.multiplier, 1, bank, material, minimumGenerators)
+      const minimumMain = material || Object.keys(cost).some(id => id !== 'aether' && need(g, cost, id).gt(0)) ? 1 : 0
+      chosen = searchGrowthPlan(g, m, e, amps, cost, ley.multiplier, minimumMain, bank, material, minimumGenerators)
       if (!material && alternatives.length && alternatives[0].id !== m.id) {
-        const alternate = searchGrowthPlan(g, alternatives[0], e, amps, cost, ley.multiplier, 1, bank, undefined, minimumGenerators)
+        const alternate = searchGrowthPlan(g, alternatives[0], e, amps, cost, ley.multiplier, minimumMain, bank, undefined, minimumGenerators)
         if (alternate.eta.lt(chosen.eta)) chosen = alternate
       }
-    }
-    const bp = growthBlueprint(g, chosen)
-    let state: LeyState = { pos: {}, lines: [] }
-    if (ley.layout) {
-      state = { pos: {}, lines: ley.layout.lines }
-      for (const node of bp.nodes) state.pos[node.id] = ley.site
-      for (const [i, point] of ley.layout.pts.entries()) {
-        const id = `growth-ley-support-${i}`
-        bp.nodes.push({ id, type: 'splitter', x: 0, y: 0 }); state.pos[id] = point
+      // A full serial chain can be shared in time. Comparing only simultaneous
+      // branches misses the exponential benefit of funding one currency, then
+      // reconnecting the same amplifier budget to the other source.
+      const phases = Object.keys(cost).map(id => {
+        const missing = need(g,cost,id)
+        const plan = searchGrowthPlan(g,m,e,amps,{ [id]: missing.max(cost[id]).max(1) },ley.multiplier,
+          id === 'aether' && !material ? 0 : 1, bank, material, minimumGenerators, false)
+        const rate=plan.rates[id]??new Decimal(0)
+        return { id, plan, seconds: missing.eq(0)?new Decimal(0):rate.gt(0)?missing.div(rate):new Decimal(Infinity) }
+      })
+      supply=phases
+      const sequential = phases.reduce((sum,p)=>sum.add(p.seconds),new Decimal(0))
+      if (phases.length > 1 && sequential.lt(chosen.eta)) {
+        const active=phases.find(p=>p.id===g.state.automation.supplyCurrency && p.seconds.gt(0))
+        chosen=(active??[...phases].sort((a,b)=>b.seconds.cmp(a.seconds))[0]).plan
+      }
+      // A reachable constellation is a real early-game growth goal. Research
+      // allocation must not starve the first reforge of all ordinary production.
+      if (g.state.ward === 1) {
+        const star = R.stars.all().filter(s => g.starReady(s.id) && g.starCurrency(s.id) === 'stardust')
+          .sort((a, b) => g.starCost(a.id).cmp(g.starCost(b.id)))[0]
+        if (star) {
+          const layer = R.prestige.must('reforge')
+          const amount = layer.amountForGain!(g.state, g.stats, g.starCost(star.id).sub(g.state.res.stardust).max(1))
+          if (amount.gt(g.state.run.manaTotal)) {
+            const resetCost = { mana: g.state.res.mana.add(amount.sub(g.state.run.manaTotal)) }
+            const resetPlan = searchGrowthPlan(g, m, e, amps, resetCost, ley.multiplier, 1, bank)
+            if (resetPlan.eta.lt(chosen.eta)) chosen = resetPlan
+          }
+        }
       }
     }
+    const materialize=(plan:GrowthPlan)=> {
+      const bp=growthBlueprint(g,plan)
+      let state:LeyState={pos:{},lines:[]}
+      if (ley.layout) {
+        state={pos:{},lines:ley.layout.lines}
+        for (const node of bp.nodes) state.pos[node.id]=ley.site
+        for (const [i,point] of ley.layout.pts.entries()) {
+          const id=`growth-ley-support-${i}`
+          bp.nodes.push({id,type:'splitter',x:0,y:0});state.pos[id]=point
+        }
+      }
+      return {bp,state}
+    }
+    const {bp,state}=materialize(chosen)
     g.setBlueprint(bp); g.setLey(state)
+    if (g.state.ward>=3 && !(g as Game & {pricingProbe?:boolean}).pricingProbe) {
+      for (const phase of supply) {
+        const {bp,state}=materialize(phase.plan)
+        const existing=g.state.supplyPlans[phase.id]
+        if (!existing || JSON.stringify([existing.blueprint,existing.ley])!==JSON.stringify([bp,state]))
+          g.saveSupplyPlan(phase.id,`模拟供给 ${phase.id}`,bp,state)
+      }
+      g.state.automation.supply=true
+    }
     if (g.state.ward === 5) g.canAdvanceWard()
     // Every winning prediction is checked against the ordinary game flow solver.
     for (const id of ['mana', 'insight', 'aether']) {
@@ -239,7 +292,10 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       // Aether passes into storage; its resource definition has zero mana condensation.
       const correction = id === 'mana' ? expected.add(chosen.rates.aether.mul(R.resources.must('aether').condense ?? 1).mul(g.stats.getD('condense.mul'))) : expected
       const error = actual.sub(correction).abs().div(actual.abs().max(1)).toNumber()
-      if (error > 1e-7) throw new Error(`Growth prediction ${id}: ${actual} != ${correction} (${error})`)
+      if (error > 1e-7) throw new Error(`Growth prediction ${id}: ${actual} != ${correction} (${error}); ${JSON.stringify({ chosen,
+        ctx: [g.ctx().capacity, g.ctx().wardTier], amps: amps.map(a => [a.id, a.analysis.m, a.analysis.T]),
+        source: source(g, chosen.mainDesign, ley.multiplier).flow, unit: g.flowUnit(),
+        nodes: [...g.flow.nodes].map(([id, f]) => [id, f.active, f.info]) })}`)
     }
   }
 }

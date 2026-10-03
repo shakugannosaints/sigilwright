@@ -1,5 +1,6 @@
 /** Reproducible legal coordinate families admitted after the independent manual audit. */
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
+import { ROSE_PETALS } from '../../src/content/primitives/curves'
 import { addShape } from '../../src/core/sigil/ops'
 import type { SimOpts } from './sim'
 import type { Game } from '../../src/core/economy/game'
@@ -9,11 +10,11 @@ const circle = (d: SigilDoc, r: number, cx = 0, cy = 0) => put(d, 'circle', { cx
 const poly = (d: SigilDoc, prim: string, r: number, rot = P / 2, cx = 0, cy = 0) => put(d, prim, { cx, cy, R: r, rot })
 
 /** Shared incircle/circumcircle at dyadic radii, with real, distinct triangle pairs. */
-export function fireStack(depth: number, q = .5, copies = 1, outer = .94) {
+export function fireStack(depth: number, q = .5, copies = 1, outer = .94, minimum = .025) {
   let d = emptyDoc(); const rings = new Set<number>()
   for (let j = 0; j < depth; j++) {
     const r = outer * q ** j
-    if (r < .025) break
+    if (r < minimum) break
     for (let k = 0; k < 2 * copies; k++) d = poly(d, 'tri', r, P / 2 + k * P / (3 * copies))
     for (const radius of [r, r / 2]) {
       const key = Math.round(radius * 1e9)
@@ -24,15 +25,15 @@ export function fireStack(depth: number, q = .5, copies = 1, outer = .94) {
 }
 
 /** The star's inner pentagon is rotated 36 degrees and has radius R / phi^2. */
-export function goldenStack(depth: number, ratio = 1 / PHI, inner = true, leads = 0) {
+export function goldenStack(depth: number, ratio = 1 / PHI, inner = true, leads = 0, minimum = .035) {
   let d = emptyDoc(); const rings = new Set<number>()
   for (let j = 0; j < depth; j++) {
     const r = .94 * ratio ** j
-    if (r < .035) break
+    if (r < minimum) break
     d = poly(d, 'pent', r)
     d = put(d, 'star', { cx: 0, cy: 0, R: r, rot: P / 2, n: 5, k: 2 })
     const rs = [r, r * Math.cos(P / 5)]
-    if (inner && r / PHI ** 2 >= .025) {
+    if (inner && r / PHI ** 2 >= minimum) {
       d = poly(d, 'pent', r / PHI ** 2, P / 2 + P / 5)
       rs.push(r / PHI ** 2, r / PHI ** 2 * Math.cos(P / 5))
     }
@@ -99,6 +100,37 @@ export const GROWTH_BUILDERS: NonNullable<SimOpts['builders']> = [
     build: () => roseChambers(n, pent),
   }))),
 ]
+
+/** Search the current drawing budget, rather than a fixed late-game catalogue. */
+export function budgetGrowthSearch() {
+  let key = '', rows: NonNullable<SimOpts['builders']> = []
+  return (g: Game) => {
+    const ctx = g.ctx(), next = JSON.stringify([ctx.capacity, ctx.precision, ctx.wardTier, ctx.symCap])
+    if (next === key) return rows
+    key = next; rows = []
+    for (const ratio of [.5, 1 / PHI, 1 / Math.SQRT2, .8]) {
+      const minimum = Math.max(.01, ctx.precision)
+      const maximum = Math.floor(Math.log(minimum / .94) / Math.log(ratio)) + 1
+      for (let depth = 1; depth <= maximum; depth++) {
+        const copies = Math.max(1, Math.floor((ctx.capacity - depth - 1) / (depth * 6)))
+        for (const count of new Set([1, 2, copies])) {
+          const doc = fireStack(depth, ratio, count, .94, minimum)
+          rows.push({ id: `BUDGET-H-${ratio}-${depth}-${count}`, needs: [], build: () => doc })
+        }
+        if (g.hasResearch('r.pent') && g.hasResearch('r.star')) {
+          const doc = goldenStack(depth, ratio, true, 0, minimum)
+          rows.push({ id: `BUDGET-P-${ratio}-${depth}`, needs: ['r.pent', 'r.star'], tier: 3, build: () => doc })
+        }
+      }
+    }
+    if (g.hasResearch('r.rose')) for (const n of ROSE_PETALS)
+      for (const pent of [false, true]) {
+        const doc = roseChambers(n, pent)
+        rows.push({ id: `BUDGET-R-${n}-${pent}`, needs: ['r.rose', ...(pent ? ['r.pent', 'r.star'] : [])], tier: 4, build: () => doc })
+      }
+    return rows
+  }
+}
 
 /** Root methods remain distinct; their quality never includes economic multipliers. */
 export function growthPortfolio(g: Game) {

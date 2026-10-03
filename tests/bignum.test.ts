@@ -47,6 +47,14 @@ describe('number formatting at every magnitude', () => {
     expect(mulText(10, 400)).toBe('×1e400')
     expect(tidyNums('×1.5e400 and 12345')).toBe('×1.5e400 and 12.3K')
   })
+  it('keeps passive crown resonance finite beyond a native-sized logarithm', () => {
+    const g = endgame(); g.state.life.crownTotal = new Decimal('ee1000'); g.invalidate()
+    expect(g.stats.getD('stardust.mul').isFinite()).toBe(true)
+    expect(g.stats.getD('stardust.mul').gt('1e900')).toBe(true)
+    expect(g.reforgeGain().isFinite()).toBe(true)
+    const after = new Game(deserialize(serialize(g.state)))
+    expect(after.stats.getD('stardust.mul').eq(g.stats.getD('stardust.mul'))).toBe(true)
+  })
   it('levelled modifiers evaluate in Decimal', () => {
     const r = computeStat({ id: 'x.mul', base: 1 }, mulPow('x.mul', 10, 1000, 'u'))
     expect(r.d.log10().toNumber()).toBeCloseTo(1000, 6)
