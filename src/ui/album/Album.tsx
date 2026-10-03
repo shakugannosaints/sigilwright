@@ -29,7 +29,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
 }
 
 export function Album() {
-  const change = useGameChange()
+  useGameChange()
   const album = game.state.album
   const slots = BAL.ch6.album.slots
   const openSlots = albumSlotsOpen(game)
@@ -41,7 +41,17 @@ export function Album() {
   const task = GRADUATION_TASKS[slot]
   const taskName = (i: number) => t(GRADUATION_TASKS[i] ? `album.task.${GRADUATION_TASKS[i].id}` : 'album.task.free')
   const legacy = album.filter(e => e.slot === undefined)
-  const gens = useMemo(() => game.state.designOrder.filter(id => game.analysisFor(id)?.kind === 'generator'), [change])
+  // Economic purchases refresh the screen but do not change geometric quality.
+  // Keep scalar catalog rows so a large library cannot evict the bounded engine
+  // cache and reanalyse every drawing twice on each resource update.
+  const ctx = game.ctx()
+  const geometryKey = JSON.stringify([game.designsKey(), ctx.wardTier, ctx.capacity, ctx.precision,
+    ctx.symCap, ctx.junctionCap, ctx.ins, game.stats.get('sub.depth'), game.state.rules,
+    game.stats.modifiers().filter(m => m.stat.startsWith('tune.'))])
+  const gens = useMemo(() => game.state.designOrder.flatMap(id => {
+    const a = game.analysisFor(id)
+    return a?.kind === 'generator' ? [{ id, P: designP(a) }] : []
+  }), [game, geometryKey])
   const check = pick ? albumCheck(game, pick, slot) : null
   const opened = album.find(e => e.id === open)
   const mul = albumMul(album)
@@ -141,9 +151,8 @@ export function Album() {
             <div className="al-label">{t('album.pick')}</div>
             <div className="al-list">
               {gens.length === 0 && <div className="an-sub"><GlossaryText>{t('album.empty')}</GlossaryText></div>}
-              {gens.map(id => {
+              {gens.map(({ id, P }) => {
                 const d = game.state.designs[id]
-                const a = game.analysisFor(id)
                 const inAlbum = album.some(e => e.did === id)
                 return (
                   <button key={id} className={`al-row ${pick === id ? 'on' : ''}`} onClick={() => setPick(pick === id ? null : id)}>
@@ -151,7 +160,7 @@ export function Album() {
                     <span className="al-row-name">{d.name}</span>
                     {inAlbum && <Icon name="album" size={12} />}
                     <span className="spacer" />
-                    <span className="mono">P {a ? fmt(designP(a)) : '—'}</span>
+                    <span className="mono">P {fmt(P)}</span>
                   </button>
                 )
               })}

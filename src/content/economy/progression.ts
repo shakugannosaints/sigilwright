@@ -23,7 +23,7 @@ for (const course of P.courses) for (let level = 1; level <= course.count; level
     unlocks: {}, modsAt: L => [
       ...mulPow('output.mul', P.courseOutput, L / course.steps, id),
       ...(course.chapter >= 2 ? [{ stat: 'capacity', op: 'add' as const,
-        value: course.chapter === 5 ? Math.floor(L / (course.steps / 4))
+        value: course.chapter === 5 ? Math.floor(L / (course.steps / 8))
           : Math.floor(L / (course.steps / 2)) * P.courseCapacity / 2, source: id }] : []),
       ...(course.chapter >= 3 ? mulPow('aether.mul', 2, L / course.steps, id) : []),
       ...(course.chapter >= 4 ? mulPow('seal.mul', P.courseSeal, L / course.steps, id) : [])],

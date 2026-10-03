@@ -133,7 +133,7 @@ try {
         if (meaningful) valuablePurchases.push(purchases.at(-1))
         const research = method === 'research' ? R.research.get(args[0]) : null
         const newAbility = method === 'research' && (['drafting', 'deepen', 'form'].includes(research.branch) || Object.keys(research.unlocks ?? {}).length > 0)
-          || method === 'research' && /^r\.course\.[2345]\./.test(args[0]) && level % (research.levels / (args[0].startsWith('r.course.5.') ? 4 : 2)) === 0
+          || method === 'research' && /^r\.course\.[2345]\./.test(args[0]) && level % (research.levels / (args[0].startsWith('r.course.5.') ? 8 : 2)) === 0
           || method === 'research' && args[0].startsWith('r.album.') && level % (research.levels / 2) === 0
           || method === 'buyUpgrade' && level > high && ['u.capacity', 'u.capacity2', 'u.slots', 'a.depth', 'f.cap', 'a.cap', 'a.eff'].includes(args[0])
         if (newAbility) capabilities.push({ t: this.state.life.playTime, ward: this.state.ward, id: args[0], level, kind: 'learned' })
