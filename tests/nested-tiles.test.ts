@@ -25,7 +25,7 @@ describe('direct nested drawing', () => {
     expect(packed.definitions[0].children).toHaveLength(0)
     expect(packed.definitions[0].paths).toHaveLength(2)
     expect(packed.definitions[0].extent).toBeLessThan(3)
-    expect(packed.definitions[0].paths[0].d).toContain('a0.40000')
+    expect(packed.definitions[0].paths[0].d).toContain('a0.4,0.4 ')
     expect(JSON.stringify(d)).toBe(before)
   })
   it('counts an enormous DAG without expanding all of its instances', () => {

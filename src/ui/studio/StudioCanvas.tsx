@@ -106,6 +106,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const edgeR = Math.min(ox, size.w - ox, oy, size.h - oy) / base
   const fadeFrom = Math.min(STUDIO_RAY_FADE.from, Math.max(1, edgeR - 0.3))
   const rayFade: RayFade = { from: fadeFrom, span: Math.min(STUDIO_RAY_FADE.span, Math.max(0.15, edgeR - 0.02 - fadeFrom)) }
+  // Include stroke/glow padding; ray masks must never grow with offscreen geometry.
+  const pathViewport = { x: (-ox - 8) / base, y: (oy - size.h - 8) / base, width: (size.w + 16) / base, height: (size.h + 16) / base }
   const px = (n: number) => n / base
 
   const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc.shapes])
@@ -469,6 +471,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     const k = Math.exp(-e.deltaY * 0.0015)
     setView(v => {
       const zoom = Math.min(12, Math.max(0.35, v.zoom * k))
+      if (zoom === v.zoom) return v
       const kk = zoom / v.zoom
       const cx = size.w / 2 + v.px, cy = size.h / 2 + v.py
       return { zoom, px: v.px + (mx - cx) * (1 - kk), py: v.py + (my - cy) * (1 - kk) }
@@ -557,7 +560,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             const color = sel ? 'var(--ley)' : s.guide ? A.selection : A.ink
             const op = s.guide ? A.guideOpacity : sel ? 1 : !active ? A.inactiveOpacity : dimmed ? 0.28 : hi ? 1 : A.activeOpacity
             return (
-              <FadedPath key={s.id} curves={geom.curves} fade={rayFade} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? A.selectedStroke : A.studioStroke}
+              <FadedPath key={s.id} curves={geom.curves} fade={rayFade} viewport={pathViewport} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? A.selectedStroke : A.studioStroke}
                 strokeDasharray={s.guide ? '3 5' : !active ? '2 4' : undefined} vectorEffect="non-scaling-stroke"
                 className={hi && !sel ? 'shape-hi' : undefined} />
             )
@@ -577,10 +580,10 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           {/* ghost preview from actions */}
           {ghostShapes.map(s => {
             const geom = R.primitives.get(s.prim)?.geom(s.p)
-            return geom && <FadedPath key={`gh${s.id}`} curves={geom.curves} fade={rayFade} stroke="var(--ley)" strokeOpacity={0.75} strokeDasharray="4 5" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+            return geom && <FadedPath key={`gh${s.id}`} curves={geom.curves} fade={rayFade} viewport={pathViewport} stroke="var(--ley)" strokeOpacity={0.75} strokeDasharray="4 5" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
           })}
           {/* draw preview */}
-          {drawPreview && <FadedPath curves={drawPreview.curves} fade={rayFade} stroke="var(--ley)" strokeOpacity={st.guideMode || shiftGuide ? A.guideOpacity : 0.9} strokeDasharray={st.guideMode || shiftGuide ? '3 5' : '5 4'} strokeWidth={1.25} vectorEffect="non-scaling-stroke" />}
+          {drawPreview && <FadedPath curves={drawPreview.curves} fade={rayFade} viewport={pathViewport} stroke="var(--ley)" strokeOpacity={st.guideMode || shiftGuide ? A.guideOpacity : 0.9} strokeDasharray={st.guideMode || shiftGuide ? '3 5' : '5 4'} strokeWidth={1.25} vectorEffect="non-scaling-stroke" />}
           {gesture?.kind === 'draw' && gesture.moved && (
             <line x1={gesture.a.p.x} y1={gesture.a.p.y} x2={gesture.b.p.x} y2={gesture.b.p.y} stroke="var(--ley)" strokeOpacity={0.35} strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}

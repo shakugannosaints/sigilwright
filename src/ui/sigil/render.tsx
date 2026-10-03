@@ -53,15 +53,32 @@ export function rayFadeRange(curves: Curve[], fade: RayFade): { from: number; to
  * A shape's stroke path. Rays are drawn to a finite length, so they get a radial
  * mask that dissolves them softly past the ward instead of ending at a hard tip.
  */
-export function FadedPath({ curves, fade = STUDIO_RAY_FADE, ...rest }: SVGProps<SVGPathElement> & { curves: Curve[]; fade?: RayFade }) {
+export interface PathViewport { x: number; y: number; width: number; height: number }
+
+/** Exact mask region, bounded by the visible canvas. Null means fully opaque. */
+export function rayMaskRegion(range: { from: number; to: number }, viewport?: PathViewport): PathViewport | null {
+  if (viewport) {
+    const x1 = viewport.x + viewport.width, y1 = viewport.y + viewport.height
+    const farthest = Math.hypot(Math.max(Math.abs(viewport.x), Math.abs(x1)), Math.max(Math.abs(viewport.y), Math.abs(y1)))
+    if (farthest <= range.from && viewport.x >= -MASK_BOX && x1 <= MASK_BOX && viewport.y >= -MASK_BOX && y1 <= MASK_BOX) return null
+    const x = Math.max(-MASK_BOX, viewport.x), y = Math.max(-MASK_BOX, viewport.y)
+    return { x, y, width: Math.max(0, Math.min(MASK_BOX, x1) - x), height: Math.max(0, Math.min(MASK_BOX, y1) - y) }
+  }
+  return { x: -MASK_BOX, y: -MASK_BOX, width: 2 * MASK_BOX, height: 2 * MASK_BOX }
+}
+
+export function FadedPath({ curves, fade = STUDIO_RAY_FADE, viewport, ...rest }: SVGProps<SVGPathElement> & { curves: Curve[]; fade?: RayFade; viewport?: PathViewport }) {
   const id = `rf${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  const d = curvesPath(curves)
-  const z = rayFadeRange(curves, fade)
+  const d = useMemo(() => curvesPath(curves), [curves])
+  const z = useMemo(() => rayFadeRange(curves, fade), [curves, fade.from, fade.span])
   if (!z) return <path d={d} {...rest} />
+  const region = rayMaskRegion(z, viewport)
+  if (!region) return <path d={d} {...rest} />
+  if (!region.width || !region.height) return null
   const at = (r: number) => Math.min(1, Math.max(0, r / z.to))
   return (
     <>
-      <mask id={id} maskUnits="userSpaceOnUse" x={-MASK_BOX} y={-MASK_BOX} width={2 * MASK_BOX} height={2 * MASK_BOX}>
+      <mask id={id} maskUnits="userSpaceOnUse" x={region.x} y={region.y} width={region.width} height={region.height}>
         <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx={0} cy={0} r={z.to}>
           {FADE_STOPS.map(([k, o]) => <stop key={k} offset={at(z.from + k * (z.to - z.from))} stopColor="#fff" stopOpacity={o} />)}
         </radialGradient>
