@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
-import { detachShapes, setGuide, updateShape } from '../../core/sigil/ops'
+import { clearGuides, detachShapes, setGuide, updateShape } from '../../core/sigil/ops'
 import { runCommand, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
 import { t } from '../../i18n'
@@ -198,6 +198,9 @@ export function Toolbar() {
       <Tip content={<TipBody title={t('studio.tool.guideMode')} body={t('studio.tool.guideMode.help')} />}>
         <button data-tool="guide" className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => { st.set({ guideMode: !st.guideMode }); sfx('toggle') }}><Icon name="guide" /></button>
       </Tip>
+      <Tip content={t('studio.tool.clearGuides')}>
+        <button data-tool="clear-guides" className="tool" disabled={!st.doc.shapes.some(s => s.guide)} onClick={() => { const doc = clearGuides(st.doc); st.commit(doc, st.selection.filter(id => doc.shapes.some(s => s.id === id))); sfx('delete') }}><Icon name="trash" /></button>
+      </Tip>
       <Tip content={<TipBody title={t('studio.tool.snap')} body={t('studio.tool.snap.help')} />}>
         <button data-tool="snap" className={`tool ${st.snap ? 'on' : ''}`} onClick={() => { st.set({ snap: !st.snap }); sfx('toggle') }}><Icon name="snap" /></button>
       </Tip>
@@ -305,24 +308,27 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
 
 function NumField({ spec, value, onCommit }: { spec: ParamSpec; value: number; onCommit: (v: number) => void }) {
   const shown = spec.kind === 'angle' ? deg(value) : value
-  const fmtV = (x: number) => (spec.kind === 'int' ? String(Math.round(x)) : String(Math.round(x * 10000) / 10000))
+  const fmtV = (x: number) => (spec.kind === 'int' ? String(Math.round(x)) : String(Number(x.toPrecision(12))))
   const [text, setText] = useState(fmtV(shown))
   const [bad, setBad] = useState(false)
   const focused = useRef(false)
+  const edited = useRef(false)
   useEffect(() => { if (!focused.current) setText(fmtV(shown)) }, [shown])
   const commit = () => {
+    if (!edited.current) return
     const v = tryEvaluate(text)
     if (v === undefined || !Number.isFinite(v)) { setBad(true); return }
     setBad(false)
+    edited.current = false
     onCommit(spec.kind === 'angle' ? rad(v) : spec.kind === 'int' ? Math.round(v) : v)
   }
   return (
     <label className="prop-field">
       <span className="prop-key mono">{t(`param.${spec.key}`)}</span>
       <input className={`field ${bad ? 'bad' : ''}`} value={text} spellCheck={false}
-        onFocus={() => { focused.current = true }} onBlur={() => { focused.current = false; commit() }}
-        onChange={e => { setText(e.target.value); setBad(false) }}
-        onKeyDown={e => { if (e.key === 'Enter') { commit(); (e.target as HTMLInputElement).blur() } if (e.key === 'Escape') (e.target as HTMLInputElement).blur(); e.stopPropagation() }} />
+        onFocus={() => { focused.current = true; edited.current = false }} onBlur={() => { focused.current = false; commit() }}
+        onChange={e => { edited.current = true; setText(e.target.value); setBad(false) }}
+        onKeyDown={e => { if (e.key === 'Enter') { commit(); (e.target as HTMLInputElement).blur() } if (e.key === 'Escape') { edited.current = false; setText(fmtV(shown)); setBad(false); (e.target as HTMLInputElement).blur() } e.stopPropagation() }} />
       {spec.kind === 'angle' && <span className="prop-unit">°</span>}
     </label>
   )
@@ -394,6 +400,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
       selection: st.selection,
       unlocked: (k, id) => game.isUnlocked(k, id),
       num: s => tryEvaluate(s),
+      canEmbed: did => embeddable(st.designId).some(d => d.did === did),
       runTestCode: code => {
         if (!executeTestCode(game, code)) return false
         saveNow()

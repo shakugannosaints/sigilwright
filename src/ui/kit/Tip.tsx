@@ -4,6 +4,7 @@ import { create } from 'zustand'
 import { t } from '../../i18n'
 import { Icon } from './Icon'
 import { glossaryParts, type GlossaryEntry } from './glossary'
+import { calculationText } from './calculations'
 import { inTipRect, inTipTransit, type TipPoint, type TipRect } from './tipTransit'
 
 interface TipWindow { id: number; owner: string; content: ReactNode; x: number; y: number; sticky: boolean; parentId?: number }
@@ -164,7 +165,8 @@ export function Tip({ content, children, delay = 320, label }: { content: ReactN
 
 function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
   const owner = useId()
-  const body = <TipBody title={entry.name} body={<GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText>} />
+  const formula = calculationText(entry.id)
+  const body = <TipBody title={entry.name} body={<GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText>} extra={formula && <p className="calculation-text"><GlossaryText exclude={[entry.id]}>{formula}</GlossaryText></p>} />
   const open = (el: HTMLElement) => showAt(el, body, owner)
   return <Tip content={body} label={entry.name}>
     <span className="glossary-term" role="button" tabIndex={0} aria-label={t('glossary.explain', { term: entry.name })}

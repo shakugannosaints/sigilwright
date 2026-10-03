@@ -1,6 +1,6 @@
 import { defineCommand, R } from '../core/registry'
 import { rad } from '../core/math/vec'
-import { applyConstruct, deleteShapes, moveShapes, placeShape, setGuide, shapesFrame, transformShapes } from '../core/sigil/ops'
+import { applyConstruct, clearGuides, deleteShapes, moveShapes, placeShape, setGuide, shapesFrame, transformShapes } from '../core/sigil/ops'
 import { xfRotate, xfScale } from '../core/sigil/xf'
 import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
 import type { Params } from '../core/sigil/types'
@@ -27,6 +27,7 @@ function primCommand(prim: string, verbs: string[], syntax: string, build: (cmd:
     run(cmd, env): CommandResult {
       if (!env.unlocked('prim', prim)) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.primitives.must(prim).nameKey } } }
       const params = build(cmd, env)
+      if (prim === 'sub' && !env.canEmbed?.(params.did)) return { ok: false, message: { key: 'cmd.msg.sub' } }
       const locked = (R.primitives.must(prim).expand?.(params) ?? []).find(x => !env.unlocked('prim', x.prim))
       if (locked) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.primitives.must(locked.prim).nameKey } } }
       const r = placeShape(env.doc, prim, params, { guide: 'guide' in cmd.named })
@@ -52,6 +53,41 @@ primCommand('segment', ['line', 'l'], 'line x1=0 y1=0 x2=1 y2=0', (c, e) => ({
   x1: num(e, c.named.x1, 0), y1: num(e, c.named.y1, 0), x2: num(e, c.named.x2, 1), y2: num(e, c.named.y2, 0),
 }))
 primCommand('ray', ['ray'], 'ray x=0 y=0 a=90', (c, e) => ({ x: num(e, c.named.x, 0), y: num(e, c.named.y, 0), a: rad(num(e, c.named.a ?? c.positional[0], 90)) }))
+
+// Share primitive schemas with the numeric editor; console angles are degrees.
+for (const [prim, syntax] of [
+  ['pent', 'pent r=0.5 x=0 y=0 rot=90'],
+  ['itri', 'itri x=0 y=0 h=0.75 w=0.5 rot=-90'],
+  ['arc', 'arc x1=-0.5 y1=0 x2=0.5 y2=0 h=0.5'],
+  ['rose', 'rose r=0.5 n=6 rot=90'],
+  ['cycloid', 'cycloid r=0.5 n=3 rot=90'],
+  ['spiral', 'spiral r=0.5 q=6 w=1 rot=0'],
+  ['sub', 'sub did=1 r=0.5 x=0 y=0 rot=0'],
+] as const) {
+  primCommand(prim, [prim], syntax, (cmd, env) => {
+    const def = R.primitives.must(prim)
+    const p = def.create({ x: 0, y: 0 }, null, { defaultSize: 0.5 })
+    for (const spec of def.params) {
+      const alias = spec.key === 'cx' || spec.key === 'ax' ? 'x' : spec.key === 'cy' || spec.key === 'ay' ? 'y' : spec.key === 'R' ? 'r' : spec.key.toLowerCase()
+      const raw = cmd.named[spec.key.toLowerCase()] ?? cmd.named[alias]
+      if (raw === undefined) continue
+      let v = num(env, raw, p[spec.key])
+      if (spec.kind === 'angle') v = rad(v)
+      if (spec.kind === 'int' && (!Number.isInteger(v) || spec.options && !spec.options.includes(v))) throw new Error('invalid variant')
+      if (spec.min !== undefined && v < spec.min || spec.max !== undefined && v > spec.max) throw new Error('outside parameter range')
+      p[spec.key] = v
+    }
+    return p
+  })
+}
+
+defineCommand({
+  id: 'cmd.clearGuides', verbs: ['clear-guides'], syntax: 'clear-guides', descKey: 'cmd.clearGuides',
+  run(_cmd, env) {
+    const doc = clearGuides(env.doc)
+    return { ok: true, doc, select: env.selection.filter(id => doc.shapes.some(s => s.id === id)) }
+  },
+})
 
 function constructCommand(id: string, verbs: string[], syntax: string, opts: (cmd: ParsedCommand, env: CommandEnv) => Params) {
   defineCommand({

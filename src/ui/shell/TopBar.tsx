@@ -13,6 +13,7 @@ import { sfx } from '../audio/sfx'
 import { useDevice } from '../kit/device'
 import { SpeedrunBadge } from './Speedrun'
 import { requestReforge } from './reforge'
+import { calculationText } from '../kit/calculations'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -48,7 +49,7 @@ function ResItem({ id, big }: { id: string; big?: boolean }) {
     return () => { window.removeEventListener('sw:bump', on); window.clearTimeout(tm) }
   }, [id])
   return (
-    <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={rate.gt(0) ? <div className="mono" style={{ marginTop: 6, color: 'var(--text-0)' }}>{fmtRate(rate, nf)}</div> : undefined} />}>
+    <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={<>{calculationText(id) && <p className="calculation-text">{calculationText(id)}</p>}{rate.gt(0) && <div className="mono" style={{ marginTop: 6, color: 'var(--text-0)' }}>{fmtRate(rate, nf)}</div>}</>} />}>
       <div className={`res-item ${big ? 'big' : ''}`} data-res={id}>
         <ResGlyph id={id} size={big ? 22 : 16} />
         <div className="res-nums">

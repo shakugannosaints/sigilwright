@@ -170,6 +170,16 @@ export function groupMembers(doc: SigilDoc, id: string): string[] {
   return doc.shapes.filter(s => groupRoot(doc, s.id) === root).map(s => s.id)
 }
 
+/** Clear construction lines while retaining real shapes and detaching their removed sources. */
+export function clearGuides(doc: SigilDoc): SigilDoc {
+  if (!doc.shapes.some(s => s.guide)) return doc
+  const next = clone(doc)
+  next.shapes = next.shapes.filter(s => !s.guide)
+  const retained = new Set(next.shapes.map(s => s.id))
+  for (const s of next.shapes) if (s.bind && !retained.has(s.bind.source)) delete s.bind
+  return resolveDoc(next)
+}
+
 /** Delete shapes. Symmetry-group members are removed together; other derived shapes become independent. */
 export function deleteShapes(doc: SigilDoc, ids: string[]): SigilDoc {
   const kill = new Set<string>()

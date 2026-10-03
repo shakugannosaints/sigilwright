@@ -69,6 +69,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const g = useRef<Gesture | null>(null)
   const space = useRef(false)
+  const [shiftGuide, setShiftGuide] = useState(false)
   /** Radius multiplier for the current input (fingers get larger targets). */
   const tk = useRef(1)
   const touchPts = useRef(new Map<number, { x: number; y: number }>())
@@ -84,11 +85,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }, [])
   useEffect(() => setView({ zoom: 1, px: 0, py: 0 }), [fitTick])
   useEffect(() => {
-    const down = (e: KeyboardEvent) => { if (e.code === 'Space' && !(e.target instanceof HTMLInputElement)) space.current = true }
-    const up = (e: KeyboardEvent) => { if (e.code === 'Space') space.current = false }
+    const down = (e: KeyboardEvent) => { if (e.key === 'Shift') setShiftGuide(true); if (e.code === 'Space' && !(e.target instanceof HTMLInputElement)) space.current = true }
+    const up = (e: KeyboardEvent) => { if (e.key === 'Shift') setShiftGuide(false); if (e.code === 'Space') space.current = false }
+    const blur = () => { space.current = false; setShiftGuide(false) }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
-    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
+    window.addEventListener('blur', blur)
+    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur) }
   }, [])
 
   const base = Math.min(size.w, size.h) * 0.42 * view.zoom
@@ -218,10 +221,10 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return def.gesture === 'center' ? def.family === 'circle' : undefined
   }
 
-  const createFrom = (a: V2, b: V2 | null) => {
+  const createFrom = (a: V2, b: V2 | null, shift = shiftGuide) => {
     const def = R.primitives.must(tool)
     const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
-    const r = placeShape(doc, tool, p, { guide: st.guideMode })
+    const r = placeShape(doc, tool, p, { guide: st.guideMode || shift })
     let ids = [...r.ids]
     let next = r.doc
     const center = def.geom(p).center
@@ -438,8 +441,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     lastFeel.current = ''
     if (!cur) return
     if (cur.kind === 'draw') {
-      if (cur.moved && dist(cur.a.p, cur.b.p) > 0.01) createFrom(cur.a.p, cur.b.p)
-      else createFrom(cur.a.p, null)
+      if (cur.moved && dist(cur.a.p, cur.b.p) > 0.01) createFrom(cur.a.p, cur.b.p, e?.shiftKey ?? shiftGuide)
+      else createFrom(cur.a.p, null, e?.shiftKey ?? shiftGuide)
     } else if (cur.kind === 'move') {
       if (cur.moved) st.commit(useStudio.getState().doc)
     } else if (cur.kind === 'handle') {
@@ -577,7 +580,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             return geom && <FadedPath key={`gh${s.id}`} curves={geom.curves} fade={rayFade} stroke="var(--ley)" strokeOpacity={0.75} strokeDasharray="4 5" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
           })}
           {/* draw preview */}
-          {drawPreview && <FadedPath curves={drawPreview.curves} fade={rayFade} stroke="var(--ley)" strokeOpacity={0.9} strokeDasharray="5 4" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />}
+          {drawPreview && <FadedPath curves={drawPreview.curves} fade={rayFade} stroke="var(--ley)" strokeOpacity={st.guideMode || shiftGuide ? A.guideOpacity : 0.9} strokeDasharray={st.guideMode || shiftGuide ? '3 5' : '5 4'} strokeWidth={1.25} vectorEffect="non-scaling-stroke" />}
           {gesture?.kind === 'draw' && gesture.moved && (
             <line x1={gesture.a.p.x} y1={gesture.a.p.y} x2={gesture.b.p.x} y2={gesture.b.p.y} stroke="var(--ley)" strokeOpacity={0.35} strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}
@@ -668,7 +671,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           })()}
         </g>
       </svg>
-  ), [doc.shapes, analysis, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview,
+  ), [doc.shapes, analysis, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, hoverShape, showLabels, st.snap, st.symN, st.designId,
     st.starVariant, st.curveVariant, st.subDid, reveal, reduceMotion, cursor, gesture, firstTime, snapKey])
 
@@ -681,6 +684,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       </svg>}
       {cursor && (
         <div className="coord-readout mono">
+          {tool !== 'select' && (st.guideMode || shiftGuide) && <span>{t('studio.tool.guideMode')} · </span>}
           x {cursor.world.x.toFixed(3)}  y {cursor.world.y.toFixed(3)}  r {Math.hypot(cursor.world.x, cursor.world.y).toFixed(3)}
         </div>
       )}

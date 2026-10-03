@@ -14,7 +14,7 @@ import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Icon } from '../kit/Icon'
-import { Help } from '../kit/Tip'
+import { Help, Tip } from '../kit/Tip'
 import { PanCanvas } from '../kit/PanCanvas'
 import { ruleDesc } from '../kit/ruleText'
 import { ResGlyph } from '../shell/TopBar'
@@ -23,8 +23,9 @@ import { sfx } from '../audio/sfx'
 import { useStudio } from '../studio/studioStore'
 import { divisionLabel } from '../../content/drafting'
 import { curioRewardText, namedBonusText } from '../curio'
-import { visibleNamed } from '../../core/sigil/named-visibility'
+import { namedToolsReady, visibleNamed } from '../../core/sigil/named-visibility'
 import { costRows, togglePin } from '../../core/economy/pin'
+import { CALCULATION_TERMS, calculationText } from '../kit/calculations'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
@@ -221,6 +222,10 @@ export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => v
   const phases = ['core', 'structure', 'global', 'load', 'derive', 'inscription'] as const
   return (
     <div className="cx-rules">
+      <details className="cx-calculations panel">
+        <summary className="serif">{t('codex.calculations')}</summary>
+        {CALCULATION_TERMS.map(id => <details key={id}><summary>{t(`calculation.${id}`)}</summary><p className="calculation-text"><GlossaryText>{calculationText(id)}</GlossaryText></p></details>)}
+      </details>
       {phases.map(ph => (
         <div key={ph} className="cx-rule-group">
           <div className="eyebrow">{t(`studio.phase.${ph}`)}</div>
@@ -340,42 +345,48 @@ function Trials() {
 }
 
 function NamedAtlas({ fresh }: { fresh: Set<string> }) {
+  const [flipped, setFlipped] = useState<Set<string>>(() => new Set())
+  const flip = (id: string) => setFlipped(old => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
+  const ready = (id: string) => namedToolsReady(R.named.must(id), prim => game.isUnlocked('prim', prim))
   const major = visibleNamed(game.state.named).filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
-  const tier = game.state.ward
   const curios = [
     ...visibleNamed(game.state.named).filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: !!game.state.named[n.id], name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),
     ...R.leyNamed.all().filter(n => n.minor).map(n => ({ id: n.id, key: `ley:${n.id}`, tier: n.minor!.tier, found: !!game.state.flags[`ley.${n.id}`], name: n.nameKey, flavor: n.flavorKey!, reward: n.minor!.reward, doc: undefined })),
   ].sort((a, b) => a.tier - b.tier)
-  const shown = curios.filter(c => c.found || c.tier <= tier)
+  const shown = curios
   return (
     <div className="cx-atlas">
-      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span><span className="mono dim">{major.filter(n => game.state.named[n.id]).length}/{major.length}</span></div>
+      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span></div>
       <div className="cx-named">
       {major.map(n => {
         const found = !!game.state.named[n.id]
+        const dusty = !found && !ready(n.id), back = found && flipped.has(n.id)
         const doc = found ? n.sample?.() : undefined
         return (
-          <div key={n.id} className={`cx-named-card panel ${found ? 'found' : ''}`}>
-            <div className="cx-named-fig">{found && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
-            <div className="cx-named-name serif">{found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
-            {found ? <div className="cx-named-bonus mono"><GlossaryText>{namedBonusText(n.id)}</GlossaryText></div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
-            <p className="cx-flavor serif">{t(found ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
-          </div>
+          <Tip key={n.id} content={dusty ? t('codex.named.dust.help') : undefined}><div className={`cx-named-card panel ${found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
+            <div className="cx-named-fig">{found && !back && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
+            <div className="cx-named-name serif">{dusty ? t('codex.named.dust', { name: t('codex.named.unknown') }) : found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
+            {found && !back ? <div className="cx-named-bonus mono"><GlossaryText>{namedBonusText(n.id)}</GlossaryText></div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
+            <p className="cx-flavor serif">{dusty ? t('codex.named.dust.help') : t(found && !back ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
+            {found && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(n.id)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
+          </div></Tip>
         )
       })}
       </div>
-      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.curio')}</span><span className="mono dim">{curios.filter(c => c.found).length}/{curios.length}</span><Help title={t('codex.named.curio')}>{t('codex.named.curio.help')}</Help></div>
+      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.curio')}</span><Help title={t('codex.named.curio')}>{t('codex.named.curio.help')}</Help></div>
       <div className="cx-curios">
-        {shown.map(c => (
-          <div key={c.key} className={`cx-curio panel ${c.found ? 'found' : ''}`}>
-            <div className="cx-curio-fig">{c.found && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found ? '◇' : '？'}</span>}</div>
+        {shown.map(c => {
+          const dusty = !c.found && !(c.key.startsWith('ley:') ? game.leyOpen() : ready(c.id)), back = c.found && flipped.has(c.key)
+          return <Tip key={c.key} content={dusty ? t('codex.named.dust.help') : undefined}><div className={`cx-curio panel ${c.found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
+            <div className="cx-curio-fig">{c.found && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found && !back ? '◇' : '？'}</span>}</div>
             <div className="cx-curio-text">
-              <div className="cx-curio-name serif">{c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
-              {c.found && <div className="cx-curio-reward"><GlossaryText>{curioRewardText(c.reward)}</GlossaryText></div>}
-              <p className="cx-curio-verse serif">{t(c.found ? c.flavor : `${c.flavor}.riddle`)}</p>
+              <div className="cx-curio-name serif">{dusty ? t('codex.named.dust', { name: t('codex.named.curio.unknown') }) : c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
+              {c.found && !back && <div className="cx-curio-reward"><GlossaryText>{curioRewardText(c.reward)}</GlossaryText></div>}
+              <p className="cx-curio-verse serif">{dusty ? t('codex.named.dust.help') : t(c.found && !back ? c.flavor : `${c.flavor}.riddle`)}</p>
+              {c.found && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(c.key)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
             </div>
-          </div>
-        ))}
+          </div></Tip>
+        })}
       </div>
     </div>
   )

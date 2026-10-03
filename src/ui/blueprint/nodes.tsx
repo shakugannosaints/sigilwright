@@ -14,6 +14,7 @@ import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
+import { routingCount, routingLimit } from '../../content/economy/nodes'
 
 export interface BPData extends Record<string, unknown> { nodeId: string }
 
@@ -147,8 +148,11 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
   const { nodeId } = data as BPData
   const { node, flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
+  const updateNodeInternals = useUpdateNodeInternals()
+  const portKey = flow?.ports.map(p => p.id).join(',') ?? ''
+  useEffect(() => { updateNodeInternals(nodeId) }, [nodeId, portKey, updateNodeInternals])
   if (!node) return null
-  const n = Math.max(2, Math.min(3, node.cfg?.n ?? 2))
+  const env = game.nodeEnv(node), n = routingCount(node, env)
   const w = Array.from({ length: n }, (_, i) => Math.max(0, node.cfg?.[`w${i + 1}`] ?? 1))
   const sw = w.reduce((a, b) => a + b, 0) || 1
   const def = R.nodes.must('splitter')
@@ -168,12 +172,41 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
             <span className="mono">{fmt(game.flowTotalD(flow?.out[`o${i + 1}`]), nf, true)}</span>
           </div>
         ))}
-        <button className="btn sm ghost nodrag" onClick={() => game.setNodeCfg(node.id, { n: n === 2 ? 3 : 2 })}>{n === 2 ? '+' : '−'} {t('bp.splitter.port')}</button>
+        <RoutingControls nodeId={node.id} n={n} max={routingLimit(env)} />
       </div>
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
       {w.map((_, i) => <Handle key={i} id={`o${i + 1}`} type="source" position={Position.Right} className="bp-handle out" style={{ top: `${44 + i * 33}px` }} />)}
     </Frame>
   )
+})
+
+function RoutingControls({ nodeId, n, max, merger = false }: { nodeId: string; n: number; max: number; merger?: boolean }) {
+  const connected = game.state.blueprint.links.some(l => merger ? l.to === nodeId && l.toPort === `i${n}` : l.from === nodeId && l.fromPort === `o${n}`)
+  return <div className="nodrag">
+    <button className="btn sm ghost" disabled={n <= 2 || connected} title={connected ? t('bp.routing.disconnect') : undefined} onClick={() => game.setNodeCfg(nodeId, { n: n - 1 })}>−</button>
+    <span className="mono"> {n} {t(merger ? 'bp.merger.port' : 'bp.splitter.port')} </span>
+    <button className="btn sm ghost" disabled={n >= max} onClick={() => game.setNodeCfg(nodeId, { n: n + 1 })}>+</button>
+  </div>
+}
+
+export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps) {
+  const { nodeId } = data as BPData
+  const { node, flow } = useNode(nodeId)
+  const nf = useUI(s => s.settings.numberFormat)
+  const updateNodeInternals = useUpdateNodeInternals()
+  const portKey = flow?.ports.map(p => p.id).join(',') ?? ''
+  useEffect(() => { updateNodeInternals(nodeId) }, [nodeId, portKey, updateNodeInternals])
+  if (!node) return null
+  const env = game.nodeEnv(node), n = routingCount(node, env), def = R.nodes.must('merger')
+  return <Frame kind="system splitter" selected={selected}>
+    <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}><div className="bpn-head"><Icon name={def.icon} size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div></Tip>
+    <div className="bpn-split">
+      {Array.from({ length: n }, (_, i) => <div className="bpn-split-row bpn-merge-row" key={i}><span className="mono dim">{i + 1}</span><span className="mono">{fmt(game.flowTotalD(flow?.input[`i${i + 1}`]), nf, true)}/s</span></div>)}
+      <RoutingControls nodeId={nodeId} n={n} max={routingLimit(env)} merger />
+    </div>
+    {Array.from({ length: n }, (_, i) => <Handle key={i} id={`i${i + 1}`} type="target" position={Position.Left} className="bp-handle in" style={{ top: `${44 + i * 33}px` }} />)}
+    <Handle id="out" type="source" position={Position.Right} className="bp-handle out" />
+  </Frame>
 })
 
 export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps) {
@@ -207,7 +240,7 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
   )
 })
 
-export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode, fusion: FusionNode }
+export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode, merger: MergerNode, fusion: FusionNode }
 
 // ── Edge hover + cut ─────────────────────────────────────────────
 const useEdgeUI = create<{ hover?: string; first?: string }>(() => ({}))

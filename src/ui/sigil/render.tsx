@@ -12,7 +12,8 @@ import { bitmapIdentity, cachedBitmap, keepBitmap, nestedBitmaps, svgImage, thum
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
-const f = (x: number) => (Math.abs(x) < 1e-9 ? '0' : x.toFixed(5))
+// Preserve small constructions at high zoom; serialization must not move vertices.
+const f = (x: number) => (Math.abs(x) < 1e-12 ? '0' : String(Number(x.toFixed(10))))
 
 /** SVG path data for a list of curves (y is flipped by the parent group). */
 export function curvesPath(curves: Curve[]): string {

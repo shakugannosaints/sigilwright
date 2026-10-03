@@ -1,4 +1,4 @@
-import { defineResearch } from '../../core/registry'
+import { defineResearch, defineStat } from '../../core/registry'
 import { BAL } from './balance'
 
 // Layout: col = tier (left → right), row = lane, per codex branch.
@@ -26,6 +26,16 @@ defineResearch({
 })
 
 // ── System: blueprint nodes and analysis limits ─────────────────────────────
+defineStat({ id: 'routing.ports', base: 3 })
+defineResearch({
+  id: 'r.merger', branch: 'system', nameKey: 'rs.merger', descKey: 'rs.merger.desc', icon: 'splitter',
+  cost: BAL.research['r.splitter'], requires: ['r.splitter'], unlocks: { nodes: ['merger'] }, col: 0, row: 3,
+})
+defineResearch({
+  id: 'r.routing', branch: 'system', nameKey: 'rs.routing', descKey: 'rs.routing.desc', icon: 'splitter',
+  cost: BAL.research['r.amplifier'], requires: ['r.merger', 'r.amplifier'], unlocks: {}, col: 1, row: 3,
+  mods: [{ stat: 'routing.ports', op: 'add', value: 3, source: 'r.routing' }],
+})
 defineResearch({
   id: 'r.splitter', branch: 'system', nameKey: 'rs.splitter', descKey: 'rs.splitter.desc', icon: 'splitter',
   cost: BAL.research['r.splitter'], requires: [], unlocks: { nodes: ['splitter'] }, col: 0, row: 0,

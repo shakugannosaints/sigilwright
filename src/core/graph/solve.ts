@@ -26,19 +26,24 @@ export interface SolveOptions {
 /** Topological order; nodes on cycles are omitted. */
 export function topoOrder(bp: Blueprint): BPNode[] {
   const indeg = new Map<string, number>()
+  const successors = new Map<string, string[]>()
   for (const n of bp.nodes) indeg.set(n.id, 0)
-  for (const l of bp.links) if (indeg.has(l.to) && indeg.has(l.from)) indeg.set(l.to, (indeg.get(l.to) ?? 0) + 1)
+  for (const l of bp.links) if (indeg.has(l.to) && indeg.has(l.from)) {
+    indeg.set(l.to, (indeg.get(l.to) ?? 0) + 1)
+    const targets = successors.get(l.from) ?? []
+    targets.push(l.to)
+    successors.set(l.from, targets)
+  }
   const q = bp.nodes.filter(n => indeg.get(n.id) === 0)
   const out: BPNode[] = []
   const byId = new Map(bp.nodes.map(n => [n.id, n]))
-  while (q.length) {
-    const n = q.shift()!
+  for (let head = 0; head < q.length; head++) {
+    const n = q[head]
     out.push(n)
-    for (const l of bp.links) {
-      if (l.from !== n.id) continue
-      const d = (indeg.get(l.to) ?? 0) - 1
-      indeg.set(l.to, d)
-      if (d === 0) { const t = byId.get(l.to); if (t) q.push(t) }
+    for (const target of successors.get(n.id) ?? []) {
+      const d = (indeg.get(target) ?? 0) - 1
+      indeg.set(target, d)
+      if (d === 0) { const t = byId.get(target); if (t) q.push(t) }
     }
   }
   return out

@@ -42,6 +42,7 @@
 .bpn-note { padding: 0 14px 10px; margin-top: -6px; font-size: var(--fs-func); color: var(--text-2); }
 .bpn-split { display: flex; flex-direction: column; gap: 3px; padding: 8px 12px 10px; }
 .bpn-split-row { display: grid; grid-template-columns: 24px 14px 24px 1fr auto; align-items: center; gap: 4px; height: 30px; font-size: 12px; }
+.bpn-merge-row { grid-template-columns: 24px 1fr; }
 .bpn-split-row .mono.dim { text-align: right; padding-right: 8px; }
 .bpn-split > .btn { align-self: flex-start; margin-top: 2px; }
 .bp-node.amp { border-color: rgba(111, 227, 255, 0.18); }

@@ -4,6 +4,10 @@ import { compact, plus, times, scaleFlow, zeroFlow, type FlowAmount, type Flow, 
 import Decimal from 'break_eternity.js'
 import type { NodeEnv } from '../../core/economy/types'
 import { BAL } from './balance'
+import type { BPNode } from '../../core/graph/types'
+
+export const routingLimit = (env: NodeEnv): number => env.stats.get('routing.ports') >= 6 ? 6 : 3
+export const routingCount = (node: BPNode, env: NodeEnv): number => Math.max(2, Math.min(routingLimit(env), Math.floor(Number.isFinite(node.cfg?.n) ? node.cfg!.n : 2)))
 
 const sumInputs = (input: Record<string, Flow>): Flow => {
   const f = zeroFlow()
@@ -129,17 +133,30 @@ defineNodeType({
   icon: 'splitter',
   usesSlot: false,
   unlock: 'r.splitter',
-  ports: node => {
-    const n = Math.max(2, Math.min(3, node.cfg?.n ?? 2))
+  ports: (node, env) => {
+    const n = routingCount(node, env)
     return [{ id: 'in', dir: 'in' }, ...Array.from({ length: n }, (_, i) => ({ id: `o${i + 1}`, dir: 'out' as const }))]
   },
   solve(node, input, env) {
-    const n = Math.max(2, Math.min(3, node.cfg?.n ?? 2))
+    const n = routingCount(node, env)
     const w = Array.from({ length: n }, (_, i) => Math.max(0, node.cfg?.[`w${i + 1}`] ?? 1))
     const sw = w.reduce((a, b) => a + b, 0) || 1
     const f = sumInputs(input)
     const out: Record<string, Flow> = {}
     w.forEach((x, i) => { out[`o${i + 1}`] = scaleFlow(f, x / sw) })
     return { out, produce: {}, info: { in: unitTotal(f, env) } }
+  },
+})
+
+defineNodeType({
+  id: 'merger', nameKey: 'node.merger', descKey: 'node.merger.desc', icon: 'splitter',
+  usesSlot: false, unlock: 'r.merger',
+  ports: (node, env) => [
+    ...Array.from({ length: routingCount(node, env) }, (_, i) => ({ id: `i${i + 1}`, dir: 'in' as const })),
+    { id: 'out', dir: 'out' },
+  ],
+  solve(_node, input, env) {
+    const f = sumInputs(input)
+    return { out: { out: f }, produce: {}, info: { in: unitTotal(f, env) } }
   },
 })

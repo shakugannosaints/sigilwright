@@ -18,7 +18,7 @@ import { defaultLibraryQuery, queryLibrary, type LibraryQuery } from './libraryQ
 import { Icon } from '../kit/Icon'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
-import { designRate } from '../studio/metrics'
+import { designRates } from '../studio/metrics'
 import { sfx } from '../audio/sfx'
 import { fmtMul, tidyNums } from '../../core/math/format'
 
@@ -38,8 +38,9 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     const design = game.state.designs[id]
     if (!design) return []
     const analysis = game.analysisFor(id)
-    const rate = analysis?.kind === 'generator' ? designRate(analysis) : new Decimal(0)
-    return [{ id, design, analysis, rate }]
+    const rates = analysis?.kind === 'generator' ? designRates(analysis) : undefined
+    const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
+    return [{ id, design, analysis, rate, rates }]
   })
   const rows = queryLibrary(entries, query)
   const filtered = query.kind !== 'all' || query.elements.length > 0 || query.sort !== 'saved'

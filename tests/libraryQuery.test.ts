@@ -49,4 +49,14 @@ describe('library filters and absolute output sorting', () => {
     expect(queryLibrary(missing, defaultLibraryQuery())).toHaveLength(1)
     expect(queryLibrary(missing, { ...defaultLibraryQuery(), elements: ['fire'] })).toHaveLength(0)
   })
+  it('sorts by selected-element production, including multiple elements and huge independent aether', () => {
+    const a = { ...row('mixed', '1e300', ['fire', 'water', 'aether']), rates: { fire: new Decimal(2), water: new Decimal(3), aether: new Decimal('1e300') } }
+    const b = { ...row('fire', 10, ['fire']), rates: { fire: new Decimal(10) } }
+    const entries = [a, b]
+    const select = (elements: LibraryQuery['elements']) => queryLibrary(entries, { ...defaultLibraryQuery(), elements, sort: 'desc' }).map(x => x.id)
+    expect(select([])).toEqual(['mixed', 'fire'])
+    expect(select(['fire'])).toEqual(['fire', 'mixed'])
+    expect(select(['fire', 'water'])).toEqual(['fire', 'mixed'])
+    expect(select(['fire', 'aether'])).toEqual(['mixed', 'fire'])
+  })
 })
