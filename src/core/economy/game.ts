@@ -438,8 +438,13 @@ export class Game {
     if (this._unit?.of !== st) {
       let el = new Decimal(1)
       for (const e of ELEMENTS) if (e !== 'aether') el = Decimal.max(el, st.getD(`${e}.mul`))
-      const unit = Decimal.max(1, st.getD('output.mul')).mul(el)
-      this._unit = { of: st, unit, aetherUnit: Decimal.max(1, st.getD('aether.mul')), inv: new Decimal(1).div(unit).toNumber() }
+      const ordinaryScale = Decimal.max(1, st.getD('output.mul')).mul(el)
+      const etherScale = Decimal.max(1, st.getD('aether.mul'))
+      // At multiple exponent layers, division and later cancellation cannot
+      // retain small channel coefficients. Deliver raw Decimal channels instead.
+      const unit = ordinaryScale.layer >= 2 ? new Decimal(1) : ordinaryScale
+      const aetherUnit = etherScale.layer >= 2 ? new Decimal(1) : etherScale
+      this._unit = { of: st, unit, aetherUnit, inv: new Decimal(1).div(unit).toNumber() }
     }
     return this._unit
   }

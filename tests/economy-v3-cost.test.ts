@@ -12,7 +12,7 @@ describe('economic price curves and complete bulk bills', () => {
     expect(ratio).toBeCloseTo(.4 + .02 * 10 + .3, 10)
     expect(curveCost(c, 10).gt(curveCost(c, 9))).toBe(true)
   })
-  it.each(['1e400', '1e1000000', 'ee6'])('preserves a finite price at %s', base => {
+  it.each(['1e400', '1e1000000', 'ee6', 'ee1000', 'eee20'])('preserves a finite price at %s', base => {
     const c = curveCost({ base, linear: 2, quadratic: .02 }, 123)
     expect(c.isFinite()).toBe(true)
     expect(c.gte(base)).toBe(true)

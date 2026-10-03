@@ -8,8 +8,21 @@ import { StatSheet } from '../src/core/stats/stats'
 import { defaultContext, analyze } from '../src/core/sigil/analyze'
 import { graduationHex } from '../src/content/testing/graduationPresets'
 import { generatorRates } from '../src/content/economy/nodes'
+import { Game } from '../src/core/economy/game'
 
 describe('extreme delivery keeps independent channel scales', () => {
+  it.each(['ee1000', 'eee20'])('uses raw channels to retain small coefficients beside %s', magnitude => {
+    const g = new Game(), stats = g.stats, getD = stats.getD.bind(stats)
+    stats.getD = id => id === 'fire.mul' ? new Decimal(magnitude) : getD(id)
+    const units = g.flowUnit(), a = analyze(graduationHex(1), defaultContext())
+    expect(units.unit.eq(1)).toBe(true)
+    const flow = generatorRates({ stats, k: 1, ...units,
+      analysis: { ...a, kind: 'generator', output: { ...a.output, fire: 2, water: 3 } } })
+    expect(new Decimal(flow.water).eq(3)).toBe(true)
+    expect(new Decimal(scaleFlow(addFlow(flow, flow), 4).water).eq(24)).toBe(true)
+    expect(new Decimal(flow.fire).isFinite()).toBe(true)
+    expect(new Decimal(flow.fire).gte(magnitude)).toBe(true)
+  })
   it('reuses only exact immutable geometry across economic and method contexts', () => {
     const doc = graduationHex(2), ctx = defaultContext({ precision: .02 })
     const first = buildFeatures(doc, ctx), raw = buildFeaturesUncached(doc, ctx)
