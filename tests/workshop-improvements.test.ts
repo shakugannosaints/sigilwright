@@ -74,7 +74,7 @@ describe('routing and catalogue progress', () => {
   it('merges and redistributes every element without altering flow scales', () => {
     const g = new Game()
     g.state.research.push('r.splitter', 'r.merger', 'r.routing'); g.invalidate()
-    const merge = node('m', 'merger', { n: 6 }), split = node('s', 'splitter', { n: 6 })
+    const merge = node('m', 'merger'), split = node('s', 'splitter', { n: 6 })
     const env = g.nodeEnv(merge)
     const a = { ...zeroFlow(), fire: 12, aether: new Decimal('1e300') }
     const b = { ...zeroFlow(), water: 18, aether: new Decimal('2e300') }
@@ -88,17 +88,17 @@ describe('routing and catalogue progress', () => {
     expect(R.nodes.must('merger').usesSlot).toBe(false)
   })
   it('limits ports until extension is researched and survives saves', () => {
-    const g = new Game(), n = node('m', 'merger', { n: 99 })
-    expect(R.nodes.must('merger').ports(n, g.nodeEnv(n))).toHaveLength(4)
+    const g = new Game(), n = node('m', 'splitter', { n: 99 })
+    expect(R.nodes.must('splitter').ports(n, g.nodeEnv(n))).toHaveLength(4)
     g.state.research.push('r.routing'); g.invalidate()
-    expect(R.nodes.must('merger').ports(n, g.nodeEnv(n))).toHaveLength(7)
+    expect(R.nodes.must('splitter').ports(n, g.nodeEnv(n))).toHaveLength(7)
     g.state.blueprint.nodes.push({ ...n, cfg: { n: 6 } })
     const loaded = new Game(deserialize(serialize(g.state)))
     const restored = loaded.state.blueprint.nodes.find(x => x.id === n.id)!
-    expect(restored.type).toBe('merger')
-    expect(R.nodes.must('merger').ports(restored, loaded.nodeEnv(restored))).toHaveLength(7)
+    expect(restored.type).toBe('splitter')
+    expect(R.nodes.must('splitter').ports(restored, loaded.nodeEnv(restored))).toHaveLength(7)
     n.cfg!.n = NaN
-    expect(R.nodes.must('merger').ports(n, g.nodeEnv(n))).toHaveLength(3)
+    expect(R.nodes.must('splitter').ports(n, g.nodeEnv(n))).toHaveLength(3)
   })
   it('only exposes riddles when their construction primitives are available', () => {
     const g = new Game()

@@ -33,7 +33,7 @@ defineResearch({
 })
 defineResearch({
   id: 'r.routing', branch: 'system', nameKey: 'rs.routing', descKey: 'rs.routing.desc', icon: 'splitter',
-  cost: BAL.research['r.amplifier'], requires: ['r.merger', 'r.amplifier'], unlocks: {}, col: 1, row: 3,
+  cost: BAL.research['r.amplifier'], requires: ['r.splitter', 'r.amplifier'], unlocks: {}, col: 1, row: 3,
   mods: [{ stat: 'routing.ports', op: 'add', value: 3, source: 'r.routing' }],
 })
 defineResearch({

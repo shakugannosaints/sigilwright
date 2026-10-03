@@ -275,6 +275,8 @@ export interface WardTierDef {
 
 export interface NodeEnv {
   stats: StatSheet
+  /** Stable unlocked merger channels; connected legacy channels remain addressable. */
+  routingElements?: ElementId[]
   analysis?: SigilAnalysis
   /** Resonance exponent k. */
   k: number

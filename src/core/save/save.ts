@@ -10,6 +10,7 @@ import { readSpeedrun } from '../economy/speedrun'
 import { cleanGoal } from '../economy/goals'
 import { cleanSupplyPlans } from '../economy/supply'
 import type { SpeedrunState } from '../economy/speedrun'
+import { normalizeMergerInputs } from '../graph/routing'
 
 type Json = Record<string, unknown>
 
@@ -178,6 +179,7 @@ export function deserialize(text: string): GameState {
   s.rules = { ...initialRuleStates(), ...(s.rules ?? {}) }
   for (const r of R.rules.all()) if (r.discovery === 'start') s.rules[r.id] = 'mastered'
   s.blueprint = s.blueprint ?? base.blueprint
+  normalizeMergerInputs(s.blueprint)
   s.designs = s.designs ?? {}
   s.designOrder = (s.designOrder ?? []).filter(id => s.designs[id])
   s.studioDraft = cleanStudioDraft(s.studioDraft, s.designs)
@@ -253,6 +255,7 @@ export function deserialize(text: string): GameState {
   s.ley = s.ley ?? { pos: {}, lines: [] }
   s.leyPresets = cleanLeyPresets(j.leyPresets)
   s.supplyPlans = cleanSupplyPlans(j.supplyPlans)
+  for (const plan of Object.values(s.supplyPlans)) normalizeMergerInputs(plan.blueprint)
   s.album = s.album ?? []
   // Grandfather completed 1.0.2 portfolios. Their snapshots and bonus remain intact;
   // missing slots form a separate archive and never consume a new assignment slot.

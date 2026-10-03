@@ -152,11 +152,16 @@ defineNodeType({
   id: 'merger', nameKey: 'node.merger', descKey: 'node.merger.desc', icon: 'splitter',
   usesSlot: false, unlock: 'r.merger',
   ports: (node, env) => [
-    ...Array.from({ length: routingCount(node, env) }, (_, i) => ({ id: `i${i + 1}`, dir: 'in' as const })),
-    { id: 'out', dir: 'out' },
+    { id: 'in', dir: 'in' },
+    ...(node.cfg?.separate === 1
+      ? (env.routingElements ?? ELEMENTS).map(e => ({ id: e, dir: 'out' as const, element: e }))
+      : [{ id: 'out', dir: 'out' as const }]),
   ],
-  solve(_node, input, env) {
+  solve(node, input, env) {
     const f = sumInputs(input)
-    return { out: { out: f }, produce: {}, info: { in: unitTotal(f, env) } }
+    const out = node.cfg?.separate === 1
+      ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: f[e] }]))
+      : { out: f }
+    return { out, produce: {}, info: { in: unitTotal(f, env) } }
   },
 })

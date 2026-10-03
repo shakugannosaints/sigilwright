@@ -15,6 +15,7 @@ import { actGoal, goalStatus, type ProgressGoal } from './goals'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
+import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
 import { CAPABILITIES, chartPermanent, type ResetLayer } from './reset'
 import { scheduleSupply, type SupplyPlan } from './supply'
@@ -123,6 +124,7 @@ export class Game {
 
   constructor(state?: GameState) {
     this.state = state ?? newState()
+    normalizeMergerInputs(this.state.blueprint)
     this.state.starCosts ??= {}
     this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
     // Saves made before auto-unpinning may still track a finished target.
@@ -484,6 +486,10 @@ export class Game {
   nodeEnv(node: BPNode): NodeEnv {
     const u = this.flowUnit()
     const env: NodeEnv = { stats: this.stats, k: this.stats.get('k'), unit: u.unit, aetherUnit: u.aetherUnit, inv: u.inv }
+    if (node.type === 'merger') env.routingElements = ELEMENTS.filter(e =>
+      ['fire', 'earth', 'water', 'wind'].includes(e)
+      || (e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
+      || this.state.blueprint.links.some(l => l.from === node.id && l.fromPort === e))
     if (node.type === 'sigil' && node.design) {
       let a = this.analysisFor(node.design)
       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
@@ -1665,6 +1671,7 @@ export class Game {
     if (!this.canAddNode(type)) return null
     const id = this.uid('n')
     if (type === 'sigil' && design && this.analysisFor(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
+    if (type === 'merger') cfg = { separate: 1, ...cfg }
     this.state.blueprint.nodes.push({ id, type, x, y, ...(design ? { design } : {}), ...(cfg ? { cfg } : {}) })
     this.recordAction('node-add', { id, type, design, name: design ? this.state.designs[design]?.name : undefined, cfg })
     this.blueprintChanged()
@@ -1712,6 +1719,10 @@ export class Game {
   setNodeCfg(id: string, cfg: Record<string, number>): void {
     const n = this.state.blueprint.nodes.find(n => n.id === id)
     if (!n) return
+    if (n.type === 'merger') {
+      if (cfg.separate !== undefined) this.setMergerSeparate(id, cfg.separate === 1)
+      return
+    }
     if (Object.entries(cfg).every(([key, value]) => n.cfg?.[key] === value)) return
     n.cfg = { ...(n.cfg ?? {}), ...cfg }
     // Drop links from ports that no longer exist.
@@ -1730,6 +1741,24 @@ export class Game {
     // Merging is lossless only with no wires, or all channels routed to one input.
     if (!separate && wires.length && (wires.length !== ELEMENTS.length || new Set(wires.map(l => `${l.to}:${l.toPort}`)).size !== 1)) return false
     const converted = separate ? wires.flatMap(l => ELEMENTS.map((e, i) => ({ ...l, id: i === 0 ? l.id : this.uid('l'), fromPort: e })))
+      : wires.slice(0, 1).map(l => ({ ...l, fromPort: 'out' }))
+    bp.links = [...bp.links.filter(l => l.from !== id), ...converted]
+    n.cfg = { ...n.cfg, separate: separate ? 1 : 0 }
+    this.recordAction('node-config', { id, type: n.type, cfg: n.cfg, links: converted })
+    this.blueprintChanged()
+    return true
+  }
+
+  /** Mode changes keep all deliveries, or reject merging independently routed channels. */
+  setMergerSeparate(id: string, separate: boolean): boolean {
+    const bp = this.state.blueprint, n = bp.nodes.find(n => n.id === id)
+    if (!n || n.type !== 'merger') return false
+    if ((n.cfg?.separate === 1) === separate) return true
+    const ports = R.nodes.must('merger').ports({ ...n, cfg: { ...n.cfg, separate: 1 } }, this.nodeEnv(n)).filter(p => p.dir === 'out')
+    const wires = bp.links.filter(l => l.from === id)
+    if (!separate && wires.length && (wires.length !== ports.length || new Set(wires.map(l => l.fromPort)).size !== ports.length
+      || new Set(wires.map(l => `${l.to}:${l.toPort}`)).size !== 1)) return false
+    const converted = separate ? wires.flatMap(l => ports.map((p, i) => ({ ...l, id: i === 0 ? l.id : this.uid('l'), fromPort: p.id })))
       : wires.slice(0, 1).map(l => ({ ...l, fromPort: 'out' }))
     bp.links = [...bp.links.filter(l => l.from !== id), ...converted]
     n.cfg = { ...n.cfg, separate: separate ? 1 : 0 }
@@ -1775,6 +1804,7 @@ export class Game {
   setBlueprint(bp: Blueprint): void {
     const changed = blueprintMeaning(this.state.blueprint) !== blueprintMeaning(bp)
     this.state.blueprint = clone(bp)
+    normalizeMergerInputs(this.state.blueprint)
     if (changed) this.recordAction('blueprint', { blueprint: this.state.blueprint })
     this.blueprintChanged()
   }
@@ -1782,6 +1812,7 @@ export class Game {
   /** Drop links whose ports disappeared (e.g. a design changed kind). */
   pruneLinks(): void {
     const bp = this.state.blueprint
+    normalizeMergerInputs(bp)
     const byId = new Map(bp.nodes.map(n => [n.id, n]))
     bp.links = bp.links.filter(l => {
       const a = byId.get(l.from), b = byId.get(l.to)

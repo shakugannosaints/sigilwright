@@ -4,7 +4,7 @@ import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc } from '../../src/core/sigil/types'
-import { replaceGame } from '../../src/ui/runtime'
+import { game, replaceGame } from '../../src/ui/runtime'
 import { useUI } from '../../src/ui/store'
 import { useStudio } from '../../src/ui/studio/studioStore'
 import { Studio } from '../../src/ui/studio/Studio'
@@ -35,18 +35,18 @@ function Fixture() {
     useUI.setState({ studioDesign: id, studioResume: false })
     useStudio.getState().set({ tool: 'circle', snap: false, guideMode: false })
     if (mode === 'blueprint') {
-      const m = g.addNode('merger', 420, 80), s = g.addNode('splitter', 720, 80)
-      if (m && s) { g.setNodeCfg(m, { n: 6 }); g.setNodeCfg(s, { n: 6 }); g.connect(m, 'out', s, 'in') }
+      const m = g.addNode('merger', 420, 80, undefined, { separate: 0 }), s = g.addNode('splitter', 720, 80)
+      if (m && s) { g.setNodeCfg(s, { n: 6 }); g.connect(m, 'out', s, 'in') }
       const other = g.createDesign('火元素', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .9, rot: 0 }).doc)
       const a = g.addNode('sigil', 120, 80, id), b = g.addNode('sigil', 120, 300, other)
-      if (a && b && m) { g.connect(a, 'fire', m, 'i1'); g.connect(b, 'fire', m, 'i6') }
+      if (a && b && m) { g.connect(a, 'fire', m, 'in'); g.connect(b, 'fire', m, 'in') }
     }
     setPage(mode === 'early' || mode === 'found' ? 'codex' : mode === 'blueprint' ? 'blueprint' : 'studio')
     setNonce(n => n + 1)
   }
   useEffect(() => { seed('studio') }, [])
   useEffect(() => {
-    const timer = setInterval(() => setProbe(JSON.stringify({ doc: useStudio.getState().doc, guides: useStudio.getState().doc.shapes.filter(s => s.guide).length, undo: useStudio.getState().undo.length })), 150)
+    const timer = setInterval(() => setProbe(JSON.stringify({ doc: useStudio.getState().doc, guides: useStudio.getState().doc.shapes.filter(s => s.guide).length, undo: useStudio.getState().undo.length, blueprint: game.state.blueprint, storedFire: game.rate('fire').toString() })), 150)
     return () => clearInterval(timer)
   }, [])
   return <>

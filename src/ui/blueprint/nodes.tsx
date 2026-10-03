@@ -180,11 +180,11 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
   )
 })
 
-function RoutingControls({ nodeId, n, max, merger = false }: { nodeId: string; n: number; max: number; merger?: boolean }) {
-  const connected = game.state.blueprint.links.some(l => merger ? l.to === nodeId && l.toPort === `i${n}` : l.from === nodeId && l.fromPort === `o${n}`)
+function RoutingControls({ nodeId, n, max }: { nodeId: string; n: number; max: number }) {
+  const connected = game.state.blueprint.links.some(l => l.from === nodeId && l.fromPort === `o${n}`)
   return <div className="nodrag">
     <button className="btn sm ghost" disabled={n <= 2 || connected} title={connected ? t('bp.routing.disconnect') : undefined} onClick={() => game.setNodeCfg(nodeId, { n: n - 1 })}>−</button>
-    <span className="mono"> {n} {t(merger ? 'bp.merger.port' : 'bp.splitter.port')} </span>
+    <span className="mono"> {n} {t('bp.splitter.port')} </span>
     <button className="btn sm ghost" disabled={n >= max} onClick={() => game.setNodeCfg(nodeId, { n: n + 1 })}>+</button>
   </div>
 }
@@ -197,15 +197,26 @@ export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps
   const portKey = flow?.ports.map(p => p.id).join(',') ?? ''
   useEffect(() => { updateNodeInternals(nodeId) }, [nodeId, portKey, updateNodeInternals])
   if (!node) return null
-  const env = game.nodeEnv(node), n = routingCount(node, env), def = R.nodes.must('merger')
+  const def = R.nodes.must('merger'), separate = node.cfg?.separate === 1
+  const ports = def.ports({ ...node, cfg: { ...node.cfg, separate: 1 } }, game.nodeEnv(node)).filter(p => p.dir === 'out')
+  const wires = game.state.blueprint.links.filter(l => l.from === nodeId)
+  const canMerge = !wires.length || (wires.length === ports.length && new Set(wires.map(l => l.fromPort)).size === ports.length
+    && new Set(wires.map(l => `${l.to}:${l.toPort}`)).size === 1)
   return <Frame kind="system splitter" selected={selected}>
     <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}><div className="bpn-head"><Icon name={def.icon} size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div></Tip>
     <div className="bpn-split">
-      {Array.from({ length: n }, (_, i) => <div className="bpn-split-row bpn-merge-row" key={i}><span className="mono dim">{i + 1}</span><span className="mono">{fmt(game.flowTotalD(flow?.input[`i${i + 1}`]), nf, true)}/s</span></div>)}
-      <RoutingControls nodeId={nodeId} n={n} max={routingLimit(env)} merger />
+      <Tip content={t(separate && !canMerge ? 'bp.merger.merge.help' : 'bp.merger.output.help')}>
+        <button className="btn sm ghost nodrag" disabled={separate && !canMerge} onClick={() => {
+          if (game.setMergerSeparate(nodeId, !separate)) { saveNow(); sfx('tap') }
+        }}>{t(separate ? 'bp.merger.merge' : 'bp.merger.separate')}</button>
+      </Tip>
+      {separate ? ports.map((p, i) => <div className="bpn-split-row bpn-merge-row" key={p.id}>
+        <ResGlyph id={p.id} size={14} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id]), nf, true)}/s</span>
+        <Handle id={p.id} type="source" position={Position.Right} className="bp-handle out" style={{ top: `${74 + i * 33}px`, borderColor: EL_VAR[p.id], ['--h-color' as string]: EL_VAR[p.id] }} />
+      </div>) : <div className="bpn-split-row bpn-merge-row"><span className="mono">{fmt(game.flowTotalD(flow?.out.out), nf, true)}/s</span></div>}
     </div>
-    {Array.from({ length: n }, (_, i) => <Handle key={i} id={`i${i + 1}`} type="target" position={Position.Left} className="bp-handle in" style={{ top: `${44 + i * 33}px` }} />)}
-    <Handle id="out" type="source" position={Position.Right} className="bp-handle out" />
+    <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
+    {!separate && <Handle id="out" type="source" position={Position.Right} className="bp-handle out" />}
   </Frame>
 })
 
