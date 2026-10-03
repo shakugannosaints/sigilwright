@@ -9,6 +9,7 @@ import { albumCheck, albumMethodShare, albumNextStage, albumOpen, albumSlot, alb
 import { BAL as BAL_ALB } from '../../src/content/economy/balance'
 const C6ALB = BAL_ALB.ch6.album
 import Decimal from 'break_eternity.js'
+import { compactAbilityLibrary, keepAbilityDesign } from './ability-library'
 import '../../src/content'
 import { R } from '../../src/core/registry'
 import { Game, designP } from '../../src/core/economy/game'
@@ -269,6 +270,7 @@ export interface SimOpts {
 
 export function runSim(opts: SimOpts = {}) {
   const g = new Game(opts.start ? deserialize(opts.start) : undefined)
+  const abilityLibrary = compactAbilityLibrary(g)
   const dt = opts.dt ?? 1
   const every = opts.decideEvery ?? opts.strategy?.decisionSeconds ?? 5
   const t0 = g.state.life.playTime
@@ -502,9 +504,9 @@ export function runSim(opts: SimOpts = {}) {
       const { a, r } = rateOf(doc)
       g.notice(a)
       if (opts.strategy && doc.shapes.some(s => s.prim === 'sub') && !nestedGallery.has(b.id))
-        nestedGallery.set(b.id, g.createDesign(`audit nesting ability ${b.id}`, doc))
+        nestedGallery.set(b.id, keepAbilityDesign(g,abilityLibrary,`audit nesting ability ${b.id}`,doc))
       if (opts.expert && doc.shapes.some(s => ['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) && !curveGallery.has(b.id))
-        curveGallery.set(b.id, g.createDesign(`audit curve ability ${b.id}`, doc))
+        curveGallery.set(b.id, keepAbilityDesign(g,abilityLibrary,`audit curve ability ${b.id}`,doc))
       let v = new Decimal(0)
       for (const [e, x] of Object.entries(r)) v = v.add(new Decimal(x).mul(R.resources.get(e)?.condense ?? 1))
       ranked.push({ id: b.id, v })

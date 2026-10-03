@@ -28,16 +28,22 @@ export function findInterstices(f: Features, sides: number[]): { sides: number; 
   const pts: V2[] = []
   // Reuse the spatial index for deduplication and polygon lookup. A dense drawing
   // must not lose all derived cores merely because it crosses a point-count limit.
-  const buckets = new Map<string, number[]>()
+  const buckets = new Map<number, Map<number, number[]>>()
   const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
   let indexed = Number.isFinite(tol)
   const find = (p: V2) => {
     const [x, y] = cell(p)
     if (indexed && Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
       let first = -1
-      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
-        for (const i of buckets.get(`${x + dx},${y + dy}`) ?? [])
-          if ((first < 0 || i < first) && dist(p, pts[i]) <= tol) first = i
+      for (let dx = -1; dx <= 1; dx++) {
+        const column=buckets.get(x+dx)
+        if(!column)continue
+        for (let dy = -1; dy <= 1; dy++) for (const i of column.get(y+dy) ?? [])
+          if ((first < 0 || i < first) && dist(p, pts[i]) <= tol) {
+            if(i===0)return 0
+            first = i
+          }
+      }
       return first
     }
     for (let i = 0; i < pts.length; i++) if (dist(p, pts[i]) <= tol) return i
@@ -49,10 +55,12 @@ export function findInterstices(f: Features, sides: number[]): { sides: number; 
     const i = pts.length
     pts.push(p)
     if (indexed) {
-      const key = cell(p).join(',')
-      const bucket = buckets.get(key)
+      const [x,y]=cell(p)
+      let column=buckets.get(x)
+      if(!column){column=new Map();buckets.set(x,column)}
+      const bucket = column.get(y)
       if (bucket) bucket.push(i)
-      else buckets.set(key, [i])
+      else column.set(y, [i])
     }
   }
   for (const j of f.points) if (j.ids.some(id => straightIds.has(id))) addPt(j.p)
