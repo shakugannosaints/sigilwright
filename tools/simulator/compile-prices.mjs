@@ -2,7 +2,8 @@
 import Decimal from 'break_eternity.js'
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const [output, ...inputs] = process.argv.slice(2)
+const complete = process.argv.includes('--complete')
+const [output, ...inputs] = process.argv.slice(2).filter(p => p !== '--complete')
 if (!output || !inputs.length) throw new Error('compile-prices.mjs <output.ts> <price-map.json> ...')
 const records = Object.assign({}, ...inputs.map(p => JSON.parse(readFileSync(p, 'utf8'))))
 const result = {}, incomplete = []
@@ -27,8 +28,12 @@ for (const [id, rows] of Object.entries(records)) {
     }
   }
 }
+const required = [2, 3, 4, 5].flatMap(chapter => Array.from({ length: [0, 0, 8, 10, 12, 12][chapter] }, (_, i) => `r.course.${chapter}.${i + 1}`))
+  .concat(Array.from({ length: 7 }, (_, slot) => [1, 2, 3].map(stage => `r.album.${slot}.${stage}`)).flat())
+const missing = required.filter(id => !result[id])
+if (complete && (missing.length || incomplete.length)) throw new Error(`Incomplete fixed price table: ${JSON.stringify({ missing, incomplete })}`)
 writeFileSync(output, "import type { CostCurve } from '../../core/economy/cost'\n\n" +
   '/** Fixed offline calibration results. Never reads player production or history. */\n' +
   'export const PROJECT_PRICES: Record<string, Record<string, CostCurve>> = {\n' +
   Object.entries(result).map(([id, curves]) => `  ${JSON.stringify(id)}: ${JSON.stringify(curves)},`).join('\n') + '\n}\n')
-console.log(JSON.stringify({ curves: Object.keys(result).length, incomplete }))
+console.log(JSON.stringify({ curves: Object.keys(result).length, incomplete, missing, complete: !missing.length && !incomplete.length }))

@@ -1,0 +1,149 @@
+{
+  "boundary": "Diagnostic only. Partial, training, resumed and source-drift runs cannot certify the current complete campaign.",
+  "source": "data/v3-price-design-iv2.json.gz",
+  "sha256": "b71363b5020468415bc59866fcb6dcc358ac9746bbb093bb76f81dbb3fb07ef7",
+  "economyVersion": 3,
+  "cohort": "skilled",
+  "strategy": {
+    "cohort": "skilled",
+    "decisionSeconds": 30,
+    "evaluationSeconds": 600,
+    "resetPolicy": "growth",
+    "automaticAscend": true,
+    "growthSearch": true,
+    "reforgeSeconds": 180,
+    "reserveResearchSeconds": 900,
+    "amplifierCircles": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "freshSave": false,
+  "priceDesign": true,
+  "priceMap": "F:/temp/codex/sigilwright-v3/v3-price-design-iv2-start-map.json",
+  "tuning": null,
+  "dt": 30,
+  "hours": 83.81666666666666,
+  "termination": "stage_stop",
+  "ending": false,
+  "chapters": [
+    {
+      "ward": 4,
+      "hours": 60.325,
+      "manaRate": "0",
+      "aetherRate": "1.07888350257446e54",
+      "duration": 23.49166666666666
+    },
+    {
+      "ward": 5,
+      "hours": 83.81666666666666,
+      "manaRate": "2.3632169202327318e258",
+      "aetherRate": "0",
+      "duration": 0
+    }
+  ],
+  "sourceDrift": [
+    "src/core/economy/game.ts",
+    "src/content/economy/project-prices.ts",
+    "tools/simulator/growth-search.ts"
+  ],
+  "operationCounts": {
+    "policyDecisions": 2820,
+    "productionDesignChanges": 3,
+    "blueprintChanges": 60,
+    "leyChanges": 1,
+    "manualPurchaseGroups": 19,
+    "automatedLevels": 37880,
+    "automaticSupplyChanges": 90
+  },
+  "valuablePurchases": 275,
+  "maximumGrowthGapSeconds": 3061,
+  "firstReforge": {
+    "method": "reforge",
+    "t": 219661,
+    "ward": 4,
+    "gain": "1.098442552722247e57",
+    "before": "5.19941719493581e181",
+    "crownRate": "6.731776148301308e36",
+    "permanentForce": 21,
+    "permanentCrown": 20,
+    "permanentAether": 21,
+    "target": "u.crown.dust",
+    "after": "1.6556553445866384e118"
+  },
+  "transitions": [
+    {
+      "from": 4,
+      "to": 5,
+      "t": 301740,
+      "before": "2.3632169202327318e208",
+      "after": "2.3632169202327318e258",
+      "referenceBefore": "2.3632169202327318e208",
+      "restoredAfter": "2.3632169202327318e258",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1e50",
+      "previousPeakRatio": "1.6155518219752443e51"
+    }
+  ],
+  "unities": 5,
+  "checkpoints": [
+    {
+      "file": "data/v3-price-design-iv2-start.txt.gz",
+      "sha256": "b4b8d82a9bf124294c0ab4bfe8cca23ed21a924f787e3a0805fe94dea5f92b47",
+      "bytes": 3999554
+    },
+    {
+      "file": "data/v3-price-design-iv2-ward4-middle.txt.gz",
+      "sha256": "d19b9a6ec84a4381c0b733006f40d5de4b0874426327d75e8021388884a6a775",
+      "bytes": 4008039
+    },
+    {
+      "file": "data/v3-price-design-iv2-ward4.txt.gz",
+      "sha256": "d19b9a6ec84a4381c0b733006f40d5de4b0874426327d75e8021388884a6a775",
+      "bytes": 4008039
+    },
+    {
+      "file": "data/v3-price-design-iv2-checkpoint.txt.gz",
+      "sha256": "2641dbaef52039d25d27791b50a3fea991a94feb0eeb80e46355b3d769acace3",
+      "bytes": 5539242
+    },
+    {
+      "file": "data/v3-price-design-iv2-before-ascend.txt.gz",
+      "sha256": "cca69676adbc611e9f43353ac875aee4c8bb5e97dbdcd6797c24d0d6b816a412",
+      "bytes": 4113353
+    },
+    {
+      "file": "data/v3-price-design-iv2-before-unify.txt.gz",
+      "sha256": "af5c51894ea408995a44a5f18d824286e872b4e626b3b6f515eaaccf6d87119b",
+      "bytes": 4113332
+    },
+    {
+      "file": "data/v3-price-design-iv2-before-reforge.txt.gz",
+      "sha256": "f58e291420d5a932676f3f1a7a8e555fc3af8c946e334ec9581a110558e1e59a",
+      "bytes": 4112897
+    },
+    {
+      "file": "data/v3-price-design-iv2-ward4-late.txt.gz",
+      "sha256": "7217f9ddef80cc8a40b87459905d6abc3c493199d1e1d457dfd5d90cad3bb68a",
+      "bytes": 5067583
+    },
+    {
+      "file": "data/v3-price-design-iv2-before-ward5.txt.gz",
+      "sha256": "f8d42fdb135a5ece5ce08de15e0fed24054a51319c5b7e8a207b213e3f5845f6",
+      "bytes": 5539242
+    },
+    {
+      "file": "data/v3-price-design-iv2-ward5.txt.gz",
+      "sha256": "2641dbaef52039d25d27791b50a3fea991a94feb0eeb80e46355b3d769acace3",
+      "bytes": 5539242
+    },
+    {
+      "file": "data/v3-price-design-iv2-final.txt.gz",
+      "sha256": "2641dbaef52039d25d27791b50a3fea991a94feb0eeb80e46355b3d769acace3",
+      "bytes": 5539242
+    }
+  ]
+}

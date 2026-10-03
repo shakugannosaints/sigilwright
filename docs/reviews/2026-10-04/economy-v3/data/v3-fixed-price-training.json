@@ -1,0 +1,1404 @@
+{
+  "boundary": "Offline pricing training; not fixed-price new-save acceptance",
+  "chapter4EntryHours": 43.30833333333333,
+  "chapter4ExitHours": 83.81666666666666,
+  "chapter4Hours": 40.50833333333333,
+  "continuationHours": 23.49166666666666,
+  "firstProgressSha256": "eff6c388681dfe7f6b3f3d0d290ffb8c8ffbed47e7aad99ad3650bf09bd10891",
+  "fixedPrices": {
+    "r.course.2.1": [
+      {
+        "insight": "1.571303232603922e26"
+      },
+      {
+        "insight": "1.4060031667511954e28"
+      },
+      {
+        "insight": "1.5665393395434735e30"
+      },
+      {
+        "insight": "1.4724930978596382e34"
+      },
+      {
+        "insight": "2.9256212951737535e36"
+      },
+      {
+        "insight": "1.6789979934940615e37"
+      },
+      {
+        "insight": "3.9890481643030347e37"
+      },
+      {
+        "insight": "5.3593565863739405e37"
+      },
+      {
+        "insight": "8.034239684623264e37"
+      },
+      {
+        "insight": "2.9361924173418554e38"
+      },
+      {
+        "insight": "3.201940535704415e38"
+      },
+      {
+        "insight": "3.8895341823715537e38"
+      },
+      {
+        "insight": "7.76644156376998e38"
+      },
+      {
+        "insight": "8.46936458058409e38"
+      },
+      {
+        "insight": "9.860119859716333e38"
+      },
+      {
+        "insight": "1.4859165249952755e39"
+      }
+    ],
+    "r.course.2.2": [
+      {
+        "insight": "1.9137538418046094e39"
+      },
+      {
+        "insight": "2.29565969919635e39"
+      },
+      {
+        "insight": "5.068682508405308e39"
+      },
+      {
+        "insight": "5.528258428427794e39"
+      },
+      {
+        "insight": "8.424039229228482e39"
+      },
+      {
+        "insight": "1.0289636139801597e40"
+      },
+      {
+        "insight": "1.2343020554441893e40"
+      },
+      {
+        "insight": "1.3460159359065211e40"
+      },
+      {
+        "insight": "1.5586749693772521e40"
+      },
+      {
+        "insight": "1.6997471068176633e40"
+      },
+      {
+        "insight": "1.8535873635600462e40"
+      },
+      {
+        "insight": "2.8707434722341922e40"
+      },
+      {
+        "insight": "3.5062361095660357e40"
+      },
+      {
+        "insight": "4.3971142285367355e40"
+      },
+      {
+        "insight": "4.8528592009766465e40"
+      },
+      {
+        "insight": "5.29208048420082e40"
+      }
+    ],
+    "r.course.2.3": [
+      {
+        "insight": "6.631845102722976e40"
+      },
+      {
+        "insight": "7.232078366357566e40"
+      },
+      {
+        "insight": "7.886637381753986e40"
+      },
+      {
+        "insight": "8.600439049529674e40"
+      },
+      {
+        "insight": "1.0887476634772892e41"
+      },
+      {
+        "insight": "1.1872877459432254e41"
+      },
+      {
+        "insight": "1.8429820305949691e41"
+      },
+      {
+        "insight": "2.0097861555269487e41"
+      },
+      {
+        "insight": "2.3141876196684303e41"
+      },
+      {
+        "insight": "2.5236394940866504e41"
+      },
+      {
+        "insight": "2.7520483827609086e41"
+      },
+      {
+        "insight": "3.001130042069663e41"
+      },
+      {
+        "insight": "3.600031069372078e41"
+      },
+      {
+        "insight": "3.926194050558585e41"
+      },
+      {
+        "insight": "4.795330368727925e41"
+      },
+      {
+        "insight": "5.22966004422635e41"
+      }
+    ],
+    "r.course.2.4": [
+      {
+        "insight": "5.9523348789647175e41"
+      },
+      {
+        "insight": "6.491067212924198e41"
+      },
+      {
+        "insight": "1.0168359016958277e42"
+      },
+      {
+        "insight": "1.1088674136509409e42"
+      },
+      {
+        "insight": "1.2234547066055563e42"
+      },
+      {
+        "insight": "1.3341868181190524e42"
+      },
+      {
+        "insight": "1.4549410419788944e42"
+      },
+      {
+        "insight": "1.5866244568500185e42"
+      },
+      {
+        "insight": "2.0157654375066647e42"
+      },
+      {
+        "insight": "2.198207796840438e42"
+      },
+      {
+        "insight": "2.397162600459538e42"
+      },
+      {
+        "insight": "3.7956541816143172e42"
+      },
+      {
+        "insight": "4.139190235573667e42"
+      },
+      {
+        "insight": "5.190891802695415e42"
+      },
+      {
+        "insight": "5.6607076502680025e42"
+      },
+      {
+        "insight": "6.244825063404562e42"
+      }
+    ],
+    "r.course.2.5": [
+      {
+        "insight": "7.771350243825993e42"
+      },
+      {
+        "insight": "8.47471753414235e42"
+      },
+      {
+        "insight": "9.241745003136003e42"
+      },
+      {
+        "insight": "1.00781943892404e43"
+      },
+      {
+        "insight": "1.230919078230261e43"
+      },
+      {
+        "insight": "1.342326773095302e43"
+      },
+      {
+        "insight": "1.4638177258240175e43"
+      },
+      {
+        "insight": "1.6146528773755677e43"
+      },
+      {
+        "insight": "1.8691897372935213e43"
+      },
+      {
+        "insight": "2.9566014132608736e43"
+      },
+      {
+        "insight": "3.224196703570038e43"
+      },
+      {
+        "insight": "3.5160114368769313e43"
+      },
+      {
+        "insight": "3.8342376600537458e43"
+      },
+      {
+        "insight": "4.599392398881452e43"
+      },
+      {
+        "insight": "5.015672976542073e43"
+      },
+      {
+        "insight": "5.469630165439345e43"
+      }
+    ],
+    "r.course.2.6": [
+      {
+        "insight": "6.924589863057696e43"
+      },
+      {
+        "insight": "7.551318791199937e43"
+      },
+      {
+        "insight": "8.23477153362393e43"
+      },
+      {
+        "insight": "9.082475070457491e43"
+      },
+      {
+        "insight": "9.904509296073245e43"
+      },
+      {
+        "insight": "1.5801020119173201e44"
+      },
+      {
+        "insight": "1.723113462395783e44"
+      },
+      {
+        "insight": "1.8790685550022221e44"
+      },
+      {
+        "insight": "2.11946457096276e44"
+      },
+      {
+        "insight": "2.3112925037449616e44"
+      },
+      {
+        "insight": "2.520482347785104e44"
+      },
+      {
+        "insight": "3.0234660393365353e44"
+      },
+      {
+        "insight": "3.297113095347319e44"
+      },
+      {
+        "insight": "3.635926509385738e44"
+      },
+      {
+        "insight": "3.9650059738877133e44"
+      },
+      {
+        "insight": "4.3238696745885274e44"
+      }
+    ],
+    "r.course.2.7": [
+      {
+        "insight": "1.0923405397583497e45"
+      },
+      {
+        "insight": "1.1924644767057564e45"
+      },
+      {
+        "insight": "1.4954504926926597e45"
+      },
+      {
+        "insight": "2.3968195535235655e45"
+      },
+      {
+        "insight": "2.6137502569206745e45"
+      },
+      {
+        "insight": "2.8503148664278695e45"
+      },
+      {
+        "insight": "3.1082904023702564e45"
+      },
+      {
+        "insight": "3.389614719154053e45"
+      },
+      {
+        "insight": "3.864411635680392e45"
+      },
+      {
+        "insight": "4.214170770911029e45"
+      },
+      {
+        "insight": "5.14705610994448e45"
+      },
+      {
+        "insight": "5.61290448835637e45"
+      },
+      {
+        "insight": "6.1209157472642035e45"
+      },
+      {
+        "insight": "7.342396548722579e45"
+      },
+      {
+        "insight": "8.006940212676607e45"
+      },
+      {
+        "insight": "1.2896545110714859e46"
+      }
+    ],
+    "r.course.2.8": [
+      {
+        "insight": "1.4667921376224922e46"
+      },
+      {
+        "insight": "1.5995481682899175e46"
+      },
+      {
+        "insight": "1.7443196462906896e46"
+      },
+      {
+        "insight": "3.846194587952438e46"
+      },
+      {
+        "insight": "4.697621532236974e46"
+      },
+      {
+        "insight": "7.569672407876865e46"
+      },
+      {
+        "insight": "9.080264923985824e46"
+      },
+      {
+        "insight": "1.0010028444352783e47"
+      },
+      {
+        "insight": "1.1261743215287532e47"
+      },
+      {
+        "insight": "1.2281018059561857e47"
+      },
+      {
+        "insight": "1.4999650578028236e47"
+      },
+      {
+        "insight": "1.635723494261656e47"
+      },
+      {
+        "insight": "2.645539766600685e47"
+      },
+      {
+        "insight": "2.884981572551559e47"
+      },
+      {
+        "insight": "3.4607041848105644e47"
+      },
+      {
+        "insight": "3.77392467400303e47"
+      }
+    ],
+    "r.course.3.1": [
+      {
+        "insight": "2.7994191305157425e82",
+        "aether": "7.182721271971615e26"
+      },
+      {
+        "insight": "5.114430839248464e86",
+        "aether": "1.5434053242092718e30"
+      },
+      {
+        "insight": "3.967229909772603e90",
+        "aether": "1.3082943484350888e33"
+      },
+      {
+        "insight": "9.658701731681846e92",
+        "aether": "1.6133543695921335e33"
+      },
+      {
+        "insight": "5.1533372091574225e95",
+        "aether": "5.432787151023821e33"
+      },
+      {
+        "insight": "9.998431631634366e96",
+        "aether": "6.098097393567075e33"
+      }
+    ],
+    "r.course.3.2": [
+      {
+        "insight": "4.524234737125045e98",
+        "aether": "3.3547277241151368e37"
+      },
+      {
+        "insight": "8.044834398089822e99",
+        "aether": "3.765554552730538e37"
+      },
+      {
+        "insight": "1.8814216884552903e100",
+        "aether": "4.2266920762785585e37"
+      },
+      {
+        "insight": "3.1450500738477394e101",
+        "aether": "5.255935254752793e37"
+      },
+      {
+        "insight": "1.111694903802e102",
+        "aether": "5.899587851831298e37"
+      },
+      {
+        "insight": "3.7650260478534934e102",
+        "aether": "6.622063464347581e37"
+      }
+    ],
+    "r.course.3.3": [
+      {
+        "insight": "7.233660270271171e102",
+        "aether": "8.22605930930828e37"
+      },
+      {
+        "insight": "1.0025224926533045e103",
+        "aether": "9.233439381840608e37"
+      },
+      {
+        "insight": "2.1509500497169936e103",
+        "aether": "1.0364185281481126e38"
+      },
+      {
+        "insight": "2.755586574369608e103",
+        "aether": "1.2861505781755391e38"
+      },
+      {
+        "insight": "5.204146588370125e103",
+        "aether": "1.4436552124132078e38"
+      },
+      {
+        "insight": "2.622725533370388e104",
+        "aether": "1.6204481867778147e38"
+      }
+    ],
+    "r.course.3.4": [
+      {
+        "insight": "4.11219989393009e104",
+        "aether": "2.0089019023513495e38"
+      },
+      {
+        "insight": "5.259159504997191e104",
+        "aether": "2.2549161441659042e38"
+      },
+      {
+        "insight": "9.849863243680863e104",
+        "aether": "2.5310577939463066e38"
+      },
+      {
+        "insight": "1.5040637284209724e105",
+        "aether": "3.1347368994817164e38"
+      },
+      {
+        "insight": "2.084501707003017e105",
+        "aether": "3.5186232011032397e38"
+      },
+      {
+        "insight": "2.941520733594949e105",
+        "aether": "3.9495210055391823e38"
+      }
+    ],
+    "r.course.3.5": [
+      {
+        "insight": "4.331722175136231e105",
+        "aether": "4.886829511033361e38"
+      },
+      {
+        "insight": "8.184938378961721e105",
+        "aether": "5.485280662693228e38"
+      },
+      {
+        "insight": "1.0312484220731981e106",
+        "aether": "6.157019368198369e38"
+      },
+      {
+        "insight": "1.3119839641648916e106",
+        "aether": "7.611058120503055e38"
+      },
+      {
+        "insight": "2.129059123085639e106",
+        "aether": "8.543123887741594e38"
+      },
+      {
+        "insight": "2.950691046211006e106",
+        "aether": "9.589332337995058e38"
+      }
+    ],
+    "r.course.3.6": [
+      {
+        "insight": "4.343483395393167e106",
+        "aether": "1.1843019659912837e39"
+      },
+      {
+        "insight": "8.206044567760024e106",
+        "aether": "1.3293340105634008e39"
+      },
+      {
+        "insight": "1.0338968287296106e107",
+        "aether": "1.4921269763842924e39"
+      },
+      {
+        "insight": "1.5780901468818105e107",
+        "aether": "1.8411408100852729e39"
+      },
+      {
+        "insight": "2.2268612740506453e107",
+        "aether": "2.066610684914305e39"
+      },
+      {
+        "insight": "2.8056693943721545e107",
+        "aether": "2.3196920624469217e39"
+      }
+    ],
+    "r.course.3.7": [
+      {
+        "insight": "3.5909698071966436e107",
+        "aether": "2.8597368331583923e39"
+      },
+      {
+        "insight": "4.976772294586483e107",
+        "aether": "3.2099460633726937e39"
+      },
+      {
+        "insight": "6.270340174482983e107",
+        "aether": "3.6030426332559418e39"
+      },
+      {
+        "insight": "1.1958414121529075e108",
+        "aether": "4.43799497702864e39"
+      },
+      {
+        "insight": "1.5066657675074262e108",
+        "aether": "4.9814809323022216e39"
+      },
+      {
+        "insight": "1.89827991563858e108",
+        "aether": "5.591523290886068e39"
+      }
+    ],
+    "r.course.3.8": [
+      {
+        "insight": "2.7035498917706486e108",
+        "aether": "6.881390142914247e39"
+      },
+      {
+        "insight": "3.4276824332907343e108",
+        "aether": "7.724099275031371e39"
+      },
+      {
+        "insight": "4.318609250057923e108",
+        "aether": "8.670008293596702e39"
+      },
+      {
+        "insight": "6.040299787308133e108",
+        "aether": "1.0661074229570071e40"
+      },
+      {
+        "insight": "7.610339931847802e108",
+        "aether": "1.1966651216901558e40"
+      },
+      {
+        "insight": "1.653701800260499e109",
+        "aether": "1.3432111836327028e40"
+      }
+    ],
+    "r.course.3.9": [
+      {
+        "insight": "8.410041622007785e109",
+        "aether": "1.6503184514468539e40"
+      },
+      {
+        "insight": "1.7879168708096558e110",
+        "aether": "1.852419829373768e40"
+      },
+      {
+        "insight": "3.178205364958549e110",
+        "aether": "2.07927095600779e40"
+      },
+      {
+        "insight": "8.232143431018775e110",
+        "aether": "2.5526011394161907e40"
+      },
+      {
+        "insight": "1.161647288983325e111",
+        "aether": "2.8651979034659525e40"
+      },
+      {
+        "insight": "2.4280343071727515e111",
+        "aether": "3.216075907536079e40"
+      }
+    ],
+    "r.course.3.10": [
+      {
+        "insight": "3.426664481058223e111",
+        "aether": "3.9450527988577284e40"
+      },
+      {
+        "insight": "4.343976875492643e111",
+        "aether": "4.428172045294495e40"
+      },
+      {
+        "insight": "6.129836054372482e111",
+        "aether": "4.970455064227511e40"
+      },
+      {
+        "insight": "7.86649243613347e111",
+        "aether": "6.09232996175176e40"
+      },
+      {
+        "insight": "1.3947382441734812e112",
+        "aether": "6.83840916784437e40"
+      },
+      {
+        "insight": "1.7572600729275463e112",
+        "aether": "7.675854761716228e40"
+      }
+    ],
+    "r.course.4.1": [
+      {
+        "insight": "4.310531967144206e147",
+        "aether": "3.406301910138425e42"
+      },
+      {
+        "insight": "3.6853838797959164e158",
+        "aether": "1.2772790257083537e43"
+      },
+      {
+        "insight": "2.250213434191798e167",
+        "aether": "6.171240085317012e46"
+      },
+      {
+        "insight": "1.3083590880748033e170",
+        "aether": "7.952097233971981e46"
+      },
+      {
+        "insight": "1.3436893321957022e174",
+        "aether": "7.140741879679516e47"
+      },
+      {
+        "insight": "1.5481568850688716e177",
+        "aether": "8.015211756713505e47"
+      }
+    ],
+    "r.course.4.2": [
+      {
+        "insight": "3.2692125404525694e180",
+        "aether": "7.779451358649016e48"
+      },
+      {
+        "insight": "3.188913759298309e183",
+        "aether": "2.1222489297140155e53"
+      },
+      {
+        "insight": "6.873164414077295e184",
+        "aether": "4.764287761338442e53"
+      },
+      {
+        "insight": "1.069106355408335e188",
+        "aether": "2.3198577654950987e54"
+      },
+      {
+        "insight": "9.660075684646014e189",
+        "aether": "2.6039522992440056e54"
+      },
+      {
+        "insight": "1.210154407450803e192",
+        "aether": "5.845675263018593e54"
+      }
+    ],
+    "r.course.4.3": [
+      {
+        "insight": "5.4155760859638775e192",
+        "aether": "7.11180988398234e54"
+      },
+      {
+        "insight": "1.559576006412337e193",
+        "aether": "7.982736689561575e54"
+      },
+      {
+        "insight": "2.200735756116589e193",
+        "aether": "8.960318975679572e54"
+      },
+      {
+        "insight": "3.5341124190101327e193",
+        "aether": "1.0894686610504212e55"
+      },
+      {
+        "insight": "7.124324207049525e194",
+        "aether": "2.4457744497030256e55"
+      },
+      {
+        "insight": "1.81525792370644e195",
+        "aether": "2.7452889985164473e55"
+      }
+    ],
+    "r.course.4.4": [
+      {
+        "insight": "3.3505850607732652e195",
+        "aether": "3.336021408217853e55"
+      },
+      {
+        "insight": "7.11760166771888e195",
+        "aether": "3.7445574230720893e55"
+      },
+      {
+        "insight": "3.5870464663702717e196",
+        "aether": "8.40624719022704e55"
+      },
+      {
+        "insight": "5.00978619353835e196",
+        "aether": "1.020930062665721e56"
+      },
+      {
+        "insight": "6.339378276715003e196",
+        "aether": "1.1459552493203693e56"
+      },
+      {
+        "insight": "1.1972429111715084e197",
+        "aether": "1.286291276423048e56"
+      }
+    ],
+    "r.course.4.5": [
+      {
+        "insight": "1.7016479900149806e197",
+        "aether": "1.5613121857732473e56"
+      },
+      {
+        "insight": "2.1439421221311283e197",
+        "aether": "1.7525136740934044e56"
+      },
+      {
+        "insight": "2.701197809429235e197",
+        "aether": "1.9671300883130463e56"
+      },
+      {
+        "insight": "3.4277232452120754e197",
+        "aether": "2.38640161117107e56"
+      },
+      {
+        "insight": "4.318660669856849e197",
+        "aether": "2.678645240563838e56"
+      },
+      {
+        "insight": "8.705874376488994e198",
+        "aether": "6.013355246834813e56"
+      }
+    ],
+    "r.course.4.6": [
+      {
+        "insight": "4.09839504253973e199",
+        "aether": "7.291060578508804e56"
+      },
+      {
+        "insight": "1.2446265180819165e200",
+        "aether": "8.183938791300626e56"
+      },
+      {
+        "insight": "2.937853286309338e200",
+        "aether": "9.186160698921734e56"
+      },
+      {
+        "insight": "5.589429894225802e200",
+        "aether": "1.113203524509589e57"
+      },
+      {
+        "insight": "7.042240380646609e200",
+        "aether": "1.2495287083062332e57"
+      },
+      {
+        "insight": "8.912416925870888e200",
+        "aether": "1.40254855334681e57"
+      }
+    ],
+    "r.course.4.7": [
+      {
+        "insight": "1.2664375592046926e201",
+        "aether": "1.6987456377955021e57"
+      },
+      {
+        "insight": "3.828297306845139e202",
+        "aether": "3.813555016313062e57"
+      },
+      {
+        "insight": "5.305687598365326e202",
+        "aether": "4.280570774951338e57"
+      },
+      {
+        "insight": "6.759846849999743e202",
+        "aether": "5.181854429130945e57"
+      },
+      {
+        "insight": "3.8155592564902e203",
+        "aether": "1.163286987312651e58"
+      },
+      {
+        "insight": "7.93034344303694e203",
+        "aether": "1.3057454945505838e58"
+      }
+    ],
+    "r.course.4.8": [
+      {
+        "insight": "1.5364749426268733e204",
+        "aether": "1.5798586586129206e58"
+      },
+      {
+        "insight": "7.131924134448604e204",
+        "aether": "1.773331385985938e58"
+      },
+      {
+        "insight": "9.88422747756945e204",
+        "aether": "1.9904971798450537e58"
+      },
+      {
+        "insight": "1.2895161210590174e205",
+        "aether": "2.4071351281471163e58"
+      },
+      {
+        "insight": "1.6246885051011124e205",
+        "aether": "2.7019178264974277e58"
+      },
+      {
+        "insight": "2.055652887976619e205",
+        "aether": "3.032800217893978e58"
+      }
+    ],
+    "r.course.4.9": [
+      {
+        "insight": "3.005715350926531e205",
+        "aether": "3.6657672248162e58"
+      },
+      {
+        "insight": "3.0295712324997273e206",
+        "aether": "4.114684587792513e58"
+      },
+      {
+        "insight": "2.355629936383573e207",
+        "aether": "4.618577290560693e58"
+      },
+      {
+        "insight": "3.5048599923207737e207",
+        "aether": "5.579745447028974e58"
+      },
+      {
+        "insight": "6.28767431288587e207",
+        "aether": "6.263052503516971e58"
+      },
+      {
+        "insight": "8.714170543856326e207",
+        "aether": "7.03003874176673e58"
+      }
+    ],
+    "r.course.4.10": [
+      {
+        "insight": "1.1116821185780543e208",
+        "aether": "8.488908112010447e58"
+      },
+      {
+        "insight": "1.4065167091394137e208",
+        "aether": "9.528477187317195e58"
+      },
+      {
+        "insight": "1.7721000088735734e208",
+        "aether": "1.0695354020945425e59"
+      },
+      {
+        "insight": "2.261141995643697e208",
+        "aether": "1.290862605115237e59"
+      },
+      {
+        "insight": "1.1395441588450939e209",
+        "aether": "2.8978885676472133e59"
+      },
+      {
+        "insight": "2.3176088483262958e209",
+        "aether": "3.252769937413677e59"
+      }
+    ],
+    "r.course.4.11": [
+      {
+        "insight": "1.2989262606326122e210",
+        "aether": "3.9240242887138703e59"
+      },
+      {
+        "insight": "1.9720704056621736e210",
+        "aether": "4.4045683407254534e59"
+      },
+      {
+        "insight": "4.663624321724208e210",
+        "aether": "4.943960801649255e59"
+      },
+      {
+        "insight": "5.932757842143935e210",
+        "aether": "5.961417405035262e59"
+      },
+      {
+        "insight": "8.222287138170525e210",
+        "aether": "6.691464791282955e59"
+      },
+      {
+        "insight": "4.143773057464279e211",
+        "aether": "1.5021830551627362e60"
+      }
+    ],
+    "r.course.4.12": [
+      {
+        "insight": "5.293893308083442e211",
+        "aether": "1.8104902117779202e60"
+      },
+      {
+        "insight": "1.1108573473761088e212",
+        "aether": "2.032206551556359e60"
+      },
+      {
+        "insight": "1.39959255538951e212",
+        "aether": "2.2810747284476536e60"
+      },
+      {
+        "insight": "1.9580510175186738e212",
+        "aether": "2.7479842014915365e60"
+      },
+      {
+        "insight": "2.4922475456833477e212",
+        "aether": "3.0845079755279534e60"
+      },
+      {
+        "insight": "6.306128671651396e212",
+        "aether": "3.4622431402377796e60"
+      }
+    ]
+  },
+  "unities": [
+    {
+      "method": "unify",
+      "t": 156330,
+      "ward": 4,
+      "gain": "8.180281176656912e26",
+      "before": "0",
+      "crownRate": "3.2362785197756017e37",
+      "permanentForce": 0,
+      "permanentCrown": 0,
+      "permanentAether": 0,
+      "target": "u.law.force",
+      "beforeCrownRate": "2.926113108410861e40",
+      "requiredGrowthCost": "1e18",
+      "growthFunded": true,
+      "referenceBefore": "3.236379289007974e153",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 155940,
+      "after": "0",
+      "cycle": 1,
+      "unitySerial": 1,
+      "recovery": 2.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "4.66171083053841e153",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 31.5,
+      "fixedRecoveredRate": "2.121714828414892e158",
+      "fixedCrownRate": "2.397275628675161e44",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 157680,
+      "ward": 4,
+      "gain": "7.9968754943857725e31",
+      "before": "0",
+      "crownRate": "1.6951032953687006e45",
+      "permanentForce": 6,
+      "permanentCrown": 7,
+      "permanentAether": 7,
+      "target": "u.law.force",
+      "beforeCrownRate": "6.855718414796114e40",
+      "requiredGrowthCost": "1.2761445495162795e27",
+      "growthFunded": true,
+      "referenceBefore": "3.464711428194668e140",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 156360,
+      "after": "0",
+      "cycle": 2,
+      "unitySerial": 2,
+      "recovery": 2.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "1.637400999681319e159",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 4.5,
+      "fixedRecoveredRate": "1.3858845712778676e141",
+      "fixedCrownRate": "9.69544996201564e40",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 159210,
+      "ward": 4,
+      "gain": "1.3918005628209644e37",
+      "before": "0",
+      "crownRate": "1.0584572802050616e49",
+      "permanentForce": 10,
+      "permanentCrown": 10,
+      "permanentAether": 10,
+      "target": "u.law.force",
+      "beforeCrownRate": "7.026437088264256e50",
+      "requiredGrowthCost": "1.8901652876112014e33",
+      "growthFunded": true,
+      "referenceBefore": "1.4241507159508413e172",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 157890,
+      "after": "0",
+      "cycle": 3,
+      "unitySerial": 3,
+      "recovery": 3,
+      "overlappingCycles": 0,
+      "recoveredRate": "5.696602863803367e172",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "5.696602863803367e172",
+      "fixedCrownRate": "9.936882625384632e50",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 159510,
+      "ward": 4,
+      "gain": "2.270872598173318e38",
+      "before": "3.225293637124131e178",
+      "crownRate": "9.777234985312072e52",
+      "permanentForce": 13,
+      "permanentCrown": 13,
+      "permanentAether": 13,
+      "target": "u.law.aether",
+      "beforeCrownRate": "5.873400123274286e53",
+      "requiredGrowthCost": "1.0867532914342877e38",
+      "growthFunded": true,
+      "referenceBefore": "3.225293637124131e178",
+      "referenceMode": "current-configuration",
+      "referenceTime": 159510,
+      "after": "1.5334966842394278e82",
+      "cycle": 4,
+      "unitySerial": 4,
+      "recovery": 3,
+      "overlappingCycles": 0,
+      "recoveredRate": "1.47763703723273e179",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "1.2901174548496528e179",
+      "fixedCrownRate": "8.306242111578303e53",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 160290,
+      "ward": 4,
+      "gain": "2.2171158323215883e41",
+      "before": "0",
+      "crownRate": "2.134279809405184e53",
+      "permanentForce": 14,
+      "permanentCrown": 14,
+      "permanentAether": 14,
+      "target": "u.law.force",
+      "beforeCrownRate": "1.7556802707135872e55",
+      "requiredGrowthCost": "3.3658882771274046e39",
+      "growthFunded": true,
+      "referenceBefore": "6.286843870730738e180",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 159600,
+      "after": "0",
+      "cycle": 5,
+      "unitySerial": 5,
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "2.5147375482922962e181",
+      "fixedCrownRate": "2.4829068500340226e55",
+      "fixedOverlappingCycles": 0,
+      "recovery": 348.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "1.0058950193169187e182",
+      "fixedBuildPermanentGain": "16",
+      "permanentCrownGain": "4"
+    },
+    {
+      "method": "unify",
+      "t": 162150,
+      "ward": 4,
+      "gain": "2.340173349428862e43",
+      "before": "0",
+      "crownRate": "2.0118287566020325e55",
+      "permanentForce": 16,
+      "permanentCrown": 16,
+      "permanentAether": 16,
+      "target": "u.law.force",
+      "beforeCrownRate": "2.34437750696846e57",
+      "requiredGrowthCost": "4.812820374558465e42",
+      "growthFunded": true,
+      "referenceBefore": "4.879790705396027e185",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 162120,
+      "after": "0",
+      "cycle": 6,
+      "unitySerial": 6,
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "1.9519162821584113e186",
+      "fixedCrownRate": "3.3154504656772215e57",
+      "fixedOverlappingCycles": 0,
+      "recovery": 666.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "1.9519162821584113e186",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "2"
+    },
+    {
+      "method": "unify",
+      "t": 172380,
+      "ward": 4,
+      "gain": "1.2873055690988544e45",
+      "before": "4.220788213152516e188",
+      "crownRate": "8.443821167401415e58",
+      "permanentForce": 17,
+      "permanentCrown": 17,
+      "permanentAether": 17,
+      "target": "u.law.aether",
+      "beforeCrownRate": "5.085523068200475e58",
+      "requiredGrowthCost": "2.221932582348934e44",
+      "growthFunded": true,
+      "referenceBefore": "4.220788213152516e188",
+      "referenceMode": "current-configuration",
+      "referenceTime": 172380,
+      "after": "2.4939433874182195e85",
+      "cycle": 7,
+      "unitySerial": 7,
+      "recovery": 2.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "1.6883152852610066e189",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 2.5,
+      "fixedRecoveredRate": "1.6883152852610066e189",
+      "fixedCrownRate": "7.192015694810346e58",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 180060,
+      "ward": 4,
+      "gain": "8.037504955103737e45",
+      "before": "0",
+      "crownRate": "9.895920274714184e57",
+      "permanentForce": 18,
+      "permanentCrown": 18,
+      "permanentAether": 18,
+      "target": "u.law.force",
+      "beforeCrownRate": "5.269496333742828e59",
+      "requiredGrowthCost": "7.206088802754285e45",
+      "growthFunded": true,
+      "referenceBefore": "1.9005859216743317e190",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 178740,
+      "after": "0",
+      "cycle": 8,
+      "unitySerial": 8,
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "7.602343686697329e190",
+      "fixedCrownRate": "7.452193182054409e59",
+      "fixedOverlappingCycles": 0,
+      "recovery": 666.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "7.602343686697329e190",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1"
+    },
+    {
+      "method": "unify",
+      "t": 202470,
+      "ward": 4,
+      "gain": "4.6488324023323395e47",
+      "before": "0",
+      "crownRate": "1.4731927721909688e58",
+      "permanentForce": 19,
+      "permanentCrown": 18,
+      "permanentAether": 19,
+      "target": "u.law.force",
+      "beforeCrownRate": "2.1395619762218567e60",
+      "requiredGrowthCost": "2.8369363243933794e47",
+      "growthFunded": true,
+      "referenceBefore": "5.165478588409054e192",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 202440,
+      "after": "0",
+      "cycle": 9,
+      "unitySerial": 9,
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "2.066191435363622e193",
+      "fixedCrownRate": "3.0257975643107318e60",
+      "fixedOverlappingCycles": 0,
+      "recovery": 666.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "2.066191435363622e193",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "4"
+    },
+    {
+      "method": "unify",
+      "t": 219660,
+      "ward": 4,
+      "gain": "6.127986063328029e49",
+      "before": "1.3531025442493325e196",
+      "crownRate": "2.0331681250531424e62",
+      "permanentForce": 20,
+      "permanentCrown": 20,
+      "permanentAether": 20,
+      "target": "u.law.aether",
+      "beforeCrownRate": "1.2245313108085563e62",
+      "requiredGrowthCost": "1.3557537440150638e49",
+      "growthFunded": true,
+      "referenceBefore": "1.3531025442493325e196",
+      "referenceMode": "current-configuration",
+      "referenceTime": 219660,
+      "after": "2.104681011924296e89",
+      "cycle": 1,
+      "unitySerial": 10,
+      "recovery": 2.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "5.412410176997332e196",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 2.5,
+      "fixedRecoveredRate": "5.412410176997332e196",
+      "fixedCrownRate": "1.7317487872959643e62",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 225540,
+      "ward": 4,
+      "gain": "5.36165915251109e50",
+      "before": "0",
+      "crownRate": "5.7927339565374245e60",
+      "permanentForce": 21,
+      "permanentCrown": 21,
+      "permanentAether": 21,
+      "target": "u.law.force",
+      "beforeCrownRate": "9.385991319392822e62",
+      "requiredGrowthCost": "4.5514475746017435e50",
+      "growthFunded": true,
+      "referenceBefore": "1.824449138896594e197",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 225510,
+      "after": "0",
+      "cycle": 2,
+      "unitySerial": 11,
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "7.297796555586378e197",
+      "fixedCrownRate": "1.3273796220201906e63",
+      "fixedOverlappingCycles": 0,
+      "recovery": 666.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "7.297796555586378e197",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1"
+    },
+    {
+      "method": "unify",
+      "t": 248760,
+      "ward": 4,
+      "gain": "2.2027613687746777e52",
+      "before": "0",
+      "crownRate": "3.6191882953305137e62",
+      "permanentForce": 22,
+      "permanentCrown": 21,
+      "permanentAether": 22,
+      "target": "u.law.force",
+      "beforeCrownRate": "7.300614133893524e63",
+      "requiredGrowthCost": "1.8548104029891503e52",
+      "growthFunded": true,
+      "referenceBefore": "6.678035869815348e200",
+      "referenceMode": "last-mana-configuration",
+      "referenceTime": 247440,
+      "after": "0",
+      "cycle": 3,
+      "unitySerial": 12,
+      "recovery": 3,
+      "overlappingCycles": 0,
+      "recoveredRate": "2.67121434792614e201",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 3,
+      "fixedRecoveredRate": "2.67121434792614e201",
+      "fixedCrownRate": "1.032462752180493e64",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 268110,
+      "ward": 4,
+      "gain": "8.51539433069386e53",
+      "before": "5.642079336536614e202",
+      "crownRate": "2.361467633266512e63",
+      "permanentForce": 23,
+      "permanentCrown": 22,
+      "permanentAether": 22,
+      "target": "u.law.aether",
+      "beforeCrownRate": "8.853540871898053e64",
+      "requiredGrowthCost": "7.683363952464632e53",
+      "growthFunded": true,
+      "referenceBefore": "5.642079336536614e202",
+      "referenceMode": "current-configuration",
+      "referenceTime": 268110,
+      "after": "4.199748792571936e93",
+      "cycle": 4,
+      "unitySerial": 13,
+      "recovery": 2.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "2.2568317346146465e203",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 2.5,
+      "fixedRecoveredRate": "2.2568317346146465e203",
+      "fixedCrownRate": "1.2520797576062743e65",
+      "fixedOverlappingCycles": 0
+    },
+    {
+      "method": "unify",
+      "t": 282930,
+      "ward": 4,
+      "gain": "3.281901450069273e55",
+      "before": "2.107049736217711e205",
+      "crownRate": "2.0796260848419665e64",
+      "permanentForce": 24,
+      "permanentCrown": 23,
+      "permanentAether": 23,
+      "target": "u.law.aether",
+      "beforeCrownRate": "7.784054926651957e65",
+      "requiredGrowthCost": "3.203888408659969e55",
+      "growthFunded": true,
+      "referenceBefore": "2.107049736217711e205",
+      "referenceMode": "current-configuration",
+      "referenceTime": 282930,
+      "after": "8.468412127893824e94",
+      "cycle": 5,
+      "unitySerial": 14,
+      "recovery": 2.5,
+      "overlappingCycles": 0,
+      "recoveredRate": "8.428198944870847e205",
+      "fixedBuildPermanentGain": "4",
+      "permanentCrownGain": "1",
+      "fixedRecovery": 2.5,
+      "fixedRecoveredRate": "8.428198944870847e205",
+      "fixedCrownRate": "1.1008316047528306e66",
+      "fixedOverlappingCycles": 0
+    }
+  ]
+}
