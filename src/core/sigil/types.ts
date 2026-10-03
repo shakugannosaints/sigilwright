@@ -177,6 +177,8 @@ export interface Features {
   ctx?: AnalyzeContext
   /** Recursive active geometry, independent of rule mastery and reward caps. */
   geometry?: SymmetryGeometry
+  /** Temporary fingerprints within one pure named-detection pass; removed before returning. */
+  detectionKeys?: Map<object, string>
 }
 
 export interface SymmetryShape {

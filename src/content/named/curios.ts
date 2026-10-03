@@ -105,8 +105,9 @@ const uncachedCurios = new Map<string, Detect>()
 
 /** These detectors read only drawn geometry, source parameters and tolerance. */
 function cachedCurio(detect: Detect, f: Features): string[] | null {
-  const key = JSON.stringify([f.tol, f.active.map(s => [s.id, s.prim, s.family, s.geom, f.src.get(s.id)?.p]),
+  const key = f.detectionKeys?.get(curioFacts) ?? JSON.stringify([f.tol, f.active.map(s => [s.id, s.prim, s.family, s.geom, f.src.get(s.id)?.p]),
     f.circles.map(c => [c, f.byId.get(c.id)?.prim])])
+  f.detectionKeys?.set(curioFacts, key)
   let row = curioFacts.get(key)
   if (row) { curioFacts.delete(key); curioFacts.set(key, row) }
   else {

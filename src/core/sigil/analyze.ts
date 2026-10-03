@@ -194,10 +194,13 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   const total = ELEMENTS.reduce((a, e) => a + output[e], 0)
 
   const named: SigilAnalysis['named'] = []
-  for (const def of R.named.all()) {
-    const ids = def.detect(f)
-    if (ids) named.push({ id: def.id, highlight: ids })
-  }
+  f.detectionKeys = new Map()
+  try {
+    for (const def of R.named.all()) {
+      const ids = def.detect(f)
+      if (ids) named.push({ id: def.id, highlight: ids })
+    }
+  } finally { delete f.detectionKeys }
 
   return {
     kind, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,

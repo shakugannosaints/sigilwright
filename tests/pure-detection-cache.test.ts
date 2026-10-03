@@ -30,6 +30,7 @@ describe('bounded pure geometric detection caches',()=>{
     const curios=R.named.all().filter(n=>n.minor)
     for(const sample of R.named.all().filter(n=>n.sample)) {
       const doc=sample.sample!(),f=analyze(doc,ctx).features
+      expect(f.detectionKeys).toBeUndefined()
       for(const detector of curios) {
         const expected=detectCurioUncached(detector.id,f)
         expect(detector.detect(f),`${sample.id}/${detector.id}`).toEqual(expected)
