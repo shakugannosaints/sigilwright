@@ -7,6 +7,7 @@ import type { SigilDoc } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 import { cleanLeyPresets } from '../ley/presets'
 import { readSpeedrun } from '../economy/speedrun'
+import { cleanGoal } from '../economy/goals'
 import type { SpeedrunState } from '../economy/speedrun'
 
 type Json = Record<string, unknown>
@@ -47,6 +48,15 @@ export function serialize(s: GameState): string {
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
+  5: j => {
+    const flags = { ...(j.flags as Record<string, number> ?? {}) }
+    if (Number(j.ward ?? 1) >= 5) flags['legacy.familiar.unity'] = 1
+    for (const p of R.projects.all()) if (p.chapter < Number(j.ward ?? 1)) flags[`legacy.project.${p.id}`] = 1
+    const upgrades = j.upgrades as Record<string, number> ?? {}
+    for (const [id, level] of Object.entries(upgrades)) if (R.upgrades.get(id)?.rebuildGrowth)
+      flags[`rebuild.${id}`] = Math.max(flags[`rebuild.${id}`] ?? 0, level)
+    return { ...j, flags, economyVersion: 3, automation: { ...(j.automation as object ?? {}), queue: [] } }
+  },
   // 1 → 2: research restructure. Construction tools became techniques (learned by drawing),
   // drawn rules became explore rules (active on discovery, deepened by research), and the
   // angle dial became drafting research. Removed entries refund what was paid for them.
@@ -224,7 +234,10 @@ export function deserialize(text: string): GameState {
   s.automation.clockProtectAscend = s.automation.clockProtectAscend !== false
   s.automation.scribeOnlyKnown = s.automation.scribeOnlyKnown === true
   for (const key of ['target', 'ascendTarget', 'unityTarget'] as const) if (typeof s.automation[key] !== 'string') s.automation[key] = ''
-  for (const key of ['ascendGain', 'unityGain'] as const) if (!Number.isFinite(s.automation[key]) || s.automation[key] < 1) s.automation[key] = 1
+  for (const key of ['ascendGain', 'unityGain'] as const) {
+    const n = new Decimal(s.automation[key]); s.automation[key] = n.isFinite() && n.gte(1) ? n.toString() : '1'
+  }
+  s.automation.queue = Array.isArray(s.automation.queue) ? s.automation.queue.flatMap(g => cleanGoal(g) ?? []) : []
   // Move the clock's observations into the run so every reset clears them together.
   if (s.run.clockPeakLg === undefined) {
     const lg = s.flags['clock.peakLg'], peak = s.flags['clock.peak']

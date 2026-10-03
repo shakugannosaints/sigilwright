@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
+import { Projects } from './Projects'
 import { t } from '../../i18n'
 import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
@@ -201,6 +202,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
             <button className={`btn sm ${game.state.pin === id ? 'on' : ''}`} onClick={() => { togglePin(game, id); sfx('tap') }}>
               <Icon name="goal" size={13} />{t(game.state.pin === id ? 'codex.unpin' : 'codex.pin')}
             </button>
+            {game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'research', id })}>加入队列</button>}
             <button className="btn primary" disabled={!afford} onClick={() => { if (game.research(id)) sfx('research') }}>{t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research')}</button>
           </>
         )}
@@ -448,7 +450,7 @@ export function Codex() {
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpBranch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         <PanCanvas className="cx-body" fill={tab !== 'research'} resetKey={tab} focus={focusOn}>
-          {tab === 'research' && <ResearchTree onPick={setPicked} picked={picked} fresh={fresh} onlyReady={onlyReady} />}
+          {tab === 'research' && <><Projects onPick={setPicked} /><ResearchTree onPick={setPicked} picked={picked} fresh={fresh} onlyReady={onlyReady} /></>}
           {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} fresh={fresh} />}
           {tab === 'techniques' && <Techniques fresh={fresh} />}
           {tab === 'named' && <NamedAtlas fresh={fresh} />}

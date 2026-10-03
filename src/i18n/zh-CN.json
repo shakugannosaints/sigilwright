@@ -1946,5 +1946,8 @@
  "studio.bonuses.source.milestone.u.insight": "灵感共振档位奖励",
  "studio.bonuses.source.milestone.f.fire": "星火档位奖励",
  "album.slot.free": "毕业后开放",
- "album.slot.free.help": "完成七项毕业作品后，五个自由格位一同开放。"
+ "album.slot.free.help": "完成七项毕业作品后，五个自由格位一同开放。",
+ "fam.queue": "研修使魔",
+ "fam.queue.desc": "按选定目标队列完成研究与投资，并保护每种资源的目标资金。",
+ "ward.req.leyInvestments": "已配置地脉线路与地镜"
 }

@@ -6,6 +6,8 @@ import { useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import type { GameState } from '../../core/economy/types'
+import { GoalQueue } from '../codex/Projects'
+import { GrowthSummary } from '../codex/GrowthSummary'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
@@ -227,7 +229,7 @@ function AutomationTargets() {
         {R.upgrades.all().filter(u => u.currency === currency && u.visible(game.state) && !game.upgradeMaxed(u.id)).map(u => <option key={u.id} value={u.id}>{t(u.nameKey)}</option>)}
         <option value="gain">{t('auto.gain')}</option>
       </select></label>
-      {options[key] === 'gain' && <input aria-label={t('auto.gain')} type="number" min={1} value={options[gainKey]} onChange={e => { const v = Number(e.target.value); if (v >= 1 && Number.isFinite(v)) game.setAutomation({ [gainKey]: v }) }} />}
+      {options[key] === 'gain' && <input aria-label={t('auto.gain')} type="text" value={String(options[gainKey])} onChange={e => { const v = new Decimal(e.target.value); if (v.gte(1) && v.isFinite()) game.setAutomation({ [gainKey]: v.toString() }) }} />}
     </div>
   }
   return <div className="up-auto-targets">
@@ -237,6 +239,7 @@ function AutomationTargets() {
       {R.upgrades.all().filter(u => u.visible(game.state) && !game.upgradeMaxed(u.id)).map(u => <option key={u.id} value={u.id}>{t(u.nameKey)}</option>)}
     </select></label>
     {reset('ascend')}{reset('unity')}
+    <GoalQueue />
   </div>
 }
 
@@ -299,7 +302,7 @@ export function Upgrades() {
           {fams.map(f => <FamiliarButton key={f.id} id={f.id} wide />)}
           {game.hasGrant('familiar.clock') && <FamiliarOption option="clockProtectAscend" labelKey="fam.clock.protectAscend" />}
           {game.hasGrant('familiar.scribe') && <FamiliarOption option="scribeOnlyKnown" labelKey="fam.scribe.onlyKnown" />}
-          <AutomationTargets />
+          <GrowthSummary /><AutomationTargets />
         </div>
       )}
     </aside>

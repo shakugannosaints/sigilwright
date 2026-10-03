@@ -242,12 +242,12 @@ function Canvas() {
     if (game.addNode('sigil', aligned.x, aligned.y, designId)) sfx('place', { tone: 3 })
   }
 
-  const dupNodes = (ids: string[]) => {
+  const [copyCount, setCopyCount] = useState(2)
+  const dupNodes = (ids: string[], copies = 1) => {
     const src = game.state.blueprint.nodes.filter(n => ids.includes(n.id))
     if (!src.length) return
     record()
-    const made: string[] = []
-    for (const n of src) { const p = placementPosition(n.x + 40, n.y + 40); const id = game.addNode(n.type, p.x, p.y, n.design, n.cfg); if (id) made.push(id) }
+    const made = game.duplicateNodes(ids, copies)
     setSel(new Set(made))
     setNodes(toNodes(new Set(made)))
     if (made.length) sfx('place', { tone: 3 })
@@ -354,6 +354,10 @@ function Canvas() {
         </Controls>
       </ReactFlow>
       {palette && <Palette state={palette} onClose={() => setPalette(null)} />}
+      {sel.size > 0 && game.state.ward >= 3 && <div className="bp-batch panel">
+        <label>复制模块 <input aria-label="模块复制数量" type="number" min={1} value={copyCount} onChange={e => setCopyCount(Math.max(1, Math.floor(Number(e.target.value) || 1)))} /></label>
+        <button className="btn sm" onClick={() => dupNodes([...sel], copyCount)}>连线与配置一起复制</button>
+      </div>}
       {empty && (
         <div className="bp-empty">
           <div className="eyebrow">{t('bp.empty.eyebrow')}</div>

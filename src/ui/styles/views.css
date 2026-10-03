@@ -371,6 +371,21 @@ body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
 .cx-curio-name { font-size: 14px; letter-spacing: 0.16em; color: var(--text-0); display: flex; align-items: center; gap: 8px; }
 .cx-curio-tier { font-size: 10px; letter-spacing: 0; }
 .cx-curio-reward { font-size: 12px; color: var(--gold); line-height: 1.5; }
+.stage-projects { margin: 12px; padding: 12px; border: 1px solid var(--line); background: var(--glass); max-width: 1080px; }
+.stage-projects summary, .project-queue summary { cursor: pointer; color: var(--gold); padding: 6px; }
+.project-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 10px; margin: 12px 0; }
+.project-card { padding: 12px; border: 1px solid var(--line); }
+.project-card > div:first-child { display: flex; justify-content: space-between; gap: 12px; }
+.project-card.complete { opacity: .65; }
+.project-card progress { width: 100%; accent-color: var(--gold); }
+.project-card p { font-size: 12px; line-height: 1.6; margin: 8px 0; }
+.project-actions, .project-cost { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.project-cost { font-size: 11px; }
+.project-queue { padding: 8px; font-size: 12px; }
+.project-queue-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 0; }
+.project-queue-row > span:first-child { flex: 1; }
+.bp-batch { position: absolute; z-index: 5; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 8px; display: flex; gap: 8px; }
+.bp-batch input { width: 60px; }
 .cx-curio-verse { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--text-2); font-style: italic; }
 
 /* R11 · ring inscription rite: glyphs light up in writing order when a changed inscription is saved */

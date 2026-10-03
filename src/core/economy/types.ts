@@ -3,6 +3,7 @@ import type { LeyPreset } from '../ley/presets'
 import type Decimal from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
 import type { CostCurve } from './cost'
+import type { ProgressGoal } from './goals'
 import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph/types'
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
@@ -99,7 +100,7 @@ export interface GameState {
   /** Saved on/off preferences, retained even while the granting stars are unlit. Missing means on. */
   familiars: Record<string, boolean>
   /** Automation preferences belong to the save and survive every prestige reset. */
-  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean; target: string; ascendTarget: string; unityTarget: string; ascendGain: number; unityGain: number }
+  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean; target: string; ascendTarget: string; unityTarget: string; ascendGain: DecimalSource; unityGain: DecimalSource; queue: ProgressGoal[] }
   /** Phase of the shared half-second automation clock, including offline progress. */
   automationPhase: number
   /** Onboarding and feature flags. */
@@ -222,6 +223,11 @@ export interface FamiliarDef {
   act?(g: import('./game').Game): void
   /** Earliest possible action under unchanged rates; omitted actors are polled every half second. */
   nextIn?(g: import('./game').Game): number
+}
+
+export interface StageProjectDef {
+  id: string; chapter: number; title: string; description: string
+  goals: ProgressGoal[]
 }
 
 /** A drawing trial: constraints on a design, scored by the design's quality P. Only the best score counts. */

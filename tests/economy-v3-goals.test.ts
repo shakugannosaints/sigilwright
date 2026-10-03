@@ -1,0 +1,79 @@
+import Decimal from 'break_eternity.js'
+import { describe, expect, it } from 'vitest'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { R } from '../src/core/registry'
+import { goalStatus } from '../src/core/economy/goals'
+import { serialize, deserialize } from '../src/core/save/save'
+import { graduationHex } from '../src/content/testing/graduationPresets'
+
+describe('projects, queues and legacy rights', () => {
+  it('organizes all chapters into the specified real research and work milestones', () => {
+    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([4,6,10,12,16,21])
+    expect(R.projects.all().flatMap(p => p.goals).every(g => !!R.research.get(g.id) || !!R.upgrades.get(g.id))).toBe(true)
+  })
+  it('uses identical operation opportunities for coarse and fine queue advances', () => {
+    const base = new Game(); base.state.ward = 3; base.state.res.mana = new Decimal(1e6)
+    for (const f of R.familiars.all()) base.state.familiars[f.id] = false
+    base.state.familiars['fam.queue'] = true
+    base.enqueueGoal({ kind: 'upgrade', id: 'u.ink', level: 12 })
+    const a = new Game(deserialize(serialize(base.state))), b = new Game(deserialize(serialize(base.state)))
+    a.tick(10); for (let i = 0; i < 20; i++) b.tick(.5)
+    expect(a.state.upgrades).toEqual(b.state.upgrades)
+    expect(a.state.res.mana.eq(b.state.res.mana)).toBe(true)
+    expect(a.activeGoal()).toBeUndefined()
+    expect(a.state.upgrades['u.ink']).toBe(12)
+  })
+  it('supports disabling queues and distinguishes missing supply from readiness', () => {
+    const g = new Game(); g.state.ward = 3
+    g.enqueueGoal({ kind: 'research', id: 'r.square' })
+    expect(goalStatus(g, g.activeGoal()!).missing).toEqual(['insight'])
+    expect(goalStatus(g, g.activeGoal()!).seconds).toBe(Infinity)
+    g.state.res.insight = new Decimal(1000); g.setFamiliarEnabled('fam.queue', false)
+    g.tick(1); expect(g.hasResearch('r.square')).toBe(false)
+    g.setFamiliarEnabled('fam.queue', true); g.tick(.5)
+    expect(g.hasResearch('r.square')).toBe(true)
+  })
+  it('allows a supply investment which shortens a reserved research goal', () => {
+    const g = new Game(); g.state.flags.altar = 1
+    g.state.research.push('r.hex', 'r.segment', 'r.ray')
+    const did = g.createDesign('fire', graduationHex(2))
+    g.setBlueprint({ nodes: [{ id: 'g', type: 'sigil', design: did, x: 0, y: 0 }], links: [] })
+    g.enqueueGoal({ kind: 'research', id: 'r.star' })
+    g.state.res.insight = new Decimal('1e10'); g.state.res.fire = g.upgradeCost('u.aff.fire')
+    g.invalidate()
+    expect(g.researchReady('r.star')).toBe(true)
+    expect(g.canAutomatePurchase({ fire: g.upgradeCost('u.aff.fire') }, 'u.aff.fire')).toBe(true)
+    g.state.res.fire = new Decimal(40000)
+    expect(g.canAutomatePurchase({ fire: g.upgradeCost('u.aff.fire') }, 'u.aff.fire')).toBe(false)
+    g.runGoalQueue(); expect(g.hasResearch('r.star')).toBe(true)
+  })
+  it('migrates schema 5 without changing output, balances or paid production levels', () => {
+    const g = new Game(); g.state.ward = 5; g.state.life.unities = 3
+    const did = g.createDesign('old', graduationHex(2))
+    g.setBlueprint({ nodes: [{ id: 'g', type: 'sigil', design: did, x: 0, y: 0 }], links: [] })
+    g.state.upgrades['u.ink'] = 80; g.state.upgrades['u.aff.fire'] = 20
+    g.state.res.mana = new Decimal('1e1000000'); g.invalidate()
+    const old = JSON.parse(serialize(g.state)); old.schema = 5; old.economyVersion = 2
+    const state = deserialize(JSON.stringify(old)), after = new Game(state)
+    expect(state.schema).toBe(6); expect(state.economyVersion).toBe(3)
+    expect(after.rate('fire').eq(g.rate('fire'))).toBe(true)
+    expect(state.res.mana.eq(g.state.res.mana)).toBe(true)
+    expect(state.flags['rebuild.u.ink']).toBe(80)
+    expect(state.flags['legacy.project.project.4.12']).toBe(1)
+    expect(after.hasGrant('familiar.unity')).toBe(true)
+    expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
+  })
+  it('copies internal routing and independent configuration within the actual slot budget', () => {
+    const g = new Game(); g.state.research.push('r.splitter')
+    const n = g.addNode('splitter', 0, 0, undefined, { n: 2, w1: 2, w2: 1 })!
+    const c = g.addNode('condenser', 1, 0)!
+    g.connect(n, 'o1', c, 'in')
+    const made = g.duplicateNodes([n, c], 3)
+    expect(made).toHaveLength(6)
+    expect(g.state.blueprint.links).toHaveLength(4)
+    const copy = g.state.blueprint.nodes.find(x => x.id === made[0])!
+    copy.cfg!.w1 = 8
+    expect(g.state.blueprint.nodes.find(x => x.id === n)!.cfg!.w1).toBe(2)
+  })
+})

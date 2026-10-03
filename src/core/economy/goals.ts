@@ -1,0 +1,55 @@
+import Decimal from 'break_eternity.js'
+import { R } from '../registry'
+import type { Game } from './game'
+
+export type ProgressGoal = { kind: 'research' | 'upgrade' | 'star'; id: string; level?: number }
+  | { kind: 'album'; id: string; slot: number; stage: number }
+export interface GoalStatus {
+  complete: boolean; ready: boolean; cost: Record<string, Decimal>
+  seconds: number; missing: string[]
+}
+export interface GoalHandler {
+  status(g: Game, goal: ProgressGoal): Omit<GoalStatus, 'seconds' | 'missing'>
+  act(g: Game, goal: ProgressGoal): boolean
+}
+/** Content supplies its own settlement API; core does not import chapter modules. */
+export const GOAL_HANDLERS = new Map<string, GoalHandler>()
+
+export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
+  let complete = false, ready = false, cost: Record<string, Decimal> = {}
+  if (goal.kind === 'research') {
+    const r = R.research.get(goal.id)
+    complete = !!r && g.researchLevel(goal.id) >= Math.min(goal.level ?? r.levels ?? 1, r.levels ?? 1)
+    ready = !!r && !complete && g.researchReady(goal.id)
+    if (r && !complete) cost = g.researchCost(goal.id)
+  } else if (goal.kind === 'upgrade') {
+    const u = R.upgrades.get(goal.id)
+    complete = !!u && (g.state.upgrades[goal.id] ?? 0) >= (goal.level ?? 1)
+    ready = !!u && !complete && u.visible(g.state) && !g.upgradeMaxed(goal.id)
+    if (u && !complete) cost = { [u.currency]: g.upgradeCost(goal.id) }
+  } else if (goal.kind === 'star') {
+    complete = g.state.stars.includes(goal.id)
+    ready = !complete && g.starReady(goal.id)
+    if (R.stars.has(goal.id) && !complete) cost = { [g.starCurrency(goal.id)]: g.starCost(goal.id) }
+  } else {
+    const custom = GOAL_HANDLERS.get(goal.kind)?.status(g, goal)
+    if (custom) ({ complete, ready, cost } = custom)
+  }
+  const missing = Object.keys(cost).filter(id => cost[id].gt(g.state.res[id] ?? 0) && g.rate(id).lte(0))
+  return { complete, ready, cost, missing, seconds: complete ? 0 : ready ? g.timeToAfford(cost) : Infinity }
+}
+
+export function actGoal(g: Game, goal: ProgressGoal): boolean {
+  const s = goalStatus(g, goal)
+  if (s.complete || !s.ready || !g.canAfford(s.cost)) return false
+  return goal.kind === 'research' ? g.research(goal.id) : goal.kind === 'upgrade' ? g.buyUpgrade(goal.id)
+    : goal.kind === 'star' ? g.lightStar(goal.id) : GOAL_HANDLERS.get(goal.kind)?.act(g, goal) ?? false
+}
+
+/** Unknown future goals remain suspended instead of being executed as a different kind. */
+export function cleanGoal(raw: unknown): ProgressGoal | undefined {
+  const g = raw as ProgressGoal | undefined
+  if (!g || typeof g.id !== 'string' || !['research', 'upgrade', 'star', 'album'].includes(g.kind)) return
+  if (g.kind === 'album') return Number.isInteger(g.slot) && g.slot >= 0 && g.slot < 7 && Number.isInteger(g.stage) && g.stage >= 1 && g.stage <= 3 ? { ...g } : undefined
+  return g.level === undefined || Number.isSafeInteger(g.level) && g.level >= 1 ? { ...g } : undefined
+}

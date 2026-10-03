@@ -179,6 +179,7 @@ export function Album() {
                     </li>
                   ))}
                 </ul>
+                {task && game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: pick!, slot, stage: check.stage })}>研修与作品认可加入队列</button>}
                 <button className="btn primary" disabled={!check.ok} onClick={doEnshrine}>
                   <Icon name="album" size={14} />{t(check.replaces ? 'album.replace' : 'album.enshrine')}
                 </button>

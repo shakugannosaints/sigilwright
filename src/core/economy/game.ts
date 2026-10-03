@@ -11,6 +11,7 @@ import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/
 import Dec from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
 import { curveCost, sumCosts, affordableCount } from './cost'
+import { actGoal, goalStatus, type ProgressGoal } from './goals'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import type { BPNode, Blueprint, Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
@@ -59,6 +60,7 @@ export class Game {
   private cacheWeight = 0
   private automating = false
   private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number }>()
+  private investmentForecasts = new Map<string, { flow: FlowSolution; rates: Record<string, Decimal> }>()
   private readonly speedrunRecorder = new SpeedrunRecorder(() => this.state)
 
   recordAction(type: SpeedrunActionType, data: Record<string, unknown> = {}): void { this.speedrunRecorder.record(type, data) }
@@ -345,10 +347,11 @@ export class Game {
   }
 
   hasGrant(grant: string): boolean {
+    if (Game.grantChecks.some(check => check(this, grant))) return true
     if (grant === 'familiar.forge') return this.state.life.ascensions > 0
     if (grant === 'familiar.chart') return this.state.life.unities > 0
     if (grant === 'familiar.ascend') return this.state.life.unities > 0
-    if (grant === 'familiar.unity') return this.state.ward >= 5
+    if (grant === 'familiar.unity') return !!this.state.flags['legacy.familiar.unity']
     return [...this.state.stars, ...this.state.starHistory].some(s => R.stars.get(s)?.grants?.includes(grant))
   }
 
@@ -716,13 +719,57 @@ export class Game {
   /** Automatic spending protects a selected purchase in each of its currencies. */
   private automaticCost(cost: Record<string, DecimalSource>, id?: string): Cost {
     const out = Object.fromEntries(Object.entries(cost).map(([key, amount]) => [key, new Decimal(amount)]))
+    const queued = this.activeGoal()
+    if (queued && goalStatus(this, queued).ready) {
+      if (queued.id === id) return out
+      const reserve = goalStatus(this, queued).cost
+      if (id && this.investmentHelpsGoal(id, out, reserve)) return out
+      for (const [key, amount] of Object.entries(reserve)) if (key in out) out[key] = out[key].add(amount)
+      return out
+    }
     const selected = this.state.automation.target || this.state.pin
     if (!selected || selected === id) return out
     const r = R.research.get(selected), u = R.upgrades.get(selected)
     const reserve = r && this.researchReady(selected) ? this.researchCost(selected)
       : u && u.visible(this.state) && !this.upgradeMaxed(selected) ? { [u.currency]: this.upgradeCost(selected) } : {}
+    if (id && this.investmentHelpsGoal(id, out, reserve)) return out
     for (const key of Object.keys(out)) out[key] = out[key].add(reserve[key] ?? 0)
     return out
+  }
+
+  /** A funded target takes priority. While saving, allow one auxiliary level only
+   * when its actual delivered rates shorten the target's completion time. */
+  private investmentHelpsGoal(id: string, price: Cost, target: Cost): boolean {
+    const u = R.upgrades.get(id), before = this.timeToAfford(target)
+    if (!u || !Object.keys(target).length || before === 0 || this.upgradeMaxed(id)) return false
+    const wait = this.timeToAfford(price)
+    if (!Number.isFinite(wait) || wait >= before) return false
+    const flow = this.flow
+    let prediction = this.investmentForecasts.get(id)
+    if (prediction?.flow !== flow) {
+      const s = this.economicSnapshot()
+      s.upgrades[id] = (s.upgrades[id] ?? 0) + 1
+      const g = new Game(s)
+      prediction = { flow, rates: g.produce }
+      this.investmentForecasts.set(id, prediction)
+    }
+    let after = wait
+    for (const [cur, amount] of Object.entries(target)) {
+      const held = (this.state.res[cur] ?? new Decimal(0)).add(this.rate(cur).mul(wait)).sub(price[cur] ?? 0)
+      const missing = amount.sub(held).max(0), rate = prediction.rates[cur] ?? new Decimal(0)
+      if (missing.gt(0) && rate.lte(0)) return false
+      after = Math.max(after, wait + (missing.gt(0) ? missing.div(rate).toNumber() : 0))
+    }
+    return Number.isFinite(after) && after < before - .5
+  }
+
+  private economicSnapshot(): GameState {
+    const s = clone({ ...this.state, speedrun: undefined })
+    s.res = Object.fromEntries(Object.entries(this.state.res).map(([id, n]) => [id, new Decimal(n)]))
+    s.starCosts = Object.fromEntries(Object.entries(this.state.starCosts).map(([id, n]) => [id, new Decimal(n)]))
+    s.run.manaTotal = new Decimal(this.state.run.manaTotal); s.run.insightTotal = new Decimal(this.state.run.insightTotal)
+    for (const key of ['manaTotal', 'stardustTotal', 'crownTotal', 'sealTotal'] as const) s.life[key] = new Decimal(this.state.life[key])
+    return s
   }
 
   canAutomatePurchase(cost: Record<string, DecimalSource>, id?: string): boolean {
@@ -756,6 +803,10 @@ export class Game {
   }
 
   automationProtected(layer: ResetLayer): boolean {
+    if (this.canAdvanceWard() || Game.readyGoalChecks.some(check => check(this))) return true
+    const queued = this.activeGoal()
+    const queuedStatus = queued && goalStatus(this, queued)
+    if (queuedStatus && queuedStatus.seconds <= 900 && Object.keys(queuedStatus.cost).some(id => R.resources.get(id)?.resetOn === layer || layer === 'unity' && id !== 'seal')) return true
     const selected = this.state.automation.target || this.state.pin
     if (selected) {
       const r = R.research.get(selected), u = R.upgrades.get(selected)
@@ -859,6 +910,8 @@ export class Game {
 
   private automationWake(): number {
     let next = Infinity
+    const goal = this.activeGoal()
+    if (goal && this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) next = goalStatus(this, goal).seconds
     for (const f of R.familiars.all()) {
       if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
       const time = f.nextIn ? f.nextIn(this) : f.upgrade ? this.timeToAfford(this.automaticCost({ [R.upgrades.must(f.upgrade).currency]: this.upgradeCost(f.upgrade) }, f.upgrade)) : 0
@@ -1424,6 +1477,28 @@ export class Game {
     return id
   }
 
+  /** Copy a complete selected module, including its internal wires and settings. */
+  duplicateNodes(ids: string[], copies = 1, offset = { x: 56, y: 56 }): string[] {
+    if (!Number.isSafeInteger(copies) || copies < 1) return []
+    const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
+    if (!src.length || src.some(n => !this.isUnlocked('node', n.type))) return []
+    const wires = this.state.blueprint.links.filter(l => ids.includes(l.from) && ids.includes(l.to))
+    const slots = src.filter(n => R.nodes.get(n.type)?.usesSlot).length
+    const made: string[] = []
+    this.actionBatch(() => {
+      for (let i = 1; i <= copies; i++) {
+        if (this.slotsUsed() + slots > this.slotsMax()) break
+        const map = new Map<string, string>()
+        for (const n of src) {
+          const id = this.addNode(n.type, n.x + offset.x * i, n.y + offset.y * i, n.design, n.cfg && { ...n.cfg })
+          if (id) { map.set(n.id, id); made.push(id) }
+        }
+        for (const l of wires) this.connect(map.get(l.from)!, l.fromPort, map.get(l.to)!, l.toPort)
+      }
+    })
+    return made
+  }
+
   removeNodes(ids: string[]): void {
     const set = new Set(ids)
     const bp = this.state.blueprint
@@ -1692,6 +1767,7 @@ export class Game {
     const wasAutomating = this.automating
     this.automating = true
     try { this.actionBatch(() => {
+      if (this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) this.runGoalQueue()
       for (const f of R.familiars.all()) {
         if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
         if (f.act) f.act(this)
@@ -1705,6 +1781,25 @@ export class Game {
 
   /** Content-registered milestone checks, run every tick. */
   static unlockChecks: ((g: Game) => void)[] = []
+  static grantChecks: ((g: Game, grant: string) => boolean)[] = []
+  static readyGoalChecks: ((g: Game) => boolean)[] = []
+
+  activeGoal(): ProgressGoal | undefined {
+    return this.state.automation.queue.find(goal => !goalStatus(this, goal).complete)
+  }
+
+  enqueueGoal(goal: ProgressGoal): void {
+    if (this.state.automation.queue.some(q => JSON.stringify(q) === JSON.stringify(goal))) return
+    this.setAutomation({ queue: [...this.state.automation.queue, goal] })
+  }
+
+  runGoalQueue(): void {
+    for (let i = 0; i < 128; i++) {
+      const goal = this.activeGoal()
+      if (!goal || !actGoal(this, goal)) break
+    }
+    this.state.automation.queue = this.state.automation.queue.filter(g => !goalStatus(this, g).complete)
+  }
 
   checkUnlocks(): void {
     this.actionBatch(() => { for (const fn of Game.unlockChecks) fn(this) }, 'system')

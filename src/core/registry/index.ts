@@ -2,6 +2,7 @@ import { Registry } from './registry'
 import type { ConstructDef, NamedSigilDef, PrimitiveDef, RuleDef, TechniqueDef } from '../sigil/defs'
 import type {
   FamiliarDef, NodeTypeDef, PrestigeDef, ResearchDef, ResourceDef, SnapSetDef, StarDef, StatDef, TrialDef, UpgradeDef, WardTierDef,
+  StageProjectDef,
 } from '../economy/types'
 import type { CommandDef } from '../commands/types'
 import type { GuideStepDef } from '../guide/types'
@@ -21,6 +22,7 @@ export const R = {
   research: new Registry<ResearchDef>('research'),
   stars: new Registry<StarDef>('star'),
   familiars: new Registry<FamiliarDef>('familiar'),
+  projects: new Registry<StageProjectDef>('stage project'),
   nodes: new Registry<NodeTypeDef>('node type'),
   prestige: new Registry<PrestigeDef>('prestige layer'),
   commands: new Registry<CommandDef>('command'),

@@ -70,9 +70,11 @@ export function useGameToasts(): void {
           window.dispatchEvent(new CustomEvent('sw:ward', { detail: tier }))
         }),
         game.bus.on('ascend', ({ gain }) => {
+          if (game.state.life.ascensions > 1) return
           ui().toast({ tone: 'gold', titleKey: 'toast.ascend', params: { n: fmt(gain, ui().settings.numberFormat) } })
         }),
         game.bus.on('reforge', ({ gain }) => {
+          if (game.state.life.reforges > 1) return
           ui().toast({ tone: 'gold', titleKey: 'toast.reforge', params: { n: fmt(gain, ui().settings.numberFormat) } })
         }),
       ]

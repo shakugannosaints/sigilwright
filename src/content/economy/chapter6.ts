@@ -1,5 +1,6 @@
 import { R, defineResearch, defineWardTier } from '../../core/registry'
 import Decimal from 'break_eternity.js'
+import { GOAL_HANDLERS } from '../../core/economy/goals'
 import type { AlbumEntry, WardRequirement } from '../../core/economy/types'
 import { Game, designP } from '../../core/economy/game'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
@@ -55,6 +56,32 @@ deepen6('coaxis', C6.coaxis, 4)
 
 // ── Album ───────────────────────────────────────────────────────
 export const albumOpen = (g: Game) => g.state.ward >= T6
+
+GOAL_HANDLERS.set('album', {
+  status(g, goal) {
+    if (goal.kind !== 'album') return { complete: false, ready: false, cost: {} }
+    const complete = !!g.state.flags[`album.${goal.slot}.${goal.stage}`]
+    const research = `r.album.${goal.slot}.${goal.stage}`
+    if (!complete && !g.researchMaxed(research)) return { complete, ready: g.researchReady(research), cost: g.researchCost(research) }
+    return { complete, ready: !complete && !!albumCheck(g, goal.id, goal.slot)?.ok, cost: {} }
+  },
+  act: (g, goal) => goal.kind === 'album' && (g.researchMaxed(`r.album.${goal.slot}.${goal.stage}`)
+    ? enshrine(g, goal.id, goal.slot) : g.research(`r.album.${goal.slot}.${goal.stage}`)),
+})
+
+const readyReviewCache = new WeakMap<Game, { key: string; ready: boolean }>()
+Game.readyGoalChecks.push(g => {
+  if (!albumOpen(g)) return false
+  const slots = Array.from({ length: Math.min(7, albumSlotsOpen(g)) }, (_, slot) => ({ slot, stage: albumNextStage(g, slot) }))
+    .filter(x => !g.state.flags[`album.${x.slot}.${x.stage}`] && g.researchMaxed(`r.album.${x.slot}.${x.stage}`))
+  if (!slots.length) return false
+  const ctx = g.ctx(), key = JSON.stringify([g.designsKey(), slots, g.state.album.map(e => [e.did, e.slot, e.stage, e.sig]), ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, ctx.ins,
+    g.state.rules, g.stats.get('sub.eff'), g.stats.get('sub.depth'), g.stats.modifiers().filter(m => m.stat.startsWith('tune.'))])
+  const previous = readyReviewCache.get(g)
+  if (previous?.key === key) return previous.ready
+  const ready = slots.some(x => Object.values(g.state.designs).some(d => albumCheck(g, d.id, x.slot)?.ok))
+  readyReviewCache.set(g, { key, ready }); return ready
+})
 
 /** Style signature: the three structure rules that lift the design's output the most. */
 export function albumSignature(a: SigilAnalysis): string[] {
