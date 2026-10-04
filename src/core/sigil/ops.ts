@@ -208,7 +208,7 @@ export function cleanOverlaps(doc: SigilDoc): { doc: SigilDoc; replacements: Map
     if (!def || !(def.same(a,b,tol) || !def.nested && sameContour(physical(prim,a),physical(prim,b),tol))) return false
     const na = def.nested?.(a), nb = def.nested?.(b)
     // A sub-sigil's analysis compares its ring; cleanup must also preserve the inner drawing's rotation.
-    return (!na && !nb) || !!(na && nb && na.did === nb.did && angleNear(na.rot, nb.rot, TAU, tol * 2))
+    return (!na && !nb) || !!(na && nb && na.did === nb.did && (na.w ?? 1) === (nb.w ?? 1) && angleNear(na.rot, nb.rot, TAU, tol * 2))
   }
   const buckets = new Map<string, ShapeDef[]>()
   const replacements = new Map<string, string>()

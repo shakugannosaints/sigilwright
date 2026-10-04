@@ -42,6 +42,9 @@ interface StudioState {
   reveal?: import('./reveal').Reveal
   preview?: Preview
   showLabels: boolean
+  labelsPinned: boolean
+  commandMenu?: 'all' | 'mirror'
+  fitSelection: number
   /** Replays the ring-inscription rite (set when a changed inscription is saved). */
   insRite?: number
   /** Active trial: the design is analysed and scored under its constraints. */
@@ -110,6 +113,8 @@ export const useStudio = create<StudioState>((set, get) => ({
   snap: true,
   guideMode: false,
   showLabels: false,
+  labelsPinned: false,
+  fitSelection: 0,
   hints: [],
   load(designId, opts = {}) {
     cancelLiveSave()
@@ -124,7 +129,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     set({
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
-      undo: [], redo: [], selection: [], preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
+      undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
       tool: d ? 'select' : 'tri',
     })
     if (!opts.resume) saveDraftNow()

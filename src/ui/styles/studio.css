@@ -118,6 +118,9 @@
 .cmd-sug-row { display: flex; align-items: baseline; gap: 12px; padding: 6px 10px; border-radius: var(--r-1); text-align: left; font-size: 12px; }
 .cmd-sug-row:hover { background: var(--ley-a1); }
 .cmd-sug-row .mono { color: var(--ley); }
+.construction-menu { position: absolute; z-index: 12; left: 70px; top: 60px; padding: 12px; max-height: calc(100% - 160px); overflow: auto; min-width: 250px; }
+.construction-menu .cmd-sug-row { width: 100%; }
+.construction-menu .cmd-sug-row.on { background: var(--ley-a1); }
 
 /* ── Analysis panel ─────────────────────────────────────── */
 .studio-analysis { flex: none; width: 300px; margin: 12px 12px 12px 0; display: flex; flex-direction: column; min-height: 0; }

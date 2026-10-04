@@ -135,7 +135,7 @@ export function BitmapContents({ layers }: { layers: { n: NestedUse; bitmap: Bit
     <defs>{[...images].map(([b, id]) => <image key={id} id={id} href={b.href} x={-b.span} y={-b.span}
       width={2 * b.span} height={2 * b.span} transform="scale(1,-1)" />)}</defs>
     {layers.map(({ n, bitmap }) => <use key={n.id} href={`#${images.get(bitmap)}`}
-      transform={`translate(${f(n.c.x)} ${f(n.c.y)}) rotate(${f(n.rot * 180 / Math.PI)}) scale(${f(n.r)})`} />)}
+      transform={`translate(${f(n.c.x)} ${f(n.c.y)}) rotate(${f(n.rot * 180 / Math.PI)}) scale(${f(n.r)} ${f(n.r * (n.w ?? 1))})`} />)}
   </>
 }
 

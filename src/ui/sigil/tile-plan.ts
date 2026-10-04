@@ -5,7 +5,7 @@ export interface PaintDefinition { key: string; depth: number; paths: PaintPath[
 export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[] }
 export interface PaintView { width: number; height: number; ox: number; oy: number; ppu: number; dpr: number }
 export interface PaintTile { x: number; y: number; width: number; height: number; pixelsW: number; pixelsH: number }
-export interface Transform { a: number; b: number; x: number; y: number }
+export interface Transform { a: number; b: number; x: number; y: number; w?: number }
 export const IDENTITY: Transform = { a: 1, b: 0, x: 0, y: 0 }
 export const TILE_SIZE = 512
 // Each complete frame <= 16 MiB decoded; at most previous + replacement exist.
@@ -14,8 +14,10 @@ export const SMALL_VECTOR_PATHS = 1200
 
 export function compose(t: Transform, n: NestedUse): Transform {
   const a = n.r * Math.cos(n.rot), b = n.r * Math.sin(n.rot)
-  return { a: t.a * a - t.b * b, b: t.b * a + t.a * b,
-    x: t.x + t.a * n.c.x - t.b * n.c.y, y: t.y + t.b * n.c.x + t.a * n.c.y }
+  const tw = t.w ?? 1, w = tw * (n.w ?? 1)
+  return { a: t.a * a - tw * t.b * b, b: t.b * a + tw * t.a * b,
+    x: t.x + t.a * n.c.x - tw * t.b * n.c.y, y: t.y + t.b * n.c.x + tw * t.a * n.c.y,
+    ...(w === -1 ? { w: -1 } : {}) }
 }
 
 /** Saturating DAG count: never expand millions of instances to choose a mode. */

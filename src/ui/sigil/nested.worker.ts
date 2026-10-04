@@ -45,7 +45,7 @@ async function render(job: TileRequest) {
     const scale = job.view.ppu * Math.hypot(t.a, t.b)
     if (scale <= 0) return
     const k = layout.ratio * ss, p = job.view.ppu * k
-    ctx.setTransform(p * t.a, -p * t.b, -p * t.b, -p * t.a,
+    ctx.setTransform(p * t.a, -p * t.b, -(t.w ?? 1) * p * t.b, -(t.w ?? 1) * p * t.a,
       (job.view.ox + job.view.ppu * t.x - tile.x) * k + gutter,
       (job.view.oy - job.view.ppu * t.y - tile.y) * k + gutter)
     ctx.lineWidth = job.stroke * A.nestedStroke / scale

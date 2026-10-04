@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { R } from '../../core/registry'
 import { copySelection } from './clipboard'
-import { applyConstruct, deleteShapes, detachShapes, duplicateShapes, setGuide } from '../../core/sigil/ops'
+import { deleteShapes, duplicateShapes } from '../../core/sigil/ops'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
 import { t } from '../../i18n'
@@ -14,42 +13,7 @@ import { designRate } from './metrics'
 import { useUI } from '../store'
 import { fmt } from '../../core/math/format'
 import { useDocumentAnalysis } from './useDocumentAnalysis'
-
-interface Variant { key: string; label: string; icon?: string; opts: Params; unlock?: () => boolean }
-
-const VARIANTS: Record<string, Variant[]> = {
-  inscribe: [
-    { key: '3', label: '△', icon: 'tri', opts: { sides: 3 } },
-    { key: '4', label: '□', icon: 'square', opts: { sides: 4, rot: Math.PI / 4 }, unlock: () => game.isUnlocked('prim', 'square') },
-    { key: '6', label: '⬡', icon: 'hex', opts: { sides: 6 }, unlock: () => game.isUnlocked('prim', 'hex') },
-  ],
-  rotate: [2, 3, 4, 5, 6, 8].map(n => ({ key: String(n), label: `×${n}`, opts: { n } })),
-  mirror: [
-    { key: 'v', label: '│', opts: { axis: Math.PI / 2 } },
-    { key: 'h', label: '─', opts: { axis: 0 } },
-  ],
-  ring: [
-    { key: '1.2', label: '1.2', opts: { f: 1.2 } },
-    { key: '1.5', label: '1.5', opts: { f: 1.5 } },
-    { key: '2', label: '2', opts: { f: 2 } },
-  ],
-}
-
-function applyAll(doc: SigilDoc, ids: string[], construct: string, opts: Params): { doc: SigilDoc; ids: string[] } {
-  let d = doc
-  const made: string[] = []
-  for (const id of ids) {
-    const src = d.shapes.find(s => s.id === id)
-    if (!src) continue
-    const def = R.constructs.must(construct)
-    const fam = R.primitives.must(src.prim).family
-    if (!def.accepts(src, fam)) continue
-    const r = applyConstruct(d, id, construct, opts)
-    d = r.doc
-    made.push(...r.ids)
-  }
-  return { doc: d, ids: made }
-}
+import { actionKey, availableConstructs, CONSTRUCT_VARIANTS as VARIANTS, constructSelection as applyAll, EDIT_ACTIONS, runEditAction } from './actions'
 
 function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc; id?: string; before: SigilAnalysis }) {
   const nf = useUI(s => s.settings.numberFormat), a = useDocumentAnalysis(game, doc, id)
@@ -70,7 +34,7 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
   const shapes = doc.shapes.filter(s => selection.includes(s.id))
   if (!shapes.length) return null
 
-  const constructs = R.constructs.all().filter(c => game.isUnlocked('construct', c.id) && shapes.some(s => c.accepts(s, R.primitives.must(s.prim).family)))
+  const constructs = availableConstructs(doc, selection)
   const bound = shapes.some(s => s.bind)
   const allGuide = shapes.every(s => s.guide)
 
@@ -93,6 +57,9 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
 
   return (
     <div className="action-bar panel" onPointerLeave={e => { clear(); if (e.pointerType !== 'touch') setOpen(null) }}>
+      {EDIT_ACTIONS.filter(a => a.id === 'flipX' || a.id === 'flipY').map(a => <Tip key={a.id} content={<>{t(a.label)} <span className="kbd">{a.key}</span></>}>
+        <button className="ab-btn" aria-label={t(a.label)} onClick={() => runEditAction(a.id)}><Icon name="mirror" /></button>
+      </Tip>)}
       {constructs.map(c => {
         const variants = VARIANTS[c.id]?.filter(v => !v.unlock || v.unlock())
         const name = t(c.nameKey)
@@ -129,12 +96,12 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
         )
       })}
       {constructs.length > 0 && <span className="ab-sep" />}
-      <Tip content={t('studio.act.guide')}>
-        <button className={`ab-btn ${allGuide ? 'on' : ''}`} onClick={() => { st.commit(setGuide(doc, selection, !allGuide), selection); sfx('toggle') }}><Icon name="guide" /></button>
+      <Tip content={<>{t('studio.act.guide')} <span className="kbd">{actionKey('guideSelection')}</span></>}>
+        <button className={`ab-btn ${allGuide ? 'on' : ''}`} onClick={() => runEditAction('guideSelection')}><Icon name="guide" /></button>
       </Tip>
       {bound && (
-        <Tip content={t('studio.act.detach')}>
-          <button className="ab-btn" onClick={() => { st.commit(detachShapes(doc, selection), selection); sfx('toggle') }}><Icon name="detach" /></button>
+        <Tip content={<>{t('studio.act.detach')} <span className="kbd">{actionKey('detach')}</span></>}>
+          <button className="ab-btn" onClick={() => runEditAction('detach')}><Icon name="detach" /></button>
         </Tip>
       )}
       <Tip content={<>{t('studio.act.duplicate')} <span className="kbd">Ctrl D</span></>}>

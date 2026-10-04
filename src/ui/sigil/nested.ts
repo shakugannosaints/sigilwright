@@ -9,6 +9,7 @@ export interface NestedUse {
   c: { x: number; y: number }
   r: number
   rot: number
+  w?: number
 }
 
 export interface NestedDefinition {
@@ -64,7 +65,7 @@ export function buildNestedDrawing(shapes: ShapeDef[], lookup: (id: string) => S
         definitions.set(key, definition)
         definition.children = visit(doc.shapes.filter(s => !s.guide), [...ancestors, id])
       }
-      uses.push({ id: shape.id, ref: key, c: n.c, r: n.r, rot: n.rot })
+      uses.push({ id: shape.id, ref: key, c: n.c, r: n.r, rot: n.rot, ...(n.w === -1 ? { w: -1 } : {}) })
     }
     return uses
   }

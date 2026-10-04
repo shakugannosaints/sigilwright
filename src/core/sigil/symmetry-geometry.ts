@@ -42,7 +42,7 @@ const geom = (s: SymmetryShape) => {
 }
 
 /** Match whole references, preserving component boundaries and using each child only once. */
-function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, mirror: boolean, tol: number, transformedInk: () => Contour): boolean {
+function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, _mirror: boolean, tol: number, transformedInk: () => Contour): boolean {
   if (a.prim !== 'sub' && b.prim !== 'sub') {
     const def=R.primitives.must(a.prim)
     return a.prim === b.prim && def.same(p,b.p,tol) || !def.nested && !R.primitives.must(b.prim).nested && sameContour(transformedInk(),physical(b),tol)
@@ -52,7 +52,8 @@ function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, mirror: bool
   if (!a.child || !b.child) return false
   // In the target reference's local coordinates the relative transform is still
   // a rotation/reflection about the origin. Never expand child cores or curves.
-  return geometryMatches(a.child, b.child, p.rot - b.p.rot, mirror)
+  const bw = b.p.w ?? 1
+  return geometryMatches(a.child, b.child, bw * (p.rot - b.p.rot), (p.w ?? 1) !== bw)
 }
 
 /** Bijective matching prevents one nearby target from satisfying several instances. */
@@ -174,7 +175,9 @@ function reflectionAngles(a: SymmetryGeometry, b: SymmetryGeometry): number[] {
       if (g.center && len(g.center) > TOL && h.center && len(h.center) > TOL) {
         candidates.add(modAngle(angleOf(g.center) + angleOf(h.center)))
       } else if (s.prim === 'sub' && s.child && t.child) {
-        for (const angle of reflectionAngles(s.child, t.child)) candidates.add(modAngle(angle + s.p.rot + t.p.rot))
+        const sameW = (s.p.w ?? 1) === (t.p.w ?? 1)
+        const target = sameW ? t.child : { ...t.child, shapes: t.child.shapes.map(child => ({ ...child, p: R.primitives.must(child.prim).transform(child.p, xfReflect(0)) })) }
+        for (const angle of reflectionAngles(s.child, target)) candidates.add(modAngle((t.p.w ?? 1) * (sameW ? angle : -angle) + s.p.rot + t.p.rot))
       } else if (g.family === 'ray') {
         const source = g.curves.find(c => c.t === 'ray'), target = h.curves.find(c => c.t === 'ray')
         if (source?.t === 'ray' && target?.t === 'ray') candidates.add(modAngle(angleOf(source.d) + angleOf(target.d)))
@@ -249,10 +252,11 @@ export function sameSubGeometry(a: Params, b: Params, ctx: Pick<AnalyzeContext, 
   if (!nearV({ x: a.cx, y: a.cy }, { x: b.cx, y: b.cy }, tol) || !near(a.r, b.r, tol)) return false
   // Identical references remain duplicates even when a cycle/depth cutoff prevents
   // proving their full body symmetry. An unresolved component cannot manufacture copies.
-  if (a.did === b.did && angleNear(a.rot ?? 0, b.rot ?? 0, TAU, tol)) return true
+  const sameW = (a.w ?? 1) === (b.w ?? 1)
+  if (sameW && a.did === b.did && angleNear(a.rot ?? 0, b.rot ?? 0, TAU, tol)) return true
   const x = ctx.sub?.(a.did), y = ctx.sub?.(b.did)
-  if (x?.geometry && y?.geometry) return geometryMatches(x.geometry, y.geometry, (a.rot ?? 0) - (b.rot ?? 0))
-  return a.did === b.did && (x?.sym === Infinity || angleNear(a.rot ?? 0, b.rot ?? 0, TAU / (x?.sym ?? 1), tol))
+  if (x?.geometry && y?.geometry) return geometryMatches(x.geometry, y.geometry, (b.w ?? 1) * ((a.rot ?? 0) - (b.rot ?? 0)), !sameW)
+  return sameW && a.did === b.did && (x?.sym === Infinity || angleNear(a.rot ?? 0, b.rot ?? 0, TAU / (x?.sym ?? 1), tol))
 }
 
 /** One complete orbit, independently of unrelated or misplaced references. */

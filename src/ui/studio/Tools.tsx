@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
-import { clearGuides, detachShapes, setGuide, updateShape } from '../../core/sigil/ops'
+import { updateShape } from '../../core/sigil/ops'
 import { commandAt, runCommands, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
 import { t } from '../../i18n'
@@ -19,6 +19,7 @@ import { fmtRate } from '../../core/math/format'
 import { numberFormat, useUI } from '../store'
 import { summariesFor } from '../blueprint/librarySummaries'
 import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
+import { actionKey, editingText, runEditAction } from './actions'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
@@ -38,6 +39,20 @@ const starVariants = () => [
   ...STAR_PAIRS.map(([n, k]) => ({ n, k })),
   ...STAR_COMPOUNDS.filter(c => game.isUnlocked('prim', c.part)).map(({ n, k }) => ({ n, k })),
 ].sort((a, b) => a.n - b.n || a.k - b.k)
+export function cycleToolVariant(direction: number) {
+  const st = useStudio.getState(), tool = st.tool
+  const next = (index: number, length: number) => (Math.max(0, index) + direction + length) % length
+  if (tool === 'star') {
+    const list = starVariants()
+    st.set({ starVariant: list[next(list.findIndex(v => v.n === st.starVariant.n && v.k === st.starVariant.k), list.length)] })
+  } else if (CURVE_VARIANTS[tool]) {
+    const { key, values } = CURVE_VARIANTS[tool], current = st.curveVariant[tool] ?? {}
+    st.set({ curveVariant: { ...st.curveVariant, [tool]: { ...current, [key]: values[next(values.indexOf(current[key]), values.length)] } } })
+  } else if (tool === 'sub') {
+    const list = embeddable(st.designId)
+    if (list.length) st.set({ subDid: list[next(list.findIndex(v => v.did === st.subDid), list.length)].did })
+  }
+}
 const SYM = [1, 2, 3, 4, 6, 8]
 
 const TOOL = 38, SEP = 9, PAD = 10
@@ -196,14 +211,14 @@ export function Toolbar() {
           )}
         </div>
       )}
-      <Tip content={<TipBody title={t('studio.tool.guideMode')} body={t('studio.tool.guideMode.help')} />}>
-        <button data-tool="guide" className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => { st.set({ guideMode: !st.guideMode }); sfx('toggle') }}><Icon name="guide" /></button>
+      <Tip content={<TipBody title={`${t('studio.tool.guideMode')} · ${actionKey('guideMode')}`} body={t('studio.tool.guideMode.help')} />}>
+        <button data-tool="guide" className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => runEditAction('guideMode')}><Icon name="guide" /></button>
       </Tip>
-      <Tip content={t('studio.tool.clearGuides')}>
-        <button data-tool="clear-guides" className="tool" disabled={!st.doc.shapes.some(s => s.guide)} onClick={() => { const doc = clearGuides(st.doc); st.commit(doc, st.selection.filter(id => doc.shapes.some(s => s.id === id))); sfx('delete') }}><Icon name="trash" /></button>
+      <Tip content={<>{t('studio.tool.clearGuides')} <span className="kbd">{actionKey('clearGuides')}</span></>}>
+        <button data-tool="clear-guides" className="tool" disabled={!st.doc.shapes.some(s => s.guide)} onClick={() => runEditAction('clearGuides')}><Icon name="trash" /></button>
       </Tip>
-      <Tip content={<TipBody title={t('studio.tool.snap')} body={t('studio.tool.snap.help')} />}>
-        <button data-tool="snap" className={`tool ${st.snap ? 'on' : ''}`} onClick={() => { st.set({ snap: !st.snap }); sfx('toggle') }}><Icon name="snap" /></button>
+      <Tip content={<TipBody title={`${t('studio.tool.snap')} · ${actionKey('snap')}`} body={t('studio.tool.snap.help')} />}>
+        <button data-tool="snap" className={`tool ${st.snap ? 'on' : ''}`} onClick={() => runEditAction('snap')}><Icon name="snap" /></button>
       </Tip>
     </div>
   )
@@ -367,10 +382,10 @@ export function PropsPanel() {
         )))}
       </div>
       <div className="props-row">
-        <button className={`btn sm ${s.guide ? 'ley' : ''}`} onClick={() => st.commit(setGuide(st.doc, [s.id], !s.guide), st.selection)}><Icon name="guide" size={14} />{t('studio.act.guide')}</button>
+        <button className={`btn sm ${s.guide ? 'ley' : ''}`} onClick={() => runEditAction('guideSelection')}><Icon name="guide" size={14} />{t('studio.act.guide')} · {actionKey('guideSelection')}</button>
         {s.bind && (
           <Tip content={t('studio.bound', { name: bindName ?? '', seq: src?.seq ?? '' })}>
-            <button className="btn sm" onClick={() => st.commit(detachShapes(st.doc, [s.id]), st.selection)}><Icon name="detach" size={14} />{t('studio.act.detach')}</button>
+            <button className="btn sm" onClick={() => runEditAction('detach')}><Icon name="detach" size={14} />{t('studio.act.detach')} · {actionKey('detach')}</button>
           </Tip>
         )}
       </div>
@@ -391,7 +406,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === '/' && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); ref.current?.focus() }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing && !useUI.getState().modal && !editingText(e.target)) { e.preventDefault(); ref.current?.focus() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

@@ -11,6 +11,7 @@ import { Studio } from '../../src/ui/studio/Studio'
 import { Codex } from '../../src/ui/codex/Codex'
 import { Blueprint } from '../../src/ui/blueprint/Blueprint'
 import { TipLayer } from '../../src/ui/kit/Tip'
+import { Modals } from '../../src/ui/shell/Modals'
 import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
@@ -26,6 +27,7 @@ function Fixture() {
     if (mode !== 'early') {
       g.state.ward = 6; g.state.research = R.research.all().map(r => r.id); g.state.upgrades['u.slots'] = 1
       for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
+      if (mode === 'studio') g.state.techniques = R.techniques.all().map(t => t.id)
     }
     if (mode === 'found') { g.state.named['named.seed'] = 1; g.state.named['named.c.rings'] = 1 }
     g.invalidate(); replaceGame(g)
@@ -57,7 +59,7 @@ function Fixture() {
       <button className="btn sm" onClick={() => seed('blueprint')}>蓝图验收</button>
     </header>
     <div key={nonce} style={{ position: 'relative', display: 'flex', flex: 1, minHeight: 0 }}>{page === 'studio' ? <Studio /> : page === 'codex' ? <Codex /> : <Blueprint />}</div>
-    <pre data-testid="feature-state" hidden>{probe}</pre><TipLayer />
+    <pre data-testid="feature-state" hidden>{probe}</pre><TipLayer /><Modals />
   </>
 }
 createRoot(document.getElementById('root')!).render(<div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}><Fixture /></div>)

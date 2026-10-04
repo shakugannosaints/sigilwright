@@ -25,6 +25,7 @@ import { sfx } from '../audio/sfx'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { guideFact } from '../guide/facts'
+import { editingText } from './actions'
 
 type Gesture =
   | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
@@ -62,7 +63,8 @@ const starVariantNow = (v: { n: number; k: number }) => {
 
 export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick }: { analysis: SigilAnalysis; inscriptionAnalysis?: SigilAnalysis; fitTick: number }) {
   const st = useStudio()
-  const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape, showLabels } = st
+  const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape } = st
+  const showLabels = st.showLabels || st.labelsPinned
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
   const [view, setView] = useState({ zoom: 1, px: 0, py: 0 })
@@ -86,13 +88,34 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }, [])
   useEffect(() => setView({ zoom: 1, px: 0, py: 0 }), [fitTick])
   useEffect(() => {
-    const down = (e: KeyboardEvent) => { if (e.key === 'Shift') setShiftGuide(true); if (e.code === 'Space' && !(e.target instanceof HTMLInputElement)) space.current = true }
+    if (!st.fitSelection) return
+    const current = useStudio.getState(), f = shapesFrame(current.doc, current.selection, 1e-6)
+    if (!f) return
+    const zoom = Math.min(12, Math.max(.35, .85 / Math.max(.02, f.r)))
+    const base = Math.min(size.w, size.h) * .42 * zoom
+    setView({ zoom, px: -f.c.x * base, py: f.c.y * base })
+  }, [st.fitSelection])
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (editingText(e.target) || e.isComposing || useUI.getState().modal) return
+      if (e.key === 'Shift') setShiftGuide(true)
+      if (e.code === 'Space') { e.preventDefault(); space.current = true }
+      const current = g.current
+      if (!current || e.key === 'Shift' || e.code === 'Space') return
+      e.preventDefault(); e.stopImmediatePropagation()
+      if (e.key !== 'Escape') return
+      if ('base' in current) {
+        const state = useStudio.getState(); state.live(current.base); state.commit(current.base, state.selection)
+      }
+      g.current = null; setGesture(null); setCursor(null)
+      useStudio.getState().set({ preview: undefined })
+    }
     const up = (e: KeyboardEvent) => { if (e.key === 'Shift') setShiftGuide(false); if (e.code === 'Space') space.current = false }
     const blur = () => { space.current = false; setShiftGuide(false) }
-    window.addEventListener('keydown', down)
+    window.addEventListener('keydown', down, true)
     window.addEventListener('keyup', up)
     window.addEventListener('blur', blur)
-    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur) }
+    return () => { window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur) }
   }, [])
 
   const base = Math.min(size.w, size.h) * 0.42 * view.zoom

@@ -16,7 +16,9 @@ import { ActionBar } from './ActionBar'
 import { designDelta, fmtP } from './delta'
 import { AnalysisPanel } from './AnalysisPanel'
 import { TrialBar } from './TrialBar'
-import { CommandBar, PropsPanel, Toolbar } from './Tools'
+import { CommandBar, PropsPanel, Toolbar, cycleToolVariant } from './Tools'
+import { editActionFor, editingText, EDIT_ACTIONS, finishLiveEdit, runEditAction } from './actions'
+import { ConstructionMenu } from './ConstructionMenu'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
 import { SigilThumb } from '../sigil/render'
@@ -236,12 +238,38 @@ export function Studio() {
   }
 
   useEffect(() => {
+    let repeating: string | undefined
+    const finishRepeat = () => {
+      if (!repeating) return
+      repeating = undefined
+      finishLiveEdit()
+    }
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (editingText(e.target) || e.isComposing || e.keyCode === 229) return
       if (useUI.getState().modal) return
       const s = useStudio.getState()
+      if (s.commandMenu) return
       const ctrl = e.ctrlKey || e.metaKey
       const k = e.key.toLowerCase()
+      const edit = editActionFor(e)
+      if (edit) {
+        e.preventDefault()
+        const definition = EDIT_ACTIONS.find(a => a.id === edit)!
+        if ('selection' in definition && !s.selection.length) return
+        if ('repeat' in definition && definition.repeat) {
+          if (repeating !== e.code) { finishRepeat(); s.snapshot(); repeating = e.code }
+          runEditAction(edit, e.shiftKey, true)
+        } else if (!e.repeat) { finishRepeat(); runEditAction(edit, e.shiftKey) }
+        return
+      }
+      if (e.key.startsWith('Arrow') && !ctrl && !e.altKey && s.selection.length) {
+        e.preventDefault()
+        if (repeating !== e.code) { finishRepeat(); s.snapshot(); repeating = e.code }
+        const step = e.shiftKey ? .05 : .01
+        s.live(moveShapes(s.doc, s.selection, { x: e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, y: e.key === 'ArrowDown' ? -step : e.key === 'ArrowUp' ? step : 0 }), true)
+        return
+      }
+      finishRepeat()
       if (ctrl && k === 'z') { e.preventDefault(); e.shiftKey ? s.redoAct() : s.undoAct(); return }
       if (ctrl && k === 'y') { e.preventDefault(); s.redoAct(); return }
       if (ctrl && k === 's') { e.preventDefault(); saveCurrent(); return }
@@ -251,25 +279,23 @@ export function Studio() {
       if (ctrl && k === 'v') { if (hasClip()) { e.preventDefault(); pasteClip() } return }
       if (ctrl && k === 'a') { e.preventDefault(); s.setTool('select'); s.select(s.doc.shapes.map(x => x.id)); return }
       if (ctrl) return
+      if (e.altKey && e.key !== 'Alt') return
       if (e.key === 'Delete' || e.key === 'Backspace') { if (s.selection.length) { s.commit(deleteShapes(s.doc, s.selection), []); sfx('delete') } return }
       if (e.key === 'Escape') { if (s.preview) s.set({ preview: undefined }); else if (s.selection.length) s.select([]); else s.setTool('select'); return }
-      if (e.key.startsWith('Arrow') && s.selection.length) {
-        e.preventDefault()
-        const step = e.shiftKey ? 0.05 : 0.01
-        const d = { x: e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, y: e.key === 'ArrowDown' ? -step : e.key === 'ArrowUp' ? step : 0 }
-        s.commit(moveShapes(s.doc, s.selection, d), s.selection)
-        return
-      }
       if (e.key === 'Alt') { e.preventDefault(); s.set({ showLabels: true }); return }
       if (k === 'v') { s.setTool('select'); return }
-      if (k === 'f') { setFitTick(x => x + 1); return }
+      if (k === 'f') { e.preventDefault(); if (e.shiftKey) s.set({ fitSelection: s.fitSelection + 1 }); else setFitTick(x => x + 1); return }
+      if (k === 'k' || k === 'm') { e.preventDefault(); if (!e.repeat) s.set({ commandMenu: k === 'm' ? 'mirror' : 'all' }); return }
+      if (k === ',' || k === '.') { e.preventDefault(); if (!e.repeat) cycleToolVariant(k === ',' ? -1 : 1); return }
       const prim = R.primitives.all().find(p => p.hotkey?.toLowerCase() === k)
       if (prim && game.isUnlocked('prim', prim.id)) { s.setTool(prim.id); sfx('tap') }
     }
-    const onUp = (e: KeyboardEvent) => { if (e.key === 'Alt') useStudio.getState().set({ showLabels: false }) }
+    const onUp = (e: KeyboardEvent) => { if (e.code === repeating) finishRepeat(); if (e.key === 'Alt') useStudio.getState().set({ showLabels: false }) }
+    const onBlur = () => { finishRepeat(); useStudio.getState().set({ showLabels: false }) }
     window.addEventListener('keydown', onKey)
     window.addEventListener('keyup', onUp)
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onUp) }
+    window.addEventListener('blur', onBlur)
+    return () => { finishRepeat(); window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onUp); window.removeEventListener('blur', onBlur) }
   }, [])
 
   const dirty = isDirty(st)
@@ -279,8 +305,7 @@ export function Studio() {
     const r = cleanOverlaps(s.doc)
     const n = r.replacements.size
     if (n) {
-      s.commit(r.doc, [...new Set(s.selection.map(id => r.replacements.get(id) ?? id))])
-      s.set({ focusShapes: undefined, hoverShape: undefined })
+      runEditAction('clean')
       sfx('delete')
     }
     useUI.getState().toast({ tone: n ? 'gold' : 'plain', titleKey: n ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n } })
@@ -327,6 +352,7 @@ export function Studio() {
             <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} />
             <Toolbar />
             <ActionBar analysis={analysis} />
+            <ConstructionMenu />
             <PropsPanel />
             <CommandBar onAction={onAction} />
           </div>

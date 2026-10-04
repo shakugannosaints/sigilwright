@@ -115,7 +115,7 @@ export function NestedContents({ shapes, stack = [], opacity = A.nestedOpacity, 
   const plan = buildNestedDrawing(shapes, designLookup, stack)
   const ids = new Map(plan.definitions.map((d, i) => [d.key, `${prefix}-${i}`]))
   const use = (n: NestedUse) => <use key={n.id} href={`#${ids.get(n.ref)}`}
-    transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)})`} />
+    transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)} ${f(n.r * (n.w ?? 1))})`} />
   if (!plan.roots.length) return null
   return (
     <>
@@ -171,7 +171,7 @@ export const LegacyNestedBitmapContents = memo(function LegacyNestedBitmapConten
     // Removed references and cycle/depth cutoffs disappear immediately.
     if (!layer || layer.n.ref !== n.ref) return null
     const b = layer.bitmap
-    return <g key={n.id} transform={`translate(${n.c.x} ${n.c.y}) rotate(${n.rot * 180 / Math.PI}) scale(${n.r})`}>
+    return <g key={n.id} transform={`translate(${n.c.x} ${n.c.y}) rotate(${n.rot * 180 / Math.PI}) scale(${n.r} ${n.r * (n.w ?? 1)})`}>
       <image href={b.href} x={-b.span} y={-b.span} width={2 * b.span} height={2 * b.span} transform="scale(1,-1)" />
     </g>
   })}</g>

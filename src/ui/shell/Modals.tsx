@@ -1,4 +1,5 @@
 import { GlossaryText } from '../kit/Tip'
+import { EDIT_ACTIONS } from '../studio/actions'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION, SPONSOR_URL } from '../about'
 import { R } from '../../core/registry'
@@ -346,6 +347,10 @@ const KEYS: Record<'studio' | 'blueprint', [string, string][]> = {
     ['Ctrl Z / Ctrl Y', 'keys.undo'], ['Ctrl S', 'keys.s.save'], ['Ctrl D', 'keys.s.dup'], ['Ctrl A', 'keys.s.all'],
     ['↑ ↓ ← →', 'keys.s.nudge'], ['Shift', 'keys.s.shift'], ['keys.s.cycle.k', 'keys.s.cycle'], ['Alt', 'keys.s.labels'],
     ['F', 'keys.s.fit'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.k', 'keys.zoom'],
+    ...EDIT_ACTIONS.map(a => [a.key, a.label] as [string, string]),
+    ['Shift [ / Shift ]', 'keys.s.fineTurn'], ['Shift F', 'keys.s.fitSelection'],
+    ['K', 'keys.s.construct'], ['M', 'keys.s.mirrorMenu'], [', / .', 'keys.s.variants'],
+    ['/', 'studio.cmd.title'], ['Shift Enter / Enter', 'keys.s.console'],
   ],
   blueprint: [
     ['Tab', 'keys.b.palette'], ['keys.b.drag.k', 'keys.b.drag'], ['keys.b.dbl.k', 'keys.b.dbl'], ['keys.b.cut.k', 'keys.b.cut'], ['keys.b.ctx.k', 'keys.b.ctx'],
@@ -379,7 +384,7 @@ export function Modals() {
   const close = () => useUI.getState().setModal(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== '?' || e.ctrlKey || e.metaKey) return
+      if (e.key !== '?' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
       const tg = e.target as HTMLElement | null
       if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return
       const ui = useUI.getState()

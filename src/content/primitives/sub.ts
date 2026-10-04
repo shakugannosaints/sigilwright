@@ -1,5 +1,5 @@
 import { definePrimitive } from '../../core/registry'
-import { angleNear, TAU, dist, len, near, nearV } from '../../core/math/vec'
+import { angleNear, TAU, dist, len, near, nearV, modAngle } from '../../core/math/vec'
 import type { ShapeGeom } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
 import { center, centeredDrag, centeredHandles, transformCentered } from './shapes'
@@ -37,12 +37,18 @@ export const subSigil = definePrimitive({
     const info = ctx.sub?.(p.did)
     return 1.0 + (info ? (info.expandedLoad ?? info.load) * BAL.ch3.subLoad : 0)
   },
-  nested: p => ({ did: p.did, c: center(p), r: p.r, rot: p.rot }),
+  nested: p => ({ did: p.did, c: center(p), r: p.r, rot: p.rot, ...(p.w === -1 ? { w: -1 } : {}) }),
   weight: () => 1.0,
-  transform: (p, xf) => transformCentered(p, xf, 'r', true),
+  transform: (p, xf) => {
+    const out = transformCentered(p, xf, 'r', true)
+    const w = (p.w === -1 ? -1 : 1) * (modAngle(xf.angle(.3) - xf.angle(0)) > Math.PI ? -1 : 1)
+    if (w === -1) out.w = -1
+    else delete out.w
+    return out
+  },
   // Raw reference equality retains content and full-turn orientation. Identity periods
   // are normalised by canonicalSubDoc before feature extraction, not by this comparator.
-  same: (a, b, tol) => a.did === b.did && nearV(center(a), center(b), tol) && near(a.r, b.r, tol) && angleNear(a.rot ?? 0, b.rot ?? 0, TAU, tol),
+  same: (a, b, tol) => a.did === b.did && (a.w ?? 1) === (b.w ?? 1) && nearV(center(a), center(b), tol) && near(a.r, b.r, tol) && angleNear(a.rot ?? 0, b.rot ?? 0, TAU, tol),
   handles: p => centeredHandles(p, 'r', true),
   drag: (p, h, to, from) => centeredDrag(p, h, to, from, 'r', true),
   tone: 2,
