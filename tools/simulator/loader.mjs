@@ -2,7 +2,7 @@ import { createServer } from 'vite'
 
 /** Exact geometric memoization and indexing shared by calibration diagnostics. */
 export const simulationLoader = () => createServer({ configFile: false,
-  server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom',
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom',
   plugins: [{ name: 'exact-cluster-index', transform(code, id) {
     if (id.replaceAll('\\', '/').endsWith('/src/content/rules/chapter2.ts')) return code.replace('export function findInterstices(', 'function findIntersticesOriginal(') +
       '\nimport { memoizedInterstices } from "../../../tools/simulator/geometry-cache"\nexport function findInterstices(f, sides) { return memoizedInterstices(f, sides, findIntersticesOriginal) }\n'
