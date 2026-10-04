@@ -54,6 +54,11 @@ describe('recorded manual workload', () => {
     g.setAutomation({ supply: true }); g.setBlueprint(a)
     const cache = new Map(), digest = value => value
     const original = drawingConfigurationKey(g, digest, cache)
+    const active = drawingConfigurationKey(g, digest, cache, false)
+    // An existing joint configuration is not itself a saved pure phase.
+    g.setBlueprint({ nodes: [a.nodes[0], b.nodes[1]], links: [] })
+    expect(drawingConfigurationKey(g, digest, cache)).toBe(original)
+    expect(drawingConfigurationKey(g, digest, cache, false)).not.toBe(active)
     g.setBlueprint(b)
     expect(drawingConfigurationKey(g, digest, cache)).toBe(original)
     g.state.upgrades['u.condense'] = 20; g.invalidate()
@@ -63,5 +68,14 @@ describe('recorded manual workload', () => {
     expect(improvedAmp).not.toBe(original)
     g.saveDesign(child, addShape(g.state.designs[child].doc, 'circle', { cx: 0, cy: 0, r: .7 }).doc)
     expect(drawingConfigurationKey(g, digest, cache)).not.toBe(improvedAmp)
+  })
+  it('excludes automatic joint-to-pure transitions while recording manual combinations of known drawings', () => {
+    const same = { design: 'root', drawingConfiguration: 'known-portfolio', mainAmplifiers: 1, aetherSlots: 1 }
+    const rows = [
+      { ...same, t: 0, activeDrawingConfiguration: 'joint' },
+      { ...same, t: 30, activeDrawingConfiguration: 'pure', automated: true },
+      { ...same, t: 60, activeDrawingConfiguration: 'manual-recombine' },
+    ]
+    expect(meaningfulConfigurationChanges(rows).map(c => c.t)).toEqual([0, 60])
   })
 })

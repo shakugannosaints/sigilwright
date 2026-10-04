@@ -1,5 +1,5 @@
 /** Actual selected drawings across supply phases, independent of economic stats. */
-export function drawingConfigurationKey(g, digest, cache = new Map()) {
+export function drawingConfigurationKey(g, digest, cache = new Map(), includeSupply = true) {
   const key = id => {
     const d = g.state.designs[id]
     if (!d) return `missing:${id}`
@@ -9,10 +9,13 @@ export function drawingConfigurationKey(g, digest, cache = new Map()) {
     cache.set(id, { rev: d.rev, references, key: value })
     return value
   }
-  const plans = g.state.automation.supply && g.hasGrant('automation.queue') && g.familiarEnabled('fam.queue')
+  const plans = includeSupply && g.state.automation.supply && g.hasGrant('automation.queue') && g.familiarEnabled('fam.queue')
     ? [g.state.blueprint, ...Object.values(g.state.supplyPlans).filter(p => g.supplyPlanValid(p)).map(p => p.blueprint)] : [g.state.blueprint]
-  const drawings = plans.map(bp => JSON.stringify(bp.nodes.filter(n => n.design).map(n => key(n.design)).sort()))
-  return digest(JSON.stringify([...new Set(drawings)].sort()))
+  const drawings = plans.flatMap(bp => bp.nodes.filter(n => n.design).map(n => key(n.design))).sort()
+  // Automatic transitions from a joint configuration to pure saved phases do
+  // not discover drawings. Active combinations and copy counts are recorded
+  // separately, and only manual changes to those combinations count as work.
+  return digest(JSON.stringify(includeSupply ? [...new Set(drawings)] : drawings))
 }
 
 /** Ignore tiny routing edits while preserving actually adopted drawing changes. */
@@ -20,7 +23,7 @@ export function meaningfulConfigurationChanges(rows) {
   const manual = rows.filter(c => !c.automated)
   return manual.filter((row, i) => {
     const before = manual[i - 1]
-    return !before || ['design', 'drawingConfiguration', 'mainAmplifiers', 'aetherAmplifiers', 'aetherSlots', 'leySites'].some(k => row[k] !== before[k])
+    return !before || ['design', 'drawingConfiguration', 'activeDrawingConfiguration', 'mainAmplifiers', 'aetherAmplifiers', 'aetherSlots', 'leySites'].some(k => row[k] !== before[k])
       || Math.abs((row.leyMultiplier ?? 1) / (before.leyMultiplier ?? 1) - 1) >= .05
   })
 }

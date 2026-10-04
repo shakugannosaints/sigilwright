@@ -136,7 +136,7 @@ try {
   const pendingRecoveries = [], transitions = [], captures = new Set(), frozenStates = []
   const operationCounts = { policyDecisions: 0, productionDesignChanges: 0, blueprintChanges: 0, leyChanges: 0, manualPurchaseGroups: 0, automatedLevels: 0, automaticSupplyChanges: 0 }
   let automaticConfiguration=false, manualConfiguration=false
-  let finalBlueprint = '', finalLey = '', finalDesign = '', finalDrawings = '', finalAlbum = '', purchaseGroup = ''
+  let finalBlueprint = '', finalLey = '', finalDesign = '', finalDrawings = '', finalActiveDrawings = '', finalAlbum = '', purchaseGroup = ''
   const drawingKeys = new Map()
   const campaignPeak = new Map()
   const highestLevels = new Map(), valuablePurchases = []
@@ -375,13 +375,15 @@ try {
           finalAlbum = album
         }
         const drawings = drawingConfigurationKey(g, digest, drawingKeys)
-        const changed = blueprint !== finalBlueprint || ley !== finalLey || identity !== finalDesign || drawings !== finalDrawings
+        const activeDrawings = drawingConfigurationKey(g, digest, drawingKeys, false)
+        const changed = blueprint !== finalBlueprint || ley !== finalLey || identity !== finalDesign || drawings !== finalDrawings || activeDrawings !== finalActiveDrawings
         const automated=automaticConfiguration&&!manualConfiguration&&identity===finalDesign&&drawings===finalDrawings
         if (blueprint !== finalBlueprint) { if(!automated)operationCounts.blueprintChanges++; finalBlueprint = blueprint }
         if (ley !== finalLey) { if(!automated)operationCounts.leyChanges++; finalLey = ley }
         if (identity !== finalDesign) { operationCounts.productionDesignChanges++; finalDesign = identity }
         finalDrawings = drawings
-        if (changed) configurations.push({ t: g.state.life.playTime, ward: g.state.ward, automated, design: digest(identity), drawingConfiguration: drawings, blueprint: digest(blueprint), ley: digest(ley),
+        finalActiveDrawings = activeDrawings
+        if (changed) configurations.push({ t: g.state.life.playTime, ward: g.state.ward, automated, design: digest(identity), drawingConfiguration: drawings, activeDrawingConfiguration: activeDrawings, blueprint: digest(blueprint), ley: digest(ley),
           aetherSlots: g.state.blueprint.nodes.filter(n => n.design === 'el-aether').length,
           mainAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-main-amp')).length,
           aetherAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length,
