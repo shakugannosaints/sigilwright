@@ -1,0 +1,47 @@
+{
+  "qualification": "One real configuration decision from a frozen paid state; no purchases, funding or full campaign claim.",
+  "prior": {
+    "goal": "r.course.4.6",
+    "phases": [
+      {
+        "id": "insight",
+        "rate": "4.383643128441566e197",
+        "seconds": "234.59799035652279",
+        "sources": [
+          "sim"
+        ]
+      },
+      {
+        "id": "aether",
+        "rate": "1.1267962909464486e55",
+        "seconds": "180.79737107061797",
+        "sources": [
+          "el-aether4"
+        ]
+      }
+    ],
+    "eta": "415.39536142714076"
+  },
+  "next": {
+    "goal": "r.course.4.6",
+    "phases": [
+      {
+        "id": "insight",
+        "rate": "5.844223247954952e197",
+        "seconds": "175.9675879480535",
+        "sources": [
+          "audit insight source"
+        ]
+      },
+      {
+        "id": "aether",
+        "rate": "1.1267962909464486e55",
+        "seconds": "180.29737107061683",
+        "sources": [
+          "el-aether4"
+        ]
+      }
+    ],
+    "eta": "356.2649590186703"
+  }
+}

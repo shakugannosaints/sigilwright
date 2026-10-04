@@ -1,0 +1,12 @@
+{
+  "input": "F:\\temp\\codex\\sigilwright-v3\\h-observed.json",
+  "sha256": "d3f407daa013579d4aaa8e9b209ccdc9ade11f41ced877dd9ce5a87886b7c34c",
+  "scriptSha256": "b8eec33d2c2332db737f06abf3e4d7ce109baa3fcbe33fb385ea38ed5bce5d7a",
+  "qualification": "费用训练／局部观察",
+  "checkpoints": 131,
+  "hours": 126.00833333333334,
+  "zeroValues": "gaps",
+  "logarithm": "decimal exponent plus mantissa log10; no float conversion of raw resources",
+  "workload": "D:\\games\\sigilwright\\docs\\reviews\\2026-10-04\\economy-v3\\cadence-training-h\\interface.json",
+  "workloadSha256": "59fe8e5ce7f543cc3c25798a2ed4c7640a57ba7830db3a2eb30d228d5814c4ae"
+}

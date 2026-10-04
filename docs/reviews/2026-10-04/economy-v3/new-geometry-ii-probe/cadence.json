@@ -1,0 +1,302 @@
+{
+  "boundary": "Recorded partial-run diagnostic only. Candidate configurations are not proof that every actionable opportunity was searched.",
+  "input": "F:/temp/codex/sigilwright-v3/v3-new-geometry-ii-probe.json",
+  "sha256": "d2a0f0638a9c85943ad48578aa0f1e0f54703a5773eb28a5fcc0199b2c138188",
+  "economyVersion": 3,
+  "hours": 0.425,
+  "termination": "stage_stop",
+  "ending": false,
+  "criteria": "Same filtering as report.mjs: restoration stars and automatic supply changes excluded; material blueprint/design/ley changes and new capabilities included.",
+  "counts": {
+    "growth": 719,
+    "meaningfulConfigurations": 24,
+    "capabilities": 202
+  },
+  "maximumEmptySeconds": 90,
+  "recordedNo60MinuteEmptyInterval": true,
+  "longestEmptyIntervals": [
+    {
+      "seconds": 90,
+      "fromHours": 0.1,
+      "toHours": 0.125
+    },
+    {
+      "seconds": 90,
+      "fromHours": 0.175,
+      "toHours": 0.2
+    },
+    {
+      "seconds": 60,
+      "fromHours": 0.13333333333333333,
+      "toHours": 0.15
+    },
+    {
+      "seconds": 60,
+      "fromHours": 0.15,
+      "toHours": 0.16666666666666666
+    },
+    {
+      "seconds": 58.5,
+      "fromHours": 0.325,
+      "toHours": 0.34125
+    },
+    {
+      "seconds": 31.5,
+      "fromHours": 0.34125,
+      "toHours": 0.35
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0,
+      "toHours": 0.008333333333333333
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.008333333333333333,
+      "toHours": 0.016666666666666666
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.016666666666666666,
+      "toHours": 0.025
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.025,
+      "toHours": 0.03333333333333333
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.03333333333333333,
+      "toHours": 0.041666666666666664
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.041666666666666664,
+      "toHours": 0.05
+    }
+  ],
+  "longestGrowthIntervals": [
+    {
+      "seconds": 90,
+      "fromHours": 0.1,
+      "toHours": 0.125
+    },
+    {
+      "seconds": 90,
+      "fromHours": 0.125,
+      "toHours": 0.15
+    },
+    {
+      "seconds": 90,
+      "fromHours": 0.15,
+      "toHours": 0.175
+    },
+    {
+      "seconds": 90,
+      "fromHours": 0.175,
+      "toHours": 0.2
+    },
+    {
+      "seconds": 60,
+      "fromHours": 0,
+      "toHours": 0.016666666666666666
+    },
+    {
+      "seconds": 58.5,
+      "fromHours": 0.325,
+      "toHours": 0.34125
+    },
+    {
+      "seconds": 31.5,
+      "fromHours": 0.34125,
+      "toHours": 0.35
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.016666666666666666,
+      "toHours": 0.025
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.025,
+      "toHours": 0.03333333333333333
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.03333333333333333,
+      "toHours": 0.041666666666666664
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.041666666666666664,
+      "toHours": 0.05
+    },
+    {
+      "seconds": 30,
+      "fromHours": 0.05,
+      "toHours": 0.058333333333333334
+    }
+  ],
+  "workload": {
+    "boundary": "Simulation action groups, not human clicks or drawing minutes. Burst peaks require interface review; automatic investment is reported separately.",
+    "configurationsRecorded": true,
+    "resetsRecorded": true,
+    "resetsClassified": true,
+    "resets": {
+      "manual": 7,
+      "automatic": 1,
+      "unclassified": 0
+    },
+    "observedFromHours": 0,
+    "completeness": "purchases-configurations-and-resets",
+    "groups": 169,
+    "windows": {
+      "fiveMinutes": {
+        "seconds": 300,
+        "windows": 21,
+        "median": 35,
+        "p95": 49,
+        "maximum": 50,
+        "busiest": [
+          {
+            "fromHours": 0.25,
+            "toHours": 0.3333333333333333,
+            "groups": 50
+          },
+          {
+            "fromHours": 0.31666666666666665,
+            "toHours": 0.4,
+            "groups": 49
+          },
+          {
+            "fromHours": 0.2,
+            "toHours": 0.2833333333333333,
+            "groups": 48
+          },
+          {
+            "fromHours": 0.21666666666666667,
+            "toHours": 0.3,
+            "groups": 48
+          },
+          {
+            "fromHours": 0.23333333333333334,
+            "toHours": 0.31666666666666665,
+            "groups": 48
+          },
+          {
+            "fromHours": 0.3,
+            "toHours": 0.38333333333333336,
+            "groups": 47
+          },
+          {
+            "fromHours": 0.2833333333333333,
+            "toHours": 0.36666666666666664,
+            "groups": 44
+          },
+          {
+            "fromHours": 0.3333333333333333,
+            "toHours": 0.4166666666666667,
+            "groups": 43
+          },
+          {
+            "fromHours": 0.18333333333333332,
+            "toHours": 0.26666666666666666,
+            "groups": 40
+          },
+          {
+            "fromHours": 0.016666666666666666,
+            "toHours": 0.1,
+            "groups": 37
+          }
+        ]
+      },
+      "thirtyMinutes": {
+        "seconds": 1800,
+        "windows": 0,
+        "median": null,
+        "p95": null,
+        "maximum": 0,
+        "busiest": []
+      }
+    },
+    "chapters": [
+      {
+        "ward": 1,
+        "manualGroups": 122,
+        "groupsPerHour": 357.07317073170736,
+        "entryFiveMinutes": 37,
+        "resets": {
+          "manual": 4,
+          "automatic": 0,
+          "unclassified": 0
+        },
+        "automatedPurchases": 57,
+        "manualPurchases": 210
+      },
+      {
+        "ward": 2,
+        "manualGroups": 43,
+        "groupsPerHour": 573.3333333333333,
+        "entryFiveMinutes": 43,
+        "resets": {
+          "manual": 2,
+          "automatic": 1,
+          "unclassified": 0
+        },
+        "automatedPurchases": 589,
+        "manualPurchases": 115
+      }
+    ]
+  },
+  "windows": {
+    "growth10m": [
+      {
+        "ward": 1,
+        "seconds": 600,
+        "count": 11,
+        "occupied": 11,
+        "coverage": 1
+      },
+      {
+        "ward": 2,
+        "seconds": 600,
+        "count": 0,
+        "occupied": 0,
+        "coverage": null
+      }
+    ],
+    "opportunity30m": [
+      {
+        "ward": 1,
+        "seconds": 1800,
+        "count": 0,
+        "occupied": 0,
+        "coverage": null
+      },
+      {
+        "ward": 2,
+        "seconds": 1800,
+        "count": 0,
+        "occupied": 0,
+        "coverage": null
+      }
+    ],
+    "capability4h": [
+      {
+        "ward": 1,
+        "seconds": 14400,
+        "count": 0,
+        "occupied": 0,
+        "coverage": null
+      },
+      {
+        "ward": 2,
+        "seconds": 14400,
+        "count": 0,
+        "occupied": 0,
+        "coverage": null
+      }
+    ]
+  }
+}

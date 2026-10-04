@@ -1,0 +1,86 @@
+- navigation:
+  - button "第 1 章检查点"
+  - button "第 2 章检查点"
+  - button "第 3 章检查点"
+  - button "第 4 章检查点"
+  - button "第 5 章检查点"
+  - button "第 6 章检查点"
+  - button "晋级 2 前"
+  - button "晋级 3 前"
+  - button "晋级 4 前"
+  - button "晋级 5 前"
+  - button "晋级 6 前"
+  - button "首次升阶前"
+  - button "首次归一前" [active]
+  - button "重置与星图"
+  - button "成长与自动化"
+  - button "作品验收"
+  - button "阶段工程与队列"
+  - button "验收：研修奖励预览"
+  - button "验收：准备复原状态"
+  - button "推进 60 秒"
+  - button "推进 30 分钟"
+  - button "购买就绪研究"
+- status: 第 4 章 · 43.44166666666667 小时 · 经济 v3 · 存档 6 · 归一 0 次 · 法力/秒 6.3021037227993375e152 · 玄质/秒 0
+- generic: 界环晋阶
+- button "五阶界环 · ?": "?"
+- generic: 五阶界环
+- text: 累计获得 10 律印
+- text: 律印改写累计 3 级
+- text: 完成本章 12 项工学研究
+- button "晋阶" [disabled]
+- generic: Astra · IV
+- generic: 第四星座
+- generic: 星
+- text: "1.84e47"
+- button "全部点亮" [disabled]:
+  - text: 全部点亮
+- button "初天"
+- button "次天"
+- button "玄天"
+- button "曲天"
+- button "冕环"
+- generic: 重铸
+- button "重铸 · ?": "?"
+- generic: 重铸前累计魔力
+- generic: 魔
+- text: "8.38e148"
+- generic: 累计 8.38e148 魔力时再得 1 星尘
+- text: 星尘/分 8.97e80 · 峰值 8.97e80
+- generic: 上升中
+- button "重铸时机 · ?": "?"
+- generic: 可得星尘
+- generic: 星
+- text: "+8.9e80"
+- button "重铸"
+- generic: 目标：星火 · 2.5e60 · ×1.2
+- generic: 结算后可选 1 项升级 · 保留 58 颗星位及 71 项研究
+- text: 按当前构筑，恢复还需供给：砂、霆、岚
+- button "?"
+- generic: 升阶
+- button "升阶 · ?": "?"
+- generic: 条件
+- text: 点亮「冕门」
+- text: 本次重铸前累计魔力 10Qa
+- text: 上次归一后已获 1.41e38 冕晶
+- generic: 可得冕晶
+- generic: 冕
+- text: "+4.5e40"
+- button "升阶"
+- generic: 目标：星尘回响 · 6.38e37 · ×2 · 星尘倍率
+- generic: 结算后可选 3 项升级 · 保留 58 颗星位及 71 项研究
+- text: 按当前构筑，恢复还需供给：玄质、砂、霆、岚
+- button "?"
+- generic: 归一
+- button "归一 · ?": "?"
+- generic: 条件
+- text: 上次归一后累计获得 1.2K 冕晶
+- text: 已保存曲线生成阵，触发流线／定宽／花室／尖锁／生长之一；固定基准下曲线贡献 ≥ 1，且占几何产出至少 20%
+- generic: 可得律印
+- generic: 印
+- text: +200Sp
+- button "归一"
+- generic: 目标：恒久玄质 + 恒久灌注 · 1.2Qi · ×4
+- generic: 结算后可选 19 项升级 · 保留 40 颗星位及 71 项研究
+- text: 按当前构筑，恢复还需供给：玄质、砂、霆、岚
+- button "?"

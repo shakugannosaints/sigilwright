@@ -1,0 +1,518 @@
+{
+  "economicVersion": 3,
+  "method": "Independent Decimal DAG delivery and fixed-state hand-built families; no time advance or funding. Finite family optimum only.",
+  "sourceHashes": {
+    "src/core/commands/parse.ts": "cd989d4ae8ddf98a48c16f0185fe1f2a1a4364b027c80345e685dff5319e7f30",
+    "src/core/commands/types.ts": "fa6b59f8d8bf493d758bb0844c8b2c5da375892be249b14daa5d75b306e0ab8d",
+    "src/core/economy/cost.ts": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+    "src/core/economy/game.ts": "5bf99323645a077c59a50749056fe4b2bbf17f16c54b7fab90755bc12c0ec67a",
+    "src/core/economy/goals.ts": "f03c9c584ae0d9c1c6b66d45f18e046658c34793f0d581c3f6aec993c9f4e847",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/reset.ts": "4008cb06728083bce85f7dbf4fd5adf7684a8301a6f21acbf9d87b92b30aea3b",
+    "src/core/economy/speedrun.ts": "8ef49bfe245c1eec95a924231d8ce8448b6c00064e954c432d84e704304aeb98",
+    "src/core/economy/state.ts": "7304bd50e8154cbade21afbaa795b0805f802a9c5d260a711580736320e439c1",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/supply.ts": "e73bd3d7b89419ee0d9c8227d48029e201ae2fd1824db9dba551e8c8192e2039",
+    "src/core/economy/types.ts": "5a7f38b9afa316f74d8df122402497d380cf6529cb2a1fb026bd880e656fe601",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "5d47001d7fc0c2d235180e715d704490062caaa7d9beb4b33bfcffc94a4f5b12",
+    "src/core/graph/solve.ts": "472c8e04e0a24f0a0c3607db6a232035260818aa66ff524892cc43e6377bd1e3",
+    "src/core/graph/types.ts": "9e148674924a4966fc1d8b4b8f236b168f656ba0c4cda54177fc712b72513190",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "de5adf70f9a2da380225b99482c3381b12422407c2c6f4a029dd9fa2779846b1",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "4dba7db681dd189d181d3f92862da66b8656e77ad835ebb26c29dde63f5dd59d",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "a7ce187258d93068ea1f686a8bd598046c5b1443410b05fb62b5daf874cb5625",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "daafa484b9acc941994ac9f9d1d536cc759ea26ac5c71a315347bad26e3f572e",
+    "src/core/save/indexed.ts": "e8926f180bcb8eb6dfe6651ac16fcbb6ebd808f2a118e01a7ba8910a38efbb8b",
+    "src/core/save/parts.ts": "314840259332d1854e2b7b34d49ad76a02e828b3f49737f997e25c1f20e80526",
+    "src/core/save/save.ts": "11bb2c4d0db66ff02908b98cb2a53e86c4bdfed74143ec247d1f995c813ca174",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "3e4605f0d204ae5560053ae0f32edf4f5c4f094e50fff43a8881abd7b1d46044",
+    "src/core/sigil/defs.ts": "ccf4e4ea603646fc0e473c7c8a8da7875680084dc60341b8e62e5b85529ccc78",
+    "src/core/sigil/features.ts": "cecb880060a76b2ea0f9b359a9c745d46939ad2eaf2909fb2b373cadd157e2d2",
+    "src/core/sigil/inscription-settle.ts": "7a95be231ac3cce0b2b1709631e4265e45a399eb46fc2ab97f75813d45eff1e4",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "a1efdb6d7fecde782f32861db21d71e1735124d258e09a18ed6175c7f58379c2",
+    "src/core/sigil/ops.ts": "08bc8855752aca050001265203c7b3c2a7629acd9a2ea5eabd7064d54111b1d9",
+    "src/core/sigil/patterns.ts": "82286a95124614563d4908937e605a92ae5d5e978c26ca23aee3ae69aa7649cc",
+    "src/core/sigil/resonance.ts": "ae72960b1b83e1df13ead83a6a617c4485f180e8c639abb9a4687fe829c63359",
+    "src/core/sigil/sub-contract.ts": "6578d3cef835262fb8bb5e2b640e13fc0a50559dcbacb3d71c5904d44d419e49",
+    "src/core/sigil/symmetry-geometry.ts": "a6fcba605d0b3cea891e5863970d0e10c16c0073de2fd132c00c1fcf8ba5a807",
+    "src/core/sigil/symmetry-policy.ts": "8dd3b74e84355ee81c33835f2b7d952a0458ba38c4856ec6071e87c458353bcb",
+    "src/core/sigil/symmetry.ts": "3e5460a9be98340babaffff8303186676217bff93b9524056fab296996975971",
+    "src/core/sigil/types.ts": "440e939623a38f1853020dd5d3e586e3943929e3767ade90189e1776619a59d6",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "src/content/commands.ts": "2e875438c1118a5a10ff9e42c60fffd246ab7ba790930ed2093fcd91dc2fd336",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/guide.ts": "99c64a5d653ae7c211d8e4af16527c52370433e409d83922a33008e1acb274b5",
+    "src/content/index.ts": "0663b35d5b5a2c5f06ebf8080151acd7a85a7216d077357b2586514db4c286af",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/constructs/index.ts": "490f213b7d08f3e367bb6682bb416ba05ad346baab10bd7777c9e04bd3dfd973",
+    "src/content/economy/balance.ts": "626d2a34de09f845bd28f8f0185532dfb7958dc33c578efbbd208b58ef32a8a8",
+    "src/content/economy/chapter2.ts": "61376147008227a3ab99feec34e54b89b6a764db71738badd29276ff66bf4a29",
+    "src/content/economy/chapter3.ts": "f6f62a74bdbddd377443fb4a7e888f13e75042df3777c1af0a8c5a3b697e8ee0",
+    "src/content/economy/chapter4.ts": "fab783190838dea32c391442c6f970bb1e1650655085b2af188c1ae66f9b5623",
+    "src/content/economy/chapter5.ts": "51ececc5f27ba67c44877ed403e2ef80a210e90305a6a0b3ed7ec8e416bf430e",
+    "src/content/economy/chapter6.ts": "75bd266bacb98a1f973a9d6a42384e5ed1dd1e1897b4b54d8eb211d46fdc8232",
+    "src/content/economy/meta.ts": "5f44864706726cab87f890725d2de22864453be2835672ac00e550d8af25d7f3",
+    "src/content/economy/nodes.ts": "19f034879446bc2599d7dbef56be71721f7479635cce7074b70fb24c6e7df709",
+    "src/content/economy/pricing.ts": "0d01a7bbe69239950682a5a761477e50a95dff4a525310fa1e7e5d49e74aa3fb",
+    "src/content/economy/progression.ts": "da426748954948090f6f1f8d8c8473ce2060085aad49cef216b6c107ffa364cd",
+    "src/content/economy/project-prices.ts": "21d17578585f9c94acefbc6bcdacafab32f25669cd22e701ffb05ccd0cde422f",
+    "src/content/economy/projects.ts": "030ad0f47bbf087cdfc1bb4f8046e84e312e1cb23b91f72e3678fd23bfb4e1b3",
+    "src/content/economy/research.ts": "1b1f756c17fe07a34828f0f1f9524ff615b1ae3d986fd40f720398b6688d56da",
+    "src/content/economy/resources.ts": "923bbb01f299ada17641868b8e45703160789acc8dfcc7caa4095c2cbfa2699f",
+    "src/content/economy/upgrades.ts": "d57bd74f367fc7de0f139b91a898762bf4ac4a87fc9229fe2dcead737c5acb3a",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "5bfbeea48175597596959c98ffe3cfa33316c3b4f17e5f8371d8864f86d07dd1",
+    "src/content/named/curios.ts": "2616d1b6b25bd658b6b3a91694c371a4b3735f0426f89701c4fceafe6b1d4432",
+    "src/content/named/gauss.ts": "8c5220b94f05fd6b3b2573c2954ddb41c04b5ae4b99d3914cb609a75c5155234",
+    "src/content/named/index.ts": "b7262395ca02ff65fa6cb81ed021df75f1523f3977e3c728959420a67672e02e",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "877804ca03beeadcfaca6babe69853ce1476d016fd8f0ec24e018b7170c05cfc",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "5d819405e550e2793b407d5bcdb7f7070133ea8645e778e02315ab1dd70fae56",
+    "src/content/primitives/sub.ts": "f98bb383ecd21ec6832af0033881d4e05ba9cee352c6d63ae54203cafd8bf071",
+    "src/content/rules/chapter2.ts": "e654a10e5c36589f87378661d66ac9a546c561f920257081012c4a1d6c5148c2",
+    "src/content/rules/chapter3.ts": "04d0939c065ccaf53a1c8d9d0726e1b6e8541f5570de29309d6cff99ebb1b42d",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "2bb36e3f6022d87e7467d106b1a6008ae612fd3c7fc4d8e8718ced05c8f73f1a",
+    "src/content/rules/cores.ts": "020f47c363a656f0863446b569a84542f89b6e2e09232cdc74cae9100a680335",
+    "src/content/rules/global.ts": "c78f671df4a54066e9841223c689f9781a479b69e138d1b22c1fbc86dd3ed9ce",
+    "src/content/rules/structure.ts": "222f94aedf82885d47b52befafa176e148d27c1e6cd059264865e9108e36518b",
+    "src/content/testing/albumPresets.ts": "e7638de180c3e2d81d2ef065cad05bdb481eee29f0da674910c1f156f9fcb142",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "tools/audits/manual-economy-model.ts": "daa4318afa9e8bc76c2d1d91ee0c8623e9d8f75d0c6e8a74758504cc50eac2db",
+    "tools/audits/v3-state-audit.mjs": "8de27c0abf7523e576adec9d11238f871e7400d41512c24d026297e958182e1c"
+  },
+  "pricing": {
+    "kind": "offline-training-diagnostic",
+    "path": "F:/temp/codex/sigilwright-v3/v3-cadence-training-h-price-map.json",
+    "sha256": "bac8a22fc8f67370f5ad1468007a394935259297f93fd515f0c9513d77699208"
+  },
+  "rows": [
+    {
+      "path": "F:\\temp\\codex\\sigilwright-v3\\v3-cadence-training-h-ward3-middle.txt",
+      "sha256": "9c8520db5d9fab7cd980076777f2cf83d1cfb8879798f566d5582031a5aa8ccb",
+      "ward": 3,
+      "hours": 27.6,
+      "goal": "r.course.3.5",
+      "cost": {
+        "insight": "6.272699634821828e105",
+        "aether": "2.01158672571841e39"
+      },
+      "rates": {
+        "mana": "1.213965919284246e101",
+        "insight": "2.237289993801182e103",
+        "fire": "2.180868021709073e88",
+        "earth": "0",
+        "water": "1.3521868173922462e85",
+        "wind": "0",
+        "steam": "4.05656045217674e85",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "eta": "Infinity",
+      "fundingETA": "481.41327633006085",
+      "foundationRestored": true,
+      "supply": [
+        {
+          "currency": "insight",
+          "rates": {
+            "insight": "2.2372899938011086e103",
+            "fire": "2.1808680217090015e88",
+            "earth": "0",
+            "water": "1.3521868173922462e85",
+            "wind": "0",
+            "steam": "4.05656045217674e85",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0",
+            "mana": "1.2139659192842065e101"
+          },
+          "error": 3.2640556923978334e-14
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.5789844081829e36",
+            "mana": "0"
+          },
+          "error": 0
+        },
+        {
+          "currency": "earth",
+          "rates": {
+            "insight": "2.5206625070083035e99",
+            "fire": "5.895648862864386e85",
+            "earth": "1.610493418692745e81",
+            "water": "3.794256865332746e82",
+            "wind": "3.1369217805506477e81",
+            "steam": "1.1776987444987947e83",
+            "magma": "7.247220384117357e81",
+            "thunder": "1.182650546969097e82",
+            "dust": "7.247220384117357e81",
+            "aether": "0",
+            "mana": "4.268248512328932e98"
+          },
+          "error": 6.550315845288437e-14
+        },
+        {
+          "currency": "wind",
+          "rates": {
+            "insight": "2.5206625070083035e99",
+            "fire": "5.895648862864386e85",
+            "earth": "1.610493418692745e81",
+            "water": "3.794256865332746e82",
+            "wind": "3.1369217805506477e81",
+            "steam": "1.1776987444987947e83",
+            "magma": "7.247220384117357e81",
+            "thunder": "1.182650546969097e82",
+            "dust": "7.247220384117357e81",
+            "aether": "0",
+            "mana": "4.268248512328932e98"
+          },
+          "error": 6.550315845288437e-14
+        },
+        {
+          "currency": "magma",
+          "rates": {
+            "insight": "2.5206625070083035e99",
+            "fire": "5.895648862864386e85",
+            "earth": "1.610493418692745e81",
+            "water": "3.794256865332746e82",
+            "wind": "3.1369217805506477e81",
+            "steam": "1.1776987444987947e83",
+            "magma": "7.247220384117357e81",
+            "thunder": "1.182650546969097e82",
+            "dust": "7.247220384117357e81",
+            "aether": "0",
+            "mana": "4.268248512328932e98"
+          },
+          "error": 6.550315845288437e-14
+        },
+        {
+          "currency": "thunder",
+          "rates": {
+            "insight": "2.5206625070083035e99",
+            "fire": "5.895648862864386e85",
+            "earth": "1.610493418692745e81",
+            "water": "3.794256865332746e82",
+            "wind": "3.1369217805506477e81",
+            "steam": "1.1776987444987947e83",
+            "magma": "7.247220384117357e81",
+            "thunder": "1.182650546969097e82",
+            "dust": "7.247220384117357e81",
+            "aether": "0",
+            "mana": "4.268248512328932e98"
+          },
+          "error": 6.550315845288437e-14
+        },
+        {
+          "currency": "dust",
+          "rates": {
+            "insight": "2.5206625070083035e99",
+            "fire": "5.895648862864386e85",
+            "earth": "1.610493418692745e81",
+            "water": "3.794256865332746e82",
+            "wind": "3.1369217805506477e81",
+            "steam": "1.1776987444987947e83",
+            "magma": "7.247220384117357e81",
+            "thunder": "1.182650546969097e82",
+            "dust": "7.247220384117357e81",
+            "aether": "0",
+            "mana": "4.268248512328932e98"
+          },
+          "error": 6.550315845288437e-14
+        }
+      ],
+      "errors": {
+        "mana": 3.2640556923978334e-14,
+        "insight": 3.2640556923978334e-14,
+        "fire": 3.2640556923978334e-14,
+        "earth": 0,
+        "water": 0,
+        "wind": 0,
+        "steam": 0,
+        "magma": 0,
+        "thunder": 0,
+        "dust": 0,
+        "aether": 0
+      },
+      "hand": {
+        "source": "手工共圆 0.7071067811865475/12/2",
+        "ether": "已保存 el-aether",
+        "mode": "time-shared",
+        "phases": [
+          {
+            "currency": "insight",
+            "plan": {
+              "main": 1,
+              "aether": 0,
+              "mainAmps": 10,
+              "aetherAmps": 0,
+              "share": 1,
+              "amp": "同心 144 圆／TUVW"
+            },
+            "rates": {
+              "mana": "0",
+              "aether": "0",
+              "insight": "3.7259378172915416e103"
+            },
+            "deliveryError": 3.2640556923978334e-14,
+            "seconds": "163.02869329789098"
+          },
+          {
+            "currency": "aether",
+            "plan": {
+              "main": 0,
+              "aether": 1,
+              "mainAmps": 0,
+              "aetherAmps": 10,
+              "share": 0,
+              "amp": "同心 144 圆／TUVW"
+            },
+            "rates": {
+              "insight": "0",
+              "mana": "0",
+              "aether": "9.5789844081829e36"
+            },
+            "deliveryError": 0,
+            "seconds": "209.90856511905807"
+          }
+        ],
+        "eta": "372.937258416949",
+        "speedup": null
+      }
+    },
+    {
+      "path": "F:\\temp\\codex\\sigilwright-v3\\v3-cadence-training-h-ward3-late.txt",
+      "sha256": "29e2fa646190240a08cef5d53456bdc9977718717f16e10b8a8a864b757ba84a",
+      "ward": 3,
+      "hours": 39.25833333333333,
+      "goal": "r.course.3.9",
+      "cost": {
+        "insight": "5.365125468369909e110",
+        "aether": "1.724616441227018e41"
+      },
+      "rates": {
+        "mana": "2.0788728391631373e106",
+        "insight": "2.5536403530535887e108",
+        "fire": "1.0308985802606345e93",
+        "earth": "6.441656395214939e89",
+        "water": "4.8312422964112045e89",
+        "wind": "0",
+        "steam": "1.449372688923362e90",
+        "magma": "1.9324969185644825e90",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "eta": "Infinity",
+      "fundingETA": "414.425650091405",
+      "foundationRestored": true,
+      "supply": [
+        {
+          "currency": "insight",
+          "rates": {
+            "insight": "2.5536403530535887e108",
+            "fire": "1.0308985802606345e93",
+            "earth": "6.441656395214939e89",
+            "water": "4.8312422964112045e89",
+            "wind": "0",
+            "steam": "1.449372688923362e90",
+            "magma": "1.9324969185644825e90",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0",
+            "mana": "2.0788728391631373e106"
+          },
+          "error": 0
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "8.212459243938042e38",
+            "mana": "0"
+          },
+          "error": 1.643130076445207e-14
+        },
+        {
+          "currency": "earth",
+          "rates": {
+            "fire": "4.810243150962887e89",
+            "earth": "9.751827469215934e84",
+            "water": "2.338452326809092e86",
+            "wind": "1.8994625891224302e85",
+            "steam": "7.254062376685531e86",
+            "magma": "4.388322361145881e85",
+            "thunder": "7.161161887749243e85",
+            "dust": "4.388322361145881e85",
+            "aether": "0",
+            "insight": "3.7203556763755876e103",
+            "mana": "1.2596134301444004e103"
+          },
+          "error": 9.814371537686444e-14
+        },
+        {
+          "currency": "wind",
+          "rates": {
+            "fire": "4.810243150962887e89",
+            "earth": "9.751827469215934e84",
+            "water": "2.338452326809092e86",
+            "wind": "1.8994625891224302e85",
+            "steam": "7.254062376685531e86",
+            "magma": "4.388322361145881e85",
+            "thunder": "7.161161887749243e85",
+            "dust": "4.388322361145881e85",
+            "aether": "0",
+            "insight": "3.7203556763755876e103",
+            "mana": "1.2596134301444004e103"
+          },
+          "error": 9.814371537686444e-14
+        },
+        {
+          "currency": "magma",
+          "rates": {
+            "fire": "4.810243150962887e89",
+            "earth": "9.751827469215934e84",
+            "water": "2.338452326809092e86",
+            "wind": "1.8994625891224302e85",
+            "steam": "7.254062376685531e86",
+            "magma": "4.388322361145881e85",
+            "thunder": "7.161161887749243e85",
+            "dust": "4.388322361145881e85",
+            "aether": "0",
+            "insight": "3.7203556763755876e103",
+            "mana": "1.2596134301444004e103"
+          },
+          "error": 9.814371537686444e-14
+        },
+        {
+          "currency": "thunder",
+          "rates": {
+            "fire": "4.810243150962887e89",
+            "earth": "9.751827469215934e84",
+            "water": "2.338452326809092e86",
+            "wind": "1.8994625891224302e85",
+            "steam": "7.254062376685531e86",
+            "magma": "4.388322361145881e85",
+            "thunder": "7.161161887749243e85",
+            "dust": "4.388322361145881e85",
+            "aether": "0",
+            "insight": "3.7203556763755876e103",
+            "mana": "1.2596134301444004e103"
+          },
+          "error": 9.814371537686444e-14
+        },
+        {
+          "currency": "dust",
+          "rates": {
+            "fire": "4.810243150962887e89",
+            "earth": "9.751827469215934e84",
+            "water": "2.338452326809092e86",
+            "wind": "1.8994625891224302e85",
+            "steam": "7.254062376685531e86",
+            "magma": "4.388322361145881e85",
+            "thunder": "7.161161887749243e85",
+            "dust": "4.388322361145881e85",
+            "aether": "0",
+            "insight": "3.7203556763755876e103",
+            "mana": "1.2596134301444004e103"
+          },
+          "error": 9.814371537686444e-14
+        }
+      ],
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
+        "wind": 0,
+        "steam": 0,
+        "magma": 0,
+        "thunder": 0,
+        "dust": 0,
+        "aether": 0
+      },
+      "hand": {
+        "source": "已保存 d2",
+        "ether": "已保存 el-aether",
+        "mode": "time-shared",
+        "phases": [
+          {
+            "currency": "insight",
+            "plan": {
+              "main": 1,
+              "aether": 0,
+              "mainAmps": 10,
+              "aetherAmps": 0,
+              "share": 1,
+              "amp": "同心 152 圆／TUVW"
+            },
+            "rates": {
+              "mana": "0",
+              "aether": "0",
+              "insight": "3.1920504413169843e108"
+            },
+            "deliveryError": 0,
+            "seconds": "163.85438148033555"
+          },
+          {
+            "currency": "aether",
+            "plan": {
+              "main": 0,
+              "aether": 1,
+              "mainAmps": 0,
+              "aetherAmps": 10,
+              "share": 0,
+              "amp": "同心 152 圆／TUVW"
+            },
+            "rates": {
+              "insight": "0",
+              "mana": "0",
+              "aether": "8.212459243938042e38"
+            },
+            "deliveryError": 1.643130076445207e-14,
+            "seconds": "209.60767324098563"
+          }
+        ],
+        "eta": "373.4620547213212",
+        "speedup": null
+      }
+    }
+  ]
+}

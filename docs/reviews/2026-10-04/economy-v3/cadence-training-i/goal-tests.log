@@ -1,0 +1,9 @@
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  17:17:39
+   Duration  1.16s (transform 75%, import 14%, tests 11%, worker 1%)
+

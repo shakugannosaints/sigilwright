@@ -1,0 +1,170 @@
+{
+  "boundary": "Diagnostic only. Partial, training, resumed and source-drift runs cannot certify the current complete campaign.",
+  "source": "data/v3-new-geometry-ii-probe.json.gz",
+  "sha256": "d2a0f0638a9c85943ad48578aa0f1e0f54703a5773eb28a5fcc0199b2c138188",
+  "economyVersion": 3,
+  "cohort": "skilled",
+  "strategy": {
+    "cohort": "skilled",
+    "decisionSeconds": 30,
+    "evaluationSeconds": 600,
+    "resetPolicy": "growth",
+    "automaticAscend": true,
+    "growthSearch": true,
+    "reforgeSeconds": 180,
+    "reserveResearchSeconds": 900,
+    "amplifierCircles": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "freshSave": true,
+  "priceDesign": false,
+  "priceMap": "F:/temp/codex/sigilwright-v3/h-ii-price-fixed-probe.json",
+  "tuning": null,
+  "dt": 30,
+  "hours": 0.425,
+  "termination": "stage_stop",
+  "ending": false,
+  "chapters": [
+    {
+      "ward": 1,
+      "hours": 0.008333333333333333,
+      "manaRate": "295.10335895040004",
+      "aetherRate": "0",
+      "duration": 0.3416666666666666
+    },
+    {
+      "ward": 2,
+      "hours": 0.35,
+      "manaRate": "8376226715281.181",
+      "aetherRate": "0",
+      "duration": 0.07500000000000001
+    },
+    {
+      "ward": 3,
+      "hours": 0.425,
+      "manaRate": "3.9210247472677073e37",
+      "aetherRate": "0",
+      "duration": 0
+    }
+  ],
+  "sourceDrift": [],
+  "operationCounts": {
+    "policyDecisions": 51,
+    "productionDesignChanges": 13,
+    "blueprintChanges": 34,
+    "leyChanges": 1,
+    "manualPurchaseGroups": 126,
+    "automatedLevels": 1446,
+    "automaticSupplyChanges": 0
+  },
+  "valuablePurchases": 732,
+  "maximumGrowthGapSeconds": 90,
+  "firstReforge": {
+    "method": "reforge",
+    "automated": false,
+    "t": 870,
+    "ward": 1,
+    "gain": "35",
+    "before": "28921673.937737375",
+    "crownRate": "0",
+    "permanentForce": 0,
+    "permanentCrown": 0,
+    "permanentAether": 0,
+    "target": "u.crown.force",
+    "after": "5905.744947710641"
+  },
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "t": 1260,
+      "before": "1986505977625212",
+      "after": "1.9865059776252094e18",
+      "referenceBefore": "1986505977625212",
+      "restoredAfter": "1.9865059776252094e18",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1000",
+      "previousPeakRatio": "37317.07945292618"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "t": 1530,
+      "before": "4.088866635424886e48",
+      "after": "4.088866635424886e65",
+      "referenceBefore": "4.088866635424886e48",
+      "restoredAfter": "4.088866635424886e65",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1e17",
+      "previousPeakRatio": "2.747504533273355e19"
+    }
+  ],
+  "unities": 0,
+  "checkpoints": [
+    {
+      "file": "data/v3-new-geometry-ii-probe-ward1.txt.gz",
+      "sha256": "2d7eafe8994110e2c999dbed9ffe2521afaea75aed5c5720a437f6067e20661a",
+      "bytes": 5165
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-checkpoint.txt.gz",
+      "sha256": "a56016d014b4fd9d2f8f4e007a9d84b7702929a294163285ec5929cc49c915d2",
+      "bytes": 395427
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-before-reforge.txt.gz",
+      "sha256": "95042898f4091410fc02de485e3fbd87832a15d1cd2928cfedf42cca43e640ac",
+      "bytes": 49080
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-ward1-middle.txt.gz",
+      "sha256": "d83b56a9d0ac09ab2abe3f0b648bcde5b77101b754ca1176ca2b8886d21f550b",
+      "bytes": 67372
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-before-ward2.txt.gz",
+      "sha256": "4451b1030b812e7fc66830464883e9fdec7272fb0a118f34d6552fda3e2ef35a",
+      "bytes": 117512
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-ward2.txt.gz",
+      "sha256": "7dd61edf4754dd992586332e68287fa3fe0fb943336af7748495b55c6a46ffac",
+      "bytes": 117555
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-before-ascend.txt.gz",
+      "sha256": "9284eb066f1f89a11755a38042d8eb99541734b97780d310c36b426ed7beb663",
+      "bytes": 178819
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-ward2-middle.txt.gz",
+      "sha256": "8aeaeeb24d5f855f78e1be598c7af61b0cd0b16b42154cb9443af72350e31fe7",
+      "bytes": 301404
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-ward2-late.txt.gz",
+      "sha256": "bca28404e988c3b9943326addd29a82b4f83cbe607a7fb7df7ea31ca17813921",
+      "bytes": 349216
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-before-ward3.txt.gz",
+      "sha256": "cdeef464dd66ecc04f30a430090af3f0615a3377038725a05b2d34abd6e85ed6",
+      "bytes": 395764
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-ward3.txt.gz",
+      "sha256": "a56016d014b4fd9d2f8f4e007a9d84b7702929a294163285ec5929cc49c915d2",
+      "bytes": 395427
+    },
+    {
+      "file": "data/v3-new-geometry-ii-probe-final.txt.gz",
+      "sha256": "a56016d014b4fd9d2f8f4e007a9d84b7702929a294163285ec5929cc49c915d2",
+      "bytes": 395427
+    }
+  ]
+}
