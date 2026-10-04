@@ -169,7 +169,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
   const cost = game.researchCost(id)
   const afford = ready && game.canAfford(cost)
   const unlocks = unlockChips(r)
-  const bulk = game.state.life.reforges > 0 && max > 1 && ready ? game.researchBulk(id) : undefined
+  const bulk = (L > 0 || game.state.life.reforges > 0) && max > 1 && ready ? game.researchBulk(id) : undefined
   const rule = r.branch === 'deepen' && r.gateRule ? R.rules.get(r.gateRule) : undefined
   const eff = r.show?.(L)
   return (
