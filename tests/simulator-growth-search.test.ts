@@ -10,7 +10,7 @@ import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { growthPolicy, growthSource, searchGrowthPlan } from '../tools/simulator/growth-search'
 import { STRATEGIES } from '../tools/simulator/strategy'
-import { GROWTH_BUILDERS, fireStack, roseChambers } from '../tools/simulator/growth-designs'
+import { GROWTH_BUILDERS, budgetGrowthSearch, fireStack, roseChambers } from '../tools/simulator/growth-designs'
 import { independentProduction } from '../tools/audits/manual-economy-model'
 import { claimableAlbumReward, runSim } from '../tools/simulator/sim'
 import { clearGeometryCache, memoizedInterstices } from '../tools/simulator/geometry-cache'
@@ -19,6 +19,17 @@ import { findInterstices } from '../src/content/rules/chapter2'
 const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
 
 describe('goal-directed growth search', () => {
+  it('opens new legal drawing families as soon as methods unlock, without waiting for more capacity', () => {
+    const g = new Game(); g.state.ward = 4
+    const search = budgetGrowthSearch(), capacity = g.ctx().capacity
+    expect(search(g).some(b => b.id.startsWith('BUDGET-P-'))).toBe(false)
+    g.state.research.push('r.pent', 'r.star'); g.invalidate()
+    expect(g.ctx().capacity).toBe(capacity)
+    expect(search(g).some(b => b.id.startsWith('BUDGET-P-'))).toBe(true)
+    expect(search(g).some(b => b.id.startsWith('BUDGET-R-'))).toBe(false)
+    g.state.research.push('r.rose'); g.invalidate()
+    expect(search(g).some(b => b.id.startsWith('BUDGET-R-'))).toBe(true)
+  })
   it('refreshes lightweight geometry after a referenced child changes', () => {
     const g = load('before-ward4')
     const child = g.createDesign('lightweight child', fireStack(2))

@@ -500,6 +500,7 @@ export function runSim(opts: SimOpts = {}) {
     const ranked: { id: string; v: Decimal }[] = []
     for (const b of evalDue ? pool.filter(b => fullEval || shortlist.includes(b.id) || b.id === 'F1') : []) {
       if (!b.needs.every(n => g.hasResearch(n)) || (b.tier ?? 1) > g.state.ward) continue
+      if (docs.get(b.id)!.shapes.some(s => !s.guide && !g.isUnlocked('prim', s.prim))) continue
       if (!availSince.has(b.id)) availSince.set(b.id, g.state.life.playTime)
       if (!cachedAnalysis && g.state.life.playTime - availSince.get(b.id)! < (b.delay ?? 0)) continue
       const doc = docs.get(b.id)!

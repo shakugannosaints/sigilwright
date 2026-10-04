@@ -105,7 +105,8 @@ export const GROWTH_BUILDERS: NonNullable<SimOpts['builders']> = [
 export function budgetGrowthSearch() {
   let key = '', rows: NonNullable<SimOpts['builders']> = []
   return (g: Game) => {
-    const ctx = g.ctx(), next = JSON.stringify([ctx.capacity, ctx.precision, ctx.wardTier, ctx.symCap])
+    const ctx = g.ctx(), next = JSON.stringify([ctx.capacity, ctx.precision, ctx.wardTier, ctx.symCap,
+      g.hasResearch('r.pent'), g.hasResearch('r.star'), g.hasResearch('r.rose')])
     if (next === key) return rows
     key = next; rows = []
     for (const ratio of [.5, 1 / PHI, 1 / Math.SQRT2, .8]) {
@@ -126,7 +127,7 @@ export function budgetGrowthSearch() {
     if (g.hasResearch('r.rose')) for (const n of ROSE_PETALS)
       for (const pent of [false, true]) {
         const doc = roseChambers(n, pent)
-        rows.push({ id: `BUDGET-R-${n}-${pent}`, needs: ['r.rose', ...(pent ? ['r.pent', 'r.star'] : [])], tier: 4, build: () => doc })
+        rows.push({ id: `BUDGET-R-${n}-${pent}`, needs: ['r.rose', 'r.ray', ...(pent ? ['r.pent', 'r.star'] : [])], tier: 4, build: () => doc })
       }
     return rows
   }

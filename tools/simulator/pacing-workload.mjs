@@ -1,5 +1,7 @@
 /** Action groups are an explicit simulation model, never measured human clicks. */
 export function pacingWorkload(run) {
+  const configurationsRecorded = Array.isArray(run.configurations)
+  const fromHours = run.freshSave === false ? run.chapters?.[0]?.hours ?? run.snapshots?.[0]?.hours ?? 0 : 0
   const groups = new Map()
   for (const p of run.purchases ?? []) if (!p.automated) {
     const kind = ['buyUpgrade', 'buyUpgradeN'].includes(p.method) ? `upgrade:${Object.keys(p.cost ?? {}).sort().join(',')}` : `${p.method}:${p.id}`
@@ -11,7 +13,7 @@ export function pacingWorkload(run) {
   const windows = seconds => {
     const rows = []
     let a = 0, b = 0
-    for (let t = 0; t + seconds <= run.hours * 3600; t += 60) {
+    for (let t = fromHours * 3600; t + seconds <= run.hours * 3600; t += 60) {
       while (a < actions.length && actions[a].t < t) a++
       b = Math.max(b, a)
       while (b < actions.length && actions[b].t < t + seconds) b++
@@ -28,5 +30,7 @@ export function pacingWorkload(run) {
       automatedPurchases: bought.filter(p => p.automated).length, manualPurchases: bought.filter(p => !p.automated).length }
   })
   return { boundary: 'Simulation action groups, not human clicks or drawing minutes. Burst peaks require interface review; automatic investment is reported separately.',
+    configurationsRecorded, observedFromHours: fromHours,
+    completeness: configurationsRecorded ? 'purchases-and-configurations' : 'purchase-only-lower-bound',
     groups: actions.length, windows: { fiveMinutes: windows(300), thirtyMinutes: windows(1800) }, chapters }
 }

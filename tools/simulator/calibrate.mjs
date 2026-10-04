@@ -42,6 +42,8 @@ try {
   const priceProfile = [...BAL.progression.courses.map(c => c.steps), BAL.ch6.album.researchLevels]
   const inputPriceProfile = readPriceProfile(process.env.SIM_PRICE_STEPS, priceProfile)
   const designPrices = process.env.SIM_PRICE_DESIGN === '1'
+  const priceSpan = Number(process.env.SIM_PRICE_SPAN ?? 1)
+  if (!Number.isFinite(priceSpan) || priceSpan <= 0) throw new Error('SIM_PRICE_SPAN must be finite and positive')
   const priceSamples = Object.fromEntries(Object.entries(process.env.SIM_PRICE_MAP ? JSON.parse(readFileSync(process.env.SIM_PRICE_MAP, 'utf8')) : {})
     .map(([id, rows]) => [id, subdividePrices(id, rows, inputPriceProfile, priceProfile)]))
   if (designPrices && process.env.SIM_PRICE_MAP)
@@ -83,10 +85,15 @@ try {
     if (!designPrices || !/^r\.(course|album)\./.test(id) || !g.researchReady(id)
       || String(process.env.SIM_PRICE_SKIP ?? '').split(',').includes(String(g.state.ward))) return
     if (!g.recoveryInvestmentsReady()) return
+    // A parallel branch can remain untouched while the selected one earns
+    // several production rewards. Freeze its bill when it becomes the actual
+    // funding goal, rather than at its first visibility using outdated income.
+    const selected = g.activeGoal()
+    if (selected?.kind === 'research' && selected.id !== id) return
     const level = g.researchLevel(id), samples = priceSamples[id] ??= []
     if (samples[level]) return
     const original = researchCost.call(g, id)
-    const span = PACING_TARGET.growthSeconds[g.state.ward - 1] * Number(process.env.SIM_PRICE_SPAN ?? 1)
+    const span = PACING_TARGET.growthSeconds[g.state.ward - 1] * priceSpan
     // Measure independent peaks with one physical chain shared in time, then
     // allocate the target interval across currencies. This is offline training;
     // never award resources, investments or drawings to the campaign.
@@ -336,7 +343,8 @@ try {
         // Offline price design only. These runs are never acceptance evidence:
         // freeze the current state once, then export a fixed bill for a fresh rerun.
         if (designPrices && g.recoveryInvestmentsReady()) {
-          for (const goal of R.research.all().filter(r => /^r\.(course|album)\./.test(r.id) && g.researchReady(r.id))) quotePrice(g, goal.id)
+          const goal = nextGrowthResearch(g)
+          if (goal) quotePrice(g, goal.id)
           configure(g)
         }
       } catch (error) { writeFileSync(`${out}/${label}-failure.txt`, serialize(g.state)); throw error } }
@@ -408,7 +416,7 @@ try {
         album: g.state.album.map(e => ({ slot: e.slot, stage: e.stage, P: e.P })), research: [...g.state.research], researchLevels: { ...g.state.researchLv } }
       snapshots.push(row)
       writeFileSync(`${out}/${label}-checkpoint.txt`, serialize(g.state))
-      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, configurations, growthPurchases, frozenStates, operationCounts, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, performanceTimers, sourceHashes: hashes }))
+      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ cohort, economyVersion: ECONOMY_VERSION, freshSave: !process.env.SIM_START, dt, maxHours, priceDesign: designPrices, stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, configurations, growthPurchases, frozenStates, operationCounts, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, performanceTimers, sourceHashes: hashes }))
       console.log(`${label} ${row.hours.toFixed(1)}h w${row.ward} mana/s=${g.rate('mana')} law=${JSON.stringify(row.growth)} album=${row.album.length} wall=${((Date.now() - started) / 1000).toFixed(1)}s`)
     },
   }
@@ -422,7 +430,7 @@ try {
     wallSeconds: (Date.now() - started) / 1000, chapters, transitions, snapshots, resets, actions, operationCounts, purchases, valuablePurchases, growthPurchases, configurations, capabilities, frozenStates,
     constructionSet: g.state.designOrder.map(id => ({ id, name: g.state.designs[id].name, doc: g.state.designs[id].doc })), longestPurchaseWaits: waits.slice(0, 30), events: result.events,
     unavailableMechanisms: R.upgrades.all().filter(u => u.visible(g.state) && !purchases.some(p => p.id === u.id)).map(u => ({ id: u.id, cost: g.upgradeCost(u.id).toString(), currency: u.currency })),
-    sourceHashes: hashes, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, priceSpan: Number(process.env.SIM_PRICE_SPAN ?? 1), performanceTimers, operationModel: 'Instant drawing economic simulation; actions count API decisions and bulk purchases, not measured human seconds.',
+    sourceHashes: hashes, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, priceSpan, performanceTimers, operationModel: 'Instant drawing economic simulation; actions count API decisions and bulk purchases, not measured human seconds.',
     final: { life: g.state.life, resources: g.state.res, upgrades: g.state.upgrades, album: g.state.album, rates: g.produce } }
   writeFileSync(`${out}/${label}.json`, JSON.stringify(report, null, 2))
   writeFileSync(`${out}/${label}-final.txt`, serialize(g.state))

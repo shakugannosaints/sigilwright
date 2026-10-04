@@ -24,7 +24,8 @@ const unique = rows => [...new Set(rows.map(p => p.t))].sort((a, b) => a - b)
 const growth = unique(purchases), opportunities = unique([...meaningful, ...(run.capabilities ?? [])])
 const all = unique([...purchases, ...meaningful, ...(run.capabilities ?? [])])
 const gaps = times => {
-  const bounds = [0, ...times, run.hours * 3600]
+  const start = run.freshSave === false ? (run.chapters[0]?.hours ?? 0) * 3600 : 0
+  const bounds = [start, ...times.filter(t => t >= start), run.hours * 3600]
   return bounds.slice(1).map((t, i) => ({ seconds: t - bounds[i], fromHours: bounds[i] / 3600, toHours: t / 3600 }))
     .sort((a, b) => b.seconds - a.seconds)
 }
