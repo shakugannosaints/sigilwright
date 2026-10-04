@@ -1,0 +1,25 @@
+
+> sigilwright@1.0.4 manus:build-source D:\games\sigilwright
+> tsc --noEmit && vite build && node scripts/check-size.mjs
+
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 377 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      1.06 kB │ gzip:   0.63 kB
+dist/assets/nested.worker-Chi6cJTP.js                4.22 kB
+dist/assets/save.worker-Hlg2p_ru.js                 12.12 kB
+dist/assets/JetBrainsMono.subset-Dp18aKBt.woff2     13.72 kB
+dist/assets/Cormorant.subset-B6sKmZAL.woff2         19.50 kB
+dist/assets/NotoSansSC.subset-BY4eQb_N.woff2       282.84 kB
+dist/assets/NotoSerifSC.subset-x2dQAs7l.woff2      367.48 kB
+dist/assets/curve.worker-BGRTf-aJ.js               423.49 kB
+dist/assets/recovery.worker-BNAiPOff.js            423.50 kB
+dist/assets/library.worker-D6RXs_uN.js             423.84 kB
+dist/assets/analysis.worker-CsKzpTmX.js            425.93 kB
+dist/assets/index-Cs2AgZ4_.css                     110.66 kB │ gzip:  22.81 kB
+dist/assets/index-B6Vbj32p.js                    2,139.72 kB │ gzip: 623.17 kB
+
+✓ built in 797ms
+bundle (gzip): js 1.04 MB / fonts 0.65 MB / initial transfer 1.72 MB / streamed audio 4.02 MB

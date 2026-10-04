@@ -1,6 +1,6 @@
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
@@ -13,6 +13,7 @@ import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
+import './album.css'
 
 const ruleName = (id: string) => t(R.rules.get(id)?.nameKey ?? id)
 
@@ -37,6 +38,11 @@ export function Album({ onResearch = (id: string) => useUI.getState().focusCodex
   const [pick, setPick] = useState<string | null>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [rite, setRite] = useState<string | null>(null)
+  const [nameFilter, setNameFilter] = useState('')
+  const [order, setOrder] = useState<'saved' | 'quality'>('saved')
+  const [page, setPage] = useState(0)
+  const listRef = useRef<HTMLDivElement>(null)
+  const changePage = (next: number) => { setPage(next); listRef.current?.scrollTo({ top: 0 }) }
   const [slot, setSlot] = useState(() => Array.from({ length: slots }, (_, i) => i).find(i => !albumSlot(album, i)) ?? 0)
   const task = GRADUATION_TASKS[slot]
   const taskName = (i: number) => t(GRADUATION_TASKS[i] ? `album.task.${GRADUATION_TASKS[i].id}` : 'album.task.free')
@@ -55,6 +61,11 @@ export function Album({ onResearch = (id: string) => useUI.getState().focusCodex
     const a = summaries.cache.get(id)
     return a?.kind === 'generator' ? [{ id, P: a.P, analysis: a }] : []
   })
+  const search = nameFilter.trim().toLocaleLowerCase()
+  const candidates = gens.filter(({ id }) => game.state.designs[id].name.toLocaleLowerCase().includes(search))
+  if (order === 'quality') candidates.sort((a, b) => a.P === b.P ? 0 : a.P > b.P ? -1 : 1)
+  const pages = Math.max(1, Math.ceil(candidates.length / 24)), currentPage = Math.min(page, pages - 1)
+  const visibleCandidates = candidates.slice(currentPage * 24, (currentPage + 1) * 24)
   const check = pick ? albumCheck(game, pick, slot) : null
   const opened = album.find(e => e.id === open)
   const savedCheck = opened?.slot !== undefined && opened.slot < GRADUATION_TASKS.length && (opened.stage ?? 3) < 3
@@ -178,11 +189,22 @@ export function Album({ onResearch = (id: string) => useUI.getState().focusCodex
         ) : (
           <>
             <div className="al-label">{t('album.pick')}</div>
-            <div className="al-list" aria-busy={summaries.pending}>
+            <div className="al-picker-controls">
+              <label>{t('album.pick.search')}<input className="field" value={nameFilter}
+                placeholder={t('album.pick.search.placeholder')} onChange={e => { setNameFilter(e.target.value); changePage(0) }} /></label>
+              <label>{t('album.pick.order')}<select className="field" value={order}
+                onChange={e => { setOrder(e.target.value as typeof order); changePage(0) }}>
+                <option value="saved">{t('bp.filter.saved')}</option>
+                <option value="quality">{t('album.pick.quality')}</option>
+              </select></label>
+            </div>
+            <div className="an-sub al-picker-count" aria-live="polite">{t('album.pick.count', { n: candidates.length, total: gens.length })}</div>
+            <div className="al-list" ref={listRef} aria-busy={summaries.pending}>
               {summaries.pending && <div className="an-sub" role="status">{t('analysis.updating')}</div>}
               {summaries.error && <button className="btn sm" onClick={summaries.retry}>{t('analysis.retry')}</button>}
               {!summaries.pending && gens.length === 0 && <div className="an-sub"><GlossaryText>{t('album.empty')}</GlossaryText></div>}
-              {gens.map(({ id, P, analysis }) => {
+              {!summaries.pending && gens.length > 0 && candidates.length === 0 && <div className="an-sub">{t('album.pick.noMatch')}</div>}
+              {visibleCandidates.map(({ id, P, analysis }) => {
                 const d = game.state.designs[id]
                 const inAlbum = album.some(e => e.did === id)
                 return (
@@ -196,9 +218,15 @@ export function Album({ onResearch = (id: string) => useUI.getState().focusCodex
                 )
               })}
             </div>
+            {pages > 1 && <div className="al-picker-pages">
+              <button className="btn sm" disabled={currentPage === 0} onClick={() => changePage(currentPage - 1)}>{t('album.pick.previous')}</button>
+              <span className="mono">{t('album.pick.page', { n: currentPage + 1, max: pages })}</span>
+              <button className="btn sm" disabled={currentPage === pages - 1} onClick={() => changePage(currentPage + 1)}>{t('album.pick.next')}</button>
+            </div>}
             {check && (
               <div className="al-check">
                 <div className="al-label">{t('album.candidate')}</div>
+                <div className="an-sub">{game.state.designs[pick!]?.name}</div>
                 <Sig ids={check.sig} />
                 {task && <div className="an-sub al-method-value mono">{t('album.method.share')} {Math.round(check.methodShare * 100)}% / {Math.round(BAL.ch6.album.stageShares[check.stage - 1] * 100)}%</div>}
                 {check.clash.map(c => <div key={c.id} className="an-sub clash">{t('album.clash', { name: c.name })}</div>)}

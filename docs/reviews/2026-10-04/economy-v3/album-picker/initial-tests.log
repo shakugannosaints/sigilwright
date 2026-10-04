@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+ ❯ tests/i18n.test.ts (3 tests | 1 failed) 13ms
+   ❯ i18n (3)
+     × states capabilities positively outside flavour text 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/i18n.test.ts > i18n > states capabilities positively outside flavour text
+AssertionError: expected [ 'album.pick.noMatch: 没有匹配名称的生成阵。' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "album.pick.noMatch: 没有匹配名称的生成阵。",
++ ]
+
+ ❯ tests/i18n.test.ts:74:17
+     72|   it('states capabilities positively outside flavour text', () => {
+     73|     const bad = Object.entries(dict).filter(([k, v]) => !k.startsWith(…
+     74|     expect(bad).toEqual([])
+       |                 ^
+     75|   })
+     76|   it('keeps placeholders balanced', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 23 passed (24)
+   Start at  00:05:41
+   Duration  1.62s (transform 61%, tests 21%, import 18%, worker 1%)
+

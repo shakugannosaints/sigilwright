@@ -1,0 +1,5 @@
+.al-picker-controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 6px; }
+.al-picker-controls label { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 120px; font-size: 11px; color: var(--text-2); }
+.al-picker-controls .field { min-width: 0; width: 100%; }
+.al-picker-count { padding: 0 12px 6px; }
+.al-picker-pages { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; font-size: 11px; }

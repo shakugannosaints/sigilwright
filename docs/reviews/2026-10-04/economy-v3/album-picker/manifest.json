@@ -1,0 +1,11 @@
+{
+  "sourceHead": "ae5587e9ebc3412839189e55cf008ee9250737ca",
+  "sources": {
+    "src/ui/album/Album.tsx": "b874bd6842a47056c6bd9c5bb74ba2e3f8a99eb892a05fa032052539362b55dd",
+    "src/ui/album/album.css": "c1d0cb7c145012b47b4bf9785d6a0f305e4981efb0be14be73a351de9310bf8b",
+    "src/i18n/zh-CN.json": "ab53207e35ed68bafded7113bfe4195e38046498ed0df07efe5899553feae090"
+  },
+  "observedHours": 138.075,
+  "sourceCheckpointSha256": "f375b8272fb93f462b092be9193ddb42e1f071c1168efcfc086c538f9205a43d",
+  "boundary": "Native UI selection only. Actual unfinished training checkpoint; not fixed-price pacing acceptance."
+}

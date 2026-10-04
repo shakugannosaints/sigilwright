@@ -1,0 +1,224 @@
+- navigation:
+  - button "第 1 章检查点"
+  - button "第 2 章检查点"
+  - button "第 3 章检查点"
+  - button "第 4 章检查点"
+  - button "第 5 章检查点"
+  - button "第 6 章检查点"
+  - button "晋级 2 前"
+  - button "晋级 3 前"
+  - button "晋级 4 前"
+  - button "晋级 5 前"
+  - button "晋级 6 前"
+  - button "首次升阶前"
+  - button "首次归一前"
+  - button "重置与星图"
+  - button "成长与自动化"
+  - button "作品验收"
+  - button "阶段工程与队列"
+  - button "验收：研修奖励预览"
+  - button "验收：准备复原状态"
+  - button "推进 60 秒"
+  - button "推进 30 分钟"
+  - button "购买就绪研究"
+  - button "准备验收样例"
+  - button "准备下一档验收研究"
+- status: 第 6 章 · 138.075 小时 · 经济 v3 · 存档 6 · 归一 32 次 · 法力/秒 1.1503197100434428e387 · 玄质/秒 0
+- button "01 内切 入门 P ≥ 80":
+  - generic: "01"
+  - generic: 内切
+  - generic: 入门
+  - generic: P ≥ 80
+- button "02 和声 入门 P ≥ 96":
+  - generic: "02"
+  - generic: 和声
+  - generic: 入门
+  - generic: P ≥ 96
+- button "03 双鱼 入门 P ≥ 72":
+  - generic: "03"
+  - generic: 双鱼
+  - generic: 入门
+  - generic: P ≥ 72
+- button "04 同调嵌套 入门 P ≥ 120 待启封的图录格":
+  - generic: "04"
+  - generic: 同调嵌套
+  - generic: 入门
+  - generic: P ≥ 120
+  - generic "待启封的图录格":
+    - text: 课题研究
+- button "05 曲线 入门 P ≥ 72 待启封的图录格":
+  - generic: "05"
+  - generic: 曲线
+  - generic: 入门
+  - generic: P ≥ 72
+  - generic "待启封的图录格":
+    - text: 课题研究
+- button "06 共点 入门 P ≥ 64 待启封的图录格":
+  - generic: "06"
+  - generic: 共点
+  - generic: 入门
+  - generic: P ≥ 64
+  - generic "待启封的图录格":
+    - text: 课题研究
+- button "07 室利耶陀罗 入门 P ≥ 120 待启封的图录格":
+  - generic: "07"
+  - generic: 室利耶陀罗
+  - generic: 入门
+  - generic: P ≥ 120
+  - generic "待启封的图录格":
+    - text: 课题研究
+- button "08 自由收录 P ≥ 308 待启封的图录格":
+  - generic: "08"
+  - generic: 自由收录
+  - generic: P ≥ 308
+  - generic "待启封的图录格":
+    - text: 毕业后开放
+- button "09 自由收录 P ≥ 333 待启封的图录格":
+  - generic: "09"
+  - generic: 自由收录
+  - generic: P ≥ 333
+  - generic "待启封的图录格":
+    - text: 毕业后开放
+- button "10 自由收录 P ≥ 360 待启封的图录格":
+  - generic: "10"
+  - generic: 自由收录
+  - generic: P ≥ 360
+  - generic "待启封的图录格":
+    - text: 毕业后开放
+- button "11 自由收录 P ≥ 389 待启封的图录格":
+  - generic: "11"
+  - generic: 自由收录
+  - generic: P ≥ 389
+  - generic "待启封的图录格":
+    - text: 毕业后开放
+- button "12 自由收录 P ≥ 420 待启封的图录格":
+  - generic: "12"
+  - generic: 自由收录
+  - generic: P ≥ 420
+  - generic "待启封的图录格":
+    - text: 毕业后开放
+- complementary:
+  - generic: 图录
+  - button "图录 · ?": "?"
+  - generic "图录倍率": ×1
+  - generic: 0 / 3 件（已开放）
+  - generic: 毕业设计：已完成 0 / 7 个课题
+  - generic: 阶段认可：0 / 21
+  - generic: 01 · 内切
+  - generic: 入门 · P ≥ 80
+  - text: 以
+  - button "查看内切的解释": 内切
+  - text: 圆强化
+  - button "查看阵核的解释": 阵核
+  - text: ，并组合其他
+  - button "查看阵律的解释": 阵律
+  - text: 提升品质。
+  - button "方法贡献 · ?": "?"
+  - generic: 每档首次认可：产出 ×4，玄质 ×2，归一收益 ×4。
+  - generic: 内切 · 入门 · Lv 0 / 24
+  - button "查看本档研修"
+  - button "本档研修加入队列"
+  - generic: 选择生成阵
+  - text: 名称筛选
+  - textbox "名称筛选" [active]:
+    - /placeholder: 输入阵图名称
+  - text: 排列方式
+  - combobox "排列方式":
+    - option "保存顺序"
+    - option "品质从高到低" [selected]
+  - generic: 115 / 115 个生成阵
+  - status: 正在更新分析…
+  - button "sim P 303K":
+    - generic: sim
+    - generic: P 303K
+  - button "audit resource source fire P 303K":
+    - generic: audit resource source fire
+    - generic: P 303K
+  - button "audit insight source P 290K":
+    - generic: audit insight source
+    - generic: P 290K
+  - button "audit frozen leaf P 276K":
+    - generic: audit frozen leaf
+    - generic: P 276K
+  - button "audit resource source water P 212K":
+    - generic: audit resource source water
+    - generic: P 212K
+  - button "audit resource source earth P 197K":
+    - generic: audit resource source earth
+    - generic: P 197K
+  - button "el-aether4 P 127K":
+    - generic: el-aether4
+    - generic: P 127K
+  - button "audit curve ability GROW-ROSE-12-true P 127K":
+    - generic: audit curve ability GROW-ROSE-12-true
+    - generic: P 127K
+  - button "audit curve ability BUDGET-R-10-true P 71.5K":
+    - generic: audit curve ability BUDGET-R-10-true
+    - generic: P 71.5K
+  - button "audit curve ability BUDGET-R-8-true P 36.5K":
+    - generic: audit curve ability BUDGET-R-8-true
+    - generic: P 36.5K
+  - button "audit curve ability GROW-ROSE-6-true P 16K":
+    - generic: audit curve ability GROW-ROSE-6-true
+    - generic: P 16K
+  - button "child P 9.29K":
+    - generic: child
+    - generic: P 9.29K
+  - button "audit curve ability BUDGET-R-5-true P 9.08K":
+    - generic: audit curve ability BUDGET-R-5-true
+    - generic: P 9.08K
+  - button "audit curve ability CURVE-petals-12-24 P 5.87K":
+    - generic: audit curve ability CURVE-petals-12-24
+    - generic: P 5.87K
+  - button "audit curve ability GROW-ROSE-12-false P 5.87K":
+    - generic: audit curve ability GROW-ROSE-12-false
+    - generic: P 5.87K
+  - button "audit shell 1 P 5.7K":
+    - generic: audit shell 1
+    - generic: P 5.7K
+  - button "audit nesting ability SUB-1 P 5.7K":
+    - generic: audit nesting ability SUB-1
+    - generic: P 5.7K
+  - button "audit nesting ability SUB-1-curve P 5.7K":
+    - generic: audit nesting ability SUB-1-curve
+    - generic: P 5.7K
+  - button "audit nesting ability SUB-frame-0.9-curve P 5.54K":
+    - generic: audit nesting ability SUB-frame-0.9-curve
+    - generic: P 5.54K
+  - button "audit nesting ability SUB-frame-0.9-INS-ABC P 5.33K":
+    - generic: audit nesting ability SUB-frame-0.9-INS-ABC
+    - generic: P 5.33K
+  - button "audit nesting ability SUB-frame-0.9 P 5.28K":
+    - generic: audit nesting ability SUB-frame-0.9
+    - generic: P 5.28K
+  - button "audit ability SUB-frame-0.9 P 5.21K":
+    - generic: audit ability SUB-frame-0.9
+    - generic: P 5.21K
+  - button "audit nesting ability SUB-frame-0.9-curve P 5.2K":
+    - generic: audit nesting ability SUB-frame-0.9-curve
+    - generic: P 5.2K
+  - button "audit nesting ability SUB-frame-0.9 P 5.15K":
+    - generic: audit nesting ability SUB-frame-0.9
+    - generic: P 5.15K
+  - button "上一页" [disabled]
+  - generic: 1 / 5 页
+  - button "下一页"
+  - generic: 候选作品
+  - generic: el-aether4
+  - generic "花室":
+    - text: 花室
+  - generic "外接":
+    - text: 外接
+  - generic "五芒":
+    - text: 五芒
+  - generic: 方法贡献 57% / 8%
+  - list:
+    - text: 作品为生成阵
+    - text: 品质 P ≥ 80
+    - text: 内切在本层贡献至少 8% 的品质
+    - text: 与其他格位的作品来源不同，且几何内容有差异（含子阵内容）
+    - text: 图录已开放 3 格
+    - text: 已完成本课题第 1 档研究
+  - button "研修与作品认可加入队列"
+  - button "收录" [disabled]:
+    - text: 收录
