@@ -1,0 +1,12 @@
+{
+  "input": "F:\\temp\\codex\\sigilwright-v3\\training-k\\partial-104h.json",
+  "sha256": "10106ac52f77e8aae086f719338dbda07d1d84a998912aca48a31751b46eb8f4",
+  "scriptSha256": "b8eec33d2c2332db737f06abf3e4d7ce109baa3fcbe33fb385ea38ed5bce5d7a",
+  "qualification": "费用训练／续档／局部观察",
+  "checkpoints": 33,
+  "hours": 104.575,
+  "zeroValues": "gaps",
+  "logarithm": "decimal exponent plus mantissa log10; no float conversion of raw resources",
+  "workload": "F:\\temp\\codex\\sigilwright-v3\\training-k\\partial-104h-interface.json",
+  "workloadSha256": "90e4109f6e4a6abf4cc92a37890b7cd4d2a48c6a8b8195433a297ba64f9ab1fe"
+}

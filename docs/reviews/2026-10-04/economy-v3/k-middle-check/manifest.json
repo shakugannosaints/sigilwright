@@ -1,0 +1,44 @@
+{
+  "boundary": "Independent frozen-state delivery and immutable partial continuation training observation, not complete fixed acceptance.",
+  "createdAt": "2026-10-04T11:10:25.674Z",
+  "observedHours": 104.575,
+  "loadedTrainingCommit": "899ecca",
+  "files": {
+    "ward5-middle.txt": {
+      "source": "F:/temp/codex/sigilwright-v3/training-k/v3-cadence-training-k-ward5-middle.txt",
+      "sha256": "31cb2b55e5cdfb54e4dd2967281b2eb8f516da7dff782bd8f10f485e9d910e1a",
+      "gzip": true
+    },
+    "manual-middle-prices.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-k/manual-middle-prices.json",
+      "sha256": "a232be475a3fae0137254f0a879aa79af271671afc83f120aca22d19a5253e40",
+      "gzip": true
+    },
+    "partial-104h.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-k/partial-104h.json",
+      "sha256": "10106ac52f77e8aae086f719338dbda07d1d84a998912aca48a31751b46eb8f4",
+      "gzip": true
+    },
+    "manual-middle.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-k/manual-middle.json",
+      "sha256": "729f888ede3e5e4436b9626a3de1049f3027f51fd2328745ce76106adb1fbdb1",
+      "gzip": false
+    },
+    "manual-middle.log": {
+      "source": "F:/temp/codex/sigilwright-v3/training-k/manual-middle.log",
+      "sha256": "7e69c809452b8ff0e199a356b69e20a412b1176c248fcabd1d56336b12ac78f0",
+      "gzip": false
+    },
+    "partial-104h-cadence.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-k/partial-104h-cadence.json",
+      "sha256": "8707d2623db039d93b83ee7d8f8647889bdb607e366878ce0465e4b8f8209a8f",
+      "gzip": false
+    },
+    "partial-104h-interface.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-k/partial-104h-interface.json",
+      "sha256": "90e4109f6e4a6abf4cc92a37890b7cd4d2a48c6a8b8195433a297ba64f9ab1fe",
+      "gzip": false
+    }
+  },
+  "auditSourceSha256": "e9adbf6bef1ed678975c6cc49649ae92c1ec28962b300a02b37f6314b3d7dfdf"
+}

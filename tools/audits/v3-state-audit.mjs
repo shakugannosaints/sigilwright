@@ -130,7 +130,8 @@ try {
           phase.seconds=seconds.toString();deliveredETA=deliveredETA.add(seconds)
         }
         hand={source:best.source.name,ether:ether?.name,mode:sharing?'time-shared':'joint',phases:checked,eta:deliveredETA.toString(),
-          speedup:originalETA.isFinite()&&deliveredETA.isFinite()&&originalETA.gt(0)&&deliveredETA.gt(0)?originalETA.div(deliveredETA).toString():null}
+          speedup:originalETA.isFinite()&&deliveredETA.isFinite()&&originalETA.gt(0)&&deliveredETA.gt(0)?originalETA.div(deliveredETA).toString():null,
+          fundingSpeedup:fundingETA.isFinite()&&deliveredETA.isFinite()&&fundingETA.gt(0)&&deliveredETA.gt(0)?fundingETA.div(deliveredETA).toString():null}
       }
     }
     if (originalInvestments !== JSON.stringify(g.state.upgrades) || JSON.stringify(originalCurrencies) !== JSON.stringify(stringify(g.state.res)))
@@ -139,7 +140,7 @@ try {
       goal: research?.id, cost: stringify(cost), rates: stringify(actual), eta: originalETA.toString(),
       fundingETA: fundingETA.toString(), foundationRestored,
       supply: supply.map(p => ({currency:p.currency,rates:stringify(p.rates),error:p.error})), errors, hand }
-    rows.push(row); console.log(JSON.stringify({ path, ward: row.ward, hours: row.hours, eta: row.eta, hand, maxError: Math.max(...Object.values(errors)) }))
+    rows.push(row); console.log(JSON.stringify({ path, ward: row.ward, hours: row.hours, eta: row.eta, fundingETA: row.fundingETA, hand, maxError: Math.max(...Object.values(errors)) }))
   }
   const target = resolve(destination); mkdirSync(resolve(target, '..'), { recursive: true })
   writeFileSync(target, JSON.stringify({ economicVersion: 3, method: 'Independent Decimal DAG delivery and fixed-state hand-built families; no time advance or funding. Finite family optimum only.',
