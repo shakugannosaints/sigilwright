@@ -29,6 +29,13 @@ export function nextGrowthResearch(g: Game) {
   if (goal?.kind === 'research' && g.researchReady(goal.id)) return R.research.must(goal.id)
   const ready = R.research.all().filter(r => ['system', 'form'].includes(r.branch) && g.researchReady(r.id)
     && (g.hasResearch('r.pent') || !g.researchCost(r.id).aether?.gt(0)))
+  // A missing elemental line must be constructed before its zero current income
+  // can be used to rank the drawing method forever behind economic research.
+  const opening = ready.find(r => r.branch === 'form' && Object.entries(g.researchCost(r.id)).some(([id, amount]) =>
+    ['fire', 'earth', 'water', 'wind'].includes(id) && amount.gt(g.state.res[id]) && g.rate(id).eq(0) &&
+    Object.values(g.state.designs).some(d => d.name === `audit resource source ${id}` &&
+      (g.productionShape(d.id)?.output[id as 'fire' | 'earth' | 'water' | 'wind'] ?? 0) > 0)))
+  if (opening) return opening
   const pending = ready.filter(r => !g.canAfford(g.researchCost(r.id)))
   return (pending.length ? pending : ready).sort((a, b) =>
     g.affordability(g.researchCost(a.id)).eta.cmp(g.affordability(g.researchCost(b.id)).eta) || a.id.localeCompare(b.id))[0]
@@ -270,8 +277,11 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
     const cost = objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? requested : g.supplyGoalCost(requested)
     const insightSource = Object.values(g.state.designs).find(d => d.name === 'audit insight source' &&
       d.doc.shapes.every(s => s.guide || g.isUnlocked('prim', s.prim)))
+    const resourceSources = Object.values(g.state.designs).filter(d => d.name.startsWith('audit resource source ') &&
+      d.doc.shapes.every(s => s.guide || g.isUnlocked('prim', s.prim)))
     const signature = JSON.stringify([key, g.slotsMax(), main.id, main.rev, g.state.designs['el-aether']?.rev,
       insightSource?.id, insightSource?.rev,
+      resourceSources.map(d => [d.id, d.rev]),
       goal?.id, cost, Object.keys(cost).map(id => need(g, cost, id).gt(0)),
       ['output.mul', 'aether.mul', 'ampT.mul', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
     if (!chosen || signature !== lastSignature || g.state.life.playTime >= nextSearch) {
@@ -283,9 +293,13 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       const missing = R.upgrades.all().filter(u => u.visible(g.state) && !g.upgradeMaxed(u.id) && !['mana', 'insight', 'aether', 'crown', 'seal', 'stardust'].includes(u.currency)
         && (g.state.upgrades[u.id] ?? 0) < (g.state.flags[`rebuild.${u.id}`] ?? 0) && (mainMaterials[u.currency] ?? new Decimal(0)).eq(0)).map(u => u.currency)
       for (const id of Object.keys(cost)) if (!['mana', 'insight', 'aether'].includes(id) && need(g, cost, id).gt(0) && (mainMaterials[id] ?? new Decimal(0)).eq(0)) missing.push(id)
-      const alternatives = Object.values(g.state.designs).filter(d => d.name === 'audit candidate' && d.doc.shapes.every(s => g.isUnlocked('prim', s.prim)))
+      const alternatives = Object.values(g.state.designs).filter(d => (d.name === 'audit candidate' || resourceSources.includes(d)) && d.doc.shapes.every(s => s.guide || g.isUnlocked('prim', s.prim)))
         .map(d => source(g, d.id, ley.multiplier)).filter(s => s.analysis.kind === 'generator' && missing.every(id => (banked(s)[id] ?? new Decimal(0)).gt(0)))
-        .sort((a, b) => total(b.flow).cmp(total(a.flow)))
+        .sort((a, b) => {
+          if (!missing.length) return total(b.flow).cmp(total(a.flow))
+          const seconds = (s: Source) => missing.reduce((eta, id) => eta.max(need(g, cost, id).max(1).div(banked(s)[id])), new Decimal(0))
+          return seconds(a).cmp(seconds(b)) || total(b.flow).cmp(total(a.flow))
+        })
       const material = missing.length && g.slotsMax() > 1 ? alternatives[0] : undefined
       const minimumGenerators = g.state.ward === 5 && !g.state.flags['ability.ley'] ? 3 : 1
       const minimumMain = material || Object.keys(cost).some(id => id !== 'aether' && need(g, cost, id).gt(0)) ? 1 : 0

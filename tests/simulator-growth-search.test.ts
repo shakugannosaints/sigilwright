@@ -8,7 +8,7 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
-import { growthPolicy, growthSource, searchGrowthPlan } from '../tools/simulator/growth-search'
+import { growthPolicy, growthSource, nextGrowthResearch, searchGrowthPlan } from '../tools/simulator/growth-search'
 import { STRATEGIES } from '../tools/simulator/strategy'
 import { GROWTH_BUILDERS, budgetGrowthSearch, fireStack, roseChambers } from '../tools/simulator/growth-designs'
 import { independentProduction } from '../tools/audits/manual-economy-model'
@@ -19,6 +19,27 @@ import { findInterstices } from '../src/content/rules/chapter2'
 const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
 
 describe('goal-directed growth search', () => {
+  it('constructs a missing elemental supply instead of postponing basic drawing research to chapter II', () => {
+    const g = new Game()
+    g.state.research.push('r.square', 'r.splitter', 'r.amplifier', 'r.course.1.1')
+    g.state.researchLv['r.course.1.1'] = 1
+    g.state.rules['core.square'] = 'mastered'
+    g.state.flags.altar = 1; g.state.upgrades['u.slots'] = 2; g.invalidate()
+    g.createDesign('sim', fireStack(2))
+    const square = addShape(emptyDoc(), 'square', { cx: 0, cy: 0, R: 1, rot: Math.PI / 4 }).doc
+    const earth = g.createDesign('audit resource source earth', square)
+    expect(g.researchReady('r.hex')).toBe(true)
+    expect(g.productionShape(earth)!.output.earth).toBeGreaterThan(0)
+    expect(g.rate('earth').eq(0)).toBe(true)
+    expect(nextGrowthResearch(g)?.id).toBe('r.hex')
+    const paid = JSON.stringify(g.state.upgrades), stocks = JSON.stringify(g.state.res)
+    growthPolicy(STRATEGIES.skilled)(g)
+    expect(g.state.blueprint.nodes.some(n => n.design === earth)).toBe(true)
+    expect(g.rate('earth').gt(0)).toBe(true)
+    expect(g.rate('insight').gt(0)).toBe(true)
+    expect(JSON.stringify(g.state.upgrades)).toBe(paid)
+    expect(JSON.stringify(g.state.res)).toBe(stocks)
+  })
   it('writes the winning inscription even when the resumed main geometry is unchanged', () => {
     const configured = (start: string) => {
       let result: Game | undefined

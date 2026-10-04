@@ -483,6 +483,7 @@ export function runSim(opts: SimOpts = {}) {
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
     let best = { id: '', v: new Decimal(-1) }
     let bestInsight = { id: '', v: new Decimal(-1) }
+    const resourceSources = new Map<string, { id: string; rate: Decimal }>()
     const researchKey = g.state.research.filter(id => ['form', 'system'].includes(R.research.get(id)?.branch ?? '')).join('/')
     const changed = cachedAnalysis && (g.state.ward !== evalWard || researchKey !== evalResearch)
     const evalDue = !current || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
@@ -520,6 +521,10 @@ export function runSim(opts: SimOpts = {}) {
       const insight = ordinary.reduce((sum, [, rate]) => sum.add(rate), new Decimal(0))
         .mul(BAL_ALB.altar.ratio * (1 + BAL_ALB.altar.perKind * Math.max(0, kinds - 1)))
       if (a.kind === 'generator' && insight.gt(bestInsight.v)) bestInsight = { id: b.id, v: insight }
+      if (a.kind === 'generator') for (const id of ['fire', 'earth', 'water', 'wind'] as const) {
+        const rate = new Decimal(r[id] ?? 0)
+        if (rate.gt(0) && rate.gt(resourceSources.get(id)?.rate ?? 0)) resourceSources.set(id, { id: b.id, rate })
+      }
     }
     if (evalDue && fullEval) shortlist = ranked.sort((a, b) => b.v.cmp(a.v)).slice(0, 6).map(x => x.id)
     if (best.id && best.id !== current) {
@@ -531,6 +536,11 @@ export function runSim(opts: SimOpts = {}) {
     if (opts.strategy?.growthSearch && bestInsight.id) {
       const doc = docs.get(bestInsight.id)!, id = byName('audit insight source')
       if (!id) g.createDesign('audit insight source', doc)
+      else if (!sameDoc(g.state.designs[id].doc, doc)) g.saveDesign(id, doc)
+    }
+    if (opts.strategy?.growthSearch) for (const [currency, best] of resourceSources) {
+      const doc = docs.get(best.id)!, name = `audit resource source ${currency}`, id = byName(name)
+      if (!id) g.createDesign(name, doc)
       else if (!sameDoc(g.state.designs[id].doc, doc)) g.saveDesign(id, doc)
     }
     // Wanted currencies for the next research.
