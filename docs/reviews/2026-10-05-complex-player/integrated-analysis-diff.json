@@ -1,0 +1,29 @@
+{
+  "sourceCommits": {
+    "baselineGameSource": "85a0668",
+    "candidate": "939c409",
+    "integrated": "308c3c0"
+  },
+  "scope": "VI mastered rules, capacity 8, fresh research levels",
+  "match": true,
+  "runs": [
+    {
+      "root": "D:\\games\\sigilwright",
+      "ms": 2970.0063,
+      "shapes": 306,
+      "points": 13073,
+      "cores": 1984,
+      "P": 356.03304918929956,
+      "hash": "f1d9cbae13d68b8fee4a09d7732426a642807517174abb870b1d0b29f45e27d8"
+    },
+    {
+      "root": "D:\\CodexData\\.codex\\worktrees\\complex-array-performance\\sigilwright",
+      "ms": 1735.3204999999998,
+      "shapes": 306,
+      "points": 13073,
+      "cores": 1984,
+      "P": 356.03304918929956,
+      "hash": "f1d9cbae13d68b8fee4a09d7732426a642807517174abb870b1d0b29f45e27d8"
+    }
+  ]
+}
