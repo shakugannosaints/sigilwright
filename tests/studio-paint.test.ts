@@ -1,18 +1,33 @@
 import { readFileSync } from 'node:fs'
-import { describe,expect,it } from 'vitest'
+import { describe,expect,it,vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { importDesign,serialize } from '../src/core/save/save'
-import { studioPaintPlan } from '../src/ui/sigil/StudioPaint'
+import { studioGeometries, studioPaintPlan } from '../src/ui/sigil/StudioPaint'
+import { cloneDoc, shareDoc } from '../src/core/sigil/ops'
 import { curvesPath,STUDIO_RAY_FADE } from '../src/ui/sigil/render'
-import { ELEMENTS } from '../src/core/sigil/types'
+import { ELEMENTS, type ShapeDef, type ShapeGeom } from '../src/core/sigil/types'
 
 describe('isolated ordinary studio painting',()=>{
   const input=importDesign(readFileSync(new URL('./fixtures/center-zoom-code.txt',import.meta.url),'utf8'))
   const game=new Game(),id=game.createDesign(input.name,input.doc),analysis=game.analysisFor(id)!
   const geoms=input.doc.shapes.map(s=>({s,g:R.primitives.must(s.prim).geom(s.p)}))
   const colors=Object.fromEntries(['gold','ley',...ELEMENTS].map(k=>[k,k==='ley'?'#88cabc':'#e8c47a']))
+  it('rebuilds only changed shape geometry during a drag and reuses the original geometry on undo',()=>{
+    const cache=new WeakMap<ShapeDef,ShapeGeom>(),before=studioGeometries(input.doc.shapes,cache)
+    const edited=cloneDoc(input.doc),shape=edited.shapes[0]
+    shape.p[Object.keys(shape.p)[0]]+=.01
+    const next=shareDoc(input.doc,edited),compute=vi.spyOn(R.primitives.must(shape.prim),'geom')
+    try {
+      const after=studioGeometries(next.shapes,cache)
+      expect(compute).toHaveBeenCalledTimes(1)
+      expect(after[0].g).not.toBe(before[0].g)
+      expect(after.slice(1).every((item,i)=>item.g===before[i+1].g)).toBe(true)
+      expect(studioGeometries(input.doc.shapes,cache).map(x=>x.g)).toEqual(before.map(x=>x.g))
+      expect(compute).toHaveBeenCalledTimes(1)
+    } finally {compute.mockRestore()}
+  })
   it('packs all original paths and core fills without touching simulation or save data',()=>{
     const before=serialize(game.state),plan=studioPaintPlan(geoms,analysis,STUDIO_RAY_FADE,colors)
     const strokes=plan.definitions[0].paths.filter(p=>!p.fill)

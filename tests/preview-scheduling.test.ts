@@ -1,0 +1,26 @@
+import { expect, it, vi } from 'vitest'
+
+const jobs = vi.hoisted(() => ({ compute: vi.fn(), hintSteps: vi.fn(), passes: [] as number[] }))
+vi.mock('../src/ui/studio/preview', () => ({ PreviewEngine: class {
+  compute = jobs.compute
+  hintSteps = jobs.hintSteps
+} }))
+
+it('lets a new analysis supersede old diagnostic passes before their next full scan', async () => {
+  vi.useFakeTimers()
+  const worker = { onmessage: undefined as undefined | ((event: { data: { id: number } }) => void), postMessage: vi.fn() }
+  vi.stubGlobal('self', worker)
+  jobs.compute.mockImplementation(({ id }) => ({ id, analysis: {}, points: { xy: new Float64Array(), offsets: new Uint32Array(), ids: new Uint32Array() } }))
+  jobs.hintSteps.mockImplementation(function* ({ id }) { yield; jobs.passes.push(id); yield; return [] })
+  try {
+    await import('../src/ui/studio/analysis.worker')
+    worker.onmessage!({ data: { id: 1 } })
+    vi.runOnlyPendingTimers()
+    worker.onmessage!({ data: { id: 2 } })
+    vi.runAllTimers()
+    expect(jobs.passes).toEqual([2])
+    expect(worker.postMessage.mock.calls.map(([reply]) => [reply.type, reply.id])).toEqual([
+      ['analysis', 1], ['analysis', 2], ['hints', 2],
+    ])
+  } finally { vi.unstubAllGlobals(); vi.useRealTimers() }
+})

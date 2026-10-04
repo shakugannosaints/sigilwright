@@ -32,10 +32,8 @@ const geom = (s: SymmetryShape) => {
 }
 
 /** Match whole references, preserving component boundaries and using each child only once. */
-function itemMatches(a: SymmetryShape, b: SymmetryShape, angle: number, mirror: boolean, tol: number): boolean {
+function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, mirror: boolean, tol: number): boolean {
   if (a.prim !== b.prim) return false
-  const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
-  const p = R.primitives.must(a.prim).transform(a.p, xf)
   if (a.prim !== 'sub') return R.primitives.must(a.prim).same(p, b.p, tol)
   if (!nearV({ x: p.cx, y: p.cy }, { x: b.p.cx, y: b.p.cy }, tol) || !near(p.r, b.p.r, tol)) return false
   if (!a.child || !b.child) return false
@@ -61,9 +59,13 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
   const groups = new Map<string, number[]>()
   b.shapes.forEach((s, i) => { const group = groups.get(s.prim) ?? []; group.push(i); groups.set(s.prim, group) })
   const owners = new Map<number, number>()
+  const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
+  const transformed = new Map<number, Params>()
   const assign = (i: number, visited: Set<number>): boolean => {
+    let p = transformed.get(i)
+    if (!p) { p = R.primitives.must(a.shapes[i].prim).transform(a.shapes[i].p, xf); transformed.set(i, p) }
     for (const j of groups.get(a.shapes[i].prim) ?? []) {
-      if (visited.has(j) || !itemMatches(a.shapes[i], b.shapes[j], angle, mirror, tol)) continue
+      if (visited.has(j) || !itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol)) continue
       visited.add(j)
       const owner = owners.get(j)
       if (owner === undefined || assign(owner, visited)) { owners.set(j, i); return true }

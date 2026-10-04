@@ -1,0 +1,299 @@
+{
+  "optimized": {
+    "shapes": 755,
+    "active": 693,
+    "points": 7808,
+    "linePoints": [
+      [
+        "core.tri",
+        0
+      ],
+      [
+        "core.itri",
+        0
+      ],
+      [
+        "core.interstice",
+        3682
+      ],
+      [
+        "st.circum",
+        0
+      ],
+      [
+        "st.incircle",
+        0
+      ],
+      [
+        "st.echo",
+        0
+      ],
+      [
+        "st.starglow",
+        0
+      ],
+      [
+        "st.chain",
+        0
+      ],
+      [
+        "st.harmony",
+        0
+      ],
+      [
+        "st.stream",
+        0
+      ],
+      [
+        "st.concur",
+        6254
+      ],
+      [
+        "st.coaxis",
+        0
+      ],
+      [
+        "gl.rotation",
+        0
+      ],
+      [
+        "gl.mirror",
+        0
+      ],
+      [
+        "gl.junction",
+        6619
+      ],
+      [
+        "gl.lead",
+        0
+      ],
+      [
+        "gl.concord",
+        0
+      ],
+      [
+        "ld.anchor",
+        1563
+      ]
+    ],
+    "P": 2486.288535687962,
+    "times": [
+      {
+        "name": "analysis",
+        "ms": 4432.1201
+      },
+      {
+        "name": "resonance",
+        "ms": 1141.0540999999994
+      },
+      {
+        "name": "snap-index",
+        "ms": 3.1075999999993655
+      },
+      {
+        "name": "snap-0.01",
+        "ms": 0.8778999999994994
+      },
+      {
+        "name": "snap-0.1",
+        "ms": 0.3242000000000189
+      },
+      {
+        "name": "snap-0.3",
+        "ms": 1.1899999999995998
+      }
+    ],
+    "detectors": [
+      {
+        "name": "named.gauss",
+        "ms": 53.26249999999982
+      },
+      {
+        "name": "named.c.twelve",
+        "ms": 10.745899999999892
+      }
+    ],
+    "hot": [
+      [
+        "findIntersticesUncached chapter2.ts:86",
+        459
+      ],
+      [
+        "dist :53",
+        448
+      ],
+      [
+        "add intersect.ts:140",
+        268
+      ],
+      [
+        "find chapter2.ts:103",
+        251
+      ],
+      [
+        "distToCurve intersect.ts:111",
+        225
+      ],
+      [
+        "rotationCandidates symmetry-geometry.ts:131",
+        218
+      ],
+      [
+        "itemMatches symmetry-geometry.ts:57",
+        170
+      ],
+      [
+        " symmetry-geometry.ts:117",
+        166
+      ],
+      [
+        "same itri.ts:181",
+        155
+      ],
+      [
+        "buildFeaturesUncached features.ts:83",
+        152
+      ],
+      [
+        "lineLine intersect.ts:33",
+        129
+      ],
+      [
+        "must :22",
+        112
+      ],
+      [
+        "recognize gauss.ts:99",
+        99
+      ],
+      [
+        "geometryMatches symmetry-geometry.ts:73",
+        96
+      ],
+      [
+        "(garbage collector) :0",
+        69
+      ],
+      [
+        "same :233",
+        68
+      ],
+      [
+        "dist vec.ts:53",
+        49
+      ],
+      [
+        "closestOnCurve intersect.ts:106",
+        42
+      ]
+    ]
+  },
+  "gaussEquivalentCases": 90,
+  "baseline": {
+    "shapes": 755,
+    "active": 693,
+    "points": 7808,
+    "P": 2486.288535687962,
+    "times": [
+      {
+        "name": "analysis",
+        "ms": 11174.2965
+      },
+      {
+        "name": "resonance",
+        "ms": 54421.575899999996
+      },
+      {
+        "name": "snap-index",
+        "ms": 2.9496999999973923
+      },
+      {
+        "name": "snap-0.01",
+        "ms": 0.6718999999866355
+      },
+      {
+        "name": "snap-0.1",
+        "ms": 0.20639999999548309
+      },
+      {
+        "name": "snap-0.3",
+        "ms": 1.251799999998184
+      }
+    ],
+    "hot": [
+      [
+        " gauss.ts:41",
+        22852
+      ],
+      [
+        "cover gauss.ts:39",
+        5095
+      ],
+      [
+        " gauss.ts:48",
+        1858
+      ],
+      [
+        " vec.ts:10",
+        856
+      ],
+      [
+        "transform itri.ts:165",
+        805
+      ],
+      [
+        "recognize gauss.ts:92",
+        756
+      ],
+      [
+        "(garbage collector) :0",
+        696
+      ],
+      [
+        "reflect :87",
+        680
+      ],
+      [
+        "point xf.ts:21",
+        617
+      ],
+      [
+        "itemMatches symmetry-geometry.ts:57",
+        558
+      ],
+      [
+        " symmetry-geometry.ts:112",
+        466
+      ],
+      [
+        "findIntersticesUncached chapter2.ts:86",
+        456
+      ],
+      [
+        "dist :53",
+        423
+      ],
+      [
+        " vec.ts:8",
+        381
+      ],
+      [
+        "polar :58",
+        353
+      ],
+      [
+        "must :22",
+        286
+      ],
+      [
+        "dot vec.ts:50",
+        274
+      ],
+      [
+        "analyze analyze.ts:42",
+        271
+      ]
+    ]
+  }
+}

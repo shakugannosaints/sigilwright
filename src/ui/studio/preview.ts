@@ -1,7 +1,7 @@
 import '../../content'
 import { Game } from '../../core/economy/game'
 import { deserialize } from '../../core/save/save'
-import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
+import { resonanceSteps, type ResonanceHint } from '../../core/sigil/resonance'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { R } from '../../core/registry'
 
@@ -68,10 +68,16 @@ export class PreviewEngine {
     return packPreview(request.id, { ...a, curveQuality: this.game.curveQuality(request.doc) }, trial)
   }
   hints(request: PreviewRequest, a: SigilAnalysis): ResonanceHint[] {
+    const steps = this.hintSteps(request, a)
+    let step = steps.next()
+    while (!step.done) step = steps.next()
+    return step.value
+  }
+  *hintSteps(request: PreviewRequest, a: SigilAnalysis): Generator<void, ResonanceHint[]> {
     if (!this.game) return []
     const t = request.trial ? R.trials.get(request.trial) : undefined
     const ctx = t ? this.game.trialCtx(t) : this.game.ctx()
     const found = new Set(request.namedFound)
-    return findResonance(request.doc, request.selfId && !t ? { ...ctx, sub: this.game.subResolver(1, [request.selfId]) } : ctx, a, { namedFound: id => found.has(id) })
+    return yield* resonanceSteps(request.doc, request.selfId && !t ? { ...ctx, sub: this.game.subResolver(1, [request.selfId]) } : ctx, a, { namedFound: id => found.has(id) })
   }
 }

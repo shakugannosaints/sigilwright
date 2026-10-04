@@ -7,6 +7,15 @@ import type { ShapeDef, ShapeGeom, SigilAnalysis } from '../../core/sigil/types'
 import type { PaintPath, PaintPlan, PaintView } from './tile-plan'
 
 const cachedPaths = new WeakMap<ShapeGeom, string>()
+/** Editor documents preserve unchanged shape objects through shareDoc. */
+export function studioGeometries(shapes: ShapeDef[], cache: WeakMap<ShapeDef, ShapeGeom>) {
+  return shapes.flatMap(s => {
+    let g = cache.get(s)
+    if (!g) { g = R.primitives.get(s.prim)?.geom(s.p); if (g) cache.set(s, g) }
+    return g ? [{ s, g }] : []
+  })
+}
+
 export function studioPaintPlan(geoms: {s: ShapeDef; g: ShapeGeom}[], analysis: SigilAnalysis, fade: RayFade, colors: Record<string,string>, emphasis = new Set<string>(), dim = false, selected = new Set<string>(), direct = new Set<string>()): PaintPlan {
   const active = new Set(analysis.features.shapes.filter(s=>s.active).map(s=>s.id))
   const paths: PaintPath[] = []

@@ -30,6 +30,8 @@ export function defaultContext(overrides: Partial<AnalyzeContext> = {}): Analyze
 export interface AnalyzeOptions {
   /** Relation tolerance (ward units); defaults to the strict EPS. */
   tol?: number
+  /** Optional recognition scope for diagnostics that consume only selected names. */
+  namedFilter?: (id: string) => boolean
 }
 
 export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
@@ -63,7 +65,10 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
       else pending.push(rule.id)
     }
     const highlight = [...new Set(hits.flatMap(h => h.highlight))]
-    const points = hits.flatMap(h => h.points ?? [])
+    // Per-core hits can share the same full junction array. It describes one
+    // overlay, not core × junction copies to clone and scan on every hover.
+    const pointArrays = new Set(hits.flatMap(h => h.points ? [h.points] : []))
+    const points = [...new Set([...pointArrays].flat())]
     const line: AnalysisLine = { rule: rule.id, phase: rule.phase, state, active, highlight, points, count: hits.length }
     if (rule.phase === 'core') {
       line.value = hits[0].newCore?.base
@@ -154,7 +159,8 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
       }
       if (!record) continue
       const highlight = [...new Set(hits.flatMap(h => h.highlight))]
-      lines.push({ rule: rule.id, phase: rule.phase, state, active, highlight, points: hits.flatMap(h => h.points ?? []), count: hits.length, value: sum })
+      const pointArrays = new Set(hits.flatMap(h => h.points ? [h.points] : []))
+      lines.push({ rule: rule.id, phase: rule.phase, state, active, highlight, points: [...new Set([...pointArrays].flat())], count: hits.length, value: sum })
       if (active) f.applied.add(rule.id)
     }
     const m = kind === 'amplifier' ? 1 + ctx.tune('amp.k', 0.3) * weight * S * eta : 1
@@ -197,6 +203,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   f.detectionKeys = new Map()
   try {
     for (const def of R.named.all()) {
+      if (opts.namedFilter && !opts.namedFilter(def.id)) continue
       const ids = def.detect(f)
       if (ids) named.push({ id: def.id, highlight: ids })
     }

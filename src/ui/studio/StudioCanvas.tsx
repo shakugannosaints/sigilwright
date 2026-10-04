@@ -7,10 +7,10 @@ import { distToCurve } from '../../core/geometry/intersect'
 import { applyConstruct, moveShapes, placeShape, shapesFrame, transformShapes, updateShape } from '../../core/sigil/ops'
 import { xfRotate, xfScale } from '../../core/sigil/xf'
 import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
-import type { Curve, Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+import type { Curve, Params, ShapeDef, ShapeGeom, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedBitmapContents, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
 import { embeddable } from './Tools'
-import { StudioPaint } from '../sigil/StudioPaint'
+import { StudioPaint, studioGeometries } from '../sigil/StudioPaint'
 
 /** The design a new sub-sigil embeds: the picked one, or the first embeddable design. */
 const subTarget = (did: number, selfId?: string) => {
@@ -111,7 +111,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const pathViewport = { x: (-ox - 8) / base, y: (oy - size.h - 8) / base, width: (size.w + 16) / base, height: (size.h + 16) / base }
   const px = (n: number) => n / base
 
-  const geoms = useMemo(() => doc.shapes.map(s => ({ s, g: R.primitives.get(s.prim)?.geom(s.p) })).filter(x => x.g) as { s: SigilDoc['shapes'][number]; g: NonNullable<ReturnType<NonNullable<ReturnType<typeof R.primitives.get>>['geom']>> }[], [doc.shapes])
+  const geometryCache = useRef(new WeakMap<ShapeDef, ShapeGeom>())
+  const geoms = useMemo(() => studioGeometries(doc.shapes, geometryCache.current), [doc.shapes])
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const selectedIds = useMemo(() => new Set(selection), [selection])
   const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc.shapes, geoms, st.snap])

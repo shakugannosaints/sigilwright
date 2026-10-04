@@ -1,0 +1,45 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it, vi } from 'vitest'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { R } from '../src/core/registry'
+import { importDesign } from '../src/core/save/save'
+import { analyze, defaultContext } from '../src/core/sigil/analyze'
+import { findResonance, resonanceSteps } from '../src/core/sigil/resonance'
+
+describe('dense editor diagnostics', () => {
+  it('keeps the user design scoring and shares each junction once in its highlight overlay', () => {
+    const g = new Game(); g.state.ward = 6
+    g.state.research = R.research.all().map(r => r.id)
+    g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+    g.invalidate()
+    // Freeze capacity independently of concurrent progression calibration.
+    g.ctx().capacity = 8
+    const { doc } = importDesign(readFileSync(new URL('./fixtures/dense-editor-code.txt', import.meta.url), 'utf8').trim())
+    const a = g.analyzeDoc(doc)
+    expect(doc.shapes).toHaveLength(755)
+    expect(a.shapesActive).toBe(693)
+    expect(a.total).toBeCloseTo(2486.288535687962, 8)
+    const line = a.lines.find(l => l.rule === 'st.concur')!
+    expect(line.count).toBe(1399)
+    expect(line.points).toHaveLength(6254)
+    expect(new Set(line.points).size).toBe(line.points.length)
+    expect(a.named.some(n => n.id === 'named.gauss')).toBe(false)
+  }, 15000)
+
+  it('recognizes hidden names normally but excludes them from every diagnostic pass', () => {
+    const def = R.named.must('named.gauss'), doc = def.sample!(), ctx = defaultContext({ wardTier: 6 })
+    const a = analyze(doc, ctx)
+    expect(a.named.some(n => n.id === def.id)).toBe(true)
+    const detect = vi.spyOn(def, 'detect')
+    try {
+      const expected = findResonance(doc, ctx, { ...a, named: [] })
+      const work = resonanceSteps(doc, ctx, { ...a, named: [] })
+      let step = work.next()
+      expect(step.done).toBe(false)
+      while (!step.done) step = work.next()
+      expect(step.value).toEqual(expected)
+      expect(detect).not.toHaveBeenCalled()
+    } finally { detect.mockRestore() }
+  })
+})

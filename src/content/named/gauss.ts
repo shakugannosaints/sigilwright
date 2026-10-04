@@ -28,16 +28,23 @@ function contains(e: Edge, p: V2, tol: number): boolean {
  * accepts sides cut out by intersections in the middle of longer primitive edges. */
 function cover(a: V2, b: V2, edges: Edge[], tol: number): string[] | null {
   const size = dist(a, b), d = scale(sub(b, a), 1 / size)
-  const intervals = edges.flatMap(e => {
+  const intervals: { lo: number; hi: number; id: string }[] = []
+  for (const e of edges) {
     const start = dot(sub(e.a, a), d)
     const alignment = dot(e.d, d)
-    if (Math.abs(alignment) < 0.99) return []
+    if (Math.abs(alignment) < 0.99) continue
     const finish = Number.isFinite(e.end) ? start + dot(e.d, d) * e.end : dot(e.d, d) > 0 ? Infinity : -Infinity
     const lo = Math.max(0, Math.min(start, finish)), hi = Math.min(size, Math.max(start, finish))
+    if (hi <= lo) continue
+    // Cheap conservative rejection before constructing endpoint vectors. The
+    // original endpoint check below remains the authority at tolerance boundaries.
+    const offset = cross(sub(e.a, a), d), slope = cross(e.d, d) / alignment
+    if (Math.abs(offset + slope * (lo - start)) > tol + 1e-10 || Math.abs(offset + slope * (hi - start)) > tol + 1e-10) continue
     // Endpoint distances bound the covered portion, even on a longer edge.
-    if ([lo, hi].some(t => Math.abs(cross(sub(add(e.a, scale(e.d, (t - start) / alignment)), a), d)) > tol)) return []
-    return hi > lo ? [{ lo, hi, id: e.id }] : []
-  }).sort((x, y) => x.lo - y.lo || y.hi - x.hi)
+    if ([lo, hi].some(t => Math.abs(cross(sub(add(e.a, scale(e.d, (t - start) / alignment)), a), d)) > tol)) continue
+    intervals.push({ lo, hi, id: e.id })
+  }
+  intervals.sort((x, y) => x.lo - y.lo || y.hi - x.hi)
   let reach = 0
   const ids: string[] = []
   for (const interval of intervals) {
@@ -73,6 +80,17 @@ export function gaussOfUncached(f: Features): string[] | null { return recognize
 function recognize(edges: Edge[], tolerance: number): string[] | null {
   if (edges.length < N) return null
   const angles = edges.map(e => angleOf(e.d))
+  // Coverage accepts only |dot| >= .99. Index unoriented directions, keeping
+  // the original edge order so equal intervals retain their previous owners.
+  const bins = 128, width = Math.PI / bins, radius = Math.ceil(Math.acos(0.99) / width) + 1
+  const direction = (angle: number) => Math.floor((((angle % Math.PI) + Math.PI) % Math.PI) / width) % bins
+  const buckets: number[][] = Array.from({ length: bins }, () => [])
+  angles.forEach((angle, i) => { if (Number.isFinite(angle)) buckets[direction(angle)].push(i) })
+  const candidates = buckets.map((_bucket, i) => {
+    const ids: number[] = []
+    for (let delta = -radius; delta <= radius; delta++) ids.push(...buckets[(i + delta + bins) % bins])
+    return ids.sort((a,b) => a-b).map(i => edges[i])
+  })
   // Adjacent supporting lines must meet at the seventeen-gon's exterior angle.
   // This avoids enumerating arbitrary cycles in a heavily intersecting drawing.
   for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) {
@@ -108,7 +126,8 @@ function recognize(edges: Edge[], tolerance: number): string[] | null {
         const tol = Math.min(tolerance, side * 0.01)
         let complete = true
         for (let k = 0; k < N; k++) {
-          const covered = cover(vs[k], vs[(k + 1) % N], edges, tol)
+          const v = sub(vs[(k + 1) % N], vs[k])
+          const covered = cover(vs[k], vs[(k + 1) % N], candidates[direction(angleOf(v))] ?? edges, tol)
           if (!covered) { complete = false; break }
           for (const id of covered) ids.add(id)
         }
