@@ -2,9 +2,9 @@
 
 2026-10-04 已恢复执行，无新的停止时间。`v3-cadence-training-b` 从新档测得 I／II／III 为 1.51／7.19／28.63h，停止检查点为 39.0083h、IV 初段；[节奏数据](cadence-training-b/cadence.json) 的最长成长与有效机会同时空白为 720s，III 十分钟成长及三十分钟优化窗口覆盖均为 100%。它仍是费用训练，不能当作固定规则验收。
 
-当前训练 **`v3-cadence-training-f`** 从无资金新档开始，只带入 II 的八项完整费用。新价格对实际选中目标逐级测定，避免平行分支提前按过期收入定价。C 在 70.425h 进入 V，第四章约 33.09h，却因队列十五分钟无条件保护仅归一一次，已停止并归档。D 的续档只观察了新规则开始执行，因新规则也影响 III 冠冕投资，已切换 F 新档重新训练 III～VI。旧 `v3-fixed-fine-b` 十五小时空白已记录为失败候选；旧 `resume-fine-grades-h` 的 VI 来源过期且未完成，禁止混入当前费用。编译后仍须全部无注资新档重跑。
+当前训练 **`v3-cadence-training-h`** 从无资金新档开始，重新训练 II～VI 全部 63 项费用，不带任何旧价格输入。新价格对实际选中目标逐级测定，避免平行分支提前按过期收入定价。C 的 IV 约 33.09h，却因队列十五分钟无条件保护仅归一一次，已停止并归档。D 仅续档观察；F 还保留了模拟器的第二份固定保护窗口，G 修正后发现 II 旧价格明显压缩，故统一重测全部章费用。旧 `v3-fixed-fine-b` 十五小时空白已记录为失败候选；旧 `resume-fine-grades-h` 的 VI 来源过期且未完成，禁止混入当前费用。编译后仍须全部无注资新档重跑。
 
-当前启动变量：不设 `SIM_START`，`SIM_PRICE_MAP=F:/temp/codex/sigilwright-v3/cadence-fixed-ii-input.json`，`SIM_PRICE_SKIP=1,2`，`SIM_PRICE_DESIGN=1`，`SIM_PRICE_SPAN=1`，`SIM_DT=30`，`SIM_HOURS=350`；不设 `SIM_PRICE_STEPS`／`SIM_TUNING`。不要再次启动正在写入的同标签进程。完整表仍需 II～VI 63 项，当前正式表为旧 II～V 42 项候选。
+当前启动变量：不设 `SIM_START`／`SIM_PRICE_MAP`／`SIM_PRICE_STEPS`／`SIM_TUNING`，`SIM_PRICE_SKIP=1`，`SIM_PRICE_DESIGN=1`，`SIM_PRICE_SPAN=1`，`SIM_DT=30`，`SIM_HOURS=400`。不要再次启动正在写入的同标签进程。完整表仍需 II～VI 63 项，当前正式表为旧 II～V 42 项候选。
 
 用户要求本机凌晨 04:30 附近暂停，已于 2026-10-04 明确恢复任务。此前实际停止时间、检查点与文件散列以 [中断训练清单](data/interrupted-training.json) 为准；恢复没有新的时间界限。本轮仍未完成全部实施验收。
 

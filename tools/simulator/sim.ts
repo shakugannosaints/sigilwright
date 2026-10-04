@@ -706,8 +706,9 @@ export function runSim(opts: SimOpts = {}) {
     if (opts.strategy) {
       const next = R.research.all().filter(r => r.branch === 'system' || r.branch === 'form').filter(r => g.researchReady(r.id))
         .sort((a, b) => g.timeToAfford(g.researchCost(a.id)) - g.timeToAfford(g.researchCost(b.id)))[0]
-      const protect = g.recoveryInvestmentsReady() && next && g.timeToAfford(g.researchCost(next.id)) <= opts.strategy.reserveResearchSeconds
-        || opts.strategy.growthSearch && claimableAlbumReward(g)
+      // The player Game owns funded-goal protection. A second fixed ETA window
+      // here would again suppress growth throughout continuous short grades.
+      const protect = opts.strategy.growthSearch && claimableAlbumReward(g)
       // The first charts can already make a reset worthwhile before a fixed interval.
       // Preserve a research purchasable by the next decision; otherwise fund the
       // concrete reachable star instead of imposing a three-minute reset floor.
