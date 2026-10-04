@@ -1,0 +1,227 @@
+{
+  "boundary": "Native in-app browser, isolated memory-only storage, actual unfunded training checkpoints under current UI. Not fixed-price fresh-campaign acceptance or measured human playtime. A 60-second game advance is a recovery upper-bound observation, not a measured 2/3-second recovery.",
+  "recordedAt": "2026-10-04T17:45:08.388Z",
+  "head": "d78770d0645950a24533b35297c2982f6ec91afc",
+  "sources": {
+    "src/ui/shell/PrestigeForecast.tsx": {
+      "bytes": 3324,
+      "sha256": "17d386fe11f650a5fd24c7222946a045edd287def370abe67dc90dcfedb89ae8"
+    },
+    "src/ui/stars/Stars.tsx": {
+      "bytes": 16361,
+      "sha256": "b97fafb6210cadbc3933a5aa90810ecca871dee0cfdbe776f3e75d4137f7e472"
+    },
+    "src/ui/stars/progress.ts": {
+      "bytes": 519,
+      "sha256": "cd40c552d125a48c685a4272a8692370858e2e809a647f9133068dbeed639ad7"
+    },
+    "src/i18n/zh-CN.json": {
+      "bytes": 131652,
+      "sha256": "38f6023daeda0828b93e4d5cc9ae5f8427d099e9384bc3fb308b677d91c24930"
+    },
+    "tests/fixtures/economy-v2.tsx": {
+      "bytes": 6019,
+      "sha256": "cb96a13d34f44039bc8e1d5e842bd23a274b8c5d27999e2d838e289ff9b9f2cf"
+    }
+  },
+  "inputs": {
+    "ascend": {
+      "bytes": 178831,
+      "sha256": "3fe56b2fc8bd68f60e5a83c75d58c722236b2b2cdf62e2377e94c5e35d76774a",
+      "file": "actual-before-ascend.txt.gz",
+      "gzipSha256": "7559b9c2301135d7988d98ca5784fa60afed4e8772e4a0e608b25f5ba2d348fd"
+    },
+    "unity": {
+      "bytes": 3760213,
+      "sha256": "c654bf8bcf90af8abd1775d34a5e77b3d754c541bfa8d3ed589a4af7af6bad55",
+      "file": "actual-before-unity.txt.gz",
+      "gzipSha256": "0bb9b73b9a1a134beea556df35b9d41aef282531f0e28fe25c6a5b4ff2dca2fc"
+    }
+  },
+  "artifacts": {
+    "ascend-before.txt.gz": {
+      "bytes": 2333,
+      "sha256": "b2bb4e0edeb5d03c374e4b5da38d7b121732501989f9edc3dd58bbd321244a4a",
+      "archivedSha256": "54a46f10fdd8be92c2b32b1bc9537c036c6e4fa41a91093f427b46f11e06cc6b"
+    },
+    "ascend-before.png": {
+      "bytes": 83889,
+      "sha256": "226735e894867288261def93836a2797b3fbd588af1c8812f9702a8375602d32",
+      "archivedSha256": "226735e894867288261def93836a2797b3fbd588af1c8812f9702a8375602d32"
+    },
+    "ascend-preview.txt.gz": {
+      "bytes": 4173,
+      "sha256": "f17b8f3385a97db8f8893a607ac98e617e33ff9f8bf0a2aaba07d322ce1fafbb",
+      "archivedSha256": "c0b16b6ea674e2ac3b1c688962ea634cf8877c2009170378e6251c417a5c193e"
+    },
+    "ascend-preview.png": {
+      "bytes": 46262,
+      "sha256": "932ea8775f9d0cac3d3c81dd6883a58a849724ee08f0ac97864090b4c061e15e",
+      "archivedSha256": "932ea8775f9d0cac3d3c81dd6883a58a849724ee08f0ac97864090b4c061e15e"
+    },
+    "ascend-after.txt.gz": {
+      "bytes": 2320,
+      "sha256": "e6bd43f1e2074147723e004f65107dde9efe00289c00adb2553e278d720232b8",
+      "archivedSha256": "8a6ad9a92e931621f539765c7b9079469446d3504fa305808095fe27f90e9bb2"
+    },
+    "ascend-after.png": {
+      "bytes": 79811,
+      "sha256": "d756b24209e31a2d0c0f709d606a08ab4be22ad3bf6aebd4ac51c843f9d0ffb9",
+      "archivedSha256": "d756b24209e31a2d0c0f709d606a08ab4be22ad3bf6aebd4ac51c843f9d0ffb9"
+    },
+    "ascend-restored.txt.gz": {
+      "bytes": 2404,
+      "sha256": "f6a9b7c56388b943ea6488ed753eebb733c05b4e122295682e93f18523c6cbbb",
+      "archivedSha256": "a228bce33628ae66d560a0631698554abf1c9657713149e881e6e554fc93887e"
+    },
+    "ascend-restored.png": {
+      "bytes": 86369,
+      "sha256": "b832a184ca25bad28c9f4eca6a662ca337e57057f8d9397ac8741564d623b257",
+      "archivedSha256": "b832a184ca25bad28c9f4eca6a662ca337e57057f8d9397ac8741564d623b257"
+    },
+    "ascend-invested.txt.gz": {
+      "bytes": 2994,
+      "sha256": "e7c276ac1650721e4968290fa25cb55002675d6d88f20d5d0d9b6fe91c307523",
+      "archivedSha256": "1f836c22de5a0a61440b3f90a14ff9a9f9586710104dc922adce0515eefd89bd"
+    },
+    "ascend-invested.png": {
+      "bytes": 62505,
+      "sha256": "5fa38c5cdf82330357788899daeeed7c15f4f53ffb45a3905524bb18cbabcea9",
+      "archivedSha256": "5fa38c5cdf82330357788899daeeed7c15f4f53ffb45a3905524bb18cbabcea9"
+    },
+    "unity-before.txt.gz": {
+      "bytes": 2799,
+      "sha256": "08098a9dcb7c3407876a8caa8c7619502f250576636cc8cb4788f33b0195ad34",
+      "archivedSha256": "10a85c14f6b0ef960a09c50d7eed41154607818ca6f01cc438606c7e3d832361"
+    },
+    "unity-before.png": {
+      "bytes": 96847,
+      "sha256": "42ed9ec99202443d85c24446c9127eb417fdd4f29176a2c6876a8b82541a2c23",
+      "archivedSha256": "42ed9ec99202443d85c24446c9127eb417fdd4f29176a2c6876a8b82541a2c23"
+    },
+    "unity-preview.txt.gz": {
+      "bytes": 4510,
+      "sha256": "3aec1e2fd7af16021bbc3c5e6fe02e5eb9d78c5e27980081153e1909de39ea1f",
+      "archivedSha256": "dfbeba38c2dee259a932a4606f2a759021651789f90e2a614f626b39f5a06f25"
+    },
+    "unity-preview.png": {
+      "bytes": 48172,
+      "sha256": "977320a507b4a82b82f2f1e8252ec9222c44b2c8916d46bfafd0344c71f79a88",
+      "archivedSha256": "977320a507b4a82b82f2f1e8252ec9222c44b2c8916d46bfafd0344c71f79a88"
+    },
+    "unity-after.txt.gz": {
+      "bytes": 2770,
+      "sha256": "317ff8d79fa537ae7868064d9146edac57d5de77601ceafccc1e2b0ee757780e",
+      "archivedSha256": "66583dbd4e8504656aea08a492e5eedafdcbe4e78aca7f3a61f573825e0cc3f9"
+    },
+    "unity-after.png": {
+      "bytes": 91571,
+      "sha256": "0bae2919de52ff54335b9e161c650210edda9f93e21669bd2d5a424159e7dcb2",
+      "archivedSha256": "0bae2919de52ff54335b9e161c650210edda9f93e21669bd2d5a424159e7dcb2"
+    },
+    "unity-restored.txt.gz": {
+      "bytes": 2846,
+      "sha256": "70aa4b142bf6c82dc5a0a2d1323c39d4cb76b411fa3d23c207b7843dce19478a",
+      "archivedSha256": "99a3d4e6ef2ba3fb679c5eab86a57cdee61eedafa31fc5fd31ac6e47979b175b"
+    },
+    "unity-restored.png": {
+      "bytes": 97830,
+      "sha256": "c80f6e855d0f13be9f9b04533734891e021b33696cbb8c1e889e5622c9a97d68",
+      "archivedSha256": "c80f6e855d0f13be9f9b04533734891e021b33696cbb8c1e889e5622c9a97d68"
+    },
+    "unity-updated-before.txt.gz": {
+      "bytes": 2961,
+      "sha256": "4b5012ab871d0d1adfd3684910b3932a9199b3259621a032233635cc9cfbaa0a",
+      "archivedSha256": "eb90a6aa2eda680a5d8a6e15e454e2e2d28ce5d64c95656e2072a51f146e3d14"
+    },
+    "unity-updated-before.png": {
+      "bytes": 101298,
+      "sha256": "2a6108f02f0cebded86839c24f27a46d3f9066938d0a240a3df83f294beaba3a",
+      "archivedSha256": "2a6108f02f0cebded86839c24f27a46d3f9066938d0a240a3df83f294beaba3a"
+    },
+    "unity-updated-preview.txt.gz": {
+      "bytes": 4780,
+      "sha256": "c05678299a2f2bb9a5e354f917a911635f93d15d7e921428336a12be8838a7f9",
+      "archivedSha256": "cda5a01af2328f1fbb5bd520b1c1d1f4baa6a07740bae46e4984a9922973161a"
+    },
+    "unity-updated-preview.png": {
+      "bytes": 50224,
+      "sha256": "7c7bb78ccfc78ce6aea50008228459786cdfdd0fb32db6deedb228d190ab5eee",
+      "archivedSha256": "7c7bb78ccfc78ce6aea50008228459786cdfdd0fb32db6deedb228d190ab5eee"
+    },
+    "unity-configured.txt.gz": {
+      "bytes": 4103,
+      "sha256": "97a5b02e0a9691b867cd41769423a433598acba9219e28840131191676d5c5ab",
+      "archivedSha256": "424d8350a61ca959192681d7246529197e2c5ce07481fbe145bd5f0dcd7e3d54"
+    },
+    "unity-configured.png": {
+      "bytes": 56918,
+      "sha256": "c2ac893b4d5f2d5c95a9cc23bece67f9d6fbf4c86f88158346d5c90da03d47dd",
+      "archivedSha256": "c2ac893b4d5f2d5c95a9cc23bece67f9d6fbf4c86f88158346d5c90da03d47dd"
+    },
+    "unity-automated.txt.gz": {
+      "bytes": 4103,
+      "sha256": "7bc2f7cff7cd379ceeeaa30ea0ca380a6c81a1bcfa5044ea4b6452b3f429e13a",
+      "archivedSha256": "f94d931a94990d356332da8bcc1359451ef5184d68311d6226aea37fd8c43df6"
+    },
+    "unity-automated.png": {
+      "bytes": 70364,
+      "sha256": "d504bd85f556fd8fc356cba23c765abbbc655064d358c290318622fae41b9625",
+      "archivedSha256": "d504bd85f556fd8fc356cba23c765abbbc655064d358c290318622fae41b9625"
+    },
+    "unity-mana-plan.txt.gz": {
+      "bytes": 5532,
+      "sha256": "f129cfa72c934a2d7160bab4c69c0a4253120ff837bbac6d3154d6543c500cec",
+      "archivedSha256": "5f75df2653f3b36a5e30c5562df20e662c9666e2be8392f2f09e41e8fadf63fa"
+    },
+    "unity-mana-plan.png": {
+      "bytes": 58658,
+      "sha256": "9458b8f0c541d43285d6115dd96e3bbfa0dcca1e45a79d9239174b9d47d9afac",
+      "archivedSha256": "9458b8f0c541d43285d6115dd96e3bbfa0dcca1e45a79d9239174b9d47d9afac"
+    }
+  },
+  "ascend": {
+    "gameSecondsBefore": 1350,
+    "previewAndReceivedDisplay": "6.57K",
+    "retainedStars": 15,
+    "retainedResearch": 26,
+    "initialManaPerSecond": "1.4537782580740812e30",
+    "immediateManaPerSecond": "2561299852736.7183",
+    "recoveryObservationGameSeconds": 60,
+    "restoredManaPerSecond": "1.8788651725331469e32",
+    "newCrownForceLevels": 1,
+    "investedManaPerSecond": "7.515460690132589e32",
+    "sameTimeAndDrawingRatio": 4.000000000000001
+  },
+  "unity": {
+    "gameSecondsBefore": 156390,
+    "previewAndReceivedDisplay": "200Sp",
+    "retainedStars": 40,
+    "retainedResearch": 71,
+    "predictionSeconds": 3,
+    "firstBranch": "After reset alone and 60 seconds, ascend familiar remained off; crown recovery was incomplete.",
+    "configuredBranch": "Reloaded the same actual input, reset, bought one law-force and one law-aether level, enabled ascend familiar, then advanced once by 60 seconds.",
+    "crownLevelsBefore": [
+      25,
+      24,
+      21
+    ],
+    "crownLevelsAfter": [
+      27,
+      27,
+      22
+    ],
+    "currentSupplyAfterAdvance": "aether",
+    "manaAfterAdvance": "0",
+    "aetherAfterAdvance": "1.5914018672787869e41",
+    "reusedExistingManaPlan": true,
+    "manaAfterPlanLoad": "2.3522962415503264e159",
+    "limit": "Includes new investments and five research grades during recovery; not a normal one-tier growth benchmark. A CDP click timed out while the synchronous 60-second tick was running. The later DOM confirmed 156450 seconds; the click was not repeated."
+  },
+  "checks": {
+    "languageCopyAndProgressTests": 9,
+    "typecheck": true,
+    "fullCampaign": "pending",
+    "nativeBigNumberGauge": "not exercised"
+  }
+}
