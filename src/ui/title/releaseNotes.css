@@ -12,6 +12,9 @@
 .release-kicker time { color: var(--text-2); letter-spacing: .06em; }
 .release-header h2 { margin: 12px 0 10px; font-size: 30px; font-weight: 500; letter-spacing: .06em; color: var(--text-0); }
 .release-header p { margin: 0; font-size: 12.5px; line-height: 1.9; color: var(--text-1); }
+.release-notice { margin-top: 16px; padding: 14px 16px; border: 2px solid var(--gold-a4); border-radius: 6px; background: var(--gold-a1); }
+.release-notice strong { display: block; margin-bottom: 6px; color: var(--gold); font-size: 14px; }
+.release-header .release-notice p { color: var(--text-0); font-size: 13px; font-weight: 500; }
 .release-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .release-tags span { padding: 3px 9px; border: 1px solid var(--gold-a2); border-radius: 4px; background: var(--gold-a1); color: var(--gold); font-size: 11px; }
 .release-pagination { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 28px; border-bottom: 1px solid var(--line); }
