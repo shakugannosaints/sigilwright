@@ -9,6 +9,11 @@ export interface StageCheckpoint {
   hours: number
 }
 
+/** Record the actual UI/policy target without running a recovery forecast. */
+export function resetAuditTarget(g: Game, method: 'reforge' | 'ascend' | 'unify'): string {
+  return g.prestigePreview(method === 'unify' ? 'unity' : method, { recovery: false }).target
+}
+
 /** Observe the current state before a ward transition, as well as after ticks. */
 export function captureStageCheckpoints(g: Game, captured: Set<string>, emit: (row: StageCheckpoint) => void): void {
   const ward = g.state.ward

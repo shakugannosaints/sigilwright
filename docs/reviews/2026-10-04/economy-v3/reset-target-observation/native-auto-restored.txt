@@ -1,0 +1,95 @@
+- navigation:
+  - button "第 1 章检查点"
+  - button "第 2 章检查点"
+  - button "第 3 章检查点"
+  - button "第 4 章检查点"
+  - button "第 5 章检查点"
+  - button "第 6 章检查点"
+  - button "晋级 2 前"
+  - button "晋级 3 前"
+  - button "晋级 4 前"
+  - button "晋级 5 前"
+  - button "晋级 6 前"
+  - button "首次重铸前"
+  - button "首次升阶前"
+  - button "首次归一前"
+  - button "重置与星图"
+  - button "成长与自动化"
+  - button "作品验收"
+  - button "阶段工程与队列"
+  - button "验收：研修奖励预览"
+  - button "验收：准备复原状态"
+  - button "推进 60 秒" [active]
+  - button "推进 30 分钟"
+  - button "购买就绪研究"
+- status: 第 1 章 · 0.25833333333333336 小时 · 经济 v3 · 存档 6 · 归一 0 次 · 法力/秒 28921673.937737383 · 玄质/秒 0
+- complementary:
+  - button "工坊"
+  - button "元素"
+  - button "工坊 · ?": "?"
+  - generic "墨质精炼":
+    - text: 墨质精炼
+    - generic: Lv 25
+    - generic: ×54 → ×56
+  - button "魔 4.42B" [disabled]:
+    - generic: 魔
+    - generic: 4.42B
+  - generic "界环扩容":
+    - text: 界环扩容
+    - generic: Lv 19
+    - generic: +19 → +20
+  - button "魔 2.18B" [disabled]:
+    - generic: 魔
+    - generic: 2.18B
+  - generic "阵位扩展":
+    - text: 阵位扩展
+    - generic: Lv 5
+    - generic: "+5"
+  - button "已达最高等级" [disabled]:
+  - generic "凝华效率":
+    - text: 凝华效率
+    - generic: Lv 11
+    - generic: ×6.96 → ×7.79
+  - button "魔 2.25B" [disabled]:
+    - generic: 魔
+    - generic: 2.25B
+  - generic "灵感共振":
+    - text: 灵感共振
+    - generic: Lv 16
+    - generic: ×12.3 → ×13.7
+  - button "魔 15.9B" [disabled]:
+    - generic: 魔
+    - generic: 15.9B
+  - generic "地脉拓宽":
+    - text: 地脉拓宽
+    - generic: Lv 11
+    - generic: ×86.5 → ×130
+  - button "魔 1.67B":
+    - generic: 魔
+    - generic: 1.67B
+  - generic "购买数量":
+    - button "×1"
+    - button "×10"
+    - button "×100"
+    - button "下一档"
+    - button "指定"
+    - button "最大"
+  - text: 使魔
+  - button "?"
+  - button "复原使魔" [pressed]:
+    - generic: 复原使魔
+  - text: 积攒目标
+  - combobox "积攒目标":
+    - option "跟随已追踪研究" [selected]
+    - option "锚定精研"
+    - option "交汇精研"
+    - option "元素承载"
+    - option "墨质精炼"
+    - option "界环扩容"
+    - option "凝华效率"
+    - option "灵感共振"
+    - option "地脉拓宽"
+    - option "炎之亲和"
+    - option "磐之亲和"
+    - option "潮之亲和"
+    - option "交汇拓展"

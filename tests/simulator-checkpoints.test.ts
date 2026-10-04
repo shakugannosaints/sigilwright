@@ -2,9 +2,19 @@ import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { serialize } from '../src/core/save/save'
-import { captureStageCheckpoints, type StageCheckpoint } from '../tools/simulator/checkpoints'
+import { captureStageCheckpoints, resetAuditTarget, type StageCheckpoint } from '../tools/simulator/checkpoints'
 
 describe('actual stage checkpoint observation', () => {
+  it('records stardust investment for reforge and the player-selected higher targets', () => {
+    const g = new Game()
+    g.state.automation.ascendTarget = 'u.crown.yield'
+    g.state.automation.unityTarget = 'u.law.aether'
+    const before = serialize(g.state)
+    expect(resetAuditTarget(g, 'reforge')).toBe('f.fire')
+    expect(resetAuditTarget(g, 'ascend')).toBe('u.crown.yield')
+    expect(resetAuditTarget(g, 'unify')).toBe('u.law.aether')
+    expect(serialize(g.state)).toBe(before)
+  })
   it('captures the last single-level course before chapter I immediately advances', () => {
     const g = new Game(), captured = new Set<string>(), rows: StageCheckpoint[] = []
     g.state.life.playTime = 300

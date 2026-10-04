@@ -45,7 +45,7 @@ try {
   const { ECONOMY_VERSION } = await server.ssrLoadModule('/src/core/economy/state.ts')
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { sumCosts } = await server.ssrLoadModule('/src/core/economy/cost.ts')
-  const { captureStageCheckpoints } = await server.ssrLoadModule('/tools/simulator/checkpoints.ts')
+  const { captureStageCheckpoints, resetAuditTarget } = await server.ssrLoadModule('/tools/simulator/checkpoints.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
   const { PACING_TARGET } = await server.ssrLoadModule('/tools/simulator/pacing-target.ts')
   const { geometryCacheReport } = await server.ssrLoadModule('/tools/simulator/geometry-cache.ts')
@@ -323,7 +323,7 @@ try {
       if (gain.gt(0) && !captures.has(method)) {
         captures.add(method); writeFileSync(`${out}/${label}-before-${method}.txt`, serialize(this.state))
       }
-      const row = { method, automated: this.automating, t: this.state.life.playTime, ward: this.state.ward, gain: gain.toString(), before: before.toString(), crownRate: this.ascendGain().div(Math.max(1, this.state.run.time)).toString(), permanentForce: this.state.upgrades['u.law.force'] ?? 0, permanentCrown: this.state.upgrades['u.law.crown'] ?? 0, permanentAether: this.state.upgrades['u.law.aether'] ?? 0, target: method === 'unify' ? this.prestigeTarget('unity') : this.prestigeTarget('ascend'),
+      const row = { method, automated: this.automating, t: this.state.life.playTime, ward: this.state.ward, gain: gain.toString(), before: before.toString(), crownRate: this.ascendGain().div(Math.max(1, this.state.run.time)).toString(), permanentForce: this.state.upgrades['u.law.force'] ?? 0, permanentCrown: this.state.upgrades['u.law.crown'] ?? 0, permanentAether: this.state.upgrades['u.law.aether'] ?? 0, target: resetAuditTarget(this, method),
         ...(method === 'unify' ? { beforeCrownRate: crownPotential(this, before).toString(),
           requiredGrowthCost: this.prestigeTargetCost('unity').toString(), growthFunded: gain.add(this.state.res.seal).gte(this.prestigeTargetCost('unity')) } : {}) }
       // A snapshot must own its mutable economic tables: the live reset clears

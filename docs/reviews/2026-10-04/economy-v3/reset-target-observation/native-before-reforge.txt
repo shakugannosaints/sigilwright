@@ -1,0 +1,49 @@
+- navigation:
+  - button "第 1 章检查点"
+  - button "第 2 章检查点"
+  - button "第 3 章检查点"
+  - button "第 4 章检查点"
+  - button "第 5 章检查点"
+  - button "第 6 章检查点"
+  - button "晋级 2 前"
+  - button "晋级 3 前"
+  - button "晋级 4 前"
+  - button "晋级 5 前"
+  - button "晋级 6 前"
+  - button "首次重铸前"
+  - button "首次升阶前"
+  - button "首次归一前"
+  - button "重置与星图" [active]
+  - button "成长与自动化"
+  - button "作品验收"
+  - button "阶段工程与队列"
+  - button "验收：研修奖励预览"
+  - button "验收：准备复原状态"
+  - button "推进 60 秒"
+  - button "推进 30 分钟"
+  - button "购买就绪研究"
+- status: 第 1 章 · 0.24166666666666667 小时 · 经济 v3 · 存档 6 · 归一 0 次 · 法力/秒 28921673.937737383 · 玄质/秒 0
+- generic "远方星座"
+- generic: Astra · I
+- generic: 第一星座
+- generic: 星
+- text: "0"
+- button "全部点亮" [disabled]:
+  - text: 全部点亮
+- generic: 重铸
+- button "重铸 · ?": "?"
+- generic: 重铸前累计魔力
+- generic: 魔
+- text: 12.5B
+- generic: 累计 13B 魔力时再得 1 星尘
+- text: 星尘/分 2.4 · 峰值 2.4
+- generic: 上升中
+- button "重铸时机 · ?": "?"
+- generic: 可得星尘
+- generic: 星
+- text: "+35"
+- button "重铸"
+- generic: 目标：星火 · 800 · ×1.2
+- generic: 结算后可选 1 项升级 · 保留 0 颗星位及 13 项研究
+- text: 预计恢复产量：1 秒
+- button "?"

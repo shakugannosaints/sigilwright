@@ -1,0 +1,355 @@
+{
+  "boundary": "Only the erroneous reforge target diagnostic changes; all eighteen economic/operation fields remain exact after removing that one diagnostic property from reset rows. Ten parameters exact. Actual fixed-price chapter-I new saves stop on chapter-II entry; not full-campaign acceptance.",
+  "comparisons": {
+    "hours": true,
+    "ending": true,
+    "termination": true,
+    "chapters": true,
+    "transitions": true,
+    "snapshots": true,
+    "purchases": true,
+    "valuablePurchases": true,
+    "growthPurchases": true,
+    "resets": true,
+    "capabilities": true,
+    "events": true,
+    "constructionSet": true,
+    "final": true,
+    "operationCounts": true,
+    "actions": true,
+    "configurations": true,
+    "unavailableMechanisms": true
+  },
+  "parameters": {
+    "strategy": true,
+    "cohort": true,
+    "dt": true,
+    "maxHours": true,
+    "priceDesign": true,
+    "generativeSearch": true,
+    "priceProfile": true,
+    "inputPriceProfile": true,
+    "inputFiles": true,
+    "pacingTarget": true
+  },
+  "sourceChanges": [
+    "tools/simulator/calibrate.mjs",
+    "tools/simulator/checkpoints.ts"
+  ],
+  "targetChanges": [
+    {
+      "method": "reforge",
+      "t": 870,
+      "before": "u.crown.force",
+      "after": "f.fire"
+    },
+    {
+      "method": "reforge",
+      "t": 900,
+      "before": "u.crown.force",
+      "after": "f.fire"
+    },
+    {
+      "method": "reforge",
+      "t": 930,
+      "before": "u.crown.force",
+      "after": "f.fire"
+    },
+    {
+      "method": "reforge",
+      "t": 960,
+      "before": "u.crown.force",
+      "after": "f.fire"
+    },
+    {
+      "method": "reforge",
+      "t": 1260,
+      "before": "u.crown.force",
+      "after": "f.fire"
+    }
+  ],
+  "files": [
+    {
+      "file": "before.json.gz",
+      "source": "F:/temp/codex/sigilwright-v3/first-chapter-checkpoint-after/v3-first-chapter-checkpoint-after.json",
+      "bytes": 427910,
+      "sha256": "c5a559a77ef2970d0765f409cdba502db2bc30a5bce508cfd865a184f52278ad",
+      "gzipSha256": "4329d021f008e3c34eb8b79cf589421056e2967e1299ea9b32ecaec520c65a48"
+    },
+    {
+      "file": "after.json.gz",
+      "source": "F:/temp/codex/sigilwright-v3/first-chapter-reset-target/v3-first-chapter-reset-target.json",
+      "bytes": 427864,
+      "sha256": "35d178ddf73fbecda009ceb5ddcdf7aae74d4ac030084039f186b78a07453e7b",
+      "gzipSha256": "9a61d20f2c573b329098d34da1ed86885592ae01f5a569def510e89396946c09"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-ward1-restored-entry.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-ward1-restored-entry.txt",
+      "bytes": 5165,
+      "sha256": "98964153856ffad434f5241cfc36c0a8c44789d3d2ec4787047f2baaee183993",
+      "gzipSha256": "28ff47ecf3c5664e0b6335f2983c007f31439e1f5de23087971b4620e78dfbb2"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-ward1.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-ward1.txt",
+      "bytes": 5165,
+      "sha256": "98964153856ffad434f5241cfc36c0a8c44789d3d2ec4787047f2baaee183993",
+      "gzipSha256": "28ff47ecf3c5664e0b6335f2983c007f31439e1f5de23087971b4620e78dfbb2"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-checkpoint.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-checkpoint.txt",
+      "bytes": 117558,
+      "sha256": "a6a962a20adc5fc61eabe76c1a9e4933eb1df4d6e123df12ce6d1982099bcc48",
+      "gzipSha256": "82d1f53602d279c05659d87a7c7a4ca0a0fd33e4840736a22a3b0dddd51ef125"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-before-reforge.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-before-reforge.txt",
+      "bytes": 49083,
+      "sha256": "5470251c9ee0cc55b0c8ea5dc858643c463f17c9b914e2f4aad46d6fdf05326a",
+      "gzipSha256": "9c6586c0cc6ed2dd1c1cc53e86ed6f42aa1194a219cc89b7b62efc679426ed9c"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-ward1-middle.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-ward1-middle.txt",
+      "bytes": 67375,
+      "sha256": "318e7b2131ace938757f2e3364e57ce861d63fabd37f92ebc868ba6a74393750",
+      "gzipSha256": "dc860c40241f4653298683c5d02560699424ec51f1d0cdd79d3612592b5e9159"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-ward1-late.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-ward1-late.txt",
+      "bytes": 117515,
+      "sha256": "d5670a0bdd951b29fde04786189d9def29f47cff235ec6fcf93f82426155d43e",
+      "gzipSha256": "9a7fda09e34f1c3c13e0ad5b6a3f4de18af13db349074b042e53f6536d6c7aa7"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-before-ward2.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-before-ward2.txt",
+      "bytes": 117515,
+      "sha256": "d5670a0bdd951b29fde04786189d9def29f47cff235ec6fcf93f82426155d43e",
+      "gzipSha256": "9a7fda09e34f1c3c13e0ad5b6a3f4de18af13db349074b042e53f6536d6c7aa7"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-ward2.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-ward2.txt",
+      "bytes": 117558,
+      "sha256": "a6a962a20adc5fc61eabe76c1a9e4933eb1df4d6e123df12ce6d1982099bcc48",
+      "gzipSha256": "82d1f53602d279c05659d87a7c7a4ca0a0fd33e4840736a22a3b0dddd51ef125"
+    },
+    {
+      "file": "v3-first-chapter-reset-target-final.txt.gz",
+      "source": "first-chapter-reset-target/v3-first-chapter-reset-target-final.txt",
+      "bytes": 117558,
+      "sha256": "a6a962a20adc5fc61eabe76c1a9e4933eb1df4d6e123df12ce6d1982099bcc48",
+      "gzipSha256": "82d1f53602d279c05659d87a7c7a4ca0a0fd33e4840736a22a3b0dddd51ef125"
+    },
+    {
+      "file": "native-input.txt.gz",
+      "source": "first-chapter-checkpoint-after/v3-first-chapter-checkpoint-after-before-reforge.txt",
+      "bytes": 49083,
+      "sha256": "e582fda4a97f09f99b1982b92a7717f43ed5d1ef9e0e66cd62ab22a176bb4198",
+      "gzipSha256": "524d29690b99dcf10c33704ecfe5089215d08fc733f27c48c6160a80f1ac4bc5"
+    }
+  ],
+  "native": {
+    "boundary": "Native public UI in memory-only fixture, actual unfunded first-reforge save. UI advance is sixty real game seconds. No grants or funded preparation controls. Desktop only; restore timing verified within sixty seconds, not a measured one-second recovery.",
+    "beforeHours": 0.24166666666666667,
+    "recoveryHours": 0.25833333333333336,
+    "previewGain": "35",
+    "received": "35",
+    "remainingAfterChart": "1",
+    "keptStarsAfterChart": 9,
+    "manaBefore": "28921673.937737383",
+    "manaImmediateAfter": "5905.74494771064",
+    "manaRestored": "28921673.937737383",
+    "manaAfterChart": "173560012.97853687",
+    "nativeFiles": [
+      {
+        "file": "native-before-reforge.png",
+        "bytes": 60105,
+        "sha256": "4bfab76464095430bf5f7216140b837987ae9a4fb82920b2e99559cca31f5698"
+      },
+      {
+        "file": "native-before-reforge.txt",
+        "bytes": 1507,
+        "sha256": "c187a3902f3cb8b7dcb8c4c70189aac31ce0139b2baa7c7682521d771f2e40f6"
+      },
+      {
+        "file": "native-after-reforge.png",
+        "bytes": 58080,
+        "sha256": "983469aac33965ea6caa0d37c6ef149ccf349c70f445c639065565daf9520d5f"
+      },
+      {
+        "file": "native-after-reforge.txt",
+        "bytes": 1453,
+        "sha256": "1ed4f303b414e8ae5036732071e12127de46c40099d77d77103293953ab791b6"
+      },
+      {
+        "file": "native-auto-restored.png",
+        "bytes": 59825,
+        "sha256": "08d4a04257365b80b083c6d853684f53cb7fbf633e551cd85177422f0a9ecce4"
+      },
+      {
+        "file": "native-auto-restored.txt",
+        "bytes": 2666,
+        "sha256": "e279045cdcac8b191aad69e65867cd794016110df228ce324fa514a547d8d7b7"
+      },
+      {
+        "file": "native-first-chart.png",
+        "bytes": 61429,
+        "sha256": "83b6beaa4aed3bece2beaf911e41285e13f60e13b3fed2bbc81f2fc3ff6f3a68"
+      },
+      {
+        "file": "native-first-chart.txt",
+        "bytes": 1502,
+        "sha256": "54679b75509a2bc1ab6918180f2e4e0fcb6d1c471bc0d55a3381cdc7a2377ced"
+      }
+    ]
+  },
+  "sourceHashes": {
+    "src/core/commands/parse.ts": "35c4afdca61612e9f59dc5aa18158cfcd7cbaf1a5308cba9b7aab9f4353a03e7",
+    "src/core/commands/types.ts": "fa6b59f8d8bf493d758bb0844c8b2c5da375892be249b14daa5d75b306e0ab8d",
+    "src/core/economy/cost.ts": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+    "src/core/economy/game.ts": "9a4581d6cee59f1e6675d494c9f66c0d7a2fcba62a326ecf755f570dd06da66c",
+    "src/core/economy/goals.ts": "f03c9c584ae0d9c1c6b66d45f18e046658c34793f0d581c3f6aec993c9f4e847",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/reset.ts": "7a0abc7596b3a8763da94056a2c7cf2ff8d41a6abf2dbc19c9d57839a08eccf8",
+    "src/core/economy/speedrun.ts": "8ef49bfe245c1eec95a924231d8ce8448b6c00064e954c432d84e704304aeb98",
+    "src/core/economy/state.ts": "7304bd50e8154cbade21afbaa795b0805f802a9c5d260a711580736320e439c1",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/supply.ts": "e73bd3d7b89419ee0d9c8227d48029e201ae2fd1824db9dba551e8c8192e2039",
+    "src/core/economy/types.ts": "cf69b36e4078b911bd7ecb9bef0d5ef62ae18f13c99e3c5b79917089774715d2",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "ba9c81bd176b06246c2887830a34ce5331ed59576d7d1608d1f7eed46cc7eedd",
+    "src/core/geometry/facts.ts": "c1940f4df90dc1d234eb05bfa1b29b7c1c456ab117e599f9f17fdccbc52ee122",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "5d47001d7fc0c2d235180e715d704490062caaa7d9beb4b33bfcffc94a4f5b12",
+    "src/core/graph/solve.ts": "472c8e04e0a24f0a0c3607db6a232035260818aa66ff524892cc43e6377bd1e3",
+    "src/core/graph/types.ts": "9e148674924a4966fc1d8b4b8f236b168f656ba0c4cda54177fc712b72513190",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "de5adf70f9a2da380225b99482c3381b12422407c2c6f4a029dd9fa2779846b1",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "4dba7db681dd189d181d3f92862da66b8656e77ad835ebb26c29dde63f5dd59d",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "a7ce187258d93068ea1f686a8bd598046c5b1443410b05fb62b5daf874cb5625",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "daafa484b9acc941994ac9f9d1d536cc759ea26ac5c71a315347bad26e3f572e",
+    "src/core/save/indexed.ts": "e8926f180bcb8eb6dfe6651ac16fcbb6ebd808f2a118e01a7ba8910a38efbb8b",
+    "src/core/save/parts.ts": "314840259332d1854e2b7b34d49ad76a02e828b3f49737f997e25c1f20e80526",
+    "src/core/save/save.ts": "4a5b6b685a5f2625ded9cae96d4e346f48fcca5f8375d22748ca4e5ee56a9045",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "10a4ec39aebbcb99112b9e168cd10ac2d8390990631c3a6d7b883229dbbf743d",
+    "src/core/sigil/defs.ts": "657f45e05cd912b543ff34f4397b682f3b35456f7180d402d7b49e7a37053586",
+    "src/core/sigil/features.ts": "88c134ebda96fd7976a7f11cde91c409deaa95396f84ccbacceefb54e521e1b3",
+    "src/core/sigil/inscription-settle.ts": "7a95be231ac3cce0b2b1709631e4265e45a399eb46fc2ab97f75813d45eff1e4",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "a1efdb6d7fecde782f32861db21d71e1735124d258e09a18ed6175c7f58379c2",
+    "src/core/sigil/ops.ts": "f48f72ec1da451b089d0f4c2c4e87458adbfe9ce316fa408a6ea00ad65706179",
+    "src/core/sigil/patterns.ts": "055d2f93d5075f894848df31446fb1e94999d0a0de08de0b11bc30b128453403",
+    "src/core/sigil/resonance.ts": "ae72960b1b83e1df13ead83a6a617c4485f180e8c639abb9a4687fe829c63359",
+    "src/core/sigil/sub-contract.ts": "84e78659a9c8cec62839fa9a28d5c976b7377058be2215be1c23e135aa7e23e7",
+    "src/core/sigil/symmetry-geometry.ts": "1ea7ae6c31a677b2b640562b8fb8f4724f14f1962be1cf22d2bb679f5a675e25",
+    "src/core/sigil/symmetry-policy.ts": "4388623f5021e3ee5d1be69d315f0d89edd69d5190034f7f1d5d3da868124acf",
+    "src/core/sigil/symmetry.ts": "7eaf680035f1853294699eef9dc020b79ad306c35c09c924733635699c4494d5",
+    "src/core/sigil/types.ts": "cd6da87deca0ab8a3403dbd84df4bab5ea5228e9ea1658d5d2d82c88faaec008",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "src/content/commands.ts": "2e875438c1118a5a10ff9e42c60fffd246ab7ba790930ed2093fcd91dc2fd336",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/guide.ts": "ba5418b6afc4f3b0cb2e9e315b06c4eba31e6c5fb132da0147f84c77b4581638",
+    "src/content/index.ts": "0663b35d5b5a2c5f06ebf8080151acd7a85a7216d077357b2586514db4c286af",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/constructs/index.ts": "490f213b7d08f3e367bb6682bb416ba05ad346baab10bd7777c9e04bd3dfd973",
+    "src/content/economy/balance.ts": "73b682bc59e7fefb6fb5a154d8c810879e1cb7525bc377896822c83fecba90d3",
+    "src/content/economy/chapter2.ts": "7a7e791f314d613c4b7c066816b9e97b5c8d758654353728a36fc711d2277d50",
+    "src/content/economy/chapter3.ts": "f6f62a74bdbddd377443fb4a7e888f13e75042df3777c1af0a8c5a3b697e8ee0",
+    "src/content/economy/chapter4.ts": "fab783190838dea32c391442c6f970bb1e1650655085b2af188c1ae66f9b5623",
+    "src/content/economy/chapter5.ts": "51ececc5f27ba67c44877ed403e2ef80a210e90305a6a0b3ed7ec8e416bf430e",
+    "src/content/economy/chapter6.ts": "75bd266bacb98a1f973a9d6a42384e5ed1dd1e1897b4b54d8eb211d46fdc8232",
+    "src/content/economy/meta.ts": "8a5741e8932157ca97b94720bc3b2610a080ed8ba4f74fc9ecfba018905a655a",
+    "src/content/economy/nodes.ts": "19f034879446bc2599d7dbef56be71721f7479635cce7074b70fb24c6e7df709",
+    "src/content/economy/pricing.ts": "0d01a7bbe69239950682a5a761477e50a95dff4a525310fa1e7e5d49e74aa3fb",
+    "src/content/economy/progression.ts": "2c8f76b96df611899e456ec3a6a7530fd91f7a1e2647a0aed02aaaa261e5e093",
+    "src/content/economy/project-prices.ts": "21d17578585f9c94acefbc6bcdacafab32f25669cd22e701ffb05ccd0cde422f",
+    "src/content/economy/projects.ts": "030ad0f47bbf087cdfc1bb4f8046e84e312e1cb23b91f72e3678fd23bfb4e1b3",
+    "src/content/economy/research.ts": "1b1f756c17fe07a34828f0f1f9524ff615b1ae3d986fd40f720398b6688d56da",
+    "src/content/economy/resources.ts": "923bbb01f299ada17641868b8e45703160789acc8dfcc7caa4095c2cbfa2699f",
+    "src/content/economy/upgrades.ts": "d57bd74f367fc7de0f139b91a898762bf4ac4a87fc9229fe2dcead737c5acb3a",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "5bfbeea48175597596959c98ffe3cfa33316c3b4f17e5f8371d8864f86d07dd1",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "8c5220b94f05fd6b3b2573c2954ddb41c04b5ae4b99d3914cb609a75c5155234",
+    "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "fdd38bfebc7ec0bdb2843003083b2dc358d0dbd39e5f487068e3f0a18c01c4c1",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "502f98f1adc3daeb32ba1866412ffcceab52200ed65c9646a4e5bc3d334da474",
+    "src/content/primitives/sub.ts": "f81c1e92fde860525bb60cf4b786fa7ff8472044bea1572adf4da5613ded9954",
+    "src/content/rules/chapter2.ts": "78790c03f4427d4b4ef3db55b194e86b7cf11e3a9c693f19a6d8974c5b43af37",
+    "src/content/rules/chapter3.ts": "1143d3da74722847f6437795d8632ee5faee4bda69b3458b6ff39dc9ae4621c1",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "7ded7d981a9f04b2d34214dda3c3fdb4419344b8b0451051a3f93c5b8dd27ad0",
+    "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+    "src/content/rules/global.ts": "c78f671df4a54066e9841223c689f9781a479b69e138d1b22c1fbc86dd3ed9ce",
+    "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+    "src/content/testing/albumPresets.ts": "e7638de180c3e2d81d2ef065cad05bdb481eee29f0da674910c1f156f9fcb142",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "tools/simulator/ability-library.ts": "fb6b70bc77d7cc76fdab621d1be546c4a717d6435d6cf2e82ea3a5b85187d567",
+    "tools/simulator/archive-diagnostic.mjs": "bc9226881c723330f8dd3526c576ed142b2f47497adbc374d967bc2f5a352594",
+    "tools/simulator/archive-interrupted.mjs": "6bbda8d79861ea5a8aef67fef054734e83e990668eeb1df06181e5ddb97ad53b",
+    "tools/simulator/benchmark.ts": "431e54b5d8e9be11f0113f60db80ea6cef19417e22b7d6dd0f2af9a666068266",
+    "tools/simulator/calibrate.mjs": "ddeeb20ca9ce1e11ec72383700d91b53e83451f20a9e0f21ee2bd24a10ae464c",
+    "tools/simulator/ch2-forge-audit.mjs": "41d5e4032915438a47dcce198bab2f63d3c340b64d0a20e3ad3d6003bfbfd9a5",
+    "tools/simulator/checkpoints.ts": "6b64f97cb16549b1568fca4266ea08b2a2d4ed1e060b94bf88772fa134bc409c",
+    "tools/simulator/compare-pacing.mjs": "acb2506e9cd7e3082d0d6c02376cdb43ec8adbc71cf77e9c2275378810ba3c10",
+    "tools/simulator/compile-prices.mjs": "a06f2742595c69a88c51b1ebc5a4fc0991a716029c62102e14283f50f5bb15b3",
+    "tools/simulator/disk-geometry-cache.ts": "d4de4078f70d0ab46600ab77c004861278dfac3f63eb2e894565efd218f0ccdb",
+    "tools/simulator/expert-policy.ts": "be585349b44ab746863dbc379189f74e58d5aebc487fd89d9ca7604053d4e634",
+    "tools/simulator/extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+    "tools/simulator/fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+    "tools/simulator/fast-sub-cache.ts": "10cd9bb0a52d72e4796448b34e61238654408f0861d55f129884accacf326017",
+    "tools/simulator/full-audit.mjs": "e54bede12d49804db1a0add26bfaea1429513f97f424b800dfc08d1ca0d66329",
+    "tools/simulator/geometry-cache.ts": "e88eb91fff14b78f5cadf3e227fb86796a832a751c2c0720b49511ba40cb2e63",
+    "tools/simulator/graduation-audit.mjs": "8f913bd61eb004925c9fbb11768d786cd81351102b323a17242fab3f86482117",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/growth-preflight.mjs": "babe023e4984c9703cb9a3d68cdb9891f3c1e219e32a32ca8980943f829e39ee",
+    "tools/simulator/growth-search.ts": "2c1b2dd20b5154131483d6add31d1172257f4250e427f046dc95e27ffdad5b56",
+    "tools/simulator/inspect-economy.mjs": "44be2471fa02d2bf77e544a784b9baa76632ae33775598e44dd36130b1c2823f",
+    "tools/simulator/inspect-v3.mjs": "3651d239566f83708fb8cf873f9e641a85633efb061b56fceb81a18e57cbadca",
+    "tools/simulator/inspect.mjs": "2f687123457ee6debd78b2f8140e858ff2126970de664fa825ad7f4f4977e942",
+    "tools/simulator/ley_layouts.ts": "39879f83bbbf5dfc609841531d65f9388908b29329f25d090d487a206199337d",
+    "tools/simulator/loader.mjs": "6b1f1699f2266934f4e2649e6cd4ca9960739bd5043ffffd6fed2c16fc3ef289",
+    "tools/simulator/multiplier-audit.mjs": "e46439d9bdf2853fb4151a7ccd55a28293c76dac029c1d022b23b2aab188f1f7",
+    "tools/simulator/nesting-audit.mjs": "514f436bf76433967ac98930af3e1b0e0acfb92e8e85bf56965cdeeb2a4e9e1c",
+    "tools/simulator/pacing-target.ts": "b0b4ef3ab95703dd8e42f954dfa2ff896dcbfc297b9995105e92b56e594b6636",
+    "tools/simulator/pacing-workload.mjs": "521951d69ecb576ca4edea6661243844a20e383a353324181285749807000042",
+    "tools/simulator/plain-kind-cache.ts": "7e35d77d619b899b3d0f21f875aca918b522c08e6bd4b55b9a0b0e8b547f8098",
+    "tools/simulator/portfolio-check.mjs": "7f010fea6361230d7e354c30a0e1bb0acf753b34f4e185549d7b0ef2a7bb0746",
+    "tools/simulator/price-profile.mjs": "1c770be31dcde2872f37045756573a488fd94f1c477d6d93a371e0205393f55d",
+    "tools/simulator/reset-economy-audit.mjs": "3062718d6b0b23bb1df0072c053b5fefb6a4d083115676c512b4ad147fc08d1c",
+    "tools/simulator/reset-frequency.mjs": "30fd2c65c102f24a2e283688ec43d960b9de5f48ce9714a219ce6b0ff0c3ad4a",
+    "tools/simulator/retained-analysis.ts": "12ff38cd79396bd11a50d4b1df6d906e91e580f7e9ef099c427d24cbf2e9975f",
+    "tools/simulator/sim.ts": "3fcac3bcfb0408d599a181ba5d4eb163b5936b6091f2718895daa85f277d99bc",
+    "tools/simulator/star-tier-audit.mjs": "9e3629337f4249dcee91fbd23289456c6725c5d679f26aee9d269331fcdd0294",
+    "tools/simulator/strategy.ts": "44f11ffcfa7b610b927fa16cb57239176d91bb851d9cd99f8259c916465777de",
+    "tools/simulator/sub-interaction-audit.mjs": "50ab19f8ed922338185f3f653f0b47010fcfc71d650221cb5605fe01e5d473f9",
+    "tools/simulator/sub-search.ts": "1a0bd4778d0a0ba9b4b00cf9d6c8f583d18b7537856d6158cd9aaba67f843b0c",
+    "tools/simulator/summarize-audit.mjs": "8b3a0cf39d8c725303d37dcaf761590121b8e5a0cfabfdc50ebae1e8f9675772",
+    "tools/simulator/yantra.ts": "9f394b3261219eabdbd7e62f023260521192f140557435d21c41e007efb8ab62"
+  },
+  "uiSources": {
+    "tests/fixtures/economy-v2.tsx": "cb96a13d34f44039bc8e1d5e842bd23a274b8c5d27999e2d838e289ff9b9f2cf",
+    "src/ui/blueprint/panels.tsx": "c4e95d6556276ea134c9114e50adb71038724358993cb04049429930f85aa34b",
+    "src/ui/stars/Stars.tsx": "9824373b83dcd99851cc83ab048fdccc8e97dd498397608958c09daa567c7e8d",
+    "src/ui/shell/Modals.tsx": "f8e4e60e1035f746789e0137017571db63c651cb8b62065d6ef6eb28d5c5c6fe"
+  }
+}

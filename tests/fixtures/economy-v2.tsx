@@ -34,6 +34,7 @@ function Fixture() {
     <nav style={{ padding: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
       {[1, 2, 3, 4, 5, 6].map(n => <button className="btn" key={n} onClick={() => void checkpoint(n)}>第 {n} 章检查点</button>)}
       {[2, 3, 4, 5, 6].map(n => <button className="btn" key={`before${n}`} onClick={() => void checkpoint(`before-ward${n}`)}>晋级 {n} 前</button>)}
+      <button className="btn" onClick={() => void checkpoint('before-reforge')}>首次重铸前</button>
       <button className="btn" onClick={() => void checkpoint('before-ascend')}>首次升阶前</button>
       <button className="btn" onClick={() => void checkpoint('before-unify')}>首次归一前</button>
       <button className="btn" onClick={() => setPage('stars')}>重置与星图</button>
