@@ -17,6 +17,7 @@ import { SaveSlotsPanel } from './SaveSlots'
 import { SpeedrunPanel } from './Speedrun'
 import { PrestigeForecast } from './PrestigeForecast'
 import { useCurveScores } from '../stars/useCurveScores'
+import { defaultResourceOrder, resourceOrder } from './resourceOrder'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
@@ -83,6 +84,37 @@ function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return <div className="set-row"><span className="set-label">{label}</span><span className="set-ctrl">{children}</span></div>
 }
 
+function ResourceOrderSettings() {
+  useTicker(1)
+  const saved = useUI(s => s.settings.resourceOrder)
+  const set = useUI(s => s.setSettings)
+  const order = resourceOrder(defaultResourceOrder(game), saved)
+  const move = (index: number, direction: number) => {
+    const next = [...order]
+    ;[next[index], next[index + direction]] = [next[index + direction], next[index]]
+    const inactive = Array.isArray(saved) ? saved.filter(id => typeof id === 'string' && !next.includes(id)) : []
+    set({ resourceOrder: [...next, ...inactive] })
+    sfx('tap')
+  }
+  return (
+    <div className="set-resource-order">
+      <div className="set-resource-head">
+        <span className="eyebrow">{t('settings.resourceOrder')}</span>
+        <button className="btn ghost sm" disabled={!Array.isArray(saved) || saved.length === 0} onClick={() => set({ resourceOrder: [] })}>{t('settings.resourceOrder.reset')}</button>
+      </div>
+      <p className="dim">{t('settings.resourceOrder.help')}</p>
+      <ol>
+        {order.map((id, i) => <li key={id}>
+          <span className="mono dim set-resource-rank">{i + 1}</span>
+          <ResGlyph id={id} size={16} /><span className="set-resource-name">{t(`res.${id}`)}</span>
+          <button className="btn ghost sm" disabled={i === 0} aria-label={t('settings.resourceOrder.up', { name: t(`res.${id}`) })} onClick={() => move(i, -1)}>↑</button>
+          <button className="btn ghost sm" disabled={i === order.length - 1} aria-label={t('settings.resourceOrder.down', { name: t(`res.${id}`) })} onClick={() => move(i, 1)}>↓</button>
+        </li>)}
+      </ol>
+    </div>
+  )
+}
+
 function SettingsModal({ onClose }: { onClose: () => void }) {
   const s = useUI(x => x.settings)
   const set = useUI(x => x.setSettings)
@@ -125,6 +157,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('settings.numberFormat')}>
             <Seg value={s.numberFormat} options={[{ v: 'standard', label: t('settings.nf.standard') }, { v: 'scientific', label: t('settings.nf.scientific') }, { v: 'chinese', label: t('settings.nf.chinese') }]} onChange={v => p({ numberFormat: v })} />
           </Row>
+          <ResourceOrderSettings />
           <div className="set-foot">
             <button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button>
           </div>

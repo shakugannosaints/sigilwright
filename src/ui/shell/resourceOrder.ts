@@ -1,0 +1,18 @@
+import type { Game } from '../../core/economy/game'
+import { ELEMENTS } from '../../core/sigil/types'
+
+/** Keep the original progression and production priorities until the player chooses an order. */
+export function defaultResourceOrder(game: Game): string[] {
+  const s = game.state
+  const prestige = ([['seal', s.res.seal?.gt(0) || s.life.unities > 0], ['crown', s.res.crown?.gt(0) || s.life.ascensions > 0], ['stardust', s.res.stardust.gt(0) || s.life.reforges > 0]] as [string, boolean][]).filter(x => x[1]).map(x => x[0])
+  const elems = ELEMENTS.filter(e => s.res[e]?.gt(0) || game.rate(e).gt(0)).sort((a, b) => game.rate(b).cmp(game.rate(a)))
+  const insight = s.res.insight.gt(0) || game.rate('insight').gt(0) ? ['insight'] : []
+  return ['mana', ...prestige.slice(0, 1), ...insight, ...elems, ...prestige.slice(1)]
+}
+
+/** New resources follow the saved ones; unavailable resources retain their saved position. */
+export function resourceOrder(available: string[], saved: unknown): string[] {
+  const preferred = Array.isArray(saved) ? saved.filter((id): id is string => typeof id === 'string') : []
+  const active = new Set(available)
+  return [...new Set([...preferred, ...available])].filter(id => active.has(id))
+}

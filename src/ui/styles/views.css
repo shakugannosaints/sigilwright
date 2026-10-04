@@ -181,8 +181,8 @@
 .cx-tech-body { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--text-1); }
 
 /* reforge timing */
-.rf-timing { display: flex; align-items: center; gap: 8px; font-size: var(--fs-func); color: var(--ink-3); margin-top: 2px; }
-.rf-timing .rf-state { font-style: normal; padding: 1px 6px; border: 1px solid var(--line-soft); border-radius: 999px; color: var(--ink-2); }
+.rf-timing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-func); color: var(--ink-3); margin-top: 2px; }
+.rf-timing .rf-state { flex: none; white-space: nowrap; font-style: normal; padding: 1px 6px; border: 1px solid var(--line-soft); border-radius: 999px; color: var(--ink-2); }
 .rf-timing.ready .rf-state { border-color: var(--gold); color: var(--gold); }
 
 /* ── Ley map (chapter V) ───────────────────────────────── */

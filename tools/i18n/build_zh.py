@@ -1124,5 +1124,12 @@ D.update({
  'stars.lightAll': '全部点亮', 'stars.lightAll.help': '按价格从低到高，依次点亮本星图中所有买得起的星（先点亮前置星）。',
  'up.shiftHint': 'Shift + 点击：买到资源用尽', 'up.shiftHint.m': '长按：买到资源用尽',
 })
+D.update({
+ 'settings.resourceOrder': '资源显示顺序',
+ 'settings.resourceOrder.reset': '恢复默认',
+ 'settings.resourceOrder.help': '用箭头调整顺序，靠前的资源优先显示在顶部栏，其余按同一顺序收进 +N 列表。调整后自动保存，新出现的资源排在末尾。',
+ 'settings.resourceOrder.up': '上移{name}',
+ 'settings.resourceOrder.down': '下移{name}',
+})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

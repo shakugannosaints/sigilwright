@@ -50,6 +50,12 @@
 .tb-more { min-width: 40px; color: var(--text-1); }
 .tb-more.on { color: var(--gold); }
 .tb-more-pop { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; min-width: 150px; }
+.set-resource-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.set-resource-order > p { font-size: 12px; margin: 6px 0 10px; }
+.set-resource-order ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 4px 16px; }
+.set-resource-order li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.set-resource-name { flex: 1; }
+.set-resource-rank { min-width: 2ch; text-align: right; font-size: 12px; }
 .tb-res .res-item { flex: none; }
 @media (max-width: 1439px) { .tb-tab-label { display: none; } .tb-tab { padding-left: 12px; padding-right: 12px; } .tb-tab.on::after { left: 8px; right: 8px; } }
 @media (max-width: 1365px) { .tb-name { display: none; } }

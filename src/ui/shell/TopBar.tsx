@@ -1,6 +1,5 @@
 import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useRef, useState } from 'react'
-import { ELEMENTS } from '../../core/sigil/types'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { fmt, fmtRate } from '../../core/math/format'
@@ -14,6 +13,7 @@ import { useDevice } from '../kit/device'
 import { SpeedrunBadge } from './Speedrun'
 import { requestReforge } from './reforge'
 import { calculationText } from '../kit/calculations'
+import { defaultResourceOrder, resourceOrder } from './resourceOrder'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -107,12 +107,8 @@ export function TopBar() {
   const setModal = useUI(s => s.setModal)
   const mobile = useDevice(d => d.mobile)
   const nf = useUI(s => s.settings.numberFormat)
-  const s = game.state
-  // Resource strip, in priority order: mana, the newest prestige currency, insight, elements by rate.
-  const prestige = ([['seal', s.res.seal?.gt(0) || s.life.unities > 0], ['crown', s.res.crown?.gt(0) || s.life.ascensions > 0], ['stardust', s.res.stardust.gt(0) || s.life.reforges > 0]] as [string, boolean][]).filter(x => x[1]).map(x => x[0])
-  const elems = ELEMENTS.filter(e => s.res[e]?.gt(0) || game.rate(e).gt(0)).sort((a, b) => game.rate(b).cmp(game.rate(a)))
-  const insight = s.res.insight.gt(0) || game.rate('insight').gt(0) ? ['insight'] : []
-  const order = ['mana', ...prestige.slice(0, 1), ...insight, ...elems, ...prestige.slice(1)]
+  const savedOrder = useUI(s => s.settings.resourceOrder)
+  const order = resourceOrder(defaultResourceOrder(game), savedOrder)
   const resRef = useRef<HTMLDivElement>(null)
   const [resW, setResW] = useState(2000)
   const [more, setMore] = useState(false)
@@ -154,6 +150,7 @@ export function TopBar() {
             {more && (
               <div className="tb-more-pop panel">
                 {hidden.map(id => <ResItem key={id} id={id} />)}
+                <button className="btn ghost sm" onClick={() => { setMore(false); setModal({ kind: 'settings' }) }}>{t('settings.resourceOrder')}</button>
               </div>
             )}
           </div>

@@ -29,6 +29,8 @@ export interface Settings {
   buyQty: BuyQty
   /** Snap blueprint node positions to the visible grid. */
   blueprintSnap: boolean
+  /** Player's resource-strip priority; an empty list uses the automatic order. */
+  resourceOrder: string[]
 }
 export type BuyQty = 1 | 10 | 100 | 'max' | 'milestone'
 /** "Max" buys until unaffordable, bounded so a single click stays instant. */
@@ -50,7 +52,7 @@ const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1, blueprintSnap: false }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1, blueprintSnap: false, resourceOrder: [] }
 
 function loadSettings(): Settings {
   try {
