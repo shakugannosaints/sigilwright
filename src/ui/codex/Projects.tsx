@@ -55,7 +55,18 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
   const rows = R.projects.all().filter(p => p.chapter === chapter)
   const done = rows.filter(p => projectProgress(game, p).complete).length
   const active = rows.find(p => !projectProgress(game, p).complete)
-  return <details className="stage-projects">
+  const next = active?.goals.find(goal => !goalStatus(game, goal).complete)
+  const status = next && goalStatus(game, next)
+  return <>
+    {active && <div className="project-queue">
+      <strong>下一工程 · {active.title}</strong>
+      <span className="dim"> · {Math.round(projectProgress(game, active).fraction * 100)}%</span>
+      {status && <span className="dim"> · {!status.ready ? '待前置完成' : game.canAfford(status.cost) ? '可完成当前投资'
+        : status.missing.length ? `待供给：${status.missing.map(id => t(R.resources.must(id).nameKey)).join('、')}`
+          : Number.isFinite(status.seconds) ? `预计 ${fmtDuration(status.seconds * 1000)} 筹齐` : `预计 ${fmt(status.eta.div(3600))} 小时筹齐`}</span>}
+      {next?.kind === 'research' && <button className="btn small" onClick={() => onPick(next.id)}>查看目标与资金</button>}
+    </div>}
+    <details className="stage-projects">
     <summary>阶段工程 · {done}/{rows.length}{active && ` · ${active.title}`}</summary>
     <select aria-label="工程章节" value={chapter} onChange={e => setSelected(Number(e.target.value))}>
       {Array.from({ length: game.state.ward }, (_, i) => <option value={i + 1} key={i}>第 {i + 1} 章</option>)}
@@ -76,5 +87,6 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
         </article>
       })}
     </div><GoalQueue />
-  </details>
+    </details>
+  </>
 }
