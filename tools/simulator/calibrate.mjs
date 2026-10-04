@@ -45,7 +45,7 @@ try {
   const { ECONOMY_VERSION } = await server.ssrLoadModule('/src/core/economy/state.ts')
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { sumCosts } = await server.ssrLoadModule('/src/core/economy/cost.ts')
-  const { projectProgress } = await server.ssrLoadModule('/src/content/economy/projects.ts')
+  const { captureStageCheckpoints } = await server.ssrLoadModule('/tools/simulator/checkpoints.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
   const { PACING_TARGET } = await server.ssrLoadModule('/tools/simulator/pacing-target.ts')
   const { geometryCacheReport } = await server.ssrLoadModule('/tools/simulator/geometry-cache.ts')
@@ -143,6 +143,11 @@ try {
   const started = Date.now(), stages = [], snapshots = [], resets = [], actions = {}, purchases = [], growthPurchases = [], configurations = [], capabilities = []
   let lastWard = 0, nextSample = 0
   const pendingRecoveries = [], transitions = [], captures = new Set(), frozenStates = []
+  const captureStages = g => captureStageCheckpoints(g, captures, row => {
+    const file = `${label}-ward${row.ward}-${row.phase}.txt`
+    writeFileSync(`${out}/${file}`, serialize(g.state))
+    frozenStates.push({ file, ...row })
+  })
   const operationCounts = { policyDecisions: 0, productionDesignChanges: 0, blueprintChanges: 0, leyChanges: 0, manualPurchaseGroups: 0, automatedLevels: 0, automaticSupplyChanges: 0 }
   let automaticConfiguration=false, manualConfiguration=false
   let finalBlueprint = '', finalLey = '', finalDesign = '', finalDrawings = '', finalActiveDrawings = '', finalAlbum = '', purchaseGroup = ''
@@ -295,6 +300,7 @@ try {
     const previous=!before.gt(0)&&lastManaBuild?.serial===this.state.life.unities?lastManaBuild:undefined
     const reference=prior?productionBenchmark(this,previous?.configuration):null
     const referenceBefore=reference?.rate('mana')
+    if (prior) captureStages(this)
     const result = advance.apply(this, args)
     if (this.state.ward > ward) {
       reference.state={...this.economicSnapshot(),...productionConfiguration(reference)}
@@ -408,27 +414,11 @@ try {
       const peak = campaignPeak.get(g.state.ward)
       if (!peak || g.rate('mana').gt(peak)) campaignPeak.set(g.state.ward, g.rate('mana'))
       recover(g, true)
-      const chapterProjects = R.projects.all().filter(p => p.chapter === g.state.ward)
-      const fraction = chapterProjects.reduce((sum, p) => sum + projectProgress(g, p).fraction, 0) / chapterProjects.length
       // An entry can coincide with a real reset valley. Keep that raw entry,
       // and separately preserve the first actually restored state for analytic
-      // funding checks. Never manufacture its resources or paid investments.
-      const restoredEntryKey = `${g.state.ward}:restored-entry`
-      if (!captures.has(restoredEntryKey) && g.recoveryInvestmentsReady()) {
-        captures.add(restoredEntryKey)
-        const file = `${label}-ward${g.state.ward}-restored-entry.txt`
-        writeFileSync(`${out}/${file}`, serialize(g.state))
-        frozenStates.push({ file, ward: g.state.ward, phase: 'restored-entry', fraction, hours: g.state.life.playTime / 3600 })
-      }
-      for (const [phase, limit] of [['middle', .45], ['late', .85]]) {
-        const key = `${g.state.ward}:${phase}`
-        if (fraction >= limit && !captures.has(key) && g.recoveryInvestmentsReady()) {
-          captures.add(key)
-          const file = `${label}-ward${g.state.ward}-${phase}.txt`
-          writeFileSync(`${out}/${file}`, serialize(g.state))
-          frozenStates.push({ file, ward: g.state.ward, phase, fraction, hours: g.state.life.playTime / 3600 })
-        }
-      }
+      // funding checks. Also observe before advanceWard: single-level courses
+      // can finish and leave their chapter within this same decision.
+      captureStages(g)
       const enteredChapter = g.state.ward !== lastWard
       if (enteredChapter) {
         lastWard = g.state.ward

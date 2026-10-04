@@ -1,0 +1,60 @@
+{
+  "boundary": "Unfunded actual VI-entry 60-game-second regression using the same partial observed price input. Later unmeasured prices fall back to the current candidate table. This is neither a fresh campaign nor a controlled performance comparison; concurrent workloads vary.",
+  "before": {
+    "file": "F:/temp/codex/sigilwright-v3/first-chapter-checkpoint-before/v3-first-chapter-checkpoint-before.json",
+    "sha256": "12ce84d5fedaf8732a4524d637f7fba6611891175c40d227a6c9333a6cdcf1e9",
+    "wallSeconds": 6.453,
+    "timers": {},
+    "profile": null
+  },
+  "after": {
+    "file": "F:/temp/codex/sigilwright-v3/first-chapter-checkpoint-after/v3-first-chapter-checkpoint-after.json",
+    "sha256": "c5a559a77ef2970d0765f409cdba502db2bc30a5bce508cfd865a184f52278ad",
+    "wallSeconds": 6.37,
+    "timers": {},
+    "profile": null
+  },
+  "sourceChanges": [
+    "tools/simulator/calibrate.mjs",
+    "tools/simulator/checkpoints.ts"
+  ],
+  "parameters": {
+    "strategy": true,
+    "cohort": true,
+    "dt": true,
+    "maxHours": true,
+    "priceDesign": true,
+    "generativeSearch": true,
+    "priceProfile": true,
+    "inputPriceProfile": true,
+    "inputFiles": true,
+    "pacingTarget": true
+  },
+  "comparisons": {
+    "hours": true,
+    "ending": true,
+    "termination": true,
+    "chapters": true,
+    "transitions": true,
+    "snapshots": true,
+    "purchases": true,
+    "valuablePurchases": true,
+    "growthPurchases": true,
+    "resets": true,
+    "capabilities": true,
+    "events": true,
+    "constructionSet": true,
+    "final": true,
+    "operationCounts": true,
+    "actions": true,
+    "configurations": true,
+    "unavailableMechanisms": true
+  },
+  "differences": [],
+  "operations": {
+    "purchases": 268,
+    "resets": 5,
+    "constructionCandidates": 40,
+    "events": 134
+  }
+}
