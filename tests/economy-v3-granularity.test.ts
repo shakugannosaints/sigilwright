@@ -8,6 +8,8 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { modValue } from '../src/core/stats/stats'
 import { curveCost, sumCosts } from '../src/core/economy/cost'
 import { PROJECT_PRICES } from '../src/content/economy/project-prices'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc } from '../src/core/sigil/types'
 
 describe('finer engineering grades preserve paid progress', () => {
   it('remaps old v3 paid fractions and explicit queue targets once, without spending resources', () => {
@@ -66,6 +68,33 @@ describe('finer engineering grades preserve paid progress', () => {
     const off = new Game(deserialize(serialize(g.state)))
     off.state.upgrades[id] = 0; off.setFamiliarEnabled('fam.restore', false); off.runFamiliars()
     expect(off.state.upgrades[id]).toBe(0)
+  })
+
+  it('the first chart automates repetitive production investment and keeps its earned authorization', () => {
+    const g = new Game()
+    expect(g.hasGrant('familiar.condense')).toBe(false)
+    expect(g.hasGrant('familiar.insight')).toBe(false)
+    g.state.life.reforges = 1; g.state.flags.altar = 1; g.state.res.stardust = new Decimal(1000); g.invalidate()
+    for (const id of ['s.dawn', 's.ward', 's.ink', 's.insight', 's.condense']) expect(g.lightStar(id)).toBe(true)
+    for (const grant of ['familiar.condense', 'familiar.insight']) expect(g.hasGrant(grant)).toBe(true)
+    g.state.res.mana = new Decimal('1e12'); g.runFamiliars()
+    for (const id of ['u.condense', 'u.insight']) expect(g.state.upgrades[id]).toBeGreaterThan(0)
+    const protectedGame = new Game(deserialize(serialize(g.state)))
+    protectedGame.state.ward = 3
+    protectedGame.createDesign('queue source', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 1, rot: 0 }).doc)
+    protectedGame.state.res.mana = protectedGame.upgradeCost('u.slots')
+    protectedGame.enqueueGoal({ kind: 'upgrade', id: 'u.slots', level: 1 })
+    protectedGame.runFamiliars()
+    expect(protectedGame.state.upgrades['u.slots']).toBe(1)
+    for (const id of ['u.condense', 'u.insight']) expect(protectedGame.state.upgrades[id]).toBe(g.state.upgrades[id])
+    const restored = new Game(deserialize(serialize(g.state)))
+    R.prestige.must('reforge').apply(restored.state, restored.stats); restored.invalidate()
+    expect(restored.hasGrant('familiar.condense')).toBe(true)
+    expect(restored.hasGrant('familiar.insight')).toBe(true)
+    restored.setFamiliarEnabled('fam.condense', false)
+    const old = restored.state.upgrades['u.condense'] ?? 0
+    restored.state.res.mana = new Decimal('1e12'); restored.setFamiliarEnabled('fam.restore', false); restored.runFamiliars()
+    expect(restored.state.upgrades['u.condense'] ?? 0).toBe(old)
   })
 
   it('distributes new method choices across earned engineering without withdrawing owned tools', () => {

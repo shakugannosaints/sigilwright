@@ -9,8 +9,8 @@ defineStar({ id: 's.dawn', nameKey: 'star.dawn', descKey: 'star.dawn.desc', cost
 defineStar({ id: 's.ward', nameKey: 'star.ward', descKey: 'star.ward.desc', cost: 2, requires: ['s.dawn'], x: 380, y: 450, mods: [{ stat: 'capacity', op: 'add', value: 2, source: 's.ward' }] })
 defineStar({ id: 's.ink', nameKey: 'star.ink', descKey: 'star.ink.desc', cost: 3, requires: ['s.dawn'], x: 620, y: 450, grants: ['familiar.ink'], mods: [{ stat: 'output.mul', op: 'mul', value: 1.25, source: 's.ink' }] })
 defineStar({ id: 's.k1', nameKey: 'star.k1', descKey: 'star.k1.desc', cost: 3, requires: ['s.ward'], x: 260, y: 380, mods: [{ stat: 'k', op: 'add', value: 0.05, source: 's.k1' }] })
-defineStar({ id: 's.insight', nameKey: 'star.insight', descKey: 'star.insight.desc', cost: 4, requires: ['s.ward'], x: 400, y: 330, mods: [{ stat: 'insight.mul', op: 'mul', value: 3, source: 's.insight' }] })
-defineStar({ id: 's.condense', nameKey: 'star.condense', descKey: 'star.condense.desc', cost: 4, requires: ['s.ink'], x: 600, y: 330, mods: [{ stat: 'condense.mul', op: 'mul', value: 2, source: 's.condense' }] })
+defineStar({ id: 's.insight', nameKey: 'star.insight', descKey: 'star.insight.desc', cost: 4, requires: ['s.ward'], x: 400, y: 330, grants: ['familiar.insight'], mods: [{ stat: 'insight.mul', op: 'mul', value: 3, source: 's.insight' }] })
+defineStar({ id: 's.condense', nameKey: 'star.condense', descKey: 'star.condense.desc', cost: 4, requires: ['s.ink'], x: 600, y: 330, grants: ['familiar.condense'], mods: [{ stat: 'condense.mul', op: 'mul', value: 2, source: 's.condense' }] })
 defineStar({ id: 's.ring', nameKey: 'star.ring', descKey: 'star.ring.desc', cost: 6, requires: ['s.ink'], x: 740, y: 380, grants: ['familiar.capacity'], mods: [{ stat: 'condense.mul', op: 'mul', value: 1.5, source: 's.ring' }] })
 defineStar({ id: 's.fine', nameKey: 'star.fine', descKey: 'star.fine.desc', cost: 6, requires: ['s.k1'], x: 170, y: 280, mods: [{ stat: 'precision', op: 'mul', value: 0.8, source: 's.fine' }] })
 defineStar({ id: 's.night', nameKey: 'star.night', descKey: 'star.night.desc', cost: 5, requires: ['s.insight'], x: 330, y: 220, mods: [{ stat: 'offline.cap', op: 'add', value: 8, source: 's.night' }] })
@@ -23,6 +23,8 @@ defineStar({ id: 's.echo', nameKey: 'star.echo', descKey: 'star.echo.desc', cost
 
 defineFamiliar({ id: 'fam.ink', nameKey: 'fam.ink', descKey: 'fam.ink.desc', upgrade: 'u.ink', grant: 'familiar.ink' })
 defineFamiliar({ id: 'fam.capacity', nameKey: 'fam.capacity', descKey: 'fam.capacity.desc', upgrade: 'u.capacity', grant: 'familiar.capacity' })
+defineFamiliar({ id: 'fam.condense', nameKey: 'fam.condense', descKey: 'fam.condense.desc', upgrade: 'u.condense', grant: 'familiar.condense' })
+defineFamiliar({ id: 'fam.insight', nameKey: 'fam.insight', descKey: 'fam.insight.desc', upgrade: 'u.insight', grant: 'familiar.insight' })
 
 export const REFORGE_THRESHOLD = new Decimal(BAL.reforge.threshold)
 const reforgeThreshold = (s: { life: { reforges: number }; flags: Record<string, number> }) => s.life.reforges || s.flags['legacy.economy2'] ? REFORGE_THRESHOLD : new Decimal(BAL.reforge.firstThreshold)
