@@ -64,7 +64,8 @@ describe('guide stages', () => {
 
   it('positions a step inside its stage', () => {
     expect(stagePos(steps, 'g.draw')).toEqual({ stage: 1, index: 1, total: 5 })
-    expect(stagePos(steps, 'g.improve')).toEqual({ stage: 3, index: 3, total: 4 })
+    expect(stagePos(steps, 'g.altar')).toEqual({ stage: 3, index: 2, total: 5 })
+    expect(stagePos(steps, 'g.improve')).toEqual({ stage: 3, index: 4, total: 5 })
     expect(stagePos(steps, 'g.star')?.stage).toBe(4)
   })
 
