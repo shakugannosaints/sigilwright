@@ -18,7 +18,7 @@ import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import { generatorRates } from '../../src/content/economy/nodes'
 import { deserialize } from '../../src/core/save/save'
 import { graduationHex, graduationSamples } from '../../src/content/testing/graduationPresets'
-import { growthTarget, purchaseForGoals, type StrategyConfig } from './strategy'
+import { automaticUnityEnabled, growthTarget, purchaseForGoals, type StrategyConfig } from './strategy'
 import { growthPortfolio } from './growth-designs'
 import { retainCandidateAnalyses } from './retained-analysis'
 
@@ -280,6 +280,14 @@ export function runSim(opts: SimOpts = {}) {
   const cachedAnalysis = Boolean(opts.expert || opts.strategy)
   let restoreCrownLevel = 0
   let restoreManaRate = new Decimal(0)
+  const settleUnity = g.unify.bind(g)
+  g.unify = () => {
+    if (g.canUnify()) {
+      restoreCrownLevel = g.state.upgrades['u.crown.force'] ?? 0
+      restoreManaRate = g.rate('mana')
+    }
+    return settleUnity()
+  }
   const resetPeaks = { ascend: { serial: -1, max: new Decimal(0), at: t0 }, unity: { serial: -1, max: new Decimal(0), at: t0 } }
   const policyReady = (layer: 'ascend' | 'unity') => {
     if (g.automationProtected(layer)) return false
@@ -472,6 +480,7 @@ export function runSim(opts: SimOpts = {}) {
     g.state.familiars['fam.ascend'] = false
     g.state.familiars['fam.unity'] = false
     if (opts.strategy) {
+      g.state.familiars['fam.unity'] = automaticUnityEnabled(g, opts.strategy)
       g.state.familiars['fam.ascend'] = Boolean(opts.strategy.automaticAscend && g.state.life.unities > 0 &&
         (!g.recoveryInvestmentsReady() || (g.state.upgrades['u.crown.force'] ?? 0) < restoreCrownLevel || g.rate('mana').lt(restoreManaRate)))
       g.state.familiars['fam.clock'] = false
@@ -740,9 +749,7 @@ export function runSim(opts: SimOpts = {}) {
       if (earlyChart) {
         if (!firstReforge.t) firstReforge.t = g.state.life.playTime
         log(`reforge chart +${g.reforgeGain().toString()}`); g.reforge(); current = ''
-      } else if (!protect && g.canUnify() && policyReady('unity')) {
-        restoreCrownLevel = g.state.upgrades['u.crown.force'] ?? 0
-        restoreManaRate = g.rate('mana')
+      } else if (!protect && !g.familiarEnabled('fam.unity') && g.canUnify() && policyReady('unity')) {
         const targets = g.prestigeTargets('unity')
         log(`unity +${g.unityGain().toString()}`); g.unify(); for (const target of targets) g.buyUpgrade(target); current = ''
       } else if (!protect && g.canAscend() && policyReady('ascend')) {

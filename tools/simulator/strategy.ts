@@ -14,14 +14,23 @@ export interface StrategyConfig {
   growthSearch?: boolean
   resetPolicy?: 'growth' | 'short' | 'peak'
   automaticAscend?: boolean
+  automaticUnity?: boolean
 }
 export const STRATEGIES: Record<Cohort, StrategyConfig> = Object.fromEntries(
   (['ordinary', 'skilled', 'extreme'] as const).map(cohort => [cohort, {
-    cohort, decisionSeconds: 30, evaluationSeconds: 600, resetPolicy: 'growth', automaticAscend: true, growthSearch: true,
+    cohort, decisionSeconds: 30, evaluationSeconds: 600, resetPolicy: 'growth', automaticAscend: true, automaticUnity: true, growthSearch: true,
     reforgeSeconds: cohort === 'ordinary' ? 300 : 180, reserveResearchSeconds: 900,
     amplifierCircles: cohort === 'ordinary' ? [1, 4, 8] : [1, 4, 8, 16, 32],
   }]),
 ) as Record<Cohort, StrategyConfig>
+
+/** Simulated player enables the learned familiar after choosing a growth goal.
+ * Alternative reset policies keep their own manual decision rule. */
+export function automaticUnityEnabled(g: Game, config: StrategyConfig): boolean {
+  return Boolean(config.automaticUnity && (config.resetPolicy ?? 'growth') === 'growth'
+    && g.state.ward >= 5 && (!config.growthSearch || g.state.ward !== 5 || g.state.flags['ability.ley'])
+    && g.hasGrant('familiar.unity'))
+}
 
 /** Compare only prices against their own stock and income. Research is a protected
  * concrete goal; a cheap purchase in a different currency cannot outrank it by denomination. */

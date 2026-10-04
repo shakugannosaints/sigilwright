@@ -76,7 +76,9 @@ try {
   const hashes = Object.fromEntries(['src/core', 'src/content', 'tools/simulator'].flatMap(root =>
     readdirSync(root, { recursive: true }).filter(p => /\.(ts|mjs)$/.test(p) && p !== 'report.mjs').map(p => `${root}/${p.replaceAll('\\', '/')}`))
     .map(p => [p, createHash('sha256').update(readFileSync(p)).digest('hex')]))
-  const strategy = { ...STRATEGIES[cohort], ...(process.env.SIM_RESET_POLICY ? { resetPolicy: process.env.SIM_RESET_POLICY } : {}) }, dt = Number(process.env.SIM_DT ?? 30), maxHours = Number(process.env.SIM_HOURS ?? 320)
+  if (process.env.SIM_AUTOMATIC_UNITY && !['0', '1'].includes(process.env.SIM_AUTOMATIC_UNITY)) throw Error('SIM_AUTOMATIC_UNITY must be 0 or 1')
+  const strategy = { ...STRATEGIES[cohort], ...(process.env.SIM_RESET_POLICY ? { resetPolicy: process.env.SIM_RESET_POLICY } : {}),
+    ...(process.env.SIM_AUTOMATIC_UNITY ? { automaticUnity: process.env.SIM_AUTOMATIC_UNITY === '1' } : {}) }, dt = Number(process.env.SIM_DT ?? 30), maxHours = Number(process.env.SIM_HOURS ?? 320)
   const label = process.env.SIM_LABEL ?? `${cohort}-dt${dt}`
   // Every internal level is frozen before purchase, including automation actions
   // between policy decisions. Missing delivery of a banked secondary currency
