@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { basename, resolve } from 'node:path'
 import Decimal from 'break_eternity.js'
-import { pacingWorkload } from './pacing-workload.mjs'
+import { pacingWorkload, meaningfulConfigurationChanges } from './pacing-workload.mjs'
 import { interfaceWorkload } from '../audits/v3-interface-workload.mjs'
 import { simulationLoader } from './loader.mjs'
 
@@ -102,14 +102,9 @@ const valuableGaps = valuable.slice(1).map((t, i) => t - valuable[i])
 const bottlenecks = valuableGaps.map((seconds, i) => ({ seconds, from: valuable[i] / 3600, to: valuable[i + 1] / 3600,
   next: valuableRows.filter(p => p.t === valuable[i + 1]).map(p => ({ id: p.id, ward: p.ward, level: p.level, cost: p.cost })) }))
   .sort((a, b) => b.seconds - a.seconds).slice(0, 12)
-const manualConfigurations=(skilled.configurations??[]).filter(p=>!p.automated)
 // Report every one-minute sliding window, including chapter entry/exit. Small
 // routing weight changes and repeated restoration do not count as new content.
-const meaningfulConfigurations = manualConfigurations.filter((row, i, all) => {
-  const previous = all[i - 1]
-  return !previous || ['design', 'mainAmplifiers', 'aetherAmplifiers', 'aetherSlots', 'leySites'].some(k => row[k] !== previous[k])
-    || Math.abs((row.leyMultiplier ?? 1) / (previous.leyMultiplier ?? 1) - 1) >= .05
-})
+const meaningfulConfigurations = meaningfulConfigurationChanges(skilled.configurations ?? [])
 const opportunities = [...new Set([...meaningfulConfigurations, ...(skilled.capabilities ?? [])].map(p => p.t))].sort((a, b) => a - b)
 const inclusiveGaps = times => { const bounds = [0, ...times, skilled.hours * 3600]; return bounds.slice(1).map((t, i) => t - bounds[i]) }
 const changeGaps = inclusiveGaps(opportunities)

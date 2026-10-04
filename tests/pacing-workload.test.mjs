@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { pacingWorkload } from '../tools/simulator/pacing-workload.mjs'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc } from '../src/core/sigil/types'
+import { pacingWorkload, meaningfulConfigurationChanges, drawingConfigurationKey } from '../tools/simulator/pacing-workload.mjs'
 
 describe('recorded manual workload', () => {
   it('counts manual resets beside bulk groups and excludes automatic recovery', () => {
@@ -25,5 +29,39 @@ describe('recorded manual workload', () => {
     expect(result.observedFromHours).toBe(144)
     expect(result.windows.fiveMinutes.windows).toBe(176)
     expect(result.windows.fiveMinutes.busiest[0].fromHours).toBe(144)
+  })
+  it('recognizes improved amplifier drawings while excluding minor routing and automatic supply switches', () => {
+    const same = { design: 'main', mainAmplifiers: 4, aetherAmplifiers: 4, aetherSlots: 1, leySites: 6, leyMultiplier: 2 }
+    const rows = [
+      { ...same, t: 0, blueprint: 'original', drawingConfiguration: '197-circles' },
+      { ...same, t: 30, blueprint: 'new-weight', drawingConfiguration: '197-circles', leyMultiplier: 2.001 },
+      { ...same, t: 60, blueprint: 'aether-phase', drawingConfiguration: '197-circles', automated: true },
+      { ...same, t: 90, blueprint: 'larger-amplifier', drawingConfiguration: '198-circles' },
+    ]
+    expect(meaningfulConfigurationChanges(rows).map(c => c.t)).toEqual([0, 90])
+    expect(meaningfulConfigurationChanges(rows.map(({ drawingConfiguration, ...old }) => old)).map(c => c.t)).toEqual([0])
+  })
+  it('keeps a selected supply portfolio stable across phases and detects amplifier and referenced-child edits', () => {
+    const g = new Game(); g.state.ward = 3; g.state.research = ['r.sub', 'r.amplifier']; g.state.upgrades['u.slots'] = 1; g.invalidate()
+    const child = g.createDesign('child', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: 0 }).doc)
+    const ampDoc = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .8 }).doc
+    const amp = g.createDesign('amp', ampDoc)
+    const parent = g.createDesign('parent', addShape(emptyDoc(), 'sub', { did: Number(child.slice(1)), cx: 0, cy: 0, r: .6, rot: 0 }).doc)
+    const a = { nodes: [{ id: 'main', type: 'sigil', design: child, x: 0, y: 0 }], links: [] }
+    const b = { nodes: [{ id: 'parent', type: 'sigil', design: parent, x: 0, y: 0 }, { id: 'amp', type: 'sigil', design: amp, x: 1, y: 0 }], links: [] }
+    expect(g.saveSupplyPlan('fire', 'fire', a, g.state.ley)).toBe(true)
+    expect(g.saveSupplyPlan('insight', 'insight', b, g.state.ley)).toBe(true)
+    g.setAutomation({ supply: true }); g.setBlueprint(a)
+    const cache = new Map(), digest = value => value
+    const original = drawingConfigurationKey(g, digest, cache)
+    g.setBlueprint(b)
+    expect(drawingConfigurationKey(g, digest, cache)).toBe(original)
+    g.state.upgrades['u.condense'] = 20; g.invalidate()
+    expect(drawingConfigurationKey(g, digest, cache)).toBe(original)
+    g.saveDesign(amp, addShape(ampDoc, 'circle', { cx: 0, cy: 0, r: .6 }).doc)
+    const improvedAmp = drawingConfigurationKey(g, digest, cache)
+    expect(improvedAmp).not.toBe(original)
+    g.saveDesign(child, addShape(g.state.designs[child].doc, 'circle', { cx: 0, cy: 0, r: .7 }).doc)
+    expect(drawingConfigurationKey(g, digest, cache)).not.toBe(improvedAmp)
   })
 })

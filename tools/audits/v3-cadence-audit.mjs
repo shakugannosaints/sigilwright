@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { pacingWorkload } from '../simulator/pacing-workload.mjs'
+import { pacingWorkload, meaningfulConfigurationChanges } from '../simulator/pacing-workload.mjs'
 
 const [input, output] = process.argv.slice(2)
 if (!input || !output) throw new Error('v3-cadence-audit.mjs <run.json[.gz]> <output.json>')
@@ -14,12 +14,7 @@ const purchases = (run.valuablePurchases ?? []).filter(p => {
   if (stars.has(p.id)) return false
   stars.add(p.id); return true
 })
-const configurations = (run.configurations ?? []).filter(c => !c.automated)
-const meaningful = configurations.filter((c, i) => {
-  const before = configurations[i - 1]
-  return !before || ['design', 'mainAmplifiers', 'aetherAmplifiers', 'aetherSlots', 'leySites'].some(k => c[k] !== before[k])
-    || Math.abs((c.leyMultiplier ?? 1) / (before.leyMultiplier ?? 1) - 1) >= .05
-})
+const meaningful = meaningfulConfigurationChanges(run.configurations ?? [])
 const unique = rows => [...new Set(rows.map(p => p.t))].sort((a, b) => a - b)
 const growth = unique(purchases), opportunities = unique([...meaningful, ...(run.capabilities ?? [])])
 const all = unique([...purchases, ...meaningful, ...(run.capabilities ?? [])])

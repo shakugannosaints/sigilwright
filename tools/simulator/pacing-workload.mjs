@@ -1,3 +1,30 @@
+/** Actual selected drawings across supply phases, independent of economic stats. */
+export function drawingConfigurationKey(g, digest, cache = new Map()) {
+  const key = id => {
+    const d = g.state.designs[id]
+    if (!d) return `missing:${id}`
+    const references = g.referencedDesignKey(d.doc), cached = cache.get(id)
+    if (cached?.rev === d.rev && cached.references === references) return cached.key
+    const value = digest(JSON.stringify(d.doc) + ':' + references)
+    cache.set(id, { rev: d.rev, references, key: value })
+    return value
+  }
+  const plans = g.state.automation.supply && g.hasGrant('automation.queue') && g.familiarEnabled('fam.queue')
+    ? [g.state.blueprint, ...Object.values(g.state.supplyPlans).filter(p => g.supplyPlanValid(p)).map(p => p.blueprint)] : [g.state.blueprint]
+  const drawings = plans.map(bp => JSON.stringify(bp.nodes.filter(n => n.design).map(n => key(n.design)).sort()))
+  return digest(JSON.stringify([...new Set(drawings)].sort()))
+}
+
+/** Ignore tiny routing edits while preserving actually adopted drawing changes. */
+export function meaningfulConfigurationChanges(rows) {
+  const manual = rows.filter(c => !c.automated)
+  return manual.filter((row, i) => {
+    const before = manual[i - 1]
+    return !before || ['design', 'drawingConfiguration', 'mainAmplifiers', 'aetherAmplifiers', 'aetherSlots', 'leySites'].some(k => row[k] !== before[k])
+      || Math.abs((row.leyMultiplier ?? 1) / (before.leyMultiplier ?? 1) - 1) >= .05
+  })
+}
+
 /** Action groups are an explicit simulation model, never measured human clicks. */
 export function pacingWorkload(run) {
   const configurationsRecorded = Array.isArray(run.configurations)

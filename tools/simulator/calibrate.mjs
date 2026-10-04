@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { readPriceProfile, subdividePrices } from './price-profile.mjs'
+import { drawingConfigurationKey } from './pacing-workload.mjs'
 
 const cohort = process.argv[2] ?? 'skilled'
 if (!['ordinary', 'skilled', 'extreme'].includes(cohort)) throw new Error('cohort: ordinary | skilled | extreme')
@@ -135,7 +136,8 @@ try {
   const pendingRecoveries = [], transitions = [], captures = new Set(), frozenStates = []
   const operationCounts = { policyDecisions: 0, productionDesignChanges: 0, blueprintChanges: 0, leyChanges: 0, manualPurchaseGroups: 0, automatedLevels: 0, automaticSupplyChanges: 0 }
   let automaticConfiguration=false, manualConfiguration=false
-  let finalBlueprint = '', finalLey = '', finalDesign = '', finalAlbum = '', purchaseGroup = ''
+  let finalBlueprint = '', finalLey = '', finalDesign = '', finalDrawings = '', finalAlbum = '', purchaseGroup = ''
+  const drawingKeys = new Map()
   const campaignPeak = new Map()
   const highestLevels = new Map(), valuablePurchases = []
   let lastManaBuild
@@ -372,12 +374,14 @@ try {
           if (g.state.album.length) capabilities.push({ t: g.state.life.playTime, ward: g.state.ward, kind: 'certified-work', album: JSON.parse(album) })
           finalAlbum = album
         }
-        const changed = blueprint !== finalBlueprint || ley !== finalLey || identity !== finalDesign
-        const automated=automaticConfiguration&&!manualConfiguration&&identity===finalDesign
+        const drawings = drawingConfigurationKey(g, digest, drawingKeys)
+        const changed = blueprint !== finalBlueprint || ley !== finalLey || identity !== finalDesign || drawings !== finalDrawings
+        const automated=automaticConfiguration&&!manualConfiguration&&identity===finalDesign&&drawings===finalDrawings
         if (blueprint !== finalBlueprint) { if(!automated)operationCounts.blueprintChanges++; finalBlueprint = blueprint }
         if (ley !== finalLey) { if(!automated)operationCounts.leyChanges++; finalLey = ley }
         if (identity !== finalDesign) { operationCounts.productionDesignChanges++; finalDesign = identity }
-        if (changed) configurations.push({ t: g.state.life.playTime, ward: g.state.ward, automated, design: digest(identity), blueprint: digest(blueprint), ley: digest(ley),
+        finalDrawings = drawings
+        if (changed) configurations.push({ t: g.state.life.playTime, ward: g.state.ward, automated, design: digest(identity), drawingConfiguration: drawings, blueprint: digest(blueprint), ley: digest(ley),
           aetherSlots: g.state.blueprint.nodes.filter(n => n.design === 'el-aether').length,
           mainAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-main-amp')).length,
           aetherAmplifiers: g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length,
