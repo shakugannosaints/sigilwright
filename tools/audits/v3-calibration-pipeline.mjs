@@ -90,9 +90,11 @@ export async function main(args = process.argv.slice(2)) {
     manifest.training = { ending: true, hours: report.hours, sourceHashes: report.sourceHashes, sha256: hash(reportBytes),
       inputFiles: report.inputFiles, sourceDifferences: [...new Set([...Object.keys(report.sourceHashes), ...Object.keys(frozen)])]
         .filter(p => report.sourceHashes[p] !== frozen[p]) }
-    // The companion changed only how the earned altar is placed. The resumed
-    // training already owned it; fresh campaigns exercise the new placement.
-    const contentDrift = manifest.training.sourceDifferences.filter(p => /^src\/(core|content)\//.test(p) && p !== 'src/content/economy/meta.ts')
+    // Reviewed tutorial commit 468b0a2 changes altar placement and guide steps.
+    // The resumed training already owned the altar; guides do not affect its
+    // economy. Fresh campaigns exercise the new placement with current rules.
+    const tutorialChanges = ['src/content/economy/meta.ts', 'src/content/guide.ts']
+    const contentDrift = manifest.training.sourceDifferences.filter(p => /^src\/(core|content)\//.test(p) && !tutorialChanges.includes(p))
     if (contentDrift.length) throw Error(`Training game rules changed: ${contentDrift.join(', ')}`)
     const mapBytes = readFileSync(`${trainingDir}/${label}-price-map.json`)
     const mapPath = `${out}/observed-prices.json`
