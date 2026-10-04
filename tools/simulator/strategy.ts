@@ -31,6 +31,14 @@ export function automaticUnityEnabled(g: Game, config: StrategyConfig): boolean 
     && g.state.ward >= 5 && g.hasGrant('familiar.unity'))
 }
 
+/** Funding uses the player's actual saved supply capabilities. A temporary
+ * phase switch must not change the long-term currency bottleneck by itself. */
+export function permanentGrowthTarget(g: Game, cost: Record<string, Decimal>): 'u.law.aether' | 'u.law.force' {
+  const aether = cost.aether ? g.goalFunding({ aether: cost.aether }).eta : new Decimal(0)
+  const ordinary = g.goalFunding(Object.fromEntries(Object.entries(cost).filter(([id]) => id !== 'aether'))).eta
+  return aether.gt(ordinary) ? 'u.law.aether' : 'u.law.force'
+}
+
 /** Compare only prices against their own stock and income. Research is a protected
  * concrete goal; a cheap purchase in a different currency cannot outrank it by denomination. */
 export function purchaseForGoals(g: Game, config: StrategyConfig) {
@@ -46,10 +54,7 @@ export function purchaseForGoals(g: Game, config: StrategyConfig) {
   g.state.automation.target = Object.keys(reserve).length ? goal!.id : ''
   // Match the permanent investment to the actual currency bottleneck. This is
   // the same selectable target used by the player preview and upper familiar.
-  const aetherETA = goalCost.aether?.sub(g.state.res.aether).max(0).div(g.rate('aether').max('1e-300')) ?? new Decimal(0)
-  const ordinaryETA = Object.entries(goalCost).filter(([id]) => id !== 'aether')
-    .reduce((eta, [id, cost]) => eta.max(cost.sub(g.state.res[id] ?? 0).max(0).div(g.rate(id).max('1e-300'))), new Decimal(0))
-  g.state.automation.unityTarget = aetherETA.gt(ordinaryETA) ? 'u.law.aether' : 'u.law.force'
+  g.state.automation.unityTarget = permanentGrowthTarget(g, goalCost)
   for (const star of R.stars.all().filter(s => g.starReady(s.id)).sort((a, b) => g.starCost(a.id).div(g.state.res[g.starCurrency(a.id)].max(1)).cmp(g.starCost(b.id).div(g.state.res[g.starCurrency(b.id)].max(1))))) g.lightStar(star.id)
   for (const currency of R.resources.all().map(r => r.id)) for (let pass = 0; pass < 80; pass++) {
     const options = R.upgrades.all().filter(u => u.currency === currency && u.visible(g.state) && !g.upgradeMaxed(u.id)).map(u => {

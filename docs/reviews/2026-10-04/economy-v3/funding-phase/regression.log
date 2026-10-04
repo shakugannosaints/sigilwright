@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+ ❯ tests/simulator-financing.test.ts (5 tests | 2 failed) 88ms
+   ❯ permanent growth follows actual funding capability (5)
+     × keeps its direction across saved phases (10/20 seconds) 43ms
+     × keeps its direction across saved phases (20/10 seconds) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/simulator-financing.test.ts > permanent growth follows actual funding capability > keeps its direction across saved phases (10/20 seconds)
+ FAIL  tests/simulator-financing.test.ts > permanent growth follows actual funding capability > keeps its direction across saved phases (20/10 seconds)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/simulator-financing.test.ts:40:88
+     38|       expect(permanentGrowthTarget(g, cost)).toBe(target)
+     39|       expect(g.goalFunding({ insight: cost.insight }).eta.sub(insight)…
+     40|       expect(g.goalFunding({ aether: cost.aether }).eta.sub(aether).ab…
+       |                                                                                        ^
+     41|     }
+     42|     expect(g.state.life.playTime).toBe(time)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 40 passed (42)
+   Start at  21:05:55
+   Duration  17.81s (tests 78%, transform 18%, import 4%)
+

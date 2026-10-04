@@ -1,0 +1,715 @@
+{
+  "boundary": "Analytic funding choice on immutable actual training states. No currency awards, reset, clock advance or strategy purchase. Finite saved configurations only; not global optimality or campaign acceptance.",
+  "rows": [
+    {
+      "label": "middle",
+      "hours": 100.69166666666666,
+      "goal": "r.course.5.6",
+      "level": 10,
+      "cost": {
+        "insight": "4.054401407889036e316",
+        "aether": "2.3297689918553455e78"
+      },
+      "inputSha256": "31cb2b55e5cdfb54e4dd2967281b2eb8f516da7dff782bd8f10f485e9d910e1a",
+      "priceSha256": "a232be475a3fae0137254f0a879aa79af271671afc83f120aca22d19a5253e40",
+      "phases": [
+        {
+          "currency": "earth",
+          "rates": {
+            "mana": "1.470816808861289e289",
+            "insight": "6.817244972993374e289",
+            "fire": "4.639368871494688e262",
+            "earth": "2.0490323980799663e259",
+            "water": "1.4970246675135015e259",
+            "wind": "2.4860821213542614e257",
+            "steam": "4.52836523436117e259",
+            "magma": "6.1843884260602975e259",
+            "thunder": "1.1187369546093453e258",
+            "dust": "1.1187369546093453e258",
+            "aether": "1.1640430359025162e28"
+          },
+          "currentOnly": {
+            "aether": "2.0014457541500796e50",
+            "ordinary": "5.915775461499984e26",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "wind",
+          "rates": {
+            "mana": "1.8977818741033108e300",
+            "aether": "1.1640430359025162e28",
+            "insight": "8.796230681566051e300",
+            "fire": "5.986136477742753e273",
+            "earth": "2.643848316866313e270",
+            "water": "1.931597641511991e270",
+            "wind": "3.2077696957319572e268",
+            "steam": "5.842909469971643e270",
+            "magma": "7.9796614960350265e270",
+            "thunder": "1.4434963630792872e269",
+            "dust": "1.4434963630792872e269"
+          },
+          "currentOnly": {
+            "aether": "2.0014457541500796e50",
+            "ordinary": "4584837754515123",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "magma",
+          "rates": {
+            "mana": "1.470816808861289e289",
+            "insight": "6.817244972993374e289",
+            "fire": "4.639368871494688e262",
+            "earth": "2.0490323980799663e259",
+            "water": "1.4970246675135015e259",
+            "wind": "2.4860821213542614e257",
+            "steam": "4.52836523436117e259",
+            "magma": "6.1843884260602975e259",
+            "thunder": "1.1187369546093453e258",
+            "dust": "1.1187369546093453e258",
+            "aether": "1.1640430359025162e28"
+          },
+          "currentOnly": {
+            "aether": "2.0014457541500796e50",
+            "ordinary": "5.915775461499984e26",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "thunder",
+          "rates": {
+            "mana": "1.8977818741033108e300",
+            "aether": "1.1640430359025162e28",
+            "insight": "8.796230681566051e300",
+            "fire": "5.986136477742753e273",
+            "earth": "2.643848316866313e270",
+            "water": "1.931597641511991e270",
+            "wind": "3.2077696957319572e268",
+            "steam": "5.842909469971643e270",
+            "magma": "7.9796614960350265e270",
+            "thunder": "1.4434963630792872e269",
+            "dust": "1.4434963630792872e269"
+          },
+          "currentOnly": {
+            "aether": "2.0014457541500796e50",
+            "ordinary": "4584837754515123",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "dust",
+          "rates": {
+            "mana": "1.8977818741033108e300",
+            "aether": "1.1640430359025162e28",
+            "insight": "8.796230681566051e300",
+            "fire": "5.986136477742753e273",
+            "earth": "2.643848316866313e270",
+            "water": "1.931597641511991e270",
+            "wind": "3.2077696957319572e268",
+            "steam": "5.842909469971643e270",
+            "magma": "7.9796614960350265e270",
+            "thunder": "1.4434963630792872e269",
+            "dust": "1.4434963630792872e269"
+          },
+          "currentOnly": {
+            "aether": "2.0014457541500796e50",
+            "ordinary": "4584837754515123",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "insight",
+          "rates": {
+            "mana": "1.0012408243144355e312",
+            "insight": "1.930667337089921e314",
+            "fire": "4.1062138103508135e285",
+            "earth": "1.7503569379519055e282",
+            "water": "1.2429945692879836e282",
+            "wind": "0",
+            "steam": "3.7289837078641965e282",
+            "magma": "5.251070813856062e282",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "currentOnly": {
+            "aether": "2.3297689918551168e378",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "mana": "0",
+            "aether": "1.1094138056454201e76",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0"
+          },
+          "currentOnly": {
+            "aether": "209.9999999999692",
+            "ordinary": "4.032929052626304e616",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "mana",
+          "rates": {
+            "mana": "2.2377905863777405e309",
+            "insight": "0",
+            "fire": "1.0197176662433456e282",
+            "earth": "4.34675341883543e278",
+            "water": "3.08679377131413e278",
+            "wind": "0",
+            "steam": "9.260381313943e278",
+            "magma": "1.304026025650544e279",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "currentOnly": {
+            "aether": "2.3297689918551168e378",
+            "ordinary": "4.032929052626304e616",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "209.9999999999692",
+            "ordinary": "208.88782728906747",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        }
+      ],
+      "currentChoices": [
+        "u.law.aether",
+        "u.law.force"
+      ],
+      "plannedChoices": [
+        "u.law.aether"
+      ]
+    },
+    {
+      "label": "late",
+      "hours": 124.86666666666666,
+      "goal": "r.course.5.10",
+      "level": 29,
+      "cost": {
+        "insight": "2.1701970900254284e326",
+        "aether": "6.2492301446687515e100"
+      },
+      "inputSha256": "36da2ef33fcddd78d6f2e38e0386b967935870207714b0ad18b02ff68c824909",
+      "priceSha256": "7e6be2308dc7168a960999c316446f2a1656a36d5135d73e3725fd63fbb5e197",
+      "phases": [
+        {
+          "currency": "earth",
+          "rates": {
+            "mana": "1.4104342155885505e296",
+            "insight": "6.539098710592545e296",
+            "fire": "1.0983804267412525e269",
+            "earth": "3.023846608512027e265",
+            "water": "2.3311400027649762e265",
+            "wind": "4.027829969445314e263",
+            "steam": "7.05383745783643e265",
+            "magma": "9.131957275077674e265",
+            "thunder": "1.8125234862505109e264",
+            "dust": "1.8125234862505109e264",
+            "aether": "3.9207279516512235e30"
+          },
+          "currentOnly": {
+            "aether": "1.5920013017446681e70",
+            "ordinary": "3.1860461294566838e29",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "wind",
+          "rates": {
+            "mana": "1.9150822062648527e307",
+            "aether": "3.9207279516512235e30",
+            "insight": "8.88033270875757e307",
+            "fire": "1.4922995449244412e280",
+            "earth": "1.5138533805747278e275",
+            "water": "3.1718430631534917e276",
+            "wind": "5.197073260198443e274",
+            "steam": "9.593485288362794e276",
+            "magma": "5.321121130753613e275",
+            "thunder": "2.338682967089454e275",
+            "dust": "2.338682967089454e275"
+          },
+          "currentOnly": {
+            "aether": "1.5920013017446681e70",
+            "ordinary": "2.346068646332666e18",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "magma",
+          "rates": {
+            "mana": "1.4104342155885505e296",
+            "insight": "6.539098710592545e296",
+            "fire": "1.0983804267412525e269",
+            "earth": "3.023846608512027e265",
+            "water": "2.3311400027649762e265",
+            "wind": "4.027829969445314e263",
+            "steam": "7.05383745783643e265",
+            "magma": "9.131957275077674e265",
+            "thunder": "1.8125234862505109e264",
+            "dust": "1.8125234862505109e264",
+            "aether": "3.9207279516512235e30"
+          },
+          "currentOnly": {
+            "aether": "1.5920013017446681e70",
+            "ordinary": "3.1860461294566838e29",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "thunder",
+          "rates": {
+            "mana": "1.9150822062648527e307",
+            "aether": "3.9207279516512235e30",
+            "insight": "8.88033270875757e307",
+            "fire": "1.4922995449244412e280",
+            "earth": "1.5138533805747278e275",
+            "water": "3.1718430631534917e276",
+            "wind": "5.197073260198443e274",
+            "steam": "9.593485288362794e276",
+            "magma": "5.321121130753613e275",
+            "thunder": "2.338682967089454e275",
+            "dust": "2.338682967089454e275"
+          },
+          "currentOnly": {
+            "aether": "1.5920013017446681e70",
+            "ordinary": "2.346068646332666e18",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "dust",
+          "rates": {
+            "mana": "1.9150822062648527e307",
+            "aether": "3.9207279516512235e30",
+            "insight": "8.88033270875757e307",
+            "fire": "1.4922995449244412e280",
+            "earth": "1.5138533805747278e275",
+            "water": "3.1718430631534917e276",
+            "wind": "5.197073260198443e274",
+            "steam": "9.593485288362794e276",
+            "magma": "5.321121130753613e275",
+            "thunder": "2.338682967089454e275",
+            "dust": "2.338682967089454e275"
+          },
+          "currentOnly": {
+            "aether": "1.5920013017446681e70",
+            "ordinary": "2.346068646332666e18",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "insight",
+          "rates": {
+            "mana": "5.358018100841164e321",
+            "insight": "1.033427185726343e324",
+            "fire": "5.424855345136007e294",
+            "earth": "1.4361745708999962e291",
+            "water": "1.0771309281750678e291",
+            "wind": "0",
+            "steam": "3.231392784524993e291",
+            "magma": "4.308523712700272e291",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "currentOnly": {
+            "aether": "6.241804002814944e400",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "mana": "0",
+            "aether": "2.9758238784137383e98",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0"
+          },
+          "currentOnly": {
+            "aether": "209.75045089504906",
+            "ordinary": "2.0833870137018566e626",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "mana",
+          "rates": {
+            "mana": "2.2584703038439113e316",
+            "insight": "0",
+            "fire": "2.542275364742687e288",
+            "earth": "0",
+            "water": "5.073273020411118e284",
+            "wind": "0",
+            "steam": "1.5219819061234354e285",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "currentOnly": {
+            "aether": "6.241804002814944e400",
+            "ordinary": "2.0833870137018566e626",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "209.75045089504906",
+            "ordinary": "201.59978782032434",
+            "target": "u.law.aether"
+          },
+          "independentRelativeError": 0
+        }
+      ],
+      "currentChoices": [
+        "u.law.aether",
+        "u.law.force"
+      ],
+      "plannedChoices": [
+        "u.law.aether"
+      ]
+    },
+    {
+      "label": "continuation",
+      "hours": 131.58333333333334,
+      "goal": "r.course.5.11",
+      "level": 39,
+      "cost": {
+        "insight": "9.033178867509971e328",
+        "aether": "4.609359740838228e101"
+      },
+      "inputSha256": "3eb5b104c973ee33ed921fef5d1566ff4db155be6f83120dff72276a0eda6bcd",
+      "priceSha256": "0bd24d3431bf8c1181c271c55d3cfc87acfa185c87548f54884e365b88f6b406",
+      "phases": [
+        {
+          "currency": "earth",
+          "rates": {
+            "mana": "4.589720307667103e298",
+            "insight": "1.850255698572821e299",
+            "fire": "2.774922828346719e271",
+            "earth": "5.373703334801513e267",
+            "water": "8.078979400797799e267",
+            "wind": "9.637789191325826e265",
+            "steam": "2.438150504026384e268",
+            "magma": "1.6265676842273171e268",
+            "thunder": "4.337005136096908e266",
+            "dust": "4.337005136096908e266",
+            "aether": "1.8119294450570882e31"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "2.5626352811714024e29",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "wind",
+          "rates": {
+            "mana": "5.922075376495658e309",
+            "aether": "1.8119294450570882e31",
+            "insight": "2.3873685057531957e310",
+            "fire": "3.580458296331957e282",
+            "earth": "6.9336417180933e278",
+            "water": "1.042423541512167e279",
+            "wind": "1.2435553852479742e277",
+            "steam": "3.145923955314881e279",
+            "magma": "2.09874584620682e279",
+            "thunder": "5.5959992336162525e277",
+            "dust": "5.5959992336162525e277"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "1.9860907609884197e18",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "magma",
+          "rates": {
+            "mana": "4.589720307667103e298",
+            "insight": "1.850255698572821e299",
+            "fire": "2.774922828346719e271",
+            "earth": "5.373703334801513e267",
+            "water": "8.078979400797799e267",
+            "wind": "9.637789191325826e265",
+            "steam": "2.438150504026384e268",
+            "magma": "1.6265676842273171e268",
+            "thunder": "4.337005136096908e266",
+            "dust": "4.337005136096908e266",
+            "aether": "1.8119294450570882e31"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "2.5626352811714024e29",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "thunder",
+          "rates": {
+            "mana": "5.922075376495658e309",
+            "aether": "1.8119294450570882e31",
+            "insight": "2.3873685057531957e310",
+            "fire": "3.580458296331957e282",
+            "earth": "6.9336417180933e278",
+            "water": "1.042423541512167e279",
+            "wind": "1.2435553852479742e277",
+            "steam": "3.145923955314881e279",
+            "magma": "2.09874584620682e279",
+            "thunder": "5.5959992336162525e277",
+            "dust": "5.5959992336162525e277"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "1.9860907609884197e18",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "dust",
+          "rates": {
+            "mana": "5.922075376495658e309",
+            "aether": "1.8119294450570882e31",
+            "insight": "2.3873685057531957e310",
+            "fire": "3.580458296331957e282",
+            "earth": "6.9336417180933e278",
+            "water": "1.042423541512167e279",
+            "wind": "1.2435553852479742e277",
+            "steam": "3.145923955314881e279",
+            "magma": "2.09874584620682e279",
+            "thunder": "5.5959992336162525e277",
+            "dust": "5.5959992336162525e277"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "1.9860907609884197e18",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "insight",
+          "rates": {
+            "mana": "2.5648529676764693e324",
+            "insight": "4.301513746433106e326",
+            "fire": "2.016129432816572e297",
+            "earth": "3.630176973086411e293",
+            "water": "5.5198487574048425e293",
+            "wind": "0",
+            "steam": "1.655954627221345e294",
+            "magma": "1.089053091925995e294",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "aether",
+          "rates": {
+            "insight": "0",
+            "mana": "0",
+            "aether": "2.1949332099230006e99",
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "4.741530532351772e628",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        },
+        {
+          "currency": "mana",
+          "rates": {
+            "mana": "6.983826520040258e318",
+            "insight": "0",
+            "fire": "6.09967743795102e290",
+            "earth": "1.0982880472892276e287",
+            "water": "1.6699967957614317e287",
+            "wind": "0",
+            "steam": "5.009990387284625e287",
+            "magma": "3.294864141867468e287",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "currentOnly": {
+            "aether": "0",
+            "ordinary": "4.741530532351772e628",
+            "target": "u.law.force"
+          },
+          "savedPlans": {
+            "aether": "0",
+            "ordinary": "110.22934743107388",
+            "target": "u.law.force"
+          },
+          "independentRelativeError": 0
+        }
+      ],
+      "currentChoices": [
+        "u.law.force"
+      ],
+      "plannedChoices": [
+        "u.law.force"
+      ]
+    }
+  ]
+}
