@@ -1,0 +1,3812 @@
+{
+  "kind": "static-amplifier-time-attribution",
+  "createdAt": "2026-10-04T19:20:05.121Z",
+  "head": "f25758d8f8cf3657a3d8e4766845e1d19392f393",
+  "boundary": "Existing skilled sources and amplifier drawings only. Same paid investment, full slot replacement and real concentrated ley. No advance, purchase, reset or campaign simulation. Training prices remain diagnostic, not final fixed fresh-save acceptance. Frozen funding factors are not whole-campaign counterfactual completion times.",
+  "formula": "nextFlow = flow + (m * amplifierLey - 1) * min(flow, output.mul * ampT.mul * geometricT)",
+  "sourceHashes": {
+    "src/content/economy/nodes.ts": "19f034879446bc2599d7dbef56be71721f7479635cce7074b70fb24c6e7df709",
+    "src/core/economy/game.ts": "6dadf4b10e751b88da1aa7efdaa5f796117e3802783cfbad365fab376c06f63f",
+    "src/core/sigil/analyze.ts": "10a4ec39aebbcb99112b9e168cd10ac2d8390990631c3a6d7b883229dbbf743d",
+    "src/content/economy/balance.ts": "73b682bc59e7fefb6fb5a154d8c810879e1cb7525bc377896822c83fecba90d3",
+    "tools/audits/manual-economy-model.ts": "f1f89d709f10a886357757cafe86634db4c5b0c4a76fc89130e11897fcc49da3",
+    "tools/audits/v3-amplifier-contribution.mjs": "3919ac38cea655cc8a1bbe5a05ebe2c8dc5c4af46ad225d47feeae0d4a2d77e7"
+  },
+  "observations": [
+    {
+      "path": "docs/reviews/2026-10-04/economy-v3/j-automatic-superseded/data/v3-cadence-training-j-progress.json.gz",
+      "sha256": "664537c0b98624841f4884879e8581f8b564e168729f6a22fa54bfa20061c465",
+      "stageEntries": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333,
+          "manaRate": "295.10335895040004",
+          "aetherRate": "0"
+        },
+        {
+          "ward": 2,
+          "hours": 0.35,
+          "manaRate": "8376226715281.181",
+          "aetherRate": "0"
+        },
+        {
+          "ward": 3,
+          "hours": 13.75,
+          "manaRate": "6.46135242302564e41",
+          "aetherRate": "0"
+        },
+        {
+          "ward": 4,
+          "hours": 41.09166666666667,
+          "manaRate": "4.905801641625275e85",
+          "aetherRate": "0"
+        },
+        {
+          "ward": 5,
+          "hours": 72.56666666666666,
+          "manaRate": "3.2688558386541313e260",
+          "aetherRate": "0"
+        }
+      ],
+      "lastHours": 113.00833333333334,
+      "relevantPurchases": [
+        {
+          "t": 150,
+          "method": "research",
+          "id": "r.amplifier",
+          "ward": 1,
+          "cost": {
+            "insight": "2500"
+          },
+          "stocks": {
+            "insight": "61031.39097718495"
+          },
+          "rate": "386.62672280156374",
+          "researchRates": {
+            "insight": "386.62672280156374"
+          },
+          "automated": false,
+          "unitySerial": 0,
+          "level": 1
+        },
+        {
+          "t": 377760,
+          "method": "buyUpgrade",
+          "id": "rw.lens",
+          "ward": 5,
+          "cost": {
+            "seal": "24"
+          },
+          "stocks": {
+            "seal": "2.5531052801433565e86"
+          },
+          "automated": false,
+          "unitySerial": 25,
+          "level": 1,
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/reviews/2026-10-04/economy-v3/cadence-training-k/data/v3-cadence-training-k-progress.json.gz",
+      "sha256": "0181df64a1c9c8bb863aa45abe90f01d46b7d6a2d08c44eb9eea1d5ffabde254",
+      "stageEntries": [
+        {
+          "ward": 5,
+          "hours": 72.575,
+          "manaRate": "7.069346006435849e192",
+          "aetherRate": "0"
+        }
+      ],
+      "lastHours": 126.575,
+      "relevantPurchases": [
+        {
+          "t": 378420,
+          "method": "buyUpgrade",
+          "id": "rw.lens",
+          "ward": 5,
+          "cost": {
+            "seal": "24"
+          },
+          "stocks": {
+            "seal": "3.242921303422758e86"
+          },
+          "automated": false,
+          "unitySerial": 27,
+          "level": 1,
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/reviews/2026-10-04/economy-v3/vi-growth-chain/progress.json.gz",
+      "sha256": "a56c29302545271a27f929c7f7737c4c5242de2c94037253962e5785dc5354dc",
+      "stageEntries": [
+        {
+          "ward": 5,
+          "hours": 126.58333333333333,
+          "manaRate": "0",
+          "aetherRate": "4.198458288450962e98"
+        },
+        {
+          "ward": 6,
+          "hours": 138.075,
+          "manaRate": "1.1503197100434428e387",
+          "aetherRate": "0"
+        }
+      ],
+      "lastHours": 162.58333333333334,
+      "relevantPurchases": []
+    }
+  ],
+  "chapters": [
+    {
+      "ward": 1,
+      "observedHours": 0.06666666666666665,
+      "currencies": {
+        "mana": {
+          "withIncomeDecades": "4.483895865971703",
+          "withoutIncomeDecades": "3.1635291882743193",
+          "amplifierDecades": "1.3203666776973835",
+          "fractionOfObservedLogGrowth": "0.2944686311110946"
+        },
+        "insight": {
+          "withIncomeDecades": "4.582331911312067",
+          "withoutIncomeDecades": "3.2619652336146827",
+          "amplifierDecades": "1.320366677697384",
+          "fractionOfObservedLogGrowth": "0.28814295936047135"
+        }
+      },
+      "boundary": "Decomposition of growth between two paid states. This is not a fraction of whole-chapter play time or an unamplified growth trajectory."
+    },
+    {
+      "ward": 2,
+      "observedHours": 5.1000000000000005,
+      "currencies": {
+        "mana": {
+          "withIncomeDecades": "3.469671482623241",
+          "withoutIncomeDecades": "3.383871875234604",
+          "amplifierDecades": "0.0857996073886369",
+          "fractionOfObservedLogGrowth": "0.024728452770914268"
+        },
+        "insight": {
+          "withIncomeDecades": "3.4698626142036417",
+          "withoutIncomeDecades": "3.384063006815019",
+          "amplifierDecades": "0.08579960738862269",
+          "fractionOfObservedLogGrowth": "0.024727090645435917"
+        }
+      },
+      "boundary": "Decomposition of growth between two paid states. This is not a fraction of whole-chapter play time or an unamplified growth trajectory."
+    },
+    {
+      "ward": 3,
+      "observedHours": 11.075,
+      "currencies": {
+        "mana": {
+          "withIncomeDecades": "5.019514255730172",
+          "withoutIncomeDecades": "4.479686173340895",
+          "amplifierDecades": "0.5398280823892776",
+          "fractionOfObservedLogGrowth": "0.10754588091328184"
+        },
+        "insight": {
+          "withIncomeDecades": "4.76788069801168",
+          "withoutIncomeDecades": "4.2280526156223885",
+          "amplifierDecades": "0.5398280823892918",
+          "fractionOfObservedLogGrowth": "0.11322180997825994"
+        },
+        "aether": {
+          "withIncomeDecades": "1.9331537609413445",
+          "withoutIncomeDecades": "1.274381927997558",
+          "amplifierDecades": "0.6587718329437866",
+          "fractionOfObservedLogGrowth": "0.3407757035441399"
+        }
+      },
+      "boundary": "Decomposition of growth between two paid states. This is not a fraction of whole-chapter play time or an unamplified growth trajectory."
+    },
+    {
+      "ward": 4,
+      "observedHours": 12.916666666666664,
+      "currencies": {
+        "mana": {
+          "withIncomeDecades": "10.028421336981893",
+          "withoutIncomeDecades": "8.914360267005236",
+          "amplifierDecades": "1.1140610699766569",
+          "fractionOfObservedLogGrowth": "0.11109037330415353"
+        },
+        "insight": {
+          "withIncomeDecades": "9.967698823357011",
+          "withoutIncomeDecades": "8.892718325629545",
+          "amplifierDecades": "1.0749804977274664",
+          "fractionOfObservedLogGrowth": "0.1078464063549449"
+        },
+        "aether": {
+          "withIncomeDecades": "3.201624725878638",
+          "withoutIncomeDecades": "2.947585374209819",
+          "amplifierDecades": "0.2540393516688191",
+          "fractionOfObservedLogGrowth": "0.07934701078968642"
+        }
+      },
+      "boundary": "Decomposition of growth between two paid states. This is not a fraction of whole-chapter play time or an unamplified growth trajectory."
+    },
+    {
+      "ward": 5,
+      "observedHours": 24.174999999999997,
+      "currencies": {
+        "mana": {
+          "withIncomeDecades": "9.728663032683414",
+          "withoutIncomeDecades": "7.003994941899805",
+          "amplifierDecades": "2.7246680907836094",
+          "fractionOfObservedLogGrowth": "0.28006603596301927"
+        },
+        "insight": {
+          "withIncomeDecades": "9.728572432796796",
+          "withoutIncomeDecades": "6.981942975397146",
+          "amplifierDecades": "2.7466294573996493",
+          "fractionOfObservedLogGrowth": "0.28232605311548686"
+        },
+        "aether": {
+          "withIncomeDecades": "22.428513658311545",
+          "withoutIncomeDecades": "2.5273976719288456",
+          "amplifierDecades": "19.9011159863827",
+          "fractionOfObservedLogGrowth": "0.8873131893431446"
+        }
+      },
+      "boundary": "Decomposition of growth between two paid states. This is not a fraction of whole-chapter play time or an unamplified growth trajectory."
+    },
+    {
+      "ward": 6,
+      "observedHours": 24.508333333333354,
+      "currencies": {
+        "mana": {
+          "withIncomeDecades": "73.51834854776541",
+          "withoutIncomeDecades": "65.8806098100269",
+          "amplifierDecades": "7.637738737738516",
+          "fractionOfObservedLogGrowth": "0.10388887792788519"
+        },
+        "insight": {
+          "withIncomeDecades": "73.99001155096545",
+          "withoutIncomeDecades": "66.37298836562474",
+          "amplifierDecades": "7.617023185340713",
+          "fractionOfObservedLogGrowth": "0.10294664138677681"
+        },
+        "aether": {
+          "withIncomeDecades": "20.66765490451",
+          "withoutIncomeDecades": "20.3311553456103",
+          "amplifierDecades": "0.3364995588997033",
+          "fractionOfObservedLogGrowth": "0.01628145817483501"
+        }
+      },
+      "boundary": "Decomposition of growth between two paid states. This is not a fraction of whole-chapter play time or an unamplified growth trajectory."
+    }
+  ],
+  "verification": {
+    "snapshotCount": 12,
+    "actualPurePhaseConfigurations": 64,
+    "maximumDeliveryRelativeError": 1.3078427230084316e-13,
+    "allStatesUnchanged": true,
+    "campaignSimulated": false
+  },
+  "rows": [
+    {
+      "ward": 1,
+      "phase": "middle",
+      "hours": 0.2833333333333333,
+      "slots": 7,
+      "capacity": 37,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-ward1-middle.txt.gz",
+        "sha256": "6c79f0f498e2ed0df310c627a574c47a2808702aae5658f63a0da123d98f414c",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 14,
+      "outputMultiplier": "12656.25",
+      "throughputMultiplier": "291.9292602539061",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "79502385107.0046",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d24",
+            "m": 56.69199999999999,
+            "T": 2,
+            "trace": [
+              {
+                "input": "242091219.69749686",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "2.699912014276627"
+              },
+              {
+                "input": "653624992.6121541",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.6296175598641036"
+              },
+              {
+                "input": "1065158765.5268114",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.3863590914647537"
+              },
+              {
+                "input": "1476692538.4414687",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.2786861599158605"
+              },
+              {
+                "input": "1888226311.3561258",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.2179472717012896"
+              },
+              {
+                "input": "2299760084.2707834",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.1789463934648419"
+              }
+            ]
+          },
+          "without": {
+            "rate": "49691332903.23726",
+            "source": "d2",
+            "generators": 7
+          },
+          "throughput": "7389459.400176997",
+          "speedup": "1.5999245836656801",
+          "log10Speedup": "0.2040995116123172",
+          "remainingFrozenFundingTimeFraction": "0.625029460894239",
+          "withoutLens": {
+            "rate": "79502385107.0046",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d24",
+            "lensOnlySpeedup": "0.9999999999999999"
+          },
+          "seedInputDoublingSpeedup": "1.0892899229848911",
+          "deliveryError": 3.838573909943141e-16,
+          "withoutDeliveryError": 1.5353571911839307e-16
+        },
+        "insight": {
+          "with": {
+            "rate": "16754269035.542067",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d24",
+            "m": 56.69199999999999,
+            "T": 2,
+            "trace": [
+              {
+                "input": "242091219.69749686",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "2.699912014276627"
+              },
+              {
+                "input": "653624992.6121541",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.6296175598641036"
+              },
+              {
+                "input": "1065158765.5268114",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.3863590914647537"
+              },
+              {
+                "input": "1476692538.4414687",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.2786861599158605"
+              },
+              {
+                "input": "1888226311.3561258",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.2179472717012896"
+              },
+              {
+                "input": "2299760084.2707834",
+                "capacity": "7389459.400176997",
+                "saturated": true,
+                "multiplier": "1.1789463934648419"
+              }
+            ]
+          },
+          "without": {
+            "rate": "10471911742.961899",
+            "source": "d2",
+            "generators": 7
+          },
+          "throughput": "7389459.400176997",
+          "speedup": "1.5999245836656806",
+          "log10Speedup": "0.20409951161231735",
+          "remainingFrozenFundingTimeFraction": "0.6250294608942389",
+          "withoutLens": {
+            "rate": "16754269035.542067",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d24",
+            "lensOnlySpeedup": "0.9999999999999999"
+          },
+          "seedInputDoublingSpeedup": "1.0892899229848911",
+          "deliveryError": 1.1384254536955927e-16,
+          "withoutDeliveryError": 3.64278974007667e-16
+        }
+      },
+      "goal": {
+        "id": "r.course.1.3",
+        "level": 0,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "18197008586099"
+        },
+        "zeroStockFundingSecondsWith": "1086.1117573972545",
+        "zeroStockFundingSecondsWithout": "1737.6969012682032",
+        "speedup": "1.5999245836656808",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 3.5575795427987285e-16,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 1,
+      "phase": "late",
+      "hours": 0.35,
+      "slots": 7,
+      "capacity": 42,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-before-ward2.txt.gz",
+        "sha256": "1767d0203c8f6cfbc1f9f8b05ae312d9d511f3131461212b0f274c4bf2f589c1",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 22,
+      "outputMultiplier": "539999.9999999999",
+      "throughputMultiplier": "7481.827642679209",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "2422568265396599",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d35",
+            "m": 31.753301366254604,
+            "T": 26,
+            "trace": [
+              {
+                "input": "79790662753.7936",
+                "capacity": "105044860103.21606",
+                "saturated": false,
+                "multiplier": "31.753301366254604"
+              },
+              {
+                "input": "2533616960634.3945",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "2.2750452376674084"
+              },
+              {
+                "input": "5764093200364.653",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.5604483007883858"
+              },
+              {
+                "input": "8994569440094.912",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.3591585190648292"
+              },
+              {
+                "input": "12225045679825.17",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.264250647755163"
+              },
+              {
+                "input": "15455521919555.428",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.2090176091460767"
+              }
+            ]
+          },
+          "without": {
+            "rate": "72411881918318.9",
+            "source": "d2",
+            "generators": 7
+          },
+          "throughput": "105044860103.21606",
+          "speedup": "33.455397114651326",
+          "log10Speedup": "1.524466189309701",
+          "remainingFrozenFundingTimeFraction": "0.029890543417344876",
+          "withoutLens": {
+            "rate": "2422568265396599",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d35",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0458332810108868",
+          "deliveryError": 2.063925327273058e-16,
+          "withoutDeliveryError": 2.1577950449658394e-16
+        },
+        "insight": {
+          "with": {
+            "rate": "640408955175892.2",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d35",
+            "m": 31.753301366254604,
+            "T": 26,
+            "trace": [
+              {
+                "input": "79790662753.7936",
+                "capacity": "105044860103.21606",
+                "saturated": false,
+                "multiplier": "31.753301366254604"
+              },
+              {
+                "input": "2533616960634.3945",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "2.2750452376674084"
+              },
+              {
+                "input": "5764093200364.653",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.5604483007883858"
+              },
+              {
+                "input": "8994569440094.912",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.3591585190648292"
+              },
+              {
+                "input": "12225045679825.17",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.264250647755163"
+              },
+              {
+                "input": "15455521919555.428",
+                "capacity": "105044860103.21606",
+                "saturated": true,
+                "multiplier": "1.2090176091460767"
+              }
+            ]
+          },
+          "without": {
+            "rate": "19142171679541.477",
+            "source": "d2",
+            "generators": 7
+          },
+          "throughput": "105044860103.21606",
+          "speedup": "33.455397114651326",
+          "log10Speedup": "1.524466189309701",
+          "remainingFrozenFundingTimeFraction": "0.029890543417344876",
+          "withoutLens": {
+            "rate": "640408955175892.2",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 6,
+            "amplifier": "d35",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0458332810108868",
+          "deliveryError": 1.9518777648208867e-16,
+          "withoutDeliveryError": 2.0406514294168992e-16
+        }
+      },
+      "goal": null,
+      "independentActualDAGError": 3.049809007532634e-16,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 2,
+      "phase": "middle",
+      "hours": 5.583333333333333,
+      "slots": 9,
+      "capacity": 89,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-ward2-middle.txt.gz",
+        "sha256": "b4cb4aaf1d1f0c5ea12cb62b737e9df2e428e20e1841adf742390b0a46ca682e",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 79,
+      "outputMultiplier": "1.2161846335113549e26",
+      "throughputMultiplier": "1.6190711369704742e16",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "3.6405137606443643e54",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "m": 90.80646399999999,
+            "T": 26,
+            "trace": [
+              {
+                "input": "3.2938245244681115e34",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.9910055810342913e36",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.7160264061798802e38",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.466327540758214e40",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.239584830420681e42",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.0336877927854062e44",
+                "capacity": "5.1196325370976075e43",
+                "saturated": true,
+                "multiplier": "23.607997981163095"
+              },
+              {
+                "input": "4.801129730639403e45",
+                "capacity": "5.1196325370976075e43",
+                "saturated": true,
+                "multiplier": "1.9576414738429762"
+              },
+              {
+                "input": "9.39889068200027e45",
+                "capacity": "5.1196325370976075e43",
+                "saturated": true,
+                "multiplier": "1.4891812349904208"
+              }
+            ]
+          },
+          "without": {
+            "rate": "7.710481362630864e43",
+            "source": "d2",
+            "generators": 9
+          },
+          "throughput": "5.1196325370976075e43",
+          "speedup": "47215129502.65661",
+          "log10Speedup": "10.674081185215911",
+          "remainingFrozenFundingTimeFraction": "2.1179651745818764e-11",
+          "withoutLens": {
+            "rate": "3.6405137606443643e54",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.01452981645939",
+          "deliveryError": 1.643130076445247e-14,
+          "withoutDeliveryError": 0
+        },
+        "insight": {
+          "with": {
+            "rate": "2.7624898184339153e55",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "m": 90.80646399999999,
+            "T": 26,
+            "trace": [
+              {
+                "input": "3.2938245244681115e34",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.9910055810342913e36",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.7160264061798802e38",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.466327540758214e40",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.239584830420681e42",
+                "capacity": "5.1196325370976075e43",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.0336877927854062e44",
+                "capacity": "5.1196325370976075e43",
+                "saturated": true,
+                "multiplier": "23.607997981163095"
+              },
+              {
+                "input": "4.801129730639403e45",
+                "capacity": "5.1196325370976075e43",
+                "saturated": true,
+                "multiplier": "1.9576414738429762"
+              },
+              {
+                "input": "9.39889068200027e45",
+                "capacity": "5.1196325370976075e43",
+                "saturated": true,
+                "multiplier": "1.4891812349904208"
+              }
+            ]
+          },
+          "without": {
+            "rate": "5.850857230579852e44",
+            "source": "d2",
+            "generators": 9
+          },
+          "throughput": "5.1196325370976075e43",
+          "speedup": "47215129502.65815",
+          "log10Speedup": "10.674081185215925",
+          "remainingFrozenFundingTimeFraction": "2.117965174581807e-11",
+          "withoutLens": {
+            "rate": "2.7624898184339153e55",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.014529816459357",
+          "deliveryError": 0,
+          "withoutDeliveryError": 1.643130076445234e-14
+        }
+      },
+      "goal": {
+        "id": "r.course.2.4",
+        "level": 7,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "9.281965789937965e57"
+        },
+        "zeroStockFundingSecondsWith": "336.0000000000004",
+        "zeroStockFundingSecondsWithout": "15864283512893.156",
+        "speedup": "47215129502.65814",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 1.6431300764452203e-14,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 2,
+      "phase": "late",
+      "hours": 10.683333333333334,
+      "slots": 9,
+      "capacity": 106,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-ward2-late.txt.gz",
+        "sha256": "19f36c34150637d905ee7961a4043bb4381df9d51229bc28d80378d0346a6110",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 83,
+      "outputMultiplier": "3.049001880678151e28",
+      "throughputMultiplier": "9.426029775549992e16",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "1.0735793752539482e58",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "m": 90.80646399999999,
+            "T": 26,
+            "trace": [
+              {
+                "input": "3.935278854050621e37",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "3.573487575903071e39",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "3.244957709156878e41",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.9466313539807496e43",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.675731739665228e45",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.429737378915666e47",
+                "capacity": "7.472395453374727e46",
+                "saturated": true,
+                "multiplier": "28.61901014902044"
+              },
+              {
+                "input": "6.953667870664161e48",
+                "capacity": "7.472395453374727e46",
+                "saturated": true,
+                "multiplier": "1.9650581905246587"
+              },
+              {
+                "input": "1.3664362003436716e49",
+                "capacity": "7.472395453374727e46",
+                "saturated": true,
+                "multiplier": "1.4911092176191474"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.8661792962946824e47",
+            "source": "d2",
+            "generators": 9
+          },
+          "throughput": "7.472395453374727e46",
+          "speedup": "57528200928.257576",
+          "log10Speedup": "10.759880792604548",
+          "remainingFrozenFundingTimeFraction": "1.738277894779089e-11",
+          "withoutLens": {
+            "rate": "1.0735793752539482e58",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0119250585749275",
+          "deliveryError": 1.643130076445247e-14,
+          "withoutDeliveryError": 1.643130076445247e-14
+        },
+        "insight": {
+          "with": {
+            "rate": "8.150106807835723e58",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "m": 90.80646399999999,
+            "T": 26,
+            "trace": [
+              {
+                "input": "3.935278854050621e37",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "3.573487575903071e39",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "3.244957709156878e41",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.9466313539807496e43",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.675731739665228e45",
+                "capacity": "7.472395453374727e46",
+                "saturated": false,
+                "multiplier": "90.80646399999999"
+              },
+              {
+                "input": "2.429737378915666e47",
+                "capacity": "7.472395453374727e46",
+                "saturated": true,
+                "multiplier": "28.61901014902044"
+              },
+              {
+                "input": "6.953667870664161e48",
+                "capacity": "7.472395453374727e46",
+                "saturated": true,
+                "multiplier": "1.9650581905246587"
+              },
+              {
+                "input": "1.3664362003436716e49",
+                "capacity": "7.472395453374727e46",
+                "saturated": true,
+                "multiplier": "1.4911092176191474"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.41671505041494e48",
+            "source": "d2",
+            "generators": 9
+          },
+          "throughput": "7.472395453374727e46",
+          "speedup": "57528200928.257576",
+          "log10Speedup": "10.759880792604548",
+          "remainingFrozenFundingTimeFraction": "1.738277894779089e-11",
+          "withoutLens": {
+            "rate": "8.150106807835723e58",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 8,
+            "amplifier": "d37",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0119250585749275",
+          "deliveryError": 1.643130076445247e-14,
+          "withoutDeliveryError": 1.6431300764451935e-14
+        }
+      },
+      "goal": {
+        "id": "r.course.2.7",
+        "level": 4,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "2.738435887432851e61"
+        },
+        "zeroStockFundingSecondsWith": "336.00000000000585",
+        "zeroStockFundingSecondsWithout": "19329475511894.883",
+        "speedup": "57528200928.257576",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 3.2640556923978864e-14,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 3,
+      "phase": "middle",
+      "hours": 25.825,
+      "slots": 11,
+      "capacity": 144,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-ward3-middle.txt.gz",
+        "sha256": "0867d27d7c83c82a76fe36e85f55d513fb8d78e9a6b01159fc4d3329688bdfb7",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 128,
+      "outputMultiplier": "2.2908748196029483e60",
+      "throughputMultiplier": "3.6822367550852846e25",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "5.331554026146857e102",
+            "source": "d3",
+            "sourceName": "audit insight source",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d305",
+            "m": 907.9651145257563,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.6730274374974858e72",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.5190505488921398e75",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.3792449055952667e78",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.2523062586678744e81",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.1370503955726998e84",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.0324020926377244e87",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "149.21247838795088"
+              },
+              {
+                "input": "1.5404727493538197e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.9932981476428517"
+              },
+              {
+                "input": "3.070621477781283e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.4983189036810454"
+              },
+              {
+                "input": "4.600770206208709e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.3325853411158233"
+              },
+              {
+                "input": "6.130918934636061e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.2495790182093267"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.2807379100140879e86",
+            "source": "d3",
+            "generators": 11
+          },
+          "throughput": "1.687108692408242e86",
+          "speedup": "4.162876716976552e16",
+          "log10Speedup": "16.61939354950566",
+          "remainingFrozenFundingTimeFraction": "2.4021849984697314e-17",
+          "withoutLens": {
+            "rate": "5.331554026146857e102",
+            "source": "d3",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d305",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0013475955807363",
+          "deliveryError": 3.26405569239794e-14,
+          "withoutDeliveryError": 3.2640556923978334e-14
+        },
+        "insight": {
+          "with": {
+            "rate": "7.481540422004038e103",
+            "source": "d3",
+            "sourceName": "audit insight source",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d305",
+            "m": 907.9651145257563,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.6730274374974858e72",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.5190505488921398e75",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.3792449055952667e78",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.2523062586678744e81",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.1370503955726998e84",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.0324020926377244e87",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "149.21247838795088"
+              },
+              {
+                "input": "1.5404727493538197e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.9932981476428517"
+              },
+              {
+                "input": "3.070621477781283e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.4983189036810454"
+              },
+              {
+                "input": "4.600770206208709e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.3325853411158233"
+              },
+              {
+                "input": "6.130918934636061e89",
+                "capacity": "1.687108692408242e86",
+                "saturated": true,
+                "multiplier": "1.2495790182093267"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.7972044167183003e87",
+            "source": "d3",
+            "generators": 11
+          },
+          "throughput": "1.687108692408242e86",
+          "speedup": "4.162876716976552e16",
+          "log10Speedup": "16.61939354950566",
+          "remainingFrozenFundingTimeFraction": "2.4021849984697314e-17",
+          "withoutLens": {
+            "rate": "7.481540422004038e103",
+            "source": "d3",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d305",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0013475955807363",
+          "deliveryError": 3.26405569239794e-14,
+          "withoutDeliveryError": 0
+        },
+        "aether": {
+          "with": {
+            "rate": "9.5789844081829e36",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d305",
+            "m": 907.9651145257563,
+            "T": 2,
+            "trace": [
+              {
+                "input": "25155203.836702798",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "22840047532.5106",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "20737966373629.707",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.8829350013463968e16",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.709639294142039e19",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.552292837503412e22",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.409427743981299e25",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.2797112229797605e28",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.161933147132716e31",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              },
+              {
+                "input": "1.0549947630076217e34",
+                "capacity": "1.687108692408242e86",
+                "saturated": false,
+                "multiplier": "907.9651145257563"
+              }
+            ]
+          },
+          "without": {
+            "rate": "276707242.20373076",
+            "source": "el-aether",
+            "generators": 11
+          },
+          "throughput": "1.687108692408242e86",
+          "speedup": "3.461775821946229e28",
+          "log10Speedup": "28.53929894036085",
+          "remainingFrozenFundingTimeFraction": "2.888690809094029e-29",
+          "withoutLens": {
+            "rate": "9.5789844081829e36",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d305",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.course.3.5",
+        "level": 12,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "1.0474156590805828e106",
+          "aether": "2.01158672571841e39"
+        },
+        "zeroStockFundingSecondsWith": "350.00000000000244",
+        "zeroStockFundingSecondsWithout": "7.269729226092913e30",
+        "speedup": "2.077065493169387e28",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 3.2640556923978334e-14,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 3,
+      "phase": "late",
+      "hours": 36.9,
+      "slots": 11,
+      "capacity": 152,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-ward3-late.txt.gz",
+        "sha256": "ec066afc777c1561e2416557b75242b9c4c3a2520fca778853b8c872af24268b",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 132,
+      "outputMultiplier": "9.779387509581733e63",
+      "throughputMultiplier": "2.143752210851217e26",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "5.576581711398906e107",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d367",
+            "m": 1056.686954603876,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.3956217379759859e76",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.4747352840808028e79",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.5583335361822142e82",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.6466707186054612e85",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.7400154668785683e88",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.838651644659543e91",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "241.74204021879623"
+              },
+              {
+                "input": "4.444793998316445e93",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.995863359144749"
+              },
+              {
+                "input": "8.871201480186214e93",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.498963696378241"
+              },
+              {
+                "input": "1.3297608962056129e94",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.3328724355258381"
+              },
+              {
+                "input": "1.7724016443925847e94",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.2497406553347448"
+              }
+            ]
+          },
+          "without": {
+            "rate": "3.864972767433321e90",
+            "source": "d2",
+            "generators": 11
+          },
+          "throughput": "4.192916718887323e90",
+          "speedup": "1.4428514887317672e17",
+          "log10Speedup": "17.159221631894937",
+          "remainingFrozenFundingTimeFraction": "6.9307202287255265e-18",
+          "withoutLens": {
+            "rate": "5.576581711398906e107",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d367",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0008300751492412",
+          "deliveryError": 0,
+          "withoutDeliveryError": 3.2640556923978334e-14
+        },
+        "insight": {
+          "with": {
+            "rate": "4.384011904129409e108",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d367",
+            "m": 1056.686954603876,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.3956217379759859e76",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.4747352840808028e79",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.5583335361822142e82",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.6466707186054612e85",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.7400154668785683e88",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "1.838651644659543e91",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "241.74204021879623"
+              },
+              {
+                "input": "4.444793998316445e93",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.995863359144749"
+              },
+              {
+                "input": "8.871201480186214e93",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.498963696378241"
+              },
+              {
+                "input": "1.3297608962056129e94",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.3328724355258381"
+              },
+              {
+                "input": "1.7724016443925847e94",
+                "capacity": "4.192916718887323e90",
+                "saturated": true,
+                "multiplier": "1.2497406553347448"
+              }
+            ]
+          },
+          "without": {
+            "rate": "3.038435998692221e91",
+            "source": "d2",
+            "generators": 11
+          },
+          "throughput": "4.192916718887323e90",
+          "speedup": "1.4428514887318145e17",
+          "log10Speedup": "17.15922163189495",
+          "remainingFrozenFundingTimeFraction": "6.9307202287253e-18",
+          "withoutLens": {
+            "rate": "4.384011904129409e108",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d367",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0008300751492412",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        },
+        "aether": {
+          "with": {
+            "rate": "8.212459243938042e38",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d367",
+            "m": 1056.686954603876,
+            "T": 2,
+            "trace": [
+              {
+                "input": "473161901.94103837",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "499984009196.6537",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "528326580028648.4",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "5.582758048867543e17",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "5.899227600948127e20",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "6.233636848161012e23",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "6.587002737189771e26",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "6.960399862328462e29",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "7.354963733349048e32",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              },
+              {
+                "input": "7.771894228614504e35",
+                "capacity": "4.192916718887323e90",
+                "saturated": false,
+                "multiplier": "1056.686954603876"
+              }
+            ]
+          },
+          "without": {
+            "rate": "5204780921.351422",
+            "source": "el-aether",
+            "generators": 11
+          },
+          "throughput": "4.192916718887323e90",
+          "speedup": "1.5778683806360252e29",
+          "log10Speedup": "29.198070773304636",
+          "remainingFrozenFundingTimeFraction": "6.3376642327854285e-30",
+          "withoutLens": {
+            "rate": "8.212459243938042e38",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 10,
+            "amplifier": "d367",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 1.643130076445234e-14,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.course.3.9",
+        "level": 12,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "7.365139998937294e110",
+          "aether": "1.724616441227018e41"
+        },
+        "zeroStockFundingSecondsWith": "378.00000000000097",
+        "zeroStockFundingSecondsWithout": "3.3135235993381484e31",
+        "speedup": "8.765935447984507e28",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 0,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 4,
+      "phase": "middle",
+      "hours": 54.81666666666667,
+      "slots": 12,
+      "capacity": 183,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-ward4-middle.txt.gz",
+        "sha256": "d9834e67234a646778ffd4a0f9151067a62a4bf428ead9319d988b7e7db35cd0",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 200,
+      "outputMultiplier": "2.635778204000749e133",
+      "throughputMultiplier": "2.8750087300764835e39",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "4.0829956320470115e196",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d547",
+            "m": 1917.9293607623874,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.5685508598516178e148",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "3.0083697479584974e151",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "5.769840667638928e154",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.1066146823385523e158",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "2.1224087903078455e161",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "4.070630134471586e164",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "7.807181051707177e167",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.4973621763856924e171",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "2.8718348817851798e174",
+                "capacity": "1.5155770694094934e173",
+                "saturated": true,
+                "multiplier": "102.16369159230072"
+              },
+              {
+                "input": "2.933972531667122e176",
+                "capacity": "1.5155770694094934e173",
+                "saturated": true,
+                "multiplier": "1.9902117867471887"
+              },
+              {
+                "input": "5.839226714516318e176",
+                "capacity": "1.5155770694094934e173",
+                "saturated": true,
+                "multiplier": "1.4975409116461964"
+              }
+            ]
+          },
+          "without": {
+            "rate": "8.788701881225043e168",
+            "source": "d2",
+            "generators": 12
+          },
+          "throughput": "1.5155770694094934e173",
+          "speedup": "4.645732313175117e27",
+          "log10Speedup": "27.667054182162417",
+          "remainingFrozenFundingTimeFraction": "2.152513172496054e-28",
+          "withoutLens": {
+            "rate": "4.0829956320470115e196",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d547",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0032841685121328",
+          "deliveryError": 6.550315845288437e-14,
+          "withoutDeliveryError": 0
+        },
+        "insight": {
+          "with": {
+            "rate": "7.845363805700855e197",
+            "source": "d3",
+            "sourceName": "audit insight source",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d547",
+            "m": 1917.9293607623874,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.4331607449466066e148",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "2.7487010714251836e151",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "5.271814488845377e154",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.0110967792649075e158",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.939212199524447e161",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "3.7192720142165343e164",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "7.133300996727733e167",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.3681167420779683e171",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "2.62395126858191e174",
+                "capacity": "1.5155770694094934e173",
+                "saturated": true,
+                "multiplier": "111.72058454878969"
+              },
+              {
+                "input": "2.931493695535185e176",
+                "capacity": "1.5155770694094934e173",
+                "saturated": true,
+                "multiplier": "1.991049098032898"
+              },
+              {
+                "input": "5.836747878384605e176",
+                "capacity": "1.5155770694094934e173",
+                "saturated": true,
+                "multiplier": "1.4977522146550792"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.5433994214229483e170",
+            "source": "d3",
+            "generators": 12
+          },
+          "throughput": "1.5155770694094934e173",
+          "speedup": "5.083171405149138e27",
+          "log10Speedup": "27.706134754411607",
+          "remainingFrozenFundingTimeFraction": "1.9672757817826534e-28",
+          "withoutLens": {
+            "rate": "7.845363805700855e197",
+            "source": "d3",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d547",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0030015450123926",
+          "deliveryError": 0,
+          "withoutDeliveryError": 6.55031584528801e-14
+        },
+        "aether": {
+          "with": {
+            "rate": "5.633981454732058e54",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d547",
+            "m": 1917.9293607623874,
+            "T": 2,
+            "trace": [
+              {
+                "input": "4.361709419084883e18",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "8.365450557976727e21",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.6044343241149615e25",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "3.077191697635032e28",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "5.901836305588464e31",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.13193051329015e35",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "2.170962765782012e38",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "4.163753229615226e41",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "7.985784570048233e44",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "1.5316170695618698e48",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              },
+              {
+                "input": "2.9375333471575495e51",
+                "capacity": "1.5155770694094934e173",
+                "saturated": false,
+                "multiplier": "1917.9293607623874"
+              }
+            ]
+          },
+          "without": {
+            "rate": "5.234051302901862e19",
+            "source": "el-aether",
+            "generators": 12
+          },
+          "throughput": "1.5155770694094934e173",
+          "speedup": "1.076409291519261e35",
+          "log10Speedup": "35.03197743791941",
+          "remainingFrozenFundingTimeFraction": "9.290146488689116e-36",
+          "withoutLens": {
+            "rate": "5.633981454732058e54",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d547",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 3.26405569239794e-14,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.course.4.6",
+        "level": 10,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "1.3180211193577234e200",
+          "aether": "1.1831361054937717e57"
+        },
+        "zeroStockFundingSecondsWith": "378.00000000000443",
+        "zeroStockFundingSecondsWithout": "2.2604595975878072e37",
+        "speedup": "5.980051845470283e34",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 3.2640556923978334e-14,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 4,
+      "phase": "late",
+      "hours": 67.73333333333333,
+      "slots": 12,
+      "capacity": 193,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/checkpoints/v3-cadence-training-j-ward4-late.txt.gz",
+        "sha256": "073992cf15fcce3359b7f85645f5598e4ff63d3f56db738bb2a0ec3e6e32c893",
+        "prices": "docs/reviews/2026-10-04/economy-v3/j-manual-I-IV/price-map-with-fixed-I.json",
+        "pricesSha256": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133"
+      },
+      "ley": 1,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 207,
+      "outputMultiplier": "2.6077531543397203e141",
+      "throughputMultiplier": "5.6490552395147455e40",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "4.359134329658775e206",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d637",
+            "m": 2022.6795990554142,
+            "T": 2,
+            "trace": [
+              {
+                "input": "2.465910203717298e156",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "4.987746262161407e159",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "1.0088612609738468e163",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "2.040603090849057e166",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "4.127486241629684e169",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "8.348582216326012e172",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "1.6886506929998941e176",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "3.4155993066615684e179",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "6.90866303613196e182",
+                "capacity": "2.9462683239767804e182",
+                "saturated": true,
+                "multiplier": "863.1654483328131"
+              },
+              {
+                "input": "5.963319226963124e185",
+                "capacity": "2.9462683239767804e182",
+                "saturated": true,
+                "multiplier": "1.998841473553044"
+              },
+              {
+                "input": "1.1919729790889995e186",
+                "capacity": "2.9462683239767804e182",
+                "saturated": true,
+                "multiplier": "1.4997102005180862"
+              }
+            ]
+          },
+          "without": {
+            "rate": "7.215808519863099e177",
+            "source": "d2",
+            "generators": 12
+          },
+          "throughput": "2.9462683239767804e182",
+          "speedup": "6.041089252381489e28",
+          "log10Speedup": "28.781115252139074",
+          "remainingFrozenFundingTimeFraction": "1.6553306170833095e-29",
+          "withoutLens": {
+            "rate": "4.359134329658775e206",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d637",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0003864739758297",
+          "deliveryError": 0,
+          "withoutDeliveryError": 6.550315845288437e-14
+        },
+        "insight": {
+          "with": {
+            "rate": "7.283026847100273e207",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d637",
+            "m": 2022.6795990554142,
+            "T": 2,
+            "trace": [
+              {
+                "input": "2.465910203717298e156",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "4.987746262161407e159",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "1.0088612609738468e163",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "2.040603090849057e166",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "4.127486241629684e169",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "8.348582216326012e172",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "1.6886506929998941e176",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "3.4155993066615684e179",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "6.90866303613196e182",
+                "capacity": "2.9462683239767804e182",
+                "saturated": true,
+                "multiplier": "863.1654483328131"
+              },
+              {
+                "input": "5.963319226963124e185",
+                "capacity": "2.9462683239767804e182",
+                "saturated": true,
+                "multiplier": "1.998841473553044"
+              },
+              {
+                "input": "1.1919729790889995e186",
+                "capacity": "2.9462683239767804e182",
+                "saturated": true,
+                "multiplier": "1.4997102005180862"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.2055817325044804e179",
+            "source": "d2",
+            "generators": 12
+          },
+          "throughput": "2.9462683239767804e182",
+          "speedup": "6.041089252381489e28",
+          "log10Speedup": "28.781115252139074",
+          "remainingFrozenFundingTimeFraction": "1.6553306170833095e-29",
+          "withoutLens": {
+            "rate": "7.283026847100273e207",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d637",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0003864739758297",
+          "deliveryError": 0,
+          "withoutDeliveryError": 6.550315845288437e-14
+        },
+        "aether": {
+          "with": {
+            "rate": "8.962726395970883e57",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d637",
+            "m": 2022.6795990554142,
+            "T": 2,
+            "trace": [
+              {
+                "input": "3.865824225999725e21",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "7.8193237954638475e24",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "1.5815986719493307e28",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "3.1990673676450543e31",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "6.470688300539519e34",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "1.3088129217347861e38",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "2.647309195773068e41",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "5.354658302681991e44",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "1.0830758108747578e48",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "2.190715346886777e51",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              },
+              {
+                "input": "4.431115239485498e54",
+                "capacity": "2.9462683239767804e182",
+                "saturated": false,
+                "multiplier": "2022.6795990554142"
+              }
+            ]
+          },
+          "without": {
+            "rate": "4.638989071199673e22",
+            "source": "el-aether",
+            "generators": 12
+          },
+          "throughput": "2.9462683239767804e182",
+          "speedup": "1.9320430073039891e35",
+          "log10Speedup": "35.28601678958823",
+          "remainingFrozenFundingTimeFraction": "5.175868219390311e-36",
+          "withoutLens": {
+            "rate": "8.962726395970883e57",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 11,
+            "amplifier": "d637",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 1.6431300764451935e-14,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.course.4.11",
+        "level": 5,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "1.223548510312747e210",
+          "aether": "1.8821725431538556e60"
+        },
+        "zeroStockFundingSecondsWith": "377.99999999998306",
+        "zeroStockFundingSecondsWithout": "4.057291330241276e37",
+        "speedup": "1.0733574947728755e35",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 1.6431300764452203e-14,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 5,
+      "phase": "middle",
+      "hours": 100.69166666666666,
+      "slots": 14,
+      "capacity": 238,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/cadence-training-k/data/v3-cadence-training-k-ward5-middle.txt.gz",
+        "sha256": "31cb2b55e5cdfb54e4dd2967281b2eb8f516da7dff782bd8f10f485e9d910e1a",
+        "prices": "docs/reviews/2026-10-04/economy-v3/cadence-training-k/data/v3-cadence-training-k-price-map.json.gz",
+        "pricesSha256": "7e6be2308dc7168a960999c316446f2a1656a36d5135d73e3725fd63fbb5e197"
+      },
+      "ley": 29.6,
+      "ampLey": 1,
+      "amplifierUpgradeLevel": 271,
+      "outputMultiplier": "2.5929712683267354e229",
+      "throughputMultiplier": "1.4964953365370834e53",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "1.0012408243145665e313",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1034",
+            "m": 2494.055671374034,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.0402813680151493e248",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.5945196457229107e251",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "6.470876436906549e254",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.6138726076226257e258",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "4.025088129916658e261",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.0038793878199561e265",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.5037310805680084e268",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "6.244444701086463e271",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.5573992721327183e275",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "3.884240487256637e278",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "9.68751201622365e281",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.416119428556818e285",
+                "capacity": "7.760738821650452e282",
+                "saturated": true,
+                "multiplier": "9.007863230885526"
+              },
+              {
+                "input": "2.1764073361924945e286",
+                "capacity": "7.760738821650452e282",
+                "saturated": true,
+                "multiplier": "1.8889858810720828"
+              }
+            ]
+          },
+          "without": {
+            "rate": "3.5468964683471547e275",
+            "source": "d2",
+            "generators": 14
+          },
+          "throughput": "7.760738821650452e282",
+          "speedup": "2.8228645331199713e37",
+          "log10Speedup": "37.45069003722233",
+          "remainingFrozenFundingTimeFraction": "3.542500847161624e-38",
+          "withoutLens": {
+            "rate": "1.0012408243145665e313",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1034",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0587691628828004",
+          "deliveryError": 1.3078427230082605e-13,
+          "withoutDeliveryError": 0
+        },
+        "insight": {
+          "with": {
+            "rate": "2.4133341713622425e314",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1034",
+            "m": 2494.055671374034,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.0402813680151493e248",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.5945196457229107e251",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "6.470876436906549e254",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.6138726076226257e258",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "4.025088129916658e261",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.0038793878199561e265",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.5037310805680084e268",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "6.244444701086463e271",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.5573992721327183e275",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "3.884240487256637e278",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "9.68751201622365e281",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.416119428556818e285",
+                "capacity": "7.760738821650452e282",
+                "saturated": true,
+                "multiplier": "9.007863230885526"
+              },
+              {
+                "input": "2.1764073361924945e286",
+                "capacity": "7.760738821650452e282",
+                "saturated": true,
+                "multiplier": "1.8889858810720828"
+              }
+            ]
+          },
+          "without": {
+            "rate": "8.549238346535958e276",
+            "source": "d2",
+            "generators": 14
+          },
+          "throughput": "7.760738821650452e282",
+          "speedup": "2.822864533119602e37",
+          "log10Speedup": "37.45069003722227",
+          "remainingFrozenFundingTimeFraction": "3.5425008471620876e-38",
+          "withoutLens": {
+            "rate": "2.4133341713622425e314",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1034",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "1.0587691628828004",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        },
+        "aether": {
+          "with": {
+            "rate": "1.1094138056453837e76",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1034",
+            "m": 2494.055671374034,
+            "T": 2,
+            "trace": [
+              {
+                "input": "7.679159738023445e31",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.9152251896004593e35",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "4.776678246081416e38",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.191330146996828e42",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.9712437095962883e45",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "7.410447224953016e48",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.8482067928811965e52",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "4.609530633657344e55",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.1496426019245396e59",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "2.8672726513830873e62",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "7.151137617557622e65",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "1.7835335331845714e69",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              },
+              {
+                "input": "4.448231923524731e72",
+                "capacity": "7.760738821650452e282",
+                "saturated": false,
+                "multiplier": "2494.055671374034"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.075082363323274e33",
+            "source": "el-aether",
+            "generators": 14
+          },
+          "throughput": "7.760738821650452e282",
+          "speedup": "1.031933778744156e43",
+          "log10Speedup": "43.0136518286393",
+          "remainingFrozenFundingTimeFraction": "9.690544302338674e-44",
+          "withoutLens": {
+            "rate": "1.1094138056453837e76",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1034",
+            "lensOnlySpeedup": "1"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 3.26405569239794e-14,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.course.5.6",
+        "level": 10,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "4.054401407889036e316",
+          "aether": "2.3297689918553455e78"
+        },
+        "zeroStockFundingSecondsWith": "378.00000000002296",
+        "zeroStockFundingSecondsWithout": "2.167065677775183e45",
+        "speedup": "5.732977983531847e42",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 1.3078427230084316e-13,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 5,
+      "phase": "late",
+      "hours": 124.86666666666666,
+      "slots": 14,
+      "capacity": 273,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/cadence-training-k/data/v3-cadence-training-k-ward5-late.txt.gz",
+        "sha256": "36da2ef33fcddd78d6f2e38e0386b967935870207714b0ad18b02ff68c824909",
+        "prices": "docs/reviews/2026-10-04/economy-v3/cadence-training-k/data/v3-cadence-training-k-price-map.json.gz",
+        "pricesSha256": "7e6be2308dc7168a960999c316446f2a1656a36d5135d73e3725fd63fbb5e197"
+      },
+      "ley": 29.6,
+      "ampLey": 29.6,
+      "amplifierUpgradeLevel": 277,
+      "outputMultiplier": "3.231543533673721e235",
+      "throughputMultiplier": "1.9602919771654157e54",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "5.360454101916587e322",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1333",
+            "m": 2860.6815053996274,
+            "T": 2,
+            "trace": [
+              {
+                "input": "2.591257379053404e254",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "2.1941775697567003e259",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.8579455852363627e264",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.573237209822566e269",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.3321570545648787e274",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.1280196062913628e279",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "9.551638283320381e283",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "8.087961715075561e288",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "6.848576418430718e293",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "16.664500585870847"
+              },
+              {
+                "input": "1.141281057373126e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.9399922010956123"
+              },
+              {
+                "input": "2.2140763505619074e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.484534010273236"
+              },
+              {
+                "input": "3.286871643750663e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.326387948622393"
+              },
+              {
+                "input": "4.3596669369397985e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.246072763976306"
+              }
+            ]
+          },
+          "without": {
+            "rate": "3.5796738056430026e282",
+            "source": "d2",
+            "generators": 14
+          },
+          "throughput": "1.2669537725841504e290",
+          "speedup": "1.4974699911110223e40",
+          "log10Speedup": "40.17535812800594",
+          "remainingFrozenFundingTimeFraction": "6.6779301484236555e-41",
+          "withoutLens": {
+            "rate": "7.418579718330833e320",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1333",
+            "lensOnlySpeedup": "72.25714766764924"
+          },
+          "seedInputDoublingSpeedup": "1.0126067630631062",
+          "deliveryError": 1.3078427230084316e-13,
+          "withoutDeliveryError": 0
+        },
+        "insight": {
+          "with": {
+            "rate": "1.2917839821578438e324",
+            "source": "d3",
+            "sourceName": "audit insight source",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1333",
+            "m": 2860.6815053996274,
+            "T": 2,
+            "trace": [
+              {
+                "input": "2.4619308257097154e254",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "2.0846687942817126e259",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.7652177455470004e264",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.494718824276195e269",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.2656706909284376e274",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.0717214982898111e279",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "9.074927452527222e283",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "7.684301229381727e288",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "6.506772169008741e293",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "17.487365245375187"
+              },
+              {
+                "input": "1.1378630148789781e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.9428158567074911"
+              },
+              {
+                "input": "2.210658308067955e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.4852831797992705"
+              },
+              {
+                "input": "3.2834536012569213e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.3267277152258894"
+              },
+              {
+                "input": "4.356248894445533e295",
+                "capacity": "1.2669537725841504e290",
+                "saturated": true,
+                "multiplier": "1.2462658399883368"
+              }
+            ]
+          },
+          "without": {
+            "rate": "8.201067764941874e283",
+            "source": "d3",
+            "generators": 14
+          },
+          "throughput": "1.2669537725841504e290",
+          "speedup": "1.5751412123187103e40",
+          "log10Speedup": "40.19731949462192",
+          "remainingFrozenFundingTimeFraction": "6.3486371391929675e-41",
+          "withoutLens": {
+            "rate": "1.7856541258268734e322",
+            "source": "d3",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1333",
+            "lensOnlySpeedup": "72.34234018078189"
+          },
+          "seedInputDoublingSpeedup": "1.011985115508641",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        },
+        "aether": {
+          "with": {
+            "rate": "2.9758238784137383e98",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1333",
+            "m": 2860.6815053996274,
+            "T": 2,
+            "trace": [
+              {
+                "input": "2.5864933942686825e34",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "2.190143609779522e39",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.8545297823249711e44",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.5703448386549095e49",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.329707905363796e54",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "1.1259457604875325e59",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "9.534077750804995e63",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "8.073092128259878e68",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "6.835985421439289e73",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "5.7884508116226705e78",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "4.901438597790421e83",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "4.150350604979069e88",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              },
+              {
+                "input": "3.514358040109974e93",
+                "capacity": "1.2669537725841504e290",
+                "saturated": false,
+                "multiplier": "84676.17255982898"
+              }
+            ]
+          },
+          "without": {
+            "rate": "3.621090751976157e35",
+            "source": "el-aether",
+            "generators": 14
+          },
+          "throughput": "1.2669537725841504e290",
+          "speedup": "8.218031754077764e62",
+          "log10Speedup": "62.914767815021996",
+          "remainingFrozenFundingTimeFraction": "1.2168363787397183e-63",
+          "withoutLens": {
+            "rate": "2.2223629110265533e79",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1333",
+            "lensOnlySpeedup": "1.3390359709698119e19"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.course.5.10",
+        "level": 29,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "2.1701970900254284e326",
+          "aether": "6.2492301446687515e100"
+        },
+        "zeroStockFundingSecondsWith": "378.0000000000161",
+        "zeroStockFundingSecondsWithout": "1.7257866683563312e65",
+        "speedup": "4.56557319670964e62",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 1.3078427230082605e-13,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 6,
+      "phase": "entry",
+      "hours": 138.075,
+      "slots": 14,
+      "capacity": 293,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/vi-entry-l/data/start.txt.gz",
+        "sha256": "f375b8272fb93f462b092be9193ddb42e1f071c1168efcfc086c538f9205a43d",
+        "prices": "docs/reviews/2026-10-04/economy-v3/vi-entry-l/data/prices-after-quote.json.gz",
+        "pricesSha256": "62052ef90c3ce244fa66c0675114eba2e7d95218c60351a1ff24e5dccbd1eff4"
+      },
+      "ley": 29.6,
+      "ampLey": 29.6,
+      "amplifierUpgradeLevel": 279,
+      "outputMultiplier": "1.9314750042347806e299",
+      "throughputMultiplier": "5.072255490915517e54",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "1.2781330111595472e387",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1510",
+            "m": 3070.1819819856805,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.6301944523725804e318",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.4814781159029102e323",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.346328595772709e328",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.223508243785698e333",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.1118923176049706e338",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.0104586807880112e343",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "9.18278442447693e347",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "8.345074508208091e352",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "7.58378562845456e357",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "24.479303587480405"
+              },
+              {
+                "input": "1.8564579074131358e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.9591491646636596"
+              },
+              {
+                "input": "3.6370779585416146e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.4895743427623813"
+              },
+              {
+                "input": "5.417698009670463e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.3286672767566945"
+              },
+              {
+                "input": "7.1983180607992345e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.2473661258211828"
+              }
+            ]
+          },
+          "without": {
+            "rate": "3.248766664274343e346",
+            "source": "d2",
+            "generators": 14
+          },
+          "throughput": "1.9593869391591237e354",
+          "speedup": "3.9342099425445687e40",
+          "log10Speedup": "40.594857531601576",
+          "remainingFrozenFundingTimeFraction": "2.5418063972285627e-41",
+          "withoutLens": {
+            "rate": "1.7650941007689602e385",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1510",
+            "lensOnlySpeedup": "72.4116074379678"
+          },
+          "seedInputDoublingSpeedup": "1.0084461943426777",
+          "deliveryError": 1.3078427230082605e-13,
+          "withoutDeliveryError": 1.3078427230082605e-13
+        },
+        "insight": {
+          "with": {
+            "rate": "3.08072619278298e388",
+            "source": "d3",
+            "sourceName": "audit insight source",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1510",
+            "m": 3070.1819819856805,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.5536442319437926e318",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.4119112760895738e323",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.2831080697636887e328",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.166055081911713e333",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.0596803855364623e338",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "9.630098413959201e342",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "8.751581772044464e347",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "7.953208806439659e352",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "7.227668319443999e357",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "25.636161655873167"
+              },
+              {
+                "input": "1.8528967343229217e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.960992600474965"
+              },
+              {
+                "input": "3.6335167854515906e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.4900541696292868"
+              },
+              {
+                "input": "5.414136836580199e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.3288834591504841"
+              },
+              {
+                "input": "7.194756887709168e359",
+                "capacity": "1.9593869391591237e354",
+                "saturated": true,
+                "multiplier": "1.2474885640917757"
+              }
+            ]
+          },
+          "without": {
+            "rate": "7.465863012912526e347",
+            "source": "d3",
+            "generators": 14
+          },
+          "throughput": "1.9593869391591237e354",
+          "speedup": "4.126416714925969e40",
+          "log10Speedup": "40.61557308399932",
+          "remainingFrozenFundingTimeFraction": "2.423410113629158e-41",
+          "withoutLens": {
+            "rate": "4.250149857222452e386",
+            "source": "d3",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1510",
+            "lensOnlySpeedup": "72.48511926109563"
+          },
+          "seedInputDoublingSpeedup": "1.0080527741270418",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        },
+        "aether": {
+          "with": {
+            "rate": "1.5700549361089051e102",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1510",
+            "m": 3070.1819819856805,
+            "T": 2,
+            "trace": [
+              {
+                "input": "5.444889404264928e37",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "4.948173197492146e42",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "4.4967704896267024e47",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "4.086547505375527e52",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "3.713747577781599e57",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "3.374956746088605e62",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "3.0670724919793773e67",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "2.787275327886416e72",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "2.533002977190982e77",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "2.301926909862792e82",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "2.091931018662574e87",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.9010922406322097e92",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              },
+              {
+                "input": "1.7276629464114055e97",
+                "capacity": "1.9593869391591237e354",
+                "saturated": false,
+                "multiplier": "90877.38666677615"
+              }
+            ]
+          },
+          "without": {
+            "rate": "7.622845165970903e38",
+            "source": "el-aether",
+            "generators": 14
+          },
+          "throughput": "1.9593869391591237e354",
+          "speedup": "2.0596705061225404e63",
+          "log10Speedup": "63.31379775006909",
+          "remainingFrozenFundingTimeFraction": "4.85514550520298e-64",
+          "withoutLens": {
+            "rate": "1.1725263324866284e83",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1510",
+            "lensOnlySpeedup": "1.3390359709698119e19"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 6.550315845288437e-14,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.album.0.1",
+        "level": 0,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "8.49688298799032e392",
+          "aether": "3.2971153658288643e104"
+        },
+        "zeroStockFundingSecondsWith": "27790.779518463623",
+        "zeroStockFundingSecondsWithout": "4.325308062857479e65",
+        "speedup": "1.5563824181267958e61",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 1.3078427230084316e-13,
+      "stateUnchanged": true
+    },
+    {
+      "ward": 6,
+      "phase": "nine-recognitions",
+      "hours": 162.58333333333334,
+      "slots": 14,
+      "capacity": 311,
+      "source": {
+        "state": "docs/reviews/2026-10-04/economy-v3/vi-growth-chain/checkpoint.txt.gz",
+        "sha256": "961e6630d286f32a4ee16819a90bfea100b99bb299f54668ab025da87dfa14b3",
+        "prices": "docs/reviews/2026-10-04/economy-v3/vi-growth-chain/observed-prices.json.gz",
+        "pricesSha256": "1422385bc71074323981eb08af7f46651e700924a155963a41404532ce05a8ab"
+      },
+      "ley": 29.6,
+      "ampLey": 29.6,
+      "amplifierUpgradeLevel": 344,
+      "outputMultiplier": "1.3212323125788432e354",
+      "throughputMultiplier": "2.3178736941714213e67",
+      "currencies": {
+        "mana": {
+          "with": {
+            "rate": "4.216232965521369e460",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1640",
+            "m": 3258.7324109131287,
+            "T": 2,
+            "trace": [
+              {
+                "input": "9.880608002522884e377",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "9.530684231055536e382",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "9.193153082168367e387",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.867575668575233e392",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.553528646273811e397",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.250603664076978e402",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.958406832639183e407",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.676558212287325e412",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.40469131899024e417",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.142452647824357e422",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "8272.56120464348"
+              },
+              {
+                "input": "5.908637668039252e426",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "1.9998791184525646"
+              },
+              {
+                "input": "1.1816561090814384e427",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "1.4999697777864691"
+              },
+              {
+                "input": "1.7724484513588823e427",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "1.3333199009677985"
+              }
+            ]
+          },
+          "without": {
+            "rate": "2.467904388267805e412",
+            "source": "d2",
+            "generators": 14
+          },
+          "throughput": "6.124899242431547e421",
+          "speedup": "1.7084263821422585e48",
+          "log10Speedup": "48.23259626934009",
+          "remainingFrozenFundingTimeFraction": "5.853339719245399e-49",
+          "withoutLens": {
+            "rate": "8.238220187789357e456",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1640",
+            "lensOnlySpeedup": "5117.893027150021"
+          },
+          "seedInputDoublingSpeedup": "1.0000302231268838",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        },
+        "insight": {
+          "with": {
+            "rate": "3.0106803774055537e462",
+            "source": "d2",
+            "sourceName": "sim",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1640",
+            "m": 3258.7324109131287,
+            "T": 2,
+            "trace": [
+              {
+                "input": "9.880608002522884e377",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "9.530684231055536e382",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "9.193153082168367e387",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.867575668575233e392",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.553528646273811e397",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.250603664076978e402",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.958406832639183e407",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.676558212287325e412",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.40469131899024e417",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.142452647824357e422",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "8272.56120464348"
+              },
+              {
+                "input": "5.908637668039252e426",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "1.9998791184525646"
+              },
+              {
+                "input": "1.1816561090814384e427",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "1.4999697777864691"
+              },
+              {
+                "input": "1.7724484513588823e427",
+                "capacity": "6.124899242431547e421",
+                "saturated": true,
+                "multiplier": "1.3333199009677985"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.7622535035022961e414",
+            "source": "d2",
+            "generators": 14
+          },
+          "throughput": "6.124899242431547e421",
+          "speedup": "1.708426382142035e48",
+          "log10Speedup": "48.232596269340036",
+          "remainingFrozenFundingTimeFraction": "5.853339719246165e-49",
+          "withoutLens": {
+            "rate": "5.882655931717456e458",
+            "source": "d2",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1640",
+            "lensOnlySpeedup": "5117.893027149352"
+          },
+          "seedInputDoublingSpeedup": "1.0000302231268838",
+          "deliveryError": 0,
+          "withoutDeliveryError": 0
+        },
+        "aether": {
+          "with": {
+            "rate": "7.304151172427825e122",
+            "source": "el-aether",
+            "sourceName": "el-aether4",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1640",
+            "m": 3258.7324109131287,
+            "T": 2,
+            "trace": [
+              {
+                "input": "1.167197660695387e58",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "1.1258611146676052e63",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "1.0859885109480085e68",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "1.0475280037176395e73",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "1.0104295832879182e78",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "9.74645011073706e82",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "9.401277568693123e87",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "9.068329383458833e92",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.74717262691504e97",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.437389703181275e102",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "8.138577805621356e107",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.85034839307925e112",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              },
+              {
+                "input": "7.572326684664146e117",
+                "capacity": "6.124899242431547e421",
+                "saturated": false,
+                "multiplier": "96458.47936302861"
+              }
+            ]
+          },
+          "without": {
+            "rate": "1.6340767249735424e59",
+            "source": "el-aether",
+            "generators": 14
+          },
+          "throughput": "6.124899242431547e421",
+          "speedup": "4.469894871396622e63",
+          "log10Speedup": "63.650297308968796",
+          "remainingFrozenFundingTimeFraction": "2.237189081110423e-64",
+          "withoutLens": {
+            "rate": "5.454783389528895e103",
+            "source": "el-aether",
+            "generators": 1,
+            "amplifiers": 13,
+            "amplifier": "d1640",
+            "lensOnlySpeedup": "1.3390359709698119e19"
+          },
+          "seedInputDoublingSpeedup": "2.0000000000000004",
+          "deliveryError": 6.550315845288437e-14,
+          "withoutDeliveryError": 0
+        }
+      },
+      "goal": {
+        "id": "r.album.3.1",
+        "level": 17,
+        "priceOrigin": "actual-observed-training-bill",
+        "cost": {
+          "insight": "4.598130030946853e464",
+          "aether": "1.5338717462099196e125"
+        },
+        "zeroStockFundingSecondsWith": "362.72727272728946",
+        "zeroStockFundingSecondsWithout": "9.386779229933218e65",
+        "speedup": "2.5878338729137935e63",
+        "note": "Frozen investments and zero stock; sequential full-equipment phases. Excludes future investment, resets and by-product credit."
+      },
+      "independentActualDAGError": 0,
+      "stateUnchanged": true
+    }
+  ]
+}
