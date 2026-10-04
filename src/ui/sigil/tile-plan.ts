@@ -2,8 +2,32 @@ import type { NestedUse } from './nested'
 
 export interface PaintPath { d: string; fade: { from: number; to: number } | null; ink?: string; opacity?: number; width?: number; dash?: number[]; fill?: string }
 export interface PaintDefinition { key: string; depth: number; paths: PaintPath[]; extent: number; children: NestedUse[] }
-export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[] }
+export interface PaintJunctions { xy: Float64Array; strong: Uint8Array }
+export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[]; junctions?: PaintJunctions }
 export interface PaintView { width: number; height: number; ox: number; oy: number; ppu: number; dpr: number }
+
+/** Screen-space markers share the SVG fallback's exact locations and cell policy. */
+export function junctionPaths(points: PaintJunctions, view: PaintView): [string, string] {
+  const paths: [string[], string[]] = [[], []]
+  const dense = points.strong.length > 2000
+  const cells = new Map<string, { x: number; y: number; strong: boolean }>()
+  const dot = (x: number, y: number, strong: boolean) => {
+    const r = strong ? 2.2 : 1.5
+    paths[strong ? 1 : 0].push(`M${(x - r).toFixed(2)},${y.toFixed(2)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`)
+  }
+  for (let i = 0; i < points.strong.length; i++) {
+    const x = view.ox + points.xy[2 * i] * view.ppu, y = view.oy - points.xy[2 * i + 1] * view.ppu
+    const strong = points.strong[i] !== 0
+    if (x < -3 || y < -3 || x > view.width + 3 || y > view.height + 3) continue
+    if (!dense) dot(x, y, strong)
+    else {
+      const key = `${Math.floor(x / 3)},${Math.floor(y / 3)}`
+      if (!cells.has(key) || (strong && !cells.get(key)!.strong)) cells.set(key, { x, y, strong })
+    }
+  }
+  for (const { x, y, strong } of cells.values()) dot(x, y, strong)
+  return [paths[0].join(''), paths[1].join('')]
+}
 export interface PaintTile { x: number; y: number; width: number; height: number; pixelsW: number; pixelsH: number }
 export interface Transform { a: number; b: number; x: number; y: number; w?: number }
 export const IDENTITY: Transform = { a: 1, b: 0, x: 0, y: 0 }

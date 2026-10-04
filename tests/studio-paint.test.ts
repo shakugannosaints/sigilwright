@@ -4,7 +4,8 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { importDesign,serialize } from '../src/core/save/save'
-import { studioGeometries, studioPaintPlan } from '../src/ui/sigil/StudioPaint'
+import { paintJunctions, studioGeometries, studioPaintPlan } from '../src/ui/sigil/StudioPaint'
+import { junctionPaths } from '../src/ui/sigil/tile-plan'
 import { cloneDoc, shareDoc } from '../src/core/sigil/ops'
 import { curvesPath,STUDIO_RAY_FADE } from '../src/ui/sigil/render'
 import { ELEMENTS, type ShapeDef, type ShapeGeom } from '../src/core/sigil/types'
@@ -49,5 +50,29 @@ describe('isolated ordinary studio painting',()=>{
     const guide=[{...geoms[0],s:{...geoms[0].s,guide:true}}]
     const p=studioPaintPlan(guide,analysis,STUDIO_RAY_FADE,colors).definitions[0].paths.at(-1)!
     expect(p.dash).toEqual([3,5]);expect(p.opacity).toBe(.4);expect(p.ink).toBe(colors.ley)
+  })
+  it('keeps exact feature points and only packs marker coordinates once', () => {
+    const points = [{ p: { x: .125, y: -.25 }, ids: ['a', 'b'] }, { p: { x: -.25, y: .5 }, ids: ['a', 'b', 'c'] }]
+    const packed = paintJunctions(points)
+    expect([...packed.xy]).toEqual([.125, -.25, -.25, .5])
+    expect([...packed.strong]).toEqual([0, 1])
+    expect(paintJunctions(points)).toBe(packed)
+    const paths = junctionPaths(packed, { width: 100, height: 100, ox: 50, oy: 50, ppu: 100, dpr: 1 })
+    expect(paths[0]).toBe('M61.00,75.00a1.5,1.5 0 1,0 3,0a1.5,1.5 0 1,0 -3,0')
+    expect(paths[1]).toBe('M22.80,0.00a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0')
+    expect(packed.xy[0]).toBe(points[0].p.x)
+  })
+  it('keeps the strong point at its own location in a dense cell and reveals separate points on zoom', () => {
+    const points = Array.from({ length: 2001 }, () => ({ p: { x: 0, y: 0 }, ids: ['a', 'b'] }))
+    points.push({ p: { x: .01, y: .01 }, ids: ['a', 'b', 'c'] })
+    points.push({ p: { x: 5, y: 5 }, ids: ['a', 'b', 'c'] })
+    const packed = paintJunctions(points), view = { width: 100, height: 100, ox: 48, oy: 50, ppu: 100, dpr: 1 }
+    const compact = junctionPaths(packed, view)
+    expect(compact[0]).toBe('')
+    expect(compact[1].startsWith('M46.80,49.00')).toBe(true)
+    const zoomed = junctionPaths(packed, { ...view, ppu: 400 })
+    expect(zoomed[0].startsWith('M46.50,50.00')).toBe(true)
+    expect(zoomed[1].startsWith('M49.80,46.00')).toBe(true)
+    expect(points).toHaveLength(2003)
   })
 })

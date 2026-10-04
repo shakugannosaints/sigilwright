@@ -4,9 +4,20 @@ import { SIGIL_APPEARANCE as A } from './appearance'
 import { curvesPath, polyPath, rayFadeRange, type RayFade } from './render'
 import { R } from '../../core/registry'
 import type { ShapeDef, ShapeGeom, SigilAnalysis } from '../../core/sigil/types'
-import type { PaintPath, PaintPlan, PaintView } from './tile-plan'
+import type { PaintJunctions, PaintPath, PaintPlan, PaintView } from './tile-plan'
 
 const cachedPaths = new WeakMap<ShapeGeom, string>()
+const cachedJunctions = new WeakMap<SigilAnalysis['features']['points'], PaintJunctions>()
+
+export function paintJunctions(points: SigilAnalysis['features']['points']): PaintJunctions {
+  let packed = cachedJunctions.get(points)
+  if (!packed) {
+    const xy = new Float64Array(points.length * 2), strong = new Uint8Array(points.length)
+    points.forEach((point, i) => { xy[2 * i] = point.p.x; xy[2 * i + 1] = point.p.y; strong[i] = point.ids.length >= 3 ? 1 : 0 })
+    packed = { xy, strong }; cachedJunctions.set(points, packed)
+  }
+  return packed
+}
 /** Editor documents preserve unchanged shape objects through shareDoc. */
 export function studioGeometries(shapes: ShapeDef[], cache: WeakMap<ShapeDef, ShapeGeom>) {
   return shapes.flatMap(s => {
@@ -28,7 +39,7 @@ export function studioPaintPlan(geoms: {s: ShapeDef; g: ShapeGeom}[], analysis: 
     const sel=selected.has(s.id),hi=emphasis.has(s.id)
     paths.push({d,fade:f,ink:sel?colors.ley:s.guide?colors.ley:colors.gold,opacity:direct.has(s.id)?0:s.guide?A.guideOpacity:sel?1:!active.has(s.id)?A.inactiveOpacity:hi?1:dim?.28:A.activeOpacity,width:hi||sel?A.selectedStroke:A.studioStroke,dash:s.guide?[3,5]:active.has(s.id)?undefined:[2,4]})
   }
-  return {roots:[{id:'studio',ref:'studio',c:{x:0,y:0},r:1,rot:0}],definitions:[{key:'studio',depth:0,paths,extent,children:[]}]}
+  return {roots:[{id:'studio',ref:'studio',c:{x:0,y:0},r:1,rot:0}],definitions:[{key:'studio',depth:0,paths,extent,children:[]}],junctions:paintJunctions(analysis.features.points)}
 }
 
 /** The painter owns no Game state and never blocks production or input on a frame. */

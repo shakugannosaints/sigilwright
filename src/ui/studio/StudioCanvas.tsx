@@ -10,7 +10,8 @@ import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Curve, Params, ShapeDef, ShapeGeom, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedBitmapContents, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
 import { embeddable } from './Tools'
-import { StudioPaint, studioGeometries } from '../sigil/StudioPaint'
+import { StudioPaint, studioGeometries, paintJunctions } from '../sigil/StudioPaint'
+import { junctionPaths } from '../sigil/tile-plan'
 
 /** The design a new sub-sigil embeds: the picked one, or the first embeddable design. */
 const subTarget = (did: number, selfId?: string) => {
@@ -137,29 +138,14 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
 
   const geometryCache = useRef(new WeakMap<ShapeDef, ShapeGeom>())
   const geoms = useMemo(() => studioGeometries(doc.shapes, geometryCache.current), [doc.shapes])
+  const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const selectedIds = useMemo(() => new Set(selection), [selection])
   const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc.shapes, geoms, st.snap])
   const junctionDots = useMemo(() => {
-    const paths = ['', '']
-    const dense = analysis.features.points.length > 2000
-    const cells = new Map<string, { x: number; y: number; strong: boolean }>()
-    const dot = (x: number, y: number, strong: boolean) => {
-      const r = strong ? 2.2 : 1.5
-      paths[strong ? 1 : 0] += `M${(x - r).toFixed(2)},${y.toFixed(2)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`
-    }
-    for (const point of analysis.features.points) {
-      const x = ox + point.p.x * base, y = oy - point.p.y * base, strong = point.ids.length >= 3
-      if (x < -3 || y < -3 || x > size.w + 3 || y > size.h + 3) continue
-      if (!dense) dot(x, y, strong)
-      else {
-        const key = `${Math.floor(x / 3)},${Math.floor(y / 3)}`
-        if (!cells.has(key) || (strong && !cells.get(key)!.strong)) cells.set(key, { x, y, strong })
-      }
-    }
-    for (const { x, y, strong } of cells.values()) dot(x, y, strong)
-    return paths
-  }, [analysis, ox, oy, base, size.w, size.h])
+    if (workerPaint) return ['', '']
+    return junctionPaths(paintJunctions(analysis.features.points), { width: size.w, height: size.h, ox, oy, ppu: base, dpr: 1 })
+  }, [analysis, ox, oy, base, size.w, size.h, workerPaint])
   const snapKey = game.snapSets().map(x => x.id).join()
   const angles = useMemo(() => buildAngles(game.snapSets()), [snapKey])
   const lastFeel = useRef('')
@@ -560,7 +546,6 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const handles = handlesFor()
   const cursorStyle = gesture?.kind === 'pan' || gesture?.kind === 'xform' ? 'grabbing' : tool !== 'select' ? 'crosshair' : hoverShape ? 'pointer' : 'default'
   const sw = 1 // non-scaling stroke width baseline
-  const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
 
   const drawingEvents = useRef({ onDown, onMove, onUp, onWheel, cancelGesture })
   drawingEvents.current = { onDown, onMove, onUp, onWheel, cancelGesture }

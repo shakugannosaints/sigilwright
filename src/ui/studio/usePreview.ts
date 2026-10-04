@@ -7,8 +7,9 @@ import { useUI } from '../store'
 import { unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
+import { previewKey, previewsFor } from './previewCache'
 
-interface Desired { doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; version: string; selfId?: string; trial?: string; epoch: number }
+interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
 
 export function substantial(doc: SigilDoc): boolean {
@@ -32,7 +33,9 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.
   const ctx = useMemo(() => currentCtx, [game, contextKey])
   const epoch = useUI(s => s.studioNonce)
-  const desired = useMemo(() => ({ doc, selfId, trial, ctx, contextKey, version, epoch }), [doc, selfId, trial, ctx, contextKey, version, epoch])
+  const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, version, epoch])
+  const cacheKey = useMemo(() => previewKey(doc, contextKey, version, selfId), [doc, contextKey, version, selfId])
+  const cached = useMemo(() => trial ? undefined : previewsFor(game).get(cacheKey), [game, cacheKey, trial])
   const background = useMemo(() => substantial(doc), [doc, version])
   const latest = useRef(desired); latest.current = desired
   const [settled, setSettled] = useState<Settled>()
@@ -44,10 +47,13 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   }, [background, desired])
   const empty = useMemo(() => game.analyzeDoc(emptyDoc()), [ctx])
   const previous = useRef<{ desired: Desired; analysis: SigilAnalysis; game: typeof game } | undefined>(undefined)
-  const complete = synchronous?.analysis ?? (settled?.desired === desired ? settled.analysis : undefined)
+  const complete = synchronous?.analysis ?? (settled?.desired === desired ? settled.analysis : undefined) ?? cached
   useLayoutEffect(() => {
-    if (complete) previous.current = { desired, analysis: complete, game }
-  }, [complete, desired])
+    if (complete) {
+      previous.current = { desired, analysis: complete, game }
+      if (!trial) previewsFor(game).put(cacheKey, complete)
+    }
+  }, [complete, desired, cacheKey, trial])
   const old = previous.current
   const retained = old?.game === game && old.desired.selfId === selfId && old.desired.trial === trial
     && old.desired.epoch === epoch && doc.shapes.length > 0 ? old.analysis : undefined
@@ -72,12 +78,19 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
         }
         const job = state.job
         state.busy = false
-        if (job && data.id === state.seq && job.desired === latest.current) {
-          const analysis = unpackPreview(data)
+        const analysis = job && data.id === job.id ? unpackPreview(data) : undefined
+        if (job && analysis && !job.desired.trial) {
           const want = job.desired
-          if (want.selfId && !want.trial) game.rememberAnalysis(want.selfId, want.doc, analysis, want.ctx, want.version, want.contextKey)
-          setSettled({ desired: job.desired, analysis, trial: data.trial ? { ...data.trial, a: analysis } : undefined, hints: [] })
+          previewsFor(want.owner).put(previewKey(want.doc, want.contextKey, want.version, want.selfId), analysis)
+        }
+        if (job && data.id === state.seq && job.desired === latest.current) {
+          const want = job.desired
+          if (want.selfId && !want.trial) game.rememberAnalysis(want.selfId, want.doc, analysis!, want.ctx, want.version, want.contextKey)
+          setSettled({ desired: job.desired, analysis: analysis!, trial: data.trial ? { ...data.trial, a: analysis! } : undefined, hints: [] })
         } else {
+          const want = latest.current
+          const reused = !want.trial && previewsFor(want.owner).get(previewKey(want.doc, want.contextKey, want.version, want.selfId))
+          if (reused) { setSettled({ desired: want, analysis: reused, hints: [] }); return }
           window.clearTimeout(state.timer)
           state.timer = window.setTimeout(() => submit.current(), Math.max(0, state.quiet + 80 - performance.now()))
         }
@@ -88,6 +101,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   }, [background])
 
   submit.current = () => {
+    if (cached) return
     const state = work.current, want = latest.current
     if (state.busy) return
     if (state.fallback) {
@@ -98,7 +112,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     }
     if (!state.worker) return
     // History is irrelevant to scoring and can dwarf the current geometry.
-    const snapshot = state.sent?.contextKey === want.contextKey && state.sent.version === want.version ? undefined : analysisSnapshot(game)
+    const snapshot = state.sent?.owner === want.owner && state.sent.contextKey === want.contextKey && state.sent.version === want.version ? undefined : analysisSnapshot(want.owner)
     const request: PreviewRequest = { id: state.seq, snapshot, doc: want.doc, selfId: want.selfId, trial: want.trial,
       namedFound: Object.keys(game.state.named).filter(id => game.state.named[id] > 0) }
     state.busy = true; state.sent = want; state.job = { id: request.id, desired: want }
@@ -109,10 +123,10 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     const state = work.current
     state.seq++; state.quiet = performance.now()
     window.clearTimeout(state.timer)
-    state.timer = window.setTimeout(() => submit.current(), 80)
+    if (!cached) state.timer = window.setTimeout(() => submit.current(), 80)
     return () => window.clearTimeout(state.timer)
-  }, [background, desired])
-  const pending = background && settled?.desired !== desired
+  }, [background, desired, cached])
+  const pending = background && !complete
   const geometry = complete ?? retained ?? empty
   const inscriptionCtx = useMemo(() => trial ? ctx : selfId ? { ...ctx, sub: game.subResolver(1, [selfId]) } : ctx, [ctx, selfId, trial])
   const analysis = useMemo(() => trial ? geometry : settleInscription(geometry, sourceDoc, inscriptionCtx), [geometry, sourceDoc.ins, inscriptionCtx, trial])

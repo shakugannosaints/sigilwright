@@ -1,0 +1,77 @@
+{
+  "fullAnalysisMatch": true,
+  "P": 356.03304918929956,
+  "coreCount": 1984,
+  "rows": [
+    {
+      "name": "reported",
+      "points": 13073,
+      "cores": 1916,
+      "baseline": 4022.7029,
+      "candidateMs": 2089.9529999999995
+    },
+    {
+      "name": "precision-0.03",
+      "points": 13953,
+      "cores": 6376,
+      "baseline": 4582.8745,
+      "candidateMs": 3092.4002
+    },
+    {
+      "name": "precision-0.12",
+      "points": 11785,
+      "cores": 1206,
+      "baseline": 2297.147100000002,
+      "candidateMs": 1253.5770999999986
+    },
+    {
+      "name": "tolerance-0.001",
+      "points": 2153,
+      "cores": 22,
+      "baseline": 94.04490000000078,
+      "candidateMs": 68.7364000000016
+    },
+    {
+      "name": "tolerance-0.002",
+      "points": 2153,
+      "cores": 22,
+      "baseline": 92.09160000000338,
+      "candidateMs": 56.45890000000145
+    },
+    {
+      "name": "tolerance-0.007",
+      "points": 1726,
+      "cores": 66,
+      "baseline": 63.64539999999761,
+      "candidateMs": 49.91900000000169
+    },
+    {
+      "name": "edit--0.000001",
+      "points": 2153,
+      "cores": 22,
+      "baseline": 90.54119999999966,
+      "candidateMs": 64.92060000000129
+    },
+    {
+      "name": "edit-0.000001",
+      "points": 2153,
+      "cores": 22,
+      "baseline": 80.77319999999963,
+      "candidateMs": 84.88940000000002
+    },
+    {
+      "name": "edit-0.002",
+      "points": 2154,
+      "cores": 22,
+      "baseline": 77.6072000000022,
+      "candidateMs": 58.849600000001374
+    },
+    {
+      "name": "lower-precision",
+      "points": 2734,
+      "cores": 855,
+      "baseline": 137.30980000000272,
+      "candidateMs": 140.27010000000155
+    }
+  ]
+}

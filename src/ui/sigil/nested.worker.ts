@@ -1,5 +1,5 @@
 import { SIGIL_APPEARANCE as A } from './appearance'
-import { compose, IDENTITY, intersectsTile, tileLayout, type PaintDefinition, type PaintPath, type PaintTile, type TileRequest, type TileResponse, type Transform } from './tile-plan'
+import { compose, IDENTITY, intersectsTile, junctionPaths, tileLayout, type PaintDefinition, type PaintPath, type PaintTile, type TileRequest, type TileResponse, type Transform } from './tile-plan'
 
 const host = self as unknown as { onmessage: ((e: MessageEvent<TileRequest | { kind: 'cancel'; id: number }>) => void) | null; postMessage: (m: TileResponse) => void }
 let latest = 0, pending: TileRequest | undefined, running = false
@@ -28,6 +28,7 @@ async function render(job: TileRequest) {
   const defs = new Map(job.plan.definitions.map(d => [d.key, d]))
   const paths = new Map<PaintPath, Path2D>()
   for (const d of job.plan.definitions) for (const p of d.paths) paths.set(p, new Path2D(p.d))
+  const junctions = job.plan.junctions ? junctionPaths(job.plan.junctions, job.view).map(d => new Path2D(d)) : undefined
   const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0 }
   // Canvas supersampling occurs once, directly from the original paths. The
   // two-pixel gutter prevents neighbouring tile edges becoming visible seams.
@@ -94,6 +95,15 @@ async function render(job: TileRequest) {
         if (performance.now() - slice > 6) {
           await yieldTask(); slice = performance.now()
           if (stale()) return
+        }
+      }
+      if (junctions) {
+        const k = layout.ratio * ss
+        ctx.setTransform(k, 0, 0, k, -tile.x * k + gutter, -tile.y * k + gutter)
+        ctx.fillStyle = job.ink
+        for (let i = 0; i < junctions.length; i++) {
+          ctx.globalAlpha = i === 0 ? .55 : .9
+          ctx.fill(junctions[i]); stats.paths++
         }
       }
       out.width = tile.pixelsW; out.height = tile.pixelsH
