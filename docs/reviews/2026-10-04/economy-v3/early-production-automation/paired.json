@@ -1,0 +1,3983 @@
+{
+  "boundary": "Paired unfunded first-chapter diagnostic only. Same loaded geometry, fixed prices, drawing search and decision clock; baseline disables only two actual familiars. Purchase groups exclude configurations, navigation, drawing and human learning time.",
+  "sourceHashes": {
+    "src/core/commands/parse.ts": "cd989d4ae8ddf98a48c16f0185fe1f2a1a4364b027c80345e685dff5319e7f30",
+    "src/core/commands/types.ts": "fa6b59f8d8bf493d758bb0844c8b2c5da375892be249b14daa5d75b306e0ab8d",
+    "src/core/economy/cost.ts": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+    "src/core/economy/game.ts": "485e381e5a581677f63ccc0ab44e3b19e6b8ec9e281e7aa1e712b06736a348e2",
+    "src/core/economy/goals.ts": "f03c9c584ae0d9c1c6b66d45f18e046658c34793f0d581c3f6aec993c9f4e847",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/reset.ts": "4008cb06728083bce85f7dbf4fd5adf7684a8301a6f21acbf9d87b92b30aea3b",
+    "src/core/economy/speedrun.ts": "8ef49bfe245c1eec95a924231d8ce8448b6c00064e954c432d84e704304aeb98",
+    "src/core/economy/state.ts": "7304bd50e8154cbade21afbaa795b0805f802a9c5d260a711580736320e439c1",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/supply.ts": "e73bd3d7b89419ee0d9c8227d48029e201ae2fd1824db9dba551e8c8192e2039",
+    "src/core/economy/types.ts": "5a7f38b9afa316f74d8df122402497d380cf6529cb2a1fb026bd880e656fe601",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "ba9c81bd176b06246c2887830a34ce5331ed59576d7d1608d1f7eed46cc7eedd",
+    "src/core/geometry/facts.ts": "c1940f4df90dc1d234eb05bfa1b29b7c1c456ab117e599f9f17fdccbc52ee122",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "5d47001d7fc0c2d235180e715d704490062caaa7d9beb4b33bfcffc94a4f5b12",
+    "src/core/graph/solve.ts": "472c8e04e0a24f0a0c3607db6a232035260818aa66ff524892cc43e6377bd1e3",
+    "src/core/graph/types.ts": "9e148674924a4966fc1d8b4b8f236b168f656ba0c4cda54177fc712b72513190",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "de5adf70f9a2da380225b99482c3381b12422407c2c6f4a029dd9fa2779846b1",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "4dba7db681dd189d181d3f92862da66b8656e77ad835ebb26c29dde63f5dd59d",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "a7ce187258d93068ea1f686a8bd598046c5b1443410b05fb62b5daf874cb5625",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "daafa484b9acc941994ac9f9d1d536cc759ea26ac5c71a315347bad26e3f572e",
+    "src/core/save/indexed.ts": "e8926f180bcb8eb6dfe6651ac16fcbb6ebd808f2a118e01a7ba8910a38efbb8b",
+    "src/core/save/parts.ts": "314840259332d1854e2b7b34d49ad76a02e828b3f49737f997e25c1f20e80526",
+    "src/core/save/save.ts": "11bb2c4d0db66ff02908b98cb2a53e86c4bdfed74143ec247d1f995c813ca174",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "3e4605f0d204ae5560053ae0f32edf4f5c4f094e50fff43a8881abd7b1d46044",
+    "src/core/sigil/defs.ts": "ccf4e4ea603646fc0e473c7c8a8da7875680084dc60341b8e62e5b85529ccc78",
+    "src/core/sigil/features.ts": "88c134ebda96fd7976a7f11cde91c409deaa95396f84ccbacceefb54e521e1b3",
+    "src/core/sigil/inscription-settle.ts": "7a95be231ac3cce0b2b1709631e4265e45a399eb46fc2ab97f75813d45eff1e4",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "a1efdb6d7fecde782f32861db21d71e1735124d258e09a18ed6175c7f58379c2",
+    "src/core/sigil/ops.ts": "d6c143490a0242981f3787adbfc7d8217a51b2f6345ac321e9810252b90773ab",
+    "src/core/sigil/patterns.ts": "055d2f93d5075f894848df31446fb1e94999d0a0de08de0b11bc30b128453403",
+    "src/core/sigil/resonance.ts": "ae72960b1b83e1df13ead83a6a617c4485f180e8c639abb9a4687fe829c63359",
+    "src/core/sigil/sub-contract.ts": "84e78659a9c8cec62839fa9a28d5c976b7377058be2215be1c23e135aa7e23e7",
+    "src/core/sigil/symmetry-geometry.ts": "de16a2ce80c9a28dac17aad3ca8cee49fe5714354817586b35705624558a7bfa",
+    "src/core/sigil/symmetry-policy.ts": "4388623f5021e3ee5d1be69d315f0d89edd69d5190034f7f1d5d3da868124acf",
+    "src/core/sigil/symmetry.ts": "7eaf680035f1853294699eef9dc020b79ad306c35c09c924733635699c4494d5",
+    "src/core/sigil/types.ts": "440e939623a38f1853020dd5d3e586e3943929e3767ade90189e1776619a59d6",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "src/content/commands.ts": "2e875438c1118a5a10ff9e42c60fffd246ab7ba790930ed2093fcd91dc2fd336",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/guide.ts": "99c64a5d653ae7c211d8e4af16527c52370433e409d83922a33008e1acb274b5",
+    "src/content/index.ts": "0663b35d5b5a2c5f06ebf8080151acd7a85a7216d077357b2586514db4c286af",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/constructs/index.ts": "490f213b7d08f3e367bb6682bb416ba05ad346baab10bd7777c9e04bd3dfd973",
+    "src/content/economy/balance.ts": "626d2a34de09f845bd28f8f0185532dfb7958dc33c578efbbd208b58ef32a8a8",
+    "src/content/economy/chapter2.ts": "61376147008227a3ab99feec34e54b89b6a764db71738badd29276ff66bf4a29",
+    "src/content/economy/chapter3.ts": "f6f62a74bdbddd377443fb4a7e888f13e75042df3777c1af0a8c5a3b697e8ee0",
+    "src/content/economy/chapter4.ts": "fab783190838dea32c391442c6f970bb1e1650655085b2af188c1ae66f9b5623",
+    "src/content/economy/chapter5.ts": "51ececc5f27ba67c44877ed403e2ef80a210e90305a6a0b3ed7ec8e416bf430e",
+    "src/content/economy/chapter6.ts": "75bd266bacb98a1f973a9d6a42384e5ed1dd1e1897b4b54d8eb211d46fdc8232",
+    "src/content/economy/meta.ts": "a21eeaecfdcd3b0a345a5cb6f29f733858b841003359fe735312b6f5e53ce5fe",
+    "src/content/economy/nodes.ts": "19f034879446bc2599d7dbef56be71721f7479635cce7074b70fb24c6e7df709",
+    "src/content/economy/pricing.ts": "0d01a7bbe69239950682a5a761477e50a95dff4a525310fa1e7e5d49e74aa3fb",
+    "src/content/economy/progression.ts": "da426748954948090f6f1f8d8c8473ce2060085aad49cef216b6c107ffa364cd",
+    "src/content/economy/project-prices.ts": "21d17578585f9c94acefbc6bcdacafab32f25669cd22e701ffb05ccd0cde422f",
+    "src/content/economy/projects.ts": "030ad0f47bbf087cdfc1bb4f8046e84e312e1cb23b91f72e3678fd23bfb4e1b3",
+    "src/content/economy/research.ts": "1b1f756c17fe07a34828f0f1f9524ff615b1ae3d986fd40f720398b6688d56da",
+    "src/content/economy/resources.ts": "923bbb01f299ada17641868b8e45703160789acc8dfcc7caa4095c2cbfa2699f",
+    "src/content/economy/upgrades.ts": "d57bd74f367fc7de0f139b91a898762bf4ac4a87fc9229fe2dcead737c5acb3a",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "5bfbeea48175597596959c98ffe3cfa33316c3b4f17e5f8371d8864f86d07dd1",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "8c5220b94f05fd6b3b2573c2954ddb41c04b5ae4b99d3914cb609a75c5155234",
+    "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "877804ca03beeadcfaca6babe69853ce1476d016fd8f0ec24e018b7170c05cfc",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "5d819405e550e2793b407d5bcdb7f7070133ea8645e778e02315ab1dd70fae56",
+    "src/content/primitives/sub.ts": "f98bb383ecd21ec6832af0033881d4e05ba9cee352c6d63ae54203cafd8bf071",
+    "src/content/rules/chapter2.ts": "e654a10e5c36589f87378661d66ac9a546c561f920257081012c4a1d6c5148c2",
+    "src/content/rules/chapter3.ts": "1143d3da74722847f6437795d8632ee5faee4bda69b3458b6ff39dc9ae4621c1",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "7ded7d981a9f04b2d34214dda3c3fdb4419344b8b0451051a3f93c5b8dd27ad0",
+    "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+    "src/content/rules/global.ts": "c78f671df4a54066e9841223c689f9781a479b69e138d1b22c1fbc86dd3ed9ce",
+    "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+    "src/content/testing/albumPresets.ts": "e7638de180c3e2d81d2ef065cad05bdb481eee29f0da674910c1f156f9fcb142",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "tools/simulator/ability-library.ts": "fb6b70bc77d7cc76fdab621d1be546c4a717d6435d6cf2e82ea3a5b85187d567",
+    "tools/simulator/archive-diagnostic.mjs": "bc9226881c723330f8dd3526c576ed142b2f47497adbc374d967bc2f5a352594",
+    "tools/simulator/archive-interrupted.mjs": "6bbda8d79861ea5a8aef67fef054734e83e990668eeb1df06181e5ddb97ad53b",
+    "tools/simulator/benchmark.ts": "431e54b5d8e9be11f0113f60db80ea6cef19417e22b7d6dd0f2af9a666068266",
+    "tools/simulator/calibrate.mjs": "b8319a4feee0abd47dcb3df6cd515720182ef272c1bf3309da05704afe57e8f1",
+    "tools/simulator/ch2-forge-audit.mjs": "41d5e4032915438a47dcce198bab2f63d3c340b64d0a20e3ad3d6003bfbfd9a5",
+    "tools/simulator/compare-pacing.mjs": "acb2506e9cd7e3082d0d6c02376cdb43ec8adbc71cf77e9c2275378810ba3c10",
+    "tools/simulator/compile-prices.mjs": "a06f2742595c69a88c51b1ebc5a4fc0991a716029c62102e14283f50f5bb15b3",
+    "tools/simulator/expert-policy.ts": "be585349b44ab746863dbc379189f74e58d5aebc487fd89d9ca7604053d4e634",
+    "tools/simulator/extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+    "tools/simulator/fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+    "tools/simulator/fast-sub-cache.ts": "10cd9bb0a52d72e4796448b34e61238654408f0861d55f129884accacf326017",
+    "tools/simulator/full-audit.mjs": "e54bede12d49804db1a0add26bfaea1429513f97f424b800dfc08d1ca0d66329",
+    "tools/simulator/geometry-cache.ts": "6cd873432ed7dd07e22af9979eb7b09421bea147cf9f93f9cc083d79a86f1d89",
+    "tools/simulator/graduation-audit.mjs": "8f913bd61eb004925c9fbb11768d786cd81351102b323a17242fab3f86482117",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/growth-preflight.mjs": "babe023e4984c9703cb9a3d68cdb9891f3c1e219e32a32ca8980943f829e39ee",
+    "tools/simulator/growth-search.ts": "2c1b2dd20b5154131483d6add31d1172257f4250e427f046dc95e27ffdad5b56",
+    "tools/simulator/inspect-economy.mjs": "44be2471fa02d2bf77e544a784b9baa76632ae33775598e44dd36130b1c2823f",
+    "tools/simulator/inspect-v3.mjs": "3651d239566f83708fb8cf873f9e641a85633efb061b56fceb81a18e57cbadca",
+    "tools/simulator/inspect.mjs": "2f687123457ee6debd78b2f8140e858ff2126970de664fa825ad7f4f4977e942",
+    "tools/simulator/ley_layouts.ts": "39879f83bbbf5dfc609841531d65f9388908b29329f25d090d487a206199337d",
+    "tools/simulator/loader.mjs": "c6145c1128cfb76dfeb1d83545b584faaf7c96910ba3f1a9b24c0acd750c6178",
+    "tools/simulator/multiplier-audit.mjs": "e46439d9bdf2853fb4151a7ccd55a28293c76dac029c1d022b23b2aab188f1f7",
+    "tools/simulator/nesting-audit.mjs": "514f436bf76433967ac98930af3e1b0e0acfb92e8e85bf56965cdeeb2a4e9e1c",
+    "tools/simulator/pacing-target.ts": "b0b4ef3ab95703dd8e42f954dfa2ff896dcbfc297b9995105e92b56e594b6636",
+    "tools/simulator/pacing-workload.mjs": "1bcedbdb9d4738660e86dc817a78fa0730538bd6c9659471fab734941d4132a6",
+    "tools/simulator/plain-kind-cache.ts": "7e35d77d619b899b3d0f21f875aca918b522c08e6bd4b55b9a0b0e8b547f8098",
+    "tools/simulator/portfolio-check.mjs": "7f010fea6361230d7e354c30a0e1bb0acf753b34f4e185549d7b0ef2a7bb0746",
+    "tools/simulator/price-profile.mjs": "1c770be31dcde2872f37045756573a488fd94f1c477d6d93a371e0205393f55d",
+    "tools/simulator/report.mjs": "ffeb9197f4ff8a14a9d461e805d4716be4210524cc1f7aff8cc3af235c9728da",
+    "tools/simulator/reset-economy-audit.mjs": "3062718d6b0b23bb1df0072c053b5fefb6a4d083115676c512b4ad147fc08d1c",
+    "tools/simulator/reset-frequency.mjs": "30fd2c65c102f24a2e283688ec43d960b9de5f48ce9714a219ce6b0ff0c3ad4a",
+    "tools/simulator/retained-analysis.ts": "12ff38cd79396bd11a50d4b1df6d906e91e580f7e9ef099c427d24cbf2e9975f",
+    "tools/simulator/sim.ts": "daef6312056fa9eac790d136d8ddbe042638033d806a3ecf7be3d38e3bf09c70",
+    "tools/simulator/star-tier-audit.mjs": "9e3629337f4249dcee91fbd23289456c6725c5d679f26aee9d269331fcdd0294",
+    "tools/simulator/strategy.ts": "918754a3049ebb2caab05b112193d45db7445c4a0f76e0663088faf99474d323",
+    "tools/simulator/sub-interaction-audit.mjs": "50ab19f8ed922338185f3f653f0b47010fcfc71d650221cb5605fe01e5d473f9",
+    "tools/simulator/sub-search.ts": "1a0bd4778d0a0ba9b4b00cf9d6c8f583d18b7537856d6158cd9aaba67f843b0c",
+    "tools/simulator/summarize-audit.mjs": "8b3a0cf39d8c725303d37dcaf761590121b8e5a0cfabfdc50ebae1e8f9675772",
+    "tools/simulator/yantra.ts": "9f394b3261219eabdbd7e62f023260521192f140557435d21c41e007efb8ab62",
+    "tools/audits/v3-early-automation.mjs": "c5295c0926d9da7e65bfab60803b5ef3738c170995024e84f3a11129086de261"
+  },
+  "cases": [
+    {
+      "automate": false,
+      "completedFirstChapter": true,
+      "minutes": 21.5,
+      "firstReforgeMinutes": 14.5,
+      "manualPurchaseGroups": 139,
+      "repetitiveProductionGroups": 29,
+      "automatedProductionPurchases": 9,
+      "methods": [
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.hex",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "research",
+          "id": "r.segment",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "research",
+          "id": "r.star",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.ray",
+          "automated": false
+        }
+      ],
+      "purchases": [
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.square",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.splitter",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "research",
+          "id": "r.merger",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.amplifier",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.routing",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 300,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 330,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 360,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 360,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 360,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 390,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 420,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 450,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 480,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 540,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 570,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 630,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 720,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.1",
+          "automated": false
+        },
+        {
+          "t": 720,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 720,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.hex",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.div6",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.dawn",
+          "automated": false
+        },
+        {
+          "t": 870.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 870.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ward",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ink",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.k1",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.insight",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.condense",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ring",
+          "automated": false
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.earth",
+          "automated": true
+        },
+        {
+          "t": 901,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 904,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 910.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 918,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.night",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.fine",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.slot",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.four",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.k2",
+          "automated": false
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 931,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 931,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 960,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ember",
+          "automated": false
+        },
+        {
+          "t": 960,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.twelve",
+          "automated": false
+        },
+        {
+          "t": 960,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 960,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.echo",
+          "automated": false
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.earth",
+          "automated": true
+        },
+        {
+          "t": 963.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 966.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 973,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 980.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 990,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 990,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 990,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 990,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.2",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.div12",
+          "automated": false
+        },
+        {
+          "t": 1021,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1022.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 1025.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1030,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1040.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1066,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "research",
+          "id": "r.segment",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "research",
+          "id": "r.symcap",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.3",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.precision",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.precision",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.precision",
+          "automated": false
+        },
+        {
+          "t": 1113.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1122.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "research",
+          "id": "r.star",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1152.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.ray",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1230,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1249.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.4",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1290,
+          "ward": 2,
+          "method": "lightStar",
+          "id": "s2.lens",
+          "automated": false
+        }
+      ]
+    },
+    {
+      "automate": true,
+      "completedFirstChapter": true,
+      "minutes": 21,
+      "firstReforgeMinutes": 14.5,
+      "manualPurchaseGroups": 127,
+      "repetitiveProductionGroups": 19,
+      "automatedProductionPurchases": 26,
+      "methods": [
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.hex",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "research",
+          "id": "r.segment",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "research",
+          "id": "r.star",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.ray",
+          "automated": false
+        }
+      ],
+      "purchases": [
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 60,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.square",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.splitter",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 90,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "research",
+          "id": "r.merger",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 120,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.amplifier",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 150,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.routing",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 180,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.incircle",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 210,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.rotation",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.echo",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 240,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 270,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 300,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 330,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 360,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 360,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 360,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 390,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 420,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 450,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 480,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 540,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 570,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 630,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 720,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.1",
+          "automated": false
+        },
+        {
+          "t": 720,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.slots",
+          "automated": false
+        },
+        {
+          "t": 720,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 750,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.hex",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.starglow",
+          "automated": false
+        },
+        {
+          "t": 780,
+          "ward": 1,
+          "method": "research",
+          "id": "r.div6",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 810,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 840,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 870,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.dawn",
+          "automated": false
+        },
+        {
+          "t": 870.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 870.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 871,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ward",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ink",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.k1",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.insight",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.condense",
+          "automated": false
+        },
+        {
+          "t": 900,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ring",
+          "automated": false
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 900.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.earth",
+          "automated": true
+        },
+        {
+          "t": 901,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 904,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 907.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 913,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 919.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.night",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.fine",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.slot",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.four",
+          "automated": false
+        },
+        {
+          "t": 930,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.k2",
+          "automated": false
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 930.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 931,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 931,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 950,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 960,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.ember",
+          "automated": false
+        },
+        {
+          "t": 960,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.twelve",
+          "automated": false
+        },
+        {
+          "t": 960,
+          "ward": 1,
+          "method": "lightStar",
+          "id": "s.echo",
+          "automated": false
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.ampT",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.fire",
+          "automated": true
+        },
+        {
+          "t": 960.5,
+          "ward": 1,
+          "method": "buyUpgradeN",
+          "id": "u.aff.earth",
+          "automated": true
+        },
+        {
+          "t": 963,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 966,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 969,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 975,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 982,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 990,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 990,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 990,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.earth",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.2",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.anchor",
+          "automated": false
+        },
+        {
+          "t": 1020,
+          "ward": 1,
+          "method": "research",
+          "id": "r.div12",
+          "automated": false
+        },
+        {
+          "t": 1020.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 1022,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1023,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.capacity",
+          "automated": true
+        },
+        {
+          "t": 1025.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 1028.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1030,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 1033.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1037,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 1042,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1050,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1062,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "research",
+          "id": "r.segment",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "research",
+          "id": "r.symcap",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1080,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.water",
+          "automated": false
+        },
+        {
+          "t": 1102.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.3",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.precision",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.precision",
+          "automated": false
+        },
+        {
+          "t": 1110,
+          "ward": 1,
+          "method": "research",
+          "id": "r.precision",
+          "automated": false
+        },
+        {
+          "t": 1111,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 1113,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 1116,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1121,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 1126.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 1133.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": true
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "research",
+          "id": "r.star",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1140,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1152.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": true
+        },
+        {
+          "t": 1168,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.ray",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.insight",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ink",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.ampT",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.wind",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1170,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.junction",
+          "automated": false
+        },
+        {
+          "t": 1228.5,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.condense",
+          "automated": true
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "research",
+          "id": "r.course.1.4",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "buyUpgrade",
+          "id": "u.aff.fire",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 1,
+          "method": "research",
+          "id": "r.d.lead",
+          "automated": false
+        },
+        {
+          "t": 1260,
+          "ward": 2,
+          "method": "lightStar",
+          "id": "s2.lens",
+          "automated": false
+        }
+      ]
+    }
+  ]
+}
