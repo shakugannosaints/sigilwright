@@ -11,6 +11,8 @@ describe('1.1.0 release announcement', () => {
     const visibleText = html.replace(/<[^>]*>/g, '')
     expect(visibleText).toContain(RELEASE_110.intro)
     expect(html).toContain(RELEASE_110.notice)
+    expect(html).toContain(RELEASE_110.saveWarning)
+    expect(html.indexOf(RELEASE_110.saveWarning)).toBeLessThan(html.indexOf('省流版'))
     expect(html.indexOf(RELEASE_110.notice)).toBeLessThan(html.indexOf('省流版'))
     expect(html.indexOf('省流版')).toBeLessThan(html.indexOf('性能与存档'))
     expect(html).toContain('1 / 5')
@@ -23,6 +25,7 @@ describe('1.1.0 release announcement', () => {
       const text = readFileSync(path, 'utf8')
       expect(text).toContain(RELEASE_110.intro)
       expect(text).toContain(RELEASE_110.notice)
+      expect(text).toContain(RELEASE_110.saveWarning)
       expect(text).toContain(RELEASE_110.saveNote)
       for (const section of RELEASE_110.sections) {
         expect(text).toContain(`### ${section.title}`)

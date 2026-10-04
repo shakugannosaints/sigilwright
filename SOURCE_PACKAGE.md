@@ -10,6 +10,12 @@
 
 分享构建脚本 scripts/manus-game-sharing/build.mjs 使用 https://sigilwright.manus.game 生成分享元数据；pnpm build 只生成本地产物，不执行部署。
 
+## 部署源码同步包
+
+部署服务器已有资源与依赖时，使用 `sigilwright-1.1.0-source-sync-<提交号>.zip`。同步包根目录直接对应项目根目录，包含 `src` 中的源码、`scripts`、根目录构建配置及 `docs/releases` 公告，不包含历史审计数据、测试、开发工具、字体、音频、图片、依赖或构建产物。包内文件均来自注明的 Git 提交，并附 SHA-256 校验文件。
+
+将文件覆盖到原项目根目录，保留服务器已有的 `public`、`assets`、`src/ui/styles/fonts`、`node_modules` 和其他未包含的文件；不要删除原项目后把同步包当作独立项目使用。依赖配置有变化时由服务器按锁文件安装，然后重新构建。本包不包含运行资源，不能独立部署到空目录。
+
 ## 开发与构建
 
 使用支持 Vite 8 的 Node.js（20.19+ 或 22.12+）与 pnpm 10.18.0。项目采用 TypeScript、React 与 Vite。
