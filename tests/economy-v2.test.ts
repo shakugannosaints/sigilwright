@@ -364,6 +364,19 @@ describe('economy version 2', () => {
     expect(forecast.recoverySeconds).toBeLessThan(900)
     expect(serialize(g.state)).toBe(before)
   })
+  it('identifies an absent material supply instead of treating its recovery as idle waiting', () => {
+    const g = production(); g.state.ward = 2; g.state.stars = ['s2.gate']
+    g.state.research.push('r.fusion'); g.state.upgrades['u.magma'] = 50
+    g.state.run.manaTotal = new Decimal('1e40'); g.invalidate(); g.rate('mana')
+    const before = serialize(g.state), forecast = g.prestigePreview('ascend')
+    expect(forecast.recoverySeconds).toBe(Infinity)
+    expect(g.recoveryMissingIncome('ascend')).toContain('magma')
+    const returned = g.recoveryMissingIncome('ascend'); returned.length = 0
+    expect(g.recoveryMissingIncome('ascend')).toContain('magma')
+    expect(serialize(g.state)).toBe(before)
+    g.state.upgrades['u.magma'] = 0; g.invalidate()
+    expect(g.recoveryMissingIncome('ascend')).toEqual([])
+  })
   it('delivers aether through an amplifier even below the four-element floating-point scale', () => {
     const g = new Game(); g.state.upgrades['u.law.force'] = 1000; g.invalidate()
     const a = { kind: 'amplifier', m: 3, T: 100 } as unknown as import('../src/core/sigil/types').SigilAnalysis

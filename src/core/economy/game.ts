@@ -64,7 +64,7 @@ export class Game {
   private cacheWeight = 0
   private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis }
   private automating = false
-  private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number }>()
+  private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number; missing?: string[] }>()
   private investmentForecasts = new Map<string, { flow: FlowSolution; rates: Record<string, Decimal> }>()
   private supplyForecasts = new Map<string, { stats: StatSheet; designs: string; rates: Record<string, Decimal> }>()
   private supplyPlanForecasts = new WeakMap<SupplyPlan, { stats: StatSheet; designs: string; rates: Record<string, Decimal> }>()
@@ -1188,8 +1188,20 @@ export class Game {
       if (dt <= 0) break
       g.tick(dt); seconds += dt
     }
-    this.recoveryForecasts.set(layer, { stats, flow, key, seconds: Infinity })
+    // A fixed build may lack a channel needed to rebuild an old multiplier.
+    // Report that actionable supply gap rather than implying more idle time
+    // can restore it. Prestige currencies have their own settlement paths.
+    const missing = [...new Set(upgrades.filter(([id, level]) => (g.state.upgrades[id] ?? 0) < level)
+      .map(([id]) => R.upgrades.must(id).currency)
+      .filter(currency => !['stardust', 'crown', 'seal'].includes(currency) && g.rate(currency).lte(0)))].sort()
+    this.recoveryForecasts.set(layer, { stats, flow, key, seconds: Infinity, missing })
     return Infinity
+  }
+
+  /** Supply gaps from the last forecast for the same economy and drawings. */
+  recoveryMissingIncome(layer: ResetLayer): string[] {
+    const cached = this.recoveryForecasts.get(layer)
+    return cached?.stats === this.stats && cached.flow === this.flow ? [...(cached.missing ?? [])] : []
   }
 
   /** Shared preview for UI, player buttons and reset policies. */

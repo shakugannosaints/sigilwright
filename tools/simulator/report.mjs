@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto'
 import { basename, resolve } from 'node:path'
 import Decimal from 'break_eternity.js'
 import { pacingWorkload } from './pacing-workload.mjs'
+import { interfaceWorkload } from '../audits/v3-interface-workload.mjs'
+import { simulationLoader } from './loader.mjs'
 
 const [output, ...inputs] = process.argv.slice(2)
 if (!output || inputs.length < 3) throw new Error('node tools/simulator/report.mjs <output-directory> <ordinary.json> <skilled.json> <extreme.json> [fine.json]')
@@ -123,6 +125,13 @@ const windowStats = (times, seconds) => skilled.chapters.map(c => {
 })
 const slidingWindows = { growth10m: windowStats(valuable, 600), opportunity30m: windowStats(opportunities, 1800), capability4h: windowStats((skilled.capabilities ?? []).map(p => p.t).sort((a,b)=>a-b), 14400) }
 const workload = pacingWorkload(skilled)
+const interfaceServer = await simulationLoader()
+let interfaceEstimate
+try {
+  await interfaceServer.ssrLoadModule('/src/content/index.ts')
+  const { R } = await interfaceServer.ssrLoadModule('/src/core/registry/index.ts')
+  interfaceEstimate = interfaceWorkload(skilled, Object.fromEntries(R.stars.all().map(s => [s.id, s.sky ?? 'I'])))
+} finally { await interfaceServer.close() }
 check('手动负担包含重置分类', workload.configurationsRecorded && workload.resetsClassified, workload.completeness)
 check('没有六十分钟成长与优化同时空白', Math.max(0, ...emptyGaps) <= 3600, { maximum: Math.max(0, ...emptyGaps), meaningfulConfigurations: meaningfulConfigurations.length })
 check('有价值购买的最长间隔 ≤60 分钟', valuable.length > 0 && Math.max(0, ...valuableGaps) <= 3600, { median: quantile(valuableGaps, .5), p95: quantile(valuableGaps, .95), maximum: Math.max(0, ...valuableGaps) })
@@ -137,7 +146,7 @@ const summary = { generatedAt: new Date().toISOString(), durationPolicy: 'refere
   recovery: { total: unities.length, observed: recoveries.length, overlapping: unities.filter(r => r.overlappingCycles).length, missing: unities.filter(r => r.recovery === undefined).length,
     median: quantile(recoveries.map(r => r.recovery), .5), p95: quantile(recoveries.map(r => r.recovery), .95), max: Math.max(0, ...recoveries.map(r => r.recovery)),
     fractionsMedian: quantile(fractions, .5), fractionsP95: quantile(fractions, .95), fractionsMax: Math.max(0, ...fractions) },
-  cycles, cadence: { valuable: valuable.length, valuableGaps, configurations: (skilled.configurations ?? []).length, meaningfulConfigurations: meaningfulConfigurations.length, capabilities: (skilled.capabilities ?? []).length, changeGaps, emptyGaps, slidingWindows, workload },
+  cycles, cadence: { valuable: valuable.length, valuableGaps, configurations: (skilled.configurations ?? []).length, meaningfulConfigurations: meaningfulConfigurations.length, capabilities: (skilled.capabilities ?? []).length, changeGaps, emptyGaps, slidingWindows, workload, interfaceEstimate },
   bottlenecks, unusedMechanisms: unique.map(({ data: r }) => ({ cohort: r.cohort, mechanisms: r.unavailableMechanisms })), policySummary, comparisons }
 writeFileSync(`${out}/data/acceptance.json`, JSON.stringify(summary, null, 2))
 for (const { path, data: r } of [...runs, ...policyRuns]) writeFileSync(`${out}/data/${basename(path)}.gz`, gzipSync(JSON.stringify(r), { level: 9 }))
@@ -179,6 +188,7 @@ const lines = [
   `手动操作组的五分钟窗口：中位 ${workload.windows.fiveMinutes.median}、P95 ${workload.windows.fiveMinutes.p95}、最高 ${workload.windows.fiveMinutes.maximum}；三十分钟最高 ${workload.windows.thirtyMinutes.maximum}。逐章平均、章入口五分钟与最忙区间保存在 cadence.workload，需结合界面检查这些操作是否易理解、可批量完成。自动购买不算手动负担。`, '',
   ...unique.map(({ data: r }) => `${r.cohort} 操作模型：${JSON.stringify(r.operationCounts)}。`), '',
   `计数包含策略提交的构筑与地脉变化、按同一时刻同一货币合并的手动购买组及手动重置；手动重置 ${workload.resets.manual} 次，自动重置 ${workload.resets.automatic} 次，缺少分类 ${workload.resets.unclassified} 次。统计完整性：${workload.completeness}。候选构筑搜索调用不算玩家绘图动作，自动购买级数独立报告；这是操作模型，不是实测真人点击数。`, '',
+  `现有批量按钮的并列估算：升级按实际按钮分开、同一时刻同一星图使用「全部点亮」，五分钟最高 ${interfaceEstimate.windows.fiveMinutes.maximum} 组。原始事件全部保留；没有重放交错资金顺序，也不包含导航、绘图分钟和首次自动化配置，不能作为人类点击上下界。逐章入口与平均负担保存在 cadence.interfaceEstimate。`, '',
   '## 等待与未采用机制', '',
   '| 最长有效购买间隔（分钟） | 区间（小时） | 接下来实际购买 |', '|---:|---|---|',
   ...bottlenecks.slice(0, 8).map(b => `| ${(b.seconds / 60).toFixed(2)} | ${b.from.toFixed(2)}–${b.to.toFixed(2)} | ${b.next.map(p => `${p.id}${p.level ? ` Lv ${p.level}` : ''}`).join('、')} |`), '',

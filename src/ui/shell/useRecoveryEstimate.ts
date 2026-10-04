@@ -5,7 +5,7 @@ import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { useCurveScores } from '../stars/useCurveScores'
 
 interface Desired { stats: Game['stats']; flow: Game['flow']; key: string }
-interface Estimate extends Desired { seconds: number }
+interface Estimate extends Desired { seconds: number; missing: string[] }
 const caches = new WeakMap<Game, Map<ResetLayer, Estimate>>()
 
 /** Exact live gains stay on the main thread. The isolated rebuilding simulation is only a display estimate. */
@@ -42,13 +42,13 @@ export function useRecoveryEstimate(g: Game, layer: ResetLayer) {
     state.busy = true
     const id = ++state.seq
     const fail = () => { if (state.seq !== id) return; clearTimeout(state.timer); state.worker?.terminate(); state.worker = undefined; state.busy = false; setError(true) }
-    const complete = (seconds: number) => {
+    const complete = (seconds: number, missing: string[] = []) => {
       if (state.seq !== id) return
       clearTimeout(state.timer); state.busy = false
       const now = latest.current
       // A payout bucket may advance during a long forecast. Keep it visibly updating;
       // a geometry/economy edit, however, must never publish a forecast for the old state.
-      if (now?.stats === want.stats && now.flow === want.flow) cache!.set(layer, { ...want, seconds })
+      if (now?.stats === want.stats && now.flow === want.flow) cache!.set(layer, { ...want, seconds, missing })
       refresh()
       state.timer = setTimeout(() => submit.current(), 200)
     }
@@ -58,7 +58,7 @@ export function useRecoveryEstimate(g: Game, layer: ResetLayer) {
         state.worker.onmessage = ({ data }) => {
           if (data.id !== id || state.seq !== id) return
           if (data.error || typeof data.seconds !== 'number') fail()
-          else complete(data.seconds)
+          else complete(data.seconds, Array.isArray(data.missing) ? data.missing.filter((id: unknown) => typeof id === 'string') : [])
         }
         state.worker.onerror = fail
         state.timer = setTimeout(fail, 30000)
@@ -66,7 +66,7 @@ export function useRecoveryEstimate(g: Game, layer: ResetLayer) {
       } catch { fail() }
     } else {
       state.timer = setTimeout(() => {
-        try { complete(g.prestigePreview(layer).recoverySeconds) } catch { fail() }
+        try { complete(g.prestigePreview(layer).recoverySeconds, g.recoveryMissingIncome(layer)) } catch { fail() }
       }, 0)
     }
   }
@@ -75,5 +75,5 @@ export function useRecoveryEstimate(g: Game, layer: ResetLayer) {
     work.current.timer = setTimeout(() => submit.current(), 80)
     return () => { if (!work.current.busy) clearTimeout(work.current.timer) }
   }, [desired, pending, error, attempt, g, layer])
-  return { preview, seconds: cached?.seconds, pending, error: error || curves.error, retry: () => { curves.retry(); retry(); setError(false) } }
+  return { preview, seconds: cached?.seconds, missing: cached?.missing ?? [], pending, error: error || curves.error, retry: () => { curves.retry(); retry(); setError(false) } }
 }

@@ -20,11 +20,14 @@ export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
   const current = upgrade?.mods(level).find(m => m.stat === next?.stat && m.op === 'mul')
   const multiplier = p.multiplier.eq(1) && next ? modValue(next).div(current ? modValue(current) : 1) : p.multiplier
   const effect = p.multiplier.eq(1) && next ? ` · ${t(R.stats.get(next.stat)?.nameKey ?? next.stat)}` : ''
+  const recovery = estimate.error ? t('prestige.recovery.error') : estimate.pending ? t('prestige.recovery.calculating')
+    : estimate.seconds !== undefined && Number.isFinite(estimate.seconds) ? t('prestige.recovery', { t: fmtDuration(estimate.seconds * 1000) })
+      : estimate.missing.length ? t('prestige.recovery.supply', { resources: estimate.missing.map(id => t(R.resources.get(id)?.nameKey ?? id)).join('、') })
+        : game.rate('mana').lte(0) ? t('prestige.recovery.noMana') : t('prestige.recovery.pending')
   return <div className="rf-forecast dim">
     {p.rebuilding ? <div>{t('prestige.rebuild', { cost: fmt(p.targetCost, nf) })}</div> : p.target && <div>{t('prestige.target', { name: p.targets.map(id => t(R.upgrades.get(id)?.nameKey ?? id)).join(' + '), cost: fmt(p.targetCost, nf), m: fmtMul(multiplier) })}{effect}</div>}
     <div>{t('prestige.affordable', { n: p.affordable.length })} · {t('prestige.kept', { n: p.keptStars, r: p.researchKept })}</div>
-    <div>{estimate.seconds !== undefined && Number.isFinite(estimate.seconds) ? t('prestige.recovery', { t: fmtDuration(estimate.seconds * 1000) }) : t('prestige.recovery.pending')}<Help>{t('prestige.recovery.help')}</Help></div>
-    {estimate.pending && <div role="status">{t('analysis.updating')}</div>}
+    <div role={estimate.pending ? 'status' : undefined}>{recovery}<Help>{t('prestige.recovery.help')}</Help></div>
     {estimate.error && <button className="btn sm" onClick={estimate.retry}>{t('analysis.retry')}</button>}
   </div>
 }

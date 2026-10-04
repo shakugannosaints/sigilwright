@@ -223,7 +223,11 @@ try {
       const before = growth ? this.rate('mana') : null
       const oldLevel = isUpgrade ? this.state.upgrades[args[0]] ?? 0 : this.researchLevel(args[0])
       const previousConfiguration=method==='setBlueprint'?blueprintMeaning(this.state.blueprint):method==='setLey'?JSON.stringify(this.state.ley):undefined
+      // Automatic supply can enter and leave a real mana phase between two
+      // policy decisions. Retain that actual build for same-build reset audits.
+      if (previousConfiguration !== undefined) rememberManaBuild(this)
       const result = original.apply(this, args)
+      if (previousConfiguration !== undefined) rememberManaBuild(this)
       if(previousConfiguration!==undefined && previousConfiguration!==(method==='setBlueprint'?blueprintMeaning(this.state.blueprint):JSON.stringify(this.state.ley))){
         if(this.automating){automaticConfiguration=true;operationCounts.automaticSupplyChanges++}else manualConfiguration=true
       }

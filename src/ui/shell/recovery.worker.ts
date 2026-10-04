@@ -7,6 +7,7 @@ self.onmessage = ({ data }: MessageEvent<{ id: number; snapshot: string; layer: 
   try {
     const g = new Game(deserialize(data.snapshot))
     for (const score of data.scores) g.rememberCurveScore(score)
-    self.postMessage({ id: data.id, seconds: g.prestigePreview(data.layer).recoverySeconds })
+    const seconds = g.prestigePreview(data.layer).recoverySeconds
+    self.postMessage({ id: data.id, seconds, missing: g.recoveryMissingIncome(data.layer) })
   } catch (error) { self.postMessage({ id: data.id, error: String(error) }) }
 }
