@@ -1907,6 +1907,8 @@
  "auto.protect": "积攒目标",
  "auto.protect.pinned": "跟随已追踪研究",
  "prestige.target": "目标：{name} · {cost} · {m}",
+ "prestige.nextStar": "下一星位：{name} · {cost} 星尘",
+ "prestige.chartHint": "星位提供持续增益与使魔授权",
  "prestige.affordable": "结算后可选 {n} 项升级",
  "prestige.kept": "保留 {n} 颗星位及 {r} 项研究",
  "prestige.recovery": "预计恢复产量：{t}",

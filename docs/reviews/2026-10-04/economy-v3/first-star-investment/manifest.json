@@ -1,0 +1,38 @@
+{
+  "boundary": "Native display-only check at an actual unfunded first-reforge save. No reset, grant, drawing, price or economy mutation in these screenshots; confirmation remains open. Desktop only. Not full campaign pacing acceptance.",
+  "hours": 0.24166666666666667,
+  "previewGain": "35",
+  "nextStar": "s.dawn",
+  "nextCost": "1",
+  "targetUpgradeVisible": false,
+  "input": "../reset-target-observation/native-input.txt.gz",
+  "inputGzipSha256": "524d29690b99dcf10c33704ecfe5089215d08fc733f27c48c6160a80f1ac4bc5",
+  "files": [
+    {
+      "file": "native-star-investment.png",
+      "bytes": 60781,
+      "sha256": "523699b15b72412ddb1b300c0b40c9720212e56a8abf8b2aa368a22ff64a6340"
+    },
+    {
+      "file": "native-star-investment.txt",
+      "bytes": 1521,
+      "sha256": "065df3019e87906207f9e95c135c82239f5d4e2d89886970ed5c6fa14c7ba38a"
+    },
+    {
+      "file": "native-star-investment-dialog.png",
+      "bytes": 33328,
+      "sha256": "1461425a6b6bba59eb9b61041c8198c521f5689bbed24c4a23bfa9ac59db1aab"
+    },
+    {
+      "file": "native-star-investment-dialog.txt",
+      "bytes": 2898,
+      "sha256": "ffb0e0a9696bdafbaf69f4c12793ca41690278da83b2b06303cbd32a1e946764"
+    }
+  ],
+  "sources": {
+    "src/ui/shell/PrestigeForecast.tsx": "3c82379f9784e69040fff80c7ed13890d9ce0eddc97364c78b0ec1ddae150d38",
+    "src/ui/shell/prestige-investment.ts": "aa13c6c9c2f9530d0eccb35e106bf94272ac91b3a601b767eb32e597f1bce233",
+    "src/i18n/zh-CN.json": "da9bee930a3a97a7b386e679fa4ac03ea2e589d86b6f2ed690f76671e5cfae2a",
+    "tests/prestige-investment.test.ts": "cb5f74c4f18acfc94dd2419ac7534f77f671bcbb7fd996e5ee80e6cf5150c989"
+  }
+}

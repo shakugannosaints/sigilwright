@@ -1,0 +1,92 @@
+- navigation:
+  - button "第 1 章检查点"
+  - button "第 2 章检查点"
+  - button "第 3 章检查点"
+  - button "第 4 章检查点"
+  - button "第 5 章检查点"
+  - button "第 6 章检查点"
+  - button "晋级 2 前"
+  - button "晋级 3 前"
+  - button "晋级 4 前"
+  - button "晋级 5 前"
+  - button "晋级 6 前"
+  - button "首次重铸前"
+  - button "首次升阶前"
+  - button "首次归一前"
+  - button "重置与星图"
+  - button "成长与自动化"
+  - button "作品验收"
+  - button "阶段工程与队列"
+  - button "验收：研修奖励预览"
+  - button "验收：准备复原状态"
+  - button "推进 60 秒"
+  - button "推进 30 分钟"
+  - button "购买就绪研究"
+- status: 第 1 章 · 0.24166666666666667 小时 · 经济 v3 · 存档 6 · 归一 0 次 · 法力/秒 28921673.937737383 · 玄质/秒 0
+- generic "远方星座"
+- generic: Astra · I
+- generic: 第一星座
+- generic: 星
+- text: "0"
+- button "全部点亮" [disabled]:
+  - text: 全部点亮
+- generic: 重铸
+- button "重铸 · ?": "?"
+- generic: 重铸前累计魔力
+- generic: 魔
+- text: 12.5B
+- generic: 累计 13B 魔力时再得 1 星尘
+- text: 星尘/分 2.4 · 峰值 2.4
+- generic: 上升中
+- button "重铸时机 · ?": "?"
+- generic: 可得星尘
+- generic: 星
+- text: "+35"
+- button "重铸"
+- generic: 下一星位：启明 · 1 星尘
+- generic: 星位提供持续增益与使魔授权 · 保留 0 颗星位及 13 项研究
+- text: 预计恢复产量：1 秒
+- button "?"
+- dialog "重铸":
+  - generic: 重铸
+  - button "关闭":
+  - paragraph:
+    - text: 获得 35
+    - button "查看星尘的解释" [active]: 星尘
+    - text: 。 保留：
+    - button "查看阵图的解释": 阵图
+    - text: 与
+    - button "查看蓝图的解释": 蓝图
+    - text: 、研究、
+    - button "查看阵律的解释": 阵律
+    - text: 、
+    - button "查看星位的解释": 星位
+    - text: 、
+    - button "查看星尘的解释": 星尘
+    - text: 、
+    - button "查看冕晶的解释": 冕晶
+    - text: 、
+    - button "查看律印的解释": 律印
+    - text: 、
+    - button "查看星炉的解释": 星炉
+    - text: 、
+    - button "查看玄质的解释": 玄质
+    - text: 与
+    - button "查看玄质的解释": 玄质
+    - text: 升级、
+    - button "查看改写的解释": 改写
+    - text: 。 重新积累：
+    - button "查看魔力的解释": 魔力
+    - text: 、基础与
+    - button "查看熔合元素的解释": 熔合元素
+    - text: 、
+    - button "查看灵感的解释": 灵感
+    - text: 和常规
+    - button "查看工坊的解释": 工坊
+    - text: 升级。
+  - generic: 下一星位：启明 · 1 星尘
+  - generic: 星位提供持续增益与使魔授权 · 保留 0 颗星位及 13 项研究
+  - text: 预计恢复产量：1 秒
+  - button "?"
+  - button "返回"
+  - button "重铸"

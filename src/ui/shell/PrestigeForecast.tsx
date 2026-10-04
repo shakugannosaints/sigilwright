@@ -7,11 +7,13 @@ import { useUI } from '../store'
 import { Help } from '../kit/Tip'
 import { modValue } from '../../core/stats/stats'
 import { useRecoveryEstimate } from './useRecoveryEstimate'
+import { previewInvestment } from './prestige-investment'
 
 /** Shared live explanation beside buttons and inside their confirmation. */
 export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
   const nf = useUI(s => s.settings.numberFormat), estimate = useRecoveryEstimate(game, layer), p = estimate.preview
   if (!p) return <div className="rf-forecast dim" role="status">{t('analysis.updating')}{estimate.error && <button className="btn sm" onClick={estimate.retry}>{t('analysis.retry')}</button>}</div>
+  const investment = previewInvestment(game, p)
   // Resource growth has its own contribution; a production-only ratio would
   // misleadingly label a crown/dust/aether investment as ×1.
   const upgrade = p.target ? R.upgrades.get(p.target) : undefined
@@ -25,8 +27,9 @@ export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
       : estimate.missing.length ? t('prestige.recovery.supply', { resources: estimate.missing.map(id => t(R.resources.get(id)?.nameKey ?? id)).join('、') })
         : game.rate('mana').lte(0) ? t('prestige.recovery.noMana') : t('prestige.recovery.pending')
   return <div className="rf-forecast dim">
-    {p.rebuilding ? <div>{t('prestige.rebuild', { cost: fmt(p.targetCost, nf) })}</div> : p.target && <div>{t('prestige.target', { name: p.targets.map(id => t(R.upgrades.get(id)?.nameKey ?? id)).join(' + '), cost: fmt(p.targetCost, nf), m: fmtMul(multiplier) })}{effect}</div>}
-    <div>{t('prestige.affordable', { n: p.affordable.length })} · {t('prestige.kept', { n: p.keptStars, r: p.researchKept })}</div>
+    {p.rebuilding ? <div>{t('prestige.rebuild', { cost: fmt(p.targetCost, nf) })}</div> : investment.targetVisible && <div>{t('prestige.target', { name: p.targets.map(id => t(R.upgrades.get(id)?.nameKey ?? id)).join(' + '), cost: fmt(p.targetCost, nf), m: fmtMul(multiplier) })}{effect}</div>}
+    {investment.star && investment.starCost && <div className={investment.starFunded ? 'gold' : undefined}>{t('prestige.nextStar', { name: t(investment.star.nameKey), cost: fmt(investment.starCost, nf) })}</div>}
+    <div>{investment.affordable.length || !investment.star ? t('prestige.affordable', { n: investment.affordable.length }) : t('prestige.chartHint')} · {t('prestige.kept', { n: p.keptStars, r: p.researchKept })}</div>
     <div role={estimate.pending ? 'status' : undefined}>{recovery}<Help>{t('prestige.recovery.help')}</Help></div>
     {estimate.error && <button className="btn sm" onClick={estimate.retry}>{t('analysis.retry')}</button>}
   </div>
