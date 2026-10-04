@@ -103,8 +103,6 @@ const bottlenecks = valuableGaps.map((seconds, i) => ({ seconds, from: valuable[
   next: valuableRows.filter(p => p.t === valuable[i + 1]).map(p => ({ id: p.id, ward: p.ward, level: p.level, cost: p.cost })) }))
   .sort((a, b) => b.seconds - a.seconds).slice(0, 12)
 const manualConfigurations=(skilled.configurations??[]).filter(p=>!p.automated)
-const changes = [...new Set([...manualConfigurations, ...(skilled.capabilities ?? [])].map(p => p.t))].sort((a, b) => a - b)
-const changeGaps = changes.slice(1).map((t, i) => t - changes[i])
 // Report every one-minute sliding window, including chapter entry/exit. Small
 // routing weight changes and repeated restoration do not count as new content.
 const meaningfulConfigurations = manualConfigurations.filter((row, i, all) => {
@@ -114,6 +112,7 @@ const meaningfulConfigurations = manualConfigurations.filter((row, i, all) => {
 })
 const opportunities = [...new Set([...meaningfulConfigurations, ...(skilled.capabilities ?? [])].map(p => p.t))].sort((a, b) => a - b)
 const inclusiveGaps = times => { const bounds = [0, ...times, skilled.hours * 3600]; return bounds.slice(1).map((t, i) => t - bounds[i]) }
+const changeGaps = inclusiveGaps(opportunities)
 const emptyGaps = inclusiveGaps([...new Set([...valuable, ...opportunities])].sort((a,b) => a-b))
 const windowStats = (times, seconds) => skilled.chapters.map(c => {
   let windows = 0, occupied = 0, cursor = 0
@@ -135,7 +134,8 @@ try {
 check('手动负担包含重置分类', workload.configurationsRecorded && workload.resetsClassified, workload.completeness)
 check('没有六十分钟成长与优化同时空白', Math.max(0, ...emptyGaps) <= 3600, { maximum: Math.max(0, ...emptyGaps), meaningfulConfigurations: meaningfulConfigurations.length })
 check('有价值购买的最长间隔 ≤60 分钟', valuable.length > 0 && Math.max(0, ...valuableGaps) <= 3600, { median: quantile(valuableGaps, .5), p95: quantile(valuableGaps, .95), maximum: Math.max(0, ...valuableGaps) })
-check('构筑配置或能力变化的最长间隔 ≤4 小时', changes.length > 0 && Math.max(0, ...changeGaps) <= 14400, { changes: changes.length, maximum: Math.max(0, ...changeGaps) })
+check('有意义构筑配置或能力变化的最长间隔 ≤4 小时', opportunities.length > 0 && Math.max(0, ...changeGaps) <= 14400,
+  { changes: opportunities.length, maximum: Math.max(0, ...changeGaps), includesCampaignEntryAndExit: true })
 const forcePurchases = (skilled.growthPurchases ?? []).filter(p => p.id === 'u.law.force' && p.level === p.oldLevel + 1 && new Decimal(p.before).gt(0))
 check('同构筑永久生产档位 ×3–10', forcePurchases.length > 0 && forcePurchases.every(p => new Decimal(p.ratio).gte(3) && new Decimal(p.ratio).lte(10)), { purchases: forcePurchases.length, min: Math.min(...forcePurchases.map(p => Number(p.ratio))), max: Math.max(...forcePurchases.map(p => Number(p.ratio))) })
 check('第五章实际购买地镜及线路', skilled.purchases.some(p => p.id === 'rw.lens' && p.ward === 5) && skilled.purchases.some(p => p.id === 'rw.lines' && p.ward === 5), skilled.purchases.filter(p => ['rw.lens', 'rw.lines'].includes(p.id)).map(p => ({ id: p.id, hours: p.t / 3600, ward: p.ward, level: p.level })))
