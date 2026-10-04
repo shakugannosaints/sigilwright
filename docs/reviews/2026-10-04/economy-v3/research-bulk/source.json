@@ -1,0 +1,17 @@
+{
+  "commit": "7b325e4cb4008e42c08480f763366c3d8b389ee9",
+  "featureCommit": "262065a",
+  "tests": 22,
+  "typecheck": "passed",
+  "checkpoint": {
+    "path": "checkpoint.txt.gz",
+    "sha256": "3fe56b2fc8bd68f60e5a83c75d58c722236b2b2cdf62e2377e94c5e35d76774a",
+    "boundary": "Actual J training checkpoint at 0.375 hours. Sixty seconds advanced in memory-only UI fixture; no injected resources. Separate from the fixed-II checkpoint, whose serialized state is not identical."
+  },
+  "sourceHashes": {
+    "src/core/economy/game.ts": "062c85b3b6399da67b8b2ed38a7c7c7199af8f0093636caf48364a90ea3ff9f1",
+    "src/ui/codex/Codex.tsx": "f3d0c64c296664838242c19ee514e00f895a1f1f3a5f27e65c6ed2e59a271e6b",
+    "src/i18n/zh-CN.json": "23d16d901940ad7c5c3d9b1428e8e1cc5acbbfb77be390feb4280c87b1a65aa7",
+    "tests/research-bulk.test.ts": "52cd9f0aacc4ee6804f495c33c27a1c47676ed7519279dd17443b851cbe643be"
+  }
+}

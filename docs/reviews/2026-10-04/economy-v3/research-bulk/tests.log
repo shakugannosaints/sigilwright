@@ -1,0 +1,14 @@
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+······················
+
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
+   Start at  17:40:45
+   Duration  1.17s (transform 77%, import 15%, tests 7%, worker 1%)
+
+  Transform  transforming modules took 2.10s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
