@@ -1,0 +1,1262 @@
+{
+  "finalProfiles": [
+    {
+      "shapes": 755,
+      "active": 547,
+      "capacity": 8,
+      "precision": 0.08,
+      "points": 7670,
+      "linePoints": [
+        [
+          "core.tri",
+          0
+        ],
+        [
+          "core.itri",
+          0
+        ],
+        [
+          "core.interstice",
+          3706
+        ],
+        [
+          "st.circum",
+          0
+        ],
+        [
+          "st.incircle",
+          0
+        ],
+        [
+          "st.echo",
+          0
+        ],
+        [
+          "st.starglow",
+          0
+        ],
+        [
+          "st.chain",
+          0
+        ],
+        [
+          "st.harmony",
+          0
+        ],
+        [
+          "st.stream",
+          0
+        ],
+        [
+          "st.concur",
+          4703
+        ],
+        [
+          "st.coaxis",
+          0
+        ],
+        [
+          "gl.junction",
+          5807
+        ],
+        [
+          "gl.lead",
+          0
+        ],
+        [
+          "gl.concord",
+          0
+        ],
+        [
+          "ld.anchor",
+          1125
+        ]
+      ],
+      "P": 203.05121948494016,
+      "times": [
+        {
+          "name": "analysis",
+          "ms": 2207.0362
+        },
+        {
+          "name": "resonance",
+          "ms": 772.6848
+        },
+        {
+          "name": "snap-index",
+          "ms": 2.879699999999957
+        },
+        {
+          "name": "snap-0.01",
+          "ms": 0.7485000000001492
+        },
+        {
+          "name": "snap-0.1",
+          "ms": 0.20929999999998472
+        },
+        {
+          "name": "snap-0.3",
+          "ms": 1.015599999999722
+        }
+      ],
+      "detectors": [
+        {
+          "name": "named.gauss",
+          "ms": 23.179599999999937
+        }
+      ],
+      "hot": [
+        [
+          "findIntersticesUncached chapter2.ts:86",
+          331
+        ],
+        [
+          "find chapter2.ts:103",
+          252
+        ],
+        [
+          "rotationCandidates symmetry-geometry.ts:153",
+          203
+        ],
+        [
+          "recognize gauss.ts:99",
+          133
+        ],
+        [
+          "add intersect.ts:140",
+          128
+        ],
+        [
+          "buildFeaturesUncached features.ts:85",
+          117
+        ],
+        [
+          "dist :53",
+          112
+        ],
+        [
+          "distToCurve intersect.ts:111",
+          95
+        ],
+        [
+          "lineLine intersect.ts:33",
+          91
+        ],
+        [
+          "dist vec.ts:53",
+          61
+        ],
+        [
+          "(garbage collector) :0",
+          54
+        ],
+        [
+          "evaluate chapter6.ts:136",
+          45
+        ],
+        [
+          "covered contour.ts:43",
+          43
+        ],
+        [
+          "rotate vec.ts:73",
+          42
+        ],
+        [
+          "closestOnCurve intersect.ts:106",
+          35
+        ],
+        [
+          "assign symmetry-geometry.ts:115",
+          33
+        ],
+        [
+          "analyze analyze.ts:42",
+          33
+        ],
+        [
+          "itemMatches symmetry-geometry.ts:68",
+          30
+        ]
+      ]
+    },
+    {
+      "shapes": 342,
+      "active": 266,
+      "capacity": 8,
+      "precision": 0.08,
+      "points": 352,
+      "linePoints": [
+        [
+          "core.square",
+          0
+        ],
+        [
+          "st.echo",
+          0
+        ],
+        [
+          "st.starglow",
+          0
+        ],
+        [
+          "st.stream",
+          0
+        ],
+        [
+          "gl.rotation",
+          0
+        ],
+        [
+          "gl.mirror",
+          0
+        ],
+        [
+          "gl.junction",
+          16
+        ],
+        [
+          "gl.lead",
+          0
+        ],
+        [
+          "gl.concord",
+          0
+        ],
+        [
+          "ld.anchor",
+          272
+        ]
+      ],
+      "P": 0.11850771469173667,
+      "times": [
+        {
+          "name": "analysis",
+          "ms": 164.41589999999997
+        },
+        {
+          "name": "resonance",
+          "ms": 28.05040000000008
+        },
+        {
+          "name": "snap-index",
+          "ms": 0.7871999999999844
+        },
+        {
+          "name": "snap-0.01",
+          "ms": 0.33969999999999345
+        },
+        {
+          "name": "snap-0.1",
+          "ms": 0.4238000000000284
+        },
+        {
+          "name": "snap-0.3",
+          "ms": 0.35130000000003747
+        }
+      ],
+      "detectors": [],
+      "hot": [
+        [
+          "rotationCandidates symmetry-geometry.ts:153",
+          193
+        ],
+        [
+          "buildFeaturesUncached features.ts:85",
+          185
+        ],
+        [
+          "itemMatches symmetry-geometry.ts:68",
+          9
+        ],
+        [
+          "assign symmetry-geometry.ts:115",
+          8
+        ],
+        [
+          " features.ts:117",
+          6
+        ],
+        [
+          "lineLine intersect.ts:33",
+          6
+        ],
+        [
+          "findIntersticesUncached chapter2.ts:86",
+          6
+        ],
+        [
+          "len :52",
+          5
+        ],
+        [
+          "dist :53",
+          5
+        ],
+        [
+          "covered :43",
+          5
+        ],
+        [
+          "covered contour.ts:43",
+          4
+        ],
+        [
+          " symmetry-geometry.ts:139",
+          4
+        ],
+        [
+          "(garbage collector) :0",
+          4
+        ],
+        [
+          "add intersect.ts:140",
+          3
+        ],
+        [
+          "intersect intersect.ts:100",
+          3
+        ],
+        [
+          "(program) :0",
+          3
+        ],
+        [
+          "buildFeatures features.ts:39",
+          3
+        ],
+        [
+          " symmetry-geometry.ts:122",
+          3
+        ]
+      ]
+    }
+  ],
+  "comparison": {
+    "before": [
+      {
+        "file": "很卡法阵.txt",
+        "ms": 3648.4698,
+        "active": 693,
+        "P": 2486.288535687962,
+        "points": 7808,
+        "concurCount": 1399,
+        "concurPoints": 6254,
+        "anchors": 693
+      },
+      {
+        "file": "很卡法阵2.txt",
+        "ms": 70.95030000000042,
+        "active": 266,
+        "P": 0.11850771469173667,
+        "points": 352,
+        "anchors": 257
+      }
+    ],
+    "after": [
+      {
+        "file": "很卡法阵.txt",
+        "ms": 1697.2884999999997,
+        "active": 547,
+        "P": 203.05121948494016,
+        "points": 7670,
+        "concurCount": 1259,
+        "concurPoints": 4703,
+        "anchors": 547
+      },
+      {
+        "file": "很卡法阵2.txt",
+        "ms": 70.34870000000046,
+        "active": 266,
+        "P": 0.11850771469173667,
+        "points": 352,
+        "anchors": 257
+      }
+    ],
+    "identityAudit": {
+      "count": 146,
+      "byPrim": {
+        "itri": 146
+      },
+      "maxSampleDistance": 9.936881605892496E-07,
+      "pairs": [
+        {
+          "removed": "s85",
+          "kept": "s5",
+          "prim": "itri",
+          "error": 5.660252984911772E-07
+        },
+        {
+          "removed": "s88",
+          "kept": "s6",
+          "prim": "itri",
+          "error": 5.660252985170521E-07
+        },
+        {
+          "removed": "s91",
+          "kept": "s8",
+          "prim": "itri",
+          "error": 7.106754295780412E-07
+        },
+        {
+          "removed": "s92",
+          "kept": "s8",
+          "prim": "itri",
+          "error": 4.1067533869559865E-07
+        },
+        {
+          "removed": "s93",
+          "kept": "s9",
+          "prim": "itri",
+          "error": 4.106753387081477E-07
+        },
+        {
+          "removed": "s94",
+          "kept": "s9",
+          "prim": "itri",
+          "error": 7.106754295780412E-07
+        },
+        {
+          "removed": "s97",
+          "kept": "s23",
+          "prim": "itri",
+          "error": 5.149344825698692E-07
+        },
+        {
+          "removed": "s98",
+          "kept": "s23",
+          "prim": "itri",
+          "error": 7.243935530145585E-07
+        },
+        {
+          "removed": "s99",
+          "kept": "s24",
+          "prim": "itri",
+          "error": 7.243935529896929E-07
+        },
+        {
+          "removed": "s100",
+          "kept": "s24",
+          "prim": "itri",
+          "error": 5.14934482583747E-07
+        },
+        {
+          "removed": "s153",
+          "kept": "s75",
+          "prim": "itri",
+          "error": 2.574672412849346E-07
+        },
+        {
+          "removed": "s154",
+          "kept": "s75",
+          "prim": "itri",
+          "error": 3.6219677650727925E-07
+        },
+        {
+          "removed": "s155",
+          "kept": "s76",
+          "prim": "itri",
+          "error": 3.6219677649484645E-07
+        },
+        {
+          "removed": "s156",
+          "kept": "s76",
+          "prim": "itri",
+          "error": 2.574672412918735E-07
+        },
+        {
+          "removed": "s159",
+          "kept": "s78",
+          "prim": "itri",
+          "error": 7.008534473092583E-07
+        },
+        {
+          "removed": "s160",
+          "kept": "s78",
+          "prim": "itri",
+          "error": 7.383535236144304E-07
+        },
+        {
+          "removed": "s161",
+          "kept": "s79",
+          "prim": "itri",
+          "error": 7.383535236150882E-07
+        },
+        {
+          "removed": "s162",
+          "kept": "s79",
+          "prim": "itri",
+          "error": 7.008534473097216E-07
+        },
+        {
+          "removed": "s305",
+          "kept": "s173",
+          "prim": "itri",
+          "error": 8.219300242567986E-07
+        },
+        {
+          "removed": "s308",
+          "kept": "s173",
+          "prim": "itri",
+          "error": 8.219300241334597E-07
+        },
+        {
+          "removed": "s317",
+          "kept": "s182",
+          "prim": "itri",
+          "error": 5.389976705309548E-07
+        },
+        {
+          "removed": "s319",
+          "kept": "s184",
+          "prim": "itri",
+          "error": 9.936881605892496E-07
+        },
+        {
+          "removed": "s320",
+          "kept": "s182",
+          "prim": "itri",
+          "error": 5.389976705106363E-07
+        },
+        {
+          "removed": "s322",
+          "kept": "s184",
+          "prim": "itri",
+          "error": 5.226699575720287E-07
+        },
+        {
+          "removed": "s329",
+          "kept": "s191",
+          "prim": "itri",
+          "error": 6.114319020543629E-07
+        },
+        {
+          "removed": "s331",
+          "kept": "s193",
+          "prim": "itri",
+          "error": 4.4418122872705116E-07
+        },
+        {
+          "removed": "s332",
+          "kept": "s191",
+          "prim": "itri",
+          "error": 6.114319020862683E-07
+        },
+        {
+          "removed": "s334",
+          "kept": "s193",
+          "prim": "itri",
+          "error": 8.113480904972983E-07
+        },
+        {
+          "removed": "s341",
+          "kept": "s275",
+          "prim": "itri",
+          "error": 3.0571595102718144E-07
+        },
+        {
+          "removed": "s343",
+          "kept": "s277",
+          "prim": "itri",
+          "error": 2.2209061436352558E-07
+        },
+        {
+          "removed": "s344",
+          "kept": "s275",
+          "prim": "itri",
+          "error": 3.0571595104313414E-07
+        },
+        {
+          "removed": "s346",
+          "kept": "s277",
+          "prim": "itri",
+          "error": 4.0567404524864913E-07
+        },
+        {
+          "removed": "s353",
+          "kept": "s284",
+          "prim": "itri",
+          "error": 6.654767946485304E-07
+        },
+        {
+          "removed": "s355",
+          "kept": "s286",
+          "prim": "itri",
+          "error": 7.029768709587052E-07
+        },
+        {
+          "removed": "s356",
+          "kept": "s284",
+          "prim": "itri",
+          "error": 7.73730176264816E-07
+        },
+        {
+          "removed": "s358",
+          "kept": "s286",
+          "prim": "itri",
+          "error": 7.029768709612029E-07
+        },
+        {
+          "removed": "s578",
+          "kept": "s426",
+          "prim": "itri",
+          "error": 6.074511133035657E-07
+        },
+        {
+          "removed": "s581",
+          "kept": "s577",
+          "prim": "itri",
+          "error": 9.503157280817594E-07
+        },
+        {
+          "removed": "s582",
+          "kept": "s426",
+          "prim": "itri",
+          "error": 7.087421856304131E-07
+        },
+        {
+          "removed": "s587",
+          "kept": "s431",
+          "prim": "itri",
+          "error": 7.087421857609276E-07
+        },
+        {
+          "removed": "s591",
+          "kept": "s431",
+          "prim": "itri",
+          "error": 6.07451113269519E-07
+        },
+        {
+          "removed": "s592",
+          "kept": "s588",
+          "prim": "itri",
+          "error": 9.183976537689893E-07
+        },
+        {
+          "removed": "s593",
+          "kept": "s437",
+          "prim": "itri",
+          "error": 5.195687827540817E-07
+        },
+        {
+          "removed": "s594",
+          "kept": "s438",
+          "prim": "itri",
+          "error": 8.207228481417698E-07
+        },
+        {
+          "removed": "s595",
+          "kept": "s439",
+          "prim": "itri",
+          "error": 8.06622436823911E-07
+        },
+        {
+          "removed": "s597",
+          "kept": "s437",
+          "prim": "itri",
+          "error": 8.108431766197891E-07
+        },
+        {
+          "removed": "s599",
+          "kept": "s439",
+          "prim": "itri",
+          "error": 6.707229900199896E-07
+        },
+        {
+          "removed": "s600",
+          "kept": "s440",
+          "prim": "itri",
+          "error": 6.731762059013796E-07
+        },
+        {
+          "removed": "s601",
+          "kept": "s441",
+          "prim": "itri",
+          "error": 6.731762059178974E-07
+        },
+        {
+          "removed": "s602",
+          "kept": "s442",
+          "prim": "itri",
+          "error": 6.707229900359882E-07
+        },
+        {
+          "removed": "s604",
+          "kept": "s444",
+          "prim": "itri",
+          "error": 8.108431765647366E-07
+        },
+        {
+          "removed": "s606",
+          "kept": "s442",
+          "prim": "itri",
+          "error": 8.06622436790505E-07
+        },
+        {
+          "removed": "s607",
+          "kept": "s443",
+          "prim": "itri",
+          "error": 8.207228481475722E-07
+        },
+        {
+          "removed": "s608",
+          "kept": "s444",
+          "prim": "itri",
+          "error": 5.195687827006578E-07
+        },
+        {
+          "removed": "s609",
+          "kept": "s449",
+          "prim": "itri",
+          "error": 3.960368757766361E-07
+        },
+        {
+          "removed": "s613",
+          "kept": "s449",
+          "prim": "itri",
+          "error": 8.427250736378703E-07
+        },
+        {
+          "removed": "s614",
+          "kept": "s450",
+          "prim": "itri",
+          "error": 8.239694418352313E-07
+        },
+        {
+          "removed": "s616",
+          "kept": "s452",
+          "prim": "itri",
+          "error": 5.8861143828353E-07
+        },
+        {
+          "removed": "s617",
+          "kept": "s453",
+          "prim": "itri",
+          "error": 5.886114383049084E-07
+        },
+        {
+          "removed": "s619",
+          "kept": "s455",
+          "prim": "itri",
+          "error": 8.239694418356233E-07
+        },
+        {
+          "removed": "s620",
+          "kept": "s456",
+          "prim": "itri",
+          "error": 8.427250736049505E-07
+        },
+        {
+          "removed": "s624",
+          "kept": "s456",
+          "prim": "itri",
+          "error": 3.960368757766361E-07
+        },
+        {
+          "removed": "s625",
+          "kept": "s537",
+          "prim": "itri",
+          "error": 6.793732388097782E-07
+        },
+        {
+          "removed": "s626",
+          "kept": "s538",
+          "prim": "itri",
+          "error": 5.031670209265481E-07
+        },
+        {
+          "removed": "s627",
+          "kept": "s539",
+          "prim": "itri",
+          "error": 4.921840319827325E-07
+        },
+        {
+          "removed": "s628",
+          "kept": "s540",
+          "prim": "itri",
+          "error": 3.583223470639853E-07
+        },
+        {
+          "removed": "s629",
+          "kept": "s537",
+          "prim": "itri",
+          "error": 4.294842784861464E-07
+        },
+        {
+          "removed": "s630",
+          "kept": "s538",
+          "prim": "itri",
+          "error": 4.1198472091761566E-07
+        },
+        {
+          "removed": "s631",
+          "kept": "s539",
+          "prim": "itri",
+          "error": 5.406670323222332E-07
+        },
+        {
+          "removed": "s632",
+          "kept": "s540",
+          "prim": "itri",
+          "error": 7.844391643719136E-07
+        },
+        {
+          "removed": "s633",
+          "kept": "s541",
+          "prim": "itri",
+          "error": 7.844391643719136E-07
+        },
+        {
+          "removed": "s634",
+          "kept": "s542",
+          "prim": "itri",
+          "error": 5.406670323207824E-07
+        },
+        {
+          "removed": "s635",
+          "kept": "s543",
+          "prim": "itri",
+          "error": 4.1198472091781164E-07
+        },
+        {
+          "removed": "s636",
+          "kept": "s544",
+          "prim": "itri",
+          "error": 4.294842784910956E-07
+        },
+        {
+          "removed": "s637",
+          "kept": "s541",
+          "prim": "itri",
+          "error": 3.583223470768768E-07
+        },
+        {
+          "removed": "s638",
+          "kept": "s542",
+          "prim": "itri",
+          "error": 4.921840319720318E-07
+        },
+        {
+          "removed": "s639",
+          "kept": "s543",
+          "prim": "itri",
+          "error": 5.031670209363502E-07
+        },
+        {
+          "removed": "s640",
+          "kept": "s544",
+          "prim": "itri",
+          "error": 6.793732387962037E-07
+        },
+        {
+          "removed": "s641",
+          "kept": "s549",
+          "prim": "itri",
+          "error": 9.454913902052259E-07
+        },
+        {
+          "removed": "s644",
+          "kept": "s552",
+          "prim": "itri",
+          "error": 8.093830957151505E-07
+        },
+        {
+          "removed": "s645",
+          "kept": "s549",
+          "prim": "itri",
+          "error": 7.740064852511207E-07
+        },
+        {
+          "removed": "s646",
+          "kept": "s642",
+          "prim": "itri",
+          "error": 8.122460168960333E-07
+        },
+        {
+          "removed": "s647",
+          "kept": "s643",
+          "prim": "itri",
+          "error": 8.373754527572248E-07
+        },
+        {
+          "removed": "s648",
+          "kept": "s552",
+          "prim": "itri",
+          "error": 9.797536370555323E-07
+        },
+        {
+          "removed": "s649",
+          "kept": "s553",
+          "prim": "itri",
+          "error": 9.797536370478518E-07
+        },
+        {
+          "removed": "s652",
+          "kept": "s556",
+          "prim": "itri",
+          "error": 7.74006485249471E-07
+        },
+        {
+          "removed": "s653",
+          "kept": "s553",
+          "prim": "itri",
+          "error": 8.093830957156449E-07
+        },
+        {
+          "removed": "s654",
+          "kept": "s650",
+          "prim": "itri",
+          "error": 8.164475047641997E-07
+        },
+        {
+          "removed": "s655",
+          "kept": "s651",
+          "prim": "itri",
+          "error": 8.352519923933925E-07
+        },
+        {
+          "removed": "s656",
+          "kept": "s556",
+          "prim": "itri",
+          "error": 9.45491390212888E-07
+        },
+        {
+          "removed": "s758",
+          "kept": "s674",
+          "prim": "itri",
+          "error": 8.388483533068044E-07
+        },
+        {
+          "removed": "s762",
+          "kept": "s678",
+          "prim": "itri",
+          "error": 8.219507308700187E-07
+        },
+        {
+          "removed": "s767",
+          "kept": "s675",
+          "prim": "itri",
+          "error": 8.388483533068044E-07
+        },
+        {
+          "removed": "s770",
+          "kept": "s678",
+          "prim": "itri",
+          "error": 8.858060952121423E-07
+        },
+        {
+          "removed": "s773",
+          "kept": "s681",
+          "prim": "itri",
+          "error": 5.107093054883516E-07
+        },
+        {
+          "removed": "s774",
+          "kept": "s682",
+          "prim": "itri",
+          "error": 7.450430857208993E-07
+        },
+        {
+          "removed": "s775",
+          "kept": "s683",
+          "prim": "itri",
+          "error": 8.402363762999724E-07
+        },
+        {
+          "removed": "s776",
+          "kept": "s684",
+          "prim": "itri",
+          "error": 9.432865732944806E-07
+        },
+        {
+          "removed": "s777",
+          "kept": "s685",
+          "prim": "itri",
+          "error": 7.119868029962179E-07
+        },
+        {
+          "removed": "s779",
+          "kept": "s687",
+          "prim": "itri",
+          "error": 5.40236389875772E-07
+        },
+        {
+          "removed": "s781",
+          "kept": "s681",
+          "prim": "itri",
+          "error": 9.432865732041159E-07
+        },
+        {
+          "removed": "s782",
+          "kept": "s682",
+          "prim": "itri",
+          "error": 8.402363763217736E-07
+        },
+        {
+          "removed": "s783",
+          "kept": "s683",
+          "prim": "itri",
+          "error": 7.450430857771665E-07
+        },
+        {
+          "removed": "s784",
+          "kept": "s684",
+          "prim": "itri",
+          "error": 5.107093054800635E-07
+        },
+        {
+          "removed": "s785",
+          "kept": "s685",
+          "prim": "itri",
+          "error": 8.053682843013846E-07
+        },
+        {
+          "removed": "s787",
+          "kept": "s687",
+          "prim": "itri",
+          "error": 5.857080803106433E-07
+        },
+        {
+          "removed": "s788",
+          "kept": "s688",
+          "prim": "itri",
+          "error": 7.067901429052447E-07
+        },
+        {
+          "removed": "s789",
+          "kept": "s689",
+          "prim": "itri",
+          "error": 5.178581605655797E-07
+        },
+        {
+          "removed": "s791",
+          "kept": "s691",
+          "prim": "itri",
+          "error": 8.554219076479075E-07
+        },
+        {
+          "removed": "s792",
+          "kept": "s692",
+          "prim": "itri",
+          "error": 9.842313481212615E-07
+        },
+        {
+          "removed": "s793",
+          "kept": "s693",
+          "prim": "itri",
+          "error": 5.001820551299416E-07
+        },
+        {
+          "removed": "s794",
+          "kept": "s694",
+          "prim": "itri",
+          "error": 9.355809004291732E-07
+        },
+        {
+          "removed": "s795",
+          "kept": "s695",
+          "prim": "itri",
+          "error": 9.304218737517936E-07
+        },
+        {
+          "removed": "s797",
+          "kept": "s689",
+          "prim": "itri",
+          "error": 9.842313480941124E-07
+        },
+        {
+          "removed": "s798",
+          "kept": "s690",
+          "prim": "itri",
+          "error": 8.554219076328199E-07
+        },
+        {
+          "removed": "s800",
+          "kept": "s692",
+          "prim": "itri",
+          "error": 5.178581605771211E-07
+        },
+        {
+          "removed": "s801",
+          "kept": "s693",
+          "prim": "itri",
+          "error": 7.433700973980477E-07
+        },
+        {
+          "removed": "s802",
+          "kept": "s694",
+          "prim": "itri",
+          "error": 8.947226164837274E-07
+        },
+        {
+          "removed": "s804",
+          "kept": "s696",
+          "prim": "itri",
+          "error": 5.451787752765842E-07
+        },
+        {
+          "removed": "s805",
+          "kept": "s725",
+          "prim": "itri",
+          "error": 7.48002959998787E-07
+        },
+        {
+          "removed": "s806",
+          "kept": "s726",
+          "prim": "itri",
+          "error": 5.717966801676061E-07
+        },
+        {
+          "removed": "s807",
+          "kept": "s727",
+          "prim": "itri",
+          "error": 4.2771095382395376E-07
+        },
+        {
+          "removed": "s808",
+          "kept": "s728",
+          "prim": "itri",
+          "error": 3.936989738604194E-07
+        },
+        {
+          "removed": "s809",
+          "kept": "s729",
+          "prim": "itri",
+          "error": 6.439966060249625E-07
+        },
+        {
+          "removed": "s810",
+          "kept": "s730",
+          "prim": "itri",
+          "error": 4.677904502145866E-07
+        },
+        {
+          "removed": "s811",
+          "kept": "s731",
+          "prim": "itri",
+          "error": 4.652109368758968E-07
+        },
+        {
+          "removed": "s812",
+          "kept": "s732",
+          "prim": "itri",
+          "error": 3.894519939679275E-07
+        },
+        {
+          "removed": "s813",
+          "kept": "s725",
+          "prim": "itri",
+          "error": 3.9369897387331095E-07
+        },
+        {
+          "removed": "s814",
+          "kept": "s726",
+          "prim": "itri",
+          "error": 4.277109538164099E-07
+        },
+        {
+          "removed": "s815",
+          "kept": "s727",
+          "prim": "itri",
+          "error": 5.717966801716058E-07
+        },
+        {
+          "removed": "s816",
+          "kept": "s728",
+          "prim": "itri",
+          "error": 7.480029600094762E-07
+        },
+        {
+          "removed": "s817",
+          "kept": "s729",
+          "prim": "itri",
+          "error": 4.982095746718481E-07
+        },
+        {
+          "removed": "s818",
+          "kept": "s730",
+          "prim": "itri",
+          "error": 4.473613082418637E-07
+        },
+        {
+          "removed": "s819",
+          "kept": "s731",
+          "prim": "itri",
+          "error": 5.760436443406547E-07
+        },
+        {
+          "removed": "s820",
+          "kept": "s732",
+          "prim": "itri",
+          "error": 7.591379548895987E-07
+        },
+        {
+          "removed": "s821",
+          "kept": "s733",
+          "prim": "itri",
+          "error": 9.134024356187257E-07
+        },
+        {
+          "removed": "s824",
+          "kept": "s736",
+          "prim": "itri",
+          "error": 7.938181569363419E-07
+        },
+        {
+          "removed": "s825",
+          "kept": "s737",
+          "prim": "itri",
+          "error": 9.778072072711771E-07
+        },
+        {
+          "removed": "s828",
+          "kept": "s740",
+          "prim": "itri",
+          "error": 7.916947954930592E-07
+        },
+        {
+          "removed": "s829",
+          "kept": "s733",
+          "prim": "itri",
+          "error": 7.396915451083589E-07
+        },
+        {
+          "removed": "s830",
+          "kept": "s822",
+          "prim": "itri",
+          "error": 7.800092970620049E-07
+        },
+        {
+          "removed": "s831",
+          "kept": "s823",
+          "prim": "itri",
+          "error": 8.550637824258729E-07
+        },
+        {
+          "removed": "s833",
+          "kept": "s737",
+          "prim": "itri",
+          "error": 7.916947954942148E-07
+        },
+        {
+          "removed": "s834",
+          "kept": "s826",
+          "prim": "itri",
+          "error": 8.299342624031579E-07
+        },
+        {
+          "removed": "s835",
+          "kept": "s827",
+          "prim": "itri",
+          "error": 8.529403420810346E-07
+        },
+        {
+          "removed": "s836",
+          "kept": "s740",
+          "prim": "itri",
+          "error": 9.77807207256914E-07
+        }
+      ]
+    }
+  }
+}

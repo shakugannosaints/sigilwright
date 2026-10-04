@@ -8,7 +8,7 @@ import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { findResonance, resonanceSteps } from '../src/core/sigil/resonance'
 
 describe('dense editor diagnostics', () => {
-  it('keeps the user design scoring and shares each junction once in its highlight overlay', () => {
+  it('merges repeated ink before scoring and shares each junction once in its highlight overlay', () => {
     const g = new Game(); g.state.ward = 6
     g.state.research = R.research.all().map(r => r.id)
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
@@ -18,11 +18,13 @@ describe('dense editor diagnostics', () => {
     const { doc } = importDesign(readFileSync(new URL('./fixtures/dense-editor-code.txt', import.meta.url), 'utf8').trim())
     const a = g.analyzeDoc(doc)
     expect(doc.shapes).toHaveLength(755)
-    expect(a.shapesActive).toBe(693)
-    expect(a.total).toBeCloseTo(2486.288535687962, 8)
+    // 146 equivalent isosceles outlines used different apex parameters. They
+    // remain in the editable document but cannot produce duplicate rule hits.
+    expect(a.shapesActive).toBe(547)
+    expect(a.total).toBeCloseTo(203.05121948494016, 8)
     const line = a.lines.find(l => l.rule === 'st.concur')!
-    expect(line.count).toBe(1399)
-    expect(line.points).toHaveLength(6254)
+    expect(line.count).toBe(1259)
+    expect(line.points).toHaveLength(4703)
     expect(new Set(line.points).size).toBe(line.points.length)
     expect(a.named.some(n => n.id === 'named.gauss')).toBe(false)
   }, 15000)

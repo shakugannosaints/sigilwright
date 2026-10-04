@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { contour, sameContour, INK_EPS } from '../geometry/contour'
 import { EPS, dist, len, type V2 } from '../math/vec'
 import { PointClusters, distToCurve, intersect } from '../geometry/intersect'
 import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, ShapeDef, SigilDoc } from './types'
@@ -39,12 +40,14 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
 export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS): Features {
   const shapes: FeatureShape[] = []
   const active: FeatureShape[] = []
+  const ink = new Map<string, ReturnType<typeof contour>>()
   const sourceById = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (!sourceById.has(s.id)) sourceById.set(s.id, s)
   for (const s of doc.shapes) {
     const def = R.primitives.get(s.prim)
     if (!def) continue
     const geom = def.geom(s.p)
+    const physical = contour(geom.curves); ink.set(s.id,physical)
     const fs: FeatureShape = { id: s.id, seq: s.seq, prim: s.prim, family: geom.family, geom, load: def.loadIn && ctx.ruleState ? def.loadIn(s.p, ctx as AnalyzeContext) : def.load(s.p), weight: def.weight(s.p), active: true }
     if (s.guide) { fs.active = false; fs.reason = 'guide' }
     else if (geom.extent > 1 + EPS * 2) { fs.active = false; fs.reason = 'outside' }
@@ -52,7 +55,8 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
     else {
       const dup = active.find(a => a.prim === s.prim && (s.prim === 'sub' && ctx.sub
         ? sameSubGeometry(sourceById.get(a.id)!.p, s.p, ctx, Math.max(EPS, tol))
-        : def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol))))
+        : def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol)) ||
+          !def.nested && sameContour(ink.get(a.id)!,physical,INK_EPS)))
       if (dup || (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
         fs.active = false
         fs.reason = 'merged'
@@ -108,14 +112,27 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   return { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, tol, applied: new Set() }
 }
 
-/** Whether a point lies on any curve of the given shapes (the ward included). */
-export function onAnyCurve(p: V2, f: Features, exceptId: string): boolean {
-  if (Math.abs(dist(p, WARD.c) - 1) <= f.tol) return true
-  for (const a of f.active) {
-    if (a.id === exceptId) continue
-    for (const c of a.geom.curves) if (distToCurve(p, c) <= f.tol) return true
+/** A repeated outline cannot act as independent physical support. Wider hint
+ * tolerances acquire contacts, but must not turn distinct nearby ink into copies. */
+function anchorSupport(f: Features) {
+  const ink = new Map(f.active.map(s => [s.id, contour(s.geom.curves)]))
+  const supports = new Map<string, FeatureShape[]>()
+  return (p: V2, exceptId: string): boolean => {
+    if (Math.abs(dist(p, WARD.c) - 1) <= f.tol) return true
+    let candidates = supports.get(exceptId)
+    if (!candidates) {
+      const own = ink.get(exceptId)
+      candidates = f.active.filter(s => s.id !== exceptId &&
+        (!own || !sameContour(own, ink.get(s.id)!, Math.min(f.tol, INK_EPS))))
+      supports.set(exceptId, candidates)
+    }
+    return candidates.some(s => s.geom.curves.some(c => distToCurve(p,c) <= f.tol))
   }
-  return false
+}
+
+/** Whether a point lies on independent supporting ink (the ward included). */
+export function onAnyCurve(p: V2, f: Features, exceptId: string): boolean {
+  return anchorSupport(f)(p,exceptId)
 }
 
 const anchorCache = new Map<string, boolean[]>()
@@ -126,7 +143,8 @@ export function anchoredShapes(f: Features): FeatureShape[] {
   const key = JSON.stringify([f.tol, f.active.map(s => [s.id, s.geom.curves, s.geom.anchorPoints])])
   let membership = anchorCache.get(key)
   if (!membership) {
-    membership = f.active.map(s => s.geom.anchorPoints.length > 0 && s.geom.anchorPoints.every(p => onAnyCurve(p, f, s.id)))
+    const supported = anchorSupport(f)
+    membership = f.active.map(s => s.geom.anchorPoints.length > 0 && s.geom.anchorPoints.every(p => supported(p,s.id)))
     anchorCache.set(key, membership); anchorWeight += key.length
     while (anchorCache.size > 1 && (anchorCache.size > 512 || anchorWeight > 4_000_000)) {
       const first = anchorCache.keys().next().value!

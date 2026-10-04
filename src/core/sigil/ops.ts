@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { contour, sameContour, INK_EPS } from '../geometry/contour'
 import { TAU, angleNear, type V2 } from '../math/vec'
 import { xfTranslate } from './xf'
 import type { Params, ShapeDef, SigilDoc, Xf } from './types'
@@ -193,10 +194,18 @@ export function deleteShapes(doc: SigilDoc, ids: string[]): SigilDoc {
 /** Remove coincident copies individually, keeping the first shape and stable ids/sequence numbers. */
 export function cleanOverlaps(doc: SigilDoc): { doc: SigilDoc; replacements: Map<string, string> } {
   // Much stricter than analysis/snapping tolerance: only absorb floating-point drift from transforms.
-  const tol = 1e-6
+  const tol = INK_EPS
+  const ink = new Map<string, WeakMap<Params, ReturnType<typeof contour>>>()
+  const physical = (prim: string,p: Params) => {
+    let entries=ink.get(prim)
+    if (!entries) { entries=new WeakMap(); ink.set(prim,entries) }
+    let value=entries.get(p)
+    if (!value) { value=contour(R.primitives.must(prim).geom(p).curves); entries.set(p,value) }
+    return value
+  }
   const sameGeometry = (prim: string, a: Params, b: Params): boolean => {
     const def = R.primitives.get(prim)
-    if (!def?.same(a, b, tol)) return false
+    if (!def || !(def.same(a,b,tol) || !def.nested && sameContour(physical(prim,a),physical(prim,b),tol))) return false
     const na = def.nested?.(a), nb = def.nested?.(b)
     // A sub-sigil's analysis compares its ring; cleanup must also preserve the inner drawing's rotation.
     return (!na && !nb) || !!(na && nb && na.did === nb.did && angleNear(na.rot, nb.rot, TAU, tol * 2))

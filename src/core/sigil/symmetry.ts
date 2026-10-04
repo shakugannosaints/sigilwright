@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { contour, sameContour, INK_EPS } from '../geometry/contour'
 import { EPS, TAU, angleOf, len, modAngle, sub } from '../math/vec'
 import { xfReflect, xfRotate } from './xf'
 import type { Params, ShapeDef, Xf } from './types'
@@ -10,10 +11,13 @@ interface Item {
 
 type ShapeEquality = (prim: string, a: Params, b: Params, tol: number) => boolean
 function mapsOntoItself(items: Item[], xf: Xf, same?: ShapeEquality): boolean {
+  const ink = items.map(it => contour(R.primitives.must(it.prim).geom(it.p).curves))
   for (const it of items) {
     const def = R.primitives.must(it.prim)
     const t = def.transform(it.p, xf)
-    if (!items.some(o => o.prim === it.prim && (same ? same(it.prim, o.p, t, EPS * 2) : def.same(o.p, t, EPS * 2)))) return false
+    let moved: ReturnType<typeof contour> | undefined
+    if (!items.some((o,i) => o.prim === it.prim && (same ? same(it.prim, o.p, t, EPS * 2) :
+      def.same(o.p,t,EPS*2) || !def.nested && sameContour(moved ??= contour(def.geom(t).curves),ink[i],INK_EPS)))) return false
   }
   return true
 }

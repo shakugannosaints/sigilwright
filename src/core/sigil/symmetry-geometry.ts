@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { contour, sameContour, INK_EPS, type Contour } from '../geometry/contour'
 import { EPS, TAU, angleNear, angleOf, len, modAngle, near, nearV } from '../math/vec'
 import { rotationalOrder } from './symmetry'
 import { xfReflect, xfRotate } from './xf'
@@ -6,6 +7,12 @@ import type { AnalyzeContext, Params, ShapeDef, ShapeGeom, SymmetryGeometry, Sym
 
 const TOL = EPS * 2
 const geoms = new WeakMap<SymmetryShape, ShapeGeom>()
+const ink = new WeakMap<SymmetryShape, Contour>()
+const physical = (s: SymmetryShape) => {
+  let value=ink.get(s)
+  if (!value) { value=contour(geom(s).curves); ink.set(s,value) }
+  return value
+}
 const comparisons = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, Map<string, boolean>>>()
 const reflections = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, number[]>>()
 const symmetryFacts = new Map<string, { order: number; axis?: number }>()
@@ -32,9 +39,12 @@ const geom = (s: SymmetryShape) => {
 }
 
 /** Match whole references, preserving component boundaries and using each child only once. */
-function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, mirror: boolean, tol: number): boolean {
+function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, mirror: boolean, tol: number, transformedInk: () => Contour): boolean {
   if (a.prim !== b.prim) return false
-  if (a.prim !== 'sub') return R.primitives.must(a.prim).same(p, b.p, tol)
+  if (a.prim !== 'sub') {
+    const def=R.primitives.must(a.prim)
+    return def.same(p,b.p,tol) || !def.nested && sameContour(transformedInk(),physical(b),Math.min(tol,INK_EPS))
+  }
   if (!nearV({ x: p.cx, y: p.cy }, { x: b.p.cx, y: b.p.cy }, tol) || !near(p.r, b.p.r, tol)) return false
   if (!a.child || !b.child) return false
   // In the target reference's local coordinates the relative transform is still
@@ -61,11 +71,16 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
   const owners = new Map<number, number>()
   const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
   const transformed = new Map<number, Params>()
+  const transformedInk = new Map<number, Contour>()
   const assign = (i: number, visited: Set<number>): boolean => {
     let p = transformed.get(i)
     if (!p) { p = R.primitives.must(a.shapes[i].prim).transform(a.shapes[i].p, xf); transformed.set(i, p) }
     for (const j of groups.get(a.shapes[i].prim) ?? []) {
-      if (visited.has(j) || !itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol)) continue
+      if (visited.has(j) || !itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol, () => {
+        let value=transformedInk.get(i)
+        if (!value) { value=contour(R.primitives.must(a.shapes[i].prim).geom(p!).curves); transformedInk.set(i,value) }
+        return value
+      })) continue
       visited.add(j)
       const owner = owners.get(j)
       if (owner === undefined || assign(owner, visited)) { owners.set(j, i); return true }
