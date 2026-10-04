@@ -4,7 +4,7 @@ import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
 import { useEffect } from 'react'
 import { useUI } from './store'
-import { applyOffline, onGameReplaced, onOfflineReport, startLoop, type OfflineReport } from './runtime'
+import { applyOffline, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
@@ -48,8 +48,9 @@ function useShellEffects() {
     const r = applyOffline()
     if (r && Object.keys(r.gains).length) showReport(r)
     const offR = onOfflineReport(showReport)
+    const offSave=onSaveFailure(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))
     const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null); useTipStore.getState().clear() })
-    return () => { offR(); offReplace() }
+    return () => { offR(); offReplace(); offSave() }
   }, [])
 
   useEffect(() => {

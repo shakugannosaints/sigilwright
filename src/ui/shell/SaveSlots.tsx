@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { t } from '../../i18n'
 import { fmtDuration } from '../../core/math/format'
 import type { SaveSlotInfo } from '../../core/save/slots'
-import { activeSaveSlot, canCreateActiveSave, canPlaySave, createSaveSlot, deleteSaveSlot, game, renameSaveSlot, saveSlotInfos, switchSaveSlot } from '../runtime'
+import { activeSaveSlot, canCreateActiveSave, canPlaySave, createSaveSlot, deleteSaveSlot, game, renameSaveSlot, saveIsBusy, saveSlotInfos, switchSaveSlot } from '../runtime'
 import { speedrunTime } from '../../core/economy/speedrun'
 import { useSaveSlotsChange, useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -37,11 +37,11 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
     {fresh && !info.damaged && <label className="save-slot-mode"><input type="checkbox" checked={speedrun} onChange={e => setSpeedrun(e.target.checked)} />{t('speedrun.create')}</label>}
     {info.exists && info.lastSeen > 0 && <p className="save-slot-date faint"><GlossaryText>{t('settings.slots.last', { time: new Date(info.lastSeen).toLocaleString('zh-CN') })}</GlossaryText></p>}
     <div className="save-slot-actions">
-      <button className={`btn sm ${active && !fresh ? 'ghost' : 'primary'}`} disabled={(active && !fresh) || info.damaged} onClick={() => {
+      <button className={`btn sm ${active && !fresh ? 'ghost' : 'primary'}`} disabled={saveIsBusy() || (active && !fresh) || info.damaged} onClick={() => {
         const result = fresh ? createSaveSlot(info.id, speedrun ? 'speedrun' : 'normal') : switchSaveSlot(info.id)
         if (!result.ok) setMessage(`settings.slots.${result.reason}`)
       }}><Icon name={fresh ? 'plus' : 'save'} size={14} />{t(fresh ? 'settings.slots.create' : active ? 'settings.slots.current' : 'settings.slots.switch')}</button>
-      {info.exists && <button className="btn ghost sm save-slot-delete" onClick={() => manage({
+      {info.exists && <button className="btn ghost sm save-slot-delete" disabled={saveIsBusy()} onClick={() => manage({
         kind: 'confirm', titleKey: 'settings.slots.delete', bodyKey: 'settings.slots.delete.body', params: { name: title },
         confirmKey: 'settings.slots.delete', danger: true, onConfirm: () => {
           const ok = deleteSaveSlot(info.id)

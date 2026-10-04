@@ -1,0 +1,62 @@
+import type { GameState } from '../economy/types'
+import { serialize } from './save'
+
+export interface SaveParts { root: string; designs: string[]; album: number; steps: number; draft: boolean }
+export interface SaveImage extends SaveParts { records: Record<string, string>; seq: number; deleted?: boolean }
+export interface SavePatch extends SaveImage { slot: number }
+export const journalKey = (slot: number) => `sigilwright.save.journal.slot${slot}.v1`
+export const BACKEND_KEY = 'sigilwright.save.backend.v1'
+
+/** Compare immutable geometry by identity; mutable scalar metadata by value. */
+export class SavePartsBuilder {
+  private signatures = new Map<string, unknown[]>()
+  private steps?: NonNullable<GameState['speedrun']>['steps']
+  private stepCount = 0
+  capture(state: GameState): Omit<SaveImage, 'seq'> {
+    const records: Record<string, string> = {}
+    const record = (key: string, value: object | undefined, signature: unknown[]) => {
+      const old = this.signatures.get(key)
+      if (!old || old.length !== signature.length || old.some((v,i) => v !== signature[i])) {
+        records[key] = JSON.stringify(value ?? null)
+        this.signatures.set(key, signature)
+      }
+    }
+    const designs = Object.keys(state.designs)
+    const current=new Set(designs.map(id=>`design:${id}`))
+    for(const key of this.signatures.keys())if((key.startsWith('design:')&&!current.has(key))||(key.startsWith('album:')&&Number(key.slice(6))>=state.album.length))this.signatures.delete(key)
+    for (const id of designs) {
+      const d = state.designs[id]
+      record(`design:${id}`, d, [d.doc,d.rev,d.name,d.created,d.updated,d.history,d.history.length])
+    }
+    const draft = state.studioDraft
+    record('draft', draft, [draft?.doc,draft?.designId,draft?.name,draft?.trial])
+    state.album.forEach((a,i) => record(`album:${i}`, a, Object.values(a)))
+    const run = state.speedrun
+    if (run?.steps !== this.steps || (run?.steps.length ?? 0) < this.stepCount) this.stepCount = 0
+    if (run) for (let i=this.stepCount;i<run.steps.length;i++) records[`step:${i}`] = JSON.stringify(run.steps[i])
+    this.steps = run?.steps; this.stepCount = run?.steps.length ?? 0
+    // Decimal conversion remains identical to exports, without library/history traversal.
+    const root = JSON.parse(serialize({ ...state, designs: {}, album: [], studioDraft: undefined, speedrun: undefined }))
+    if (run) root.speedrun = {version:run.version,economyVersion:run.economyVersion,elapsed:run.elapsed,finishedAt:run.finishedAt,steps:[]}
+    return {root:JSON.stringify(root),designs,album:state.album.length,steps:this.stepCount,draft:!!draft,records}
+  }
+}
+
+/** Used only at load/import/slot boundaries, never in the frequent save path. */
+export function joinSave(image: SaveImage): string | null {
+  if (image.deleted) return null
+  const root = JSON.parse(image.root)
+  const read = (key: string) => {
+    if (!(key in image.records)) throw new Error(`missing save record ${key}`)
+    return JSON.parse(image.records[key])
+  }
+  root.designs = Object.fromEntries(image.designs.map(id => [id,read(`design:${id}`)]))
+  root.album = Array.from({length:image.album},(_,i)=>read(`album:${i}`))
+  if (image.draft) root.studioDraft = read('draft')
+  if (root.speedrun) root.speedrun.steps = Array.from({length:image.steps},(_,i)=>read(`step:${i}`))
+  return JSON.stringify(root)
+}
+
+export function mergeSave(base: SaveImage | undefined, patch: SaveImage): SaveImage {
+  return {...patch,records:patch.deleted ? {} : {...base?.records,...patch.records}}
+}

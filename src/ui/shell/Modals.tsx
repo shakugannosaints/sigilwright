@@ -7,7 +7,7 @@ import { fmt, fmtDuration } from '../../core/math/format'
 import { exportDesign, exportSave, importDesign, importSave } from '../../core/save/save'
 import { Game } from '../../core/economy/game'
 import { t } from '../../i18n'
-import { activeSaveSlot, canPlaySave, game, replaceGame, saveNow, saveSlotName, type OfflineReport } from '../runtime'
+import { activeSaveSlot, canPlaySave, game, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { useUI, useTicker, type Settings } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
@@ -148,8 +148,8 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
               <button className="btn" disabled={!importText.trim()} onClick={() => {
                 try {
                   const st = importSave(importText.trim())
-                  setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', params: { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) }, confirmKey: 'settings.import.do', onConfirm: () => {
-                    const ok = replaceGame(new Game(st))
+                  setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', params: { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) }, confirmKey: 'settings.import.do', onConfirm: async () => {
+                    const ok = await replaceGamePersisted(new Game(st))
                     if (ok) { game.recordAction('import'); saveNow() }
                     toast({ tone: ok ? 'gold' : 'plain', titleKey: ok ? 'settings.import.done' : 'settings.slots.storage' })
                   } })

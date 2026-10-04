@@ -1,0 +1,75 @@
+{
+  "performance": {
+    "designs": 32,
+    "shapesPerDesign": 755,
+    "fullCharacters": 4575899,
+    "baselineMs": {
+      "median": 88.6000000005588,
+      "p95": 93.20000000018626,
+      "max": 111.70000000018626
+    },
+    "optimizedMs": {
+      "median": 0.40000000037252903,
+      "p95": 0.8000000007450581,
+      "max": 0.900000000372529
+    },
+    "baselineFrames": {
+      "median": 133.39999999999964,
+      "p95": 150.29999999999973,
+      "max": 150.29999999999995
+    },
+    "optimizedFrames": {
+      "median": 16.699999999999818,
+      "p95": 50,
+      "max": 50.09999999999991
+    },
+    "savedMana": "24",
+    "restoredDesigns": 32,
+    "journalCharacters": 174694,
+    "recoveredText": "ABC",
+    "lateOldTaskPreserved": true,
+    "transactionAborted": true,
+    "abortPreserved": true,
+    "deletedSlot2": true,
+    "journalCleared": true
+  },
+  "runtime": {
+    "source": 1,
+    "loadedDraft": "ABC",
+    "switched": true,
+    "back": true,
+    "transitionBlocked": true,
+    "importSaved": true,
+    "active": 1,
+    "importedMana": "9999",
+    "slot2Mana": "2222",
+    "slot2Draft": "XYZ",
+    "slot3Speedrun": true,
+    "slotInfos": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "speedrun": false
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "speedrun": false
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "speedrun": true
+      }
+    ],
+    "legacyRemoved": true
+  },
+  "reload": {
+    "active": 1,
+    "mana": "9999",
+    "draft": "ABC"
+  }
+}
