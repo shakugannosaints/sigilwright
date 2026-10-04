@@ -4,17 +4,62 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, openSync, closeSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 
 const label = 'v3-cadence-training-l'
 const provenance = 'docs/reviews/2026-10-04/economy-v3/data/fixed-current-price-input.json'
 const rawPrices = 'docs/reviews/2026-10-04/economy-v3/data/fixed-full-price-input.json'
 const table = 'src/content/economy/project-prices.ts'
 const expectedProfile = [1, 16, 24, 24, 48, 24]
+const reviewedCacheDirectory = 'docs/reviews/2026-10-04/economy-v3/production-flow-cache'
+const reviewedCacheFiles = ['src/core/economy/game.ts', 'src/core/economy/types.ts', 'src/core/sigil/analyze.ts', 'src/content/rules/chapter2.ts'].sort()
+const replayFields = ['hours', 'ending', 'termination', 'chapters', 'transitions', 'snapshots', 'purchases', 'valuablePurchases',
+  'growthPurchases', 'resets', 'capabilities', 'events', 'constructionSet', 'final', 'operationCounts', 'actions', 'configurations', 'unavailableMechanisms']
+const replayParameters = ['strategy', 'cohort', 'dt', 'maxHours', 'priceDesign', 'generativeSearch', 'priceProfile', 'inputPriceProfile', 'inputFiles', 'pacingTarget']
+const tutorialChanges = ['src/content/economy/meta.ts', 'src/content/guide.ts']
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const signature = data => hash(JSON.stringify(Object.entries(data).sort(([a], [b]) => a.localeCompare(b))))
 const sources = () => Object.fromEntries(['src/core', 'src/content', 'tools/simulator'].flatMap(root =>
   readdirSync(root, { recursive: true }).filter(p => /\.(ts|mjs)$/.test(p) && p !== 'report.mjs')
     .map(p => `${root}/${p.replaceAll('\\', '/')}`)).sort().map(p => [p, hash(readFileSync(p))]))
+
+/** An exact archived replay acknowledges only the reviewed source-byte pairs. */
+export function assertCacheReplay(before, after, trainingSources, currentSources) {
+  for (const report of [before, after]) {
+    if (report.economyVersion !== 3 || report.ending !== false || report.freshSave || report.priceDesign || report.tuning || !report.generativeSearch
+      || report.cohort !== 'skilled' || report.dt !== 30 || report.maxHours !== 1 / 60 || report.termination !== 'time_budget')
+      throw Error('Unexpected production-cache replay boundary')
+    if (JSON.stringify(Object.keys(report.inputFiles ?? {}).sort()) !== JSON.stringify(['SIM_PRICE_MAP', 'SIM_START']))
+      throw Error('Unexpected production-cache replay inputs')
+  }
+  for (const field of [...replayFields, ...replayParameters]) {
+    if (!(field in before) || !(field in after) || JSON.stringify(before[field]) !== JSON.stringify(after[field]))
+      throw Error(`Production-cache replay differs: ${field}`)
+  }
+  const changed = [...new Set([...Object.keys(before.sourceHashes ?? {}), ...Object.keys(after.sourceHashes ?? {})])]
+    .filter(path => before.sourceHashes[path] !== after.sourceHashes[path]).sort()
+  if (JSON.stringify(changed) !== JSON.stringify(reviewedCacheFiles)) throw Error('Unexpected production-cache source changes')
+  const gameFiles = [...new Set([...Object.keys(trainingSources), ...Object.keys(currentSources)])].filter(p => /^src\/(core|content)\//.test(p))
+  for (const path of gameFiles) {
+    if (after.sourceHashes[path] !== currentSources[path]) throw Error(`Current source differs from reviewed replay: ${path}`)
+    if (!tutorialChanges.includes(path) && before.sourceHashes[path] !== trainingSources[path])
+      throw Error(`Training source differs from replay baseline: ${path}`)
+  }
+  return Object.fromEntries(changed.map(path => [path, { before: before.sourceHashes[path], after: after.sourceHashes[path] }]))
+}
+
+function readReviewedCacheReplay(trainingSources, currentSources) {
+  const proof = JSON.parse(readFileSync(`${reviewedCacheDirectory}/compatibility.json`, 'utf8'))
+  const reports = ['before', 'after'].map(key => {
+    const row = proof[key]
+    if (!row || !/^[a-z0-9-]+\.json\.gz$/.test(row.file)) throw Error('Invalid archived replay reference')
+    const compressed = readFileSync(`${reviewedCacheDirectory}/${row.file}`), bytes = gunzipSync(compressed)
+    if (hash(compressed) !== row.gzipSha256 || hash(bytes) !== row.sha256 || bytes.length !== row.bytes)
+      throw Error(`Archived replay checksum mismatch: ${key}`)
+    return JSON.parse(bytes)
+  })
+  return { proof, sourcePairs: assertCacheReplay(reports[0], reports[1], trainingSources, currentSources) }
+}
 
 export function assertTraining(report, input) {
   if (!report.ending || report.termination !== 'graduated' || report.economyVersion !== 3 || report.freshSave
@@ -93,9 +138,12 @@ export async function main(args = process.argv.slice(2)) {
     // Reviewed tutorial commit 468b0a2 changes altar placement and guide steps.
     // The resumed training already owned the altar; guides do not affect its
     // economy. Fresh campaigns exercise the new placement with current rules.
-    const tutorialChanges = ['src/content/economy/meta.ts', 'src/content/guide.ts']
     const contentDrift = manifest.training.sourceDifferences.filter(p => /^src\/(core|content)\//.test(p) && !tutorialChanges.includes(p))
-    if (contentDrift.length) throw Error(`Training game rules changed: ${contentDrift.join(', ')}`)
+    if (contentDrift.length) {
+      manifest.training.cacheReplay = readReviewedCacheReplay(report.sourceHashes, frozen)
+      if (contentDrift.some(path => !manifest.training.cacheReplay.sourcePairs[path]))
+        throw Error(`Training game rules changed: ${contentDrift.join(', ')}`)
+    }
     const mapBytes = readFileSync(`${trainingDir}/${label}-price-map.json`)
     const mapPath = `${out}/observed-prices.json`
     writeFileSync(mapPath, mapBytes)
@@ -110,7 +158,10 @@ export async function main(args = process.argv.slice(2)) {
       sourceProfile: report.priceProfile, source: rawPrices, sourceSha256: hash(mapBytes), trainingReportSha256: hash(reportBytes),
       prices: JSON.parse(mapBytes) }, null, 2) + '\n')
     stage('checking-fixed-price-unit')
-    await command('tests', ['node_modules/vitest/vitest.mjs', 'run'])
+    // Bound local test concurrency during long calibration work.
+    // Geometry reference scans and source-host startup keep all assertions;
+    // their timeout is not a gameplay or calibration time gate.
+    await command('tests', ['node_modules/vitest/vitest.mjs', 'run', '--maxWorkers=2', '--testTimeout=30000'])
     await command('typecheck', ['node_modules/typescript/bin/tsc', '--noEmit'])
     await command('build', ['node_modules/vite/bin/vite.js', 'build'])
     await command('size', ['scripts/check-size.mjs'])

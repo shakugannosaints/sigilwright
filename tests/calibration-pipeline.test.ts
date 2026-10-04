@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertTraining } from '../tools/audits/v3-calibration-pipeline.mjs'
+import { assertCacheReplay, assertTraining } from '../tools/audits/v3-calibration-pipeline.mjs'
 
 const input = { inputs: { 'start.txt': { sha256: 'start', bytes: 100 }, 'price-prefix.json': { sha256: 'prices', bytes: 200 } } }
 const completed = () => ({ ending: true, termination: 'graduated', economyVersion: 3, freshSave: false, priceDesign: true,
@@ -24,5 +24,56 @@ describe('fixed calibration graduation gate', () => {
     expect(() => assertTraining(missingWork, input)).toThrow('work recognition')
     const missingReward = completed(); delete missingReward.final.flags['album.6.2']
     expect(() => assertTraining(missingReward, input)).toThrow('work recognition')
+  })
+})
+
+const cachePaths = ['src/core/economy/game.ts', 'src/core/economy/types.ts', 'src/core/sigil/analyze.ts', 'src/content/rules/chapter2.ts']
+const replay = () => ({
+  economyVersion: 3, freshSave: false, priceDesign: false, tuning: null, generativeSearch: true, cohort: 'skilled',
+  dt: 30, maxHours: 1 / 60, termination: 'time_budget', strategy: { decisionSeconds: 30 },
+  inputFiles: { SIM_START: { sha256: 'entry', bytes: 100 }, SIM_PRICE_MAP: { sha256: 'prices', bytes: 200 } },
+  priceProfile: [1, 16, 24, 24, 48, 24], inputPriceProfile: [1, 16, 24, 24, 48, 24], pacingTarget: { durationPolicy: 'reference' },
+  hours: 138 + 1 / 60, ending: false, chapters: {}, transitions: [], snapshots: [{ mana: '1e400' }], purchases: [{ t: 30 }],
+  valuablePurchases: [], growthPurchases: [], resets: [], capabilities: [], events: [], constructionSet: [],
+  final: { mana: '1e400' }, operationCounts: {}, actions: {}, configurations: [], unavailableMechanisms: [],
+  sourceHashes: Object.fromEntries([...cachePaths, 'src/core/number.ts', 'tools/simulator/strategy.mjs'].map(path => [path, 'old'])),
+})
+const cacheEvidence = () => {
+  const before = replay(), after = replay()
+  for (const path of cachePaths) after.sourceHashes[path] = 'new'
+  return { before, after, training: { ...before.sourceHashes }, current: { ...after.sourceHashes } }
+}
+describe('reviewed cache replay gate', () => {
+  it('accepts exact delivery, operations and source-byte pairs', () => {
+    const e = cacheEvidence()
+    expect(Object.keys(assertCacheReplay(e.before, e.after, e.training, e.current))).toHaveLength(4)
+  })
+  it('rejects even one changed snapshot or purchase', () => {
+    const e = cacheEvidence(); e.after.snapshots[0].mana = '1e401'
+    expect(() => assertCacheReplay(e.before, e.after, e.training, e.current)).toThrow('differs: snapshots')
+    const p = cacheEvidence(); p.after.purchases[0].t = 60
+    expect(() => assertCacheReplay(p.before, p.after, p.training, p.current)).toThrow('differs: purchases')
+  })
+  it('rejects different input bytes and decision opportunities', () => {
+    const e = cacheEvidence(); e.after.inputFiles.SIM_START.sha256 = 'another-entry'
+    expect(() => assertCacheReplay(e.before, e.after, e.training, e.current)).toThrow('differs: inputFiles')
+    const p = cacheEvidence(); p.after.strategy.decisionSeconds = 60
+    expect(() => assertCacheReplay(p.before, p.after, p.training, p.current)).toThrow('differs: strategy')
+  })
+  it('rejects unrelated code or any later source drift', () => {
+    const e = cacheEvidence(); e.after.sourceHashes['src/core/number.ts'] = 'changed'
+    expect(() => assertCacheReplay(e.before, e.after, e.training, e.current)).toThrow('source changes')
+    const p = cacheEvidence(); p.current[cachePaths[0]] = 'later-edit'
+    expect(() => assertCacheReplay(p.before, p.after, p.training, p.current)).toThrow('Current source differs')
+    const q = cacheEvidence(); q.training[cachePaths[0]] = 'different-baseline'
+    expect(() => assertCacheReplay(q.before, q.after, q.training, q.current)).toThrow('Training source differs')
+    const guide = cacheEvidence(); guide.current['src/content/guide.ts'] = 'later-guide'
+    expect(() => assertCacheReplay(guide.before, guide.after, guide.training, guide.current)).toThrow('Current source differs')
+  })
+  it('requires all economic fields and the actual bounded replay', () => {
+    const e = cacheEvidence(); delete (e.before as Partial<typeof e.before>).growthPurchases
+    expect(() => assertCacheReplay(e.before, e.after, e.training, e.current)).toThrow('differs: growthPurchases')
+    const p = cacheEvidence(); p.after.generativeSearch = false
+    expect(() => assertCacheReplay(p.before, p.after, p.training, p.current)).toThrow('replay boundary')
   })
 })
