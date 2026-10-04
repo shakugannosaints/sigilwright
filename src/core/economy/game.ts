@@ -915,9 +915,15 @@ export class Game {
     const selected = this.state.automation.target || this.state.pin
     if (selected && selected !== queued?.id) {
       const r = R.research.get(selected), u = R.upgrades.get(selected)
-      // An explicitly pinned standalone purchase keeps its existing hold rule.
-      // The strategy's duplicate queue target has already been compared above.
-      if (r && this.researchReady(selected) && (this.state.automation.target || this.timeToAfford(this.researchCost(selected)) <= 900)) return true
+      // Automatic research saving uses the same funded-goal comparison before
+      // queues unlock. Otherwise a succession of short early grades locks the
+      // whole chapter's ascension loop. A player's explicit pin keeps its hold.
+      if (r && this.researchReady(selected)) {
+        const cost = this.researchCost(selected)
+        if (this.state.automation.target) {
+          if (this.canAfford(cost) || this.resetDelaysFundedGoal(layer, cost, this.goalFunding(cost).eta)) return true
+        } else if (this.timeToAfford(cost) <= 900) return true
+      }
       if (u && !this.upgradeMaxed(selected) && !['crown', 'seal'].includes(u.currency)) return true
     }
     if (layer === 'reforge' && (this.canAdvanceWard() || this.state.automation.clockProtectAscend && this.automaticResetReady('ascend'))) return true

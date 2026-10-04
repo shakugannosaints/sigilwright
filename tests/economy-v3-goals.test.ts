@@ -130,6 +130,23 @@ describe('projects, queues and legacy rights', () => {
     g.state.automation.queue = []; g.state.automation.target = ''; g.state.pin = 'r.course.3.1'
     expect(g.automationProtected('unity')).toBe(true)
   })
+  it('allows useful early ascensions before queues unlock while protecting automatic research money', () => {
+    const g = new Game(); g.state.ward = 2; g.state.life.ascensions = 1; g.state.research.push('r.fusion')
+    expect(g.hasGrant('automation.queue')).toBe(false)
+    g.state.automation.target = 'r.course.2.1'
+    g.researchCost = () => ({ insight: new Decimal(420) })
+    g.rate = () => new Decimal(1)
+    g.investmentRates = () => ({ insight: new Decimal(4) })
+    expect(g.automationProtected('ascend')).toBe(false)
+    g.state.res.insight = new Decimal(210)
+    expect(g.automationProtected('ascend')).toBe(false)
+    g.state.res.insight = new Decimal(400)
+    expect(g.automationProtected('ascend')).toBe(true)
+    g.state.res.insight = new Decimal(420)
+    expect(g.automationProtected('ascend')).toBe(true)
+    g.state.res.insight = new Decimal(0); g.state.automation.target = ''; g.state.pin = 'r.course.2.1'
+    expect(g.automationProtected('ascend')).toBe(true)
+  })
   it('copies internal routing and independent configuration within the actual slot budget', () => {
     const g = new Game(); g.state.research.push('r.splitter')
     const n = g.addNode('splitter', 0, 0, undefined, { n: 2, w1: 2, w2: 1 })!
