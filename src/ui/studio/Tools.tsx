@@ -5,12 +5,12 @@ import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
 import { clearGuides, detachShapes, setGuide, updateShape } from '../../core/sigil/ops'
-import { runCommand, suggest } from '../../core/commands/parse'
+import { commandAt, runCommands, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
 import { t } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { executeTestCode } from '../../content/testing/cheats'
-import { useEditorState } from './studioStore'
+import { useEditorState, useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
@@ -385,7 +385,10 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
   const [hist, setHist] = useState<string[]>([])
   const [hi, setHi] = useState(-1)
   const [focus, setFocus] = useState(false)
-  const ref = useRef<HTMLInputElement>(null)
+  const [caret, setCaret] = useState(0)
+  const [running, setRunning] = useState(false)
+  const busy = useRef(false)
+  const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === '/' && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); ref.current?.focus() }
@@ -393,55 +396,81 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-  const sug = focus && text.trim() ? suggest(text).slice(0, 6) : []
-  const run = () => {
+  const active = commandAt(text, caret)
+  const sug = focus && active.text.trim() && !running ? suggest(active.text).slice(0, 6) : []
+  const complete = (value: string) => {
+    const next = text.slice(0, active.start) + value + text.slice(active.end)
+    const pos = active.start + value.length
+    setText(next); setCaret(pos)
+    requestAnimationFrame(() => { ref.current?.focus(); ref.current?.setSelectionRange(pos, pos) })
+  }
+  const run = async () => {
     const src = text.trim()
-    if (!src) return
-    const r = runCommand(src, {
-      doc: st.doc,
-      selection: st.selection,
-      unlocked: (k, id) => game.isUnlocked(k, id),
-      num: s => tryEvaluate(s),
-      canEmbed: did => `d${did}` !== st.designId && game.analysisFor(`d${did}`)?.kind === 'generator',
-      runTestCode: code => {
-        if (!executeTestCode(game, code)) return false
-        saveNow()
-        return true
-      },
-    })
-    if (r.doc) { st.commit(r.doc, r.select ?? st.selection); sfx('place', { tone: 5 }) }
-    else if (r.select) st.select(r.select)
-    if (r.action) onAction(r.action)
-    setMsg(r.message ? { ok: r.ok, text: t(r.message.key, r.message.params) } : null)
-    setHist(h => [src, ...h.filter(x => x !== src)].slice(0, 40))
-    setHi(-1)
-    if (r.ok) setText('')
+    if (!src || busy.current) return
+    busy.current = true; setRunning(true)
+    let changed = false
+    try {
+      const result = await runCommands(src, () => {
+        const current = useStudio.getState()
+        return {
+          doc: current.doc,
+          selection: current.selection,
+          unlocked: (k, id) => game.isUnlocked(k, id),
+          num: s => tryEvaluate(s),
+          canEmbed: did => `d${did}` !== current.designId && game.analysisFor(`d${did}`)?.kind === 'generator',
+          runTestCode: code => {
+            if (!executeTestCode(game, code)) return false
+            saveNow()
+            return true
+          },
+        }
+      }, r => {
+        const current = useStudio.getState()
+        if (r.doc) { current.commit(r.doc, r.select ?? current.selection); changed = true }
+        else if (r.select) current.select(r.select)
+        if (r.action) onAction(r.action)
+      }, () => new Promise(resolve => window.setTimeout(resolve, 0)))
+      if (changed) sfx('place', { tone: 5 })
+      const ok = result.completed === result.total
+      const detail = result.last?.message ? t(result.last.message.key, result.last.message.params) : t('cmd.msg.failed')
+      setMsg(result.total > 1
+        ? { ok, text: ok ? t('cmd.msg.batchDone', { count: result.completed }) : t('cmd.msg.batchFailed', { n: result.completed + 1, count: result.completed, detail }) }
+        : result.last?.message ? { ok, text: detail } : null)
+      setHist(h => [src, ...h.filter(x => x !== src)].slice(0, 40))
+      setHi(-1)
+      setText(result.remaining); setCaret(0)
+    } finally { busy.current = false; setRunning(false) }
   }
   return (
     <div className={`cmdbar ${focus ? 'focus' : ''}`}>
       {sug.length > 0 && (
         <div className="cmd-sug panel">
           {sug.map(s => (
-            <button key={s.verb} className="cmd-sug-row" onMouseDown={e => { e.preventDefault(); setText(s.syntax); ref.current?.focus() }}>
+            <button key={s.verb} className="cmd-sug-row" onMouseDown={e => { e.preventDefault(); complete(s.syntax) }}>
               <span className="mono">{s.syntax}</span><span className="dim">{t(s.descKey)}</span>
             </button>
           ))}
         </div>
       )}
       <Icon name="command" size={15} />
-      <input ref={ref} className="cmd-input mono" value={text} spellCheck={false} placeholder={t('studio.cmd.placeholder')}
+      <textarea ref={ref} className="cmd-input mono" value={text} rows={Math.min(6, text.split('\n').length)} readOnly={running} spellCheck={false} aria-label={t('studio.cmd.title')} placeholder={t('studio.cmd.placeholder')}
         onFocus={() => { setFocus(true); st.set({ showLabels: true }) }}
         onBlur={() => { setFocus(false); st.set({ showLabels: false }) }}
-        onChange={e => { setText(e.target.value); setMsg(null) }}
+        onChange={e => { setText(e.target.value); setCaret(e.target.selectionStart); setMsg(null) }}
+        onSelect={e => setCaret(e.currentTarget.selectionStart)}
         onKeyDown={e => {
           e.stopPropagation()
-          if (e.key === 'Enter') run()
+          if (e.nativeEvent.isComposing || e.keyCode === 229) return
+          if (running) { e.preventDefault(); return }
+          const singleLine = !text.includes('\n')
+          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void run() }
           else if (e.key === 'Escape') ref.current?.blur()
-          else if (e.key === 'Tab' && sug[0]) { e.preventDefault(); setText(sug[0].verb + ' ') }
-          else if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); const n = Math.min(hist.length - 1, hi + 1); setHi(n); setText(hist[n]) }
-          else if (e.key === 'ArrowDown') { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); setText(n >= 0 ? hist[n] : '') }
+          else if (e.key === 'Tab' && sug[0]) { e.preventDefault(); complete(sug[0].verb + ' ') }
+          else if (e.key === 'ArrowUp' && hist.length && (singleLine || e.ctrlKey)) { e.preventDefault(); const n = Math.min(hist.length - 1, hi + 1); setHi(n); setText(hist[n]); setCaret(hist[n].length) }
+          else if (e.key === 'ArrowDown' && (singleLine || e.ctrlKey)) { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); const value = n >= 0 ? hist[n] : ''; setText(value); setCaret(value.length) }
         }} />
-      {msg && <span className={`cmd-msg ${msg.ok ? '' : 'bad'}`}>{msg.text}</span>}
+      <button className="btn sm" disabled={running || !text.trim()} onClick={() => void run()}>{t('studio.cmd.run')}</button>
+      {msg && <span title={msg.text} className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span>}
       <Tip content={<TipBody title={t('studio.cmd.title')} body={t('studio.cmd.help')} />}><span className="help">?</span></Tip>
     </div>
   )

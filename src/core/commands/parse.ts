@@ -36,6 +36,36 @@ export function runCommand(src: string, env: CommandEnv): CommandResult {
   }
 }
 
+/** Console statements use newlines or semicolons; numeric expressions contain neither. */
+export function splitCommands(src: string): string[] {
+  return src.split(/[\r\n;；]+/).map(s => s.trim()).filter(Boolean)
+}
+
+/** Read live state after each result, including undo/clear and selection changes. */
+export async function runCommands(src: string, getEnv: () => CommandEnv, apply: (r: CommandResult) => void, yieldControl?: () => Promise<void>) {
+  const statements = splitCommands(src)
+  let completed = 0
+  let last: CommandResult | undefined
+  for (const statement of statements) {
+    last = runCommand(statement, getEnv())
+    if (!last.ok) break
+    apply(last)
+    completed++
+    // Long pasted scripts periodically give input/rendering a chance to run.
+    if (completed % 16 === 0 && completed < statements.length) await yieldControl?.()
+  }
+  return { completed, total: statements.length, last, remaining: statements.slice(completed).join('\n') }
+}
+
+/** Statement around the caret, for completion without replacing a pasted script. */
+export function commandAt(src: string, caret: number) {
+  const before = src.slice(0, caret), after = src.slice(caret)
+  const start = Math.max(...['\r', '\n', ';', '；'].map(c => before.lastIndexOf(c))) + 1
+  const next = after.search(/[\r\n;；]/)
+  const end = next < 0 ? src.length : caret + next
+  return { start, end, text: src.slice(start, end) }
+}
+
 /** Autocomplete suggestions for the current input. */
 export function suggest(src: string): { verb: string; syntax: string; descKey: string }[] {
   const head = src.trim().split(/\s+/)[0]?.toLowerCase() ?? ''
