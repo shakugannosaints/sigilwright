@@ -173,7 +173,7 @@ const lines = [
   `归一共 ${unities.length} 次；${recoveries.length} 次在下一次归一前观察到恢复，${summary.recovery.overlapping} 次恢复跨越了其他归一，${summary.recovery.missing} 次在毕业前未观察到恢复。`, '',
   `未重叠的恢复：中位 ${summary.recovery.median} 秒，P95 ${summary.recovery.p95} 秒，最大 ${summary.recovery.max} 秒。恢复占后续周期比例：中位 ${summary.recovery.fractionsMedian}，P95 ${summary.recovery.fractionsP95}，最大 ${summary.recovery.fractionsMax}。短周期与一次购买多档的情况完整保存在原始记录中。`, '',
   '永久生产档位的同构筑即时增长由真实购买前后产量核对；整轮恢复后可能同时包含其他投资、构筑和作品奖励，不能把这两者混为同一倍率。', '',
-  '作品认可按各指定槽位的三次实际提交、21 个一次性领奖标记及最终毕业作品交叉核对。同一图案在多档中保持名称和品质时，显示文字相同仍是不同阶段；文字去重不能替代阶段身份。具体槽位、阶段、时间与原始日志均保存在 workRecognitions。', '',
+  '校准终点是游戏的实际结局：七件指定作品达到毕业档，第七件满足室利衍图判定。9 项认可可能仅是前三件作品各完成三档，不能等同于七件毕业作品。当前新档必经的 21 项认可按各槽位的三次实际提交、一次性领奖标记及最终作品交叉核对；毕业后的五个自由作品槽不计入校准。同一图案在多档中保持名称和品质时，显示文字相同仍是不同阶段；文字去重不能替代阶段身份。具体槽位、阶段、时间与原始日志均保存在 workRecognitions。', '',
   `同构筑恢复单独用归一前的法阵、蓝图与地脉测量，只采用实际已获得的经济状态。正常周期定义为一次购买一档永久生产且恢复期间没有叠加作品首次认可；首次里程碑、多档购买和同期作品奖励的成长爆发另列，原始 ${cycles.length} 轮均保留。正常周期 ${normal.length} 轮，同构筑恢复最大 ${Math.max(0, ...normal.map(c => c.fixedRecovery ?? 0))} 秒。未观测到的恢复不能视为通过。`, '',
   `有价值购买共 ${valuable.length} 个时点，间隔中位 ${quantile(valuableGaps, .5)} 秒，P95 ${quantile(valuableGaps, .95)} 秒，最长 ${Math.max(0, ...valuableGaps)} 秒；原始构筑／配置变化 ${skilled.configurations.length} 次，其中有意义主动变化 ${meaningfulConfigurations.length} 次，实际能力或作品认可 ${skilled.capabilities.length} 次。有意义变化与能力合并并计入流程首尾后，最长间隔 ${Math.max(0, ...changeGaps)} 秒。重复恢复旧等级不算新成长节点。`, '',
   `排除细小分流比例变化后的配置优化 ${meaningfulConfigurations.length} 次。十分钟成长、三十分钟优化和四小时能力窗口的逐章覆盖率保存在 cadence.slidingWindows；窗口每分钟向前推进，包含跨章节窗口并按开始章节归类，采用左闭右开区间。crossingChapter 记录跨章窗口数，不把未覆盖完整窗口的短章算成通过。包含流程两端的最长双重空白 ${(Math.max(0,...emptyGaps)/60).toFixed(2)} 分钟。覆盖率是实测描述，不以固定时间触发奖励。`, '',

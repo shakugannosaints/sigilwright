@@ -1,0 +1,453 @@
+{
+  "kind": "partial-analytic-forecast",
+  "cohort": "skilled",
+  "endingVerified": false,
+  "boundary": "Existing skilled construction catalogue. Direct reward factors and nominal funding are exact rule calculations; the completion forecast uses backtested effective funding intervals. Missing future bills and new policy events are not treated as observed.",
+  "actual": {
+    "checkpointHours": 162.58333333333334,
+    "chapterEntryHours": 138.075,
+    "chapterHours": 24.508333333333354,
+    "recognitions": 9,
+    "graduatedWorks": 3,
+    "completedLevels": 233,
+    "paidPurchaseRecords": 233,
+    "billsMatched": true
+  },
+  "chain": {
+    "totalLevels": 504,
+    "remainingLevels": 271,
+    "remainingRecognitions": 12,
+    "knownRemainingPriceLevels": 9,
+    "unobservedFuturePriceLevels": 262,
+    "perLevelDirectMultiplier": 1.0905077326652577,
+    "perCompletedResearchDirectMultiplier": 8.000000000000005,
+    "perResearchAndRecognition": {
+      "output": 32.00000000000002,
+      "aether": 16.00000000000001,
+      "seals": 32.00000000000002
+    },
+    "remainingDirectMultipliers": {
+      "output": "2.643084203055228e17",
+      "aether": "64528422926153.32",
+      "seals": "2.643084203055228e17"
+    },
+    "excludesFromDirectFactors": [
+      "Further ordinary/crown/permanent purchases",
+      "Changes in geometric quality and amplification saturation",
+      "Album log-quality multiplier"
+    ]
+  },
+  "formula": {
+    "sharedChainFunding": "sum(max(0, cost[currency] - stock[currency]) / purePhaseIncome[currency])",
+    "amplifierDelivery": "nextFlow = flow + (gain - 1) * min(flow, throughput)",
+    "nominalBillPerCurrency": "purePhaseIncome * growthSeconds / numberOfRequiredCurrencies",
+    "nominalSecondsPerResearchLevel": 420,
+    "nominalFullChapterHours": 58.8,
+    "note": "The seven-minute demand is an offline price design scale. It is neither an in-game time gate nor a guaranteed future waiting interval. Income growth, inventory and auxiliary investments explain deviations."
+  },
+  "backtest": {
+    "boundary": "First five recognitions fit the effective funding fraction; later actual recognitions are held out. This checks this chapter prefix, not a future simulation or fine/coarse integration agreement.",
+    "fittedRecognitions": 5,
+    "heldOutRecognitions": 4,
+    "fittedHoursPerRecognition": 2.5033333333333365,
+    "aggregateRelativeError": 0.017497955846278366,
+    "maximumIntervalRelativeError": 0.061484098939930655,
+    "rows": [
+      {
+        "fromHours": 150.59166666666667,
+        "toHours": 152.95,
+        "hours": 2.3583333333333334,
+        "recognition": 6,
+        "nominalHours": 2.8,
+        "predictedHours": 2.5033333333333365,
+        "relativeError": 0.061484098939930655
+      },
+      {
+        "fromHours": 152.95,
+        "toHours": 155.525,
+        "hours": 2.575,
+        "recognition": 7,
+        "nominalHours": 2.8,
+        "predictedHours": 2.5033333333333365,
+        "relativeError": 0.027831715210354817
+      },
+      {
+        "fromHours": 155.525,
+        "toHours": 158.13333333333333,
+        "hours": 2.6083333333333334,
+        "recognition": 8,
+        "nominalHours": 2.8,
+        "predictedHours": 2.5033333333333365,
+        "relativeError": 0.0402555910543119
+      },
+      {
+        "fromHours": 158.13333333333333,
+        "toHours": 160.78333333333333,
+        "hours": 2.65,
+        "recognition": 9,
+        "nominalHours": 2.8,
+        "predictedHours": 2.5033333333333365,
+        "relativeError": 0.0553459119496843
+      }
+    ]
+  },
+  "forecast": {
+    "method": "Recent three completed recognitions, normalized by internal levels, then summed over unpaid levels.",
+    "point": {
+      "hoursPerLevel": 0.1087962962962963,
+      "remainingHours": 29.483796296296294,
+      "completionHours": 192.06712962962965,
+      "chapterHours": 53.992129629629645
+    },
+    "nextRecognition": {
+      "research": "r.album.3.1",
+      "remainingResearchLevels": 7,
+      "hours": 163.34490740740742
+    },
+    "scenarios": {
+      "fastestObservedPrefix": {
+        "hoursPerLevel": 0.09375000000000067,
+        "remainingHours": 25.40625000000018,
+        "completionHours": 187.9895833333335,
+        "chapterHours": 49.91458333333354
+      },
+      "nominalPriceScale": {
+        "hoursPerLevel": 0.11666666666666667,
+        "remainingHours": 31.616666666666667,
+        "completionHours": 194.20000000000002,
+        "chapterHours": 56.12500000000002
+      }
+    },
+    "envelopeIsHardBound": false,
+    "backtestWithinTenPercent": true,
+    "independentGeometry": {
+      "boundary": "Final-grade geometry only, at the checkpoint paid drawing budget. Required research, prior recognitions and slot opening remain unpaid; this does not submit works or certify graduation.",
+      "capacity": 311,
+      "precision": 0.02,
+      "stateUnchanged": true,
+      "researchQueue": {
+        "authorized": true,
+        "enabled": true
+      },
+      "rows": [
+        {
+          "slot": 0,
+          "method": "incircle",
+          "candidates": [
+            {
+              "id": "d1527",
+              "P": 21518.125950902675,
+              "need": 200,
+              "share": 0.5603208277690521,
+              "needShare": 0.15,
+              "namedPresent": true,
+              "finalGeometryQualified": true
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "method": "harmony",
+          "candidates": [
+            {
+              "id": "d1528",
+              "P": 25258.71333923044,
+              "need": 240,
+              "share": 0.6768878784601967,
+              "needShare": 0.15,
+              "namedPresent": true,
+              "finalGeometryQualified": true
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "method": "vesica",
+          "candidates": [
+            {
+              "id": "d1529",
+              "P": 42963.25638082669,
+              "need": 180,
+              "share": 0.7500000000000003,
+              "needShare": 0.15,
+              "namedPresent": true,
+              "finalGeometryQualified": true
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "method": "nest",
+          "candidates": [
+            {
+              "id": "d1530",
+              "P": 3980.3761691764194,
+              "need": 300,
+              "share": 0.5581480321419999,
+              "needShare": 0.15,
+              "namedPresent": true,
+              "finalGeometryQualified": true
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "method": "curves",
+          "candidates": [
+            {
+              "id": "d1531",
+              "P": 6422.837091712894,
+              "need": 180,
+              "share": 0.8372395833333335,
+              "needShare": 0.15,
+              "namedPresent": true,
+              "finalGeometryQualified": true
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "method": "concur",
+          "candidates": [
+            {
+              "id": "d1532",
+              "P": 953.7132112579259,
+              "need": 160,
+              "share": 0.6633070545990456,
+              "needShare": 0.15,
+              "namedPresent": true,
+              "finalGeometryQualified": true
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "method": "yantra",
+          "candidates": [
+            {
+              "id": "d1533",
+              "P": 7746.419066851688,
+              "need": 300,
+              "share": 0.8677421343162444,
+              "needShare": 0.15,
+              "namedPresent": true,
+              "finalGeometryQualified": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "operations": {
+    "observed": {
+      "ward": 6,
+      "manualGroups": 324,
+      "groupsPerHour": 13.219993199591965,
+      "entryFiveMinutes": 16,
+      "resets": {
+        "manual": 28,
+        "automatic": 63,
+        "unclassified": 0
+      },
+      "automatedPurchases": 2485,
+      "manualPurchases": 108
+    },
+    "fiveMinutePeak": 16,
+    "fiveMinuteMedian": 1,
+    "fiveMinuteP95": 3,
+    "remainingResearchDirectionsIncludingCurrent": 12,
+    "remainingSubmissions": 12,
+    "repeatedInternalLevelsRequireManualPurchases": false,
+    "projectedRemainingDecisionGroups": 390,
+    "projectedChapterDecisionGroups": 714,
+    "boundary": "Existing interface grouping applied to observed decisions; continuation uses the same average policy load. These are decisions, not clicks or drawing minutes. Future bursts are not inferred from an average."
+  },
+  "intervals": [
+    {
+      "fromHours": 138.075,
+      "toHours": 140.325,
+      "hours": 2.250000000000016,
+      "recognition": 1,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 140.325,
+      "toHours": 142.83333333333334,
+      "hours": 2.5083333333333333,
+      "recognition": 2,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 142.83333333333334,
+      "toHours": 145.39166666666668,
+      "hours": 2.558333333333333,
+      "recognition": 3,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 145.39166666666668,
+      "toHours": 148.00833333333333,
+      "hours": 2.6166666666666667,
+      "recognition": 4,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 148.00833333333333,
+      "toHours": 150.59166666666667,
+      "hours": 2.5833333333333335,
+      "recognition": 5,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 150.59166666666667,
+      "toHours": 152.95,
+      "hours": 2.3583333333333334,
+      "recognition": 6,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 152.95,
+      "toHours": 155.525,
+      "hours": 2.575,
+      "recognition": 7,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 155.525,
+      "toHours": 158.13333333333333,
+      "hours": 2.6083333333333334,
+      "recognition": 8,
+      "nominalHours": 2.8
+    },
+    {
+      "fromHours": 158.13333333333333,
+      "toHours": 160.78333333333333,
+      "hours": 2.65,
+      "recognition": 9,
+      "nominalHours": 2.8
+    }
+  ],
+  "assumptions": [
+    "Use the existing skilled construction family; no additional extreme search.",
+    "Continue the observed investment, restoration and resource allocation policy.",
+    "Future research bills retain comparable fixed growth-demand scaling.",
+    "Existing saved candidates qualify geometrically; required research and awards still need payment and submission.",
+    "No new stalls from unobserved future prices or future policy decisions. Full fixed-price acceptance remains separate."
+  ],
+  "inputs": [
+    {
+      "path": "D:\\games\\sigilwright\\docs\\reviews\\2026-10-04\\economy-v3\\vi-growth-chain\\progress.json.gz",
+      "sha256": "a56c29302545271a27f929c7f7737c4c5242de2c94037253962e5785dc5354dc"
+    },
+    {
+      "path": "D:\\games\\sigilwright\\docs\\reviews\\2026-10-04\\economy-v3\\vi-growth-chain\\observed-prices.json.gz",
+      "sha256": "1422385bc71074323981eb08af7f46651e700924a155963a41404532ce05a8ab"
+    },
+    {
+      "path": "D:\\games\\sigilwright\\docs\\reviews\\2026-10-04\\economy-v3\\vi-growth-chain\\graduation-quality.json",
+      "sha256": "c706b61a3c6a5bbb2328e8bd0772da0c12e268d7fa691d6c1d247fd7aa8df5b5"
+    }
+  ],
+  "config": {
+    "workCount": 7,
+    "stageCount": 3,
+    "researchLevels": 24,
+    "researchEffect": 1.189207115002721,
+    "researchEffectSteps": 12,
+    "stageOutput": 4,
+    "stageAether": 2,
+    "stageSeal": 4,
+    "growthSeconds": 420,
+    "starSkies": {
+      "s.dawn": "I",
+      "s.ward": "I",
+      "s.ink": "I",
+      "s.k1": "I",
+      "s.insight": "I",
+      "s.condense": "I",
+      "s.ring": "I",
+      "s.fine": "I",
+      "s.night": "I",
+      "s.slot": "I",
+      "s.four": "I",
+      "s.k2": "I",
+      "s.ember": "I",
+      "s.twelve": "I",
+      "s.echo": "I",
+      "s2.lens": "II",
+      "s2.k1": "II",
+      "s2.fused": "II",
+      "s2.clock": "II",
+      "s2.cap": "II",
+      "s2.scribe": "II",
+      "s2.aff": "II",
+      "s2.night": "II",
+      "s2.slot": "II",
+      "s2.k2": "II",
+      "s2.fine": "II",
+      "s2.dust": "II",
+      "s2.gate": "II",
+      "c.hand": "crown",
+      "c.k": "crown",
+      "c.cap": "crown",
+      "c.keep": "crown",
+      "c.dust": "crown",
+      "c.fused": "crown",
+      "c.insight": "crown",
+      "c.slot": "crown",
+      "c.crown": "crown",
+      "c.k2": "crown",
+      "s3.aether": "III",
+      "s3.k1": "III",
+      "s3.sub": "III",
+      "s3.cap": "III",
+      "s3.depth": "III",
+      "s3.fine": "III",
+      "s3.slot": "III",
+      "s3.sym": "III",
+      "s3.dust": "III",
+      "s3.k2": "III",
+      "s3.crown": "III",
+      "s3.gate": "III",
+      "c2.keep": "crown",
+      "c2.aether": "crown",
+      "c2.k": "crown",
+      "c2.start": "crown",
+      "c2.cap": "crown",
+      "c2.slot": "crown",
+      "c2.crown": "crown",
+      "c2.k2": "crown",
+      "s4.arc": "IV",
+      "s4.k1": "IV",
+      "s4.petal": "IV",
+      "s4.cap": "IV",
+      "s4.lock": "IV",
+      "s4.fine": "IV",
+      "s4.slot": "IV",
+      "s4.width": "IV",
+      "s4.crown": "IV",
+      "s4.growth": "IV",
+      "s4.dust": "IV",
+      "s4.gate": "IV",
+      "s5.line": "V",
+      "s5.lines": "V",
+      "s5.cross": "V",
+      "s5.slot": "V",
+      "s5.k": "V",
+      "s5.ratio": "V",
+      "s5.lines2": "V",
+      "s5.seal": "V",
+      "s5.slot2": "V",
+      "s5.dust": "V",
+      "s5.crown": "V",
+      "s5.gate": "V"
+    }
+  },
+  "sourceHashes": {
+    "src/content/economy/chapter6.ts": "75bd266bacb98a1f973a9d6a42384e5ed1dd1e1897b4b54d8eb211d46fdc8232",
+    "src/content/economy/balance.ts": "73b682bc59e7fefb6fb5a154d8c810879e1cb7525bc377896822c83fecba90d3",
+    "tools/simulator/pacing-target.ts": "b0b4ef3ab95703dd8e42f954dfa2ff896dcbfc297b9995105e92b56e594b6636",
+    "tools/audits/v3-growth-chain.mjs": "72e4f0158de1703ae2023b55f742a72995464a91e0b1c38556a6d91a0f776e0e",
+    "tools/audits/v3-graduation-progress.mjs": "bd75a447fc292a41b77c905a47e92ed0e5fc9a179450ebde4605854a72cc311a"
+  }
+}

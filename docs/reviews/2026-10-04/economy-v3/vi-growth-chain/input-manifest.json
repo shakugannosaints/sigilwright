@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-10-04T18:36:06.062Z",
+  "boundary": "Immutable actual training checkpoint and observations. The price map can contain later quotes than the hourly checkpoint; those are observations, not invented state changes.",
+  "files": {
+    "checkpoint.txt": {
+      "source": "F:/temp/codex/sigilwright-v3/training-l/v3-cadence-training-l-checkpoint.txt",
+      "file": "checkpoint.txt.gz",
+      "sha256": "961e6630d286f32a4ee16819a90bfea100b99bb299f54668ab025da87dfa14b3",
+      "bytes": 29540365,
+      "gzipSha256": "43eeb9acda4c1882517658cb8f606f57549d0573c429a85163b5e0604336e88a",
+      "gzipBytes": 1834125,
+      "sourceModifiedAt": "2026-10-04T18:30:28.000Z"
+    },
+    "progress.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-l/v3-cadence-training-l-progress.json",
+      "file": "progress.json.gz",
+      "sha256": "a56c29302545271a27f929c7f7737c4c5242de2c94037253962e5785dc5354dc",
+      "bytes": 1345690,
+      "gzipSha256": "108ddfef285560f188ac400a53c6938c0290622a3e0483707b44d87fc011c12b",
+      "gzipBytes": 144310,
+      "sourceModifiedAt": "2026-10-04T18:30:28.000Z"
+    },
+    "observed-prices.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-l/v3-cadence-training-l-price-map.json",
+      "file": "observed-prices.json.gz",
+      "sha256": "1422385bc71074323981eb08af7f46651e700924a155963a41404532ce05a8ab",
+      "bytes": 135931,
+      "gzipSha256": "d72e3a9903851a96bb6267cfff86a273af491bb06c6aae970b07dee240eeeb54",
+      "gzipBytes": 30167,
+      "sourceModifiedAt": "2026-10-04T18:32:42.000Z"
+    }
+  }
+}

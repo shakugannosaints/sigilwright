@@ -3,7 +3,7 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { graduationHex, graduationSamples } from '../src/content/testing/graduationPresets'
-import { enshrine } from '../src/content/economy/chapter6'
+import { enshrine, endingReached, graduationCount } from '../src/content/economy/chapter6'
 import { workRecognitionAudit } from '../tools/audits/v3-work-recognitions.mjs'
 
 const completed = () => ({ freshSave: true,
@@ -26,9 +26,16 @@ describe('actual work recognition identity', () => {
         expect(enshrine(g, did, work.slot)).toBe(true)
         const entry = g.state.album.find(e => e.slot === work.slot)
         events.push({ t: events.length * 30, what: `album ~${entry.name} slot=${work.slot + 1} P=${entry.P.toFixed(0)} n=7` })
+        if (events.length === 9) {
+          expect(graduationCount(g.state.album)).toBe(3)
+          expect(endingReached(g.state.album)).toBe(false)
+          expect(g.state.flags.ending).toBeUndefined()
+        }
       }
     }
     expect(g.state.flags.ending).toBe(1)
+    expect(graduationCount(g.state.album)).toBe(7)
+    expect(endingReached(g.state.album)).toBe(true)
     expect(new Set(events.map(e => e.what)).size).toBe(7)
     expect(workRecognitionAudit({ freshSave: true, events, final: { flags: g.state.flags, album: g.state.album } }).complete).toBe(true)
   }, 30000)

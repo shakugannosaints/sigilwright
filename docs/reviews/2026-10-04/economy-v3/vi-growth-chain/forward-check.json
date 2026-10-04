@@ -1,0 +1,44 @@
+{
+  "boundary": "Separate actual tenth-recognition observation. Prediction uses only the archived nine-recognition checkpoint, research levels and growth configuration. Actual record is a training diagnostic, not fixed-price graduation. This is an input-held-out comparison, not a preregistered prospective experiment; the actual log already existed when the model was saved.",
+  "input": {
+    "path": "F:/temp/codex/sigilwright-v3/training-l/v3-cadence-training-l-progress.json",
+    "sha256": "8de4ab390e0facf8fe2bff6833d82652385aa7935e8c08c2739643db429a3ab2",
+    "bytes": 1399656,
+    "gzipSha256": "3f7ec34e1efcb541f7172a72bd292fde7ee3f73ff8b4b8f975c1f4699ba1e465",
+    "file": "forward-progress.json.gz",
+    "modifiedAt": "2026-10-04T18:41:00.000Z"
+  },
+  "sameTrainingSources": true,
+  "checkpointHours": 162.58333333333334,
+  "predictedHours": 163.34490740740742,
+  "actualHours": 163.38333333333333,
+  "predictedSeconds": 2741.6666666666742,
+  "actualSeconds": 2880,
+  "differenceSeconds": 138.33333333332575,
+  "relativeError": 0.048032407407404776,
+  "actualEvent": {
+    "t": 588180,
+    "ward": 6,
+    "kind": "certified-work",
+    "album": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  "latestObservedHours": 164.58333333333334,
+  "predictionModelSha256": "fc3a4adaa386c49a63e561efcb809685ce0529946f12b1cbcf7637d5039f1a91"
+}

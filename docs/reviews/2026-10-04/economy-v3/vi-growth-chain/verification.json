@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-10-04T18:54:15.020Z",
+  "checksumsVerified": 8,
+  "projectionSourceHashesMatch": true,
+  "heldOutPredictionUnchanged": true,
+  "relevantTestsPassed": 16,
+  "syntaxChecks": [
+    "tools/audits/v3-growth-chain.mjs",
+    "tools/audits/v3-graduation-progress.mjs",
+    "tools/simulator/report.mjs"
+  ]
+}

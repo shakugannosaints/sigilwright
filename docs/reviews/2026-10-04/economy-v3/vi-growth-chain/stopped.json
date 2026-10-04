@@ -1,0 +1,81 @@
+{
+  "stoppedAt": "2026-10-04T18:49:50.391Z",
+  "reason": "User steered calibration toward analytic growth chains for the existing skilled catalogue, with short validation samples rather than waiting for full repeated replay.",
+  "ownedProcesses": {
+    "training": {
+      "pid": 3520,
+      "session": 3580,
+      "stopped": true
+    },
+    "pipeline": {
+      "pid": 41340,
+      "session": 77422,
+      "stage": "stopped-for-review",
+      "commandsStarted": 0
+    },
+    "postReview": {
+      "pid": 44304,
+      "session": 61478,
+      "stopped": true
+    }
+  },
+  "checkpointHours": 165.58333333333334,
+  "ward": 6,
+  "ending": false,
+  "recognitionCount": 10,
+  "album": [
+    {
+      "slot": 0,
+      "stage": 3
+    },
+    {
+      "slot": 1,
+      "stage": 3
+    },
+    {
+      "slot": 2,
+      "stage": 3
+    },
+    {
+      "slot": 3,
+      "stage": 1
+    }
+  ],
+  "files": {
+    "latest-checkpoint.txt": {
+      "file": "latest-checkpoint.txt.gz",
+      "sha256": "c5ea5a5899f37527cb54276c86c1516ff60628f9ca4ff22575e6edfbcbda7ae2",
+      "bytes": 29884416,
+      "gzipSha256": "c5049d3bf4102c23c6feee4ceea79ce2b62613f75bcbfd7996947621ed1970fd",
+      "gzipBytes": 1856838
+    },
+    "latest-progress.json": {
+      "file": "latest-progress.json.gz",
+      "sha256": "045ef1657172cc175be282b86147212375d9b510974e988ee6408e088d0ba7a6",
+      "bytes": 1418226,
+      "gzipSha256": "aa24b2ac548704e1fbb593c86b500efaa6c5ea89d89b183eb320308f7e866809",
+      "gzipBytes": 151836
+    },
+    "latest-observed-prices.json": {
+      "file": "latest-observed-prices.json.gz",
+      "sha256": "441173893cc9517c2b39cc2c28cb64bbf9b96a153e48e67fb17a0802e2205611",
+      "bytes": 137756,
+      "gzipSha256": "d251bc47b4ac057f4d980efa4cf89ec3c89bc0ae01e5990da0a5bbcb895dbf71",
+      "gzipBytes": 30587
+    },
+    "training-input-manifest.json": {
+      "file": "training-input-manifest.json.gz",
+      "sha256": "48e99239279536c6fca05510f9a9622603fb0ab799a8cee3cfd4c5cae44c32c9",
+      "bytes": 15662,
+      "gzipSha256": "207449862bbef0e2a7e6c5af4247ebc5574618542ea749190a9f24fe479d2c63",
+      "gzipBytes": 6594
+    }
+  },
+  "sourceProtection": {
+    "originalFrozenSignature": "f38fe5753bef67880afcf9fd9252561588010283b3ba6504137ad307e896ba65",
+    "restoredOriginalBytes": true,
+    "mismatch": [],
+    "explanation": "An independent library-feature session briefly edited core before moving to its isolated worktree. r5 stopped without compiling prices or starting campaigns. Four CRLF-restored files were proven identical after LF normalization and restored to their exact recorded SHA. Training used already-loaded modules without HMR."
+  },
+  "boundary": "Actual partial training checkpoint, not graduation or fixed-price campaign acceptance. No resources, investments or recognition were added."
+}

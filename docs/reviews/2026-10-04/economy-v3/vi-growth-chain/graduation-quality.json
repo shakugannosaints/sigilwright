@@ -1,0 +1,268 @@
+{
+  "boundary": "Read-only checkpoint diagnostic using the actual game graduation functions. Recognition counts are distinct from graduated works; no clock advance, grants or price overrides.",
+  "checkpoint": {
+    "path": "D:\\games\\sigilwright\\docs\\reviews\\2026-10-04\\economy-v3\\vi-growth-chain\\checkpoint.txt.gz",
+    "sha256": "961e6630d286f32a4ee16819a90bfea100b99bb299f54668ab025da87dfa14b3",
+    "bytes": 29540365
+  },
+  "rule": {
+    "path": "src/content/economy/chapter6.ts",
+    "sha256": "75bd266bacb98a1f973a9d6a42384e5ed1dd1e1897b4b54d8eb211d46fdc8232"
+  },
+  "hours": 162.58333333333334,
+  "ward": 6,
+  "economyVersion": 3,
+  "recognitions": 9,
+  "graduatedWorks": 3,
+  "requiredWorks": 7,
+  "endingAlreadyEarned": false,
+  "endingReachedFromWorks": false,
+  "works": [
+    {
+      "slot": 0,
+      "method": "incircle",
+      "stage": 3,
+      "graduated": true,
+      "awardedStages": [
+        1,
+        2,
+        3
+      ],
+      "pendingResearch": []
+    },
+    {
+      "slot": 1,
+      "method": "harmony",
+      "stage": 3,
+      "graduated": true,
+      "awardedStages": [
+        1,
+        2,
+        3
+      ],
+      "pendingResearch": []
+    },
+    {
+      "slot": 2,
+      "method": "vesica",
+      "stage": 3,
+      "graduated": true,
+      "awardedStages": [
+        1,
+        2,
+        3
+      ],
+      "pendingResearch": []
+    },
+    {
+      "slot": 3,
+      "method": "nest",
+      "stage": 0,
+      "graduated": false,
+      "awardedStages": [],
+      "pendingResearch": [
+        {
+          "id": "r.album.3.1",
+          "level": 17
+        },
+        {
+          "id": "r.album.3.2",
+          "level": 0
+        },
+        {
+          "id": "r.album.3.3",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "method": "curves",
+      "stage": 0,
+      "graduated": false,
+      "awardedStages": [],
+      "pendingResearch": [
+        {
+          "id": "r.album.4.1",
+          "level": 0
+        },
+        {
+          "id": "r.album.4.2",
+          "level": 0
+        },
+        {
+          "id": "r.album.4.3",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "method": "concur",
+      "stage": 0,
+      "graduated": false,
+      "awardedStages": [],
+      "pendingResearch": [
+        {
+          "id": "r.album.5.1",
+          "level": 0
+        },
+        {
+          "id": "r.album.5.2",
+          "level": 0
+        },
+        {
+          "id": "r.album.5.3",
+          "level": 0
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "method": "yantra",
+      "stage": 0,
+      "graduated": false,
+      "awardedStages": [],
+      "pendingResearch": [
+        {
+          "id": "r.album.6.1",
+          "level": 0
+        },
+        {
+          "id": "r.album.6.2",
+          "level": 0
+        },
+        {
+          "id": "r.album.6.3",
+          "level": 0
+        }
+      ],
+      "requiredNamed": "named.yantra",
+      "namedPresent": false
+    }
+  ],
+  "remainingWorks": [
+    "nest",
+    "curves",
+    "concur",
+    "yantra"
+  ],
+  "optionalFreeWorksIncluded": false,
+  "candidateGeometry": {
+    "boundary": "Final-grade geometry only, at the checkpoint paid drawing budget. Required research, prior recognitions and slot opening remain unpaid; this does not submit works or certify graduation.",
+    "capacity": 311,
+    "precision": 0.02,
+    "stateUnchanged": true,
+    "researchQueue": {
+      "authorized": true,
+      "enabled": true
+    },
+    "rows": [
+      {
+        "slot": 0,
+        "method": "incircle",
+        "candidates": [
+          {
+            "id": "d1527",
+            "P": 21518.125950902675,
+            "need": 200,
+            "share": 0.5603208277690521,
+            "needShare": 0.15,
+            "namedPresent": true,
+            "finalGeometryQualified": true
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "method": "harmony",
+        "candidates": [
+          {
+            "id": "d1528",
+            "P": 25258.71333923044,
+            "need": 240,
+            "share": 0.6768878784601967,
+            "needShare": 0.15,
+            "namedPresent": true,
+            "finalGeometryQualified": true
+          }
+        ]
+      },
+      {
+        "slot": 2,
+        "method": "vesica",
+        "candidates": [
+          {
+            "id": "d1529",
+            "P": 42963.25638082669,
+            "need": 180,
+            "share": 0.7500000000000003,
+            "needShare": 0.15,
+            "namedPresent": true,
+            "finalGeometryQualified": true
+          }
+        ]
+      },
+      {
+        "slot": 3,
+        "method": "nest",
+        "candidates": [
+          {
+            "id": "d1530",
+            "P": 3980.3761691764194,
+            "need": 300,
+            "share": 0.5581480321419999,
+            "needShare": 0.15,
+            "namedPresent": true,
+            "finalGeometryQualified": true
+          }
+        ]
+      },
+      {
+        "slot": 4,
+        "method": "curves",
+        "candidates": [
+          {
+            "id": "d1531",
+            "P": 6422.837091712894,
+            "need": 180,
+            "share": 0.8372395833333335,
+            "needShare": 0.15,
+            "namedPresent": true,
+            "finalGeometryQualified": true
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "method": "concur",
+        "candidates": [
+          {
+            "id": "d1532",
+            "P": 953.7132112579259,
+            "need": 160,
+            "share": 0.6633070545990456,
+            "needShare": 0.15,
+            "namedPresent": true,
+            "finalGeometryQualified": true
+          }
+        ]
+      },
+      {
+        "slot": 6,
+        "method": "yantra",
+        "candidates": [
+          {
+            "id": "d1533",
+            "P": 7746.419066851688,
+            "need": 300,
+            "share": 0.8677421343162444,
+            "needShare": 0.15,
+            "namedPresent": true,
+            "finalGeometryQualified": true
+          }
+        ]
+      }
+    ]
+  }
+}
