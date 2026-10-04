@@ -54,13 +54,19 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
   const chapter = selected ?? game.state.ward
   const rows = R.projects.all().filter(p => p.chapter === chapter)
   const done = rows.filter(p => projectProgress(game, p).complete).length
-  const active = rows.find(p => !projectProgress(game, p).complete)
-  const next = active?.goals.find(goal => !goalStatus(game, goal).complete)
+  const priority = game.activeGoal()
+  const matchesPriority = (goal: typeof priority) => !!goal && !!priority && goal.kind === priority.kind && goal.id === priority.id
+  const prioritized = rows.find(p => !projectProgress(game, p).complete && p.goals.some(matchesPriority))
+  const active = prioritized ?? rows.find(p => !projectProgress(game, p).complete)
+  const next = (prioritized && active?.goals.find(matchesPriority)) ?? active?.goals.find(goal => !goalStatus(game, goal).complete)
   const status = next && goalStatus(game, next)
+  const investmentName = next?.kind === 'research' ? t(R.research.get(next.id)?.nameKey ?? next.id)
+    : next?.kind === 'upgrade' ? t(R.upgrades.get(next.id)?.nameKey ?? next.id) : undefined
   return <>
     {active && <div className="project-queue">
-      <strong>下一工程 · {active.title}</strong>
+      <strong>{prioritized ? '当前工程' : '下一工程'} · {active.title}</strong>
       <span className="dim"> · {Math.round(projectProgress(game, active).fraction * 100)}%</span>
+      {investmentName && investmentName !== active.title && <span className="dim"> · 当前投资：{investmentName}</span>}
       {status && <span className="dim"> · {!status.ready ? '待前置完成' : game.canAfford(status.cost) ? '可完成当前投资'
         : status.missing.length ? `待供给：${status.missing.map(id => t(R.resources.must(id).nameKey)).join('、')}`
           : Number.isFinite(status.seconds) ? `预计 ${fmtDuration(status.seconds * 1000)} 筹齐` : `预计 ${fmt(status.eta.div(3600))} 小时筹齐`}</span>}
@@ -68,7 +74,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
     </div>}
     <details className="stage-projects">
     <summary>阶段工程 · {done}/{rows.length}{active && ` · ${active.title}`}</summary>
-    <select aria-label="工程章节" value={chapter} onChange={e => setSelected(Number(e.target.value))}>
+    <select className="field" aria-label="工程章节" value={chapter} onChange={e => setSelected(Number(e.target.value))}>
       {Array.from({ length: game.state.ward }, (_, i) => <option value={i + 1} key={i}>第 {i + 1} 章</option>)}
     </select>
     <div className="project-cards">
