@@ -57,11 +57,11 @@ export const itri = definePrimitive({
     const curves = vs.map((a, i) => ({ t: 'seg' as const, a, b: vs[(i + 1) % 3] }))
     const cc = circum(vs)
     const centroid = { x: (vs[0].x + vs[1].x + vs[2].x) / 3, y: (vs[0].y + vs[1].y + vs[2].y) / 3 }
-    const base = { x: (vs[1].x + vs[2].x) / 2, y: (vs[1].y + vs[2].y) / 2 }
+    const mids = vs.map((a, i) => ({ p: { x: (a.x + vs[(i + 1) % 3].x) / 2, y: (a.y + vs[(i + 1) % 3].y) / 2 }, kind: 'mid' as const }))
     return {
       family: 'polygon', curves, vertices: vs, anchorPoints: vs, center: centroid, radius: cc.r, sides: 3, size: Math.max(p.h, p.w),
       extent: Math.max(...vs.map(len)),
-      snaps: [{ p: centroid, kind: 'center' }, ...vs.map(q => ({ p: q, kind: 'vertex' as const })), { p: base, kind: 'mid' as const }],
+      snaps: [{ p: centroid, kind: 'center' }, ...vs.map(q => ({ p: q, kind: 'vertex' as const })), ...mids],
     }
   },
   load: () => 1.1,

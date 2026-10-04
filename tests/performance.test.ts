@@ -70,7 +70,8 @@ describe('local intersection snapping', () => {
     for (const excluded of [new Set<string>(), new Set(['s3', 's31'])]) {
       const idx = buildSnapIndex(d, excluded)
       const bodies: Curve[][] = [[{ t: 'circle', c: { x: 0, y: 0 }, r: 1 }], ...d.shapes.filter(s => !excluded.has(s.id)).map(s => R.primitives.must(s.prim).geom(s.p).curves)]
-      const points: V2[] = []
+      const points: V2[] = d.shapes.filter(s => !excluded.has(s.id)).flatMap(s =>
+        R.primitives.must(s.prim).geom(s.p).snaps.filter(sn => sn.kind === 'intersection').map(sn => sn.p))
       for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++)
         for (const a of bodies[i]) for (const b of bodies[j]) for (const p of intersect(a, b, 1e-4)) if (Math.hypot(p.x, p.y) < 1.6) points.push(p)
       const eager = { ...idx, points, intersections: undefined }

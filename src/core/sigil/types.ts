@@ -55,7 +55,7 @@ export interface ShapeGeom {
   /** Farthest distance from the ward center reached by the bounded part of the shape. */
   extent: number
   /** Points used by snapping (centers, vertices, midpoints). */
-  snaps: { p: V2; kind: 'center' | 'vertex' | 'mid' }[]
+  snaps: { p: V2; kind: 'center' | 'vertex' | 'mid' | 'intersection' }[]
   /** Circular arc (chapter IV): supporting circle, endpoints and unit travel directions at each end (p0 → p1). */
   arc?: ArcInfo
   /** Parametric curve (chapter IV): sampled path plus the exact features rules read. */

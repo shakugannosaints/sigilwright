@@ -41,7 +41,7 @@ function requiredKeys(): Set<string> {
     ['codex.state.', ['unknown', 'aware', 'mastered']],
     ['codex.rule.hint.', ['core', 'structure', 'global', 'load']],
     ['settings.tab.', ['general', 'save', 'stats']],
-    ['snap.', ['center', 'vertex', 'intersection', 'tangent', 'equal', 'curve', 'polar']],
+    ['snap.', ['center', 'vertex', 'mid', 'intersection', 'tangent', 'equal', 'curve', 'polar']],
     ['toast.unlock.', ['altar', 'altar.body']],
   ]
   for (const [pre, xs] of expand) for (const x of xs) keys.add(pre + x)

@@ -158,7 +158,9 @@ export const star = definePrimitive({
     return {
       family: 'star', curves, vertices: vs, anchorPoints: vs, center: c, radius: p.R, sides: n, star: { n, k, inner },
       size: p.R, extent: Math.max(...vs.map(len)),
-      snaps: [{ p: c, kind: 'center' }, ...vs.map(q => ({ p: q, kind: 'vertex' as const })), ...inner.map(q => ({ p: q, kind: 'mid' as const }))],
+      snaps: [{ p: c, kind: 'center' }, ...vs.map(q => ({ p: q, kind: 'vertex' as const })),
+        ...curves.map(edge => ({ p: { x: (edge.a.x + edge.b.x) / 2, y: (edge.a.y + edge.b.y) / 2 }, kind: 'mid' as const })),
+        ...inner.map(q => ({ p: q, kind: 'intersection' as const }))],
     }
   },
   load: p => 0.3 * p.n,

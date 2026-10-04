@@ -665,7 +665,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           {(hoverDraw || (gesture && (gesture.kind === 'draw' || gesture.kind === 'handle' || gesture.kind === 'move') && cursor?.snap)) && cursor?.snap && cursor.snap.kind !== 'free' && (() => {
             const sn = cursor.snap
             const q = toScreen(sn.p)
-            const point = sn.kind === 'center' || sn.kind === 'vertex' || sn.kind === 'intersection' || sn.kind === 'tangent'
+            const point = sn.kind === 'center' || sn.kind === 'vertex' || sn.kind === 'mid' || sn.kind === 'intersection' || sn.kind === 'tangent'
             let track: { a: { x: number; y: number }; b: { x: number; y: number } } | null = null
             if (sn.ref) {
               const ra = toScreen(sn.ref)
@@ -682,6 +682,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
                 {sn.kind === 'equal' && <><line x1={q.x - 5} y1={q.y - 2.5} x2={q.x + 5} y2={q.y - 2.5} /><line x1={q.x - 5} y1={q.y + 2.5} x2={q.x + 5} y2={q.y + 2.5} /></>}
                 {sn.kind === 'center' && <><circle cx={q.x} cy={q.y} r={5} /><line x1={q.x - 8} y1={q.y} x2={q.x + 8} y2={q.y} /><line x1={q.x} y1={q.y - 8} x2={q.x} y2={q.y + 8} /></>}
                 {sn.kind === 'vertex' && <rect x={q.x - 4.5} y={q.y - 4.5} width={9} height={9} />}
+                {sn.kind === 'mid' && <path d={`M ${q.x} ${q.y - 5} L ${q.x - 5} ${q.y + 4} L ${q.x + 5} ${q.y + 4} Z`} />}
                 {sn.kind === 'intersection' && <><line x1={q.x - 5} y1={q.y - 5} x2={q.x + 5} y2={q.y + 5} /><line x1={q.x - 5} y1={q.y + 5} x2={q.x + 5} y2={q.y - 5} /></>}
                 {sn.kind === 'curve' && <circle cx={q.x} cy={q.y} r={3.5} />}
                 {sn.kind === 'polar' && <rect x={q.x - 3.5} y={q.y - 3.5} width={7} height={7} transform={`rotate(45 ${q.x} ${q.y})`} />}

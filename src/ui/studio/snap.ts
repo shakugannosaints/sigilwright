@@ -3,7 +3,7 @@ import { TAU, add, angleOf, dist, dot, len, polar, scale, sub, type V2 } from '.
 import { closestOnCurve, distToCurve, intersect } from '../../core/geometry/intersect'
 import type { Curve, ShapeDef, ShapeGeom, SigilDoc } from '../../core/sigil/types'
 
-export type SnapKind = 'center' | 'vertex' | 'intersection' | 'tangent' | 'equal' | 'curve' | 'polar' | 'free'
+export type SnapKind = 'center' | 'vertex' | 'mid' | 'intersection' | 'tangent' | 'equal' | 'curve' | 'polar' | 'free'
 
 export interface Snap {
   p: V2
@@ -16,8 +16,8 @@ export interface Snap {
   r?: number
 }
 
-const PRIORITY: Record<SnapKind, number> = { center: 0, vertex: 1, intersection: 2, tangent: 3, equal: 4, curve: 5, polar: 6, free: 7 }
-const POINT_KINDS = new Set<SnapKind>(['center', 'vertex', 'intersection'])
+const PRIORITY: Record<SnapKind, number> = { center: 0, vertex: 1, mid: 1, intersection: 2, tangent: 3, equal: 4, curve: 5, polar: 6, free: 7 }
+const POINT_KINDS = new Set<SnapKind>(['center', 'vertex', 'mid', 'intersection'])
 const O: V2 = { x: 0, y: 0 }
 const WARD: Curve = { t: 'circle', c: O, r: 1 }
 /** Keep a locked snap until the cursor moves this many snap radii away. */
@@ -26,6 +26,7 @@ const HOLD = 1.7
 export interface SnapIndex {
   centers: V2[]
   vertices: V2[]
+  midpoints: V2[]
   points: V2[]
   /** Query only intersections close enough to acquire, in original pair order. */
   intersections?(p: V2, radius: number): Iterable<V2>
@@ -39,6 +40,7 @@ export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), 
   const centers: V2[] = [O]
   const vertices: V2[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: 0, y: -1 }, { x: -1, y: 0 }]
   const curves: Curve[] = [WARD]
+  const midpoints: V2[] = [], explicitIntersections: V2[] = []
   const bodies: Curve[][] = [[WARD]]
   const radii: number[] = [1]
   const geoms = geometry ?? doc.shapes.flatMap(s => {
@@ -47,13 +49,17 @@ export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), 
   })
   for (const { s, g } of geoms) {
     if (exclude.has(s.id)) continue
-    for (const sn of g.snaps) (sn.kind === 'center' ? centers : vertices).push(sn.p)
+    for (const sn of g.snaps) {
+      const points = sn.kind === 'center' ? centers : sn.kind === 'vertex' ? vertices : sn.kind === 'mid' ? midpoints : explicitIntersections
+      points.push(sn.p)
+    }
     curves.push(...g.curves)
     bodies.push(g.curves)
     for (const c of g.curves) if (c.t === 'circle') radii.push(c.r)
     if (g.center && g.vertices.length > 2) radii.push(dist(g.center, g.vertices[0]))
   }
   function* intersections(p?: V2, radius = Infinity): Iterable<V2> {
+    for (const q of explicitIntersections) if (!p || dist(p, q) <= radius) yield q
     // An eligible intersection is on both nearby curves. Include the tolerance
     // band too: approximate tangencies / segment endpoints must still acquire.
     const near = p && Number.isFinite(radius) ? bodies.map(body => body.filter(c =>
@@ -66,7 +72,7 @@ export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), 
   radii.sort((a, b) => a - b)
   const uniq = radii.filter((r, i) => i === 0 || r - radii[i - 1] > 1e-6)
   return {
-    centers, vertices, curves, radii: uniq, intersections,
+    centers, vertices, midpoints, curves, radii: uniq, intersections,
     // Compatibility for exports/tests which explicitly request every point.
     // Interactive snapping never materialises or retains this quadratic list.
     get points() { return [...intersections()] },
@@ -130,6 +136,7 @@ function pointSnap(p: V2, idx: SnapIndex, radius: number): Snap | undefined {
   }
   for (const q of idx.centers) consider(q, 'center')
   for (const q of idx.vertices) consider(q, 'vertex')
+  for (const q of idx.midpoints) consider(q, 'mid')
   if (!best) for (const q of idx.intersections?.(p, radius) ?? idx.points) consider(q, 'intersection')
   return best
 }
