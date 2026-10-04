@@ -169,6 +169,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
   const cost = game.researchCost(id)
   const afford = ready && game.canAfford(cost)
   const unlocks = unlockChips(r)
+  const bulk = game.state.life.reforges > 0 && max > 1 && ready ? game.researchBulk(id) : undefined
   const rule = r.branch === 'deepen' && r.gateRule ? R.rules.get(r.gateRule) : undefined
   const eff = r.show?.(L)
   return (
@@ -197,6 +198,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
         )}
         {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
         {!maxed && <CostTable cost={cost} />}
+        {bulk && bulk.levels > 1 && <div className="cx-req dim">{t('codex.bulk.cost', { n: bulk.levels })} <Cost cost={bulk.cost} /></div>}
         {!maxed && !ready && Object.keys(r.requiresLevels ?? {}).length > 0 && <div className="cx-req dim">阶段工程：{Object.entries(r.requiresLevels ?? {}).map(([id, level]) => `${t(R.research.must(id).nameKey)} ${level}级`).join('、')}</div>}
         {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
       </div>
@@ -207,6 +209,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
               <Icon name="goal" size={13} />{t(game.state.pin === id ? 'codex.unpin' : 'codex.pin')}
             </button>
             {game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'research', id })}>加入队列</button>}
+            {bulk && bulk.levels > 1 && <button className="btn sm" onClick={() => { if (game.researchN(id, bulk.levels)) sfx('research') }}>{t('codex.bulk', { n: bulk.levels })}</button>}
             <button className="btn primary" disabled={!afford} onClick={() => { if (game.research(id)) sfx('research') }}>{t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research')}</button>
           </>
         )}

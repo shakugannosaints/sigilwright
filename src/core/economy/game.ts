@@ -385,12 +385,33 @@ export class Game {
 
   /** Cost of the next level of a research entry. */
   researchCost(id: string): Record<string, Decimal> {
+    return this.researchCostAt(id, this.researchLevel(id))
+  }
+
+  private researchCostAt(id: string, level: number): Record<string, Decimal> {
     const r = R.research.must(id)
-    const f = Decimal.pow(r.growth ?? 1, this.researchLevel(id))
+    const f = Decimal.pow(r.growth ?? 1, level)
     const out: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(r.cost)) out[k] = r.costCurves?.[k]
-      ? curveCost(r.costCurves[k], this.researchLevel(id)) : f.mul(v).floor()
+      ? curveCost(r.costCurves[k], level) : f.mul(v).floor()
     return out
+  }
+
+  /** Affordable internal grades of one chosen research direction, with the
+   * complete multi-currency bill. This never selects another direction. */
+  researchBulk(id: string, n = Infinity): { levels: number; cost: Record<string, Decimal> } {
+    const cost: Record<string, Decimal> = {}
+    if (!this.researchReady(id) || Number.isNaN(n) || n <= 0) return { levels: 0, cost }
+    const start = this.researchLevel(id), remaining = (R.research.must(id).levels ?? 1) - start
+    let levels = 0
+    for (; levels < Math.min(remaining, Math.floor(n)); levels++) {
+      const next = { ...cost }
+      for (const [currency, value] of Object.entries(this.researchCostAt(id, start + levels)))
+        next[currency] = (next[currency] ?? new Decimal(0)).add(value)
+      if (!this.canAfford(next)) break
+      Object.assign(cost, next)
+    }
+    return { levels, cost }
   }
 
   hasTechnique(id: string): boolean {
@@ -679,6 +700,15 @@ export class Game {
     this.recordAction('research', { id, level, cost: Object.fromEntries(Object.entries(cost).map(([k, v]) => [k, v.toString()])) })
     this.bus.emit('research:done', { id, level })
     return true
+  }
+
+  researchN(id: string, n = Infinity): number {
+    const count = this.researchBulk(id, n).levels
+    return this.actionBatch(() => {
+      let bought = 0
+      while (bought < count && this.research(id)) bought++
+      return bought
+    })
   }
 
   /** Currency used by a star's chart. */

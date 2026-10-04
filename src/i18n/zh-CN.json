@@ -210,6 +210,8 @@
  "codex.cost.have": "持有",
  "codex.cost.need": "所需",
  "codex.deepen": "继续精研",
+ "codex.bulk": "连研 {n} 级",
+ "codex.bulk.cost": "连研 {n} 级合计：",
  "codex.detail": "详情",
  "codex.filter.ready": "可研究",
  "codex.help.named": "查看具名阵和拾遗的构图线索、发现条件与奖励。奖励类型以各条目说明为准。拖动或滚轮平移，Shift + 滚轮横移，Ctrl + 滚轮缩放。",
