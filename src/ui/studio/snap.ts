@@ -129,7 +129,9 @@ function pointSnap(p: V2, idx: SnapIndex, radius: number): Snap | undefined {
   const consider = (q: V2, kind: SnapKind) => {
     const d = dist(p, q)
     if (d > radius) return
-    if (!best || PRIORITY[kind] < PRIORITY[best.kind] || (PRIORITY[kind] === PRIORITY[best.kind] && d < bestD)) {
+    // Discrete points compete by distance; type only breaks coincident ties.
+    // Otherwise a nearby center can make an edge midpoint impossible to acquire.
+    if (!best || d < bestD - 1e-9 || (Math.abs(d - bestD) <= 1e-9 && PRIORITY[kind] < PRIORITY[best.kind])) {
       best = { p: q, kind }
       bestD = d
     }
@@ -246,9 +248,14 @@ export function snapPoint(p: V2, idx: SnapIndex, o: SnapOpts): Snap {
   }
   const best = fresh()
   const prev = o.prev
+  if (prev && POINT_KINDS.has(prev.kind) && dist(p, prev.p) <= radius * HOLD) {
+    // Retain a point over continuous tracking, but let a closer discrete point
+    // take over regardless of its type (drawing and control-point editing).
+    if (!POINT_KINDS.has(best.kind) || dist(p, prev.p) <= dist(p, best.p) + 1e-9) return prev
+    return best
+  }
   if (!prev || prev.kind === 'free' || PRIORITY[best.kind] <= PRIORITY[prev.kind]) return best
   // Hysteresis: hold a stronger snap a little longer than it takes to acquire.
-  if (POINT_KINDS.has(prev.kind) && dist(p, prev.p) <= radius * HOLD) return prev
   if (o.radial && (prev.kind === 'tangent' || prev.kind === 'equal') && prev.r !== undefined) {
     const c = o.radial.center
     if (Math.abs(dist(p, c) - prev.r) <= radius * HOLD) {
@@ -261,22 +268,29 @@ export function snapPoint(p: V2, idx: SnapIndex, o: SnapOpts): Snap {
 }
 
 /**
- * Snap a moving selection: tries each key point (centers, vertices) of the moving shapes
+ * Snap a moving selection: tries each key point (centers, vertices, midpoints) of the moving shapes
  * against point and curve targets; returns the adjusted offset and the snap used.
  */
 export function snapMove(keys: V2[], d: V2, idx: SnapIndex, radius: number, prev?: { key: number; snap: Snap }): { d: V2; hit?: { key: number; snap: Snap } } {
-  if (prev) {
-    const q = add(keys[prev.key], d)
-    if (dist(q, prev.snap.p) <= radius * HOLD) return { d: sub(prev.snap.p, keys[prev.key]), hit: prev }
-  }
   let best: { key: number; snap: Snap; e: number } | undefined
   keys.forEach((k, i) => {
     const q = add(k, d)
     const pt = pointSnap(q, idx, radius)
-    const cand: Snap | undefined = pt ?? (() => { const c = curveSnap(q, idx, radius * 0.8); return c ? { p: c, kind: 'curve' as const } : undefined })()
-    if (!cand) return
-    const e = dist(q, cand.p)
-    if (!best || PRIORITY[cand.kind] < PRIORITY[best.snap.kind] || (PRIORITY[cand.kind] === PRIORITY[best.snap.kind] && e < best.e)) best = { key: i, snap: cand, e }
+    if (!pt) return
+    const e = dist(q, pt.p)
+    if (!best || e < best.e - 1e-9 || (Math.abs(e - best.e) <= 1e-9 && PRIORITY[pt.kind] < PRIORITY[best.snap.kind])) best = { key: i, snap: pt, e }
+  })
+  if (prev && keys[prev.key]) {
+    const e = dist(add(keys[prev.key], d), prev.snap.p)
+    if (e <= radius * HOLD && (!best || (POINT_KINDS.has(prev.snap.kind) && e <= best.e + 1e-9))) return { d: sub(prev.snap.p, keys[prev.key]), hit: prev }
+  }
+  // Continuous curves cannot steal an acquired discrete point. Only query
+  // them when no point target or held target was found.
+  if (!best) keys.forEach((k, i) => {
+    const q = add(k, d), c = curveSnap(q, idx, radius * 0.8)
+    if (!c) return
+    const e = dist(q, c)
+    if (!best || e < best.e) best = { key: i, snap: { p: c, kind: 'curve' }, e }
   })
   if (!best) return { d }
   const b = best as { key: number; snap: Snap; e: number }

@@ -18,6 +18,47 @@ const cases: [string, Params][] = [
 ]
 
 describe('midpoint targets and labels', () => {
+  it('acquires midpoints near centers and vertices at multiple display scales', () => {
+    // 14 screen pixels expressed in world units at different zoom levels.
+    for (const unitsPerPixel of [.001, .003, .01]) {
+      const radius = 14 * unitsPerPixel
+      let d = addShape(emptyDoc(), 'segment', { x1: -.4, y1: radius * .6, x2: .4, y2: radius * .6 }).doc
+      d = addShape(d, 'circle', { cx: radius * .5, cy: radius * .6, r: .2 }).doc
+      const idx = buildSnapIndex(d), mid = idx.midpoints[0]
+      const prev = { p: { x: 0, y: 0 }, kind: 'center' as const }
+      for (const old of [undefined, prev]) {
+        const hit = snapPoint(mid, idx, { radius, angles: [], prev: old })
+        expect(hit.kind).toBe('mid')
+        expect(hit.p).toEqual(mid)
+        const move = snapMove([{ x: 0, y: 0 }], mid, idx, radius, old ? { key: 0, snap: old } : undefined)
+        expect(move.hit?.snap.kind).toBe('mid')
+        expect(move.d).toEqual(mid)
+      }
+      const small = addShape(emptyDoc(), 'segment', { x1: .4 - radius * .4, y1: .4, x2: .4 + radius * .4, y2: .4 }).doc
+      const smallIdx = buildSnapIndex(small), target = smallIdx.midpoints[0]
+      expect(snapPoint(target, smallIdx, { radius, angles: [] }).kind).toBe('mid')
+      const oldVertex = { p: smallIdx.vertices[4], kind: 'vertex' as const }
+      expect(snapPoint(target, smallIdx, { radius, angles: [], prev: oldVertex }).kind).toBe('mid')
+      // Even equal-priority point targets switch to the closer physical point.
+      const oldMid = { p: { x: target.x + radius * .5, y: target.y }, kind: 'mid' as const }
+      expect(snapMove([{ x: 0, y: 0 }], target, smallIdx, radius, { key: 0, snap: oldMid }).hit?.snap.p).toEqual(target)
+    }
+  })
+
+  it('uses the closest moving key and keeps a point over continuous curve tracking', () => {
+    const d = addShape(emptyDoc(), 'segment', { x1: -.3, y1: .1, x2: .3, y2: .1 }).doc
+    const idx = buildSnapIndex(d), radius = .03
+    const move = snapMove([{ x: .02, y: 0 }, { x: .001, y: .1 }], { x: 0, y: 0 }, idx, radius)
+    expect(move.hit?.key).toBe(1)
+    expect(move.hit?.snap.kind).toBe('mid')
+    const mid = idx.midpoints[0], old = { key: 0, snap: { p: mid, kind: 'mid' as const } }
+    expect(snapMove([{ x: 0, y: 0 }], mid, idx, radius, { key: 0, snap: { p: mid, kind: 'curve' } }).hit?.snap.kind).toBe('mid')
+    const held = snapMove([{ x: 0, y: 0 }], { x: .04, y: .1 }, idx, radius, old)
+    expect(held.hit).toEqual(old)
+    const released = snapMove([{ x: 0, y: 0 }], { x: .06, y: .1 }, idx, radius, old)
+    expect(released.hit?.snap.kind).toBe('curve')
+  })
+
   for (const [prim, p] of cases) it(`${prim} exposes every straight edge midpoint with the correct label`, () => {
     const d = addShape(emptyDoc(), prim, p).doc, g = R.primitives.must(prim).geom(d.shapes[0].p), idx = buildSnapIndex(d)
     for (const edge of g.curves) {
@@ -28,6 +69,9 @@ describe('midpoint targets and labels', () => {
       expect(hit.kind).toBe('mid')
       expect(dist(hit.p, mid)).toBeLessThan(1e-9)
       expect(t(`snap.${hit.kind}`)).toBe('中点')
+      // A wider acquisition area must not let another center/vertex steal
+      // the midpoint directly under the pointer.
+      expect(snapPoint(mid, idx, { radius: .6, angles: [] }).kind).toBe('mid')
     }
   })
 
