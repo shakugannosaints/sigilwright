@@ -1,0 +1,603 @@
+{
+  "revision": "b7d0b671ad99ed23b3b4fee972a36cf6941db902",
+  "name": "极值候选·共轴炎阵",
+  "family": "seed-fire32-without-0.848705-rays156",
+  "conditions": {
+    "ward": 6,
+    "finiteUpgrades": {
+      "u.capacity": 24,
+      "u.slots": 5,
+      "u.junction": 5,
+      "u.capacity2": 10,
+      "f.cap": 12,
+      "f.k": 10,
+      "a.k": 10,
+      "a.cap": 10,
+      "a.eff": 12,
+      "a.depth": 2,
+      "rw.harmony": 1,
+      "rw.echo": 1,
+      "rw.k": 3,
+      "rw.cap": 3,
+      "rw.petal": 1,
+      "rw.lock": 1,
+      "rw.keep": 1,
+      "rw.fine": 1,
+      "rw.seal": 2,
+      "rw.stream": 1,
+      "rw.depth": 1,
+      "rw.lines": 3,
+      "rw.lens": 1,
+      "rw.ins.slots": 1,
+      "rw.ins.cap": 3,
+      "rw.ins.deep": 1
+    },
+    "researchLevels": {
+      "r.square": 1,
+      "r.hex": 1,
+      "r.segment": 1,
+      "r.ray": 1,
+      "r.star": 1,
+      "r.merger": 1,
+      "r.routing": 1,
+      "r.splitter": 1,
+      "r.amplifier": 1,
+      "r.symcap": 1,
+      "r.d.rotation": 6,
+      "r.d.incircle": 6,
+      "r.d.echo": 6,
+      "r.d.vesica": 6,
+      "r.d.anchor": 6,
+      "r.d.junction": 6,
+      "r.d.lead": 6,
+      "r.d.starglow": 6,
+      "r.fusion": 1,
+      "r.symcap2": 1,
+      "r.junction2": 1,
+      "r.d.interstice": 8,
+      "r.d.chamber": 8,
+      "r.d.chain": 8,
+      "r.d.concord": 8,
+      "r.d.confluence": 8,
+      "r.pent": 1,
+      "r.sub": 1,
+      "r.symcap3": 1,
+      "r.d.pent": 8,
+      "r.d.harmony": 8,
+      "r.d.pentad": 8,
+      "r.d.nest": 8,
+      "r.d.sub": 8,
+      "r.arc": 1,
+      "r.rose": 1,
+      "r.cycloid": 1,
+      "r.spiral": 1,
+      "r.d.stream": 8,
+      "r.d.width": 8,
+      "r.d.petal": 8,
+      "r.d.lock": 8,
+      "r.d.growth": 8,
+      "r.ley": 1,
+      "r.ley2": 1,
+      "r.d.ley.line": 8,
+      "r.d.ley.cross": 8,
+      "r.d.ley.ratio": 8,
+      "r.itri": 1,
+      "r.d.concur": 12,
+      "r.d.coaxis": 12,
+      "r.album.0.1": 24,
+      "r.album.0.2": 24,
+      "r.album.0.3": 24,
+      "r.album.1.1": 24,
+      "r.album.1.2": 24,
+      "r.album.1.3": 24,
+      "r.album.2.1": 24,
+      "r.album.2.2": 24,
+      "r.album.2.3": 24,
+      "r.album.3.1": 24,
+      "r.album.3.2": 24,
+      "r.album.3.3": 24,
+      "r.album.4.1": 24,
+      "r.album.4.2": 24,
+      "r.album.4.3": 24,
+      "r.album.5.1": 24,
+      "r.album.5.2": 24,
+      "r.album.5.3": 24,
+      "r.album.6.1": 24,
+      "r.album.6.2": 24,
+      "r.album.6.3": 24,
+      "r.course.1.1": 1,
+      "r.course.1.2": 1,
+      "r.course.1.3": 1,
+      "r.course.1.4": 1,
+      "r.course.2.1": 16,
+      "r.course.2.2": 16,
+      "r.course.2.3": 16,
+      "r.course.2.4": 16,
+      "r.course.2.5": 16,
+      "r.course.2.6": 16,
+      "r.course.2.7": 16,
+      "r.course.2.8": 16,
+      "r.course.3.1": 24,
+      "r.course.3.2": 24,
+      "r.course.3.3": 24,
+      "r.course.3.4": 24,
+      "r.course.3.5": 24,
+      "r.course.3.6": 24,
+      "r.course.3.7": 24,
+      "r.course.3.8": 24,
+      "r.course.3.9": 24,
+      "r.course.3.10": 24,
+      "r.course.4.1": 24,
+      "r.course.4.2": 24,
+      "r.course.4.3": 24,
+      "r.course.4.4": 24,
+      "r.course.4.5": 24,
+      "r.course.4.6": 24,
+      "r.course.4.7": 24,
+      "r.course.4.8": 24,
+      "r.course.4.9": 24,
+      "r.course.4.10": 24,
+      "r.course.4.11": 24,
+      "r.course.4.12": 24,
+      "r.course.5.1": 48,
+      "r.course.5.2": 48,
+      "r.course.5.3": 48,
+      "r.course.5.4": 48,
+      "r.course.5.5": 48,
+      "r.course.5.6": 48,
+      "r.course.5.7": 48,
+      "r.course.5.8": 48,
+      "r.course.5.9": 48,
+      "r.course.5.10": 48,
+      "r.course.5.11": 48,
+      "r.course.5.12": 48,
+      "r.ins": 1,
+      "r.ins2": 1,
+      "r.ins3": 1,
+      "r.ins4": 1,
+      "r.ins.layout": 1,
+      "r.ins.free": 1,
+      "r.div6": 1,
+      "r.div12": 1,
+      "r.div5": 1,
+      "r.div10": 1,
+      "r.div7": 1,
+      "r.div16": 1,
+      "r.div24": 1,
+      "r.precision": 3
+    },
+    "allStars": true,
+    "allNamedBonuses": true,
+    "allRulesMastered": true,
+    "trialScores": {},
+    "unboundedUpgrades": 0,
+    "capacity": 335,
+    "precision": 0.02,
+    "symCap": 30,
+    "junctionCap": 77,
+    "ins": {
+      "slots": 36,
+      "cap": 4,
+      "a": 0.08,
+      "p": 0.7,
+      "capRatio": 0.25
+    }
+  },
+  "searchMode": "focused-final",
+  "geometryCases": 12,
+  "inscriptionCases": 3708,
+  "P": 2645907597.8056684,
+  "output": {
+    "fire": 2642399106.221012,
+    "earth": 202049.60589019256,
+    "water": 3306441.9787658877,
+    "wind": 0,
+    "steam": 0,
+    "magma": 0,
+    "thunder": 0,
+    "dust": 0,
+    "aether": 0
+  },
+  "load": 893.164,
+  "capacity": 335,
+  "eta": 0.14067832672898642,
+  "symmetry": {
+    "n": 12,
+    "mirror": true,
+    "axis": 1.570796
+  },
+  "shapes": 306,
+  "inscription": {
+    "text": "ABC ABC ABC ABC ABC ABC ABC ABC ABC ABC ABC ABC"
+  },
+  "inscriptionResult": {
+    "written": 36,
+    "counted": 36,
+    "slots": 36,
+    "cap": 4,
+    "houses": [
+      {
+        "house": "fire",
+        "s": 54,
+        "mul": 2.7838503890964286,
+        "eff": 2.7838503890964286,
+        "applies": true
+      }
+    ],
+    "grammar": 1.2075,
+    "capacityMul": 1,
+    "tokens": [
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      },
+      {
+        "src": " "
+      },
+      {
+        "glyph": "g.fire.0",
+        "src": "A"
+      },
+      {
+        "glyph": "g.fire.1",
+        "src": "B"
+      },
+      {
+        "glyph": "g.fire.2",
+        "src": "C"
+      }
+    ],
+    "raw": {
+      "total": 952697110.5458466,
+      "m": 1
+    }
+  },
+  "rules": [
+    {
+      "id": "core.tri",
+      "count": 104,
+      "value": 0.1
+    },
+    {
+      "id": "core.interstice",
+      "count": 9582,
+      "value": 0.062400000000000004
+    },
+    {
+      "id": "st.circum",
+      "mul": 5,
+      "count": 133
+    },
+    {
+      "id": "st.incircle",
+      "mul": 2.3,
+      "count": 88
+    },
+    {
+      "id": "st.echo",
+      "mul": 2.359999898129427,
+      "count": 160
+    },
+    {
+      "id": "st.starglow",
+      "mul": 3.4000000000000004,
+      "count": 9197
+    },
+    {
+      "id": "st.chain",
+      "mul": 2.7224999999999997,
+      "count": 153
+    },
+    {
+      "id": "st.harmony",
+      "mul": 3.0999999999999996,
+      "count": 1177
+    },
+    {
+      "id": "st.concur",
+      "mul": 82.60000000000001,
+      "count": 9644
+    },
+    {
+      "id": "st.coaxis",
+      "mul": 24.400000000000002,
+      "count": 13496
+    },
+    {
+      "id": "gl.rotation",
+      "mul": 5.18,
+      "value": 12
+    },
+    {
+      "id": "gl.mirror",
+      "mul": 1.2,
+      "value": 1.570796
+    },
+    {
+      "id": "gl.junction",
+      "mul": 4.465,
+      "count": 77,
+      "value": 4982
+    },
+    {
+      "id": "gl.lead",
+      "mul": 21.28,
+      "count": 156
+    },
+    {
+      "id": "gl.concord",
+      "mul": 2.44,
+      "count": 8,
+      "value": 8
+    },
+    {
+      "id": "ld.anchor",
+      "mul": 0.78,
+      "count": 306
+    },
+    {
+      "id": "ins.word",
+      "count": 12
+    },
+    {
+      "id": "ins.period",
+      "mul": 1.15,
+      "count": 1
+    },
+    {
+      "id": "ins.close",
+      "mul": 1.05,
+      "count": 1
+    }
+  ],
+  "verification": {
+    "importRoundTrip": true,
+    "fullAnalyzerMatchesSettlement": true,
+    "allShapesActive": true
+  },
+  "limitation": "Best found in the recorded search; no proof of a global maximum. Full finite drawing abilities are a diagnostic endgame fixture, not an actual player save. Trial bonuses excluded because completion does not determine their scores.",
+  "leaders": [
+    {
+      "name": "seed-fire32-without-0.848705-rays156",
+      "P": 952697110.5458466,
+      "load": 893.164,
+      "active": 306,
+      "shapes": 306
+    },
+    {
+      "name": "seed-fire32-without-0.848705-rays120",
+      "P": 951501174.930849,
+      "load": 759.424,
+      "active": 270,
+      "shapes": 270
+    },
+    {
+      "name": "seed-fire32-without-0.848705-rays144",
+      "P": 838342242.5151268,
+      "load": 852.984,
+      "active": 294,
+      "shapes": 294
+    },
+    {
+      "name": "seed-fire32-without-0.848705-rays216",
+      "P": 814171779.3115258,
+      "load": 1075.764,
+      "active": 366,
+      "shapes": 366
+    },
+    {
+      "name": "seed-fire32-without-0.848705",
+      "P": 804493582.5329996,
+      "load": 1010.574,
+      "active": 330,
+      "shapes": 330
+    },
+    {
+      "name": "seed-fire32-without-0.848705-rays180",
+      "P": 804493582.5329996,
+      "load": 1010.574,
+      "active": 330,
+      "shapes": 330
+    },
+    {
+      "name": "seed-fire32-without-0.848705-rays96",
+      "P": 796437312.6649702,
+      "load": 699.314,
+      "active": 246,
+      "shapes": 246
+    },
+    {
+      "name": "seed-fire32-without-0.98",
+      "P": 793923370.4190841,
+      "load": 1012.374,
+      "active": 330,
+      "shapes": 330
+    },
+    {
+      "name": "seed-fire32-without-0",
+      "P": 761190420.9048395,
+      "load": 1059.918,
+      "active": 334,
+      "shapes": 334
+    },
+    {
+      "name": "seed-fire32-without-0.848705-rays240",
+      "P": 706387911.7730162,
+      "load": 1191.274,
+      "active": 390,
+      "shapes": 390
+    },
+    {
+      "name": "seed-fire32-without-0.848705-rays300",
+      "P": 631846418.2652987,
+      "load": 1390.424,
+      "active": 450,
+      "shapes": 450
+    },
+    {
+      "name": "seed-fire20-rays96",
+      "P": 414892444.6904505,
+      "load": 689.27,
+      "active": 216,
+      "shapes": 216
+    }
+  ]
+}
