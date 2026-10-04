@@ -101,8 +101,21 @@ try {
       const amps = [...H.manualAmps(g), ...[...saved].filter(id => g.state.designs[id]).map(id => ({ name: `已保存放大器 ${id}`, doc: g.state.designs[id].doc }))]
         .map(f => ({ name: f.name, a: g.analyzeDoc(f.doc), doc: f.doc })).filter(f => f.a.kind === 'amplifier')
         .filter((a,i,all)=>!all.some((b,j)=>j!==i && b.a.m >= a.a.m && b.a.T >= a.a.T && (b.a.m>a.a.m || b.a.T>a.a.T || j<i)))
+      // Rank source/chain allocations with the same concentrated ley used in
+      // the materialized check, including its amplifier benefit after the lens.
+      // Applying ley only after selection can choose the wrong chain length.
+      let manualLey = 1
+      if (g.leyOpen() && ordinary.length) {
+        const state = g.economicSnapshot()
+        // Economic forecasts share read-only drawings; this probe adds a virtual
+        // drawing, so its dictionary and order must belong to the probe.
+        state.designs = { ...state.designs }; state.designOrder = [...state.designOrder]
+        const probe = new Game(state), id = probe.createDesign('手工地脉倍率核验', ordinary[0].doc)
+        H.installPlan(probe, id, undefined, undefined, { main: 1, aether: 0, mainAmps: 0, aetherAmps: 0, share: 0, amp: 'none' })
+        manualLey = H.installManualLey(probe)?.mul.maingen0 ?? 1
+      }
       const candidates = ordinary.map(source => {
-        const plan=H.fastestPlan(g,source.a,ether?.a,amps,cost,true,1), schedule=H.fastestSchedule(g,source.a,ether?.a,amps,cost)
+        const plan=H.fastestPlan(g,source.a,ether?.a,amps,cost,true,1,manualLey), schedule=H.fastestSchedule(g,source.a,ether?.a,amps,cost,manualLey)
         return {source,plan,schedule,eta:schedule?.eta.lt(plan.eta)?schedule.eta:plan.eta}
       }).filter(row=>row.plan).sort((a,b)=>a.eta.cmp(b.eta))
       const best = candidates[0]
@@ -129,7 +142,7 @@ try {
           for(const id of Object.keys(remaining))remaining[id]=remaining[id].sub(new Decimal(phase.rates[id]??0).mul(seconds)).max(0)
           phase.seconds=seconds.toString();deliveredETA=deliveredETA.add(seconds)
         }
-        hand={source:best.source.name,ether:ether?.name,mode:sharing?'time-shared':'joint',phases:checked,eta:deliveredETA.toString(),
+        hand={source:best.source.name,ether:ether?.name,leyMultiplier:manualLey,mode:sharing?'time-shared':'joint',phases:checked,eta:deliveredETA.toString(),
           speedup:originalETA.isFinite()&&deliveredETA.isFinite()&&originalETA.gt(0)&&deliveredETA.gt(0)?originalETA.div(deliveredETA).toString():null,
           fundingSpeedup:fundingETA.isFinite()&&deliveredETA.isFinite()&&fundingETA.gt(0)&&deliveredETA.gt(0)?fundingETA.div(deliveredETA).toString():null}
       }

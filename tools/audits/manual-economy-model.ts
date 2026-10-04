@@ -260,8 +260,9 @@ export function planChain(g: Game, main: SigilAnalysis, ether: SigilAnalysis | u
 }
 
 export function fastestPlan(g: Game, main: ReturnType<Game['analyzeDoc']>, aether: ReturnType<Game['analyzeDoc']> | undefined,
-  amps: { name: string; a: ReturnType<Game['analyzeDoc']> }[], cost: Record<string, Decimal>, useStock = true, maxInsightShare = .9) {
-  const S = g.slotsMax(), mg = physicalGenerator(g, main), ag = aether ? physicalGenerator(g, aether) : zero()
+  amps: { name: string; a: ReturnType<Game['analyzeDoc']> }[], cost: Record<string, Decimal>, useStock = true, maxInsightShare = .9, ley = 1) {
+  const S = g.slotsMax(), mg = physicalGenerator(g, main, ley), ag = aether ? physicalGenerator(g, aether, ley) : zero()
+  const amplifierLey = g.stats.get('ley.lens') >= 1 ? ley : 1
   const need = (id: string) => (cost[id] ?? new Decimal(0)).sub(useStock ? g.state.res[id] ?? 0 : 0).max(0)
   const pool = [{ name: '无放大器', a: undefined }, ...amps]
   // Prefixes implement the same hand recurrence once per source count, not per allocation.
@@ -270,8 +271,8 @@ export function fastestPlan(g: Game, main: ReturnType<Game['analyzeDoc']>, aethe
     af.aether = f.aether; f.aether = new Decimal(0)
     const mf = [f], ef = [af]
     for (let j = 1; j <= S; j++) {
-      mf.push(amp.a ? amplify(g, mf[j - 1], amp.a).flow : mf[j - 1])
-      ef.push(amp.a ? amplify(g, ef[j - 1], amp.a).flow : ef[j - 1])
+      mf.push(amp.a ? amplify(g, mf[j - 1], amp.a, amplifierLey).flow : mf[j - 1])
+      ef.push(amp.a ? amplify(g, ef[j - 1], amp.a, amplifierLey).flow : ef[j - 1])
     }
     return { mf: mf.map(v => ({ mana: condenser(g, v), insight: altar(g, v) })), ef: ef.map(v => v.aether) }
   })))
@@ -302,10 +303,10 @@ export function fastestPlan(g: Game, main: ReturnType<Game['analyzeDoc']>, aethe
 /** Independent time-sharing comparison. Each pure phase uses the complete real
  * slot budget; permutations account for useful by-products from earlier phases. */
 export function fastestSchedule(g: Game, main: SigilAnalysis, aether: SigilAnalysis | undefined,
-  amps: { name: string; a: SigilAnalysis }[], cost: Record<string, Decimal>) {
+  amps: { name: string; a: SigilAnalysis }[], cost: Record<string, Decimal>, ley = 1) {
   const deficits = Object.fromEntries(Object.entries(cost).map(([id,c])=>[id,c.sub(g.state.res[id]??0).max(0)]))
   const phases = Object.entries(deficits).filter(([,n])=>n.gt(0)).map(([id,n])=>({ id,
-    plan: fastestPlan(g,main,aether,amps,{[id]:n},false,1) }))
+    plan: fastestPlan(g,main,aether,amps,{[id]:n},false,1,ley) }))
   const permutations = <T,>(xs:T[]):T[][] => xs.length ? xs.flatMap((x,i)=>permutations(xs.filter((_,j)=>i!==j)).map(rest=>[x,...rest])) : [[]]
   let best: {eta:Decimal; phases:{currency:string;seconds:Decimal;plan:Plan;rates:Record<string,Decimal>}[]} | undefined
   for (const order of permutations(phases)) {

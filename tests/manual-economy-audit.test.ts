@@ -7,7 +7,7 @@ import { Game } from '../src/core/economy/game'
 import { deserialize } from '../src/core/save/save'
 import { ELEMENTS, type SigilAnalysis } from '../src/core/sigil/types'
 import { BAL } from '../src/content/economy/balance'
-import { Decimal, amplify, independentProduction, physicalGenerator, fastestPlan, fastestSchedule, fireStack, circleAmp, manualWorks, installManualLey } from '../tools/audits/manual-economy-model'
+import { Decimal, amplify, independentProduction, physicalGenerator, fastestPlan, fastestSchedule, fireStack, circleAmp, manualWorks, installManualLey, installPlan } from '../tools/audits/manual-economy-model'
 import { albumMethodShare, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 import { concurrences, yantraOf } from '../src/content/rules/chapter6'
 import { productionBenchmark, productionConfiguration } from '../tools/simulator/benchmark'
@@ -123,6 +123,29 @@ describe('independent hand-designed economy audit', () => {
     expect(ley.named).toContain('pappus')
     expect(JSON.stringify(g.state.upgrades)).toBe(previous)
     expect(new Set(g.state.blueprint.nodes.map(n=>n.id)).size).toBe(g.state.blueprint.nodes.length)
+  })
+  it.each([0, 1])('ranks and predicts chains with the actually installed ley and lens %s', lens => {
+    const g = load('before-ward6')
+    g.state.upgrades['rw.lens'] = lens; g.invalidate()
+    const main = g.createDesign('ley audit source', fireStack(5)), amp = g.createDesign('ley audit amplifier', circleAmp(32, 24))
+    installPlan(g, main, undefined, undefined, { main: 1, aether: 0, mainAmps: 0, aetherAmps: 0, share: 0, amp: 'none' })
+    const ley = installManualLey(g)!.mul.maingen0
+    expect(ley).toBeGreaterThan(1)
+    const levels = { ...g.state.upgrades }, currencies = Object.fromEntries(Object.entries(g.state.res).map(([id, value]) => [id, value.toString()]))
+    const p = fastestPlan(g, g.analyzeDoc(g.state.designs[main].doc), undefined,
+      [{ name: 'actual amp', a: g.analyzeDoc(g.state.designs[amp].doc) }], { mana: new Decimal('1e300') }, false, 1, ley)
+    installPlan(g, main, undefined, p.p.amp === '无放大器' ? undefined : amp, p.p)
+    const installed = installManualLey(g)!
+    expect(installed.mul.maingen0).toBeCloseTo(ley, 12)
+    const actual = g.rate('mana')
+    expect(actual.gt(0)).toBe(true)
+    expect(p.rates.mana.sub(actual).abs().div(actual).toNumber()).toBeLessThan(1e-8)
+    const schedule = fastestSchedule(g, g.analyzeDoc(g.state.designs[main].doc), undefined,
+      [{ name: 'actual amp', a: g.analyzeDoc(g.state.designs[amp].doc) }], { mana: g.state.res.mana.add('1e300') }, ley)!
+    expect(schedule.phases[0].plan).toEqual(p.p)
+    expect(schedule.phases[0].rates.mana.eq(p.rates.mana)).toBe(true)
+    expect(g.state.upgrades).toEqual(levels)
+    expect(Object.fromEntries(Object.entries(g.state.res).map(([id, value]) => [id, value.toString()]))).toEqual(currencies)
   })
   it('preserves the actual simulation chapter VI entry instead of the UI seed', () => {
     const data = read('ward6-entry'), g = load('ward6-entry')
