@@ -15,15 +15,12 @@ import type { StarSky } from '../../core/economy/types'
 import { requestReforge } from '../shell/reforge'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
 import { useCurveScores } from './useCurveScores'
+import { logProgress } from './progress'
 
 type Sky = StarSky
 const W = 1000, H = 600
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
 const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', V: 'stardust', crown: 'crown' }
-
-function logProgress(v: Decimal, goal: Decimal) {
-  return Math.min(1, v.max(1).log10().toNumber() / Math.max(1e-9, goal.log10().toNumber()))
-}
 
 /** Stardust per minute now vs. the run's best: the classic prestige-timing cue. */
 function ReforgeTiming() {
@@ -143,7 +140,7 @@ function UnityPanel() {
         <div className="rf-col">
           <span className="eyebrow">{t('ascend.need')}</span>
           <span className={`as-req ${crowns.gte(need) ? 'ok' : ''}`}><Icon name={crowns.gte(need) ? 'check' : 'ascend'} size={12} />{t('unity.req.crown', { n: fmt(need, nf) })}</span>
-          {!crowns.gte(need) && <div className="gauge thin"><i style={{ width: `${Math.min(1, crowns.toNumber() / U.crown) * 100}%` }} /></div>}
+          {!crowns.gte(need) && <div className="gauge thin"><i style={{ width: `${crowns.div(need).clamp(0, 1).toNumber() * 100}%` }} /></div>}
           <span className={`as-req ${p >= U.designP ? 'ok' : ''}`}><Icon name={p >= U.designP ? 'check' : 'rose'} size={12} />{t('unity.req.curve', { p: U.designP })}</span>
           {p < U.designP && <div className="gauge thin"><i style={{ width: `${Math.min(1, p / U.designP) * 100}%` }} /></div>}
         </div>

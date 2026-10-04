@@ -18,6 +18,8 @@ r4 于 00:57:31 启动，原 PID 38420／工具会话 14197，目录 `fixed-pipe
 
 目标记录修复已提交 `015aa50`。r5 于 01:10:12 启动，PID 41340／工具会话 77422，目录 `F:/temp/codex/sigilwright-v3/fixed-pipeline-l-r5`，日志为同级 `fixed-pipeline-l-r5.log`，冻结签名见 `pipeline.json`；当前无命令子进程，只等待 L。core/content/tools/simulator 继续冻结，报告／独立审计及 UI 可修改。新增的章节投资展示只在 UI：第一章显示可点亮的启明星位 1 星尘，筛除尚未开放的星炉升级，收益与核心目标不变；3 项模型、6 项语言／文案检查、类型和完整构建通过，实际原生双入口见 [星尘投资说明](first-star-investment/README.md)。该界面单元不会改变 r5 的经济冻结签名。
 
+星图重置进度条另复现了 `ee999`／`ee1000` 的 `Infinity / Infinity`：现在先在 Decimal 中除对数，再转换有界显示比例；归一进度也先做 Decimal 除法。普通范围保持原比例，`1e1000000` 与多层指数回归通过；相关 6 项测试及类型检查通过。这是纯 UI 修复，不改变冻结源码或实际经济。
+
 正在运行 `v3-cadence-training-l`：从 K 的实际无注资 126.575 小时检查点续作，保留全部已测价格，使用经过差分验证的新缓存和观察器。输出目录 `F:/temp/codex/sigilwright-v3/training-l`，日志 `run.log`。Node PID 3520，创建于 2026-10-04 20:15:44，工具会话 3580。开始恢复前核实进程与文件，不能对同标签重复启动。最终验收仍须全部无注资新档。
 
 2026-10-04 21:45 已在 138.075h 进入 VI。前两次等待衔接 `fixed-pipeline-l`、`fixed-pipeline-l-r2` 已明确停止，没有编入新价格或启动最终新档；r2 于 22:07 因拟核验纯缓存修改主动停止，PID 35056／会话 89469 已退出。`fixed-pipeline-l-r3` 在 23:18 启动，后于 2026-10-05 00:25 前明确停止；原 PID 40848／会话 66382，目录 `F:/temp/codex/sigilwright-v3/fixed-pipeline-l-r3`，日志为同级 `fixed-pipeline-l-r3.log`。加载 `a68ea2a`，尚未编入新表。恢复前核实其 `pipeline.json` 与 L 进程，不重复启动。core/content/simulator 保持冻结；UI 协作线程已收到说明。实际入口解析／原生界面见 [VI 入口](vi-entry-l/README.md)，首次账单回代不是实际等待或完整章内节奏。
