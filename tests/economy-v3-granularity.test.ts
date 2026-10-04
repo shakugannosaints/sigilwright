@@ -105,11 +105,17 @@ describe('finer engineering grades preserve paid progress', () => {
     expect(g.researchReady('r.symcap2')).toBe(true)
   })
 
-  it('each group of fine prices retains the previous complete Decimal bill', () => {
-    const rows = JSON.parse(readFileSync('docs/reviews/2026-10-04/economy-v3/data/fixed-ii-v-price-input.json', 'utf8')) as Record<string, Record<string,string>[]>
-    const oldSteps = [1, 16, 6, 6, 24]
+  it('the active fixed curves retain every complete observed Decimal bill', () => {
+    const input = JSON.parse(readFileSync('docs/reviews/2026-10-04/economy-v3/data/fixed-current-price-input.json', 'utf8')) as {
+      sourceProfile: number[]; prices: Record<string, Record<string,string>[]>
+    }
+    const rows = input.prices, oldSteps = input.sourceProfile
+    expect(Object.keys(rows).sort()).toEqual(Object.keys(PROJECT_PRICES).sort())
     for (const [id, prices] of Object.entries(rows)) {
-      const chapter = Number(id.split('.')[2]), max = R.research.must(id).levels!, factor = max / oldSteps[chapter - 1]
+      const chapter = /^r\.course\.(\d+)\./.exec(id)?.[1], index = chapter ? Number(chapter) - 1 : 5
+      const max = R.research.must(id).levels!, factor = max / oldSteps[index]
+      expect(prices.length, id).toBe(oldSteps[index])
+      expect(Number.isInteger(factor) && factor >= 1, id).toBe(true)
       for (let level = 0; level < prices.length; level++) for (const [currency, bill] of Object.entries(prices[level])) {
         const curve = PROJECT_PRICES[id][currency]
         const actual = sumCosts(n => curveCost(curve, n), level * factor, factor)
