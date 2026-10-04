@@ -61,6 +61,8 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
   // must not lose all derived cores merely because it crosses a point-count limit.
   const buckets = new Map<number, Map<number, number[]>>()
   let neighborhoods: Map<number, Map<number, number[]>> | undefined
+  let grid: (number[] | undefined)[] | undefined
+  let minX = 0, minY = 0, width = 0, height = 0
   const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
   let indexed = Number.isFinite(tol)
   const within = (px: number, py: number, i: number) => {
@@ -72,6 +74,12 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
   const findXY = (px: number, py: number) => {
     const x = Math.floor(px / tol), y = Math.floor(py / tol)
     if (indexed && Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
+      if (grid) {
+        const gx = x - minX, gy = y - minY
+        if (gx < 0 || gy < 0 || gx >= width || gy >= height) return -1
+        for (const i of grid[gx * height + gy] ?? []) if (within(px, py, i)) return i
+        return -1
+      }
       if(neighborhoods){
         for(const i of neighborhoods.get(x)?.get(y)??[])if(within(px,py,i))return i
         return -1
@@ -122,13 +130,36 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
         else target.set(ny,[...indices])
       }
     for(const column of neighborhoods.values())for(const indices of column.values())indices.sort((a,b)=>a-b)
+    // The ward normally occupies a small bounded grid. Direct cell lookup avoids
+    // two hash lookups for each rejected vertex while keeping the same ordered
+    // tolerance candidates. Large / non-finite domains retain the sparse index.
+    minX = minY = Infinity
+    let maxX = -Infinity, maxY = -Infinity
+    for (const [x, column] of neighborhoods) {
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x)
+      for (const y of column.keys()) { minY = Math.min(minY, y); maxY = Math.max(maxY, y) }
+    }
+    width = maxX - minX + 1; height = maxY - minY + 1
+    if (Number.isSafeInteger(width * height) && width * height <= 1_100_000) {
+      grid = new Array(width * height)
+      for (const [x, column] of neighborhoods) for (const [y, indices] of column)
+        grid[(x - minX) * height + y - minY] = indices
+      neighborhoods = undefined
+    }
   }
   // Points on each straight curve → which point pairs share a line.
   const share = new Map<number, string>()
   const N = pts.length
   for (const l of lines) {
     const on: number[] = []
-    for (let i = 0; i < N; i++) if (distToCurve(pts[i], l.c) <= tol) on.push(i)
+    const c = l.c
+    const bounds = c.t === 'seg' ? [Math.min(c.a.x, c.b.x) - tol - 1e-9, Math.min(c.a.y, c.b.y) - tol - 1e-9,
+      Math.max(c.a.x, c.b.x) + tol + 1e-9, Math.max(c.a.y, c.b.y) + tol + 1e-9] : undefined
+    for (let i = 0; i < N; i++) {
+      const p = pts[i]
+      if (bounds && (p.x < bounds[0] || p.y < bounds[1] || p.x > bounds[2] || p.y > bounds[3])) continue
+      if (distToCurve(p, c) <= tol) on.push(i)
+    }
     for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
       const k = on[a] * N + on[b]
       if (!share.has(k)) share.set(k, l.id)
@@ -142,15 +173,26 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
   // changing the arithmetic order of add(b, rotate(sub(b, a), angle)).
   const turns = sides.map(k => ({ k, rotations: [1,-1].map(sign => {
     const angle = (sign * TAU) / k
-    return { c: Math.cos(angle), s: Math.sin(angle) }
+    const c = Math.cos(angle), s = Math.sin(angle)
+    // Bound accumulated vertex acquisition error, so only edges that cannot
+    // reach the existing minimum radius are skipped. Accepted arithmetic stays
+    // untouched, including the first matching tolerance point.
+    let prev = 0, before = 0, sum = 0
+    for (let n = 2; n < k; n++) {
+      const error = Math.hypot(1 + c, s) * prev + before + tol
+      sum += error; before = prev; prev = error
+    }
+    return { c, s, radiusPad: sum / k + 1e-9, edgeToRadius: 1 / (2 * Math.sin(Math.PI / k)) }
   }) }))
   // Candidate indices are scratch storage. Accepted vertices are copied below;
   // retaining the array avoids allocating it for every rejected edge/turn.
   const idx: number[] = []
   for (const key of share.keys()) {
     const i = Math.floor(key / N), j = key % N
+    const edgeLength = dist(pts[i], pts[j])
     for (const { k, rotations } of turns) {
-      for (const { c, s } of rotations) {
+      for (const { c, s, radiusPad, edgeToRadius } of rotations) {
+        if (edgeLength * edgeToRadius + radiusPad < (f.ctx?.precision ?? 0) - 1e-9) continue
         idx.length = 2; idx[0] = i; idx[1] = j
         let ok = true
         for (let n = 2; n < k && ok; n++) {
