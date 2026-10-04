@@ -7,4 +7,5 @@ Object.defineProperty(window, 'localStorage', { value: {
   setItem: (key, value) => fixtureStorage.set(key, value),
   removeItem: key => fixtureStorage.delete(key),
 } });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
 </script><script type="module" src="./economy-v2.tsx"></script></body></html>

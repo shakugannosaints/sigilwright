@@ -15,8 +15,11 @@ export function plainGeneratorQuality() {
     const [, , ...geometry]=JSON.parse(g.geometryContextKey())
     const key=JSON.stringify([d.rev,geometry]),cached=kinds.get(id)
     if(cached?.key===key && cached.amplifier)return 0
-    const quality=g.designQuality(id)
-    if(cached?.key!==key)kinds.set(id,{key,amplifier:g.analysisFor(id)?.kind==='amplifier'})
-    return quality
+    const semantic = g.savedAnalysisKey(id)!, shape = g.productionShape(id)!
+    // Quality is settled before named recognition; retaining this exact score
+    // avoids a full-library pattern scan without changing discovery checks.
+    g.rememberDesignQuality(id, semantic, shape.kind, shape.quality)
+    if(cached?.key!==key)kinds.set(id,{key,amplifier:shape.kind==='amplifier'})
+    return shape.kind === 'generator' ? shape.quality : 0
   }
 }

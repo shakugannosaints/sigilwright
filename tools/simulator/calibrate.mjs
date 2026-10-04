@@ -4,6 +4,7 @@ import { simulationLoader } from './loader.mjs'
 import { mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
+import { readPriceProfile, subdividePrices } from './price-profile.mjs'
 
 const cohort = process.argv[2] ?? 'skilled'
 if (!['ordinary', 'skilled', 'extreme'].includes(cohort)) throw new Error('cohort: ordinary | skilled | extreme')
@@ -36,8 +37,15 @@ try {
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { sumCosts } = await server.ssrLoadModule('/src/core/economy/cost.ts')
   const { projectProgress } = await server.ssrLoadModule('/src/content/economy/projects.ts')
+  const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
+  const { PACING_TARGET } = await server.ssrLoadModule('/tools/simulator/pacing-target.ts')
+  const priceProfile = [...BAL.progression.courses.map(c => c.steps), BAL.ch6.album.researchLevels]
+  const inputPriceProfile = readPriceProfile(process.env.SIM_PRICE_STEPS, priceProfile)
   const designPrices = process.env.SIM_PRICE_DESIGN === '1'
-  const priceSamples = process.env.SIM_PRICE_MAP ? JSON.parse(readFileSync(process.env.SIM_PRICE_MAP, 'utf8')) : {}
+  const priceSamples = Object.fromEntries(Object.entries(process.env.SIM_PRICE_MAP ? JSON.parse(readFileSync(process.env.SIM_PRICE_MAP, 'utf8')) : {})
+    .map(([id, rows]) => [id, subdividePrices(id, rows, inputPriceProfile, priceProfile)]))
+  if (designPrices && process.env.SIM_PRICE_MAP)
+    writeFileSync(`${out}/${process.env.SIM_LABEL ?? `${cohort}-dt${process.env.SIM_DT ?? 30}`}-price-map.json`, JSON.stringify(priceSamples, null, 2))
   const researchCost = Game.prototype.researchCost
   Game.prototype.researchCost = function(id) {
     const row = priceSamples[id]?.[this.researchLevel(id)]
@@ -78,12 +86,13 @@ try {
     const level = g.researchLevel(id), samples = priceSamples[id] ??= []
     if (samples[level]) return
     const original = researchCost.call(g, id)
-    const budgets = [2, 18, 30, 40, 50, 60], counts = [4, 128, 60, 72, 288, 252]
-    const span = budgets[g.state.ward - 1] * 3600 / counts[g.state.ward - 1] * Number(process.env.SIM_PRICE_SPAN ?? 2)
+    const span = PACING_TARGET.growthSeconds[g.state.ward - 1] * Number(process.env.SIM_PRICE_SPAN ?? 1)
     // Measure independent peaks with one physical chain shared in time, then
     // allocate the target interval across currencies. This is offline training;
     // never award resources, investments or drawings to the campaign.
-    const probe = new Game(deserialize(serialize(g.state)))
+    // Own economic tables and design wrappers. Geometry is immutable during
+    // this configuration-only probe; copying full editing history is needless.
+    const probe = new Game({ ...g.economicSnapshot(), ...productionConfiguration(g) })
     probe.pricingProbe = true
     probe.state.automation.supply=false
     // Funding stock is irrelevant to sustainable delivery. Removing it only
@@ -93,6 +102,8 @@ try {
     const inherited = new Set(g.state.designOrder)
     const probeAnalysis = probe.analysisFor.bind(probe)
     probe.analysisFor = did => inherited.has(did) ? g.analysisFor(did) : probeAnalysis(did)
+    const probeShape = probe.productionShape.bind(probe)
+    probe.productionShape = did => inherited.has(did) && probe.savedAnalysisKey(did) === g.savedAnalysisKey(did) ? g.productionShape(did) : probeShape(did)
     probe.analyzeDoc = doc => g.analyzeDoc(doc)
     let demand = {}
     const configureProbe = growthPolicy(strategy, () => demand)
@@ -125,7 +136,7 @@ try {
   }
   const performanceTimers = {}
   let lastTrace = performance.now()
-  if (process.env.SIM_TRACE) for (const method of ['tick', 'runFamiliars', 'analyzeDoc', 'analysisFor', 'submitTrial', 'modifiers',
+  if (process.env.SIM_TRACE) for (const method of ['tick', 'runFamiliars', 'analyzeDoc', 'analysisFor', 'productionShape', 'submitTrial', 'modifiers',
     'upgradeBulk', 'stardustRebuildCost', 'crownRebuildCost', 'recoveryInvestmentsReady', 'checkUnlocks', 'nextPrestigeTime', 'nextForgeRecoveryTime', 'automationWake', 'observeReforgePeak']) {
     const original = Game.prototype[method]
     Game.prototype[method] = function (...args) {
@@ -225,9 +236,11 @@ try {
           || args[0].startsWith('u.aff.') || args[0] === 'u.ink' && Math.floor(level / 10) > Math.floor(high / 10))
         if (meaningful) valuablePurchases.push(purchases.at(-1))
         const research = method === 'research' ? R.research.get(args[0]) : null
-        const newAbility = method === 'research' && (['drafting', 'deepen', 'form'].includes(research.branch) || Object.keys(research.unlocks ?? {}).length > 0)
-          || method === 'research' && /^r\.course\.[2345]\./.test(args[0]) && level % (research.levels / (args[0].startsWith('r.course.5.') ? 8 : 2)) === 0
-          || method === 'research' && args[0].startsWith('r.album.') && level % (research.levels / 2) === 0
+        const budgetGain = research?.modsAt && ['capacity', 'junctionCap', 'sub.depth', 'symCap'].some(stat => {
+          const value = n => research.modsAt(n).filter(m => m.stat === stat && m.op === 'add').reduce((s, m) => s + Number(m.value), 0)
+          return value(level) > value(oldLevel)
+        })
+        const newAbility = method === 'research' && (['drafting', 'deepen', 'form'].includes(research.branch) || Object.keys(research.unlocks ?? {}).length > 0 || budgetGain)
           || isUpgrade && level > high && ['u.capacity', 'u.capacity2', 'u.slots', 'a.depth', 'f.cap', 'a.cap', 'a.eff'].includes(args[0])
         if (newAbility) capabilities.push({ t: this.state.life.playTime, ward: this.state.ward, id: args[0], level, kind: 'learned' })
         highestLevels.set(args[0], Math.max(high, level))
@@ -395,7 +408,7 @@ try {
         album: g.state.album.map(e => ({ slot: e.slot, stage: e.stage, P: e.P })), research: [...g.state.research], researchLevels: { ...g.state.researchLv } }
       snapshots.push(row)
       writeFileSync(`${out}/${label}-checkpoint.txt`, serialize(g.state))
-      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, operationCounts, sourceHashes: hashes }))
+      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, configurations, growthPurchases, frozenStates, operationCounts, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, performanceTimers, sourceHashes: hashes }))
       console.log(`${label} ${row.hours.toFixed(1)}h w${row.ward} mana/s=${g.rate('mana')} law=${JSON.stringify(row.growth)} album=${row.album.length} wall=${((Date.now() - started) / 1000).toFixed(1)}s`)
     },
   }
@@ -409,7 +422,7 @@ try {
     wallSeconds: (Date.now() - started) / 1000, chapters, transitions, snapshots, resets, actions, operationCounts, purchases, valuablePurchases, growthPurchases, configurations, capabilities, frozenStates,
     constructionSet: g.state.designOrder.map(id => ({ id, name: g.state.designs[id].name, doc: g.state.designs[id].doc })), longestPurchaseWaits: waits.slice(0, 30), events: result.events,
     unavailableMechanisms: R.upgrades.all().filter(u => u.visible(g.state) && !purchases.some(p => p.id === u.id)).map(u => ({ id: u.id, cost: g.upgradeCost(u.id).toString(), currency: u.currency })),
-    sourceHashes: hashes, performanceTimers, operationModel: 'Instant drawing economic simulation; actions count API decisions and bulk purchases, not measured human seconds.',
+    sourceHashes: hashes, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, priceSpan: Number(process.env.SIM_PRICE_SPAN ?? 1), performanceTimers, operationModel: 'Instant drawing economic simulation; actions count API decisions and bulk purchases, not measured human seconds.',
     final: { life: g.state.life, resources: g.state.res, upgrades: g.state.upgrades, album: g.state.album, rates: g.produce } }
   writeFileSync(`${out}/${label}.json`, JSON.stringify(report, null, 2))
   writeFileSync(`${out}/${label}-final.txt`, serialize(g.state))

@@ -5,6 +5,8 @@
 export const BAL = {
   v3: {
     upgradeQuadratic: .005,
+    // Tutorial engineering opens useful drawing room at short, visible intervals.
+    courseDrawingRewards: [2, 6, 2, 2, 8],
     upgradeKnots: [],
     researchQuadratic: .002,
     projectPriceLog: [0, 0, 0, 0, 0, 0],
@@ -43,9 +45,9 @@ export const BAL = {
     courses: [
       { chapter: 1, count: 4, steps: 1, stepGrowth: 1, base: 1e11, growth: 16, requires: 'r.amplifier' },
       { chapter: 2, count: 8, steps: 16, stepGrowth: Math.SQRT2, base: 1.6e42, growth: 256, requires: 'r.fusion' },
-      { chapter: 3, count: 10, steps: 6, stepGrowth: Math.SQRT2, base: 8.2842712474619e64, growth: 8, requires: 'r.sub' },
-      { chapter: 4, count: 12, steps: 6, stepGrowth: Math.SQRT2, base: 8.2842712474619e104, growth: 8, requires: 'r.arc' },
-      { chapter: 5, count: 12, steps: 24, stepGrowth: 2 ** (1 / 24), base: 3.805206138381421e144, growth: 8, requires: 'r.ley' },
+      { chapter: 3, count: 10, steps: 24, stepGrowth: 2 ** (1 / 8), base: 8.2842712474619e64, growth: 8, requires: 'r.sub' },
+      { chapter: 4, count: 12, steps: 24, stepGrowth: 2 ** (1 / 8), base: 8.2842712474619e104, growth: 8, requires: 'r.arc' },
+      { chapter: 5, count: 12, steps: 48, stepGrowth: 2 ** (1 / 48), base: 3.805206138381421e144, growth: 8, requires: 'r.ley' },
     ],
     courseOutput: 4,
     courseCapacity: 2,
@@ -245,7 +247,7 @@ export const BAL = {
       stageShares: [0.08, 0.12, 0.15],
       researchBase: 1e181, researchGrowth: 8,
       researchAether: 3.5e41, researchAetherGrowth: 84,
-      researchLevels: 12, researchLevelGrowth: Math.SQRT2, researchEffect: 8 ** (1 / 12),
+      researchLevels: 24, researchLevelGrowth: 2 ** (1 / 4), researchEffect: 8 ** (1 / 12), researchEffectSteps: 12,
       researchCapacity: 2, researchJunction: 1,
       stageOutput: 4, stageSeal: 4, stageAether: 2,
       graduationP: [200, 240, 180, 300, 180, 160, 300],

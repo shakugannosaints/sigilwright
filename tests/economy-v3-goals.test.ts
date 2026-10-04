@@ -36,7 +36,8 @@ describe('projects, queues and legacy rights', () => {
   })
   it('allows a supply investment which shortens a reserved research goal', () => {
     const g = new Game(); g.state.flags.altar = 1
-    g.state.research.push('r.hex', 'r.segment', 'r.ray')
+    g.state.research.push('r.hex', 'r.segment', 'r.ray', 'r.course.1.3')
+    g.state.researchLv['r.course.1.3'] = 1
     const did = g.createDesign('fire', graduationHex(2))
     g.setBlueprint({ nodes: [{ id: 'g', type: 'sigil', design: did, x: 0, y: 0 }], links: [] })
     g.enqueueGoal({ kind: 'research', id: 'r.star' })

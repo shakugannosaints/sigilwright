@@ -317,7 +317,7 @@ export class Game {
       // Embedded designs contribute their geometry only: the outermost inscription is the one that counts.
       const a = analyze(d.doc, { ...ctx, ins: undefined,
         tune: (k, f) => k === 'core.sub.eff' ? 1 : ctx.tune(k, f),
-        sub: this.subResolver(depth + 1, [...stack, id]) })
+        sub: this.subResolver(depth + 1, [...stack, id]) }, { namedFilter: () => false })
       const info = subInfoFromAnalysis(a)
       this.subMemo.set(key, info)
       if (this.subMemo.size > 1024) this.subMemo.delete(this.subMemo.keys().next().value!)
@@ -338,6 +338,28 @@ export class Game {
     const a = analyze(d.doc, { ...ctx, sub: this.subResolver(1, [designId]) })
     this.keepAnalysis(designId, key, a)
     return a
+  }
+
+  /** Read-only delivery inputs for search. Named-pattern recognition happens
+   * after production is settled; discovery and work checks use full analysis. */
+  private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
+  private productionShapeBytes = 0
+  productionShape(designId: string): (Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> & { quality: number }) | undefined {
+    const d = this.state.designs[designId]
+    if (!d) return undefined
+    const key = this.savedAnalysisKey(designId)!, cached = this.productionShapes.get(designId)
+    if (cached?.key === key) {
+      this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
+    }
+    if (cached) { this.productionShapes.delete(designId); this.productionShapeBytes -= cached.bytes }
+    const a = this.peekAnalysis(designId) ?? analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
+    const shape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, quality: designP(a) }, bytes = key.length * 2 + 512
+    this.productionShapes.set(designId, { key, shape, bytes }); this.productionShapeBytes += bytes
+    while (this.productionShapes.size > 1 && (this.productionShapes.size > 4096 || this.productionShapeBytes > 32 * 1024 * 1024)) {
+      const oldest = this.productionShapes.keys().next().value!, row = this.productionShapes.get(oldest)!
+      this.productionShapeBytes -= row.bytes; this.productionShapes.delete(oldest)
+    }
+    return shape
   }
 
   // ── Unlocks ─────────────────────────────────────────────────
@@ -991,10 +1013,12 @@ export class Game {
     return Object.keys(rebuild).length ? rebuild : cost
   }
 
-  nextPurchaseTime(group: import('./types').UpgradeDef['group']): number {
+  nextPurchaseTime(group: import('./types').UpgradeDef['group'], learnedOnly = false): number {
     const visibility = group === 'workshop' && this.state.life.reforges === 0 && this.state.run.manaTotal.lt(100) && this.rate('mana').gt(0)
       ? new Decimal(100).sub(this.state.run.manaTotal).div(this.rate('mana')).toNumber() : Infinity
-    return Math.min(visibility, ...R.upgrades.all().filter(u => u.group === group && u.visible(this.state) && !this.upgradeMaxed(u.id)).map(u => this.timeToAfford(this.automaticCost({ [u.currency]: this.upgradeCost(u.id) }, u.id))))
+    return Math.min(visibility, ...R.upgrades.all().filter(u => u.group === group && u.visible(this.state) && !this.upgradeMaxed(u.id)
+      && (!learnedOnly || (this.state.upgrades[u.id] ?? 0) < (this.state.flags[`rebuild.${u.id}`] ?? 0)))
+      .map(u => this.timeToAfford(this.automaticCost({ [u.currency]: this.upgradeCost(u.id) }, u.id))))
   }
 
   /** Rebuild the paid star-forge foundation after unity using earned stardust. */
@@ -1507,17 +1531,17 @@ export class Game {
       if(imported.has(key))return imported.get(key)!
       const id = `d${did}`, d = this.state.designs[id]
       if (!d || stack.includes(id) || depth > 3) return null
-      const a = analyze(d.doc, { ...base, sub: resolve(depth + 1, [...stack, id]) })
+      const a = analyze(d.doc, { ...base, sub: resolve(depth + 1, [...stack, id]) }, { namedFilter: () => false })
       const info=subInfoFromAnalysis(a);imported.set(key,info);return info
     }
     return { ...base, sub: resolve(1, []) }
   }
 
   /** Checks a design against a trial and scores it. */
-  trialCheck(id: string, doc: SigilDoc): { a: SigilAnalysis; score: number; issues: { key: string; params?: Record<string, number> }[] } | undefined {
+  trialCheck(id: string, doc: SigilDoc, options?: { scoreOnly?: boolean }): { a: SigilAnalysis; score: number; issues: { key: string; params?: Record<string, number> }[] } | undefined {
     const t = R.trials.get(id)
     if (!t) return undefined
-    const a = analyze(doc, this.trialCtx(t))
+    const a = analyze(doc, this.trialCtx(t), options?.scoreOnly ? { namedFilter: () => false } : undefined)
     const issues: { key: string; params?: Record<string, number> }[] = []
     if (!this.documentAvailable(doc)) issues.push({ key: 'trial.issue.locked' })
     const shapes = doc.shapes.filter(s => !s.guide)
@@ -1559,7 +1583,7 @@ export class Game {
     let cached = rows.get(id)
     if (!cached || cached.key !== key) {
       const fixedKey=`${id}|${key}`, previous=this.fixedTrialScores.get(fixedKey)
-      const score=previous??this.trialCheck(id,doc)?.score??0
+      const score=previous??this.trialCheck(id,doc,{ scoreOnly: true })?.score??0
       cached = { key, score }
       this.fixedTrialScores.set(fixedKey,score)
       if(this.fixedTrialScores.size>2048)this.fixedTrialScores.delete(this.fixedTrialScores.keys().next().value!)

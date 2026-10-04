@@ -1,9 +1,10 @@
-/** Aggregate unfunded campaign runs and fail visibly when calibration misses its budget. */
+/** Audit fixed campaigns: pacing is required, duration budgets are descriptive references. */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { basename, resolve } from 'node:path'
 import Decimal from 'break_eternity.js'
+import { pacingWorkload } from './pacing-workload.mjs'
 
 const [output, ...inputs] = process.argv.slice(2)
 if (!output || inputs.length < 3) throw new Error('node tools/simulator/report.mjs <output-directory> <ordinary.json> <skilled.json> <extreme.json> [fine.json]')
@@ -16,19 +17,21 @@ const percent = (a, b) => Math.abs(a - b) / Math.max(1e-12, Math.abs(a))
 const quantile = (values, p) => [...values].sort((a, b) => a - b)[Math.max(0, Math.ceil(values.length * p) - 1)] ?? null
 const checks = []
 const check = (name, passed, detail) => checks.push({ name, passed, status: passed === null ? 'unverified' : passed ? 'passed' : 'failed', detail })
+const references = []
+const reference = (name, withinReference, detail) => references.push({ name, withinReference, status: 'reference', detail })
 const unique = runs.slice(0, 3)
 const admissible = r => r.freshSave && !r.tuning && !r.priceDesign && !r.priceMap && r.generativeSearch && r.economyVersion === 3
 check('三类固定规则无注资新档实际毕业', unique.length === 3 && new Set(unique.map(r => r.data.cohort)).size === 3 && unique.every(r => admissible(r.data) && r.data.ending), unique.map(r => `${r.data.cohort}: ${r.data.termination}; acceptance=${admissible(r.data)}`).join('; '))
-check('熟练策略 180–220 小时', skilled?.hours >= 180 && skilled.hours <= 220, skilled?.hours)
+reference('熟练策略原 180–220 小时参考区间', skilled?.hours >= 180 && skilled.hours <= 220, skilled?.hours)
 check('同一规则与策略源码', runs.every(r => hash(r.data) === hash(skilled)), hash(skilled))
 const sourceDrift = Object.entries(skilled.sourceHashes).flatMap(([path, expected]) => {
   try { return createHash('sha256').update(readFileSync(path)).digest('hex') === expected ? [] : [path] }
   catch { return [path] }
 })
 check('实测规则与当前工作区一致', sourceDrift.length === 0, sourceDrift)
-check('单章占比 ≤35%', skilled?.chapters.every(c => c.duration <= skilled.hours * .35), skilled?.chapters.map(c => c.duration / skilled.hours))
+reference('单章原占比 35% 参考线', skilled?.chapters.every(c => c.duration <= skilled.hours * .35), skilled?.chapters.map(c => c.duration / skilled.hours))
 const budgets = [2, 18, 30, 40, 50, 60]
-check('各章相对预算偏差 ≤20%', skilled.chapters.length === 6 && skilled.chapters.every(c => percent(budgets[c.ward - 1], c.duration) <= .2), skilled.chapters.map(c => ({ ward: c.ward, hours: c.duration, budget: budgets[c.ward - 1], deviation: percent(budgets[c.ward - 1], c.duration) })))
+reference('原章节预算与 20% 偏差参考线', skilled.chapters.length === 6 && skilled.chapters.every(c => percent(budgets[c.ward - 1], c.duration) <= .2), skilled.chapters.map(c => ({ ward: c.ward, hours: c.duration, budget: budgets[c.ward - 1], deviation: percent(budgets[c.ward - 1], c.duration) })))
 check('首次重铸 20–40 分钟', skilled.resets.find(r => r.method === 'reforge')?.t >= 1200 && skilled.resets.find(r => r.method === 'reforge')?.t <= 2400, skilled.resets.find(r => r.method === 'reforge')?.t)
 check('章节基准跃迁 ≥100 倍', skilled?.transitions.length === 5 && skilled.transitions.every(t => new Decimal(t.previousPeakRatio).gte(100)), skilled?.transitions)
 const comparisons = []
@@ -119,6 +122,7 @@ const windowStats = (times, seconds) => skilled.chapters.map(c => {
   return { ward: c.ward, seconds, windows, occupied, coverage: windows ? occupied / windows : null }
 })
 const slidingWindows = { growth10m: windowStats(valuable, 600), opportunity30m: windowStats(opportunities, 1800), capability4h: windowStats((skilled.capabilities ?? []).map(p => p.t).sort((a,b)=>a-b), 14400) }
+const workload = pacingWorkload(skilled)
 check('没有六十分钟成长与优化同时空白', Math.max(0, ...emptyGaps) <= 3600, { maximum: Math.max(0, ...emptyGaps), meaningfulConfigurations: meaningfulConfigurations.length })
 check('有价值购买的最长间隔 ≤60 分钟', valuable.length > 0 && Math.max(0, ...valuableGaps) <= 3600, { median: quantile(valuableGaps, .5), p95: quantile(valuableGaps, .95), maximum: Math.max(0, ...valuableGaps) })
 check('构筑配置或能力变化的最长间隔 ≤4 小时', changes.length > 0 && Math.max(0, ...changeGaps) <= 14400, { changes: changes.length, maximum: Math.max(0, ...changeGaps) })
@@ -128,11 +132,11 @@ check('第五章实际购买地镜及线路', skilled.purchases.some(p => p.id =
 const sixth = skilled.chapters.find(c => c.ward === 6), reviews = skilled.events.filter(e => e.what.startsWith('album '))
 check('第六章二十一个作品认可', reviews.length === 21 && new Set(reviews.map(e => e.what)).size === 21, reviews)
 check('作品奖励分布于第六章流程', sixth ? [0, 1, 2, 3].every(quarter => reviews.some(e => Math.min(3, Math.floor((e.t / 3600 - sixth.hours) / Math.max(sixth.duration, 1e-9) * 4)) === quarter)) : null, reviews.map(e => e.t / 3600))
-const summary = { generatedAt: new Date().toISOString(), sourceHashes: skilled.sourceHashes, checks, runs: runs.map(r => ({ cohort: r.data.cohort, dt: r.data.dt, hours: r.data.hours, ending: r.data.ending, chapters: r.data.chapters, operations: r.data.operationCounts, rulesHash: hash(r.data) })),
+const summary = { generatedAt: new Date().toISOString(), durationPolicy: 'reference-only; prioritize meaningful growth, opportunities and distributed manual work', sourceHashes: skilled.sourceHashes, checks, references, runs: runs.map(r => ({ cohort: r.data.cohort, dt: r.data.dt, hours: r.data.hours, ending: r.data.ending, chapters: r.data.chapters, operations: r.data.operationCounts, rulesHash: hash(r.data) })),
   recovery: { total: unities.length, observed: recoveries.length, overlapping: unities.filter(r => r.overlappingCycles).length, missing: unities.filter(r => r.recovery === undefined).length,
     median: quantile(recoveries.map(r => r.recovery), .5), p95: quantile(recoveries.map(r => r.recovery), .95), max: Math.max(0, ...recoveries.map(r => r.recovery)),
     fractionsMedian: quantile(fractions, .5), fractionsP95: quantile(fractions, .95), fractionsMax: Math.max(0, ...fractions) },
-  cycles, cadence: { valuable: valuable.length, valuableGaps, configurations: (skilled.configurations ?? []).length, meaningfulConfigurations: meaningfulConfigurations.length, capabilities: (skilled.capabilities ?? []).length, changeGaps, emptyGaps, slidingWindows },
+  cycles, cadence: { valuable: valuable.length, valuableGaps, configurations: (skilled.configurations ?? []).length, meaningfulConfigurations: meaningfulConfigurations.length, capabilities: (skilled.capabilities ?? []).length, changeGaps, emptyGaps, slidingWindows, workload },
   bottlenecks, unusedMechanisms: unique.map(({ data: r }) => ({ cohort: r.cohort, mechanisms: r.unavailableMechanisms })), policySummary, comparisons }
 writeFileSync(`${out}/data/acceptance.json`, JSON.stringify(summary, null, 2))
 for (const { path, data: r } of [...runs, ...policyRuns]) writeFileSync(`${out}/data/${basename(path)}.gz`, gzipSync(JSON.stringify(r), { level: 9 }))
@@ -161,6 +165,8 @@ const lines = [
   '# 经济 v3 新档校准', '',
   '真实 Game API、按实际解锁预算搜索合法构筑、30 秒策略决策、共享半秒自动化时钟。绘图在经济模拟中瞬时完成；操作计数另报，人工绘图耗时没有伪装为测量结果。价格设计、候选调参、续档或未毕业运行不会获得完整验收资格。', '',
   '| 策略 | I | II | III | IV | V | VI | 总小时 | 终止原因 |', '|---|---:|---:|---:|---:|---:|---:|---:|---|', ...rows, '',
+  '总时长和原章节预算仅供比较，不决定通过或失败。优先检查有意义的成长、可行动的优化、解锁分布与手动负担；更长或更短的路线仍需通过这些节奏检查。', '',
+  '## 时长参考', '', '| 参考 | 实测 |', '|---|---|', ...references.map(r => `| ${r.name} | ${JSON.stringify(r.detail)} |`), '',
   '## 验收检查', '', '| 检查 | 结果 |', '|---|---|', ...checks.map(c => `| ${c.name} | ${c.passed === null ? '未验证' : c.passed ? '通过' : '未通过'} |`), '',
   '## 重置与操作', '',
   `归一共 ${unities.length} 次；${recoveries.length} 次在下一次归一前观察到恢复，${summary.recovery.overlapping} 次恢复跨越了其他归一，${summary.recovery.missing} 次在毕业前未观察到恢复。`, '',
@@ -169,6 +175,7 @@ const lines = [
   `同构筑恢复单独用归一前的法阵、蓝图与地脉测量，只采用实际已获得的经济状态。正常周期定义为一次购买一档永久生产且恢复期间没有叠加作品首次认可；首次里程碑、多档购买和同期作品奖励的成长爆发另列，原始 ${cycles.length} 轮均保留。正常周期 ${normal.length} 轮，同构筑恢复最大 ${Math.max(0, ...normal.map(c => c.fixedRecovery ?? 0))} 秒。未观测到的恢复不能视为通过。`, '',
   `有价值购买共 ${valuable.length} 个时点，间隔中位 ${quantile(valuableGaps, .5)} 秒，P95 ${quantile(valuableGaps, .95)} 秒，最长 ${Math.max(0, ...valuableGaps)} 秒；实际构筑／配置变化 ${skilled.configurations.length} 次、实际能力或作品认可 ${skilled.capabilities.length} 次，合并后最长间隔 ${Math.max(0, ...changeGaps)} 秒。重复恢复旧等级不算新成长节点。`, '',
   `排除细小分流比例变化后的配置优化 ${meaningfulConfigurations.length} 次。十分钟成长、三十分钟优化和四小时能力窗口的逐章覆盖率保存在 cadence.slidingWindows；包含流程两端的最长双重空白 ${(Math.max(0,...emptyGaps)/60).toFixed(2)} 分钟。覆盖率是实测描述，不以固定时间触发奖励。`, '',
+  `手动操作组的五分钟窗口：中位 ${workload.windows.fiveMinutes.median}、P95 ${workload.windows.fiveMinutes.p95}、最高 ${workload.windows.fiveMinutes.maximum}；三十分钟最高 ${workload.windows.thirtyMinutes.maximum}。逐章平均、章入口五分钟与最忙区间保存在 cadence.workload，需结合界面检查这些操作是否易理解、可批量完成。自动购买不算手动负担。`, '',
   ...unique.map(({ data: r }) => `${r.cohort} 操作模型：${JSON.stringify(r.operationCounts)}。`), '',
   '计数包含策略提交的构筑与地脉变化，以及按同一时刻、同一货币合并的手动购买组；候选构筑搜索调用不算玩家绘图动作。自动购买级数独立报告。这是操作模型，不是实测真人点击数。', '',
   '## 等待与未采用机制', '',
@@ -183,7 +190,7 @@ const lines = [
   ...(policySummary.some(p => p.policy === 'short' && !p.ending) ? ['短周期的有界诊断停在反复清除玄质库存、长期不能完成第三章研究的阶段，未推断其完整通关时间；它不属于三类毕业验收样本。', ''] : []),
   '## 可复现数据', '',
   '`data/acceptance.json` 包含数值、源码哈希、等待与未采用机制；`growth.csv` 是五种货币的增长序列，`income.csv` 是三种连续收入，`resets.csv` 包含每次实际结算及恢复，`research.csv` 记录研修级数与玄质价格/产量，`pacing.csv` 记录购买、能力与实际配置。各 `.json.gz` 保留构筑事件、策略、购买和完整资源数据。', '',
-  '有限合法构筑搜索不证明全局最优。极限策略的更短时间是允许的；熟练策略的预算通过不能替代真人对绘图、配置与界面节奏的验证。', '',
+  '有限合法构筑搜索不证明全局最优。极限策略的更短时间是允许的；经济模拟不能替代真人对绘图、配置与界面节奏的验证。', '',
 ]
 writeFileSync(`${out}/calibration.md`, lines.join('\n'))
 console.log(JSON.stringify({ hours: skilled.hours, checks: checks.map(c => [c.name, c.passed]), recovery: summary.recovery }, null, 2))

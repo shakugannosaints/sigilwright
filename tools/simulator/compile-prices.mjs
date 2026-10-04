@@ -1,16 +1,29 @@
 /** Convert offline state observations to immutable, continuous fixed price curves. */
 import Decimal from 'break_eternity.js'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { simulationLoader } from './loader.mjs'
+import { readPriceProfile, subdividePrices } from './price-profile.mjs'
 
 const complete = process.argv.includes('--complete')
-const [output, ...inputs] = process.argv.slice(2).filter(p => p !== '--complete')
+const sourceFlag = process.argv.find(p => p.startsWith('--source-steps='))
+const [output, ...inputs] = process.argv.slice(2).filter(p => p !== '--complete' && p !== sourceFlag)
 if (!output || !inputs.length) throw new Error('compile-prices.mjs <output.ts> <price-map.json> ...')
 const records = Object.assign({}, ...inputs.map(p => JSON.parse(readFileSync(p, 'utf8'))))
+const server = await simulationLoader()
+let profile
+try {
+  const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
+  profile = [...BAL.progression.courses.map(c => c.steps), BAL.ch6.album.researchLevels]
+} finally { await server.close() }
+const sourceProfile = readPriceProfile(sourceFlag?.slice('--source-steps='.length), profile)
 const result = {}, incomplete = []
-for (const [id, rows] of Object.entries(records)) {
+for (const [id, sourceRows] of Object.entries(records)) {
   const chapter = /^r\.course\.(\d+)\./.exec(id)?.[1]
-  const levels = chapter ? [1, 16, 6, 6, 24][Number(chapter) - 1] : 12
-  if (rows.length !== levels || rows.some(x => !x)) { incomplete.push(id); continue }
+  const index = chapter ? Number(chapter) - 1 : 5, levels = profile[index], oldLevels = sourceProfile[index]
+  if (sourceRows.length !== oldLevels || sourceRows.some(x => !x)) { incomplete.push(id); continue }
+  // Flat groups with continuous logarithmic transitions. Every finer level has
+  // a real reward; the whole original grade keeps its complete Decimal bill.
+  const rows = subdividePrices(id, sourceRows, sourceProfile, profile)
   result[id] = {}
   for (const currency of Object.keys(rows[0])) {
     const prices = rows.map(r => new Decimal(r[currency]))
@@ -36,4 +49,4 @@ writeFileSync(output, "import type { CostCurve } from '../../core/economy/cost'\
   '/** Fixed offline calibration results. Never reads player production or history. */\n' +
   'export const PROJECT_PRICES: Record<string, Record<string, CostCurve>> = {\n' +
   Object.entries(result).map(([id, curves]) => `  ${JSON.stringify(id)}: ${JSON.stringify(curves)},`).join('\n') + '\n}\n')
-console.log(JSON.stringify({ curves: Object.keys(result).length, incomplete, missing, complete: !missing.length && !incomplete.length }))
+console.log(JSON.stringify({ profile, sourceProfile, curves: Object.keys(result).length, incomplete, missing, complete: !missing.length && !incomplete.length }))

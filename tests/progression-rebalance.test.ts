@@ -21,6 +21,22 @@ const advanced = () => {
 }
 
 describe('progression feedback contracts', () => {
+  it('settles trial-only scoring exactly while full diagnostics still recognize named patterns', () => {
+    const g = advanced(), flower = R.named.must('named.flower').sample!()
+    const child = g.createDesign('trial child', layeredHexagram(2))
+    const docs = [flower, layeredHexagram(3), wrap(child)]
+    let found = 0
+    for (const t of R.trials.all()) for (const doc of docs) {
+      const full = g.trialCheck(t.id, doc)!, score = g.trialCheck(t.id, doc, { scoreOnly: true })!
+      found += full.a.named.length
+      expect(score.score).toBe(full.score)
+      expect(score.issues).toEqual(full.issues)
+      expect(score.a.output).toEqual(full.a.output)
+      expect(score.a.geometricFour).toBe(full.a.geometricFour)
+      expect(score.a.named).toEqual([])
+    }
+    expect(found).toBeGreaterThan(0)
+  })
   it('a parent anchor discounts only the reference ring, never its expanded child body', () => {
     const g = advanced(), child = g.createDesign('child', layeredHexagram(3))
     const doc = addShape(wrap(child), 'segment', { x1: -1, y1: 0, x2: 1, y2: 0 }).doc

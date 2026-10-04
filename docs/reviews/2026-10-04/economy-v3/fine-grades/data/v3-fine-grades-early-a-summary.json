@@ -1,0 +1,171 @@
+{
+  "boundary": "Diagnostic only. Partial, training, resumed and source-drift runs cannot certify the current complete campaign.",
+  "source": "data/v3-fine-grades-early-a.json.gz",
+  "sha256": "954137c654a651d5323e11edd726e9b7dc6d5dd0cf289abcc092338446bba661",
+  "economyVersion": 3,
+  "cohort": "skilled",
+  "strategy": {
+    "cohort": "skilled",
+    "decisionSeconds": 30,
+    "evaluationSeconds": 600,
+    "resetPolicy": "growth",
+    "automaticAscend": true,
+    "growthSearch": true,
+    "reforgeSeconds": 180,
+    "reserveResearchSeconds": 900,
+    "amplifierCircles": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "freshSave": true,
+  "priceDesign": false,
+  "priceMap": null,
+  "tuning": null,
+  "dt": 30,
+  "hours": 7.475,
+  "termination": "stage_stop",
+  "ending": false,
+  "chapters": [
+    {
+      "ward": 1,
+      "hours": 0.008333333333333333,
+      "manaRate": "98.36778631680001",
+      "aetherRate": "0",
+      "duration": 1.6916666666666667
+    },
+    {
+      "ward": 2,
+      "hours": 1.7,
+      "manaRate": "9.715368620600675e18",
+      "aetherRate": "0",
+      "duration": 5.7749999999999995
+    },
+    {
+      "ward": 3,
+      "hours": 7.475,
+      "manaRate": "1.4109947482112568e64",
+      "aetherRate": "0",
+      "duration": 0
+    }
+  ],
+  "sourceDrift": [
+    "src/content/economy/projects.ts"
+  ],
+  "operationCounts": {
+    "policyDecisions": 897,
+    "productionDesignChanges": 16,
+    "blueprintChanges": 44,
+    "leyChanges": 1,
+    "manualPurchaseGroups": 175,
+    "automatedLevels": 1490,
+    "automaticSupplyChanges": 0
+  },
+  "valuablePurchases": 724,
+  "maximumGrowthGapSeconds": 450,
+  "firstReforge": {
+    "method": "reforge",
+    "t": 2100,
+    "ward": 1,
+    "gain": "28",
+    "before": "16260936.669542445",
+    "crownRate": "0",
+    "permanentForce": 0,
+    "permanentCrown": 0,
+    "permanentAether": 0,
+    "target": "u.crown.force",
+    "after": "1608.55295576976"
+  },
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "t": 6120,
+      "before": "632974253055598.6",
+      "after": "6.329742530556002e17",
+      "referenceBefore": "632974253055598.6",
+      "restoredAfter": "6.329742530556002e17",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1000.0000000000041",
+      "previousPeakRatio": "4000.0000000000173"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "t": 26910,
+      "before": "1.4109947482112568e47",
+      "after": "1.4109947482112568e64",
+      "referenceBefore": "1.4109947482112568e47",
+      "restoredAfter": "1.4109947482112568e64",
+      "referenceMode": "current-configuration",
+      "sameBuildRatio": "1e17",
+      "previousPeakRatio": "7.8368333951481945e19"
+    }
+  ],
+  "unities": 0,
+  "checkpoints": [
+    {
+      "file": "data/v3-fine-grades-early-a-ward1.txt.gz",
+      "sha256": "df5e99f3190451c36e3d0216cc4a35a532a04777ee58416302306cf929b86091",
+      "bytes": 3742
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-checkpoint.txt.gz",
+      "sha256": "a39d551bba4a45b99ba57872e521b625aab722c613a673c65c6e01ffda50f1fc",
+      "bytes": 1358633
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-before-reforge.txt.gz",
+      "sha256": "2d7d384c979a82dd6ab79102bba730d9a6f974467e0a7983acc9d012c00e6544",
+      "bytes": 36347
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-ward1-middle.txt.gz",
+      "sha256": "1faf2dc67951a0f89021b51a67f01217c8b1cad30392f5cc7ce74e481bf4f8db",
+      "bytes": 55408
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-before-ward2.txt.gz",
+      "sha256": "0e32800ffb6dbc348c6f180078982bdd06a2cc9adbcdc29a33d6b4b9699d86e5",
+      "bytes": 62093
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-ward2.txt.gz",
+      "sha256": "56dc7d1464360a590ecbd3d2a04855c3f4e8c4b79da9c6687b99d3f1c7956bae",
+      "bytes": 62193
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-ward2-middle.txt.gz",
+      "sha256": "26496a70b0b68649ff55fefb41ffbc90f8cbc578a3eea8d1aa0dbf00a1cc1bab",
+      "bytes": 568938
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-ward2-late.txt.gz",
+      "sha256": "0d01b736343f1ef49fe3e2f0e307e73ddb2094b5be65c1397aa6a1a4e5b9d991",
+      "bytes": 1025503
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-before-ascend.txt.gz",
+      "sha256": "ce73d95a093e867b1658f05af0318f3a63981c95aa017b969036f8a9cda6290d",
+      "bytes": 1358030
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-before-ward3.txt.gz",
+      "sha256": "04a0b9cdefe201e2a099d9c0671e8f29b164b0127a975ae38907a4def2e7ea8c",
+      "bytes": 1358520
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-ward3.txt.gz",
+      "sha256": "a39d551bba4a45b99ba57872e521b625aab722c613a673c65c6e01ffda50f1fc",
+      "bytes": 1358633
+    },
+    {
+      "file": "data/v3-fine-grades-early-a-final.txt.gz",
+      "sha256": "a39d551bba4a45b99ba57872e521b625aab722c613a673c65c6e01ffda50f1fc",
+      "bytes": 1358633
+    }
+  ]
+}

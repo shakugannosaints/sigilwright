@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
+import { pacingWorkload } from '../simulator/pacing-workload.mjs'
 
 const [input, output] = process.argv.slice(2)
 if (!input || !output) throw new Error('v3-cadence-audit.mjs <run.json[.gz]> <output.json>')
@@ -45,6 +46,7 @@ const result = {
   maximumEmptySeconds: empty[0]?.seconds ?? null,
   recordedNo60MinuteEmptyInterval: (empty[0]?.seconds ?? Infinity) <= 3600,
   longestEmptyIntervals: empty.slice(0, 12), longestGrowthIntervals: gaps(growth).slice(0, 12),
+  workload: pacingWorkload(run),
   windows: { growth10m: windows(growth, 600), opportunity30m: windows(opportunities, 1800),
     capability4h: windows(unique(run.capabilities ?? []), 14400) }
 }

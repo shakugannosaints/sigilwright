@@ -13,10 +13,10 @@ const add = (chapter: number, title: string, description: string, goals: Progres
 const course = (chapter: number, n: number) => research(`r.course.${chapter}.${n}`)
 
 for (const [i, title] of ['元素供给', '分流与储备', '放大回路', '星尘基础'].entries())
-  add(1, title, '完成工程研究，稳定产出提高四倍；以新投资缩短下一轮重建。', [course(1, i + 1)])
+  add(1, title, '完成工程研究，稳定产出提高四倍、绘图预算增加两点；以新投资缩短下一轮重建。', [course(1, i + 1)])
 for (const [title, ids] of [
   ['融合供给', [1]], ['星炉发展', [2]], ['串联配置', [3, 4]], ['冕晶投资', [5]], ['资源回响', [6]], ['持续共振', [7, 8]],
-] as [string, number[]][]) add(2, title, '研究等级立即增加实际产出；工程中段和完成时提高绘图预算。', ids.map(n => course(2, n)))
+] as [string, number[]][]) add(2, title, '研究等级立即增加实际产出；每项研修逐步开放六点绘图预算，调整构筑参与后续成长。', ids.map(n => course(2, n)))
 const third = ['黄金阵核', '玄质支路', '匹配子阵', '嵌套供给', '铭文配置', '子阵效率', '双路分配', '嵌套预算', '高阶承载', '嵌套整合']
 third.forEach((title, i) => add(3, title, i === 2 ? '提高普通产出与玄质，完成后可投资第二层嵌套。'
   : i === 6 ? '发展双路配送，完成后可投资第三层嵌套。'
@@ -29,7 +29,7 @@ fourth.forEach((title, i) => add(4, title, i === 0 ? '发展曲线经济与归�
 add(5, '地脉入门', '解锁地脉配置，让真实生产节点获得布局奖励。', [research('r.ley')])
 for (let i = 1; i <= 12; i++) {
   add(5, ['集中供给', '交汇支路', '比例配置', '地脉承载', '交轴布局', '多点联动', '嵌套地脉', '高产中心', '曲线支路', '律印回响', '高级布局', '地脉整合'][i - 1],
-    '每级提高生产、玄质和归一收益；每三小级扩大绘图预算。', [course(5, i)])
+    '每级提高生产、玄质和归一收益；每六小级扩大绘图预算。', [course(5, i)])
   if (i === 3) add(5, '线路扩展', '增加可配置地脉线路，为高级构型提供空间。', [upgrade('rw.lines')])
   if (i === 6) add(5, '地镜配置', '让放大器实际获得地脉增益，发展布局与串联的组合。', [upgrade('rw.lens')])
   if (i === 9) add(5, '进阶地脉', '开放高级地脉研究，并以真实构型完成能力验证。', [research('r.ley2')])
@@ -46,6 +46,7 @@ export function projectProgress(g: Game, p: StageProjectDef): { fraction: number
 }
 
 Game.grantChecks.push((g, grant) => {
+  if (grant === 'familiar.restore') return g.state.life.reforges > 0 || g.state.life.ascensions > 0 || g.state.life.unities > 0
   if (grant === 'automation.queue') return g.state.ward >= 3
   if (grant === 'familiar.workshop') return g.state.ward >= 2 && g.hasResearch('r.fusion')
   if (grant === 'familiar.element') return g.state.ward >= 2 && g.researchLevel('r.course.2.1') > 0
@@ -57,6 +58,12 @@ Game.grantChecks.push((g, grant) => {
   }
   return false
 })
+defineFamiliar({ id: 'fam.restore', grant: 'familiar.restore', nameKey: 'fam.restore', descKey: 'fam.restore.desc',
+  nextIn: g => Math.min(...(['workshop', 'element', 'aether'] as const).map(group => g.nextPurchaseTime(group, true))),
+  act: g => {
+    for (const u of R.upgrades.all().filter(u => ['workshop', 'element', 'aether'].includes(u.group) && u.visible(g.state)))
+      g.buyUpgradeN(u.id, Math.max(0, (g.state.flags[`rebuild.${u.id}`] ?? 0) - (g.state.upgrades[u.id] ?? 0)))
+  } })
 defineFamiliar({ id: 'fam.queue', grant: 'automation.queue', nameKey: 'fam.queue', descKey: 'fam.queue.desc',
   nextIn: g => g.activeGoal() ? goalStatus(g, g.activeGoal()!).seconds : Infinity })
 Game.wardRequirementHooks.push((g, next) => {

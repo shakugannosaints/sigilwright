@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import Decimal from 'break_eternity.js'
 import { Game } from '../src/core/economy/game'
 import { deserialize, serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc } from '../src/core/sigil/types'
 import { growthPolicy, growthSource, searchGrowthPlan } from '../tools/simulator/growth-search'
 import { STRATEGIES } from '../tools/simulator/strategy'
 import { GROWTH_BUILDERS, fireStack, roseChambers } from '../tools/simulator/growth-designs'
@@ -17,6 +19,38 @@ import { findInterstices } from '../src/content/rules/chapter2'
 const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
 
 describe('goal-directed growth search', () => {
+  it('refreshes lightweight geometry after a referenced child changes', () => {
+    const g = load('before-ward4')
+    const child = g.createDesign('lightweight child', fireStack(2))
+    const parent = g.createDesign('lightweight parent', addShape(emptyDoc(), 'sub', { did: Number(child.slice(1)), cx: 0, cy: 0, r: .6, rot: 0 }).doc)
+    const before = g.productionShape(parent)!
+    g.saveDesign(child, fireStack(4))
+    const after = g.productionShape(parent)!, full = g.analysisFor(parent)!
+    expect(after).not.toBe(before)
+    expect(after).toMatchObject({ kind: full.kind, output: full.output, geometricFour: full.geometricFour })
+    expect(after.quality).toBe(g.designQuality(parent))
+    expect(after.output).not.toEqual(before.output)
+  })
+  it('lightweight delivery analysis matches full recognition and survives pure economic upgrades', () => {
+    const g = load('before-ward4'), id = Object.values(g.state.designs).find(d => d.name === 'sim')!.id
+    const full = g.analysisFor(id)!
+    expect(g.productionShape(id)).toMatchObject({ kind: full.kind, output: full.output, geometricFour: full.geometricFour })
+    expect(g.productionShape(id)!.quality).toBe(g.designQuality(id))
+    const spy = vi.spyOn(g, 'productionShape')
+    growthSource(g, id, 3)
+    const calls = spy.mock.calls.length
+    g.state.upgrades['u.ink']++; g.invalidate()
+    const economical = growthSource(g, id, 3)
+    expect(spy).toHaveBeenCalledTimes(calls)
+    expect(economical).toEqual(growthSource(g, id, 3, false))
+    g.state.upgrades['u.capacity']++; g.invalidate()
+    const geometric = growthSource(g, id, 3)
+    expect(spy.mock.calls.length).toBeGreaterThan(calls + 1)
+    const actual = g.analysisFor(id)!
+    expect(geometric.analysis).toMatchObject({ kind: actual.kind, output: actual.output, geometricFour: actual.geometricFour })
+    g.saveDesign(id, fireStack(2))
+    expect(growthSource(g, id, 3)).toEqual(growthSource(g, id, 3, false))
+  })
   it('reuses supply analysis only until investments, library geometry or ley changes', () => {
     const g = load('before-ward3'), id = Object.values(g.state.designs).find(d => d.name === 'sim')!.id
     const compare = (ley = 3) => {

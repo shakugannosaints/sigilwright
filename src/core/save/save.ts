@@ -197,27 +197,30 @@ export function deserialize(text: string): GameState {
   s.life.ascensions = s.life.ascensions ?? 0
   s.life.unities = s.life.unities ?? 0
   const oldAlbumSteps = s.flags['fix.albumSteps'] || (s.flags['fix.courseGranularity'] ? 6 : 3)
-  const oldFifthSteps = s.flags['fix.courseSteps.5'] || (s.flags['fix.courseGranularity'] ? 6 : 3)
+  const granular = !!s.flags['fix.courseGranularity']
+  const regraded = new Map<string, number>()
   if (!s.flags['fix.courseStages']) {
     for (const id of s.research) if (id.startsWith('r.course.')) s.researchLv[id] = R.research.get(id)?.levels ?? 1
     s.flags['fix.courseStages'] = 1
   }
-  if (!s.flags['fix.courseGranularity']) {
-    for (const id of s.research) {
-      const oldSteps = id.startsWith('r.course.2.') ? 2 : /^r\.course\.[34]\./.test(id) ? 3 : 1
-      const steps = R.research.get(id)?.levels ?? 1
-      if (oldSteps > 1) s.researchLv[id] = Math.min(steps, Math.ceil((s.researchLv[id] ?? 1) * steps / oldSteps))
+  // Remap the paid fraction, not its historical bill. Each chapter records its
+  // own old granularity so an already fine save is never scaled a second time.
+  for (const chapter of [2, 3, 4, 5]) {
+    const oldSteps = s.flags[`fix.courseSteps.${chapter}`] ||
+      (chapter === 2 ? granular ? 16 : 2 : chapter === 5 ? granular ? 6 : 3 : granular ? 6 : 3)
+    const steps = R.research.get(`r.course.${chapter}.1`)?.levels ?? oldSteps
+    if (oldSteps !== steps) for (const id of s.research) if (id.startsWith(`r.course.${chapter}.`)) {
+      s.researchLv[id] = Math.min(steps, Math.ceil((s.researchLv[id] ?? 1) * steps / oldSteps))
     }
-    s.flags['fix.courseGranularity'] = 1
+    for (const r of R.research.all()) if (r.id.startsWith(`r.course.${chapter}.`)) regraded.set(r.id, steps / oldSteps)
+    s.flags[`fix.courseSteps.${chapter}`] = steps
   }
+  s.flags['fix.courseGranularity'] = 1
   const albumSteps = R.research.get('r.album.0.1')?.levels ?? 1
   if (oldAlbumSteps !== albumSteps) for (const id of s.research) if (id.startsWith('r.album.'))
     s.researchLv[id] = Math.min(albumSteps, Math.ceil((s.researchLv[id] ?? 1) * albumSteps / oldAlbumSteps))
+  for (const r of R.research.all()) if (r.id.startsWith('r.album.')) regraded.set(r.id, albumSteps / oldAlbumSteps)
   s.flags['fix.albumSteps'] = albumSteps
-  const fifthSteps = R.research.get('r.course.5.1')?.levels ?? 1
-  if (oldFifthSteps !== fifthSteps) for (const id of s.research) if (id.startsWith('r.course.5.'))
-    s.researchLv[id] = Math.min(fifthSteps, Math.ceil((s.researchLv[id] ?? 1) * fifthSteps / oldFifthSteps))
-  s.flags['fix.courseSteps.5'] = fifthSteps
   if (!s.flags['fix.crownRebuild']) {
     if (s.life.unities > 0) for (const [id, level] of Object.entries(s.upgrades)) {
       if (R.upgrades.get(id)?.rebuildGrowth) s.flags[`rebuild.${id}`] = Math.max(s.flags[`rebuild.${id}`] ?? 0, level)
@@ -243,7 +246,13 @@ export function deserialize(text: string): GameState {
   for (const key of ['ascendGain', 'unityGain'] as const) {
     const n = new Decimal(s.automation[key]); s.automation[key] = n.isFinite() && n.gte(1) ? n.toString() : '1'
   }
-  s.automation.queue = Array.isArray(s.automation.queue) ? s.automation.queue.flatMap(g => cleanGoal(g) ?? []) : []
+  s.automation.queue = Array.isArray(s.automation.queue) ? s.automation.queue.flatMap(raw => {
+    const goal = cleanGoal(raw)
+    if (!goal) return []
+    if (goal.kind === 'research' && goal.level !== undefined && regraded.has(goal.id))
+      return [{ ...goal, level: Math.min(R.research.must(goal.id).levels ?? 1, Math.ceil(goal.level * regraded.get(goal.id)!)) }]
+    return [goal]
+  }) : []
   // Move the clock's observations into the run so every reset clears them together.
   if (s.run.clockPeakLg === undefined) {
     const lg = s.flags['clock.peakLg'], peak = s.flags['clock.peak']

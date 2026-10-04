@@ -17,6 +17,7 @@ function scribeGame() {
 describe('scribe research choices', () => {
   it('defaults to the original cheapest-first candidate snapshot, and records automatic purchases', () => {
     const g = scribeGame()
+    g.state.research.push('r.course.1.1', 'r.course.1.2')
     expect(g.state.automation.scribeOnlyKnown).toBe(false)
     const costs = new Map(R.research.all().map(r => [r.id, g.researchCost(r.id).insight ?? new Decimal(0)]))
     const bought: string[] = []
@@ -68,6 +69,7 @@ describe('scribe research choices', () => {
 
   it('keeps prerequisite checks and leaves newly unlocked entries to the player', () => {
     const g = scribeGame()
+    g.state.research.push('r.course.1.1', 'r.course.1.2')
     g.state.researchHistory = ['r.hex']
     g.setAutomation({ scribeOnlyKnown: true })
     g.tick(0.5)

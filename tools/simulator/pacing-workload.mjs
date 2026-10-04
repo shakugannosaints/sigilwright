@@ -1,0 +1,32 @@
+/** Action groups are an explicit simulation model, never measured human clicks. */
+export function pacingWorkload(run) {
+  const groups = new Map()
+  for (const p of run.purchases ?? []) if (!p.automated) {
+    const kind = ['buyUpgrade', 'buyUpgradeN'].includes(p.method) ? `upgrade:${Object.keys(p.cost ?? {}).sort().join(',')}` : `${p.method}:${p.id}`
+    groups.set(`${p.t}:${kind}`, { t: p.t, ward: p.ward, kind })
+  }
+  for (const c of run.configurations ?? []) if (!c.automated) groups.set(`${c.t}:configuration`, { t: c.t, ward: c.ward, kind: 'configuration' })
+  const actions = [...groups.values()].sort((a, b) => a.t - b.t)
+  const quantile = (values, p) => [...values].sort((a, b) => a - b)[Math.max(0, Math.ceil(values.length * p) - 1)] ?? null
+  const windows = seconds => {
+    const rows = []
+    let a = 0, b = 0
+    for (let t = 0; t + seconds <= run.hours * 3600; t += 60) {
+      while (a < actions.length && actions[a].t < t) a++
+      b = Math.max(b, a)
+      while (b < actions.length && actions[b].t < t + seconds) b++
+      rows.push({ fromHours: t / 3600, toHours: (t + seconds) / 3600, groups: b - a })
+    }
+    return { seconds, windows: rows.length, median: quantile(rows.map(r => r.groups), .5), p95: quantile(rows.map(r => r.groups), .95),
+      maximum: Math.max(0, ...rows.map(r => r.groups)), busiest: rows.sort((a, b) => b.groups - a.groups).slice(0, 10) }
+  }
+  const chapters = (run.chapters ?? []).filter(c => c.duration > 0).map(c => {
+    const selected = actions.filter(a => a.t >= c.hours * 3600 && a.t < (c.hours + c.duration) * 3600)
+    const bought = (run.purchases ?? []).filter(p => p.ward === c.ward)
+    return { ward: c.ward, manualGroups: selected.length, groupsPerHour: selected.length / c.duration,
+      entryFiveMinutes: selected.filter(a => a.t < c.hours * 3600 + 300).length,
+      automatedPurchases: bought.filter(p => p.automated).length, manualPurchases: bought.filter(p => !p.automated).length }
+  })
+  return { boundary: 'Simulation action groups, not human clicks or drawing minutes. Burst peaks require interface review; automatic investment is reported separately.',
+    groups: actions.length, windows: { fiveMinutes: windows(300), thirtyMinutes: windows(1800) }, chapters }
+}

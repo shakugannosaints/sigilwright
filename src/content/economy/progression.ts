@@ -23,9 +23,8 @@ for (const course of P.courses) for (let level = 1; level <= course.count; level
     requiresFlag: course.chapter === 4 && level === 4 ? 'milestone.unity' : undefined,
     unlocks: {}, modsAt: L => [
       ...mulPow('output.mul', P.courseOutput, L / course.steps, id),
-      ...(course.chapter >= 2 ? [{ stat: 'capacity', op: 'add' as const,
-        value: course.chapter === 5 ? Math.floor(L / (course.steps / 8))
-          : Math.floor(L / (course.steps / 2)) * P.courseCapacity / 2, source: id }] : []),
+      { stat: 'capacity', op: 'add' as const,
+        value: Math.floor(L * BAL.v3.courseDrawingRewards[course.chapter - 1] / course.steps), source: id },
       ...(course.chapter >= 3 ? mulPow('aether.mul', 2, L / course.steps, id) : []),
       ...(course.chapter >= 4 ? mulPow('seal.mul', P.courseSeal, L / course.steps, id) : [])],
     show: L => ({ cur: mulText(P.courseOutput, L / course.steps), next: mulText(P.courseOutput, (L + 1) / course.steps) }),

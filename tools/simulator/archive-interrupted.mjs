@@ -1,4 +1,4 @@
-/** Archive stopped offline-training lineages without inventing a campaign result. */
+/** Archive stopped diagnostic lineages without inventing a campaign result. */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
@@ -26,11 +26,12 @@ try {
     const latest = progress.snapshots.at(-1)
     if (Math.abs(state.life.playTime / 3600 - latest.hours) > 1e-9 || state.ward !== latest.ward)
       throw new Error(`Inconsistent checkpoint/progress for ${label}; stop the writer before archival`)
-    const map = JSON.parse(readFileSync(`${root}/${label}-price-map.json`))
+    const priceFile = files.includes(`${label}-price-map.json`)
+    const map = priceFile ? JSON.parse(readFileSync(`${root}/${label}-price-map.json`)) : {}
     const sourceDrift = Object.entries(progress.sourceHashes ?? {}).flatMap(([path, expected]) => {
       try { return digest(readFileSync(path)) === expected ? [] : [path] } catch { return [path] }
     })
-    return { label, kind: 'interrupted-or-resumed-offline-price-training', ending: Boolean(state.flags.ending),
+    return { label, kind: priceFile ? 'interrupted-or-resumed-offline-price-training' : 'interrupted-fixed-price-diagnostic', ending: Boolean(state.flags.ending),
       checkpointHours: state.life.playTime / 3600, ward: state.ward, stages: progress.stages,
       operationCounts: progress.operationCounts, observedUnities: progress.resets.filter(r => r.method === 'unify'),
       observedPriceLevels: Object.fromEntries(Object.entries(map).map(([id, rows]) => [id, rows.filter(Boolean).length])),
@@ -38,7 +39,7 @@ try {
   })
   writeFileSync(`${out}/interrupted-training.json`, JSON.stringify({
     archivedAt: new Date().toISOString(),
-    boundary: 'Stopped offline-training lineages; not fresh-save fixed-price acceptance. Resumed stage durations do not equal whole chapter durations.',
+    boundary: 'Stopped diagnostics, not completed acceptance. Resumed stage durations do not equal whole chapter durations. Price maps, when present, are offline training observations.',
     runs
   }, null, 2))
   console.log(JSON.stringify(runs.map(r => ({ label: r.label, checkpointHours: r.checkpointHours, ward: r.ward,

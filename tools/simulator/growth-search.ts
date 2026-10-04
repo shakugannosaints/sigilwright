@@ -11,7 +11,8 @@ import { desarguesLayout, pappusLayout, quadLayout, concentratedGrid, type LeyLa
 import type { StrategyConfig } from './strategy'
 
 type Rates = Record<string, Decimal>
-type Source = { id: string; analysis: SigilAnalysis; flow: Rates }
+type SourceShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'>
+type Source = { id: string; analysis: SourceShape; flow: Rates }
 type Amp = { id: string; analysis: SigilAnalysis }
 export interface GrowthPlan {
   main: number; aether: number; mainAmps: number; aetherAmps: number
@@ -35,6 +36,26 @@ export function nextGrowthResearch(g: Game) {
 
 /** Physical channels let ordinary and aether share one real amplifier budget. */
 const sourceTables = new WeakMap<Game, { stats: Game['stats']; version: string; ley: number; sources: Map<string, Source> }>()
+const sourceShapes = new WeakMap<Game, { context: string; rows: Map<string, { key: string; shape: SourceShape; bytes: number }>; bytes: number }>()
+function sourceShape(g: Game, id: string, cached: boolean): SourceShape {
+  if (!cached) return g.productionShape(id)!
+  const context = g.geometryContextKey(), key = g.savedAnalysisKey(id)!
+  let memo = sourceShapes.get(g)
+  if (!memo || memo.context !== context) {
+    memo = { context, rows: new Map(), bytes: 0 }; sourceShapes.set(g, memo)
+  }
+  const row = memo.rows.get(id)
+  if (row?.key === key) { memo.rows.delete(id); memo.rows.set(id, row); return row.shape }
+  if (row) { memo.rows.delete(id); memo.bytes -= row.bytes }
+  const shape = g.productionShape(id)!, bytes = key.length * 2 + 512
+  memo.rows.set(id, { key, shape, bytes }); memo.bytes += bytes
+  // This bound controls memory only; evicted candidates are evaluated again.
+  while (memo.rows.size > 1 && (memo.rows.size > 4096 || memo.bytes > 32 * 1024 * 1024)) {
+    const oldest = memo.rows.keys().next().value!
+    memo.bytes -= memo.rows.get(oldest)!.bytes; memo.rows.delete(oldest)
+  }
+  return shape
+}
 export function growthSource(g: Game, id: string, ley: number, cached = true): Source {
   const stats = g.stats, version = g.designsKey()
   let table = sourceTables.get(g)
@@ -44,7 +65,7 @@ export function growthSource(g: Game, id: string, ley: number, cached = true): S
   }
   const hit = cached ? table.sources.get(id) : undefined
   if (hit) return hit
-  const a = g.analysisFor(id)!, f = zero()
+  const a = sourceShape(g, id, cached), f = zero()
   const boost = 1 + Math.max(0, g.stats.get('k') - 1) * Math.log2(1 + a.geometricFour / 10)
   for (const e of ELEMENTS) f[e] = new Decimal(a.output[e]).mul(ley).mul(e === 'aether'
     ? g.stats.getD('aether.mul') : g.stats.getD('output.mul').mul(g.stats.getD(`${e}.mul`)).mul(boost))

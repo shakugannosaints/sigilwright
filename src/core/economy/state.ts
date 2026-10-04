@@ -51,8 +51,11 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     automation: { clockProtectAscend: true, scribeOnlyKnown: false, target: '', ascendTarget: '', unityTarget: '', ascendGain: '1', unityGain: '1', queue: [], supply: false, supplyCurrency: '' },
     // Stage counts accompany paid fractions when balance divides an existing course.
     flags: { 'fix.crownRebuild': 1, 'fix.investmentRebuild': 1, 'fix.courseStages': 1, 'fix.courseGranularity': 1,
-      'fix.courseSteps.5': R.research.get('r.course.5.1')?.levels ?? 24,
-      'fix.albumSteps': R.research.get('r.album.0.1')?.levels ?? 12 },
+      'fix.courseSteps.2': R.research.get('r.course.2.1')?.levels ?? 16,
+      'fix.courseSteps.3': R.research.get('r.course.3.1')?.levels ?? 24,
+      'fix.courseSteps.4': R.research.get('r.course.4.1')?.levels ?? 24,
+      'fix.courseSteps.5': R.research.get('r.course.5.1')?.levels ?? 48,
+      'fix.albumSteps': R.research.get('r.album.0.1')?.levels ?? 24 },
     seen: [],
     guide: { done: [] },
     ward: 1,

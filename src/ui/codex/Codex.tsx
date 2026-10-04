@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
+import { modValue } from '../../core/stats/stats'
 import { Projects } from './Projects'
 import { t } from '../../i18n'
 import { statName } from '../kit/ruleText'
@@ -188,6 +189,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
             {!maxed && <><Icon name="chevronRight" size={12} /><span className="cx-eff-v next">{tidyNums(eff.next, nf)}</span></>}
           </div>
         )}
+        {/^r\.(course|album)\./.test(id) && <EngineeringRewards research={r} level={L} />}
         {unlocks.length > 0 && (
           <div className="cx-unlocks">
             {unlocks.map((u, i) => <span key={i} className="chip"><Icon name={u.icon} size={12} />{u.label}</span>)}
@@ -211,6 +213,29 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
       </div>
     </div>
   )
+}
+
+/** A small research grade has an immediate economic reward and a visible next
+ * drawing allowance. Keep this within the chosen research, without popups. */
+function EngineeringRewards({ research, level }: { research: ResearchDef; level: number }) {
+  const nf = useUI(s => s.settings.numberFormat)
+  const mods = (n: number) => research.modsAt?.(n) ?? []
+  const maximum = levelsOf(research)
+  const economy = [['aether.mul', '玄质获得'], ['seal.mul', '归一所得']] as const
+  const allowances = [['capacity', '绘图预算'], ['junctionCap', '交点预算']] as const
+  return <div className="cx-req dim">
+    {economy.filter(([stat]) => mods(maximum).some(m => m.stat === stat)).map(([stat, label]) => {
+      const multiplier = (n: number) => mods(n).find(m => m.stat === stat && m.op === 'mul')
+      const current = multiplier(level), next = multiplier(Math.min(maximum, level + 1))
+      return <div key={stat}>{label}：{fmtMul(current ? modValue(current) : 1, nf)}{level < maximum && ` → ${fmtMul(next ? modValue(next) : 1, nf)}`}</div>
+    })}
+    {allowances.map(([stat, label]) => {
+      const amount = (n: number) => mods(n).filter(m => m.stat === stat && m.op === 'add').reduce((sum, m) => sum + Number(m.value), 0)
+      const current = amount(level)
+      const next = Array.from({ length: maximum - level }, (_, i) => level + i + 1).find(n => amount(n) > current)
+      return next === undefined ? null : <div key={stat}>下一档{label} +{amount(next) - current}：再研修 {next - level} 级</div>
+    })}
+  </div>
 }
 
 const ruleKnown = (id: string) => {

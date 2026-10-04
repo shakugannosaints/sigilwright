@@ -1,0 +1,12 @@
+
+> sigilwright@1.0.4 test D:\games\sigilwright
+> vitest run
+
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+
+ Test Files  84 passed | 5 skipped (89)
+      Tests  839 passed | 6 skipped (845)
+   Start at  15:11:18
+   Duration  67.37s (tests 81%, import 10%, transform 8%)

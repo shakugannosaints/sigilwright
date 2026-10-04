@@ -56,9 +56,11 @@ describe('economy version 2', () => {
     g.state.researchLv = { 'r.course.2.1': 1, 'r.course.3.1': 3, 'r.album.0.1': 3 }
     delete g.state.flags['fix.courseGranularity']
     delete g.state.flags['fix.albumSteps']
+    // Recreate the actual old format, which predates per-chapter step markers.
+    for (const id of Object.keys(g.state.flags)) if (id.startsWith('fix.courseSteps.')) delete g.state.flags[id]
     const state = deserialize(serialize(g.state))
     expect(state.researchLv['r.course.2.1']).toBe(8)
-    expect(state.researchLv['r.course.3.1']).toBe(6)
+    expect(state.researchLv['r.course.3.1']).toBe(R.research.must('r.course.3.1').levels)
     expect(state.researchLv['r.album.0.1']).toBe(R.research.must('r.album.0.1').levels)
     expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
   })

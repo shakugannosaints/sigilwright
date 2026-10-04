@@ -12,10 +12,13 @@ export function GoalQueue() {
   const [currency,setCurrency]=useState('insight')
   if (!game.hasGrant('automation.queue')) return null
   const queue = game.state.automation.queue
+  const next = game.activeGoal()
+  const nextName = next && (next.kind === 'research' ? t(R.research.get(next.id)?.nameKey ?? next.id)
+    : next.kind === 'upgrade' ? t(R.upgrades.get(next.id)?.nameKey ?? next.id) : next.kind === 'star' ? t(R.stars.get(next.id)?.nameKey ?? next.id) : game.state.designs[next.id]?.name ?? next.id)
   const move = (i: number) => {
     const copy = [...queue]; [copy[i - 1], copy[i]] = [copy[i], copy[i - 1]]; game.setAutomation({ queue: copy })
   }
-  return <details className="project-queue"><summary>目标队列 · {queue.length} 项</summary>
+  return <details className="project-queue"><summary>目标队列 · {queue.length} 项{nextName && ` · 下一项：${nextName}`}</summary>
     <div className="supply-controls">
       <label><input type="checkbox" checked={game.state.automation.supply} onChange={e=>game.setAutomation({supply:e.target.checked,supplyCurrency:''})} /> 供给方案自动切换</label>
       <p className="dim">按目标资金缺口切换已保存的蓝图，完整放大回路可依次供给不同资源。</p>

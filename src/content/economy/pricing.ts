@@ -41,13 +41,34 @@ for (const r of R.research.all()) {
 
 // New drawing methods enter through completed engineering work. Previously
 // purchased research remains effective; prerequisites govern new purchases only.
-for (const [id, course, level] of [
-  ['r.rose', 'r.course.4.1', 6], ['r.cycloid', 'r.course.4.4', 6],
-  ['r.spiral', 'r.course.4.8', 6], ['r.ley2', 'r.course.5.9', 24],
-] as const) R.research.must(id).requiresLevels = { ...R.research.must(id).requiresLevels, [course]: level }
+// Basic elements arrive across chapter I; refinements then accompany chapter II
+// engineering rather than all appearing together at a chapter transition.
+for (const [id, chapter, course, level] of [
+  ['r.hex', 1, 1, 1], ['r.div6', 1, 1, 1],
+  ['r.segment', 1, 2, 1], ['r.symcap', 1, 2, 1], ['r.div12', 1, 2, 1],
+  ['r.ray', 1, 3, 1], ['r.star', 1, 3, 1], ['r.precision', 1, 3, 1],
+  ['r.div5', 2, 1, 8], ['r.d.interstice', 2, 1, 3], ['r.d.chamber', 2, 1, 16],
+  ['r.symcap2', 2, 2, 8], ['r.div7', 2, 2, 8], ['r.d.chain', 2, 2, 16],
+  ['r.div16', 2, 3, 8], ['r.junction2', 2, 4, 8], ['r.div10', 2, 4, 8],
+  ['r.d.concord', 2, 4, 16], ['r.div24', 2, 6, 8], ['r.d.confluence', 2, 6, 16],
+  ['r.d.pent', 3, 1, 3], ['r.ins', 3, 1, 12],
+  ['r.d.harmony', 3, 2, 3], ['r.symcap3', 3, 2, 12],
+  ['r.d.sub', 3, 3, 3], ['r.ins2', 3, 3, 24],
+  ['r.d.pentad', 3, 4, 3], ['r.ins.free', 3, 5, 12],
+  ['r.d.nest', 3, 6, 3], ['r.ins3', 3, 7, 12],
+  ['r.ins4', 4, 1, 12],
+] as const) {
+  const r = R.research.must(id)
+  r.requiresLevels = { ...r.requiresLevels, [`r.course.${chapter}.${course}`]: level }
+}
+for (const [id, course] of [
+  ['r.rose', 'r.course.4.1'], ['r.cycloid', 'r.course.4.4'],
+  ['r.spiral', 'r.course.4.8'], ['r.ley2', 'r.course.5.9'],
+] as const) R.research.must(id).requiresLevels = { ...R.research.must(id).requiresLevels, [course]: R.research.must(course).levels! }
 for (const [id, course] of [['rw.lines', 'r.course.5.3'], ['rw.lens', 'r.course.5.6']] as const) {
   const u = R.upgrades.must(id), original = u.visible
-  u.visible = s => original(s) && ((s.upgrades[id] ?? 0) > 0 || (s.researchLv[course] ?? 0) >= 24 || !!s.flags['legacy.economy2'])
+  u.visible = s => original(s) && ((s.upgrades[id] ?? 0) > 0 || (s.researchLv[course] ?? 0) >= R.research.must(course).levels! || !!s.flags['legacy.economy2'])
 }
 const depth = R.upgrades.must('a.depth'), depthVisible = depth.visible
-depth.visible = s => depthVisible(s) && (!!s.flags['legacy.economy2'] || (s.researchLv[`r.course.3.${(s.upgrades['a.depth'] ?? 0) > 0 ? 7 : 3}`] ?? 0) >= 6)
+depth.visible = s => depthVisible(s) && (!!s.flags['legacy.economy2'] ||
+  (s.researchLv[`r.course.3.${(s.upgrades['a.depth'] ?? 0) > 0 ? 7 : 3}`] ?? 0) >= BAL.progression.courses[2].steps)

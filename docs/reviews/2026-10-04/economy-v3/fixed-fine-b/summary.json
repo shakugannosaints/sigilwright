@@ -1,0 +1,207 @@
+{
+  "kind": "interrupted-fixed-price-diagnostic",
+  "ending": false,
+  "hours": 65.00833333333334,
+  "chapters": [
+    {
+      "ward": 1,
+      "hours": 0.008333333333333333,
+      "manaRate": "98.36778631680001",
+      "aetherRate": "0",
+      "duration": 1.6500000000000001
+    },
+    {
+      "ward": 2,
+      "hours": 1.6583333333333334,
+      "manaRate": "9.715368620600675e18",
+      "aetherRate": "0",
+      "duration": 7.199999999999999
+    },
+    {
+      "ward": 3,
+      "hours": 8.858333333333333,
+      "manaRate": "1.4109947482112568e64",
+      "aetherRate": "0",
+      "duration": 56.150000000000006
+    }
+  ],
+  "grade": 16,
+  "configurationEvidence": "Configurations were not included in this version of the progress checkpoint; manual workload is a purchase-only lower bound.",
+  "workload": {
+    "boundary": "Simulation action groups, not human clicks or drawing minutes. Burst peaks require interface review; automatic investment is reported separately.",
+    "groups": 199,
+    "windows": {
+      "fiveMinutes": {
+        "seconds": 300,
+        "windows": 3896,
+        "median": 0,
+        "p95": 0,
+        "maximum": 36,
+        "busiest": [
+          {
+            "fromHours": 8.816666666666666,
+            "toHours": 8.9,
+            "groups": 36
+          },
+          {
+            "fromHours": 8.833333333333334,
+            "toHours": 8.916666666666666,
+            "groups": 36
+          },
+          {
+            "fromHours": 8.85,
+            "toHours": 8.933333333333334,
+            "groups": 36
+          },
+          {
+            "fromHours": 1.6166666666666667,
+            "toHours": 1.7,
+            "groups": 34
+          },
+          {
+            "fromHours": 1.6333333333333333,
+            "toHours": 1.7166666666666666,
+            "groups": 34
+          },
+          {
+            "fromHours": 1.65,
+            "toHours": 1.7333333333333334,
+            "groups": 34
+          },
+          {
+            "fromHours": 1.6666666666666667,
+            "toHours": 1.75,
+            "groups": 33
+          },
+          {
+            "fromHours": 0.016666666666666666,
+            "toHours": 0.1,
+            "groups": 31
+          },
+          {
+            "fromHours": 0.03333333333333333,
+            "toHours": 0.11666666666666667,
+            "groups": 31
+          },
+          {
+            "fromHours": 8.866666666666667,
+            "toHours": 8.95,
+            "groups": 29
+          }
+        ]
+      },
+      "thirtyMinutes": {
+        "seconds": 1800,
+        "windows": 3871,
+        "median": 0,
+        "p95": 1,
+        "maximum": 61,
+        "busiest": [
+          {
+            "fromHours": 0.016666666666666666,
+            "toHours": 0.5166666666666667,
+            "groups": 61
+          },
+          {
+            "fromHours": 0.03333333333333333,
+            "toHours": 0.5333333333333333,
+            "groups": 59
+          },
+          {
+            "fromHours": 0,
+            "toHours": 0.5,
+            "groups": 58
+          },
+          {
+            "fromHours": 0.48333333333333334,
+            "toHours": 0.9833333333333333,
+            "groups": 58
+          },
+          {
+            "fromHours": 0.5,
+            "toHours": 1,
+            "groups": 58
+          },
+          {
+            "fromHours": 0.45,
+            "toHours": 0.95,
+            "groups": 57
+          },
+          {
+            "fromHours": 0.3333333333333333,
+            "toHours": 0.8333333333333334,
+            "groups": 56
+          },
+          {
+            "fromHours": 0.4166666666666667,
+            "toHours": 0.9166666666666666,
+            "groups": 56
+          },
+          {
+            "fromHours": 0.43333333333333335,
+            "toHours": 0.9333333333333333,
+            "groups": 56
+          },
+          {
+            "fromHours": 0.4666666666666667,
+            "toHours": 0.9666666666666667,
+            "groups": 56
+          }
+        ]
+      }
+    },
+    "chapters": [
+      {
+        "ward": 1,
+        "manualGroups": 127,
+        "groupsPerHour": 76.96969696969697,
+        "entryFiveMinutes": 29,
+        "automatedPurchases": 45,
+        "manualPurchases": 180
+      },
+      {
+        "ward": 2,
+        "manualGroups": 38,
+        "groupsPerHour": 5.277777777777779,
+        "entryFiveMinutes": 34,
+        "automatedPurchases": 548,
+        "manualPurchases": 185
+      },
+      {
+        "ward": 3,
+        "manualGroups": 34,
+        "groupsPerHour": 0.6055209260908281,
+        "entryFiveMinutes": 34,
+        "automatedPurchases": 410,
+        "manualPurchases": 91
+      }
+    ]
+  },
+  "longestChapter3GrowthGaps": [
+    {
+      "seconds": 55058,
+      "after": "u.aff.wind",
+      "before": "u.aff.water"
+    },
+    {
+      "seconds": 20540.5,
+      "after": "r.course.3.1",
+      "before": "r.course.3.1"
+    },
+    {
+      "seconds": 17804.5,
+      "after": "u.condense",
+      "before": "r.course.3.1"
+    },
+    {
+      "seconds": 15119,
+      "after": "u.insight",
+      "before": "r.course.3.1"
+    },
+    {
+      "seconds": 13754,
+      "after": "u.insight",
+      "before": "u.ink2"
+    }
+  ]
+}
