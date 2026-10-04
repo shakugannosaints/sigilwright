@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "library": 32,
+    "shapes": 755,
+    "characters": 48,
+    "frames": {
+      "median": 33.30000000000291,
+      "p95": 50.099999999998545,
+      "max": 50.10000000000218
+    },
+    "handlers": {
+      "median": 33.60000000009313,
+      "p95": 36.39999999990687,
+      "max": 45.5
+    },
+    "longs": [],
+    "typingSaves": 48,
+    "totalSaves": 49,
+    "workerJobs": 0,
+    "sameGeometry": true,
+    "pending": "false"
+  },
+  "optimized": {
+    "library": 32,
+    "shapes": 755,
+    "characters": 48,
+    "frames": {
+      "median": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "max": 16.799999999999272
+    },
+    "handlers": {
+      "median": 5.099999999627471,
+      "p95": 6,
+      "max": 6.5
+    },
+    "longs": [],
+    "typingSaves": 0,
+    "totalSaves": 2,
+    "workerJobs": 0,
+    "sameGeometry": true,
+    "pending": "false"
+  }
+}

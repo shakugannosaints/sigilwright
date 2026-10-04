@@ -165,21 +165,64 @@ describe('quiet per-operation draft saves', () => {
     expect(saved().studioDraft?.doc).toEqual(exported.studioDraft?.doc)
   })
 
-  it('writes each name and inscription input, including input before blur', () => {
-    canvas().commit(triangle())
-    canvas().set({ name: '正在画的' })
-    expect(saved().studioDraft?.name).toBe('正在画的')
-    canvas().set({ name: '' })
-    expect(saved().studioDraft?.name).toBe('')
-    canvas().snapshot()
-    for (const text of ['s', 'so', 'sol']) {
-      canvas().live({ ...canvas().doc, ins: { text, layout: 'ring', start: 30, size: 1.1, offset: 0.02 } }, true)
-      expect(saved().studioDraft?.doc.ins?.text).toBe(text)
-    }
-    canvas().commit(canvas().doc)
-    canvas().undoAct()
-    expect(saved().studioDraft?.doc.ins).toBeUndefined()
-    expect(ui.useUI.getState().toasts).toEqual([])
+  it('writes names immediately and coalesces inscription input before blur', () => {
+    vi.useFakeTimers()
+    try {
+      canvas().commit(triangle())
+      canvas().set({ name: '正在画的' })
+      expect(saved().studioDraft?.name).toBe('正在画的')
+      canvas().set({ name: '' })
+      expect(saved().studioDraft?.name).toBe('')
+      canvas().snapshot()
+      write.mockClear()
+      for (const text of ['s', 'so', 'sol']) {
+        canvas().live({ ...canvas().doc, ins: { text, layout: 'ring', start: 30, size: 1.1, offset: 0.02 } }, true)
+        expect(runtime.game.state.studioDraft?.doc.ins?.text).toBe(text)
+      }
+      expect(write).not.toHaveBeenCalled()
+      vi.advanceTimersByTime(300)
+      expect(write).toHaveBeenCalledTimes(1)
+      expect(saved().studioDraft?.doc.ins?.text).toBe('sol')
+      canvas().commit(canvas().doc)
+      canvas().undoAct()
+      expect(saved().studioDraft?.doc.ins).toBeUndefined()
+      expect(ui.useUI.getState().toasts).toEqual([])
+    } finally { vi.useRealTimers() }
+  })
+
+  it('flushes live text on immediate commit and does not write again after replacing the game', () => {
+    vi.useFakeTimers()
+    try {
+      canvas().live({ ...canvas().doc, ins: { text: 'ABC' } }, true)
+      expect(write).not.toHaveBeenCalled()
+      canvas().commit(canvas().doc)
+      expect(saved().studioDraft?.doc.ins?.text).toBe('ABC')
+      expect(write).toHaveBeenCalledTimes(1)
+      vi.advanceTimersByTime(350)
+      expect(write).toHaveBeenCalledTimes(1)
+      canvas().live({ ...canvas().doc, ins: { text: 'XYZ' } }, true)
+      // Runtime exit/export reads the live draft before its delayed write.
+      expect(importSave(exportSave(runtime.game.state)).studioDraft?.doc.ins?.text).toBe('XYZ')
+      runtime.saveNow()
+      expect(saved().studioDraft?.doc.ins?.text).toBe('XYZ')
+      runtime.replaceGame(new Game())
+      write.mockClear()
+      vi.advanceTimersByTime(2500)
+      expect(write).not.toHaveBeenCalled()
+      expect(runtime.game.state.studioDraft?.doc.ins).toBeUndefined()
+    } finally { vi.useRealTimers() }
+  })
+
+  it('bounds persistence delay during uninterrupted typing', () => {
+    vi.useFakeTimers()
+    try {
+      for (let i = 0; i < 20; i++) {
+        canvas().live({ ...canvas().doc, ins: { text: 'A'.repeat(i + 1) } }, true)
+        vi.advanceTimersByTime(100)
+      }
+      expect(write).toHaveBeenCalledTimes(1)
+      expect(saved().studioDraft?.doc.ins?.text).toBe('A'.repeat(20))
+    } finally { vi.useRealTimers() }
   })
 
   it('ignores selection, tool settings, transient previews and no-op edits', () => {

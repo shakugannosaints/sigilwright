@@ -49,7 +49,7 @@ interface StudioState {
   /** Explicitly open a design / new canvas; resume restores the persisted working draft. */
   load(designId?: string, opts?: { resume?: boolean }): void
   commit(doc: SigilDoc, select?: string[]): void
-  /** Replace without recording undo (live drags). Call `snapshot()` before the drag. */
+  /** Replace without undo; persist coalesces writes after 300 ms quiet, at most 2 s apart. Call snapshot() first. */
   live(doc: SigilDoc, persist?: boolean): void
   snapshot(): void
   undoAct(): void
@@ -75,6 +75,20 @@ const history = (docs: SigilDoc[], latest: SigilDoc): SigilDoc[] => {
 let dragBase: SigilDoc | undefined
 let studioLoaded = false
 
+// Live text edits already update the in-memory draft. Coalesce whole-save writes
+// off the input event; commits and runtime exit saves still persist immediately.
+let liveSaveTimer: ReturnType<typeof setTimeout> | undefined
+let liveSaveStarted: number | undefined
+const cancelLiveSave = () => {
+  clearTimeout(liveSaveTimer); liveSaveTimer = undefined; liveSaveStarted = undefined
+}
+const saveDraftNow = () => { cancelLiveSave(); saveNow() }
+const scheduleLiveSave = () => {
+  liveSaveStarted ??= Date.now()
+  clearTimeout(liveSaveTimer)
+  liveSaveTimer = setTimeout(saveDraftNow, Math.max(0, Math.min(300, 2000 - (Date.now() - liveSaveStarted))))
+}
+
 const draftChanged = (a: StudioState, b: StudioState) =>
   a.doc !== b.doc || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
 
@@ -98,6 +112,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   showLabels: false,
   hints: [],
   load(designId, opts = {}) {
+    cancelLiveSave()
     dragBase = undefined
     const stored = game.state.studioDraft
     const draft = stored && (opts.resume || (designId !== undefined && stored.designId === designId)) ? stored : undefined
@@ -112,22 +127,26 @@ export const useStudio = create<StudioState>((set, get) => ({
       undo: [], redo: [], selection: [], preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
       tool: d ? 'select' : 'tri',
     })
-    if (!opts.resume) saveNow()
+    if (!opts.resume) saveDraftNow()
   },
   commit(doc, select) {
     if (!studioLoaded) get().load(undefined, { resume: true })
     const base = dragBase ?? get().doc
     dragBase = undefined
     const shared = shareDoc(base, doc)
-    if (shared === base) { set({ doc: base, ...(select ? { selection: select } : {}) }); return }
+    if (shared === base) {
+      set({ doc: base, ...(select ? { selection: select } : {}) })
+      if (liveSaveTimer !== undefined) saveDraftNow()
+      return
+    }
     set(s => ({ doc: shared, undo: history(s.undo, base), redo: [], preview: undefined, ...(select ? { selection: select } : {}) }))
-    saveNow()
+    saveDraftNow()
   },
   live(doc, persist = false) {
     if (!studioLoaded) get().load(undefined, { resume: true })
     const before = get()
     set(s => ({ doc: shareDoc(s.doc, doc) }))
-    if (persist && get().doc !== before.doc) saveNow()
+    if (persist && get().doc !== before.doc) scheduleLiveSave()
   },
   snapshot() { dragBase = get().doc },
   undoAct() {
@@ -136,7 +155,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     if (!prev) return
     dragBase = undefined
     set({ doc: prev, undo: s.undo.slice(0, -1), redo: history(s.redo, s.doc), selection: s.selection.filter(id => prev.shapes.some(x => x.id === id)), preview: undefined })
-    saveNow()
+    saveDraftNow()
     guideFact('undo')
   },
   redoAct() {
@@ -145,7 +164,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     if (!nx) return
     dragBase = undefined
     set({ doc: nx, redo: s.redo.slice(0, -1), undo: history(s.undo, s.doc), selection: s.selection.filter(id => nx.shapes.some(x => x.id === id)), preview: undefined })
-    saveNow()
+    saveDraftNow()
   },
   select(ids) { set({ selection: ids }) },
   setTool(tool) { set({ tool, preview: undefined, ...(tool !== 'select' ? { selection: [] } : {}) }) },
@@ -153,7 +172,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     if (!studioLoaded && ('name' in p || 'doc' in p || 'trial' in p)) get().load(undefined, { resume: true })
     const before = get()
     set(p)
-    if (draftChanged(before, get())) saveNow()
+    if (draftChanged(before, get())) saveDraftNow()
   },
   markSaved(designId, name) {
     set(s => {
@@ -161,7 +180,7 @@ export const useStudio = create<StudioState>((set, get) => ({
       const now = s.doc.ins?.text ?? ''
       return { designId, name, savedName: name, savedDoc: s.doc, savedJson: JSON.stringify(s.doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
     })
-    saveNow()
+    saveDraftNow()
   },
 }))
 
@@ -181,7 +200,7 @@ const offDraft = useStudio.subscribe((s, prev) => {
 })
 if (game.state.studioDraft) useStudio.getState().load(undefined, { resume: true })
 const offReplace = onGameReplaced(() => useStudio.getState().load(undefined, { resume: true }))
-if (import.meta.hot) import.meta.hot.dispose(() => { offDraft(); offReplace() })
+if (import.meta.hot) import.meta.hot.dispose(() => { cancelLiveSave(); offDraft(); offReplace() })
 
 export const isDirty = (s: { doc: SigilDoc; savedDoc?: SigilDoc; savedJson: string; designId?: string; name: string; savedName: string }) =>
   (s.savedDoc ? !sameDoc(s.doc, s.savedDoc) : JSON.stringify(s.doc) !== s.savedJson) || (!!s.designId && !!s.name.trim() && s.name.trim() !== s.savedName)
