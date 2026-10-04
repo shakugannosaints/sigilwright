@@ -1158,13 +1158,17 @@ export class Game {
     s.run.manaTotal = mana; s.run.time = time
   }
 
-  /** Fixed-build economic forecast. No library, save or real-game events are changed. */
+  /** Forecast mastered drawings, including explicitly enabled saved supply plans.
+   * No drawings, currency, research or real-game events are invented. */
   private forecastRecovery(layer: ResetLayer, target: string, funded: boolean): number {
     const stats = this.stats, flow = this.flow, cached = this.recoveryForecasts.get(layer)
     const payout = layer === 'reforge' ? this.reforgeGain() : layer === 'ascend' ? this.ascendGain() : this.unityGain()
     const key = `${target}:${funded}:${payout.max(1).log2().floor()}`
     if (cached?.stats === stats && cached.flow === flow && cached.key === key) return cached.seconds
-    const goal = this.rate('mana')
+    const useSupply = this.state.automation.supply && this.familiarEnabled('fam.queue') && this.hasGrant('automation.queue')
+    const plans = useSupply ? Object.values(this.state.supplyPlans).filter(p => this.supplyPlanValid(p)) : []
+    const manaRate = (game: Game) => plans.reduce((best, plan) => best.max(game.supplyRates(plan).mana ?? 0), game.rate('mana'))
+    const goal = manaRate(this)
     if (goal.lte(0)) return Infinity
     const state = clone(this.state)
     state.speedrun = undefined
@@ -1203,8 +1207,18 @@ export class Game {
     for (let step = 0; step < 256 && seconds <= 900; step++) {
       for (const [id, level] of upgrades) g.buyUpgradeN(id, Math.max(0, level - (g.state.upgrades[id] ?? 0)))
       for (const id of stars) if (!g.state.stars.includes(id)) g.lightStar(id)
-      if (g.rate('mana').gte(goal)) {
+      if (manaRate(g).gte(goal)) {
         this.recoveryForecasts.set(layer, { stats, flow, key, seconds }); return seconds
+      }
+      // Use the same real delivery and paid-rebuild priority as goal automation.
+      // A saved pure-material phase may have zero mana while a known ordinary
+      // configuration can still fund the next reset or restoration purchase.
+      const funding = g.recoveryFundingCost()
+      const choice = useSupply ? scheduleSupply(g, funding) : undefined
+      const plan = choice?.currency ? g.state.supplyPlans[choice.currency] : undefined
+      if (plan && choice!.eta.lte(g.affordability(funding).eta)) {
+        g.state.automation.supplyCurrency = choice!.currency
+        g.setBlueprint(plan.blueprint); g.setLey(plan.ley)
       }
       const missingStar = (currency: string) => stars.some(id => !g.state.stars.includes(id) && g.starCurrency(id) === currency)
       const crown = upgrades.some(([id, level]) => R.upgrades.must(id).currency === 'crown' && (g.state.upgrades[id] ?? 0) < level) || missingStar('crown')
@@ -1235,12 +1249,13 @@ export class Game {
       if (dt <= 0) break
       g.tick(dt); seconds += dt
     }
-    // A fixed build may lack a channel needed to rebuild an old multiplier.
+    // Available mastered configurations may lack a rebuild material channel.
     // Report that actionable supply gap rather than implying more idle time
     // can restore it. Prestige currencies have their own settlement paths.
     const missing = [...new Set(upgrades.filter(([id, level]) => (g.state.upgrades[id] ?? 0) < level)
       .map(([id]) => R.upgrades.must(id).currency)
-      .filter(currency => !['stardust', 'crown', 'seal'].includes(currency) && g.rate(currency).lte(0)))].sort()
+      .filter(currency => !['stardust', 'crown', 'seal'].includes(currency) && g.rate(currency).lte(0)
+        && !plans.some(plan => (g.supplyRates(plan)[currency] ?? new Decimal(0)).gt(0))))].sort()
     this.recoveryForecasts.set(layer, { stats, flow, key, seconds: Infinity, missing })
     return Infinity
   }
@@ -2109,7 +2124,14 @@ export class Game {
     const plan={name:name.trim().slice(0,80),blueprint:clone(blueprint),ley:clone(ley)}
     if (!R.resources.has(currency) || !plan.name || !this.supplyPlanValid(plan)) return false
     this.state.supplyPlans[currency]=plan
-    this.bus.emit('change',undefined); return true
+    this.invalidate('flow'); return true
+  }
+
+  removeSupplyPlan(currency: string): boolean {
+    if (!this.state.supplyPlans[currency]) return false
+    delete this.state.supplyPlans[currency]
+    if (this.state.automation.supplyCurrency === currency) this.state.automation.supplyCurrency = ''
+    this.invalidate('flow'); return true
   }
 
   supplyPlanValid(plan: SupplyPlan): boolean {

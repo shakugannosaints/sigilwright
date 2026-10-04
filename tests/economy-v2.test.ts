@@ -380,6 +380,48 @@ describe('economy version 2', () => {
     g.state.upgrades['u.magma'] = 0; g.invalidate()
     expect(g.recoveryMissingIncome('ascend')).toEqual([])
   })
+  it('forecasts enabled saved supply phases without changing resources, drawings or progress', () => {
+    const g = production(); g.state.ward = 3
+    g.state.research = ['r.pent', 'r.sub']; g.state.stars = R.stars.all().filter(s => ['I', 'II'].includes(s.sky ?? 'I')).map(s => s.id)
+    g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+    g.state.upgrades = { 'u.ink': 30, 'a.k': 6, 'u.law.aether': 10 }
+    g.state.run.manaTotal = new Decimal('1e60'); g.invalidate()
+    expect(g.saveSupplyPlan('mana', '法力')).toBe(true)
+    const id = g.createDesign('玄质', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
+    g.setBlueprint({ nodes: [{ id: 'g', type: 'sigil', design: id, x: 0, y: 0 }, { id: 'c', type: 'condenser', x: 1, y: 0 }],
+      links: [{ id: 'l', from: 'g', fromPort: 'aether', to: 'c', toPort: 'in' }] })
+    expect(g.saveSupplyPlan('aether', '玄质')).toBe(true)
+    g.setAutomation({ supply: true, ascendTarget: 'u.crown.dust' }); g.setFamiliarEnabled('fam.queue', true)
+    expect(g.rate('mana').eq(0)).toBe(true)
+    for (const plan of Object.values(g.state.supplyPlans)) g.supplyRates(plan)
+    const before = serialize(g.state), forecast = g.prestigePreview('ascend')
+    expect(Number.isFinite(forecast.recoverySeconds)).toBe(true)
+    expect(forecast.recoverySeconds).toBeLessThan(900)
+    expect(g.recoveryMissingIncome('ascend')).toEqual([])
+    expect(serialize(g.state)).toBe(before)
+    g.setAutomation({ supply: false })
+    expect(g.prestigePreview('ascend').recoverySeconds).toBe(Infinity)
+    g.setAutomation({ supply: true }); g.setFamiliarEnabled('fam.queue', false)
+    expect(g.prestigePreview('ascend').recoverySeconds).toBe(Infinity)
+  })
+  it('invalidates the recovery view when a saved plan changes and ignores invalid plans', () => {
+    const g = production(); g.state.ward = 3; g.state.research = ['r.pent', 'r.sub']
+    g.invalidate(); const flow = g.flow
+    expect(g.saveSupplyPlan('mana', '法力')).toBe(true)
+    expect(g.flow).not.toBe(flow)
+    const savedFlow = g.flow
+    expect(g.removeSupplyPlan('mana')).toBe(true)
+    expect(g.flow).not.toBe(savedFlow)
+    expect(g.removeSupplyPlan('mana')).toBe(false)
+    expect(g.saveSupplyPlan('mana', '法力')).toBe(true)
+    const plan = g.state.supplyPlans.mana
+    g.state.supplyPlans.mana = { ...plan, blueprint: { ...plan.blueprint, nodes: plan.blueprint.nodes.map(n => n.type === 'sigil' ? { ...n, design: 'missing-design' } : n) } }
+    expect(g.supplyPlanValid(g.state.supplyPlans.mana)).toBe(false)
+    g.setAutomation({ supply: true }); g.setFamiliarEnabled('fam.queue', true)
+    g.setBlueprint({ nodes: [], links: [] })
+    g.state.run.manaTotal = new Decimal('1e60')
+    expect(g.prestigePreview('ascend').recoverySeconds).toBe(Infinity)
+  })
   it('delivers aether through an amplifier even below the four-element floating-point scale', () => {
     const g = new Game(); g.state.upgrades['u.law.force'] = 1000; g.invalidate()
     const a = { kind: 'amplifier', m: 3, T: 100 } as unknown as import('../src/core/sigil/types').SigilAnalysis

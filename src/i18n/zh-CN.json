@@ -1886,7 +1886,7 @@
  "prestige.affordable": "结算后可选 {n} 项升级",
  "prestige.kept": "保留 {n} 颗星位及 {r} 项研究",
  "prestige.recovery": "预计恢复产量：{t}",
- "prestige.recovery.help": "以当前构筑的几何质量预估：结算并购买目标成长，再按半秒购买时钟重建经济投资，预测追平当前法力产量的时间。预测包含星炉、星图和冕晶成长；绘图及手动操作耗时另计。满足结算条件时预测窗口为十五分钟，较长时需继续投资后估算。",
+ "prestige.recovery.help": "以当前构筑及已启用的有效供给方案预估：结算并购买目标成长，再按半秒购买时钟重建经济投资，预测恢复原有法力供给能力的时间。预测包含星炉、星图和冕晶成长；绘图及手动操作耗时另计。满足结算条件时预测窗口为十五分钟，较长时需继续投资后估算。",
  "prestige.recovery.pending": "恢复估算：需继续投资后测算",
  "prestige.recovery.calculating": "恢复估算：正在计算…",
  "prestige.recovery.error": "恢复估算暂未完成，请重新分析",

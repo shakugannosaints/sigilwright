@@ -10,6 +10,8 @@ J 已于第五章 113.0083 小时停止并归档，见 [被替代的训练](j-au
 
 K 启动变量：`SIM_PRICE_DESIGN=1`、`SIM_PRICE_SKIP=1`、`SIM_PRICE_SPAN=1`、`SIM_DT=30`、`SIM_HOURS=400`，START 为本目录 `start.txt`，MAP 为 `price-prefix.json`；没有 STEPS、TUNING 或 STOP。输入来源与 SHA 见 `input-manifest.json`。价格档位为 `1,16,24,24,48,24`。当前正式表仍是旧 II～V 的 42 项候选，未完成新 63 项编入。
 
+K 加载后提交的 `50e38bb` 补存实际恢复后章节入口，`ba89239` 将放大器／子阵真实结构改进计入配置机会；只改变记录，K 不含新字段，最终新档须使用当前版本。随后恢复预览识别已启用的有效供给方案，44 项相关回归与实际界面通过，见 [预览验证](recovery-supply/README.md)；它不改变实际产出、结算或策略。
+
 ## 已确认的结果与边界
 
 - J 的 I／II／III 为 20.5 分钟、13.4 小时、27.34 小时；仍是训练。独立固定第二章复跑也为 13.4 小时，首次飞升 22.5 分钟、第二章 14 次飞升。见 [固定第二章复核](j-fixed-ii-check/README.md)。

@@ -1,0 +1,13 @@
+{
+  "boundary": "Related regression and real-save native UI; not full campaign acceptance.",
+  "createdAt": "2026-10-04T11:06:06.099Z",
+  "files": {
+    "src/core/economy/game.ts": "e68b6914cde7ce22b90ee1c3ad35e114d5d47a2585353c1543862f99a2d83a11",
+    "src/i18n/zh-CN.json": "2bbc9dea2dfae6a167ae9fbe47ed2a118a877a3c7a1f9572ebcc556ef7fb180b",
+    "tests/economy-v2.test.ts": "ad6752c1e0c70af359ef177e477ee58754c3c5a25385d65cb6d3bcbebdb350d3",
+    "docs/reviews/2026-10-04/economy-v3/recovery-supply/tests.log": "41eacd2fb2a349a43205eed8a4fb8e6193e75ce9beeda6ea032035186cee2e5b",
+    "docs/reviews/2026-10-04/economy-v3/recovery-supply/type.log": "d4bc72c0341e4f2578f796d9cfeeadbd0f05aeed7ef7cf1a93034de5a4ac0c3e",
+    "docs/reviews/2026-10-04/economy-v3/recovery-supply/preview.jpg": "e3bc1d37fb923bec329f3bd8ef29bf491d390bfccb6ed70be3120756d2dd3b04",
+    "src/ui/codex/Projects.tsx": "b4ecea89ae2e51bef0be6d9a5b75988616bbc13d969ec2d1425d8ce94fd177bd"
+  }
+}

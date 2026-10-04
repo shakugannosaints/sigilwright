@@ -29,7 +29,7 @@ export function GoalQueue() {
       {Object.entries(game.state.supplyPlans).map(([id,p])=><div className="project-queue-row" key={id}>
         <span>{p.name}</span><span className="mono dim">{fmt(game.supplyPlanValid(p)?game.supplyRates(p)[id]??0:0)}/秒</span>
         <button className="btn small" disabled={!game.supplyPlanValid(p)} onClick={()=>{game.setAutomation({supply:false});game.setBlueprint(p.blueprint);game.setLey(p.ley)}}>载入</button>
-        <button className="btn small" aria-label={`移除 ${p.name}`} onClick={()=>{delete game.state.supplyPlans[id];game.setAutomation({supplyCurrency:''})}}>×</button>
+        <button className="btn small" aria-label={`移除 ${p.name}`} onClick={()=>game.removeSupplyPlan(id)}>×</button>
       </div>)}
     </div>
     {queue.length === 0 && <p className="dim">选择研究或阶段工程加入队列，使魔按顺序完成投资。</p>}
