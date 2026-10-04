@@ -3,7 +3,7 @@ export const PACING_TARGET = {
   durationPolicy: 'reference',
   hours: 200,
   tolerance: 0.1,
-  cohort: 'competent',
+  cohort: 'skilled',
   // Budget for tuning, not a timer or additional requirement in Game.
   chapterHours: [2, 18, 30, 40, 50, 60],
   growthSeconds: [420, 420, 420, 420, 420, 420],
