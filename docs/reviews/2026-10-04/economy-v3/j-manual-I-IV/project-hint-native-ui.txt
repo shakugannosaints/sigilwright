@@ -1,0 +1,558 @@
+Memory-only fixture; actual J first-ascension save; no funding buttons. Source at prototype prices, UI check only.
+BEFORE
+- navigation:
+  - button "第 1 章检查点"
+  - button "第 2 章检查点"
+  - button "第 3 章检查点"
+  - button "第 4 章检查点"
+  - button "第 5 章检查点"
+  - button "第 6 章检查点"
+  - button "晋级 2 前"
+  - button "晋级 3 前"
+  - button "晋级 4 前"
+  - button "晋级 5 前"
+  - button "晋级 6 前"
+  - button "首次升阶前"
+  - button "首次归一前"
+  - button "重置与星图"
+  - button "成长与自动化"
+  - button "作品验收"
+  - button "阶段工程与队列" [active]
+  - button "验收：研修奖励预览"
+  - button "验收：准备复原状态"
+  - button "推进 60 秒"
+  - button "推进 30 分钟"
+  - button "购买就绪研究"
+- status: 第 2 章 · 0.375 小时 · 经济 v3 · 存档 6 · 归一 0 次 · 法力/秒 1.4537782580740812e30 · 玄质/秒 0
+- strong: 下一工程 · 融合供给
+- generic: · 13%
+- generic: · 可完成当前投资
+- button "查看目标与资金"
+- generic "阶段工程 · 0/6 · 融合供给"
+- option "第 1 章"
+- option "第 2 章" [selected]
+AFTER
+- navigation:
+  - button "第 1 章检查点"
+  - button "第 2 章检查点"
+  - button "第 3 章检查点"
+  - button "第 4 章检查点"
+  - button "第 5 章检查点"
+  - button "第 6 章检查点"
+  - button "晋级 2 前"
+  - button "晋级 3 前"
+  - button "晋级 4 前"
+  - button "晋级 5 前"
+  - button "晋级 6 前"
+  - button "首次升阶前"
+  - button "首次归一前"
+  - button "重置与星图"
+  - button "成长与自动化"
+  - button "作品验收"
+  - button "阶段工程与队列"
+  - button "验收：研修奖励预览"
+  - button "验收：准备复原状态"
+  - button "推进 60 秒"
+  - button "推进 30 分钟"
+  - button "购买就绪研究"
+- status: 第 2 章 · 0.375 小时 · 经济 v3 · 存档 6 · 归一 0 次 · 法力/秒 1.4537782580740812e30 · 玄质/秒 0
+- button "研究"
+- button "阵律": 阵律
+- button "手法": 手法
+- button "图谱": 图谱
+- button "试炼"
+- button "阵律典 · ?": "?"
+- button "图元"
+- button "体系"
+- button "制图"
+- button "精研"
+- button "可研究 1":
+  - text: 可研究
+  - generic: "1"
+- strong: 下一工程 · 融合供给
+- generic: · 13%
+- generic: · 可完成当前投资
+- button "查看目标与资金"
+- generic "阶段工程 · 0/6 · 融合供给"
+- option "第 1 章"
+- option "第 2 章" [selected]
+- generic: 图元
+- button "图元 · ?": "?"
+- button "方之理 已研究":
+  - generic: 方之理
+  - generic: 已研究
+- button "六合之理 已研究":
+  - generic: 六合之理
+  - generic: 已研究
+- button "线之理 已研究":
+  - generic: 线之理
+  - generic: 已研究
+- button "射线之理 已研究":
+  - generic: 射线之理
+  - generic: 已研究
+- button "星形之理 已研究":
+  - generic: 星形之理
+  - generic: 已研究
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- generic: 体系
+- button "体系 · ?": "?"
+- button "整流器 已研究":
+  - generic: 整流器
+  - generic: 已研究
+- button "端口扩展 已研究":
+  - generic: 端口扩展
+  - generic: 已研究
+- button "地脉分流 已研究":
+  - generic: 地脉分流
+  - generic: 已研究
+- button "增幅阵理论 已研究":
+  - generic: 增幅阵理论
+  - generic: 已研究
+- button "高阶对称 已研究":
+  - generic: 高阶对称
+  - generic: 已研究
+- button "熔合术 已研究":
+  - generic: 熔合术
+  - generic: 已研究
+- button "至高对称 灵 200M 潮 100M":
+  - generic: 至高对称
+  - generic: 灵
+  - text: 200M
+  - generic: 潮
+  - text: 100M
+- button "繁星交汇 灵 100M 岚 50M":
+  - generic: 繁星交汇
+  - generic: 灵
+  - text: 100M
+  - generic: 岚
+  - text: 50M
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "凝炼基架 已研究":
+  - generic: 凝炼基架
+  - generic: 已研究
+- button "元素承载 已研究":
+  - generic: 元素承载
+  - generic: 已研究
+- button "圣坛馈送 已研究":
+  - generic: 圣坛馈送
+  - generic: 已研究
+- button "基础工学 已研究":
+  - generic: 基础工学
+  - generic: 已研究
+- button "融合稳流 2/16 灵 1.57No":
+  - generic: 融合稳流
+  - generic: 2/16
+  - generic: 灵
+  - text: 1.57No
+- button "星炉反馈 0/16 灵 1.91e39":
+  - generic: 星炉反馈
+  - generic: 0/16
+  - generic: 灵
+  - text: "1.91e39"
+- button "冠冕馈送 0/16 灵 6.63e40":
+  - generic: 冠冕馈送
+  - generic: 0/16
+  - generic: 灵
+  - text: "6.63e40"
+- button "混合配额 0/16 灵 5.95e41":
+  - generic: 混合配额
+  - generic: 0/16
+  - generic: 灵
+  - text: "5.95e41"
+- button "热流耦合 0/16 灵 7.77e42":
+  - generic: 热流耦合
+  - generic: 0/16
+  - generic: 灵
+  - text: "7.77e42"
+- button "电流耦合 0/16 灵 6.92e43":
+  - generic: 电流耦合
+  - generic: 0/16
+  - generic: 灵
+  - text: "6.92e43"
+- button "复合凝炼 0/16 灵 1.09e45":
+  - generic: 复合凝炼
+  - generic: 0/16
+  - generic: 灵
+  - text: "1.09e45"
+- button "融合工学 0/16 灵 1.47e46":
+  - generic: 融合工学
+  - generic: 0/16
+  - generic: 灵
+  - text: "1.47e46"
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- generic: 制图
+- button "制图 · ?": "?"
+- button "六分刻度 已研究":
+  - generic: 六分刻度
+  - generic: 已研究
+- button "十二分刻度 已研究":
+  - generic: 十二分刻度
+  - generic: 已研究
+- button "五分刻度 灵 45K":
+  - generic: 五分刻度
+  - generic: 灵
+  - text: 45K
+- button "十分刻度 灵 90K":
+  - generic: 十分刻度
+  - generic: 灵
+  - text: 90K
+- button "七分刻度 灵 60K":
+  - generic: 七分刻度
+  - generic: 灵
+  - text: 60K
+- button "十六分刻度 灵 150K":
+  - generic: 十六分刻度
+  - generic: 灵
+  - text: 150K
+- button "二十四分刻度 灵 500K":
+  - generic: 二十四分刻度
+  - generic: 灵
+  - text: 500K
+- button "精细制图 3/3 已至满级":
+  - generic: 精细制图
+  - generic: 3/3
+  - generic: 已至满级
+- generic: 精研
+- button "精研 · ?": "?"
+- button "谐振精研 6/6 已至满级":
+  - generic: 谐振精研
+  - generic: 6/6
+  - generic: 已至满级
+- button "内切精研 6/6 已至满级":
+  - generic: 内切精研
+  - generic: 6/6
+  - generic: 已至满级
+- button "回响精研 6/6 已至满级":
+  - generic: 回响精研
+  - generic: 6/6
+  - generic: 已至满级
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "锚定精研 6/6 已至满级":
+  - generic: 锚定精研
+  - generic: 6/6
+  - generic: 已至满级
+- button "交汇精研 6/6 已至满级":
+  - generic: 交汇精研
+  - generic: 6/6
+  - generic: 已至满级
+- button "引线精研 6/6 已至满级":
+  - generic: 引线精研
+  - generic: 6/6
+  - generic: 已至满级
+- button "星辉精研 6/6 已至满级":
+  - generic: 星辉精研
+  - generic: 6/6
+  - generic: 已至满级
+- button "间隙精研 0/8 灵 20M 炎 10M":
+  - generic: 间隙精研
+  - generic: 0/8
+  - generic: 灵
+  - text: 20M
+  - generic: 炎
+  - text: 10M
+- button "独室精研 0/8 灵 30M 磐 10M":
+  - generic: 独室精研
+  - generic: 0/8
+  - generic: 灵
+  - text: 30M
+  - generic: 磐
+  - text: 10M
+- button "链环精研 0/8 灵 50M 潮 10M":
+  - generic: 链环精研
+  - generic: 0/8
+  - generic: 灵
+  - text: 50M
+  - generic: 潮
+  - text: 10M
+- button "协律精研 0/8 灵 100M 岚 10M":
+  - generic: 协律精研
+  - generic: 0/8
+  - generic: 灵
+  - text: 100M
+  - generic: 岚
+  - text: 10M
+- button "交融精研 0/8 灵 80M 汽 100K":
+  - generic: 交融精研
+  - generic: 0/8
+  - generic: 灵
+  - text: 80M
+  - generic: 汽
+  - text: 100K
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待显现":
+  - generic: ？
+  - generic: 待显现
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- button "？ 待发现阵律":
+  - generic: ？
+  - generic: 待发现阵律
+- complementary:
+  - generic: 体系
+  - generic: 融合稳流
+  - paragraph:
+    - text: 十六段研修，每段立即增强实际产出。完整研修：永久实际产出 ×4，研修过程中逐步增加
+    - button "查看图元的解释": 图元
+    - text: 预算，共 +6。完成后开放下一项研修。
+  - generic: 等级 2 / 16
+  - generic: ×1.19
+  - generic: ×1.3
+  - generic: 下一档绘图预算 +1：再研修 1 级
+  - generic: 持有
+  - generic: 所需
+  - generic: 缺口
+  - generic: 灵
+  - text: 灵感
+  - generic: 1.8No
+  - generic: 1.57No
+  - button "取消目标":
+    - text: 取消目标
+  - button "继续精研"

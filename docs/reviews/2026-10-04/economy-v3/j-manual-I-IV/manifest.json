@@ -1,0 +1,63 @@
+{
+  "headAtArchive": "8cbf63ab23c3ec0c781d91dbbdf7ad5b6919662b",
+  "boundary": "Frozen-state diagnostics of actual J checkpoints. Training-derived bills; not a fixed-price fresh-save graduation run. First chapter bills are the explicitly unchanged fixed table.",
+  "artifacts": {
+    "manual-I-II.json": "edb0384776c8b58776476c804da7c6c57bf8e4c919ea1605ea2fd672a6231b93",
+    "manual-III-IV.json": "14e01022759307ebbe357fbdf2525f5530552acf906cdeb05b9bfb8820e8fa89",
+    "price-map.json": "3bec1952bc9a6e3cf66c881ce2e022395db0bbca383f7763abb2755f38986d1e",
+    "price-map-with-fixed-I.json": "1f47b0b7aa681c27e6b5e78db5e902d9dc866ca2ae6ab75d512e1a44c4849133",
+    "project-hint.jpg": "6a8d17915d6012c0d2ff925e7dff429d79b60414d600521416b115363716d8af"
+  },
+  "checkpoints": [
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward1.txt.gz",
+      "sha256": "f663fe112e7b28191ae4eb5b9274ebf15757164f89692d0920a2992735efb329",
+      "compressedSha256": "b0509607c7b0e7c46e9371d12014123b272ea9e2ffc801cb79fcee3487162fa7"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward1-middle.txt.gz",
+      "sha256": "6c79f0f498e2ed0df310c627a574c47a2808702aae5658f63a0da123d98f414c",
+      "compressedSha256": "cbf38dcf25a0c59949e80a10ba708fe7b34784d89ea82544b07a81a7d3c3713f"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-before-ward2.txt.gz",
+      "sha256": "1767d0203c8f6cfbc1f9f8b05ae312d9d511f3131461212b0f274c4bf2f589c1",
+      "compressedSha256": "8aae49ac633504675a729d4489a03226a0e33468adce6b2cd9134209c1456708"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward2.txt.gz",
+      "sha256": "0f80ea2cf9370a67a2e45db2a49c904451c5725464f5eaa7a11c3ed5aaf4e8bf",
+      "compressedSha256": "2390358238a848f560c3bc0b79cb6d76e808c997a64237eb5f15cc46fb5873fb"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward2-middle.txt.gz",
+      "sha256": "b4cb4aaf1d1f0c5ea12cb62b737e9df2e428e20e1841adf742390b0a46ca682e",
+      "compressedSha256": "502968535c5c331a14c3f96cbc08083259975d74663aac00d802f5cb4ac170a0"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward2-late.txt.gz",
+      "sha256": "19f36c34150637d905ee7961a4043bb4381df9d51229bc28d80378d0346a6110",
+      "compressedSha256": "86a2fc43fe9f3ff844246386a6a6e79129913d11c14b1f5e70db1da329536906"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward3-middle.txt.gz",
+      "sha256": "0867d27d7c83c82a76fe36e85f55d513fb8d78e9a6b01159fc4d3329688bdfb7",
+      "compressedSha256": "44496d38a0f85730fdc29df2239af4e685b26a714f80e85e6a00b677e50b6548"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward3-late.txt.gz",
+      "sha256": "ec066afc777c1561e2416557b75242b9c4c3a2520fca778853b8c872af24268b",
+      "compressedSha256": "c6cf2ab71b7b3a27d8893631d9c93ff822f66e1f4f89cda7696dca718a337048"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward4-middle.txt.gz",
+      "sha256": "d9834e67234a646778ffd4a0f9151067a62a4bf428ead9319d988b7e7db35cd0",
+      "compressedSha256": "3f6952c43f75e1bf5ded34d7e225c3594a05e7b916fc7850ba456eadd1eb8e2e"
+    },
+    {
+      "file": "checkpoints/v3-cadence-training-j-ward4-late.txt.gz",
+      "sha256": "073992cf15fcce3359b7f85645f5598e4ff63d3f56db738bb2a0ec3e6e32c893",
+      "compressedSha256": "6feb90dcd5dd069d981b6731a21941d5e9d1caa43c627b95a3027bf545efb7c7"
+    }
+  ]
+}
