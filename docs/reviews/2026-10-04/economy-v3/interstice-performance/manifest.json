@@ -1,0 +1,87 @@
+{
+  "boundary": "Actual one-hour fixed-state optimization differential; not campaign acceptance.",
+  "inputs": {
+    "state": {
+      "path": "F:/temp/codex/sigilwright-v3/training-k/v3-cadence-training-k-ward5-middle.txt",
+      "sha256": "31cb2b55e5cdfb54e4dd2967281b2eb8f516da7dff782bd8f10f485e9d910e1a"
+    },
+    "prices": {
+      "path": "F:/temp/codex/sigilwright-v3/training-k/manual-middle-prices.json",
+      "sha256": "a232be475a3fae0137254f0a879aa79af271671afc83f120aca22d19a5253e40"
+    }
+  },
+  "files": {
+    "baseline.json.gz": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle/v3-prof-middle.json",
+      "sha256": "ee37116b60e60bb0e5a95437504d22307e097f82593517ac7aa68775d6ee696f",
+      "archiveSha256": "25592416900aaefd44fded657c350950e006102a87b53fa90df41b0f8707df6c"
+    },
+    "baseline.log": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle/run.log",
+      "sha256": "d783885e483bc464aef6183ec0483c08289e7050f12e75fec9bf481f0d99d5ec",
+      "archiveSha256": "d783885e483bc464aef6183ec0483c08289e7050f12e75fec9bf481f0d99d5ec"
+    },
+    "baseline-cpu.json.gz": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle/cpu.json",
+      "sha256": "21abf084602e249e6e0bcad7b6207d1ac2edfbd026431fe5786c793e6c48ea20",
+      "archiveSha256": "d8bdb040641481c4e9dbf9b15848a238e5b4235d66df3a094aa2262bbd6fc651"
+    },
+    "rejected.json.gz": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-after/v3-prof-middle-after.json",
+      "sha256": "2291f5f35c3f57870b0cd9785470b1de38ff6874a59372e6ea7e63cebaedf7ad",
+      "archiveSha256": "8417cc40bf13066ec55401c29ba3ad2d62cbe693ae929c51a46bd63f5e37108b"
+    },
+    "rejected.log": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-after/run.log",
+      "sha256": "ab37dd01ae54baaa7e5dabae5c718abfa4e5b22d568e4759c9505747982f1cb3",
+      "archiveSha256": "ab37dd01ae54baaa7e5dabae5c718abfa4e5b22d568e4759c9505747982f1cb3"
+    },
+    "rejected-comparison.json": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-after/comparison.json",
+      "sha256": "cfbf684071bef87bf45a9d46fd2bdbab84ea1e69f5ca66d951bb4f52f6b35079",
+      "archiveSha256": "cfbf684071bef87bf45a9d46fd2bdbab84ea1e69f5ca66d951bb4f52f6b35079"
+    },
+    "final.json.gz": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-final/v3-prof-middle-final.json",
+      "sha256": "42cb1886682fd09b0121977945981b9fd8d50adc9cc078d97fb85a2070d55078",
+      "archiveSha256": "c275ffb26304d774493934f9be2bc9f3aa16cd40781d928da5525811fb3c8c23"
+    },
+    "final.log": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-final/run.log",
+      "sha256": "2bd8d02958b90c69a475a337c9d3857202b211e396f47d88dec15afce1db2e9c",
+      "archiveSha256": "2bd8d02958b90c69a475a337c9d3857202b211e396f47d88dec15afce1db2e9c"
+    },
+    "final-comparison.json": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-final/comparison.json",
+      "sha256": "67c03d63123c6bf9f873f6e25a57d6b70e58b5385f5927bd708fcd954eb3b473",
+      "archiveSha256": "67c03d63123c6bf9f873f6e25a57d6b70e58b5385f5927bd708fcd954eb3b473"
+    },
+    "final-cpu.json.gz": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-final/cpu.json",
+      "sha256": "9dc05fe6eec21acb97a6f071a12202f8a3757ab75b76549bc7d6a538789c7dfd",
+      "archiveSha256": "d67c7e9315444be9445c0773570c17ee89a8efe2101b81c9148623f1f2038e91"
+    },
+    "tests.log": {
+      "source": "F:/temp/codex/sigilwright-v3/interstice-perf-tests.log",
+      "sha256": "05ec3cacaf09772f762e3390c86ebb27300aaabe4017cbffac7ec30f8f315dba",
+      "archiveSha256": "05ec3cacaf09772f762e3390c86ebb27300aaabe4017cbffac7ec30f8f315dba"
+    },
+    "typecheck.log": {
+      "source": "F:/temp/codex/sigilwright-v3/interstice-perf-type.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compare.mjs": {
+      "source": "F:/temp/codex/sigilwright-v3/profile-middle-after/compare.mjs",
+      "sha256": "f803b27e9750027e64b31b8ea97caee71054494e96689fd00fb88bda043976bd",
+      "archiveSha256": "f803b27e9750027e64b31b8ea97caee71054494e96689fd00fb88bda043976bd"
+    }
+  },
+  "sourceHashes": {
+    "src/content/rules/chapter2.ts": "27a9ee273f3ce287eb3365afa011e940e94cb18e1d373305a41de138ae3bcb77",
+    "tools/simulator/geometry-cache.ts": "f7ba5876fa20c740a22613649d4706bcbfabba940f3244c33436b1abfae7d85d",
+    "tools/simulator/loader.mjs": "bacab482f81984d46136613e97970f04e0b7c9ab8d156b6f6dec2853e6c4a25b",
+    "tests/interstice-index.test.ts": "c3954a34540c9dcbc114c644951e036dea75e195c1733eee021087c3c9efbba8",
+    "tests/simulator-growth-search.test.ts": "79c1ea4b8f1d7a03bb5bda76e238afe4d6488affd064b86f8b1bcf47137212c4"
+  }
+}

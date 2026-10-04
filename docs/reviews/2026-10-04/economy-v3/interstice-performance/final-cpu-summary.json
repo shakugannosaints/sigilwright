@@ -1,0 +1,246 @@
+{
+  "label": "final",
+  "seconds": 346.846725,
+  "self": [
+    {
+      "frame": [
+        "findIntersticesUncached",
+        "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+        89
+      ],
+      "seconds": 156.43702799999986
+    },
+    {
+      "frame": [
+        "findXY",
+        "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+        112
+      ],
+      "seconds": 37.26624400000004
+    },
+    {
+      "frame": [
+        "",
+        "file:///D:/games/sigilwright/src/content/named/curios.ts",
+        229
+      ],
+      "seconds": 22.92319299999995
+    },
+    {
+      "frame": [
+        "(garbage collector)",
+        "",
+        0
+      ],
+      "seconds": 20.50263299999998
+    },
+    {
+      "frame": [
+        "within",
+        "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+        106
+      ],
+      "seconds": 12.096178999999978
+    },
+    {
+      "frame": [
+        "dist",
+        "",
+        53
+      ],
+      "seconds": 5.856631000000002
+    },
+    {
+      "frame": [
+        "memoizedInterstices",
+        "file:///D:/games/sigilwright/tools/simulator/geometry-cache.ts",
+        10
+      ],
+      "seconds": 4.264410000000001
+    },
+    {
+      "frame": [
+        "analyze",
+        "file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        42
+      ],
+      "seconds": 3.5011589999999995
+    },
+    {
+      "frame": [
+        "add",
+        "",
+        142
+      ],
+      "seconds": 3.4743219999999972
+    },
+    {
+      "frame": [
+        "distToCurve",
+        "",
+        113
+      ],
+      "seconds": 3.099864999999999
+    },
+    {
+      "frame": [
+        "closestOnCurve",
+        "file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+        108
+      ],
+      "seconds": 2.5081170000000004
+    },
+    {
+      "frame": [
+        "buildFeaturesUncached",
+        "file:///D:/games/sigilwright/src/core/sigil/features.ts",
+        85
+      ],
+      "seconds": 2.4665389999999987
+    },
+    {
+      "frame": [
+        "buildFeaturesUncached",
+        "",
+        85
+      ],
+      "seconds": 2.157402000000001
+    },
+    {
+      "frame": [
+        "add",
+        "file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+        142
+      ],
+      "seconds": 2.113666
+    },
+    {
+      "frame": [
+        "starglowFacts",
+        "file:///D:/games/sigilwright/src/content/rules/structure.ts",
+        54
+      ],
+      "seconds": 1.7652130000000006
+    },
+    {
+      "frame": [
+        "starglowFactsUncached",
+        "file:///D:/games/sigilwright/src/content/rules/structure.ts",
+        17
+      ],
+      "seconds": 1.6684470000000011
+    },
+    {
+      "frame": [
+        "cachedCurio",
+        "file:///D:/games/sigilwright/src/content/named/curios.ts",
+        132
+      ],
+      "seconds": 1.6610470000000008
+    },
+    {
+      "frame": [
+        "findIntersticesOriginal",
+        "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+        41
+      ],
+      "seconds": 1.6494689999999992
+    },
+    {
+      "frame": [
+        "",
+        "",
+        117
+      ],
+      "seconds": 1.509683000000001
+    },
+    {
+      "frame": [
+        "len",
+        "",
+        52
+      ],
+      "seconds": 1.4576930000000003
+    },
+    {
+      "frame": [
+        "distToCurve",
+        "file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+        113
+      ],
+      "seconds": 1.437039999999999
+    },
+    {
+      "frame": [
+        "anchoredShapes",
+        "file:///D:/games/sigilwright/src/core/sigil/features.ts",
+        236
+      ],
+      "seconds": 1.424837
+    },
+    {
+      "frame": [
+        "buildFeatures",
+        "file:///D:/games/sigilwright/src/core/sigil/features.ts",
+        39
+      ],
+      "seconds": 1.1679000000000008
+    },
+    {
+      "frame": [
+        "",
+        "",
+        223
+      ],
+      "seconds": 1.1653439999999993
+    },
+    {
+      "frame": [
+        "fromValue_noAlloc",
+        "file:///D:/games/sigilwright/node_modules/.pnpm/break_eternity.js@2.1.3/node_modules/break_eternity.js/dist/break_eternity.js",
+        3931
+      ],
+      "seconds": 1.0789579999999999
+    },
+    {
+      "frame": [
+        "radialExtent",
+        "",
+        171
+      ],
+      "seconds": 1.0781330000000007
+    },
+    {
+      "frame": [
+        "closestOnCurve",
+        "",
+        108
+      ],
+      "seconds": 1.0536679999999994
+    },
+    {
+      "frame": [
+        "evaluate",
+        "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+        341
+      ],
+      "seconds": 1.025457999999999
+    },
+    {
+      "frame": [
+        "",
+        "",
+        245
+      ],
+      "seconds": 0.9653759999999997
+    },
+    {
+      "frame": [
+        "harmonicPartners",
+        "file:///D:/games/sigilwright/src/content/rules/chapter3.ts",
+        120
+      ],
+      "seconds": 0.9387320000000001
+    }
+  ]
+}

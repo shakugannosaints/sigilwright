@@ -167,7 +167,10 @@ describe('goal-directed growth search', () => {
     let calls = 0
     const scan = (f: Parameters<typeof findInterstices>[0], sides: number[]) => { calls++; return findInterstices(f, sides) }
     const first = g.analyzeDoc(doc).features, expected = findInterstices(first, [3, 4, 6])
-    memoizedInterstices(first, [3, 4, 6], scan).reverse()
+    const returned = memoizedInterstices(first, [3, 4, 6], scan)
+    returned.reverse()
+    expect(returned.length).toBeGreaterThan(0)
+    returned[0].center.x += 1; returned[0].vertices[0].y += 1; returned[0].lines.push('mutated')
     g.state.upgrades['u.ink'] = (g.state.upgrades['u.ink'] ?? 0) + 1; g.invalidate()
     const economic = g.analyzeDoc(doc).features
     expect(memoizedInterstices(economic, [3, 4, 6], scan)).toEqual(expected)
@@ -178,6 +181,12 @@ describe('goal-directed growth search', () => {
     const tuned = g.analyzeDoc(doc).features
     expect(memoizedInterstices(tuned, [3, 4, 6], scan)).toEqual(findInterstices(tuned, [3, 4, 6]))
     expect(calls).toBe(2)
+    tuned.points[0].p.x += .01
+    expect(memoizedInterstices(tuned, [3, 4, 6], scan)).toEqual(findInterstices(tuned, [3, 4, 6]))
+    expect(calls).toBe(3)
+    tuned.active[0].geom.vertices[0].y += .02
+    expect(memoizedInterstices(tuned, [3, 4, 6], scan)).toEqual(findInterstices(tuned, [3, 4, 6]))
+    expect(calls).toBe(4)
   })
   it('admits unlocked concentric designs during chapter I', () => {
     const g = new Game(), early = GROWTH_BUILDERS.filter(b => (b.tier ?? 1) === 1)

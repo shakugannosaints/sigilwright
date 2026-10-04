@@ -34,4 +34,15 @@ describe('exact numeric interstice index',()=>{
     const features=buildFeatures(doc,defaultContext({precision:.01}))
     expect(findInterstices(features,[3,4,6])).toEqual(referenceInterstices(features,[3,4,6]))
   })
+  it('preserves ownership at tolerance boundaries and requested polygon order', () => {
+    const doc = fireStack(2, .8, 2, .94, .01)
+    for (const tol of [.001 - Number.EPSILON, .001, .001 + Number.EPSILON]) {
+      const features = buildFeatures(doc, defaultContext({ precision: .01 }), tol)
+      // Exercise geometric facts directly, independently of source parameters.
+      features.points = features.points.map((p, i) => ({ ...p,
+        p: { x: p.p.x + (i % 3 - 1) * tol, y: p.p.y + (i % 2 ? tol : -tol) } }))
+      const sides = [6, 3, 4, 3]
+      expect(findInterstices(features, sides)).toEqual(referenceInterstices(features, sides))
+    }
+  })
 })

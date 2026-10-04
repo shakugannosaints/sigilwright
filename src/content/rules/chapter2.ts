@@ -1,5 +1,5 @@
 import { R, defineRule } from '../../core/registry'
-import { TAU, add, closestOnSegment, dist, rotate, sub, type V2 } from '../../core/math/vec'
+import { TAU, closestOnSegment, dist, type V2 } from '../../core/math/vec'
 import { distToCurve } from '../../core/geometry/intersect'
 import type { CircleF, Core, Curve, ElementId, Features, RuleHit } from '../../core/sigil/types'
 import { fusionOf } from '../../core/sigil/types'
@@ -27,7 +27,10 @@ export function findInterstices(f: Features, sides: number[]): Interstice[] {
   const ids = new Set(straight.filter(s => s.geom.curves.some(c => c.t !== 'circle')).map(s => s.id))
   // Read actual features, including hand-edited geometry, rather than source-document identity.
   const key = JSON.stringify([f.tol, f.ctx?.precision, sides,
-    straight.map(s => [s.id, s.family, s.geom]), f.points.filter(p => p.ids.some(id => ids.has(id)))])
+    straight.flatMap(s => s.geom.curves.filter(c => c.t !== 'circle').map(c => [s.id, c])),
+    f.points.filter(p => p.ids.some(id => ids.has(id))).map(p => p.p),
+    straight.filter(s => ids.has(s.id)).map(s => s.geom.vertices),
+    f.active.filter(s => s.family === 'polygon' && s.geom.center).map(s => [s.geom.sides, s.geom.center, s.geom.radius])])
   let entry = intersticeCache.get(key)
   if (!entry) {
     const value = findIntersticesUncached(f, sides)
@@ -60,11 +63,17 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
   let neighborhoods: Map<number, Map<number, number[]>> | undefined
   const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
   let indexed = Number.isFinite(tol)
-  const find = (p: V2) => {
-    const [x, y] = cell(p)
+  const within = (px: number, py: number, i: number) => {
+    const dx = px - pts[i].x, dy = py - pts[i].y
+    // An axis outside the radius cannot match. Keep hypot at the boundary so
+    // point ownership remains identical to the original tolerance predicate.
+    return Math.abs(dx) <= tol && Math.abs(dy) <= tol && Math.hypot(dx, dy) <= tol
+  }
+  const findXY = (px: number, py: number) => {
+    const x = Math.floor(px / tol), y = Math.floor(py / tol)
     if (indexed && Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
       if(neighborhoods){
-        for(const i of neighborhoods.get(x)?.get(y)??[])if(dist(p,pts[i])<=tol)return i
+        for(const i of neighborhoods.get(x)?.get(y)??[])if(within(px,py,i))return i
         return -1
       }
       let first = -1
@@ -72,19 +81,19 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
         const column=buckets.get(x+dx)
         if(!column)continue
         for (let dy = -1; dy <= 1; dy++) for (const i of column.get(y+dy) ?? [])
-          if ((first < 0 || i < first) && dist(p, pts[i]) <= tol) {
+          if ((first < 0 || i < first) && within(px,py,i)) {
             if(i===0)return 0
             first = i
           }
       }
       return first
     }
-    for (let i = 0; i < pts.length; i++) if (dist(p, pts[i]) <= tol) return i
+    for (let i = 0; i < pts.length; i++) if (within(px,py,i)) return i
     return -1
   }
   const addPt = (p: V2) => {
     if (!cell(p).every(Number.isSafeInteger)) indexed = false
-    if (find(p) >= 0) return
+    if (findXY(p.x,p.y) >= 0) return
     const i = pts.length
     pts.push(p)
     if (indexed) {
@@ -129,15 +138,22 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
   const prims = f.active.filter(s => s.family === 'polygon' && s.geom.center)
   const out: { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] = []
   const seen = new Set<string>()
-  for (const [key] of share) {
+  // The same turns are used for every edge. Evaluate trig once without
+  // changing the arithmetic order of add(b, rotate(sub(b, a), angle)).
+  const turns = sides.map(k => ({ k, rotations: [1,-1].map(sign => {
+    const angle = (sign * TAU) / k
+    return { c: Math.cos(angle), s: Math.sin(angle) }
+  }) }))
+  for (const key of share.keys()) {
     const i = Math.floor(key / N), j = key % N
-    for (const k of sides) {
-      for (const sign of [1, -1]) {
+    for (const { k, rotations } of turns) {
+      for (const { c, s } of rotations) {
         const idx = [i, j]
         let ok = true
         for (let n = 2; n < k && ok; n++) {
           const a = pts[idx[n - 2]], b = pts[idx[n - 1]]
-          const next = find(add(b, rotate(sub(b, a), (sign * TAU) / k)))
+          const dx = b.x - a.x, dy = b.y - a.y
+          const next = findXY(b.x + (0 + dx * c - dy * s), b.y + (0 + dx * s + dy * c))
           if (next < 0 || idx.includes(next) || !lineOf(idx[n-1],next)) ok = false
           else idx.push(next)
         }
