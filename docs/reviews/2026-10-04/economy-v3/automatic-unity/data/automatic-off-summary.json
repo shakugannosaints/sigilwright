@@ -1,0 +1,108 @@
+{
+  "boundary": "Diagnostic only. Partial, training, resumed and source-drift runs cannot certify the current complete campaign.",
+  "source": "data/automatic-off.json.gz",
+  "sha256": "615b653bddc3105869bb3fb099be2be0b147258fb06be8e1b6e3952050e2ee27",
+  "economyVersion": 3,
+  "cohort": "skilled",
+  "strategy": {
+    "cohort": "skilled",
+    "decisionSeconds": 30,
+    "evaluationSeconds": 600,
+    "resetPolicy": "growth",
+    "automaticAscend": true,
+    "automaticUnity": false,
+    "growthSearch": true,
+    "reforgeSeconds": 180,
+    "reserveResearchSeconds": 900,
+    "amplifierCircles": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "freshSave": false,
+  "priceDesign": false,
+  "priceMap": "F:/temp/codex/sigilwright-v3/automatic-unity-probe/price-map.json",
+  "tuning": null,
+  "dt": 30,
+  "hours": 76.56666666666666,
+  "termination": "time_budget",
+  "ending": false,
+  "chapters": [
+    {
+      "ward": 5,
+      "hours": 72.575,
+      "manaRate": "4.026301838179254e153",
+      "aetherRate": "0",
+      "duration": 3.99166666666666
+    }
+  ],
+  "sourceDrift": [
+    "src/core/economy/game.ts",
+    "src/content/economy/balance.ts",
+    "src/content/economy/progression.ts",
+    "tools/simulator/calibrate.mjs",
+    "tools/simulator/strategy.ts"
+  ],
+  "operationCounts": {
+    "policyDecisions": 480,
+    "productionDesignChanges": 1,
+    "blueprintChanges": 52,
+    "leyChanges": 46,
+    "manualPurchaseGroups": 28,
+    "automatedLevels": 73498,
+    "automaticSupplyChanges": 212
+  },
+  "valuablePurchases": 643,
+  "maximumGrowthGapSeconds": 422,
+  "firstReforge": {
+    "method": "reforge",
+    "automated": true,
+    "t": 261271,
+    "ward": 5,
+    "gain": "5.980801335504538e92",
+    "before": "2.1855518945690093e256",
+    "crownRate": "2.032532452916908e59",
+    "permanentForce": 33,
+    "permanentCrown": 32,
+    "permanentAether": 33,
+    "target": "u.crown.force",
+    "after": "2.844341170615339e187"
+  },
+  "transitions": [],
+  "unities": 6,
+  "checkpoints": [
+    {
+      "file": "data/automatic-off-before-unify.txt.gz",
+      "sha256": "37d081dab6de75e2af6fb0187f353d8523e6fbcc460ee7786e86866b8f380352",
+      "bytes": 8049723
+    },
+    {
+      "file": "data/automatic-off-ward5.txt.gz",
+      "sha256": "bf4c0a5a27aa6f3e91f0792ed3df52a0130798e52974e4bf36dce19ca01f1e26",
+      "bytes": 8049116
+    },
+    {
+      "file": "data/automatic-off-checkpoint.txt.gz",
+      "sha256": "615d28fdae2095516898e7a646ab9ab71800ea937604f1878ba99b52dd708475",
+      "bytes": 8806141
+    },
+    {
+      "file": "data/automatic-off-before-ascend.txt.gz",
+      "sha256": "8e9044c50a8cf33b57bee9f5c27da764a70ca0c813e419fad573be8cf272784a",
+      "bytes": 8044541
+    },
+    {
+      "file": "data/automatic-off-before-reforge.txt.gz",
+      "sha256": "7f45ff37cb3aa56635fbdda4c08aba653cfa1025c4407ba815d4b6508fbd2a9b",
+      "bytes": 8044910
+    },
+    {
+      "file": "data/automatic-off-final.txt.gz",
+      "sha256": "bfcd73cf337cad520e02b334db6a6c4c68a23bd8e568997dbd59e4a46a1d63d0",
+      "bytes": 8953735
+    }
+  ]
+}

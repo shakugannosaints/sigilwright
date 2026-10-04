@@ -1,0 +1,23 @@
+{
+  "purpose": "Old missing-w child production against the same archived event",
+  "playTime": 327630,
+  "ward": 5,
+  "checkpointSha256": "582e35d9d57da296e775cdaed152c4cdca8e7cf4a78de557af0a1caf77bcd427",
+  "progressSha256": "f8f5b598a60dc926c04b33159b2a9741d034eccd594f315a95458675da0a96ae",
+  "errors": {
+    "insight": 0,
+    "mana": 0,
+    "aether": 0,
+    "fire": 0,
+    "earth": 0,
+    "water": 0,
+    "wind": 0,
+    "steam": 0,
+    "magma": 0,
+    "thunder": 0,
+    "dust": 0
+  },
+  "maximum": 0,
+  "passed": true,
+  "scope": "This actual production phase only; no universal optimality or every saved drawing claim"
+}

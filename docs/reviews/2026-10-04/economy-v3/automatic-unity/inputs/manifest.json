@@ -1,0 +1,25 @@
+{
+  "boundary": "Local checkpoint diagnostics only. Missing-w equality covers this actual phase and its 11 rates, not a global nesting proof.",
+  "files": [
+    {
+      "file": "inputs/start.txt.gz",
+      "bytes": 8020672,
+      "sha256": "b54b41585e751836ff55b943110fb54763f54d5422e1fbd4b75241433ef4f6c1"
+    },
+    {
+      "file": "inputs/price-map.json.gz",
+      "bytes": 73640,
+      "sha256": "3bec1952bc9a6e3cf66c881ce2e022395db0bbca383f7763abb2755f38986d1e"
+    },
+    {
+      "file": "inputs/default-sub-checkpoint.txt.gz",
+      "bytes": 12478751,
+      "sha256": "582e35d9d57da296e775cdaed152c4cdca8e7cf4a78de557af0a1caf77bcd427"
+    },
+    {
+      "file": "inputs/default-sub-progress.json.gz",
+      "bytes": 3166732,
+      "sha256": "f8f5b598a60dc926c04b33159b2a9741d034eccd594f315a95458675da0a96ae"
+    }
+  ]
+}

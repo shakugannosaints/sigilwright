@@ -1,0 +1,7 @@
+18:03:54 [vite] (client) Re-optimizing dependencies because vite config has changed
+automatic-off chapter 5 72.575h wall=177.9s
+automatic-off 72.6h w5 mana/s=4.026301838179254e153 law={"u.law.aether":33,"u.law.force":33,"u.law.crown":32} album=0 wall=178.0s
+automatic-off 73.6h w5 mana/s=0 law={"u.law.aether":41,"u.law.force":41,"u.law.crown":41,"u.crown.force":63,"u.crown.dust":62,"u.crown.yield":53} album=0 wall=296.9s
+automatic-off 74.6h w5 mana/s=0 law={"u.law.aether":41,"u.law.force":42,"u.law.crown":41,"u.crown.force":63,"u.crown.dust":63,"u.crown.yield":54} album=0 wall=350.4s
+automatic-off 75.6h w5 mana/s=0 law={"u.law.aether":41,"u.law.force":42,"u.law.crown":41,"u.crown.force":63,"u.crown.dust":63,"u.crown.yield":54} album=0 wall=432.2s
+DONE automatic-off ending=false hours=76.567 chapters=3.99 wall=468.3s

@@ -1,0 +1,104 @@
+{
+  "boundary": "Diagnostic only. Partial, training, resumed and source-drift runs cannot certify the current complete campaign.",
+  "source": "data/automatic-on-crown.json.gz",
+  "sha256": "2fbe1517c46a56c059bd7717b4145b51aff816ba7e301697f4ec892c8a709504",
+  "economyVersion": 3,
+  "cohort": "skilled",
+  "strategy": {
+    "cohort": "skilled",
+    "decisionSeconds": 30,
+    "evaluationSeconds": 600,
+    "resetPolicy": "growth",
+    "automaticAscend": true,
+    "automaticUnity": true,
+    "growthSearch": true,
+    "reforgeSeconds": 180,
+    "reserveResearchSeconds": 900,
+    "amplifierCircles": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "freshSave": false,
+  "priceDesign": false,
+  "priceMap": "F:/temp/codex/sigilwright-v3/automatic-unity-probe/price-map.json",
+  "tuning": null,
+  "dt": 30,
+  "hours": 76.56666666666666,
+  "termination": "time_budget",
+  "ending": false,
+  "chapters": [
+    {
+      "ward": 5,
+      "hours": 72.575,
+      "manaRate": "7.069346006435849e192",
+      "aetherRate": "0",
+      "duration": 3.99166666666666
+    }
+  ],
+  "sourceDrift": [
+    "tools/simulator/calibrate.mjs"
+  ],
+  "operationCounts": {
+    "policyDecisions": 480,
+    "productionDesignChanges": 1,
+    "blueprintChanges": 59,
+    "leyChanges": 52,
+    "manualPurchaseGroups": 21,
+    "automatedLevels": 78948,
+    "automaticSupplyChanges": 212
+  },
+  "valuablePurchases": 703,
+  "maximumGrowthGapSeconds": 617,
+  "firstReforge": {
+    "method": "reforge",
+    "automated": true,
+    "t": 261272,
+    "ward": 5,
+    "gain": "4.786284453238404e93",
+    "before": "1.3987972773147763e258",
+    "crownRate": "3.2520519246670547e60",
+    "permanentForce": 33,
+    "permanentCrown": 33,
+    "permanentAether": 33,
+    "target": "u.crown.force",
+    "after": "1.8203783491938186e189"
+  },
+  "transitions": [],
+  "unities": 8,
+  "checkpoints": [
+    {
+      "file": "data/automatic-on-crown-before-ascend.txt.gz",
+      "sha256": "ef09d5a1caa11bd5a4449d2bc6b6def4428843adc1252ee047091dc95c3caaaf",
+      "bytes": 8049722
+    },
+    {
+      "file": "data/automatic-on-crown-ward5.txt.gz",
+      "sha256": "38a310673d54b96c80df105084b566ed7125bb9ad6d3a9596f9e1f52a097b205",
+      "bytes": 8049381
+    },
+    {
+      "file": "data/automatic-on-crown-checkpoint.txt.gz",
+      "sha256": "7c99dd453ec5aed67d9ff8cf5701386177fca573b639ca6cd5d305b55d8f91a4",
+      "bytes": 8806679
+    },
+    {
+      "file": "data/automatic-on-crown-before-unify.txt.gz",
+      "sha256": "d578c59f852db5fd7e58db2e6fd3f517e830e3d7eb5753fd83e2161d249032bb",
+      "bytes": 8049736
+    },
+    {
+      "file": "data/automatic-on-crown-before-reforge.txt.gz",
+      "sha256": "168905f078e9a34eed2b0e5254e5830ec9a3f1f727d42b1b8db3715cdb1722e6",
+      "bytes": 8044907
+    },
+    {
+      "file": "data/automatic-on-crown-final.txt.gz",
+      "sha256": "9dc4108dd00ebee3f7eb96fa394134ff75cdc736d9dd9c70d275b2e788388996",
+      "bytes": 9124098
+    }
+  ]
+}
