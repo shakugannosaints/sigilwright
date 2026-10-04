@@ -6,6 +6,7 @@ import { basename, resolve } from 'node:path'
 import Decimal from 'break_eternity.js'
 import { pacingWorkload, meaningfulConfigurationChanges } from './pacing-workload.mjs'
 import { interfaceWorkload } from '../audits/v3-interface-workload.mjs'
+import { workRecognitionAudit } from '../audits/v3-work-recognitions.mjs'
 import { simulationLoader } from './loader.mjs'
 
 const [output, ...inputs] = process.argv.slice(2)
@@ -135,15 +136,15 @@ check('有意义构筑配置或能力变化的最长间隔 ≤4 小时', opportu
 const forcePurchases = (skilled.growthPurchases ?? []).filter(p => p.id === 'u.law.force' && p.level === p.oldLevel + 1 && new Decimal(p.before).gt(0))
 check('同构筑永久生产档位 ×3–10', forcePurchases.length > 0 && forcePurchases.every(p => new Decimal(p.ratio).gte(3) && new Decimal(p.ratio).lte(10)), { purchases: forcePurchases.length, min: Math.min(...forcePurchases.map(p => Number(p.ratio))), max: Math.max(...forcePurchases.map(p => Number(p.ratio))) })
 check('第五章实际购买地镜及线路', skilled.purchases.some(p => p.id === 'rw.lens' && p.ward === 5) && skilled.purchases.some(p => p.id === 'rw.lines' && p.ward === 5), skilled.purchases.filter(p => ['rw.lens', 'rw.lines'].includes(p.id)).map(p => ({ id: p.id, hours: p.t / 3600, ward: p.ward, level: p.level })))
-const sixth = skilled.chapters.find(c => c.ward === 6), reviews = skilled.events.filter(e => e.what.startsWith('album '))
-check('第六章二十一个作品认可', reviews.length === 21 && new Set(reviews.map(e => e.what)).size === 21, reviews)
+const sixth = skilled.chapters.find(c => c.ward === 6), workRecognitions = workRecognitionAudit(skilled), reviews = workRecognitions.records
+check('第六章二十一个作品认可', workRecognitions.complete, workRecognitions)
 check('作品奖励分布于第六章流程', sixth ? [0, 1, 2, 3].every(quarter => reviews.some(e => Math.min(3, Math.floor((e.t / 3600 - sixth.hours) / Math.max(sixth.duration, 1e-9) * 4)) === quarter)) : null, reviews.map(e => e.t / 3600))
 const summary = { generatedAt: new Date().toISOString(), durationPolicy: 'reference-only; prioritize meaningful growth, opportunities and distributed manual work', sourceHashes: skilled.sourceHashes, checks, references, runs: runs.map(r => ({ cohort: r.data.cohort, dt: r.data.dt, hours: r.data.hours, ending: r.data.ending, chapters: r.data.chapters, operations: r.data.operationCounts, rulesHash: hash(r.data) })),
   recovery: { total: unities.length, observed: recoveries.length, overlapping: unities.filter(r => r.overlappingCycles).length, missing: unities.filter(r => r.recovery === undefined).length,
     median: quantile(recoveries.map(r => r.recovery), .5), p95: quantile(recoveries.map(r => r.recovery), .95), max: Math.max(0, ...recoveries.map(r => r.recovery)),
     fractionsMedian: quantile(fractions, .5), fractionsP95: quantile(fractions, .95), fractionsMax: Math.max(0, ...fractions) },
   cycles, cadence: { valuable: valuable.length, valuableGaps, configurations: (skilled.configurations ?? []).length, meaningfulConfigurations: meaningfulConfigurations.length, capabilities: (skilled.capabilities ?? []).length, changeGaps, emptyGaps, slidingWindows, workload, interfaceEstimate },
-  bottlenecks, unusedMechanisms: unique.map(({ data: r }) => ({ cohort: r.cohort, mechanisms: r.unavailableMechanisms })), policySummary, comparisons }
+  workRecognitions, bottlenecks, unusedMechanisms: unique.map(({ data: r }) => ({ cohort: r.cohort, mechanisms: r.unavailableMechanisms })), policySummary, comparisons }
 writeFileSync(`${out}/data/acceptance.json`, JSON.stringify(summary, null, 2))
 for (const { path, data: r } of [...runs, ...policyRuns]) writeFileSync(`${out}/data/${basename(path)}.gz`, gzipSync(JSON.stringify(r), { level: 9 }))
 mkdirSync(`${out}/data/checkpoints`, { recursive: true })
@@ -178,6 +179,7 @@ const lines = [
   `归一共 ${unities.length} 次；${recoveries.length} 次在下一次归一前观察到恢复，${summary.recovery.overlapping} 次恢复跨越了其他归一，${summary.recovery.missing} 次在毕业前未观察到恢复。`, '',
   `未重叠的恢复：中位 ${summary.recovery.median} 秒，P95 ${summary.recovery.p95} 秒，最大 ${summary.recovery.max} 秒。恢复占后续周期比例：中位 ${summary.recovery.fractionsMedian}，P95 ${summary.recovery.fractionsP95}，最大 ${summary.recovery.fractionsMax}。短周期与一次购买多档的情况完整保存在原始记录中。`, '',
   '永久生产档位的同构筑即时增长由真实购买前后产量核对；整轮恢复后可能同时包含其他投资、构筑和作品奖励，不能把这两者混为同一倍率。', '',
+  '作品认可按各指定槽位的三次实际提交、21 个一次性领奖标记及最终毕业作品交叉核对。同一图案在多档中保持名称和品质时，显示文字相同仍是不同阶段；文字去重不能替代阶段身份。具体槽位、阶段、时间与原始日志均保存在 workRecognitions。', '',
   `同构筑恢复单独用归一前的法阵、蓝图与地脉测量，只采用实际已获得的经济状态。正常周期定义为一次购买一档永久生产且恢复期间没有叠加作品首次认可；首次里程碑、多档购买和同期作品奖励的成长爆发另列，原始 ${cycles.length} 轮均保留。正常周期 ${normal.length} 轮，同构筑恢复最大 ${Math.max(0, ...normal.map(c => c.fixedRecovery ?? 0))} 秒。未观测到的恢复不能视为通过。`, '',
   `有价值购买共 ${valuable.length} 个时点，间隔中位 ${quantile(valuableGaps, .5)} 秒，P95 ${quantile(valuableGaps, .95)} 秒，最长 ${Math.max(0, ...valuableGaps)} 秒；原始构筑／配置变化 ${skilled.configurations.length} 次，其中有意义主动变化 ${meaningfulConfigurations.length} 次，实际能力或作品认可 ${skilled.capabilities.length} 次。有意义变化与能力合并并计入流程首尾后，最长间隔 ${Math.max(0, ...changeGaps)} 秒。重复恢复旧等级不算新成长节点。`, '',
   `排除细小分流比例变化后的配置优化 ${meaningfulConfigurations.length} 次。十分钟成长、三十分钟优化和四小时能力窗口的逐章覆盖率保存在 cadence.slidingWindows；包含流程两端的最长双重空白 ${(Math.max(0,...emptyGaps)/60).toFixed(2)} 分钟。覆盖率是实测描述，不以固定时间触发奖励。`, '',
