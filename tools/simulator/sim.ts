@@ -556,6 +556,12 @@ export function runSim(opts: SimOpts = {}) {
     const nextR = RESEARCH_ORDER.map(id => R.research.get(id)!).find(r => g.researchReady(r.id))
     const needEl = nextR ? Object.keys(nextR.cost).filter(k => k !== 'insight' && g.state.res[k].lt(nextR.cost[k])) : []
     const nextInsight = nextR ? nextR.cost.insight ?? 0 : 0
+    // The learned altar is placed by the simulated player, just as in the
+    // palette. Unlocking alone no longer creates it in the game.
+    if (g.isUnlocked('node', 'altar') && !g.state.blueprint.nodes.some(n => n.type === 'altar')) {
+      const condenser = g.state.blueprint.nodes.find(n => n.type === 'condenser')
+      g.addNode('altar', condenser?.x ?? 520, (condenser?.y ?? 220) + 170)
+    }
     // Rebuild the blueprint
     const bp = { nodes: g.state.blueprint.nodes.map(n => ({ ...n })), links: [] as import('../../src/core/graph/types').BPLink[] }
     const previousAetherSlots = g.state.blueprint.nodes.filter(n => n.design === 'el-aether').length || 1
