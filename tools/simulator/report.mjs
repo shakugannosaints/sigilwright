@@ -178,6 +178,7 @@ const lines = [
   `有价值购买共 ${valuable.length} 个时点，间隔中位 ${quantile(valuableGaps, .5)} 秒，P95 ${quantile(valuableGaps, .95)} 秒，最长 ${Math.max(0, ...valuableGaps)} 秒；原始构筑／配置变化 ${skilled.configurations.length} 次，其中有意义主动变化 ${meaningfulConfigurations.length} 次，实际能力或作品认可 ${skilled.capabilities.length} 次。有意义变化与能力合并并计入流程首尾后，最长间隔 ${Math.max(0, ...changeGaps)} 秒。重复恢复旧等级不算新成长节点。`, '',
   `排除细小分流比例变化后的配置优化 ${meaningfulConfigurations.length} 次。十分钟成长、三十分钟优化和四小时能力窗口的逐章覆盖率保存在 cadence.slidingWindows；窗口每分钟向前推进，包含跨章节窗口并按开始章节归类，采用左闭右开区间。crossingChapter 记录跨章窗口数，不把未覆盖完整窗口的短章算成通过。包含流程两端的最长双重空白 ${(Math.max(0,...emptyGaps)/60).toFixed(2)} 分钟。覆盖率是实测描述，不以固定时间触发奖励。`, '',
   `手动操作组的五分钟窗口：中位 ${workload.windows.fiveMinutes.median}、P95 ${workload.windows.fiveMinutes.p95}、最高 ${workload.windows.fiveMinutes.maximum}；三十分钟最高 ${workload.windows.thirtyMinutes.maximum}。逐章平均、章入口五分钟与最忙区间保存在 cadence.workload，需结合界面检查这些操作是否易理解、可批量完成。自动购买不算手动负担。`, '',
+  '第一章允许较多手动探索和首次配置，不要求与中后期同等操作密度。其原始峰值继续报告，结合目标是否清楚、选择是否有实际收益、已掌握流程是否反复确认来评估；不能仅凭操作组较高判为失败，也不能把批量估算当作真人点击。', '',
   ...unique.map(({ data: r }) => `${r.cohort} 操作模型：${JSON.stringify(r.operationCounts)}。`), '',
   `计数包含策略提交的构筑与地脉变化、按同一时刻同一货币合并的手动购买组及手动重置；手动重置 ${workload.resets.manual} 次，自动重置 ${workload.resets.automatic} 次，缺少分类 ${workload.resets.unclassified} 次。统计完整性：${workload.completeness}。候选构筑搜索调用不算玩家绘图动作，自动购买级数独立报告；这是操作模型，不是实测真人点击数。`, '',
   `现有批量按钮的并列估算：升级按实际按钮分开、同一时刻同一星图使用「全部点亮」，五分钟最高 ${interfaceEstimate.windows.fiveMinutes.maximum} 组。原始事件全部保留；没有重放交错资金顺序，也不包含导航、绘图分钟和首次自动化配置，不能作为人类点击上下界。逐章入口与平均负担保存在 cadence.interfaceEstimate。`, '',
