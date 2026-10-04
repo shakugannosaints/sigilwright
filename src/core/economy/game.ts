@@ -7,6 +7,7 @@ import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats
 import { analyze, recognizeNamed } from '../sigil/analyze'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
+import { remapDocument, validateDesignPackage, type DesignPackage } from '../save/designPackage'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
@@ -1695,7 +1696,76 @@ export class Game {
 
   // ── Designs ─────────────────────────────────────────────────
   private uid(prefix: string): string {
-    return `${prefix}${this.state.nextId++}`
+    let id: string
+    do { id = `${prefix}${this.state.nextId++}` } while (this.state.designs[id] || this.state.designFolders.some(f => f.id === id))
+    return id
+  }
+
+  private availableFolderName(name: string, except?: string): string {
+    const base = name.trim().slice(0, 24) || '新文件夹'
+    let candidate = base, suffix = 2
+    while (this.state.designFolders.some(f => f.id !== except && f.name === candidate)) {
+      const tail = ` (${suffix++})`
+      candidate = base.slice(0, 24 - tail.length) + tail
+    }
+    return candidate
+  }
+
+  createDesignFolder(name: string): string {
+    const id = this.uid('f')
+    this.state.designFolders.push({ id, name: this.availableFolderName(name) })
+    this.invalidate('flow')
+    return id
+  }
+
+  renameDesignFolder(id: string, name: string): void {
+    const folder = this.state.designFolders.find(f => f.id === id)
+    if (folder && name.trim()) { folder.name = this.availableFolderName(name, id); this.invalidate('flow') }
+  }
+
+  moveDesign(id: string, folderId?: string): void {
+    const d = this.state.designs[id]
+    if (!d || folderId && !this.state.designFolders.some(f => f.id === folderId)) return
+    d.folderId = folderId
+    this.invalidate('flow')
+  }
+
+  deleteDesignFolder(id: string): void {
+    for (const d of Object.values(this.state.designs)) if (d.folderId === id) delete d.folderId
+    this.state.designFolders = this.state.designFolders.filter(f => f.id !== id)
+    this.invalidate('flow')
+  }
+
+  /** Allocate every ID and rewrite every reference before publishing the imported graph. */
+  importDesignBundle(raw: DesignPackage): { roots: string[]; folderId?: string; count: number } {
+    const bundle = validateDesignPackage(raw)
+    let nextId = this.state.nextId
+    const ids = new Map<number, string>()
+    for (const d of bundle.designs) {
+      let id: string
+      do { id = `d${nextId++}` } while (this.state.designs[id])
+      ids.set(d.id, id)
+    }
+    const docs = bundle.designs.map(d => ({ ...d, doc: remapDocument(d.doc, did => Number(ids.get(did)!.slice(1))) }))
+    const rootSet = new Set(bundle.roots)
+    let folderId: string | undefined
+    this.actionBatch(() => {
+      this.state.nextId = nextId
+      if (bundle.kind === 'folder' || docs.length > 1) folderId = this.createDesignFolder(bundle.name)
+      const dependencyFolder = docs.some(d => !rootSet.has(d.id)) ? this.createDesignFolder(`${bundle.name.slice(0, 19)} · 子阵`) : undefined
+      const now = Date.now()
+      for (const d of docs) {
+        const id = ids.get(d.id)!
+        this.state.designs[id] = { id, name: d.name, doc: d.doc, folderId: rootSet.has(d.id) ? folderId : dependencyFolder,
+          rev: 1, history: [], created: now, updated: now }
+        this.state.designOrder.push(id)
+        this.state.life.designsSaved++
+        this.recordAction('design-create', { id, name: d.name, revision: 1, doc: d.doc })
+      }
+      this.invalidate('flow')
+      for (const d of docs) this.bus.emit('design:saved', { id: ids.get(d.id)!, created: true })
+    })
+    return { roots: bundle.roots.map(id => ids.get(id)!), folderId, count: docs.length }
   }
 
   createDesign(name: string, doc: SigilDoc): string {

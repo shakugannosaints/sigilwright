@@ -1,11 +1,12 @@
 import { GlossaryText } from '../kit/Tip'
 import { EDIT_ACTIONS } from '../studio/actions'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION, SPONSOR_URL } from '../about'
 import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import { fmt, fmtDuration } from '../../core/math/format'
-import { exportDesign, exportSave, importDesign, importSave } from '../../core/save/save'
+import { exportSave, importSave } from '../../core/save/save'
+import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
 import { t } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
@@ -252,16 +253,30 @@ function OfflineModal({ onClose }: { onClose: () => void }) {
   )
 }
 
-function ShareModal({ designId, onClose }: { designId: string; onClose: () => void }) {
-  const d = game.state.designs[designId]
-  const code = d ? exportDesign(d.name, d.doc) : ''
+function ShareModal({ designId, folderId, onClose }: { designId?: string; folderId?: string; onClose: () => void }) {
+  const result = useMemo(() => {
+    const d = designId ? game.state.designs[designId] : undefined
+    const folder = game.state.designFolders.find(f => f.id === folderId)
+    const name = d?.name ?? folder?.name ?? ''
+    try {
+      if (!d && !folder) throw new DesignPackageError('missing', designId ?? folderId)
+      const roots = designId ? [designId] : game.state.designOrder.filter(id => game.state.designs[id]?.folderId === folderId)
+      const bundle = buildDesignPackage(game.state, roots, name, designId ? 'design' : 'folder')
+      return { name, code: exportDesignPackage(bundle), roots: bundle.roots.length, dependencies: bundle.designs.length - bundle.roots.length }
+    } catch (e) {
+      return { name, code: '', error: e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : t('share.import.bad') }
+    }
+  }, [designId, folderId])
   const [copied, setCopied] = useState(false)
+  const [copyFailed, setCopyFailed] = useState(false)
   return (
-    <Shell title={t('share.title')} onClose={onClose}>
-      <p className="serif">{d?.name}</p>
-      <textarea className="field code" readOnly value={code} onFocus={e => e.target.select()} />
+    <Shell title={t(folderId ? 'bp.folder.share' : 'share.title')} onClose={onClose}>
+      <p className="serif">{result.name}</p>
+      {result.error ? <p className="warn" role="alert">{result.error}</p> : <p>{t('share.package.count', { count: result.roots ?? 0, dependencies: result.dependencies ?? 0 })}</p>}
+      {copyFailed && <p className="warn" role="alert">{t('share.copy.failed')}</p>}
+      <textarea className="field code" aria-label={t('share.code')} readOnly value={result.code} onFocus={e => e.target.select()} />
       <div className="modal-acts">
-        <button className="btn primary" onClick={() => { void navigator.clipboard?.writeText(code).then(() => setCopied(true)).catch(() => undefined) }}>
+        <button className="btn primary" disabled={!result.code} onClick={() => { setCopyFailed(false); if (!navigator.clipboard) { setCopyFailed(true); return }; void navigator.clipboard.writeText(result.code).then(() => setCopied(true)).catch(() => setCopyFailed(true)) }}>
           <Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.copy')}
         </button>
       </div>
@@ -272,21 +287,30 @@ function ShareModal({ designId, onClose }: { designId: string; onClose: () => vo
 function ImportDesignModal({ onClose }: { onClose: () => void }) {
   const [text, setText] = useState('')
   const [bad, setBad] = useState(false)
+  const [error, setError] = useState('')
+  const [legacyApproved, setLegacyApproved] = useState(false)
   const toast = useUI(s => s.toast)
   return (
     <Shell title={t('share.import')} onClose={onClose}>
-      <textarea className={`field code ${bad ? 'bad' : ''}`} value={text} placeholder={t('share.import.placeholder')} onChange={e => { setText(e.target.value); setBad(false) }} />
+      <textarea className={`field code ${bad ? 'bad' : ''}`} aria-label={t('share.code')} value={text} placeholder={t('share.import.placeholder')} onChange={e => { setText(e.target.value); setBad(false); setError(''); setLegacyApproved(false) }} />
+      {legacyApproved && <p className="warn" role="alert">{t('share.legacy.sub')}</p>}
       <div className="modal-acts">
-        {bad && <span className="warn">{t('share.import.bad')}</span>}
+        {bad && <span className="warn" role="alert">{error || t('share.import.bad')}</span>}
         <button className="btn primary" disabled={!text.trim()} onClick={() => {
           try {
-            const r = importDesign(text.trim())
-            game.createDesign(r.name, r.doc)
-            toast({ tone: 'gold', titleKey: 'share.import.done', params: { name: r.name } })
+            const r = readDesignShare(text.trim())
+            if ('bundle' in r) {
+              const imported = game.importDesignBundle(r.bundle)
+              toast({ tone: 'gold', titleKey: 'share.package.done', params: { name: r.bundle.name, count: imported.count } })
+            } else {
+              if (designDependencies(r.legacy.doc).length && !legacyApproved) { setLegacyApproved(true); return }
+              game.createDesign(r.legacy.name, r.legacy.doc)
+              toast({ tone: 'gold', titleKey: 'share.import.done', params: { name: r.legacy.name } })
+            }
             sfx('save')
             onClose()
-          } catch { setBad(true) }
-        }}><Icon name="import" size={14} />{t('share.import.do')}</button>
+          } catch (e) { setBad(true); setError(e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : '') }
+        }}><Icon name="import" size={14} />{t(legacyApproved ? 'share.legacy.confirm' : 'share.import.do')}</button>
       </div>
     </Shell>
   )
@@ -402,6 +426,7 @@ export function Modals() {
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <ShareModal designId={m.designId} onClose={close} />
+  if (m.kind === 'share-folder') return <ShareModal folderId={m.folderId} onClose={close} />
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
   if (m.kind === 'ending') return <EndingModal onClose={close} />

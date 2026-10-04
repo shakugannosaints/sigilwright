@@ -182,6 +182,12 @@ export function deserialize(text: string): GameState {
   normalizeMergerInputs(s.blueprint)
   s.designs = s.designs ?? {}
   s.designOrder = (s.designOrder ?? []).filter(id => s.designs[id])
+  const folderIds = new Set<string>()
+  s.designFolders = (Array.isArray(s.designFolders) ? s.designFolders : []).filter(f => {
+    if (!f || typeof f.id !== 'string' || !/^f\d+$/.test(f.id) || folderIds.has(f.id) || typeof f.name !== 'string' || !f.name.trim()) return false
+    folderIds.add(f.id); return true
+  }).map(f => ({ id: f.id, name: f.name.trim().slice(0, 24) }))
+  for (const d of Object.values(s.designs)) if (!folderIds.has(d.folderId ?? '')) delete d.folderId
   s.studioDraft = cleanStudioDraft(s.studioDraft, s.designs)
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
@@ -305,8 +311,8 @@ const b64decode = (s: string): Uint8Array => {
   return u8
 }
 
-const pack = (prefix: string, text: string) => `${prefix}${b64encode(zlibSync(strToU8(text), { level: 9 }))}`
-const unpack = (prefix: string, code: string): string => {
+export const pack = (prefix: string, text: string) => `${prefix}${b64encode(zlibSync(strToU8(text), { level: 9 }))}`
+export const unpack = (prefix: string, code: string): string => {
   const c = code.trim()
   if (!c.startsWith(prefix)) throw new Error('prefix')
   return strFromU8(unzlibSync(b64decode(c.slice(prefix.length))))

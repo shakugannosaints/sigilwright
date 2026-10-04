@@ -9,6 +9,11 @@ export interface LibraryQuery {
 
 export const defaultLibraryQuery = (): LibraryQuery => ({ kind: 'all', elements: [], sort: 'saved' })
 
+/** Scope first, then apply the existing category/element filters and output ordering. */
+export function scopeLibrary<T extends { design: { folderId?: string } }>(entries: readonly T[], scope: string): T[] {
+  return entries.filter(({ design }) => scope === 'all' || (scope === 'unfiled' ? !design.folderId : design.folderId === scope))
+}
+
 /** Derive a view without changing the saved order. Missing analyses remain visible in the full library. */
 export function queryLibrary<T extends { analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'm'>; rate: Decimal; rates?: Partial<Record<ElementId, Decimal>> }>(entries: readonly T[], query: LibraryQuery): T[] {
   const rows = entries.filter(({ analysis: a }) =>

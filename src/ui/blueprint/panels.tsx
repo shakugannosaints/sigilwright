@@ -14,7 +14,7 @@ import { game } from '../runtime'
 import { useGameChange, useTicker, useUI, type BuyQty } from '../store'
 import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
 import { ELEMENTS } from '../../core/sigil/types'
-import { defaultLibraryQuery, queryLibrary, type LibraryQuery } from './libraryQuery'
+import { defaultLibraryQuery, queryLibrary, scopeLibrary, type LibraryQuery } from './libraryQuery'
 import { useLibrarySummaries } from './useLibrarySummaries'
 import { Icon } from '../kit/Icon'
 import { Help, Tip, TipBody } from '../kit/Tip'
@@ -31,19 +31,30 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const openStudio = useUI(s => s.openStudio)
   const setModal = useUI(s => s.setModal)
   const [renaming, setRenaming] = useState<string | null>(null)
+  const [folder, setFolder] = useState('all')
+  const [folderEdit, setFolderEdit] = useState<{ id?: string; name: string } | null>(null)
+  const folders = game.state.designFolders
+  const scope = folder === 'all' || folder === 'unfiled' || folders.some(f => f.id === folder) ? folder : 'all'
+  const currentFolder = folders.find(f => f.id === scope)
+  const saveFolder = () => {
+    if (!folderEdit?.name.trim()) return
+    if (folderEdit.id) game.renameDesignFolder(folderEdit.id, folderEdit.name)
+    else setFolder(game.createDesignFolder(folderEdit.name))
+    setFolderEdit(null)
+  }
   const used = game.slotsUsed(), max = game.slotsMax()
   const mobile = useDevice(d => d.mobile)
   const query = useUI(s => s.libraryQuery)
   const setQuery = useUI(s => s.setLibraryQuery)
   const summaries = useLibrarySummaries(game)
-  const entries = game.state.designOrder.flatMap(id => {
+  const entries = scopeLibrary(game.state.designOrder.flatMap(id => {
     const design = game.state.designs[id]
     if (!design) return []
     const analysis = summaries.cache.get(id)
     const rates = analysis?.kind === 'generator' ? designRates(analysis) : undefined
     const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
     return [{ id, design, analysis, rate, rates }]
-  })
+  }), scope)
   const rows = queryLibrary(entries, query)
   const filtered = query.kind !== 'all' || query.elements.length > 0 || query.sort !== 'saved'
   return (
@@ -57,6 +68,24 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         </Tip>
       </div>
       <div className="lib-filters">
+        <div className="lib-folder-bar">
+          <select aria-label={t('bp.folder.scope')} className="field" value={scope} onChange={e => { setFolder(e.target.value); setFolderEdit(null) }}>
+            <option value="all">{t('bp.folder.all')}</option>
+            <option value="unfiled">{t('bp.folder.unfiled')}</option>
+            {folders.map(f => <option key={f.id} value={f.id}>{f.name} ({game.state.designOrder.filter(id => game.state.designs[id]?.folderId === f.id).length})</option>)}
+          </select>
+          <Tip content={t('bp.folder.new')}><button className="btn sm icon ghost" aria-label={t('bp.folder.new')} onClick={() => setFolderEdit({ name: '' })}><Icon name="plus" size={14} /></button></Tip>
+          {currentFolder && <>
+            <button className="btn sm icon ghost" aria-label={t('bp.folder.rename')} onClick={() => setFolderEdit({ id: currentFolder.id, name: currentFolder.name })}><Icon name="edit" size={14} /></button>
+            <button className="btn sm icon ghost" aria-label={t('bp.folder.share')} onClick={() => setModal({ kind: 'share-folder', folderId: currentFolder.id })}><Icon name="share" size={14} /></button>
+            <button className="btn sm icon ghost danger" aria-label={t('bp.folder.delete')} onClick={() => setModal({ kind: 'confirm', titleKey: 'bp.folder.delete', bodyKey: 'bp.folder.delete.body', params: { name: currentFolder.name }, confirmKey: 'bp.folder.delete', onConfirm: () => { game.deleteDesignFolder(currentFolder.id); setFolder('unfiled'); setFolderEdit(null) } })}><Icon name="trash" size={14} /></button>
+          </>}
+        </div>
+        {folderEdit && <form className="lib-folder-edit" onSubmit={e => { e.preventDefault(); saveFolder() }}>
+          <input className="field" aria-label={t('bp.folder.name')} autoFocus maxLength={24} value={folderEdit.name} placeholder={t('bp.folder.name')} onChange={e => setFolderEdit({ ...folderEdit, name: e.target.value })} onKeyDown={e => { if (e.key === 'Escape') setFolderEdit(null) }} />
+          <button className="btn sm" type="submit" disabled={!folderEdit.name.trim()}>{t('bp.folder.save')}</button>
+          <button className="btn sm ghost" type="button" onClick={() => setFolderEdit(null)}>{t('bp.folder.cancel')}</button>
+        </form>}
         <div className="lib-filter-selects">
           <label>{t('bp.filter.kind')}<select className="field" value={query.kind} onChange={e => setQuery({ kind: e.target.value as LibraryQuery['kind'] })}>
             <option value="all">{t('bp.filter.allKinds')}</option>
@@ -92,7 +121,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
             <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {
                 // Phone: a tap places the design and lowers the drawer so the new node is in view.
-                if (!mobile || (e.target as Element).closest('button, input') || !game.canAddNode('sigil')) return
+                if (!mobile || (e.target as Element).closest('button, input, select') || !game.canAddNode('sigil')) return
                 onPlace(id); openSheet('bp', null)
               }}
               onDoubleClick={() => openStudio(id)}
@@ -103,6 +132,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                   { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
                   { label: t('ctx.rename'), icon: 'edit', hint: t('ctx.dbl.name'), onSelect: () => setRenaming(id) },
                   { label: t('share.title'), icon: 'share', onSelect: () => setModal({ kind: 'share', designId: id }) },
+                  ...[{ id: undefined, name: t('bp.folder.unfiled') }, ...folders].filter(f => f.id !== d.folderId).map(f => ({ label: t('bp.folder.moveTo', { name: f.name }), icon: 'import' as const, onSelect: () => game.moveDesign(id, f.id) })),
                   'sep',
                   { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
                     kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
@@ -121,6 +151,10 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                   {!a ? '…' : a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
+                <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>
+                  <option value="">{t('bp.folder.unfiled')}</option>
+                  {folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
+                </select>
               </div>
               <div className="lib-acts">
                 <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!game.canAddNode('sigil')} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
@@ -138,6 +172,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         })}
         {game.state.designOrder.length === 0 && <div className="lib-empty serif">{t('flavor.library.empty')}</div>}
         {entries.length > 0 && rows.length === 0 && <div className="lib-empty">{t('bp.filter.empty')}</div>}
+        {game.state.designOrder.length > 0 && entries.length === 0 && <div className="lib-empty">{t('bp.folder.empty')}</div>}
       </div>
       <div className="lib-foot">
         <button className="btn primary" onClick={() => openStudio(undefined)}><Icon name="plus" size={15} />{t('studio.new')}</button>

@@ -18,6 +18,7 @@ export interface DesignRevision {
 
 export interface Design {
   id: string
+  folderId?: string
   name: string
   doc: SigilDoc
   rev: number
@@ -87,6 +88,8 @@ export interface GameState {
   rules: Record<string, RuleState>
   designs: Record<string, Design>
   designOrder: string[]
+  /** Flat library folders; design IDs remain global and survive moves. */
+  designFolders: { id: string; name: string }[]
   /** Restored when resuming the studio; retained through prestige resets. */
   studioDraft?: StudioDraft
   blueprint: Blueprint
