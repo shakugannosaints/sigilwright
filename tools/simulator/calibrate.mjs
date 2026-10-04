@@ -437,7 +437,8 @@ try {
     constructionSet: g.state.designOrder.map(id => ({ id, name: g.state.designs[id].name, doc: g.state.designs[id].doc })), longestPurchaseWaits: waits.slice(0, 30), events: result.events,
     unavailableMechanisms: R.upgrades.all().filter(u => u.visible(g.state) && !purchases.some(p => p.id === u.id)).map(u => ({ id: u.id, cost: g.upgradeCost(u.id).toString(), currency: u.currency })),
     sourceHashes: hashes, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, priceSpan, performanceTimers, operationModel: 'Instant drawing economic simulation; actions count API decisions and bulk purchases, not measured human seconds.',
-    final: { life: g.state.life, resources: g.state.res, upgrades: g.state.upgrades, album: g.state.album, rates: g.produce } }
+    final: { life: g.state.life, resources: g.state.res, upgrades: g.state.upgrades, album: g.state.album, rates: g.produce,
+      research: g.state.research, researchLevels: g.state.researchLv, flags: g.state.flags } }
   writeFileSync(`${out}/${label}.json`, JSON.stringify(report, null, 2))
   writeFileSync(`${out}/${label}-final.txt`, serialize(g.state))
   console.log(`DONE ${label} ending=${report.ending} hours=${report.hours.toFixed(3)} chapters=${chapters.map(c => c.duration.toFixed(2)).join('/')} wall=${report.wallSeconds.toFixed(1)}s`)
