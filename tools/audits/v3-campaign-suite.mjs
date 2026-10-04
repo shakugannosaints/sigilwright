@@ -22,7 +22,7 @@ const jobs = [
   { cohort: 'skilled', dt: 30, policy: 'short' }, { cohort: 'skilled', dt: 30, policy: 'peak' },
 ].map(job => ({ ...job, label: `v3-fixed-${job.cohort}-dt${job.dt}-${job.policy}`, status: 'pending' }))
 const command = job => ({ args: ['--max-old-space-size=6144', 'tools/simulator/calibrate.mjs', job.cohort],
-  env: { ...env, SIM_OUT: out, SIM_LABEL: job.label, SIM_DT: String(job.dt), SIM_HOURS: String(hours), SIM_RESET_POLICY: job.policy } })
+  env: { ...env, SIM_OUT: out, SIM_LABEL: job.label, SIM_DT: String(job.dt), SIM_HOURS: String(hours), SIM_RESET_POLICY: job.policy, SIM_GEOMETRY_CACHE: `${out}/geometry-cache` } })
 if (args.includes('--dry-run')) {
   console.log(JSON.stringify({ boundary: 'Preflight only; no campaigns executed.', parallel, sourceSignature,
     jobs: jobs.map(job => ({ ...job, command: [process.execPath, ...command(job).args],

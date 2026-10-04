@@ -1,0 +1,100 @@
+{
+  "boundary": "One-hour actual-state differential performance probe. Not a new-save campaign or graduation acceptance.",
+  "before": {
+    "path": "F:/temp/codex/sigilwright-v3/profile-middle-final/v3-prof-middle-final.json",
+    "sha256": "42cb1886682fd09b0121977945981b9fd8d50adc9cc078d97fb85a2070d55078",
+    "wallSeconds": 345.44
+  },
+  "after": {
+    "path": "F:/temp/codex/sigilwright-v3/disk-geometry-probe/cold/v3-disk-middle-cold.json",
+    "sha256": "33958dacb7e7a3684a9e91299147479b9ee7f96113c015c64dc816f149d6cf50",
+    "wallSeconds": 374.326
+  },
+  "speedup": 0.9228319699940692,
+  "sourceChanges": [
+    "tools/simulator/calibrate.mjs",
+    "tools/simulator/disk-geometry-cache.ts",
+    "tools/simulator/geometry-cache.ts",
+    "tools/simulator/loader.mjs"
+  ],
+  "sameParameters": true,
+  "sections": [
+    {
+      "key": "hours",
+      "identical": true
+    },
+    {
+      "key": "ending",
+      "identical": true
+    },
+    {
+      "key": "termination",
+      "identical": true,
+      "beforeCount": 11,
+      "afterCount": 11
+    },
+    {
+      "key": "chapters",
+      "identical": true,
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "key": "transitions",
+      "identical": true,
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "key": "purchases",
+      "identical": true,
+      "beforeCount": 23,
+      "afterCount": 23
+    },
+    {
+      "key": "valuablePurchases",
+      "identical": true,
+      "beforeCount": 22,
+      "afterCount": 22
+    },
+    {
+      "key": "growthPurchases",
+      "identical": true,
+      "beforeCount": 0,
+      "afterCount": 0
+    },
+    {
+      "key": "resets",
+      "identical": true,
+      "beforeCount": 1,
+      "afterCount": 1
+    },
+    {
+      "key": "capabilities",
+      "identical": true,
+      "beforeCount": 2,
+      "afterCount": 2
+    },
+    {
+      "key": "events",
+      "identical": true,
+      "beforeCount": 13,
+      "afterCount": 13
+    },
+    {
+      "key": "constructionSet",
+      "identical": true,
+      "beforeCount": 1059,
+      "afterCount": 1059
+    },
+    {
+      "key": "final",
+      "identical": true
+    },
+    {
+      "key": "economicSnapshots",
+      "identical": true
+    }
+  ],
+  "passed": true
+}

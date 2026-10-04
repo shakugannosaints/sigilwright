@@ -48,6 +48,7 @@ try {
   const { projectProgress } = await server.ssrLoadModule('/src/content/economy/projects.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
   const { PACING_TARGET } = await server.ssrLoadModule('/tools/simulator/pacing-target.ts')
+  const { geometryCacheReport } = await server.ssrLoadModule('/tools/simulator/geometry-cache.ts')
   const priceProfile = [...BAL.progression.courses.map(c => c.steps), BAL.ch6.album.researchLevels]
   const inputPriceProfile = readPriceProfile(process.env.SIM_PRICE_STEPS, priceProfile)
   const designPrices = process.env.SIM_PRICE_DESIGN === '1'
@@ -446,7 +447,7 @@ try {
         album: g.state.album.map(e => ({ slot: e.slot, stage: e.stage, P: e.P })), research: [...g.state.research], researchLevels: { ...g.state.researchLv } }
       snapshots.push(row)
       writeFileSync(`${out}/${label}-checkpoint.txt`, serialize(g.state))
-      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ cohort, economyVersion: ECONOMY_VERSION, freshSave: !process.env.SIM_START, inputFiles, dt, maxHours, priceDesign: designPrices, stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, configurations, growthPurchases, frozenStates, operationCounts, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, performanceTimers, sourceHashes: hashes }))
+      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ cohort, economyVersion: ECONOMY_VERSION, freshSave: !process.env.SIM_START, inputFiles, geometryCache: geometryCacheReport(), dt, maxHours, priceDesign: designPrices, stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, configurations, growthPurchases, frozenStates, operationCounts, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, performanceTimers, sourceHashes: hashes }))
       console.log(`${label} ${row.hours.toFixed(1)}h w${row.ward} mana/s=${g.rate('mana')} law=${JSON.stringify(row.growth)} album=${row.album.length} wall=${((Date.now() - started) / 1000).toFixed(1)}s`)
     },
   }
@@ -454,7 +455,7 @@ try {
   const result = runSim(options), g = result.game
   const chapters = stages.map((s, i) => ({ ...s, duration: (stages[i + 1]?.hours ?? g.state.life.playTime / 3600) - s.hours }))
   const waits = purchases.slice(1).map((p, i) => ({ seconds: p.t - purchases[i].t, after: purchases[i].id, before: p.id })).sort((a, b) => b.seconds - a.seconds)
-  const report = { cohort, economyVersion: ECONOMY_VERSION, strategy, dt, maxHours, tuning, priceDesign: designPrices, inputFiles,
+  const report = { cohort, economyVersion: ECONOMY_VERSION, strategy, dt, maxHours, tuning, priceDesign: designPrices, inputFiles, geometryCache: geometryCacheReport(),
     priceMap: process.env.SIM_PRICE_MAP ?? null, generativeSearch: process.env.SIM_GENERATIVE !== '0', freshSave: !process.env.SIM_START,
     hours: g.state.life.playTime / 3600, ending: Boolean(g.state.flags.ending), termination: g.state.flags.ending ? 'graduated' : options.stopAtWard && g.state.ward >= options.stopAtWard ? 'stage_stop' : 'time_budget',
     wallSeconds: (Date.now() - started) / 1000, chapters, transitions, snapshots, resets, actions, operationCounts, purchases, valuablePurchases, growthPurchases, configurations, capabilities, frozenStates,

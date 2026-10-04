@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+ ❯ tests/simulator-disk-geometry.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/simulator-disk-geometry.test.ts [ tests/simulator-disk-geometry.test.ts ]
+Error: Cannot find module '../src/core/sigil/context' imported from D:/games/sigilwright/tests/simulator-disk-geometry.test.ts
+ ❯ tests/simulator-disk-geometry.test.ts:10:1
+      8| import { clearGeometryCache, configureGeometryDiskCache, geometryCache…
+      9| import { buildFeatures } from '../src/core/sigil/features'
+     10| import { defaultContext } from '../src/core/sigil/analyze'
+       | ^
+     11| import { fireStack } from '../tools/simulator/growth-designs'
+     12| import { referenceInterstices } from './reference/interstices'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  35 passed (35)
+   Start at  20:33:17
+   Duration  44.47s (tests 96%, transform 3%, import 1%)
+
