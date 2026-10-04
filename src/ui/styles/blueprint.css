@@ -144,7 +144,7 @@
 .react-flow__attribution { background: none !important; padding: 2px 6px !important; margin: 0 0 4px 0 !important; }
 .react-flow__attribution a { color: var(--text-deco) !important; font-size: 9px; letter-spacing: 0.04em; }
 
-.up-fams { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--line-soft); }
+.up-fams { display: flex; flex-wrap: wrap; align-items: center; flex: none; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--line-soft); max-height: min(42vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
 .up-fams .eyebrow { width: 100%; margin-bottom: 2px; }
 .up-fam.wide { width: auto; border-radius: 12px; padding: 0 9px; gap: 6px; display: inline-flex; align-items: center; font-size: 12px; }
 .up-fam.paused { color: var(--gold); border-color: var(--gold-a3); background: var(--gold-a1); }
