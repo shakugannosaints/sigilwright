@@ -153,11 +153,16 @@ function UpgradeRow({ id }: { id: string }) {
   const L = game.state.upgrades[id] ?? 0
   const maxed = game.upgradeMaxed(id)
   const qty = useUI(s => s.settings.buyQty)
-  const plan = qty === 1 ? null : game.upgradeBulk(id, qty)
+  const targetText = useUI(s => s.settings.buyLevel)
+  const target = Number(targetText)
+  const validTarget = /^\d+$/.test(targetText) && Number.isSafeInteger(target) && target >= 1
+  const targetReached = qty === 'target' && validTarget && L >= target
+  const invalidTarget = qty === 'target' && !validTarget
+  const plan = qty === 1 ? null : game.upgradeBulk(id, qty === 'target' ? validTarget ? Math.max(0, target - L) : 0 : qty)
   const cost = plan && plan.k > 0 ? plan.cost : game.upgradeCost(id)
-  const afford = game.canAfford({ [u.currency]: cost })
+  const afford = !targetReached && !invalidTarget && game.canAfford({ [u.currency]: cost })
   const show = u.show(L)
-  const after = plan && plan.k > 1 ? u.show(L + plan.k - 1).next : show.next
+  const after = targetReached || invalidTarget ? show.cur : plan && plan.k > 1 ? u.show(L + plan.k - 1).next : show.next
   const fam = R.familiars.all().find(f => f.upgrade === id && game.hasGrant(f.grant))
   const buy = (e: React.MouseEvent) => {
     const n = e.shiftKey || qty === 'max' ? game.buyUpgradeN(id, game.upgradeBulk(id, 'max').k)
@@ -183,8 +188,8 @@ function UpgradeRow({ id }: { id: string }) {
         </div>
       </Tip>
       {fam && <FamiliarButton id={fam.id} />}
-      <button className="up-cost" disabled={maxed || !afford} onClick={buy} onContextMenu={buyMany} aria-label={maxed ? t('up.maxed') : undefined}>
-        {maxed ? <Icon name="check" size={14} /> : <>{plan && plan.k > 1 && <span className="up-qty mono">×{plan.k}</span>}<ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
+      <button className="up-cost" disabled={maxed || !afford} onClick={buy} onContextMenu={buyMany} aria-label={maxed ? t('up.maxed') : targetReached ? t('up.qty.reached') : invalidTarget ? t('up.qty.enter') : undefined}>
+        {maxed ? <Icon name="check" size={14} /> : targetReached ? t('up.qty.reached') : invalidTarget ? t('up.qty.enter') : <>{plan && plan.k > 1 && <span className="up-qty mono">×{plan.k}</span>}<ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
       </button>
     </div>
   )
@@ -219,7 +224,7 @@ function FamiliarOption({ option, labelKey }: { option: 'clockProtectAscend' | '
   )
 }
 
-const QTYS: BuyQty[] = [1, 10, 100, 'milestone', 'max']
+const QTYS: BuyQty[] = [1, 10, 100, 'milestone', 'target', 'max']
 function AutomationTargets() {
   const options = game.state.automation
   const reset = (layer: 'ascend' | 'unity') => {
@@ -251,6 +256,7 @@ function AutomationTargets() {
 
 function BuyBar({ ids }: { ids: string[] }) {
   const qty = useUI(s => s.settings.buyQty)
+  const level = useUI(s => s.settings.buyLevel)
   const setSettings = useUI(s => s.setSettings)
   const capped = ids.filter(id => {
     const u = R.upgrades.must(id)
@@ -260,7 +266,7 @@ function BuyBar({ ids }: { ids: string[] }) {
     <div className="up-buybar">
       <Tip content={<TipBody title={t('up.qty')} body={t('up.qty.help')} />}>
         <div className="seg">
-          {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? '下一档' : `×${q}`}</button>)}
+          {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? '下一档' : q === 'target' ? t('up.qty.target') : `×${q}`}</button>)}
         </div>
       </Tip>
       <span className="spacer" />
@@ -269,6 +275,12 @@ function BuyBar({ ids }: { ids: string[] }) {
           <button className="btn small" onClick={() => { if (game.buyCapped(ids)) sfx('buy') }}><Icon name="check" size={13} />{t('up.fill')}</button>
         </Tip>
       )}
+      {qty === 'target' && <label className="up-buy-target">
+        <span>{t('up.qty.level')}</span>
+        <input className="field mono" aria-label={t('up.qty.level')} type="text" inputMode="numeric" value={level}
+          onChange={e => setSettings({ buyLevel: e.target.value })} />
+        <span className="dim">{t('up.qty.target.help')}</span>
+      </label>}
     </div>
   )
 }

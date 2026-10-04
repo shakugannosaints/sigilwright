@@ -167,10 +167,14 @@
 @keyframes bp-first { 0% { stroke-dashoffset: 0.14; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
 .reduce-motion .bp-edge-first { display: none; }
 /* R15 · bulk buy */
-.up-buybar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line-soft); }
+.up-buybar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line-soft); }
+.up-buybar .seg { flex-wrap: wrap; }
 .up-buybar .seg button { height: 24px; padding: 0 9px; font-family: var(--font-mono, monospace); font-size: 11.5px; }
 .up-buybar .btn.small { height: 24px; padding: 0 9px; font-size: 12px; gap: 4px; }
 .up-qty { font-size: 10.5px; color: var(--text-2); margin-right: 3px; }
+.up-buy-target { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; width: 100%; font-size: 12px; }
+.up-buy-target input { min-width: 0; width: 100px; height: 26px; }
+.up-buy-target .dim { width: 100%; font-size: 11px; }
 .up-auto-targets { display: grid; gap: 6px; width: 100%; }
 .up-auto-target, .up-auto-target label { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; }
 .up-auto-target select, .up-auto-target input { min-width: 0; max-width: 100%; flex: 1; background: var(--bg-1); color: var(--text-0); border: 1px solid var(--line-2); padding: 4px; }

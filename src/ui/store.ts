@@ -27,14 +27,14 @@ export interface Settings {
   perf: PerfPref
   /** Levels bought per click on an upgrade (Shift / long press buys the maximum). */
   buyQty: BuyQty
+  /** Target level in the upgrade purchase bar; kept as text while the player edits it. */
+  buyLevel: string
   /** Snap blueprint node positions to the visible grid. */
   blueprintSnap: boolean
   /** Player's resource-strip priority; an empty list uses the automatic order. */
   resourceOrder: string[]
 }
-export type BuyQty = 1 | 10 | 100 | 'max' | 'milestone'
-/** "Max" buys until unaffordable, bounded so a single click stays instant. */
-export const BUY_MAX = 10000
+export type BuyQty = 1 | 10 | 100 | 'max' | 'milestone' | 'target'
 export type PerfPref = 'auto' | 'full' | 'saver'
 
 export interface Toast {
@@ -52,7 +52,7 @@ const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1, blueprintSnap: false, resourceOrder: [] }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [] }
 
 function loadSettings(): Settings {
   try {
