@@ -30,6 +30,7 @@ export const BAL = {
     // Previously learned crown levels rebuild cheaply; their next new level keeps its full price.
     crownRebuildGrowth: 1.2,
     investmentRebuildGrowth: 1.2,
+    unityCrownBudgetShare: .25,
     crown: {
       force: { base: 1, growth: 32, effect: 4 },
       dust: { base: 2, growth: 32, effect: 2 },

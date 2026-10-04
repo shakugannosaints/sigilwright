@@ -27,4 +27,20 @@ describe('strategy uses earned automatic unity', () => {
     // The real player's initial switch remains off; enabling is a strategy choice.
     expect(g.familiarEnabled('fam.unity')).toBe(false)
   })
+
+  it('includes a cheap crown lane in the shared automatic bill, without forcing an expensive one', () => {
+    const g = new Game(); g.state.ward = 5; g.state.life.unities = 1
+    g.state.automation.unityTarget = 'u.law.aether'
+    expect(g.prestigeTargets('unity')).toEqual(['u.law.aether', 'u.law.force'])
+    g.setFamiliarEnabled('fam.unity', true)
+    expect(g.prestigeTargets('unity')).toEqual(['u.law.aether', 'u.law.force', 'u.law.crown'])
+    const bill = g.prestigeTargets('unity').reduce((sum, id) => sum.add(g.upgradeCost(id)), g.upgradeCost('u.law.force').mul(0))
+    expect(g.prestigeTargetCost('unity').eq(bill)).toBe(true)
+    g.state.upgrades['u.law.crown'] = 3; g.invalidate()
+    expect(g.prestigeTargets('unity')).toEqual(['u.law.aether', 'u.law.force'])
+    g.state.automation.unityTarget = 'u.law.crown'
+    expect(g.prestigeTargets('unity')).toEqual(['u.law.crown', 'u.law.force'])
+    g.state.automation.unityTarget = 'u.law.force'; g.setFamiliarEnabled('fam.unity', false)
+    expect(g.prestigeTargets('unity')).toEqual(['u.law.force'])
+  })
 })

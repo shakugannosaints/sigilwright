@@ -7,6 +7,7 @@ import { BAL } from './balance'
 import Decimal from 'break_eternity.js'
 
 const P = BAL.progression
+Game.unityCrownBudgetShare = P.unityCrownBudgetShare
 // Once paid, a production recipe can be rebuilt quickly after unity. New levels
 // retain their complete price curve; geometric skills have their own retention.
 for (const u of R.upgrades.all()) if (['workshop', 'element', 'forge', 'aether'].includes(u.group) && u.resetOn !== 'never')

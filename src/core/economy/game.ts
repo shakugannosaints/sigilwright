@@ -162,6 +162,8 @@ export class Game {
   // ── Stats & context ─────────────────────────────────────────
   /** Content hooks contributing state-derived modifiers (e.g. crown resonance). */
   static modHooks: ((g: Game) => Modifier[])[] = []
+  /** Content-configured budget for useful auxiliary automatic unity investment. */
+  static unityCrownBudgetShare = 0
 
   modifiers(): Modifier[] {
     const s = this.state
@@ -925,7 +927,16 @@ export class Game {
     if (layer === 'ascend' && this.state.life.unities > 0 && this.crownRebuildCost().gt(0))
       return R.upgrades.all().filter(u => u.group === 'crown' && (this.state.upgrades[u.id] ?? 0) < (this.state.flags[`rebuild.${u.id}`] ?? 0)).map(u => u.id)
     const target = this.prestigeTarget(layer)
-    return target ? [...new Set([target, ...(layer === 'unity' && target.startsWith('u.law.') ? ['u.law.force'] : [])])] : []
+    if (!target) return []
+    const targets = [...new Set([target, ...(layer === 'unity' && target.startsWith('u.law.') ? ['u.law.force'] : [])])]
+    // A cheap crown lane improves the next cycle's funding. Include it in
+    // the visible automatic bill, rather than repeatedly settling the exact
+    // production bill and leaving no seals for this useful auxiliary growth.
+    if (layer === 'unity' && target.startsWith('u.law.') && !targets.includes('u.law.crown')
+      && this.familiarEnabled('fam.unity') && this.hasGrant('familiar.unity')
+      && this.upgradeCost('u.law.crown').lte(targets.reduce((sum, id) => sum.add(this.upgradeCost(id)), new Decimal(0)).mul(Game.unityCrownBudgetShare)))
+      targets.push('u.law.crown')
+    return targets
   }
 
   prestigeTargetCost(layer: 'ascend' | 'unity'): Decimal {

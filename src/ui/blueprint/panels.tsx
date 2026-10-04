@@ -234,6 +234,8 @@ function AutomationTargets() {
         <option value="gain">{t('auto.gain')}</option>
       </select></label>
       {options[key] === 'gain' && <input aria-label={t('auto.gain')} type="text" value={String(options[gainKey])} onChange={e => { const v = new Decimal(e.target.value); if (v.gte(1) && v.isFinite()) game.setAutomation({ [gainKey]: v.toString() }) }} />}
+      {layer === 'unity' && options[key] !== 'gain' && game.familiarEnabled('fam.unity')
+        && <span className="dim">目标账单会包含便宜的永久冠冕投资；完整费用可在归一预览中查看。</span>}
     </div>
   }
   return <div className="up-auto-targets">
