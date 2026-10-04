@@ -1,0 +1,316 @@
+{
+  "boundary": "Unfunded actual VI-entry 60-game-second regression using the same partial observed price input. Later unmeasured prices fall back to the current candidate table. This is neither a fresh campaign nor a controlled performance comparison; concurrent workloads vary.",
+  "before": {
+    "file": "F:/temp/codex/sigilwright-v3/vi-first-minute/v3-vi-first-minute.json",
+    "sha256": "fe14375d590680844bfa09ea57b8af27e79885d5daca5bc8986423b5c6260d76",
+    "wallSeconds": 1251.993,
+    "timers": {
+      "recoveryInvestmentsReady": {
+        "calls": 190,
+        "milliseconds": 8.640800000607442,
+        "maximum": 0.3771999999999025
+      },
+      "modifiers": {
+        "calls": 7188,
+        "milliseconds": 1174.1717000059252,
+        "maximum": 7.771500000031665
+      },
+      "analysisFor": {
+        "calls": 42016,
+        "milliseconds": 441824.76930000435,
+        "maximum": 1596.575599999982
+      },
+      "upgradeBulk": {
+        "calls": 368,
+        "milliseconds": 96.63380000113375,
+        "maximum": 7.106299999984913
+      },
+      "crownRebuildCost": {
+        "calls": 38,
+        "milliseconds": 2.1049999999181637,
+        "maximum": 0.3135000000002037
+      },
+      "stardustRebuildCost": {
+        "calls": 64,
+        "milliseconds": 3.139999999673364,
+        "maximum": 0.13429999999971187
+      },
+      "nextForgeRecoveryTime": {
+        "calls": 25,
+        "milliseconds": 1805.2502000001537,
+        "maximum": 1792.5122000000001
+      },
+      "nextPrestigeTime": {
+        "calls": 12,
+        "milliseconds": 4.7825000000798354,
+        "maximum": 1.267699999999877
+      },
+      "automationWake": {
+        "calls": 25,
+        "milliseconds": 2811.471500000151,
+        "maximum": 1796.1304999999998
+      },
+      "observeReforgePeak": {
+        "calls": 25,
+        "milliseconds": 1.4432999997029583,
+        "maximum": 0.3126999999999498
+      },
+      "runFamiliars": {
+        "calls": 23,
+        "milliseconds": 6952.335299999812,
+        "maximum": 3591.3684000000358
+      },
+      "checkUnlocks": {
+        "calls": 25,
+        "milliseconds": 0.3594999999668289,
+        "maximum": 0.12800000002607703
+      },
+      "tick": {
+        "calls": 2,
+        "milliseconds": 9769.387299999957,
+        "maximum": 7822.355699999956
+      },
+      "productionShape": {
+        "calls": 2983,
+        "milliseconds": 327190.9432000023,
+        "maximum": 1888.6739000000525
+      },
+      "analyzeDoc": {
+        "calls": 3018,
+        "milliseconds": 330812.29640000215,
+        "maximum": 20654.16189999995
+      },
+      "submitTrial": {
+        "calls": 3836,
+        "milliseconds": 132160.25069999305,
+        "maximum": 15807.492399999988
+      }
+    },
+    "profile": {
+      "file": "CPU.20261004.215808.38760.0.001.cpuprofile",
+      "sha256": "9c413804577e6cdf97a2e418fffc661311a7c66240602b4681a0223f4f11ec8b",
+      "topSelfSeconds": [
+        [
+          "findIntersticesUncached file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          526.9386869999996
+        ],
+        [
+          "findXY file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          150.95155300000192
+        ],
+        [
+          "findIntersticesUncached ",
+          138.2604240000023
+        ],
+        [
+          "(garbage collector) ",
+          73.63726999999997
+        ],
+        [
+          " file:///D:/games/sigilwright/src/content/named/curios.ts",
+          63.30635599999993
+        ],
+        [
+          "within file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          56.416281000000026
+        ],
+        [
+          " ",
+          21.683855000000023
+        ],
+        [
+          "distToCurve file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+          15.205826999999976
+        ],
+        [
+          "dist ",
+          14.268249999999972
+        ],
+        [
+          " file:///D:/games/sigilwright/src/core/sigil/features.ts",
+          10.071329000000011
+        ],
+        [
+          "add file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+          9.997602999999993
+        ],
+        [
+          "memoizedInterstices file:///D:/games/sigilwright/tools/simulator/geometry-cache.ts",
+          9.798658000000012
+        ],
+        [
+          "buildFeaturesUncached file:///D:/games/sigilwright/src/core/sigil/features.ts",
+          9.167402999999975
+        ],
+        [
+          "assign file:///D:/games/sigilwright/src/core/sigil/symmetry-geometry.ts",
+          8.254138000000005
+        ],
+        [
+          "radialExtent ",
+          7.136741999999998
+        ],
+        [
+          " file:///D:/games/sigilwright/src/core/sigil/sub-contract.ts",
+          7.047741999999998
+        ],
+        [
+          "analyze file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+          7.013218999999998
+        ],
+        [
+          "findIntersticesOriginal file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          6.384825999999998
+        ],
+        [
+          "distToCurve ",
+          5.414772999999994
+        ],
+        [
+          "closestOnCurve ",
+          5.140199000000008
+        ]
+      ]
+    }
+  },
+  "after": {
+    "file": "F:/temp/codex/sigilwright-v3/vi-first-minute-reset-peak-r2/v3-vi-first-minute-reset-peak.json",
+    "sha256": "91689e4779000089e19f9e568f8da2eb6e1fb05530b0124b5294f2ae97195755",
+    "wallSeconds": 1318.318,
+    "timers": {},
+    "profile": {
+      "file": "reset-peak.cpuprofile",
+      "sha256": "af8264f2304fff06291307fac19a2c37740fe895be6172abee7678db090d82c7",
+      "topSelfSeconds": [
+        [
+          "findIntersticesUncached file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          710.3092510013076
+        ],
+        [
+          "findXY file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          134.7934810000038
+        ],
+        [
+          "findIntersticesUncached ",
+          68.60885000000049
+        ],
+        [
+          "(garbage collector) ",
+          62.274340000000336
+        ],
+        [
+          " file:///D:/games/sigilwright/src/content/named/curios.ts",
+          56.29793600000042
+        ],
+        [
+          "within file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          47.787558999999895
+        ],
+        [
+          "findIntersticesOriginal file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+          28.487571999999684
+        ],
+        [
+          " ",
+          18.845013999999964
+        ],
+        [
+          "dist ",
+          13.757186000000054
+        ],
+        [
+          " file:///D:/games/sigilwright/src/core/sigil/features.ts",
+          10.597121999999963
+        ],
+        [
+          "distToCurve ",
+          9.878905999999992
+        ],
+        [
+          "memoizedInterstices file:///D:/games/sigilwright/tools/simulator/geometry-cache.ts",
+          9.199167000000005
+        ],
+        [
+          "add file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+          9.170935000000014
+        ],
+        [
+          "distToCurve file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+          8.015528999999976
+        ],
+        [
+          "assign file:///D:/games/sigilwright/src/core/sigil/symmetry-geometry.ts",
+          7.1797929999999885
+        ],
+        [
+          "buildFeaturesUncached file:///D:/games/sigilwright/src/core/sigil/features.ts",
+          6.249338999999982
+        ],
+        [
+          "analyze file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+          5.428916999999998
+        ],
+        [
+          "radialExtent ",
+          4.963421999999978
+        ],
+        [
+          " file:///D:/games/sigilwright/src/core/sigil/sub-contract.ts",
+          4.656024999999991
+        ],
+        [
+          "visit file:///D:/games/sigilwright/src/core/sigil/sub-contract.ts",
+          4.552250999999996
+        ]
+      ]
+    }
+  },
+  "sourceChanges": [
+    "src/core/economy/game.ts",
+    "src/core/economy/reset.ts",
+    "src/core/economy/types.ts",
+    "src/core/save/save.ts",
+    "src/core/sigil/analyze.ts",
+    "src/content/economy/chapter2.ts",
+    "src/content/rules/chapter2.ts"
+  ],
+  "parameters": {
+    "strategy": true,
+    "cohort": true,
+    "dt": true,
+    "maxHours": true,
+    "priceDesign": true,
+    "generativeSearch": true,
+    "priceProfile": true,
+    "inputPriceProfile": true,
+    "inputFiles": true,
+    "pacingTarget": true
+  },
+  "comparisons": {
+    "hours": true,
+    "ending": true,
+    "termination": true,
+    "chapters": true,
+    "transitions": true,
+    "snapshots": true,
+    "purchases": true,
+    "valuablePurchases": true,
+    "growthPurchases": true,
+    "resets": true,
+    "capabilities": true,
+    "events": true,
+    "constructionSet": true,
+    "final": true,
+    "operationCounts": true,
+    "actions": true,
+    "configurations": true,
+    "unavailableMechanisms": true
+  },
+  "differences": [],
+  "operations": {
+    "purchases": 403,
+    "resets": 1,
+    "constructionCandidates": 1552,
+    "events": 45
+  }
+}

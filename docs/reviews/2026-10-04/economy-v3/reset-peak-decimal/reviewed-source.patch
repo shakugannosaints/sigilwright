@@ -1,0 +1,322 @@
+diff --git a/src/content/economy/chapter2.ts b/src/content/economy/chapter2.ts
+index 386d4a0..0235fab 100644
+--- a/src/content/economy/chapter2.ts
++++ b/src/content/economy/chapter2.ts
+@@ -4,7 +4,7 @@ import {
+   defineTrial, defineUpgrade, defineWardTier,
+ } from '../../core/registry'
+ import { Game } from '../../core/economy/game'
+-import { applyReset } from '../../core/economy/reset'
++import { applyReset, resetRateLog } from '../../core/economy/reset'
+ import { powerGain } from '../../core/math/powerGain'
+ import type { WardRequirement } from '../../core/economy/types'
+ import { mulPow, type Modifier } from '../../core/stats/stats'
+@@ -196,12 +196,12 @@ defineFamiliar({
+   // Reforges once the stardust rate of the run has passed its peak.
+   act: g => {
+     if (!g.canReforge() || g.state.run.time < 30) return
+-    // Peak kept as log10 so it stays finite at any magnitude.
++    // The logarithm can itself exceed an ordinary float at multilayer magnitudes.
+     const rate = g.reforgeRate()
+     const lg = g.state.run.clockPeakLg
+     const peak = lg !== undefined ? Decimal.pow(10, lg) : new Decimal(0)
+     if (peak.gt(0) && rate.lt(peak.mul(C2.clockDrop))) g.reforge()
+-    else if (rate.gt(0) && rate.gt(peak)) g.state.run.clockPeakLg = rate.log10().toNumber()
++    else if (rate.gt(0) && rate.gt(peak)) g.state.run.clockPeakLg = resetRateLog(rate)
+   },
+ })
+ defineFamiliar({
+diff --git a/src/content/rules/chapter2.ts b/src/content/rules/chapter2.ts
+index 70d1e84..07dd3c6 100644
+--- a/src/content/rules/chapter2.ts
++++ b/src/content/rules/chapter2.ts
+@@ -144,11 +144,14 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
+     const angle = (sign * TAU) / k
+     return { c: Math.cos(angle), s: Math.sin(angle) }
+   }) }))
++  // Candidate indices are scratch storage. Accepted vertices are copied below;
++  // retaining the array avoids allocating it for every rejected edge/turn.
++  const idx: number[] = []
+   for (const key of share.keys()) {
+     const i = Math.floor(key / N), j = key % N
+     for (const { k, rotations } of turns) {
+       for (const { c, s } of rotations) {
+-        const idx = [i, j]
++        idx.length = 2; idx[0] = i; idx[1] = j
+         let ok = true
+         for (let n = 2; n < k && ok; n++) {
+           const a = pts[idx[n - 2]], b = pts[idx[n - 1]]
+diff --git a/src/core/economy/game.ts b/src/core/economy/game.ts
+index f625d71..27ca256 100644
+--- a/src/core/economy/game.ts
++++ b/src/core/economy/game.ts
+@@ -4,7 +4,7 @@ import Decimal from 'break_eternity.js'
+ import { R } from '../registry'
+ import { EventBus } from '../events/bus'
+ import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
+-import { analyze } from '../sigil/analyze'
++import { analyze, recognizeNamed } from '../sigil/analyze'
+ import { sameDoc } from '../sigil/ops'
+ import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
+ import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
+@@ -17,7 +17,7 @@ import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '.
+ import { ELEMENTS } from '../sigil/types'
+ import { normalizeMergerInputs } from '../graph/routing'
+ import { newState } from './state'
+-import { CAPABILITIES, chartPermanent, type ResetLayer } from './reset'
++import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
+ import { scheduleSupply, type SupplyPlan } from './supply'
+ import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
+ import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
+@@ -60,7 +60,7 @@ export class Game {
+   private _flow?: FlowSolution
+   private _unit?: { of: StatSheet; unit: Decimal; aetherUnit: Decimal; inv: number }
+   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
+-  private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number }>()
++  private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number; recognized: boolean }>()
+   private cacheWeight = 0
+   private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis }
+   private automating = false
+@@ -81,10 +81,10 @@ export class Game {
+     this.cache.delete(id)
+   }
+ 
+-  private keepAnalysis(designId: string, key: string, a: SigilAnalysis): void {
++  private keepAnalysis(designId: string, key: string, a: SigilAnalysis, recognized = true): void {
+     this.dropAnalysis(designId)
+     const weight = a.features.points.length + a.features.shapes.reduce((n, s) => n + 8 + s.geom.curves.length + s.geom.vertices.length, 0)
+-    this.cache.set(designId, { key, a, weight })
++    this.cache.set(designId, { key, a, weight, recognized })
+     this.cacheWeight += weight
+     // Keep one large current design useful, but bound the library working set.
+     while (this.cache.size > 1 && (this.cache.size > 64 || this.cacheWeight > 100_000)) this.dropAnalysis(this.cache.keys().next().value!)
+@@ -97,7 +97,7 @@ export class Game {
+   }
+   peekAnalysis(id: string): SigilAnalysis | undefined {
+     const cached = this.cache.get(id)
+-    return cached && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
++    return cached?.recognized && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
+   }
+   /** Adopt an ordinary background preview only when it is the exact saved context / document. */
+   rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string, contextKey?: string): boolean {
+@@ -334,6 +334,7 @@ export class Game {
+     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
+     const hit = this.cache.get(designId)
+     if (hit && hit.key === key) {
++      if (!hit.recognized) { hit.a.named = recognizeNamed(hit.a.features); hit.recognized = true }
+       this.cache.delete(designId); this.cache.set(designId, hit)
+       return hit.a
+     }
+@@ -346,7 +347,7 @@ export class Game {
+    * after production is settled; discovery and work checks use full analysis. */
+   private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
+   private productionShapeBytes = 0
+-  productionShape(designId: string): (Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> & { quality: number }) | undefined {
++  productionShape(designId: string): (Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour' | 'm' | 'T'> & { quality: number }) | undefined {
+     const d = this.state.designs[designId]
+     if (!d) return undefined
+     const key = this.savedAnalysisKey(designId)!, cached = this.productionShapes.get(designId)
+@@ -354,8 +355,11 @@ export class Game {
+       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
+     }
+     if (cached) { this.productionShapes.delete(designId); this.productionShapeBytes -= cached.bytes }
+-    const a = this.peekAnalysis(designId) ?? analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
+-    const shape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, quality: designP(a) }, bytes = key.length * 2 + 512
++    const geometric = this.cache.get(designId)
++    const a = geometric?.key === key ? geometric.a
++      : analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
++    if (geometric?.key !== key) this.keepAnalysis(designId, key, a, false)
++    const shape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, m: a.m, T: a.T, quality: designP(a) }, bytes = key.length * 2 + 512
+     this.productionShapes.set(designId, { key, shape, bytes }); this.productionShapeBytes += bytes
+     while (this.productionShapes.size > 1 && (this.productionShapes.size > 4096 || this.productionShapeBytes > 32 * 1024 * 1024)) {
+       const oldest = this.productionShapes.keys().next().value!, row = this.productionShapes.get(oldest)!
+@@ -536,7 +540,7 @@ export class Game {
+       || (e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
+       || this.state.blueprint.links.some(l => l.from === node.id && l.fromPort === e))
+     if (node.type === 'sigil' && node.design) {
+-      let a = this.analysisFor(node.design)
++      let a = this.productionShape(node.design)
+       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
+       // «地镜»: amplifiers on the ley map take the node's multiplier on their gain.
+       if (a && a.kind === 'amplifier' && this.leyOpen() && this.stats.get('ley.lens') >= 1) a = { ...a, m: a.m * (this.ley().mul[node.id] ?? 1) }
+@@ -887,6 +891,8 @@ export class Game {
+       // or rules; economic levels reuse the existing exact geometric analyses.
+       probe.cache = new Map(this.cache); probe.cacheWeight = this.cacheWeight
+       probe.subMemo = new Map(this.subMemo); probe.subMemoContext = this.subMemoContext
++      probe.productionShapes = new Map(this.productionShapes)
++      probe.productionShapeBytes = this.productionShapeBytes
+       prediction = { flow, rates: probe.produce }
+       this.investmentForecasts.set(id, prediction)
+     }
+@@ -1152,7 +1158,7 @@ export class Game {
+       s.run.manaTotal = mana.add(rate.mul(offset)); s.run.time = time + offset
+       if (this.canReforge()) {
+         const r = this.reforgeRate()
+-        if (r.gt(this.reforgePeak())) { s.run.peakLg = r.log10().toNumber(); delete s.run.peak }
++        if (r.gt(this.reforgePeak())) { s.run.peakLg = resetRateLog(r); delete s.run.peak }
+       }
+     }
+     s.run.manaTotal = mana; s.run.time = time
+@@ -1188,6 +1194,7 @@ export class Game {
+     // Forecast the current geometric quality while rebuilding its economic
+     // investment. Geometry is immutable here; full reanalysis belongs to play.
+     g.analysisFor = id => this.analysisFor(id)
++    g.productionShape = id => this.productionShape(id)
+     g.analyzeDoc = (doc, id) => this.analyzeDoc(doc, id)
+     g.bestCurveP = () => this.bestCurveP()
+     // The forecast restores a mastered build; it does not discover new drawing
+@@ -1345,7 +1352,7 @@ export class Game {
+     const active = this.activeSigilNodes()
+     return nodes.map((n, i) => {
+       const p = this.state.ley.pos[n.id] ?? defaultLeyPos(i, nodes.length)
+-      const gen = n.type === 'sigil' && active.has(n.id) && !!n.design && this.analysisFor(n.design)?.kind === 'generator'
++      const gen = n.type === 'sigil' && active.has(n.id) && !!n.design && this.productionShape(n.design)?.kind === 'generator'
+       return { id: n.id, x: p.x, y: p.y, gen }
+     })
+   }
+@@ -1773,7 +1780,7 @@ export class Game {
+   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
+     if (!this.canAddNode(type)) return null
+     const id = this.uid('n')
+-    if (type === 'sigil' && design && this.analysisFor(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
++    if (type === 'sigil' && design && this.productionShape(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
+     if (type === 'merger') cfg = { separate: 1, ...cfg }
+     this.state.blueprint.nodes.push({ id, type, x, y, ...(design ? { design } : {}), ...(cfg ? { cfg } : {}) })
+     this.recordAction('node-add', { id, type, design, name: design ? this.state.designs[design]?.name : undefined, cfg })
+@@ -1838,7 +1845,7 @@ export class Game {
+   /** Convert a legacy combined wire to per-element wires without changing its destination. */
+   setAmplifierSeparate(id: string, separate: boolean): boolean {
+     const n = this.state.blueprint.nodes.find(n => n.id === id)
+-    if (n?.type !== 'sigil' || !n.design || this.analysisFor(n.design)?.kind !== 'amplifier') return false
++    if (n?.type !== 'sigil' || !n.design || this.productionShape(n.design)?.kind !== 'amplifier') return false
+     if ((n.cfg?.separate === 1) === separate) return true
+     const bp = this.state.blueprint, wires = bp.links.filter(l => l.from === id)
+     // Merging is lossless only with no wires, or all channels routed to one input.
+@@ -2057,7 +2064,7 @@ export class Game {
+         this.state.automationPhase = 0
+         if (this.canReforge()) {
+           const r = this.reforgeRate()
+-          if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = r.log10().toNumber(); delete this.state.run.peak }
++          if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = resetRateLog(r); delete this.state.run.peak }
+         }
+         this.runFamiliars()
+         this.applyCurioFloors()
+@@ -2153,6 +2160,7 @@ export class Game {
+     const probe=new Game(state)
+     probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
+     probe.subMemo=new Map(this.subMemo);probe.subMemoContext=this.subMemoContext
++    probe.productionShapes=new Map(this.productionShapes);probe.productionShapeBytes=this.productionShapeBytes
+     const rates=probe.produce
+     const prediction={stats,designs,rates}
+     this.supplyForecasts.set(key,prediction);this.supplyPlanForecasts.set(plan,prediction)
+diff --git a/src/core/economy/reset.ts b/src/core/economy/reset.ts
+index 53a9402..3b6d9e3 100644
+--- a/src/core/economy/reset.ts
++++ b/src/core/economy/reset.ts
+@@ -8,6 +8,13 @@ export type ResetLayer = 'reforge' | 'ascend' | 'unity'
+ const DEPTH = { reforge: 0, ascend: 1, unity: 2, never: 3 }
+ export const CAPABILITIES = new Set(['capacity', 'slots', 'precision', 'symCap', 'junctionCap', 'sub.depth'])
+ 
++/** Keep ordinary saves byte-compatible, with Decimal text for larger logarithms. */
++export function resetRateLog(rate: Decimal): number | string {
++  const log = rate.log10(), compact = log.toNumber()
++  if (!log.isFinite()) throw new Error('Invalid reset rate peak')
++  return Number.isFinite(compact) ? compact : log.toString()
++}
++
+ export function upgradeReset(u: UpgradeDef) {
+   return u.resetOn ?? ({ workshop: 'reforge', element: 'reforge', forge: 'ascend', aether: 'ascend', crown: 'unity', rewrite: 'never', law: 'never' } as const)[u.group]
+ }
+diff --git a/src/core/economy/types.ts b/src/core/economy/types.ts
+index ce2f42b..4401694 100644
+--- a/src/core/economy/types.ts
++++ b/src/core/economy/types.ts
+@@ -57,8 +57,8 @@ export interface GameState {
+   /** Present only on saves created for a speedrun; survives every reset and import/export. */
+   speedrun?: SpeedrunState
+   res: Record<string, Decimal>
+-  /** `peakLg`: best stardust/minute this run (timing hint); `peak` is pre-R9. `clockPeakLg` only tracks the working clock. */
+-  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number; clockPeakLg?: number }
++  /** Peak logs use ordinary numbers or Decimal text; `peak` is pre-R9. `clockPeakLg` only tracks the working clock. */
++  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number | string; clockPeakLg?: number | string }
+   life: {
+     manaTotal: Decimal
+     playTime: number
+@@ -277,7 +277,8 @@ export interface NodeEnv {
+   stats: StatSheet
+   /** Stable unlocked merger channels; connected legacy channels remain addressable. */
+   routingElements?: ElementId[]
+-  analysis?: SigilAnalysis
++  /** Exact settled geometry needed by delivery; recognition uses full analysis separately. */
++  analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour' | 'm' | 'T'>
+   /** Resonance exponent k. */
+   k: number
+   /** Ley-map multiplier for generator output (chapter V). */
+diff --git a/src/core/save/save.ts b/src/core/save/save.ts
+index d6e6c06..104672d 100644
+--- a/src/core/save/save.ts
++++ b/src/core/save/save.ts
+@@ -261,6 +261,11 @@ export function deserialize(text: string): GameState {
+   }
+   delete s.flags['clock.peakLg']
+   delete s.flags['clock.peak']
++  for (const key of ['peakLg', 'clockPeakLg'] as const) {
++    const value = s.run[key]
++    if (value !== undefined && (!(typeof value === 'number' || typeof value === 'string') || !new Decimal(value).isFinite()))
++      delete s.run[key]
++  }
+   s.ley = s.ley ?? { pos: {}, lines: [] }
+   s.leyPresets = cleanLeyPresets(j.leyPresets)
+   s.supplyPlans = cleanSupplyPlans(j.supplyPlans)
+diff --git a/src/core/sigil/analyze.ts b/src/core/sigil/analyze.ts
+index 44ce00b..66abef0 100644
+--- a/src/core/sigil/analyze.ts
++++ b/src/core/sigil/analyze.ts
+@@ -5,7 +5,7 @@ import { symmetryGeometry } from './symmetry-geometry'
+ import { evalInscription, transliterate, type HouseDef, type InscriptionResult } from './inscription'
+ import type { RuleDef } from './defs'
+ import {
+-  ELEMENTS, type AnalysisLine, type AnalyzeContext, type CoreResult, type ElementId, type RulePhase, type SigilAnalysis, type SigilDoc,
++  ELEMENTS, type AnalysisLine, type AnalyzeContext, type CoreResult, type ElementId, type Features, type RulePhase, type SigilAnalysis, type SigilDoc,
+ } from './types'
+ 
+ const PHASES: RulePhase[] = ['core', 'structure', 'global', 'load', 'derive', 'inscription']
+@@ -34,6 +34,21 @@ export interface AnalyzeOptions {
+   namedFilter?: (id: string) => boolean
+ }
+ 
++/** Recognition consumes the already settled geometric facts. It never reruns
++ * economic delivery or changes the settled output, load and amplifier terms. */
++export function recognizeNamed(f: Features, filter?: AnalyzeOptions['namedFilter']): SigilAnalysis['named'] {
++  const named: SigilAnalysis['named'] = []
++  f.detectionKeys = new Map()
++  try {
++    for (const def of R.named.all()) {
++      if (filter && !filter(def.id)) continue
++      const ids = def.detect(f)
++      if (ids) named.push({ id: def.id, highlight: ids })
++    }
++  } finally { delete f.detectionKeys }
++  return named
++}
++
+ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
+   const f = buildFeatures(canonicalSubDoc(doc, ctx), ctx, opts.tol)
+   f.ctx = ctx
+@@ -199,15 +214,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
+   const { eta, output, cores, m } = fin
+   const total = ELEMENTS.reduce((a, e) => a + output[e], 0)
+ 
+-  const named: SigilAnalysis['named'] = []
+-  f.detectionKeys = new Map()
+-  try {
+-    for (const def of R.named.all()) {
+-      if (opts.namedFilter && !opts.namedFilter(def.id)) continue
+-      const ids = def.detect(f)
+-      if (ids) named.push({ id: def.id, highlight: ids })
+-    }
+-  } finally { delete f.detectionKeys }
++  const named = recognizeNamed(f, opts.namedFilter)
+ 
+   return {
+     kind, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,

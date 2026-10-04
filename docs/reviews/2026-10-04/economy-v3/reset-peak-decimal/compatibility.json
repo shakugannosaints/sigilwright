@@ -1,0 +1,66 @@
+{
+  "boundary": "Exact ordinary-range source-byte compatibility for seven reviewed production/cache/reset-peak files. Two unfunded actual VI-entry 60-game-second replays share all 18 economic/operation fields and 10 strategy/input parameters. Multilayer behavior is tested separately. This is bounded regression evidence, not fresh full-campaign acceptance or a controlled speed comparison.",
+  "before": {
+    "source": "vi-first-minute/v3-vi-first-minute.json",
+    "file": "vi-original.json.gz",
+    "bytes": 69585434,
+    "sha256": "fe14375d590680844bfa09ea57b8af27e79885d5daca5bc8986423b5c6260d76",
+    "gzipSha256": "7c1f205ce34ec8e30e8f590b8cf0d6820360fec47f762a47c7d3ac208e0e708c"
+  },
+  "after": {
+    "source": "vi-first-minute-reset-peak-r2/v3-vi-first-minute-reset-peak.json",
+    "file": "vi-reset-peak.json.gz",
+    "bytes": 69583395,
+    "sha256": "91689e4779000089e19f9e568f8da2eb6e1fb05530b0124b5294f2ae97195755",
+    "gzipSha256": "434ffc4106dec87c08954f2f94b32e3727c0ac2a132532e216c30e5cef80e39a"
+  },
+  "sourcePairs": {
+    "src/content/economy/chapter2.ts": {
+      "before": "61376147008227a3ab99feec34e54b89b6a764db71738badd29276ff66bf4a29",
+      "after": "7a7e791f314d613c4b7c066816b9e97b5c8d758654353728a36fc711d2277d50"
+    },
+    "src/content/rules/chapter2.ts": {
+      "before": "27a9ee273f3ce287eb3365afa011e940e94cb18e1d373305a41de138ae3bcb77",
+      "after": "78790c03f4427d4b4ef3db55b194e86b7cf11e3a9c693f19a6d8974c5b43af37"
+    },
+    "src/core/economy/game.ts": {
+      "before": "e68b6914cde7ce22b90ee1c3ad35e114d5d47a2585353c1543862f99a2d83a11",
+      "after": "9a4581d6cee59f1e6675d494c9f66c0d7a2fcba62a326ecf755f570dd06da66c"
+    },
+    "src/core/economy/reset.ts": {
+      "before": "4008cb06728083bce85f7dbf4fd5adf7684a8301a6f21acbf9d87b92b30aea3b",
+      "after": "7a0abc7596b3a8763da94056a2c7cf2ff8d41a6abf2dbc19c9d57839a08eccf8"
+    },
+    "src/core/economy/types.ts": {
+      "before": "5a7f38b9afa316f74d8df122402497d380cf6529cb2a1fb026bd880e656fe601",
+      "after": "cf69b36e4078b911bd7ecb9bef0d5ef62ae18f13c99e3c5b79917089774715d2"
+    },
+    "src/core/save/save.ts": {
+      "before": "11bb2c4d0db66ff02908b98cb2a53e86c4bdfed74143ec247d1f995c813ca174",
+      "after": "4a5b6b685a5f2625ded9cae96d4e346f48fcca5f8375d22748ca4e5ee56a9045"
+    },
+    "src/core/sigil/analyze.ts": {
+      "before": "3e4605f0d204ae5560053ae0f32edf4f5c4f094e50fff43a8881abd7b1d46044",
+      "after": "10a4ec39aebbcb99112b9e168cd10ac2d8390990631c3a6d7b883229dbbf743d"
+    }
+  },
+  "trainingCompared": {
+    "file": "training-l/v3-cadence-training-l-progress.json",
+    "bytes": 1056864,
+    "sha256": "4870b74c1b79f680f9ae901a7595711cc6cb76b1db040052029c61ee2f3fa0fa",
+    "coreDifferencesFromBaseline": [
+      "src/content/guide.ts",
+      "src/content/economy/meta.ts"
+    ]
+  },
+  "operations": {
+    "purchases": 403,
+    "resets": 1,
+    "constructionCandidates": 1552,
+    "events": 45
+  },
+  "wallSeconds": {
+    "before": 1251.993,
+    "after": 1318.318
+  }
+}
