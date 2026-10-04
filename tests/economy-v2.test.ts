@@ -75,7 +75,7 @@ describe('economy version 2', () => {
     R.prestige.must('unity').apply(g.state, g.stats); g.invalidate()
     expect(g.stats.get('capacity')).toBe(capacity + BAL.progression.courseCapacity)
   })
-  it('funds the entire forge rebuild before resetting and respects selected research', () => {
+  it('funds the entire forge rebuild before resetting and protects funded automatic research', () => {
     const g = production(); g.state.ward = 4; g.state.life.unities = 1
     g.state.flags['rebuild.f.fire'] = 12; g.state.automation.clockProtectAscend = false
     const total = g.upgradeBulk('f.fire', 12).cost
@@ -85,6 +85,7 @@ describe('economy version 2', () => {
     g.state.run.manaTotal = amount.mul(1.01)
     expect(g.nextForgeRecoveryTime()).toBe(0)
     g.state.research.push('r.arc'); g.state.automation.target = 'r.course.4.1'
+    for (const [currency, amount] of Object.entries(g.researchCost('r.course.4.1'))) g.state.res[currency] = amount
     expect(g.nextForgeRecoveryTime()).toBe(Infinity)
     g.state.automation.target = ''
     R.familiars.must('fam.forge').act!(g)
@@ -303,7 +304,7 @@ describe('economy version 2', () => {
     const previous = g.upgradeCost('u.law.force', 7).div(g.upgradeCost('u.law.force', 6)).toNumber()
     expect(ratio / previous).toBeLessThan(1.1)
   })
-  it('runs upper-layer automation on the same clock and protects explicit research goals', () => {
+  it('runs upper-layer automation on the same clock and protects funded automatic research goals', () => {
     const source = production(); source.state.ward = 5; source.state.life.unities = 1
     source.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 5 && !r.id.startsWith('r.course.5.')).map(r => r.id)
     source.state.stars = R.stars.all().map(s => s.id)
@@ -322,7 +323,9 @@ describe('economy version 2', () => {
     expect(fine.state.upgrades).toEqual(coarse.state.upgrades)
     for (const key of Object.keys(fine.state.res)) expect(fine.state.res[key].sub(coarse.state.res[key]).abs().div(coarse.state.res[key].max(1)).toNumber()).toBeLessThan(1e-8)
     const protectedGame = new Game(deserialize(seed))
-    protectedGame.setAutomation({ target: 'r.course.5.1' }); protectedGame.tick(5)
+    protectedGame.setAutomation({ target: 'r.course.5.1' })
+    for (const [currency, amount] of Object.entries(protectedGame.researchCost('r.course.5.1'))) protectedGame.state.res[currency] = amount
+    protectedGame.tick(5)
     expect(protectedGame.state.life.unities).toBe(1); expect(protectedGame.state.life.ascensions).toBe(0)
     const rebuilding = new Game(deserialize(seed))
     rebuilding.state.flags['rebuild.u.ink'] = 100
