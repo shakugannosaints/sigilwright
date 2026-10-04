@@ -1,0 +1,10 @@
+21:46:02 [vite] (client) Re-optimizing dependencies because vite config has changed
+file:///D:/games/sigilwright/tools/audits/v3-state-audit.mjs:30
+      if (!row) throw new Error(`No observed diagnostic price ${id}:${this.researchLevel(id)}`)
+                      ^
+
+Error: No observed diagnostic price r.album.0.1:0
+    at Game.researchCost (file:///D:/games/sigilwright/tools/audits/v3-state-audit.mjs:30:23)
+    at file:///D:/games/sigilwright/tools/audits/v3-state-audit.mjs:54:31
+
+Node.js v24.15.0

@@ -8,6 +8,8 @@
 
 正在运行 `v3-cadence-training-l`：从 K 的实际无注资 126.575 小时检查点续作，保留全部已测价格，使用经过差分验证的新缓存和观察器。输出目录 `F:/temp/codex/sigilwright-v3/training-l`，日志 `run.log`。Node PID 3520，创建于 2026-10-04 20:15:44，工具会话 3580。开始恢复前核实进程与文件，不能对同标签重复启动。最终验收仍须全部无注资新档。
 
+2026-10-04 21:45 已在 138.075h 进入 VI。当前衔接进程为 PID 35056、工具会话 89469，输出 `F:/temp/codex/sigilwright-v3/fixed-pipeline-l-r2`；旧等待衔接已明确停止并保留 `fixed-pipeline-l`，没有重启训练。r2 记录已核阅的教程 meta／guide 变化，其他生产与内容差异仍会阻止编译。恢复前核实 `pipeline.json` 阶段及子进程，避免重复启动。实际入口解析／原生界面见 [VI 入口](vi-entry-l/README.md)，首次账单回代不是实际等待或完整章内节奏。
+
 J 已于第五章 113.0083 小时停止并归档，见 [被替代的训练](j-automatic-superseded/README.md)。前四章为 20.5 分钟／13.4／27.3417／31.475 小时。K 已加载 `899ecca` 的规则与策略，包含 `19b4e05` 自动归一共享账单和 `6438316` 缺省子阵反射语义；不削弱原投资或产出。
 
 L 启动变量：`SIM_PRICE_DESIGN=1`、`SIM_PRICE_SKIP=1`、`SIM_PRICE_SPAN=1`、`SIM_DT=30`、`SIM_HOURS=400`，START 为其目录 `start.txt`，MAP 为 `price-prefix.json`；没有 STEPS、TUNING 或 STOP。输入来源与 SHA 见 `input-manifest.json`。价格档位为 `1,16,24,24,48,24`。当前正式表仍是旧 II～V 的 42 项候选，未完成新 63 项编入。

@@ -1,0 +1,21 @@
+{
+  "boundary": "Unfunded VI entry from continuation training. Subsequent first quoted bill is evaluated on frozen earlier entry; not fixed fresh-save acceptance.",
+  "files": {
+    "start.txt": {
+      "bytes": 26390324,
+      "sha256": "f375b8272fb93f462b092be9193ddb42e1f071c1168efcfc086c538f9205a43d"
+    },
+    "prices.json": {
+      "bytes": 112507,
+      "sha256": "cf53d0e75e5e004dfb12c6f799463a8a7f763a77ad7951784bd5c1b470615420"
+    },
+    "prices-after-quote.json": {
+      "bytes": 112861,
+      "sha256": "62052ef90c3ce244fa66c0675114eba2e7d95218c60351a1ff24e5dccbd1eff4"
+    },
+    "audit-quoted-price.json": {
+      "bytes": 17841,
+      "sha256": "043856de656a9e45695157d360d187cfd6cdfba8c99cbc3643c73bbdc92aec62"
+    }
+  }
+}

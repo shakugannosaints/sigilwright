@@ -1,0 +1,16 @@
+{
+  "boundary": "Actual VI entry in continuation training, not fresh fixed acceptance.",
+  "at": "2026-10-04T13:46:01.365Z",
+  "inputs": {
+    "start.txt": {
+      "source": "F:/temp/codex/sigilwright-v3/training-l/v3-cadence-training-l-ward6-restored-entry.txt",
+      "bytes": 26390324,
+      "sha256": "f375b8272fb93f462b092be9193ddb42e1f071c1168efcfc086c538f9205a43d"
+    },
+    "prices.json": {
+      "source": "F:/temp/codex/sigilwright-v3/training-l/v3-cadence-training-l-price-map.json",
+      "bytes": 112507,
+      "sha256": "cf53d0e75e5e004dfb12c6f799463a8a7f763a77ad7951784bd5c1b470615420"
+    }
+  }
+}

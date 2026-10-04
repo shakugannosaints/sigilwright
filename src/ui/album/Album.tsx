@@ -28,7 +28,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
   )
 }
 
-export function Album() {
+export function Album({ onResearch = (id: string) => useUI.getState().focusCodex(id) }: { onResearch?: (id: string) => void } = {}) {
   useGameChange()
   const album = game.state.album
   const slots = BAL.ch6.album.slots
@@ -40,6 +40,15 @@ export function Album() {
   const [slot, setSlot] = useState(() => Array.from({ length: slots }, (_, i) => i).find(i => !albumSlot(album, i)) ?? 0)
   const task = GRADUATION_TASKS[slot]
   const taskName = (i: number) => t(GRADUATION_TASKS[i] ? `album.task.${GRADUATION_TASKS[i].id}` : 'album.task.free')
+  const nextStage = albumNextStage(game, slot)
+  const reviewResearch = task && slot >= game.state.legacyAlbumSlots ? R.research.get(`r.album.${slot}.${nextStage}`) : undefined
+  const missingResearch = reviewResearch?.requires.filter(id => !game.researchMaxed(id)) ?? []
+  const missingRecognition = reviewResearch?.requiresFlag && !game.state.flags[reviewResearch.requiresFlag]
+    ? reviewResearch.requiresFlag === 'album.first3' ? t('album.review.first3')
+      : t('album.review.previous', { name: taskName(Number(reviewResearch.requiresFlag.split('.')[1])),
+        stage: t(`album.stage.${reviewResearch.requiresFlag.split('.')[2]}`) }) : undefined
+  const queuedReview = reviewResearch && game.state.automation.queue.some(goal => goal.kind === 'research' && goal.id === reviewResearch.id)
+  const recognitions = Object.keys(game.state.flags).filter(id => /^album\.[0-6]\.[1-3]$/.test(id) && game.state.flags[id]).length
   const legacy = album.filter(e => e.slot === undefined)
   const summaries = useLibrarySummaries(game)
   const gens = game.state.designOrder.flatMap(id => {
@@ -82,7 +91,8 @@ export function Album() {
                 <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
                 <Icon name={GRADUATION_TASKS[i] ? R.rules.get(GRADUATION_TASKS[i].rules[0])?.icon ?? 'album' : 'album'} size={24} />
                 <span className="al-name serif">{taskName(i)}</span>
-                <span className="al-need mono">P ≥ {fmt(albumThreshold(i), nf)}</span>
+                {GRADUATION_TASKS[i] && <span className="chip">{t(`album.stage.${albumNextStage(game, i)}`)}</span>}
+                <span className="al-need mono">P ≥ {fmt(albumThreshold(i, albumNextStage(game, i)), nf)}</span>
                 {sealed && (
                   <Tip content={<TipBody title={t('album.slot.sealed')} body={t(i < 7 ? 'album.slot.research.help' : 'album.slot.free.help')} />}>
                     <span className="al-need mono"><Icon name={i < 7 ? 'codex' : 'album'} size={12} />{t(i < 7 ? 'album.slot.research' : 'album.slot.free')}</span>
@@ -116,18 +126,31 @@ export function Album() {
           </Tip>
           <div className="an-sub mono">{t('album.slots', { n: album.filter(e => e.slot !== undefined).length, max: openSlots })}</div>
           <div className={`an-sub ${endingReached(album) ? 'gold' : ''}`}>{t('album.goal', { n: graduationCount(album), max: GRADUATION_TASKS.length })}</div>
+          <div className="an-sub mono">{t('album.review.progress', { n: recognitions, max: GRADUATION_TASKS.length * 3 })}</div>
           {game.state.flags.ending && !endingReached(album) && <div className="an-sub gold">{t('album.legacy.ending')}</div>}
         </div>
 
         <div className="al-body scroll">
         <div className="al-assignment">
           <div className="serif">{String(slot + 1).padStart(2, '0')} · {taskName(slot)}</div>
-          <div className="an-sub mono">{t(`album.stage.${albumNextStage(game, slot)}`)} · P ≥ {fmt(albumThreshold(slot, albumNextStage(game, slot)), nf)}</div>
+          <div className="an-sub mono">{t(`album.stage.${nextStage}`)} · P ≥ {fmt(albumThreshold(slot, nextStage), nf)}</div>
           {task && <>
             <div className="an-sub"><GlossaryText>{t(`album.task.${task.id}.desc`)}</GlossaryText></div>
             <Help title={t('album.method.share')}>{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
             <div className="an-sub gold">{t('album.review.reward', { m: BAL.ch6.album.stageOutput, a: BAL.ch6.album.stageAether, s: BAL.ch6.album.stageSeal })}</div>
           </>}
+          {reviewResearch && !game.state.flags[`album.${slot}.${nextStage}`] && <div className="al-review-research">
+            <div className="an-sub mono">{t('album.review.research.progress', { name: t(reviewResearch.nameKey),
+              n: game.researchLevel(reviewResearch.id), max: reviewResearch.levels ?? 1 })}</div>
+            {missingResearch.length > 0 && <div className="an-sub">{t('album.review.research.before', { names: missingResearch.map(id => t(R.research.must(id).nameKey)).join('、') })}</div>}
+            {missingRecognition && <div className="an-sub">{missingRecognition}</div>}
+            <button className="btn sm" onClick={() => onResearch(reviewResearch.id)}>{t('album.review.research.view')}</button>
+            {game.hasGrant('automation.queue') && !game.researchMaxed(reviewResearch.id) && <button className="btn sm"
+              disabled={!game.researchReady(reviewResearch.id) || !!queuedReview}
+              onClick={() => game.enqueueGoal({ kind: 'research', id: reviewResearch.id, level: reviewResearch.levels ?? 1 })}>
+              {t(queuedReview ? 'album.review.research.queued' : 'album.review.research.queue')}
+            </button>}
+          </div>}
         </div>
         {opened ? (
           <div className="al-detail">
