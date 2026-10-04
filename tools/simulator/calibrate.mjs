@@ -395,6 +395,16 @@ try {
       recover(g, true)
       const chapterProjects = R.projects.all().filter(p => p.chapter === g.state.ward)
       const fraction = chapterProjects.reduce((sum, p) => sum + projectProgress(g, p).fraction, 0) / chapterProjects.length
+      // An entry can coincide with a real reset valley. Keep that raw entry,
+      // and separately preserve the first actually restored state for analytic
+      // funding checks. Never manufacture its resources or paid investments.
+      const restoredEntryKey = `${g.state.ward}:restored-entry`
+      if (!captures.has(restoredEntryKey) && g.recoveryInvestmentsReady()) {
+        captures.add(restoredEntryKey)
+        const file = `${label}-ward${g.state.ward}-restored-entry.txt`
+        writeFileSync(`${out}/${file}`, serialize(g.state))
+        frozenStates.push({ file, ward: g.state.ward, phase: 'restored-entry', fraction, hours: g.state.life.playTime / 3600 })
+      }
       for (const [phase, limit] of [['middle', .45], ['late', .85]]) {
         const key = `${g.state.ward}:${phase}`
         if (fraction >= limit && !captures.has(key) && g.recoveryInvestmentsReady()) {
