@@ -1,0 +1,13 @@
+{
+  "boundary": "Five-minute unfunded new-save metadata smoke, not full campaign acceptance",
+  "freshSave": true,
+  "inputFiles": {},
+  "priceMap": null,
+  "tuning": null,
+  "priceDesign": false,
+  "economyVersion": 3,
+  "hours": 0.08333333333333333,
+  "termination": "time_budget",
+  "ending": false,
+  "passed": true
+}
