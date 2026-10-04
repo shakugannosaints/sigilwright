@@ -21,10 +21,12 @@ describe('dense editor diagnostics', () => {
     // 146 equivalent isosceles outlines used different apex parameters. They
     // remain in the editable document but cannot produce duplicate rule hits.
     expect(a.shapesActive).toBe(547)
-    expect(a.total).toBeCloseTo(203.05121948494016, 8)
+    // Physical symmetry, all isosceles axes and mixed-tool concurrences now
+    // participate; core types and base values remain unchanged.
+    expect(a.total).toBeCloseTo(9692.745939152288, 8)
     const line = a.lines.find(l => l.rule === 'st.concur')!
-    expect(line.count).toBe(1259)
-    expect(line.points).toHaveLength(4703)
+    expect(line.count).toBe(1279)
+    expect(line.points).toHaveLength(5092)
     expect(new Set(line.points).size).toBe(line.points.length)
     expect(a.named.some(n => n.id === 'named.gauss')).toBe(false)
   }, 15000)

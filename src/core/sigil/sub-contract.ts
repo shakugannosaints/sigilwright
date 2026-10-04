@@ -1,4 +1,5 @@
 import { cloneDoc, resolveDoc } from './ops'
+import { R } from '../registry'
 import { identityRotationOrder } from './symmetry-policy'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from './types'
 
@@ -12,13 +13,23 @@ export function designIdentities(docs: Record<string, { doc: SigilDoc }>) {
     if (!d) return `missing:${id}`
     active.add(id)
     const parts = resolveDoc(cloneDoc(d)).shapes.filter(s => !s.guide).map(s => {
+      if (!R.primitives.must(s.prim).nested) {
+        // Keep economic tool identity; canonicalize its actual positioned ink.
+        const point = (p: { x: number; y: number }) => [Math.round(p.x * 1e9) / 1e9, Math.round(p.y * 1e9) / 1e9]
+        const curves = R.primitives.must(s.prim).geom(s.p).curves.map(c => {
+          if (c.t === 'circle') return JSON.stringify([c.t, point(c.c), Math.round(c.r * 1e9) / 1e9])
+          if (c.t === 'ray') { const length = Math.hypot(c.d.x, c.d.y); return JSON.stringify([c.t, point(c.o), point({ x: c.d.x / length, y: c.d.y / length })]) }
+          return JSON.stringify([c.t, [point(c.a), point(c.b)].sort((a, b) => a[0] - b[0] || a[1] - b[1])])
+        }).sort()
+        return JSON.stringify([s.prim, [...new Set(curves)]])
+      }
       const p: Record<string, number | string> = { ...s.p }
       if (s.prim === 'sub') p.did = visit(`d${p.did}`)
       const n = s.prim === 'sub' ? rotationOrder(s.p.did)
-        : ({ tri: 3, square: 4, pent: 5, hex: 6 } as Record<string, number>)[s.prim] ?? (s.prim === 'star' ? Number(p.n) : 1)
+        : 1
       if (typeof p.rot === 'number') {
         const period = Math.PI * 2 / n
-        p.rot = Math.round((((p.rot % period) + period) % period) * 1e9) / 1e9
+        p.rot = n === Infinity ? 0 : Math.round((((p.rot % period) + period) % period) * 1e9) / 1e9
       }
       return JSON.stringify([s.prim, Object.keys(p).sort().map(k => [k, p[k]])])
     }).sort()

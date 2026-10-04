@@ -1,3 +1,4 @@
+import { polygonFacts } from '../../core/geometry/facts'
 import { defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, nearV, sub } from '../../core/math/vec'
 import type { Features } from '../../core/sigil/types'
@@ -36,13 +37,13 @@ defineNamedSigil({
   bonusKey: 'named.bonus.global',
   bonus: [{ stat: 'output.mul', op: 'mul', value: 1.25, source: 'named.hexagram' }],
   detect(f: Features) {
-    const tris = f.active.filter(s => s.prim === 'tri')
+    const tris = f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3)
     for (let i = 0; i < tris.length; i++)
       for (let j = i + 1; j < tris.length; j++) {
         const a = tris[i].geom, b = tris[j].geom
         if (!nearV(a.center!, b.center!, f.tol) || Math.abs(a.radius! - b.radius!) > f.tol) continue
-        const ra = f.src.get(tris[i].id)!.p.rot
-        const rb = f.src.get(tris[j].id)!.p.rot
+        const ra = polygonFacts(a, f.tol)!.regular!.rot
+        const rb = polygonFacts(b, f.tol)!.regular!.rot
         if (!angleNear(ra + Math.PI / 3, rb, TAU / 3, Math.max(0.01, f.tol * 1.5))) continue
         const outer = f.circles.find(c => nearV(c.c, a.center!, f.tol) && Math.abs(c.r - a.radius!) <= f.tol)
         const inner = f.circles.find(c => nearV(c.c, a.center!, f.tol) && Math.abs(c.r - a.radius! / 2) <= f.tol)
@@ -95,15 +96,16 @@ defineNamedSigil({
   bonusKey: 'named.bonus.aether',
   bonus: [{ stat: 'aether.mul', op: 'mul', value: 2, source: 'named.golden' }],
   detect(f: Features) {
-    const pents = f.active.filter(s => s.prim === 'pent')
-    const stars = f.active.filter(s => s.prim === 'star' && f.src.get(s.id)!.p.n === 5 && f.src.get(s.id)!.p.k === 2)
+    const pents = f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 5)
+    const stars = f.active.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
     const tol = Math.max(0.01, f.tol * 1.5)
     const inner = Math.cos(TAU / 5) / Math.cos(Math.PI / 5)
     for (const o of pents) {
-      const po = f.src.get(o.id)!.p
-      const st = stars.find(s => { const p = f.src.get(s.id)!.p; return nearV(s.geom.center!, o.geom.center!, f.tol) && Math.abs(p.R - po.R) <= f.tol && angleNear(p.rot, po.rot, TAU / 5, tol) })
+      const po = polygonFacts(o.geom, f.tol)!
+      const R = po.circum!.r, rot = po.regular!.rot
+      const st = stars.find(s => nearV(s.geom.center!, po.circum!.c, f.tol) && Math.abs(s.geom.radius! - R) <= f.tol && angleNear(angleOf(sub(s.geom.vertices[0], s.geom.center!)), rot, TAU / 5, tol))
       if (!st) continue
-      const inn = pents.find(s => { const p = f.src.get(s.id)!.p; return s !== o && nearV(s.geom.center!, o.geom.center!, f.tol) && Math.abs(p.R - po.R * inner) <= f.tol && angleNear(p.rot, po.rot + Math.PI / 5, TAU / 5, tol) })
+      const inn = pents.find(s => { const p = polygonFacts(s.geom, f.tol)!; return s !== o && nearV(p.circum!.c, po.circum!.c, f.tol) && Math.abs(p.circum!.r - R * inner) <= f.tol && angleNear(p.regular!.rot, rot + Math.PI / 5, TAU / 5, tol) })
       if (inn) return [o.id, st.id, inn.id]
     }
     return null

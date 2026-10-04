@@ -1,3 +1,4 @@
+import { polygonFacts } from '../../core/geometry/facts'
 import { defineRule } from '../../core/registry'
 import { closestOnSegment, dist, inConvexPolygon, nearV } from '../../core/math/vec'
 import { BAL } from '../economy/balance'
@@ -12,7 +13,7 @@ let starglowWeight = 0
 export function starglowFactsUncached(f: Features): StarglowFact[] {
   const stars = f.active.filter(s => s.family === 'star' && s.geom.star)
     .map(s => ({ ids: [s.id], n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
-  const triangles = f.active.filter(s => s.prim === 'tri')
+  const triangles = f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3)
   for (let i = 0; i < triangles.length; i++) for (let j = i + 1; j < triangles.length; j++) {
     const a = triangles[i], b = triangles[j], c = a.geom.center!
     if (!nearV(c, b.geom.center!, f.tol)) continue
@@ -34,7 +35,7 @@ export function starglowFactsUncached(f: Features): StarglowFact[] {
 
 function starglowFacts(f: Features): StarglowFact[] {
   const key = JSON.stringify([f.tol, f.cores.map(c => [c.shapeIds, c.vertices]),
-    f.active.filter(s => s.prim === 'tri' || s.family === 'star').map(s => [s.id, s.prim, s.family, s.geom.center, s.geom.vertices, s.geom.star])])
+    f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3 || s.family === 'star').map(s => [s.id, s.prim, s.family, s.geom.center, s.geom.vertices, s.geom.star])])
   const cached = starglowCache.get(key)
   if (cached) { starglowCache.delete(key); starglowCache.set(key, cached); return cached }
   const facts = starglowFactsUncached(f)

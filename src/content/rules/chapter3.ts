@@ -1,5 +1,6 @@
+import { polygonFacts } from '../../core/geometry/facts'
 import { defineRule } from '../../core/registry'
-import { TAU, angleNear, dist } from '../../core/math/vec'
+import { dist } from '../../core/math/vec'
 import { nestFrameRotationOrder } from '../../core/sigil/symmetry-policy'
 import type { Core, ElementId, Features, RuleHit } from '../../core/sigil/types'
 import { ELEMENTS } from '../../core/sigil/types'
@@ -120,16 +121,12 @@ defineRule({
   params: ctx => ({ v: ctx.tune('st.pentad.mul', B.pentad.base) }),
   evaluate(f, ctx): RuleHit[] {
     const mul = ctx.tune('st.pentad.mul', B.pentad.base)
-    const stars = f.active.filter(s => s.prim === 'star' && f.src.get(s.id)!.p.n === 5 && f.src.get(s.id)!.p.k === 2)
+    const stars = f.active.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
     const hits: RuleHit[] = []
     for (const k of f.cores) {
-      if (k.rule !== 'core.pent' || k.kind !== 'polygon') continue
-      const kp = f.src.get(k.shapeIds[0])?.p
-      if (!kp) continue
-      const st = stars.find(s => {
-        const p = f.src.get(s.id)!.p
-        return dist(s.geom.center!, k.center) <= f.tol && Math.abs(p.R - kp.R) <= f.tol && angleNear(p.rot, kp.rot, TAU / 5, Math.max(0.01, f.tol * 1.5))
-      })
+      const source = f.byId.get(k.shapeIds[0])
+      if (k.kind !== 'polygon' || !source || polygonFacts(source.geom, f.tol)?.regular?.n !== 5) continue
+      const st = stars.find(s => k.vertices.every(v => s.geom.vertices.some(w => dist(v, w) <= f.tol)))
       if (st) hits.push({ core: k.id, mul, highlight: [...k.shapeIds, st.id] })
     }
     return hits

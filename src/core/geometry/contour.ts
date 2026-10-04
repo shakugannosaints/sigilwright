@@ -55,3 +55,16 @@ export function sameContour(a: Contour, b: Contour, tol: number): boolean {
   if (a.bounds.some((v,i)=>Number.isFinite(v) && Number.isFinite(b.bounds[i]) && Math.abs(v-b.bounds[i])>tol)) return false
   return a.curves.every(c=>covered(c,b.curves,tol)) && b.curves.every(c=>covered(c,a.curves,tol))
 }
+
+/** A geometry-only view may merge repeated ink without altering source tools/cores.
+ * Opaque/nested components (no contour) retain their own identity and boundaries. */
+export function distinctInk<T>(items: readonly T[], ink: (item: T) => Contour | undefined): T[] {
+  const known: Contour[] = [], result: T[] = []
+  for (const item of items) {
+    const value = ink(item)
+    if (value && known.some(previous => sameContour(previous, value, INK_EPS))) continue
+    if (value) known.push(value)
+    result.push(item)
+  }
+  return result
+}

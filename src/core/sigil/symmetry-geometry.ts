@@ -1,5 +1,6 @@
 import { R } from '../registry'
-import { contour, sameContour, INK_EPS, type Contour } from '../geometry/contour'
+import { contour, distinctInk, sameContour, type Contour } from '../geometry/contour'
+import { polygonFacts } from '../geometry/facts'
 import { EPS, TAU, angleNear, angleOf, len, modAngle, near, nearV } from '../math/vec'
 import { rotationalOrder } from './symmetry'
 import { xfReflect, xfRotate } from './xf'
@@ -8,6 +9,8 @@ import type { AnalyzeContext, Params, ShapeDef, ShapeGeom, SymmetryGeometry, Sym
 const TOL = EPS * 2
 const geoms = new WeakMap<SymmetryShape, ShapeGeom>()
 const ink = new WeakMap<SymmetryShape, Contour>()
+const extents = new WeakMap<SymmetryShape, number>()
+const classes = new WeakMap<SymmetryShape, string>()
 const physical = (s: SymmetryShape) => {
   let value=ink.get(s)
   if (!value) { value=contour(geom(s).curves); ink.set(s,value) }
@@ -15,7 +18,7 @@ const physical = (s: SymmetryShape) => {
 }
 const comparisons = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, Map<string, boolean>>>()
 const reflections = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, number[]>>()
-const symmetryFacts = new Map<string, { order: number; axis?: number }>()
+const symmetryFacts = new Map<string, { order: number; axis?: number; retained: number[] }>()
 let symmetryWeight = 0
 
 /** Serialize the resolved DAG, preserving unresolved identities and aliased bodies.
@@ -40,11 +43,11 @@ const geom = (s: SymmetryShape) => {
 
 /** Match whole references, preserving component boundaries and using each child only once. */
 function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, mirror: boolean, tol: number, transformedInk: () => Contour): boolean {
-  if (a.prim !== b.prim) return false
-  if (a.prim !== 'sub') {
+  if (a.prim !== 'sub' && b.prim !== 'sub') {
     const def=R.primitives.must(a.prim)
-    return def.same(p,b.p,tol) || !def.nested && sameContour(transformedInk(),physical(b),Math.min(tol,INK_EPS))
+    return a.prim === b.prim && def.same(p,b.p,tol) || !def.nested && !R.primitives.must(b.prim).nested && sameContour(transformedInk(),physical(b),tol)
   }
+  if (a.prim !== b.prim) return false
   if (!nearV({ x: p.cx, y: p.cy }, { x: b.p.cx, y: b.p.cy }, tol) || !near(p.r, b.p.r, tol)) return false
   if (!a.child || !b.child) return false
   // In the target reference's local coordinates the relative transform is still
@@ -67,7 +70,7 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
   const cached = memo.get(key)
   if (cached !== undefined) return cached
   const groups = new Map<string, number[]>()
-  b.shapes.forEach((s, i) => { const group = groups.get(s.prim) ?? []; group.push(i); groups.set(s.prim, group) })
+  b.shapes.forEach((s, i) => { const key = matchClass(s), group = groups.get(key) ?? []; group.push(i); groups.set(key, group) })
   const owners = new Map<number, number>()
   const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
   const transformed = new Map<number, Params>()
@@ -75,7 +78,9 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
   const assign = (i: number, visited: Set<number>): boolean => {
     let p = transformed.get(i)
     if (!p) { p = R.primitives.must(a.shapes[i].prim).transform(a.shapes[i].p, xf); transformed.set(i, p) }
-    for (const j of groups.get(a.shapes[i].prim) ?? []) {
+    for (const j of groups.get(matchClass(a.shapes[i])) ?? []) {
+      const sourceExtent = radialExtent(a.shapes[i]), targetExtent = radialExtent(b.shapes[j])
+      if (sourceExtent !== targetExtent && Math.abs(sourceExtent - targetExtent) > tol * 4) continue
       if (visited.has(j) || !itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol, () => {
         let value=transformedInk.get(i)
         if (!value) { value=contour(R.primitives.must(a.shapes[i].prim).geom(p!).curves); transformedInk.set(i,value) }
@@ -102,16 +107,48 @@ function divisors(n: number): number[] {
   return result
 }
 
+// Analytic curve kinds narrow candidates without introducing tool identity.
+function matchClass(s: SymmetryShape): string {
+  let value = classes.get(s)
+  if (value === undefined) {
+    const polygon = R.primitives.must(s.prim).nested ? undefined : polygonFacts(geom(s))
+    value = R.primitives.must(s.prim).nested ? s.prim : polygon ? `polygon:${polygon.vertices.length}`
+      : [...new Set(geom(s).curves.map(c => c.t))].sort().join(',')
+    classes.set(s, value)
+  }
+  return value
+}
+
+/** Maximum distance of the actual ink from the origin is invariant under rotation.
+ * Unlike tool-side radius/center metadata it is comparable across representations. */
+function radialExtent(s: SymmetryShape): number {
+  let value = extents.get(s)
+  if (value === undefined) {
+    value = Math.max(...geom(s).curves.map(c => c.t === 'ray' ? Infinity
+      : c.t === 'circle' ? len(c.c) + c.r : Math.max(len(c.a), len(c.b))))
+    extents.set(s, value)
+  }
+  return value
+}
+
+function continuous(s: SymmetryShape): boolean {
+  if (s.prim === 'sub') return !!geom(s).center && len(geom(s).center!) <= TOL && s.child?.order === Infinity
+  const curves = geom(s).curves
+  return curves.length > 0 && curves.every(c => c.t === 'circle' && len(c.c) <= TOL)
+}
+
 /** A finite component orbit bounds the group's order, independent of progression caps. */
 function rotationCandidates(body: SymmetryGeometry): number[] | undefined {
   let best: Set<number> | undefined
   for (const s of body.shapes) {
     const g = geom(s), off = !!g.center && len(g.center) > TOL
-    const continuous = !off && (s.prim === 'circle' || s.prim === 'sub' && s.child?.order === Infinity)
-    if (continuous) continue
-    const count = body.shapes.filter(t => t.prim === s.prim && (!off || !!geom(t).center && len(geom(t).center!) > TOL)).length
+    if (continuous(s)) continue
+    const radius = radialExtent(s)
+    const count = body.shapes.filter(t => matchClass(t) === matchClass(s)
+      && (radialExtent(t) === radius || Math.abs(radialExtent(t) - radius) <= TOL * 2)
+      && (!off || !!geom(t).center && len(geom(t).center!) > TOL)).length
     const own = off ? 1 : s.prim === 'sub' ? s.child?.order ?? 1
-      : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, g.sides ?? g.curve?.n ?? 1))
+      : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, polygonFacts(g)?.vertices.length ?? g.sides ?? g.curve?.n ?? 1))
     const candidates = new Set<number>()
     // After L turns an instance returns to itself: n must divide L × ownOrder.
     for (let l = 1; l <= count; l++) for (const n of divisors(l * own)) if (n >= 2) candidates.add(n)
@@ -131,19 +168,18 @@ function reflectionAngles(a: SymmetryGeometry, b: SymmetryGeometry): number[] {
   const candidates = new Set<number>()
   for (const s of a.shapes) {
     const g = geom(s)
-    if (s.prim === 'circle' && g.center && len(g.center) <= TOL) continue
-    if (s.prim === 'sub' && g.center && len(g.center) <= TOL && s.child?.order === Infinity) continue
-    for (const t of b.shapes.filter(t => t.prim === s.prim)) {
+    if (continuous(s)) continue
+    for (const t of b.shapes.filter(t => matchClass(t) === matchClass(s))) {
       const h = geom(t)
       if (g.center && len(g.center) > TOL && h.center && len(h.center) > TOL) {
         candidates.add(modAngle(angleOf(g.center) + angleOf(h.center)))
       } else if (s.prim === 'sub' && s.child && t.child) {
         for (const angle of reflectionAngles(s.child, t.child)) candidates.add(modAngle(angle + s.p.rot + t.p.rot))
       } else if (g.family === 'ray') {
-        candidates.add(modAngle(s.p.a + t.p.a))
-      } else if (typeof s.p.rot === 'number' && (g.sides || g.curve)) {
-        const n = g.sides ?? g.curve?.n ?? 1
-        for (let j = 0; j < n; j++) candidates.add(modAngle(s.p.rot + t.p.rot + j * TAU / n))
+        const source = g.curves.find(c => c.t === 'ray'), target = h.curves.find(c => c.t === 'ray')
+        if (source?.t === 'ray' && target?.t === 'ray') candidates.add(modAngle(angleOf(source.d) + angleOf(target.d)))
+      } else if (g.curve && h.curve) {
+        for (let j = 0; j < g.curve.n; j++) candidates.add(modAngle(g.curve.rot + h.curve.rot + j * TAU / g.curve.n))
       } else {
         const p = g.vertices.find(p => len(p) > TOL)
         if (p) for (const q of h.vertices) if (len(q) > TOL) candidates.add(modAngle(angleOf(p) + angleOf(q)))
@@ -190,13 +226,16 @@ function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'su
   const facts = cached ? symmetryFacts.get(key) : undefined
   if (facts) {
     symmetryFacts.delete(key); symmetryFacts.set(key, facts)
+    body.shapes = facts.retained.map(i => body.shapes[i])
     body.order = facts.order; body.axis = facts.axis; return body
   }
+  const original = body.shapes
+  body.shapes = distinctInk(original, s => R.primitives.must(s.prim).nested ? undefined : physical(s))
   body.order = geometryRotationOrder(body)
   body.axis = reflectionAngles(body, body)[0]
   if (body.axis !== undefined) body.axis /= 2
   if (cached) {
-    symmetryFacts.set(key, { order: body.order, axis: body.axis }); symmetryWeight += key.length * 2
+    symmetryFacts.set(key, { order: body.order, axis: body.axis, retained: body.shapes.map(s => original.indexOf(s)) }); symmetryWeight += key.length * 2
     while (symmetryFacts.size > 1 && (symmetryFacts.size > 2048 || symmetryWeight > 16 * 1024 * 1024)) {
       const first = symmetryFacts.keys().next().value!
       symmetryWeight -= first.length * 2; symmetryFacts.delete(first)

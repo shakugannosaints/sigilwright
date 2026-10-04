@@ -1,12 +1,13 @@
+import { polygonFacts } from '../../core/geometry/facts'
 import { defineRule } from '../../core/registry'
 import { EPS, TAU, angleOf, dist, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
 import type { Core, ElementId, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 
 export function polygonCore(s: FeatureShape, rule: string, element: ElementId, base: number): Core {
-  const g = s.geom
+  const g = s.geom, circle = polygonFacts(g)?.circum
   return {
-    id: `core:${s.id}`, kind: 'polygon', rule, element, base, shapeIds: [s.id], center: g.center!, vertices: g.vertices,
-    edges: g.curves.map(c => (c.t === 'seg' ? [c.a, c.b] : [g.center!, g.center!]) as [V2, V2]), circumR: g.radius ?? 0, sides: g.sides ?? 0,
+    id: `core:${s.id}`, kind: 'polygon', rule, element, base, shapeIds: [s.id], center: circle?.c ?? g.center!, vertices: g.vertices,
+    edges: g.curves.map(c => (c.t === 'seg' ? [c.a, c.b] : [g.center!, g.center!]) as [V2, V2]), circumR: circle?.r ?? g.radius ?? 0, sides: g.sides ?? 0,
   }
 }
 

@@ -1,3 +1,4 @@
+import { polygonFacts } from '../../core/geometry/facts'
 import { defineNamedSigil, defineRule } from '../../core/registry'
 import { polar, type V2 } from '../../core/math/vec'
 import type { Features, FeatureShape, RuleHit } from '../../core/sigil/types'
@@ -9,7 +10,7 @@ import { inPolygon } from '../primitives/curves'
 const TIER = 6
 const C6 = () => BAL.ch6
 
-const itris = (f: Features) => f.active.filter(s => s.prim === 'itri')
+const itris = (f: Features) => f.active.filter(s => (polygonFacts(s.geom, f.tol)?.axes.length ?? 0) > 0)
 
 /** Per triangle: the crossing points where edges of three or more distinct triangles meet. */
 export function concurrences(f: Features): { points: V2[]; per: Map<string, number> } {
@@ -30,18 +31,17 @@ interface Axis { dir: V2; apex: V2; members: { s: FeatureShape; up: boolean }[] 
 export function axes(f: Features): Axis[] {
   const tol = Math.max(f.tol, 1e-3) * 2
   const out: Axis[] = []
-  for (const s of itris(f)) {
-    const p = f.src.get(s.id)!.p
-    const dir = polar(1, p.rot)
-    const apex = { x: p.ax, y: p.ay }
+  for (const s of itris(f)) for (const axis of polygonFacts(s.geom, f.tol)!.axes) {
+    const dir = polar(1, axis.rot)
+    const apex = axis.A
     const g = out.find(a => {
       const cross = a.dir.x * dir.y - a.dir.y * dir.x
       if (Math.abs(cross) > 0.01) return false
       const v = { x: apex.x - a.apex.x, y: apex.y - a.apex.y }
       return Math.abs(v.x * a.dir.y - v.y * a.dir.x) <= tol
     })
-    if (g) g.members.push({ s, up: g.dir.x * dir.x + g.dir.y * dir.y > 0 })
-    else out.push({ dir, apex, members: [{ s, up: true }] })
+    if (g && !g.members.some(m => m.s.id === s.id)) g.members.push({ s, up: g.dir.x * dir.x + g.dir.y * dir.y > 0 })
+    else if (!g) out.push({ dir, apex, members: [{ s, up: true }] })
   }
   return out
 }
@@ -52,7 +52,7 @@ defineRule({
   params: ctx => ({ v: ctx.tune('core.itri.v', C6().itriBase) }),
   evaluate(f, ctx): RuleHit[] {
     const v = ctx.tune('core.itri.v', C6().itriBase)
-    return itris(f).map(s => ({ newCore: polygonCore(s, 'core.itri', 'fire', v), highlight: [s.id], value: v }))
+    return f.active.filter(s => s.prim === 'itri').map(s => ({ newCore: polygonCore(s, 'core.itri', 'fire', v), highlight: [s.id], value: v }))
   },
 })
 
@@ -80,10 +80,17 @@ defineRule({
   evaluate(f, ctx): RuleHit[] {
     const per = ctx.tune('st.coaxis.per', C6().coaxis)
     const hits: RuleHit[] = []
+    const seen = new Set<string>()
     for (const a of axes(f)) {
       const u = a.members.filter(m => m.up).length
       const pairs = Math.min(u, a.members.length - u)
       if (pairs < 1) continue
+      // Several genuine axes can describe the same opposing group (e.g. regular
+      // triangles). Count that relation once, independently of its representation.
+      const key = JSON.stringify([a.members.filter(m => m.up).map(m => m.s.id).sort(),
+        a.members.filter(m => !m.up).map(m => m.s.id).sort()].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))))
+      if (seen.has(key)) continue
+      seen.add(key)
       const ids = new Set(a.members.map(m => m.s.id))
       const m = 1 + per * pairs
       for (const k of f.cores) if (k.shapeIds.some(id => ids.has(id))) hits.push({ core: k.id, mul: m, count: pairs, value: m, highlight: [...ids] })

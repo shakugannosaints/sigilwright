@@ -1,8 +1,5 @@
-import { R } from '../registry'
-import { angleNear, TAU } from '../math/vec'
 import { geometryRotationOrder, symmetryGeometry } from './symmetry-geometry'
-import { rotationalOrder } from './symmetry'
-import type { Features, ShapeDef } from './types'
+import type { Features, ShapeDef, SubInfo } from './types'
 
 type GlobalFeatures = Pick<Features, 'src' | 'ctx' | 'geometry'>
 type FrameFeatures = Pick<Features, 'src' | 'geometry'>
@@ -28,17 +25,18 @@ export function nestFrameRotationOrder(f: FrameFeatures): number {
 
 /**
  * Identity uses resolved, non-guide definitions supplied by its caller, regardless
- * of activity, rule mastery or reward cap. Its fixed search bound remains 24.
+ * of activity, rule mastery or reward cap. It shares the uncapped geometry engine.
  * Equivalent child contents compare with their own recursive rotation period.
  */
 export function identityRotationOrder(
   shapes: ShapeDef[], identity: (did: number) => string, childOrder: (did: number) => number,
 ): number {
-  return rotationalOrder(shapes, 24, (prim, a, b, tol) => {
-    const def = R.primitives.must(prim)
-    if (prim !== 'sub') return def.same(a, b, tol)
-    return identity(a.did) === identity(b.did)
-      && def.same({ ...a, did: 0, rot: 0 }, { ...b, did: 0, rot: 0 }, tol)
-      && angleNear(a.rot ?? 0, b.rot ?? 0, TAU / childOrder(a.did), tol)
-  })
+  const tokens = new Map<string, number>()
+  return symmetryGeometry(shapes, { sub: did => {
+    const key = identity(did), token = tokens.get(key) ?? tokens.size
+    tokens.set(key, token)
+    const order = childOrder(did)
+    return { output: {} as SubInfo['output'], total: 0, load: 0, sym: order,
+      geometry: { shapes: [], order, opaque: token } }
+  } }).order
 }

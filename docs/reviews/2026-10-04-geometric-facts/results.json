@@ -1,0 +1,3393 @@
+[
+  {
+    "version": "c07c559 geometry with current economy",
+    "rows": [
+      {
+        "path": "D:/downloads/很卡法阵.txt",
+        "shapes": 755,
+        "active": 547,
+        "ms": 2260.2133,
+        "cachedMs": 72.98509999999987,
+        "P": 203.05121948494016,
+        "polygonBases": [
+          [
+            "core:s81",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s82",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s293",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s295",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s561",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s562",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s563",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s564",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s565",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s566",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s567",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s568",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s741",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s742",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s743",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s744",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s745",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s746",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s747",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s748",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s5",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s6",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s8",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s9",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s23",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s24",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s63",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s64",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s65",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s66",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s67",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s68",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s75",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s76",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s78",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s79",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s86",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s87",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s173",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s175",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s182",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s184",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s191",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s193",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s257",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s259",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s260",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s262",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s263",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s265",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s275",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s277",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s284",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s286",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s307",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s310",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s425",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s426",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s427",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s428",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s429",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s430",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s431",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s432",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s437",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s438",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s439",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s440",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s441",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s442",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s443",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s444",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s449",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s450",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s451",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s452",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s453",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s454",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s455",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s456",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s513",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s514",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s515",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s516",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s517",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s518",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s519",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s520",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s521",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s522",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s523",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s524",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s525",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s526",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s527",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s528",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s529",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s530",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s531",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s532",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s533",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s534",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s535",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s536",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s537",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s538",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s539",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s540",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s541",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s542",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s543",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s544",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s549",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s550",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s551",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s552",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s553",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s554",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s555",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s556",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s577",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s579",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s580",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s583",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s584",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s585",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s586",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s588",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s589",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s590",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s596",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s598",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s603",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s605",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s610",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s611",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s612",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s615",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s618",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s621",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s622",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s623",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s642",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s643",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s650",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s651",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s673",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s674",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s675",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s676",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s677",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s678",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s679",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s680",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s681",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s682",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s683",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s684",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s685",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s686",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s687",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s688",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s689",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s690",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s691",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s692",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s693",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s694",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s695",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s696",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s701",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s702",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s703",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s704",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s705",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s706",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s707",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s708",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s709",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s710",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s711",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s712",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s713",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s714",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s715",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s716",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s717",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s718",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s719",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s720",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s721",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s722",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s723",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s724",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s725",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s726",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s727",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s728",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s729",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s730",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s731",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s732",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s733",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s734",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s735",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s736",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s737",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s738",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s739",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s740",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s757",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s759",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s760",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s761",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s763",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s764",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s765",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s766",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s768",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s769",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s771",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s772",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s778",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s780",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s786",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s790",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s796",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s799",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s803",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s822",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s823",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s826",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s827",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s832",
+            "core.itri",
+            0.1
+          ]
+        ],
+        "rules": [
+          {
+            "rule": "core.tri",
+            "count": 20,
+            "points": 0
+          },
+          {
+            "rule": "core.itri",
+            "count": 214,
+            "points": 0
+          },
+          {
+            "rule": "core.interstice",
+            "count": 1045,
+            "points": 3706
+          },
+          {
+            "rule": "st.circum",
+            "count": 145,
+            "mul": 5,
+            "points": 0
+          },
+          {
+            "rule": "st.incircle",
+            "count": 125,
+            "mul": 1.5499999999999998,
+            "points": 0
+          },
+          {
+            "rule": "st.echo",
+            "count": 115,
+            "mul": 1.3655680000000001,
+            "points": 0
+          },
+          {
+            "rule": "st.starglow",
+            "count": 1032,
+            "mul": 1.9000000000000001,
+            "points": 0
+          },
+          {
+            "rule": "st.chain",
+            "count": 151,
+            "mul": 1.6900000000000002,
+            "points": 0
+          },
+          {
+            "rule": "st.harmony",
+            "count": 361,
+            "mul": 2.05,
+            "points": 0
+          },
+          {
+            "rule": "st.stream",
+            "count": 1279,
+            "mul": 1.002159739201304,
+            "points": 0
+          },
+          {
+            "rule": "st.concur",
+            "count": 1259,
+            "mul": 53.199999999999996,
+            "points": 4703
+          },
+          {
+            "rule": "st.coaxis",
+            "count": 1461,
+            "mul": 3.0999999999999996,
+            "points": 0
+          },
+          {
+            "rule": "gl.junction",
+            "count": 25,
+            "mul": 1.5,
+            "points": 5807
+          },
+          {
+            "rule": "gl.lead",
+            "count": 240,
+            "mul": 14.2,
+            "points": 0
+          },
+          {
+            "rule": "gl.concord",
+            "count": 9,
+            "mul": 1.7000000000000002,
+            "points": 0
+          },
+          {
+            "rule": "ld.anchor",
+            "count": 547,
+            "mul": 0.88,
+            "points": 1125
+          }
+        ],
+        "ruleTimes": [
+          {
+            "rule": "core.tri",
+            "ms": 0.23390000000017608,
+            "hits": 20
+          },
+          {
+            "rule": "core.square",
+            "ms": 0.025200000000040745,
+            "hits": 0
+          },
+          {
+            "rule": "core.hex",
+            "ms": 0.016100000000051296,
+            "hits": 0
+          },
+          {
+            "rule": "core.spokes",
+            "ms": 0.2016000000000986,
+            "hits": 0
+          },
+          {
+            "rule": "core.pent",
+            "ms": 0.06540000000018154,
+            "hits": 0
+          },
+          {
+            "rule": "core.sub",
+            "ms": 0.10130000000003747,
+            "hits": 0
+          },
+          {
+            "rule": "core.itri",
+            "ms": 0.3263999999999214,
+            "hits": 214
+          },
+          {
+            "rule": "core.interstice",
+            "ms": 1349.3335,
+            "hits": 1045
+          },
+          {
+            "rule": "st.circum",
+            "ms": 1.1911000000000058,
+            "hits": 145
+          },
+          {
+            "rule": "st.incircle",
+            "ms": 0.7826999999997497,
+            "hits": 125
+          },
+          {
+            "rule": "st.echo",
+            "ms": 1.3536999999996624,
+            "hits": 115
+          },
+          {
+            "rule": "st.vesica",
+            "ms": 0.24440000000004147,
+            "hits": 0
+          },
+          {
+            "rule": "st.starglow",
+            "ms": 16.723999999999705,
+            "hits": 1032
+          },
+          {
+            "rule": "st.chamber",
+            "ms": 1.1223999999997432,
+            "hits": 0
+          },
+          {
+            "rule": "st.chain",
+            "ms": 4.456100000000333,
+            "hits": 151
+          },
+          {
+            "rule": "st.harmony",
+            "ms": 15.000100000000202,
+            "hits": 361
+          },
+          {
+            "rule": "st.pentad",
+            "ms": 0.3852000000001681,
+            "hits": 0
+          },
+          {
+            "rule": "st.nest",
+            "ms": 0.10739999999987049,
+            "hits": 0
+          },
+          {
+            "rule": "st.stream",
+            "ms": 19.95829999999978,
+            "hits": 1279
+          },
+          {
+            "rule": "st.width",
+            "ms": 1.9726999999998043,
+            "hits": 0
+          },
+          {
+            "rule": "st.petal",
+            "ms": 0.20939999999973224,
+            "hits": 0
+          },
+          {
+            "rule": "st.lock",
+            "ms": 5.2598000000002685,
+            "hits": 0
+          },
+          {
+            "rule": "st.growth",
+            "ms": 0.37370000000009895,
+            "hits": 0
+          },
+          {
+            "rule": "st.concur",
+            "ms": 5.708799999999883,
+            "hits": 1259
+          },
+          {
+            "rule": "st.coaxis",
+            "ms": 5.648200000000088,
+            "hits": 1461
+          },
+          {
+            "rule": "st.bindu",
+            "ms": 0.2984999999998763,
+            "hits": 0
+          },
+          {
+            "rule": "gl.rotation",
+            "ms": 0.08330000000023574,
+            "hits": 0
+          },
+          {
+            "rule": "gl.mirror",
+            "ms": 0.049100000000180444,
+            "hits": 0
+          },
+          {
+            "rule": "gl.junction",
+            "ms": 2.515100000000075,
+            "hits": 1
+          },
+          {
+            "rule": "gl.lead",
+            "ms": 0.18759999999974752,
+            "hits": 1
+          },
+          {
+            "rule": "gl.concord",
+            "ms": 0.08989999999994325,
+            "hits": 1
+          },
+          {
+            "rule": "ld.anchor",
+            "ms": 93.02579999999989,
+            "hits": 547
+          },
+          {
+            "rule": "ld.settle",
+            "ms": 0.016599999999925785,
+            "hits": 0
+          }
+        ]
+      },
+      {
+        "path": "D:/downloads/很卡法阵2.txt",
+        "shapes": 342,
+        "active": 266,
+        "ms": 185.33039999999983,
+        "cachedMs": 4.748399999999947,
+        "P": 0.11850771469173667,
+        "polygonBases": [
+          [
+            "core:s3091",
+            "core.square",
+            0.08
+          ],
+          [
+            "core:s3092",
+            "core.square",
+            0.08
+          ]
+        ],
+        "rules": [
+          {
+            "rule": "core.square",
+            "count": 2,
+            "points": 0
+          },
+          {
+            "rule": "st.echo",
+            "count": 2,
+            "mul": 1.4129456128,
+            "points": 0
+          },
+          {
+            "rule": "st.starglow",
+            "count": 2,
+            "mul": 2.2,
+            "points": 0
+          },
+          {
+            "rule": "st.stream",
+            "count": 2,
+            "mul": 2.325,
+            "points": 0
+          },
+          {
+            "rule": "gl.rotation",
+            "mul": 2.6100000000000003,
+            "points": 0
+          },
+          {
+            "rule": "gl.mirror",
+            "mul": 1.2,
+            "points": 0
+          },
+          {
+            "rule": "gl.junction",
+            "count": 16,
+            "mul": 1.32,
+            "points": 16
+          },
+          {
+            "rule": "gl.lead",
+            "count": 116,
+            "mul": 7.38,
+            "points": 0
+          },
+          {
+            "rule": "gl.concord",
+            "count": 3,
+            "mul": 1.1,
+            "points": 0
+          },
+          {
+            "rule": "ld.anchor",
+            "count": 257,
+            "mul": 0.88,
+            "points": 272
+          }
+        ],
+        "ruleTimes": [
+          {
+            "rule": "core.tri",
+            "ms": 0.09269999999969514,
+            "hits": 0
+          },
+          {
+            "rule": "core.square",
+            "ms": 0.020300000000133878,
+            "hits": 2
+          },
+          {
+            "rule": "core.hex",
+            "ms": 0.015199999999822467,
+            "hits": 0
+          },
+          {
+            "rule": "core.spokes",
+            "ms": 0.0181999999999789,
+            "hits": 0
+          },
+          {
+            "rule": "core.pent",
+            "ms": 0.012300000000323053,
+            "hits": 0
+          },
+          {
+            "rule": "core.sub",
+            "ms": 0.05639999999993961,
+            "hits": 0
+          },
+          {
+            "rule": "core.itri",
+            "ms": 0.018699999999626016,
+            "hits": 0
+          },
+          {
+            "rule": "core.interstice",
+            "ms": 9.561400000000049,
+            "hits": 0
+          },
+          {
+            "rule": "st.circum",
+            "ms": 0.04919999999992797,
+            "hits": 0
+          },
+          {
+            "rule": "st.incircle",
+            "ms": 0.037700000000313594,
+            "hits": 0
+          },
+          {
+            "rule": "st.echo",
+            "ms": 0.07990000000017972,
+            "hits": 2
+          },
+          {
+            "rule": "st.vesica",
+            "ms": 0.15289999999959036,
+            "hits": 0
+          },
+          {
+            "rule": "st.starglow",
+            "ms": 0.18039999999973588,
+            "hits": 2
+          },
+          {
+            "rule": "st.chamber",
+            "ms": 0.03999999999996362,
+            "hits": 0
+          },
+          {
+            "rule": "st.chain",
+            "ms": 0.036300000000210275,
+            "hits": 0
+          },
+          {
+            "rule": "st.harmony",
+            "ms": 0.18429999999989377,
+            "hits": 0
+          },
+          {
+            "rule": "st.pentad",
+            "ms": 0.07709999999997308,
+            "hits": 0
+          },
+          {
+            "rule": "st.nest",
+            "ms": 0.001900000000205182,
+            "hits": 0
+          },
+          {
+            "rule": "st.stream",
+            "ms": 0.10429999999996653,
+            "hits": 2
+          },
+          {
+            "rule": "st.width",
+            "ms": 0.007399999999961437,
+            "hits": 0
+          },
+          {
+            "rule": "st.petal",
+            "ms": 0.013100000000122236,
+            "hits": 0
+          },
+          {
+            "rule": "st.lock",
+            "ms": 0.04629999999997381,
+            "hits": 0
+          },
+          {
+            "rule": "st.growth",
+            "ms": 0.013100000000122236,
+            "hits": 0
+          },
+          {
+            "rule": "st.concur",
+            "ms": 0.18249999999989086,
+            "hits": 0
+          },
+          {
+            "rule": "st.coaxis",
+            "ms": 0.04390000000012151,
+            "hits": 0
+          },
+          {
+            "rule": "st.bindu",
+            "ms": 0.0014999999998508429,
+            "hits": 0
+          },
+          {
+            "rule": "gl.rotation",
+            "ms": 0.0957999999995991,
+            "hits": 1
+          },
+          {
+            "rule": "gl.mirror",
+            "ms": 0.02970000000004802,
+            "hits": 1
+          },
+          {
+            "rule": "gl.junction",
+            "ms": 0.02260000000023865,
+            "hits": 1
+          },
+          {
+            "rule": "gl.lead",
+            "ms": 0.125,
+            "hits": 1
+          },
+          {
+            "rule": "gl.concord",
+            "ms": 0.015499999999974534,
+            "hits": 1
+          },
+          {
+            "rule": "ld.anchor",
+            "ms": 2.3198999999999614,
+            "hits": 257
+          },
+          {
+            "rule": "ld.settle",
+            "ms": 0.0016999999998006388,
+            "hits": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "candidate geometry with current economy",
+    "rows": [
+      {
+        "path": "D:/downloads/很卡法阵.txt",
+        "shapes": 755,
+        "active": 547,
+        "ms": 3560.2391,
+        "cachedMs": 80.55259999999998,
+        "P": 9692.745939152288,
+        "polygonBases": [
+          [
+            "core:s81",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s82",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s293",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s295",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s561",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s562",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s563",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s564",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s565",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s566",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s567",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s568",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s741",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s742",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s743",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s744",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s745",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s746",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s747",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s748",
+            "core.tri",
+            0.1
+          ],
+          [
+            "core:s5",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s6",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s8",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s9",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s23",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s24",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s63",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s64",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s65",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s66",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s67",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s68",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s75",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s76",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s78",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s79",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s86",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s87",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s173",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s175",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s182",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s184",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s191",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s193",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s257",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s259",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s260",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s262",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s263",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s265",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s275",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s277",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s284",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s286",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s307",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s310",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s425",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s426",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s427",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s428",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s429",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s430",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s431",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s432",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s437",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s438",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s439",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s440",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s441",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s442",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s443",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s444",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s449",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s450",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s451",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s452",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s453",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s454",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s455",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s456",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s513",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s514",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s515",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s516",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s517",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s518",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s519",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s520",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s521",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s522",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s523",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s524",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s525",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s526",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s527",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s528",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s529",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s530",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s531",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s532",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s533",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s534",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s535",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s536",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s537",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s538",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s539",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s540",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s541",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s542",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s543",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s544",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s549",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s550",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s551",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s552",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s553",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s554",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s555",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s556",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s577",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s579",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s580",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s583",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s584",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s585",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s586",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s588",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s589",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s590",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s596",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s598",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s603",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s605",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s610",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s611",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s612",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s615",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s618",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s621",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s622",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s623",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s642",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s643",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s650",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s651",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s673",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s674",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s675",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s676",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s677",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s678",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s679",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s680",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s681",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s682",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s683",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s684",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s685",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s686",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s687",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s688",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s689",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s690",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s691",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s692",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s693",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s694",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s695",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s696",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s701",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s702",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s703",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s704",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s705",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s706",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s707",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s708",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s709",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s710",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s711",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s712",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s713",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s714",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s715",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s716",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s717",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s718",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s719",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s720",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s721",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s722",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s723",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s724",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s725",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s726",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s727",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s728",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s729",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s730",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s731",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s732",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s733",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s734",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s735",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s736",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s737",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s738",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s739",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s740",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s757",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s759",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s760",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s761",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s763",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s764",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s765",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s766",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s768",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s769",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s771",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s772",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s778",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s780",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s786",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s790",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s796",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s799",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s803",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s822",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s823",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s826",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s827",
+            "core.itri",
+            0.1
+          ],
+          [
+            "core:s832",
+            "core.itri",
+            0.1
+          ]
+        ],
+        "rules": [
+          {
+            "rule": "core.tri",
+            "count": 20,
+            "points": 0
+          },
+          {
+            "rule": "core.itri",
+            "count": 214,
+            "points": 0
+          },
+          {
+            "rule": "core.interstice",
+            "count": 1045,
+            "points": 3706
+          },
+          {
+            "rule": "st.circum",
+            "count": 145,
+            "mul": 5,
+            "points": 0
+          },
+          {
+            "rule": "st.incircle",
+            "count": 125,
+            "mul": 1.5499999999999998,
+            "points": 0
+          },
+          {
+            "rule": "st.echo",
+            "count": 115,
+            "mul": 1.3655680000000001,
+            "points": 0
+          },
+          {
+            "rule": "st.starglow",
+            "count": 1032,
+            "mul": 1.9000000000000001,
+            "points": 0
+          },
+          {
+            "rule": "st.chain",
+            "count": 151,
+            "mul": 1.6900000000000002,
+            "points": 0
+          },
+          {
+            "rule": "st.harmony",
+            "count": 361,
+            "mul": 2.05,
+            "points": 0
+          },
+          {
+            "rule": "st.stream",
+            "count": 1279,
+            "mul": 1.002159739201304,
+            "points": 0
+          },
+          {
+            "rule": "st.concur",
+            "count": 1279,
+            "mul": 53.199999999999996,
+            "points": 5092
+          },
+          {
+            "rule": "st.coaxis",
+            "count": 4443,
+            "mul": 4.5,
+            "points": 0
+          },
+          {
+            "rule": "gl.rotation",
+            "mul": 1.46,
+            "points": 0
+          },
+          {
+            "rule": "gl.junction",
+            "count": 25,
+            "mul": 1.5,
+            "points": 5807
+          },
+          {
+            "rule": "gl.lead",
+            "count": 240,
+            "mul": 14.2,
+            "points": 0
+          },
+          {
+            "rule": "gl.concord",
+            "count": 9,
+            "mul": 1.7000000000000002,
+            "points": 0
+          },
+          {
+            "rule": "ld.anchor",
+            "count": 547,
+            "mul": 0.88,
+            "points": 1125
+          }
+        ],
+        "ruleTimes": [
+          {
+            "rule": "core.tri",
+            "ms": 0.4855999999999767,
+            "hits": 20
+          },
+          {
+            "rule": "core.square",
+            "ms": 0.032299999999850115,
+            "hits": 0
+          },
+          {
+            "rule": "core.hex",
+            "ms": 0.020199999999931606,
+            "hits": 0
+          },
+          {
+            "rule": "core.spokes",
+            "ms": 0.2507999999997992,
+            "hits": 0
+          },
+          {
+            "rule": "core.pent",
+            "ms": 0.07849999999962165,
+            "hits": 0
+          },
+          {
+            "rule": "core.sub",
+            "ms": 0.13249999999970896,
+            "hits": 0
+          },
+          {
+            "rule": "core.itri",
+            "ms": 0.5702999999994063,
+            "hits": 214
+          },
+          {
+            "rule": "core.interstice",
+            "ms": 1789.7457999999997,
+            "hits": 1045
+          },
+          {
+            "rule": "st.circum",
+            "ms": 1.4565999999995256,
+            "hits": 145
+          },
+          {
+            "rule": "st.incircle",
+            "ms": 0.8517000000001644,
+            "hits": 125
+          },
+          {
+            "rule": "st.echo",
+            "ms": 1.1665000000002692,
+            "hits": 115
+          },
+          {
+            "rule": "st.vesica",
+            "ms": 0.23849999999947613,
+            "hits": 0
+          },
+          {
+            "rule": "st.starglow",
+            "ms": 135.23819999999978,
+            "hits": 1032
+          },
+          {
+            "rule": "st.chamber",
+            "ms": 1.1579000000001543,
+            "hits": 0
+          },
+          {
+            "rule": "st.chain",
+            "ms": 4.588399999999638,
+            "hits": 151
+          },
+          {
+            "rule": "st.harmony",
+            "ms": 16.16700000000037,
+            "hits": 361
+          },
+          {
+            "rule": "st.pentad",
+            "ms": 0.5072000000000116,
+            "hits": 0
+          },
+          {
+            "rule": "st.nest",
+            "ms": 0.07589999999981956,
+            "hits": 0
+          },
+          {
+            "rule": "st.stream",
+            "ms": 21.603400000000875,
+            "hits": 1279
+          },
+          {
+            "rule": "st.width",
+            "ms": 1.905399999999645,
+            "hits": 0
+          },
+          {
+            "rule": "st.petal",
+            "ms": 0.26779999999962456,
+            "hits": 0
+          },
+          {
+            "rule": "st.lock",
+            "ms": 2.191100000000006,
+            "hits": 0
+          },
+          {
+            "rule": "st.growth",
+            "ms": 0.2739000000001397,
+            "hits": 0
+          },
+          {
+            "rule": "st.concur",
+            "ms": 6.473100000000159,
+            "hits": 1279
+          },
+          {
+            "rule": "st.coaxis",
+            "ms": 17.51000000000022,
+            "hits": 4443
+          },
+          {
+            "rule": "st.bindu",
+            "ms": 0.22819999999956053,
+            "hits": 0
+          },
+          {
+            "rule": "gl.rotation",
+            "ms": 0.22409999999945285,
+            "hits": 1
+          },
+          {
+            "rule": "gl.mirror",
+            "ms": 0.07570000000032451,
+            "hits": 0
+          },
+          {
+            "rule": "gl.junction",
+            "ms": 2.3497999999999593,
+            "hits": 1
+          },
+          {
+            "rule": "gl.lead",
+            "ms": 0.23730000000068685,
+            "hits": 1
+          },
+          {
+            "rule": "gl.concord",
+            "ms": 0.10159999999996217,
+            "hits": 1
+          },
+          {
+            "rule": "ld.anchor",
+            "ms": 82.14740000000074,
+            "hits": 547
+          },
+          {
+            "rule": "ld.settle",
+            "ms": 0.014299999999821011,
+            "hits": 0
+          }
+        ]
+      },
+      {
+        "path": "D:/downloads/很卡法阵2.txt",
+        "shapes": 342,
+        "active": 266,
+        "ms": 196.54080000000067,
+        "cachedMs": 3.9976999999998952,
+        "P": 0.11850771469173667,
+        "polygonBases": [
+          [
+            "core:s3091",
+            "core.square",
+            0.08
+          ],
+          [
+            "core:s3092",
+            "core.square",
+            0.08
+          ]
+        ],
+        "rules": [
+          {
+            "rule": "core.square",
+            "count": 2,
+            "points": 0
+          },
+          {
+            "rule": "st.echo",
+            "count": 2,
+            "mul": 1.4129456128,
+            "points": 0
+          },
+          {
+            "rule": "st.starglow",
+            "count": 2,
+            "mul": 2.2,
+            "points": 0
+          },
+          {
+            "rule": "st.stream",
+            "count": 2,
+            "mul": 2.325,
+            "points": 0
+          },
+          {
+            "rule": "gl.rotation",
+            "mul": 2.6100000000000003,
+            "points": 0
+          },
+          {
+            "rule": "gl.mirror",
+            "mul": 1.2,
+            "points": 0
+          },
+          {
+            "rule": "gl.junction",
+            "count": 16,
+            "mul": 1.32,
+            "points": 16
+          },
+          {
+            "rule": "gl.lead",
+            "count": 116,
+            "mul": 7.38,
+            "points": 0
+          },
+          {
+            "rule": "gl.concord",
+            "count": 3,
+            "mul": 1.1,
+            "points": 0
+          },
+          {
+            "rule": "ld.anchor",
+            "count": 257,
+            "mul": 0.88,
+            "points": 272
+          }
+        ],
+        "ruleTimes": [
+          {
+            "rule": "core.tri",
+            "ms": 0.04280000000107975,
+            "hits": 0
+          },
+          {
+            "rule": "core.square",
+            "ms": 0.015800000001036096,
+            "hits": 2
+          },
+          {
+            "rule": "core.hex",
+            "ms": 0.008799999999610009,
+            "hits": 0
+          },
+          {
+            "rule": "core.spokes",
+            "ms": 0.009900000000925502,
+            "hits": 0
+          },
+          {
+            "rule": "core.pent",
+            "ms": 0.007000000001426088,
+            "hits": 0
+          },
+          {
+            "rule": "core.sub",
+            "ms": 0.0525999999990745,
+            "hits": 0
+          },
+          {
+            "rule": "core.itri",
+            "ms": 0.011200000000826549,
+            "hits": 0
+          },
+          {
+            "rule": "core.interstice",
+            "ms": 10.796100000001388,
+            "hits": 0
+          },
+          {
+            "rule": "st.circum",
+            "ms": 0.03870000000097207,
+            "hits": 0
+          },
+          {
+            "rule": "st.incircle",
+            "ms": 0.028000000000247383,
+            "hits": 0
+          },
+          {
+            "rule": "st.echo",
+            "ms": 0.029499999998733983,
+            "hits": 2
+          },
+          {
+            "rule": "st.vesica",
+            "ms": 0.16259999999965657,
+            "hits": 0
+          },
+          {
+            "rule": "st.starglow",
+            "ms": 0.33299999999871943,
+            "hits": 2
+          },
+          {
+            "rule": "st.chamber",
+            "ms": 0.0316000000002532,
+            "hits": 0
+          },
+          {
+            "rule": "st.chain",
+            "ms": 0.10069999999905122,
+            "hits": 0
+          },
+          {
+            "rule": "st.harmony",
+            "ms": 0.23629999999866413,
+            "hits": 0
+          },
+          {
+            "rule": "st.pentad",
+            "ms": 0.14309999999932188,
+            "hits": 0
+          },
+          {
+            "rule": "st.nest",
+            "ms": 0.0018999999992956873,
+            "hits": 0
+          },
+          {
+            "rule": "st.stream",
+            "ms": 0.07980000000134169,
+            "hits": 2
+          },
+          {
+            "rule": "st.width",
+            "ms": 0.007099999998899875,
+            "hits": 0
+          },
+          {
+            "rule": "st.petal",
+            "ms": 0.01239999999961583,
+            "hits": 0
+          },
+          {
+            "rule": "st.lock",
+            "ms": 0.04560000000128639,
+            "hits": 0
+          },
+          {
+            "rule": "st.growth",
+            "ms": 0.012799999998605927,
+            "hits": 0
+          },
+          {
+            "rule": "st.concur",
+            "ms": 0.13589999999931024,
+            "hits": 0
+          },
+          {
+            "rule": "st.coaxis",
+            "ms": 0.06079999999928987,
+            "hits": 0
+          },
+          {
+            "rule": "st.bindu",
+            "ms": 0.0016000000014173565,
+            "hits": 0
+          },
+          {
+            "rule": "gl.rotation",
+            "ms": 0.017700000000331784,
+            "hits": 1
+          },
+          {
+            "rule": "gl.mirror",
+            "ms": 0.0316000000002532,
+            "hits": 1
+          },
+          {
+            "rule": "gl.junction",
+            "ms": 0.01989999999932479,
+            "hits": 1
+          },
+          {
+            "rule": "gl.lead",
+            "ms": 0.04919999999947322,
+            "hits": 1
+          },
+          {
+            "rule": "gl.concord",
+            "ms": 0.011000000000422006,
+            "hits": 1
+          },
+          {
+            "rule": "ld.anchor",
+            "ms": 2.204200000000128,
+            "hits": 257
+          },
+          {
+            "rule": "ld.settle",
+            "ms": 0.001399999999193824,
+            "hits": 0
+          }
+        ]
+      }
+    ]
+  }
+]

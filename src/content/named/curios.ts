@@ -1,3 +1,4 @@
+import { polygonFacts, regularPolygonKind } from '../../core/geometry/facts'
 import { defineLeyNamed, defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, modAngle, nearV, polar, sub, type V2 } from '../../core/math/vec'
 import type { LeyModel } from '../../core/ley/ley'
@@ -79,7 +80,12 @@ function ring(items: Pt[], f: Features, minK: number, ok: (d: number, r: number)
 
 type Poly = { id: string; prim: string; c: V2; R: number; n: number; rot: number; vs: V2[] }
 const polys = (f: Features, ...prims: string[]): Poly[] =>
-  of(f, ...prims).map(s => ({ id: s.id, prim: s.prim, c: s.geom.center!, R: s.geom.radius!, n: s.geom.star?.n ?? s.geom.sides!, rot: par(f, s).rot, vs: s.geom.vertices }))
+  f.active.flatMap(s => {
+    const facts = polygonFacts(s.geom, f.tol), regular = facts?.regular
+    const kind = regular ? regularPolygonKind(regular.n) : s.geom.star ? 'star' : undefined
+    if (!kind || !prims.includes(kind)) return []
+    return [{ id: s.id, prim: kind, c: facts?.circum?.c ?? s.geom.center!, R: facts?.circum?.r ?? s.geom.radius!, n: regular?.n ?? s.geom.star!.n, rot: regular?.rot ?? angleOf(sub(s.geom.vertices[0], s.geom.center!)), vs: s.geom.vertices }]
+  })
 
 /** Two or more concentric equal polygons/stars whose vertex directions together make m even spokes. */
 function union(f: Features, m: number): string[] | null {
@@ -423,31 +429,29 @@ curio('mandala', 5, f => {
 }, build(d => ngon(d, 'rose', 0.8, P / 2, 0, 0, { n: 8 }), d => ngon(d, 'star', 0.8, P / 2, 0, 0, { n: 8, k: 3 }), d => circ(d, 0.8)))
 
 // ── Tier VI ──────────────────────────────────────────────────────
-const itris = (f: Features) => of(f, 'itri').map(s => {
-  const p = par(f, s), A = { x: p.ax, y: p.ay }, u = polar(1, p.rot)
-  return { id: s.id, A, rot: p.rot, h: p.h, w: p.w, M: { x: A.x + u.x * p.h, y: A.y + u.y * p.h } }
-})
+const itris = (f: Features) => f.active.flatMap(s =>
+  (polygonFacts(s.geom, f.tol)?.axes ?? []).map(axis => ({ id: s.id, ...axis })))
 const pairs = <T,>(xs: T[], ok: (a: T, b: T) => boolean): [T, T] | null => {
   for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) if (ok(xs[i], xs[j])) return [xs[i], xs[j]]
   return null
 }
 curio('hourglass', 6, f => {
-  const hit = pairs(itris(f), (a, b) => nearV(a.A, b.A, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.h - b.h) <= f.tol && Math.abs(a.w - b.w) <= f.tol)
+  const hit = pairs(itris(f), (a, b) => a.id !== b.id && nearV(a.A, b.A, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.h - b.h) <= f.tol && Math.abs(a.w - b.w) <= f.tol)
   return hit && hit.map(t => t.id)
 }, build(d => add(d, 'itri', { ax: 0, ay: 0, rot: P / 2, h: 0.6, w: 0.35 }), d => add(d, 'itri', { ax: 0, ay: 0, rot: -P / 2, h: 0.6, w: 0.35 })))
 curio('rhomb', 6, f => {
-  const hit = pairs(itris(f), (a, b) => nearV(a.M, b.M, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.w - b.w) <= f.tol)
+  const hit = pairs(itris(f), (a, b) => a.id !== b.id && nearV(a.M, b.M, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.w - b.w) <= f.tol)
   return hit && hit.map(t => t.id)
 }, build(d => add(d, 'itri', { ax: 0, ay: 0.6, rot: -P / 2, h: 0.6, w: 0.4 }), d => add(d, 'itri', { ax: 0, ay: -0.6, rot: P / 2, h: 0.6, w: 0.4 })))
 curio('peak', 6, f => {
   const ts = itris(f)
   for (const m of ts) {
     const u = polar(1, m.rot), n = { x: -u.y, y: u.x }
-    const side = ts.filter(t => t !== m && angleNear(t.rot, m.rot, TAU, atol(f)) && t.h < m.h - f.tol &&
+    const side = ts.filter(t => t.id !== m.id && angleNear(t.rot, m.rot, TAU, atol(f)) && t.h < m.h - f.tol &&
       Math.abs((t.M.x - m.M.x) * u.x + (t.M.y - m.M.y) * u.y) <= f.tol &&
       Math.abs(Math.abs((t.M.x - m.M.x) * n.x + (t.M.y - m.M.y) * n.y) - (t.w + m.w)) <= f.tol)
     const l = side.find(t => (t.M.x - m.M.x) * n.x + (t.M.y - m.M.y) * n.y > 0), r = side.find(t => (t.M.x - m.M.x) * n.x + (t.M.y - m.M.y) * n.y < 0)
-    if (l && r) return [l.id, m.id, r.id]
+    if (l && r && l.id !== r.id) return [l.id, m.id, r.id]
   }
   return null
 }, build(d => add(d, 'itri', { ax: 0, ay: 0.7, rot: -P / 2, h: 1.1, w: 0.3 }), d => add(d, 'itri', { ax: -0.6, ay: 0, rot: -P / 2, h: 0.4, w: 0.3 }), d => add(d, 'itri', { ax: 0.6, ay: 0, rot: -P / 2, h: 0.4, w: 0.3 })))
