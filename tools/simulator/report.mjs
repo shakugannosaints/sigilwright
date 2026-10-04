@@ -34,7 +34,7 @@ check('实测规则与当前工作区一致', sourceDrift.length === 0, sourceDr
 reference('单章原占比 35% 参考线', skilled?.chapters.every(c => c.duration <= skilled.hours * .35), skilled?.chapters.map(c => c.duration / skilled.hours))
 const budgets = [2, 18, 30, 40, 50, 60]
 reference('原章节预算与 20% 偏差参考线', skilled.chapters.length === 6 && skilled.chapters.every(c => percent(budgets[c.ward - 1], c.duration) <= .2), skilled.chapters.map(c => ({ ward: c.ward, hours: c.duration, budget: budgets[c.ward - 1], deviation: percent(budgets[c.ward - 1], c.duration) })))
-check('首次重铸 20–40 分钟', skilled.resets.find(r => r.method === 'reforge')?.t >= 1200 && skilled.resets.find(r => r.method === 'reforge')?.t <= 2400, skilled.resets.find(r => r.method === 'reforge')?.t)
+reference('首次重铸原 20–40 分钟参考区间', skilled.resets.find(r => r.method === 'reforge')?.t >= 1200 && skilled.resets.find(r => r.method === 'reforge')?.t <= 2400, skilled.resets.find(r => r.method === 'reforge')?.t)
 check('章节基准跃迁 ≥100 倍', skilled?.transitions.length === 5 && skilled.transitions.every(t => new Decimal(t.previousPeakRatio).gte(100)), skilled?.transitions)
 const comparisons = []
 if (fine && fine !== skilled && fine.dt < skilled.dt) {

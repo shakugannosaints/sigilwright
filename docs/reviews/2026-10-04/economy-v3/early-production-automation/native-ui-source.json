@@ -1,0 +1,13 @@
+{
+  "boundary": "Native in-app browser buttons on a genuine old-rule training checkpoint; authorization and toggle verification only, no campaign timing claim.",
+  "input": {
+    "path": "F:/temp/codex/sigilwright-v3/v3-cadence-training-h-before-ward2.txt",
+    "sha256": "d3037a9c47cc8ef547d00aa771c6d30acdbab5fa5ae253ed55205d0df3909bcb"
+  },
+  "domSha256": "c000832ff4d818b2eb4dfa1aa9f2642df3fd17abc862ae8c9df9a9cdc6e16bf4",
+  "sourceHashes": {
+    "src/content/economy/meta.ts": "a21eeaecfdcd3b0a345a5cb6f29f733858b841003359fe735312b6f5e53ce5fe",
+    "src/ui/blueprint/panels.tsx": "a2559f5730bed37707e6e0cbc764c471f33631e70499cd9e46fbbb379a6fafb9",
+    "src/i18n/zh-CN.json": "c85acd32e09c6369f1a3db2738926cf09cc9d4c9b812d207db0377f00efa5371"
+  }
+}
