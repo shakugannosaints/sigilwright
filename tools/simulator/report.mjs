@@ -22,7 +22,8 @@ const check = (name, passed, detail) => checks.push({ name, passed, status: pass
 const references = []
 const reference = (name, withinReference, detail) => references.push({ name, withinReference, status: 'reference', detail })
 const unique = runs.slice(0, 3)
-const admissible = r => r.freshSave && !r.tuning && !r.priceDesign && !r.priceMap && r.generativeSearch && r.economyVersion === 3
+const admissible = r => r.freshSave && r.inputFiles && Object.keys(r.inputFiles).length === 0
+  && !r.tuning && !r.priceDesign && !r.priceMap && r.generativeSearch && r.economyVersion === 3
 check('三类固定规则无注资新档实际毕业', unique.length === 3 && new Set(unique.map(r => r.data.cohort)).size === 3 && unique.every(r => admissible(r.data) && r.data.ending), unique.map(r => `${r.data.cohort}: ${r.data.termination}; acceptance=${admissible(r.data)}`).join('; '))
 reference('熟练策略原 180–220 小时参考区间', skilled?.hours >= 180 && skilled.hours <= 220, skilled?.hours)
 check('同一规则与策略源码', runs.every(r => hash(r.data) === hash(skilled)), hash(skilled))

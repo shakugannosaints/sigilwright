@@ -1,0 +1,26 @@
+{
+  "boundary": "Five-minute continuation metadata smoke; not new-save acceptance.",
+  "hours": 0.16666666666666666,
+  "advancedSeconds": 300,
+  "ending": false,
+  "termination": "time_budget",
+  "priceDesign": false,
+  "tuning": null,
+  "inputs": [
+    {
+      "key": "SIM_START",
+      "path": "F:\\temp\\codex\\sigilwright-v3\\drawing-cadence\\v3-portfolio-observer-smoke-final.txt",
+      "sha256": "17918dd1c532e325f8c150d53d81e595ea4bb39fdb9caf67a507dc2eb140a958",
+      "bytes": 22853,
+      "verified": true
+    },
+    {
+      "key": "SIM_PRICE_MAP",
+      "path": "F:\\temp\\codex\\sigilwright-v3\\training-k\\price-prefix.json",
+      "sha256": "b3401f1c3ade557f057d013607e77bf6bf2aba90295a79cd9d8f782e3cc8a85c",
+      "bytes": 57554,
+      "verified": true
+    }
+  ],
+  "passed": true
+}

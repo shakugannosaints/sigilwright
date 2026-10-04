@@ -13,9 +13,17 @@ const out = resolve(process.env.SIM_OUT ?? 'F:/temp/codex/sigilwright-v3')
 mkdirSync(out, { recursive: true })
 const server = await simulationLoader()
 try {
+  // Capture inputs before training writes any output. The recorded checksum
+  // describes the exact bytes used, including when an output shares its path.
+  const inputTexts = {}, inputFiles = {}
+  for (const key of ['SIM_START', 'SIM_PRICE_MAP', 'SIM_TUNING']) if (process.env[key]) {
+    const path = resolve(process.env[key]), bytes = readFileSync(path)
+    inputTexts[key] = bytes.toString('utf8')
+    inputFiles[key] = { path, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }
+  }
   // Optional explicit candidate prices for segmented tuning. Final acceptance runs
   // omit this flag and use the committed balance table with an unfunded new save.
-  const tuning = process.env.SIM_TUNING ? JSON.parse(readFileSync(process.env.SIM_TUNING, 'utf8')) : null
+  const tuning = process.env.SIM_TUNING ? JSON.parse(inputTexts.SIM_TUNING) : null
   if (tuning) {
     const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
     const merge = (target, patch) => { for (const [key, value] of Object.entries(patch)) {
@@ -45,7 +53,7 @@ try {
   const designPrices = process.env.SIM_PRICE_DESIGN === '1'
   const priceSpan = Number(process.env.SIM_PRICE_SPAN ?? 1)
   if (!Number.isFinite(priceSpan) || priceSpan <= 0) throw new Error('SIM_PRICE_SPAN must be finite and positive')
-  const priceSamples = Object.fromEntries(Object.entries(process.env.SIM_PRICE_MAP ? JSON.parse(readFileSync(process.env.SIM_PRICE_MAP, 'utf8')) : {})
+  const priceSamples = Object.fromEntries(Object.entries(process.env.SIM_PRICE_MAP ? JSON.parse(inputTexts.SIM_PRICE_MAP) : {})
     .map(([id, rows]) => [id, subdividePrices(id, rows, inputPriceProfile, priceProfile)]))
   if (designPrices && process.env.SIM_PRICE_MAP)
     writeFileSync(`${out}/${process.env.SIM_LABEL ?? `${cohort}-dt${process.env.SIM_DT ?? 30}`}-price-map.json`, JSON.stringify(priceSamples, null, 2))
@@ -392,7 +400,7 @@ try {
         rememberManaBuild(g)
       }
     })(),
-    ...(process.env.SIM_START ? { start: readFileSync(process.env.SIM_START, 'utf8') } : {}),
+    ...(process.env.SIM_START ? { start: inputTexts.SIM_START } : {}),
     onTick(g) {
       // Reports compare the same decision boundary in coarse and fine modes.
       if (Math.abs(g.state.life.playTime / strategy.decisionSeconds - Math.round(g.state.life.playTime / strategy.decisionSeconds)) > 1e-7) return
@@ -438,7 +446,7 @@ try {
         album: g.state.album.map(e => ({ slot: e.slot, stage: e.stage, P: e.P })), research: [...g.state.research], researchLevels: { ...g.state.researchLv } }
       snapshots.push(row)
       writeFileSync(`${out}/${label}-checkpoint.txt`, serialize(g.state))
-      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ cohort, economyVersion: ECONOMY_VERSION, freshSave: !process.env.SIM_START, dt, maxHours, priceDesign: designPrices, stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, configurations, growthPurchases, frozenStates, operationCounts, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, performanceTimers, sourceHashes: hashes }))
+      writeFileSync(`${out}/${label}-progress.json`, JSON.stringify({ cohort, economyVersion: ECONOMY_VERSION, freshSave: !process.env.SIM_START, inputFiles, dt, maxHours, priceDesign: designPrices, stages, transitions, snapshots, resets, actions, purchases, valuablePurchases, capabilities, configurations, growthPurchases, frozenStates, operationCounts, priceProfile, inputPriceProfile, pacingTarget: PACING_TARGET, performanceTimers, sourceHashes: hashes }))
       console.log(`${label} ${row.hours.toFixed(1)}h w${row.ward} mana/s=${g.rate('mana')} law=${JSON.stringify(row.growth)} album=${row.album.length} wall=${((Date.now() - started) / 1000).toFixed(1)}s`)
     },
   }
@@ -446,7 +454,7 @@ try {
   const result = runSim(options), g = result.game
   const chapters = stages.map((s, i) => ({ ...s, duration: (stages[i + 1]?.hours ?? g.state.life.playTime / 3600) - s.hours }))
   const waits = purchases.slice(1).map((p, i) => ({ seconds: p.t - purchases[i].t, after: purchases[i].id, before: p.id })).sort((a, b) => b.seconds - a.seconds)
-  const report = { cohort, economyVersion: ECONOMY_VERSION, strategy, dt, maxHours, tuning, priceDesign: designPrices,
+  const report = { cohort, economyVersion: ECONOMY_VERSION, strategy, dt, maxHours, tuning, priceDesign: designPrices, inputFiles,
     priceMap: process.env.SIM_PRICE_MAP ?? null, generativeSearch: process.env.SIM_GENERATIVE !== '0', freshSave: !process.env.SIM_START,
     hours: g.state.life.playTime / 3600, ending: Boolean(g.state.flags.ending), termination: g.state.flags.ending ? 'graduated' : options.stopAtWard && g.state.ward >= options.stopAtWard ? 'stage_stop' : 'time_budget',
     wallSeconds: (Date.now() - started) / 1000, chapters, transitions, snapshots, resets, actions, operationCounts, purchases, valuablePurchases, growthPurchases, configurations, capabilities, frozenStates,

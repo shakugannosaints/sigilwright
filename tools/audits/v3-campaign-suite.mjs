@@ -53,7 +53,7 @@ if (args.includes('--dry-run')) {
         job.exitCode = code
         if (code !== 0) throw Error(`Campaign exited with ${code}`)
         const run = JSON.parse(readFileSync(`${out}/${job.label}.json`))
-        if (!run.freshSave || run.tuning || run.priceDesign || run.priceMap || !run.generativeSearch || run.economyVersion !== 3
+        if (!run.freshSave || !run.inputFiles || Object.keys(run.inputFiles).length || run.tuning || run.priceDesign || run.priceMap || !run.generativeSearch || run.economyVersion !== 3
           || run.cohort !== job.cohort || run.dt !== job.dt || run.strategy.resetPolicy !== job.policy
           || signature(run.sourceHashes) !== sourceSignature) throw Error('Campaign metadata or frozen source mismatch')
         job.status = run.ending ? 'graduated' : 'unfinished'; job.hours = run.hours; job.termination = run.termination
