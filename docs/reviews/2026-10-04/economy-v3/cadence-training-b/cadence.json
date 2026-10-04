@@ -141,8 +141,15 @@
   "workload": {
     "boundary": "Simulation action groups, not human clicks or drawing minutes. Burst peaks require interface review; automatic investment is reported separately.",
     "configurationsRecorded": true,
+    "resetsRecorded": true,
+    "resetsClassified": false,
+    "resets": {
+      "manual": 0,
+      "automatic": 0,
+      "unclassified": 7
+    },
     "observedFromHours": 0,
-    "completeness": "purchases-and-configurations",
+    "completeness": "purchases-and-configurations-lower-bound",
     "groups": 600,
     "windows": {
       "fiveMinutes": {
@@ -270,6 +277,11 @@
         "manualGroups": 146,
         "groupsPerHour": 96.79558011049724,
         "entryFiveMinutes": 36,
+        "resets": {
+          "manual": 0,
+          "automatic": 0,
+          "unclassified": 4
+        },
         "automatedPurchases": 46,
         "manualPurchases": 170
       },
@@ -278,6 +290,11 @@
         "manualGroups": 53,
         "groupsPerHour": 7.369640787949014,
         "entryFiveMinutes": 33,
+        "resets": {
+          "manual": 0,
+          "automatic": 0,
+          "unclassified": 3
+        },
         "automatedPurchases": 601,
         "manualPurchases": 146
       },
@@ -286,6 +303,11 @@
         "manualGroups": 378,
         "groupsPerHour": 13.20524017467249,
         "entryFiveMinutes": 34,
+        "resets": {
+          "manual": 0,
+          "automatic": 0,
+          "unclassified": 0
+        },
         "automatedPurchases": 643,
         "manualPurchases": 125
       },
@@ -294,6 +316,11 @@
         "manualGroups": 23,
         "groupsPerHour": 13.731343283582113,
         "entryFiveMinutes": 4,
+        "resets": {
+          "manual": 0,
+          "automatic": 0,
+          "unclassified": 0
+        },
         "automatedPurchases": 378,
         "manualPurchases": 44
       }

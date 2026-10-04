@@ -300,7 +300,7 @@ try {
       if (gain.gt(0) && !captures.has(method)) {
         captures.add(method); writeFileSync(`${out}/${label}-before-${method}.txt`, serialize(this.state))
       }
-      const row = { method, t: this.state.life.playTime, ward: this.state.ward, gain: gain.toString(), before: before.toString(), crownRate: this.ascendGain().div(Math.max(1, this.state.run.time)).toString(), permanentForce: this.state.upgrades['u.law.force'] ?? 0, permanentCrown: this.state.upgrades['u.law.crown'] ?? 0, permanentAether: this.state.upgrades['u.law.aether'] ?? 0, target: method === 'unify' ? this.prestigeTarget('unity') : this.prestigeTarget('ascend'),
+      const row = { method, automated: this.automating, t: this.state.life.playTime, ward: this.state.ward, gain: gain.toString(), before: before.toString(), crownRate: this.ascendGain().div(Math.max(1, this.state.run.time)).toString(), permanentForce: this.state.upgrades['u.law.force'] ?? 0, permanentCrown: this.state.upgrades['u.law.crown'] ?? 0, permanentAether: this.state.upgrades['u.law.aether'] ?? 0, target: method === 'unify' ? this.prestigeTarget('unity') : this.prestigeTarget('ascend'),
         ...(method === 'unify' ? { beforeCrownRate: crownPotential(this, before).toString(),
           requiredGrowthCost: this.prestigeTargetCost('unity').toString(), growthFunded: gain.add(this.state.res.seal).gte(this.prestigeTargetCost('unity')) } : {}) }
       // A snapshot must own its mutable economic tables: the live reset clears

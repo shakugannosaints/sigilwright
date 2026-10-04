@@ -123,6 +123,7 @@ const windowStats = (times, seconds) => skilled.chapters.map(c => {
 })
 const slidingWindows = { growth10m: windowStats(valuable, 600), opportunity30m: windowStats(opportunities, 1800), capability4h: windowStats((skilled.capabilities ?? []).map(p => p.t).sort((a,b)=>a-b), 14400) }
 const workload = pacingWorkload(skilled)
+check('手动负担包含重置分类', workload.configurationsRecorded && workload.resetsClassified, workload.completeness)
 check('没有六十分钟成长与优化同时空白', Math.max(0, ...emptyGaps) <= 3600, { maximum: Math.max(0, ...emptyGaps), meaningfulConfigurations: meaningfulConfigurations.length })
 check('有价值购买的最长间隔 ≤60 分钟', valuable.length > 0 && Math.max(0, ...valuableGaps) <= 3600, { median: quantile(valuableGaps, .5), p95: quantile(valuableGaps, .95), maximum: Math.max(0, ...valuableGaps) })
 check('构筑配置或能力变化的最长间隔 ≤4 小时', changes.length > 0 && Math.max(0, ...changeGaps) <= 14400, { changes: changes.length, maximum: Math.max(0, ...changeGaps) })
@@ -153,7 +154,7 @@ for (const { path } of [...runs, ...policyRuns]) {
 writeFileSync(`${out}/data/checkpoints.json`, JSON.stringify(checkpointHashes, null, 2))
 const csv = rows => rows.map(row => row.map(v => JSON.stringify(v ?? '')).join(',')).join('\n') + '\n'
 writeFileSync(`${out}/data/growth.csv`, csv([['hours', 'ward', 'mana', 'insight', 'aether', 'crown', 'seal'], ...skilled.snapshots.map(s => [s.hours, s.ward, ...['mana', 'insight', 'aether', 'crown', 'seal'].map(id => s.resources[id])])]))
-writeFileSync(`${out}/data/resets.csv`, csv([['type', 'seconds', 'ward', 'gain', 'beforeMana', 'afterMana', 'actualRecoverySeconds', 'fixedRecoverySeconds', 'overlappingCycles'], ...skilled.resets.map(r => [r.method, r.t, r.ward, r.gain, r.before, r.after, r.recovery, r.fixedRecovery, r.fixedOverlappingCycles])]))
+writeFileSync(`${out}/data/resets.csv`, csv([['type', 'seconds', 'ward', 'automated', 'gain', 'beforeMana', 'afterMana', 'actualRecoverySeconds', 'fixedRecoverySeconds', 'overlappingCycles'], ...skilled.resets.map(r => [r.method, r.t, r.ward, r.automated, r.gain, r.before, r.after, r.recovery, r.fixedRecovery, r.fixedOverlappingCycles])]))
 writeFileSync(`${out}/data/research.csv`, csv([['seconds', 'ward', 'id', 'level', 'aetherCost', 'aetherRate'], ...skilled.purchases.filter(p => p.method === 'research').map(p => [p.t, p.ward, p.id, p.level, p.cost?.aether, p.researchRates?.aether])]))
 writeFileSync(`${out}/data/income.csv`, csv([['hours', 'ward', 'mana', 'insight', 'aether'], ...skilled.snapshots.map(s => [s.hours, s.ward, ...['mana', 'insight', 'aether'].map(id => s.rates[id])])]))
 writeFileSync(`${out}/data/pacing.csv`, csv([['hours', 'ward', 'kind', 'id'],
@@ -177,7 +178,7 @@ const lines = [
   `排除细小分流比例变化后的配置优化 ${meaningfulConfigurations.length} 次。十分钟成长、三十分钟优化和四小时能力窗口的逐章覆盖率保存在 cadence.slidingWindows；包含流程两端的最长双重空白 ${(Math.max(0,...emptyGaps)/60).toFixed(2)} 分钟。覆盖率是实测描述，不以固定时间触发奖励。`, '',
   `手动操作组的五分钟窗口：中位 ${workload.windows.fiveMinutes.median}、P95 ${workload.windows.fiveMinutes.p95}、最高 ${workload.windows.fiveMinutes.maximum}；三十分钟最高 ${workload.windows.thirtyMinutes.maximum}。逐章平均、章入口五分钟与最忙区间保存在 cadence.workload，需结合界面检查这些操作是否易理解、可批量完成。自动购买不算手动负担。`, '',
   ...unique.map(({ data: r }) => `${r.cohort} 操作模型：${JSON.stringify(r.operationCounts)}。`), '',
-  '计数包含策略提交的构筑与地脉变化，以及按同一时刻、同一货币合并的手动购买组；候选构筑搜索调用不算玩家绘图动作。自动购买级数独立报告。这是操作模型，不是实测真人点击数。', '',
+  `计数包含策略提交的构筑与地脉变化、按同一时刻同一货币合并的手动购买组及手动重置；手动重置 ${workload.resets.manual} 次，自动重置 ${workload.resets.automatic} 次，缺少分类 ${workload.resets.unclassified} 次。统计完整性：${workload.completeness}。候选构筑搜索调用不算玩家绘图动作，自动购买级数独立报告；这是操作模型，不是实测真人点击数。`, '',
   '## 等待与未采用机制', '',
   '| 最长有效购买间隔（分钟） | 区间（小时） | 接下来实际购买 |', '|---:|---|---|',
   ...bottlenecks.slice(0, 8).map(b => `| ${(b.seconds / 60).toFixed(2)} | ${b.from.toFixed(2)}–${b.to.toFixed(2)} | ${b.next.map(p => `${p.id}${p.level ? ` Lv ${p.level}` : ''}`).join('、')} |`), '',

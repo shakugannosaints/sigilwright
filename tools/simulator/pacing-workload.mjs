@@ -1,6 +1,11 @@
 /** Action groups are an explicit simulation model, never measured human clicks. */
 export function pacingWorkload(run) {
   const configurationsRecorded = Array.isArray(run.configurations)
+  const resetsRecorded = Array.isArray(run.resets)
+  const resetCounts = rows => ({ manual: rows.filter(r => r.automated === false).length,
+    automatic: rows.filter(r => r.automated === true).length, unclassified: rows.filter(r => typeof r.automated !== 'boolean').length })
+  const resets = resetCounts(run.resets ?? [])
+  const resetsClassified = resetsRecorded && resets.unclassified === 0
   const fromHours = run.freshSave === false ? run.chapters?.[0]?.hours ?? run.snapshots?.[0]?.hours ?? 0 : 0
   const groups = new Map()
   for (const p of run.purchases ?? []) if (!p.automated) {
@@ -8,6 +13,7 @@ export function pacingWorkload(run) {
     groups.set(`${p.t}:${kind}`, { t: p.t, ward: p.ward, kind })
   }
   for (const c of run.configurations ?? []) if (!c.automated) groups.set(`${c.t}:configuration`, { t: c.t, ward: c.ward, kind: 'configuration' })
+  for (const r of run.resets ?? []) if (r.automated === false) groups.set(`${r.t}:reset:${r.method}`, { t: r.t, ward: r.ward, kind: `reset:${r.method}` })
   const actions = [...groups.values()].sort((a, b) => a.t - b.t)
   const quantile = (values, p) => [...values].sort((a, b) => a - b)[Math.max(0, Math.ceil(values.length * p) - 1)] ?? null
   const windows = seconds => {
@@ -27,10 +33,12 @@ export function pacingWorkload(run) {
     const bought = (run.purchases ?? []).filter(p => p.ward === c.ward)
     return { ward: c.ward, manualGroups: selected.length, groupsPerHour: selected.length / c.duration,
       entryFiveMinutes: selected.filter(a => a.t < c.hours * 3600 + 300).length,
+      resets: resetCounts((run.resets ?? []).filter(r => r.ward === c.ward)),
       automatedPurchases: bought.filter(p => p.automated).length, manualPurchases: bought.filter(p => !p.automated).length }
   })
   return { boundary: 'Simulation action groups, not human clicks or drawing minutes. Burst peaks require interface review; automatic investment is reported separately.',
-    configurationsRecorded, observedFromHours: fromHours,
-    completeness: configurationsRecorded ? 'purchases-and-configurations' : 'purchase-only-lower-bound',
+    configurationsRecorded, resetsRecorded, resetsClassified, resets, observedFromHours: fromHours,
+    completeness: configurationsRecorded && resetsClassified ? 'purchases-configurations-and-resets'
+      : configurationsRecorded ? 'purchases-and-configurations-lower-bound' : 'purchase-only-lower-bound',
     groups: actions.length, windows: { fiveMinutes: windows(300), thirtyMinutes: windows(1800) }, chapters }
 }
