@@ -4,7 +4,7 @@ import {
   defineTrial, defineUpgrade, defineWardTier,
 } from '../../core/registry'
 import { Game } from '../../core/economy/game'
-import { applyReset } from '../../core/economy/reset'
+import { applyReset, resetRateLog } from '../../core/economy/reset'
 import { powerGain } from '../../core/math/powerGain'
 import type { WardRequirement } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
@@ -196,12 +196,12 @@ defineFamiliar({
   // Reforges once the stardust rate of the run has passed its peak.
   act: g => {
     if (!g.canReforge() || g.state.run.time < 30) return
-    // Peak kept as log10 so it stays finite at any magnitude.
+    // The logarithm can itself exceed an ordinary float at multilayer magnitudes.
     const rate = g.reforgeRate()
     const lg = g.state.run.clockPeakLg
     const peak = lg !== undefined ? Decimal.pow(10, lg) : new Decimal(0)
     if (peak.gt(0) && rate.lt(peak.mul(C2.clockDrop))) g.reforge()
-    else if (rate.gt(0) && rate.gt(peak)) g.state.run.clockPeakLg = rate.log10().toNumber()
+    else if (rate.gt(0) && rate.gt(peak)) g.state.run.clockPeakLg = resetRateLog(rate)
   },
 })
 defineFamiliar({

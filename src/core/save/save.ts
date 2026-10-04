@@ -261,6 +261,11 @@ export function deserialize(text: string): GameState {
   }
   delete s.flags['clock.peakLg']
   delete s.flags['clock.peak']
+  for (const key of ['peakLg', 'clockPeakLg'] as const) {
+    const value = s.run[key]
+    if (value !== undefined && (!(typeof value === 'number' || typeof value === 'string') || !new Decimal(value).isFinite()))
+      delete s.run[key]
+  }
   s.ley = s.ley ?? { pos: {}, lines: [] }
   s.leyPresets = cleanLeyPresets(j.leyPresets)
   s.supplyPlans = cleanSupplyPlans(j.supplyPlans)

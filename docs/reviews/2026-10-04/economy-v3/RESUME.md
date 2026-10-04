@@ -6,9 +6,15 @@
 
 ## 当前状态
 
+**2026-10-05 00:33 更新：L 继续运行；衔接 r3 已明确停止，当前没有活动衔接。**检查多层大数路径时复现了重铸峰值／时钟峰值的 log10 转普通 number 溢出，`ee1000`、`eee20` 下会变成无限并误判相同收益下降。峰值现在保持普通范围原数字形式，超范围用 Decimal 文本；保存读取校验诊断字段，资源与投资保持。8 项新峰值回归、相关 68 项、全量 1032 项通过（6 跳过），类型通过。衔接来源保护扩展的 10 项回归也通过。当前五个生产／保存文件仍待完整对照归档与提交，冻结期间保持这些字节不变。
+
+r3 于 00:25 收到其目录 `STOP`，00:25:25 正常退出，日志为 `Pipeline stop requested`；未编入价格或启动新档。r1／r2／r3 都不能重用目录。真实 VI 首分钟对照在运行 `v3-vi-first-minute-reset-peak`，目录 `F:/temp/codex/sigilwright-v3/vi-first-minute-reset-peak-r2`，PID 25120，创建 00:29:26，工具会话 42067；加载当前峰值修复，仍为实际 138.075h 存档加 60 游戏秒，原 START／MAP 两个输入及全部参数保持。没有 TRACE／价格训练／注资／磁盘缓存。第一次同名尝试在 `vi-first-minute-reset-peak` 因误写价格文件名立即退出；日志保留，它没有开始模拟。正确文件为 `vi-entry-l/prices-after-quote.json`。
+
+待该对照完成后，须用原始首分钟报告与新结果核验 18 项业务字段、10 项参数及确切七个变动源字节，归档至 `reset-peak-decimal/compatibility.json`，再新建 r4 衔接目录。新保护函数 `assertPeakReplay` 不接受任意源变化；原四文件缓存证明继续保留，仅当峰值表示的三个额外来源有差异时选择新七文件证明。证明文件尚未生成时不要启动 r4。L 的正常数值仍落在普通对数范围，正在加载的版本不热更新；最终六组必须使用修复后的冻结规则。
+
 正在运行 `v3-cadence-training-l`：从 K 的实际无注资 126.575 小时检查点续作，保留全部已测价格，使用经过差分验证的新缓存和观察器。输出目录 `F:/temp/codex/sigilwright-v3/training-l`，日志 `run.log`。Node PID 3520，创建于 2026-10-04 20:15:44，工具会话 3580。开始恢复前核实进程与文件，不能对同标签重复启动。最终验收仍须全部无注资新档。
 
-2026-10-04 21:45 已在 138.075h 进入 VI。前两次等待衔接 `fixed-pipeline-l`、`fixed-pipeline-l-r2` 已明确停止，没有编入新价格或启动最终新档；r2 于 22:07 因拟核验纯缓存修改主动停止，PID 35056／会话 89469 已退出。当前 `fixed-pipeline-l-r3` 已在 23:18 启动，PID 40848／会话 66382，目录 `F:/temp/codex/sigilwright-v3/fixed-pipeline-l-r3`，日志为同级 `fixed-pipeline-l-r3.log`。加载 `a68ea2a`，阶段 `waiting-for-training`，四个缓存源字节与归档兼容证明一致；尚未编入新表。恢复前先核实其 `pipeline.json` 与 L 进程，不重复启动。core/content/simulator 保持冻结；UI 协作线程已收到说明。实际入口解析／原生界面见 [VI 入口](vi-entry-l/README.md)，首次账单回代不是实际等待或完整章内节奏。
+2026-10-04 21:45 已在 138.075h 进入 VI。前两次等待衔接 `fixed-pipeline-l`、`fixed-pipeline-l-r2` 已明确停止，没有编入新价格或启动最终新档；r2 于 22:07 因拟核验纯缓存修改主动停止，PID 35056／会话 89469 已退出。`fixed-pipeline-l-r3` 在 23:18 启动，后于 2026-10-05 00:25 前明确停止；原 PID 40848／会话 66382，目录 `F:/temp/codex/sigilwright-v3/fixed-pipeline-l-r3`，日志为同级 `fixed-pipeline-l-r3.log`。加载 `a68ea2a`，尚未编入新表。恢复前核实其 `pipeline.json` 与 L 进程，不重复启动。core/content/simulator 保持冻结；UI 协作线程已收到说明。实际入口解析／原生界面见 [VI 入口](vi-entry-l/README.md)，首次账单回代不是实际等待或完整章内节奏。
 
 真实 VI 入口首分钟差分的完整基准 `vi-first-minute` 已结束，1251.993s；`vi-first-minute-production`（42672／54517）也已结束，1379.674s。所有 18 个经济／操作字段、10 项输入／策略参数一致，含 403 次购买、一次重置与 1552 个候选。并行负载不同，这次墙钟没有改善，不能宣称整章提速。两者使用 `vi-entry-l/start.txt` 与同一实际首报价文件；缺失的后续 VI 费用仍回落到旧正式表，不是固定全流程验收。
 

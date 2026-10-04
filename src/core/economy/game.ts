@@ -17,7 +17,7 @@ import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '.
 import { ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
-import { CAPABILITIES, chartPermanent, type ResetLayer } from './reset'
+import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
 import { scheduleSupply, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
@@ -1158,7 +1158,7 @@ export class Game {
       s.run.manaTotal = mana.add(rate.mul(offset)); s.run.time = time + offset
       if (this.canReforge()) {
         const r = this.reforgeRate()
-        if (r.gt(this.reforgePeak())) { s.run.peakLg = r.log10().toNumber(); delete s.run.peak }
+        if (r.gt(this.reforgePeak())) { s.run.peakLg = resetRateLog(r); delete s.run.peak }
       }
     }
     s.run.manaTotal = mana; s.run.time = time
@@ -2064,7 +2064,7 @@ export class Game {
         this.state.automationPhase = 0
         if (this.canReforge()) {
           const r = this.reforgeRate()
-          if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = r.log10().toNumber(); delete this.state.run.peak }
+          if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = resetRateLog(r); delete this.state.run.peak }
         }
         this.runFamiliars()
         this.applyCurioFloors()

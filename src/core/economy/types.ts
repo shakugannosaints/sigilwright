@@ -57,8 +57,8 @@ export interface GameState {
   /** Present only on saves created for a speedrun; survives every reset and import/export. */
   speedrun?: SpeedrunState
   res: Record<string, Decimal>
-  /** `peakLg`: best stardust/minute this run (timing hint); `peak` is pre-R9. `clockPeakLg` only tracks the working clock. */
-  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number; clockPeakLg?: number }
+  /** Peak logs use ordinary numbers or Decimal text; `peak` is pre-R9. `clockPeakLg` only tracks the working clock. */
+  run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number | string; clockPeakLg?: number | string }
   life: {
     manaTotal: Decimal
     playTime: number

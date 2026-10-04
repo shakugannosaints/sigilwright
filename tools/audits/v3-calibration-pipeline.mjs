@@ -13,6 +13,9 @@ const table = 'src/content/economy/project-prices.ts'
 const expectedProfile = [1, 16, 24, 24, 48, 24]
 const reviewedCacheDirectory = 'docs/reviews/2026-10-04/economy-v3/production-flow-cache'
 const reviewedCacheFiles = ['src/core/economy/game.ts', 'src/core/economy/types.ts', 'src/core/sigil/analyze.ts', 'src/content/rules/chapter2.ts'].sort()
+const reviewedPeakDirectory = 'docs/reviews/2026-10-04/economy-v3/reset-peak-decimal'
+const reviewedPeakAdditions = ['src/core/economy/reset.ts', 'src/core/save/save.ts', 'src/content/economy/chapter2.ts']
+const reviewedPeakFiles = [...reviewedCacheFiles, ...reviewedPeakAdditions].sort()
 const replayFields = ['hours', 'ending', 'termination', 'chapters', 'transitions', 'snapshots', 'purchases', 'valuablePurchases',
   'growthPurchases', 'resets', 'capabilities', 'events', 'constructionSet', 'final', 'operationCounts', 'actions', 'configurations', 'unavailableMechanisms']
 const replayParameters = ['strategy', 'cohort', 'dt', 'maxHours', 'priceDesign', 'generativeSearch', 'priceProfile', 'inputPriceProfile', 'inputFiles', 'pacingTarget']
@@ -25,6 +28,15 @@ const sources = () => Object.fromEntries(['src/core', 'src/content', 'tools/simu
 
 /** An exact archived replay acknowledges only the reviewed source-byte pairs. */
 export function assertCacheReplay(before, after, trainingSources, currentSources) {
+  return assertSourceReplay(before, after, trainingSources, currentSources, reviewedCacheFiles)
+}
+
+/** Ordinary numeric peaks remain identical; multilayer behavior is tested separately. */
+export function assertPeakReplay(before, after, trainingSources, currentSources) {
+  return assertSourceReplay(before, after, trainingSources, currentSources, reviewedPeakFiles)
+}
+
+function assertSourceReplay(before, after, trainingSources, currentSources, reviewedFiles) {
   for (const report of [before, after]) {
     if (report.economyVersion !== 3 || report.ending !== false || report.freshSave || report.priceDesign || report.tuning || !report.generativeSearch
       || report.cohort !== 'skilled' || report.dt !== 30 || report.maxHours !== 1 / 60 || report.termination !== 'time_budget')
@@ -38,7 +50,7 @@ export function assertCacheReplay(before, after, trainingSources, currentSources
   }
   const changed = [...new Set([...Object.keys(before.sourceHashes ?? {}), ...Object.keys(after.sourceHashes ?? {})])]
     .filter(path => before.sourceHashes[path] !== after.sourceHashes[path]).sort()
-  if (JSON.stringify(changed) !== JSON.stringify(reviewedCacheFiles)) throw Error('Unexpected production-cache source changes')
+  if (JSON.stringify(changed) !== JSON.stringify(reviewedFiles)) throw Error('Unexpected production-cache source changes')
   const gameFiles = [...new Set([...Object.keys(trainingSources), ...Object.keys(currentSources)])].filter(p => /^src\/(core|content)\//.test(p))
   for (const path of gameFiles) {
     if (after.sourceHashes[path] !== currentSources[path]) throw Error(`Current source differs from reviewed replay: ${path}`)
@@ -49,16 +61,19 @@ export function assertCacheReplay(before, after, trainingSources, currentSources
 }
 
 function readReviewedCacheReplay(trainingSources, currentSources) {
-  const proof = JSON.parse(readFileSync(`${reviewedCacheDirectory}/compatibility.json`, 'utf8'))
+  const peak = reviewedPeakAdditions.some(path => trainingSources[path] !== currentSources[path])
+  const directory = peak ? reviewedPeakDirectory : reviewedCacheDirectory
+  const proof = JSON.parse(readFileSync(`${directory}/compatibility.json`, 'utf8'))
   const reports = ['before', 'after'].map(key => {
     const row = proof[key]
     if (!row || !/^[a-z0-9-]+\.json\.gz$/.test(row.file)) throw Error('Invalid archived replay reference')
-    const compressed = readFileSync(`${reviewedCacheDirectory}/${row.file}`), bytes = gunzipSync(compressed)
+    const compressed = readFileSync(`${directory}/${row.file}`), bytes = gunzipSync(compressed)
     if (hash(compressed) !== row.gzipSha256 || hash(bytes) !== row.sha256 || bytes.length !== row.bytes)
       throw Error(`Archived replay checksum mismatch: ${key}`)
     return JSON.parse(bytes)
   })
-  return { proof, sourcePairs: assertCacheReplay(reports[0], reports[1], trainingSources, currentSources) }
+  return { proof, kind: peak ? 'ordinary-reset-peak-and-production-cache' : 'production-cache',
+    sourcePairs: (peak ? assertPeakReplay : assertCacheReplay)(reports[0], reports[1], trainingSources, currentSources) }
 }
 
 export function assertTraining(report, input) {

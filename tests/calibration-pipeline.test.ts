@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertCacheReplay, assertTraining } from '../tools/audits/v3-calibration-pipeline.mjs'
+import { assertCacheReplay, assertPeakReplay, assertTraining } from '../tools/audits/v3-calibration-pipeline.mjs'
 
 const input = { inputs: { 'start.txt': { sha256: 'start', bytes: 100 }, 'price-prefix.json': { sha256: 'prices', bytes: 200 } } }
 const completed = () => ({ ending: true, termination: 'graduated', economyVersion: 3, freshSave: false, priceDesign: true,
@@ -75,5 +75,29 @@ describe('reviewed cache replay gate', () => {
     expect(() => assertCacheReplay(e.before, e.after, e.training, e.current)).toThrow('differs: growthPurchases')
     const p = cacheEvidence(); p.after.generativeSearch = false
     expect(() => assertCacheReplay(p.before, p.after, p.training, p.current)).toThrow('replay boundary')
+  })
+})
+
+describe('reviewed Decimal reset-peak replay gate', () => {
+  const peakEvidence = () => {
+    const e = cacheEvidence()
+    for (const path of ['src/core/economy/reset.ts', 'src/core/save/save.ts', 'src/content/economy/chapter2.ts']) {
+      e.before.sourceHashes[path] = 'old'; e.after.sourceHashes[path] = 'new'
+      e.training[path] = 'old'; e.current[path] = 'new'
+    }
+    return e
+  }
+  it('accepts only the exact seven reviewed source-byte pairs with unchanged ordinary outcomes', () => {
+    const e = peakEvidence()
+    expect(Object.keys(assertPeakReplay(e.before, e.after, e.training, e.current))).toHaveLength(7)
+    expect(() => assertCacheReplay(e.before, e.after, e.training, e.current)).toThrow('source changes')
+  })
+  it('rejects a changed rate observation, input, or source beyond the reviewed representation change', () => {
+    const e = peakEvidence(); e.after.final.mana = '1e401'
+    expect(() => assertPeakReplay(e.before, e.after, e.training, e.current)).toThrow('differs: final')
+    const source = peakEvidence(); source.after.sourceHashes['src/core/number.ts'] = 'unreviewed'
+    expect(() => assertPeakReplay(source.before, source.after, source.training, source.current)).toThrow('source changes')
+    const later = peakEvidence(); later.current['src/core/economy/reset.ts'] = 'later-edit'
+    expect(() => assertPeakReplay(later.before, later.after, later.training, later.current)).toThrow('Current source differs')
   })
 })

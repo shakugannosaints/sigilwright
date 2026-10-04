@@ -8,6 +8,13 @@ export type ResetLayer = 'reforge' | 'ascend' | 'unity'
 const DEPTH = { reforge: 0, ascend: 1, unity: 2, never: 3 }
 export const CAPABILITIES = new Set(['capacity', 'slots', 'precision', 'symCap', 'junctionCap', 'sub.depth'])
 
+/** Keep ordinary saves byte-compatible, with Decimal text for larger logarithms. */
+export function resetRateLog(rate: Decimal): number | string {
+  const log = rate.log10(), compact = log.toNumber()
+  if (!log.isFinite()) throw new Error('Invalid reset rate peak')
+  return Number.isFinite(compact) ? compact : log.toString()
+}
+
 export function upgradeReset(u: UpgradeDef) {
   return u.resetOn ?? ({ workshop: 'reforge', element: 'reforge', forge: 'ascend', aether: 'ascend', crown: 'unity', rewrite: 'never', law: 'never' } as const)[u.group]
 }

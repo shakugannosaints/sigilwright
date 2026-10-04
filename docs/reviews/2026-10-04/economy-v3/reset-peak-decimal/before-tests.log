@@ -1,0 +1,56 @@
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+ ❯ tests/reset-peak-decimal.test.ts (6 tests | 3 failed) 17ms
+   ❯ Decimal prestige-rate peaks (6)
+     × records and retains the working clock at unchanged rate ee1000 5ms
+     × records and retains the working clock at unchanged rate eee20 1ms
+     × keeps the continuous peak observation finite and identical across integration steps 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/reset-peak-decimal.test.ts > Decimal prestige-rate peaks > records and retains the working clock at unchanged rate ee1000
+ FAIL  tests/reset-peak-decimal.test.ts > Decimal prestige-rate peaks > records and retains the working clock at unchanged rate eee20
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/reset-peak-decimal.test.ts:21:29
+     19|     clock.act!(g)
+     20|     const peak = Decimal.pow(10, g.state.run.clockPeakLg!)
+     21|     expect(peak.isFinite()).toBe(true)
+       |                             ^
+     22|     expect(peak.eq(g.reforgeRate())).toBe(true)
+     23|     clock.act!(g)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/reset-peak-decimal.test.ts > Decimal prestige-rate peaks > keeps the continuous peak observation finite and identical across integration steps
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/reset-peak-decimal.test.ts:43:45
+     41|     coarse.tick(10)
+     42|     for (let i = 0; i < 20; i++) fine.tick(.5)
+     43|     expect(coarse.reforgePeak().isFinite()).toBe(true)
+       |                                             ^
+     44|     expect(coarse.reforgePeak().eq(fine.reforgePeak())).toBe(true)
+     45|     expect(coarse.state.run.manaTotal.eq(fine.state.run.manaTotal)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  00:26:14
+   Duration  996ms (transform 82%, import 15%, tests 2%, worker 1%)
+
