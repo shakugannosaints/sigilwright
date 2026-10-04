@@ -1643,6 +1643,8 @@
  "up.qty.target.help": "价格包含从当前等级到目标等级的全部费用。",
  "up.qty.reached": "已达目标",
  "up.qty.enter": "输入目标",
+ "up.qty.queue": "排队：{name}至 {level} 级",
+ "up.qty.queue.help": "加入目标队列，使魔按当前资金逐级投资，完成后继续下一项目标。",
  "up.qty.max": "最大",
  "up.rewrite.help": "以律印改写阵律本身。改写永久生效，跨越重铸、升阶与归一保留。",
  "up.rw.cap": "广环",

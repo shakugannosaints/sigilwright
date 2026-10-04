@@ -37,8 +37,9 @@ export function GoalQueue() {
       const status = goalStatus(game, goal)
       const name = goal.kind === 'research' ? t(R.research.get(goal.id)?.nameKey ?? goal.id)
         : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id) : goal.kind === 'star' ? t(R.stars.get(goal.id)?.nameKey ?? goal.id) : game.state.designs[goal.id]?.name ?? goal.id
+      const levelText = goal.kind === 'upgrade' ? ` · Lv ${game.state.upgrades[goal.id] ?? 0} → ${goal.level ?? 1}` : ''
       return <div className="project-queue-row" key={`${goal.kind}-${goal.id}-${i}`}>
-        <span>{name}</span><span className="dim mono">{status.complete ? '已完成' : !status.ready ? '待前置完成'
+        <span>{name}{levelText}</span><span className="dim mono">{goal.kind === 'upgrade' && !status.complete && status.ready ? '下一级：' : ''}{status.complete ? '已完成' : !status.ready ? '待前置完成'
           : status.missing.length ? `待供给：${status.missing.map(id => t(R.resources.must(id).nameKey)).join('、')}`
           : Number.isFinite(status.seconds) ? fmtDuration(status.seconds * 1000) : `${fmt(status.eta.div(3600))} 小时`}</span>
         {i > 0 && <button className="btn small" aria-label={`上移 ${name}`} onClick={() => move(i)}>↑</button>}

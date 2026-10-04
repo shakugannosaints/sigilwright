@@ -164,6 +164,9 @@ function UpgradeRow({ id }: { id: string }) {
   const show = u.show(L)
   const after = targetReached || invalidTarget ? show.cur : plan && plan.k > 1 ? u.show(L + plan.k - 1).next : show.next
   const fam = R.familiars.all().find(f => f.upgrade === id && game.hasGrant(f.grant))
+  const goalLevel = Math.min(target, u.max ?? Number.MAX_SAFE_INTEGER)
+  const queueLabel = validTarget ? t('up.qty.queue', { name: t(u.nameKey), level: goalLevel }) : t('up.qty.enter')
+  const queued = game.state.automation.queue.some(g => g.kind === 'upgrade' && g.id === id && g.level === goalLevel)
   const buy = (e: React.MouseEvent) => {
     const n = e.shiftKey || qty === 'max' ? game.buyUpgradeN(id, game.upgradeBulk(id, 'max').k)
       : afford ? game.buyUpgradeN(id, plan ? plan.k : 1) : 0
@@ -188,6 +191,12 @@ function UpgradeRow({ id }: { id: string }) {
         </div>
       </Tip>
       {fam && <FamiliarButton id={fam.id} />}
+      {qty === 'target' && game.hasGrant('automation.queue') && <Tip content={<TipBody title={queueLabel} body={t('up.qty.queue.help')} />}>
+        <button className="up-fam" disabled={invalidTarget || targetReached || maxed || queued} aria-label={queueLabel}
+          onClick={() => { game.enqueueGoal({ kind: 'upgrade', id, level: goalLevel }); sfx('toggle') }}>
+          <Icon name={queued ? 'check' : 'plus'} size={13} />
+        </button>
+      </Tip>}
       <button className="up-cost" disabled={maxed || !afford} onClick={buy} onContextMenu={buyMany} aria-label={maxed ? t('up.maxed') : targetReached ? t('up.qty.reached') : invalidTarget ? t('up.qty.enter') : undefined}>
         {maxed ? <Icon name="check" size={14} /> : targetReached ? t('up.qty.reached') : invalidTarget ? t('up.qty.enter') : <>{plan && plan.k > 1 && <span className="up-qty mono">×{plan.k}</span>}<ResGlyph id={u.currency} size={14} /><span className="mono">{fmt(cost, nf)}</span></>}
       </button>
