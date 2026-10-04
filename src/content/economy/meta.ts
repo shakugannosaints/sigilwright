@@ -44,15 +44,11 @@ definePrestigeLayer({
   apply: (s, stats) => applyReset(s, stats, 'reforge'),
 })
 
-// The inspiration altar joins the blueprint once the first mana is condensed.
+// Unlock the altar at the mana threshold; players place it from the blueprint palette.
 Game.unlockChecks.push(g => {
   const s = g.state
   if (s.flags.altar || s.life.manaTotal.lt(BAL.altarUnlockMana)) return
   s.flags.altar = 1
-  if (!s.blueprint.nodes.some(n => n.type === 'altar')) {
-    const cond = s.blueprint.nodes.find(n => n.type === 'condenser')
-    g.addNode('altar', cond?.x ?? 520, (cond?.y ?? 220) + 170)
-  }
   g.invalidate('stats')
   g.bus.emit('unlock', { what: 'altar' })
 })

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>元素储存与石台教程验收</title></head>
+<body><div id="root"></div><script>
+const tutorialStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => tutorialStorage.get(key) ?? null,
+  setItem: (key, value) => tutorialStorage.set(key, value),
+  removeItem: key => tutorialStorage.delete(key),
+} });
+</script><script type="module" src="./onboarding.tsx"></script></body></html>

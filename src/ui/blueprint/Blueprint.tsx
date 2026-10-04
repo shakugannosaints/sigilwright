@@ -18,6 +18,7 @@ import { DND_TYPE, Library, Upgrades } from './panels'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
+import { guideFact, clearGuideFact } from '../guide/facts'
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 const GRID: [number, number] = [28, 28]
@@ -88,6 +89,11 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
   }, [q, state.from])
+  const hasAltar = items.some(i => i.type === 'altar')
+  useEffect(() => {
+    if (hasAltar) guideFact('altar-palette')
+    return () => clearGuideFact('altar-palette')
+  }, [hasAltar])
   const pick = (i: (typeof items)[number]) => {
     if (!i.enabled) return
     record()
@@ -117,7 +123,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
       </div>
       <div className="pal-list scroll">
         {items.map((i, k) => (
-          <button key={i.key} className={`pal-row ${k === idx ? 'on' : ''} ${i.enabled ? '' : 'off'}`} onPointerEnter={() => setIdx(k)} onClick={() => pick(i)}>
+          <button key={i.key} data-guide={`add-${i.type}`} className={`pal-row ${k === idx ? 'on' : ''} ${i.enabled ? '' : 'off'}`} onPointerEnter={() => setIdx(k)} onClick={() => pick(i)}>
             {i.design ? <SigilThumb doc={game.state.designs[i.design].doc} size={22} /> : <Icon name={i.icon ?? 'sigil'} size={16} />}
             <span>{i.label}</span>
             {i.design && <span className="pal-tag">{t('bp.palette.design')}</span>}
@@ -307,7 +313,7 @@ function Canvas() {
     else if (!r || !r.moved) fn()
   }
   return (
-    <div className={`bp-canvas${empty ? ' has-empty' : ''}`} ref={wrap}
+    <div className={`bp-canvas${empty ? ' has-empty' : ''}`} ref={wrap} data-guide="blueprint-canvas"
       onPointerDownCapture={e => { if (e.button === 2) { rbtn.current = { x: e.clientX, y: e.clientY, down: true, moved: false }; pendingCtx.current = null } }}
       onPointerUpCapture={e => {
         const r = rbtn.current

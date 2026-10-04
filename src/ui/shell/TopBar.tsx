@@ -140,7 +140,7 @@ export function TopBar() {
         <span className="tb-name serif">{t('game.title')}</span>
       </div>
       {!mobile && <NavTabs />}
-      <div className="tb-res" ref={resRef}>
+      <div className="tb-res" ref={resRef} data-guide="stored-elements">
         {visible.map((id, i) => <ResItem key={id} id={id} big={i === 0} />)}
         {hidden.length > 0 && (
           <div className="tb-more-wrap" {...moreDis}>

@@ -10,6 +10,12 @@ export function guideFact(name: string): void {
 
 export const hasGuideFact = (name: string): boolean => facts.has(name)
 
+/** Withdraw a UI fact when the corresponding temporary control disappears. */
+export function clearGuideFact(name: string): void {
+  if (!facts.delete(name)) return
+  for (const l of listeners) l()
+}
+
 export function clearGuideFacts(): void {
   facts.clear()
   for (const l of listeners) l()

@@ -120,7 +120,7 @@ describe('guide', () => {
     expect(g.state.blueprint.nodes.some(n => n.type === 'sigil')).toBe(false)
     expect(current(ctx(g, 'blueprint', { shapes: 1 }))).toBe('g.place')
     expect(g.addNode('sigil', 0, 0, id)).toBeTruthy()
-    expect(current(ctx(g, 'blueprint', { shapes: 1 }))).toBe('g.flow')
+    expect(current(ctx(g, 'blueprint', { shapes: 1 }))).toBe('g.storage')
   })
   it('teaches editing and improving while the altar gathers insight', () => {
     const ids = [...R.guide.all()].sort((a, b) => a.order - b.order).map(s => s.id)

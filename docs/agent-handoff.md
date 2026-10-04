@@ -5,6 +5,7 @@
 - 经济费用统一接受 `DecimalSource`。`core/economy/cost.ts` 提供连续分段对数 `CostCurve`、完整批量账单和指数探测／二分可负担等级；最大购买不受执行批次约束。普通账单逐级累计，大账单只在剩余费用上界低于 Decimal 精度时省略尾项。几何数值与经济费用类型分开；内容注册时生成巨大价格必须用 Decimal，不能先用 JS 运算得到 Infinity。第一阶段只接入接口和批量购买，费用曲线由后续平衡注册赋值。
 
 - 入口 `src/main.ts`。`ui/runtime.ts` 持有活动 `Game` 并连接经济时钟、存档和 UI 订阅；`studio/studioStore.ts` 是编辑草稿状态。
+- 新手教程在首次连线前高亮顶部资源栏，说明未接入的元素会储存。灵感石台达到原魔力门槛时仅设置解锁标记，不自动添加节点；玩家通过蓝图空白处右键／长按菜单放置，已有存档节点保留。模拟器应显式放置解锁后的石台。菜单可见性通过可撤销的临时 guide fact 切换高亮，关闭或搜索过滤时必须撤回；`tests/fixtures/onboarding.html` 使用内存存档验证储存提示、菜单与连线步骤。
 - 速通暂停由 `store.ts` 按主界面与设置／速通记录／存档管理窗口共同计算，并同步通知 `runtime.setSpeedrunPaused`。运行时初始暂停，进入前台游戏页面后启动；暂停时结算最后一小段前台时间，恢复时重置时钟基准。计时、收益与自动化一起暂停，visibilitychange 也检查该状态。普通存档不受影响；替换存档返回主界面后保持暂停，进入游戏再恢复。仅关闭主界面的设置窗口不能解除暂停。
 - 解析与绘图分离：`studio/usePreview.ts` / `preview.worker.ts` 负责后台解析；`sigil/nested.worker.ts` 只读取有限引用 DAG 和矢量路径，负责大阵的可见区域栅格化。
 - 工坊预览把主阵几何与铭文结算拆开：`core/sigil/inscription-settle.ts` 接收无铭文的分析结果，复算承载、效率和 derive 阶段，保持与完整 `analyze` 一致。新增 derive 规则或改变结算顺序时须同步检查该路径；`tests/inscription-settle.test.ts` 覆盖普通分析与 Worker 数据传输后的等价结果。

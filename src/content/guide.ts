@@ -58,6 +58,12 @@ defineGuideStep({
   tip: () => ({ anchor: 'lib-first', key: 'guide.tip.place', placement: 'right' }),
 })
 defineGuideStep({
+  id: 'g.storage', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.storage', ack: true,
+  done: c => c.fact('ack:g.storage') || upgradesBought(c),
+  tip: () => ({ anchor: 'stored-elements', key: 'guide.tip.storage', placement: 'bottom' }),
+})
+
+defineGuideStep({
   id: 'g.flow', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.flow', ack: true,
   done: c => c.game.rate('mana').gt(0) && (c.fact('ack:g.flow') || upgradesBought(c)),
   tip: c => c.game.rate('mana').gt(0)
@@ -76,6 +82,14 @@ defineGuideStep({
   id: 'g.mana', order: next(), stage: 2, goalKey: 'guide.mana',
   done: c => !!c.game.state.flags.altar,
   progress: c => ({ cur: num(c.game.state.life.manaTotal), max: BAL.altarUnlockMana }),
+})
+
+defineGuideStep({
+  id: 'g.addAltar', order: next(), stage: 3, view: 'blueprint', goalKey: 'guide.addAltar',
+  done: c => c.game.state.blueprint.nodes.some(n => n.type === 'altar') || c.game.state.res.insight.gt(0) || c.game.state.research.length > 0,
+  tip: c => c.fact('altar-palette')
+    ? { anchor: 'add-altar', key: 'guide.tip.pickAltar', placement: 'right' }
+    : { anchor: 'blueprint-canvas', key: 'guide.tip.addAltar', placement: 'bottom' },
 })
 
 defineGuideStep({
