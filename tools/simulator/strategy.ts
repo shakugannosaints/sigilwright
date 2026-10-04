@@ -28,8 +28,7 @@ export const STRATEGIES: Record<Cohort, StrategyConfig> = Object.fromEntries(
  * Alternative reset policies keep their own manual decision rule. */
 export function automaticUnityEnabled(g: Game, config: StrategyConfig): boolean {
   return Boolean(config.automaticUnity && (config.resetPolicy ?? 'growth') === 'growth'
-    && g.state.ward >= 5 && (!config.growthSearch || g.state.ward !== 5 || g.state.flags['ability.ley'])
-    && g.hasGrant('familiar.unity'))
+    && g.state.ward >= 5 && g.hasGrant('familiar.unity'))
 }
 
 /** Compare only prices against their own stock and income. Research is a protected

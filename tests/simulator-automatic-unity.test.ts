@@ -5,14 +5,12 @@ import { automaticUnityEnabled, STRATEGIES } from '../tools/simulator/strategy'
 import { serialize, deserialize } from '../src/core/save/save'
 
 describe('strategy uses earned automatic unity', () => {
-  it('waits for the real recovery authorization and the chosen ley capability', () => {
+  it('waits for real recovery authorization and uses it before advanced ley completion', () => {
     const g = new Game(); g.state.ward = 5; g.state.life.unities = 1
     g.state.flags['ability.ley'] = 1; g.state.flags['rebuild.u.ink'] = 3
     expect(automaticUnityEnabled(g, STRATEGIES.skilled)).toBe(false)
     g.state.upgrades['u.ink'] = 3; g.invalidate()
     delete g.state.flags['ability.ley']
-    expect(automaticUnityEnabled(g, STRATEGIES.skilled)).toBe(false)
-    g.state.flags['ability.ley'] = 1
     expect(automaticUnityEnabled(g, STRATEGIES.skilled)).toBe(true)
     const reloaded = new Game(deserialize(serialize(g.state)))
     expect(automaticUnityEnabled(reloaded, STRATEGIES.skilled)).toBe(true)
