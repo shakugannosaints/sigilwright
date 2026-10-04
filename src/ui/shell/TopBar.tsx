@@ -102,7 +102,6 @@ export function BottomNav() {
 export function TopBar() {
   useTicker(6)
   useGameChange()
-  const view = useUI(s => s.view)
   const setView = useUI(s => s.setView)
   const setModal = useUI(s => s.setModal)
   const mobile = useDevice(d => d.mobile)
@@ -133,6 +132,7 @@ export function TopBar() {
   const visible = order.slice(0, fit)
   const hidden = order.slice(fit)
   const canReforge = game.canReforge()
+  const reforgePastPeak = game.reforgePeak().gt(0) && game.reforgeRate().lt(game.reforgePeak().mul(0.95))
   return (
     <header className="topbar">
       <div className="tb-brand">
@@ -160,7 +160,7 @@ export function TopBar() {
         <SpeedrunBadge />
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(game.reforgeGain(), nf) })} />}>
-            <button data-guide="reforge" className={`btn primary sm tb-reforge ${view === 'stars' ? 'on' : ''}`} onClick={e => { sfx('tap'); if (e.shiftKey) requestReforge(); else setView('stars') }} onContextMenu={e => { e.preventDefault(); requestReforge() }}>
+            <button data-guide="reforge" className={`btn primary sm tb-reforge ${reforgePastPeak ? 'past-peak' : 'rising'}`} aria-label={`${t('reforge.name')} · ${t(reforgePastPeak ? 'reforge.state.past' : 'reforge.state.rising')}`} onClick={e => { sfx('tap'); if (e.shiftKey) requestReforge(); else setView('stars') }} onContextMenu={e => { e.preventDefault(); requestReforge() }}>
               <Icon name="reforge" size={14} />{!mobile && <> {t('reforge.name')}</>} <span className="mono">+{fmt(game.reforgeGain(), nf)}</span>
             </button>
           </Tip>

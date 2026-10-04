@@ -268,7 +268,7 @@ function Canvas() {
     const many = group.length > 1
     const title = many ? t('ctx.sel', { n: group.length }) : bn?.design ? game.state.designs[bn.design]?.name : t(R.nodes.get(bn?.type ?? '')?.nameKey ?? 'node.sigil')
     const items: MenuEntry[] = []
-    items.push({ label: t('bp.snap'), icon: snap ? 'check' : 'snap', hint: t(snap ? 'bp.snap.on' : 'bp.snap.off'), onSelect: toggleSnap }, 'sep')
+    items.push({ label: t('bp.snap'), icon: 'snap', hint: t(snap ? 'bp.snap.on' : 'bp.snap.off'), onSelect: toggleSnap }, 'sep')
     if (!many && bn?.design) items.push({ label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(bn.design!) })
     items.push({ label: t('ctx.dup'), icon: 'duplicate', hint: 'Ctrl D', disabled: !group.every(g => { const n = game.state.blueprint.nodes.find(x => x.id === g); return n && game.canAddNode(n.type) }), onSelect: () => dupNodes(group) })
     items.push({ label: t('ctx.unlink'), icon: 'cut', disabled: !links.length, onSelect: () => { record(); game.disconnect(links.map(l => l.id)); sfx('delete') } })
@@ -307,7 +307,8 @@ function Canvas() {
   const mobile = useDevice(d => d.mobile)
   const rbtn = useRef<{ x: number; y: number; down: boolean; moved: boolean } | null>(null)
   const pendingCtx = useRef<(() => void) | null>(null)
-  const onRightClick = (fn: () => void) => {
+  const onRightClick = (fn: () => void, event?: Event) => {
+    if ((event as (Event & { swLongPress?: boolean }) | undefined)?.swLongPress) { fn(); return }
     const r = rbtn.current
     if (r?.down) pendingCtx.current = fn
     else if (!r || !r.moved) fn()
@@ -323,6 +324,7 @@ function Canvas() {
         pendingCtx.current = null
         if (f && !r.moved) f()
       }}
+      onPointerCancelCapture={() => { rbtn.current = null; pendingCtx.current = null; dragging.current = false }}
       onPointerMove={e => {
         lastMouse.current = { x: e.clientX, y: e.clientY }
         const r = rbtn.current
@@ -337,16 +339,18 @@ function Canvas() {
       }}>
       <ReactFlow
         snapToGrid={snap} snapGrid={GRID}
+        nodeDragThreshold={3}
         nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
         onNodesChange={onNodesChange} onEdgesChange={onEdgesChange as never}
         onConnect={onConnect} onConnectStart={(_, p) => { connectFrom.current = p }} onConnectEnd={onConnectEnd}
         isValidConnection={isValidConnection} onDelete={({ nodes: ns, edges: es }) => onDelete(ns, es)}
         onEdgeClick={(e, edge) => { if (e.altKey) edgeActions.cut(edge.id) }}
-        onEdgeContextMenu={(e, edge) => { e.preventDefault(); onRightClick(() => edgeActions.cut(edge.id)) }}
+        onEdgeContextMenu={(e, edge) => { e.preventDefault(); onRightClick(() => edgeActions.cut(edge.id), e.nativeEvent) }}
         onEdgeMouseEnter={(_, edge) => edgeHover.enter(edge.id)} onEdgeMouseLeave={(_, edge) => edgeHover.leave(edge.id)}
-        onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y)) }}
+        onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y), e.nativeEvent) }}
+        onNodeDragStart={() => setPalette(null)}
         onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
-        onPaneContextMenu={e => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => openPaletteAt(x, y)) }}
+        onPaneContextMenu={e => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => openPaletteAt(x, y), 'nativeEvent' in e ? e.nativeEvent : e) }}
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
         panOnDrag={mobile ? true : [1, 2]} selectionOnDrag={!mobile} panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}

@@ -3,6 +3,7 @@
 .bp-canvas { position: relative; flex: 1; min-width: 0; }
 .bp-canvas .react-flow { background: transparent; position: absolute !important; left: 280px; top: 0; right: 0; bottom: 0; width: auto !important; height: auto !important; }
 .react-flow__pane { cursor: default; }
+.react-flow__node { touch-action: none; }
 .react-flow__pane.dragging { cursor: grabbing; }
 .react-flow__selection, .react-flow__nodesselection-rect { background: rgba(111, 227, 255, 0.04); border: 1px dashed var(--ley-a3); }
 .react-flow__controls { box-shadow: none; display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: var(--r-3); border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(12px); margin: 14px !important; }

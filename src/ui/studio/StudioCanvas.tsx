@@ -76,6 +76,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   /** Radius multiplier for the current input (fingers get larger targets). */
   const tk = useRef(1)
   const touchPts = useRef(new Map<number, { x: number; y: number }>())
+  const pointers = useRef(new Set<number>())
   const pinch = useRef<{ d: number; mx: number; my: number; v: { zoom: number; px: number; py: number } } | null>(null)
 
   useLayoutEffect(() => {
@@ -291,7 +292,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   /** Two fingers: abandon the stroke in progress and pinch-zoom / pan the view instead. */
   const startPinch = () => {
     const cur = g.current
-    if (cur && (cur.kind === 'move' || cur.kind === 'handle')) st.live(cur.base)
+    if (cur && 'base' in cur) { st.live(cur.base); st.commit(cur.base) }
     g.current = null; setGesture(null); setCursor(null)
     const [a, b] = [...touchPts.current.values()]
     const r = wrap.current!.getBoundingClientRect()
@@ -311,8 +312,12 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }
 
   const onDown = (e: React.PointerEvent) => {
+    // A fresh primary contact cannot belong to an old, interrupted touch sequence.
+    if (e.pointerType === 'touch' && e.isPrimary && pointers.current.size) cancelGesture()
+    pointers.current.add(e.pointerId)
     const el = e.currentTarget as Element
-    el.setPointerCapture(e.pointerId)
+    // Global termination listeners still finish the stroke if capture is unavailable.
+    try { el.setPointerCapture(e.pointerId) } catch { /* interrupted/unsupported capture */ }
     tk.current = e.pointerType === 'touch' ? TOUCH_K : e.pointerType === 'pen' ? 1.3 : 1
     if (e.pointerType === 'touch') {
       touchPts.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
@@ -476,7 +481,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     }
   }
 
-  const onUp = (e?: React.PointerEvent) => {
+  const onUp = (e?: Pick<PointerEvent, 'pointerId' | 'pointerType' | 'shiftKey'>) => {
+    if (e && !pointers.current.delete(e.pointerId)) return
     if (e?.pointerType === 'touch') {
       touchPts.current.delete(e.pointerId)
       if (pinch.current) { if (touchPts.current.size === 0) pinch.current = null; return }
@@ -506,6 +512,16 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         return pts.length > 0 && pts.every(inside)
       }).map(x => x.s.id)
       st.select(cur.add ? [...new Set([...selection, ...ids])] : ids)
+    }
+  }
+
+  const cancelGesture = () => {
+    const cur = g.current
+    g.current = null; pointers.current.clear(); touchPts.current.clear(); pinch.current = null
+    space.current = false; setGesture(null); setCursor(null); lastFeel.current = ''
+    if (cur && 'base' in cur) {
+      const current = useStudio.getState()
+      current.live(cur.base); current.commit(cur.base)
     }
   }
 
@@ -546,11 +562,29 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const sw = 1 // non-scaling stroke width baseline
   const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
 
-  const drawingEvents = useRef({ onDown, onMove, onUp, onWheel })
-  drawingEvents.current = { onDown, onMove, onUp, onWheel }
+  const drawingEvents = useRef({ onDown, onMove, onUp, onWheel, cancelGesture })
+  drawingEvents.current = { onDown, onMove, onUp, onWheel, cancelGesture }
+  useEffect(() => {
+    // Capture termination even when an overlay stops bubbling or capture is lost.
+    const up = (e: PointerEvent) => drawingEvents.current.onUp(e)
+    const cancel = (e: PointerEvent) => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }
+    const blur = () => drawingEvents.current.cancelGesture()
+    const visibility = () => { if (document.hidden) blur() }
+    document.addEventListener('pointerup', up, true)
+    document.addEventListener('pointercancel', cancel, true)
+    window.addEventListener('blur', blur)
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      document.removeEventListener('pointerup', up, true)
+      document.removeEventListener('pointercancel', cancel, true)
+      window.removeEventListener('blur', blur)
+      document.removeEventListener('visibilitychange', visibility)
+    }
+  }, [])
   // Markup and nested bitmap jobs depend on geometry and interaction, not inscription text.
   const drawing = useMemo(() => (
-      <svg data-studio-layer="geometry" width={size.w} height={size.h} data-longpress="off" onPointerDown={e => drawingEvents.current.onDown(e)} onPointerMove={e => drawingEvents.current.onMove(e)} onPointerUp={e => drawingEvents.current.onUp(e)} onPointerCancel={e => drawingEvents.current.onUp(e)}
+      <svg data-studio-layer="geometry" width={size.w} height={size.h} data-longpress="off" onPointerDown={e => drawingEvents.current.onDown(e)} onPointerMove={e => drawingEvents.current.onMove(e)} onPointerUp={e => drawingEvents.current.onUp(e)} onPointerCancel={() => drawingEvents.current.cancelGesture()}
+        onLostPointerCapture={e => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }}
         onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={e => drawingEvents.current.onWheel(e)}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* polar grid */}

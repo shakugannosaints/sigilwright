@@ -47,7 +47,7 @@
 .is-mobile .guide-bar { position: fixed; left: 0; right: 0; transform: none; max-width: none; top: calc(var(--safe-t) + var(--topbar-h)); height: 36px; border-radius: 0; border-left: 0; border-right: 0; padding: 0 6px 0 12px; }
 .is-mobile body.has-goal .app-main { margin-top: 36px; }
 .is-mobile .modal-back { align-items: end; padding: var(--safe-t) 0 0; }
-.is-mobile .modal, .is-mobile .modal.wide { width: 100%; max-width: 100%; max-height: calc(100% - 24px); border-radius: 14px 14px 0 0; padding-bottom: var(--safe-b); }
+.is-mobile .modal, .is-mobile .modal.wide { width: 100%; max-width: 100%; max-height: calc(100vh - 24px - var(--safe-t)); max-height: calc(100dvh - 24px - var(--safe-t)); border-radius: 14px 14px 0 0; padding-bottom: var(--safe-b); }
 .is-mobile .modal-body { padding: 14px 14px 16px; }
 .is-mobile .set-row { flex-wrap: wrap; gap: 6px; padding: 6px 0; }
 .is-mobile .slider input { width: 140px; }
@@ -164,6 +164,10 @@
 .is-mobile .st-panels { justify-content: flex-start; gap: 10px; padding: 0 12px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .is-mobile .st-panels > * { flex: none !important; width: calc(100vw - 40px) !important; max-width: 360px; scroll-snap-align: center; }
 .is-mobile .st-chart .st-svg { touch-action: pan-x pan-y; }
+.is-mobile .view.stars { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.is-mobile .st-chart { flex: none; min-height: 0; overflow-x: auto; touch-action: pan-x pan-y; }
+.is-mobile .st-chart .st-svg { position: relative; inset: auto; margin: 110px 12px 12px; width: max(640px, calc(100% - 24px)); height: auto; aspect-ratio: 1000 / 600; }
+.is-mobile .st-panels { flex: none; }
 
 /* ── Codex ── */
 .is-mobile .view.codex { padding: 6px 6px 0; gap: 0; }
