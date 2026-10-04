@@ -1,0 +1,7 @@
+{
+  "name": "vi-first-minute-candidate",
+  "pid": 25000,
+  "commandLine": "\"D:\\environment\\nodejs\\node.exe\" --max-old-space-size=6144 --cpu-prof --cpu-prof-interval=5000 --cpu-prof-dir=F:/temp/codex/sigilwright-v3/vi-first-minute-candidate tools/simulator/calibrate.mjs skilled",
+  "reason": "Superseded incomplete performance probe; retained without a completion claim",
+  "stoppedAt": "2026-10-04T22:27:15.4175511+08:00"
+}

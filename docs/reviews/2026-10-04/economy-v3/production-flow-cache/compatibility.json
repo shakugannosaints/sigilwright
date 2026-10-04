@@ -1,0 +1,43 @@
+{
+  "boundary": "Exact source-byte compatibility for the reviewed delivery cache and deferred recognition. Two unfunded actual VI-entry replays share all 18 economic/operation fields and 10 input/strategy parameters. This is bounded regression evidence, not full campaign acceptance or a controlled speed comparison.",
+  "before": {
+    "source": "vi-first-minute/v3-vi-first-minute.json",
+    "file": "vi-first-minute.json.gz",
+    "bytes": 69585434,
+    "sha256": "fe14375d590680844bfa09ea57b8af27e79885d5daca5bc8986423b5c6260d76",
+    "gzipSha256": "7c1f205ce34ec8e30e8f590b8cf0d6820360fec47f762a47c7d3ac208e0e708c"
+  },
+  "after": {
+    "source": "vi-first-minute-recognition/v3-vi-first-minute-recognition.json",
+    "file": "vi-first-minute-recognition.json.gz",
+    "bytes": 69585442,
+    "sha256": "96f22ea0d52d3988e763617d0fb4abd54261609d2ac8b9853934ee05941aa793",
+    "gzipSha256": "8e9f902fc59dbe0363c0796abeaf8315847de36ecf3a808c4e17c5bd914eb8c4"
+  },
+  "sourcePairs": {
+    "src/content/rules/chapter2.ts": {
+      "before": "27a9ee273f3ce287eb3365afa011e940e94cb18e1d373305a41de138ae3bcb77",
+      "after": "78790c03f4427d4b4ef3db55b194e86b7cf11e3a9c693f19a6d8974c5b43af37"
+    },
+    "src/core/economy/game.ts": {
+      "before": "e68b6914cde7ce22b90ee1c3ad35e114d5d47a2585353c1543862f99a2d83a11",
+      "after": "547cb62d7dbe08cf4ecb5c0dda125037d2451ba5bd22a19c92059bf461f51031"
+    },
+    "src/core/economy/types.ts": {
+      "before": "5a7f38b9afa316f74d8df122402497d380cf6529cb2a1fb026bd880e656fe601",
+      "after": "a71586907b451fcef5c0f7abb820ece1dee1a18abcb04fcf0bde50cb0d404bfe"
+    },
+    "src/core/sigil/analyze.ts": {
+      "before": "3e4605f0d204ae5560053ae0f32edf4f5c4f094e50fff43a8881abd7b1d46044",
+      "after": "10a4ec39aebbcb99112b9e168cd10ac2d8390990631c3a6d7b883229dbbf743d"
+    }
+  },
+  "trainingCompared": {
+    "file": "training-l/v3-cadence-training-l-progress.json",
+    "bytes": 730890,
+    "coreDifferencesFromBaseline": [
+      "src/content/guide.ts",
+      "src/content/economy/meta.ts"
+    ]
+  }
+}

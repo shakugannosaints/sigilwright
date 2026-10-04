@@ -5,7 +5,7 @@ import { symmetryGeometry } from './symmetry-geometry'
 import { evalInscription, transliterate, type HouseDef, type InscriptionResult } from './inscription'
 import type { RuleDef } from './defs'
 import {
-  ELEMENTS, type AnalysisLine, type AnalyzeContext, type CoreResult, type ElementId, type RulePhase, type SigilAnalysis, type SigilDoc,
+  ELEMENTS, type AnalysisLine, type AnalyzeContext, type CoreResult, type ElementId, type Features, type RulePhase, type SigilAnalysis, type SigilDoc,
 } from './types'
 
 const PHASES: RulePhase[] = ['core', 'structure', 'global', 'load', 'derive', 'inscription']
@@ -32,6 +32,21 @@ export interface AnalyzeOptions {
   tol?: number
   /** Optional recognition scope for diagnostics that consume only selected names. */
   namedFilter?: (id: string) => boolean
+}
+
+/** Recognition consumes the already settled geometric facts. It never reruns
+ * economic delivery or changes the settled output, load and amplifier terms. */
+export function recognizeNamed(f: Features, filter?: AnalyzeOptions['namedFilter']): SigilAnalysis['named'] {
+  const named: SigilAnalysis['named'] = []
+  f.detectionKeys = new Map()
+  try {
+    for (const def of R.named.all()) {
+      if (filter && !filter(def.id)) continue
+      const ids = def.detect(f)
+      if (ids) named.push({ id: def.id, highlight: ids })
+    }
+  } finally { delete f.detectionKeys }
+  return named
 }
 
 export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
@@ -199,15 +214,7 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
   const { eta, output, cores, m } = fin
   const total = ELEMENTS.reduce((a, e) => a + output[e], 0)
 
-  const named: SigilAnalysis['named'] = []
-  f.detectionKeys = new Map()
-  try {
-    for (const def of R.named.all()) {
-      if (opts.namedFilter && !opts.namedFilter(def.id)) continue
-      const ids = def.detect(f)
-      if (ids) named.push({ id: def.id, highlight: ids })
-    }
-  } finally { delete f.detectionKeys }
+  const named = recognizeNamed(f, opts.namedFilter)
 
   return {
     kind, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,

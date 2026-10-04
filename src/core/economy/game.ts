@@ -4,7 +4,7 @@ import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
-import { analyze } from '../sigil/analyze'
+import { analyze, recognizeNamed } from '../sigil/analyze'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
@@ -60,7 +60,7 @@ export class Game {
   private _flow?: FlowSolution
   private _unit?: { of: StatSheet; unit: Decimal; aetherUnit: Decimal; inv: number }
   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
-  private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number }>()
+  private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number; recognized: boolean }>()
   private cacheWeight = 0
   private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis }
   private automating = false
@@ -81,10 +81,10 @@ export class Game {
     this.cache.delete(id)
   }
 
-  private keepAnalysis(designId: string, key: string, a: SigilAnalysis): void {
+  private keepAnalysis(designId: string, key: string, a: SigilAnalysis, recognized = true): void {
     this.dropAnalysis(designId)
     const weight = a.features.points.length + a.features.shapes.reduce((n, s) => n + 8 + s.geom.curves.length + s.geom.vertices.length, 0)
-    this.cache.set(designId, { key, a, weight })
+    this.cache.set(designId, { key, a, weight, recognized })
     this.cacheWeight += weight
     // Keep one large current design useful, but bound the library working set.
     while (this.cache.size > 1 && (this.cache.size > 64 || this.cacheWeight > 100_000)) this.dropAnalysis(this.cache.keys().next().value!)
@@ -97,7 +97,7 @@ export class Game {
   }
   peekAnalysis(id: string): SigilAnalysis | undefined {
     const cached = this.cache.get(id)
-    return cached && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
+    return cached?.recognized && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
   }
   /** Adopt an ordinary background preview only when it is the exact saved context / document. */
   rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string, contextKey?: string): boolean {
@@ -334,6 +334,7 @@ export class Game {
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     const hit = this.cache.get(designId)
     if (hit && hit.key === key) {
+      if (!hit.recognized) { hit.a.named = recognizeNamed(hit.a.features); hit.recognized = true }
       this.cache.delete(designId); this.cache.set(designId, hit)
       return hit.a
     }
@@ -346,7 +347,7 @@ export class Game {
    * after production is settled; discovery and work checks use full analysis. */
   private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
   private productionShapeBytes = 0
-  productionShape(designId: string): (Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> & { quality: number }) | undefined {
+  productionShape(designId: string): (Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour' | 'm' | 'T'> & { quality: number }) | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
     const key = this.savedAnalysisKey(designId)!, cached = this.productionShapes.get(designId)
@@ -354,8 +355,11 @@ export class Game {
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
     }
     if (cached) { this.productionShapes.delete(designId); this.productionShapeBytes -= cached.bytes }
-    const a = this.peekAnalysis(designId) ?? analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
-    const shape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, quality: designP(a) }, bytes = key.length * 2 + 512
+    const geometric = this.cache.get(designId)
+    const a = geometric?.key === key ? geometric.a
+      : analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
+    if (geometric?.key !== key) this.keepAnalysis(designId, key, a, false)
+    const shape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, m: a.m, T: a.T, quality: designP(a) }, bytes = key.length * 2 + 512
     this.productionShapes.set(designId, { key, shape, bytes }); this.productionShapeBytes += bytes
     while (this.productionShapes.size > 1 && (this.productionShapes.size > 4096 || this.productionShapeBytes > 32 * 1024 * 1024)) {
       const oldest = this.productionShapes.keys().next().value!, row = this.productionShapes.get(oldest)!
@@ -536,7 +540,7 @@ export class Game {
       || (e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
       || this.state.blueprint.links.some(l => l.from === node.id && l.fromPort === e))
     if (node.type === 'sigil' && node.design) {
-      let a = this.analysisFor(node.design)
+      let a = this.productionShape(node.design)
       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
       // «地镜»: amplifiers on the ley map take the node's multiplier on their gain.
       if (a && a.kind === 'amplifier' && this.leyOpen() && this.stats.get('ley.lens') >= 1) a = { ...a, m: a.m * (this.ley().mul[node.id] ?? 1) }
@@ -887,6 +891,8 @@ export class Game {
       // or rules; economic levels reuse the existing exact geometric analyses.
       probe.cache = new Map(this.cache); probe.cacheWeight = this.cacheWeight
       probe.subMemo = new Map(this.subMemo); probe.subMemoContext = this.subMemoContext
+      probe.productionShapes = new Map(this.productionShapes)
+      probe.productionShapeBytes = this.productionShapeBytes
       prediction = { flow, rates: probe.produce }
       this.investmentForecasts.set(id, prediction)
     }
@@ -1188,6 +1194,7 @@ export class Game {
     // Forecast the current geometric quality while rebuilding its economic
     // investment. Geometry is immutable here; full reanalysis belongs to play.
     g.analysisFor = id => this.analysisFor(id)
+    g.productionShape = id => this.productionShape(id)
     g.analyzeDoc = (doc, id) => this.analyzeDoc(doc, id)
     g.bestCurveP = () => this.bestCurveP()
     // The forecast restores a mastered build; it does not discover new drawing
@@ -1345,7 +1352,7 @@ export class Game {
     const active = this.activeSigilNodes()
     return nodes.map((n, i) => {
       const p = this.state.ley.pos[n.id] ?? defaultLeyPos(i, nodes.length)
-      const gen = n.type === 'sigil' && active.has(n.id) && !!n.design && this.analysisFor(n.design)?.kind === 'generator'
+      const gen = n.type === 'sigil' && active.has(n.id) && !!n.design && this.productionShape(n.design)?.kind === 'generator'
       return { id: n.id, x: p.x, y: p.y, gen }
     })
   }
@@ -1773,7 +1780,7 @@ export class Game {
   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
     if (!this.canAddNode(type)) return null
     const id = this.uid('n')
-    if (type === 'sigil' && design && this.analysisFor(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
+    if (type === 'sigil' && design && this.productionShape(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
     if (type === 'merger') cfg = { separate: 1, ...cfg }
     this.state.blueprint.nodes.push({ id, type, x, y, ...(design ? { design } : {}), ...(cfg ? { cfg } : {}) })
     this.recordAction('node-add', { id, type, design, name: design ? this.state.designs[design]?.name : undefined, cfg })
@@ -1838,7 +1845,7 @@ export class Game {
   /** Convert a legacy combined wire to per-element wires without changing its destination. */
   setAmplifierSeparate(id: string, separate: boolean): boolean {
     const n = this.state.blueprint.nodes.find(n => n.id === id)
-    if (n?.type !== 'sigil' || !n.design || this.analysisFor(n.design)?.kind !== 'amplifier') return false
+    if (n?.type !== 'sigil' || !n.design || this.productionShape(n.design)?.kind !== 'amplifier') return false
     if ((n.cfg?.separate === 1) === separate) return true
     const bp = this.state.blueprint, wires = bp.links.filter(l => l.from === id)
     // Merging is lossless only with no wires, or all channels routed to one input.
@@ -2153,6 +2160,7 @@ export class Game {
     const probe=new Game(state)
     probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
     probe.subMemo=new Map(this.subMemo);probe.subMemoContext=this.subMemoContext
+    probe.productionShapes=new Map(this.productionShapes);probe.productionShapeBytes=this.productionShapeBytes
     const rates=probe.produce
     const prediction={stats,designs,rates}
     this.supplyForecasts.set(key,prediction);this.supplyPlanForecasts.set(plan,prediction)

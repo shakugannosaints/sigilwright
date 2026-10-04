@@ -1,0 +1,91 @@
+{
+  "boundary": "Exact source-byte compatibility for the reviewed delivery cache and deferred recognition. Two unfunded actual VI-entry replays share all 18 economic/operation fields and 10 input/strategy parameters. This is bounded regression evidence, not full campaign acceptance or a controlled speed comparison.",
+  "records": [
+    {
+      "source": "vi-first-minute/v3-vi-first-minute.json",
+      "file": "vi-first-minute.json.gz",
+      "bytes": 69585434,
+      "sha256": "fe14375d590680844bfa09ea57b8af27e79885d5daca5bc8986423b5c6260d76",
+      "gzipSha256": "7c1f205ce34ec8e30e8f590b8cf0d6820360fec47f762a47c7d3ac208e0e708c"
+    },
+    {
+      "source": "vi-first-minute/v3-vi-first-minute-final.txt",
+      "file": "vi-first-minute-final.txt.gz",
+      "bytes": 26495375,
+      "sha256": "98aaca1c402c90f3c0ea25c6f34b4fce66b923adb5e1d75aa607582ee5ac9941",
+      "gzipSha256": "1596f35cc31c36a0b8e3c26eb04e7f97403ee1b608cd047405e2051e6075662b"
+    },
+    {
+      "source": "vi-first-minute/CPU.20261004.215808.38760.0.001.cpuprofile",
+      "file": "vi-first-minute.cpuprofile.gz",
+      "bytes": 4294077,
+      "sha256": "9c413804577e6cdf97a2e418fffc661311a7c66240602b4681a0223f4f11ec8b",
+      "gzipSha256": "39549db9994f647e013a0778f5588189dff641c15c168ef997de693de8815bf6"
+    },
+    {
+      "source": "vi-first-minute-production/v3-vi-first-minute-production.json",
+      "file": "vi-first-minute-production.json.gz",
+      "bytes": 69585442,
+      "sha256": "339d527afd186cef36011bfbef4c55ce8a089c01de779ca0c09193f6ad018ec1",
+      "gzipSha256": "a47a5e07cf0abce755105323d2a1c9c082ec71fba6d4191584e2f5ff138e5a5c"
+    },
+    {
+      "source": "vi-first-minute-production/v3-vi-first-minute-production-final.txt",
+      "file": "vi-first-minute-production-final.txt.gz",
+      "bytes": 26495375,
+      "sha256": "249de6ce0d366b10ddfd8b12816b0ababf4015841bd6a69625fef4f0f5c8ff08",
+      "gzipSha256": "54efea78dcb38e9f1bd6204be6c689b6de91a8fe4e0763e80e7f24c37888e8d6"
+    },
+    {
+      "source": "vi-first-minute-production/CPU.20261004.222430.42672.0.001.cpuprofile",
+      "file": "vi-first-minute-production.cpuprofile.gz",
+      "bytes": 4456658,
+      "sha256": "adc8fbb1894090e5176423d1ec2bc6aa9b8a91a4e355a35cdd7a33d2c14bb387",
+      "gzipSha256": "6ad6debb20ba453bfea786541c54a02608ff8395ea20f5b8163fafdfdfd6a79c"
+    },
+    {
+      "source": "vi-first-minute-recognition/v3-vi-first-minute-recognition.json",
+      "file": "vi-first-minute-recognition.json.gz",
+      "bytes": 69585442,
+      "sha256": "96f22ea0d52d3988e763617d0fb4abd54261609d2ac8b9853934ee05941aa793",
+      "gzipSha256": "8e9f902fc59dbe0363c0796abeaf8315847de36ecf3a808c4e17c5bd914eb8c4"
+    },
+    {
+      "source": "vi-first-minute-recognition/v3-vi-first-minute-recognition-final.txt",
+      "file": "vi-first-minute-recognition-final.txt.gz",
+      "bytes": 26495375,
+      "sha256": "39c3b5951b42a24f1c9c33c7b354c1c0972d7f00355314b19cd77093b2794a7c",
+      "gzipSha256": "18a45b5dd2464f283c385e2af88631fc7e95a6389ec0cd06afe45328335f040e"
+    },
+    {
+      "source": "vi-first-minute-recognition/CPU.20261004.225013.31124.0.001.cpuprofile",
+      "file": "vi-first-minute-recognition.cpuprofile.gz",
+      "bytes": 4356067,
+      "sha256": "e39b7555338e204639a3f7856f05c5fbd50c42e04dd99e490fb997972cc326f3",
+      "gzipSha256": "f18592364bfc8325b7f3e14c5bf7d34032d0223833f9fc2f216edc40530c4b7f"
+    }
+  ],
+  "sourcePatch": {
+    "baseHead": "22793312f660959b9008c357b307f6de914974b7",
+    "file": "reviewed-source.patch",
+    "sha256": "347b694dacc9947b4d91d0d3d6f25b9acb5f1b05d62613b6638c3bca2940f2f6",
+    "sourcePairs": {
+      "src/content/rules/chapter2.ts": {
+        "before": "27a9ee273f3ce287eb3365afa011e940e94cb18e1d373305a41de138ae3bcb77",
+        "after": "78790c03f4427d4b4ef3db55b194e86b7cf11e3a9c693f19a6d8974c5b43af37"
+      },
+      "src/core/economy/game.ts": {
+        "before": "e68b6914cde7ce22b90ee1c3ad35e114d5d47a2585353c1543862f99a2d83a11",
+        "after": "547cb62d7dbe08cf4ecb5c0dda125037d2451ba5bd22a19c92059bf461f51031"
+      },
+      "src/core/economy/types.ts": {
+        "before": "5a7f38b9afa316f74d8df122402497d380cf6529cb2a1fb026bd880e656fe601",
+        "after": "a71586907b451fcef5c0f7abb820ece1dee1a18abcb04fcf0bde50cb0d404bfe"
+      },
+      "src/core/sigil/analyze.ts": {
+        "before": "3e4605f0d204ae5560053ae0f32edf4f5c4f094e50fff43a8881abd7b1d46044",
+        "after": "10a4ec39aebbcb99112b9e168cd10ac2d8390990631c3a6d7b883229dbbf743d"
+      }
+    }
+  }
+}

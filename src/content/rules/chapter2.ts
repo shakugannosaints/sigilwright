@@ -144,11 +144,14 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
     const angle = (sign * TAU) / k
     return { c: Math.cos(angle), s: Math.sin(angle) }
   }) }))
+  // Candidate indices are scratch storage. Accepted vertices are copied below;
+  // retaining the array avoids allocating it for every rejected edge/turn.
+  const idx: number[] = []
   for (const key of share.keys()) {
     const i = Math.floor(key / N), j = key % N
     for (const { k, rotations } of turns) {
       for (const { c, s } of rotations) {
-        const idx = [i, j]
+        idx.length = 2; idx[0] = i; idx[1] = j
         let ok = true
         for (let n = 2; n < k && ok; n++) {
           const a = pts[idx[n - 2]], b = pts[idx[n - 1]]

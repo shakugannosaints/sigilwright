@@ -1,0 +1,12 @@
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+
+ Test Files  103 passed | 5 skipped (108)
+      Tests  999 passed | 6 skipped (1005)
+   Start at  22:55:09
+   Duration  64.79s (tests 86%, import 11%, transform 3%, worker 1%)
+
+    Isolate  108 workers spawned · ~193ms startup each (spawn + environment, per file)
+             at least ~10.24s faster with isolate: false — reuses workers across files instead of one per file
+

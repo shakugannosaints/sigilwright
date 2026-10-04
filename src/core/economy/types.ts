@@ -277,7 +277,8 @@ export interface NodeEnv {
   stats: StatSheet
   /** Stable unlocked merger channels; connected legacy channels remain addressable. */
   routingElements?: ElementId[]
-  analysis?: SigilAnalysis
+  /** Exact settled geometry needed by delivery; recognition uses full analysis separately. */
+  analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour' | 'm' | 'T'>
   /** Resonance exponent k. */
   k: number
   /** Ley-map multiplier for generator output (chapter V). */
