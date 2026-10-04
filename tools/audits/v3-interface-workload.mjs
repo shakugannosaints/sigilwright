@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { cadenceObservation } from './v3-cadence-audit.mjs'
 
 export function interfaceWorkload(run, skies) {
   const unknownStars = new Set()
@@ -35,9 +36,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   try {
     await server.ssrLoadModule('/src/content/index.ts')
     const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
-    const bytes = readFileSync(input), run = JSON.parse(bytes)
+    const bytes = readFileSync(input), observation = cadenceObservation(JSON.parse(bytes)), run = observation.run
     const result = interfaceWorkload(run, Object.fromEntries(R.stars.all().map(s => [s.id, s.sky ?? 'I'])))
     result.input = { path: resolve(input), sha256: createHash('sha256').update(bytes).digest('hex') }
+    result.observation = { completeReport: observation.completeReport, fromHours: observation.fromHours,
+      toHours: run.hours, excludedEvents: observation.excluded }
     result.uiSources = Object.fromEntries(['src/ui/stars/Stars.tsx', 'src/ui/blueprint/panels.tsx', 'tools/audits/v3-interface-workload.mjs']
       .map(p => [p, createHash('sha256').update(readFileSync(p)).digest('hex')]))
     writeFileSync(output, JSON.stringify(result, null, 2))

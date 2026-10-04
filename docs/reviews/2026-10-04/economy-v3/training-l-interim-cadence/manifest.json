@@ -1,0 +1,131 @@
+{
+  "boundary": "Actual partial training only; does not certify fixed new-save pacing or measured human effort.",
+  "observation": {
+    "completeReport": false,
+    "fromHours": 126.58333333333333,
+    "toHours": 158.58333333333334,
+    "excludedEvents": {
+      "purchases": 0,
+      "valuablePurchases": 0,
+      "configurations": 0,
+      "capabilities": 0,
+      "resets": 0
+    },
+    "boundary": "Only through the last actual hourly checkpoint. No final state, graduation or later event is inferred."
+  },
+  "files": {
+    "actual-progress.json": {
+      "sha256": "d8823d61dc63e675f9e21a85e90b20f04f024005d210a3c7479c25b863c1f3b8",
+      "bytes": 1222559,
+      "gzipSha256": "f5301ce6186266881a38970d0081837eb2df6fd46a14fd56dfc14d7dc2fe541f"
+    },
+    "cadence.json": {
+      "sha256": "d473818f1707f10ae2c1a81a41677211356896d004d41724c4ab4098857703df",
+      "bytes": 8943,
+      "gzipSha256": "d2970defa5b95110a2122802470204345a9ee7d058b8686cd30b0f4f33ea82ce"
+    },
+    "interface.json": {
+      "sha256": "17f022afd7e81e883777e11fbd5bcd04232e248d8bb18e154cbb644dff0b2d29",
+      "bytes": 9439,
+      "gzipSha256": "d4fa016cd67355ce7ddab9d462bee0cffead09de1c444ba24612f1ec45845cd1"
+    }
+  },
+  "sourceHashes": {
+    "tools/audits/v3-cadence-audit.mjs": "ed3e844a24d881ee7cd502f64fbce313f486d2b3a6e154dac9694614f58a53f8",
+    "tools/audits/v3-interface-workload.mjs": "62ec8978e86076346e32bfbc8b18ccf88a1acfc001ef9c4708f36c41eb62fcb8",
+    "tools/audits/v3-cadence-windows.mjs": "fdc3d18a7398a490b91f8df78072c58e1b3976e896115c122f2d7268d0057c11"
+  },
+  "checks": {
+    "relatedTests": 11
+  },
+  "maximumEmptySeconds": 240,
+  "interface": {
+    "chapters": [
+      {
+        "ward": 5,
+        "manualGroups": 127,
+        "groupsPerHour": 11.051486584481514,
+        "entryFiveMinutes": 1,
+        "resets": {
+          "manual": 3,
+          "automatic": 6,
+          "unclassified": 0
+        },
+        "automatedPurchases": 318,
+        "manualPurchases": 4
+      },
+      {
+        "ward": 6,
+        "manualGroups": 274,
+        "groupsPerHour": 13.360422592442083,
+        "entryFiveMinutes": 16,
+        "resets": {
+          "manual": 24,
+          "automatic": 57,
+          "unclassified": 0
+        },
+        "automatedPurchases": 2238,
+        "manualPurchases": 103
+      }
+    ],
+    "fiveMinutes": {
+      "seconds": 300,
+      "windows": 1916,
+      "median": 1,
+      "p95": 3,
+      "maximum": 16,
+      "busiest": [
+        {
+          "fromHours": 138.05,
+          "toHours": 138.13333333333333,
+          "groups": 16
+        },
+        {
+          "fromHours": 138.06666666666666,
+          "toHours": 138.15,
+          "groups": 16
+        },
+        {
+          "fromHours": 138.01666666666668,
+          "toHours": 138.1,
+          "groups": 15
+        },
+        {
+          "fromHours": 138.08333333333334,
+          "toHours": 138.16666666666666,
+          "groups": 15
+        },
+        {
+          "fromHours": 138.03333333333333,
+          "toHours": 138.11666666666667,
+          "groups": 14
+        },
+        {
+          "fromHours": 158.11666666666667,
+          "toHours": 158.2,
+          "groups": 9
+        },
+        {
+          "fromHours": 158.06666666666666,
+          "toHours": 158.15,
+          "groups": 8
+        },
+        {
+          "fromHours": 158.08333333333334,
+          "toHours": 158.16666666666666,
+          "groups": 8
+        },
+        {
+          "fromHours": 158.1,
+          "toHours": 158.18333333333334,
+          "groups": 8
+        },
+        {
+          "fromHours": 158.13333333333333,
+          "toHours": 158.21666666666667,
+          "groups": 8
+        }
+      ]
+    }
+  }
+}
