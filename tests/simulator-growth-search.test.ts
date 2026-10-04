@@ -19,6 +19,48 @@ import { findInterstices } from '../src/content/rules/chapter2'
 const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
 
 describe('goal-directed growth search', () => {
+  it('writes the winning inscription even when the resumed main geometry is unchanged', () => {
+    const configured = (start: string) => {
+      let result: Game | undefined
+      const stop = new Error('configuration captured before purchases')
+      try {
+        runSim({ start, dt: .5, decideEvery: .5, maxHours: .5 / 3600, expert: true,
+          strategy: STRATEGIES.skilled, builders: GROWTH_BUILDERS,
+          onConfigure: g => { result = g; throw stop } })
+      } catch (error) { if (error !== stop) throw error }
+      return result!
+    }
+    const first = configured(serialize(load('before-ward4').state))
+    const main = Object.values(first.state.designs).find(d => d.name === 'sim')!
+    expect(main.doc.ins?.text.trim().length).toBeGreaterThan(0)
+    const expected = main.doc.ins
+    first.saveDesign(main.id, { ...main.doc, ins: undefined })
+    const next = configured(serialize(first.state))
+    expect(next.state.designs[main.id].doc.shapes).toEqual(main.doc.shapes)
+    expect(next.state.designs[main.id].doc.ins).toEqual(expected)
+  }, 30_000)
+  it('compares the insight source in time-shared funding instead of forcing the mana source', () => {
+    const g = load('before-ward4'), main = Object.values(g.state.designs).find(d => d.name === 'sim')!
+    // Isolate the two real source documents from the fixture's benchmark gallery.
+    for (const d of Object.values(g.state.designs)) if (d.name === 'audit candidate') d.name = 'fixture supply sample'
+    g.saveDesign(main.id, fireStack(1))
+    const cost = { insight: new Decimal('1e1000'), aether: new Decimal('1e1000') }
+    const policy = growthPolicy(STRATEGIES.skilled, () => cost)
+    policy(g)
+    const insightRate = () => {
+      const probe = new Game(deserialize(serialize(g.state))), plan = g.state.supplyPlans.insight
+      probe.setBlueprint(plan.blueprint); probe.setLey(plan.ley)
+      return probe.rate('insight')
+    }
+    const beforeRate = insightRate()
+    const id = g.createDesign('audit insight source', { ...fireStack(7, 1 / Math.SQRT2, 2), ins: { text: 'ABC '.repeat(12) } })
+    const paid = JSON.stringify(g.state.upgrades), stocks = JSON.stringify(g.state.res)
+    policy(g)
+    expect(g.state.supplyPlans.insight.blueprint.nodes.some(n => n.design === id)).toBe(true)
+    expect(insightRate().gt(beforeRate)).toBe(true)
+    expect(JSON.stringify(g.state.upgrades)).toBe(paid)
+    expect(JSON.stringify(g.state.res)).toBe(stocks)
+  }, 30_000)
   it('opens new legal drawing families as soon as methods unlock, without waiting for more capacity', () => {
     const g = new Game(); g.state.ward = 4
     const search = budgetGrowthSearch(), capacity = g.ctx().capacity

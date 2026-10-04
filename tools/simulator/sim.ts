@@ -13,7 +13,7 @@ import { compactAbilityLibrary, keepAbilityDesign, keepProductionDesign } from '
 import '../../src/content'
 import { R } from '../../src/core/registry'
 import { Game, designP } from '../../src/core/economy/game'
-import { addShape, applyConstruct } from '../../src/core/sigil/ops'
+import { addShape, applyConstruct, sameDoc } from '../../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import { generatorRates } from '../../src/content/economy/nodes'
 import { deserialize } from '../../src/core/save/save'
@@ -482,6 +482,7 @@ export function runSim(opts: SimOpts = {}) {
     nestSetup()
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
     let best = { id: '', v: new Decimal(-1) }
+    let bestInsight = { id: '', v: new Decimal(-1) }
     const researchKey = g.state.research.filter(id => ['form', 'system'].includes(R.research.get(id)?.branch ?? '')).join('/')
     const changed = cachedAnalysis && (g.state.ward !== evalWard || researchKey !== evalResearch)
     const evalDue = !current || changed || g.state.life.playTime - lastEval >= (opts.evalEvery ?? 300)
@@ -514,13 +515,23 @@ export function runSim(opts: SimOpts = {}) {
       for (const [e, x] of Object.entries(r)) v = v.add(new Decimal(x).mul(R.resources.get(e)?.condense ?? 1))
       ranked.push({ id: b.id, v })
       if (v.gt(best.v)) best = { id: b.id, v }
+      const ordinary = Object.entries(r).filter(([id]) => id !== 'aether')
+      const kinds = ordinary.filter(([, rate]) => new Decimal(rate).mul(g.flowUnit().unit).gt('1e-9')).length
+      const insight = ordinary.reduce((sum, [, rate]) => sum.add(rate), new Decimal(0))
+        .mul(BAL_ALB.altar.ratio * (1 + BAL_ALB.altar.perKind * Math.max(0, kinds - 1)))
+      if (a.kind === 'generator' && insight.gt(bestInsight.v)) bestInsight = { id: b.id, v: insight }
     }
     if (evalDue && fullEval) shortlist = ranked.sort((a, b) => b.v.cmp(a.v)).slice(0, 6).map(x => x.id)
     if (best.id && best.id !== current) {
       if (!designId) designId = g.createDesign('sim', docs.get(best.id)!)
-      else if (JSON.stringify(g.state.designs[designId].doc.shapes) !== JSON.stringify(docs.get(best.id)!.shapes)) g.saveDesign(designId, docs.get(best.id)!)
+      else if (!sameDoc(g.state.designs[designId].doc, docs.get(best.id)!)) g.saveDesign(designId, docs.get(best.id)!)
       current = best.id
       if (g.state.ward >= 4) log(`design ${best.id} P=${g.bestDesignP().toFixed(0)}`)
+    }
+    if (opts.strategy?.growthSearch && bestInsight.id) {
+      const doc = docs.get(bestInsight.id)!, id = byName('audit insight source')
+      if (!id) g.createDesign('audit insight source', doc)
+      else if (!sameDoc(g.state.designs[id].doc, doc)) g.saveDesign(id, doc)
     }
     // Wanted currencies for the next research.
     const nextR = RESEARCH_ORDER.map(id => R.research.get(id)!).find(r => g.researchReady(r.id))
@@ -556,12 +567,13 @@ export function runSim(opts: SimOpts = {}) {
     }
     if (aetherSlot >= 0 && g.hasResearch('r.arc') && g.state.designs['el-aether'].name !== 'el-aether4') {
       const a4 = AETHER_DOC4()
-      if ((rateOf(a4).r.aether ?? 0) > (rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)) g.saveDesign('el-aether', a4), g.state.designs['el-aether'].name = 'el-aether4'
+      if (new Decimal(rateOf(a4).r.aether ?? 0).gt(rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)) g.saveDesign('el-aether', a4), g.state.designs['el-aether'].name = 'el-aether4'
     }
     if (opts.expert && aetherSlot >= 0 && evalDue && fullEval) {
       let v = new Decimal(rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)
       for (const b of pool) if (b.needs.every(n => g.hasResearch(n)) && (b.tier ?? 1) <= g.state.ward) {
         const doc = docs.get(b.id)!, result = rateOf(doc)
+        if (doc.shapes.some(s => !s.guide && !g.isUnlocked('prim', s.prim))) continue
         const r = result.r.aether ?? 0
         if (new Decimal(r).gt(v)) { v = new Decimal(r); g.saveDesign('el-aether', doc); g.state.designs['el-aether'].name = 'el-aether4' }
       }

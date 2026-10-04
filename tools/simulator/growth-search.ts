@@ -268,7 +268,10 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
     }
     const goal = nextGrowthResearch(g), requested = objective?.(g) ?? (goal ? g.researchCost(goal.id) : { mana: g.upgradeCost('u.condense').max(100) })
     const cost = objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? requested : g.supplyGoalCost(requested)
+    const insightSource = Object.values(g.state.designs).find(d => d.name === 'audit insight source' &&
+      d.doc.shapes.every(s => s.guide || g.isUnlocked('prim', s.prim)))
     const signature = JSON.stringify([key, g.slotsMax(), main.id, main.rev, g.state.designs['el-aether']?.rev,
+      insightSource?.id, insightSource?.rev,
       goal?.id, cost, Object.keys(cost).map(id => need(g, cost, id).gt(0)),
       ['output.mul', 'aether.mul', 'ampT.mul', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
     if (!chosen || signature !== lastSignature || g.state.life.playTime >= nextSearch) {
@@ -286,18 +289,33 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       const material = missing.length && g.slotsMax() > 1 ? alternatives[0] : undefined
       const minimumGenerators = g.state.ward === 5 && !g.state.flags['ability.ley'] ? 3 : 1
       const minimumMain = material || Object.keys(cost).some(id => id !== 'aether' && need(g, cost, id).gt(0)) ? 1 : 0
-      chosen = searchGrowthPlan(g, m, e, amps, cost, ley.multiplier, minimumMain, bank, material, minimumGenerators)
-      if (!material && alternatives.length && alternatives[0].id !== m.id) {
-        const alternate = searchGrowthPlan(g, alternatives[0], e, amps, cost, ley.multiplier, minimumMain, bank, undefined, minimumGenerators)
-        if (alternate.eta.lt(chosen.eta)) chosen = alternate
+      const flows = new Set<string>()
+      const sources = [m, ...(insightSource ? [source(g, insightSource.id, ley.multiplier)] : []),
+        ...(!material && alternatives.length ? [alternatives[0]] : [])]
+        .filter(s => {
+          if (s.analysis.kind !== 'generator') return false
+          // Identical delivered channels have identical physical search cells.
+          const flow = JSON.stringify(s.flow)
+          if (flows.has(flow)) return false
+          flows.add(flow); return true
+        })
+      const bestPlan = (bill: Rates, minMain: number, useStock = true, manaReserve = .1) => {
+        let best: GrowthPlan | undefined
+        for (const candidate of minMain === 0 && Object.keys(bill).every(id => id === 'aether') ? [m] : sources) {
+          const plan = searchGrowthPlan(g, candidate, e, amps, bill, ley.multiplier, minMain, bank, material,
+            minimumGenerators, useStock, manaReserve)
+          if (!best || plan.eta.lt(best.eta)) best = plan
+        }
+        return best!
       }
+      chosen = bestPlan(cost, minimumMain)
       // A full serial chain can be shared in time. Comparing only simultaneous
       // branches misses the exponential benefit of funding one currency, then
       // reconnecting the same amplifier budget to the other source.
       const phases = Object.keys(cost).map(id => {
         const missing = need(g,cost,id)
-        const plan = searchGrowthPlan(g,m,e,amps,{ [id]: missing.max(cost[id]).max(1) },ley.multiplier,
-          id === 'aether' && !material ? 0 : 1, bank, material, minimumGenerators, false, objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? 0 : .1)
+        const plan = bestPlan({ [id]: missing.max(cost[id]).max(1) }, id === 'aether' && !material ? 0 : 1,
+          false, objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? 0 : .1)
         const rate=plan.rates[id]??new Decimal(0)
         return { id, plan, seconds: missing.eq(0)?new Decimal(0):rate.gt(0)?missing.div(rate):new Decimal(Infinity) }
       })
