@@ -907,11 +907,16 @@ export class Game {
     if (this.canAdvanceWard() || Game.readyGoalChecks.some(check => check(this))) return true
     const queued = this.activeGoal()
     const queuedStatus = queued && goalStatus(this, queued)
-    if (queuedStatus?.ready && this.resetDelaysFundedGoal(layer, queuedStatus.cost, queuedStatus.eta)) return true
-    if (queuedStatus && queuedStatus.seconds <= 900 && Object.keys(queuedStatus.cost).some(id => R.resources.get(id)?.resetOn === layer || layer === 'unity' && id !== 'seal')) return true
+    // Continuous short grades must not permanently suppress upper growth. A
+    // payable goal wins immediately; accumulated funds are protected by the
+    // actual post-investment comparison instead of an unconditional ETA window.
+    if (queuedStatus?.ready && (this.canAfford(queuedStatus.cost)
+      || this.resetDelaysFundedGoal(layer, queuedStatus.cost, queuedStatus.eta))) return true
     const selected = this.state.automation.target || this.state.pin
-    if (selected) {
+    if (selected && selected !== queued?.id) {
       const r = R.research.get(selected), u = R.upgrades.get(selected)
+      // An explicitly pinned standalone purchase keeps its existing hold rule.
+      // The strategy's duplicate queue target has already been compared above.
       if (r && this.researchReady(selected) && (this.state.automation.target || this.timeToAfford(this.researchCost(selected)) <= 900)) return true
       if (u && !this.upgradeMaxed(selected) && !['crown', 'seal'].includes(u.currency)) return true
     }

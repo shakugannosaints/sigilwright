@@ -114,6 +114,22 @@ describe('projects, queues and legacy rights', () => {
     g.state.run.manaTotal = new Decimal('1e40')
     expect(g.automaticResetReady('ascend')).toBe(false)
   })
+  it('allows an unfunded short grade to coexist with upper growth and protects its payable boundary', () => {
+    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub')
+    g.enqueueGoal({ kind: 'research', id: 'r.course.3.1' })
+    g.state.automation.target = 'r.course.3.1'
+    g.researchCost = () => ({ insight: new Decimal(420), aether: new Decimal(420) })
+    g.rate = () => new Decimal(1)
+    expect(goalStatus(g, g.activeGoal()!).seconds).toBe(420)
+    expect(g.automationProtected('unity')).toBe(false)
+    g.state.res.insight = new Decimal(400)
+    g.investmentRates = () => ({ insight: new Decimal(2), aether: new Decimal(1) })
+    expect(g.automationProtected('unity')).toBe(true)
+    g.state.res.insight = new Decimal(420); g.state.res.aether = new Decimal(420)
+    expect(g.automationProtected('unity')).toBe(true)
+    g.state.automation.queue = []; g.state.automation.target = ''; g.state.pin = 'r.course.3.1'
+    expect(g.automationProtected('unity')).toBe(true)
+  })
   it('copies internal routing and independent configuration within the actual slot budget', () => {
     const g = new Game(); g.state.research.push('r.splitter')
     const n = g.addNode('splitter', 0, 0, undefined, { n: 2, w1: 2, w2: 1 })!
