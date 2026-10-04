@@ -1,0 +1,340 @@
+{
+  "boundary": "Estimated interface decision groups with existing batch controls. Not measured clicks, drawing time, or an upper/lower bound on human actions. No simulation events are removed.",
+  "configurationsRecorded": true,
+  "resetsRecorded": true,
+  "resetsClassified": true,
+  "resets": {
+    "manual": 26,
+    "automatic": 14,
+    "unclassified": 0
+  },
+  "observedFromHours": 0,
+  "completeness": "purchases-configurations-and-resets",
+  "groups": 268,
+  "windows": {
+    "fiveMinutes": {
+      "seconds": 300,
+      "windows": 821,
+      "median": 0,
+      "p95": 4,
+      "maximum": 51,
+      "busiest": [
+        {
+          "fromHours": 0.016666666666666666,
+          "toHours": 0.1,
+          "groups": 51
+        },
+        {
+          "fromHours": 0.2,
+          "toHours": 0.2833333333333333,
+          "groups": 50
+        },
+        {
+          "fromHours": 0,
+          "toHours": 0.08333333333333333,
+          "groups": 49
+        },
+        {
+          "fromHours": 0.2833333333333333,
+          "toHours": 0.36666666666666664,
+          "groups": 49
+        },
+        {
+          "fromHours": 0.31666666666666665,
+          "toHours": 0.4,
+          "groups": 49
+        },
+        {
+          "fromHours": 0.21666666666666667,
+          "toHours": 0.3,
+          "groups": 48
+        },
+        {
+          "fromHours": 0.3,
+          "toHours": 0.38333333333333336,
+          "groups": 48
+        },
+        {
+          "fromHours": 0.35,
+          "toHours": 0.43333333333333335,
+          "groups": 47
+        },
+        {
+          "fromHours": 0.03333333333333333,
+          "toHours": 0.11666666666666667,
+          "groups": 46
+        },
+        {
+          "fromHours": 0.18333333333333332,
+          "toHours": 0.26666666666666666,
+          "groups": 44
+        }
+      ]
+    },
+    "thirtyMinutes": {
+      "seconds": 1800,
+      "windows": 796,
+      "median": 1,
+      "p95": 9,
+      "maximum": 198,
+      "busiest": [
+        {
+          "fromHours": 0,
+          "toHours": 0.5,
+          "groups": 198
+        },
+        {
+          "fromHours": 0.016666666666666666,
+          "toHours": 0.5166666666666667,
+          "groups": 197
+        },
+        {
+          "fromHours": 0.03333333333333333,
+          "toHours": 0.5333333333333333,
+          "groups": 190
+        },
+        {
+          "fromHours": 0.05,
+          "toHours": 0.55,
+          "groups": 178
+        },
+        {
+          "fromHours": 0.06666666666666667,
+          "toHours": 0.5666666666666667,
+          "groups": 161
+        },
+        {
+          "fromHours": 0.08333333333333333,
+          "toHours": 0.5833333333333334,
+          "groups": 153
+        },
+        {
+          "fromHours": 0.1,
+          "toHours": 0.6,
+          "groups": 150
+        },
+        {
+          "fromHours": 0.13333333333333333,
+          "toHours": 0.6333333333333333,
+          "groups": 148
+        },
+        {
+          "fromHours": 0.11666666666666667,
+          "toHours": 0.6166666666666667,
+          "groups": 147
+        },
+        {
+          "fromHours": 0.15,
+          "toHours": 0.65,
+          "groups": 147
+        }
+      ]
+    }
+  },
+  "chapters": [
+    {
+      "ward": 1,
+      "manualGroups": 143,
+      "groupsPerHour": 418.53658536585374,
+      "entryFiveMinutes": 51,
+      "resets": {
+        "manual": 4,
+        "automatic": 0,
+        "unclassified": 0
+      },
+      "automatedPurchases": 57,
+      "manualPurchases": 210
+    },
+    {
+      "ward": 2,
+      "manualGroups": 122,
+      "groupsPerHour": 9.104477611940299,
+      "entryFiveMinutes": 47,
+      "resets": {
+        "manual": 21,
+        "automatic": 14,
+        "unclassified": 0
+      },
+      "automatedPurchases": 1311,
+      "manualPurchases": 148
+    }
+  ],
+  "assumptions": [
+    "Repeated purchases of the same upgrade at the same decision time use its quantity/maximum button; different upgrade rows remain separate.",
+    "Stars in the same sky at the same decision time use the visible light-all button. Interleaved purchases are not replayed, so exact affordability/order equivalence is unverified.",
+    "Each manual research direction, reset and configuration decision is still counted. A configuration may require many drawing and routing actions.",
+    "Automatic actions and unclassified resets retain the original audit classification. This model does not include navigation or initial automation setup."
+  ],
+  "unknownStars": [],
+  "apiDecisions": {
+    "boundary": "Simulation action groups, not human clicks or drawing minutes. Burst peaks require interface review; automatic investment is reported separately.",
+    "configurationsRecorded": true,
+    "resetsRecorded": true,
+    "resetsClassified": true,
+    "resets": {
+      "manual": 26,
+      "automatic": 14,
+      "unclassified": 0
+    },
+    "observedFromHours": 0,
+    "completeness": "purchases-configurations-and-resets",
+    "groups": 251,
+    "windows": {
+      "fiveMinutes": {
+        "seconds": 300,
+        "windows": 821,
+        "median": 0,
+        "p95": 4,
+        "maximum": 52,
+        "busiest": [
+          {
+            "fromHours": 0.31666666666666665,
+            "toHours": 0.4,
+            "groups": 52
+          },
+          {
+            "fromHours": 0.35,
+            "toHours": 0.43333333333333335,
+            "groups": 51
+          },
+          {
+            "fromHours": 0.25,
+            "toHours": 0.3333333333333333,
+            "groups": 50
+          },
+          {
+            "fromHours": 0.3333333333333333,
+            "toHours": 0.4166666666666667,
+            "groups": 49
+          },
+          {
+            "fromHours": 0.2,
+            "toHours": 0.2833333333333333,
+            "groups": 48
+          },
+          {
+            "fromHours": 0.21666666666666667,
+            "toHours": 0.3,
+            "groups": 48
+          },
+          {
+            "fromHours": 0.23333333333333334,
+            "toHours": 0.31666666666666665,
+            "groups": 48
+          },
+          {
+            "fromHours": 0.3,
+            "toHours": 0.38333333333333336,
+            "groups": 47
+          },
+          {
+            "fromHours": 0.2833333333333333,
+            "toHours": 0.36666666666666664,
+            "groups": 44
+          },
+          {
+            "fromHours": 0.18333333333333332,
+            "toHours": 0.26666666666666666,
+            "groups": 40
+          }
+        ]
+      },
+      "thirtyMinutes": {
+        "seconds": 1800,
+        "windows": 796,
+        "median": 1,
+        "p95": 9,
+        "maximum": 181,
+        "busiest": [
+          {
+            "fromHours": 0,
+            "toHours": 0.5,
+            "groups": 181
+          },
+          {
+            "fromHours": 0.016666666666666666,
+            "toHours": 0.5166666666666667,
+            "groups": 180
+          },
+          {
+            "fromHours": 0.03333333333333333,
+            "toHours": 0.5333333333333333,
+            "groups": 176
+          },
+          {
+            "fromHours": 0.05,
+            "toHours": 0.55,
+            "groups": 168
+          },
+          {
+            "fromHours": 0.06666666666666667,
+            "toHours": 0.5666666666666667,
+            "groups": 156
+          },
+          {
+            "fromHours": 0.08333333333333333,
+            "toHours": 0.5833333333333334,
+            "groups": 150
+          },
+          {
+            "fromHours": 0.1,
+            "toHours": 0.6,
+            "groups": 147
+          },
+          {
+            "fromHours": 0.13333333333333333,
+            "toHours": 0.6333333333333333,
+            "groups": 146
+          },
+          {
+            "fromHours": 0.11666666666666667,
+            "toHours": 0.6166666666666667,
+            "groups": 145
+          },
+          {
+            "fromHours": 0.15,
+            "toHours": 0.65,
+            "groups": 145
+          }
+        ]
+      }
+    },
+    "chapters": [
+      {
+        "ward": 1,
+        "manualGroups": 122,
+        "groupsPerHour": 357.07317073170736,
+        "entryFiveMinutes": 37,
+        "resets": {
+          "manual": 4,
+          "automatic": 0,
+          "unclassified": 0
+        },
+        "automatedPurchases": 57,
+        "manualPurchases": 210
+      },
+      {
+        "ward": 2,
+        "manualGroups": 126,
+        "groupsPerHour": 9.402985074626866,
+        "entryFiveMinutes": 51,
+        "resets": {
+          "manual": 21,
+          "automatic": 14,
+          "unclassified": 0
+        },
+        "automatedPurchases": 1311,
+        "manualPurchases": 148
+      }
+    ]
+  },
+  "input": {
+    "path": "F:\\temp\\codex\\sigilwright-v3\\v3-j-fixed-ii-check.json",
+    "sha256": "e416744887e4584bf8e0f8f9cebc65b41dbab32879f9b95bf216d1d5488a94e7"
+  },
+  "uiSources": {
+    "src/ui/stars/Stars.tsx": "9824373b83dcd99851cc83ab048fdccc8e97dd498397608958c09daa567c7e8d",
+    "src/ui/blueprint/panels.tsx": "a2559f5730bed37707e6e0cbc764c471f33631e70499cd9e46fbbb379a6fafb9",
+    "tools/audits/v3-interface-workload.mjs": "5e9c1d96cc0dc04657f6a02761782448f3d3a89a9d58cc4b488faceb665568ee"
+  }
+}
