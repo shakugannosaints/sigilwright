@@ -105,6 +105,7 @@
 .reforge { flex: 0 1 560px; min-width: 0; }
 .st-panels .reforge.ascend { flex-basis: 520px; }
 .as-req { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+.as-req > svg { flex-shrink: 0; }
 .as-req.ok { color: var(--text-1); }
 .as-req.ok svg { color: var(--ok); }
 .rf-num.crown, .st-dust.crown { color: var(--crown); }
