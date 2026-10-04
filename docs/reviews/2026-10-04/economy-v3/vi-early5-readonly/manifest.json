@@ -1,0 +1,20 @@
+{
+  "boundary": "Actual unfinished continuation-training checkpoint. Read-only independent delivery check; not fixed-price campaign acceptance.",
+  "observedHours": 151.58333333333334,
+  "inputs": [
+    {
+      "file": "start.txt.gz",
+      "rawBytes": 28170832,
+      "sha256": "ef67a14c163acb1f817e6c3519bfc540ff76654dd4cd45850f05fc72df19b9c5",
+      "gzipBytes": 1745863,
+      "gzipSha256": "37cdc43a463e811c7365eb9938a72b4c99b1a7f82c7ef9f17dfa36f071fea986"
+    },
+    {
+      "file": "observed-prices.json.gz",
+      "rawBytes": 125506,
+      "sha256": "76316ceced40d469a56d14294ce7568f5a32993c16314e02cdf620abc99389bb",
+      "gzipBytes": 27774,
+      "gzipSha256": "710946f1e14a1f8edc3b5e1f9b3f55f60f2d05d72d8632ff86a930e27ed33dcc"
+    }
+  ]
+}
