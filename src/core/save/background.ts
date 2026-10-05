@@ -1,9 +1,11 @@
 import type { GameState } from '../economy/types'
-import { deserialize } from './save'
+import { deserialize, pack, unpack } from './save'
 import { saveHeader, saveSlotKey, SAVE_SLOT_IDS, type SaveSlotId, type SaveSlotInfo } from './slots'
 import { BACKEND_KEY, journalKey, joinSave, mergeSave, SavePartsBuilder, type SaveImage, type SavePatch } from './parts'
 
 type Storage = Pick<globalThis.Storage,'getItem'|'setItem'|'removeItem'>
+const JOURNAL_PREFIX = 'SWJ1.'
+const readJournal = (raw: string): SavePatch => JSON.parse(raw.startsWith(JOURNAL_PREFIX) ? unpack(JOURNAL_PREFIX,raw) : raw)
 export interface SaveTransport { send(patch?: SavePatch): Promise<Record<number,SaveImage> | void>; dispose(): void }
 
 /** One durable synchronous journal plus one Worker job and its latest replacement per slot. */
@@ -13,6 +15,7 @@ export class BackgroundSaves {
   private builders = new Map<number,SavePartsBuilder>()
   private pending = new Map<SaveSlotId,SavePatch>()
   private writing = new Map<SaveSlotId,Promise<void>>()
+  private journalBytes = new Map<SaveSlotId,string>()
   private sequence = Date.now()*1024
   constructor(private storage: Storage,private transport: SaveTransport,private onError: (error:unknown)=>void = ()=>{}) {}
 
@@ -22,7 +25,7 @@ export class BackgroundSaves {
     for(const id of SAVE_SLOT_IDS) {
       const rawJournal=this.storage.getItem(journalKey(id))
       if(rawJournal) {
-        const patch=JSON.parse(rawJournal) as SavePatch
+        const patch=readJournal(rawJournal)
         if(patch.slot!==id || !Number.isSafeInteger(patch.seq) || !Array.isArray(patch.designs) || !patch.records || typeof patch.root!=='string') throw new Error('unreadable save journal')
         this.sequence=Math.max(this.sequence,patch.seq)
         if(patch.seq>(this.images[id]?.seq??0)) {
@@ -55,13 +58,25 @@ export class BackgroundSaves {
   has(id: SaveSlotId): boolean {return this.invalid.has(id) || (!!this.images[id]&&!this.images[id].deleted)}
   prime(id: SaveSlotId,state: GameState): void {const b=new SavePartsBuilder();b.capture(state);this.builders.set(id,b)}
   private next(): number {return this.sequence=Math.max(this.sequence+1,Date.now()*1024)}
+  private writeJournal(id:SaveSlotId,patch:SavePatch):void {
+    const raw=JSON.stringify(patch)
+    let durable=raw
+    try {this.storage.setItem(journalKey(id),raw)} catch(error) {
+      const e=error as {name?:string;code?:number}|null
+      if(e?.name!=='QuotaExceededError' && e?.name!=='NS_ERROR_DOM_QUOTA_REACHED' && e?.code!==22 && e?.code!==1014)throw error
+      // Compress only on quota failure; normal incremental saves stay lightweight.
+      durable=pack(JOURNAL_PREFIX,raw)
+      this.storage.setItem(journalKey(id),durable)
+    }
+    this.journalBytes.set(id,durable)
+  }
   write(id: SaveSlotId,state: GameState,replace=false): void {
     const builder=replace ? new SavePartsBuilder() : this.builders.get(id)??new SavePartsBuilder()
     const changes=builder.capture(state)
     const old=this.pending.get(id)
     const patch:SavePatch={...changes,slot:id,seq:this.next(),records:{...old?.records,...changes.records}}
     // Keep failure atomic: no state/cache/identity adoption until the recovery record is durable.
-    try {this.storage.setItem(journalKey(id),JSON.stringify(patch))} catch(error) {this.builders.delete(id);throw error}
+    try {this.writeJournal(id,patch)} catch(error) {this.builders.delete(id);throw error}
     this.builders.set(id,builder);this.invalid.delete(id)
     const prior=this.images[id],records=prior?.records??{}
     Object.assign(records,patch.records)
@@ -85,17 +100,18 @@ export class BackgroundSaves {
   }
   remove(id: SaveSlotId): void {
     const patch:SavePatch={slot:id,seq:this.next(),root:'{}',records:{},designs:[],album:0,steps:0,draft:false,deleted:true}
-    this.storage.setItem(journalKey(id),JSON.stringify(patch))
+    this.writeJournal(id,patch)
     this.builders.delete(id);this.invalid.delete(id);this.images[id]=patch
     this.pending.set(id,patch);this.pump(id)
   }
   private pump(id: SaveSlotId): void {
     if(this.writing.has(id))return
     const patch=this.pending.get(id);if(!patch)return
+    const rawJournal=this.journalBytes.get(id)
     const job=this.transport.send(patch).then(()=>{
       if(this.pending.get(id)?.seq===patch.seq) {
-        if(this.storage.getItem(journalKey(id))===JSON.stringify(patch))this.storage.removeItem(journalKey(id))
-        this.storage.removeItem(saveSlotKey(id));this.pending.delete(id)
+        if(this.storage.getItem(journalKey(id))===rawJournal)this.storage.removeItem(journalKey(id))
+        this.storage.removeItem(saveSlotKey(id));this.pending.delete(id);this.journalBytes.delete(id)
       }
     }).catch(error=>{this.onError(error);throw error}).finally(()=>{
       this.writing.delete(id)

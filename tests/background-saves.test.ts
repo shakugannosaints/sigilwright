@@ -66,6 +66,59 @@ describe('incremental save records',()=>{
 })
 
 describe('background persistence and recovery',()=>{
+  it('compresses a quota-limited large journal and recovers it before database acknowledgement',async()=>{
+    const storage=memory(),db=transport(),saves=new BackgroundSaves(storage,db),s=newState()
+    const write=storage.setItem
+    storage.setItem=(key,value)=>{
+      if(value.length>12000)throw new DOMException('storage quota','QuotaExceededError')
+      write(key,value)
+    }
+    await saves.initialize();saves.write(1,s);await saves.flush();db.pause()
+    s.studioDraft={name:'大阵图',doc:{nextSeq:1501,shapes:Array.from({length:1500},(_,i)=>({id:`s${i+1}`,seq:i+1,prim:'circle',p:{cx:0,cy:0,r:.5}}))}}
+    saves.write(1,s)
+    expect(storage.getItem(journalKey(1))).toMatch(/^SWJ1\./)
+    const recovered=new BackgroundSaves(storage,{...db,send:async patch=>{
+      if(!patch)return structuredClone(db.images)
+      db.images[patch.slot]=mergeSave(db.images[patch.slot],patch)
+    }})
+    await recovered.initialize()
+    expect(deserialize(recovered.read(1)!).studioDraft?.doc.shapes).toHaveLength(1500)
+    expect(storage.getItem(journalKey(1))).toBeNull()
+    db.gates.shift()!();await saves.flush()
+  })
+  it('clears a compressed journal only after its matching database acknowledgement',async()=>{
+    const storage=memory(),db=transport(),saves=new BackgroundSaves(storage,db),s=newState()
+    const write=storage.setItem
+    storage.setItem=(key,value)=>{
+      if(key===journalKey(1) && !value.startsWith('SWJ1.'))throw new DOMException('quota','QuotaExceededError')
+      write(key,value)
+    }
+    await saves.initialize();db.pause();saves.write(1,s)
+    const first=storage.getItem(journalKey(1))
+    s.res.mana=new Decimal(12);saves.write(1,s)
+    const latest=storage.getItem(journalKey(1))
+    expect(latest).not.toBe(first)
+    db.gates.shift()!();await vi.waitFor(()=>expect(db.gates).toHaveLength(1))
+    expect(storage.getItem(journalKey(1))).toBe(latest)
+    db.gates.shift()!();await saves.flush()
+    expect(storage.getItem(journalKey(1))).toBeNull()
+    expect(deserialize(joinSave(db.images[1])!).res.mana.toNumber()).toBe(12)
+  })
+  it('retains the previous journal and snapshot when compressed retry also exceeds quota',async()=>{
+    const storage=memory(),db=transport(),saves=new BackgroundSaves(storage,db),s=newState()
+    await saves.initialize();db.pause();saves.write(1,s)
+    const journal=storage.getItem(journalKey(1)),snapshot=saves.read(1)
+    const spy=vi.spyOn(storage,'setItem').mockImplementation(()=>{throw new DOMException('quota','QuotaExceededError')})
+    s.studioDraft={name:'新草稿',doc:triangle()}
+    expect(()=>saves.write(1,s)).toThrow('quota')
+    expect(spy).toHaveBeenCalledTimes(2)
+    expect(storage.getItem(journalKey(1))).toBe(journal)
+    expect(saves.read(1)).toBe(snapshot)
+    spy.mockRestore();saves.write(1,s)
+    db.gates.shift()!();await vi.waitFor(()=>expect(db.gates).toHaveLength(1))
+    db.gates.shift()!();await saves.flush()
+    expect(deserialize(joinSave(db.images[1])!).studioDraft?.name).toBe('新草稿')
+  })
   it('migrates legacy storage only after a successful database commit',async()=>{
     const storage=memory(),db=transport(),s=newState();s.res.mana=new Decimal(77)
     const raw=serialize(s);storage.setItem(saveSlotKey(1),raw)

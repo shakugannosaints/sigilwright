@@ -1150,7 +1150,7 @@
  "settings.slots.create": "启用新存档",
  "settings.slots.delete": "删除此存档",
  "settings.slots.delete.body": "删除「{name}」的进度、阵图与绘图草稿，将此位置恢复为空存档位。建议先导出该存档留作备份。",
- "settings.slots.storage": "请检查浏览器存储空间，再保存并重试。",
+ "settings.slots.storage": "保存操作失败。请先导出存档备份，再检查浏览器存储权限和剩余空间后重试。",
  "settings.slots.unreadable": "请重新导入该存档，或选择其他存档位。",
  "settings.tab.about": "关于",
  "settings.tab.general": "通用",
