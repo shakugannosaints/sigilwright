@@ -1,0 +1,2260 @@
+{
+  "kind": "design-worksheet-not-campaign",
+  "input": "docs/reviews/2026-10-05/subarray-extreme-v4/data/dense-final/just-sub-optimized.txt.gz",
+  "inputSHA256": "47171465c658607355562df02a84f24c24c8b8e18e6136b273330297e995c3aa",
+  "boundary": "Freeze the actually paid chapter III unlock state. Proposed transfer laws are algebraic counterfactuals. Later rows do not grant future income, investments, inscriptions, chapters or ley bonuses. Not a time-to-graduation estimate or final price table.",
+  "families": [
+    {
+      "id": "ordinary-fire-1",
+      "cohort": "ordinary",
+      "element": "fire",
+      "references": 1,
+      "leaf": "5105.804315912318",
+      "A": "145.75535353774077",
+      "B": "88.25589905263674",
+      "load": 10.562,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "71449.52046405035",
+          "income": "2.3938810249438633e42"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "511298.7943977137",
+          "income": "1.9419751147070838e43"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "6416254.979653729",
+          "income": "2.8780982207201222e44"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "64715696.17435038",
+          "income": "3.3173676553206124e45"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "2981179286.0414195",
+          "income": "1.8451056344432795e47"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "43982635478.52263",
+          "income": "3.0908866040048073e49"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "859072095381.8236",
+          "income": "1.766454857725134e53"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "2304698310133.476",
+          "income": "4.906275705048173e53"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "335922116991426.8",
+          "income": "8.381978488307691e55"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "4.896244692323194e16",
+          "income": "1.4011166948414029e58"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "7.136538761368517e18",
+          "income": "5.266712394858282e64"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.0401887301990558e21",
+          "income": "8.547848261759468e66"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.516130761161366e23",
+          "income": "1.3728960935054786e69"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "2.2098417510251824e25",
+          "income": "9.766094513596219e78"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-fire-3",
+      "cohort": "ordinary",
+      "element": "fire",
+      "references": 3,
+      "leaf": "5105.804315912318",
+      "A": "586.2399866265599",
+      "B": "171.1519998530201",
+      "load": 12.122,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "287192.0110546546",
+          "income": "1.048400073136098e43"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "2056301.866781534",
+          "income": "8.579764237458612e43"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "52336814.442181766",
+          "income": "2.651982142524003e45"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "580392299.6625123",
+          "income": "3.3284984420881463e46"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "76706727160.87358",
+          "income": "5.439058934645591e48"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "2021202761465.3186",
+          "income": "1.6379880649070566e51"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "56382838269032.53",
+          "income": "1.3328615948613707e55"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "603102031909359.6",
+          "income": "1.5308215567491412e56"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "3.535625271209934e17",
+          "income": "1.0631646822531782e59"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "2.0727249117106434e20",
+          "income": "7.204306452511671e61"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.215114224521788e23",
+          "income": "1.0957924524228468e69"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "7.123485467333974e25",
+          "income": "7.187386011997732e71"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "4.176072025104372e28",
+          "income": "4.661076004819599e74"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "2.448180408148744e31",
+          "income": "1.3378695230501365e85"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-fire-6",
+      "cohort": "ordinary",
+      "element": "fire",
+      "references": 6,
+      "leaf": "5105.804315912318",
+      "A": "1172.4799732531199",
+      "B": "180.15366365846336",
+      "load": 14.462,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "574221.8717732616",
+          "income": "2.198461986386115e43"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "4112441.58322702",
+          "income": "1.794192056129557e44"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "148508781.08601287",
+          "income": "7.954964104638773e45"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "1689682413.6830208",
+          "income": "1.019138938039542e47"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "383376981546.6299",
+          "income": "2.8896597243406696e49"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "13512549812571.479",
+          "income": "1.1672650062523602e52"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "419690268452591.2",
+          "income": "1.054085320638504e56"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "9.649370458664853e15",
+          "income": "2.6460060251908724e57"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "1.1313693617284701e19",
+          "income": "3.6904038998162054e60"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "1.3265079189787992e22",
+          "income": "5.016360273413333e63"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.5553039693643178e25",
+          "income": "1.529459878251814e71"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.8235627564007508e28",
+          "income": "2.0099421618149305e74"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "2.1380908118501427e31",
+          "income": "2.610671164484173e77"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "2.506868657890803e34",
+          "income": "1.5004559364461056e88"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-fire-12",
+      "cohort": "ordinary",
+      "element": "fire",
+      "references": 12,
+      "leaf": "5105.804315912318",
+      "A": "2344.9599465062397",
+      "B": "182.51800466694587",
+      "load": 19.142,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "1148265.9542238733",
+          "income": "4.608946098615703e43"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "8224705.37713139",
+          "income": "3.7457406062831424e44"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "421003663.3336667",
+          "income": "2.376895525409793e46"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "4875324829.99794",
+          "income": "3.0839822659060534e47"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "1911250954558.103",
+          "income": "1.5258181547650222e50"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "90164790363895.92",
+          "income": "8.270089643807994e52"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "3094469419845706",
+          "income": "8.226682277010992e56"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "1.5438763186295634e17",
+          "income": "4.548357451421297e58"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "3.6203281295458405e20",
+          "income": "1.2731891408924347e62"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "8.48952445699487e23",
+          "income": "3.470087386576599e65"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.9907594816538154e27",
+          "income": "2.1200890915996085e73"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "4.668251247605732e30",
+          "income": "5.580625812965066e76"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.0946862195863252e34",
+          "income": "1.4514663355962376e80"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "2.5669953389222737e37",
+          "income": "1.670089780288224e91"
+        }
+      ]
+    },
+    {
+      "id": "extreme-fire",
+      "cohort": "extreme",
+      "element": "fire",
+      "references": 96,
+      "leaf": "71763.2740269751",
+      "A": "195231.68243475558",
+      "B": "2885.8872373054587",
+      "load": 130.334,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "147711588.6356562",
+          "income": "1.0459489246791458e46"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "3110261285.0361767",
+          "income": "2.550398327443823e47"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "687892470424.9657",
+          "income": "7.004508283121518e49"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "14584495766612.443",
+          "income": "1.6486453623654143e51"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "2.3533197689678977e17",
+          "income": "3.497517324943054e55"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "4.944042357414897e19",
+          "income": "8.42809269039779e58"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "2.672776152378181e21",
+          "income": "1.295193780420861e63"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "1.0425659122696136e26",
+          "income": "6.12441465964902e67"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "2.0354189710152277e31",
+          "income": "1.4369118886185306e73"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "3.9737827017092258e36",
+          "income": "3.2762687635222876e78"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "7.758082824848219e41",
+          "income": "1.6725422718003187e88"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.5146235623633013e47",
+          "income": "3.6757277669422006e93"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "2.9570250633551076e52",
+          "income": "7.977406908096592e98"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "5.773049781205583e57",
+          "income": "7.656173906013646e111"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-aether-1",
+      "cohort": "ordinary",
+      "element": "aether",
+      "references": 1,
+      "leaf": "1717.1325712922874",
+      "A": "75.05744805478078",
+      "B": "63.81932536146584",
+      "load": 8.508,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "28910.204618628166",
+          "income": "9.55049963384971e24"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "121716.0382362781",
+          "income": "4.020895022860513e25"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "1581148.8400464929",
+          "income": "5.223332597305741e26"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "9540617.882282346",
+          "income": "3.151747585097552e27"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "304619699.8111949",
+          "income": "1.0063126048010258e29"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "4100965858.8785787",
+          "income": "1.3547559918829994e30"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "41780863531.66882",
+          "income": "1.3802327832851684e31"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "54525154205.03233",
+          "income": "1.801241022470039e31"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "4092518929486.9453",
+          "income": "1.3519655448029333e33"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "307174026963237.25",
+          "income": "1.0147508365091964e35"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "2.30556985725712e16",
+          "income": "7.61646081998357e36"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.730501897977449e18",
+          "income": "5.716721123571812e38"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.298870563161421e20",
+          "income": "2.468385695402256e39"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "9.748990982437235e21",
+          "income": "3.1413682227205917e41"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-aether-3",
+      "cohort": "ordinary",
+      "element": "aether",
+      "references": 3,
+      "leaf": "1717.1325712922874",
+      "A": "304.95782044304633",
+      "B": "180.02268106587164",
+      "load": 10.068,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "117382.65899071642",
+          "income": "3.877741636559682e25"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "494452.03022463276",
+          "income": "1.6334245972696508e26"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "13257475.550869428",
+          "income": "4.3796132564473655e27"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "109098223.7449318",
+          "income": "3.604064930271199e28"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "8824684071.249182",
+          "income": "2.915238515364879e30"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "208176489488.9938",
+          "income": "6.877120078768546e31"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "4134243419125.8726",
+          "income": "1.365749249493916e33"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "14856369570454.045",
+          "income": "4.907808644548098e33"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "4530566083902242",
+          "income": "1.4966746273929576e36"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "1.3816315583200112e18",
+          "income": "4.564226322821659e38"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "4.213393486806013e20",
+          "income": "5.154227873520442e39"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.2849072944052922e23",
+          "income": "4.624440228972802e40"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "3.9184252797321046e25",
+          "income": "4.063738716525831e41"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "1.1949544328760398e28",
+          "income": "1.676505880905311e46"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-aether-6",
+      "cohort": "ordinary",
+      "element": "aether",
+      "references": 6,
+      "leaf": "1717.1325712922874",
+      "A": "609.9156408860927",
+      "B": "189.90572302367687",
+      "load": 12.408,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "234595.17834232474",
+          "income": "7.749862702174124e25"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "988733.9208101574",
+          "income": "3.2662871374447797e26"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "37746819.486452304",
+          "income": "1.2469679493450054e28"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "333807527.73676044",
+          "income": "1.102734731034047e29"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "44896211304.69975",
+          "income": "1.4831484428529105e31"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "1410455918212.1343",
+          "income": "4.65944773070416e32"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "33475707620987.023",
+          "income": "1.1058715688614984e34"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "237663112689157.62",
+          "income": "7.851212056987064e34"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "1.4495444969079128e17",
+          "income": "4.788577033469817e37"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "8.840998608245005e19",
+          "income": "1.503768186688575e39"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "5.3922633322208195e22",
+          "income": "2.7075194889503797e40"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "3.288825746098047e25",
+          "income": "3.6122430498212483e41"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "2.005906262694077e28",
+          "income": "5.191590573543498e42"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "1.2234336037684883e31",
+          "income": "4.192812301542839e48"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-aether-12",
+      "cohort": "ordinary",
+      "element": "aether",
+      "references": 12,
+      "leaf": "1717.1325712922874",
+      "A": "1219.8312817721853",
+      "B": "192.50156329214616",
+      "load": 17.088,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "469003.0468018943",
+          "income": "1.5493537613600041e26"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "1977280.5317375597",
+          "income": "6.531955495814757e26"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "107263915.87672794",
+          "income": "3.5434684839480264e28"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "994627066.8256075",
+          "income": "3.2857551729032775e29"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "226104019557.6606",
+          "income": "7.4693568740983185e31"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "9483482633049.92",
+          "income": "3.13287292875829e33"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "253536116330727.88",
+          "income": "8.375577475588154e34"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "3802268972351735",
+          "income": "1.2560813355448999e36"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "4.6381266341864285e18",
+          "income": "1.2836167031016927e39"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "5.657731957201358e21",
+          "income": "4.795227843877353e39"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "6.901478425276406e24",
+          "income": "1.7486905057925974e41"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "8.418639273628024e27",
+          "income": "2.862984361384887e42"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.026931953592736e31",
+          "income": "6.838081054842383e43"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "1.2526837212438446e34",
+          "income": "7.514280604532542e50"
+        }
+      ]
+    },
+    {
+      "id": "extreme-aether",
+      "cohort": "extreme",
+      "element": "aether",
+      "references": 144,
+      "leaf": "13022.342406586193",
+      "A": "47825.96767261804",
+      "B": "552.2182258642007",
+      "load": 131.848,
+      "fullCheck": true,
+      "secondCheck": true,
+      "rows": [
+        {
+          "id": "III-entry",
+          "depth": 1,
+          "threshold": "100",
+          "transfer": "log",
+          "follow": 0,
+          "economic": "28070816.051528044",
+          "income": "9.2732072276389e27"
+        },
+        {
+          "id": "III-transfer",
+          "depth": 1,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "297348776.47922814",
+          "income": "9.822930755255491e28"
+        },
+        {
+          "id": "III-depth2",
+          "depth": 2,
+          "threshold": "1000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "52110884312.53391",
+          "income": "1.721485503515801e31"
+        },
+        {
+          "id": "IV-buffer",
+          "depth": 2,
+          "threshold": "100000",
+          "transfer": 0.5,
+          "follow": 0,
+          "economic": "750084320882.7458",
+          "income": "2.477907066534981e32"
+        },
+        {
+          "id": "IV-depth3",
+          "depth": 3,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0,
+          "economic": "3485472971931223",
+          "income": "1.1514276284565954e36"
+        },
+        {
+          "id": "IV-feedback",
+          "depth": 4,
+          "threshold": "100000",
+          "transfer": 0.75,
+          "follow": 0.001,
+          "economic": "5.143974307198719e17",
+          "income": "1.6993143212060673e38"
+        },
+        {
+          "id": "V-throughput",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 0.75,
+          "follow": 0.005,
+          "economic": "2.6899819707716524e19",
+          "income": "1.342120176578005e39"
+        },
+        {
+          "id": "V-full",
+          "depth": 4,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "6.813096798520921e22",
+          "income": "6.101296472022384e39"
+        },
+        {
+          "id": "V-depth5",
+          "depth": 5,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "3.2584294723647917e27",
+          "income": "4.254205282606364e40"
+        },
+        {
+          "id": "V-depth6",
+          "depth": 6,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.005,
+          "economic": "1.5583754260882317e32",
+          "income": "2.9200824232948093e41"
+        },
+        {
+          "id": "VI-depth7",
+          "depth": 7,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "7.4530812749897555e36",
+          "income": "1.0078777011031896e46"
+        },
+        {
+          "id": "VI-depth8",
+          "depth": 8,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "3.564508241190521e41",
+          "income": "4.3188838944702646e49"
+        },
+        {
+          "id": "VI-depth9",
+          "depth": 9,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.025,
+          "economic": "1.7047605591195711e46",
+          "income": "2.0651091767627485e54"
+        },
+        {
+          "id": "VI-depth10",
+          "depth": 10,
+          "threshold": "100000000",
+          "transfer": 1,
+          "follow": 0.25,
+          "economic": "8.153182339000622e50",
+          "income": "4.412061881906058e66"
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "III-entry",
+      "depth": 1,
+      "threshold": "100",
+      "transfer": "log",
+      "follow": 0,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "III-entry",
+            "depth": 1,
+            "threshold": "100",
+            "transfer": "log",
+            "follow": 0,
+            "economic": "1148265.9542238733",
+            "income": "4.608946098615703e43"
+          },
+          "extreme": {
+            "id": "III-entry",
+            "depth": 1,
+            "threshold": "100",
+            "transfer": "log",
+            "follow": 0,
+            "economic": "147711588.6356562",
+            "income": "1.0459489246791458e46"
+          },
+          "deliveryRatio": "226.93884942444794"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "III-entry",
+            "depth": 1,
+            "threshold": "100",
+            "transfer": "log",
+            "follow": 0,
+            "economic": "469003.0468018943",
+            "income": "1.5493537613600041e26"
+          },
+          "extreme": {
+            "id": "III-entry",
+            "depth": 1,
+            "threshold": "100",
+            "transfer": "log",
+            "follow": 0,
+            "economic": "28070816.051528044",
+            "income": "9.2732072276389e27"
+          },
+          "deliveryRatio": "59.85209742866594"
+        }
+      }
+    },
+    {
+      "id": "III-transfer",
+      "depth": 1,
+      "threshold": "1000",
+      "transfer": 0.5,
+      "follow": 0,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "III-transfer",
+            "depth": 1,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "8224705.37713139",
+            "income": "3.7457406062831424e44"
+          },
+          "extreme": {
+            "id": "III-transfer",
+            "depth": 1,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "3110261285.0361767",
+            "income": "2.550398327443823e47"
+          },
+          "deliveryRatio": "680.8795897841296"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "III-transfer",
+            "depth": 1,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "1977280.5317375597",
+            "income": "6.531955495814757e26"
+          },
+          "extreme": {
+            "id": "III-transfer",
+            "depth": 1,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "297348776.47922814",
+            "income": "9.822930755255491e28"
+          },
+          "deliveryRatio": "150.38269568047994"
+        }
+      }
+    },
+    {
+      "id": "III-depth2",
+      "depth": 2,
+      "threshold": "1000",
+      "transfer": 0.5,
+      "follow": 0,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "III-depth2",
+            "depth": 2,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "421003663.3336667",
+            "income": "2.376895525409793e46"
+          },
+          "extreme": {
+            "id": "III-depth2",
+            "depth": 2,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "687892470424.9657",
+            "income": "7.004508283121518e49"
+          },
+          "deliveryRatio": "2946.9146658912964"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "III-depth2",
+            "depth": 2,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "107263915.87672794",
+            "income": "3.5434684839480264e28"
+          },
+          "extreme": {
+            "id": "III-depth2",
+            "depth": 2,
+            "threshold": "1000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "52110884312.53391",
+            "income": "1.721485503515801e31"
+          },
+          "deliveryRatio": "485.81933529652093"
+        }
+      }
+    },
+    {
+      "id": "IV-buffer",
+      "depth": 2,
+      "threshold": "100000",
+      "transfer": 0.5,
+      "follow": 0,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "IV-buffer",
+            "depth": 2,
+            "threshold": "100000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "4875324829.99794",
+            "income": "3.0839822659060534e47"
+          },
+          "extreme": {
+            "id": "IV-buffer",
+            "depth": 2,
+            "threshold": "100000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "14584495766612.443",
+            "income": "1.6486453623654143e51"
+          },
+          "deliveryRatio": "5345.832823331924"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "IV-buffer",
+            "depth": 2,
+            "threshold": "100000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "994627066.8256075",
+            "income": "3.2857551729032775e29"
+          },
+          "extreme": {
+            "id": "IV-buffer",
+            "depth": 2,
+            "threshold": "100000",
+            "transfer": 0.5,
+            "follow": 0,
+            "economic": "750084320882.7458",
+            "income": "2.477907066534981e32"
+          },
+          "deliveryRatio": "754.1362445289903"
+        }
+      }
+    },
+    {
+      "id": "IV-depth3",
+      "depth": 3,
+      "threshold": "100000",
+      "transfer": 0.75,
+      "follow": 0,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "IV-depth3",
+            "depth": 3,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0,
+            "economic": "1911250954558.103",
+            "income": "1.5258181547650222e50"
+          },
+          "extreme": {
+            "id": "IV-depth3",
+            "depth": 3,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0,
+            "economic": "2.3533197689678977e17",
+            "income": "3.497517324943054e55"
+          },
+          "deliveryRatio": "229222.42169032755"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "IV-depth3",
+            "depth": 3,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0,
+            "economic": "226104019557.6606",
+            "income": "7.4693568740983185e31"
+          },
+          "extreme": {
+            "id": "IV-depth3",
+            "depth": 3,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0,
+            "economic": "3485472971931223",
+            "income": "1.1514276284565954e36"
+          },
+          "deliveryRatio": "15415.351654296113"
+        }
+      }
+    },
+    {
+      "id": "IV-feedback",
+      "depth": 4,
+      "threshold": "100000",
+      "transfer": 0.75,
+      "follow": 0.001,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "IV-feedback",
+            "depth": 4,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0.001,
+            "economic": "90164790363895.92",
+            "income": "8.270089643807994e52"
+          },
+          "extreme": {
+            "id": "IV-feedback",
+            "depth": 4,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0.001,
+            "economic": "4.944042357414897e19",
+            "income": "8.42809269039779e58"
+          },
+          "deliveryRatio": "1019105.3608116687"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "IV-feedback",
+            "depth": 4,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0.001,
+            "economic": "9483482633049.92",
+            "income": "3.13287292875829e33"
+          },
+          "extreme": {
+            "id": "IV-feedback",
+            "depth": 4,
+            "threshold": "100000",
+            "transfer": 0.75,
+            "follow": 0.001,
+            "economic": "5.143974307198719e17",
+            "income": "1.6993143212060673e38"
+          },
+          "deliveryRatio": "54241.4058868193"
+        }
+      }
+    },
+    {
+      "id": "V-throughput",
+      "depth": 4,
+      "threshold": "100000000",
+      "transfer": 0.75,
+      "follow": 0.005,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "V-throughput",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 0.75,
+            "follow": 0.005,
+            "economic": "3094469419845706",
+            "income": "8.226682277010992e56"
+          },
+          "extreme": {
+            "id": "V-throughput",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 0.75,
+            "follow": 0.005,
+            "economic": "2.672776152378181e21",
+            "income": "1.295193780420861e63"
+          },
+          "deliveryRatio": "1574381.6727190353"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "V-throughput",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 0.75,
+            "follow": 0.005,
+            "economic": "253536116330727.88",
+            "income": "8.375577475588154e34"
+          },
+          "extreme": {
+            "id": "V-throughput",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 0.75,
+            "follow": 0.005,
+            "economic": "2.6899819707716524e19",
+            "income": "1.342120176578005e39"
+          },
+          "deliveryRatio": "16024.2106349062"
+        }
+      }
+    },
+    {
+      "id": "V-full",
+      "depth": 4,
+      "threshold": "100000000",
+      "transfer": 1,
+      "follow": 0.005,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "V-full",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "1.5438763186295634e17",
+            "income": "4.548357451421297e58"
+          },
+          "extreme": {
+            "id": "V-full",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "1.0425659122696136e26",
+            "income": "6.12441465964902e67"
+          },
+          "deliveryRatio": "1346511290.077966"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "V-full",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "3802268972351735",
+            "income": "1.2560813355448999e36"
+          },
+          "extreme": {
+            "id": "V-full",
+            "depth": 4,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "6.813096798520921e22",
+            "income": "6.101296472022384e39"
+          },
+          "deliveryRatio": "4857.4055671128845"
+        }
+      }
+    },
+    {
+      "id": "V-depth5",
+      "depth": 5,
+      "threshold": "100000000",
+      "transfer": 1,
+      "follow": 0.005,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "V-depth5",
+            "depth": 5,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "3.6203281295458405e20",
+            "income": "1.2731891408924347e62"
+          },
+          "extreme": {
+            "id": "V-depth5",
+            "depth": 5,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "2.0354189710152277e31",
+            "income": "1.4369118886185306e73"
+          },
+          "deliveryRatio": "112859263597.81354"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "V-depth5",
+            "depth": 5,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "4.6381266341864285e18",
+            "income": "1.2836167031016927e39"
+          },
+          "extreme": {
+            "id": "V-depth5",
+            "depth": 5,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "3.2584294723647917e27",
+            "income": "4.254205282606364e40"
+          },
+          "deliveryRatio": "33.142333473276175"
+        }
+      }
+    },
+    {
+      "id": "V-depth6",
+      "depth": 6,
+      "threshold": "100000000",
+      "transfer": 1,
+      "follow": 0.005,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "V-depth6",
+            "depth": 6,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "8.48952445699487e23",
+            "income": "3.470087386576599e65"
+          },
+          "extreme": {
+            "id": "V-depth6",
+            "depth": 6,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "3.9737827017092258e36",
+            "income": "3.2762687635222876e78"
+          },
+          "deliveryRatio": "9441458956324.662"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "V-depth6",
+            "depth": 6,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "5.657731957201358e21",
+            "income": "4.795227843877353e39"
+          },
+          "extreme": {
+            "id": "V-depth6",
+            "depth": 6,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.005,
+            "economic": "1.5583754260882317e32",
+            "income": "2.9200824232948093e41"
+          },
+          "deliveryRatio": "60.89559283451425"
+        }
+      }
+    },
+    {
+      "id": "VI-depth7",
+      "depth": 7,
+      "threshold": "100000000",
+      "transfer": 1,
+      "follow": 0.025,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "VI-depth7",
+            "depth": 7,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "1.9907594816538154e27",
+            "income": "2.1200890915996085e73"
+          },
+          "extreme": {
+            "id": "VI-depth7",
+            "depth": 7,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "7.758082824848219e41",
+            "income": "1.6725422718003187e88"
+          },
+          "deliveryRatio": "788901880787653.4"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "VI-depth7",
+            "depth": 7,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "6.901478425276406e24",
+            "income": "1.7486905057925974e41"
+          },
+          "extreme": {
+            "id": "VI-depth7",
+            "depth": 7,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "7.4530812749897555e36",
+            "income": "1.0078777011031896e46"
+          },
+          "deliveryRatio": "57636.1396007218"
+        }
+      }
+    },
+    {
+      "id": "VI-depth8",
+      "depth": 8,
+      "threshold": "100000000",
+      "transfer": 1,
+      "follow": 0.025,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "VI-depth8",
+            "depth": 8,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "4.668251247605732e30",
+            "income": "5.580625812965066e76"
+          },
+          "extreme": {
+            "id": "VI-depth8",
+            "depth": 8,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "1.5146235623633013e47",
+            "income": "3.6757277669422006e93"
+          },
+          "deliveryRatio": "6.586587042626378e16"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "VI-depth8",
+            "depth": 8,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "8.418639273628024e27",
+            "income": "2.862984361384887e42"
+          },
+          "extreme": {
+            "id": "VI-depth8",
+            "depth": 8,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "3.564508241190521e41",
+            "income": "4.3188838944702646e49"
+          },
+          "deliveryRatio": "15085251.434559455"
+        }
+      }
+    },
+    {
+      "id": "VI-depth9",
+      "depth": 9,
+      "threshold": "100000000",
+      "transfer": 1,
+      "follow": 0.025,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "VI-depth9",
+            "depth": 9,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "1.0946862195863252e34",
+            "income": "1.4514663355962376e80"
+          },
+          "extreme": {
+            "id": "VI-depth9",
+            "depth": 9,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "2.9570250633551076e52",
+            "income": "7.977406908096592e98"
+          },
+          "deliveryRatio": "5.496101916011444e18"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "VI-depth9",
+            "depth": 9,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "1.026931953592736e31",
+            "income": "6.838081054842383e43"
+          },
+          "extreme": {
+            "id": "VI-depth9",
+            "depth": 9,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.025,
+            "economic": "1.7047605591195711e46",
+            "income": "2.0651091767627485e54"
+          },
+          "deliveryRatio": "30200127202.358074"
+        }
+      }
+    },
+    {
+      "id": "VI-depth10",
+      "depth": 10,
+      "threshold": "100000000",
+      "transfer": 1,
+      "follow": 0.25,
+      "elements": {
+        "fire": {
+          "ordinary": {
+            "family": "ordinary-fire-12",
+            "id": "VI-depth10",
+            "depth": 10,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.25,
+            "economic": "2.5669953389222737e37",
+            "income": "1.670089780288224e91"
+          },
+          "extreme": {
+            "id": "VI-depth10",
+            "depth": 10,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.25,
+            "economic": "5.773049781205583e57",
+            "income": "7.656173906013646e111"
+          },
+          "deliveryRatio": "4.584288818707904e20"
+        },
+        "aether": {
+          "ordinary": {
+            "family": "ordinary-aether-12",
+            "id": "VI-depth10",
+            "depth": 10,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.25,
+            "economic": "1.2526837212438446e34",
+            "income": "7.514280604532542e50"
+          },
+          "extreme": {
+            "id": "VI-depth10",
+            "depth": 10,
+            "threshold": "100000000",
+            "transfer": 1,
+            "follow": 0.25,
+            "economic": "8.153182339000622e50",
+            "income": "4.412061881906058e66"
+          },
+          "deliveryRatio": "5871569234777770"
+        }
+      }
+    }
+  ],
+  "resets": [
+    {
+      "dustInput": "1000000",
+      "crowns": "1",
+      "sealsIfSameCrownsInUnityCycle": "0"
+    },
+    {
+      "dustInput": "10000000000",
+      "crowns": "100",
+      "sealsIfSameCrownsInUnityCycle": "0"
+    },
+    {
+      "dustInput": "1e18",
+      "crowns": "1000000",
+      "sealsIfSameCrownsInUnityCycle": "0"
+    },
+    {
+      "dustInput": "1e30",
+      "crowns": "999999999999",
+      "sealsIfSameCrownsInUnityCycle": "0"
+    },
+    {
+      "dustInput": "1e38",
+      "crowns": "1e16",
+      "sealsIfSameCrownsInUnityCycle": "1000"
+    },
+    {
+      "dustInput": "1e100",
+      "crowns": "9.999999999999673e46",
+      "sealsIfSameCrownsInUnityCycle": "1.7782794100388792e26"
+    },
+    {
+      "dustInput": "1e1000000",
+      "crowns": "9.999999994638877e499996",
+      "sealsIfSameCrownsInUnityCycle": "5.623413245873928e374988"
+    },
+    {
+      "dustInput": "1e10000000000",
+      "crowns": "9.999802369489109e4999999996",
+      "sealsIfSameCrownsInUnityCycle": "5.623246549022048e3749999988"
+    }
+  ],
+  "invariants": {
+    "currencySeparation": true,
+    "stateUnchanged": true,
+    "monotoneTransfer": true,
+    "continuousTransfer": true,
+    "gameCodeChanged": false
+  },
+  "fixedState": {
+    "chapter": 3,
+    "slots": 9,
+    "capacity": 125,
+    "outputMultiplier": "2.8054761407938233e35",
+    "aetherMultiplier": "2",
+    "inscriptions": 0,
+    "ordinaryDefinition": "Best of explicitly tested 1/3/6/12-reference simple fixtures; intended public starter presets, not measured human behaviour. Extreme is the archived 96/144-reference design."
+  },
+  "firstUnityExamples": [
+    {
+      "crowns": "1e12",
+      "seals": "1"
+    },
+    {
+      "crowns": "3e12",
+      "seals": "2"
+    },
+    {
+      "crowns": "1e13",
+      "seals": "5"
+    },
+    {
+      "crowns": "1e14",
+      "seals": "31"
+    },
+    {
+      "crowns": "433598061861304",
+      "seals": "95"
+    },
+    {
+      "crowns": "1e16",
+      "seals": "1000"
+    },
+    {
+      "crowns": "1e20",
+      "seals": "1000000"
+    }
+  ],
+  "priceExample": {
+    "targetSeconds": 2700,
+    "shares": {
+      "insight": 0.6,
+      "aether": 0.4
+    },
+    "cost": {
+      "insight": "7.46649267975745e46",
+      "aether": "1.6733020622688068e29"
+    },
+    "extremeSeconds": "25.182967301154676"
+  },
+  "sourceHashes": {
+    "src/core/sigil/economy.ts": "1c78f9c686ca5134fe302ae26f192ea5b4bc220ebf6ddf643e78ee19cd0ad2ec",
+    "src/content/economy/balance.ts": "ba40cc36b74d9f8c4d7f3828fd22fcf36cda0504c2838036593364e8c6105cd7",
+    "src/content/economy/sub-progression.ts": "d7a5c3131e19a812b5233dd3ab6e76f92b5deed6f6acca3fb6b0818e68d2af59",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/audits/manual-economy-model.ts": "ecb5f56abcb40d529c5fa586acae2cd786bcdb2b258c5519c19784c9ad118aab",
+    "tools/audits/subarray-route-worksheet.mjs": "b13fd13ea326730156a40f05138488b76a9b4531f1d68825b34c3ed0c47b568b"
+  }
+}

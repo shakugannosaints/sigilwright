@@ -1,0 +1,2 @@
+# Keep the archived worksheet reproducible across Windows checkouts.
+*.json -text
