@@ -1,0 +1,131 @@
+{
+  "kind": "controlled-static-reference",
+  "economyVersion": 4,
+  "schema": 7,
+  "at": "2026-10-05T10:07:58.907Z",
+  "gitHead": "11f3e7e4c454cafa854defd9a8e933826f1bbd8c",
+  "sourceHashes": {
+    "src/core/sigil/economy.ts": "1c78f9c686ca5134fe302ae26f192ea5b4bc220ebf6ddf643e78ee19cd0ad2ec",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/economy/game.ts": "39c3964fd50b32ff70184956f759c5050bc8653db474007da3d9609275837bab",
+    "src/content/economy/sub-progression.ts": "d7a5c3131e19a812b5233dd3ab6e76f92b5deed6f6acca3fb6b0818e68d2af59",
+    "src/content/economy/balance.ts": "ba40cc36b74d9f8c4d7f3828fd22fcf36cda0504c2838036593364e8c6105cd7",
+    "src/content/economy/nodes.ts": "cb59801129158818f39daceee9dd01743f07946d78500cfc8a2e44804305be7b",
+    "src/content/economy/pricing.ts": "4b27aaeb68ab8a683859fdf01b85d671cfd8e4c04adc6e7cc9d4af7b421e7f6c",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "tools/audits/subarray-v4.mjs": "6adfc5c391cda51c750a2ccdd05103ef88183527aac81ea40f2a68018de3b5a2"
+  },
+  "input": "docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz",
+  "inputSHA256": "9b7cb26c236d87b1167bff1a4ac56095be3784bc36ebff5cadada9fac0c669d4",
+  "boundary": "Chapter III entry investments frozen; no injected bank balances, no resets or campaign simulation. Methods assumed mastered. Four rotated concentric sub references per layer, subject to actual content/symmetry deduplication; five amplifier stages; 50/50 fire/ether time, fire delivery split equally between mana and insight. Later rows change chapter/capabilities only: they are not reached new-game checkpoints.",
+  "stages": [
+    {
+      "research": "r.sub.depth2",
+      "chapter": 3,
+      "depthBefore": 1,
+      "amplifiers": 5,
+      "income": {
+        "insight": "5.120346035841837e44",
+        "aether": "3895576026.823405"
+      },
+      "cost": {
+        "insight": "3.0000000000000013e47",
+        "aether": "2000000000000"
+      },
+      "fullBillSeconds": "585.897902016845",
+      "output": "1.948247319995708e35",
+      "aetherMultiplier": "1"
+    },
+    {
+      "research": "r.sub.depth3",
+      "chapter": 3,
+      "depthBefore": 2,
+      "amplifiers": 5,
+      "income": {
+        "insight": "1.3173643779437292e48",
+        "aether": "3246681936602.5923"
+      },
+      "cost": {
+        "insight": "1e51",
+        "aether": "2000000000000000"
+      },
+      "fullBillSeconds": "759.0914228004992",
+      "output": "1.948247319995708e35",
+      "aetherMultiplier": "1"
+    },
+    {
+      "research": "r.sub.cycle",
+      "chapter": 4,
+      "depthBefore": 3,
+      "amplifiers": 5,
+      "income": {
+        "insight": "7.262321818490083e81",
+        "aether": "7.480549715924934e16"
+      },
+      "cost": {
+        "insight": "8.000000000000004e84",
+        "aether": "8.000000000000004e19"
+      },
+      "fullBillSeconds": "1101.576079929668",
+      "output": "1.948247319995708e65",
+      "aetherMultiplier": "10"
+    },
+    {
+      "research": "r.sub.depth5",
+      "chapter": 4,
+      "depthBefore": 4,
+      "amplifiers": 5,
+      "income": {
+        "insight": "1.6655253430287298e85",
+        "aether": "7.0166737687075384e19"
+      },
+      "cost": {
+        "insight": "2.0000000000000004e88",
+        "aether": "8.000000000000004e22"
+      },
+      "fullBillSeconds": "1200.8223161366216",
+      "output": "1.948247319995708e65",
+      "aetherMultiplier": "10"
+    },
+    {
+      "research": "r.sub.depth6",
+      "chapter": 5,
+      "depthBefore": 5,
+      "amplifiers": 5,
+      "income": {
+        "insight": "3.6444636135171993e138",
+        "aether": "6.581563206674302e23"
+      },
+      "cost": {
+        "insight": "4.000000000000001e141",
+        "aether": "8.000000000000004e26"
+      },
+      "fullBillSeconds": "1215.5167015470242",
+      "output": "1.948247319995708e115",
+      "aetherMultiplier": "100"
+    }
+  ],
+  "player": {
+    "inputSHA256": "70df810a16d3fc0aecca8d2566d8bf1edbfcbcfdf49f7f26f234819dd69cd36f",
+    "chapter": 3,
+    "economicDepth": 2,
+    "rates": {
+      "mana": "0",
+      "insight": "0",
+      "fire": "0",
+      "earth": "0",
+      "water": "0",
+      "wind": "0",
+      "steam": "0",
+      "magma": "0",
+      "thunder": "0",
+      "dust": "0",
+      "aether": "1.2455844208826896e35"
+    },
+    "schema": 7,
+    "legacyCourses": 2,
+    "stableSave": true,
+    "ratesStable": true,
+    "resourcesUntouchedByEvaluation": true
+  }
+}

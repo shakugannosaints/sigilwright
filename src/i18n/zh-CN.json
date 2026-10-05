@@ -1403,6 +1403,7 @@
  "studio.act.guide": "辅助线",
  "studio.amp.T": "吞吐 T",
  "studio.amp.T.help": "每秒可被放大的元素流上限，超出的部分原样通过。",
+ "studio.amp.follow.help": "固定承载预算为 T。各元素通道还会获得当前输入量 {p}% 的随流承载；超过这两项合计承载的部分原样通过。",
  "studio.amp.m": "倍率 m",
  "studio.amp.m.help": "吞吐之内的元素流，流经此阵后乘以 m。",
  "studio.analysis": "解析",

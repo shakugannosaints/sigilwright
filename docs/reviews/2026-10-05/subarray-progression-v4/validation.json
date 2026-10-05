@@ -1,0 +1,60 @@
+{
+  "at": "2026-10-05T10:09:49.181204+00:00",
+  "sourceCommit": "11f3e7e4c454cafa854defd9a8e933826f1bbd8c",
+  "economyVersion": 4,
+  "schema": 7,
+  "fullRegression": {
+    "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=4 --reporter=json --outputFile=<report.json>",
+    "passed": 1406,
+    "failed": 0,
+    "skipped": 6,
+    "files": 130,
+    "skippedNames": [
+      "loads and renders the reported save without changing its progress",
+      "ui snapshots exports simulator states as saves",
+      "make a ch2-end save",
+      "long sim",
+      "stardust loop",
+      "segment sim"
+    ],
+    "report": "tests.json.gz",
+    "uncompressedSHA256": "1778c2c4e2198b38ce145d55594191862289f7e5c68499f28c4bd5b2b230f06d"
+  },
+  "subsequentUiCopyPatch": {
+    "description": "Display the economic base in generator help and explain amplifier follow-through capacity.",
+    "files": {
+      "src/ui/studio/AnalysisPanel.tsx": "153064f87afe81a412afd19ccc31edfc60b0ea527229039d1bff270234562e77",
+      "src/i18n/zh-CN.json": "341efe7c32f9ba0c6aebbd9a76a463f159d94cf6ac9c4c66b283f8be82b3a619"
+    },
+    "targetedRegression": "tests/sidebar-bonuses.test.ts and tests/i18n.test.ts: 11 passed; 0 failed"
+  },
+  "typecheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "build": {
+    "command": "node node_modules/vite/bin/vite.js build",
+    "exitCode": 0,
+    "modules": 389
+  },
+  "sizeCheck": {
+    "command": "node scripts/check-size.mjs",
+    "exitCode": 0,
+    "initialTransferMiBApprox": 1.98
+  },
+  "fonts": {
+    "command": "python tools/fonts/subset.py --check",
+    "exitCode": 0,
+    "missingChineseGlyphs": 0
+  },
+  "staticReference": "static-reference.json",
+  "unverified": [
+    "Fresh-save III-VI campaign pacing",
+    "Optimal full-transfer unlock stage",
+    "Extreme parallel/cyclic inscription combinations",
+    "Cross-chapter unity recovery and growth",
+    "Native browser interaction",
+    "Heterogeneous ley placement search"
+  ],
+  "scope": "Full tests are correctness regression, not campaign timing or human workload evidence."
+}

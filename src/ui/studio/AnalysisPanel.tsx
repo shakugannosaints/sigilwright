@@ -245,7 +245,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           {a.kind === 'generator' && ELEMENTS.filter(e => a.output[e] > 0).map(e => <ResGlyph key={e} id={e} size={16} />)}
         </div>
         {a.kind === 'generator' || empty ? (
-          <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: a.total.toFixed(3), k: k.toFixed(2) })} />}>
+          <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: fmt(a.economy?.total ?? a.total, nf), k: k.toFixed(2) })} />}>
             <div className="an-big">
               <span className="mono">{empty ? '—' : pending ? '…' : fmt(total, nf, true)}</span><small>{trial ? 'P' : '/s'}</small>
             </div>
@@ -255,7 +255,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             <Tip content={<TipBody title={t('studio.amp.m')} body={t('studio.amp.m.help')} />}>
               <div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
             </Tip>
-            <Tip content={<TipBody title={t('studio.amp.T')} body={t('studio.amp.T.help')} />}>
+            <Tip content={<TipBody title={t('studio.amp.T')} body={t(!trial && game.stats.get('amp.follow') > 0 ? 'studio.amp.follow.help' : 'studio.amp.T.help', { p: game.stats.get('amp.follow') * 100 })} />}>
               <div className="an-sub mono">T {fmt(trial ? new Decimal(a.T) : amplifierCapacity({ stats: game.stats, analysis: a }), nf, true)}/s</div>
             </Tip>
           </div>
