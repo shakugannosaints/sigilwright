@@ -1,23 +1,43 @@
-/** Bounded III–VI route and offline fixed-price worksheet. Not a fresh campaign.
+/** Bounded III–VI route and offline fixed-price worksheet.
  * node tools/audits/subarray-route-v5.mjs OUTPUT [--compile] [--extreme]
+ *   [--strategy=ordinary|skilled|dense] [--purchases=adaptive|growth|target] [--deadline-ms=300000]
+ *   [--start=PAID_WARD3_SAVE] [--funding-step=0.5]
+ * Default entry is counterfactual. --start retains an actual III checkpoint.
  * Compilation uses one ordinary entry fixture, never the live player's rate. */
 import { createServer } from 'vite'
 import Decimal from 'break_eternity.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { openSync, closeSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 const out = resolve(process.argv[2]), compile = process.argv.includes('--compile'), extreme = process.argv.includes('--extreme')
+const option = (key, fallback) => process.argv.find(a => a.startsWith(`--${key}=`))?.slice(key.length + 3) ?? fallback
+const strategyName = option('strategy', 'legacy'), purchases = option('purchases', 'growth')
+const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
+if (!['legacy', 'ordinary', 'skilled', 'dense'].includes(strategyName) || !['adaptive', 'growth', 'target'].includes(purchases)) throw Error('Unknown strategy or purchase policy')
+if (compile && (strategyName !== 'legacy' || startFile)) throw Error('Strategy calibration must use committed prices')
+if (!(fundingStep > 0) || !Number.isFinite(fundingStep)) throw Error('Funding step must be finite and positive')
 mkdirSync(out, { recursive: true })
+if (!process.argv.includes('--child')) {
+  const fd = openSync(join(out, 'run.log'), 'w'), start = performance.now(), deadline = Number(option('deadline-ms', 300000))
+  const child = spawnSync(process.execPath, [import.meta.filename, ...process.argv.slice(2), '--child'], { timeout: deadline, stdio: ['ignore', fd, fd] })
+  closeSync(fd)
+  const run = { strategyName, purchases, deadline, wallSeconds: (performance.now() - start) / 1000,
+    completed: child.status === 0, exit: child.status, signal: child.signal, error: child.error?.message }
+  writeFileSync(join(out, 'run.json'), JSON.stringify(run, null, 2) + '\n'); console.log(JSON.stringify(run))
+  process.exit(child.status === 0 ? 0 : 1)
+}
 const server = await createServer({ configFile: false, server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
-const input = 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
+const input = startFile || 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
 const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), input,
-  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, costs: {}, events: [], checkpoints: [],
-  boundary: 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. Drawing is instant. No resource grants. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
+  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, strategyName, purchases, fundingStep, costs: {}, events: [], checkpoints: [],
+  boundary: (startFile ? 'Continuation of the complete supplied III state, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
+    'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
 report.sourceSHA256 = Object.fromEntries([...new Set([...sources, 'src/content/economy/subarray-samples.ts', 'src/core/economy/prestige-ledger.ts', 'tools/audits/subarray-route-v5.mjs'])]
-  .map(path => [path, createHash('sha256').update(readFileSync(path)).digest('hex')]))
+  .concat('tools/audits/subarray-calibration-policy.ts').map(path => [path, createHash('sha256').update(readFileSync(path)).digest('hex')]))
 const flush = () => writeFileSync(join(out, 'result.json'), JSON.stringify(report, null, 2) + '\n')
 const emit = row => { report.events.push(row); console.log(JSON.stringify(row)); flush() }
 try {
@@ -29,47 +49,97 @@ try {
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { affordableCount } = await server.ssrLoadModule('/src/core/economy/cost.ts')
   const { addShape } = await server.ssrLoadModule('/src/core/sigil/ops.ts')
-  const { emptyDoc } = await server.ssrLoadModule('/src/core/sigil/types.ts')
+  const { emptyDoc, BASE_ELEMENTS, FUSED_ELEMENTS, FUSIONS } = await server.ssrLoadModule('/src/core/sigil/types.ts')
   const { circleAmp, fireStack } = await server.ssrLoadModule('/tools/simulator/growth-designs.ts')
   const { manualWorks, independentProduction } = await server.ssrLoadModule('/tools/audits/manual-economy-model.ts')
   const { desarguesLayout } = await server.ssrLoadModule('/tools/simulator/ley_layouts.ts')
   const { albumCommission, albumCheck, enshrine, endingReached } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
-  const old = deserialize(gunzipSync(readFileSync(input)).toString()), s = newState()
-  for (const key of ['upgrades', 'stars', 'starHistory', 'starCosts', 'researchLv', 'techniques']) s[key] = old[key]
-  s.ward = 3; s.research = old.research.filter(id => (R.research.get(id)?.tier ?? 1) <= 2); s.researchHistory = [...s.research]
-  s.life.ascensions = old.life.ascensions; s.life.reforges = old.life.reforges
-  for (const [id, value] of Object.entries(old.rules)) if ((R.rules.get(id)?.tier ?? 1) <= 2) s.rules[id] = value
-  for (const [id, value] of Object.entries(old.trials)) if ((R.trials.get(id)?.tier ?? 1) <= 2) s.trials[id] = value
-  for (const [id, value] of Object.entries(old.named)) if ((R.named.get(id)?.tier ?? 1) <= 2) s.named[id] = value
-  for (const [id, value] of Object.entries(old.flags)) if (id.startsWith('curio.') || id === 'altar') s.flags[id] = value
+  report.prestigeRules = BAL.v5.prestige
+  const { SUBARRAY_STRATEGIES, investmentCompletionSeconds, calibrationRelativeError } = await server.ssrLoadModule('/tools/audits/subarray-calibration-policy.ts')
+  const strategy = SUBARRAY_STRATEGIES[strategyName]
+  report.strategy = strategy ?? { legacy: true, extreme }
+  const bytes = readFileSync(input), old = deserialize((input.endsWith('.gz') ? gunzipSync(bytes) : bytes).toString()), s = startFile ? old : newState()
+  if (!startFile) {
+    for (const key of ['upgrades', 'stars', 'starHistory', 'starCosts', 'researchLv', 'techniques']) s[key] = old[key]
+    s.ward = 3; s.research = old.research.filter(id => (R.research.get(id)?.tier ?? 1) <= 2); s.researchHistory = [...s.research]
+    s.life.ascensions = old.life.ascensions; s.life.reforges = old.life.reforges
+    for (const [id, value] of Object.entries(old.rules)) if ((R.rules.get(id)?.tier ?? 1) <= 2) s.rules[id] = value
+    for (const [id, value] of Object.entries(old.trials)) if ((R.trials.get(id)?.tier ?? 1) <= 2) s.trials[id] = value
+    for (const [id, value] of Object.entries(old.named)) if ((R.named.get(id)?.tier ?? 1) <= 2) s.named[id] = value
+    for (const [id, value] of Object.entries(old.flags)) if (id.startsWith('curio.') || id === 'altar') s.flags[id] = value
+  }
+  if (s.ward !== 3 || s.economyVersion !== 5) throw Error('Expected a current v5 chapter III entry')
+  report.startTime = s.life.playTime
+  report.entry = { resources: { ...s.res }, prestige: { ...s.prestige }, life: { ...s.life }, upgrades: { ...s.upgrades }, research: [...s.research] }
+  writeFileSync(join(out, 'entry.txt.gz'), gzipSync(serialize(s)))
   for (const f of R.familiars.all()) s.familiars[f.id] = false
+  s.automation.supply = false
   const g = new Game(s), ids = {}, sampleIds = new Set()
-  let amp, leyMode = false, restoring = false
+  // Real fresh entries contain paid investments in every element and fusion.
+  // Reuse their saved drawings to restore these currencies after upper resets.
+  const baseIds = {}
+  for (const element of BASE_ELEMENTS) {
+    let best = new Decimal(0)
+    for (const id of s.designOrder) {
+      const shape = g.productionShape(id), value = new Decimal(shape?.economy?.output[element] ?? shape?.output[element] ?? 0)
+      if (value.gt(best)) { best = value; baseIds[element] = id }
+    }
+  }
+  let amp, leyMode = false, restoring = false, selectedPlan, ampKey = '', preparing = false, sourceKey = ''
   const now = () => g.state.life.playTime
   const summary = () => ({ t: now(), ward: s.ward, depth: g.economicSubDepth(), transfer: g.subTransfer(), follow: g.stats.get('amp.follow'), slots: g.slotsMax(), capacity: g.stats.get('capacity') })
   function save(name, doc) { const id = g.createDesign(name, doc); for (let p = 0; p < 3; p++) g.notice(g.analysisFor(id)); return id }
+  function amplifier() {
+    const capacity = Math.max(1, Math.floor(g.stats.get('capacity'))), length = Math.min(36, Math.floor(g.stats.get('ins.slots')))
+    const key = `${capacity}:${length}`
+    if (amp && key === ampKey) return
+    const doc = circleAmp(capacity)
+    if (length >= 3) doc.ins = { text: `T${'U'.repeat(length - 2)}W` }
+    if (amp) g.saveDesign(amp, doc); else amp = save('审计：满承载放大器', doc)
+    ampKey = key
+  }
   function sources() {
+    const key = `${g.economicSubDepth()}:${g.stats.get('ins.slots')}:${g.stats.get('sub.cycles')}`
+    if (strategy && key === sourceKey) { amplifier(); g.checkUnlocks(); return }
     for (const kind of ['fire', 'aether']) {
-      const refs = extreme ? (kind === 'fire' ? 96 : 144) : 12
+      const refs = strategy?.references[kind] ?? (extreme ? (kind === 'fire' ? 96 : 144) : 12)
       const made = createSubarraySample(g, kind, refs)
       if (!made.length) throw Error(`Missing sample ${kind}`)
       made.forEach(id => sampleIds.add(id)); ids[kind] = made.at(-1)
+      if (strategy?.compareCycles && g.stats.get('sub.cycles') > 0) {
+        // Reuse an ordinary frame at two saved IDs and close A -> B -> A.
+        // This is a player edit with the currently purchased finite depth.
+        const a = save(`回环对照 ${kind} A`, s.designs[made[1]].doc)
+        const b = save(`回环对照 ${kind} B`, { ...s.designs[made[1]].doc, shapes: s.designs[made[1]].doc.shapes.map(sh => sh.prim === 'sub' ? { ...sh, p: { ...sh.p, did: +a.slice(1) } } : sh) })
+        g.saveDesign(a, { ...s.designs[a].doc, shapes: s.designs[a].doc.shapes.map(sh => sh.prim === 'sub' ? { ...sh, p: { ...sh.p, did: +b.slice(1) } } : sh) })
+        const chain = g.productionShape(ids[kind]).economy.output[kind], cycle = g.productionShape(a).economy.output[kind]
+        const useCycle = cycle.gt(chain)
+        emit({ kind: 'topology-choice', element: kind, chain, cycle, selected: useCycle ? 'cycle' : 'chain', ...summary() })
+        if (useCycle) ids[kind] = a
+      }
     }
-    const doc = circleAmp(Math.max(1, Math.floor(g.stats.get('capacity'))))
-    const length = Math.min(36, Math.floor(g.stats.get('ins.slots')))
-    if (length >= 3) doc.ins = { text: `T${'U'.repeat(length - 2)}W` }
-    if (amp) g.saveDesign(amp, doc); else amp = save('审计：满承载放大器', doc)
+    amplifier()
+    sourceKey = key
+    if (strategy) emit({ kind: 'drawing-change', sources: { ...ids }, references: strategy.references, ...summary() })
     g.checkUnlocks()
   }
-  function configure(currency, named = false) {
-    const nodes = [], links = [], active = [], count = named ? 3 : 1
+  function fixedConfiguration(currency, named = false, count = named ? 3 : 1) {
+    const nodes = [], links = [], active = []
     const add = (id, type, design) => { nodes.push({ id, type, design, x: nodes.length * 160, y: 0, ...(type === 'sigil' ? { cfg: { combined: 1 } } : {}) }); if (type === 'sigil') active.push(id) }
     const wire = (a, b) => links.push({ id: `l${links.length}`, from: a, fromPort: 'out', to: b, toPort: 'in' })
-    for (let i = 0; i < count; i++) add(`s${i}`, 'sigil', ids[currency === 'aether' ? 'aether' : 'fire'])
+    const pair = FUSIONS[currency]
+    const source = element => element === 'fire' ? ids.fire : element === 'aether' ? ids.aether : baseIds[element]
+    for (let i = 0; i < count; i++) {
+      const element = pair ? pair[i % 2] : ['mana', 'insight'].includes(currency) ? 'fire' : currency
+      const design = source(element)
+      if (!design) throw Error(`No saved source for ${element}`)
+      add(`s${i}`, 'sigil', design)
+    }
     let tail = 's0'
     if (count > 1) { add('merge', 'merger'); for (let i = 0; i < count; i++) wire(`s${i}`, 'merge'); tail = 'merge' }
     if (amp) for (let i = count; i < g.slotsMax(); i++) { const next = `amp${i}`; add(next, 'sigil', amp); wire(tail, next); tail = next }
+    if (pair) { add('fusion', 'fusion'); nodes.at(-1).cfg = { recipe: FUSED_ELEMENTS.indexOf(currency) }; wire(tail, 'fusion') }
     if (currency === 'mana' || currency === 'insight') { add('sink', currency === 'mana' ? 'condenser' : 'altar'); wire(tail, 'sink') }
     g.setBlueprint({ nodes, links })
     if (named) {
@@ -78,13 +148,86 @@ try {
     } else if (leyMode) g.setLey({ pos: Object.fromEntries(active.map((id, i) => [id, { x: (i % 3 - 1) * .6, y: 0 }])), lines: [{ id: 'line', a: { x: -.6, y: 0 }, b: { x: .6, y: 0 } }] })
     return g.rate(currency)
   }
+  function configure(currency, named = false) {
+    if (!strategy || named || !amp) { selectedPlan = { currency, generators: named ? 3 : 1 }; return fixedConfiguration(currency, named) }
+    let best = { count: 1, rate: new Decimal(-1) }
+    for (let count = FUSIONS[currency] ? 2 : 1; count <= g.slotsMax(); count++) {
+      const rate = fixedConfiguration(currency, false, count)
+      if (rate.gt(best.rate)) best = { count, rate }
+    }
+    selectedPlan = { currency, generators: best.count, amplifiers: g.slotsMax() - best.count }
+    return fixedConfiguration(currency, false, best.count)
+  }
   function wait(currency, amount, label) {
+    if (strategy && purchases !== 'target' && !restoring && !preparing && amp && ids.aether) prepare(currency, new Decimal(amount), label)
     const need = new Decimal(amount).sub(s.res[currency]).max(0)
     if (need.eq(0)) return
-    const rate = configure(currency), seconds = need.div(rate).toNumber()
+    const rate = configure(currency)
+    if (!rate.gt(0)) throw Error(`Missing delivery ${label}/${currency}`)
+    const seconds = need.div(rate).toNumber()
     if (!Number.isFinite(seconds) || seconds > 7 * 86400) throw Error(`Funding horizon ${label}/${currency}: ${need.div(rate)}`)
-    g.tick(Math.max(.5, seconds * (1 + 1e-10)))
-    emit({ kind: 'fund', label, currency, rate, seconds, ...summary() })
+    const advanced = Math.max(fundingStep, seconds * (1 + 1e-10))
+    g.tick(advanced)
+    emit({ kind: 'fund', label, currency, rate, seconds, advanced, configuration: selectedPlan, ...summary() })
+  }
+  function prepare(currency, amount, label) {
+    preparing = true
+    try {
+      for (let pass = 0; pass < 1000; pass++) {
+        amplifier()
+        const rate = configure(currency), base = amount.sub(s.res[currency]).max(0).div(rate).toNumber()
+        if (!(base > fundingStep) || !Number.isFinite(base)) return
+        const payRates = { [currency]: rate }
+        for (const c of ['mana', 'insight', 'aether']) if (c !== currency) payRates[c] = configure(c)
+        configure(currency)
+        let best
+        // Useful paid investments across currencies; no prestige grants or copied
+        // future geometry. Each forecast retains the current real configuration.
+        for (const u of R.upgrades.all()) {
+          const material = ['mana', 'insight', 'aether'].includes(u.currency)
+          if ((!material && purchases !== 'adaptive') || !g.upgradeReady(u.id) || g.upgradeMaxed(u.id) || u.group === 'rewrite') continue
+          const price = g.upgradeCost(u.id), payRate = payRates[u.currency]
+          if (material && price.sub(s.res[u.currency]).max(0).div(payRate).gte(base)) continue
+          if (!material) {
+            const layer = u.currency === 'stardust' ? 'reforge' : u.currency === 'crown' ? 'ascend' : 'unity'
+            if (layer === 'unity' && !s.life.unities) continue
+            const reserve = u.currency === 'seal' ? 14 : 0, target = price.add(reserve)
+            if (target.lte(s.res[u.currency])) {
+              const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
+              const eta = investmentCompletionSeconds(currency, amount, s.res, u.currency, price, new Decimal(1), improved)
+              if (eta < base * .99 && (!best || eta < best.eta)) best = { id: u.id, currency: u.currency, price, eta }
+              continue
+            }
+            // Include the already paid ledger and protect material stock that
+            // this layer clears. Predict only one known upgrade, conservatively
+            // allowing recovery time; all actual funding/restoration is replayed.
+            if (layer === 'ascend' && !s.starHistory.includes('s2.gate') || layer === 'unity' && !g.unityDesignOk()) continue
+            const mana = R.prestige.must(layer).amountForGain(s, g.stats, target.sub(s.res[u.currency]), g.crystallizationFactor())
+            const funding = mana.sub(s.run.manaTotal).max(0).div(payRates.mana).toNumber()
+            if (funding >= base * .2) continue
+            const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
+            if (improved.lte(rate)) continue
+            const clear = R.resources.must(currency).resetOn
+            const erased = clear === 'reforge' || layer !== 'reforge' && clear === 'ascend' || layer === 'unity' && clear === 'unity'
+            const remaining = amount.sub(erased ? 0 : s.res[currency]).max(0)
+            const eta = funding + Math.min(30, base * .05) + remaining.div(improved).toNumber()
+            if (eta < base * .9 && (!best || eta < best.eta)) best = { id: u.id, currency: u.currency, price: target, eta, layer }
+            continue
+          }
+          const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
+          const eta = investmentCompletionSeconds(currency, amount, s.res, u.currency, price, payRate, improved)
+          if (eta < base * .99 && (!best || eta < best.eta)) best = { id: u.id, currency: u.currency, price, eta }
+        }
+        if (!best) return
+        const beforeLevel = s.upgrades[best.id] ?? 0
+        if (best.layer) { reset(best.currency, best.price); invest(); amplifier() }
+        else if (['stardust', 'crown', 'seal'].includes(best.currency)) { /* Existing earned stock. */ }
+        else wait(best.currency, best.price, `investment:${best.id}`)
+        if ((s.upgrades[best.id] ?? 0) <= beforeLevel && !g.buyUpgrade(best.id)) throw Error(`Investment failed ${best.id}`)
+        emit({ kind: 'support-investment', goal: label, id: best.id, previousETA: base, projectedETA: best.eta, ...summary() })
+      }
+      throw Error(`Investment decision budget exceeded for ${label}`)
+    } finally { preparing = false }
   }
   function reset(currency, target) {
     const layer = currency === 'crown' ? 'ascend' : currency === 'seal' ? 'unity' : 'reforge'
@@ -99,10 +242,21 @@ try {
     const mana = R.prestige.must(layer).amountForGain(s, g.stats, missing, g.crystallizationFactor())
     wait('mana', s.res.mana.add(mana.sub(s.run.manaTotal).max(0)).mul(1 + 1e-10), layer)
     const before = { dust: g.reforgeGain(), crown: g.ascendGain(), seal: g.unityGain() }
+    const ledger = { ...s.prestige }, wallet = { ...s.res }, runMana = s.run.manaTotal
+    const crownUnlocked = s.stars.includes('s2.gate')
+    const multipliers = Object.fromEntries(['stardust.mul', 'crown.mul', 'seal.mul'].map(id => [id, g.stats.getD(id)]))
+    const factor = g.crystallizationFactor()
+    const rateBefore = g.rate('mana'), resetTime = now(), recovery = layer !== 'reforge' && !restoring
     const payout = layer === 'ascend' ? g.ascend() : layer === 'unity' ? g.unify() : g.reforge()
     if (!payout.gt(0)) throw Error(`Blocked ${layer}`)
-    emit({ kind: layer, preview: before, payout, ...summary() }); g.checkUnlocks()
-    if (layer !== 'reforge' && !restoring && g.state.life.unities > 0) { restore(); invest(); sources() }
+    if (!payout.eq(before[currency === 'stardust' ? 'dust' : currency === 'crown' ? 'crown' : 'seal'])) throw Error(`Preview mismatch ${layer}`)
+    emit({ kind: layer, preview: before, payout, ledger, wallet, runMana, multipliers, factor, crownUnlocked, ...summary() }); g.checkUnlocks()
+    if (layer !== 'reforge' && !restoring && (g.state.life.unities > 0 || strategy)) { restore(); invest(); sources() }
+    if (strategy && recovery) {
+      const rateAfter = configure('mana')
+      emit({ kind: 'reset-recovery', layer, resetTime, seconds: now() - resetTime, rateBefore, rateAfter,
+        ratio: rateAfter.div(rateBefore), restored: g.recoveryInvestmentsReady(), ...summary() })
+    }
   }
   function fund(cost, label) {
     for (const currency of ['seal', 'crown', 'stardust']) if (cost[currency]) reset(currency, cost[currency])
@@ -118,6 +272,7 @@ try {
     report.costs[id] = Object.fromEntries(Object.entries(g.researchCost(id)).map(([k, n]) => [k, n.toString()]))
   }
   function research(id, minutes = 20) {
+    if (s.research.includes(id)) return
     g.checkUnlocks(); if (!g.researchReady(id)) throw Error(`Research not ready ${id}`)
     if (minutes) price(id, minutes)
     fund(g.researchCost(id), id)
@@ -158,7 +313,7 @@ try {
       const independent = independentProduction(g)
       errors[currency] = 0
       for (const [id, expected] of Object.entries(independent)) {
-        const error = new Decimal(expected).sub(g.rate(id)).abs().div(Decimal.max(expected, g.rate(id), 1)).toNumber()
+        const error = calibrationRelativeError(new Decimal(expected), g.rate(id))
         errors[currency] = Math.max(errors[currency], error)
         if (error > 1e-9) throw Error(`Delivery mismatch ${currency}/${id}`)
       }
@@ -167,20 +322,33 @@ try {
     writeFileSync(join(out, `${label}.txt.gz`), gzipSync(serialize(s))); flush()
   }
   function advance() { const req = g.wardRequirements(); if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`); sources(); checkpoint(`ward${s.ward}`) }
-  ids.fire = save('普通炎核', fireStack(3)); configure('insight')
+  ids.fire = startFile && baseIds.fire || save('普通炎核', fireStack(3))
+  // The campaign stops just after the transition, which can also have ascended.
+  // Resume the already paid restoration before pricing new III research. All
+  // comparison policies restore the same rights through actual production.
+  if (startFile) {
+    amplifier(); const started = now(); restore()
+    emit({ kind: 'opening-recovery', seconds: now() - started, restored: g.recoveryInvestmentsReady(), ...summary() })
+  }
+  configure('insight')
   research('r.pent', 0)
   ids.aether = save('普通玄核', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
   research('r.sub', 0); sources(); checkpoint('just-sub')
+  if (strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
   research('r.sub.bandwidth', 25); sources()
-  research('r.ins', 12); sources(); research('r.ins.layout', 10)
+  if (!strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
   research('r.sub.depth2', 35); sources()
   research('r.ins2', 15); sources(); research('r.ins.free', 15); research('r.ins3', 15); sources(); research('r.symcap3', 15); sources(); checkpoint('chapter3-end')
   reset('crown', 500); invest(); sources(); advance()
   research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20)
   research('r.sub.follow', 0); sources(); checkpoint('first-unity-funding')
-  reset('seal', 2); fund({ seal: 1 }, 'permanent-growth'); if (!g.buyUpgrade('u.law.force')) throw Error('First permanent growth')
+  reset('seal', 2)
+  if (!strategy || !(s.upgrades['u.law.force'] > 0)) {
+    fund({ seal: g.upgradeCost('u.law.force') }, 'permanent-growth')
+    if (!g.buyUpgrade('u.law.force')) throw Error('First permanent growth')
+  }
   // Recover already learned material recipes through real one-time funding.
-  for (let p = 0; p < 5; p++) { wait('mana', g.rate('mana').mul(60).add(s.res.mana), 'rebuild'); invest(); reset('crown', 100); invest(); sources() }
+  if (!strategy) for (let p = 0; p < 5; p++) { wait('mana', g.rate('mana').mul(60).add(s.res.mana), 'rebuild'); invest(); reset('crown', 100); invest(); sources() }
   research('r.sub.depth3', 50); sources(); g.checkUnlocks()
   research('r.ins4', 15); sources()
   for (const id of ['r.rose', 'r.cycloid', 'r.spiral']) { research(id, 15); sources() }
@@ -204,6 +372,8 @@ try {
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
     emit({ kind: 'commission', slot, ...summary() }); sources(); checkpoint(`work${slot}`)
   }
-  report.ending = endingReached(s.album); report.elapsed = now(); report.completed = true; flush()
+  report.ending = endingReached(s.album); report.elapsed = now() - report.startTime; report.totalPlayTime = now(); report.completed = true
+  report.final = { album: s.album, resources: s.res, prestige: s.prestige, upgrades: s.upgrades, life: s.life }
+  flush()
 } catch (e) { report.error = String(e?.stack ?? e); flush(); console.error(report.error); process.exitCode = 1 }
 finally { await server.close() }

@@ -1,0 +1,19 @@
+{
+  "coreAndContentChanged": false,
+  "typescript": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "passed": true
+  },
+  "vitest": {
+    "files": 6,
+    "tests": 40,
+    "passed": true
+  },
+  "fixedPricePaths": 8,
+  "allGraduated": true,
+  "entrySHA256MatchesOriginalInput": true,
+  "archivesVerified": 128,
+  "independentDeliveryMaxRelativeError": 1.3078427230082605e-13,
+  "independentLedgerMaxRelativeError": 4.085620730620417e-14,
+  "pacingAccepted": false
+}

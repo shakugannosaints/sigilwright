@@ -1,0 +1,3040 @@
+{
+  "sourceHashes": {
+    "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+    "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/economy/balance.ts": "7336f29429ef7e4508eddc477f4202ef50a77301e4d58fdba8d8a4e64116ad4e",
+    "src/content/economy/chapter2.ts": "f8eac154281cfe521a75f9ec1871817f74749d48179c4f55780ddb15e0968999",
+    "src/content/economy/chapter3.ts": "07cfad266993db8e5e376db777bfabf42cad718f686b7beee5fb984c975cdd94",
+    "src/content/economy/chapter4.ts": "14d4d796243ec08873b41ba4e532d86a087c2d961c6a33839533b0632a3ad73b",
+    "src/content/economy/chapter5.ts": "6969ecb84830da85cc6c80e46500db7d930da88ac0bad73daee36fb47a426480",
+    "src/content/economy/chapter6.ts": "d3c92e8ba12e47778ea167c7e9a288621fb36eb36a7c1212598378e329e25ed3",
+    "src/content/economy/meta.ts": "c1341540bafe8e0520743b8e44dadd6e1dc6bed4810b069251d3c4d10a24f450",
+    "src/content/economy/nodes.ts": "cb59801129158818f39daceee9dd01743f07946d78500cfc8a2e44804305be7b",
+    "src/content/economy/pricing.ts": "3e7c056220146d369e753f514f4107f6e52762103981e969a2a741dda3edae96",
+    "src/content/economy/progression.ts": "498b9fa8d14a43790cff0e0fcc6919bc71b44f30a7d5b902dfec4ba9b0ee2b55",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/projects.ts": "03282185073560dd6f05fc4637899fc99631fa8d2e4601be99a7e4c9a904e4e3",
+    "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+    "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+    "src/content/economy/sub-progression.ts": "5615dba40086f310cf10a04d1b4b9064ddc96291d3a0a21c890db587e9f59a3d",
+    "src/content/economy/subarray-samples.ts": "a006474eb1d644cdac83ea8176aca99d8127e8e9a657bde6fe87a35fb4569b36",
+    "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+    "src/content/guide.ts": "5c6870c472aa2317de71076c32f8f50c9e7a15415b028b7ba12e9fea5e8b6c80",
+    "src/content/index.ts": "4fcef19804cb508e23650f0fabf534df253b28b8ff52000f868ce61ee7355f5b",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "94cfa5d07abe8562db23c8fffe817dc625b373858760c9ba6abcf5e8eb5fa562",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "2951a758c88fd7329d2efa7a6cf59a7d295363b87e84a9ccbdceb98beaf9fd92",
+    "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "adb7a2d7725a50ec3c920ee6af647269f77c11a6b2d6ac603ddb205dd1cf2bc1",
+    "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+    "src/content/rules/chapter2.ts": "35a90056c57d3970e1246db288cfdfa942230880b1986fcd40e5c2fe162a7480",
+    "src/content/rules/chapter3.ts": "f8c31e19467461970ff1ef206b9010b2ce3207aa3e9cc5b64caddc15a07aa80f",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "7e3eaad3bd8909e707b37efbbffbe4eda308a2cec927e851e840dfd570768521",
+    "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+    "src/content/rules/global.ts": "db9dcd95e5326027f289e503aa672e1625bef56219460944c61b8163b1fff9fc",
+    "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/testing/albumPresets.json": "3e69734b383526cf0c94ca00fb0760a1349e1a5423f3207743e7acfecb595c63",
+    "src/content/testing/albumPresets.ts": "5067d7299a67cf8abfab6c4d93ded47c6b83d6e012f889cbebdb5328aaf67b5e",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+    "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+    "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+    "src/core/economy/game.ts": "b1621219f7eb5bb58ea9a829ef17a078b4129af42038e58b82689a51b2443d0e",
+    "src/core/economy/goals.ts": "80cec12a373521a6f3d4019e7bc2209d4dd1f645b52935ec99041df581c72867",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/prestige-ledger.ts": "53fb45f6e82f046c937c57228aa4b06cfcc6fa736671f91bcd618dbc438af898",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/state.ts": "00bd1dd9b9c811691909e2d1164cf7df6d431dd8c15e78e012d8962d7a7dc1ac",
+    "src/core/economy/supply.ts": "42ec8bebfa2cb0d14e3d9aa4af3fb7a6b76742a763c9d89ba290c8627d5e414a",
+    "src/core/economy/types.ts": "087cb6855addda56ba9166e78b7206c3fe65dc77f6349974db138f6a18f83fb8",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "c34348ea03a2971a1dced5b1c3f49e8225ff5721c794eb716186c97f993ba630",
+    "src/core/geometry/facts.ts": "af542ddf072eda61943d5debb47c4d5b635af08e9097f8e54fa8d51d29296f12",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/core/graph/types.ts": "3d24de6b6733d62f8d43f2a816bd9523c20737d2e22c11125d558be1a20efdc4",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "5183c871c659ad6edf2936f16b2890a23d66dbc7a3dd6ad25a7b7d205524c72e",
+    "src/core/save/designPackage.ts": "a1c5452d1953a13c8fecb62cc1ee50b296aae41335985c0d0bdde96f85aafc0b",
+    "src/core/save/indexed.ts": "0d6d9f83eb50a3c0994de6e325f887af2a95461d16d3a0371d38226766fc4e33",
+    "src/core/save/parts.ts": "b1dd20f9576619cc27b3d5656fa78789630c16329c2f54968e2bd90aec4c4989",
+    "src/core/save/save.ts": "9ea77d0a4ff82621c2e2694e59bf82a4644994929a9f5a3900df2bde6012508a",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "f01e5d01a6989a5a93a62b3df6b8323739299975e248b1686b6e643c1c6a65d3",
+    "src/core/sigil/defs.ts": "04c37ab793709e5b64675f68f98da61d810aa4ee9573152f0070928bc95e9791",
+    "src/core/sigil/economy.ts": "da03b1612f3549ec09f48856373befd724a73ddb008bb52070bbe0f54549c16d",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/inscription-settle.ts": "52eccf5aa45d9dbbf33f7049017a76e6a8e758198255df0fcedbb91229cc9bd3",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "58f85f66d0ce86edb2329c4d6c79da7a72d3b7233ea6f8156d7975369c29c546",
+    "src/core/sigil/ops.ts": "a78bcc53408539c4724f09f001f1ca48df1550cc165515a64a3907b72543c0ec",
+    "src/core/sigil/patterns.ts": "0c15c637e249eca6a85ad8f09649edfb88ce5b049a24c36209e068aca8a25c7e",
+    "src/core/sigil/resonance.ts": "00feea001ef50242bd74f0be7725e9686be4f887e9bb65c243fa2e192f008a6b",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/types.ts": "44d6360791544acec5b1237d724c9e72d8b728bbd43ccb72e90337634f5e07d3",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "tools/audits/manual-economy-model.ts": "ecb5f56abcb40d529c5fa586acae2cd786bcdb2b258c5519c19784c9ad118aab",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb",
+    "tools/audits/subarray-route-v5.mjs": "8b5b8eac40734485ec47ceb059eae4fb434e2bd518737ea350d460836cfe2717",
+    "tools/audits/subarray-calibration-policy.ts": "175c876baea78680a70e298c28c7092d1b06fccd409f7a29f4e3bc92e230cb60"
+  },
+  "runs": [
+    {
+      "name": "ordinary-adaptive",
+      "strategy": "ordinary",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1500,
+      "continuationSeconds": 304.0324626699305,
+      "totalSeconds": 1804.0324626699305,
+      "chapters": [
+        1290,
+        210,
+        292.0324626699305,
+        8.5,
+        1,
+        2.5
+      ],
+      "prefixWallSeconds": 30.605,
+      "routeWallSeconds": 11.6897627,
+      "prefixOperationCounts": {
+        "policyDecisions": 50,
+        "productionDesignChanges": 10,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 127,
+        "automatedLevels": 1470,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 38,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "support-investment": 12,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 35,
+      "bulkInvestmentGroups": 131,
+      "purchasedOrRestoredLevels": 2501,
+      "maxProgressionEventsIn60s": 44,
+      "fundSeconds": 304.0324626699305,
+      "rawFundingSeconds": 286.04369640391053,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 274.07729741674746,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 11.955165224579789,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 0.011171817670743307,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 0.000059842399507670036,
+          "ward": 5
+        },
+        {
+          "label": "r.sub.depth3",
+          "currency": "aether",
+          "seconds": 0.0000020279073823956796,
+          "ward": 4
+        },
+        {
+          "label": "r.ley",
+          "currency": "insight",
+          "seconds": 3.447442299484167e-8,
+          "ward": 5
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 1,
+        "seals": "2428988"
+      },
+      "unityUnits": [
+        {
+          "t": 1793.0324626699305,
+          "dust": "1.066107540226238e47",
+          "crown": "3.2651302274583753e20",
+          "seal": "2428988",
+          "dustPerCrown": "3.2651302274583753e26",
+          "crownPerSeal": "134423481236322.23"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 1799.5324626699305,
+          "seconds": 6.5,
+          "ratio": "4230155643089.472",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 1.643130076445207e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1506,
+          "depth": 1,
+          "rates": {
+            "mana": "1.6221375797336082e55",
+            "insight": "6.953522171798628e55",
+            "aether": "2.4761510832291256e26"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 1792.0324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "4.22046562716325e55",
+            "insight": "1.8190666388952657e56",
+            "aether": "2.5719315740509234e32"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 1792.0324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "5.298779162286905e67",
+            "insight": "3.4734222531052636e68",
+            "aether": "4.256641548542574e37"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 1792.5324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "4.6063708971392545e69",
+            "insight": "2.2444465932223183e70",
+            "aether": "8.747120780545066e38"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 1800.5324626699305,
+          "depth": 4,
+          "rates": {
+            "mana": "3.43796703304229e92",
+            "insight": "2.256243412859567e93",
+            "aether": "7.169517277624569e53"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 1801.5324626699305,
+          "depth": 6,
+          "rates": {
+            "mana": "2.40139687871358e126",
+            "insight": "1.5768555555719357e127",
+            "aether": "8.019893869697178e79"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 1802.0324626699305,
+          "depth": 7,
+          "rates": {
+            "mana": "1.7355699707120549e141",
+            "insight": "1.1396675644901917e142",
+            "aether": "1.1370746984534734e85"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 1802.5324626699305,
+          "depth": 7,
+          "rates": {
+            "mana": "4.0121145567168846e143",
+            "insight": "2.6345678379265918e144",
+            "aether": "2.6294328257611257e86"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 1803.0324626699305,
+          "depth": 8,
+          "rates": {
+            "mana": "1.2678168126442204e150",
+            "insight": "8.325245755310375e150",
+            "aether": "2.1018584000346054e90"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 1803.0324626699305,
+          "depth": 8,
+          "rates": {
+            "mana": "1.1834482909759367e152",
+            "insight": "7.771231429347112e152",
+            "aether": "1.0497128404696496e92"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 1803.0324626699305,
+          "depth": 9,
+          "rates": {
+            "mana": "3.3306837676773013e158",
+            "insight": "2.187139345437892e159",
+            "aether": "8.616237142455347e95"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 1803.5324626699305,
+          "depth": 10,
+          "rates": {
+            "mana": "8.000641643736905e176",
+            "insight": "5.253748253007213e177",
+            "aether": "3.1621230508611626e101"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 1804.0324626699305,
+          "depth": 10,
+          "rates": {
+            "mana": "6.852554646295863e178",
+            "insight": "4.499838713535715e179",
+            "aether": "3.174533425974618e102"
+          }
+        }
+      ],
+      "topology": []
+    },
+    {
+      "name": "skilled-adaptive",
+      "strategy": "skilled",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1470,
+      "continuationSeconds": 31.47683827539322,
+      "totalSeconds": 1501.4768382753932,
+      "chapters": [
+        1260,
+        210,
+        21.47683827539322,
+        8,
+        0.5,
+        1.5
+      ],
+      "prefixWallSeconds": 23.224,
+      "routeWallSeconds": 22.4862951,
+      "prefixOperationCounts": {
+        "policyDecisions": 49,
+        "productionDesignChanges": 11,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 131,
+        "automatedLevels": 2546,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 33,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "support-investment": 12,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "topology-choice": 16,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 26,
+      "bulkInvestmentGroups": 136,
+      "purchasedOrRestoredLevels": 2818,
+      "maxProgressionEventsIn60s": 47,
+      "fundSeconds": 31.47683827539313,
+      "rawFundingSeconds": 15.97683839958243,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 11.194698686875673,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 4.782139586919776,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 1.2577384029760137e-7,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 1.3138854572333058e-11,
+          "ward": 5
+        },
+        {
+          "label": "work.1",
+          "currency": "aether",
+          "seconds": 1.1674700863797556e-16,
+          "ward": 6
+        },
+        {
+          "label": "restore",
+          "currency": "mana",
+          "seconds": 1.0590915256495006e-18,
+          "ward": 3
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 1,
+        "seals": "10157615304"
+      },
+      "unityUnits": [
+        {
+          "t": 1492.4768382753932,
+          "dust": "4.839249660218313e56",
+          "crown": "2.199829461621585e25",
+          "seal": "10157615304",
+          "dustPerCrown": "2.199829461621585e31",
+          "crownPerSeal": "2165694799546517"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 1498.9768382753932,
+          "seconds": 6.5,
+          "ratio": "511812176598630.9",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 1.3078427230082605e-13,
+      "maxLedgerRelativeError": 3.2640556923978864e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1475.5,
+          "depth": 1,
+          "rates": {
+            "mana": "2.1328612701799226e63",
+            "insight": "1.3928076476797688e64",
+            "aether": "6.189424232979259e26"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 1491.4768382753932,
+          "depth": 2,
+          "rates": {
+            "mana": "6.280981556421119e63",
+            "insight": "4.118938739234712e64",
+            "aether": "1.0182110620520506e33"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 1491.4768382753932,
+          "depth": 2,
+          "rates": {
+            "mana": "1.1455086370200473e76",
+            "insight": "7.508966125500082e76",
+            "aether": "3.5694958213831383e42"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 1491.9768382753932,
+          "depth": 2,
+          "rates": {
+            "mana": "4.043589842690114e78",
+            "insight": "2.0005319078859274e79",
+            "aether": "7.912023160739038e43"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 1499.4768382753932,
+          "depth": 4,
+          "rates": {
+            "mana": "9.017448711829534e102",
+            "insight": "5.144056551731636e103",
+            "aether": "1.127658478511274e60"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 1499.9768382753932,
+          "depth": 6,
+          "rates": {
+            "mana": "5.451292548213597e138",
+            "insight": "3.1126452011486805e139",
+            "aether": "6.398446651324282e87"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 1500.4768382753932,
+          "depth": 7,
+          "rates": {
+            "mana": "3.889574391187598e154",
+            "insight": "2.2209577800821707e155",
+            "aether": "2.303733144907736e93"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 1500.9768382753932,
+          "depth": 7,
+          "rates": {
+            "mana": "9.595702571961752e156",
+            "insight": "5.47917281922609e157",
+            "aether": "5.687536321420043e94"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 1500.9768382753932,
+          "depth": 8,
+          "rates": {
+            "mana": "6.157719597730663e163",
+            "insight": "3.516111382409177e164",
+            "aether": "6.896097424513564e99"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 1500.9768382753932,
+          "depth": 8,
+          "rates": {
+            "mana": "5.830718349729279e165",
+            "insight": "3.329390829140603e166",
+            "aether": "1.8372156496248016e101"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 1500.9768382753932,
+          "depth": 9,
+          "rates": {
+            "mana": "3.3388961776295494e172",
+            "insight": "1.9065496848238082e173",
+            "aether": "1.491309855190753e105"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 1500.9768382753932,
+          "depth": 10,
+          "rates": {
+            "mana": "1.6174476833119413e192",
+            "insight": "9.235849387286953e192",
+            "aether": "1.1325053917370989e111"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 1501.4768382753932,
+          "depth": 10,
+          "rates": {
+            "mana": "1.4044092670500297e194",
+            "insight": "8.0193706432745e194",
+            "aether": "1.1583171504297116e112"
+          }
+        }
+      ],
+      "topology": [
+        {
+          "t": 1499.4768382753932,
+          "depth": 4,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "6.922680510207554"
+        },
+        {
+          "t": 1499.4768382753932,
+          "depth": 4,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "5.862895669760968"
+        },
+        {
+          "t": 1499.9768382753932,
+          "depth": 5,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "95.09732588491711"
+        },
+        {
+          "t": 1499.9768382753932,
+          "depth": 5,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.43209079666299"
+        },
+        {
+          "t": 1499.9768382753932,
+          "depth": 6,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1499.9768382753932,
+          "depth": 6,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.43209079666299"
+        },
+        {
+          "t": 1500.4768382753932,
+          "depth": 7,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1500.4768382753932,
+          "depth": 7,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 9,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 9,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 10,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1500.9768382753932,
+          "depth": 10,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        }
+      ]
+    },
+    {
+      "name": "dense-adaptive",
+      "strategy": "dense",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1410,
+      "continuationSeconds": 1450.577596903786,
+      "totalSeconds": 2860.577596903786,
+      "chapters": [
+        1200,
+        210,
+        1439.577596903786,
+        8,
+        1,
+        2
+      ],
+      "prefixWallSeconds": 37.229,
+      "routeWallSeconds": 91.41487939999999,
+      "prefixOperationCounts": {
+        "policyDecisions": 47,
+        "productionDesignChanges": 13,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 120,
+        "automatedLevels": 1440,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 35,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "support-investment": 12,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "topology-choice": 16,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 32,
+      "bulkInvestmentGroups": 131,
+      "purchasedOrRestoredLevels": 2396,
+      "maxProgressionEventsIn60s": 40,
+      "fundSeconds": 1450.5775969037854,
+      "rawFundingSeconds": 1434.078401066227,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 1004.8430607149205,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 429.23453604545733,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 0.0008039143129089005,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 2.0863902861455082e-7,
+          "ward": 5
+        },
+        {
+          "label": "r.sub.depth3",
+          "currency": "aether",
+          "seconds": 1.7777420204164438e-7,
+          "ward": 4
+        },
+        {
+          "label": "r.ley",
+          "currency": "insight",
+          "seconds": 4.972777071088834e-9,
+          "ward": 5
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 1,
+        "seals": "477278"
+      },
+      "unityUnits": [
+        {
+          "t": 2850.577596903786,
+          "dust": "1.391203101072611e45",
+          "crown": "3.729883511683188e19",
+          "seal": "477278",
+          "dustPerCrown": "3.729883511683188e25",
+          "crownPerSeal": "78149076906401.45"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 2856.577596903786,
+          "seconds": 6,
+          "ratio": "1829239945880.913",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 1.643130076445207e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1415.5,
+          "depth": 1,
+          "rates": {
+            "mana": "2.1044569104860997e53",
+            "insight": "7.683741753307259e53",
+            "aether": "8.82293382549702e24"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 2849.577596903786,
+          "depth": 2,
+          "rates": {
+            "mana": "5.592546538473588e53",
+            "insight": "2.0531123217020273e54",
+            "aether": "1.4525098365710516e31"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 2849.577596903786,
+          "depth": 2,
+          "rates": {
+            "mana": "1.2766374015196402e65",
+            "insight": "7.127942496776363e65",
+            "aether": "5.915773259657452e38"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 2850.077596903786,
+          "depth": 2,
+          "rates": {
+            "mana": "5.771308588085438e67",
+            "insight": "2.970539258619431e68",
+            "aether": "1.2455303413530934e40"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 2857.577596903786,
+          "depth": 4,
+          "rates": {
+            "mana": "2.6609993398197322e93",
+            "insight": "1.487606018989896e94",
+            "aether": "1.602927526243188e56"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 2858.577596903786,
+          "depth": 6,
+          "rates": {
+            "mana": "1.6862280507690006e130",
+            "insight": "9.43102995067675e130",
+            "aether": "4.962299023725705e81"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 2859.077596903786,
+          "depth": 7,
+          "rates": {
+            "mana": "1.9549948686505094e146",
+            "insight": "1.093443951193384e147",
+            "aether": "2.0110301412406337e87"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 2859.577596903786,
+          "depth": 7,
+          "rates": {
+            "mana": "4.519358771576085e148",
+            "insight": "2.527712778839035e149",
+            "aether": "7.6872570144914745e88"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 2859.577596903786,
+          "depth": 8,
+          "rates": {
+            "mana": "1.144780221915666e156",
+            "insight": "6.402911763454311e156",
+            "aether": "1.7977044710504788e93"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 2859.577596903786,
+          "depth": 8,
+          "rates": {
+            "mana": "1.0685993304847174e158",
+            "insight": "5.976821657636569e158",
+            "aether": "4.394152988369126e94"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 2860.077596903786,
+          "depth": 9,
+          "rates": {
+            "mana": "2.409805224294939e165",
+            "insight": "1.3478446467071412e166",
+            "aether": "8.054762427760412e98"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 2860.577596903786,
+          "depth": 10,
+          "rates": {
+            "mana": "4.636894163142741e184",
+            "insight": "2.59350128244733e185",
+            "aether": "1.9361571453394164e109"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 2860.577596903786,
+          "depth": 10,
+          "rates": {
+            "mana": "3.9715027940165086e186",
+            "insight": "2.2213354946501274e187",
+            "aether": "2.0740348594006903e110"
+          }
+        }
+      ],
+      "topology": [
+        {
+          "t": 2857.577596903786,
+          "depth": 4,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "6.88863370218603"
+        },
+        {
+          "t": 2857.577596903786,
+          "depth": 4,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "5.790906564641159"
+        },
+        {
+          "t": 2858.577596903786,
+          "depth": 5,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "95.10236898272674"
+        },
+        {
+          "t": 2858.577596903786,
+          "depth": 5,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.443454933420476"
+        },
+        {
+          "t": 2858.577596903786,
+          "depth": 6,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 2858.577596903786,
+          "depth": 6,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.44345493342151"
+        },
+        {
+          "t": 2859.077596903786,
+          "depth": 7,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 2859.077596903786,
+          "depth": 7,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 2859.577596903786,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 2859.577596903786,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 2859.577596903786,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 2859.577596903786,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 2860.077596903786,
+          "depth": 9,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 2860.077596903786,
+          "depth": 9,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 2860.577596903786,
+          "depth": 10,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 2860.577596903786,
+          "depth": 10,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        }
+      ]
+    },
+    {
+      "name": "ordinary-target",
+      "strategy": "ordinary",
+      "purchases": "target",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1500,
+      "continuationSeconds": 578.5554768962265,
+      "totalSeconds": 2078.5554768962265,
+      "chapters": [
+        1290,
+        210,
+        566.5554768962265,
+        8.5,
+        1,
+        2.5
+      ],
+      "prefixWallSeconds": 30.605,
+      "routeWallSeconds": 11.7578919,
+      "prefixOperationCounts": {
+        "policyDecisions": 50,
+        "productionDesignChanges": 10,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 127,
+        "automatedLevels": 1470,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 38,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 35,
+      "bulkInvestmentGroups": 132,
+      "purchasedOrRestoredLevels": 2513,
+      "maxProgressionEventsIn60s": 44,
+      "fundSeconds": 578.5554768962264,
+      "rawFundingSeconds": 560.5716237243753,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 537.1239294477188,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 23.43154739245211,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 0.01608493929186375,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 0.000059842399507670036,
+          "ward": 5
+        },
+        {
+          "label": "r.sub.depth3",
+          "currency": "aether",
+          "seconds": 0.0000020279073823956796,
+          "ward": 4
+        },
+        {
+          "label": "r.ley",
+          "currency": "insight",
+          "seconds": 3.447442299484167e-8,
+          "ward": 5
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 1,
+        "seals": "2428988"
+      },
+      "unityUnits": [
+        {
+          "t": 2067.5554768962265,
+          "dust": "1.066107540226238e47",
+          "crown": "3.2651302274583753e20",
+          "seal": "2428988",
+          "dustPerCrown": "3.2651302274583753e26",
+          "crownPerSeal": "134423481236322.23"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 2074.0554768962265,
+          "seconds": 6.5,
+          "ratio": "4230155643089.472",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 1.643130076445207e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1506,
+          "depth": 1,
+          "rates": {
+            "mana": "1.6221375797336082e55",
+            "insight": "6.953522171798628e55",
+            "aether": "2.4761510832291256e26"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 2066.5554768962265,
+          "depth": 2,
+          "rates": {
+            "mana": "4.158501495511554e55",
+            "insight": "1.7923593431648825e56",
+            "aether": "9.357250718884725e31"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 2066.5554768962265,
+          "depth": 2,
+          "rates": {
+            "mana": "5.298779162286905e67",
+            "insight": "3.4734222531052636e68",
+            "aether": "4.256641548542574e37"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 2067.0554768962265,
+          "depth": 2,
+          "rates": {
+            "mana": "4.6063708971392545e69",
+            "insight": "2.2444465932223183e70",
+            "aether": "8.747120780545066e38"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 2075.0554768962265,
+          "depth": 4,
+          "rates": {
+            "mana": "3.43796703304229e92",
+            "insight": "2.256243412859567e93",
+            "aether": "7.169517277624569e53"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 2076.0554768962265,
+          "depth": 6,
+          "rates": {
+            "mana": "2.40139687871358e126",
+            "insight": "1.5768555555719357e127",
+            "aether": "8.019893869697178e79"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 2076.5554768962265,
+          "depth": 7,
+          "rates": {
+            "mana": "1.7355699707120549e141",
+            "insight": "1.1396675644901917e142",
+            "aether": "1.1370746984534734e85"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 2077.0554768962265,
+          "depth": 7,
+          "rates": {
+            "mana": "4.0121145567168846e143",
+            "insight": "2.6345678379265918e144",
+            "aether": "2.6294328257611257e86"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 2077.5554768962265,
+          "depth": 8,
+          "rates": {
+            "mana": "1.2678168126442204e150",
+            "insight": "8.325245755310375e150",
+            "aether": "2.1018584000346054e90"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 2077.5554768962265,
+          "depth": 8,
+          "rates": {
+            "mana": "1.1834482909759367e152",
+            "insight": "7.771231429347112e152",
+            "aether": "1.0497128404696496e92"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 2077.5554768962265,
+          "depth": 9,
+          "rates": {
+            "mana": "3.3306837676773013e158",
+            "insight": "2.187139345437892e159",
+            "aether": "8.616237142455347e95"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 2078.0554768962265,
+          "depth": 10,
+          "rates": {
+            "mana": "8.000641643736905e176",
+            "insight": "5.253748253007213e177",
+            "aether": "3.1621230508611626e101"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 2078.5554768962265,
+          "depth": 10,
+          "rates": {
+            "mana": "6.852554646295863e178",
+            "insight": "4.499838713535715e179",
+            "aether": "3.174533425974618e102"
+          }
+        }
+      ],
+      "topology": []
+    },
+    {
+      "name": "ordinary-growth",
+      "strategy": "ordinary",
+      "purchases": "growth",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1500,
+      "continuationSeconds": 304.0324626699305,
+      "totalSeconds": 1804.0324626699305,
+      "chapters": [
+        1290,
+        210,
+        292.0324626699305,
+        8.5,
+        1,
+        2.5
+      ],
+      "prefixWallSeconds": 30.605,
+      "routeWallSeconds": 12.3833508,
+      "prefixOperationCounts": {
+        "policyDecisions": 50,
+        "productionDesignChanges": 10,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 127,
+        "automatedLevels": 1470,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 38,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "support-investment": 12,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 35,
+      "bulkInvestmentGroups": 131,
+      "purchasedOrRestoredLevels": 2501,
+      "maxProgressionEventsIn60s": 44,
+      "fundSeconds": 304.0324626699305,
+      "rawFundingSeconds": 286.04369640391053,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 274.07729741674746,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 11.955165224579789,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 0.011171817670743307,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 0.000059842399507670036,
+          "ward": 5
+        },
+        {
+          "label": "r.sub.depth3",
+          "currency": "aether",
+          "seconds": 0.0000020279073823956796,
+          "ward": 4
+        },
+        {
+          "label": "r.ley",
+          "currency": "insight",
+          "seconds": 3.447442299484167e-8,
+          "ward": 5
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 1,
+        "seals": "2428988"
+      },
+      "unityUnits": [
+        {
+          "t": 1793.0324626699305,
+          "dust": "1.066107540226238e47",
+          "crown": "3.2651302274583753e20",
+          "seal": "2428988",
+          "dustPerCrown": "3.2651302274583753e26",
+          "crownPerSeal": "134423481236322.23"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 1799.5324626699305,
+          "seconds": 6.5,
+          "ratio": "4230155643089.472",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 1.643130076445207e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1506,
+          "depth": 1,
+          "rates": {
+            "mana": "1.6221375797336082e55",
+            "insight": "6.953522171798628e55",
+            "aether": "2.4761510832291256e26"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 1792.0324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "4.22046562716325e55",
+            "insight": "1.8190666388952657e56",
+            "aether": "2.5719315740509234e32"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 1792.0324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "5.298779162286905e67",
+            "insight": "3.4734222531052636e68",
+            "aether": "4.256641548542574e37"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 1792.5324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "4.6063708971392545e69",
+            "insight": "2.2444465932223183e70",
+            "aether": "8.747120780545066e38"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 1800.5324626699305,
+          "depth": 4,
+          "rates": {
+            "mana": "3.43796703304229e92",
+            "insight": "2.256243412859567e93",
+            "aether": "7.169517277624569e53"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 1801.5324626699305,
+          "depth": 6,
+          "rates": {
+            "mana": "2.40139687871358e126",
+            "insight": "1.5768555555719357e127",
+            "aether": "8.019893869697178e79"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 1802.0324626699305,
+          "depth": 7,
+          "rates": {
+            "mana": "1.7355699707120549e141",
+            "insight": "1.1396675644901917e142",
+            "aether": "1.1370746984534734e85"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 1802.5324626699305,
+          "depth": 7,
+          "rates": {
+            "mana": "4.0121145567168846e143",
+            "insight": "2.6345678379265918e144",
+            "aether": "2.6294328257611257e86"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 1803.0324626699305,
+          "depth": 8,
+          "rates": {
+            "mana": "1.2678168126442204e150",
+            "insight": "8.325245755310375e150",
+            "aether": "2.1018584000346054e90"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 1803.0324626699305,
+          "depth": 8,
+          "rates": {
+            "mana": "1.1834482909759367e152",
+            "insight": "7.771231429347112e152",
+            "aether": "1.0497128404696496e92"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 1803.0324626699305,
+          "depth": 9,
+          "rates": {
+            "mana": "3.3306837676773013e158",
+            "insight": "2.187139345437892e159",
+            "aether": "8.616237142455347e95"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 1803.5324626699305,
+          "depth": 10,
+          "rates": {
+            "mana": "8.000641643736905e176",
+            "insight": "5.253748253007213e177",
+            "aether": "3.1621230508611626e101"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 1804.0324626699305,
+          "depth": 10,
+          "rates": {
+            "mana": "6.852554646295863e178",
+            "insight": "4.499838713535715e179",
+            "aether": "3.174533425974618e102"
+          }
+        }
+      ],
+      "topology": []
+    },
+    {
+      "name": "skilled-fine",
+      "strategy": "skilled",
+      "purchases": "adaptive",
+      "fundingStep": 0.05,
+      "completed": true,
+      "startSeconds": 1470,
+      "continuationSeconds": 17.526838277435218,
+      "totalSeconds": 1487.5268382774352,
+      "chapters": [
+        1260,
+        210,
+        16.526838277436127,
+        0.7999999999992724,
+        0.049999999999954525,
+        0.14999999999986358
+      ],
+      "prefixWallSeconds": 23.224,
+      "routeWallSeconds": 21.7673855,
+      "prefixOperationCounts": {
+        "policyDecisions": 49,
+        "productionDesignChanges": 11,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 131,
+        "automatedLevels": 2546,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 33,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "support-investment": 12,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "topology-choice": 16,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 26,
+      "bulkInvestmentGroups": 132,
+      "purchasedOrRestoredLevels": 2810,
+      "maxProgressionEventsIn60s": 47,
+      "fundSeconds": 17.526838277436568,
+      "rawFundingSeconds": 15.976838401638988,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 11.194698688919132,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 4.782139586919737,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 1.2577384029760137e-7,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 2.627770914466612e-11,
+          "ward": 5
+        },
+        {
+          "label": "work.1",
+          "currency": "aether",
+          "seconds": 2.335319941574265e-16,
+          "ward": 6
+        },
+        {
+          "label": "restore",
+          "currency": "mana",
+          "seconds": 1.0590915256495006e-18,
+          "ward": 3
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 0.09999999999990905,
+        "seals": "6595927096"
+      },
+      "unityUnits": [
+        {
+          "t": 1486.626838277436,
+          "dust": "1.530155578252184e56",
+          "crown": "1.2369945748677251e25",
+          "seal": "6595927096",
+          "dustPerCrown": "1.2369945748677251e31",
+          "crownPerSeal": "1875391524510625.2"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 1487.2768382774354,
+          "seconds": 0.6499999999994088,
+          "ratio": "445141054663712",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 1.3078427230082605e-13,
+      "maxLedgerRelativeError": 2.4646951146677907e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1470.5499999999995,
+          "depth": 1,
+          "rates": {
+            "mana": "2.1328612701799226e63",
+            "insight": "1.3928076476797688e64",
+            "aether": "6.189424232979259e26"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 1486.5268382774361,
+          "depth": 2,
+          "rates": {
+            "mana": "6.280981556421119e63",
+            "insight": "4.118938739234712e64",
+            "aether": "1.0182110620520506e33"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 1486.5268382774361,
+          "depth": 2,
+          "rates": {
+            "mana": "1.1450412188963652e76",
+            "insight": "7.508945264829439e76",
+            "aether": "3.5694958213831383e42"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 1486.576838277436,
+          "depth": 2,
+          "rates": {
+            "mana": "4.042799657159417e78",
+            "insight": "2.0002724629180353e79",
+            "aether": "7.912023160739038e43"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 1487.3268382774354,
+          "depth": 4,
+          "rates": {
+            "mana": "7.8412597494169844e102",
+            "insight": "5.144056551731636e103",
+            "aether": "5.638292392556369e59"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 1487.3768382774354,
+          "depth": 6,
+          "rates": {
+            "mana": "4.740254389750953e138",
+            "insight": "3.1126452011486805e139",
+            "aether": "3.1992233256621407e87"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 1487.4268382774353,
+          "depth": 7,
+          "rates": {
+            "mana": "3.3822386010326926e154",
+            "insight": "2.2209577800821707e155",
+            "aether": "1.1518665724538677e93"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 1487.4768382774353,
+          "depth": 7,
+          "rates": {
+            "mana": "8.344089193010218e156",
+            "insight": "5.47917281922609e157",
+            "aether": "2.843768160710021e94"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 1487.4768382774353,
+          "depth": 8,
+          "rates": {
+            "mana": "5.354538780635358e163",
+            "insight": "3.516111382409177e164",
+            "aether": "6.668804220673815e99"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 1487.4768382774353,
+          "depth": 8,
+          "rates": {
+            "mana": "5.070189869329806e165",
+            "insight": "3.329390829140603e166",
+            "aether": "9.186078248124007e100"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 1487.4768382774353,
+          "depth": 9,
+          "rates": {
+            "mana": "2.9033879805474334e172",
+            "insight": "1.9065496848238082e173",
+            "aether": "7.6391999718086945e104"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 1487.4768382774353,
+          "depth": 10,
+          "rates": {
+            "mana": "1.4064762463582094e192",
+            "insight": "9.235849387286953e192",
+            "aether": "5.677827725589355e110"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 1487.5268382774352,
+          "depth": 10,
+          "rates": {
+            "mana": "1.221225449608721e194",
+            "insight": "8.0193706432745e194",
+            "aether": "5.901020452987004e111"
+          }
+        }
+      ],
+      "topology": [
+        {
+          "t": 1487.3268382774354,
+          "depth": 4,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "6.922680510207554"
+        },
+        {
+          "t": 1487.3268382774354,
+          "depth": 4,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "5.862895669760968"
+        },
+        {
+          "t": 1487.3768382774354,
+          "depth": 5,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "95.09732588491711"
+        },
+        {
+          "t": 1487.3768382774354,
+          "depth": 5,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.43209079666299"
+        },
+        {
+          "t": 1487.3768382774354,
+          "depth": 6,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1487.3768382774354,
+          "depth": 6,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.43209079666299"
+        },
+        {
+          "t": 1487.4268382774353,
+          "depth": 7,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1487.4268382774353,
+          "depth": 7,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 9,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 9,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 10,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1630607599231"
+        },
+        {
+          "t": 1487.4768382774353,
+          "depth": 10,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.08319854309418"
+        }
+      ]
+    },
+    {
+      "name": "common-ordinary",
+      "strategy": "ordinary",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1470,
+      "continuationSeconds": 301.5324626699305,
+      "totalSeconds": 1771.5324626699305,
+      "chapters": [
+        1260,
+        210,
+        291.5324626699305,
+        8,
+        0.5,
+        1.5
+      ],
+      "prefixWallSeconds": 23.224,
+      "routeWallSeconds": 12.946829099999999,
+      "prefixOperationCounts": {
+        "policyDecisions": 49,
+        "productionDesignChanges": 11,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 131,
+        "automatedLevels": 2546,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 33,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "support-investment": 12,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 26,
+      "bulkInvestmentGroups": 136,
+      "purchasedOrRestoredLevels": 2818,
+      "maxProgressionEventsIn60s": 44,
+      "fundSeconds": 301.5324626699305,
+      "rawFundingSeconds": 286.03246313923256,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 274.07729741674746,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 11.955165224579789,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 4.977221370009524e-7,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 1.831221002284463e-10,
+          "ward": 5
+        },
+        {
+          "label": "work.1",
+          "currency": "aether",
+          "seconds": 7.126769313957331e-14,
+          "ward": 6
+        },
+        {
+          "label": "restore",
+          "currency": "mana",
+          "seconds": 1.0590915256495006e-18,
+          "ward": 3
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 1,
+        "seals": "9545306368"
+      },
+      "unityUnits": [
+        {
+          "t": 1762.5324626699305,
+          "dust": "4.099897426222844e56",
+          "crown": "2.0248203441843535e25",
+          "seal": "9545306368",
+          "dustPerCrown": "2.0248203441843535e31",
+          "crownPerSeal": "2121273292303669.5"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 1769.0324626699305,
+          "seconds": 6.5,
+          "ratio": "621305755106706.4",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 4.085620730620417e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1475.5,
+          "depth": 1,
+          "rates": {
+            "mana": "2.088280319977836e63",
+            "insight": "1.3636942589716485e64",
+            "aether": "2.4761510832291256e26"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 1761.5324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "6.273762533849361e63",
+            "insight": "4.114204579194184e64",
+            "aether": "2.5719315740509234e32"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 1761.5324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "1.1403170119912156e76",
+            "insight": "7.474934216362243e76",
+            "aether": "9.019834118761366e41"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 1762.0324626699305,
+          "depth": 2,
+          "rates": {
+            "mana": "2.9023983820715773e78",
+            "insight": "1.3965670968656185e79",
+            "aether": "1.9807268798497537e43"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 1769.5324626699305,
+          "depth": 4,
+          "rates": {
+            "mana": "1.2988247149774097e102",
+            "insight": "7.388085639075189e102",
+            "aether": "9.198317580642154e58"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 1770.0324626699305,
+          "depth": 6,
+          "rates": {
+            "mana": "8.037085942693412e136",
+            "insight": "4.589112905830792e137",
+            "aether": "2.6208179807942376e85"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 1770.5324626699305,
+          "depth": 7,
+          "rates": {
+            "mana": "2.8645229550410716e152",
+            "insight": "1.6356505629592555e153",
+            "aether": "3.774454936637746e90"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 1771.0324626699305,
+          "depth": 7,
+          "rates": {
+            "mana": "7.066868382671167e154",
+            "insight": "4.035201473297088e155",
+            "aether": "9.318505310887225e91"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 1771.0324626699305,
+          "depth": 8,
+          "rates": {
+            "mana": "2.2657746585145198e161",
+            "insight": "1.2937770127259318e162",
+            "aether": "1.1813792377888814e97"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 1771.0324626699305,
+          "depth": 8,
+          "rates": {
+            "mana": "2.1454523331364572e163",
+            "insight": "1.225071919698912e164",
+            "aether": "1.20404356619559e98"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 1771.0324626699305,
+          "depth": 9,
+          "rates": {
+            "mana": "6.139209845414709e169",
+            "insight": "3.5055623094603767e170",
+            "aether": "1.5127464426742196e103"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 1771.0324626699305,
+          "depth": 10,
+          "rates": {
+            "mana": "1.4862788997482563e189",
+            "insight": "8.486857539185316e189",
+            "aether": "4.760114182305517e107"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 1771.5324626699305,
+          "depth": 10,
+          "rates": {
+            "mana": "1.290517079324171e191",
+            "insight": "7.36903054061042e191",
+            "aether": "4.945307512133093e108"
+          }
+        }
+      ],
+      "topology": []
+    },
+    {
+      "name": "common-dense",
+      "strategy": "dense",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1470,
+      "continuationSeconds": 18.828607070919134,
+      "totalSeconds": 1488.8286070709191,
+      "chapters": [
+        1260,
+        210,
+        8.828607070919134,
+        8,
+        0.5,
+        1.5
+      ],
+      "prefixWallSeconds": 23.224,
+      "routeWallSeconds": 68.8901155,
+      "prefixOperationCounts": {
+        "policyDecisions": 49,
+        "productionDesignChanges": 11,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 131,
+        "automatedLevels": 2546,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 14,
+        "fund": 33,
+        "reforge": 2,
+        "opening-recovery": 1,
+        "research": 25,
+        "drawing-change": 15,
+        "support-investment": 12,
+        "unity": 1,
+        "ascend": 1,
+        "reset-recovery": 1,
+        "topology-choice": 16,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 26,
+      "bulkInvestmentGroups": 136,
+      "purchasedOrRestoredLevels": 2818,
+      "maxProgressionEventsIn60s": 47,
+      "fundSeconds": 18.82860707091927,
+      "rawFundingSeconds": 3.328607082533959,
+      "largestWaits": [
+        {
+          "label": "r.sub.bandwidth",
+          "currency": "aether",
+          "seconds": 2.3323198996196646,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.depth2",
+          "currency": "aether",
+          "seconds": 0.9962871709667419,
+          "ward": 3
+        },
+        {
+          "label": "r.sub.curve",
+          "currency": "aether",
+          "seconds": 1.1947393130972953e-8,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 1.5961265517362717e-13,
+          "ward": 5
+        },
+        {
+          "label": "restore",
+          "currency": "mana",
+          "seconds": 1.0590915256495006e-18,
+          "ward": 3
+        },
+        {
+          "label": "r.sub",
+          "currency": "aether",
+          "seconds": 3.707191239333788e-19,
+          "ward": 3
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 1,
+        "seals": "10200920667"
+      },
+      "unityUnits": [
+        {
+          "t": 1479.8286070709191,
+          "dust": "4.894462280098009e56",
+          "crown": "2.212343165084931e25",
+          "seal": "10200920667",
+          "dustPerCrown": "2.212343165084931e31",
+          "crownPerSeal": "2168768133436206.8"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "unity",
+          "t": 1486.3286070709191,
+          "seconds": 6.5,
+          "ratio": "510760155645618.56",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 3.2640556923978334e-14,
+      "geometryCheckedCommissions": 7,
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1475.5,
+          "depth": 1,
+          "rates": {
+            "mana": "2.42141729175516e63",
+            "insight": "1.5812422606690397e64",
+            "aether": "2.9706818190448487e27"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 1478.8286070709191,
+          "depth": 2,
+          "rates": {
+            "mana": "6.365501310845283e63",
+            "insight": "4.174365114114162e64",
+            "aether": "1.0723217253269957e34"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 1478.8286070709191,
+          "depth": 2,
+          "rates": {
+            "mana": "1.206226356804423e76",
+            "insight": "7.906979176348284e76",
+            "aether": "3.7578113148280647e43"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 1479.3286070709191,
+          "depth": 2,
+          "rates": {
+            "mana": "4.136385549757954e78",
+            "insight": "2.052800158041788e79",
+            "aether": "8.401672095551609e44"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 1486.8286070709191,
+          "depth": 4,
+          "rates": {
+            "mana": "4.383592000438505e104",
+            "insight": "2.501821474483334e105",
+            "aether": "8.226069273117409e61"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 1487.3286070709191,
+          "depth": 6,
+          "rates": {
+            "mana": "2.484801373921489e142",
+            "insight": "1.4188020556466925e143",
+            "aether": "7.825655607424545e91"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 1487.8286070709191,
+          "depth": 7,
+          "rates": {
+            "mana": "7.103358245213557e158",
+            "insight": "4.056037286826726e159",
+            "aether": "4.30578121531204e96"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 1488.3286070709191,
+          "depth": 7,
+          "rates": {
+            "mana": "1.752420859659911e161",
+            "insight": "1.0006371780253427e162",
+            "aether": "1.6278436015343993e98"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 1488.3286070709191,
+          "depth": 8,
+          "rates": {
+            "mana": "4.503892617719706e168",
+            "insight": "2.5717618101311603e169",
+            "aether": "3.963626367763883e102"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 1488.3286070709191,
+          "depth": 8,
+          "rates": {
+            "mana": "4.264716655988462e170",
+            "insight": "2.435190258255834e171",
+            "aether": "8.957977654964713e103"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 1488.3286070709191,
+          "depth": 9,
+          "rates": {
+            "mana": "9.778335160996829e177",
+            "insight": "5.583546426096281e178",
+            "aether": "1.7552714962785092e108"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 1488.3286070709191,
+          "depth": 10,
+          "rates": {
+            "mana": "1.896291434691732e198",
+            "insight": "1.082808567233994e199",
+            "aether": "4.631671961593046e116"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 1488.8286070709191,
+          "depth": 10,
+          "rates": {
+            "mana": "1.646525752508818e200",
+            "insight": "9.401889173632096e200",
+            "aether": "4.934140728635318e117"
+          }
+        }
+      ],
+      "topology": [
+        {
+          "t": 1486.8286070709191,
+          "depth": 4,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "6.88863370218603"
+        },
+        {
+          "t": 1486.8286070709191,
+          "depth": 4,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "5.790906564641159"
+        },
+        {
+          "t": 1487.3286070709191,
+          "depth": 5,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "95.10236898272674"
+        },
+        {
+          "t": 1487.3286070709191,
+          "depth": 5,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.443454933420476"
+        },
+        {
+          "t": 1487.3286070709191,
+          "depth": 6,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 1487.3286070709191,
+          "depth": 6,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "63.44345493342151"
+        },
+        {
+          "t": 1487.8286070709191,
+          "depth": 7,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 1487.8286070709191,
+          "depth": 7,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 9,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 9,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 10,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "181.1713274151206"
+        },
+        {
+          "t": 1488.3286070709191,
+          "depth": 10,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "70.09577334086097"
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "ordinary-adaptive-result.json.gz": {
+      "uncompressedSHA256": "5e816fc54a4e95128674d4467a5cf6c6f015100399b65d55b0ff03eac87ef44a",
+      "uncompressedBytes": 145625
+    },
+    "ordinary-adaptive-prefix.json.gz": {
+      "uncompressedSHA256": "70130a9023ca041e5d283d4df9b58c2317a372600519ecb326b62b4aed584be0",
+      "uncompressedBytes": 1341001
+    },
+    "ordinary-adaptive/entry.txt.gz": {
+      "sha256": "af0e6f2f35640fc8b640eca4760841e7e041729d182a61d5c9b27bebabadb4e6",
+      "bytes": 20291
+    },
+    "ordinary-adaptive/just-sub.txt.gz": {
+      "sha256": "ae3fd1b854584bb7c018d2cc068e82d656cd7ce685f7058fddad3cf4cf163859",
+      "bytes": 22579
+    },
+    "ordinary-adaptive/chapter3-end.txt.gz": {
+      "sha256": "005db9a259f60566da5ad6c137ccdb84731101fb87ae860bf759971f58bcf9b9",
+      "bytes": 26489
+    },
+    "ordinary-adaptive/ward4.txt.gz": {
+      "sha256": "edf28056f4d2527473cc21907f7a6dea38a766961668f13aadbdfbd53bd27cdb",
+      "bytes": 27686
+    },
+    "ordinary-adaptive/first-unity-funding.txt.gz": {
+      "sha256": "c8e7687212043fba084b496455e4702eaf3eabf98eff3ed27167a5572da3aec4",
+      "bytes": 28868
+    },
+    "ordinary-adaptive/ward5.txt.gz": {
+      "sha256": "07950eb9e491f6a4c33ecd2303a1f5954422c0af268ff86fc1859bdf7b07b0be",
+      "bytes": 35226
+    },
+    "ordinary-adaptive/ward6.txt.gz": {
+      "sha256": "475c8c23eba47543df7aba5c5279e654cc3f3637c5bc86c86aad895a1c3ce677",
+      "bytes": 42529
+    },
+    "ordinary-adaptive/work0.txt.gz": {
+      "sha256": "105d2351401714c001c2a24b713f4a7dd821ab81f8eab90574dfe9250d4d959d",
+      "bytes": 48105
+    },
+    "ordinary-adaptive/work1.txt.gz": {
+      "sha256": "eb9d6a7095d58da868fdd114bbd13ee5b1ce79c216c262807938ee9c5978d0a5",
+      "bytes": 50158
+    },
+    "ordinary-adaptive/work2.txt.gz": {
+      "sha256": "2e33bf298f9ed57633f09ae04dcfc60858ef26bc04fe677ab041f8ebdb84f792",
+      "bytes": 53557
+    },
+    "ordinary-adaptive/work3.txt.gz": {
+      "sha256": "5a57e465ca8d09bac0d9eadfd11ab03c453f8514c56221c989dbfc1066742478",
+      "bytes": 57953
+    },
+    "ordinary-adaptive/work4.txt.gz": {
+      "sha256": "72ff5374968e1c66ddf17676ce1d992d316d428bb4833340118d8cf86ad4d0be",
+      "bytes": 62008
+    },
+    "ordinary-adaptive/work5.txt.gz": {
+      "sha256": "70f7274ded41648e9d8c1b892dd3ca0facc5a0d180964b28736bef5963c30e35",
+      "bytes": 65336
+    },
+    "ordinary-adaptive/work6.txt.gz": {
+      "sha256": "fa70fc28b39716cc5841b4cadcec6703f78e61b9c9ff6f9e22b71d125bfb8c4f",
+      "bytes": 66513
+    },
+    "skilled-adaptive-result.json.gz": {
+      "uncompressedSHA256": "8089abe2fbe32102c05538bfba2769a2ad5e04c4a84915a225da376efd4a9514",
+      "uncompressedBytes": 149659
+    },
+    "skilled-adaptive-prefix.json.gz": {
+      "uncompressedSHA256": "9685eb5bc45b53d5bd24b101ade7dd8a3ca0cd59dab7718891001982c0374b69",
+      "uncompressedBytes": 1467862
+    },
+    "skilled-adaptive/entry.txt.gz": {
+      "sha256": "4ea2e1568678d454c8e8bc6d77f4a8fc17649529f91c592d6e922c46bca90c84",
+      "bytes": 21083
+    },
+    "skilled-adaptive/just-sub.txt.gz": {
+      "sha256": "99429ee1026cbe1f6a817173ac81edbc91d511c86d031f41f058f3c9d5ac8ecc",
+      "bytes": 23815
+    },
+    "skilled-adaptive/chapter3-end.txt.gz": {
+      "sha256": "d0fbec6ff7035eeb0a23a1ecba8e8d4a41ed0ff28c1189ad9f7aa7b98e4fa2ba",
+      "bytes": 28847
+    },
+    "skilled-adaptive/ward4.txt.gz": {
+      "sha256": "7f90e14598430172c9da4c6414afe19e238473bc5b462ec2a529538713fa8323",
+      "bytes": 30220
+    },
+    "skilled-adaptive/first-unity-funding.txt.gz": {
+      "sha256": "2b423eacc9739df014e73d6de6ffaa201743e6cafc305f177d7b662bebc669f5",
+      "bytes": 31223
+    },
+    "skilled-adaptive/ward5.txt.gz": {
+      "sha256": "e73c132cc3bcba8c57dfbd547af591415272a302ee09d65580ceac6874ae9408",
+      "bytes": 40664
+    },
+    "skilled-adaptive/ward6.txt.gz": {
+      "sha256": "a704915ecedb9825b94f290598adb2af39ee640a8ab24987d451ba9358daa4e6",
+      "bytes": 52292
+    },
+    "skilled-adaptive/work0.txt.gz": {
+      "sha256": "6a66090a4c8112fe36442a3a5c6afe8c18da6af522be0ba7a0615c8425b7232e",
+      "bytes": 59606
+    },
+    "skilled-adaptive/work1.txt.gz": {
+      "sha256": "6a7006503059469d9d9bb9a6de916d98f597c2ef93d0f52b78c8bae2f992ae17",
+      "bytes": 61384
+    },
+    "skilled-adaptive/work2.txt.gz": {
+      "sha256": "9fff96e1cdcbade161135f814beb798a7340e39f13a55a130c66bb2aa7ab8846",
+      "bytes": 67932
+    },
+    "skilled-adaptive/work3.txt.gz": {
+      "sha256": "5dc7a779f032abd687b93e4817037fff91338acf0698a4fb528ad3019ac2f045",
+      "bytes": 74555
+    },
+    "skilled-adaptive/work4.txt.gz": {
+      "sha256": "4aacbb21425e217ad3609c6f6c167d9368c18ef9a9793b414cb817265d436f76",
+      "bytes": 80721
+    },
+    "skilled-adaptive/work5.txt.gz": {
+      "sha256": "3ed908839bb9d3a34fe1c313e714998171f43b084bd225265869077c5c6b3b50",
+      "bytes": 86650
+    },
+    "skilled-adaptive/work6.txt.gz": {
+      "sha256": "df448b40a1d3427c41aeda6d2bebb25e76e0053c159b60959e23b4e3a82320a3",
+      "bytes": 88014
+    },
+    "dense-adaptive-result.json.gz": {
+      "uncompressedSHA256": "94fe2ba558a0db75b691cd1d1bc7d4c6382985809544c671bd8d8cf0d27659d8",
+      "uncompressedBytes": 150217
+    },
+    "dense-adaptive-prefix.json.gz": {
+      "uncompressedSHA256": "6172a178f97d9c4ef9881f70a7a2e3070ab012f7ec69ea96255688ec4ed0f708",
+      "uncompressedBytes": 1350374
+    },
+    "dense-adaptive/entry.txt.gz": {
+      "sha256": "ff48660910893ed84e6b7872ddf5a9f3fba00bec7ad4365d72f881af562729c0",
+      "bytes": 21651
+    },
+    "dense-adaptive/just-sub.txt.gz": {
+      "sha256": "397553cc10bc040de58d1dc4c193d7f48aeadeae93d8565fadf8a64271f3a5f7",
+      "bytes": 27101
+    },
+    "dense-adaptive/chapter3-end.txt.gz": {
+      "sha256": "7c98db06e2f7c8ba77831e5c8cbf289b34d764883b01ecc51705da0d4be134af",
+      "bytes": 44485
+    },
+    "dense-adaptive/ward4.txt.gz": {
+      "sha256": "c89cac8f42274a9eb575c14443921149e4c80ba55c8799f880eb569eaa948acf",
+      "bytes": 45645
+    },
+    "dense-adaptive/first-unity-funding.txt.gz": {
+      "sha256": "cadaad63288862c627f34015e729429dfbd38a0a1639ccea58fa8496a68d1546",
+      "bytes": 46798
+    },
+    "dense-adaptive/ward5.txt.gz": {
+      "sha256": "c316de3d7dbea1e09db7c346f6f53259b98e7760a8298c278f47608cc11ed960",
+      "bytes": 73763
+    },
+    "dense-adaptive/ward6.txt.gz": {
+      "sha256": "28a12259f42a5492f0ecca24fd20e2dd48c6e8671ebb7b41fb5e0b48dbf92553",
+      "bytes": 102964
+    },
+    "dense-adaptive/work0.txt.gz": {
+      "sha256": "b443886369b077d85bd1ba42839d535194779de9d363224251f10a37b03411f7",
+      "bytes": 120573
+    },
+    "dense-adaptive/work1.txt.gz": {
+      "sha256": "b27b599db7d379fec40db3bcd515dd6533445b9afd403581ec3fff1e70371e99",
+      "bytes": 122980
+    },
+    "dense-adaptive/work2.txt.gz": {
+      "sha256": "9d1297bd844913bbec6efc7e47819fc3e79def4a88d7c5e7965f2813fd7d0bca",
+      "bytes": 139449
+    },
+    "dense-adaptive/work3.txt.gz": {
+      "sha256": "5c62ab28632364984391606ad94a04e5ba5d92d7735f9f6d30974effe1434eef",
+      "bytes": 156181
+    },
+    "dense-adaptive/work4.txt.gz": {
+      "sha256": "710830becaaee28b461683942a4073a135d7d0e6af6fe41c48ed95b76efb4bdd",
+      "bytes": 174034
+    },
+    "dense-adaptive/work5.txt.gz": {
+      "sha256": "0c246c4c4eb6d26b52328be4b2863c5c0c90046f6e6a440845bd800c1600d70e",
+      "bytes": 191687
+    },
+    "dense-adaptive/work6.txt.gz": {
+      "sha256": "0a1d7792a028f362f0668a6ed30327972ee210d015cdf9b0363d56101d54ddeb",
+      "bytes": 193017
+    },
+    "ordinary-target-result.json.gz": {
+      "uncompressedSHA256": "c2eae71e7a8efc70b2e586aa501730fa803e72ed67670cc08b105c27a2352da9",
+      "uncompressedBytes": 141294
+    },
+    "ordinary-target-prefix.json.gz": {
+      "uncompressedSHA256": "70130a9023ca041e5d283d4df9b58c2317a372600519ecb326b62b4aed584be0",
+      "uncompressedBytes": 1341001
+    },
+    "ordinary-target/entry.txt.gz": {
+      "sha256": "af0e6f2f35640fc8b640eca4760841e7e041729d182a61d5c9b27bebabadb4e6",
+      "bytes": 20291
+    },
+    "ordinary-target/just-sub.txt.gz": {
+      "sha256": "856693e27d879a23832b83354f929c70291518a96f4d8165047ebb8a96edfb1e",
+      "bytes": 22581
+    },
+    "ordinary-target/chapter3-end.txt.gz": {
+      "sha256": "964b4bab7cdc40db84f5fa02d33f4ba3d1b2275adb4abc189d9f45ed9ef77e5b",
+      "bytes": 26485
+    },
+    "ordinary-target/ward4.txt.gz": {
+      "sha256": "5a1ba2946c9048fd748d3e79a787d4b63cd7aee52ccc8b561d657825e94825b8",
+      "bytes": 27688
+    },
+    "ordinary-target/first-unity-funding.txt.gz": {
+      "sha256": "89f15a0022b0473c2f9d5c92c773c2f13d2a982ec627ec0f727a523077b21925",
+      "bytes": 28870
+    },
+    "ordinary-target/ward5.txt.gz": {
+      "sha256": "b4f497208647d4d4b04800196518cec6819a9be94fe1c3d6c5d2b6569c00f9a7",
+      "bytes": 35205
+    },
+    "ordinary-target/ward6.txt.gz": {
+      "sha256": "1fbfd67f5a412e33e21812968fa0abedb9070151e9e04d2c6a2030d07fab2283",
+      "bytes": 41832
+    },
+    "ordinary-target/work0.txt.gz": {
+      "sha256": "c21f6fef9b5ac14938fee4ecca8491416de81fa42b100b2993f79fcfecfbf047",
+      "bytes": 47455
+    },
+    "ordinary-target/work1.txt.gz": {
+      "sha256": "fd4b35caaadc909bea35a5d43d4b276d1e464a0af898046e8a50881ed21d00fb",
+      "bytes": 49513
+    },
+    "ordinary-target/work2.txt.gz": {
+      "sha256": "0a6861e227476c788f2a9872faad66dae06e8529d23b1c63c72c07f35e83a493",
+      "bytes": 52873
+    },
+    "ordinary-target/work3.txt.gz": {
+      "sha256": "0cfb8e9b81cfbe93a9e8930bc530708a17c1d5ca657d8066056406d679d080d3",
+      "bytes": 56524
+    },
+    "ordinary-target/work4.txt.gz": {
+      "sha256": "e8b4f12a02c23e22f387ec9dc5fb964ccda9432e586be9c8269f728a8f02925b",
+      "bytes": 61496
+    },
+    "ordinary-target/work5.txt.gz": {
+      "sha256": "77494b03c7fad0c6556fcb8013da9bd6da8b2750c76951d340bd6b2f6f6ee341",
+      "bytes": 65019
+    },
+    "ordinary-target/work6.txt.gz": {
+      "sha256": "fd68f3805eba4aaae57c79223b8069ed0509d6c3f5052754614dfb5e5418cfa9",
+      "bytes": 66226
+    },
+    "ordinary-growth-result.json.gz": {
+      "uncompressedSHA256": "645d2efd406d8f8e301efacba00b7222b4c1288d58b744d03d2268b34ad82f8f",
+      "uncompressedBytes": 145623
+    },
+    "ordinary-growth-prefix.json.gz": {
+      "uncompressedSHA256": "70130a9023ca041e5d283d4df9b58c2317a372600519ecb326b62b4aed584be0",
+      "uncompressedBytes": 1341001
+    },
+    "ordinary-growth/entry.txt.gz": {
+      "sha256": "af0e6f2f35640fc8b640eca4760841e7e041729d182a61d5c9b27bebabadb4e6",
+      "bytes": 20291
+    },
+    "ordinary-growth/just-sub.txt.gz": {
+      "sha256": "0510f24b74dd4036517fb93eb72f43cdc3dfac4dd0280b7e42c38f8d21a3c344",
+      "bytes": 22578
+    },
+    "ordinary-growth/chapter3-end.txt.gz": {
+      "sha256": "07f0c9a7b5f89203812632b948c65144b3e63f8c4ffc4aa20ab515f60d6540b8",
+      "bytes": 26490
+    },
+    "ordinary-growth/ward4.txt.gz": {
+      "sha256": "0a3b09413f005a64cc666bb45579609edd4864fa8e1819d2ca88856dddc7334e",
+      "bytes": 27684
+    },
+    "ordinary-growth/first-unity-funding.txt.gz": {
+      "sha256": "7d512f05f7dc0e24118fe16fc8ffa725b6bb823417883620496c24f520173889",
+      "bytes": 28867
+    },
+    "ordinary-growth/ward5.txt.gz": {
+      "sha256": "919ec20be4392d69b04d8ebbd6f380a2cb95466c237ebec68137bde0a0ad6dbf",
+      "bytes": 35197
+    },
+    "ordinary-growth/ward6.txt.gz": {
+      "sha256": "feb4a11c69100559dd3174f727fb3505eabcd1bb7c4b49f0ff2dafea1cd45a4e",
+      "bytes": 42490
+    },
+    "ordinary-growth/work0.txt.gz": {
+      "sha256": "394021361274c3867f70b2efc473cac30e92289225f1f350ff839e1b737a1ca3",
+      "bytes": 48087
+    },
+    "ordinary-growth/work1.txt.gz": {
+      "sha256": "d7c9ecb1749342bcead16da44e18a68386205fda08db9538b10d6f69fad989f7",
+      "bytes": 50142
+    },
+    "ordinary-growth/work2.txt.gz": {
+      "sha256": "e92f1aa767b71522c74ff477306b247da745a88ce90249b283d1d72c763039ce",
+      "bytes": 53541
+    },
+    "ordinary-growth/work3.txt.gz": {
+      "sha256": "1ca1521b5d0ccc7411687c5df9ce383c2a640c6d9efa86d7e3304a80a8ffd99e",
+      "bytes": 57948
+    },
+    "ordinary-growth/work4.txt.gz": {
+      "sha256": "6ef00033a08b38bae169cf8360fb227efbe5c0d4f195265bdab97a7b954b887f",
+      "bytes": 62011
+    },
+    "ordinary-growth/work5.txt.gz": {
+      "sha256": "9339545fc465fbf5b1b91deb6c8bff5c69f9f19282229f7d97ac5bf971f7bde3",
+      "bytes": 65336
+    },
+    "ordinary-growth/work6.txt.gz": {
+      "sha256": "999c0568d0492572daf0c24a4bfa734f3535df39f501e1c1653cafeeb8062504",
+      "bytes": 66518
+    },
+    "skilled-fine-result.json.gz": {
+      "uncompressedSHA256": "44bb0dc5ed907904443577b78013b9aac3980bed06ce7fa1c08b20c6ad60cc23",
+      "uncompressedBytes": 149832
+    },
+    "skilled-fine-prefix.json.gz": {
+      "uncompressedSHA256": "9685eb5bc45b53d5bd24b101ade7dd8a3ca0cd59dab7718891001982c0374b69",
+      "uncompressedBytes": 1467862
+    },
+    "skilled-fine/entry.txt.gz": {
+      "sha256": "4ea2e1568678d454c8e8bc6d77f4a8fc17649529f91c592d6e922c46bca90c84",
+      "bytes": 21083
+    },
+    "skilled-fine/just-sub.txt.gz": {
+      "sha256": "bd774ffd8625176fa11cf5df4b2593d464d2cde61a3df6e14eb09bd678326f96",
+      "bytes": 23808
+    },
+    "skilled-fine/chapter3-end.txt.gz": {
+      "sha256": "670fbffdcea2dc5ea91137de4941fd8e000765bd2053f515665340aa27132687",
+      "bytes": 28831
+    },
+    "skilled-fine/ward4.txt.gz": {
+      "sha256": "17b1fc5fb2c3fbaa5191d1d8ad53550c08a44427764c4632c7adcb797fe388de",
+      "bytes": 30203
+    },
+    "skilled-fine/first-unity-funding.txt.gz": {
+      "sha256": "41f2b0d62b602847cfa900622e9c4f47393cd51909eeb94ba45124e33798e460",
+      "bytes": 31205
+    },
+    "skilled-fine/ward5.txt.gz": {
+      "sha256": "be0edf6170e32e4215d5f8c05d60d278be1aaecb6c78422042f4ce8b2311a83e",
+      "bytes": 40625
+    },
+    "skilled-fine/ward6.txt.gz": {
+      "sha256": "5997fa4f7d352fa2a79b342e3eb17727409c01d763f6eb75be68cfe941145b01",
+      "bytes": 52241
+    },
+    "skilled-fine/work0.txt.gz": {
+      "sha256": "4b9e6c91e9ef92f22d94c725938be44c4a2b083ba0de3a9923304b0d3f7581ad",
+      "bytes": 59563
+    },
+    "skilled-fine/work1.txt.gz": {
+      "sha256": "096e6b8f8b576083c124a398bd301ec865d4b8139f5b37cdab3c8124689911b7",
+      "bytes": 61342
+    },
+    "skilled-fine/work2.txt.gz": {
+      "sha256": "91e8e5282515b72a3aafdf855a7e814140f90e76737d41f018dc16d8d87a42bf",
+      "bytes": 67875
+    },
+    "skilled-fine/work3.txt.gz": {
+      "sha256": "3d61d7660829e3ad306fec4fc42672eb58cad7e48cf8a3f773aa0380cc8bfcb7",
+      "bytes": 74504
+    },
+    "skilled-fine/work4.txt.gz": {
+      "sha256": "6c44172c3405e64c55c0eb7f5df84c178d9fe862aabb1316f5c5748fa2f4c243",
+      "bytes": 80666
+    },
+    "skilled-fine/work5.txt.gz": {
+      "sha256": "076e84ed7197c3596834265883c01b02e62778d4f57b70f437f9f22c7e124c12",
+      "bytes": 86600
+    },
+    "skilled-fine/work6.txt.gz": {
+      "sha256": "e3f89cf4e7866b78e3334ea30a9882d2ac94255df9aed98d8a8a908e899a6788",
+      "bytes": 87965
+    },
+    "common-ordinary-result.json.gz": {
+      "uncompressedSHA256": "a8e208e894bc560f7496965adde9be680ed234495de2078c47b3a9fc143f3b2d",
+      "uncompressedBytes": 143496
+    },
+    "common-ordinary-prefix.json.gz": {
+      "uncompressedSHA256": "9685eb5bc45b53d5bd24b101ade7dd8a3ca0cd59dab7718891001982c0374b69",
+      "uncompressedBytes": 1467862
+    },
+    "common-ordinary/entry.txt.gz": {
+      "sha256": "4ea2e1568678d454c8e8bc6d77f4a8fc17649529f91c592d6e922c46bca90c84",
+      "bytes": 21083
+    },
+    "common-ordinary/just-sub.txt.gz": {
+      "sha256": "d0ce120d5a516bbb9fa3cfa581ade7ac1766c4d378d8867aae711699cc1cd745",
+      "bytes": 23348
+    },
+    "common-ordinary/chapter3-end.txt.gz": {
+      "sha256": "a64ade2a31a67b5c0a9dc0d562f648321e1c6c399e40b7ad125fa1b7817deec1",
+      "bytes": 27238
+    },
+    "common-ordinary/ward4.txt.gz": {
+      "sha256": "04a4f1ca4be2f4a2289a51da25cd7ef3ebaa3f2b2e771d13b6acb9c6aec9dcef",
+      "bytes": 28709
+    },
+    "common-ordinary/first-unity-funding.txt.gz": {
+      "sha256": "ac2515585f979862334bd9e3dd494af4be75737e452f800fbc6dd64c34d47c16",
+      "bytes": 29783
+    },
+    "common-ordinary/ward5.txt.gz": {
+      "sha256": "9461d575071058e820d8e121163aeb129cb05a7a28683a6409bf978b3a3096a6",
+      "bytes": 36573
+    },
+    "common-ordinary/ward6.txt.gz": {
+      "sha256": "ad69f3a76ab824cee2fd9d8f19927ceff1e2666d7ba67f6c758539b22b6c909d",
+      "bytes": 43110
+    },
+    "common-ordinary/work0.txt.gz": {
+      "sha256": "88aaeca99c639594ae33f15603968061113fd70a9a3c4d673f93aad2f2ed3c99",
+      "bytes": 48604
+    },
+    "common-ordinary/work1.txt.gz": {
+      "sha256": "7154720c8579801867640bd31d11bb15f884b05e34564b82d64cdacbb39252d1",
+      "bytes": 50365
+    },
+    "common-ordinary/work2.txt.gz": {
+      "sha256": "8a39f56446408e4785e0f52aca34c0bbe460cf9a0f646eac9841343386f376b2",
+      "bytes": 54096
+    },
+    "common-ordinary/work3.txt.gz": {
+      "sha256": "f47535dda0a0cd33bfa83028952643f4426ad0407071f4ae6327fa98747648d3",
+      "bytes": 58206
+    },
+    "common-ordinary/work4.txt.gz": {
+      "sha256": "ab9f1b01de9e839dcfe38342e8622cbf2718f6893c7cf08bb8ac54ea62249000",
+      "bytes": 61798
+    },
+    "common-ordinary/work5.txt.gz": {
+      "sha256": "2907fe039319cbc1d7f2a708dd3ae2d153a3144209ba4475dbfd338c16f8135c",
+      "bytes": 65214
+    },
+    "common-ordinary/work6.txt.gz": {
+      "sha256": "a4d8730e5c2b3a3531bbbbefa7aff64950ba9310b8040c0fbfc4effe0c18bb24",
+      "bytes": 66608
+    },
+    "common-dense-result.json.gz": {
+      "uncompressedSHA256": "7fcf8f144353c1c85d6feeee873decaaa16f6676ada5021fa56f762480ddfb57",
+      "uncompressedBytes": 149656
+    },
+    "common-dense-prefix.json.gz": {
+      "uncompressedSHA256": "9685eb5bc45b53d5bd24b101ade7dd8a3ca0cd59dab7718891001982c0374b69",
+      "uncompressedBytes": 1467862
+    },
+    "common-dense/entry.txt.gz": {
+      "sha256": "4ea2e1568678d454c8e8bc6d77f4a8fc17649529f91c592d6e922c46bca90c84",
+      "bytes": 21083
+    },
+    "common-dense/just-sub.txt.gz": {
+      "sha256": "4769a253e764b1ff7f382c5857fece417fa295984832a0443a0a8b8762dd8d4e",
+      "bytes": 26548
+    },
+    "common-dense/chapter3-end.txt.gz": {
+      "sha256": "b32c37b2f975d821e603590436b4b645853f86d0546895eda1243d14f7387630",
+      "bytes": 44001
+    },
+    "common-dense/ward4.txt.gz": {
+      "sha256": "2c935cf3fb1cb8d0031e244841f4b0d770e2893f60ddd228de49a21888fdbf0f",
+      "bytes": 45341
+    },
+    "common-dense/first-unity-funding.txt.gz": {
+      "sha256": "335e0ad4ae8389d857cf06775d21b5bf881cdb0f25c3c8f9896527137ff655f0",
+      "bytes": 46472
+    },
+    "common-dense/ward5.txt.gz": {
+      "sha256": "081bf6ad93d372ebf1227775be4c76605d9b0744ab86c1b6ed2e9cb298e64a43",
+      "bytes": 73756
+    },
+    "common-dense/ward6.txt.gz": {
+      "sha256": "0231c72b37e373689b43b1abfa21d59af3fd352b4cf2e4412c46e8cd16f640fe",
+      "bytes": 102175
+    },
+    "common-dense/work0.txt.gz": {
+      "sha256": "fe53e521ec08c31739b37de115eeb3875291d93664b993016c9ed5398e31ba36",
+      "bytes": 119634
+    },
+    "common-dense/work1.txt.gz": {
+      "sha256": "82558579d3eff9772432866a065b930ee207808bc4c7db52bdb1ae965fe69042",
+      "bytes": 121653
+    },
+    "common-dense/work2.txt.gz": {
+      "sha256": "846457170664d0e8bea55748695f3b19b3a112bbb55c910949eb0c5fd7f800cc",
+      "bytes": 138587
+    },
+    "common-dense/work3.txt.gz": {
+      "sha256": "723e46e2f21e7e6bdd1f2dd7f74686c6007e78e98170cc5879572dff782a8f64",
+      "bytes": 155165
+    },
+    "common-dense/work4.txt.gz": {
+      "sha256": "67706b8f444e71dab0603b53fd38385e15bdb7c2ddf2f6ea431027d2103dab47",
+      "bytes": 172580
+    },
+    "common-dense/work5.txt.gz": {
+      "sha256": "68de8b8c1bfcd192d6549ed2ebdeb18b2b5fea182ad0a3886c084c6eb43a444d",
+      "bytes": 190190
+    },
+    "common-dense/work6.txt.gz": {
+      "sha256": "c729269ff9816357fd1f285a682310b24912e5446888640964466450e0efdcf2",
+      "bytes": 191724
+    }
+  },
+  "scope": "Unfunded fresh I–II prefixes plus lossless III continuation with explicit policies. Ideal drawing and instantaneous decisions, not measured human completion time. Counts distinguish actual funding configurations from hypothetical search. The fine funding step is a sensitivity run, not equal-clock online/offline acceptance."
+}

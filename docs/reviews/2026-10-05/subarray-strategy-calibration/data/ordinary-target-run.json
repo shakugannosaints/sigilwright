@@ -1,0 +1,9 @@
+{
+  "strategyName": "ordinary",
+  "purchases": "target",
+  "deadline": 180000,
+  "wallSeconds": 11.7578919,
+  "completed": true,
+  "exit": 0,
+  "signal": null
+}
