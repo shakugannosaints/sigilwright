@@ -1,0 +1,1592 @@
+{
+  "sourceVersion": "d80c22d",
+  "policy": {
+    "references": {
+      "fire": 12,
+      "aether": 12
+    },
+    "inscriptionFirst": false,
+    "compareCycles": false
+  },
+  "rows": [
+    {
+      "label": "just-sub",
+      "title": "第三章 · 子阵初学",
+      "seconds": 1506,
+      "depth": 1,
+      "capacity": 125,
+      "generators": 1,
+      "amplifiers": 8,
+      "amplifierCircles": 125,
+      "amplifierM": 336.7,
+      "amplifierT": "2",
+      "source": [
+        {
+          "id": "d59",
+          "name": "样机 · 炎核 1 层",
+          "primitives": {
+            "tri": 2,
+            "circle": 1,
+            "sub": 12,
+            "ray": 12
+          },
+          "inscription": "",
+          "leaf": "d58"
+        },
+        {
+          "id": "d61",
+          "name": "样机 · 玄质 1 层",
+          "primitives": {
+            "pent": 1,
+            "circle": 1,
+            "sub": 12,
+            "ray": 10
+          },
+          "inscription": "",
+          "leaf": "d60"
+        },
+        {
+          "id": "d56",
+          "name": "审计：满承载放大器",
+          "primitives": {
+            "circle": 125
+          },
+          "inscription": "",
+          "leaf": "d56"
+        }
+      ],
+      "share": "just-sub-folder.txt",
+      "packageDesigns": 5,
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "s0",
+            "type": "sigil",
+            "design": "d61",
+            "x": 0,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp1",
+            "type": "sigil",
+            "design": "d56",
+            "x": 160,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp2",
+            "type": "sigil",
+            "design": "d56",
+            "x": 320,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp3",
+            "type": "sigil",
+            "design": "d56",
+            "x": 480,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp4",
+            "type": "sigil",
+            "design": "d56",
+            "x": 640,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp5",
+            "type": "sigil",
+            "design": "d56",
+            "x": 800,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp6",
+            "type": "sigil",
+            "design": "d56",
+            "x": 960,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp7",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1120,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp8",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1280,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "l0",
+            "from": "s0",
+            "fromPort": "out",
+            "to": "amp1",
+            "toPort": "in"
+          },
+          {
+            "id": "l1",
+            "from": "amp1",
+            "fromPort": "out",
+            "to": "amp2",
+            "toPort": "in"
+          },
+          {
+            "id": "l2",
+            "from": "amp2",
+            "fromPort": "out",
+            "to": "amp3",
+            "toPort": "in"
+          },
+          {
+            "id": "l3",
+            "from": "amp3",
+            "fromPort": "out",
+            "to": "amp4",
+            "toPort": "in"
+          },
+          {
+            "id": "l4",
+            "from": "amp4",
+            "fromPort": "out",
+            "to": "amp5",
+            "toPort": "in"
+          },
+          {
+            "id": "l5",
+            "from": "amp5",
+            "fromPort": "out",
+            "to": "amp6",
+            "toPort": "in"
+          },
+          {
+            "id": "l6",
+            "from": "amp6",
+            "fromPort": "out",
+            "to": "amp7",
+            "toPort": "in"
+          },
+          {
+            "id": "l7",
+            "from": "amp7",
+            "fromPort": "out",
+            "to": "amp8",
+            "toPort": "in"
+          }
+        ]
+      },
+      "ley": {
+        "pos": {},
+        "lines": []
+      },
+      "separateModeRates": {
+        "mana": "1.3539104160706277e55",
+        "insight": "5.802064260072223e55",
+        "aether": "3.1405562728888468e24"
+      },
+      "checkpoint": "docs/reviews/2026-10-05/subarray-curve-v6/data/ordinary/just-sub.txt.gz",
+      "checkpointSHA256": "00c0cab180df446a400f7a05d367cf9470929d7e0d67de062cea1ebb066b024a"
+    },
+    {
+      "label": "chapter3-end",
+      "title": "第三章 · 章末",
+      "seconds": 7791.413704596794,
+      "depth": 2,
+      "capacity": 149,
+      "generators": 1,
+      "amplifiers": 10,
+      "amplifierCircles": 149,
+      "amplifierM": 1035.8510278682731,
+      "amplifierT": "2",
+      "source": [
+        {
+          "id": "d80",
+          "name": "样机 · 炎核 2 层",
+          "primitives": {
+            "tri": 2,
+            "circle": 1,
+            "sub": 12,
+            "ray": 12
+          },
+          "inscription": "ABBBBBBBBBBBBBBBBC",
+          "leaf": "d78"
+        },
+        {
+          "id": "d83",
+          "name": "样机 · 玄质 2 层",
+          "primitives": {
+            "pent": 1,
+            "circle": 1,
+            "sub": 12,
+            "ray": 10
+          },
+          "inscription": "QRRRRRRRRRRRRRRRRS",
+          "leaf": "d81"
+        },
+        {
+          "id": "d56",
+          "name": "审计：满承载放大器",
+          "primitives": {
+            "circle": 149
+          },
+          "inscription": "TUUUUUUUUUUUUUUUUW",
+          "leaf": "d56"
+        }
+      ],
+      "share": "chapter3-end-folder.txt",
+      "packageDesigns": 7,
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "s0",
+            "type": "sigil",
+            "design": "d83",
+            "x": 0,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp1",
+            "type": "sigil",
+            "design": "d56",
+            "x": 160,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp2",
+            "type": "sigil",
+            "design": "d56",
+            "x": 320,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp3",
+            "type": "sigil",
+            "design": "d56",
+            "x": 480,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp4",
+            "type": "sigil",
+            "design": "d56",
+            "x": 640,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp5",
+            "type": "sigil",
+            "design": "d56",
+            "x": 800,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp6",
+            "type": "sigil",
+            "design": "d56",
+            "x": 960,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp7",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1120,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp8",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1280,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp9",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1440,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp10",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1600,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "l0",
+            "from": "s0",
+            "fromPort": "out",
+            "to": "amp1",
+            "toPort": "in"
+          },
+          {
+            "id": "l1",
+            "from": "amp1",
+            "fromPort": "out",
+            "to": "amp2",
+            "toPort": "in"
+          },
+          {
+            "id": "l2",
+            "from": "amp2",
+            "fromPort": "out",
+            "to": "amp3",
+            "toPort": "in"
+          },
+          {
+            "id": "l3",
+            "from": "amp3",
+            "fromPort": "out",
+            "to": "amp4",
+            "toPort": "in"
+          },
+          {
+            "id": "l4",
+            "from": "amp4",
+            "fromPort": "out",
+            "to": "amp5",
+            "toPort": "in"
+          },
+          {
+            "id": "l5",
+            "from": "amp5",
+            "fromPort": "out",
+            "to": "amp6",
+            "toPort": "in"
+          },
+          {
+            "id": "l6",
+            "from": "amp6",
+            "fromPort": "out",
+            "to": "amp7",
+            "toPort": "in"
+          },
+          {
+            "id": "l7",
+            "from": "amp7",
+            "fromPort": "out",
+            "to": "amp8",
+            "toPort": "in"
+          },
+          {
+            "id": "l8",
+            "from": "amp8",
+            "fromPort": "out",
+            "to": "amp9",
+            "toPort": "in"
+          },
+          {
+            "id": "l9",
+            "from": "amp9",
+            "fromPort": "out",
+            "to": "amp10",
+            "toPort": "in"
+          }
+        ]
+      },
+      "ley": {
+        "pos": {},
+        "lines": []
+      },
+      "separateModeRates": {
+        "mana": "5.58206016378692e93",
+        "insight": "7.198008971906437e97",
+        "aether": "5.428289257490791e37"
+      },
+      "checkpoint": "docs/reviews/2026-10-05/subarray-curve-v6/data/ordinary/chapter3-end.txt.gz",
+      "checkpointSHA256": "769d149a6cee6b2ee3114bf5e1cb66b80c5d8608bbf002e1a1a2d7d1a696b245"
+    },
+    {
+      "label": "ward5",
+      "title": "第五章 · 入口",
+      "seconds": 23680.164001997808,
+      "depth": 4,
+      "capacity": 185,
+      "generators": 1,
+      "amplifiers": 11,
+      "amplifierCircles": 185,
+      "amplifierM": 1667.7291948021918,
+      "amplifierT": "2",
+      "source": [
+        {
+          "id": "d105",
+          "name": "样机 · 炎核 4 层",
+          "primitives": {
+            "tri": 2,
+            "circle": 1,
+            "sub": 12,
+            "ray": 12
+          },
+          "inscription": "ABBBBBBBBBBBBBBBBBBBBBBC",
+          "leaf": "d101"
+        },
+        {
+          "id": "d110",
+          "name": "样机 · 玄质 4 层",
+          "primitives": {
+            "pent": 1,
+            "circle": 1,
+            "sub": 12,
+            "ray": 10
+          },
+          "inscription": "QRRRRRRRRRRRRRRRRRRRRRRS",
+          "leaf": "d106"
+        },
+        {
+          "id": "d56",
+          "name": "审计：满承载放大器",
+          "primitives": {
+            "circle": 185
+          },
+          "inscription": "TUUUUUUUUUUUUUUUUUUUUUUW",
+          "leaf": "d56"
+        }
+      ],
+      "share": "ward5-folder.txt",
+      "packageDesigns": 11,
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "s0",
+            "type": "sigil",
+            "design": "d110",
+            "x": 0,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp1",
+            "type": "sigil",
+            "design": "d56",
+            "x": 160,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp2",
+            "type": "sigil",
+            "design": "d56",
+            "x": 320,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp3",
+            "type": "sigil",
+            "design": "d56",
+            "x": 480,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp4",
+            "type": "sigil",
+            "design": "d56",
+            "x": 640,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp5",
+            "type": "sigil",
+            "design": "d56",
+            "x": 800,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp6",
+            "type": "sigil",
+            "design": "d56",
+            "x": 960,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp7",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1120,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp8",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1280,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp9",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1440,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp10",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1600,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp11",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1760,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "l0",
+            "from": "s0",
+            "fromPort": "out",
+            "to": "amp1",
+            "toPort": "in"
+          },
+          {
+            "id": "l1",
+            "from": "amp1",
+            "fromPort": "out",
+            "to": "amp2",
+            "toPort": "in"
+          },
+          {
+            "id": "l2",
+            "from": "amp2",
+            "fromPort": "out",
+            "to": "amp3",
+            "toPort": "in"
+          },
+          {
+            "id": "l3",
+            "from": "amp3",
+            "fromPort": "out",
+            "to": "amp4",
+            "toPort": "in"
+          },
+          {
+            "id": "l4",
+            "from": "amp4",
+            "fromPort": "out",
+            "to": "amp5",
+            "toPort": "in"
+          },
+          {
+            "id": "l5",
+            "from": "amp5",
+            "fromPort": "out",
+            "to": "amp6",
+            "toPort": "in"
+          },
+          {
+            "id": "l6",
+            "from": "amp6",
+            "fromPort": "out",
+            "to": "amp7",
+            "toPort": "in"
+          },
+          {
+            "id": "l7",
+            "from": "amp7",
+            "fromPort": "out",
+            "to": "amp8",
+            "toPort": "in"
+          },
+          {
+            "id": "l8",
+            "from": "amp8",
+            "fromPort": "out",
+            "to": "amp9",
+            "toPort": "in"
+          },
+          {
+            "id": "l9",
+            "from": "amp9",
+            "fromPort": "out",
+            "to": "amp10",
+            "toPort": "in"
+          },
+          {
+            "id": "l10",
+            "from": "amp10",
+            "fromPort": "out",
+            "to": "amp11",
+            "toPort": "in"
+          }
+        ]
+      },
+      "ley": {
+        "pos": {},
+        "lines": []
+      },
+      "separateModeRates": {
+        "mana": "2.3005199308304265e126",
+        "insight": "5.844909277438554e130",
+        "aether": "9.502111581170627e50"
+      },
+      "checkpoint": "docs/reviews/2026-10-05/subarray-curve-v6/data/ordinary/ward5.txt.gz",
+      "checkpointSHA256": "d290bf21ff9da75a736cde8ce27bfaeac2d13aea1a093bb8e149fa86bd504a5a"
+    },
+    {
+      "label": "ward6",
+      "title": "第六章 · 入口",
+      "seconds": 36525.05274798776,
+      "depth": 6,
+      "capacity": 281,
+      "generators": 1,
+      "amplifiers": 15,
+      "amplifierCircles": 281,
+      "amplifierM": 2532.6265066995456,
+      "amplifierT": "2",
+      "source": [
+        {
+          "id": "d129",
+          "name": "样机 · 炎核 6 层",
+          "primitives": {
+            "tri": 2,
+            "circle": 1,
+            "sub": 12,
+            "ray": 12
+          },
+          "inscription": "ABBBBBBBBBBBBBBBBBBBBBBC",
+          "leaf": "d123"
+        },
+        {
+          "id": "d136",
+          "name": "样机 · 玄质 6 层",
+          "primitives": {
+            "pent": 1,
+            "circle": 1,
+            "sub": 12,
+            "ray": 10
+          },
+          "inscription": "QRRRRRRRRRRRRRRRRRRRRRRS",
+          "leaf": "d130"
+        },
+        {
+          "id": "d56",
+          "name": "审计：满承载放大器",
+          "primitives": {
+            "circle": 281
+          },
+          "inscription": "TUUUUUUUUUUUUUUUUUUUUUUW",
+          "leaf": "d56"
+        }
+      ],
+      "share": "ward6-folder.txt",
+      "packageDesigns": 15,
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "s0",
+            "type": "sigil",
+            "design": "d136",
+            "x": 0,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp1",
+            "type": "sigil",
+            "design": "d56",
+            "x": 160,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp2",
+            "type": "sigil",
+            "design": "d56",
+            "x": 320,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp3",
+            "type": "sigil",
+            "design": "d56",
+            "x": 480,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp4",
+            "type": "sigil",
+            "design": "d56",
+            "x": 640,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp5",
+            "type": "sigil",
+            "design": "d56",
+            "x": 800,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp6",
+            "type": "sigil",
+            "design": "d56",
+            "x": 960,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp7",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1120,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp8",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1280,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp9",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1440,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp10",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1600,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp11",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1760,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp12",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1920,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp13",
+            "type": "sigil",
+            "design": "d56",
+            "x": 2080,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp14",
+            "type": "sigil",
+            "design": "d56",
+            "x": 2240,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp15",
+            "type": "sigil",
+            "design": "d56",
+            "x": 2400,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "l0",
+            "from": "s0",
+            "fromPort": "out",
+            "to": "amp1",
+            "toPort": "in"
+          },
+          {
+            "id": "l1",
+            "from": "amp1",
+            "fromPort": "out",
+            "to": "amp2",
+            "toPort": "in"
+          },
+          {
+            "id": "l2",
+            "from": "amp2",
+            "fromPort": "out",
+            "to": "amp3",
+            "toPort": "in"
+          },
+          {
+            "id": "l3",
+            "from": "amp3",
+            "fromPort": "out",
+            "to": "amp4",
+            "toPort": "in"
+          },
+          {
+            "id": "l4",
+            "from": "amp4",
+            "fromPort": "out",
+            "to": "amp5",
+            "toPort": "in"
+          },
+          {
+            "id": "l5",
+            "from": "amp5",
+            "fromPort": "out",
+            "to": "amp6",
+            "toPort": "in"
+          },
+          {
+            "id": "l6",
+            "from": "amp6",
+            "fromPort": "out",
+            "to": "amp7",
+            "toPort": "in"
+          },
+          {
+            "id": "l7",
+            "from": "amp7",
+            "fromPort": "out",
+            "to": "amp8",
+            "toPort": "in"
+          },
+          {
+            "id": "l8",
+            "from": "amp8",
+            "fromPort": "out",
+            "to": "amp9",
+            "toPort": "in"
+          },
+          {
+            "id": "l9",
+            "from": "amp9",
+            "fromPort": "out",
+            "to": "amp10",
+            "toPort": "in"
+          },
+          {
+            "id": "l10",
+            "from": "amp10",
+            "fromPort": "out",
+            "to": "amp11",
+            "toPort": "in"
+          },
+          {
+            "id": "l11",
+            "from": "amp11",
+            "fromPort": "out",
+            "to": "amp12",
+            "toPort": "in"
+          },
+          {
+            "id": "l12",
+            "from": "amp12",
+            "fromPort": "out",
+            "to": "amp13",
+            "toPort": "in"
+          },
+          {
+            "id": "l13",
+            "from": "amp13",
+            "fromPort": "out",
+            "to": "amp14",
+            "toPort": "in"
+          },
+          {
+            "id": "l14",
+            "from": "amp14",
+            "fromPort": "out",
+            "to": "amp15",
+            "toPort": "in"
+          }
+        ]
+      },
+      "ley": {
+        "pos": {
+          "s0": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp1": {
+            "x": 0,
+            "y": 0
+          },
+          "amp2": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp3": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp4": {
+            "x": 0,
+            "y": 0
+          },
+          "amp5": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp6": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp7": {
+            "x": 0,
+            "y": 0
+          },
+          "amp8": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp9": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp10": {
+            "x": 0,
+            "y": 0
+          },
+          "amp11": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp12": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp13": {
+            "x": 0,
+            "y": 0
+          },
+          "amp14": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp15": {
+            "x": -0.6,
+            "y": 0
+          }
+        },
+        "lines": [
+          {
+            "id": "line",
+            "a": {
+              "x": -0.6,
+              "y": 0
+            },
+            "b": {
+              "x": 0.6,
+              "y": 0
+            }
+          }
+        ]
+      },
+      "separateModeRates": {
+        "mana": "6.311835009334603e157",
+        "insight": "5.57172171549747e161",
+        "aether": "8.640820531764508e82"
+      },
+      "checkpoint": "docs/reviews/2026-10-05/subarray-curve-v6/data/ordinary/ward6.txt.gz",
+      "checkpointSHA256": "0f23ba2d10f993cdc656516013932618030bb011eb875f8654f69dafeff24360"
+    },
+    {
+      "label": "work6",
+      "title": "七件作品完成",
+      "seconds": 65566.62141056462,
+      "depth": 10,
+      "capacity": 343,
+      "generators": 1,
+      "amplifiers": 15,
+      "amplifierCircles": 343,
+      "amplifierM": 3350.1670589454493,
+      "amplifierT": "2",
+      "source": [
+        {
+          "id": "d227",
+          "name": "样机 · 炎核 10 层",
+          "primitives": {
+            "tri": 2,
+            "circle": 1,
+            "sub": 12,
+            "ray": 12
+          },
+          "inscription": "ABBBBBBBBBBBBBBBBBBBBBBBBBBBBC",
+          "leaf": "d217"
+        },
+        {
+          "id": "d238",
+          "name": "样机 · 玄质 10 层",
+          "primitives": {
+            "pent": 1,
+            "circle": 1,
+            "sub": 12,
+            "ray": 10
+          },
+          "inscription": "QRRRRRRRRRRRRRRRRRRRRRRRRRRRRS",
+          "leaf": "d228"
+        },
+        {
+          "id": "d56",
+          "name": "审计：满承载放大器",
+          "primitives": {
+            "circle": 343
+          },
+          "inscription": "TUUUUUUUUUUUUUUUUUUUUUUUUUUUUW",
+          "leaf": "d56"
+        }
+      ],
+      "share": "work6-folder.txt",
+      "packageDesigns": 23,
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "s0",
+            "type": "sigil",
+            "design": "d238",
+            "x": 0,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp1",
+            "type": "sigil",
+            "design": "d56",
+            "x": 160,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp2",
+            "type": "sigil",
+            "design": "d56",
+            "x": 320,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp3",
+            "type": "sigil",
+            "design": "d56",
+            "x": 480,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp4",
+            "type": "sigil",
+            "design": "d56",
+            "x": 640,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp5",
+            "type": "sigil",
+            "design": "d56",
+            "x": 800,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp6",
+            "type": "sigil",
+            "design": "d56",
+            "x": 960,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp7",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1120,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp8",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1280,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp9",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1440,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp10",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1600,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp11",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1760,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp12",
+            "type": "sigil",
+            "design": "d56",
+            "x": 1920,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp13",
+            "type": "sigil",
+            "design": "d56",
+            "x": 2080,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp14",
+            "type": "sigil",
+            "design": "d56",
+            "x": 2240,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          },
+          {
+            "id": "amp15",
+            "type": "sigil",
+            "design": "d56",
+            "x": 2400,
+            "y": 0,
+            "cfg": {
+              "combined": 1
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "l0",
+            "from": "s0",
+            "fromPort": "out",
+            "to": "amp1",
+            "toPort": "in"
+          },
+          {
+            "id": "l1",
+            "from": "amp1",
+            "fromPort": "out",
+            "to": "amp2",
+            "toPort": "in"
+          },
+          {
+            "id": "l2",
+            "from": "amp2",
+            "fromPort": "out",
+            "to": "amp3",
+            "toPort": "in"
+          },
+          {
+            "id": "l3",
+            "from": "amp3",
+            "fromPort": "out",
+            "to": "amp4",
+            "toPort": "in"
+          },
+          {
+            "id": "l4",
+            "from": "amp4",
+            "fromPort": "out",
+            "to": "amp5",
+            "toPort": "in"
+          },
+          {
+            "id": "l5",
+            "from": "amp5",
+            "fromPort": "out",
+            "to": "amp6",
+            "toPort": "in"
+          },
+          {
+            "id": "l6",
+            "from": "amp6",
+            "fromPort": "out",
+            "to": "amp7",
+            "toPort": "in"
+          },
+          {
+            "id": "l7",
+            "from": "amp7",
+            "fromPort": "out",
+            "to": "amp8",
+            "toPort": "in"
+          },
+          {
+            "id": "l8",
+            "from": "amp8",
+            "fromPort": "out",
+            "to": "amp9",
+            "toPort": "in"
+          },
+          {
+            "id": "l9",
+            "from": "amp9",
+            "fromPort": "out",
+            "to": "amp10",
+            "toPort": "in"
+          },
+          {
+            "id": "l10",
+            "from": "amp10",
+            "fromPort": "out",
+            "to": "amp11",
+            "toPort": "in"
+          },
+          {
+            "id": "l11",
+            "from": "amp11",
+            "fromPort": "out",
+            "to": "amp12",
+            "toPort": "in"
+          },
+          {
+            "id": "l12",
+            "from": "amp12",
+            "fromPort": "out",
+            "to": "amp13",
+            "toPort": "in"
+          },
+          {
+            "id": "l13",
+            "from": "amp13",
+            "fromPort": "out",
+            "to": "amp14",
+            "toPort": "in"
+          },
+          {
+            "id": "l14",
+            "from": "amp14",
+            "fromPort": "out",
+            "to": "amp15",
+            "toPort": "in"
+          }
+        ]
+      },
+      "ley": {
+        "pos": {
+          "s0": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp1": {
+            "x": 0,
+            "y": 0
+          },
+          "amp2": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp3": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp4": {
+            "x": 0,
+            "y": 0
+          },
+          "amp5": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp6": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp7": {
+            "x": 0,
+            "y": 0
+          },
+          "amp8": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp9": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp10": {
+            "x": 0,
+            "y": 0
+          },
+          "amp11": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp12": {
+            "x": -0.6,
+            "y": 0
+          },
+          "amp13": {
+            "x": 0,
+            "y": 0
+          },
+          "amp14": {
+            "x": 0.6,
+            "y": 0
+          },
+          "amp15": {
+            "x": -0.6,
+            "y": 0
+          }
+        },
+        "lines": [
+          {
+            "id": "line",
+            "a": {
+              "x": -0.6,
+              "y": 0
+            },
+            "b": {
+              "x": 0.6,
+              "y": 0
+            }
+          }
+        ]
+      },
+      "separateModeRates": {
+        "mana": "5.436174430967567e214",
+        "insight": "5.067654137468765e218",
+        "aether": "4.996476692714932e103"
+      },
+      "checkpoint": "docs/reviews/2026-10-05/subarray-curve-v6/data/ordinary/work6.txt.gz",
+      "checkpointSHA256": "2edfbea881ce8b15cb8fd94485a70466942d02f1f44cb88f9d772a789644a26e"
+    }
+  ],
+  "images": [
+    {
+      "file": "fire-leaf.svg",
+      "title": "炎系内核",
+      "primitives": {
+        "tri": 6,
+        "circle": 4,
+        "ray": 6
+      }
+    },
+    {
+      "file": "fire-root.svg",
+      "title": "炎系母体 · 12 个引用",
+      "primitives": {
+        "tri": 2,
+        "circle": 1,
+        "sub": 12,
+        "ray": 12
+      }
+    },
+    {
+      "file": "aether-leaf.svg",
+      "title": "玄质内核",
+      "primitives": {
+        "pent": 4,
+        "star": 2,
+        "circle": 8,
+        "ray": 5
+      }
+    },
+    {
+      "file": "aether-root.svg",
+      "title": "玄质母体 · 12 个引用",
+      "primitives": {
+        "pent": 1,
+        "circle": 1,
+        "sub": 12,
+        "ray": 10
+      }
+    }
+  ],
+  "note": "Checkpoint blueprints are the actual aether configuration retained after a three-currency diagnostic. Mana and insight rates are separate configurations, not simultaneous output. The diagram groups identical serial amplifiers; JSON retains every original node, link and ley position. No save resources or progression are included in the share packages."
+}
