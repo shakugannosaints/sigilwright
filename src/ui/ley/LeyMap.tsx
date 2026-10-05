@@ -185,7 +185,7 @@ export function LeyMap() {
   }
   const onLineDown = (e: React.PointerEvent, id: string) => {
     if (e.button === 2) { e.stopPropagation(); removeLines(sel.includes(id) ? sel : [id]); return }
-    if (e.button !== 0) return
+    if (tool !== 'move' || e.button !== 0) return
     e.stopPropagation()
     capture(e)
     let ids = sel
@@ -195,7 +195,7 @@ export function LeyMap() {
     setDrag({ kind: 'move', ids, from: p, cur: p, moved: false })
   }
   const onHandleDown = (e: React.PointerEvent, id: string, end: 'a' | 'b') => {
-    if (e.button !== 0) return
+    if (tool !== 'move' || e.button !== 0) return
     e.stopPropagation()
     capture(e)
     const l = ley.lines.find(x => x.id === id)!
@@ -303,7 +303,7 @@ export function LeyMap() {
     return l
   })
   const snapAt = drag && drag.kind !== 'move' && drag.kind !== 'box' && drag.snapKind && drag.snapKind !== 'free' ? drag.cur : null
-  const handleLine = sel.length === 1 && drag?.kind !== 'move' ? shownLines.find(l => l.id === sel[0]) : undefined
+  const handleLine = tool === 'move' && sel.length === 1 && drag?.kind !== 'move' ? shownLines.find(l => l.id === sel[0]) : undefined
   const seal = game.leySealFactor()
   const namedAll = R.leyNamed.all()
   const unknown = namedAll.filter(n => !n.minor && !game.state.flags[`ley.${n.id}`]).length
