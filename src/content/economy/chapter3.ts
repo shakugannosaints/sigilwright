@@ -17,6 +17,10 @@ const T3 = 3
 defineResource({ id: 'aether', nameKey: 'res.aether', glyph: '玄', color: '#CFC6F2', kind: 'element', element: 'aether', condense: 0, resetOn: 'ascend' })
 defineStat({ id: 'aether.mul', base: 1, nameKey: 'stat.aether' })
 defineStat({ id: 'sub.depth', base: 1, nameKey: 'stat.subDepth' })
+defineStat({ id: 'sub.economicDepth', base: 1, nameKey: 'stat.subEconomicDepth' })
+defineStat({ id: 'sub.full', base: 0 })
+defineStat({ id: 'sub.cycles', base: 0 })
+defineStat({ id: 'amp.follow', base: 0 })
 defineStat({ id: 'keep.skyII', base: 0 })
 
 // ── Ward tier III ───────────────────────────────────────────────

@@ -20,21 +20,22 @@ export const unitTotal = (f: Flow, env: NodeEnv): FlowAmount => plus(ELEMENTS.re
   env.aetherUnit ? compact(env.aetherUnit.mul(f.aether).div(env.unit)) : times(f.aether, env.inv))
 
 /** Generator rate: per-element P × logarithmic four-element resonance × economy multipliers. */
-export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> }): Flow {
+export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> & Pick<NonNullable<NodeEnv['analysis']>, 'economy'> }): Flow {
   const a = env.analysis
   const out = zeroFlow()
   if (!a || a.kind !== 'generator') return out
   // Resonance reads the geometric total: the ring inscription stays a flat, capped multiplier.
-  const boost = 1 + Math.max(0, env.k - 1) * Math.log2(1 + a.geometricFour / 10)
+  const boost = new Decimal(a.economy?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, env.k - 1)).add(1)
   const g = env.stats.getD('output.mul')
   const ley = env.ley ?? 1
   for (const e of ELEMENTS) {
-    if (e === 'aether' || !(a.output[e] > 0)) continue
+    const value = new Decimal(a.economy?.output[e] ?? a.output[e])
+    if (e === 'aether' || !value.gt(0)) continue
     // output.mul × element mul, expressed in flow units (exact for any magnitude).
-    out[e] = times(a.output[e] * boost * ley, compact(g.mul(env.stats.getD(`${e}.mul`)).div(env.unit)))
+    out[e] = compact(value.mul(boost).mul(ley).mul(g).mul(env.stats.getD(`${e}.mul`)).div(env.unit))
   }
   // Aether keeps its own economy (raw units): pentagon geometry × aether multipliers only.
-  out.aether = compact(env.stats.getD('aether.mul').div(env.aetherUnit ?? 1).mul(a.output.aether * ley))
+  out.aether = compact(env.stats.getD('aether.mul').mul(a.economy?.output.aether ?? a.output.aether).mul(ley).div(env.aetherUnit ?? 1))
   return out
 }
 
@@ -64,7 +65,7 @@ defineNodeType({
     if (a.kind === 'amplifier') return [{ id: 'in', dir: 'in' }, ...(node.cfg?.separate === 1
       ? ELEMENTS.map(e => ({ id: e, dir: 'out' as const, element: e }))
       : [{ id: 'out', dir: 'out' as const }])]
-    return ELEMENTS.filter(e => a.output[e] > 0).map(e => ({ id: e, dir: 'out' as const, element: e as ElementId }))
+    return ELEMENTS.filter(e => new Decimal(a.economy?.output[e] ?? a.output[e]).gt(0)).map(e => ({ id: e, dir: 'out' as const, element: e as ElementId }))
   },
   solve(node, input, env): NodeSolveResult {
     const a = env.analysis
@@ -72,7 +73,7 @@ defineNodeType({
     if (a.kind === 'generator') {
       const r = generatorRates(env)
       const out: Record<string, Flow> = {}
-      for (const e of ELEMENTS) if (a.output[e] > 0) out[e] = { ...zeroFlow(), [e]: r[e] }
+      for (const e of ELEMENTS) if (new Decimal(a.economy?.output[e] ?? a.output[e]).gt(0)) out[e] = { ...zeroFlow(), [e]: r[e] }
       return { out, produce: {}, info: { total: unitTotal(r, env) } }
     }
     const inF = sumInputs(input)
@@ -84,8 +85,13 @@ defineNodeType({
     // One shared Decimal budget also works when the independent aether scale is
     // hundreds of orders below the four-element scale.
     const factor = raw.gt(0) ? compact(capacity.div(raw).min(1).mul(m - 1).add(1)) : 1
-    const amplified = scaleFlow(inF, factor)
-    const outTot = times(tot, factor)
+    const follow = env.stats.get('amp.follow')
+    const amplified = follow > 0 ? Object.fromEntries(ELEMENTS.map(e => {
+      const unit = e === 'aether' ? env.aetherUnit ?? new Decimal(1) : env.unit
+      const input = unit.mul(inF[e])
+      return [e, compact(input.add(input.min(capacity.add(input.mul(follow))).mul(m - 1)).div(unit))]
+    })) as Flow : scaleFlow(inF, factor)
+    const outTot = unitTotal(amplified, env)
     const out = node.cfg?.separate === 1
       ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: amplified[e] }]))
       : { out: amplified }

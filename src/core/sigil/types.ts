@@ -227,6 +227,8 @@ export interface AnalyzeContext {
   tune(key: string, fallback: number): number
   /** Ring inscription limits; absent while the inscription is locked. */
   ins?: InscriptionContext
+  /** Economic passes charge reference rings locally; certification keeps its fixed legacy load. */
+  localSubLoad?: boolean
 }
 
 export interface RuleHit {

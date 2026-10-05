@@ -5,6 +5,7 @@ import type { DecimalSource } from '../math/format'
 import type { CostCurve } from './cost'
 import type { ProgressGoal } from './goals'
 import type { SupplyPlan } from './supply'
+import type { SigilEconomy } from '../sigil/economy'
 import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph/types'
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
@@ -284,7 +285,7 @@ export interface NodeEnv {
   /** Stable unlocked merger channels; connected legacy channels remain addressable. */
   routingElements?: ElementId[]
   /** Exact settled geometry needed by delivery; recognition uses full analysis separately. */
-  analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour' | 'm' | 'T'>
+  analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour' | 'm' | 'T'> & { economy?: SigilEconomy }
   /** Resonance exponent k. */
   k: number
   /** Ley-map multiplier for generator output (chapter V). */

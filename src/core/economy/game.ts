@@ -7,6 +7,7 @@ import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats
 import { analyze, recognizeNamed } from '../sigil/analyze'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
+import { EconomicSigils, type ProductionShape } from '../sigil/economy'
 import { remapDocument, validateDesignPackage, type DesignPackage } from '../save/designPackage'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
@@ -348,19 +349,31 @@ export class Game {
    * after production is settled; discovery and work checks use full analysis. */
   private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
   private productionShapeBytes = 0
-  productionShape(designId: string): (Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour' | 'm' | 'T'> & { quality: number }) | undefined {
+  private economicSigils?: { key: string; engine: EconomicSigils }
+  economicSubDepth(): number { return Math.max(this.stats.get('sub.depth'), this.stats.get('sub.economicDepth')) }
+  productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
-    const key = this.savedAnalysisKey(designId)!, cached = this.productionShapes.get(designId)
+    const geometricKey = this.savedAnalysisKey(designId)!
+    const full = this.stats.get('sub.full') >= 1, depth = this.economicSubDepth(), cycles = this.stats.get('sub.cycles') >= 1
+    const key = `${geometricKey}|${full}|${depth}|${cycles}`, cached = this.productionShapes.get(designId)
     if (cached?.key === key) {
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
     }
     if (cached) { this.productionShapes.delete(designId); this.productionShapeBytes -= cached.bytes }
     const geometric = this.cache.get(designId)
-    const a = geometric?.key === key ? geometric.a
+    const a = geometric?.key === geometricKey ? geometric.a
       : analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
-    if (geometric?.key !== key) this.keepAnalysis(designId, key, a, false)
-    const shape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, m: a.m, T: a.T, quality: designP(a) }, bytes = key.length * 2 + 512
+    if (geometric?.key !== geometricKey) this.keepAnalysis(designId, geometricKey, a, false)
+    const shape: ProductionShape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, m: a.m, T: a.T, quality: designP(a) }
+    if (full) {
+      const context = `${this.geometryContextKey()}|${this.designsKey()}|${depth}|${cycles}`
+      if (this.economicSigils?.key !== context) this.economicSigils = { key: context,
+        engine: new EconomicSigils(this.state.designs, this.ctx(), depth, cycles) }
+      const result = this.economicSigils.engine.evaluate(designId)
+      if (result) { shape.kind = result.analysis.kind; shape.m = result.analysis.m; shape.T = result.analysis.T; shape.economy = result.economy }
+    }
+    const bytes = key.length * 2 + 1024
     this.productionShapes.set(designId, { key, shape, bytes }); this.productionShapeBytes += bytes
     while (this.productionShapes.size > 1 && (this.productionShapes.size > 4096 || this.productionShapeBytes > 32 * 1024 * 1024)) {
       const oldest = this.productionShapes.keys().next().value!, row = this.productionShapes.get(oldest)!
