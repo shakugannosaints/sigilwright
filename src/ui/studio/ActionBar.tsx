@@ -11,6 +11,7 @@ import { Tip } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
 import { designRate } from './metrics'
 import { useUI } from '../store'
+import { useDismiss } from '../kit/useDismiss'
 import { fmt } from '../../core/math/format'
 import { useDocumentAnalysis } from './useDocumentAnalysis'
 import { actionKey, availableConstructs, CONSTRUCT_VARIANTS as VARIANTS, constructSelection as applyAll, EDIT_ACTIONS, runEditAction } from './actions'
@@ -30,6 +31,7 @@ function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc
 export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
   const st = useEditorState()
   const [open, setOpen] = useState<string | null>(null)
+  const dismiss = useDismiss(open !== null, () => { setOpen(null); st.set({ preview: undefined }) }, null)
   const { doc, selection } = st
   const shapes = doc.shapes.filter(s => selection.includes(s.id))
   if (!shapes.length) return null
@@ -56,7 +58,7 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
   }
 
   return (
-    <div className="action-bar panel" onPointerLeave={e => { clear(); if (e.pointerType !== 'touch') setOpen(null) }}>
+    <div ref={dismiss.ref} className="action-bar panel" onPointerLeave={clear}>
       {EDIT_ACTIONS.filter(a => a.id === 'flipX' || a.id === 'flipY').map(a => <Tip key={a.id} content={<>{t(a.label)} <span className="kbd">{a.key}</span></>}>
         <button className="ab-btn" aria-label={t(a.label)} onClick={() => runEditAction(a.id)}><Icon name="mirror" /></button>
       </Tip>)}

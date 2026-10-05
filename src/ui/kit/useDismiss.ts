@@ -4,8 +4,9 @@ import { useEffect, useRef } from 'react'
  * Shared popover dismissal: outside press or Escape closes at once; leaving the
  * popover closes after a grace period, cancelled when the pointer comes back —
  * so a slow cursor can cross the gap between a trigger and its popover.
+ * Pass null for click-open menus that stay open until selection or explicit dismissal.
  */
-export function useDismiss<T extends HTMLElement = HTMLDivElement>(open: boolean, close: () => void, leaveMs = 450) {
+export function useDismiss<T extends HTMLElement = HTMLDivElement>(open: boolean, close: () => void, leaveMs: number | null = 450) {
   const ref = useRef<T>(null)
   const timer = useRef<number | undefined>(undefined)
   const closeRef = useRef(close)
@@ -23,6 +24,6 @@ export function useDismiss<T extends HTMLElement = HTMLDivElement>(open: boolean
     ref,
     onPointerEnter: clear,
     // A lifted finger also "leaves"; touch popovers close by an outside tap instead.
-    onPointerLeave: (e?: { pointerType?: string }) => { if (!open || e?.pointerType === 'touch') return; clear(); timer.current = window.setTimeout(() => closeRef.current(), leaveMs) },
+    onPointerLeave: (e?: { pointerType?: string }) => { if (!open || leaveMs === null || e?.pointerType === 'touch') return; clear(); timer.current = window.setTimeout(() => closeRef.current(), leaveMs) },
   }
 }

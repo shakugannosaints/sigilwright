@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>工具栏菜单跨空隙回归</title></head><body><div id="root"></div>
+<script>
+const toolbarStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: { getItem: key => toolbarStorage.get(key) ?? null, setItem: (key, value) => toolbarStorage.set(key, value), removeItem: key => toolbarStorage.delete(key) } });
+</script><script type="module" src="./toolbar-popovers.tsx"></script></body></html>

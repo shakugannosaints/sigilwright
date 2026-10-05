@@ -92,13 +92,13 @@ function toolTip(p: Prim) {
 export function Toolbar() {
   const st = useEditorState()
   const [pop, setPop] = useState<null | string>(null)
-  const popDis = useDismiss(pop !== null, () => setPop(null))
+  const popDis = useDismiss(pop !== null, () => setPop(null), null)
   const [stage, setStage] = useState({ w: 10000, h: 10000 })
   const scale = useUI(s => s.settings.uiScale)
   // Desktop: a vertical rail along the left edge. Phone: one row along the bottom edge.
   const mobile = useDevice(d => d.mobile)
   const avail = mobile ? (stage.w - 16) / scale : (stage.h - 28) / scale
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = popDis.ref
   useEffect(() => {
     const stage = ref.current?.parentElement
     if (!stage) return
@@ -121,7 +121,7 @@ export function Toolbar() {
       popup.style.setProperty('--tool-pop-left', `${(rail.getBoundingClientRect().right - anchor.getBoundingClientRect().left) / zoom + 8}px`)
     }
   }, [pop, lanes, mobile, scale])
-  const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
+  const pick = (tool: string) => { st.setTool(tool); setPop(null); sfx('tap') }
   // Name + hotkey of the active tool, shown briefly beside its button after each change.
   const [now, setNow] = useState<{ top: number; n: number } | null>(null)
   const first = useRef(true)
@@ -166,7 +166,7 @@ export function Toolbar() {
             <div className="tool-pop-row">
               {g.prims.map(p => (
                 <Tip key={p.id} content={toolTip(p)}>
-                  <button data-tool={p.id} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (!hasVariants(p.id)) setPop(null) }}>
+                  <button data-tool={p.id} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); setPop(hasVariants(p.id) ? `g:${g.id}` : null) }}>
                     <Icon name={p.icon} />
                     <VariantBadge id={p.id} />
                   </button>
