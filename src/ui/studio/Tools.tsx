@@ -113,7 +113,7 @@ export function Toolbar() {
   for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
   // Adaptive layout: flat while everything fits; collapse the largest groups first.
-  const fixed = 1 + (symOn ? 1 : 0) + 2
+  const fixed = 2 + (symOn ? 1 : 0) + 2
   const height = (slots: number) => PAD + slots * (mobile ? TOOL_M : TOOL) + 2 * SEP
   const collapsed = new Set<string>()
   let slots = fixed + groups.reduce((n, g) => n + g.prims.length, 0)
@@ -185,11 +185,14 @@ export function Toolbar() {
     <div ref={ref} className="studio-tools panel" data-guide="toolbar" onPointerEnter={popDis.onPointerEnter} onPointerLeave={popDis.onPointerLeave}>
       {now && !pop && (
         <div key={now.n} className="tool-now" style={{ top: now.top }}>
-          {nowPrim ? toolTip(nowPrim) : <>{t('studio.tool.select')} <span className="kbd">V</span></>}
+          {nowPrim ? toolTip(nowPrim) : st.tool === 'rotate' ? t('studio.tool.rotate') : <>{t('studio.tool.select')} <span className="kbd">V</span></>}
         </div>
       )}
-      <Tip content={<>{t('studio.tool.select')} <span className="kbd">V</span></>}>
+      <Tip content={<>{t('studio.tool.select')} <span className="kbd">V</span> · {t('studio.selection.modes')}</>}>
         <button data-tool="select" data-guide="tool-select" className={`tool ${st.tool === 'select' ? 'on' : ''}`} onClick={() => pick('select')}><Icon name="select" /></button>
+      </Tip>
+      <Tip content={t('studio.tool.rotate')}>
+        <button data-tool="rotate" className={`tool ${st.tool === 'rotate' ? 'on' : ''}`} onClick={() => pick('rotate')}><Icon name="rotate" /></button>
       </Tip>
       <span className="tool-sep" />
       {groups.map(g => (collapsed.has(g.id) ? groupTool(g) : g.prims.map(flatTool)))}

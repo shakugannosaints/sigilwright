@@ -2,7 +2,8 @@ import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
-import { cloneDoc, sameDoc, shareDoc } from '../../core/sigil/ops'
+import { cloneDoc, sameDoc, shareDoc, shapesFrame } from '../../core/sigil/ops'
+import type { V2 } from '../../core/math/vec'
 import { game, onGameReplaced, saveNow } from '../runtime'
 import { t } from '../../i18n'
 import { guideFact } from '../guide/facts'
@@ -24,6 +25,13 @@ interface StudioState {
   redo: SigilDoc[]
   selection: string[]
   tool: string
+  rotationPhase: 'select' | 'center' | 'turn'
+  rotationCenter?: V2
+  rotationCandidate?: V2
+  confirmRotation(): void
+  chooseRotationCenter(): void
+  resetRotationCenter(): void
+  backRotation(): void
   starVariant: { n: number; k: number }
   /** Per-tool variant for curve primitives (rose petals, cycloid cusps, spiral turns / winding). */
   curveVariant: Record<string, Record<string, number>>
@@ -106,6 +114,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   redo: [],
   selection: [],
   tool: 'tri',
+  rotationPhase: 'select',
   starVariant: { n: 5, k: 2 },
   curveVariant: { rose: { n: 6 }, cycloid: { n: 3 }, spiral: { q: 6, w: 1 } },
   subDid: 0,
@@ -130,7 +139,7 @@ export const useStudio = create<StudioState>((set, get) => ({
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
       undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
-      tool: d ? 'select' : 'tri',
+      tool: d ? 'select' : 'tri', rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
     })
     if (!opts.resume) saveDraftNow()
   },
@@ -172,7 +181,32 @@ export const useStudio = create<StudioState>((set, get) => ({
     saveDraftNow()
   },
   select(ids) { set({ selection: ids }) },
-  setTool(tool) { set({ tool, preview: undefined, ...(tool !== 'select' ? { selection: [] } : {}) }) },
+  setTool(tool) {
+    const s = get()
+    set({ tool, preview: undefined, showLabels: false, rotationCandidate: undefined,
+      ...(tool === 'rotate' ? { rotationPhase: s.selection.length ? 'turn' : 'select', rotationCenter: s.rotationCenter ?? shapesFrame(s.doc, s.selection, 1e-6)?.c }
+        : tool !== 'select' ? { selection: [] } : {}) })
+  },
+  confirmRotation() {
+    const s = get()
+    if (s.tool !== 'rotate' || !s.selection.length) return
+    if (s.rotationPhase === 'center' && !s.rotationCandidate) return
+    set({ rotationPhase: 'turn', rotationCenter: s.rotationPhase === 'center' ? s.rotationCandidate : s.rotationCenter ?? shapesFrame(s.doc, s.selection, 1e-6)?.c, rotationCandidate: undefined })
+  },
+  chooseRotationCenter() {
+    if (!get().selection.length || get().rotationPhase === 'select') return
+    set({ rotationPhase: 'center', rotationCandidate: undefined })
+  },
+  resetRotationCenter() {
+    const s = get()
+    set({ rotationCenter: shapesFrame(s.doc, s.selection, 1e-6)?.c, rotationCandidate: undefined, rotationPhase: s.selection.length ? 'turn' : 'select' })
+  },
+  backRotation() {
+    const s = get()
+    if (s.rotationPhase === 'center') set({ rotationPhase: 'turn', rotationCandidate: undefined })
+    else if (s.rotationPhase === 'turn') set({ rotationPhase: 'select' })
+    else s.setTool('select')
+  },
   set(p) {
     if (!studioLoaded && ('name' in p || 'doc' in p || 'trial' in p)) get().load(undefined, { resume: true })
     const before = get()
@@ -200,6 +234,10 @@ export function useEditorState() {
 // Mirror only persisted content, not selection, previews, tool state, or undo history.
 // Live gestures update this snapshot in memory; commits flush once at the end of the operation.
 const offDraft = useStudio.subscribe((s, prev) => {
+  // A new selection invalidates its pivot; commits with the same ids keep it.
+  if (s.selection !== prev.selection && s.selection.join('|') !== prev.selection.join('|')) {
+    useStudio.setState({ rotationCenter: undefined, rotationCandidate: undefined, rotationPhase: 'select' })
+  }
   if (!studioLoaded || !draftChanged(s, prev)) return
   game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial }
 })

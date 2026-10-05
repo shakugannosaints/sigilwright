@@ -27,12 +27,14 @@ import { t } from '../../i18n'
 import { game } from '../runtime'
 import { guideFact } from '../guide/facts'
 import { editingText } from './actions'
+import { combineSelection, selectionMode, type SelectionMode } from './selection'
+import { RotationControls } from './RotationControls'
 
 type Gesture =
   | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
   | { kind: 'move'; start: V2; ids: string[]; base: SigilDoc; moved: boolean; idx: SnapIndex; keys: V2[]; hit?: { key: number; snap: Snap } }
   | { kind: 'handle'; id: string; handle: string; base: SigilDoc; from: { p: Params; at: V2 }; origin: V2; radial?: { center: V2; tangent: boolean }; idx: SnapIndex; last?: Snap }
-  | { kind: 'marquee'; a: V2; b: V2; add: boolean }
+  | { kind: 'marquee'; a: V2; b: V2; mode: SelectionMode; selection: string[] }
   | { kind: 'pan'; sx: number; sy: number; px: number; py: number; moved: boolean }
   | { kind: 'xform'; mode: 'scale' | 'turn'; ids: string[]; base: SigilDoc; c: V2; from: V2; label?: string; f?: number; a?: number; scDeg: number; tnDeg: number }
 
@@ -211,7 +213,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return out.sort((a, b) => a.d - b.d).map(x => x.id)
   }
   const handlesFor = () => {
-    if (selection.length !== 1) return []
+    if (tool !== 'select' || selection.length !== 1) return []
     const s = doc.shapes.find(x => x.id === selection[0])
     if (!s) return []
     return R.primitives.must(s.prim).handles(s.p).map(h => ({ ...h, shape: s }))
@@ -316,13 +318,25 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       g.current = ng; setGesture(ng); return
     }
     if (e.button !== 0) return
-    if (tool !== 'select') {
+    if (tool === 'rotate' && st.rotationPhase === 'center') {
+      const sn = snapAt(w, { prev: cursor?.snap }); feel(sn)
+      st.set({ rotationCandidate: sn.p }); return
+    }
+    if (tool === 'rotate' && st.rotationPhase === 'turn') {
+      const c = st.rotationCenter
+      if (!c || !selection.length || dist(w, c) < px(8)) return
+      st.snapshot()
+      const ng: Gesture = { kind: 'xform', mode: 'turn', ids: selection, base: doc, c, from: w, scDeg: 0, tnDeg: 90 }
+      g.current = ng; setGesture(ng); return
+    }
+    if (tool !== 'select' && tool !== 'rotate') {
       const a = snapAt(w, { prev: cursor?.snap })
       const ng: Gesture = { kind: 'draw', a, b: a, moved: false }
       g.current = ng; setGesture(ng); return
     }
     // Whole-selection transform knobs
-    const xf = xfFrame()
+    const mode = selectionMode(e)
+    const xf = mode === 'replace' ? xfFrame() : null
     if (xf) {
       const mode = dist(w, xf.scale) <= px(HANDLE_PX * tk.current) ? 'scale' : dist(w, xf.turn) <= px(HANDLE_PX * tk.current) ? 'turn' : null
       if (mode) {
@@ -332,7 +346,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       }
     }
     // Handles first
-    for (const h of handlesFor()) {
+    for (const h of mode === 'replace' ? handlesFor() : []) {
       if (dist(w, h.p) <= px(HANDLE_PX * tk.current)) {
         st.snapshot()
         const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
@@ -346,7 +360,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     // Clicking the same spot again steps through overlapping shapes.
     const lc = lastClick.current
     const all = hitAll(w)
-    if (hit && !e.shiftKey && all.length > 1 && lc && Math.hypot(e.clientX - lc.x, e.clientY - lc.y) < 4 && selection.length === 1 && all.includes(selection[0])) {
+    if (hit && mode === 'replace' && all.length > 1 && lc && Math.hypot(e.clientX - lc.x, e.clientY - lc.y) < 4 && selection.length === 1 && all.includes(selection[0])) {
       const i = (all.indexOf(selection[0]) + 1) % all.length
       hit = all[i]
       setPickInfo({ text: `${i + 1}/${all.length}`, x: e.clientX, y: e.clientY, n: Date.now() })
@@ -355,13 +369,14 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       return
     }
     lastClick.current = { x: e.clientX, y: e.clientY }
-    if (hit && all.length > 1 && !e.shiftKey && !selection.includes(hit)) setPickInfo({ text: `1/${all.length}`, x: e.clientX, y: e.clientY, n: Date.now() })
+    if (hit && all.length > 1 && mode === 'replace' && !selection.includes(hit)) setPickInfo({ text: `1/${all.length}`, x: e.clientX, y: e.clientY, n: Date.now() })
     if (hit) {
       let sel = selection
-      if (e.shiftKey) sel = selection.includes(hit) ? selection.filter(x => x !== hit) : [...selection, hit]
+      if (mode !== 'replace') sel = combineSelection(selection, [hit], mode)
       else if (!selection.includes(hit)) sel = [hit]
       st.select(sel)
       sfx('select')
+      if (mode !== 'replace' || tool === 'rotate') return
       st.snapshot()
       const keys: V2[] = []
       for (const id of sel) {
@@ -372,7 +387,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       const ng: Gesture = { kind: 'move', start: w, ids: sel, base: doc, moved: false, idx: buildSnapIndex(doc, new Set(sel), geoms), keys }
       g.current = ng; setGesture(ng); return
     }
-    const ng: Gesture = { kind: 'marquee', a: w, b: w, add: e.shiftKey }
+    const ng: Gesture = { kind: 'marquee', a: w, b: w, mode, selection }
     g.current = ng; setGesture(ng)
   }
 
@@ -384,7 +399,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     const w = toWorld(e.clientX, e.clientY)
     const cur = g.current
     if (!cur) {
-      if (tool !== 'select') { const sn = snapAt(w, { prev: cursor?.snap }); feel(sn); setCursor({ world: w, snap: sn }) }
+      if (tool !== 'select' && (tool !== 'rotate' || st.rotationPhase === 'center')) { const sn = snapAt(w, { prev: cursor?.snap }); feel(sn); setCursor({ world: w, snap: sn }) }
       else {
         setCursor({ world: w })
         const hs = hitShape(w)
@@ -491,13 +506,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     } else if (cur.kind === 'marquee') {
       const x0 = Math.min(cur.a.x, cur.b.x), x1 = Math.max(cur.a.x, cur.b.x)
       const y0 = Math.min(cur.a.y, cur.b.y), y1 = Math.max(cur.a.y, cur.b.y)
-      if (x1 - x0 < px(3) && y1 - y0 < px(3)) { if (!cur.add) st.select([]); return }
+      if (x1 - x0 < px(3) && y1 - y0 < px(3)) { if (cur.mode === 'replace') st.select([]); return }
       const inside = (p: V2) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1
       const ids = geoms.filter(({ g: geom }) => {
         const pts = geom.vertices.length ? geom.vertices : geom.center ? [geom.center] : []
         return pts.length > 0 && pts.every(inside)
       }).map(x => x.s.id)
-      st.select(cur.add ? [...new Set([...selection, ...ids])] : ids)
+      st.select(combineSelection(cur.selection, ids, cur.mode))
     }
   }
 
@@ -540,7 +555,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     drawPreview = { curves: geom.curves, label, at: b ?? undefined }
   }
 
-  const hoverDraw = !gesture && tool !== 'select' && cursor?.snap
+  const hoverDraw = !gesture && tool !== 'select' && (tool !== 'rotate' || st.rotationPhase === 'center') && cursor?.snap
   const ghostShapes = preview ? preview.doc.shapes.filter(s => preview.ids.includes(s.id)) : []
   const firstTime = doc.shapes.length === 0 && game.state.designOrder.length === 0
   const handles = handlesFor()
@@ -596,7 +611,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             </g>
           )}
           {/* symmetry brush guides */}
-          {st.symN > 1 && tool !== 'select' && (
+          {st.symN > 1 && tool !== 'select' && tool !== 'rotate' && (
             <g stroke="var(--ley)" strokeOpacity={0.14} strokeDasharray="4 6" strokeWidth={sw}>
               {Array.from({ length: st.symN }, (_, i) => {
                 const a = Math.PI / 2 + (i * 2 * Math.PI) / st.symN
@@ -688,6 +703,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
               </g>
             )
           })()}
+          {tool === 'rotate' && (st.rotationCandidate ?? st.rotationCenter) && (() => {
+            const c = toScreen((st.rotationCandidate ?? st.rotationCenter)!)
+            return <g data-rotation-center className="rotation-pivot" pointerEvents="none">
+              <circle cx={c.x} cy={c.y} r={7} /><path d={`M${c.x - 12},${c.y}h24M${c.x},${c.y - 12}v24`} />
+              {gesture?.kind === 'xform' && gesture.label && <text x={c.x + 15} y={c.y - 14} className="dim-label">{gesture.label}</text>}
+            </g>
+          })()}
           {handles.map(h => {
             const q = toScreen(h.p)
             if (h.kind === 'move') return <circle key={h.id} cx={q.x} cy={q.y} r={4} className="handle" />
@@ -740,18 +762,19 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       </svg>
   ), [doc.shapes, analysis, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, hoverShape, showLabels, st.snap, st.symN, st.designId,
-    st.starVariant, st.curveVariant, st.subDid, reveal, reduceMotion, cursor, gesture, firstTime, snapKey])
+    st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey])
 
   return (
     <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>
       {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
       {drawing}
+      {tool === 'rotate' && <RotationControls />}
       {doc.ins?.text && <svg className="studio-inscription-layer" data-studio-layer="inscription" width={size.w} height={size.h} aria-hidden="true">
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`}><InscriptionRing spec={doc.ins} counted={inscriptionAnalysis.ins?.counted ?? 0} rite={st.insRite} stroke={1.1} /></g>
       </svg>}
       {cursor && (
         <div className="coord-readout mono">
-          {tool !== 'select' && (st.guideMode || shiftGuide) && <span>{t('studio.tool.guideMode')} · </span>}
+          {tool !== 'select' && tool !== 'rotate' && (st.guideMode || shiftGuide) && <span>{t('studio.tool.guideMode')} · </span>}
           x {cursor.world.x.toFixed(3)}  y {cursor.world.y.toFixed(3)}  r {Math.hypot(cursor.world.x, cursor.world.y).toFixed(3)}
         </div>
       )}

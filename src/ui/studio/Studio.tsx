@@ -251,6 +251,8 @@ export function Studio() {
       if (s.commandMenu) return
       const ctrl = e.ctrlKey || e.metaKey
       const k = e.key.toLowerCase()
+      if (s.tool === 'rotate' && e.key === 'Enter') { e.preventDefault(); finishRepeat(); s.confirmRotation(); return }
+      if (s.tool === 'rotate' && e.key === 'Escape') { e.preventDefault(); finishRepeat(); s.backRotation(); return }
       const edit = editActionFor(e)
       if (edit) {
         e.preventDefault()
@@ -282,7 +284,7 @@ export function Studio() {
       if (e.altKey && e.key !== 'Alt') return
       if (e.key === 'Delete' || e.key === 'Backspace') { if (s.selection.length) { s.commit(deleteShapes(s.doc, s.selection), []); sfx('delete') } return }
       if (e.key === 'Escape') { if (s.preview) s.set({ preview: undefined }); else if (s.selection.length) s.select([]); else s.setTool('select'); return }
-      if (e.key === 'Alt') { e.preventDefault(); s.set({ showLabels: true }); return }
+      if (e.key === 'Alt') { e.preventDefault(); s.set({ showLabels: s.tool !== 'select' && !(s.tool === 'rotate' && s.rotationPhase === 'select') }); return }
       if (k === 'v') { s.setTool('select'); return }
       if (k === 'f') { e.preventDefault(); if (e.shiftKey) s.set({ fitSelection: s.fitSelection + 1 }); else setFitTick(x => x + 1); return }
       if (k === 'k' || k === 'm') { e.preventDefault(); if (!e.repeat) s.set({ commandMenu: k === 'm' ? 'mirror' : 'all' }); return }
@@ -351,9 +353,9 @@ export function Studio() {
           <div className="studio-stage">
             <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} />
             <Toolbar />
-            <ActionBar analysis={analysis} />
+            {st.tool !== 'rotate' && <ActionBar analysis={analysis} />}
             <ConstructionMenu />
-            <PropsPanel />
+            {st.tool !== 'rotate' && <PropsPanel />}
             <CommandBar onAction={onAction} />
           </div>
         </div>

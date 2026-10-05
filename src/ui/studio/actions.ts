@@ -66,6 +66,8 @@ export function finishLiveEdit() {
 
 export function runEditAction(action: EditAction, fine = false, live = false) {
   const st = useStudio.getState()
+  const turning = action === 'turnLeft' || action === 'turnRight'
+  if (turning && st.tool === 'rotate' && st.rotationPhase !== 'turn') return
   if (action === 'guideMode') { st.set({ guideMode: !st.guideMode }); sfx('toggle'); return }
   if (action === 'snap') { st.set({ snap: !st.snap }); sfx('toggle'); return }
   if (action === 'labels') { st.set({ labelsPinned: !st.labelsPinned }); return }
@@ -76,12 +78,12 @@ export function runEditAction(action: EditAction, fine = false, live = false) {
   }
   const transforming = ['flipX', 'flipY', 'turnLeft', 'turnRight', 'scaleDown', 'scaleUp'].includes(action)
   const ids = st.selection.join('|')
-  const c = transforming ? transformPivot?.doc === st.doc && transformPivot.ids === ids ? transformPivot.c : shapesFrame(st.doc, st.selection, 1e-6)?.c : undefined
+  const c = turning && st.tool === 'rotate' ? st.rotationCenter : transforming ? transformPivot?.doc === st.doc && transformPivot.ids === ids ? transformPivot.c : shapesFrame(st.doc, st.selection, 1e-6)?.c : undefined
   const doc = editDocument(st.doc, st.selection, action, fine, c)
   if (doc === st.doc) return
   if (live) st.live(doc, true)
   else st.commit(doc, st.selection.filter(id => doc.shapes.some(s => s.id === id)))
-  transformPivot = transforming && c ? { doc: useStudio.getState().doc, ids, c } : undefined
+  transformPivot = transforming && c && st.tool !== 'rotate' ? { doc: useStudio.getState().doc, ids, c } : undefined
 }
 
 export interface ConstructVariant { key: string; label: string; icon?: string; opts: Params; unlock?: () => boolean }

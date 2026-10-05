@@ -18,6 +18,14 @@
 .studio-body { flex: 1; display: flex; min-height: 0; }
 .studio-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; }
 .studio-canvas { position: absolute; inset: 0; }
+.rotation-controls { position: absolute; z-index: 5; left: 72px; top: 64px; max-width: calc(100% - 100px); padding: 10px 12px; display: grid; gap: 8px; font-size: 12px; }
+.rotation-controls small { color: var(--text-deco); }
+.rotation-controls button { padding: 6px 10px; }
+.rotation-controls summary { cursor: pointer; }
+.rotation-controls details button { margin: 8px 6px 0 0; }
+.rotation-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.rotation-pivot { stroke: var(--gold); fill: none; stroke-width: 1.5; }
+.is-mobile .rotation-controls { left: 12px; max-width: calc(100% - 24px); }
 .studio-canvas svg { display: block; touch-action: none; }
 .studio-inscription-layer { position: absolute; inset: 0; pointer-events: none; }
 .dm-item { display: flex; align-items: center; min-width: 0; }
