@@ -201,6 +201,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
         {bulk && bulk.levels > 1 && <div className="cx-req dim">{t('codex.bulk.cost', { n: bulk.levels })} <Cost cost={bulk.cost} /></div>}
         {!maxed && !ready && Object.keys(r.requiresLevels ?? {}).length > 0 && <div className="cx-req dim">阶段工程：{Object.entries(r.requiresLevels ?? {}).map(([id, level]) => `${t(R.research.must(id).nameKey)} ${level}级`).join('、')}</div>}
         {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
+        {!maxed && r.requiresFlag && !game.state.flags[r.requiresFlag] && <div className="cx-req dim">{t(`research.flag.${r.requiresFlag}`)}</div>}
       </div>
       <div className="cx-d-foot">
         {maxed ? <span className="chip gold"><Icon name="check" size={12} />{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span> : (

@@ -3,6 +3,59 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  v5: {
+    prestige: { dustDiv: 1e7, dustThreshold: 1e9, firstDustThreshold: 8e9, crownDiv: 1e6, sealDiv: 1e12 },
+    subResearch: [
+      { id: 'r.sub.bandwidth', tier: 3, requires: ['r.sub'], flag: 'ability.subSource' },
+      { id: 'r.sub.depth2', tier: 3, requires: ['r.sub.bandwidth'], flag: 'ability.subSource' },
+      { id: 'r.sub.curve', tier: 4, requires: ['r.sub.depth2', 'r.arc'], flag: 'ability.subCurve' },
+      { id: 'r.sub.depth3', tier: 4, requires: ['r.sub.curve'], flag: 'ability.subCurve' },
+      { id: 'r.sub.cycle', tier: 4, requires: ['r.sub.depth3'], flag: 'ability.subThree' },
+      { id: 'r.sub.follow', tier: 4, requires: ['r.sub.curve'], flag: '' },
+      { id: 'r.sub.flux', tier: 5, requires: ['r.sub.cycle', 'r.ley2'], flag: 'ability.subLens' },
+      { id: 'r.sub.full', tier: 5, requires: ['r.sub.flux'], flag: 'ability.subLens' },
+      { id: 'r.sub.depth5', tier: 5, requires: ['r.sub.full'], flag: '' },
+    ],
+    // Fixed first-pass material bills; the audit records actual ordinary and
+    // extreme delivery separately. No runtime price depends on a player's rate.
+    researchCosts: {
+      "r.sub.bandwidth": {"aether":"1.33e29"},
+      "r.ins": {"insight":"1.87e34"},
+      "r.ins.layout": {"insight":"2.35e34"},
+      "r.sub.depth2": {"aether":"2.73e29"},
+      "r.ins2": {"insight":"2.35e36"},
+      "r.ins.free": {"insight":"2.97e36"},
+      "r.ins3": {"insight":"2.97e36"},
+      "r.symcap3": {"insight":"3.56e36"},
+      "r.arc": {"insight":"4.75e42"},
+      "r.sub.curve": {"aether":"9.24e35"},
+      "r.sub.depth3": {"aether":"8.27e40"},
+      "r.ins4": {"insight":"1.2e71"},
+      "r.rose": {"insight":"1.65e71"},
+      "r.cycloid": {"insight":"1.91e71"},
+      "r.spiral": {"insight":"2.22e71"},
+      "r.sub.cycle": {"seal":"3.00","insight":"3.42e71"},
+      "r.ley": {"insight":"8.01e85"},
+      "r.ley2": {"insight":"1.26e86"},
+      "r.sub.flux": {"insight":"9.45e89"},
+      "r.sub.full": {"seal":"6.00","aether":"1.21e63"},
+      "r.sub.depth5": {"aether":"2.62e64"},
+      "r.itri": {"insight":"1.28e112"},
+      "r.pent": {"insight":"5e10"},
+      "r.sub": {"insight":"2e11","aether":20},
+      "r.sub.follow": {"crown":"1e8"},
+    } as Record<string, Record<string, number | string>>,
+    commissions: [
+      {"insight":"1.11e113"},
+      {"aether":"2.69e77"},
+      {"insight":"4.74e128"},
+      {"aether":"1.31e83"},
+      {"insight":"2.37e136"},
+      {"aether":"1.42e88"},
+      {"insight":"2.43e158"},
+    ] as Record<string, number | string>[],
+    lineCost: 1, lineGrowth: 2, lensCost: 4,
+  },
   v4: {
     // Experimental fixed candidate. Move this research ID to test a later full-transfer unlock.
     fullTransferResearch: 'r.sub', amplifierFollow: .25,
@@ -39,7 +92,7 @@ export const BAL = {
   },
   progression: {
     // Fixed campaign stages: entering a chapter also accelerates every mastered lower layer.
-    output: [1, 1e3, 1e20, 1e50, 1e100, 1e160],
+    output: [1, 1e3, 1e7, 1e12, 1e18, 1e25],
     aether: [1, 1, 1, 10, 100, 1e4],
     firstUnity: { output: 16, crown: 4 },
     // Previously learned crown levels rebuild cheaply; their next new level keeps its full price.
@@ -47,14 +100,14 @@ export const BAL = {
     investmentRebuildGrowth: 1.2,
     unityCrownBudgetShare: .25,
     crown: {
-      force: { base: 1, growth: 32, effect: 4 },
-      dust: { base: 2, growth: 32, effect: 2 },
-      yield: { base: 4, growth: 64, effect: 2 },
+      force: { base: 1, growth: 4, effect: 4 },
+      dust: { base: 2, growth: 4, effect: 2 },
+      yield: { base: 4, growth: 4, effect: 2 },
     },
     law: {
-      force: { base: '1e18', growth: 32, effect: 4 },
-      crown: { base: '2e17', growth: 32, effect: 2 },
-      aether: { base: '2e17', growth: 32, effect: 2 },
+      force: { base: 1, growth: 2.5, effect: 4 },
+      crown: { base: 2, growth: 2.5, effect: 2 },
+      aether: { base: 2, growth: 2.5, effect: 2 },
     },
     bands: { every: 8, factor: 4 },
     upgradeMilestone: { every: 10, effect: 2 },
@@ -188,7 +241,7 @@ export const BAL = {
     crownStars: [3, 5, 8, 12, 18, 25, 35, 50, 70, 100],
     clockDrop: 0.95,
     trials: { light: 0.5, lines: 0.3, single: 1, ten: 2, circles: 1 },
-    ascend: { threshold: 1e16, pow: 0.25 },
+    ascend: { threshold: 1e19, pow: 0.25 },
     /** Stardust gain × (1 + crownLog × log₂(1 + lifetime crown)). */
     crownLog: 0.1,
     crownGain: 1.25,
@@ -229,7 +282,7 @@ export const BAL = {
     },
     stars: [1e48, 3e48, 1e49, 3e49, 1e50, 3e50, 1e51, 3e51, 1e52, 3e52, 1e53, 3e53],
     /** Unity: cycle crowns ≥ crown and curve contribution ≥ designP. Seals = floor((crowns / crown)^pow × seal.mul × ley factor). */
-    unity: { crown: 1200, designP: 1, pow: 0.75 },
+    unity: { crown: 1e12, designP: 1, pow: 0.75 },
     /** From ward IV, crowns × (1 + crownCurveBonus·Q/(Q + crownCurveDiv)). */
     crownCurveDiv: 5,
     crownCurveBonus: 1,

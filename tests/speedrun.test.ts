@@ -210,6 +210,7 @@ describe('speedrun operations and persistence', () => {
     const child = g.createDesign('参照', graduationHex())
     const works = graduationSamples(Number(child.slice(1))).map(w => ({ ...w, did: g.createDesign(w.name, w.doc) }))
     g.tick(1, 321.5)
+    g.state.res.insight = new Decimal('1e1000000'); g.state.res.aether = new Decimal('1e1000000')
     for (const w of works) expect(enshrine(g, w.did, w.slot)).toBe(true)
     expect(g.state.speedrun!.finishedAt).toBe(321.5)
     expect(last(g).actions[0].type).toBe('ending')

@@ -21,7 +21,7 @@ describe('legacy nesting-depth investment', () => {
     expect(serialize(restored.state)).toBe(saved)
   })
   it('unlocks fresh nesting through permanent research instead of course counters', () => {
-    const g = new Game(); g.state.ward = 3; g.state.research.push('r.sub'); g.invalidate()
+    const g = new Game(); g.state.ward = 4; g.state.research.push('r.sub', 'r.arc', 'r.sub.bandwidth', 'r.sub.curve'); g.state.flags['ability.subSource'] = 1; g.state.flags['ability.subCurve'] = 1; g.invalidate()
     expect(g.economicSubDepth()).toBe(1)
     for (const id of ['r.sub.depth2', 'r.sub.depth3']) {
       for (const [currency, cost] of Object.entries(g.researchCost(id))) g.state.res[currency] = cost

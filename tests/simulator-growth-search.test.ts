@@ -235,7 +235,7 @@ describe('goal-directed growth search', () => {
   })
   it('earns the chapter V ley capability with three real generators before optimizing throughput', () => {
     const g = load('before-ward6')
-    delete g.state.flags['ability.ley']; g.invalidate()
+    delete g.state.flags['ability.ley']; g.state.research.push('r.sub.depth5'); g.invalidate()
     growthPolicy(STRATEGIES.skilled)(g)
     expect(g.leyPoints().filter(p => p.gen).length).toBeGreaterThanOrEqual(3)
     expect(g.ley().named).toContain('desargues')

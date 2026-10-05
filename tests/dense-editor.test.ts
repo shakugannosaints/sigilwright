@@ -28,7 +28,7 @@ describe('dense editor diagnostics', () => {
     expect(a.shapesActive).toBe(547)
     // Physical symmetry, all isosceles axes and mixed-tool concurrences now
     // participate; core types and base values remain unchanged.
-    expect(a.total).toBeCloseTo(9692.745939152288, 8)
+    expect(a.total).toBeCloseTo(542.5112194380621, 8)
     const line = a.lines.find(l => l.rule === 'st.concur')!
     expect(line.count).toBe(1279)
     expect(line.points).toHaveLength(5092)

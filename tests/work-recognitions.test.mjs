@@ -3,7 +3,7 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { graduationHex, graduationSamples } from '../src/content/testing/graduationPresets'
-import { enshrine, endingReached, graduationCount } from '../src/content/economy/chapter6'
+import { albumCommission, enshrine, endingReached, graduationCount } from '../src/content/economy/chapter6'
 import { workRecognitionAudit } from '../tools/audits/v3-work-recognitions.mjs'
 
 const completed = () => ({ freshSave: true,
@@ -23,6 +23,7 @@ describe('actual work recognition identity', () => {
     for (const work of graduationSamples(Number(child.slice(1)))) {
       const did = g.createDesign(work.name, work.doc)
       {
+        for (const [cur, cost] of Object.entries(albumCommission(g, work.slot))) g.state.res[cur] = g.state.res[cur].max(cost)
         expect(enshrine(g, did, work.slot)).toBe(true)
         const entry = g.state.album.find(e => e.slot === work.slot)
         events.push({ t: events.length * 30, what: `album ~${entry.name} slot=${work.slot + 1} stage=${entry.stage} P=${entry.P.toFixed(0)} n=7` })

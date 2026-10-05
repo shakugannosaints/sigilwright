@@ -48,7 +48,7 @@ describe('number formatting at every magnitude', () => {
     expect(tidyNums('×1.5e400 and 12345')).toBe('×1.5e400 and 12.3K')
   })
   it('keeps passive crown resonance finite beyond a native-sized logarithm', () => {
-    const g = endgame(); g.state.life.crownTotal = new Decimal('ee1000'); g.invalidate()
+    const g = endgame(); g.state.prestige.crownCycle = new Decimal('ee1000'); g.invalidate()
     expect(g.stats.getD('stardust.mul').isFinite()).toBe(true)
     expect(g.stats.getD('stardust.mul').gt('1e900')).toBe(true)
     expect(g.reforgeGain().isFinite()).toBe(true)

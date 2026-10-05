@@ -176,7 +176,7 @@ try {
   }
   const digest = value => createHash('sha256').update(value).digest('hex')
   const crownPotential = (g, rate) => R.prestige.must('ascend').gain({ ...g.state,
-    run: { ...g.state.run, manaTotal: rate.mul(60) } }, g.stats, g.crownCurveFactor()).div(60)
+    run: { ...g.state.run, manaTotal: rate.mul(60) } }, g.stats, g.crystallizationFactor()).div(60)
   const recover = (g, fixed = false) => {
     if (!pendingRecoveries.length) return
     const rate = g.rate('mana')

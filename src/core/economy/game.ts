@@ -20,6 +20,7 @@ import { ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
+import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
@@ -351,19 +352,21 @@ export class Game {
   private productionShapeBytes = 0
   private economicSigils?: { key: string; engine: EconomicSigils }
   economicSubDepth(): number { return Math.max(this.state.flags['legacy.subDepth'] ?? 1, this.stats.get('sub.economicDepth')) }
+  subTransfer() { return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power') } }
+  economicContextKey(): string { const t = this.subTransfer(); return `${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}` }
   /** Read-only draft evaluation, also used by background UI workers. A draft
    * replaces its own saved body so finite feedback sees the actual edited root. */
   economicForDoc(doc: SigilDoc, selfId = 'd-1') {
-    if (this.stats.get('sub.full') < 1 || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return undefined
+    if (!this.hasResearch('r.sub') || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return undefined
     return new EconomicSigils({ ...this.state.designs, [selfId]: { doc } }, this.ctx(),
-      this.economicSubDepth(), this.stats.get('sub.cycles') >= 1).evaluate(selfId)?.economy
+      this.economicSubDepth(), this.stats.get('sub.cycles') >= 1, this.subTransfer()).evaluate(selfId)?.economy
   }
   productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
     const geometricKey = this.savedAnalysisKey(designId)!
-    const full = this.stats.get('sub.full') >= 1, depth = this.economicSubDepth(), cycles = this.stats.get('sub.cycles') >= 1
-    const key = `${geometricKey}|${full}|${depth}|${cycles}`, cached = this.productionShapes.get(designId)
+    const active = this.hasResearch('r.sub'), depth = this.economicSubDepth(), cycles = this.stats.get('sub.cycles') >= 1
+    const key = `${geometricKey}|${active}|${this.economicContextKey()}`, cached = this.productionShapes.get(designId)
     if (cached?.key === key) {
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
     }
@@ -373,10 +376,10 @@ export class Game {
       : analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
     if (geometric?.key !== geometricKey) this.keepAnalysis(designId, geometricKey, a, false)
     const shape: ProductionShape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, m: a.m, T: a.T, quality: designP(a) }
-    if (full) {
-      const context = `${this.geometryContextKey()}|${this.designsKey()}|${depth}|${cycles}`
+    if (active) {
+      const context = `${this.economicContextKey()}|${this.designsKey()}`
       if (this.economicSigils?.key !== context) this.economicSigils = { key: context,
-        engine: new EconomicSigils(this.state.designs, this.ctx(), depth, cycles) }
+        engine: new EconomicSigils(this.state.designs, this.ctx(), depth, cycles, this.subTransfer()) }
       const result = this.economicSigils.engine.evaluate(designId)
       if (result) { shape.kind = result.analysis.kind; shape.m = result.analysis.m; shape.T = result.analysis.T; shape.economy = result.economy }
     }
@@ -612,6 +615,11 @@ export class Game {
   private pay(cost: Record<string, DecimalSource>): void {
     for (const [k, v] of Object.entries(cost)) this.state.res[k] = this.state.res[k].sub(v)
   }
+  /** Content transactions validate first, then deduct their one-time bill. */
+  payCost(cost: Record<string, DecimalSource>): boolean {
+    if (!this.canAfford(cost)) return false
+    this.pay(cost); return true
+  }
 
   upgradeMaxed(id: string): boolean {
     const u = R.upgrades.must(id)
@@ -804,7 +812,27 @@ export class Game {
     })
   }
   reforgeGain(): Decimal {
-    return R.prestige.must('reforge').gain(this.state, this.stats)
+    return R.prestige.must('reforge').gain(this.state, this.stats, this.crystallizationFactor())
+  }
+
+  /** Quality/ley bonuses increase real crystallization before either conversion. */
+  crystallizationFactor(): number { return this.crownCurveFactor() ** 2 * this.leySealFactor() ** (8 / 3) }
+
+  prestigeInput(layer: 'ascend' | 'unity'): Decimal {
+    return layer === 'ascend' ? this.state.prestige.dustCycle.add(this.reforgeGain()) : this.state.prestige.crownCycle.add(this.ascendGain())
+  }
+
+  private settlePrestige(layer: ResetLayer, fraction = 1): Decimal {
+    // Freeze every payout before crediting: crown resonance may improve later
+    // production, but cannot retroactively crystallize the same mana twice.
+    const dust = this.reforgeGain(), crowns = layer === 'reforge' ? new Decimal(0) : this.ascendGain()
+    const seals = layer === 'unity' ? this.unityGain() : new Decimal(0)
+    const gain = (layer === 'reforge' ? dust : layer === 'ascend' ? crowns : seals).mul(fraction).floor()
+    if (!gain.gt(0)) return gain
+    if (layer !== 'reforge') creditPrestige(this.state, 'reforge', dust)
+    if (layer === 'unity') creditPrestige(this.state, 'ascend', crowns)
+    creditPrestige(this.state, layer, gain)
+    return gain
   }
 
   canReforge(): boolean {
@@ -814,10 +842,8 @@ export class Game {
   reforge(): Decimal {
     if (!this.canReforge()) return new Decimal(0)
     const layer = R.prestige.must('reforge')
-    const gain = this.reforgeGain()
+    const gain = this.settlePrestige('reforge')
     const runTime = this.state.run.time
-    this.state.res.stardust = this.state.res.stardust.add(gain)
-    this.state.life.stardustTotal = this.state.life.stardustTotal.add(gain)
     this.state.life.reforges++
     if (!this.state.life.fastestReforge || runTime < this.state.life.fastestReforge) this.state.life.fastestReforge = runTime
     layer.apply(this.state, this.stats)
@@ -936,6 +962,7 @@ export class Game {
     s.starCosts = Object.fromEntries(Object.entries(this.state.starCosts).map(([id, n]) => [id, new Decimal(n)]))
     s.run.manaTotal = new Decimal(this.state.run.manaTotal); s.run.insightTotal = new Decimal(this.state.run.insightTotal)
     for (const key of ['manaTotal', 'stardustTotal', 'crownTotal', 'sealTotal'] as const) s.life[key] = new Decimal(this.state.life[key])
+    s.prestige = Object.fromEntries(Object.entries(this.state.prestige).map(([k, v]) => [k, new Decimal(v)])) as GameState['prestige']
     return s
   }
 
@@ -982,6 +1009,13 @@ export class Game {
     if (this.canAdvanceWard() || Game.readyGoalChecks.some(check => check(this))) return true
     const queued = this.activeGoal()
     const queuedStatus = queued && goalStatus(this, queued)
+    if (queuedStatus?.ready) {
+      const currency = layer === 'reforge' ? 'stardust' : layer === 'ascend' ? 'crown' : 'seal'
+      // First fund the required prestige currency; accumulating a material that
+      // the same reset clears must not lock this research queue forever.
+      if (queuedStatus.cost[currency]?.gt(this.state.res[currency] ?? 0)) return false
+      if (layer !== 'unity' && queuedStatus.cost.seal?.gt(this.state.res.seal) && this.canUnify()) return true
+    }
     // Continuous short grades must not permanently suppress upper growth. A
     // payable goal wins immediately; accumulated funds are protected by the
     // actual post-investment comparison instead of an unconditional ETA window.
@@ -1040,6 +1074,9 @@ export class Game {
       if (!this.recoveryInvestmentsReady()) return false
     }
     const currency = layer === 'ascend' ? 'crown' : 'seal'
+    const goal = this.activeGoal(), status = goal && goalStatus(this, goal)
+    const required = status?.ready ? status.cost[currency]?.sub(this.state.res[currency] ?? 0) : undefined
+    if (required?.gt(0)) return gain.gte(required)
     const target = this.prestigeTarget(layer)
     if (target) {
       const missing = this.prestigeTargetCost(layer).sub(this.state.res[currency] ?? 0)
@@ -1086,7 +1123,7 @@ export class Game {
     ] as const) {
       const missing = bill.sub(this.state.res[currency]).max(0)
       if (!missing.gt(0)) continue
-      const amount = R.prestige.must(layer).amountForGain?.(this.state, this.stats, missing, layer === 'ascend' ? this.crownCurveFactor() : undefined)
+      const amount = R.prestige.must(layer).amountForGain?.(this.state, this.stats, missing, this.crystallizationFactor())
       const deficit = amount?.sub(this.state.run.manaTotal).max(0)
       if (deficit?.gt(0)) return { mana: this.state.res.mana.add(deficit) }
     }
@@ -1120,7 +1157,7 @@ export class Game {
     // for each next fire level would repeatedly wipe the working mana economy.
     const desired = this.stardustRebuildCost().sub(this.state.res.stardust).max(0)
     if (!desired.gt(0)) return Infinity
-    const amount = R.prestige.must('reforge').amountForGain?.(this.state, this.stats, desired)
+    const amount = R.prestige.must('reforge').amountForGain?.(this.state, this.stats, desired, this.crystallizationFactor())
     return amount && this.rate('mana').gt(0) ? amount.sub(this.state.run.manaTotal).max(0).div(this.rate('mana')).toNumber() : Infinity
   }
 
@@ -1135,14 +1172,17 @@ export class Game {
 
   nextPrestigeTime(layer: 'ascend' | 'unity'): number {
     const target = this.prestigeTarget(layer), currency = layer === 'ascend' ? 'crown' : 'seal'
-    if (target && this.canAfford({ [currency]: this.prestigeTargetCost(layer) })) return 0
-    if (layer === 'unity') return this.automaticResetReady(layer) ? 0 : Infinity
-    if (!this.state.stars.includes('s2.gate')) return Infinity
-    const rebuild = this.state.life.unities > 0 ? this.crownRebuildCost() : new Decimal(0)
+    const goal = this.activeGoal(), status = goal && goalStatus(this, goal)
+    const required = status?.ready ? status.cost[currency]?.sub(this.state.res[currency] ?? 0) : undefined
+    if (!required?.gt(0) && target && this.canAfford({ [currency]: this.prestigeTargetCost(layer) })) return 0
+    if (layer === 'ascend' && !this.state.stars.includes('s2.gate')) return Infinity
+    if (layer === 'unity' && (this.state.ward < 4 || !this.unityDesignOk())) return Infinity
+    const rebuild = layer === 'ascend' && this.state.life.unities > 0 ? this.crownRebuildCost() : new Decimal(0)
     if (!rebuild.gt(0) && this.state.life.unities > 0 && !this.recoveryInvestmentsReady()) return Infinity
     const desired = rebuild.gt(0) ? rebuild.sub(this.state.res.crown).max(1)
-      : target ? this.upgradeCost(target).sub(this.state.res[currency] ?? 0).max(1) : new Decimal(this.state.automation.ascendGain)
-    const amount = R.prestige.must('ascend').amountForGain?.(this.state, this.stats, desired, this.crownCurveFactor())
+      : required?.gt(0) ? required : target ? this.prestigeTargetCost(layer).sub(this.state.res[currency] ?? 0).max(1)
+        : new Decimal(layer === 'ascend' ? this.state.automation.ascendGain : this.state.automation.unityGain)
+    const amount = R.prestige.must(layer).amountForGain?.(this.state, this.stats, desired, this.crystallizationFactor())
     if (!amount || this.rate('mana').lte(0)) return Infinity
     return amount.sub(this.state.run.manaTotal).max(0).div(this.rate('mana')).toNumber()
   }
@@ -1156,7 +1196,7 @@ export class Game {
     if (goal && this.state.automation.supply && this.familiarEnabled('fam.queue')) {
       const status = goalStatus(this,goal)
       if (status.ready) {
-        const cost=this.supplyGoalCost(status.cost),choice=scheduleSupply(this,cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
+        const cost=this.supplyGoalCost(this.settlementFundingCost(status.cost) ?? status.cost),choice=scheduleSupply(this,cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
         if(choice && choice.eta.lte(this.affordability(cost).eta))
           next=Math.min(next,plan && blueprintMeaning(this.supplyBlueprint(plan))!==blueprintMeaning(this.state.blueprint)?0:choice.phase.toNumber())
       }
@@ -1211,6 +1251,7 @@ export class Game {
     state.res = Object.fromEntries(Object.entries(this.state.res).map(([id, amount]) => [id, new Decimal(amount)]))
     state.run.manaTotal = new Decimal(this.state.run.manaTotal); state.run.insightTotal = new Decimal(this.state.run.insightTotal)
     for (const key of ['manaTotal', 'stardustTotal', 'crownTotal', 'sealTotal'] as const) state.life[key] = new Decimal(this.state.life[key])
+    state.prestige = Object.fromEntries(Object.entries(this.state.prestige).map(([k, v]) => [k, new Decimal(v)])) as GameState['prestige']
     state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, false]))
     state.automation.target = ''; state.pin = undefined
     const g = new Game(state)
@@ -1270,12 +1311,12 @@ export class Game {
       const times = upgrades.filter(([id, level]) => (g.state.upgrades[id] ?? 0) < level).map(([id]) => g.timeToAfford({ [R.upgrades.must(id).currency]: g.upgradeCost(id) }))
       if (crown) {
         const desired = crownCost.sub(g.state.res.crown).max(1)
-        const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, desired, g.crownCurveFactor())
+        const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, desired, g.crystallizationFactor())
         if (amount && g.rate('mana').gt(0)) times.push(amount.sub(g.state.run.manaTotal).max(0).div(g.rate('mana')).toNumber())
       }
       if (dust && g.rate('mana').gt(0)) {
         const desired = dustCost.sub(g.state.res.stardust).max(1)
-        const amount = R.prestige.must('reforge').amountForGain?.(g.state, g.stats, desired)
+        const amount = R.prestige.must('reforge').amountForGain?.(g.state, g.stats, desired, g.crystallizationFactor())
         if (amount) times.push(amount.sub(g.state.run.manaTotal).max(0).div(g.rate('mana')).toNumber())
       }
       // Late-game prices can take far less than a nanosecond. They still need
@@ -1335,7 +1376,7 @@ export class Game {
     return Math.min(raw, this.state.life.precisionBest)
   }
   ascendGain(): Decimal {
-    return R.prestige.get('ascend')?.gain(this.state, this.stats, this.crownCurveFactor()) ?? new Dec(0)
+    return R.prestige.get('ascend')?.gain(this.state, this.stats, this.crystallizationFactor()) ?? new Dec(0)
   }
   /** Meaningful fixed-baseline curve quality gives a bounded crown multiplier. */
   crownCurveFactor(): number {
@@ -1352,9 +1393,7 @@ export class Game {
   ascend(): Decimal {
     if (!this.canAscend()) return new Decimal(0)
     const layer = R.prestige.must('ascend')
-    const gain = this.ascendGain()
-    this.state.res.crown = (this.state.res.crown ?? new Decimal(0)).add(gain)
-    this.state.life.crownTotal = this.state.life.crownTotal.add(gain)
+    const gain = this.settlePrestige('ascend')
     this.state.life.ascensions++
     layer.apply(this.state, this.stats)
     this.applyCurioFloors()
@@ -1369,7 +1408,7 @@ export class Game {
   // ── Unity (chapter IV) ──────────────────────────────────────
   unityGain(): Decimal {
     // Ley discovery can grant crowns and invalidate stats; settle it before reading either.
-    const f = this.leySealFactor()
+    const f = this.crystallizationFactor()
     return R.prestige.get('unity')?.gain(this.state, this.stats, f) ?? new Dec(0)
   }
   // ── Ley map (chapter V) ──
@@ -1526,9 +1565,7 @@ export class Game {
   unify(): Decimal {
     if (!this.canUnify()) return new Decimal(0)
     const layer = R.prestige.must('unity')
-    const gain = this.unityGain()
-    this.state.res.seal = (this.state.res.seal ?? new Decimal(0)).add(gain)
-    this.state.life.sealTotal = this.state.life.sealTotal.add(gain)
+    const gain = this.settlePrestige('unity')
     this.state.life.unities++
     layer.apply(this.state, this.stats)
     this.applyCurioFloors()
@@ -2124,15 +2161,7 @@ export class Game {
     if (r.burst) this.gain(r.burst.res, this.rate(r.burst.res).mul(60 * r.burst.min))
     if (r.cut) {
       const { layer, frac } = r.cut
-      const base = layer === 'reforge' ? this.reforgeGain() : layer === 'ascend' ? this.ascendGain() : this.unityGain()
-      const v = base.mul(frac).floor()
-      if (v.gt(0)) {
-        const res = layer === 'reforge' ? 'stardust' : layer === 'ascend' ? 'crown' : 'seal'
-        this.state.res[res] = (this.state.res[res] ?? new Decimal(0)).add(v)
-        if (res === 'stardust') this.state.life.stardustTotal = this.state.life.stardustTotal.add(v)
-        if (res === 'crown') this.state.life.crownTotal = this.state.life.crownTotal.add(v)
-        if (res === 'seal') this.state.life.sealTotal = this.state.life.sealTotal.add(v)
-      }
+      this.settlePrestige(layer, Math.max(0, Math.min(1, frac)))
     }
     this.invalidate('stats')
   }
@@ -2314,10 +2343,24 @@ export class Game {
   }
 
   goalFunding(cost: Cost): {eta:Decimal;missing:string[]} {
+    const settlement = this.settlementFundingCost(cost)
+    if (settlement) cost = settlement
     const weighted = weightedFunding(this, Object.fromEntries(Object.entries(cost).map(([id, value]) => [id, new Decimal(value)])))
     if (weighted) return weighted
     const current=this.affordability(cost), planned=scheduleSupply(this,cost)
     return planned && planned.eta.lt(current.eta) ? {eta:planned.eta,missing:planned.missing} : current
+  }
+
+  /** A queue produces mana first for a missing reset currency. The subsequent
+   * material phase starts after settlement, preserving the shared source chain. */
+  private settlementFundingCost(cost: Cost): Cost | undefined {
+    for (const [currency, layer] of [['seal', 'unity'], ['crown', 'ascend'], ['stardust', 'reforge']] as const) {
+      const missing = new Decimal(cost[currency] ?? 0).sub(this.state.res[currency] ?? 0)
+      if (!missing.gt(0)) continue
+      const amount = R.prestige.must(layer).amountForGain?.(this.state, this.stats, missing, this.crystallizationFactor())
+      if (amount) return { mana: this.state.res.mana.add(amount.sub(this.state.run.manaTotal).max(0)) }
+    }
+    return undefined
   }
 
   private runSupplyGoal(): void {
@@ -2325,7 +2368,7 @@ export class Game {
     if (!this.state.automation.supply || !this.familiarEnabled('fam.queue')) return
     const goal=this.activeGoal();if (!goal) return
     const status=goalStatus(this,goal);if (!status.ready || status.complete) return
-    const cost=this.supplyGoalCost(status.cost),choice=scheduleSupply(this,cost), plan=choice?.currency ? this.state.supplyPlans[choice.currency] : undefined
+    const cost=this.supplyGoalCost(this.settlementFundingCost(status.cost) ?? status.cost),choice=scheduleSupply(this,cost), plan=choice?.currency ? this.state.supplyPlans[choice.currency] : undefined
     if (!plan || choice!.eta.gt(this.affordability(cost).eta)) return
     this.state.automation.supplyCurrency=choice!.currency
     this.applySupplyPlan(plan)

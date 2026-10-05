@@ -45,6 +45,7 @@ describe('extreme strategy audit', () => {
       ...[2, 3, 4].map(i => ({ id: `g${i}`, type: 'sigil', design: 'el-aether', x: 0, y: 0 })),
       { id: 'c', type: 'condenser', x: 0, y: 0 }, { id: 'a', type: 'altar', x: 0, y: 0 }],
       links: [{ id: 'original', from: 'g0', fromPort: 'fire', to: 'c', toPort: 'in' }] })
+    g.state.research.push('r.sub.bandwidth'); g.state.flags['ability.subSource'] = 1; g.invalidate()
     const before = g.timeToAfford(g.researchCost('r.sub.depth2'))
     expertPolicy({ allocate: true })(g)
     expect(g.timeToAfford(g.researchCost('r.sub.depth2'))).toBeLessThan(before)
@@ -94,7 +95,7 @@ describe('extreme strategy audit', () => {
     const g = new Game()
     g.state.ward = 3
     g.state.stars.push('s2.gate')
-    g.state.run.manaTotal = g.state.run.manaTotal.add(1e20)
+    g.state.run.manaTotal = g.state.run.manaTotal.add(1e22)
     g.state.run.time = 600
     g.state.life.playTime = 3600
     g.state.life.ascensions = 1

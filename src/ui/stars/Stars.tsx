@@ -10,7 +10,6 @@ import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
-import { ascendManaCost } from '../../content/economy/chapter2'
 import type { StarSky } from '../../core/economy/types'
 import { requestReforge } from '../shell/reforge'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
@@ -85,8 +84,8 @@ function AscendPanel() {
   const gain = game.ascendGain()
   const can = game.canAscend()
   const gate = s.stars.includes('s2.gate')
-  const total = s.run.manaTotal
-  const manaCost = ascendManaCost(s.life.crownTotal)
+  const total = game.prestigeInput('ascend')
+  const dustCost = s.prestige.crownClaimed.add(1).pow(2).mul(BAL.v5.prestige.crownDiv)
   return (
     <div className="reforge ascend panel">
       <div className="rf-head">
@@ -99,9 +98,9 @@ function AscendPanel() {
         <div className="rf-col">
           <span className="eyebrow">{t('ascend.need')}</span>
           <span className={`as-req ${gate ? 'ok' : ''}`}><Icon name={gate ? 'check' : 'star'} size={12} />{t('ascend.req.gate', { name: t('star2.gate') })}</span>
-          <span className={`as-req ${total.gte(manaCost) ? 'ok' : ''}`}><Icon name={total.gte(manaCost) ? 'check' : 'reforge'} size={12} />{t('ascend.req.mana', { n: fmt(manaCost, nf) })}</span>
-          <span className="as-req"><Icon name="ascend" size={12} />{t('ascend.req.cycle', { claimed: fmt(s.life.crownTotal, nf) })}</span>
-          {!total.gte(manaCost) && <div className="gauge thin"><i style={{ width: `${logProgress(total, manaCost) * 100}%` }} /></div>}
+          <span className={`as-req ${total.gte(dustCost) ? 'ok' : ''}`}><Icon name={total.gte(dustCost) ? 'check' : 'reforge'} size={12} />{t('ascend.req.dust', { have: fmt(total, nf), n: fmt(dustCost, nf) })}</span>
+          <span className="as-req"><Icon name="ascend" size={12} />{t('ascend.req.cycle', { claimed: fmt(s.prestige.crownCycle, nf) })}</span>
+          {!total.gte(dustCost) && <div className="gauge thin"><i style={{ width: `${logProgress(total, dustCost) * 100}%` }} /></div>}
         </div>
         <div className="rf-col right">
           <span className="eyebrow">{t('ascend.gain')}</span>
@@ -123,8 +122,8 @@ function UnityPanel() {
   const setModal = useUI(s => s.setModal)
   const s = game.state
   const U = BAL.ch4.unity
-  const crowns = s.life.crownTotal
-  const need = new Decimal(U.crown)
+  const crowns = game.prestigeInput('unity')
+  const need = s.prestige.sealClaimed.add(1).pow(4 / 3).mul(BAL.v5.prestige.sealDiv)
   const p = game.bestCurveP()
   const gain = game.unityGain()
   const can = game.canUnify()
@@ -139,7 +138,7 @@ function UnityPanel() {
       <div className="rf-body">
         <div className="rf-col">
           <span className="eyebrow">{t('ascend.need')}</span>
-          <span className={`as-req ${crowns.gte(need) ? 'ok' : ''}`}><Icon name={crowns.gte(need) ? 'check' : 'ascend'} size={12} />{t('unity.req.crown', { n: fmt(need, nf) })}</span>
+          <span className={`as-req ${crowns.gte(need) ? 'ok' : ''}`}><Icon name={crowns.gte(need) ? 'check' : 'ascend'} size={12} />{t('unity.req.ledger', { have: fmt(crowns, nf), n: fmt(need, nf) })}</span>
           {!crowns.gte(need) && <div className="gauge thin"><i style={{ width: `${crowns.div(need).clamp(0, 1).toNumber() * 100}%` }} /></div>}
           <span className={`as-req ${p >= U.designP ? 'ok' : ''}`}><Icon name={p >= U.designP ? 'check' : 'rose'} size={12} />{t('unity.req.curve', { p: U.designP })}</span>
           {p < U.designP && <div className="gauge thin"><i style={{ width: `${Math.min(1, p / U.designP) * 100}%` }} /></div>}

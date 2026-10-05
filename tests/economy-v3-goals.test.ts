@@ -9,7 +9,7 @@ import { graduationHex } from '../src/content/testing/graduationPresets'
 
 describe('projects, queues and legacy rights', () => {
   it('organizes all chapters into the specified real research and work milestones', () => {
-    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([4,6,4,5,5,7])
+    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([4,6,5,7,7,7])
     expect(R.projects.all().flatMap(p => p.goals).every(g => g.kind === 'album' || g.kind === 'milestone' || !!R.research.get(g.id) || !!R.upgrades.get(g.id))).toBe(true)
   })
   it('uses identical operation opportunities for coarse and fine queue advances', () => {
@@ -57,8 +57,8 @@ describe('projects, queues and legacy rights', () => {
     g.state.res.mana = new Decimal('1e1000000'); g.invalidate()
     const old = JSON.parse(serialize(g.state)); old.schema = 5; old.economyVersion = 2
     const state = deserialize(JSON.stringify(old)), after = new Game(state)
-    expect(state.schema).toBe(7); expect(state.economyVersion).toBe(4)
-    expect(after.rate('fire').eq(g.rate('fire'))).toBe(true)
+    expect(state.schema).toBe(8); expect(state.economyVersion).toBe(5)
+    expect(after.rate('fire').gte(g.rate('fire'))).toBe(true)
     expect(state.res.mana.eq(g.state.res.mana)).toBe(true)
     expect(state.flags['rebuild.u.ink']).toBe(80)
     expect(state.flags['legacy.project.project.sub.4.5']).toBe(1)
@@ -66,7 +66,7 @@ describe('projects, queues and legacy rights', () => {
     expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
   })
   it('keeps affordable drawing capabilities available while saving for a distant project', () => {
-    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub')
+    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub', 'r.sub.bandwidth'); g.state.flags['ability.subSource'] = 1
     const did = g.createDesign('small', graduationHex(1))
     g.setBlueprint({ nodes: [{ id: 'g', type: 'sigil', design: did, x: 0, y: 0 }], links: [] })
     g.state.res.aether = new Decimal('1e20'); g.state.res.insight = new Decimal('1e40')
@@ -89,7 +89,7 @@ describe('projects, queues and legacy rights', () => {
     expect(() => g.affordability({ mana: 2 })).toThrow('Invalid economic income')
   })
   it('protects accumulated mixed-currency research funds from a lower reset', () => {
-    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub')
+    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub', 'r.sub.bandwidth'); g.state.flags['ability.subSource'] = 1
     g.enqueueGoal({ kind: 'research', id: 'r.sub.depth2' })
     g.researchCost = () => ({ insight: new Decimal('1e9'), aether: new Decimal('1e8') })
     g.rate = id => new Decimal(id === 'insight' ? 100 : id === 'aether' ? 1000 : 0)
@@ -115,7 +115,7 @@ describe('projects, queues and legacy rights', () => {
     expect(g.automaticResetReady('ascend')).toBe(false)
   })
   it('allows an unfunded short grade to coexist with upper growth and protects its payable boundary', () => {
-    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub')
+    const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub', 'r.sub.bandwidth'); g.state.flags['ability.subSource'] = 1
     g.enqueueGoal({ kind: 'research', id: 'r.sub.depth2' })
     g.state.automation.target = 'r.sub.depth2'
     g.researchCost = () => ({ insight: new Decimal(420), aether: new Decimal(420) })

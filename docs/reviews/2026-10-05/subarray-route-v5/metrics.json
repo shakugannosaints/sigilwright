@@ -1,0 +1,109 @@
+{
+  "ordinary": {
+    "completed": true,
+    "ending": true,
+    "totalHours": 10.161952668228633,
+    "chapters": [
+      {
+        "chapter": 3,
+        "hours": 2.3766247667056777
+      },
+      {
+        "chapter": 4,
+        "hours": 2.3354153092780563
+      },
+      {
+        "chapter": 5,
+        "hours": 2.369050823469872
+      },
+      {
+        "chapter": 6,
+        "hours": 3.0808617687750273
+      }
+    ],
+    "maxFlowRelativeError": 6.55031584528801e-14,
+    "unity": [
+      {
+        "kind": "unity",
+        "preview": {
+          "dust": "6.79392518242626e30",
+          "crown": "2606515908723",
+          "seal": "2"
+        },
+        "payout": "2",
+        "t": 10056.846114801327,
+        "ward": 4,
+        "depth": 2,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.5
+        },
+        "follow": 0.001,
+        "slots": 10,
+        "capacity": 141
+      },
+      {
+        "kind": "unity",
+        "preview": {
+          "dust": "3.2456415205043214e44",
+          "crown": "1.801566407464438e19",
+          "seal": "276527"
+        },
+        "payout": "276527",
+        "t": 16961.344273541443,
+        "ward": 4,
+        "depth": 3,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.75
+        },
+        "follow": 0.001,
+        "slots": 10,
+        "capacity": 165
+      }
+    ]
+  },
+  "dense": {
+    "completed": false,
+    "last": {
+      "kind": "research",
+      "id": "r.sub.cycle",
+      "cost": {
+        "seal": "3",
+        "insight": "3.419999999999974e71"
+      },
+      "t": 6607.556052840579,
+      "ward": 4,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    }
+  },
+  "matchedResearch": [
+    {
+      "id": "r.sub.bandwidth",
+      "ordinary": 1535.1610302501124,
+      "dense": 1454.3404753900434
+    },
+    {
+      "id": "r.sub.depth2",
+      "ordinary": 4954.3631767075985,
+      "dense": 2805.630939777103
+    },
+    {
+      "id": "r.sub.depth3",
+      "ordinary": 13359.594288793389,
+      "dense": 4363.5539668016
+    },
+    {
+      "id": "r.sub.cycle",
+      "ordinary": 16963.344273541443,
+      "dense": 6607.556052840579
+    }
+  ]
+}

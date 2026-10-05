@@ -99,8 +99,12 @@ export function growthTarget(g: Game, layer: 'ascend' | 'unity'): Decimal {
   if (layer === 'ascend') {
     const stars = R.stars.all().filter(s => (s.sky === 'crown') && g.starReady(s.id))
     if (stars.length) target = target.min(stars.reduce((cost, s) => cost.min(g.starCost(s.id)), new Decimal(Infinity)))
-    if (g.state.ward >= 4 && !g.state.life.unities && g.unityDesignOk())
-      target = target.min(new Decimal(1200).sub(g.state.life.crownTotal).max(1))
+    // The first unity uses the same production-ledger conversion as the player.
+    // Do not retain the old 1,200-crown threshold or a fixed low payout cap.
+    if (g.state.ward >= 4 && !g.state.life.unities && g.unityDesignOk()) {
+      const mana = R.prestige.must('unity').amountForGain?.(g.state, g.stats, new Decimal(1), g.crystallizationFactor())
+      if (mana && mana.lte(g.state.run.manaTotal)) target = target.min(g.ascendGain().max(1))
+    }
   }
   return target
 }

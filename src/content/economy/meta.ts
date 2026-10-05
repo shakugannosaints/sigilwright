@@ -3,6 +3,7 @@ import { defineFamiliar, definePrestigeLayer, defineStar } from '../../core/regi
 import { Game } from '../../core/economy/game'
 import { applyReset } from '../../core/economy/reset'
 import { BAL } from './balance'
+import { dustGain, manaForDust } from '../../core/economy/prestige-ledger'
 
 // Star positions are in a 1000 × 640 chart space.
 defineStar({ id: 's.dawn', nameKey: 'star.dawn', descKey: 'star.dawn.desc', cost: 1, requires: [], x: 500, y: 520, mods: [{ stat: 'start.mana', op: 'add', value: 100, source: 's.dawn' }, { stat: 'output.mul', op: 'mul', value: 1.5, source: 's.dawn' }] })
@@ -36,11 +37,8 @@ definePrestigeLayer({
   threshold: BAL.reforge.threshold,
   thresholdForState: reforgeThreshold,
   canReset: s => s.run.manaTotal.gte(reforgeThreshold(s)),
-  gain: (s, stats) => {
-    if (s.run.manaTotal.lt(reforgeThreshold(s))) return new Decimal(0)
-    return s.run.manaTotal.div(BAL.reforge.div).sqrt().mul(stats.getD('stardust.mul')).floor()
-  },
-  amountForGain: (s, stats, gain) => gain.div(stats.getD('stardust.mul')).pow(2).mul(BAL.reforge.div).max(reforgeThreshold(s)),
+  gain: (s, stats, factor = 1) => dustGain(s, stats, BAL.v5.prestige, factor),
+  amountForGain: (s, stats, gain, factor = 1) => manaForDust(s, stats, BAL.v5.prestige, gain, factor),
   apply: (s, stats) => applyReset(s, stats, 'reforge'),
 })
 

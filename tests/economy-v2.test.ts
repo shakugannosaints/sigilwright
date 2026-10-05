@@ -65,7 +65,7 @@ describe('economy version 2', () => {
     expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
   })
   it('expands learned drawing budgets without changing fixed trial scoring', () => {
-    const g = production(); g.state.ward = 3; g.state.research.push('r.sub')
+    const g = production(); g.state.ward = 3; g.state.research.push('r.sub', 'r.sub.bandwidth'); g.state.flags['ability.subSource'] = 1
     const doc = g.state.designs[g.state.designOrder[0]].doc
     const capacity = g.stats.get('capacity'), trial = g.trialCheck('t.light', doc)?.score
     g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100')
@@ -84,7 +84,7 @@ describe('economy version 2', () => {
     expect(g.nextForgeRecoveryTime()).toBeGreaterThan(0)
     g.state.run.manaTotal = amount.mul(1.01)
     expect(g.nextForgeRecoveryTime()).toBe(0)
-    g.state.research.push('r.arc', 'r.sub.depth3'); g.state.automation.target = 'r.sub.cycle'
+    g.state.research.push('r.arc', 'r.sub.depth3'); g.state.flags['ability.subThree'] = 1; g.state.automation.target = 'r.sub.cycle'
     for (const [currency, amount] of Object.entries(g.researchCost('r.sub.cycle'))) g.state.res[currency] = amount
     expect(g.nextForgeRecoveryTime()).toBe(Infinity)
     g.state.automation.target = ''
@@ -97,9 +97,9 @@ describe('economy version 2', () => {
     g.state.stars = ['s2.gate']; g.state.upgrades['u.law.force'] = 20
     for (const id of ['u.crown.force', 'u.crown.dust', 'u.crown.yield']) g.state.flags[`rebuild.${id}`] = 8
     g.state.flags['rebuild.u.ink'] = 100; g.invalidate()
-    g.state.run.manaTotal = new Decimal(BAL.ch2.ascend.threshold).mul(10 ** 4)
+    g.state.run.manaTotal = R.prestige.must('ascend').amountForGain!(g.state, g.stats, g.crownRebuildCost().div(2), g.crystallizationFactor())
     expect(g.canAscend()).toBe(true); expect(g.automaticResetReady('ascend')).toBe(false)
-    g.state.run.manaTotal = new Decimal(BAL.ch2.ascend.threshold).mul(100 ** 4)
+    g.state.run.manaTotal = R.prestige.must('ascend').amountForGain!(g.state, g.stats, g.crownRebuildCost().ceil().mul(1.001), g.crystallizationFactor())
     R.familiars.must('fam.ascend').act!(g)
     expect(g.state.life.ascensions).toBe(1)
     R.familiars.must('fam.crown').act!(g)
@@ -306,7 +306,7 @@ describe('economy version 2', () => {
     source.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
     source.createDesign('curve', graduationSamples(1)[4].doc)
     source.state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, ['fam.crown', 'fam.ascend', 'fam.unity'].includes(f.id)]))
-    source.state.life.crownTotal = new Decimal(1200)
+    source.state.prestige.crownCycle = new Decimal(BAL.v5.prestige.sealDiv * 10)
     source.state.run.manaTotal = new Decimal(BAL.ch2.ascend.threshold).mul(256)
     source.invalidate()
     const seed = serialize(source.state), coarse = new Game(deserialize(seed)), fine = new Game(deserialize(seed))
@@ -318,10 +318,11 @@ describe('economy version 2', () => {
     expect(fine.state.upgrades).toEqual(coarse.state.upgrades)
     for (const key of Object.keys(fine.state.res)) expect(fine.state.res[key].sub(coarse.state.res[key]).abs().div(coarse.state.res[key].max(1)).toNumber()).toBeLessThan(1e-8)
     const protectedGame = new Game(deserialize(seed))
-    protectedGame.state.research = protectedGame.state.research.filter(id => id !== 'r.sub.depth6')
+    protectedGame.state.research = protectedGame.state.research.filter(id => id !== 'r.sub.full')
+    protectedGame.state.flags['ability.subLens'] = 1
     protectedGame.invalidate()
-    protectedGame.setAutomation({ target: 'r.sub.depth6' })
-    for (const [currency, amount] of Object.entries(protectedGame.researchCost('r.sub.depth6'))) protectedGame.state.res[currency] = amount
+    protectedGame.setAutomation({ target: 'r.sub.full' })
+    for (const [currency, amount] of Object.entries(protectedGame.researchCost('r.sub.full'))) protectedGame.state.res[currency] = amount
     protectedGame.tick(5)
     expect(protectedGame.state.life.unities).toBe(1); expect(protectedGame.state.life.ascensions).toBe(0)
     const rebuilding = new Game(deserialize(seed))
@@ -355,7 +356,7 @@ describe('economy version 2', () => {
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
     g.state.stars = ['s2.gate']; g.state.starHistory = [...g.state.stars]
     g.state.upgrades = { 'u.law.force': 40, 'u.crown.force': 4, 'f.fire': 10, 'u.ink': 100, 'u.condense': 30 }
-    g.state.life.crownTotal = new Decimal(1200)
+    g.state.prestige.crownCycle = new Decimal(BAL.v5.prestige.sealDiv * 10)
     g.createDesign('curve', graduationSamples(1)[4].doc); g.invalidate()
     expect(g.canUnify()).toBe(true)
     g.rate('mana')
@@ -381,7 +382,8 @@ describe('economy version 2', () => {
     const g = production(); g.state.ward = 3
     g.state.research = ['r.pent', 'r.sub']; g.state.stars = R.stars.all().filter(s => ['I', 'II'].includes(s.sky ?? 'I')).map(s => s.id)
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
-    g.state.upgrades = { 'u.ink': 30, 'a.k': 6, 'u.law.aether': 10 }
+    // Synthetic fast-rebuild fixture, including the v5 dust-to-crown conversion.
+    g.state.upgrades = { 'u.ink': 30, 'a.k': 6, 'u.law.aether': 10, 'u.law.force': 5 }
     g.state.run.manaTotal = new Decimal('1e60'); g.invalidate()
     expect(g.saveSupplyPlan('mana', '法力')).toBe(true)
     const id = g.createDesign('玄质', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)

@@ -3,9 +3,10 @@ import { R } from '../../core/registry'
 import { goalStatus } from '../../core/economy/goals'
 import type { ProgressGoal } from '../../core/economy/goals'
 import { projectProgress } from '../../content/economy/projects'
+import { createSubarraySample, subarrayReferences, type SubarraySample } from '../../content/economy/subarray-samples'
 import { fmt, fmtDuration } from '../../core/math/format'
 import { t } from '../../i18n'
-import { game } from '../runtime'
+import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker } from '../store'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 
@@ -103,6 +104,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
           : Number.isFinite(status.seconds) ? `预计 ${fmtDuration(status.seconds * 1000)} 筹齐` : `预计 ${fmt(status.eta.div(3600))} 小时筹齐`}</span>}
       {next?.kind === 'research' && <button className="btn small" onClick={() => onPick(next.id)}>查看目标与资金</button>}
     </div>}
+    {game.hasResearch('r.sub') && <SubarrayWorkbench />}
     <details className="stage-projects">
     <summary>阶段工程 · {done}/{rows.length}{active && ` · ${active.title}`}</summary>
     <select className="field" aria-label="工程章节" value={chapter} onChange={e => setSelected(Number(e.target.value))}>
@@ -126,4 +128,28 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
     </div><GoalQueue />
     </details>
   </>
+}
+
+function SubarrayWorkbench() {
+  const [notice, setNotice] = useState(''), [root, setRoot] = useState('')
+  const policy = game.subTransfer(), depth = game.economicSubDepth()
+  const examples: [SubarraySample, string, boolean][] = [
+    ['fire', '炎核子阵', true], ['aether', '玄质子阵', true],
+    ['curve', '曲线应用', game.hasResearch('r.arc')], ['cycle', '有限回环', game.stats.get('sub.cycles') > 0],
+  ]
+  return <details className="project-queue"><summary>子阵工作台 · {depth} 层 · {policy.power === 1 ? '完整传递' : `阈值 ${fmt(policy.reference)}，指数 ${policy.power}`}</summary>
+    <p className="dim">每条引用路径最多展开 {depth} 层；超出部分保留末层本地阵核。下面的样机保存到阵图库，可继续修改并用于源阵预设。</p>
+    {examples.filter(([, , ready]) => ready).map(([kind, label]) => <button className="btn small" key={kind} onClick={() => {
+      const ids = createSubarraySample(game, kind)
+      game.checkUnlocks(); saveNow()
+      if (ids.length) setRoot(ids.at(-1)!)
+      setNotice(ids.length ? `已添加 ${ids.length} 张${label}样机。可把最外层设为生产源阵。` : '样机所需图元尚未解锁。')
+    }}>添加{label}样机</button>)}
+    {notice && <p role="status" className="dim">{notice}</p>}
+    <label className="dim">引用层级 <select className="field" aria-label="查看子阵引用层级" value={root} onChange={e => setRoot(e.target.value)}>
+      <option value="">选择阵图</option>{game.state.designOrder.map(id => <option key={id} value={id}>{game.state.designs[id].name}</option>)}
+    </select></label>
+    {root && subarrayReferences(game, root).map(r => <div key={`${r.id}:${r.depth}`} className="dim">{r.depth} 层 · {game.state.designs[r.id]?.name ?? '引用缺失'}{r.repeats ? ' · 有限回环' : ''}{r.depth === depth ? ' · 展开边界' : ''}</div>)}
+    {root && <p className="dim">直接引用此图：{game.state.designOrder.filter(id => game.state.designs[id].doc.shapes.some(s => !s.guide && s.prim === 'sub' && `d${s.p.did}` === root)).map(id => game.state.designs[id].name).join('、') || '暂无'}</p>}
+  </details>
 }

@@ -47,7 +47,7 @@ const sourceTables = new WeakMap<Game, { stats: Game['stats']; version: string; 
 const sourceShapes = new WeakMap<Game, { context: string; rows: Map<string, { key: string; shape: SourceShape; bytes: number }>; bytes: number }>()
 function sourceShape(g: Game, id: string, cached: boolean): SourceShape {
   if (!cached) return g.productionShape(id)!
-  const context = `${g.geometryContextKey()}|${g.economicSubDepth()}|${g.stats.get('sub.full')}|${g.stats.get('sub.cycles')}`, key = g.savedAnalysisKey(id)!
+  const context = g.economicContextKey(), key = g.savedAnalysisKey(id)!
   let memo = sourceShapes.get(g)
   if (!memo || memo.context !== context) {
     memo = { context, rows: new Map(), bytes: 0 }; sourceShapes.set(g, memo)
@@ -357,7 +357,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
           .sort((a, b) => g.starCost(a.id).cmp(g.starCost(b.id)))[0]
         if (star) {
           const layer = R.prestige.must('reforge')
-          const amount = layer.amountForGain!(g.state, g.stats, g.starCost(star.id).sub(g.state.res.stardust).max(1))
+          const amount = layer.amountForGain!(g.state, g.stats, g.starCost(star.id).sub(g.state.res.stardust).max(1), g.crystallizationFactor())
           if (amount.gt(g.state.run.manaTotal)) {
             const resetCost = { mana: g.state.res.mana.add(amount.sub(g.state.run.manaTotal)) }
             const resetPlan = searchGrowthPlan(g, m, e, amps, resetCost, ley.multiplier, 1, bank)

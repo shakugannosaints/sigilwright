@@ -377,6 +377,12 @@ export function PropsPanel() {
               {!embeddable(st.designId).some(d => d.did === s.p.did) && <option value={s.p.did}>—</option>}
               {embeddable(st.designId).map(d => <option key={d.id} value={d.did}>{d.name}</option>)}
             </select>
+            {game.hasResearch('r.sub.depth2') && <button className="btn sm" onClick={() => {
+              const replacement = st.subDid
+              if (!embeddable(st.designId).some(d => d.did === replacement)) return
+              st.commit({ ...st.doc, shapes: st.doc.shapes.map(shape => shape.prim === 'sub' && shape.p.did === s.p.did
+                ? { ...shape, p: { ...shape.p, did: replacement } } : shape) }, st.selection)
+            }}>同源引用全部换成工具栏所选子阵</button>}
           </label>
         ) : (
           <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />

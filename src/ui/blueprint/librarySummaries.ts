@@ -10,7 +10,7 @@ export class LibrarySummaries {
   private entries = new Map<string, SummaryResult>()
   key(g: Game, id: string, context = g.geometryContextKey()): string {
     const d = g.state.designs[id]
-    return `${context}|${g.economicSubDepth()}|${g.stats.get('sub.full')}|${g.stats.get('sub.cycles')}|${d.rev}|${g.referencedDesignKey(d.doc)}`
+    return `${context}|${g.economicContextKey()}|${d.rev}|${g.referencedDesignKey(d.doc)}`
   }
   pending(g: Game): SummaryRequest[] {
     const context = g.geometryContextKey(), live = new Set(g.state.designOrder)

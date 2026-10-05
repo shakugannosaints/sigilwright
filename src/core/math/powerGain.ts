@@ -22,7 +22,7 @@ export function powerGain(amount: Decimal, threshold: number, power: number, fac
   for (const f of factors) raw = raw.mul(f)
   if (!raw.isFinite() || !raw.gt(0)) return new Decimal(0)
   // Layered values no longer retain individual integer units.
-  if (![0.25, 0.75].includes(power) || raw.layer !== 0) return raw.floor()
+  if (![0.25, 0.5, 0.75].includes(power) || raw.layer !== 0) return raw.floor()
 
   const value = raw.toNumber()
   // Decimal.pow uses logarithms. Around an integer, its last few bits can fall on either side.
@@ -30,12 +30,21 @@ export function powerGain(amount: Decimal, threshold: number, power: number, fac
   const nearInteger = Math.abs(value - Math.round(value)) <= 64 * Number.EPSILON * Math.max(1, value)
   if (!Number.isSafeInteger(Math.round(value)) || !nearInteger) return raw.floor()
 
+  // Layer-one inputs no longer retain their exact decimal integer. Recognize
+  // an exact inverse in Decimal's own representation (not an epsilon reward).
+  // Adjacent representable values still take the ordinary comparison path.
+  if (amount.layer > 0) {
+    const candidate = new Decimal(Math.round(value))
+    const inverse = factors.reduce((v, f) => v.div(f), candidate).pow(1 / power).mul(threshold)
+    if (amount.eq(inverse)) return candidate
+  }
+
   const inputs = [amount, new Decimal(threshold), ...factors].map(ratio)
   if (inputs.some(r => !r)) return raw.floor()
   const [crowns, cost, ...muls] = inputs as Ratio[]
   const mul = muls.reduce((a, b) => ({ n: a.n * b.n, d: a.d * b.d }), { n: 1n, d: 1n })
   // y = (C/T)^(3/4) M; k <= y iff k^4 (C.den T.num)^3 M.den^4 <= (C.num T.den)^3 M.num^4.
-  const p = power === 0.25 ? 1n : 3n
+  const p = BigInt(power * 4)
   const numerator = (crowns.n * cost.d) ** p * mul.n ** 4n
   const denominator = (crowns.d * cost.n) ** p * mul.d ** 4n
   let lo = 0n, hi = 1n << 53n

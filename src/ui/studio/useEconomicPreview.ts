@@ -6,7 +6,7 @@ import { economicContext, economicPreview, type EconomicPreview } from '../sigil
 
 /** Economic nesting runs independently of geometry/inscription highlighting. */
 export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled = true) {
-  const active = enabled && g.stats.get('sub.full') >= 1 && doc.shapes.some(s => !s.guide && s.prim === 'sub')
+  const active = enabled && g.hasResearch('r.sub') && doc.shapes.some(s => !s.guide && s.prim === 'sub')
   const key = active ? `${economicContext(g)}|${g.designsKey()}|${id}|${JSON.stringify(doc)}` : ''
   const [result, setResult] = useState<{ key: string; economy?: EconomicPreview; error?: boolean }>()
   useEffect(() => {

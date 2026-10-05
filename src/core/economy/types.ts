@@ -59,6 +59,9 @@ export interface GameState {
   /** Present only on saves created for a speedrun; survives every reset and import/export. */
   speedrun?: SpeedrunState
   res: Record<string, Decimal>
+  /** Produced lower currencies in this upper cycle, including spent amounts.
+   * Claimed fields are advances against the current settlement, never wallets. */
+  prestige: { dustCycle: Decimal; crownCycle: Decimal; dustClaimed: Decimal; crownClaimed: Decimal; sealClaimed: Decimal }
   /** Peak logs use ordinary numbers or Decimal text; `peak` is pre-R9. `clockPeakLg` only tracks the working clock. */
   run: { manaTotal: Decimal; insightTotal: Decimal; start: number; time: number; peak?: number; peakLg?: number | string; clockPeakLg?: number | string }
   life: {
@@ -70,6 +73,7 @@ export interface GameState {
     designsSaved: number
     fastestReforge: number
     ascensions: number
+    /** Lifetime crowns; unlike prestige.crownCycle this survives unity. */
     crownTotal: Decimal
     /** Unity resets performed (chapter IV). */
     unities: number
@@ -322,7 +326,7 @@ export interface PrestigeDef {
   threshold?: DecimalSource
   thresholdForState?(s: GameState): DecimalSource
   canReset(s: GameState, stats: StatSheet): boolean
-  /** Optional final multiplier (unity's ley factor), applied before payout rounding. */
+  /** Quality/ley crystallization factor applied upstream, before lower-ledger conversion. */
   gain(s: GameState, stats: StatSheet, factor?: number): Decimal
   amountForGain?(s: GameState, stats: StatSheet, gain: Decimal, factor?: number): Decimal
   apply(s: GameState, stats: StatSheet): void

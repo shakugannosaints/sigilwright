@@ -128,7 +128,7 @@ describe('ley map in the economy', () => {
     s.ward = 5
     s.research.push('r.ley')
     s.ley = { pos: { n1: { x: 0.1, y: 0.2 } }, lines: [{ id: 'l', a: { x: 0, y: 0 }, b: { x: 1, y: 0 } }] }
-    s.life.crownTotal = new (s.life.crownTotal.constructor as any)(1e6)
+    s.prestige.crownCycle = new (s.life.crownTotal.constructor as any)(1e14)
     const g = new Game(s)
     g.bestCurveP = () => 1e5
     expect(g.unify().gt(0)).toBe(true)
@@ -136,14 +136,14 @@ describe('ley map in the economy', () => {
     expect(g.state.ley.pos.n1.x).toBe(0.1)
     expect(g.hasResearch('r.ley')).toBe(true)
   })
-  it('ward V asks for lifetime seals and actual rewrites', () => {
+  it('ward V asks for the first real unity', () => {
     const w = R.wardTiers.all().find(t => t.tier === 5)!
     const s = fixture()
     s.ward = 4
     s.upgrades['rw.cap'] = 3
     const g = new Game(s)
     const req = w.requirements(g)
-    expect(req.map(r => r.key)).toEqual(['ward.req.sealTotal', 'ward.req.rewrites'])
+    expect(req.map(r => r.key)).toEqual(['ward.req.unity'])
     expect(req.every(r => r.ok)).toBe(true)
   })
 })

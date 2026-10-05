@@ -43,7 +43,7 @@ describe('saved familiar preferences', () => {
     g.state.res.insight = new Decimal(1e100)
     expect(g.research('r.d.incircle')).toBe(true)
     g.state.upgrades['u.capacity'] = 24
-    g.state.life.crownTotal = new Decimal(BAL.ch4.unity.crown * 4)
+    g.state.prestige.crownCycle = new Decimal(BAL.ch4.unity.crown * 4)
     g.state.run.manaTotal = ascendManaCost(g.state.life.crownTotal).mul(100)
     g.state.run.time = 60
     g.state.run.clockPeakLg = 100

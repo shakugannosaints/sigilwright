@@ -14,7 +14,8 @@ import { normalizeMergerInputs } from '../graph/routing'
 
 type Json = Record<string, unknown>
 
-const DEC_FIELDS: [keyof GameState, string][] = [['run', 'manaTotal'], ['run', 'insightTotal'], ['life', 'manaTotal'], ['life', 'stardustTotal'], ['life', 'crownTotal'], ['life', 'sealTotal']]
+const DEC_FIELDS: [keyof GameState, string][] = [['run', 'manaTotal'], ['run', 'insightTotal'], ['life', 'manaTotal'], ['life', 'stardustTotal'], ['life', 'crownTotal'], ['life', 'sealTotal'],
+  ['prestige', 'dustCycle'], ['prestige', 'crownCycle'], ['prestige', 'dustClaimed'], ['prestige', 'crownClaimed'], ['prestige', 'sealClaimed']]
 const runLogs = new WeakMap<SpeedrunState, { steps: SpeedrunState['steps']; count: number; log: string }>()
 
 /** Compress immutable, append-only operation history; elapsed time remains cheap to save. */
@@ -50,6 +51,36 @@ export function serialize(s: GameState): string {
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
+  7: j => {
+    const flags = { ...(j.flags as Record<string, number> ?? {}) }, research = [...(j.research as string[] ?? [])]
+    // v5 prices cannot reconstruct spending under the previous economy.
+    flags['fix.seals'] = 1
+    const ward = Math.max(1, Math.min(6, Number(j.ward ?? 1)))
+    const own = (id: string) => research.includes(id)
+    flags['legacy.chapterOutput'] = [1, 1e3, 1e20, 1e50, 1e100, 1e160][ward - 1]
+    if (Number(j.schema) === 7 && own('r.sub')) {
+      flags['legacy.subFull'] = 1; flags['legacy.ampFollow'] = .25
+      let depth = flags['legacy.subDepth'] ?? 1
+      for (const [id, level] of [['r.sub.depth2', 2], ['r.sub.depth3', 3], ['r.sub.cycle', 4], ['r.sub.depth5', 5], ['r.sub.depth6', 6]] as const)
+        if (own(id)) depth = Math.max(depth, level)
+      if (flags['ability.subLey']) depth = Math.max(depth, 7)
+      const completed = Array.from({ length: 7 }, (_, i) => Number(!!flags[`album.${i}.3`])).reduce((a, b) => a + b, 0)
+      flags['legacy.subDepth'] = Math.max(depth, completed >= 6 ? 10 : completed >= 4 ? 9 : completed >= 2 ? 8 : 1)
+    }
+    if (own('r.sub.depth2') && !own('r.sub.bandwidth')) research.push('r.sub.bandwidth')
+    if (own('r.sub.depth3') && !own('r.sub.curve')) research.push('r.sub.curve')
+    // The old crownTotal is explicitly a unity-cycle counter. No dust-cycle
+    // history existed: do not invent it from wallets or lifetime dust.
+    const life = j.life as Json ?? {}
+    const prestige = { dustCycle: '0', crownCycle: life.crownTotal ?? '0', dustClaimed: '0', crownClaimed: '0', sealClaimed: '0' }
+    flags['legacy.prestigeLedger'] = 1
+    for (const entry of j.album as GameState['album'] ?? []) if (entry.slot !== undefined && entry.slot < 7)
+      for (let stage = 1; stage <= (entry.stage ?? 3); stage++) flags[`album.${entry.slot}.${stage}`] = 1
+    const opened = Number(j.legacyAlbumSlots ?? 0)
+    const completed = Array.from({ length: 7 }, (_, i) => Number(!!flags[`album.${i}.3`])).reduce((a, b) => a + b, 0)
+    return { ...j, flags, research, prestige, economyVersion: 5,
+      legacyAlbumSlots: Math.max(opened, ward >= 6 ? Math.min(7, 3 + Math.max(0, completed - 1)) : 0) }
+  },
   6: j => {
     const flags = { ...(j.flags as Record<string, number> ?? {}) }
     // Old purchases cannot be reconstructed from the cheaper v4 prices.

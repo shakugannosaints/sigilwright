@@ -41,9 +41,11 @@ describe('subarray capability progression', () => {
     g.state.research.push('r.course.3.1'); g.state.researchLv['r.course.3.1'] = 24; g.invalidate()
     expect(g.stats.getD('output.mul').div(before).toNumber()).toBeCloseTo(4, 12)
   })
-  it('pays once for each depth and requires the first unity for the fifth layer', () => {
+  it('pays once for each depth and requires full transfer in chapter V for the fifth layer', () => {
     const g = new Game(); g.state.ward = 4; g.state.research.push('r.pent', 'r.sub', 'r.arc'); g.invalidate()
     expect(g.economicSubDepth()).toBe(1); expect(g.stats.get('sub.cycles')).toBe(0)
+    g.state.research.push('r.sub.bandwidth', 'r.sub.curve')
+    for (const key of ['ability.subSource', 'ability.subCurve', 'ability.subThree']) g.state.flags[key] = 1
     for (const [id, depth] of [['r.sub.depth2', 2], ['r.sub.depth3', 3], ['r.sub.cycle', 4]] as const) {
       const cost = g.researchCost(id)
       for (const [cur, amount] of Object.entries(cost)) g.state.res[cur] = amount
@@ -54,6 +56,8 @@ describe('subarray capability progression', () => {
     expect(g.stats.get('sub.cycles')).toBe(1)
     expect(g.researchReady('r.sub.depth5')).toBe(false)
     g.state.flags['milestone.unity'] = 1
+    expect(g.researchReady('r.sub.depth5')).toBe(false)
+    g.state.ward = 5; g.state.research.push('r.sub.full'); g.invalidate()
     expect(g.researchReady('r.sub.depth5')).toBe(true)
     expect(g.upgradeCost('u.law.force').eq(1)).toBe(true)
   })
@@ -105,7 +109,7 @@ describe('in-place source scheduling', () => {
     g.applySupplyPlan(g.state.supplyPlans.aether)
     expect(g.rate('aether').eq(g.supplyRates(g.state.supplyPlans.aether).aether)).toBe(true)
   })
-  it('requires actual ley-powered amplifier delivery for the seventh nesting layer', () => {
+  it('requires actual ley-powered amplifier delivery for the lens application', () => {
     const { g, amp } = sourceGame()
     g.state.ward = 5; g.state.research.push('r.ley', 'r.ley2', 'r.sub.depth6')
     g.state.upgrades['rw.lines'] = 1; g.state.upgrades['rw.lens'] = 1; g.state.upgrades['u.slots'] = 3
@@ -115,9 +119,10 @@ describe('in-place source scheduling', () => {
       lines: [{ id: 'line', a: { x: -.5, y: 0 }, b: { x: .5, y: 0 } }] })
     const links = g.state.blueprint.links
     g.setBlueprint({ ...g.state.blueprint, links: [] }); g.checkUnlocks()
-    expect(g.state.flags['ability.subLey']).toBeUndefined()
+    expect(g.state.flags['ability.subLens']).toBeUndefined()
     g.setBlueprint({ ...g.state.blueprint, links }); g.checkUnlocks()
-    expect(g.state.flags['ability.subLey']).toBe(1); expect(g.economicSubDepth()).toBe(7)
+    expect(g.state.flags['ability.subLens']).toBe(1)
+    expect(g.state.flags['ability.subLey']).toBeUndefined()
   })
   it('forecasts mixed goals from the current phase and skips enormous full cycles algebraically', () => {
     const { g } = sourceGame(), f = g.supplyRates(g.state.supplyPlans.fire).fire, a = g.supplyRates(g.state.supplyPlans.aether).aether

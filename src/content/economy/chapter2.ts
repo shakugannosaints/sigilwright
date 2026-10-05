@@ -5,7 +5,7 @@ import {
 } from '../../core/registry'
 import { Game } from '../../core/economy/game'
 import { applyReset, resetRateLog } from '../../core/economy/reset'
-import { powerGain } from '../../core/math/powerGain'
+import { crownGain, manaForCrowns } from '../../core/economy/prestige-ledger'
 import type { WardRequirement } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
 import { fmtMul, mulText } from '../../core/math/format'
@@ -259,7 +259,8 @@ defineTrial({ id: 't.circles', nameKey: 'trial.circles', descKey: 'trial.circles
 
 // Crown resonance: every crown ever earned speeds up the stardust loop.
 Game.modHooks.push(g => {
-  const c = g.state.life.crownTotal
+  // An advance cannot improve the crystallization that financed that advance.
+  const c = g.state.prestige.crownCycle.sub(g.state.prestige.crownClaimed).max(0)
   return c.gt(0) ? [{ stat: 'stardust.mul', op: 'mul', value: c.add(1).log2().mul(C2.crownLog).add(1), source: 'crown' }] : []
 })
 
@@ -272,15 +273,9 @@ definePrestigeLayer({
   id: 'ascend',
   nameKey: 'ascend.name',
   currency: 'crown',
-  canReset: s => s.ward >= 2 && s.stars.includes('s2.gate') && s.run.manaTotal.gte(ascendManaCost(s.life.crownTotal)),
-  gain: (s, stats, factor = 1) => {
-    const cost = ascendManaCost(s.life.crownTotal)
-    if (s.run.manaTotal.lt(cost)) return new Decimal(0)
-    const crown = stats.result('crown.mul')
-    const factors = crown.parts.every(p => p.op === 'mul') ? [new Decimal(crown.base), ...crown.parts.map(p => p.d)] : [crown.d]
-    return powerGain(s.run.manaTotal, C2.ascend.threshold, C2.ascend.pow, [...factors, new Decimal(factor)])
-  },
-  amountForGain: (_s, stats, gain, factor = 1) => gain.div(stats.getD('crown.mul')).div(factor).pow(1 / C2.ascend.pow).mul(C2.ascend.threshold).max(C2.ascend.threshold),
+  canReset: s => s.ward >= 2 && s.stars.includes('s2.gate'),
+  gain: (s, stats, factor = 1) => crownGain(s, stats, BAL.v5.prestige, factor),
+  amountForGain: (s, stats, gain, factor = 1) => manaForCrowns(s, stats, BAL.v5.prestige, gain, factor),
   apply: (s, stats) => applyReset(s, stats, 'ascend'),
 })
 

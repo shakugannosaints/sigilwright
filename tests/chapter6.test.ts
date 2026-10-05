@@ -108,6 +108,7 @@ describe('chapter VI · album', () => {
   }
   const portfolio = () => {
     const g = new Game(deserialize(readFileSync('tests/fixtures/sim/ch6_220h.txt', 'utf8')))
+    g.state.res.insight = new Decimal('1e1000000'); g.state.res.aether = new Decimal('1e1000000');
     g.state.ward = 6; g.state.album = []
     g.state.life.sealTotal = new Decimal(1000)
     for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
@@ -236,9 +237,9 @@ describe('album slots', () => {
     expect(albumSlotsOpen(g)).toBe(3)
     g.state.life.sealTotal = new Decimal(marks[6])
     expect(albumSlotsOpen(g)).toBe(3)
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       g.state.flags[`album.${i}.3`] = 1
-      expect(albumSlotsOpen(g)).toBe(Math.max(3, i + 3))
+      expect(albumSlotsOpen(g)).toBe(Math.max(3, i + 2))
     }
     expect(albumSlotsOpen(g)).toBe(7)
     g.state.life.sealTotal = new Decimal(marks[11])

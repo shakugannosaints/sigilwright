@@ -5,7 +5,7 @@ import {
 import { applyReset } from '../../core/economy/reset'
 import type { WardRequirement } from '../../core/economy/types'
 import type { Modifier } from '../../core/stats/stats'
-import { powerGain } from '../../core/math/powerGain'
+import { sealGain, manaForSeals } from '../../core/economy/prestige-ledger'
 import { BAL } from './balance'
 import { FMT, deepen } from './research'
 
@@ -83,19 +83,13 @@ star('s4.gate', S4[11], ['s4.growth', 's4.dust'], 880, 210, [sm('s4.gate', 'seal
 // ── Unity (third reset) ─────────────────────────────────────────
 // Clears the whole ascension layer (crowns, charts, upgrades, stardust, aether) and keeps research,
 // rules, techniques, designs, trials, ward tier and rewrites. Seals scale with the crowns of the cycle.
-const U = C4.unity
 definePrestigeLayer({
   id: 'unity',
   nameKey: 'unity.name',
   currency: 'seal',
-  canReset: s => s.ward >= 4 && s.life.crownTotal.gte(U.crown),
-  gain: (s, stats, factor = 1) => {
-    const seal = stats.result('seal.mul')
-    // Preserve the individual decimal multipliers for exact integer-boundary comparisons.
-    const factors = seal.parts.every(p => p.op === 'mul')
-      ? [new Decimal(seal.base), ...seal.parts.map(p => p.d)] : [seal.d]
-    return powerGain(s.life.crownTotal, U.crown, U.pow, [...factors, new Decimal(factor)])
-  },
+  canReset: s => s.ward >= 4,
+  gain: (s, stats, factor = 1) => sealGain(s, stats, BAL.v5.prestige, factor),
+  amountForGain: (s, stats, gain, factor = 1) => manaForSeals(s, stats, BAL.v5.prestige, gain, factor),
   apply: (s, stats) => applyReset(s, stats, 'unity'),
 })
 

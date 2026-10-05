@@ -51,6 +51,14 @@ export function applyReset(s: GameState, stats: StatSheet, layer: ResetLayer): v
     if (layer === 'ascend') return ['III', 'IV', 'V', 'crown'].includes(star.sky ?? 'I') || (star.sky === 'II' && stats.get('keep.skyII') > 0)
     return false
   })
-  if (layer === 'unity') s.life.crownTotal = new Decimal(0)
+  s.prestige.dustClaimed = new Decimal(0)
+  if (layer !== 'reforge') {
+    s.prestige.dustCycle = new Decimal(0)
+    s.prestige.crownClaimed = new Decimal(0)
+  }
+  if (layer === 'unity') {
+    s.prestige.crownCycle = new Decimal(0)
+    s.prestige.sealClaimed = new Decimal(0)
+  }
   s.run = newRun()
 }

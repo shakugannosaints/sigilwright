@@ -17,20 +17,44 @@ export type ProductionShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometric
 interface Body { analysis: SigilAnalysis; economy: SigilEconomy; identity: string }
 const empty = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)])) as SigilEconomy['output']
 
+export interface SubTransfer { reference: number; power: number }
+/** Continuous at Q with derivative 1; p=0 is the historic logarithm and p=1
+ * is exact transfer. Apply to the whole vector once, preserving its shares. */
+export function transferSub(total: Decimal, { reference, power }: SubTransfer): Decimal {
+  const q = new Decimal(reference)
+  if (total.lte(q) || power >= 1) return total
+  const ratio = total.div(q)
+  return q.mul(power <= 0 ? ratio.ln().add(1) : ratio.pow(power).sub(1).div(power).add(1)).min(total)
+}
+
 /** A bounded reference program. Each path spends its own edge budget; memoized
  * bodies preserve all parallel instances without expanding a tree of copies. */
 export class EconomicSigils {
   private memo = new Map<string, Body>()
   private identities = new Map<string, string>()
+  private acyclic: boolean
   constructor(private docs: Record<string, { doc: SigilDoc }>, private ctx: AnalyzeContext,
-    readonly depth: number, private cycles: boolean) {}
+    readonly depth: number, private cycles: boolean, private transfer: SubTransfer = { reference: 100, power: 1 }) {
+    // For a DAG ancestors cannot change a body's result. Avoid expanding every
+    // reference path merely to produce different memo keys.
+    const visiting = new Set<string>(), done = new Set<string>()
+    const visit = (id: string): boolean => {
+      if (visiting.has(id)) return false
+      if (done.has(id) || !docs[id]) return true
+      visiting.add(id)
+      const ok = docs[id].doc.shapes.filter(s => !s.guide && s.prim === 'sub').every(s => visit(`d${s.p.did}`))
+      visiting.delete(id); done.add(id)
+      return ok
+    }
+    this.acyclic = Object.keys(docs).every(visit)
+  }
 
   evaluate(id: string): Body | undefined { return this.body(id, this.depth, []) }
 
   private body(id: string, remaining: number, ancestors: string[]): Body | undefined {
     const saved = this.docs[id]
     if (!saved || !this.cycles && ancestors.includes(id)) return
-    const key = `${id}|${remaining}|${this.cycles ? '' : ancestors.join(',')}`
+    const key = `${id}|${remaining}|${this.cycles || this.acyclic ? '' : ancestors.join(',')}`
     const cached = this.memo.get(key)
     if (cached) return cached
     const children = new Map<number, Body | undefined>()
@@ -59,7 +83,8 @@ export class EconomicSigils {
           const info = child(c.core.sub!.did)
           if (!info) continue
           const factor = c.muls.reduce((v, m) => v * m.mul, c.core.circumR ** 2 * context.tune('core.sub.eff', 1)) * global * eta
-          output[c.core.element] = output[c.core.element].add(info.economy.output[c.core.element].mul(factor))
+          const scale = info.economy.total.gt(0) ? transferSub(info.economy.total, this.transfer).div(info.economy.total) : new Decimal(0)
+          output[c.core.element] = output[c.core.element].add(info.economy.output[c.core.element].mul(scale).mul(factor))
         } else {
           const value = c.value * global * eta
           values.set(c.core.id, value)

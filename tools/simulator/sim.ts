@@ -35,7 +35,7 @@ export function claimableAlbumReward(g: Game): boolean {
     if (slot >= GRADUATION_TASKS.length) return false
     const stage = albumNextStage(g, slot)
     if (g.state.flags[`album.${slot}.${stage}`]) return false
-    const check = albumCheck(g, d.id, slot)
+    const check = albumCheck(g, d.id, slot, stage)
     return Boolean(check?.ok && !g.state.flags[`album.${slot}.${check.stage}`])
   })
 }
@@ -704,7 +704,7 @@ export function runSim(opts: SimOpts = {}) {
     const upperReady = !savingRun && !needLeyAbility
     if (!opts.strategy) {
     const holdRun = opts.goalAware && (
-      savingRun || upperReady && g.canAscend() && (opts.peakAscend || g.ascendGain().gte(g.state.life.crownTotal.mul(opts.ascendRatio ?? 0.5).min(opts.ascendCap ?? 30).max(g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3)))
+      savingRun || upperReady && g.canAscend() && (opts.peakAscend || g.ascendGain().gte(g.state.prestige.crownCycle.mul(opts.ascendRatio ?? 0.5).min(opts.ascendCap ?? 30).max(g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3)))
       || g.canAdvanceWard()
       || upperReady && g.canUnify() && g.unityGain().gte(g.state.life.sealTotal.mul(plannedUnityRatio).min(opts.unityCap ?? 8).max(1)))
     if (g.canReforge() && !holdRun) {
@@ -764,7 +764,7 @@ export function runSim(opts: SimOpts = {}) {
         const target = g.prestigeTarget('ascend')
         g.ascend(); if (target) g.buyUpgrade(target); current = ''
       } else if (!protect && !g.automationProtected('reforge') && g.canReforge() && g.state.run.time >= opts.strategy.reforgeSeconds) {
-        const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, growthTarget(g, 'ascend'), g.crownCurveFactor())
+        const amount = R.prestige.must('ascend').amountForGain?.(g.state, g.stats, growthTarget(g, 'ascend'), g.crystallizationFactor())
         const ascendETA = amount && g.rate('mana').gt(0) ? amount.sub(g.state.run.manaTotal).div(g.rate('mana')).toNumber() : Infinity
         const forgeGain = g.reforgeGain().add(g.state.res.stardust).gte(g.upgradeCost('f.fire').mul(4))
         const chartGain = R.stars.all().some(s => g.starReady(s.id) && g.starCurrency(s.id) === 'stardust' && g.reforgeGain().add(g.state.res.stardust).gte(g.starCost(s.id)))
@@ -788,7 +788,7 @@ export function runSim(opts: SimOpts = {}) {
     // Ascension: when the gain is at least half of everything earned so far (min 3).
     if (upperReady && g.canAscend()) {
       const gain = g.ascendGain()
-      let ready = gain.gte(g.state.life.crownTotal.mul(opts.ascendRatio ?? 0.5).min(opts.ascendCap ?? 30).max(g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3))
+      let ready = gain.gte(g.state.prestige.crownCycle.mul(opts.ascendRatio ?? 0.5).min(opts.ascendCap ?? 30).max(g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3))
       if (opts.peakAscend) {
         ready = false
         const minimum = g.state.life.ascensions ? 3 : opts.firstAscTarget ?? 3
@@ -841,8 +841,13 @@ export function runSim(opts: SimOpts = {}) {
         const old = albumSlot(g.state.album, slot)
         for (const row of rows) {
           if (!fits(row, slot) || (old && (old.stage ?? 3) === 3 && row.P <= old.P * 1.05)) continue
-          if (!albumCheck(g, row.did, slot)?.ok) continue
-          if (enshrine(g, row.did, slot)) {
+          const check = albumCheck(g, row.did, slot)
+          if (!check?.geometryOk) continue
+          // A qualified work may receive its free reviews while final materials
+          // are still being supplied. Use the player's queue for the one-time bill.
+          const stage = check.ok ? check.stage : Math.min(2, check.stage)
+          if (!check.ok && check.stage === 3) g.enqueueGoal({ kind: 'album', id: row.did, slot, stage: 3 })
+          if (enshrine(g, row.did, slot, stage)) {
             log(`album ${old ? '~' : '+'}${g.state.designs[row.did].name} slot=${slot + 1} stage=${g.state.album.find(e => e.slot === slot)!.stage} P=${row.P.toFixed(0)} n=${g.state.album.length}`)
             break
           }

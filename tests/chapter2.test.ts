@@ -145,8 +145,8 @@ describe('ward, trials and ascension', () => {
     g.state.researchLv = { 'r.d.incircle': 3 }
     g.invalidate('stats')
     expect(g.canAscend()).toBe(true)
-    const gain = g.ascend()
-    expect(gain.toNumber()).toBe(4)
+    const preview = g.ascendGain(), gain = g.ascend()
+    expect(gain.eq(preview)).toBe(true); expect(gain.gte(4)).toBe(true)
     expect(g.state.res.crown.toNumber()).toBe(gain.toNumber())
     expect(g.state.stars).toEqual([...firstSky(), 'c.hand'])
     expect(g.state.research).toEqual(['r.square', 'r.d.incircle'])

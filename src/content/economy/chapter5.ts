@@ -1,4 +1,4 @@
-import { R, defineResearch, defineStar, defineStat, defineUpgrade, defineWardTier } from '../../core/registry'
+import { defineResearch, defineStar, defineStat, defineUpgrade, defineWardTier } from '../../core/registry'
 import type { WardRequirement } from '../../core/economy/types'
 import type { Modifier } from '../../core/stats/stats'
 import { BAL } from './balance'
@@ -20,11 +20,8 @@ defineWardTier({
   id: 'ward.5', tier: 5, nameKey: 'ward.5', descKey: 'ward.5.desc',
   cost: {},
   requirements: (g): WardRequirement[] => {
-    const seals = g.state.life.sealTotal.toNumber()
-    const u = R.upgrades.all().filter(u => u.group === 'rewrite').reduce((n,u) => n + (g.state.upgrades[u.id] ?? 0), 0)
     return [
-      { key: 'ward.req.sealTotal', params: { n: BAL.v4.ward5Seals }, progress: Math.min(1, seals / BAL.v4.ward5Seals), ok: seals >= BAL.v4.ward5Seals },
-      { key: 'ward.req.rewrites', params: { n: C5.ward.rewrites }, progress: Math.min(1, u / C5.ward.rewrites), ok: u >= C5.ward.rewrites },
+      { key: 'ward.req.unity', params: {}, progress: Number(g.state.life.unities > 0), ok: g.state.life.unities > 0 },
     ]
   },
 })

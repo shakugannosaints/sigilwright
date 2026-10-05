@@ -2,9 +2,10 @@ import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import type { GameState } from './types'
 import { newSpeedrun, type SaveMode } from './speedrun'
+import { newPrestigeLedger } from './prestige-ledger'
 
-export const SCHEMA = 7
-export const ECONOMY_VERSION = 4
+export const SCHEMA = 8
+export const ECONOMY_VERSION = 5
 
 /** All prestige layers start a fresh run, including automation's per-run observations. */
 export function newRun(now = Date.now()): GameState['run'] {
@@ -31,6 +32,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     lastSeen: now,
     ...(mode === 'speedrun' ? { speedrun: newSpeedrun() } : {}),
     res,
+    prestige: newPrestigeLedger(),
     run: newRun(now),
     life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0, ascensions: 0, crownTotal: new Decimal(0), unities: 0, sealTotal: new Decimal(0), precisionBest: 1 },
     upgrades: {},

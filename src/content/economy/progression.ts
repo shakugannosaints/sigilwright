@@ -59,7 +59,7 @@ for (const [group, currency, tree] of [['crown', 'crown', P.crown], ['law', 'sea
 
 Game.modHooks.push(g => {
   const s = g.state, mods: Modifier[] = [
-    { stat: 'output.mul', op: 'mul', value: P.output[Math.min(5, s.ward - 1)], source: `ward.${s.ward}` },
+    { stat: 'output.mul', op: 'mul', value: Math.max(P.output[Math.min(5, s.ward - 1)], s.flags['legacy.chapterOutput'] ?? 0), source: `ward.${s.ward}` },
     { stat: 'aether.mul', op: 'mul', value: P.aether[Math.min(5, s.ward - 1)], source: `ward.${s.ward}` },
   ]
   if (s.life.unities > 0) mods.push(

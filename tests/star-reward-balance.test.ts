@@ -56,7 +56,7 @@ describe('star reward distribution', () => {
   it('uses the new nested gate in both progress display and advancement', () => {
     const g = new Game()
     g.state.ward = 3; g.state.life.crownTotal = new Decimal(500)
-    g.state.research.push('r.sub.depth3')
+    g.state.research.push('r.sub.depth2')
     g.state.research.push(...R.research.all().filter(r => r.id.startsWith('r.course.3.')).map(r => r.id))
     for (const r of R.research.all().filter(r => r.id.startsWith('r.course.3.'))) g.state.researchLv[r.id] = r.levels ?? 1
     const quality = vi.spyOn(g, 'bestNestedP').mockReturnValue(99.99)

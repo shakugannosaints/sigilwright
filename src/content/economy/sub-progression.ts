@@ -7,11 +7,13 @@ import Decimal from 'break_eternity.js'
 /** Old receipts stay registered for exact save compatibility, but no longer form a ladder. */
 for (const r of R.research.all()) if ((r.tier ?? 1) >= 3 && (r.id.startsWith('r.course.') || r.id.startsWith('r.album.') || r.branch === 'deepen')) r.retired = true
 
-for (const [i, node] of BAL.v4.subResearch.entries()) defineResearch({
+for (const [i, node] of BAL.v5.subResearch.entries()) defineResearch({
   id: node.id, tier: node.tier, branch: 'system', nameKey: `rs.${node.id.slice(2)}`, descKey: `rs.${node.id.slice(2)}.desc`,
-  icon: 'sub', cost: { insight: node.insight, aether: node.aether }, requires: [...node.requires], unlocks: {},
-  ...(node.depth === 5 ? { requiresFlag: 'milestone.unity' } : {}), col: 9 + i, row: 6,
+  icon: 'sub', cost: BAL.v5.researchCosts[node.id], requires: [...node.requires], unlocks: {},
+  requiresFlag: node.flag || undefined, col: 9 + i, row: 6,
 })
+defineResearch({ id: 'r.sub.depth6', tier: 5, branch: 'system', nameKey: 'rs.sub.depth6', descKey: 'rs.sub.depth6.desc',
+  icon: 'sub', cost: {}, requires: [], unlocks: {}, col: 14, row: 6, retired: true })
 
 // Depth is a permanent capability now. Old paid depth is migrated separately;
 // the old star instead improves the material used by every economic layer.
@@ -31,16 +33,24 @@ const paidBudget = (g: Game, chapter: number, stat = 'capacity') => g.state.rese
 Game.modHooks.push(g => {
   const mods: Modifier[] = [], own = (id: string) => g.hasResearch(id), source = 'sub.progression'
   const add = (stat: string, value: number) => { if (value) mods.push({ stat, op: 'add', value, source }) }
-  if (own(BAL.v4.fullTransferResearch)) add('sub.full', 1)
-  if (own('r.sub')) add('amp.follow', BAL.v4.amplifierFollow)
+  if (own('r.sub.full') || g.state.flags['legacy.subFull']) add('sub.full', 1)
+  const completed = reviews(g)
+  add('amp.follow', Math.max(g.state.flags['legacy.ampFollow'] ?? 0,
+    completed >= 6 ? .25 : completed >= 1 ? .025 : own('r.sub.flux') ? .005 : own('r.sub.follow') ? .001 : 0))
+  const reference = own('r.sub.flux') ? 1e8 : own('r.sub.curve') ? 1e5 : own('r.sub.bandwidth') ? 1e3 : 100
+  add('sub.reference', reference - 100)
+  add('sub.power', own('r.sub.depth3') ? .75 : own('r.sub.bandwidth') ? .5 : 0)
   if (own('r.sub.cycle')) add('sub.cycles', 1)
   let depth = Math.max(1, g.state.flags['legacy.subDepth'] ?? 1)
-  for (const n of BAL.v4.subResearch) if (own(n.id)) depth = Math.max(depth, n.depth)
-  if (g.state.flags['ability.subLey']) depth = Math.max(depth, 7)
-  const completed = reviews(g)
-  if (completed >= 2) depth = Math.max(depth, 8)
-  if (completed >= 4) depth = Math.max(depth, 9)
+  for (const [id, level] of [['r.sub.depth2', 2], ['r.sub.depth3', 3], ['r.sub.cycle', 4], ['r.sub.depth5', 5]] as const)
+    if (own(id)) depth = Math.max(depth, level)
+  if (g.state.flags['ability.subLey']) depth = Math.max(depth, 6)
+  if (completed >= 1) depth = Math.max(depth, 7)
+  if (completed >= 3) depth = Math.max(depth, 8)
+  if (completed >= 5) depth = Math.max(depth, 9)
   if (completed >= 6) depth = Math.max(depth, 10)
+  if (completed >= 2) add('capacity', 20)
+  if (completed >= 4) add('ins.slots', 6)
   add('sub.economicDepth', depth - 1)
   add('sub.depth', g.state.flags['legacy.subStarDepth'] ?? 0)
 
@@ -64,22 +74,52 @@ Game.modHooks.push(g => {
   ]
   for (const [chapter, total] of budgets) add('capacity', Math.max(0, total - paidBudget(g, chapter)))
   add('junctionCap', Math.max(0, stages(g) * 2 - paidBudget(g, 6, 'junctionCap')))
+  // Ten genuine facilities and ten lines are available before the final layout.
+  if (g.state.ward >= 5 && own('r.ley2')) { add('slots', 2); add('ley.lines', 2) }
   return mods
 })
 
+const certificateKeys = new WeakMap<Game, string>()
 Game.unlockChecks.push(g => {
-  if (g.state.ward >= 5 && g.hasResearch('r.sub.depth6') && g.hasResearch('r.ley2')
-    && (g.state.upgrades['rw.lines'] ?? 0) > 0 && (g.state.upgrades['rw.lens'] ?? 0) > 0 && !g.state.flags['ability.subLey']) {
+  if (!g.hasResearch('r.sub')) return
+  let changed = false
+  const grant = (id: string) => { if (!g.state.flags[id]) { g.state.flags[id] = 1; changed = true } }
+  const key = `${g.designsKey()}|${g.geometryContextKey()}|${g.hasResearch('r.sub.depth3')}|${g.state.life.unities > 0}`
+  if (certificateKeys.get(g) !== key) {
+    certificateKeys.set(g, key)
+    const depth = (id: string, remaining: number, seen = new Set<string>()): boolean => {
+      if (seen.has(id)) return false
+      const d = g.state.designs[id]
+      if (!d) return false
+      if (!remaining) return g.productionShape(id)?.kind === 'generator'
+      return d.doc.shapes.some(s => !s.guide && s.prim === 'sub' && depth(`d${s.p.did}`, remaining - 1, new Set([...seen, id])))
+    }
+    for (const id of g.state.designOrder) {
+      const d = g.state.designs[id]
+      if (!d || d.doc.shapes.some(s => !s.guide && !g.isUnlocked('prim', s.prim))) continue
+      if (!g.state.flags['ability.subSource'] && depth(id, 1)) {
+        const a = g.analysisFor(id)
+        const useful = a?.cores.some(c => c.muls.some(m => ['st.incircle', 'st.harmony'].includes(m.rule) && m.mul > 1))
+        if (useful && g.productionShape(id)?.economy?.total.gt(0)) grant('ability.subSource')
+      }
+      if (g.state.life.unities > 0 && g.hasResearch('r.sub.depth3') && !g.state.flags['ability.subThree'] && depth(id, 3)
+        && g.productionShape(id)?.economy?.total.gt(0)) grant('ability.subThree')
+    }
+    if (g.state.ward >= 4 && g.bestCurveP() >= BAL.ch4.unity.designP) grant('ability.subCurve')
+  }
+  if (g.state.ward >= 5 && g.hasResearch('r.ley2') && (g.state.upgrades['rw.lens'] ?? 0) > 0 && !g.state.flags['ability.subLens']) {
     const lensRunning = g.leyOpen() && g.state.blueprint.nodes.some(n => g.activeSigilNodes().has(n.id)
       && n.design && g.productionShape(n.design)?.kind === 'amplifier' && (g.ley().mul[n.id] ?? 1) > 1
       && new Decimal(g.flow.nodes.get(n.id)?.info.in ?? 0).gt(0))
     if (lensRunning && g.ley().mean > 1 && g.leyPoints().some(p => p.gen)) {
-      g.state.flags['ability.subLey'] = 1; g.invalidate()
+      grant('ability.subLens')
     }
   }
+  if (g.state.ward >= 5 && g.hasResearch('r.sub.depth5') && g.state.flags['ability.ley']) grant('ability.subLey')
+  if (changed) g.invalidate('stats')
 })
 
 Game.wardRequirementHooks.push((g, next) => {
-  const required = next === 4 ? ['r.sub.depth3'] : next === 5 ? ['r.rose', 'r.cycloid', 'r.spiral', 'r.sub.depth5'] : []
+  const required = next === 4 ? ['r.sub.depth2'] : next === 5 ? ['r.sub.cycle'] : next === 6 ? ['r.sub.depth5'] : []
   return required.map(id => ({ key: 'ward.req.research', params: { name: R.research.must(id).nameKey }, progress: Number(g.hasResearch(id)), ok: g.hasResearch(id) }))
 })

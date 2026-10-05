@@ -1,0 +1,2539 @@
+{
+  "source": "1e73af9e73495f2a238d0f1485fecf2a0cbac459",
+  "input": "docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz",
+  "inputSHA256": "9b7cb26c236d87b1167bff1a4ac56095be3784bc36ebff5cadada9fac0c669d4",
+  "compile": false,
+  "extreme": false,
+  "costs": {
+    "r.sub.bandwidth": {
+      "aether": "1.33e29"
+    },
+    "r.ins": {
+      "insight": "1.8699999999999946e34"
+    },
+    "r.ins.layout": {
+      "insight": "2.3500000000000023e34"
+    },
+    "r.sub.depth2": {
+      "aether": "2.7300000000000026e29"
+    },
+    "r.ins2": {
+      "insight": "2.3500000000000023e36"
+    },
+    "r.ins.free": {
+      "insight": "2.969999999999981e36"
+    },
+    "r.ins3": {
+      "insight": "2.969999999999981e36"
+    },
+    "r.symcap3": {
+      "insight": "3.5599999999999903e36"
+    },
+    "r.arc": {
+      "insight": "4.750000000000036e42"
+    },
+    "r.sub.curve": {
+      "aether": "9.23999999999994e35"
+    },
+    "r.sub.depth3": {
+      "aether": "8.270000000000024e40"
+    },
+    "r.ins4": {
+      "insight": "1.2000000000000008e71"
+    },
+    "r.rose": {
+      "insight": "1.6500000000000152e71"
+    },
+    "r.cycloid": {
+      "insight": "1.9100000000000104e71"
+    },
+    "r.spiral": {
+      "insight": "2.220000000000001e71"
+    },
+    "r.sub.cycle": {
+      "seal": "3",
+      "insight": "3.419999999999974e71"
+    },
+    "r.ley": {
+      "insight": "8.010000000000113e85"
+    },
+    "r.ley2": {
+      "insight": "1.2599999999999807e86"
+    },
+    "r.sub.flux": {
+      "insight": "9.449999999999857e89"
+    },
+    "r.sub.full": {
+      "seal": "6",
+      "aether": "1.2100000000000017e63"
+    },
+    "r.sub.depth5": {
+      "aether": "2.620000000000028e64"
+    },
+    "r.itri": {
+      "insight": "1.2800000000000011e112"
+    },
+    "work.0": {
+      "insight": "1.1100000000000003e113"
+    },
+    "work.1": {
+      "aether": "2.6899999999999755e77"
+    },
+    "work.2": {
+      "insight": "4.7400000000000455e128"
+    },
+    "work.3": {
+      "aether": "1.310000000000014e83"
+    },
+    "work.4": {
+      "insight": "2.3700000000000223e136"
+    },
+    "work.5": {
+      "aether": "1.4199999999999862e88"
+    },
+    "work.6": {
+      "insight": "2.4300000000000046e158"
+    }
+  },
+  "events": [
+    {
+      "kind": "fund",
+      "label": "r.pent",
+      "currency": "insight",
+      "rate": "3.255530180766215e27",
+      "seconds": 1.5358481483416042e-17,
+      "t": 0.5,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 117
+    },
+    {
+      "kind": "research",
+      "id": "r.pent",
+      "t": 0.5,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 117
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub",
+      "currency": "aether",
+      "rate": "0.55351296",
+      "seconds": 36.13284863284863,
+      "t": 36.632848636461915,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 117
+    },
+    {
+      "kind": "research",
+      "id": "r.sub",
+      "t": 36.632848636461915,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.bandwidth",
+      "currency": "aether",
+      "rate": "8.87537529458288e25",
+      "seconds": 1498.5281814637976,
+      "t": 1535.1610302501124,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.bandwidth",
+      "cost": {
+        "aether": "1.33e29"
+      },
+      "t": 1535.1610302501124,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "fund",
+      "label": "r.ins",
+      "currency": "insight",
+      "rate": "2.60120875436329e31",
+      "seconds": 718.8964876758617,
+      "t": 2254.0575179978637,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "research",
+      "id": "r.ins",
+      "cost": {
+        "insight": "1.8699999999999946e34"
+      },
+      "t": 2254.0575179978637,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "fund",
+      "label": "r.ins.layout",
+      "currency": "insight",
+      "rate": "3.9177298772951406e31",
+      "seconds": 599.837169334274,
+      "t": 2853.8946873921213,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "research",
+      "id": "r.ins.layout",
+      "cost": {
+        "insight": "2.3500000000000023e34"
+      },
+      "t": 2853.8946873921213,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.depth2",
+      "currency": "aether",
+      "rate": "1.2997100475569112e26",
+      "seconds": 2100.4684891054303,
+      "t": 4954.3631767075985,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.depth2",
+      "cost": {
+        "aether": "2.7300000000000026e29"
+      },
+      "t": 4954.3631767075985,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "fund",
+      "label": "r.ins2",
+      "currency": "insight",
+      "rate": "2.6064907883909263e33",
+      "seconds": 901.595359732075,
+      "t": 5855.9585365298335,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "research",
+      "id": "r.ins2",
+      "cost": {
+        "insight": "2.3500000000000023e36"
+      },
+      "t": 5855.9585365298335,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "fund",
+      "label": "r.ins.free",
+      "currency": "insight",
+      "rate": "3.3023886101425504e33",
+      "seconds": 899.3490319834858,
+      "t": 6755.307568603254,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "research",
+      "id": "r.ins.free",
+      "cost": {
+        "insight": "2.969999999999981e36"
+      },
+      "t": 6755.307568603254,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "fund",
+      "label": "r.ins3",
+      "currency": "insight",
+      "rate": "3.3023886101425504e33",
+      "seconds": 899.3490319647105,
+      "t": 7654.6566006579,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "research",
+      "id": "r.ins3",
+      "cost": {
+        "insight": "2.969999999999981e36"
+      },
+      "t": 7654.6566006579,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "fund",
+      "label": "r.symcap3",
+      "currency": "insight",
+      "rate": "3.954709425842623e33",
+      "seconds": 900.1925593925217,
+      "t": 8554.84916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "research",
+      "id": "r.symcap3",
+      "cost": {
+        "insight": "3.5599999999999903e36"
+      },
+      "t": 8554.84916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "fund",
+      "label": "reforge",
+      "currency": "mana",
+      "rate": "4.707808121533853e33",
+      "seconds": 2.124130751051483e-25,
+      "t": 8555.34916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "reforge",
+      "preview": {
+        "dust": "7.239470555988092e21",
+        "crown": "0",
+        "seal": "0"
+      },
+      "payout": "7.239470555988092e21",
+      "t": 8555.34916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "fund",
+      "label": "ascend",
+      "currency": "mana",
+      "rate": "7.154524756845425e33",
+      "seconds": 8.386307915082527e-42,
+      "t": 8555.84916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "ascend",
+      "preview": {
+        "dust": "1.7849161549921488e22",
+        "crown": "158393914",
+        "seal": "0"
+      },
+      "payout": "158393914",
+      "t": 8555.84916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          1
+        ],
+        [
+          "u.crown.force",
+          2
+        ],
+        [
+          "u.crown.dust",
+          1
+        ],
+        [
+          "u.crown.yield",
+          3
+        ],
+        [
+          "c2.aether",
+          1
+        ],
+        [
+          "c2.k",
+          1
+        ],
+        [
+          "c2.start",
+          1
+        ],
+        [
+          "c2.cap",
+          1
+        ],
+        [
+          "c2.slot",
+          1
+        ],
+        [
+          "c2.crown",
+          1
+        ],
+        [
+          "c2.k2",
+          1
+        ]
+      ],
+      "t": 8555.84916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 135
+    },
+    {
+      "kind": "fund",
+      "label": "r.arc",
+      "currency": "insight",
+      "rate": "1.5842764138969079e40",
+      "seconds": 299.82141742022606,
+      "t": 8855.670577590648,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 135
+    },
+    {
+      "kind": "research",
+      "id": "r.arc",
+      "cost": {
+        "insight": "4.750000000000036e42"
+      },
+      "t": 8855.670577590648,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.curve",
+      "currency": "aether",
+      "rate": "7.698873801742846e32",
+      "seconds": 1200.175537090661,
+      "t": 10055.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.curve",
+      "cost": {
+        "aether": "9.23999999999994e35"
+      },
+      "t": 10055.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "ascend",
+      "currency": "mana",
+      "rate": "2.7642027389997055e41",
+      "seconds": 4.257338328195648e-17,
+      "t": 10056.346114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "ascend",
+      "preview": {
+        "dust": "3.7946555338152033e29",
+        "crown": "616007754319",
+        "seal": "0"
+      },
+      "payout": "616007754319",
+      "t": 10056.346114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.follow",
+      "t": 10056.346114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "unity",
+      "currency": "mana",
+      "rate": "5.0834388026852535e43",
+      "seconds": 0.14226582253103767,
+      "t": 10056.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "unity",
+      "preview": {
+        "dust": "6.79392518242626e30",
+        "crown": "2606515908723",
+        "seal": "2"
+      },
+      "payout": "2",
+      "t": 10056.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          1
+        ]
+      ],
+      "t": 10056.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "restore",
+      "currency": "mana",
+      "rate": "2.7493031823224046e37",
+      "seconds": 7.936233720860089e-8,
+      "t": 10057.346114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "ascend",
+      "currency": "mana",
+      "rate": "2.7493031823224046e37",
+      "seconds": 4.9998782891691495e-11,
+      "t": 10057.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "ascend",
+      "preview": {
+        "dust": "1.427727256900868e17",
+        "crown": "377852",
+        "seal": "0"
+      },
+      "payout": "377852",
+      "t": 10057.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          1
+        ],
+        [
+          "u.crown.force",
+          12
+        ],
+        [
+          "u.crown.dust",
+          11
+        ],
+        [
+          "u.crown.yield",
+          11
+        ],
+        [
+          "c.hand",
+          1
+        ],
+        [
+          "c.k",
+          1
+        ],
+        [
+          "c.cap",
+          1
+        ],
+        [
+          "c.keep",
+          1
+        ],
+        [
+          "c.dust",
+          1
+        ],
+        [
+          "c.fused",
+          1
+        ],
+        [
+          "c.insight",
+          1
+        ],
+        [
+          "c.slot",
+          1
+        ],
+        [
+          "c.crown",
+          1
+        ],
+        [
+          "c.k2",
+          1
+        ],
+        [
+          "c2.keep",
+          1
+        ],
+        [
+          "c2.aether",
+          1
+        ],
+        [
+          "c2.k",
+          1
+        ],
+        [
+          "c2.start",
+          1
+        ],
+        [
+          "c2.cap",
+          1
+        ],
+        [
+          "c2.slot",
+          1
+        ],
+        [
+          "c2.crown",
+          1
+        ],
+        [
+          "c2.k2",
+          1
+        ]
+      ],
+      "t": 10057.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          1
+        ]
+      ],
+      "t": 10057.846114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "rebuild",
+      "currency": "mana",
+      "rate": "4.337867778291349e45",
+      "seconds": 60.00000000000003,
+      "t": 10117.846114807327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          86
+        ],
+        [
+          "u.condense",
+          60
+        ],
+        [
+          "u.insight",
+          71
+        ],
+        [
+          "u.ampT",
+          66
+        ],
+        [
+          "u.ink2",
+          41
+        ]
+      ],
+      "t": 10117.846114807327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "rebuild",
+      "currency": "mana",
+      "rate": "7.031541923587024e59",
+      "seconds": 60.00000000000003,
+      "t": 10177.846114813328,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          18
+        ],
+        [
+          "u.condense",
+          16
+        ],
+        [
+          "u.insight",
+          17
+        ],
+        [
+          "u.ampT",
+          16
+        ],
+        [
+          "u.ink2",
+          15
+        ]
+      ],
+      "t": 10177.846114813328,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "rebuild",
+      "currency": "mana",
+      "rate": "6.363851425793718e64",
+      "seconds": 60.00000000000003,
+      "t": 10237.84611481933,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          6
+        ],
+        [
+          "u.condense",
+          5
+        ],
+        [
+          "u.insight",
+          6
+        ],
+        [
+          "u.ampT",
+          6
+        ],
+        [
+          "u.ink2",
+          3
+        ]
+      ],
+      "t": 10237.84611481933,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "rebuild",
+      "currency": "mana",
+      "rate": "3.036191683602587e66",
+      "seconds": 60.00000000000003,
+      "t": 10297.84611482533,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          2
+        ],
+        [
+          "u.condense",
+          2
+        ],
+        [
+          "u.insight",
+          1
+        ],
+        [
+          "u.ampT",
+          1
+        ],
+        [
+          "u.ink2",
+          3
+        ]
+      ],
+      "t": 10297.84611482533,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "rebuild",
+      "currency": "mana",
+      "rate": "7.688081962479182e66",
+      "seconds": 60.00000000000003,
+      "t": 10357.84611483133,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          1
+        ],
+        [
+          "u.insight",
+          1
+        ],
+        [
+          "u.ampT",
+          1
+        ]
+      ],
+      "t": 10357.84611483133,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.depth3",
+      "currency": "aether",
+      "rate": "2.7550612248432924e37",
+      "seconds": 3001.7481736618834,
+      "t": 13359.594288793389,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.depth3",
+      "cost": {
+        "aether": "8.270000000000024e40"
+      },
+      "t": 13359.594288793389,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 147
+    },
+    {
+      "kind": "fund",
+      "label": "r.ins4",
+      "currency": "insight",
+      "rate": "1.3321191138672013e68",
+      "seconds": 900.820345198972,
+      "t": 14260.414634082443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 147
+    },
+    {
+      "kind": "research",
+      "id": "r.ins4",
+      "cost": {
+        "insight": "1.2000000000000008e71"
+      },
+      "t": 14260.414634082443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 147
+    },
+    {
+      "kind": "fund",
+      "label": "r.rose",
+      "currency": "insight",
+      "rate": "1.8298930354872434e68",
+      "seconds": 901.6920485960012,
+      "t": 15162.106682768614,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 147
+    },
+    {
+      "kind": "research",
+      "id": "r.rose",
+      "cost": {
+        "insight": "1.6500000000000152e71"
+      },
+      "t": 15162.106682768614,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 153
+    },
+    {
+      "kind": "fund",
+      "label": "r.cycloid",
+      "currency": "insight",
+      "rate": "2.1268306066031526e68",
+      "seconds": 898.0498935387961,
+      "t": 16060.156576397214,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 153
+    },
+    {
+      "kind": "research",
+      "id": "r.cycloid",
+      "cost": {
+        "insight": "1.9100000000000104e71"
+      },
+      "t": 16060.156576397214,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 159
+    },
+    {
+      "kind": "fund",
+      "label": "r.spiral",
+      "currency": "insight",
+      "rate": "2.4647833062113342e68",
+      "seconds": 900.6876970541599,
+      "t": 16960.844273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 159
+    },
+    {
+      "kind": "research",
+      "id": "r.spiral",
+      "cost": {
+        "insight": "2.220000000000001e71"
+      },
+      "t": 16960.844273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "fund",
+      "label": "unity",
+      "currency": "mana",
+      "rate": "5.148000172364124e67",
+      "seconds": 1.6701808000868305e-12,
+      "t": 16961.344273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "unity",
+      "preview": {
+        "dust": "3.2456415205043214e44",
+        "crown": "1.801566407464438e19",
+        "seal": "276527"
+      },
+      "payout": "276527",
+      "t": 16961.344273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          8
+        ]
+      ],
+      "t": 16961.344273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "fund",
+      "label": "restore",
+      "currency": "mana",
+      "rate": "1.2399212538249942e42",
+      "seconds": 3.9330841599078807e-28,
+      "t": 16961.844273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          107
+        ],
+        [
+          "u.condense",
+          83
+        ],
+        [
+          "u.insight",
+          96
+        ],
+        [
+          "u.ampT",
+          90
+        ],
+        [
+          "u.ink2",
+          62
+        ]
+      ],
+      "t": 16961.844273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "fund",
+      "label": "ascend",
+      "currency": "mana",
+      "rate": "3.055014476666154e60",
+      "seconds": 2.0292720066073984e-29,
+      "t": 16962.344273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "ascend",
+      "preview": {
+        "dust": "3.3653138419766e28",
+        "crown": "183447917458",
+        "seal": "0"
+      },
+      "payout": "183447917458",
+      "t": 16962.344273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          8
+        ],
+        [
+          "u.crown.force",
+          12
+        ],
+        [
+          "u.crown.dust",
+          11
+        ],
+        [
+          "u.crown.yield",
+          11
+        ],
+        [
+          "c.hand",
+          1
+        ],
+        [
+          "c.k",
+          1
+        ],
+        [
+          "c.cap",
+          1
+        ],
+        [
+          "c.keep",
+          1
+        ],
+        [
+          "c.dust",
+          1
+        ],
+        [
+          "c.fused",
+          1
+        ],
+        [
+          "c.insight",
+          1
+        ],
+        [
+          "c.slot",
+          1
+        ],
+        [
+          "c.crown",
+          1
+        ],
+        [
+          "c.k2",
+          1
+        ],
+        [
+          "c2.keep",
+          1
+        ],
+        [
+          "c2.aether",
+          1
+        ],
+        [
+          "c2.k",
+          1
+        ],
+        [
+          "c2.start",
+          1
+        ],
+        [
+          "c2.cap",
+          1
+        ],
+        [
+          "c2.slot",
+          1
+        ],
+        [
+          "c2.crown",
+          1
+        ],
+        [
+          "c2.k2",
+          1
+        ]
+      ],
+      "t": 16962.344273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "fund",
+      "label": "restore",
+      "currency": "mana",
+      "rate": "4.344736006558894e49",
+      "seconds": 1.1224421082409298e-35,
+      "t": 16962.844273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.ink",
+          107
+        ],
+        [
+          "u.condense",
+          83
+        ],
+        [
+          "u.insight",
+          96
+        ],
+        [
+          "u.ampT",
+          90
+        ],
+        [
+          "u.ink2",
+          62
+        ]
+      ],
+      "t": 16962.844273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "invest",
+      "bought": [
+        [
+          "u.crown.force",
+          4
+        ],
+        [
+          "u.crown.dust",
+          3
+        ],
+        [
+          "u.crown.yield",
+          3
+        ],
+        [
+          "u.law.force",
+          10
+        ],
+        [
+          "u.law.crown",
+          10
+        ],
+        [
+          "u.law.aether",
+          10
+        ]
+      ],
+      "t": 16962.844273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.cycle",
+      "currency": "insight",
+      "rate": "7.646415844483689e76",
+      "seconds": 0.000004472683763945752,
+      "t": 16963.344273541443,
+      "ward": 4,
+      "depth": 3,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.cycle",
+      "cost": {
+        "seal": "3",
+        "insight": "3.419999999999974e71"
+      },
+      "t": 16963.344273541443,
+      "ward": 4,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "fund",
+      "label": "r.ley",
+      "currency": "insight",
+      "rate": "1.1124682488840587e83",
+      "seconds": 720.0205492796631,
+      "t": 17683.36482289311,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165
+    },
+    {
+      "kind": "research",
+      "id": "r.ley",
+      "cost": {
+        "insight": "8.010000000000113e85"
+      },
+      "t": 17683.36482289311,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 189
+    },
+    {
+      "kind": "fund",
+      "label": "r.ley2",
+      "currency": "insight",
+      "rate": "1.395915062653049e83",
+      "seconds": 902.6337157829221,
+      "t": 18585.998538766293,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 189
+    },
+    {
+      "kind": "research",
+      "id": "r.ley2",
+      "cost": {
+        "insight": "1.2599999999999807e86"
+      },
+      "t": 18585.998538766293,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 12,
+      "capacity": 213
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.flux",
+      "currency": "insight",
+      "rate": "7.877169717465395e86",
+      "seconds": 1199.669467454428,
+      "t": 19785.66800634069,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.flux",
+      "cost": {
+        "insight": "9.449999999999857e89"
+      },
+      "t": 19785.66800634069,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000000,
+        "power": 0.75
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.full",
+      "currency": "aether",
+      "rate": "3.357776848000431e59",
+      "seconds": 3603.574790029782,
+      "t": 23389.24279673083,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000000,
+        "power": 0.75
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.full",
+      "cost": {
+        "seal": "6",
+        "aether": "1.2100000000000017e63"
+      },
+      "t": 23389.24279673083,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "fund",
+      "label": "r.sub.depth5",
+      "currency": "aether",
+      "rate": "1.2460262456821263e61",
+      "seconds": 2102.684441091884,
+      "t": 25491.927238032982,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "research",
+      "id": "r.sub.depth5",
+      "cost": {
+        "aether": "2.620000000000028e64"
+      },
+      "t": 25491.927238032982,
+      "ward": 5,
+      "depth": 5,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "fund",
+      "label": "r.itri",
+      "currency": "insight",
+      "rate": "4.279034907090764e109",
+      "seconds": 299.13287173210966,
+      "t": 25791.060109795006,
+      "ward": 6,
+      "depth": 6,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "research",
+      "id": "r.itri",
+      "cost": {
+        "insight": "1.2800000000000011e112"
+      },
+      "t": 25791.060109795006,
+      "ward": 6,
+      "depth": 6,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "fund",
+      "label": "work.0",
+      "currency": "insight",
+      "rate": "6.161810266210708e109",
+      "seconds": 1801.4186611263926,
+      "t": 27592.47877110154,
+      "ward": 6,
+      "depth": 6,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261
+    },
+    {
+      "kind": "commission",
+      "slot": 0,
+      "t": 27592.47877110154,
+      "ward": 6,
+      "depth": 7,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 267
+    },
+    {
+      "kind": "fund",
+      "label": "work.1",
+      "currency": "aether",
+      "rate": "1.496752829609902e74",
+      "seconds": 1797.2239282160365,
+      "t": 29389.702699497302,
+      "ward": 6,
+      "depth": 7,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 267
+    },
+    {
+      "kind": "commission",
+      "slot": 1,
+      "t": 29389.702699497302,
+      "ward": 6,
+      "depth": 7,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 293
+    },
+    {
+      "kind": "fund",
+      "label": "work.2",
+      "currency": "insight",
+      "rate": "2.6346431055668385e125",
+      "seconds": 1799.1051577288467,
+      "t": 31188.80785740606,
+      "ward": 6,
+      "depth": 7,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 293
+    },
+    {
+      "kind": "commission",
+      "slot": 2,
+      "t": 31188.80785740606,
+      "ward": 6,
+      "depth": 8,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 299
+    },
+    {
+      "kind": "fund",
+      "label": "work.3",
+      "currency": "aether",
+      "rate": "7.300595790371943e79",
+      "seconds": 1794.3740998887345,
+      "t": 32983.18195747423,
+      "ward": 6,
+      "depth": 8,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 299
+    },
+    {
+      "kind": "commission",
+      "slot": 3,
+      "t": 32983.18195747423,
+      "ward": 6,
+      "depth": 8,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 305
+    },
+    {
+      "kind": "fund",
+      "label": "work.4",
+      "currency": "insight",
+      "rate": "1.3160822158257148e133",
+      "seconds": 1800.79935090763,
+      "t": 34783.981308561946,
+      "ward": 6,
+      "depth": 8,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 305
+    },
+    {
+      "kind": "commission",
+      "slot": 4,
+      "t": 34783.981308561946,
+      "ward": 6,
+      "depth": 9,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 311
+    },
+    {
+      "kind": "fund",
+      "label": "work.5",
+      "currency": "aether",
+      "rate": "1.5812266687802656e85",
+      "seconds": 898.0369658800107,
+      "t": 35682.01827453176,
+      "ward": 6,
+      "depth": 9,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 311
+    },
+    {
+      "kind": "commission",
+      "slot": 5,
+      "t": 35682.01827453176,
+      "ward": 6,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.25,
+      "slots": 12,
+      "capacity": 317
+    },
+    {
+      "kind": "fund",
+      "label": "work.6",
+      "currency": "insight",
+      "rate": "2.6969694124709154e155",
+      "seconds": 901.0113310012225,
+      "t": 36583.02960562308,
+      "ward": 6,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.25,
+      "slots": 12,
+      "capacity": 317
+    },
+    {
+      "kind": "commission",
+      "slot": 6,
+      "t": 36583.02960562308,
+      "ward": 6,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.25,
+      "slots": 12,
+      "capacity": 323
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "just-sub",
+      "t": 36.632848636461915,
+      "ward": 3,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 125,
+      "rates": {
+        "mana": "3.8371924186998303e30",
+        "insight": "3.2006570129275933e30",
+        "aether": "8.87537529458288e25"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 0,
+        "aether": null
+      }
+    },
+    {
+      "label": "chapter3-end",
+      "t": 8554.84916014044,
+      "ward": 3,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 9,
+      "capacity": 131,
+      "rates": {
+        "mana": "4.707808121533853e33",
+        "insight": "3.954712345593815e33",
+        "aether": "4.726405900020125e26"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 1.643130076445207e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "ward4",
+      "t": 8555.84916014044,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 1000,
+        "power": 0.5
+      },
+      "follow": 0,
+      "slots": 10,
+      "capacity": 135,
+      "rates": {
+        "mana": "1.8856282305422047e40",
+        "insight": "1.5842764138969079e40",
+        "aether": "7.698873801742846e32"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 1.643130076445207e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "first-unity-funding",
+      "t": 10056.346114801327,
+      "ward": 4,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 141,
+      "rates": {
+        "mana": "5.0834388026852535e43",
+        "insight": "4.271028916933359e43",
+        "aether": "1.102788590342621e33"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 1.643130076445207e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "ward5",
+      "t": 16963.344273541443,
+      "ward": 5,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.75
+      },
+      "follow": 0.001,
+      "slots": 10,
+      "capacity": 165,
+      "rates": {
+        "mana": "1.9508913440089577e82",
+        "insight": "1.1124682488840587e83",
+        "aether": "5.459971005612756e46"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 0,
+        "aether": null
+      }
+    },
+    {
+      "label": "ward6",
+      "t": 25491.927238032982,
+      "ward": 6,
+      "depth": 6,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.005,
+      "slots": 12,
+      "capacity": 261,
+      "rates": {
+        "mana": "5.823855515961513e108",
+        "insight": "4.279034907090764e109",
+        "aether": "6.007195045258753e69"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 3.2640556923978334e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "work0",
+      "t": 27592.47877110154,
+      "ward": 6,
+      "depth": 7,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 267,
+      "rates": {
+        "mana": "1.6181380766098297e122",
+        "insight": "1.1889371717586408e123",
+        "aether": "1.496752829609902e74"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 0,
+        "aether": null
+      }
+    },
+    {
+      "label": "work1",
+      "t": 29389.702699497302,
+      "ward": 6,
+      "depth": 7,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 293,
+      "rates": {
+        "mana": "3.5857372691016542e124",
+        "insight": "2.6346431055668385e125",
+        "aether": "3.325895570074787e75"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 0,
+        "aether": null
+      }
+    },
+    {
+      "label": "work2",
+      "t": 31188.80785740606,
+      "ward": 6,
+      "depth": 8,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 299,
+      "rates": {
+        "mana": "1.9827653678938109e130",
+        "insight": "1.4568644554075831e131",
+        "aether": "7.300595790371943e79"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 6.55031584528801e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "work3",
+      "t": 32983.18195747423,
+      "ward": 6,
+      "depth": 8,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 305,
+      "rates": {
+        "mana": "1.791163364000206e132",
+        "insight": "1.3160822158257148e133",
+        "aether": "7.26630592841221e80"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 6.55031584528801e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "work4",
+      "t": 34783.981308561946,
+      "ward": 6,
+      "depth": 9,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.025,
+      "slots": 12,
+      "capacity": 311,
+      "rates": {
+        "mana": "8.853330839132399e137",
+        "insight": "6.5051454833140925e138",
+        "aether": "1.5812266687802656e85"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 6.55031584528801e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "work5",
+      "t": 35682.01827453176,
+      "ward": 6,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.25,
+      "slots": 12,
+      "capacity": 317,
+      "rates": {
+        "mana": "3.670492267395249e154",
+        "insight": "2.6969694124709154e155",
+        "aether": "3.426872543459687e89"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 6.55031584528801e-14,
+        "aether": null
+      }
+    },
+    {
+      "label": "work6",
+      "t": 36583.02960562308,
+      "ward": 6,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1
+      },
+      "follow": 0.25,
+      "slots": 12,
+      "capacity": 323,
+      "rates": {
+        "mana": "3.118703559211468e156",
+        "insight": "2.2915313513863835e157",
+        "aether": "3.3691431826673277e90"
+      },
+      "errors": {
+        "mana": null,
+        "insight": 0,
+        "aether": null
+      }
+    }
+  ],
+  "boundary": "III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. Drawing is instant. No resource grants. Prices compile offline only in --compile mode; final verification uses fixed BAL values.",
+  "sourceSHA256": {
+    "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+    "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/economy/balance.ts": "7336f29429ef7e4508eddc477f4202ef50a77301e4d58fdba8d8a4e64116ad4e",
+    "src/content/economy/chapter2.ts": "f8eac154281cfe521a75f9ec1871817f74749d48179c4f55780ddb15e0968999",
+    "src/content/economy/chapter3.ts": "07cfad266993db8e5e376db777bfabf42cad718f686b7beee5fb984c975cdd94",
+    "src/content/economy/chapter4.ts": "14d4d796243ec08873b41ba4e532d86a087c2d961c6a33839533b0632a3ad73b",
+    "src/content/economy/chapter5.ts": "6969ecb84830da85cc6c80e46500db7d930da88ac0bad73daee36fb47a426480",
+    "src/content/economy/chapter6.ts": "d3c92e8ba12e47778ea167c7e9a288621fb36eb36a7c1212598378e329e25ed3",
+    "src/content/economy/meta.ts": "c1341540bafe8e0520743b8e44dadd6e1dc6bed4810b069251d3c4d10a24f450",
+    "src/content/economy/nodes.ts": "cb59801129158818f39daceee9dd01743f07946d78500cfc8a2e44804305be7b",
+    "src/content/economy/pricing.ts": "3e7c056220146d369e753f514f4107f6e52762103981e969a2a741dda3edae96",
+    "src/content/economy/progression.ts": "498b9fa8d14a43790cff0e0fcc6919bc71b44f30a7d5b902dfec4ba9b0ee2b55",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/projects.ts": "03282185073560dd6f05fc4637899fc99631fa8d2e4601be99a7e4c9a904e4e3",
+    "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+    "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+    "src/content/economy/sub-progression.ts": "5615dba40086f310cf10a04d1b4b9064ddc96291d3a0a21c890db587e9f59a3d",
+    "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+    "src/content/guide.ts": "5c6870c472aa2317de71076c32f8f50c9e7a15415b028b7ba12e9fea5e8b6c80",
+    "src/content/index.ts": "4fcef19804cb508e23650f0fabf534df253b28b8ff52000f868ce61ee7355f5b",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "60eafad9ab3fd0571ab31b48f4866d7d4eae4eb2c6693bae74af05cee221ec70",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "2951a758c88fd7329d2efa7a6cf59a7d295363b87e84a9ccbdceb98beaf9fd92",
+    "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "adb7a2d7725a50ec3c920ee6af647269f77c11a6b2d6ac603ddb205dd1cf2bc1",
+    "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+    "src/content/rules/chapter2.ts": "35a90056c57d3970e1246db288cfdfa942230880b1986fcd40e5c2fe162a7480",
+    "src/content/rules/chapter3.ts": "f8c31e19467461970ff1ef206b9010b2ce3207aa3e9cc5b64caddc15a07aa80f",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "7e3eaad3bd8909e707b37efbbffbe4eda308a2cec927e851e840dfd570768521",
+    "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+    "src/content/rules/global.ts": "db9dcd95e5326027f289e503aa672e1625bef56219460944c61b8163b1fff9fc",
+    "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/testing/albumPresets.json": "3e69734b383526cf0c94ca00fb0760a1349e1a5423f3207743e7acfecb595c63",
+    "src/content/testing/albumPresets.ts": "5067d7299a67cf8abfab6c4d93ded47c6b83d6e012f889cbebdb5328aaf67b5e",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+    "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+    "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+    "src/core/economy/game.ts": "3c1bb0ec9e407121ce7330a8e66e29f5002848a63f5db83c6d81771060b705aa",
+    "src/core/economy/goals.ts": "80cec12a373521a6f3d4019e7bc2209d4dd1f645b52935ec99041df581c72867",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/state.ts": "00bd1dd9b9c811691909e2d1164cf7df6d431dd8c15e78e012d8962d7a7dc1ac",
+    "src/core/economy/supply.ts": "42ec8bebfa2cb0d14e3d9aa4af3fb7a6b76742a763c9d89ba290c8627d5e414a",
+    "src/core/economy/types.ts": "087cb6855addda56ba9166e78b7206c3fe65dc77f6349974db138f6a18f83fb8",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "c34348ea03a2971a1dced5b1c3f49e8225ff5721c794eb716186c97f993ba630",
+    "src/core/geometry/facts.ts": "af542ddf072eda61943d5debb47c4d5b635af08e9097f8e54fa8d51d29296f12",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/core/graph/types.ts": "3d24de6b6733d62f8d43f2a816bd9523c20737d2e22c11125d558be1a20efdc4",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "5183c871c659ad6edf2936f16b2890a23d66dbc7a3dd6ad25a7b7d205524c72e",
+    "src/core/save/designPackage.ts": "a1c5452d1953a13c8fecb62cc1ee50b296aae41335985c0d0bdde96f85aafc0b",
+    "src/core/save/indexed.ts": "0d6d9f83eb50a3c0994de6e325f887af2a95461d16d3a0371d38226766fc4e33",
+    "src/core/save/parts.ts": "b1dd20f9576619cc27b3d5656fa78789630c16329c2f54968e2bd90aec4c4989",
+    "src/core/save/save.ts": "9ea77d0a4ff82621c2e2694e59bf82a4644994929a9f5a3900df2bde6012508a",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "f01e5d01a6989a5a93a62b3df6b8323739299975e248b1686b6e643c1c6a65d3",
+    "src/core/sigil/defs.ts": "04c37ab793709e5b64675f68f98da61d810aa4ee9573152f0070928bc95e9791",
+    "src/core/sigil/economy.ts": "da03b1612f3549ec09f48856373befd724a73ddb008bb52070bbe0f54549c16d",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/inscription-settle.ts": "52eccf5aa45d9dbbf33f7049017a76e6a8e758198255df0fcedbb91229cc9bd3",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "58f85f66d0ce86edb2329c4d6c79da7a72d3b7233ea6f8156d7975369c29c546",
+    "src/core/sigil/ops.ts": "a78bcc53408539c4724f09f001f1ca48df1550cc165515a64a3907b72543c0ec",
+    "src/core/sigil/patterns.ts": "0c15c637e249eca6a85ad8f09649edfb88ce5b049a24c36209e068aca8a25c7e",
+    "src/core/sigil/resonance.ts": "00feea001ef50242bd74f0be7725e9686be4f887e9bb65c243fa2e192f008a6b",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/sigil/symmetry-geometry.ts": "3080e268bdcbada1eee95266fdb0ba37a5961a9497119f03ed9b942c0600b577",
+    "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/types.ts": "44d6360791544acec5b1237d724c9e72d8b728bbd43ccb72e90337634f5e07d3",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "tools/audits/manual-economy-model.ts": "ecb5f56abcb40d529c5fa586acae2cd786bcdb2b258c5519c19784c9ad118aab",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb",
+    "src/content/economy/subarray-samples.ts": "a006474eb1d644cdac83ea8176aca99d8127e8e9a657bde6fe87a35fb4569b36",
+    "src/core/economy/prestige-ledger.ts": "53fb45f6e82f046c937c57228aa4b06cfcc6fa736671f91bcd618dbc438af898",
+    "tools/audits/subarray-route-v5.mjs": "0411f6f9ac79924814fe5aa39cb8016003930612782392b9c332f71cc03a54b3"
+  },
+  "ending": true,
+  "elapsed": 36583.02960562308,
+  "completed": true
+}

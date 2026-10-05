@@ -8,7 +8,7 @@ import { albumCheck, albumMul, albumNextStage, albumSlot, albumSlotsOpen, albumT
 import { BAL } from '../../content/economy/balance'
 import { t } from '../../i18n'
 import { game, saveNow } from '../runtime'
-import { useGameChange, useUI } from '../store'
+import { useGameChange, useTicker, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
@@ -31,6 +31,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
 
 export function Album() {
   useGameChange()
+  useTicker(2)
   const album = game.state.album
   const slots = BAL.ch6.album.slots
   const openSlots = albumSlotsOpen(game)
@@ -64,10 +65,10 @@ export function Album() {
   const savedCheck = opened?.slot !== undefined && opened.slot < GRADUATION_TASKS.length && (opened.stage ?? 3) < 3
     ? albumCheck(game, opened.did, opened.slot) : null
   const mul = albumMul(album)
-  const doEnshrine = (did = pick, targetSlot = slot) => {
+  const doEnshrine = (did = pick, targetSlot = slot, stage?: number) => {
     if (!did) return
     const name = game.state.designs[did]?.name ?? ''
-    if (enshrine(game, did, targetSlot)) {
+    if (enshrine(game, did, targetSlot, stage)) {
       saveNow()
       sfx('star')
       // The rite shows the newest entry (a replaced slot keeps its id).
@@ -157,6 +158,7 @@ export function Album() {
             )}
             {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {Math.round(opened.methodShare * 100)}%</div>}
             {savedCheck && <>
+              {Object.entries(savedCheck.cost).map(([currency, amount]) => <div key={currency} className="an-sub">{t('album.commission.cost', { currency: t(R.resources.must(currency).nameKey), n: fmt(amount, nf) })}</div>)}
               <button className="btn primary" disabled={!savedCheck.ok} onClick={() => doEnshrine(opened.did, opened.slot!)}>
                 {t('album.review.saved')} · {t(`album.stage.${savedCheck.stage}`)}
               </button>
@@ -220,6 +222,9 @@ export function Album() {
                     </li>
                   ))}
                 </ul>
+                {Object.entries(check.cost).map(([currency, amount]) => <div key={currency} className="an-sub">{t('album.commission.cost', { currency: t(R.resources.must(currency).nameKey), n: fmt(amount, nf) })}</div>)}
+                {check.stage === 3 && !game.state.flags[`album.${slot}.2`] && albumCheck(game, pick!, slot, 2)?.ok &&
+                  <button className="btn sm" onClick={() => doEnshrine(pick, slot, 2)}>{t('album.commission.free')}</button>}
                 {task && game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: pick!, slot, stage: check.stage })}>{t('album.review.queue')}</button>}
                 <button className="btn primary" disabled={!check.ok} onClick={() => doEnshrine()}>
                   <Icon name="album" size={14} />{t(check.replaces ? 'album.replace' : 'album.enshrine')}

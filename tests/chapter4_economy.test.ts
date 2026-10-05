@@ -21,7 +21,7 @@ const ward4 = () => {
   const s = newState()
   s.ward = 4
   s.life.ascensions = 3
-  s.life.crownTotal = new Decimal(BAL.ch4.unity.crown * 4)
+  s.prestige.crownCycle = new Decimal(BAL.ch4.unity.crown * 4)
   s.res.crown = new Decimal(50)
   s.res.stardust = new Decimal(1e30)
   s.res.aether = new Decimal(1e5)
@@ -58,7 +58,7 @@ describe('chapter IV economy', () => {
     expect(s.res.crown.toNumber()).toBe(0)
     expect(s.res.stardust.toNumber()).toBe(0)
     expect(s.res.aether.toNumber()).toBe(0)
-    expect(s.life.crownTotal.toNumber()).toBe(0)
+    expect(s.prestige.crownCycle.toNumber()).toBe(0)
     expect(s.stars).toEqual(['s.dawn'])
     expect(s.upgrades).toEqual({ 'rw.k': 1 })
     expect(s.research).toContain('r.arc')
