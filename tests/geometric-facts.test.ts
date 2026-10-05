@@ -133,6 +133,35 @@ describe('geometry facts independent of tool and parameterization', () => {
     expect(f.cores.filter(k => k.kind === 'polygon').map(k => k.rule)).toEqual(['core.tri', 'core.itri'])
   })
 
+  it('uses the strongest shared axis once for a triangle with several different opposing groups', () => {
+    let d = doc(['tri', tri], ['itri', equivalentTriangle({ ...tri, rot: tri.rot + Math.PI }, 1)])
+    const pair = (angle: number, radius: number) => {
+      for (const sign of [1, -1]) d = addShape(d, 'itri', {
+        ax: sign * radius * Math.cos(angle), ay: sign * radius * Math.sin(angle),
+        rot: angle + (sign === 1 ? Math.PI : 0), h: 2 * radius, w: radius / 3,
+      }).doc
+    }
+    pair(tri.rot, .3)
+    pair(tri.rot, .2)
+    pair(tri.rot + TAU / 3, .25)
+    const a = analyze(d, ctx), source = a.cores.find(c => c.core.shapeIds[0] === 's1')!
+    const groups = axes(a.features).filter(g => g.members.some(m => m.s.id === 's1'))
+    expect(groups.map(g => Math.min(g.members.filter(m => m.up).length, g.members.filter(m => !m.up).length)).sort()).toEqual([1, 2, 3])
+    const hits = source.muls.filter(m => m.rule === 'st.coaxis')
+    expect(hits).toHaveLength(1)
+    expect(hits[0].mul).toBeCloseTo(1.9)
+    expect(R.rules.must('st.coaxis').evaluate(a.features, ctx).find(h => h.core === source.core.id)?.count).toBe(3)
+  })
+
+  it('keeps interstice geometry but does not inherit shared axes from its source triangles', () => {
+    const a = analyze(doc(['tri', tri], ['itri', equivalentTriangle({ ...tri, rot: tri.rot + Math.PI }, 1)]), ctx)
+    const derived = a.cores.filter(c => c.core.kind === 'derived')
+    expect(derived.length).toBeGreaterThan(0)
+    expect(derived.some(c => c.core.element === 'water')).toBe(true)
+    expect(derived.every(c => c.muls.every(m => m.rule !== 'st.coaxis'))).toBe(true)
+    expect(a.cores.filter(c => c.core.kind === 'polygon').every(c => c.muls.some(m => m.rule === 'st.coaxis'))).toBe(true)
+  })
+
   for (const named of R.named.all().filter(n => n.sample && n.sample().shapes.some(s => s.prim === 'tri'))) {
     it(`preserves ${named.id} when every triangle is drawn with another tool/apex`, () => {
       const original = named.sample!(), alternative = swapTriangles(original)

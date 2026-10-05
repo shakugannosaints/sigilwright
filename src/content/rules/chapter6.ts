@@ -79,23 +79,24 @@ defineRule({
   params: ctx => ({ v: ctx.tune('st.coaxis.per', C6().coaxis) * 100 }),
   evaluate(f, ctx): RuleHit[] {
     const per = ctx.tune('st.coaxis.per', C6().coaxis)
-    const hits: RuleHit[] = []
-    const seen = new Set<string>()
+    // Axis membership identifies the triangle geometry. Only its own polygon
+    // core receives this relation; derived cores must not inherit their sources.
+    const cores = new Map(f.cores.filter(k => k.kind === 'polygon' && k.shapeIds.length === 1)
+      .map(k => [k.shapeIds[0], k]))
+    const best = new Map<string, RuleHit>()
     for (const a of axes(f)) {
       const u = a.members.filter(m => m.up).length
       const pairs = Math.min(u, a.members.length - u)
       if (pairs < 1) continue
-      // Several genuine axes can describe the same opposing group (e.g. regular
-      // triangles). Count that relation once, independently of its representation.
-      const key = JSON.stringify([a.members.filter(m => m.up).map(m => m.s.id).sort(),
-        a.members.filter(m => !m.up).map(m => m.s.id).sort()].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))))
-      if (seen.has(key)) continue
-      seen.add(key)
-      const ids = new Set(a.members.map(m => m.s.id))
       const m = 1 + per * pairs
-      for (const k of f.cores) if (k.shapeIds.some(id => ids.has(id))) hits.push({ core: k.id, mul: m, count: pairs, value: m, highlight: [...ids] })
+      const highlight = a.members.map(member => member.s.id)
+      for (const member of a.members) {
+        const k = cores.get(member.s.id)
+        if (k && (best.get(k.id)?.mul ?? 0) < m)
+          best.set(k.id, { core: k.id, mul: m, count: pairs, value: m, highlight })
+      }
     }
-    return hits
+    return [...best.values()]
   },
 })
 
