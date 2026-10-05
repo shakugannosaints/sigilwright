@@ -72,7 +72,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
         <div className="bpn-ports">
           {amp ? (
             <>
-              <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(a.m)}</span></div>
+              <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(flow?.info.m ?? game.nodeEnv(node).analysis?.m ?? a.m)}</span></div>
               <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
               <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
               {separate && outs.map(p => <div key={p.id} className="bpn-out">
