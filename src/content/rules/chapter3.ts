@@ -60,7 +60,7 @@ export const HARMONIC_RATIOS = [2, PHI, Math.SQRT2, Math.sqrt(3)]
 /** Added by the rewrite «三五和声» (tune.rw.harmony ≥ 1): the fifth and the major sixth. */
 export const EXTRA_RATIOS = [1.5, 5 / 3]
 const isHarmonic = (q: number, tol: number, extra = false) => (extra ? [...HARMONIC_RATIOS, ...EXTRA_RATIOS] : HARMONIC_RATIOS).some(h => Math.abs(q - h) <= Math.max(2e-3, tol * 4))
-const ringCores = (f: Features) => f.cores.filter(k => k.kind !== 'spokes' && k.circumR > 0)
+const ringCores = (f: Features) => [...f.cores, ...f.subCores].filter(k => k.kind !== 'spokes' && k.circumR > 0)
 const harmonyCache = new Map<string, number[][]>()
 let harmonyWeight = 0
 function harmonicPartners(cores: Core[], tol: number, extra: boolean): number[][] {
@@ -105,7 +105,16 @@ defineRule({
     const paired = harmonicPartners(cores, f.tol, extra)
     const hits: RuleHit[] = []
     for (const [i, k] of cores.entries()) {
-      const partners = paired[i].map(j => cores[j])
+      // A referenced shape exports one core per element, but occupies one ring.
+      // Apply harmony to every channel while counting that shape as one partner.
+      const seenSubs = new Set<string>()
+      const partners = paired[i].map(j => cores[j]).filter(o => {
+        if (o.kind !== 'sub') return true
+        const id = o.shapeIds[0]
+        if (seenSubs.has(id)) return false
+        seenSubs.add(id)
+        return true
+      })
       if (partners.length === 0) continue
       const n = Math.min(BAL.ch3.harmonyCap, partners.length)
       hits.push({ core: k.id, mul: 1 + per * n, value: n, highlight: [...k.shapeIds, ...partners.flatMap(o => o.shapeIds)] })
