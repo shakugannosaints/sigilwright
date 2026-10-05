@@ -1347,9 +1347,9 @@ export class Game {
   leyOpen(): boolean {
     return R.stats.has('ley.lines') && this.state.ward >= 5 && this.hasResearch('r.ley')
   }
-  /** Every blueprint node is a ley point; active generator sigils receive the multiplier. */
+  /** Slot-using facilities are ley points; active generator sigils receive the multiplier. */
   leyPoints(): LeyPoint[] {
-    const nodes = this.state.blueprint.nodes
+    const nodes = this.state.blueprint.nodes.filter(n => R.nodes.get(n.type)?.usesSlot)
     const active = this.activeSigilNodes()
     return nodes.map((n, i) => {
       const p = this.state.ley.pos[n.id] ?? defaultLeyPos(i, nodes.length)

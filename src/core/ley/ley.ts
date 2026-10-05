@@ -1,5 +1,5 @@
 /**
- * Ley map (chapter V): a unit disk on which every blueprint node has a position,
+ * Ley map (chapter V): a unit disk on which each slot-using facility has a position,
  * crossed by straight ley lines. Pure geometry, no economy imports.
  *
  * A line is *active* when at least three points lie on it (distance ≤ tol).

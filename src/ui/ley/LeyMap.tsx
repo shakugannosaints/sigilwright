@@ -495,7 +495,7 @@ export function LeyMap() {
         <div className="ley-foot">
           <button className="btn sm ghost" onClick={() => {
             const next = clone(ley)
-            const nodes = game.state.blueprint.nodes
+            const nodes = game.leyPoints()
             nodes.forEach((n, i) => { next.pos[n.id] = defaultLeyPos(i, nodes.length) })
             commit(next)
           }}>{t('ley.reset.pos')}</button>

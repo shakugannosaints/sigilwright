@@ -6,11 +6,45 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { BAL } from '../src/content/economy/balance'
 
 describe('named ley-layout presets', () => {
+  const fixture = () => {
+    const g = new Game()
+    g.state.upgrades['u.slots'] = 2
+    g.invalidate()
+    g.setBlueprint({ nodes: [{ id: 'n1', type: 'sigil', x: 0, y: 0 }], links: [] })
+    return g
+  }
+  it('ignores unlimited routing nodes and their old saved positions in geometry and presets', () => {
+    const g = fixture()
+    g.state.research.push('r.splitter', 'r.merger')
+    g.invalidate()
+    const before = g.leyPoints(), slots = g.slotsUsed()
+    const ids = Array.from({ length: 30 }, (_, i) => g.addNode(i % 2 ? 'merger' : 'splitter', 0, 0)!)
+    expect(ids.every(Boolean)).toBe(true)
+    expect(g.slotsUsed()).toBe(slots)
+    expect(g.leyPoints()).toEqual(before)
+    g.setLey({ pos: { n1: { x: -.6, y: 0 }, [ids[0]]: { x: 0, y: 0 }, [ids[1]]: { x: .6, y: 0 } },
+      lines: [{ id: 'old', a: { x: -.6, y: 0 }, b: { x: .6, y: 0 } }] })
+    const restored = new Game(deserialize(serialize(g.state)))
+    expect(restored.state.blueprint.nodes).toHaveLength(31)
+    expect(restored.state.ley.pos[ids[0]]).toEqual({ x: 0, y: 0 })
+    expect(restored.leyPoints().map(p => p.id)).toEqual(['n1'])
+    expect(restored.ley().model.active).toHaveLength(0)
+    expect(restored.ley().mul).toEqual({ n1: 1 })
+    expect(restored.ley().named).toEqual([])
+    restored.saveLeyPreset('筛选后的布局')
+    expect(Object.keys(restored.state.leyPresets[0].layout.pos)).toEqual(['n1'])
+  })
+  it('excludes every non-slot facility, including condensers, altars and fusion furnaces', () => {
+    const g = fixture()
+    g.setBlueprint({ nodes: ['sigil', 'condenser', 'altar', 'fusion', 'splitter', 'merger'].map(type =>
+      ({ id: type, type, x: 0, y: 0 })), links: [] })
+    expect(g.leyPoints().map(p => p.id)).toEqual(['sigil'])
+  })
   it('recomputes node multipliers when a blueprint changes under identical ley coordinates', () => {
     const g = new Game()
     const ley = {pos:{a:{x:-.6,y:0},b:{x:0,y:0},c:{x:.6,y:0},next:{x:0,y:0}},
       lines:[{id:'line',a:{x:-.6,y:0},b:{x:.6,y:0}}]}
-    const blueprint = (centre:string) => ({nodes:['a',centre,'c'].map(id=>({id,type:'splitter',x:0,y:0})),links:[]})
+    const blueprint = (centre:string) => ({nodes:['a',centre,'c'].map(id=>({id,type:'sigil',x:0,y:0})),links:[]})
     g.setBlueprint(blueprint('b'));g.setLey(ley)
     expect(g.ley().mul.b).toBeGreaterThan(1)
     g.setBlueprint(blueprint('next'));g.setLey(ley)
@@ -20,7 +54,7 @@ describe('named ley-layout presets', () => {
     expect(g.ley().mul).toEqual(restored.ley().mul)
   })
   it('snapshots resolved positions and lines independently from subsequent edits', () => {
-    const g = new Game()
+    const g = fixture()
     g.setLey({ pos: {}, lines: [{ id: 'line', a: { x: -.6, y: 0 }, b: { x: .6, y: 0 } }] })
     const points = g.leyPoints(), id = g.saveLeyPreset('  原方案  ')!
     expect(g.state.leyPresets[0].name).toBe('原方案')
@@ -39,11 +73,11 @@ describe('named ley-layout presets', () => {
     expect(h.state.leyPresets).toEqual([])
   })
   it('skips deleted node IDs, preserves newly added nodes and never remaps by index', () => {
-    const g = new Game(), removed = g.addNode('condenser', 0, 0)!
+    const g = fixture(), removed = g.addNode('sigil', 0, 0)!
     g.setLey({ pos: { n1: { x: 0, y: 0 }, [removed]: { x: -.6, y: 0 } }, lines: [] })
     g.saveLeyPreset('旧拓扑')
     g.removeNodes([removed])
-    const added = g.addNode('condenser', 10, 10)!
+    const added = g.addNode('sigil', 10, 10)!
     g.setLey({ pos: { n1: { x: .4, y: .2 }, [added]: { x: .3, y: .4 } }, lines: [] })
     const restored = restoreLey(g.state.leyPresets[0], g.leyPoints())
     expect(restored.missing).toBe(1); expect(restored.added).toBe(1)

@@ -110,14 +110,15 @@ describe('editor contribution coverage', () => {
   it('shows saved per-instance ley bonuses and slot eligibility without applying them to drafts', () => {
     const g = runtime.game
     g.state.research.push('r.ley')
-    g.state.upgrades['u.slots'] = 1
+    g.state.upgrades['u.slots'] = 2
     g.invalidate()
     const did = g.createDesign('炎', triangle())
     const node = g.addNode('sigil', 0, 0, did)!
     const other = g.addNode('sigil', 100, 0, did)!
+    const support = g.addNode('sigil', 200, 0, did)!
     g.state.upgrades['u.slots'] = 0
     g.invalidate()
-    g.setLey({ pos: { [node]: { x: -0.5, y: 0 }, [other]: { x: 0, y: 0 }, n1: { x: 0.5, y: 0 } }, lines: [{ id: 'ley1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
+    g.setLey({ pos: { [node]: { x: -0.5, y: 0 }, [other]: { x: 0, y: 0 }, [support]: { x: 0.5, y: 0 } }, lines: [{ id: 'ley1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
     studio.useStudio.getState().set({ designId: did })
     const html = instances()
     expect(g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!).ley).toBeCloseTo(1.4)
@@ -132,11 +133,12 @@ describe('editor contribution coverage', () => {
     const g = runtime.game
     g.state.research.push('r.ley', 'r.amplifier')
     g.state.upgrades['rw.lens'] = 1
-    g.state.upgrades['u.slots'] = 1
+    g.state.upgrades['u.slots'] = 2
     g.invalidate()
     const did = g.createDesign('增幅', addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: 0.6 }).doc)
     const node = g.addNode('sigil', 0, 0, did)!, second = g.addNode('sigil', 100, 0, did)!
-    g.setLey({ pos: { [node]: { x: -0.5, y: 0 }, [second]: { x: 0, y: 0 }, n1: { x: 0.5, y: 0 } }, lines: [{ id: 'ley1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
+    const support = g.addNode('sigil', 200, 0, did)!
+    g.setLey({ pos: { [node]: { x: -0.5, y: 0 }, [second]: { x: 0, y: 0 }, [support]: { x: 0.5, y: 0 } }, lines: [{ id: 'ley1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
     studio.useStudio.getState().set({ designId: did })
     const env = g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!)
     expect(instances()).toContain(fmtMul(env.analysis!.m))

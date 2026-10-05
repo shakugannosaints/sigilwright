@@ -2,7 +2,7 @@ import { defineLeyNamed, defineLeyRule } from '../../core/registry'
 import type { LeyModel } from '../../core/ley/ley'
 import { BAL } from '../economy/balance'
 
-// Chapter V — ley rules. Every blueprint node sits on the ley map; lines through ≥ 3 nodes are active.
+// Chapter V — ley rules. Slot-using facilities sit on the ley map; lines through ≥ 3 nodes are active.
 const L5 = BAL.ch5.rules
 const PHI = (1 + Math.sqrt(5)) / 2
 
