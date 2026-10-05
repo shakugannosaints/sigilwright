@@ -31,7 +31,7 @@ export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
     {investment.star && investment.starCost && <div className={investment.starFunded ? 'gold' : undefined}>{t('prestige.nextStar', { name: t(investment.star.nameKey), cost: fmt(investment.starCost, nf) })}</div>}
     <div>{investment.affordable.length || !investment.star ? t('prestige.affordable', { n: investment.affordable.length }) : t('prestige.chartHint')} · {t('prestige.kept', { n: p.keptStars, r: p.researchKept })}</div>
     <div role={estimate.pending ? 'status' : undefined}>{recovery}<Help>{t('prestige.recovery.help')}</Help></div>
-    {layer === 'unity' && !game.familiarEnabled('fam.ascend') && <div>{t(game.state.life.unities === 0 ? 'prestige.recovery.firstUnity' : 'prestige.recovery.crown')}</div>}
+    {layer === 'unity' && !game.familiarEnabled('fam.crown') && <div>{t(game.state.life.unities === 0 ? 'prestige.recovery.firstUnity' : 'prestige.recovery.crown')}</div>}
     {estimate.error && <button className="btn sm" onClick={estimate.retry}>{t('analysis.retry')}</button>}
   </div>
 }

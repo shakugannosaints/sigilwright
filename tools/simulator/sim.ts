@@ -478,11 +478,13 @@ export function runSim(opts: SimOpts = {}) {
     if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'workshop')) g.state.familiars['fam.workshop'] = false
     if (opts.skipUpgrades?.some(id => R.upgrades.get(id)?.group === 'element')) g.state.familiars['fam.element'] = false
     g.state.familiars['fam.ascend'] = false
+    g.state.familiars['fam.crown'] = false
     g.state.familiars['fam.unity'] = false
     if (opts.strategy) {
       g.state.familiars['fam.unity'] = automaticUnityEnabled(g, opts.strategy)
       g.state.familiars['fam.ascend'] = Boolean(opts.strategy.automaticAscend && g.state.life.unities > 0 &&
         (!g.recoveryInvestmentsReady() || (g.state.upgrades['u.crown.force'] ?? 0) < restoreCrownLevel || g.rate('mana').lt(restoreManaRate)))
+      g.state.familiars['fam.crown'] = g.state.familiars['fam.ascend']
       g.state.familiars['fam.clock'] = false
       for (const id of ['fam.workshop', 'fam.element', 'fam.scribe', 'fam.forge', 'fam.chart', 'fam.ink', 'fam.condense', 'fam.insight']) g.state.familiars[id] = true
     }

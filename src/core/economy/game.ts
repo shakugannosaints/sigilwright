@@ -2153,7 +2153,7 @@ export class Game {
 
   /** Stored preference, independent of unlocks and temporary pauses. */
   familiarEnabled(id: string): boolean {
-    return this.state.familiars[id] ?? !['fam.ascend', 'fam.unity'].includes(id)
+    return this.state.familiars[id] ?? !['fam.crown', 'fam.ascend', 'fam.unity'].includes(id)
   }
 
   setFamiliarEnabled(id: string, enabled: boolean): void {

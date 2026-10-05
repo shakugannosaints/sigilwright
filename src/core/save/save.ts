@@ -242,6 +242,10 @@ export function deserialize(text: string): GameState {
   }
   s.life.precisionBest = s.life.precisionBest ?? 1
   s.familiars = s.familiars ?? {}
+  // The old ascension switch also bought crowns. Split its saved preference
+  // once, while preserving any explicit choice for the new purchase switch.
+  if (s.familiars['fam.crown'] === undefined && s.familiars['fam.ascend'] !== undefined)
+    s.familiars['fam.crown'] = s.familiars['fam.ascend']
   s.automation = { ...base.automation, ...s.automation }
   // Additive preferences need no schema bump; each option keeps its own default.
   s.automation.clockProtectAscend = s.automation.clockProtectAscend !== false

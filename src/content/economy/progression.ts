@@ -75,18 +75,15 @@ Game.modHooks.push(g => {
   return mods
 })
 
-defineFamiliar({ id: 'fam.ascend', grant: 'familiar.ascend', nameKey: 'fam.ascend', descKey: 'fam.ascend.desc',
-  nextIn: g => g.nextPrestigeTime('ascend'),
+defineFamiliar({ id: 'fam.crown', grant: 'familiar.ascend', nameKey: 'fam.crown', descKey: 'fam.crown.desc',
+  nextIn: g => g.nextPurchaseTime('crown'),
   pauseReason: g => g.automationProtected('ascend') ? 'fam.target.pause' : undefined,
   act: g => {
     for (const u of R.upgrades.all().filter(u => u.group === 'crown'))
       g.buyUpgradeN(u.id, Math.max(0, (g.state.flags[`rebuild.${u.id}`] ?? 0) - (g.state.upgrades[u.id] ?? 0)))
     for (const id of [...g.state.starHistory].sort((a, b) => g.starCost(a).cmp(g.starCost(b))))
       if (g.starCurrency(id) === 'crown' && g.starReady(id)) g.lightStar(id)
-    if (!g.recoveryInvestmentsReady()) {
-      if (g.automaticResetReady('ascend')) g.ascend()
-      return
-    }
+    if (!g.recoveryInvestmentsReady()) return
     const target = g.prestigeTarget('ascend')
     // Restore paid crown investments on the familiar clock, including the
     // dust/yield lanes needed by the next lower recovery. Prioritize the goal.
@@ -96,8 +93,13 @@ defineFamiliar({ id: 'fam.ascend', grant: 'familiar.ascend', nameKey: 'fam.ascen
         .sort((a, b) => Number(b.id === target) - Number(a.id === target) || g.upgradeCost(a.id).cmp(g.upgradeCost(b.id)))
       if (!ready.length || !g.buyUpgrade(ready[0].id, true)) break
     }
-    if (g.automaticResetReady('ascend')) g.ascend()
   },
+})
+
+defineFamiliar({ id: 'fam.ascend', grant: 'familiar.ascend', nameKey: 'fam.ascend', descKey: 'fam.ascend.desc',
+  nextIn: g => g.nextPrestigeTime('ascend'),
+  pauseReason: g => g.automationProtected('ascend') ? 'fam.target.pause' : undefined,
+  act: g => { if (g.automaticResetReady('ascend')) g.ascend() },
 })
 
 defineFamiliar({ id: 'fam.forge', grant: 'familiar.forge', nameKey: 'fam.forge', descKey: 'fam.forge.desc',
