@@ -1,0 +1,1801 @@
+{
+  "source": "11d08055ab2b0c9652f9f5fb172f43d4451a4fde",
+  "method": "Current Game methods on archived unfunded reference checkpoints; no time advancement or production. First unity historical event is 0.5 s after funding snapshot.",
+  "prefixHashes": [
+    "2647547c1fe442f80fdcef765ad54005a62ae8099a6e40cc7ebe46492da117f3",
+    "2647547c1fe442f80fdcef765ad54005a62ae8099a6e40cc7ebe46492da117f3",
+    "2647547c1fe442f80fdcef765ad54005a62ae8099a6e40cc7ebe46492da117f3"
+  ],
+  "sourceComparisons": [
+    {
+      "name": "ordinary",
+      "differences": [
+        "tools/audits/subarray-route-v5.mjs"
+      ]
+    },
+    {
+      "name": "skilled",
+      "differences": [
+        "tools/audits/subarray-route-v5.mjs"
+      ]
+    },
+    {
+      "name": "dense",
+      "differences": [
+        "tools/audits/subarray-route-v5.mjs"
+      ]
+    }
+  ],
+  "charts": {
+    "I": {
+      "currency": "stardust",
+      "count": 15,
+      "total": "90"
+    },
+    "II": {
+      "currency": "stardust",
+      "count": 13,
+      "total": "3.1011122513105955e16"
+    },
+    "III": {
+      "currency": "stardust",
+      "count": 12,
+      "total": "3.0100100300100405e78"
+    },
+    "IV": {
+      "currency": "stardust",
+      "count": 12,
+      "total": "4.444440000000009e53"
+    },
+    "V": {
+      "currency": "stardust",
+      "count": 12,
+      "total": "4.444439999999936e80"
+    },
+    "crown": {
+      "currency": "crown",
+      "count": 18,
+      "total": "6126"
+    }
+  },
+  "resets": [
+    {
+      "method": "reforge",
+      "gain": "29",
+      "beforeWallet": "0",
+      "t": 420,
+      "ward": 1,
+      "sky": "I",
+      "payout": "29",
+      "afterWallet": "29",
+      "remainingCost": "90",
+      "bought": 8,
+      "total": 15,
+      "remainingWallet": "1",
+      "currentlyPurchasableChartCost": "28"
+    },
+    {
+      "method": "ascend",
+      "gain": "239657",
+      "beforeWallet": "0",
+      "t": 2760,
+      "ward": 2,
+      "sky": "crown",
+      "payout": "239657",
+      "afterWallet": "239657",
+      "remainingCost": "6126",
+      "bought": 10,
+      "total": 18,
+      "remainingWallet": "239331",
+      "currentlyPurchasableChartCost": "326"
+    }
+  ],
+  "unities": [
+    {
+      "name": "ordinary",
+      "recorded": "1.4068518676384374e25",
+      "preview": "1.1757700828115496e25",
+      "payout": "1.1757700828115496e25",
+      "snapshotTime": 17070.051120865617,
+      "eventTime": 17070.551120865617,
+      "rewritePurchases": [
+        "rw.harmony",
+        "rw.echo",
+        "rw.k",
+        "rw.cap",
+        "rw.petal",
+        "rw.lock",
+        "rw.keep",
+        "rw.seal",
+        "rw.stream",
+        "rw.ins.slots",
+        "rw.ins.cap",
+        "rw.k",
+        "rw.cap",
+        "rw.seal",
+        "rw.ins.cap",
+        "rw.k",
+        "rw.cap",
+        "rw.ins.cap"
+      ],
+      "spent": "5.599999999908978e21",
+      "remaining": "1.1752100828115588e25"
+    },
+    {
+      "name": "skilled",
+      "recorded": "2.6731677922274435e25",
+      "preview": "2.669663610608056e25",
+      "payout": "2.669663610608056e25",
+      "snapshotTime": 11222.718424629255,
+      "eventTime": 11223.218424629255,
+      "rewritePurchases": [
+        "rw.harmony",
+        "rw.echo",
+        "rw.k",
+        "rw.cap",
+        "rw.petal",
+        "rw.lock",
+        "rw.keep",
+        "rw.seal",
+        "rw.stream",
+        "rw.ins.slots",
+        "rw.ins.cap",
+        "rw.k",
+        "rw.cap",
+        "rw.seal",
+        "rw.ins.cap",
+        "rw.k",
+        "rw.cap",
+        "rw.ins.cap"
+      ],
+      "spent": "5.59999999989551e21",
+      "remaining": "2.669103610608066e25"
+    },
+    {
+      "name": "dense",
+      "recorded": "2.206062124583797e25",
+      "preview": "2.1200249069965813e25",
+      "payout": "2.1200249069965813e25",
+      "snapshotTime": 8387.053815594829,
+      "eventTime": 8387.553815594829,
+      "rewritePurchases": [
+        "rw.harmony",
+        "rw.echo",
+        "rw.k",
+        "rw.cap",
+        "rw.petal",
+        "rw.lock",
+        "rw.keep",
+        "rw.seal",
+        "rw.stream",
+        "rw.ins.slots",
+        "rw.ins.cap",
+        "rw.k",
+        "rw.cap",
+        "rw.seal",
+        "rw.ins.cap",
+        "rw.k",
+        "rw.cap",
+        "rw.ins.cap"
+      ],
+      "spent": "5.600000000427781e21",
+      "remaining": "2.119464906996538e25"
+    }
+  ],
+  "entries": [
+    {
+      "name": "ordinary",
+      "ward": 2,
+      "t": 1680,
+      "wallet": {
+        "mana": "4.076307061957198e16",
+        "insight": "3609257903631",
+        "aether": "0",
+        "stardust": "141",
+        "crown": "0",
+        "seal": "0"
+      },
+      "reforge": "201516",
+      "ascend": "0",
+      "unity": "0",
+      "requirements": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.workshop",
+          "params": {
+            "n": 4
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.fusionInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crownInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "II",
+      "chartRemaining": "3.1011122513105955e16",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 13,
+      "immediateReforgePayout": "201516",
+      "starsAfterImmediateReforge": 1,
+      "ownedAfterImmediateReforge": 1,
+      "researchPrices": {
+        "r.fusion": {
+          "insight": "5000000"
+        },
+        "r.symcap2": {
+          "insight": "200000000",
+          "water": "100000000"
+        },
+        "r.junction2": {
+          "insight": "100000000",
+          "wind": "50000000"
+        },
+        "r.amp.3": {
+          "stardust": "10000000000"
+        },
+        "r.amp.4": {
+          "crown": "1000000000"
+        },
+        "r.forge.expand": {
+          "stardust": "10000000000000"
+        },
+        "r.fusion.control": {
+          "insight": "1e42"
+        },
+        "r.matrix.composite": {
+          "insight": "1e52"
+        },
+        "r.crown.integration": {
+          "crown": "1e22"
+        }
+      },
+      "instantResearch": [
+        "r.fusion"
+      ],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.workshop",
+          "params": {
+            "n": 4
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.fusionInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crownInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "ordinary",
+      "ward": 3,
+      "t": 3840,
+      "wallet": {
+        "mana": "3.2915212614513343e66",
+        "insight": "2.714485070777963e67",
+        "aether": "0",
+        "stardust": "20",
+        "crown": "2.0659047324535553e21",
+        "seal": "0"
+      },
+      "reforge": "3.362714650793089e54",
+      "ascend": "0",
+      "unity": "0",
+      "requirements": [
+        {
+          "key": "ward.req.crownTotal",
+          "params": {
+            "n": 500
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.nested",
+          "params": {
+            "p": 100
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth2"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "III",
+      "chartRemaining": "3.0100100300100405e78",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 12,
+      "immediateReforgePayout": "3.362714650793089e54",
+      "starsAfterImmediateReforge": 0,
+      "ownedAfterImmediateReforge": 0,
+      "researchPrices": {
+        "r.pent": {
+          "insight": "50000000000"
+        },
+        "r.sub": {
+          "insight": "200000000000",
+          "aether": "20"
+        },
+        "r.symcap3": {
+          "insight": "5.888300000000073e101"
+        },
+        "r.sub.structure": {
+          "aether": "1.1495399999999973e21"
+        },
+        "r.sub.bandwidth": {
+          "aether": "9.39e23"
+        },
+        "r.sub.depth2": {
+          "aether": "3.110000000000003e27"
+        },
+        "r.amp.5": {
+          "crown": "1e16"
+        },
+        "r.amp.6": {
+          "aether": "2.9700000000000055e21"
+        },
+        "r.ins": {
+          "insight": "9.205189999999913e99"
+        },
+        "r.ins2": {
+          "insight": "5.123089999999964e100"
+        },
+        "r.ins3": {
+          "insight": "3.6585099999999526e101"
+        },
+        "r.ins.layout": {
+          "insight": "1.85671999999997e100"
+        },
+        "r.ins.free": {
+          "insight": "9.901120000000125e100"
+        }
+      },
+      "instantResearch": [
+        "r.pent"
+      ],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.crownTotal",
+          "params": {
+            "n": 500
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.nested",
+          "params": {
+            "p": 100
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth2"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "ordinary",
+      "ward": 4,
+      "t": 14710.315577631425,
+      "wallet": {
+        "mana": "2.0977685978774296e86",
+        "insight": "5.888156666022966e91",
+        "aether": "1.8368700466925592e25",
+        "stardust": "1.066665887150457e74",
+        "crown": "3.9301546013456137e27",
+        "seal": "0"
+      },
+      "reforge": "5.547217994309112e82",
+      "ascend": "2.355253278306986e38",
+      "unity": "9.67926337183228e19",
+      "requirements": [
+        {
+          "key": "ward.req.unity",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.cycle"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "IV",
+      "chartRemaining": "4.444440000000009e53",
+      "chartAlreadyOwned": 0,
+      "instantStars": 12,
+      "chartCount": 12,
+      "immediateReforgePayout": "1.9892764601201955e84",
+      "starsAfterImmediateReforge": 0,
+      "ownedAfterImmediateReforge": 12,
+      "researchPrices": {
+        "r.arc": {
+          "insight": "2.7061399999999978e114"
+        },
+        "r.rose": {
+          "insight": "3.0000000000000013e123"
+        },
+        "r.cycloid": {
+          "insight": "4.000000000000001e123"
+        },
+        "r.spiral": {
+          "insight": "4.999999999999999e123"
+        },
+        "r.sub.curve": {
+          "aether": "6.397560000000002e30"
+        },
+        "r.sub.resonance": {
+          "insight": "1e122"
+        },
+        "r.sub.depth3": {
+          "aether": "2.0000000000000004e38"
+        },
+        "r.sub.cycle": {
+          "insight": "6.999999999999887e123"
+        },
+        "r.sub.follow": {
+          "insight": "3.0000000000000013e120"
+        },
+        "r.amp.7": {
+          "insight": "5.160030000000035e115"
+        },
+        "r.amp.8": {
+          "insight": "1e122"
+        },
+        "r.ins4": {
+          "insight": "2.0000000000000004e123"
+        }
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.unity",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.cycle"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "ordinary",
+      "ward": 5,
+      "t": 23157.954799827225,
+      "wallet": {
+        "mana": "2.03714512447359e109",
+        "insight": "6.9998296048366395e113",
+        "aether": "1.744067112952055e28",
+        "stardust": "1.1464197921465489e91",
+        "crown": "1344512256262026",
+        "seal": "6.780007131355479e26"
+      },
+      "reforge": "1.558229025119866e102",
+      "ascend": "1.767004609363599e48",
+      "unity": "1.5325980258325587e27",
+      "requirements": [
+        {
+          "key": "ward.req.leyDesargues",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth5"
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.leyInvestments",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "V",
+      "chartRemaining": "4.444439999999936e80",
+      "chartAlreadyOwned": 0,
+      "instantStars": 12,
+      "chartCount": 12,
+      "immediateReforgePayout": "7.007525403609959e104",
+      "starsAfterImmediateReforge": 0,
+      "ownedAfterImmediateReforge": 12,
+      "researchPrices": {
+        "r.ley": {
+          "insight": "5.619160000000173e140"
+        },
+        "r.ley2": {
+          "insight": "1.3000000000000325e142"
+        },
+        "r.sub.inscription": {
+          "aether": "2.7985200000000194e57"
+        },
+        "r.sub.flux": {
+          "insight": "1.6919400000000282e147"
+        },
+        "r.sub.follow2": {
+          "insight": "3.5170200000000507e149"
+        },
+        "r.sub.full": {
+          "aether": "2.4800000000000337e64"
+        },
+        "r.sub.depth5": {
+          "aether": "2.9099999999999797e68"
+        },
+        "r.amp.9": {
+          "insight": "5.5292799999998525e141"
+        },
+        "r.amp.10": {
+          "insight": "4.064180000000128e142"
+        },
+        "r.amp.11": {
+          "aether": "2.0600000000000036e60"
+        },
+        "r.amp.12": {
+          "aether": "4.32999999999993e64"
+        }
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.leyDesargues",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth5"
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.leyInvestments",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "ordinary",
+      "ward": 6,
+      "t": 40350.82123046,
+      "wallet": {
+        "mana": "1.1007990525307536e134",
+        "insight": "3.5169343881148736e139",
+        "aether": "2.908972862591926e58",
+        "stardust": "4.2960596826030395e128",
+        "crown": "2.0726938231978402e60",
+        "seal": "9.75845368727008e33"
+      },
+      "reforge": "0",
+      "ascend": "1.8654244404179086e61",
+      "unity": "1.4250597987197606e37",
+      "requirements": [],
+      "canAdvanceBefore": false,
+      "researchPrices": {
+        "r.itri": {
+          "insight": "4.361240000000022e168"
+        },
+        "r.sub.follow3": {
+          "insight": "3.067630000000014e187"
+        },
+        "r.sub.follow4": {
+          "insight": "4.871429999999932e218"
+        },
+        "r.amp.13": {
+          "insight": "3.4939999999998954e169"
+        },
+        "r.amp.14": {
+          "insight": "1.0900000000000138e188"
+        },
+        "r.amp.15": {
+          "aether": "1.9352400000000274e94"
+        },
+        "r.amp.16": {
+          "insight": "3.763710000000107e219"
+        }
+      },
+      "graduationCommissions": {
+        "insight": "5.030029999999924e221",
+        "aether": "2.459600001525478e102"
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": []
+    },
+    {
+      "name": "skilled",
+      "ward": 2,
+      "t": 1680,
+      "wallet": {
+        "mana": "4.076307061957198e16",
+        "insight": "3609257903631",
+        "aether": "0",
+        "stardust": "141",
+        "crown": "0",
+        "seal": "0"
+      },
+      "reforge": "201516",
+      "ascend": "0",
+      "unity": "0",
+      "requirements": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.workshop",
+          "params": {
+            "n": 4
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.fusionInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crownInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "II",
+      "chartRemaining": "3.1011122513105955e16",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 13,
+      "immediateReforgePayout": "201516",
+      "starsAfterImmediateReforge": 1,
+      "ownedAfterImmediateReforge": 1,
+      "researchPrices": {
+        "r.fusion": {
+          "insight": "5000000"
+        },
+        "r.symcap2": {
+          "insight": "200000000",
+          "water": "100000000"
+        },
+        "r.junction2": {
+          "insight": "100000000",
+          "wind": "50000000"
+        },
+        "r.amp.3": {
+          "stardust": "10000000000"
+        },
+        "r.amp.4": {
+          "crown": "1000000000"
+        },
+        "r.forge.expand": {
+          "stardust": "10000000000000"
+        },
+        "r.fusion.control": {
+          "insight": "1e42"
+        },
+        "r.matrix.composite": {
+          "insight": "1e52"
+        },
+        "r.crown.integration": {
+          "crown": "1e22"
+        }
+      },
+      "instantResearch": [
+        "r.fusion"
+      ],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.workshop",
+          "params": {
+            "n": 4
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.fusionInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crownInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "skilled",
+      "ward": 3,
+      "t": 3840,
+      "wallet": {
+        "mana": "3.2915212614513343e66",
+        "insight": "2.714485070777963e67",
+        "aether": "0",
+        "stardust": "20",
+        "crown": "2.0659047324535553e21",
+        "seal": "0"
+      },
+      "reforge": "3.362714650793089e54",
+      "ascend": "0",
+      "unity": "0",
+      "requirements": [
+        {
+          "key": "ward.req.crownTotal",
+          "params": {
+            "n": 500
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.nested",
+          "params": {
+            "p": 100
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth2"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "III",
+      "chartRemaining": "3.0100100300100405e78",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 12,
+      "immediateReforgePayout": "3.362714650793089e54",
+      "starsAfterImmediateReforge": 0,
+      "ownedAfterImmediateReforge": 0,
+      "researchPrices": {
+        "r.pent": {
+          "insight": "50000000000"
+        },
+        "r.sub": {
+          "insight": "200000000000",
+          "aether": "20"
+        },
+        "r.symcap3": {
+          "insight": "5.888300000000073e101"
+        },
+        "r.sub.structure": {
+          "aether": "1.1495399999999973e21"
+        },
+        "r.sub.bandwidth": {
+          "aether": "9.39e23"
+        },
+        "r.sub.depth2": {
+          "aether": "3.110000000000003e27"
+        },
+        "r.amp.5": {
+          "crown": "1e16"
+        },
+        "r.amp.6": {
+          "aether": "2.9700000000000055e21"
+        },
+        "r.ins": {
+          "insight": "9.205189999999913e99"
+        },
+        "r.ins2": {
+          "insight": "5.123089999999964e100"
+        },
+        "r.ins3": {
+          "insight": "3.6585099999999526e101"
+        },
+        "r.ins.layout": {
+          "insight": "1.85671999999997e100"
+        },
+        "r.ins.free": {
+          "insight": "9.901120000000125e100"
+        }
+      },
+      "instantResearch": [
+        "r.pent"
+      ],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.crownTotal",
+          "params": {
+            "n": 500
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.nested",
+          "params": {
+            "p": 100
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth2"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "skilled",
+      "ward": 4,
+      "t": 10266.273592128346,
+      "wallet": {
+        "mana": "2.0977685978774296e86",
+        "insight": "5.888156666022966e91",
+        "aether": "5.942944519954634e25",
+        "stardust": "1.090559457994781e74",
+        "crown": "3.9301546013456137e27",
+        "seal": "0"
+      },
+      "reforge": "5.547217994309112e82",
+      "ascend": "2.355253278357697e38",
+      "unity": "9.679263371915182e19",
+      "requirements": [
+        {
+          "key": "ward.req.unity",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.cycle"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "IV",
+      "chartRemaining": "4.444440000000009e53",
+      "chartAlreadyOwned": 0,
+      "instantStars": 12,
+      "chartCount": 12,
+      "immediateReforgePayout": "1.9892764601201955e84",
+      "starsAfterImmediateReforge": 0,
+      "ownedAfterImmediateReforge": 12,
+      "researchPrices": {
+        "r.arc": {
+          "insight": "2.7061399999999978e114"
+        },
+        "r.rose": {
+          "insight": "3.0000000000000013e123"
+        },
+        "r.cycloid": {
+          "insight": "4.000000000000001e123"
+        },
+        "r.spiral": {
+          "insight": "4.999999999999999e123"
+        },
+        "r.sub.curve": {
+          "aether": "6.397560000000002e30"
+        },
+        "r.sub.resonance": {
+          "insight": "1e122"
+        },
+        "r.sub.depth3": {
+          "aether": "2.0000000000000004e38"
+        },
+        "r.sub.cycle": {
+          "insight": "6.999999999999887e123"
+        },
+        "r.sub.follow": {
+          "insight": "3.0000000000000013e120"
+        },
+        "r.amp.7": {
+          "insight": "5.160030000000035e115"
+        },
+        "r.amp.8": {
+          "insight": "1e122"
+        },
+        "r.ins4": {
+          "insight": "2.0000000000000004e123"
+        }
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.unity",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.cycle"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "skilled",
+      "ward": 5,
+      "t": 12770.526225336673,
+      "wallet": {
+        "mana": "2.03714512447359e109",
+        "insight": "6.9998296048366395e113",
+        "aether": "1.5666321656182904e37",
+        "stardust": "5020",
+        "crown": "2.4280858200753497e37",
+        "seal": "6.691577922274401e24"
+      },
+      "reforge": "9.987317681218833e103",
+      "ascend": "9.993656828818384e48",
+      "unity": "6.671471508967959e27",
+      "requirements": [
+        {
+          "key": "ward.req.leyDesargues",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth5"
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.leyInvestments",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "V",
+      "chartRemaining": "4.444439999999936e80",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 12,
+      "immediateReforgePayout": "9.987317681218833e103",
+      "starsAfterImmediateReforge": 12,
+      "ownedAfterImmediateReforge": 12,
+      "researchPrices": {
+        "r.ley": {
+          "insight": "5.619160000000173e140"
+        },
+        "r.ley2": {
+          "insight": "1.3000000000000325e142"
+        },
+        "r.sub.inscription": {
+          "aether": "2.7985200000000194e57"
+        },
+        "r.sub.flux": {
+          "insight": "1.6919400000000282e147"
+        },
+        "r.sub.follow2": {
+          "insight": "3.5170200000000507e149"
+        },
+        "r.sub.full": {
+          "aether": "2.4800000000000337e64"
+        },
+        "r.sub.depth5": {
+          "aether": "2.9099999999999797e68"
+        },
+        "r.amp.9": {
+          "insight": "5.5292799999998525e141"
+        },
+        "r.amp.10": {
+          "insight": "4.064180000000128e142"
+        },
+        "r.amp.11": {
+          "aether": "2.0600000000000036e60"
+        },
+        "r.amp.12": {
+          "aether": "4.32999999999993e64"
+        }
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.leyDesargues",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth5"
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.leyInvestments",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "skilled",
+      "ward": 6,
+      "t": 17118.135937086117,
+      "wallet": {
+        "mana": "1.1007990525307536e134",
+        "insight": "3.5169343881148736e139",
+        "aether": "2.908972862591926e58",
+        "stardust": "9.396356769188314e129",
+        "crown": "9.693480680411124e60",
+        "seal": "1.541312218086763e34"
+      },
+      "reforge": "0",
+      "ascend": "8.724132611923404e61",
+      "unity": "3.4144625266914628e37",
+      "requirements": [],
+      "canAdvanceBefore": false,
+      "researchPrices": {
+        "r.itri": {
+          "insight": "4.361240000000022e168"
+        },
+        "r.sub.follow3": {
+          "insight": "3.067630000000014e187"
+        },
+        "r.sub.follow4": {
+          "insight": "4.871429999999932e218"
+        },
+        "r.amp.13": {
+          "insight": "3.4939999999998954e169"
+        },
+        "r.amp.14": {
+          "insight": "1.0900000000000138e188"
+        },
+        "r.amp.15": {
+          "aether": "1.9352400000000274e94"
+        },
+        "r.amp.16": {
+          "insight": "3.763710000000107e219"
+        }
+      },
+      "graduationCommissions": {
+        "insight": "5.030029999999924e221",
+        "aether": "2.459600001525478e102"
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": []
+    },
+    {
+      "name": "dense",
+      "ward": 2,
+      "t": 1680,
+      "wallet": {
+        "mana": "4.076307061957198e16",
+        "insight": "3609257903631",
+        "aether": "0",
+        "stardust": "141",
+        "crown": "0",
+        "seal": "0"
+      },
+      "reforge": "201516",
+      "ascend": "0",
+      "unity": "0",
+      "requirements": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.workshop",
+          "params": {
+            "n": 4
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.fusionInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crownInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "II",
+      "chartRemaining": "3.1011122513105955e16",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 13,
+      "immediateReforgePayout": "201516",
+      "starsAfterImmediateReforge": 1,
+      "ownedAfterImmediateReforge": 1,
+      "researchPrices": {
+        "r.fusion": {
+          "insight": "5000000"
+        },
+        "r.symcap2": {
+          "insight": "200000000",
+          "water": "100000000"
+        },
+        "r.junction2": {
+          "insight": "100000000",
+          "wind": "50000000"
+        },
+        "r.amp.3": {
+          "stardust": "10000000000"
+        },
+        "r.amp.4": {
+          "crown": "1000000000"
+        },
+        "r.forge.expand": {
+          "stardust": "10000000000000"
+        },
+        "r.fusion.control": {
+          "insight": "1e42"
+        },
+        "r.matrix.composite": {
+          "insight": "1e52"
+        },
+        "r.crown.integration": {
+          "crown": "1e22"
+        }
+      },
+      "instantResearch": [
+        "r.fusion"
+      ],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.workshop",
+          "params": {
+            "n": 4
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.fusionInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crownInvestment",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "dense",
+      "ward": 3,
+      "t": 3840,
+      "wallet": {
+        "mana": "3.2915212614513343e66",
+        "insight": "2.714485070777963e67",
+        "aether": "0",
+        "stardust": "20",
+        "crown": "2.0659047324535553e21",
+        "seal": "0"
+      },
+      "reforge": "3.362714650793089e54",
+      "ascend": "0",
+      "unity": "0",
+      "requirements": [
+        {
+          "key": "ward.req.crownTotal",
+          "params": {
+            "n": 500
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.nested",
+          "params": {
+            "p": 100
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth2"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "III",
+      "chartRemaining": "3.0100100300100405e78",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 12,
+      "immediateReforgePayout": "3.362714650793089e54",
+      "starsAfterImmediateReforge": 0,
+      "ownedAfterImmediateReforge": 0,
+      "researchPrices": {
+        "r.pent": {
+          "insight": "50000000000"
+        },
+        "r.sub": {
+          "insight": "200000000000",
+          "aether": "20"
+        },
+        "r.symcap3": {
+          "insight": "5.888300000000073e101"
+        },
+        "r.sub.structure": {
+          "aether": "1.1495399999999973e21"
+        },
+        "r.sub.bandwidth": {
+          "aether": "9.39e23"
+        },
+        "r.sub.depth2": {
+          "aether": "3.110000000000003e27"
+        },
+        "r.amp.5": {
+          "crown": "1e16"
+        },
+        "r.amp.6": {
+          "aether": "2.9700000000000055e21"
+        },
+        "r.ins": {
+          "insight": "9.205189999999913e99"
+        },
+        "r.ins2": {
+          "insight": "5.123089999999964e100"
+        },
+        "r.ins3": {
+          "insight": "3.6585099999999526e101"
+        },
+        "r.ins.layout": {
+          "insight": "1.85671999999997e100"
+        },
+        "r.ins.free": {
+          "insight": "9.901120000000125e100"
+        }
+      },
+      "instantResearch": [
+        "r.pent"
+      ],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.crownTotal",
+          "params": {
+            "n": 500
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.nested",
+          "params": {
+            "p": 100
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth2"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "dense",
+      "ward": 4,
+      "t": 7869.319504548629,
+      "wallet": {
+        "mana": "2.0977685978774296e86",
+        "insight": "5.888156666022966e91",
+        "aether": "4.373978346431857e26",
+        "stardust": "1.2860866950710583e74",
+        "crown": "3.9301546013456137e27",
+        "seal": "0"
+      },
+      "reforge": "5.547217994309112e82",
+      "ascend": "2.3552532787727847e38",
+      "unity": "9.679263372593283e19",
+      "requirements": [
+        {
+          "key": "ward.req.unity",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.cycle"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "IV",
+      "chartRemaining": "4.444440000000009e53",
+      "chartAlreadyOwned": 0,
+      "instantStars": 12,
+      "chartCount": 12,
+      "immediateReforgePayout": "1.9892764601201955e84",
+      "starsAfterImmediateReforge": 0,
+      "ownedAfterImmediateReforge": 12,
+      "researchPrices": {
+        "r.arc": {
+          "insight": "2.7061399999999978e114"
+        },
+        "r.rose": {
+          "insight": "3.0000000000000013e123"
+        },
+        "r.cycloid": {
+          "insight": "4.000000000000001e123"
+        },
+        "r.spiral": {
+          "insight": "4.999999999999999e123"
+        },
+        "r.sub.curve": {
+          "aether": "6.397560000000002e30"
+        },
+        "r.sub.resonance": {
+          "insight": "1e122"
+        },
+        "r.sub.depth3": {
+          "aether": "2.0000000000000004e38"
+        },
+        "r.sub.cycle": {
+          "insight": "6.999999999999887e123"
+        },
+        "r.sub.follow": {
+          "insight": "3.0000000000000013e120"
+        },
+        "r.amp.7": {
+          "insight": "5.160030000000035e115"
+        },
+        "r.amp.8": {
+          "insight": "1e122"
+        },
+        "r.ins4": {
+          "insight": "2.0000000000000004e123"
+        }
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.unity",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.cycle"
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "dense",
+      "ward": 5,
+      "t": 9664.949418892747,
+      "wallet": {
+        "mana": "2.03714512447359e109",
+        "insight": "6.9998296048366395e113",
+        "aether": "2.1986417275351635e39",
+        "stardust": "5020",
+        "crown": "2.383449863598987e37",
+        "seal": "2.0198212458380076e24"
+      },
+      "reforge": "9.987317681218833e103",
+      "ascend": "9.993656828818384e48",
+      "unity": "6.671471508967741e27",
+      "requirements": [
+        {
+          "key": "ward.req.leyDesargues",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth5"
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.leyInvestments",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "canAdvanceBefore": false,
+      "sky": "V",
+      "chartRemaining": "4.444439999999936e80",
+      "chartAlreadyOwned": 0,
+      "instantStars": 0,
+      "chartCount": 12,
+      "immediateReforgePayout": "9.987317681218833e103",
+      "starsAfterImmediateReforge": 12,
+      "ownedAfterImmediateReforge": 12,
+      "researchPrices": {
+        "r.ley": {
+          "insight": "5.619160000000173e140"
+        },
+        "r.ley2": {
+          "insight": "1.3000000000000325e142"
+        },
+        "r.sub.inscription": {
+          "aether": "2.7985200000000194e57"
+        },
+        "r.sub.flux": {
+          "insight": "1.6919400000000282e147"
+        },
+        "r.sub.follow2": {
+          "insight": "3.5170200000000507e149"
+        },
+        "r.sub.full": {
+          "aether": "2.4800000000000337e64"
+        },
+        "r.sub.depth5": {
+          "aether": "2.9099999999999797e68"
+        },
+        "r.amp.9": {
+          "insight": "5.5292799999998525e141"
+        },
+        "r.amp.10": {
+          "insight": "4.064180000000128e142"
+        },
+        "r.amp.11": {
+          "aether": "2.0600000000000036e60"
+        },
+        "r.amp.12": {
+          "aether": "4.32999999999993e64"
+        }
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": [
+        {
+          "key": "ward.req.leyDesargues",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth5"
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.leyInvestments",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "dense",
+      "ward": 6,
+      "t": 12868.385357858737,
+      "wallet": {
+        "mana": "1.1007990525307536e134",
+        "insight": "3.5169343881148736e139",
+        "aether": "1.1476343570062897e69",
+        "stardust": "3.7849293784385742e130",
+        "crown": "1.9459279083439505e61",
+        "seal": "1.4787655847730954e34"
+      },
+      "reforge": "0",
+      "ascend": "1.751335117455402e62",
+      "unity": "5.4860788812068355e37",
+      "requirements": [],
+      "canAdvanceBefore": false,
+      "researchPrices": {
+        "r.itri": {
+          "insight": "4.361240000000022e168"
+        },
+        "r.sub.follow3": {
+          "insight": "3.067630000000014e187"
+        },
+        "r.sub.follow4": {
+          "insight": "4.871429999999932e218"
+        },
+        "r.amp.13": {
+          "insight": "3.4939999999998954e169"
+        },
+        "r.amp.14": {
+          "insight": "1.0900000000000138e188"
+        },
+        "r.amp.15": {
+          "aether": "1.9352400000000274e94"
+        },
+        "r.amp.16": {
+          "insight": "3.763710000000107e219"
+        }
+      },
+      "graduationCommissions": {
+        "insight": "5.030029999999924e221",
+        "aether": "2.459600001525478e102"
+      },
+      "instantResearch": [],
+      "canAdvanceAfter": false,
+      "requirementsAfter": []
+    }
+  ]
+}
