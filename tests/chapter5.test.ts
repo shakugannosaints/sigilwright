@@ -61,7 +61,7 @@ describe('ley map geometry', () => {
     expect(a.named).toContain('quad')
     expect(a.mul.x01).toBeCloseTo((1 + 0.4 + 0.4 + 0.5) * 1.3, 6)
   })
-  it('the 3 × 3 well-field is recognised', () => {
+  it.each([false, true])('the 3 × 3 well-field survives additional crossings: %s', extraCrossings => {
     const pts: LeyPoint[] = []
     for (const x of [-0.5, 0, 0.5]) for (const y of [-0.5, 0, 0.5]) pts.push(P(`${x},${y}`, x, y))
     const g = (x: number, y: number) => ({ x, y })
@@ -70,11 +70,21 @@ describe('ley map geometry', () => {
       through('c1', g(-0.5, -0.5), g(-0.5, 0.5)), through('c2', g(0, -0.5), g(0, 0.5)), through('c3', g(0.5, -0.5), g(0.5, 0.5)),
       through('d1', g(-0.5, -0.5), g(0.5, 0.5)), through('d2', g(-0.5, 0.5), g(0.5, -0.5)),
     ]
+    if (extraCrossings) {
+      // The new horizontal line crosses all three existing columns, giving 12 hubs.
+      for (const x of [-0.5, 0, 0.5]) pts.push(P(`${x},0.8`, x, 0.8))
+      lines.push(through('r4', g(-0.5, 0.8), g(0.5, 0.8)))
+    }
     const a = run(pts, lines)
-    expect(a.model.active.length).toBe(8)
+    expect(a.model.active.length).toBe(extraCrossings ? 9 : 8)
+    expect([...a.model.degree.values()].filter(n => n >= 2)).toHaveLength(extraCrossings ? 12 : 9)
     expect(a.named).toEqual(expect.arrayContaining(['quad', 'grid']))
     expect(a.named).not.toContain('pappus')
     expect(a.model.degree.get('0,0')).toBe(4)
+    const withoutNamed = analyzeLey(pts, lines, ctx, R.leyRules.all(), [])
+    expect(a.mul['0,0'] / withoutNamed.mul['0,0']).toBeCloseTo(R.leyNamed.must('grid').bonus, 6)
+    const withoutOneDiagonal = run(pts, lines.filter(l => l.id !== 'd2' && l.id !== 'r4'))
+    expect(withoutOneDiagonal.named).not.toContain('grid')
   })
   it('Pappus 9₃: nine lines, three through every node', () => {
     const { pts, lines } = pappus()

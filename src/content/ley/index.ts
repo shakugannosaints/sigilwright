@@ -63,10 +63,11 @@ defineLeyNamed({ id: 'quad', nameKey: 'ley.named.quad', flavorKey: 'ley.named.qu
 /** Well-field: eight lines threaded through nine points (the 3 × 3 lattice). */
 defineLeyNamed({
   id: 'grid', nameKey: 'ley.named.grid', flavorKey: 'ley.named.grid.flavor', icon: 'hex', order: 1, bonus: N.grid,
-  // Nine (or fewer) crossing nodes carry at least eight lines, three crossing nodes on each.
+  // At least eight lines each contain three crossing nodes. Extra crossings must
+  // not invalidate an existing well-field, just as with the other named structures.
   detect: m => {
     const hubs = new Set([...m.degree].filter(([, n]) => n >= 2).map(([id]) => id))
-    return hubs.size >= 1 && hubs.size <= 9 && m.active.filter(l => l.members.filter(id => hubs.has(id)).length >= 3).length >= 8
+    return m.active.filter(l => l.members.filter(id => hubs.has(id)).length >= 3).length >= 8
   },
 })
 /** Pappus 9₃: nine points, nine lines, three lines through every point. */
