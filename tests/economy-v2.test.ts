@@ -20,19 +20,20 @@ function production() {
   return g
 }
 describe('economy version 2', () => {
-  it('retains chapter II incremental research and its previous-course requirement', () => {
+  it('retains paid chapter II research effects without allowing further repeated purchases', () => {
     const g = production(); g.state.ward = 2; g.state.research.push('r.fusion')
     g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100'); g.invalidate()
     const before = g.rate('mana'), output = g.stats.getD('output.mul'), id = g.state.designOrder[0], P = g.designQuality(id)
-    expect(g.research('r.course.2.1')).toBe(true)
+    expect(g.research('r.course.2.1')).toBe(false)
+    g.state.research.push('r.course.2.1'); g.state.researchLv['r.course.2.1'] = 1; g.invalidate()
     const steps = R.research.must('r.course.2.1').levels!
     expect(g.rate('mana').div(before).toNumber()).toBeCloseTo(4 ** (1 / steps))
     expect(g.designQuality(id)).toBe(P)
     expect(g.researchReady('r.course.2.2')).toBe(false)
-    for (let i = 1; i < steps; i++) expect(g.research('r.course.2.1')).toBe(true)
+    g.state.researchLv['r.course.2.1'] = steps; g.invalidate()
     expect(g.stats.getD('output.mul').div(output).toNumber()).toBeCloseTo(4)
     expect(g.rate('mana').div(before).toNumber()).toBeGreaterThanOrEqual(4)
-    expect(g.researchReady('r.course.2.2')).toBe(true)
+    expect(g.researchReady('r.course.2.2')).toBe(false)
     delete g.state.flags['fix.courseStages']; delete g.state.researchLv['r.course.2.1']
     const legacy = deserialize(serialize(g.state))
     expect(legacy.researchLv['r.course.2.1']).toBe(steps)
@@ -294,10 +295,9 @@ describe('economy version 2', () => {
   it('does not create a spurious eighth-level price cliff', () => {
     const g = new Game()
     const ratio = g.upgradeCost('u.law.force', 8).div(g.upgradeCost('u.law.force', 7)).toNumber()
-    expect(ratio).toBeGreaterThan(BAL.progression.law.force.growth)
-    expect(ratio).toBeLessThan(BAL.progression.law.force.growth * 2)
+    expect(ratio).toBeGreaterThan(BAL.v6.law.growth)
     const previous = g.upgradeCost('u.law.force', 7).div(g.upgradeCost('u.law.force', 6)).toNumber()
-    expect(ratio / previous).toBeLessThan(1.1)
+    expect(ratio / previous).toBeCloseTo(10 ** BAL.v6.law.quadratic)
   })
   it('runs upper-layer automation on the same clock and protects funded automatic research goals', () => {
     const source = production(); source.state.ward = 5; source.state.life.unities = 1
@@ -306,7 +306,7 @@ describe('economy version 2', () => {
     source.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
     source.createDesign('curve', graduationSamples(1)[4].doc)
     source.state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, ['fam.crown', 'fam.ascend', 'fam.unity'].includes(f.id)]))
-    source.state.prestige.crownCycle = new Decimal(BAL.v5.prestige.sealDiv * 10)
+    source.state.prestige.crownCycle = new Decimal('1e55')
     source.state.run.manaTotal = new Decimal(BAL.ch2.ascend.threshold).mul(256)
     source.invalidate()
     const seed = serialize(source.state), coarse = new Game(deserialize(seed)), fine = new Game(deserialize(seed))
@@ -381,6 +381,8 @@ describe('economy version 2', () => {
   it('forecasts enabled saved supply phases without changing resources, drawings or progress', () => {
     const g = production(); g.state.ward = 3
     g.state.research = ['r.pent', 'r.sub']; g.state.stars = R.stars.all().filter(s => ['I', 'II'].includes(s.sky ?? 'I')).map(s => s.id)
+    // These synthetic charts were paid before v7; rebuilding uses that receipt.
+    for (const id of g.state.stars) g.state.starCosts[id] = new Decimal(100)
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
     // Synthetic fast-rebuild fixture, including the v5 dust-to-crown conversion.
     g.state.upgrades = { 'u.ink': 30, 'a.k': 6, 'u.law.aether': 10, 'u.law.force': 5 }

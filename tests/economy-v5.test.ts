@@ -109,7 +109,7 @@ describe('actual lower-currency reset ledgers', () => {
     expect(g.researchReady('r.sub.follow')).toBe(false)
     g.state.life.unities = 1; g.state.flags['milestone.unity'] = 1; g.invalidate()
     g.enqueueGoal({ kind: 'research', id: 'r.sub.follow' })
-    const target = new Decimal(BAL.v6.researchCosts['r.sub.follow'].insight)
+    const target = new Decimal(BAL.v7.researchCosts['r.sub.follow'].insight)
     g.state.res.insight = target
     // A queued material purchase is already ready and must be preserved.
     expect(g.researchReady('r.sub.follow')).toBe(true)

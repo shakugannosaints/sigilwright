@@ -23,7 +23,7 @@ describe('actual stage checkpoint observation', () => {
     g.state.life.playTime = 1200
     captureStageCheckpoints(g, captured, row => rows.push(row))
     expect(rows.map(row => row.phase)).toEqual(['restored-entry', 'middle'])
-    g.state.research.push('r.course.1.4')
+    g.state.research.push('r.course.1.4', 'r.amp.2')
     g.state.life.playTime = 1260
     const before = serialize(g.state)
     captureStageCheckpoints(g, captured, row => rows.push(row))

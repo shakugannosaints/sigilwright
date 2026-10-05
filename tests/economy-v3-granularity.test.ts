@@ -102,7 +102,7 @@ describe('finer engineering grades preserve paid progress', () => {
     const g = new Game(); g.state.ward = 2; g.state.research = ['r.square', 'r.hex', 'r.symcap']
     expect(g.isUnlocked('prim', 'hex')).toBe(true)
     expect(g.researchReady('r.symcap2')).toBe(false)
-    g.state.research.push('r.course.2.2'); g.state.researchLv['r.course.2.2'] = 8; g.invalidate()
+    g.state.research.push('r.forge.expand'); g.invalidate()
     expect(g.researchReady('r.symcap2')).toBe(true)
   })
 

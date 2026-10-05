@@ -11,6 +11,7 @@ import { cleanGoal } from '../economy/goals'
 import { cleanSupplyPlans } from '../economy/supply'
 import type { SpeedrunState } from '../economy/speedrun'
 import { normalizeMergerInputs } from '../graph/routing'
+import { modValue } from '../stats/stats'
 
 type Json = Record<string, unknown>
 
@@ -51,6 +52,33 @@ export function serialize(s: GameState): string {
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
+  9: j => {
+    const flags = { ...(j.flags as Record<string, number> ?? {}) }, research = [...(j.research as string[] ?? [])]
+    const levels = j.researchLv as Record<string, number> ?? {}, upgrades = j.upgrades as Record<string, number> ?? {}
+    const stars = [...new Set([...(j.stars as string[] ?? []), ...(j.starHistory as string[] ?? [])])]
+    const grant = (id: string) => { if (!research.includes(id)) research.push(id) }
+    // All installed facilities could previously form one chain. Preserve this
+    // capacity, including unused learned slots, rather than only the active graph.
+    const mods = [
+      ...Object.entries(upgrades).flatMap(([id, lv]) => R.upgrades.get(id)?.mods(lv) ?? []),
+      ...stars.flatMap(id => R.stars.get(id)?.mods ?? []),
+      ...research.flatMap(id => { const r = R.research.get(id); return r?.modsAt?.(levels[id] ?? 1) ?? r?.mods ?? [] }),
+    ]
+    const slots = R.stats.must('slots').base + mods.filter(m => m.stat === 'slots' && m.op === 'add').reduce((n, m) => n + modValue(m).toNumber(), 0)
+      + (Number(j.ward ?? 1) >= 5 && research.includes('r.ley2') ? 2 : 0)
+    flags['legacy.ampChain'] = Math.max(1, flags['legacy.ampChain'] ?? 1, Math.floor(slots) - 1)
+    for (let depth = 2; depth <= Math.min(16, flags['legacy.ampChain']); depth++) grant(`r.amp.${depth}`)
+    for (const [index, id] of ['r.forge.expand', 'r.fusion.control', 'r.matrix.composite', 'r.crown.integration'].entries()) {
+      const old = `r.course.2.${(index + 1) * 2}`
+      if (Number(j.ward ?? 1) >= 3 || research.includes(old) && (levels[old] ?? 1) >= (flags['fix.courseSteps.2'] ?? 16)) grant(id)
+    }
+    if (Number(j.ward ?? 1) >= 3) flags['ability.fusionInvestment'] = 1
+    const automation = { ...(j.automation as object ?? {}) } as Record<string, unknown>
+    automation.queue = (automation.queue as { kind: string; id: string }[] ?? []).filter(g => g.kind !== 'research' || !R.research.get(g.id)?.retired)
+    if (typeof automation.target === 'string' && R.research.get(automation.target)?.retired) automation.target = ''
+    return { ...j, flags, research, researchHistory: [...new Set([...(j.researchHistory as string[] ?? []), ...research])],
+      automation, economyVersion: 7, pin: typeof j.pin === 'string' && R.research.get(j.pin)?.retired ? undefined : j.pin }
+  },
   8: j => {
     const flags = { ...(j.flags as Record<string, number> ?? {}) }, research = [...(j.research as string[] ?? [])]
     const own = (id: string) => research.includes(id)

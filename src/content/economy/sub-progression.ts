@@ -5,11 +5,11 @@ import { BAL } from './balance'
 import Decimal from 'break_eternity.js'
 
 /** Old receipts stay registered for exact save compatibility, but no longer form a ladder. */
-for (const r of R.research.all()) if ((r.tier ?? 1) >= 3 && (r.id.startsWith('r.course.') || r.id.startsWith('r.album.') || r.branch === 'deepen')) r.retired = true
+for (const r of R.research.all()) if ((r.tier ?? 1) >= 2 && (r.id.startsWith('r.course.') || r.id.startsWith('r.album.') || r.branch === 'deepen')) r.retired = true
 
 for (const [i, node] of BAL.v6.subResearch.entries()) defineResearch({
   id: node.id, tier: node.tier, branch: 'system', nameKey: `rs.${node.id.slice(2)}`, descKey: `rs.${node.id.slice(2)}.desc`,
-  icon: 'sub', cost: BAL.v6.researchCosts[node.id], requires: [...node.requires], unlocks: {},
+  icon: 'sub', cost: BAL.v7.researchCosts[node.id], requires: [...node.requires], unlocks: {},
   requiresFlag: node.flag || undefined, col: 9 + i, row: 6,
 })
 defineResearch({ id: 'r.sub.depth6', tier: 5, branch: 'system', nameKey: 'rs.sub.depth6', descKey: 'rs.sub.depth6.desc',

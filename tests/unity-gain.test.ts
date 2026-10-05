@@ -65,7 +65,7 @@ describe('unity from actual crown production', () => {
     }
   })
   it('does not multiply previously crystallized crown rights again after buying a rewrite', () => {
-    const g = fixture('1e14'); g.state.life.unities = 1; g.state.res.seal = new Decimal(10)
+    const g = fixture('1e14'); g.state.life.unities = 1; g.state.res.seal = g.upgradeCost('rw.seal')
     const previous = g.unityGain(); expect(g.buyUpgrade('rw.seal')).toBe(true); expect(g.unityGain().eq(previous)).toBe(true)
     g.state.run.manaTotal = new Decimal('1e100'); g.invalidate(); const boosted = g.unityGain()
     g.state.upgrades['rw.seal'] = 0; g.invalidate(); expect(boosted.gt(g.unityGain())).toBe(true)

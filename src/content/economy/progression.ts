@@ -39,7 +39,7 @@ for (const course of P.courses) {
 }
 Game.wardRequirementHooks.push((g, nextTier) => {
   const course = P.courses.find(c => c.chapter === nextTier - 1)
-  if (!course || course.chapter >= 3) return []
+  if (!course || course.chapter >= 2) return []
   const done = Array.from({ length: course.count }, (_, i) => g.researchMaxed(`r.course.${course.chapter}.${i + 1}`)).filter(Boolean).length
   return [{ key: 'ward.req.course', params: { n: course.count }, progress: done / course.count, ok: done === course.count }]
 })

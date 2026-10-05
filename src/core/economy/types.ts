@@ -214,6 +214,8 @@ export interface StarDef {
   nameKey: string
   descKey: string
   cost: DecimalSource
+  /** Fixed restoration bill for an already learned chart; never a new-purchase discount. */
+  rebuildCost?: DecimalSource
   requires: string[]
   x: number
   y: number

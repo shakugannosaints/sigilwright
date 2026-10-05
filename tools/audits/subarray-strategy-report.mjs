@@ -5,9 +5,12 @@ import Decimal from 'break_eternity.js'
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { resolve, join, basename } from 'node:path'
+import { resolve, join, basename, dirname } from 'node:path'
 
 const manifest = JSON.parse(readFileSync(resolve(process.argv[2]), 'utf8')), out = resolve(process.argv[3])
+// Direct in-memory economy runs never use browser background persistence. Keep
+// this narrow exception explicit and recorded when an unrelated save fix lands.
+const allowStorageDrift = process.argv.includes('--allow-storage-drift'), storageDrift = {}
 mkdirSync(out, { recursive: true })
 const D = x => new Decimal(x), hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const relativeError = (a, b) => {
@@ -49,7 +52,11 @@ for (const run of manifest) {
   for (const [path, value] of Object.entries(r.sourceSHA256)) {
     if (p.sourceHashes[path] && value !== p.sourceHashes[path]) throw Error(`Prefix source changed: ${path}`)
     if (referenceHashes && referenceHashes[path] !== value) throw Error(`Mismatched route source: ${path}`)
-    if (hash(readFileSync(path)) !== value) throw Error(`Current source changed: ${path}`)
+    const currentHash = hash(readFileSync(path))
+    if (currentHash !== value) {
+      if (!allowStorageDrift || path !== 'src/core/save/background.ts') throw Error(`Current source changed: ${path}`)
+      storageDrift[path] = { executed: value, current: currentHash, reason: 'Browser background persistence is not used by the in-memory economy runner.' }
+    }
   }
   referenceHashes ??= r.sourceSHA256
   const rawEntry = readFileSync(r.input)
@@ -106,11 +113,16 @@ for (const run of manifest) {
   archive(`${run.name}-prefix.json.gz`, readFileSync(run.prefix))
   writeFileSync(join(out, `${run.name}-run.json`), JSON.stringify(execution, null, 2) + '\n')
   mkdirSync(join(out, run.name), { recursive: true })
+  // Keep actual early-game save points as well as their summarized telemetry.
+  const prefixDirectory = dirname(resolve(run.prefix)), prefixStem = basename(run.prefix, '.json')
+  mkdirSync(join(out, run.name, 'prefix'), { recursive: true })
+  for (const file of readdirSync(prefixDirectory).filter(p => p.startsWith(`${prefixStem}-`) && p.endsWith('.txt')))
+    archive(`${run.name}/prefix/${file.slice(prefixStem.length + 1)}.gz`, readFileSync(join(prefixDirectory, file)))
   for (const file of readdirSync(route).filter(p => p.endsWith('.txt.gz'))) {
     const name = `${run.name}/${basename(file)}`, bytes = readFileSync(join(route, file))
     copyFileSync(join(route, file), join(out, name)); files[name] = { sha256: hash(bytes), bytes: bytes.length }
   }
 }
-writeFileSync(join(out, 'metrics.json'), JSON.stringify({ sourceHashes: referenceHashes, runs: rows, archive: files,
+writeFileSync(join(out, 'metrics.json'), JSON.stringify({ sourceHashes: referenceHashes, storageDrift, runs: rows, archive: files,
   scope: 'Unfunded fresh I–II prefixes plus lossless III continuation with explicit policies. Ideal drawing and instantaneous decisions, not measured human completion time. Counts distinguish actual funding configurations from hypothetical search. The fine funding step is a sensitivity run, not equal-clock online/offline acceptance.' }, null, 2) + '\n')
 console.log(JSON.stringify(rows.map(r => ({ name: r.name, completed: r.completed, seconds: r.totalSeconds, chapters: r.chapters, counts: r.counts, maxLedgerRelativeError: r.maxLedgerRelativeError })), null, 2))

@@ -801,7 +801,9 @@ export class Game {
 
   /** Stars of `sky` that can be lit right now. */
   starCost(id: string): Decimal {
-    return Decimal.min(R.stars.must(id).cost, this.state.starCosts[id] ?? R.stars.must(id).cost)
+    const star = R.stars.must(id)
+    const rebuild = this.state.starHistory.includes(id) ? star.rebuildCost ?? star.cost : star.cost
+    return Decimal.min(star.cost, this.state.starCosts[id] ?? star.cost).min(rebuild)
   }
 
   starsReady(sky: StarSky): string[] {
@@ -2379,7 +2381,7 @@ export class Game {
 
   /** A queue produces mana first for a missing reset currency. The subsequent
    * material phase starts after settlement, preserving the shared source chain. */
-  private settlementFundingCost(cost: Cost): Cost | undefined {
+  settlementFundingCost(cost: Cost): Cost | undefined {
     for (const [currency, layer] of [['seal', 'unity'], ['crown', 'ascend'], ['stardust', 'reforge']] as const) {
       const missing = new Decimal(cost[currency] ?? 0).sub(this.state.res[currency] ?? 0)
       if (!missing.gt(0)) continue

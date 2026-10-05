@@ -39,7 +39,7 @@ export function nextGrowthResearch(g: Game) {
   if (opening) return opening
   const pending = ready.filter(r => !g.canAfford(g.researchCost(r.id)))
   return (pending.length ? pending : ready).sort((a, b) =>
-    g.affordability(g.researchCost(a.id)).eta.cmp(g.affordability(g.researchCost(b.id)).eta) || a.id.localeCompare(b.id))[0]
+    g.goalFunding(g.researchCost(a.id)).eta.cmp(g.goalFunding(g.researchCost(b.id)).eta) || a.id.localeCompare(b.id))[0]
 }
 
 /** Physical channels let ordinary and aether share one real amplifier budget. */
@@ -109,7 +109,8 @@ const physicalTables = new WeakMap<Game,{stats:Game['stats']; tables:Map<string,
 function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:number,minimumMain:number,bank:number,
   material:Source|undefined,minimumGenerators:number,cached:boolean):GrowthCell[] {
   const slots = g.slotsMax() - (material ? 1 : 0), altar = g.isUnlocked('node', 'altar'), splitter = g.hasResearch('r.splitter'), fusion = g.hasResearch('r.fusion')
-  const stats=g.stats,key=JSON.stringify([slots,altar,splitter,fusion,ley,minimumMain,bank,minimumGenerators,
+  const depth = Math.max(1, Math.floor(g.stats.get('amp.chain')))
+  const stats=g.stats,key=JSON.stringify([slots,depth,altar,splitter,fusion,ley,minimumMain,bank,minimumGenerators,
     [main.id,main.flow],ether&&[ether.id,ether.flow],material&&[material.id,material.flow],
     amps.map(a=>[a.id,a.analysis.m,a.analysis.T]),ELEMENTS.map(e=>R.resources.must(e).condense),
     BAL.altar.ratio,BAL.altar.perKind,BAL.ch2.fusionRatio])
@@ -126,6 +127,7 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
       if (m + e + (material ? 1 : 0) < minimumGenerators) continue
       if (!m && !e) continue
       const spare = slots - m - e
+      if (spare > depth * (Number(m > 0) + Number(e > 0))) continue
       if (!amp && spare !== 0) continue
       const f = Object.fromEntries(ELEMENTS.map(id => [id, main.flow[id].mul(m).add(ether?.flow[id].mul(e) ?? 0).add(material?.flow[id] ?? 0)]))
       let af = f.aether; f.aether = new Decimal(0)
@@ -139,6 +141,7 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
         etherFlows.push(af)
       }
       for (let ma = 0; ma <= spare; ma++) {
+        if (ma > depth || spare - ma > depth) continue
         if (!amp && ma || !e && ma !== spare || !m && ma) continue
         const initial = delivery(g, mainFlows[ma], bank, altar ? .5 * (1 - bank) : 0, fusion)
         const fullM = initial.mana.div(altar ? (1 - bank) / 2 : 1 - bank)
@@ -285,7 +288,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       if (g.state.flags['ability.ley']) return
     }
     const goal = nextGrowthResearch(g), requested = objective?.(g) ?? (goal ? g.researchCost(goal.id) : { mana: g.upgradeCost('u.condense').max(100) })
-    const cost = objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? requested : g.supplyGoalCost(requested)
+    const cost = objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? requested : g.supplyGoalCost(g.settlementFundingCost(requested) ?? requested)
     const insightSource = Object.values(g.state.designs).find(d => d.name === 'audit insight source' &&
       d.doc.shapes.every(s => s.guide || g.isUnlocked('prim', s.prim)))
     const resourceSources = Object.values(g.state.designs).filter(d => d.name.startsWith('audit resource source ') &&
@@ -294,7 +297,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       insightSource?.id, insightSource?.rev,
       resourceSources.map(d => [d.id, d.rev]),
       goal?.id, cost, Object.keys(cost).map(id => need(g, cost, id).gt(0)),
-      ['output.mul', 'aether.mul', 'ampT.mul', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
+      ['output.mul', 'aether.mul', 'ampT.mul', 'amp.chain', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
     if (!chosen || signature !== lastSignature || g.state.life.playTime >= nextSearch) {
       lastSignature = signature; nextSearch = g.state.life.playTime + config.decisionSeconds
       const m = source(g, main.id, ley.multiplier), e = g.state.designs['el-aether'] ? source(g, 'el-aether', ley.multiplier) : undefined

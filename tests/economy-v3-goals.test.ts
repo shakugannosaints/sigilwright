@@ -9,7 +9,7 @@ import { graduationHex } from '../src/content/testing/graduationPresets'
 
 describe('projects, queues and legacy rights', () => {
   it('organizes all chapters into the specified real research and work milestones', () => {
-    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([4,6,7,9,9,9])
+    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([5,6,7,9,9,9])
     expect(R.projects.all().flatMap(p => p.goals).every(g => g.kind === 'album' || g.kind === 'milestone' || !!R.research.get(g.id) || !!R.upgrades.get(g.id))).toBe(true)
   })
   it('uses identical operation opportunities for coarse and fine queue advances', () => {
@@ -57,7 +57,7 @@ describe('projects, queues and legacy rights', () => {
     g.state.res.mana = new Decimal('1e1000000'); g.invalidate()
     const old = JSON.parse(serialize(g.state)); old.schema = 5; old.economyVersion = 2
     const state = deserialize(JSON.stringify(old)), after = new Game(state)
-    expect(state.schema).toBe(9); expect(state.economyVersion).toBe(6)
+    expect(state.schema).toBe(10); expect(state.economyVersion).toBe(7)
     expect(after.rate('fire').gte(g.rate('fire'))).toBe(true)
     expect(state.res.mana.eq(g.state.res.mana)).toBe(true)
     expect(state.flags['rebuild.u.ink']).toBe(80)
@@ -133,7 +133,7 @@ describe('projects, queues and legacy rights', () => {
   it('allows useful early ascensions before queues unlock while protecting automatic research money', () => {
     const g = new Game(); g.state.ward = 2; g.state.life.ascensions = 1; g.state.research.push('r.fusion')
     expect(g.hasGrant('automation.queue')).toBe(false)
-    g.state.automation.target = 'r.course.2.1'
+    g.state.automation.target = 'r.fusion.control'
     g.researchCost = () => ({ insight: new Decimal(420) })
     g.rate = () => new Decimal(1)
     g.investmentRates = () => ({ insight: new Decimal(4) })
@@ -144,7 +144,7 @@ describe('projects, queues and legacy rights', () => {
     expect(g.automationProtected('ascend')).toBe(true)
     g.state.res.insight = new Decimal(420)
     expect(g.automationProtected('ascend')).toBe(true)
-    g.state.res.insight = new Decimal(0); g.state.automation.target = ''; g.state.pin = 'r.course.2.1'
+    g.state.res.insight = new Decimal(0); g.state.automation.target = ''; g.state.pin = 'r.fusion.control'
     expect(g.automationProtected('ascend')).toBe(true)
   })
   it('copies internal routing and independent configuration within the actual slot budget', () => {

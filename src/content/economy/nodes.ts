@@ -1,6 +1,6 @@
 import { defineNodeType, R } from '../../core/registry'
 import { ELEMENTS, type ElementId, type SigilAnalysis } from '../../core/sigil/types'
-import { compact, plus, times, scaleFlow, zeroFlow, type FlowAmount, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
+import { addFlow, amplifyFlow, elementFlow, compact, plus, times, scaleFlow, zeroFlow, type FlowAmount, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
 import Decimal, { type DecimalSource } from 'break_eternity.js'
 import type { NodeEnv } from '../../core/economy/types'
 import { BAL } from './balance'
@@ -10,9 +10,7 @@ export const routingLimit = (env: NodeEnv): number => env.stats.get('routing.por
 export const routingCount = (node: BPNode, env: NodeEnv): number => Math.max(2, Math.min(routingLimit(env), Math.floor(Number.isFinite(node.cfg?.n) ? node.cfg!.n : 2)))
 
 const sumInputs = (input: Record<string, Flow>): Flow => {
-  const f = zeroFlow()
-  for (const v of Object.values(input)) for (const e of ELEMENTS) f[e] = plus(f[e], v[e])
-  return f
+  return Object.values(input).reduce(addFlow, zeroFlow())
 }
 
 /** Flow total in flow units (element channels are in units already; aether is raw). */
@@ -83,24 +81,31 @@ defineNodeType({
     const inF = sumInputs(input)
     const tot = unitTotal(inF, env)
     const { m, T } = amplifierTerms(env)
-    const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, inF[e]), 0)
-    const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(inF.aether) : inF.aether)
     const capacity = amplifierCapacity(env)
     // One shared Decimal budget also works when the independent aether scale is
     // hundreds of orders below the four-element scale.
-    const factor = raw.gt(0) ? compact(capacity.div(raw).min(1).mul(m - 1).add(1)) : 1
     const follow = env.stats.get('amp.follow')
-    const amplified = follow > 0 ? Object.fromEntries(ELEMENTS.map(e => {
-      const unit = e === 'aether' ? env.aetherUnit ?? new Decimal(1) : env.unit
-      const input = unit.mul(inF[e])
-      return [e, compact(input.add(input.min(capacity.add(input.mul(follow))).mul(m - 1)).div(unit))]
-    })) as Flow : scaleFlow(inF, factor)
+    const chainLimit = Math.max(1, Math.floor(env.stats.get('amp.chain')))
+    const result = amplifyFlow(inF, chainLimit, eligible => {
+      const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, eligible[e]), 0)
+      const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(eligible.aether) : eligible.aether)
+      const factor = raw.gt(0) ? compact(capacity.div(raw).min(1).mul(m - 1).add(1)) : 1
+      return follow > 0 ? Object.fromEntries(ELEMENTS.map(e => {
+        const unit = e === 'aether' ? env.aetherUnit ?? new Decimal(1) : env.unit
+        const input = unit.mul(eligible[e])
+        return [e, compact(input.add(input.min(capacity.add(input.mul(follow))).mul(m - 1)).div(unit))]
+      })) as Flow : scaleFlow(eligible, factor)
+    })
+    const amplified = result.flow
     const outTot = unitTotal(amplified, env)
     const out = node.cfg?.separate === 1
-      ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: amplified[e] }]))
+      ? Object.fromEntries(ELEMENTS.map(e => [e, elementFlow(amplified, e)]))
       : { out: amplified }
+    const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, result.eligible[e]), 0)
+    const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(result.eligible.aether) : result.eligible.aether)
     const util = capacity.gt(0) ? raw.div(capacity).clamp(0, 1).toNumber() : 0
-    return { out, produce: {}, info: { util, m, T, in: tot, total: outTot } }
+    return { out, produce: {}, info: { util, m, T, in: tot, total: outTot,
+      chainLimit, chainDepth: result.depth, chainBlocked: unitTotal(result.blocked, env) } }
   },
 })
 
@@ -177,7 +182,7 @@ defineNodeType({
   solve(node, input, env) {
     const f = sumInputs(input)
     const out = node.cfg?.separate === 1
-      ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: f[e] }]))
+      ? Object.fromEntries(ELEMENTS.map(e => [e, elementFlow(f, e)]))
       : { out: f }
     return { out, produce: {}, info: { in: unitTotal(f, env) } }
   },

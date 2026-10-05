@@ -15,9 +15,13 @@ const course = (chapter: number, n: number) => research(`r.course.${chapter}.${n
 
 for (const [i, title] of ['元素供给', '分流与储备', '放大回路', '星尘基础'].entries())
   add(1, title, '完成工程研究，稳定产出提高四倍、绘图预算增加两点；以新投资缩短下一轮重建。', [course(1, i + 1)])
-for (const [title, ids] of [
-  ['融合供给', [1]], ['星炉发展', [2]], ['串联配置', [3, 4]], ['冕晶投资', [5]], ['资源回响', [6]], ['持续共振', [7, 8]],
-] as [string, number[]][]) add(2, title, '研究等级立即增加实际产出；每项研修逐步开放六点绘图预算，调整构筑参与后续成长。', ids.map(n => course(2, n)))
+add(1, '二级串联', '首次重铸后，用星尘增加一级永久串联深度。', [research('r.amp.2')], 'project.amp.2')
+add(2, '熔合入门', '建立熔合供给，元素和普通工坊交给使魔投资。', [research('r.fusion')], 'project.workshop.fusion')
+add(2, '星炉扩建', '增加十二点绘图预算并开放炉灵，扩建后尝试三级串联。', [research('r.forge.expand'), research('r.amp.3')], 'project.workshop.forge')
+add(2, '联合供给', '增加十二点绘图预算，开放目标队列和供给预设轮换；多种材料共用已有增幅链。', [research('r.fusion.control')], 'project.workshop.supply')
+add(2, '复合构筑', '应用任一种第二章结构阵律，扩建十二点绘图预算。规则掌握时直接获得完整深化效果。', [research('r.matrix.composite')], 'project.workshop.composite')
+add(2, '首次飞升', '完成飞升并投入冕晶成长；可购买第四级串联，旧星图与投资自动恢复。', [{ kind: 'milestone', id: 'ability.crownInvestment' }], 'project.workshop.ascend')
+add(2, '冕晶整合', '扩建最后十二点绘图预算，应用两种熔合材料后进入第三章。', [research('r.crown.integration')], 'project.workshop.crown')
 add(3, '黄金阵核', '获得五角阵核，建立独立的玄质供给。掌握规则时直接获得深化效果。', [research('r.pent')])
 add(3, '子阵传递', '开放单层子阵与八点绘图预算。领取可复制样机；供给预设在原位替换源阵，保留放大链。', [research('r.sub')])
 add(3, '结构耦合', '让母体的和声、同调等局部结构增强引入的产出，并开放可配置的自动升阶与冕晶投资。', [research('r.sub.structure')], 'project.sub.structure')
@@ -59,10 +63,10 @@ export function projectProgress(g: Game, p: StageProjectDef): { fraction: number
 Game.grantChecks.push((g, grant) => {
   if (grant === 'familiar.ascend') return g.hasResearch('r.sub.structure')
   if (grant === 'familiar.restore') return g.state.life.reforges > 0 || g.state.life.ascensions > 0 || g.state.life.unities > 0
-  if (grant === 'automation.queue') return g.state.ward >= 3
+  if (grant === 'automation.queue') return g.state.ward >= 3 || g.hasResearch('r.fusion.control')
   if (grant === 'familiar.workshop') return g.state.ward >= 2 && g.hasResearch('r.fusion')
-  if (grant === 'familiar.element') return g.state.ward >= 2 && g.researchLevel('r.course.2.1') > 0
-  if (grant === 'familiar.forge') return g.state.ward >= 2 && g.researchMaxed('r.course.2.2')
+  if (grant === 'familiar.element') return g.state.ward >= 2 && g.hasResearch('r.fusion')
+  if (grant === 'familiar.forge') return g.state.ward >= 2 && (g.hasResearch('r.forge.expand') || g.researchMaxed('r.course.2.2'))
   if (grant === 'familiar.chart') return g.state.life.ascensions > 0
   if (grant === 'familiar.unity' && g.state.ward >= 5 && g.state.life.unities > 0) {
     if (g.recoveryInvestmentsReady()) g.state.flags['milestone.unityRecovery'] = 1

@@ -75,6 +75,9 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
               <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(flow?.info.m ?? game.nodeEnv(node).analysis?.m ?? a.m)}</span></div>
               <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
               <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
+              <div className="bpn-stat" title={t('bp.amp.chain.help')}><span className="dim">{t('stat.amp.chain')}</span>
+                <span className="mono">{Number(flow?.info.chainDepth ?? 1)} / {Number(flow?.info.chainLimit ?? game.stats.get('amp.chain'))}</span></div>
+              {new Decimal(flow?.info.chainBlocked ?? 0).gt(0) && <div className="bpn-note">{t('bp.amp.chain.blocked')}</div>}
               {separate && outs.map(p => <div key={p.id} className="bpn-out">
                 <ResGlyph id={p.element!} size={13} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id]), nf, true)}</span><span className="dim">/s</span>
                 {outputHandle(p)}

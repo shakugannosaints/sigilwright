@@ -9,11 +9,67 @@ export const compact = (x: Decimal): FlowAmount => {
 }
 export const plus = (a: FlowAmount, b: FlowAmount): FlowAmount => typeof a === 'number' && typeof b === 'number' && Number.isFinite(a + b) ? a + b : compact(new Decimal(a).add(b))
 export const times = (a: FlowAmount, b: FlowAmount): FlowAmount => typeof a === 'number' && typeof b === 'number' && Number.isFinite(a * b) && (a * b !== 0 || a === 0 || b === 0) ? a * b : compact(new Decimal(a).mul(b))
-export type Flow = Record<ElementId, FlowAmount>
+/** Runtime-only provenance. Symbols never become resource keys or save data. */
+export const FLOW_DEPTHS: unique symbol = Symbol('amplifier depths')
+export type Flow = Record<ElementId, FlowAmount> & { [FLOW_DEPTHS]?: Map<number, Flow> }
 export const zeroFlow = (): Flow => Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Flow
 export const flowTotal = (f: Flow): FlowAmount => ELEMENTS.reduce<FlowAmount>((a, e) => plus(a, f[e] ?? 0), 0)
-export const addFlow = (a: Flow, b: Flow): Flow => Object.fromEntries(ELEMENTS.map(e => [e, plus(a[e] ?? 0, b[e] ?? 0)])) as Flow
-export const scaleFlow = (a: Flow, s: FlowAmount): Flow => Object.fromEntries(ELEMENTS.map(e => [e, times(a[e] ?? 0, s)])) as Flow
+const rawAdd = (a: Flow, b: Flow): Flow => Object.fromEntries(ELEMENTS.map(e => [e, plus(a[e] ?? 0, b[e] ?? 0)])) as Flow
+const rawScale = (a: Flow, s: FlowAmount): Flow => Object.fromEntries(ELEMENTS.map(e => [e, times(a[e] ?? 0, s)])) as Flow
+export const flowDepths = (f: Flow): Map<number, Flow> => f[FLOW_DEPTHS] ?? new Map([[0, f]])
+const positive = (f: Flow) => ELEMENTS.some(e => typeof f[e] === 'number' ? f[e] > 0 : (f[e] as Decimal).gt(0))
+export function layeredFlow(layers: Map<number, Flow>): Flow {
+  const kept = new Map([...layers].filter(([, f]) => positive(f)))
+  const out = [...kept.values()].reduce(rawAdd, zeroFlow())
+  if ([...kept.keys()].some(n => n > 0)) out[FLOW_DEPTHS] = kept
+  return out
+}
+export function addFlow(a: Flow, b: Flow): Flow {
+  if (!a[FLOW_DEPTHS] && !b[FLOW_DEPTHS]) return rawAdd(a, b)
+  const layers = new Map(flowDepths(a))
+  for (const [n, f] of flowDepths(b)) layers.set(n, rawAdd(layers.get(n) ?? zeroFlow(), f))
+  return layeredFlow(layers)
+}
+export function scaleFlow(a: Flow, s: FlowAmount): Flow {
+  return a[FLOW_DEPTHS] ? layeredFlow(new Map([...flowDepths(a)].map(([n, f]) => [n, rawScale(f, s)]))) : rawScale(a, s)
+}
+export function elementFlow(f: Flow, element: ElementId): Flow {
+  const pick = (a: Flow): Flow => ({ ...zeroFlow(), [element]: a[element] })
+  return f[FLOW_DEPTHS] ? layeredFlow(new Map([...flowDepths(f)].map(([n, a]) => [n, pick(a)]))) : pick(f)
+}
+
+/** Amplify the eligible pool once, sharing its real capacity across all depths. */
+export function amplifyFlow(input: Flow, limit: number, apply: (eligible: Flow) => Flow): { flow: Flow; eligible: Flow; blocked: Flow; depth: number } {
+  const allowed = new Map<number, Flow>(), passed = new Map<number, Flow>()
+  for (const [n, f] of flowDepths(input)) (n < limit ? allowed : passed).set(n, f)
+  const eligible = [...allowed.values()].reduce(rawAdd, zeroFlow())
+  const blocked = [...passed.values()].reduce(rawAdd, zeroFlow())
+  const amplified = apply(eligible)
+  for (const [n, f] of allowed) {
+    const out = Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(eligible[e]).gt(0)
+      ? compact(new Decimal(f[e]).mul(new Decimal(amplified[e]).div(eligible[e]))) : 0])) as Flow
+    passed.set(n + 1, rawAdd(passed.get(n + 1) ?? zeroFlow(), out))
+  }
+  return { flow: layeredFlow(passed), eligible, blocked, depth: Math.max(1, ...[...flowDepths(input)].filter(([, f]) => positive(f)).map(([n]) => n + 1)) }
+}
+
+/** Pair consumed materials from shallow to deep; the product inherits the deeper
+ * ingredient. Remaining inputs keep their own histories, including mixed ports. */
+export function fuseFlow(input: Flow, a: ElementId, b: ElementId, product: ElementId, multiplier: Decimal): Flow {
+  const used = Decimal.min(input[a], input[b])
+  if (!used.gt(0)) return input
+  const fa = used.div(input[a]), fb = used.div(input[b]), out = new Map<number, Flow>()
+  let ca = new Decimal(0), cb = new Decimal(0), paired = new Decimal(0)
+  for (const [n, f] of [...flowDepths(input)].sort(([x], [y]) => x - y)) {
+    const ua = new Decimal(f[a]).mul(fa), ub = new Decimal(f[b]).mul(fb)
+    ca = ca.add(ua); cb = cb.add(ub)
+    const next = Decimal.min(ca, cb), made = next.sub(paired).max(0).mul(multiplier)
+    out.set(n, { ...f, [a]: compact(new Decimal(f[a]).sub(ua).max(0)),
+      [b]: compact(new Decimal(f[b]).sub(ub).max(0)), [product]: plus(f[product], compact(made)) })
+    paired = next
+  }
+  return layeredFlow(out)
+}
 
 export interface BPNode {
   id: string

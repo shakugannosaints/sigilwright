@@ -54,7 +54,7 @@ export function actGoal(g: Game, goal: ProgressGoal): boolean {
 export function cleanGoal(raw: unknown): ProgressGoal | undefined {
   const g = raw as ProgressGoal | undefined
   if (!g || typeof g.id !== 'string' || !['research', 'upgrade', 'star', 'album', 'milestone'].includes(g.kind)) return
-  if (g.kind === 'milestone') return g.id === 'ability.subLey' ? { kind: 'milestone', id: g.id } : undefined
+  if (g.kind === 'milestone') return ['ability.subLey', 'ability.crownInvestment'].includes(g.id) ? { kind: 'milestone', id: g.id } : undefined
   if (g.kind === 'album') return Number.isInteger(g.slot) && g.slot >= 0 && g.slot < 7 && Number.isInteger(g.stage) && g.stage >= 1 && g.stage <= 3 ? { ...g } : undefined
   return g.level === undefined || Number.isSafeInteger(g.level) && g.level >= 1 ? { ...g } : undefined
 }

@@ -13,7 +13,8 @@ import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 const goalName = (goal: ProgressGoal) => goal.kind === 'research' ? t(R.research.get(goal.id)?.nameKey ?? goal.id)
   : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id)
     : goal.kind === 'star' ? t(R.stars.get(goal.id)?.nameKey ?? goal.id)
-      : goal.kind === 'album' ? `作品${goal.slot + 1} · ${t(`album.stage.${goal.stage}`)}` : '运行进阶地脉'
+      : goal.kind === 'album' ? `作品${goal.slot + 1} · ${t(`album.stage.${goal.stage}`)}`
+        : goal.id === 'ability.crownInvestment' ? t('goal.flag.ability.crownInvestment') : '运行进阶地脉'
 
 export function GoalQueue() {
   useGameChange(); useTicker(4)

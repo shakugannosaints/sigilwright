@@ -12,7 +12,7 @@ import { weightedFunding } from '../src/core/economy/supply'
 
 function sourceGame() {
   const g = new Game(); g.state.ward = 3
-  g.state.research.push('r.pent', 'r.sub', 'r.amplifier')
+  g.state.research.push('r.pent', 'r.sub', 'r.amplifier', 'r.amp.2')
   g.state.upgrades['u.slots'] = 2
   for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
   for (const f of R.familiars.all()) g.state.familiars[f.id] = f.id === 'fam.queue'

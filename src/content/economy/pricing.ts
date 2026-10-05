@@ -4,6 +4,9 @@ import { PROJECT_PRICES } from './project-prices'
 import { BAL } from './balance'
 import { curveCost, type CostCurve } from '../../core/economy/cost'
 
+for (const [sky, prices] of [['II', BAL.v7.sky2], ['III', BAL.v7.sky3]] as const)
+  R.stars.all().filter(s => s.sky === sky && s.id !== 's2.aff').forEach((s, i) => { s.rebuildCost = s.cost; s.cost = prices[i] })
+
 /** Apply fixed v3 price profiles after content registration; effects stay untouched. */
 for (const u of R.upgrades.all()) {
   const oldQuadratic = Math.log10(u.growth2 ?? 1)
@@ -41,15 +44,9 @@ for (const r of R.research.all()) {
 
 // Basic drawing methods and drafting aids keep their native prerequisite chains
 // and prices: players need them to improve supply before expensive engineering.
-// Only chapter II production refinements accompany engineering grades.
-for (const [id, course, level] of [
-  ['r.d.interstice', 1, 3], ['r.d.chamber', 1, 16],
-  ['r.symcap2', 2, 8], ['r.d.chain', 2, 16],
-  ['r.junction2', 4, 8], ['r.d.concord', 4, 16], ['r.d.confluence', 6, 16],
-] as const) {
-  const r = R.research.must(id)
-  r.requiresLevels = { ...r.requiresLevels, [`r.course.2.${course}`]: level }
-}
+// Chapter II drafting capacity now accompanies one-shot workshop abilities.
+R.research.must('r.symcap2').requires.push('r.forge.expand')
+R.research.must('r.junction2').requires.push('r.matrix.composite')
 // Late capabilities now have their own one-shot prerequisites. No retired
 // course levels may remain in purchase visibility or completion requirements.
 for (const id of ['r.ins2', 'r.symcap3']) R.research.must(id).requires.push('r.sub.depth2')
@@ -59,7 +56,7 @@ for (const [id, base, growth] of [['rw.lines', BAL.v6.lineCost, BAL.v6.lineGrowt
   u.baseCost = base; u.growth = growth
   u.costCurve = { base, linear: Math.log10(growth), quadratic: 0 }
 }
-for (const [id, cost] of Object.entries(BAL.v6.researchCosts)) {
+for (const [id, cost] of Object.entries(BAL.v7.researchCosts)) {
   const r = R.research.must(id)
   r.cost = cost; r.costCurves = Object.fromEntries(Object.entries(cost).map(([currency, base]) => [currency, { base, linear: 0 }]))
 }

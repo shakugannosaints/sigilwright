@@ -43,7 +43,20 @@ export function permanentGrowthTarget(g: Game, cost: Record<string, Decimal>): '
  * concrete goal; a cheap purchase in a different currency cannot outrank it by denomination. */
 export function purchaseForGoals(g: Game, config: StrategyConfig) {
   const research = R.research.all().filter(r => r.branch !== 'drafting' && r.branch !== 'deepen' && g.researchReady(r.id))
-    .sort((a, b) => g.affordability(g.researchCost(a.id)).eta.cmp(g.affordability(g.researchCost(b.id)).eta))
+    .sort((a, b) => g.goalFunding(g.researchCost(a.id)).eta.cmp(g.goalFunding(g.researchCost(b.id)).eta))
+  // Permanent engineering can cost reset currencies. Settle its actual bill
+  // once funded instead of treating that currency as a zero-income dead end.
+  const activeBefore = g.activeGoal()
+  const target = activeBefore ? research.find(r => activeBefore.kind === 'research' && r.id === activeBefore.id) : research[0]
+  if (target) {
+    const cost = g.researchCost(target.id)
+    for (const [currency, layer, can, act, gain] of [
+      ['stardust', 'reforge', () => g.canReforge(), () => g.reforge(), () => g.reforgeGain()],
+      ['crown', 'ascend', () => g.canAscend(), () => g.ascend(), () => g.ascendGain()],
+      ['seal', 'unity', () => g.canUnify(), () => g.unify(), () => g.unityGain()],
+    ] as const) if (Object.keys(cost).length === 1 && cost[currency]?.gt(g.state.res[currency])
+      && can() && !g.automationProtected(layer) && gain().add(g.state.res[currency]).gte(cost[currency])) act()
+  }
   const queued = g.hasGrant('automation.queue')
   if (!queued) for (const r of research) g.research(r.id)
   const active = g.activeGoal()

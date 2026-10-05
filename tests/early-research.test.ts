@@ -58,8 +58,7 @@ describe('early drawing research prerequisites', () => {
     g.invalidate()
     expect(g.researchReady('r.fusion')).toBe(true)
     expect(g.researchReady('r.symcap2')).toBe(false)
-    g.state.research.push('r.course.2.2')
-    g.state.researchLv['r.course.2.2'] = 8
+    g.state.research.push('r.forge.expand')
     g.invalidate()
     expect(g.researchReady('r.symcap2')).toBe(true)
   })

@@ -69,6 +69,12 @@ describe('R15 · seals are permanent', () => {
 
   it('restores seals lost by older saves exactly once', () => {
     const raw = deserialize(readFileSync('tests/fixtures/sim/ch4_120h.txt', 'utf8'))
+    // Reprice this historical fixture's synthetic lifetime budget for the current
+    // rewrite table; the migration invariant is a single refund of unspent rights.
+    const quote = new Game(raw)
+    let receipt = new Decimal(0)
+    for (const u of R.upgrades.all()) if (u.currency === 'seal') for (let l = 0; l < (raw.upgrades[u.id] ?? 0); l++) receipt = receipt.add(quote.upgradeCost(u.id, l))
+    raw.life.sealTotal = receipt.mul(2).add(100)
     delete raw.flags['fix.seals']
     raw.res.seal = new Decimal(0)
     const g = new Game(raw)

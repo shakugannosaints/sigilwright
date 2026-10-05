@@ -31,13 +31,15 @@ if (!process.argv.includes('--child')) {
   writeFileSync(join(out, 'run.json'), JSON.stringify(run, null, 2) + '\n'); console.log(JSON.stringify(run))
   process.exit(child.status === 0 ? 0 : 1)
 }
-const server = await createServer({ configFile: false, server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
+const server = await createServer({ configFile: false, cacheDir: join(out, '.vite'), optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
 const input = startFile || 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
 const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), input,
   inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, strategyName, purchases, fundingStep, costs: {}, events: [], checkpoints: [],
   boundary: (startFile ? 'Continuation of the complete supplied III state, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
     'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
+sources.push('src/content/economy/amplifier-progression.ts')
 report.sourceSHA256 = Object.fromEntries([...new Set([...sources, 'src/content/economy/subarray-samples.ts', 'src/core/economy/prestige-ledger.ts', 'tools/audits/subarray-route-v5.mjs'])]
   .concat('tools/audits/subarray-calibration-policy.ts').map(path => [path, createHash('sha256').update(readFileSync(path)).digest('hex')]))
 let lastFlush = 0
@@ -95,7 +97,7 @@ try {
   }
   let amp, leyMode = false, restoring = false, selectedPlan, ampKey = '', preparing = false, sourceKey = ''
   const now = () => g.state.life.playTime
-  const summary = () => ({ t: now(), ward: s.ward, depth: g.economicSubDepth(), transfer: g.subTransfer(), follow: g.stats.get('amp.follow'), slots: g.slotsMax(), capacity: g.stats.get('capacity') })
+  const summary = () => ({ t: now(), ward: s.ward, depth: g.economicSubDepth(), amplifierDepth: g.stats.get('amp.chain'), transfer: g.subTransfer(), follow: g.stats.get('amp.follow'), slots: g.slotsMax(), capacity: g.stats.get('capacity') })
   function save(name, doc) { const id = g.createDesign(name, doc); for (let p = 0; p < 3; p++) g.notice(g.analysisFor(id)); return id }
   function amplifier() {
     const capacity = Math.max(1, Math.floor(g.stats.get('capacity'))), length = Math.min(36, Math.floor(g.stats.get('ins.slots')))
@@ -146,7 +148,7 @@ try {
     }
     let tail = 's0'
     if (count > 1) { add('merge', 'merger'); for (let i = 0; i < count; i++) wire(`s${i}`, 'merge'); tail = 'merge' }
-    if (amp) for (let i = count; i < g.slotsMax(); i++) { const next = `amp${i}`; add(next, 'sigil', amp); wire(tail, next); tail = next }
+    if (amp) for (let i = count; i < Math.min(g.slotsMax(), count + Math.floor(g.stats.get('amp.chain'))); i++) { const next = `amp${i}`; add(next, 'sigil', amp); wire(tail, next); tail = next }
     if (pair) { add('fusion', 'fusion'); nodes.at(-1).cfg = { recipe: FUSED_ELEMENTS.indexOf(currency) }; wire(tail, 'fusion') }
     if (currency === 'mana' || currency === 'insight') { add('sink', currency === 'mana' ? 'condenser' : 'altar'); wire(tail, 'sink') }
     g.setBlueprint({ nodes, links })
@@ -163,7 +165,7 @@ try {
       const rate = fixedConfiguration(currency, false, count)
       if (rate.gt(best.rate)) best = { count, rate }
     }
-    selectedPlan = { currency, generators: best.count, amplifiers: g.slotsMax() - best.count }
+    selectedPlan = { currency, generators: best.count, amplifiers: Math.min(g.slotsMax() - best.count, Math.floor(g.stats.get('amp.chain'))) }
     return fixedConfiguration(currency, false, best.count)
   }
   function wait(currency, amount, label) {
@@ -272,7 +274,7 @@ try {
     emit({ kind: layer, preview: before, payout, ledger, wallet, runMana, multipliers, factor, crownUnlocked, ...summary() }); g.checkUnlocks()
     if (!restoring && (g.state.life.unities > 0 || strategy)) {
       restore()
-      if (purchase && !g.buyUpgrade(purchase)) throw Error(`Reserved reset investment could not be paid: ${purchase}`)
+      if (purchase && !(R.stars.has(purchase) ? g.lightStar(purchase) : g.buyUpgrade(purchase))) throw Error(`Reserved reset investment could not be paid: ${purchase}`)
       invest(); sources()
     }
     if (strategy && recovery) {
@@ -287,7 +289,7 @@ try {
   }
   function price(id, minutes) {
     const r = R.research.must(id)
-    if (compile) for (const [currency, amount] of Object.entries(r.cost)) if (!['seal', 'crown'].includes(currency)) {
+    if (compile) for (const [currency, amount] of Object.entries(r.cost)) if (!['seal', 'crown', 'stardust'].includes(currency)) {
       const rate = configure(currency), cost = rate.mul(minutes * 60).max(amount === 20 ? 20 : 1)
       const fixed = new Decimal(cost.toPrecision(3))
       r.cost[currency] = fixed; r.costCurves[currency] = { base: fixed, linear: 0 }
@@ -366,7 +368,18 @@ try {
     report.checkpoints.push({ label, ...summary(), rates, errors })
     writeFileSync(join(out, `${label}.txt.gz`), gzipSync(serialize(s))); flush(true)
   }
-  function advance() { const req = g.wardRequirements(); if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`); sources(); checkpoint(`ward${s.ward}`) }
+  function advance() {
+    // New charts have their own fixed first-purchase budget. Actively fund an
+    // unfinished chart instead of assuming a previous chapter buys it outright.
+    const sky = ['I', 'II', 'III', 'IV', 'V'][s.ward - 1]
+    for (const star of R.stars.all().filter(st => st.sky === sky)) if (!s.stars.includes(star.id)) {
+      if (!g.starReady(star.id)) throw Error(`Chart prerequisite ${star.id}`)
+      reset(g.starCurrency(star.id), g.starCost(star.id), star.id)
+      if (!s.stars.includes(star.id) && !g.lightStar(star.id)) throw Error(`Chart payment ${star.id}`)
+    }
+    const req = g.wardRequirements(); if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`)
+    sources(); checkpoint(`ward${s.ward}`)
+  }
   ids.fire = startFile && baseIds.fire || save('普通炎核', fireStack(3))
   // The campaign stops just after the transition, which can also have ascended.
   // Resume the already paid restoration before pricing new III research. All
@@ -379,14 +392,15 @@ try {
   research('r.pent', 0)
   ids.aether = save('普通玄核', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
   research('r.sub', 0); sources(); checkpoint('just-sub')
-  research('r.sub.structure', 30); sources()
+  research('r.amp.5', 0)
+  research('r.sub.structure', 30); sources(); research('r.amp.6', 20)
   if (strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
   research('r.sub.bandwidth', 25); sources()
   if (!strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
   research('r.sub.depth2', 35); sources()
   research('r.ins2', 15); sources(); research('r.ins.free', 15); research('r.ins3', 15); sources(); research('r.symcap3', 15); sources(); checkpoint('chapter3-end')
   reset('crown', 500); invest(); sources(); advance()
-  research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20)
+  research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20); research('r.amp.7', 20)
   sources(); checkpoint('first-unity-funding')
   reset('seal', g.upgradeCost('u.law.force'))
   if (!strategy || !(s.upgrades['u.law.force'] > 0)) {
@@ -400,34 +414,35 @@ try {
   research('r.sub.depth3', 50); sources(); g.checkUnlocks()
   research('r.ins4', 15); sources()
   for (const id of ['r.rose', 'r.cycloid', 'r.spiral']) { research(id, 15); sources() }
-  research('r.sub.cycle', 20); sources(); advance()
-  research('r.ley', 12); leyMode = true; research('r.ley2', 15); sources()
+  research('r.sub.cycle', 20); sources(); research('r.amp.8', 20); advance()
+  research('r.ley', 12); leyMode = true; research('r.amp.9', 20); research('r.ley2', 15); sources(); research('r.amp.10', 20)
   for (const id of ['rw.lines', 'rw.lens']) { fund({ seal: g.upgradeCost(id) }, id); if (!g.buyUpgrade(id)) throw Error(`Upgrade ${id}`) }
-  sources(); configure('mana'); g.checkUnlocks(); research('r.sub.inscription', 45); sources(); research('r.sub.flux', 20)
+  sources(); configure('mana'); g.checkUnlocks(); research('r.sub.inscription', 45); sources(); research('r.sub.flux', 20); research('r.amp.11', 20)
   research('r.sub.follow2', 45); sources()
-  research('r.sub.full', 60); sources(); research('r.sub.depth5', 35); sources()
+  research('r.sub.full', 60); sources(); research('r.amp.12', 20); research('r.sub.depth5', 35); sources()
   configure('mana', true); g.wardRequirements(); g.checkUnlocks(); advance()
-  research('r.itri', 5)
+  research('r.itri', 5); research('r.amp.13', 20)
   const works = manualWorks(g).map(w => ({ ...w, did: save(w.name, w.doc) }))
   for (const [slot, work] of works.entries()) {
     const check = albumCheck(g, work.did, slot, 3)
     if (!check?.geometryOk) throw Error(`Work ${slot}: ${JSON.stringify(check?.reqs.filter(r => !r.ok))}`)
     if (compile) {
-      const cost = BAL.v6.commissions[slot]
+      const cost = BAL.v7.commissions[slot]
       for (const currency of Object.keys(cost)) cost[currency] = configure(currency).mul(60 * 60 * quoteScale).toPrecision(6)
     }
     const started = now()
     fund(albumCommission(g, slot), `work.${slot}`)
     if (compile) for (let pass = 0; pass < 12 && now() - started < 3600 * quoteScale * .95; pass++) {
-      const cost = BAL.v6.commissions[slot], currency = Object.keys(cost)[0]
+      const cost = BAL.v7.commissions[slot], currency = Object.keys(cost)[0]
       cost[currency] = s.res[currency].add(configure(currency).mul(3600 * quoteScale - (now() - started))).toPrecision(6)
       fund(albumCommission(g, slot), `work.${slot}`)
     }
     report.costs[`work.${slot}`] = albumCommission(g, slot)
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
     emit({ kind: 'commission', slot, ...summary() }); sources(); checkpoint(`work${slot}`)
-    if (slot === 1) { research('r.sub.follow3', 60); sources() }
-    if (slot === 5) { research('r.sub.follow4', 60); sources() }
+    if (slot === 1) { research('r.sub.follow3', 60); sources(); research('r.amp.14', 20) }
+    if (slot === 3) research('r.amp.15', 20)
+    if (slot === 5) { research('r.sub.follow4', 60); sources(); research('r.amp.16', 20) }
   }
   report.ending = endingReached(s.album); report.elapsed = now() - report.startTime; report.totalPlayTime = now(); report.completed = true
   report.final = { album: s.album, resources: s.res, prestige: s.prestige, upgrades: s.upgrades, life: s.life }
