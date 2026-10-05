@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>冕环解锁回归</title></head>
+<body><div id="root"></div><script>
+const crownTestStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => crownTestStorage.get(key) ?? null,
+  setItem: (key, value) => crownTestStorage.set(key, value),
+  removeItem: key => crownTestStorage.delete(key),
+} });
+</script><script type="module" src="./crown-star-lock.tsx"></script></body></html>

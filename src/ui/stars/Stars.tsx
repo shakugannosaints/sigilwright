@@ -245,6 +245,9 @@ export function Stars() {
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
   const cur = SKY_CURRENCY[sky]
   const canLightAll = game.starsReady(sky).length > 0
+  const unlit = all.filter(st => !lit.has(st.id))
+  const nextTier = unlit.length > 0 && unlit.every(st => (st.tier ?? 1) > s.ward)
+    ? Math.min(...unlit.map(st => st.tier ?? 1)) : undefined
   // The promotion entry follows the player to every sky (the view opens on the newest one).
   const showWard = !!game.nextWardTier() && (s.ward >= 2 || skyILit || s.life.reforges >= 2)
   return (
@@ -267,11 +270,20 @@ export function Stars() {
             const ready = game.starReady(st.id)
             const cost = game.starCost(st.id)
             const afford = ready && (s.res[cur]?.gte(cost) ?? false)
+            const missing = st.requires.filter(id => !lit.has(id))
+            const conditions = !on ? [
+              ...((st.tier ?? 1) > s.ward ? [t('stars.needTier', { tier: st.tier ?? 1 })] : []),
+              ...(missing.length ? [t('stars.needStars', { names: missing.map(id => t(R.stars.must(id).nameKey)).join('、') })] : []),
+              ...(!(s.res[cur]?.gte(cost) ?? false) ? [t('stars.needCurrency', { name: t(`res.${cur}`) })] : []),
+            ] : []
             return (
               <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey)}
-                extra={!on ? <div className="mono" style={{ marginTop: 6 }}><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div> : undefined} />}>
+                extra={!on ? <div style={{ marginTop: 6 }}><div className="mono"><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div>
+                  {conditions.map(text => <div key={text} className="dim">{text}</div>)}
+                </div> : undefined} />}>
                 <g data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
                   onClick={() => { if (game.lightStar(st.id)) sfx('star') }}>
+                  <title>{[t(st.nameKey), ...conditions].join(' · ')}</title>
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
                   <path d={`M${st.x},${st.y - 7} L${st.x + 1.6},${st.y - 1.6} L${st.x + 7},${st.y} L${st.x + 1.6},${st.y + 1.6} L${st.x},${st.y + 7} L${st.x - 1.6},${st.y + 1.6} L${st.x - 7},${st.y} L${st.x - 1.6},${st.y - 1.6}Z`} className="st-core" />
@@ -294,6 +306,7 @@ export function Stars() {
           <Tip content={<TipBody title={t('stars.lightAll')} body={t('stars.lightAll.help')} />}>
             <button className="btn small st-lightall" disabled={!canLightAll} onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightAll')}</button>
           </Tip>
+          {nextTier !== undefined && <div className="st-lock-reason dim">{t('stars.remainingTier', { tier: nextTier })}</div>}
           {skies.length > 1 && (
             <div className="st-skies">
               {skies.map(k => (

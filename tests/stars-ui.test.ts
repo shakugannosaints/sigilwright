@@ -5,6 +5,13 @@ import Decimal from 'break_eternity.js'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
+import { deserialize, serialize } from '../src/core/save/save'
+
+// Static rendering uses Zustand's initial snapshot; read the seeded UI state for these UI checks.
+vi.mock('../src/ui/store', async importOriginal => {
+  const original = await importOriginal<typeof import('../src/ui/store')>()
+  return { ...original, useUI: Object.assign((select: (s: ReturnType<typeof original.useUI.getState>) => unknown) => select(original.useUI.getState()), original.useUI) }
+})
 
 let runtime: typeof import('../src/ui/runtime')
 let ui: typeof import('../src/ui/store')
@@ -22,6 +29,58 @@ const html = () => renderToStaticMarkup(createElement(stars.Stars))
 const button = () => html().match(/<button[^>]*class="[^"]*st-lightall[^"]*"[^>]*>/)?.[0]
 
 describe('persistent star bulk action', () => {
+  it('explains the inner crown tier gate with enough currency, then enables purchases at tier III', () => {
+    const g = runtime.game
+    g.state.ward = 2
+    g.state.life.ascensions = 1
+    g.state.res.crown = new Decimal('1e6')
+    const outer = R.stars.all().filter(st => st.sky === 'crown' && (st.tier ?? 1) <= 2)
+    expect(g.lightAll('crown')).toBe(outer.length)
+    g.state.res.crown = new Decimal(3310)
+    ui.useUI.setState({ starSky: 'crown' })
+    expect(g.starCost('c2.keep').lte(g.state.res.crown)).toBe(true)
+    expect(g.starReady('c2.keep')).toBe(false)
+    expect(g.lightStar('c2.keep')).toBe(false)
+    expect(g.lightAll('crown')).toBe(0)
+    expect(g.state.res.crown.eq(3310)).toBe(true)
+    expect(button()).toContain('disabled')
+    expect(html()).toContain('剩余星位需晋升至 3 阶界环')
+    expect(html()).toContain('次恒 · 需晋升至 3 阶界环')
+    // Saving after bulk purchases does not introduce a persistent lock.
+    const back = new Game(deserialize(serialize(g.state)))
+    runtime.replaceGame(back)
+    back.state.ward = 3
+    back.invalidate()
+    ui.useUI.setState({ starSky: 'crown' })
+    expect(back.starReady('c2.keep')).toBe(true)
+    expect(button()).not.toContain('disabled')
+    expect(html()).not.toContain('剩余星位需晋升')
+    expect(back.lightStar('c2.keep')).toBe(true)
+    expect(back.state.res.crown.eq(new Decimal(3310).sub(back.starCost('c2.keep')))).toBe(true)
+    expect(back.lightAll('crown')).toBeGreaterThan(0)
+  })
+
+  it('allows a single purchase after a partial chapter III bulk purchase and replenishment', () => {
+    const g = runtime.game
+    g.state.ward = 3
+    g.state.res.stardust = g.starCost('s3.aether')
+    ui.useUI.setState({ starSky: 'III' })
+    expect(g.lightAll('III')).toBe(1)
+    expect(g.starsReady('III')).toEqual([])
+    expect(button()).toContain('disabled')
+    expect(html()).toContain('星尘不足')
+    g.state.res.stardust = g.starCost('s3.k1')
+    expect(button()).not.toContain('disabled')
+    expect(g.lightStar('s3.k1')).toBe(true)
+    expect(g.starReady('s3.cap')).toBe(true)
+    g.state.res.stardust = new Decimal('1e100')
+    const remaining = R.stars.all().filter(st => st.sky === 'III' && !g.state.stars.includes(st.id))
+    expect(g.lightAll('III')).toBe(remaining.length)
+    expect(g.lightAll('III')).toBe(0)
+    expect(new Set(g.state.stars).size).toBe(g.state.stars.length)
+    expect(button()).toContain('disabled')
+  })
+
   it('shows the action when no stars are affordable, and enables it for the first prerequisite', () => {
     expect(button()).toContain('disabled')
     runtime.game.state.res.stardust = new Decimal('1e300')
