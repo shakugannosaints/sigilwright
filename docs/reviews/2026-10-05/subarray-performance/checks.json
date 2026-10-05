@@ -1,0 +1,75 @@
+{
+  "initialParallel": {
+    "command": "node node_modules/vitest/vitest.mjs run --reporter=json",
+    "success": false,
+    "total": 1430,
+    "passed": 1420,
+    "failed": 4,
+    "skipped": 6,
+    "failedTests": [
+      {
+        "file": "bignum.test.ts",
+        "name": "economy past the plain-number range flows, ticks, purchases, reforge and saves stay exact at ~1e1000",
+        "durationMs": 6291.03,
+        "error": "Error: Test timed out in 5000ms."
+      },
+      {
+        "file": "interstice-search-equivalence.test.ts",
+        "name": "preserves every reported dense core, vertex, center, radius, owner and ordering",
+        "durationMs": 18930.8656,
+        "error": "Error: Test timed out in 15000ms."
+      },
+      {
+        "file": "preview.test.mjs",
+        "name": "allows source requests through the supported preview host localhost",
+        "durationMs": 5398.8223,
+        "error": "Error: Test timed out in 5000ms."
+      },
+      {
+        "file": "speedrun.test.ts",
+        "name": "speedrun operations and persistence freezes the first real graduation time and continues logging later album changes",
+        "durationMs": 9111.3427,
+        "error": "Error: Test timed out in 5000ms."
+      }
+    ],
+    "rawSha256": "7b64ce3dbeca7786a8d9821ac774abb20dba9c11fcf6f51eb539288f7e6253d8",
+    "artifact": "full-tests.json.gz"
+  },
+  "finalWorkers4": {
+    "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=4 --reporter=json",
+    "success": true,
+    "total": 1430,
+    "passed": 1424,
+    "failed": 0,
+    "skipped": 6,
+    "failedTests": [],
+    "rawSha256": "fc105cc89670f3e823ed5c97339d35d663008e7ac5f91cce4aa855b63a5c95c6",
+    "artifact": "full-tests-workers4.json.gz"
+  },
+  "typecheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "build": {
+    "command": "node node_modules/vite/bin/vite.js build",
+    "exitCode": 0
+  },
+  "size": {
+    "command": "node scripts/check-size.mjs",
+    "exitCode": 0,
+    "gzipJS": "1.23 MB",
+    "fonts": "0.75 MB",
+    "initialTransfer": "2.01 MB"
+  },
+  "equivalence": {
+    "cases": 4,
+    "designs": 15,
+    "allExact": true,
+    "artifact": "equivalence.json"
+  },
+  "notMeasured": [
+    "browser rendering frame rate",
+    "full campaign calibration",
+    "completed baseline output for four- and ten-layer dense samples"
+  ]
+}

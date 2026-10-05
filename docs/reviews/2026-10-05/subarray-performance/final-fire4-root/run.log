@@ -1,0 +1,50 @@
+{"start":"samples","at":84.34620000000007}
+{"start":"create:样机 · 炎核内核","at":87.38840000000005}
+{"phase":"create:样机 · 炎核内核","ms":0.28520000000003165}
+{"start":"analyze:d60","at":87.7876}
+{"phase":"analyze:d60","ms":29.94380000000001}
+{"start":"analyze:d60","at":118.03859999999997}
+{"phase":"analyze:d60","ms":0.02030000000002019}
+{"start":"analyze:d60","at":118.15049999999997}
+{"phase":"analyze:d60","ms":0.009299999999939246}
+{"start":"create:样机 · 炎核 1 层","at":118.87549999999999}
+{"phase":"create:样机 · 炎核 1 层","ms":0.14859999999998763}
+{"start":"analyze:d61","at":119.1055}
+{"phase":"analyze:d61","ms":173.26290000000006}
+{"start":"analyze:d61","at":292.49029999999993}
+{"phase":"analyze:d61","ms":0.03999999999996362}
+{"start":"analyze:d61","at":292.5881999999999}
+{"phase":"analyze:d61","ms":0.027800000000070213}
+{"start":"create:样机 · 炎核 2 层","at":293.4169999999999}
+{"phase":"create:样机 · 炎核 2 层","ms":0.24919999999997344}
+{"start":"analyze:d62","at":293.79909999999995}
+{"phase":"analyze:d62","ms":62.96350000000007}
+{"start":"analyze:d62","at":356.8923}
+{"phase":"analyze:d62","ms":0.0262000000000171}
+{"start":"analyze:d62","at":356.9628}
+{"phase":"analyze:d62","ms":0.020199999999931606}
+{"start":"create:样机 · 炎核 3 层","at":357.8813}
+{"phase":"create:样机 · 炎核 3 层","ms":0.1594000000000051}
+{"start":"analyze:d63","at":358.1028000000001}
+{"phase":"analyze:d63","ms":52.335000000000036}
+{"start":"analyze:d63","at":410.55459999999994}
+{"phase":"analyze:d63","ms":0.030700000000024374}
+{"start":"analyze:d63","at":410.62879999999996}
+{"phase":"analyze:d63","ms":0.015499999999974534}
+{"start":"create:样机 · 炎核 4 层","at":411.3330000000001}
+{"phase":"create:样机 · 炎核 4 层","ms":0.15640000000007603}
+{"start":"analyze:d64","at":411.53639999999996}
+{"phase":"analyze:d64","ms":50.774599999999964}
+{"start":"analyze:d64","at":462.41470000000004}
+{"phase":"analyze:d64","ms":0.019900000000006912}
+{"start":"analyze:d64","at":462.4857999999999}
+{"phase":"analyze:d64","ms":0.01410000000009859}
+{"phase":"samples","ms":377.73249999999985}
+{"start":"cold-production:d64","at":462.5597}
+{"phase":"cold-production:d64","ms":185.1857}
+{"start":"warm-production:d64","at":647.9524000000001}
+{"phase":"warm-production:d64","ms":0.10320000000001528}
+{"start":"analyze:d64","at":648.1203}
+{"phase":"analyze:d64","ms":0.017400000000179716}
+{"start":"analyze:d64","at":648.1732999999999}
+{"phase":"analyze:d64","ms":0.014400000000023283}

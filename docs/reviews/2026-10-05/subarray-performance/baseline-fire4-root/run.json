@@ -1,0 +1,18 @@
+{
+  "source": "0c29c3aa585adc46a1ee57c56cb8feaa975b5a7e",
+  "baseline": "777d668",
+  "rootOnly": true,
+  "keepLibrary": true,
+  "depth": 4,
+  "refs": 96,
+  "kind": "fire",
+  "sourceSHA256": {
+    "src/core/sigil/symmetry-geometry.ts": "1ea7ae6c31a677b2b640562b8fb8f4724f14f1962be1cf22d2bb679f5a675e25",
+    "src/core/economy/game.ts": "705658e6d18bda8c054bd35e44e40a0dc57506445566810cf4b818766897c9eb"
+  },
+  "deadline": 30000,
+  "completed": false,
+  "status": null,
+  "signal": "SIGTERM",
+  "error": "spawnSync D:\\environment\\nodejs\\node.exe ETIMEDOUT"
+}

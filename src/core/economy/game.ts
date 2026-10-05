@@ -305,18 +305,23 @@ export class Game {
   }
   /** Resolves embedded designs at `depth` (1 = directly inside the analysed design). */
   subResolver(depth: number, stack: string[]): (did: number) => SubInfo | null {
+    let refsVersion = ''
+    const refs = new Map<string, string>()
     return did => {
       const id = `d${did}`
       const d = this.state.designs[id]
       if (!d || stack.includes(id) || depth > this.stats.get('sub.depth')) return null
       const ctx = this.ctx()
       const version = this.designsKey()
+      if (version !== refsVersion) { refs.clear(); refsVersion = version }
+      let referenceKey = refs.get(id)
+      if (referenceKey === undefined) { referenceKey = this.referencedDesignKey(d.doc); refs.set(id, referenceKey) }
       const context = this._ctxKey
       if (context !== this.subMemoContext) { this.subMemo.clear(); this.subMemoContext = context }
       // In a DAG, intermediate ancestors cannot be reached again. Keep the
       // edited root: an unsaved document can introduce a prospective cycle.
       const ancestors = this.acyclicSubGraph(version) ? stack[0] ?? '' : stack.join(',')
-      const key = `${id}|${d.rev}|${depth}|${ancestors}|${this.referencedDesignKey(d.doc)}`
+      const key = `${id}|${d.rev}|${depth}|${ancestors}|${referenceKey}`
       const hit = this.subMemo.get(key)
       if (hit !== undefined) { this.subMemo.delete(key); this.subMemo.set(key, hit); return hit }
       // Embedded designs contribute their geometry only: the outermost inscription is the one that counts.
@@ -1500,8 +1505,22 @@ export class Game {
       return row && this.state.designs[id] && row.key === this.curveScoreKey(id) ? [{ id, ...row }] : []
     })
   }
+  private referenceKeysVersion = ''
+  private referenceKeys = new Map<string, string>()
   /** Scalar quality caches depend on referenced children, rather than unrelated library edits. */
   referencedDesignKey(doc: SigilDoc): string {
+    const version = this.designsKey()
+    if (version !== this.referenceKeysVersion) { this.referenceKeys.clear(); this.referenceKeysVersion = version }
+    // Read the draft's current references: callers may edit it without saving.
+    // Once those roots and the library revisions agree, their transitive closure
+    // is identical for every placement, analysis and preview in this revision.
+    const roots = [...new Set(doc.shapes.flatMap(shape => {
+      const nested = R.primitives.get(shape.prim)?.nested?.(shape.p)
+      return nested ? [`d${nested.did}`] : []
+    }))].sort()
+    const rootKey = roots.join(',')
+    const hit = this.referenceKeys.get(rootKey)
+    if (hit !== undefined) return hit
     const seen = new Set<string>()
     const revisions: string[] = []
     const visit = (d: SigilDoc) => {
@@ -1517,7 +1536,10 @@ export class Game {
       }
     }
     visit(doc)
-    return revisions.sort().join(',')
+    const key = revisions.sort().join(',')
+    this.referenceKeys.set(rootKey, key)
+    if (this.referenceKeys.size > 1024) this.referenceKeys.delete(this.referenceKeys.keys().next().value!)
+    return key
   }
   /** Fixed benchmark used by unity; independent of workshop upgrades and inscription. */
   curveQuality(doc: SigilDoc): { contribution: number; share: number; total: number; eligible: boolean } {

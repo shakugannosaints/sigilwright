@@ -16,9 +16,25 @@ const physical = (s: SymmetryShape) => {
   if (!value) { value=contour(geom(s).curves); ink.set(s,value) }
   return value
 }
-const comparisons = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, Map<string, boolean>>>()
+type AngleMemo = Map<number, boolean>
+const comparisonIds = new WeakMap<SymmetryGeometry, object>()
+const comparisons = new WeakMap<object, WeakMap<object, Map<number, [AngleMemo, AngleMemo]>>>()
+// A shared budget bounds exact-angle results without repeatedly evicting a
+// deep reference's small working set during one parent comparison. Buckets do
+// not retain geometry; retired bodies and their source drawings remain weak.
+const comparisonWindows = new Map<AngleMemo, true>()
+const COMPARISON_LIMIT = 262144
+let comparisonSize = 0, lastComparison: AngleMemo | undefined
+function touchComparison(memo: AngleMemo): void {
+  if (lastComparison === memo) return
+  comparisonWindows.delete(memo); comparisonWindows.set(memo, true); lastComparison = memo
+}
+const matchGroups = new WeakMap<SymmetryGeometry['shapes'], Map<string, number[]>>()
+type PhaseTarget = { index: number; phase: number }
+type ReferenceIndex = { order: number; byW: Map<number, PhaseTarget[]> }
+const referenceIndices = new WeakMap<SymmetryGeometry, WeakMap<object, ReferenceIndex>>()
 const reflections = new WeakMap<SymmetryGeometry, WeakMap<SymmetryGeometry, number[]>>()
-const symmetryFacts = new Map<string, { order: number; axis?: number; retained: number[] }>()
+const symmetryFacts = new Map<string, { order: number; axis?: number; retained: number[]; comparisonId: object }>()
 let symmetryWeight = 0
 
 /** Serialize the resolved DAG, preserving unresolved identities and aliased bodies.
@@ -56,6 +72,46 @@ function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, _mirror: boo
   return geometryMatches(a.child, b.child, bw * (p.rot - b.p.rot), (p.w ?? 1) !== bw)
 }
 
+/** Index only the search order. A missed or imperfect hint still falls back to
+ * every target and the exact recursive predicate; no angle is rounded. */
+function preferredReferences(body: SymmetryGeometry, child: SymmetryGeometry, p: Params, tol: number): number[] {
+  const identity = comparisonIds.get(child) ?? child, period = TAU / child.order
+  if (!(period > 0) && child.order !== Infinity) return []
+  let children = referenceIndices.get(body)
+  if (!children) { children = new WeakMap(); referenceIndices.set(body, children) }
+  let index = children.get(identity)
+  if (!index || index.order !== child.order) {
+    index = { order: child.order, byW: new Map() }; children.set(identity, index)
+    body.shapes.forEach((target, j) => {
+      if (target.prim !== 'sub' || !target.child || (comparisonIds.get(target.child) ?? target.child) !== identity) return
+      const w = target.p.w ?? 1
+      if (w !== 1 && w !== -1) return
+      const row = index!.byW.get(w) ?? []
+      row.push({ index: j, phase: child.order === Infinity ? 0 : modAngle(target.p.rot, period) }); index!.byW.set(w, row)
+    })
+    for (const row of index.byW.values()) row.sort((a, b) => a.phase - b.phase)
+  }
+  const likely = new Set<number>()
+  const keep = (j: number) => {
+    const target = body.shapes[j].p
+    if (nearV({ x: p.cx, y: p.cy }, { x: target.cx, y: target.cy }, tol) && near(p.r, target.r, tol)) likely.add(j)
+  }
+  for (const [w, row] of index.byW) {
+    const axis = (p.w ?? 1) !== w ? child.axis : 0
+    if (axis === undefined) continue
+    if (child.order === Infinity || period <= TOL * 2) { row.forEach(t => keep(t.index)); continue }
+    const phase = modAngle(p.rot - w * axis * 2, period)
+    // Search both sides of the periodic boundary. The extra candidates are
+    // harmless: matching still uses the original relative-angle arithmetic.
+    for (const center of [phase - period, phase, phase + period]) {
+      let lo = 0, hi = row.length
+      while (lo < hi) { const mid = (lo + hi) >>> 1; if (row[mid].phase < center - TOL) lo = mid + 1; else hi = mid }
+      for (let j = lo; j < row.length && row[j].phase <= center + TOL; j++) keep(row[j].index)
+    }
+  }
+  return [...likely]
+}
+
 /** Bijective matching prevents one nearby target from satisfying several instances. */
 export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle: number, mirror = false, tol = TOL): boolean {
   if (a.opaque !== undefined || b.opaque !== undefined) {
@@ -63,39 +119,87 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
       && (a.order === Infinity || angleNear(angle, 0, TAU / a.order, tol))
   }
   if (a.shapes.length !== b.shapes.length) return false
-  let targets = comparisons.get(a)
-  if (!targets) { targets = new WeakMap(); comparisons.set(a, targets) }
-  let memo = targets.get(b)
-  if (!memo) { memo = new Map(); targets.set(b, memo) }
-  const key = `${mirror}:${modAngle(angle)}:${tol}`
+  const aId = comparisonIds.get(a) ?? a, bId = comparisonIds.get(b) ?? b
+  let targets = comparisons.get(aId)
+  if (!targets) { targets = new WeakMap(); comparisons.set(aId, targets) }
+  let tolerances = targets.get(bId)
+  if (!tolerances) { tolerances = new Map(); targets.set(bId, tolerances) }
+  let pair = tolerances.get(tol)
+  if (!pair) { pair = [new Map(), new Map()]; tolerances.set(tol, pair) }
+  const memo = pair[Number(mirror)], key = modAngle(angle)
+  touchComparison(memo)
   const cached = memo.get(key)
   if (cached !== undefined) return cached
-  const groups = new Map<string, number[]>()
-  b.shapes.forEach((s, i) => { const key = matchClass(s), group = groups.get(key) ?? []; group.push(i); groups.set(key, group) })
+  let groups = matchGroups.get(b.shapes)
+  if (!groups) {
+    groups = new Map()
+    b.shapes.forEach((s, i) => { const key = matchClass(s), group = groups!.get(key) ?? []; group.push(i); groups!.set(key, group) })
+    matchGroups.set(b.shapes, groups)
+  }
   const owners = new Map<number, number>()
   const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
   const transformed = new Map<number, Params>()
   const transformedInk = new Map<number, Contour>()
-  const assign = (i: number, visited: Set<number>): boolean => {
+  const candidateOrders = new Map<number, number[]>()
+  const candidatesFor = (i: number): number[] => {
+    const old = candidateOrders.get(i)
+    if (old) return old
+    const source = a.shapes[i], group = groups.get(matchClass(source)) ?? []
+    if (source.prim !== 'sub' || !source.child) return group
+    let p = transformed.get(i)
+    if (!p) { p = R.primitives.must(source.prim).transform(source.p, xf); transformed.set(i, p) }
+    const likely = preferredReferences(b, source.child, p, tol), preferred = new Set(likely)
+    const result = likely.concat(group.filter(j => !preferred.has(j)))
+    candidateOrders.set(i, result); return result
+  }
+  // An augmenting path can revisit the same source/target pair many times.
+  // Cache the exact predicate, including negative recursive child comparisons.
+  const edges = new Map<number, Map<number, boolean>>()
+  const matches = (i: number, j: number): boolean => {
+    let row = edges.get(i)
+    if (!row) { row = new Map(); edges.set(i, row) }
+    const old = row.get(j)
+    if (old !== undefined) return old
+    const sourceExtent = radialExtent(a.shapes[i]), targetExtent = radialExtent(b.shapes[j])
+    if (sourceExtent !== targetExtent && Math.abs(sourceExtent - targetExtent) > tol * 4) { row.set(j, false); return false }
     let p = transformed.get(i)
     if (!p) { p = R.primitives.must(a.shapes[i].prim).transform(a.shapes[i].p, xf); transformed.set(i, p) }
-    for (const j of groups.get(matchClass(a.shapes[i])) ?? []) {
-      const sourceExtent = radialExtent(a.shapes[i]), targetExtent = radialExtent(b.shapes[j])
-      if (sourceExtent !== targetExtent && Math.abs(sourceExtent - targetExtent) > tol * 4) continue
-      if (visited.has(j) || !itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol, () => {
-        let value=transformedInk.get(i)
-        if (!value) { value=contour(R.primitives.must(a.shapes[i].prim).geom(p!).curves); transformedInk.set(i,value) }
-        return value
-      })) continue
+    const result = itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol, () => {
+      let value=transformedInk.get(i)
+      if (!value) { value=contour(R.primitives.must(a.shapes[i].prim).geom(p!).curves); transformedInk.set(i,value) }
+      return value
+    })
+    row.set(j, result); return result
+  }
+  const assign = (i: number, visited: Set<number>): boolean => {
+    const candidates = candidatesFor(i)
+    // Prefer a free target before displacing an existing match. This preserves
+    // the same bipartite-matching result without long, unnecessary reroute chains.
+    for (const j of candidates) if (!owners.has(j) && !visited.has(j) && matches(i, j)) {
+      visited.add(j); owners.set(j, i); return true
+    }
+    for (const j of candidates) {
+      if (visited.has(j) || !matches(i, j)) continue
       visited.add(j)
       const owner = owners.get(j)
       if (owner === undefined || assign(owner, visited)) { owners.set(j, i); return true }
     }
     return false
   }
-  const result = a.shapes.every((_s, i) => assign(i, new Set()))
-  if (memo.size >= 256) memo.delete(memo.keys().next().value!)
+  // Local ink can reject a transform without descending into any child. In a
+  // dense frame, late rays used to reject only after all nested matches had
+  // been retried at every depth. Source ordering cannot change a perfect match.
+  const sourceOrder = a.shapes.map((_s, i) => i).sort((i, j) => Number(a.shapes[i].prim === 'sub') - Number(a.shapes[j].prim === 'sub'))
+  const result = sourceOrder.every(i => assign(i, new Set()))
+  // A recursive call may have retired this bucket while computing the result.
+  touchComparison(memo)
+  if (!memo.has(key)) comparisonSize++
   memo.set(key, result)
+  while (comparisonSize > COMPARISON_LIMIT) {
+    const oldest = comparisonWindows.keys().next().value!
+    comparisonSize -= oldest.size; oldest.clear(); comparisonWindows.delete(oldest)
+    if (lastComparison === oldest) lastComparison = undefined
+  }
   return result
 }
 
@@ -230,15 +334,18 @@ function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'su
   if (facts) {
     symmetryFacts.delete(key); symmetryFacts.set(key, facts)
     body.shapes = facts.retained.map(i => body.shapes[i])
-    body.order = facts.order; body.axis = facts.axis; return body
+    body.order = facts.order; body.axis = facts.axis
+    comparisonIds.set(body, facts.comparisonId)
+    return body
   }
+  const comparisonId = {}; comparisonIds.set(body, comparisonId)
   const original = body.shapes
   body.shapes = distinctInk(original, s => R.primitives.must(s.prim).nested ? undefined : physical(s))
   body.order = geometryRotationOrder(body)
   body.axis = reflectionAngles(body, body)[0]
   if (body.axis !== undefined) body.axis /= 2
   if (cached) {
-    symmetryFacts.set(key, { order: body.order, axis: body.axis, retained: body.shapes.map(s => original.indexOf(s)) }); symmetryWeight += key.length * 2
+    symmetryFacts.set(key, { order: body.order, axis: body.axis, retained: body.shapes.map(s => original.indexOf(s)), comparisonId }); symmetryWeight += key.length * 2
     while (symmetryFacts.size > 1 && (symmetryFacts.size > 2048 || symmetryWeight > 16 * 1024 * 1024)) {
       const first = symmetryFacts.keys().next().value!
       symmetryWeight -= first.length * 2; symmetryFacts.delete(first)

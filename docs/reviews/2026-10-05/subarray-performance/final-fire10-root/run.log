@@ -1,0 +1,98 @@
+{"start":"samples","at":82.97320000000002}
+{"start":"create:样机 · 炎核内核","at":86.21750000000009}
+{"phase":"create:样机 · 炎核内核","ms":0.31719999999995707}
+{"start":"analyze:d60","at":86.67630000000008}
+{"phase":"analyze:d60","ms":28.90719999999999}
+{"start":"analyze:d60","at":115.84890000000007}
+{"phase":"analyze:d60","ms":0.018100000000004002}
+{"start":"analyze:d60","at":115.94450000000006}
+{"phase":"analyze:d60","ms":0.008100000000013097}
+{"start":"create:样机 · 炎核 1 层","at":116.59760000000006}
+{"phase":"create:样机 · 炎核 1 层","ms":0.15390000000002146}
+{"start":"analyze:d61","at":116.83630000000005}
+{"phase":"analyze:d61","ms":170.9203000000001}
+{"start":"analyze:d61","at":287.87130000000013}
+{"phase":"analyze:d61","ms":0.035700000000133514}
+{"start":"analyze:d61","at":287.9581999999999}
+{"phase":"analyze:d61","ms":0.024200000000064392}
+{"start":"create:样机 · 炎核 2 层","at":288.75380000000007}
+{"phase":"create:样机 · 炎核 2 层","ms":0.16840000000001965}
+{"start":"analyze:d62","at":289.025}
+{"phase":"analyze:d62","ms":63.382499999999936}
+{"start":"analyze:d62","at":352.5552000000001}
+{"phase":"analyze:d62","ms":0.03019999999992251}
+{"start":"analyze:d62","at":352.64279999999997}
+{"phase":"analyze:d62","ms":0.05060000000003129}
+{"start":"create:样机 · 炎核 3 层","at":353.7949}
+{"phase":"create:样机 · 炎核 3 层","ms":0.1711999999999989}
+{"start":"analyze:d63","at":354.0344000000001}
+{"phase":"analyze:d63","ms":53.0933}
+{"start":"analyze:d63","at":407.24850000000004}
+{"phase":"analyze:d63","ms":0.04579999999987194}
+{"start":"analyze:d63","at":407.35479999999995}
+{"phase":"analyze:d63","ms":0.02070000000003347}
+{"start":"create:样机 · 炎核 4 层","at":408.07510000000013}
+{"phase":"create:样机 · 炎核 4 层","ms":0.22260000000005675}
+{"start":"analyze:d64","at":408.36080000000004}
+{"phase":"analyze:d64","ms":50.16269999999986}
+{"start":"analyze:d64","at":458.639}
+{"phase":"analyze:d64","ms":0.021399999999857755}
+{"start":"analyze:d64","at":458.7039000000001}
+{"phase":"analyze:d64","ms":0.014300000000048385}
+{"start":"create:样机 · 炎核 5 层","at":459.4621000000001}
+{"phase":"create:样机 · 炎核 5 层","ms":0.1611000000000331}
+{"start":"analyze:d65","at":459.6840000000001}
+{"phase":"analyze:d65","ms":53.890300000000025}
+{"start":"analyze:d65","at":513.7790000000001}
+{"phase":"analyze:d65","ms":0.027899999999817737}
+{"start":"analyze:d65","at":513.9200999999999}
+{"phase":"analyze:d65","ms":0.01999999999998181}
+{"start":"create:样机 · 炎核 6 层","at":514.6193999999999}
+{"phase":"create:样机 · 炎核 6 层","ms":0.1878999999998996}
+{"start":"analyze:d66","at":514.8674}
+{"phase":"analyze:d66","ms":49.76020000000017}
+{"start":"analyze:d66","at":564.772}
+{"phase":"analyze:d66","ms":0.028099999999994907}
+{"start":"analyze:d66","at":564.8437}
+{"phase":"analyze:d66","ms":0.014300000000048385}
+{"start":"create:样机 · 炎核 7 层","at":565.4669}
+{"phase":"create:样机 · 炎核 7 层","ms":0.18269999999984066}
+{"start":"analyze:d67","at":565.7061}
+{"phase":"analyze:d67","ms":56.40139999999997}
+{"start":"analyze:d67","at":622.2186}
+{"phase":"analyze:d67","ms":0.0239000000001397}
+{"start":"analyze:d67","at":622.3084}
+{"phase":"analyze:d67","ms":0.017900000000054206}
+{"start":"create:样机 · 炎核 8 层","at":622.9232000000001}
+{"phase":"create:样机 · 炎核 8 层","ms":0.2299000000000433}
+{"start":"analyze:d68","at":623.2074000000001}
+{"phase":"analyze:d68","ms":49.35089999999991}
+{"start":"analyze:d68","at":672.7011000000001}
+{"phase":"analyze:d68","ms":0.02790000000004511}
+{"start":"analyze:d68","at":672.7898000000001}
+{"phase":"analyze:d68","ms":0.02589999999986503}
+{"start":"create:样机 · 炎核 9 层","at":673.6175999999999}
+{"phase":"create:样机 · 炎核 9 层","ms":0.22229999999990468}
+{"start":"analyze:d69","at":673.9163}
+{"phase":"analyze:d69","ms":53.86220000000003}
+{"start":"analyze:d69","at":727.9232000000001}
+{"phase":"analyze:d69","ms":0.024200000000064392}
+{"start":"analyze:d69","at":727.9934}
+{"phase":"analyze:d69","ms":0.014800000000150249}
+{"start":"create:样机 · 炎核 10 层","at":728.6704000000001}
+{"phase":"create:样机 · 炎核 10 层","ms":0.1694999999999709}
+{"start":"analyze:d70","at":728.8999}
+{"phase":"analyze:d70","ms":50.105600000000095}
+{"start":"analyze:d70","at":779.1039}
+{"phase":"analyze:d70","ms":0.022699999999986176}
+{"start":"analyze:d70","at":779.2034}
+{"phase":"analyze:d70","ms":0.018000000000029104}
+{"phase":"samples","ms":695.8111}
+{"start":"cold-production:d70","at":779.3255}
+{"phase":"cold-production:d70","ms":2302.9130000000005}
+{"start":"warm-production:d70","at":3082.3465}
+{"phase":"warm-production:d70","ms":0.09200000000009823}
+{"start":"analyze:d70","at":3082.5209999999997}
+{"phase":"analyze:d70","ms":0.026899999999841384}
+{"start":"analyze:d70","at":3082.5989999999997}
+{"phase":"analyze:d70","ms":0.024399999999786814}

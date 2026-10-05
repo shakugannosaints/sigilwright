@@ -1,0 +1,198 @@
+[
+  {
+    "before": "baseline-ordinary4",
+    "after": "final-ordinary4",
+    "identical": true,
+    "designs": 5,
+    "comparedFields": [
+      "id",
+      "name",
+      "quality",
+      "kind",
+      "economy",
+      "geometry",
+      "active"
+    ],
+    "beforeCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.594100000000026
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 4.323900000000094
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 20.021799999999985
+      },
+      {
+        "phase": "cold-production:d63",
+        "ms": 35.809799999999996
+      },
+      {
+        "phase": "cold-production:d64",
+        "ms": 57.5016999999998
+      }
+    ],
+    "afterCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.1691000000000713
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 3.953700000000026
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 11.53690000000006
+      },
+      {
+        "phase": "cold-production:d63",
+        "ms": 19.325399999999945
+      },
+      {
+        "phase": "cold-production:d64",
+        "ms": 20.722800000000007
+      }
+    ]
+  },
+  {
+    "before": "baseline-cycle4",
+    "after": "final-cycle4",
+    "identical": true,
+    "designs": 3,
+    "comparedFields": [
+      "id",
+      "name",
+      "quality",
+      "kind",
+      "economy",
+      "geometry",
+      "active"
+    ],
+    "beforeCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.106999999999971
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 113.53550000000007
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 77.88890000000015
+      }
+    ],
+    "afterCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.038000000000011
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 65.1975000000001
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 35.89799999999991
+      }
+    ]
+  },
+  {
+    "before": "baseline-aether2",
+    "after": "final-aether2",
+    "identical": true,
+    "designs": 3,
+    "comparedFields": [
+      "id",
+      "name",
+      "quality",
+      "kind",
+      "economy",
+      "geometry",
+      "active"
+    ],
+    "beforeCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.4262999999998556
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 23.272000000000162
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 3799.5100999999995
+      }
+    ],
+    "afterCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.611499999999978
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 17.42800000000011
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 58.644799999999805
+      }
+    ]
+  },
+  {
+    "before": "baseline-fire3",
+    "after": "final-fire3",
+    "identical": true,
+    "designs": 4,
+    "comparedFields": [
+      "id",
+      "name",
+      "quality",
+      "kind",
+      "economy",
+      "geometry",
+      "active"
+    ],
+    "beforeCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.2524000000000797
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 14.295900000000074
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 435.8452
+      },
+      {
+        "phase": "cold-production:d63",
+        "ms": 3399.6075
+      }
+    ],
+    "afterCold": [
+      {
+        "phase": "cold-production:d60",
+        "ms": 2.537700000000086
+      },
+      {
+        "phase": "cold-production:d61",
+        "ms": 13.14890000000014
+      },
+      {
+        "phase": "cold-production:d62",
+        "ms": 45.85460000000012
+      },
+      {
+        "phase": "cold-production:d63",
+        "ms": 69.81060000000002
+      }
+    ]
+  }
+]

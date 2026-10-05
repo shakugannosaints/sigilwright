@@ -1,0 +1,27 @@
+{
+  "source": "0c29c3aa585adc46a1ee57c56cb8feaa975b5a7e",
+  "baseline": "777d668",
+  "rootOnly": false,
+  "keepLibrary": false,
+  "depth": 4,
+  "refs": 12,
+  "kind": "cycle",
+  "runtime": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "input": {
+    "path": "docs/reviews/2026-10-05/subarray-route-v5/dense-partial/first-unity-funding.txt.gz",
+    "sha256": "68dbb3c5af0fe5532e08aa065a804080811e88576015dbfe612201abc7c23c7f"
+  },
+  "sourceSHA256": {
+    "src/core/sigil/symmetry-geometry.ts": "1ea7ae6c31a677b2b640562b8fb8f4724f14f1962be1cf22d2bb679f5a675e25",
+    "src/core/economy/game.ts": "705658e6d18bda8c054bd35e44e40a0dc57506445566810cf4b818766897c9eb"
+  },
+  "deadline": 30000,
+  "completed": true,
+  "status": 0,
+  "signal": null
+}

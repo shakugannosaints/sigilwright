@@ -1,0 +1,274 @@
+{
+  "depth": 4,
+  "refs": 12,
+  "kind": "cycle",
+  "rootOnly": false,
+  "keepLibrary": false,
+  "librarySize": 3,
+  "economicDepth": 4,
+  "geometricDepth": 1,
+  "elapsedMs": 256.16089999999997,
+  "memory": {
+    "rss": 308236288,
+    "heapTotal": 187039744,
+    "heapUsed": 56880784,
+    "external": 24047063,
+    "arrayBuffers": 325538
+  },
+  "times": [
+    {
+      "phase": "create:样机 · 回环内核",
+      "ms": 0.28519999999991796
+    },
+    {
+      "phase": "analyze:d60",
+      "ms": 30.31650000000002
+    },
+    {
+      "phase": "analyze:d60",
+      "ms": 0.025599999999940337
+    },
+    {
+      "phase": "analyze:d60",
+      "ms": 0.009799999999927422
+    },
+    {
+      "phase": "create:样机 · 回环 1 层",
+      "ms": 0.0706000000000131
+    },
+    {
+      "phase": "analyze:d61",
+      "ms": 21.39199999999994
+    },
+    {
+      "phase": "analyze:d61",
+      "ms": 0.03480000000001837
+    },
+    {
+      "phase": "analyze:d61",
+      "ms": 0.013200000000097134
+    },
+    {
+      "phase": "create:样机 · 回环 2 层",
+      "ms": 0.06799999999998363
+    },
+    {
+      "phase": "analyze:d62",
+      "ms": 9.6875
+    },
+    {
+      "phase": "analyze:d62",
+      "ms": 0.016899999999964166
+    },
+    {
+      "phase": "analyze:d62",
+      "ms": 0.016999999999939064
+    },
+    {
+      "phase": "samples",
+      "ms": 66.54010000000005
+    },
+    {
+      "phase": "cold-production:d60",
+      "ms": 2.038000000000011
+    },
+    {
+      "phase": "warm-production:d60",
+      "ms": 0.04169999999999163
+    },
+    {
+      "phase": "analyze:d60",
+      "ms": 0.0072000000000116415
+    },
+    {
+      "phase": "analyze:d60",
+      "ms": 0.008199999999987995
+    },
+    {
+      "phase": "cold-production:d61",
+      "ms": 65.1975000000001
+    },
+    {
+      "phase": "warm-production:d61",
+      "ms": 0.051400000000057844
+    },
+    {
+      "phase": "analyze:d61",
+      "ms": 0.6345000000000027
+    },
+    {
+      "phase": "analyze:d61",
+      "ms": 0.011200000000030741
+    },
+    {
+      "phase": "cold-production:d62",
+      "ms": 35.89799999999991
+    },
+    {
+      "phase": "warm-production:d62",
+      "ms": 0.07000000000005002
+    },
+    {
+      "phase": "analyze:d62",
+      "ms": 0.48059999999998126
+    },
+    {
+      "phase": "analyze:d62",
+      "ms": 0.012200000000007094
+    }
+  ],
+  "results": [
+    {
+      "id": "d60",
+      "name": "样机 · 回环内核",
+      "quality": 5154.237277027675,
+      "kind": "generator",
+      "economy": {
+        "output": {
+          "fire": "8424.577121255325",
+          "earth": "0",
+          "water": "48.43296111535714",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "0"
+        },
+        "total": "8473.010082370682",
+        "geometricFour": "5154.237277027675"
+      },
+      "geometry": {
+        "n": 6,
+        "mirror": true,
+        "axis": 1.5707963267948966
+      },
+      "active": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ]
+    },
+    {
+      "id": "d61",
+      "name": "样机 · 回环 1 层",
+      "quality": 397.8937144696808,
+      "kind": "generator",
+      "economy": {
+        "output": {
+          "fire": "60592877838279.75",
+          "earth": "0",
+          "water": "326595541395.9289",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "0"
+        },
+        "total": "60919473379675.68",
+        "geometricFour": "37049551807020.02"
+      },
+      "geometry": {
+        "n": 1,
+        "mirror": false
+      },
+      "active": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "id": "d62",
+      "name": "样机 · 回环 2 层",
+      "quality": 397.8937144696808,
+      "kind": "generator",
+      "economy": {
+        "output": {
+          "fire": "60592877838279.75",
+          "earth": "0",
+          "water": "326595541395.9289",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "0"
+        },
+        "total": "60919473379675.68",
+        "geometricFour": "37049551807020.02"
+      },
+      "geometry": {
+        "n": 1,
+        "mirror": false
+      },
+      "active": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    }
+  ]
+}

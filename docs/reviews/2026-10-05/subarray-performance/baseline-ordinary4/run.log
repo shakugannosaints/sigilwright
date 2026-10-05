@@ -1,0 +1,82 @@
+{"start":"samples","at":81.10320000000002}
+{"start":"create:样机 · 炎核内核","at":84.14419999999996}
+{"phase":"create:样机 · 炎核内核","ms":0.36990000000002965}
+{"start":"analyze:d60","at":84.64589999999998}
+{"phase":"analyze:d60","ms":29.01139999999998}
+{"start":"analyze:d60","at":113.92629999999997}
+{"phase":"analyze:d60","ms":0.01630000000000109}
+{"start":"analyze:d60","at":114.02120000000002}
+{"phase":"analyze:d60","ms":0.007899999999949614}
+{"start":"create:样机 · 炎核 1 层","at":114.33499999999992}
+{"phase":"create:样机 · 炎核 1 层","ms":0.0626999999999498}
+{"start":"analyze:d61","at":114.49959999999999}
+{"phase":"analyze:d61","ms":23.541499999999928}
+{"start":"analyze:d61","at":138.15980000000002}
+{"phase":"analyze:d61","ms":0.06410000000005311}
+{"start":"analyze:d61","at":138.28319999999997}
+{"phase":"analyze:d61","ms":0.014699999999947977}
+{"start":"create:样机 · 炎核 2 层","at":138.43039999999996}
+{"phase":"create:样机 · 炎核 2 层","ms":0.06709999999998217}
+{"start":"analyze:d62","at":138.5543}
+{"phase":"analyze:d62","ms":9.140899999999988}
+{"start":"analyze:d62","at":147.77069999999992}
+{"phase":"analyze:d62","ms":0.012800000000083855}
+{"start":"analyze:d62","at":147.8275}
+{"phase":"analyze:d62","ms":0.010200000000054388}
+{"start":"create:样机 · 炎核 3 层","at":147.92099999999994}
+{"phase":"create:样机 · 炎核 3 层","ms":0.060800000000085674}
+{"start":"analyze:d63","at":148.02570000000003}
+{"phase":"analyze:d63","ms":8.221699999999942}
+{"start":"analyze:d63","at":156.34439999999995}
+{"phase":"analyze:d63","ms":0.01859999999999218}
+{"start":"analyze:d63","at":156.40559999999994}
+{"phase":"analyze:d63","ms":0.009199999999964348}
+{"start":"create:样机 · 炎核 4 层","at":156.50099999999998}
+{"phase":"create:样机 · 炎核 4 层","ms":0.07290000000000418}
+{"start":"analyze:d64","at":156.62339999999995}
+{"phase":"analyze:d64","ms":7.390399999999886}
+{"start":"analyze:d64","at":164.08519999999987}
+{"phase":"analyze:d64","ms":0.015899999999874126}
+{"start":"analyze:d64","at":164.14409999999987}
+{"phase":"analyze:d64","ms":0.011500000000069122}
+{"phase":"samples","ms":82.55000000000007}
+{"start":"cold-production:d60","at":164.2215}
+{"phase":"cold-production:d60","ms":2.594100000000026}
+{"start":"warm-production:d60","at":166.8703999999999}
+{"phase":"warm-production:d60","ms":0.045200000000022555}
+{"start":"analyze:d60","at":166.97629999999992}
+{"phase":"analyze:d60","ms":0.005699999999933425}
+{"start":"analyze:d60","at":167.0705999999999}
+{"phase":"analyze:d60","ms":0.003300000000081127}
+{"start":"cold-production:d61","at":167.1273}
+{"phase":"cold-production:d61","ms":4.323900000000094}
+{"start":"warm-production:d61","at":171.53550000000007}
+{"phase":"warm-production:d61","ms":0.025900000000092405}
+{"start":"analyze:d61","at":171.60360000000003}
+{"phase":"analyze:d61","ms":0.006200000000035288}
+{"start":"analyze:d61","at":171.6411999999999}
+{"phase":"analyze:d61","ms":0.004400000000032378}
+{"start":"cold-production:d62","at":171.67469999999992}
+{"phase":"cold-production:d62","ms":20.021799999999985}
+{"start":"warm-production:d62","at":191.79079999999988}
+{"phase":"warm-production:d62","ms":0.04589999999984684}
+{"start":"analyze:d62","at":191.88379999999995}
+{"phase":"analyze:d62","ms":0.00909999999998945}
+{"start":"analyze:d62","at":191.92510000000004}
+{"phase":"analyze:d62","ms":0.0061000000000603904}
+{"start":"cold-production:d63","at":191.9627999999999}
+{"phase":"cold-production:d63","ms":35.809799999999996}
+{"start":"warm-production:d63","at":227.94929999999988}
+{"phase":"warm-production:d63","ms":0.04259999999999309}
+{"start":"analyze:d63","at":228.04560000000004}
+{"phase":"analyze:d63","ms":0.012999999999919964}
+{"start":"analyze:d63","at":228.0925000000001}
+{"phase":"analyze:d63","ms":0.008299999999962893}
+{"start":"cold-production:d64","at":228.13109999999995}
+{"phase":"cold-production:d64","ms":57.5016999999998}
+{"start":"warm-production:d64","at":285.7592000000001}
+{"phase":"warm-production:d64","ms":0.047499999999899956}
+{"start":"analyze:d64","at":285.861}
+{"phase":"analyze:d64","ms":0.01160000000004402}
+{"start":"analyze:d64","at":285.90469999999993}
+{"phase":"analyze:d64","ms":0.008199999999987995}

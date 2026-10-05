@@ -1,0 +1,17 @@
+{
+  "source": "0c29c3aa585adc46a1ee57c56cb8feaa975b5a7e",
+  "baseline": "",
+  "rootOnly": true,
+  "keepLibrary": true,
+  "depth": 10,
+  "refs": 144,
+  "kind": "aether",
+  "sourceSHA256": {
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/core/economy/game.ts": "b1621219f7eb5bb58ea9a829ef17a078b4129af42038e58b82689a51b2443d0e"
+  },
+  "deadline": 30000,
+  "completed": true,
+  "status": 0,
+  "signal": null
+}

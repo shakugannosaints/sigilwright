@@ -1,0 +1,82 @@
+{"start":"samples","at":82.4411}
+{"start":"create:样机 · 炎核内核","at":85.38520000000005}
+{"phase":"create:样机 · 炎核内核","ms":0.31159999999999854}
+{"start":"analyze:d60","at":85.81590000000006}
+{"phase":"analyze:d60","ms":28.501999999999953}
+{"start":"analyze:d60","at":114.57740000000001}
+{"phase":"analyze:d60","ms":0.016799999999989268}
+{"start":"analyze:d60","at":114.66700000000003}
+{"phase":"analyze:d60","ms":0.007499999999936335}
+{"start":"create:样机 · 炎核 1 层","at":115.04610000000002}
+{"phase":"create:样机 · 炎核 1 层","ms":0.06379999999990105}
+{"start":"analyze:d61","at":115.20720000000006}
+{"phase":"analyze:d61","ms":19.909599999999955}
+{"start":"analyze:d61","at":135.22070000000008}
+{"phase":"analyze:d61","ms":0.030799999999999272}
+{"start":"analyze:d61","at":135.29640000000006}
+{"phase":"analyze:d61","ms":0.012299999999981992}
+{"start":"create:样机 · 炎核 2 层","at":135.4361}
+{"phase":"create:样机 · 炎核 2 层","ms":0.06290000000001328}
+{"start":"analyze:d62","at":135.5544000000001}
+{"phase":"analyze:d62","ms":10.047400000000039}
+{"start":"analyze:d62","at":145.71540000000005}
+{"phase":"analyze:d62","ms":0.018899999999916872}
+{"start":"analyze:d62","at":145.7794}
+{"phase":"analyze:d62","ms":0.01670000000001437}
+{"start":"create:样机 · 炎核 3 层","at":145.96820000000002}
+{"phase":"create:样机 · 炎核 3 层","ms":0.08420000000000982}
+{"start":"analyze:d63","at":146.1159}
+{"phase":"analyze:d63","ms":8.96169999999995}
+{"start":"analyze:d63","at":155.21440000000007}
+{"phase":"analyze:d63","ms":0.027100000000018554}
+{"start":"analyze:d63","at":155.28870000000006}
+{"phase":"analyze:d63","ms":0.009200000000078035}
+{"start":"create:样机 · 炎核 4 层","at":155.4208000000001}
+{"phase":"create:样机 · 炎核 4 层","ms":0.08199999999999363}
+{"start":"analyze:d64","at":155.5635000000001}
+{"phase":"analyze:d64","ms":7.565999999999917}
+{"start":"analyze:d64","at":163.2074}
+{"phase":"analyze:d64","ms":0.016900000000077853}
+{"start":"analyze:d64","at":163.26240000000007}
+{"phase":"analyze:d64","ms":0.008100000000013097}
+{"phase":"samples","ms":80.41250000000002}
+{"start":"cold-production:d60","at":163.32900000000006}
+{"phase":"cold-production:d60","ms":2.1691000000000713}
+{"start":"warm-production:d60","at":165.54550000000006}
+{"phase":"warm-production:d60","ms":0.050399999999967804}
+{"start":"analyze:d60","at":165.65060000000005}
+{"phase":"analyze:d60","ms":0.005300000000033833}
+{"start":"analyze:d60","at":165.69360000000006}
+{"phase":"analyze:d60","ms":0.005599999999958527}
+{"start":"cold-production:d61","at":165.7468}
+{"phase":"cold-production:d61","ms":3.953700000000026}
+{"start":"warm-production:d61","at":169.75940000000003}
+{"phase":"warm-production:d61","ms":0.0724999999999909}
+{"start":"analyze:d61","at":169.8985}
+{"phase":"analyze:d61","ms":0.00980000000004111}
+{"start":"analyze:d61","at":169.94180000000006}
+{"phase":"analyze:d61","ms":0.01880000000005566}
+{"start":"cold-production:d62","at":169.9942000000001}
+{"phase":"cold-production:d62","ms":11.53690000000006}
+{"start":"warm-production:d62","at":181.62290000000007}
+{"phase":"warm-production:d62","ms":0.035499999999956344}
+{"start":"analyze:d62","at":181.7415000000001}
+{"phase":"analyze:d62","ms":0.0119000000000824}
+{"start":"analyze:d62","at":181.7953}
+{"phase":"analyze:d62","ms":0.006600000000048567}
+{"start":"cold-production:d63","at":181.83590000000004}
+{"phase":"cold-production:d63","ms":19.325399999999945}
+{"start":"warm-production:d63","at":201.25440000000003}
+{"phase":"warm-production:d63","ms":0.028700000000071668}
+{"start":"analyze:d63","at":201.32530000000008}
+{"phase":"analyze:d63","ms":0.00760000000002492}
+{"start":"analyze:d63","at":201.3746000000001}
+{"phase":"analyze:d63","ms":0.006499999999959982}
+{"start":"cold-production:d64","at":201.42020000000002}
+{"phase":"cold-production:d64","ms":20.722800000000007}
+{"start":"warm-production:d64","at":222.308}
+{"phase":"warm-production:d64","ms":0.04809999999997672}
+{"start":"analyze:d64","at":222.4050000000001}
+{"phase":"analyze:d64","ms":0.0141999999999598}
+{"start":"analyze:d64","at":222.45350000000008}
+{"phase":"analyze:d64","ms":0.009500000000002728}

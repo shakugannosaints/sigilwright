@@ -1,0 +1,43 @@
+{"start":"samples","at":84.00040000000001}
+{"start":"create:样机 · 炎核内核","at":87.14679999999998}
+{"phase":"create:样机 · 炎核内核","ms":0.3283000000000129}
+{"start":"analyze:d60","at":87.60270000000003}
+{"phase":"analyze:d60","ms":29.61760000000004}
+{"start":"analyze:d60","at":117.48709999999994}
+{"phase":"analyze:d60","ms":0.01710000000002765}
+{"start":"analyze:d60","at":117.57960000000003}
+{"phase":"analyze:d60","ms":0.0072999999999865395}
+{"start":"create:样机 · 炎核 1 层","at":118.19659999999999}
+{"phase":"create:样机 · 炎核 1 层","ms":0.1531999999999698}
+{"start":"analyze:d61","at":118.45870000000002}
+{"phase":"analyze:d61","ms":219.20909999999992}
+{"start":"analyze:d61","at":337.78460000000007}
+{"phase":"analyze:d61","ms":0.07629999999994652}
+{"start":"analyze:d61","at":337.9174999999999}
+{"phase":"analyze:d61","ms":0.0362999999999829}
+{"start":"create:样机 · 炎核 2 层","at":339.4238999999999}
+{"phase":"create:样机 · 炎核 2 层","ms":0.3365000000001146}
+{"start":"analyze:d62","at":339.87029999999993}
+{"phase":"analyze:d62","ms":137.86499999999978}
+{"start":"analyze:d62","at":477.88160000000005}
+{"phase":"analyze:d62","ms":0.0363999999999578}
+{"start":"analyze:d62","at":477.97259999999994}
+{"phase":"analyze:d62","ms":0.021500000000060027}
+{"start":"create:样机 · 炎核 3 层","at":478.70320000000004}
+{"phase":"create:样机 · 炎核 3 层","ms":0.16849999999999454}
+{"start":"analyze:d63","at":478.9299}
+{"phase":"analyze:d63","ms":204.83089999999993}
+{"start":"analyze:d63","at":683.8774}
+{"phase":"analyze:d63","ms":0.03829999999993561}
+{"start":"analyze:d63","at":683.9621000000001}
+{"phase":"analyze:d63","ms":0.0261000000000422}
+{"start":"create:样机 · 炎核 4 层","at":684.6321999999999}
+{"phase":"create:样机 · 炎核 4 层","ms":0.16429999999991196}
+{"start":"analyze:d64","at":684.8451999999999}
+{"phase":"analyze:d64","ms":272.2904000000001}
+{"start":"analyze:d64","at":957.3150999999999}
+{"phase":"analyze:d64","ms":0.13570000000004256}
+{"start":"analyze:d64","at":957.5563000000001}
+{"phase":"analyze:d64","ms":0.08829999999989013}
+{"phase":"samples","ms":873.2364000000001}
+{"start":"cold-production:d64","at":957.7351}
