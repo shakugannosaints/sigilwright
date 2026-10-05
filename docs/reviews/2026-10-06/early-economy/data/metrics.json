@@ -1,0 +1,2766 @@
+{
+  "commit": "844cd23793e3116c401e867002b8286512348de9",
+  "previousPath": "docs/reviews/2026-10-05/subarray-curve-v6/data/ordinary-prefix.json.gz",
+  "previous": {
+    "hours": 0.4166666666666667,
+    "transitions": [
+      {
+        "from": 1,
+        "to": 2,
+        "t": 1290,
+        "before": "1362486994691706.2",
+        "after": "1.3624869946917106e18",
+        "referenceBefore": "1362486994691706.2",
+        "restoredAfter": "1.3624869946917106e18",
+        "referenceMode": "current-configuration",
+        "sameBuildRatio": "1000.0000000000041",
+        "previousPeakRatio": "36138.938235358626"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "t": 1500,
+        "before": "4.860350793978045e50",
+        "after": "4.860350793978045e54",
+        "referenceBefore": "4.860350793978045e50",
+        "restoredAfter": "4.860350793978045e54",
+        "referenceMode": "current-configuration",
+        "sameBuildRatio": "10000",
+        "previousPeakRatio": "46256.569287327846"
+      }
+    ],
+    "resets": [
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 870,
+        "ward": 1,
+        "gain": "35",
+        "before": "28921673.937737375",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "5905.744947710641"
+      },
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 900,
+        "ward": 1,
+        "gain": "11",
+        "before": "231096190.1910984",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "54868.776728312056"
+      },
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 930,
+        "ward": 1,
+        "gain": "48",
+        "before": "483666734.1673076",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "43845.93807354011"
+      },
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 960,
+        "ward": 1,
+        "gain": "39",
+        "before": "4709208799.423874",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "1079202.04616468"
+      },
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 1290,
+        "ward": 2,
+        "gain": "40415",
+        "before": "2.680542248575142e19",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "6538056560355.62"
+      },
+      {
+        "method": "ascend",
+        "automated": false,
+        "t": 1380,
+        "ward": 2,
+        "gain": "1791",
+        "before": "9.477592017668407e29",
+        "crownRate": "19.900000000000002",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "u.crown.force",
+        "after": "2082117865944.4033"
+      },
+      {
+        "method": "reforge",
+        "automated": true,
+        "t": 1381,
+        "ward": 2,
+        "gain": "596024427206",
+        "before": "7.293598377589656e29",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "49970828782665.695"
+      },
+      {
+        "method": "ascend",
+        "automated": false,
+        "t": 1500,
+        "ward": 3,
+        "gain": "95413596950",
+        "before": "4.860350793978045e54",
+        "crownRate": "801794932.3529412",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "u.crown.force",
+        "after": "4.5322598424178935e25"
+      }
+    ]
+  },
+  "current": {
+    "hours": 0.31666666666666665,
+    "wallSeconds": 28.279,
+    "transitions": [
+      {
+        "from": 1,
+        "to": 2,
+        "t": 930,
+        "before": "9.29373064398414e15",
+        "after": "9.29373064398414e18",
+        "referenceBefore": "9.29373064398414e15",
+        "restoredAfter": "9.29373064398414e18",
+        "referenceMode": "current-configuration",
+        "sameBuildRatio": "1000",
+        "previousPeakRatio": "7787.1864291792"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "t": 1140,
+        "before": "4.860350793978045e50",
+        "after": "4.860350793978045e54",
+        "referenceBefore": "4.860350793978045e50",
+        "restoredAfter": "4.860350793978045e54",
+        "referenceMode": "current-configuration",
+        "sameBuildRatio": "10000",
+        "previousPeakRatio": "46256.569287327846"
+      }
+    ],
+    "resets": [
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 390,
+        "ward": 1,
+        "gain": "44",
+        "before": "137443816.06231695",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "19211.577727812986"
+      },
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 420,
+        "ward": 1,
+        "gain": "24",
+        "before": "2250355185.049503",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "215067.03168177666"
+      },
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 450,
+        "ward": 1,
+        "gain": "155",
+        "before": "20257095131.480984",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "721919.6068740188"
+      },
+      {
+        "method": "reforge",
+        "automated": false,
+        "t": 930,
+        "ward": 2,
+        "gain": "200414",
+        "before": "1.9278756780298378e20",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "10493546658040.658"
+      },
+      {
+        "method": "ascend",
+        "automated": false,
+        "t": 1020,
+        "ward": 2,
+        "gain": "1819",
+        "before": "9.481789024738175e29",
+        "crownRate": "20.211111111111112",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "u.crown.force",
+        "after": "2082117865944.4033"
+      },
+      {
+        "method": "reforge",
+        "automated": true,
+        "t": 1021,
+        "ward": 2,
+        "gain": "596665150787",
+        "before": "7.293598377589656e29",
+        "crownRate": "0",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "f.fire",
+        "after": "49970828782665.695"
+      },
+      {
+        "method": "ascend",
+        "automated": false,
+        "t": 1140,
+        "ward": 3,
+        "gain": "95464867769",
+        "before": "4.860350793978045e54",
+        "crownRate": "802225779.5714285",
+        "permanentForce": 0,
+        "permanentCrown": 0,
+        "permanentAether": 0,
+        "target": "u.crown.force",
+        "after": "4.5322598424178935e25"
+      }
+    ],
+    "operationCounts": {
+      "policyDecisions": 38,
+      "productionDesignChanges": 11,
+      "blueprintChanges": 27,
+      "leyChanges": 1,
+      "manualPurchaseGroups": 120,
+      "automatedLevels": 1419,
+      "automaticSupplyChanges": 0
+    }
+  },
+  "courses": [
+    {
+      "id": "r.course.2.1",
+      "levels": 16,
+      "first": 970,
+      "last": 1057,
+      "totalCost": "5.291832611038911e39",
+      "minimumCashSeconds": 0.001494458001886034,
+      "maximumCashSeconds": 6.367497137123529,
+      "firstPrice": "1.571303232603922e26",
+      "lastPrice": "1.4859165249952755e39",
+      "firstRate": "4.148258890541147e25",
+      "lastRate": "6.417546214462497e40"
+    },
+    {
+      "id": "r.course.2.2",
+      "levels": 16,
+      "first": 1057.5,
+      "last": 1065,
+      "totalCost": "3.196336391130651e41",
+      "minimumCashSeconds": 0.026124772126993087,
+      "maximumCashSeconds": 0.06388671962578917,
+      "firstPrice": "1.9137538418046094e39",
+      "lastPrice": "5.29208048420082e40",
+      "firstRate": "7.240201188007833e40",
+      "lastRate": "1.5422042541251773e42"
+    },
+    {
+      "id": "r.course.2.3",
+      "levels": 16,
+      "first": 1065.5,
+      "last": 1073,
+      "totalCost": "3.730612465704585e42",
+      "minimumCashSeconds": 0.023023298764241067,
+      "maximumCashSeconds": 0.041480122614258166,
+      "firstPrice": "6.631845102722976e40",
+      "lastPrice": "5.229660044225751e41",
+      "firstRate": "1.7600214395739404e42",
+      "lastRate": "2.0878458666592232e43"
+    },
+    {
+      "id": "r.course.2.4",
+      "levels": 16,
+      "first": 1073.5,
+      "last": 1080.5,
+      "totalCost": "4.061165531645455e43",
+      "minimumCashSeconds": 0.0025578601860710756,
+      "maximumCashSeconds": 0.03607293999190294,
+      "firstPrice": "5.9523348789647175e41",
+      "lastPrice": "6.244825063405686e42",
+      "firstRate": "2.3440093004711358e43",
+      "lastRate": "2.4414254920625127e45"
+    },
+    {
+      "id": "r.course.2.5",
+      "levels": 16,
+      "first": 1081,
+      "last": 1088.5,
+      "totalCost": "3.9693249663483305e44",
+      "minimumCashSeconds": 0.000424811972927934,
+      "maximumCashSeconds": 0.0028518885821577117,
+      "firstPrice": "7.771350243825993e42",
+      "lastPrice": "5.469630165440778e43",
+      "firstRate": "2.7249838203518677e45",
+      "lastRate": "1.2875414333880602e47"
+    },
+    {
+      "id": "r.course.2.6",
+      "levels": 16,
+      "first": 1089,
+      "last": 1096.5,
+      "totalCost": "3.4548671199801673e45",
+      "minimumCashSeconds": 0.00020727750022944737,
+      "maximumCashSeconds": 0.00048300249566499923,
+      "firstPrice": "6.924589863057696e43",
+      "lastPrice": "4.323869674589871e44",
+      "firstRate": "1.4336550898197535e47",
+      "lastRate": "2.0860294387010323e48"
+    },
+    {
+      "id": "r.course.2.7",
+      "levels": 16,
+      "first": 1097,
+      "last": 1104.5,
+      "totalCost": "7.1344385931802865e46",
+      "minimumCashSeconds": 0.000466023803673015,
+      "maximumCashSeconds": 0.0007542865462355986,
+      "firstPrice": "1.0923405397583497e45",
+      "lastPrice": "1.2896545110707687e46",
+      "firstRate": "2.343958680112377e48",
+      "lastRate": "1.7633954897603632e49"
+    },
+    {
+      "id": "r.course.2.8",
+      "levels": 16,
+      "first": 1105,
+      "last": 1112,
+      "totalCost": "2.2256559062375922e48",
+      "minimumCashSeconds": 0.0006685756931338754,
+      "maximumCashSeconds": 0.0058298791687617256,
+      "firstPrice": "1.4667921376224922e46",
+      "lastPrice": "3.77392467400303e47",
+      "firstRate": "1.9588445266744905e49",
+      "lastRate": "8.964160550433542e49"
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "before-ward2",
+      "seconds": 930,
+      "ward": 1,
+      "rates": {
+        "mana": "9.29373064398414e15",
+        "insight": "239688715702338.4"
+      },
+      "capacity": 42,
+      "slots": 7,
+      "amps": [
+        {
+          "id": "growth-main-amp-0",
+          "name": "growth amp {\"n\":40,\"leads\":12,\"text\":\"\"}",
+          "m": 32.79453968086927,
+          "capacity": "410432489451.3643",
+          "incoming": "56642092136139.35",
+          "outgoing": "69691604208318.71",
+          "effectiveMultiplier": "1.2303854179823521"
+        },
+        {
+          "id": "growth-main-amp-1",
+          "name": "growth amp {\"n\":40,\"leads\":12,\"text\":\"\"}",
+          "m": 32.79453968086927,
+          "capacity": "410432489451.3643",
+          "incoming": "43592580063959.984",
+          "outgoing": "56642092136139.35",
+          "effectiveMultiplier": "1.2993516798737959"
+        },
+        {
+          "id": "growth-main-amp-2",
+          "name": "growth amp {\"n\":40,\"leads\":12,\"text\":\"\"}",
+          "m": 32.79453968086927,
+          "capacity": "410432489451.3643",
+          "incoming": "30543067991780.62",
+          "outgoing": "43592580063959.984",
+          "effectiveMultiplier": "1.4272495505589382"
+        },
+        {
+          "id": "growth-main-amp-3",
+          "name": "growth amp {\"n\":40,\"leads\":12,\"text\":\"\"}",
+          "m": 32.79453968086927,
+          "capacity": "410432489451.3643",
+          "incoming": "17493555919601.258",
+          "outgoing": "30543067991780.62",
+          "effectiveMultiplier": "1.7459610917387922"
+        },
+        {
+          "id": "growth-main-amp-4",
+          "name": "growth amp {\"n\":40,\"leads\":12,\"text\":\"\"}",
+          "m": 32.79453968086927,
+          "capacity": "410432489451.3643",
+          "incoming": "4444043847421.897",
+          "outgoing": "17493555919601.258",
+          "effectiveMultiplier": "3.9364048871276807"
+        },
+        {
+          "id": "growth-main-amp-5",
+          "name": "growth amp {\"n\":40,\"leads\":12,\"text\":\"\"}",
+          "m": 32.79453968086927,
+          "capacity": "410432489451.3643",
+          "incoming": "135511700748.5955",
+          "outgoing": "4444043847421.897",
+          "effectiveMultiplier": "32.79453968086928"
+        }
+      ],
+      "effects": {
+        "amplifiersBypassed": {
+          "alternative": {
+            "mana": "18071176007099.34",
+            "insight": "466062245001.29144"
+          },
+          "ratio": {
+            "mana": "514.284772630904",
+            "insight": "514.2847726309052"
+          }
+        },
+        "crownProductionRemoved": {
+          "alternative": {
+            "mana": "9.29373064398414e15",
+            "insight": "239688715702338.4"
+          },
+          "ratio": {
+            "mana": "1",
+            "insight": "1"
+          }
+        },
+        "trialRewardsRemoved": {
+          "alternative": {
+            "mana": "9.29373064398414e15",
+            "insight": "239688715702338.4"
+          },
+          "ratio": {
+            "mana": "1",
+            "insight": "1"
+          }
+        },
+        "forgeProductionRemoved": {
+          "alternative": {
+            "mana": "9.29373064398414e15",
+            "insight": "239688715702338.4"
+          },
+          "ratio": {
+            "mana": "1",
+            "insight": "1"
+          }
+        }
+      },
+      "wardRequirements": [
+        {
+          "key": "ward.req.stars",
+          "params": {
+            "n": 12
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 5
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.mana",
+          "params": {
+            "n": 100000000
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.course",
+          "params": {
+            "n": 4
+          },
+          "progress": 1,
+          "ok": true
+        }
+      ],
+      "bestGeneratorP": 898.0490496983043,
+      "upgrades": {
+        "u.capacity": 24,
+        "u.slots": 5,
+        "u.junction": 3,
+        "u.ink": 41,
+        "u.aff.earth": 2,
+        "u.aff.fire": 14,
+        "u.condense": 23,
+        "u.aff.water": 2,
+        "u.insight": 28,
+        "u.aff.wind": 2,
+        "u.ampT": 25
+      },
+      "researchLevels": {
+        "r.d.incircle": 6,
+        "r.d.rotation": 6,
+        "r.d.echo": 6,
+        "r.precision": 2,
+        "r.d.anchor": 1,
+        "r.d.starglow": 6,
+        "r.d.junction": 2,
+        "r.d.lead": 1
+      },
+      "multipliers": {
+        "output.mul": {
+          "value": 1161000,
+          "d": "1161000",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ink",
+              "op": "add",
+              "value": 20.5,
+              "d": "20.5"
+            },
+            {
+              "source": "r.course.1.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.4",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "s.dawn",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s.ink",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.hexagram",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.seed",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.flower",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "named.yantra",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "album.reviews",
+              "op": "mul",
+              "value": 1,
+              "d": "1"
+            },
+            {
+              "source": "ward.1",
+              "op": "mul",
+              "value": 1,
+              "d": "1"
+            },
+            {
+              "source": "milestone.u.ink",
+              "op": "mul",
+              "value": 16,
+              "d": "16"
+            }
+          ]
+        },
+        "ampT.mul": {
+          "value": 25251.16829404235,
+          "d": "25251.16829404235",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ampT",
+              "op": "mul",
+              "value": 25251.16829404235,
+              "d": "25251.16829404235"
+            }
+          ]
+        },
+        "insight.mul": {
+          "value": 286.606397840349,
+          "d": "286.606397840349",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.insight",
+              "op": "mul",
+              "value": 23.88386648669575,
+              "d": "23.88386648669575"
+            },
+            {
+              "source": "s.insight",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "milestone.u.insight",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            }
+          ]
+        },
+        "condense.mul": {
+          "value": 162.62816715538318,
+          "d": "162.62816715538318",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.condense",
+              "op": "mul",
+              "value": 13.552347262948599,
+              "d": "13.552347262948599"
+            },
+            {
+              "source": "s.condense",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "s.ring",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "milestone.u.condense",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            }
+          ]
+        },
+        "stardust.mul": {
+          "value": 1.5,
+          "d": "1.5",
+          "base": 1,
+          "parts": [
+            {
+              "source": "s.echo",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            }
+          ]
+        },
+        "crown.mul": {
+          "value": 1,
+          "d": "1",
+          "base": 1,
+          "parts": []
+        }
+      }
+    },
+    {
+      "name": "ward2-restored-entry",
+      "seconds": 990,
+      "ward": 2,
+      "rates": {
+        "mana": "1.1985270823661298e26",
+        "insight": "9.513313186952061e26"
+      },
+      "capacity": 66,
+      "slots": 8,
+      "amps": [
+        {
+          "id": "growth-main-amp-0",
+          "name": "growth amp {\"n\":66,\"leads\":12,\"text\":\"\"}",
+          "m": 61.274857438681806,
+          "capacity": "9.254781625522952e20",
+          "incoming": "1.8095894747997883e23",
+          "outgoing": "2.367420117904306e23",
+          "effectiveMultiplier": "1.3082636425956422"
+        },
+        {
+          "id": "growth-main-amp-1",
+          "name": "growth amp {\"n\":66,\"leads\":12,\"text\":\"\"}",
+          "m": 61.274857438681806,
+          "capacity": "9.254781625522952e20",
+          "incoming": "1.25175883169526e23",
+          "outgoing": "1.8095894747997883e23",
+          "effectiveMultiplier": "1.4456374734333266"
+        },
+        {
+          "id": "growth-main-amp-2",
+          "name": "growth amp {\"n\":66,\"leads\":12,\"text\":\"\"}",
+          "m": 61.274857438681806,
+          "capacity": "9.254781625522952e20",
+          "incoming": "6.939281885907287e22",
+          "outgoing": "1.25175883169526e23",
+          "effectiveMultiplier": "1.803873732579458"
+        },
+        {
+          "id": "growth-main-amp-3",
+          "name": "growth amp {\"n\":66,\"leads\":12,\"text\":\"\"}",
+          "m": 61.274857438681806,
+          "capacity": "9.254781625522952e20",
+          "incoming": "1.3609754548620292e22",
+          "outgoing": "6.939281885907287e22",
+          "effectiveMultiplier": "5.09875608786109"
+        },
+        {
+          "id": "growth-main-amp-4",
+          "name": "growth amp {\"n\":66,\"leads\":12,\"text\":\"\"}",
+          "m": 61.274857438681806,
+          "capacity": "9.254781625522952e20",
+          "incoming": "2.2210993411514117e20",
+          "outgoing": "1.3609754548620292e22",
+          "effectiveMultiplier": "61.27485743868184"
+        },
+        {
+          "id": "growth-main-amp-5",
+          "name": "growth amp {\"n\":66,\"leads\":12,\"text\":\"\"}",
+          "m": 61.274857438681806,
+          "capacity": "9.254781625522952e20",
+          "incoming": "3.6248135597444366e18",
+          "outgoing": "2.2210993411514117e20",
+          "effectiveMultiplier": "61.27485743868184"
+        }
+      ],
+      "effects": {
+        "amplifiersBypassed": {
+          "alternative": {
+            "mana": "1.8350934787727828e21",
+            "insight": "1.4566061332909985e22"
+          },
+          "ratio": {
+            "mana": "65311.50027123653",
+            "insight": "65311.50027123706"
+          }
+        },
+        "crownProductionRemoved": {
+          "alternative": {
+            "mana": "1.1985270823661298e26",
+            "insight": "9.513313186952061e26"
+          },
+          "ratio": {
+            "mana": "1",
+            "insight": "1"
+          }
+        },
+        "trialRewardsRemoved": {
+          "alternative": {
+            "mana": "6.168190178090443e24",
+            "insight": "7.320021156594766e25"
+          },
+          "ratio": {
+            "mana": "19.430773821198418",
+            "insight": "12.99629192790148"
+          }
+        },
+        "forgeProductionRemoved": {
+          "alternative": {
+            "mana": "2.3228257805617005e25",
+            "insight": "1.8437438297668225e26"
+          },
+          "ratio": {
+            "mana": "5.159780351999988",
+            "insight": "5.159780351999988"
+          }
+        }
+      },
+      "wardRequirements": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 0,
+          "ok": false
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.course",
+          "params": {
+            "n": 8
+          },
+          "progress": 0,
+          "ok": false
+        }
+      ],
+      "bestGeneratorP": 2981.6676520749693,
+      "upgrades": {
+        "u.capacity": 24,
+        "u.slots": 5,
+        "u.junction": 5,
+        "u.ink": 62,
+        "u.aff.earth": 17,
+        "u.aff.fire": 19,
+        "u.condense": 38,
+        "u.aff.water": 17,
+        "u.insight": 46,
+        "u.aff.wind": 17,
+        "u.ampT": 42,
+        "u.ink2": 23,
+        "u.capacity2": 10,
+        "f.cap": 12,
+        "f.k": 10,
+        "f.fire": 9
+      },
+      "researchLevels": {
+        "r.d.incircle": 6,
+        "r.d.rotation": 6,
+        "r.d.echo": 6,
+        "r.precision": 3,
+        "r.d.anchor": 6,
+        "r.d.starglow": 6,
+        "r.d.junction": 6,
+        "r.d.lead": 6,
+        "r.course.2.1": 1
+      },
+      "multipliers": {
+        "output.mul": {
+          "value": 885694616503.6249,
+          "d": "885694616503.6249",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ink",
+              "op": "add",
+              "value": 31,
+              "d": "31"
+            },
+            {
+              "source": "u.ink2",
+              "op": "mul",
+              "value": 8.954302432552389,
+              "d": "8.954302432552389"
+            },
+            {
+              "source": "f.fire",
+              "op": "mul",
+              "value": 5.1597803519999985,
+              "d": "5.1597803519999985"
+            },
+            {
+              "source": "r.course.1.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.4",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.1",
+              "op": "mul",
+              "value": 1.0905077326652577,
+              "d": "1.0905077326652577"
+            },
+            {
+              "source": "s.dawn",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s.ink",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.hexagram",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.seed",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.flower",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "named.yantra",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "t.light",
+              "op": "mul",
+              "value": 2.5432470705577175,
+              "d": "2.5432470705577175"
+            },
+            {
+              "source": "album.reviews",
+              "op": "mul",
+              "value": 1,
+              "d": "1"
+            },
+            {
+              "source": "ward.2",
+              "op": "mul",
+              "value": 1000,
+              "d": "1000"
+            },
+            {
+              "source": "milestone.u.ink",
+              "op": "mul",
+              "value": 63.999999999999986,
+              "d": "63.999999999999986"
+            }
+          ]
+        },
+        "ampT.mul": {
+          "value": 74636993.16634509,
+          "d": "74636993.16634509",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ampT",
+              "op": "mul",
+              "value": 24878997.72211503,
+              "d": "24878997.72211503"
+            },
+            {
+              "source": "t.circles",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            }
+          ]
+        },
+        "insight.mul": {
+          "value": 16743.460379445703,
+          "d": "16743.460379445703",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.insight",
+              "op": "mul",
+              "value": 183.6661163355504,
+              "d": "183.6661163355504"
+            },
+            {
+              "source": "s.insight",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "t.single",
+              "op": "mul",
+              "value": 1.8992185286978498,
+              "d": "1.8992185286978498"
+            },
+            {
+              "source": "milestone.u.insight",
+              "op": "mul",
+              "value": 16,
+              "d": "16"
+            }
+          ]
+        },
+        "condense.mul": {
+          "value": 5055.238852779102,
+          "d": "5055.238852779102",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.condense",
+              "op": "mul",
+              "value": 74.17966393603636,
+              "d": "74.17966393603636"
+            },
+            {
+              "source": "s.condense",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "s.ring",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "t.ten",
+              "op": "mul",
+              "value": 2.8395242175908963,
+              "d": "2.8395242175908963"
+            },
+            {
+              "source": "milestone.u.condense",
+              "op": "mul",
+              "value": 7.999999999999999,
+              "d": "7.999999999999999"
+            }
+          ]
+        },
+        "stardust.mul": {
+          "value": 3,
+          "d": "3",
+          "base": 1,
+          "parts": [
+            {
+              "source": "s.echo",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s2.dust",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            }
+          ]
+        },
+        "crown.mul": {
+          "value": 1,
+          "d": "1",
+          "base": 1,
+          "parts": []
+        }
+      }
+    },
+    {
+      "name": "ward2-middle",
+      "seconds": 1080,
+      "ward": 2,
+      "rates": {
+        "mana": "1.845043470560334e45",
+        "insight": "2.1798441893415275e45"
+      },
+      "capacity": 92,
+      "slots": 8,
+      "amps": [
+        {
+          "id": "growth-main-amp-0",
+          "name": "growth amp {\"n\":92,\"leads\":24,\"text\":\"\"}",
+          "m": 59.80878487778812,
+          "capacity": "1.3233832164090933e36",
+          "incoming": "1.5818463789981945e38",
+          "outgoing": "2.3601119678449596e38",
+          "effectiveMultiplier": "1.491998211191438"
+        },
+        {
+          "id": "growth-main-amp-1",
+          "name": "growth amp {\"n\":92,\"leads\":24,\"text\":\"\"}",
+          "m": 59.80878487778812,
+          "capacity": "1.3233832164090933e36",
+          "incoming": "8.035807901514195e37",
+          "outgoing": "1.5818463789981945e38",
+          "effectiveMultiplier": "1.9684970053852653"
+        },
+        {
+          "id": "growth-main-amp-2",
+          "name": "growth amp {\"n\":92,\"leads\":24,\"text\":\"\"}",
+          "m": 59.80878487778812,
+          "capacity": "1.3233832164090933e36",
+          "incoming": "2.5315201304647315e36",
+          "outgoing": "8.035807901514195e37",
+          "effectiveMultiplier": "31.74301402864609"
+        },
+        {
+          "id": "growth-main-amp-3",
+          "name": "growth amp {\"n\":92,\"leads\":24,\"text\":\"\"}",
+          "m": 59.80878487778812,
+          "capacity": "1.3233832164090933e36",
+          "incoming": "4.2326894546303695e34",
+          "outgoing": "2.5315201304647315e36",
+          "effectiveMultiplier": "59.80878487778883"
+        },
+        {
+          "id": "growth-main-amp-4",
+          "name": "growth amp {\"n\":92,\"leads\":24,\"text\":\"\"}",
+          "m": 59.80878487778812,
+          "capacity": "1.3233832164090933e36",
+          "incoming": "7.077036363937785e32",
+          "outgoing": "4.2326894546303695e34",
+          "effectiveMultiplier": "59.80878487778786"
+        },
+        {
+          "id": "growth-main-amp-5",
+          "name": "growth amp {\"n\":92,\"leads\":24,\"text\":\"\"}",
+          "m": 59.80878487778812,
+          "capacity": "1.3233832164090933e36",
+          "incoming": "1.1832770684772929e31",
+          "outgoing": "7.077036363937785e32",
+          "effectiveMultiplier": "59.80878487778786"
+        },
+        {
+          "id": "growth-main-amp-6",
+          "name": "growth amp {\"n\":92,\"leads\":24,\"text\":\"\"}",
+          "m": 59.80878487778812,
+          "capacity": "1.3233832164090933e36",
+          "incoming": "1.9784335543602318e29",
+          "outgoing": "1.1832770684772929e31",
+          "effectiveMultiplier": "59.80878487778835"
+        }
+      ],
+      "effects": {
+        "amplifiersBypassed": {
+          "alternative": {
+            "mana": "1.5466621758385934e36",
+            "insight": "1.827318765477202e36"
+          },
+          "ratio": {
+            "mana": "1192919500.704774",
+            "insight": "1192919500.704774"
+          }
+        },
+        "crownProductionRemoved": {
+          "alternative": {
+            "mana": "1.801800264219103e42",
+            "insight": "2.1287540911538674e42"
+          },
+          "ratio": {
+            "mana": "1023.9999999999847",
+            "insight": "1023.9999999999847"
+          }
+        },
+        "trialRewardsRemoved": {
+          "alternative": {
+            "mana": "8.69900162683365e43",
+            "insight": "1.5365931749122954e44"
+          },
+          "ratio": {
+            "mana": "21.209830158773187",
+            "insight": "14.186215485865002"
+          }
+        },
+        "forgeProductionRemoved": {
+          "alternative": {
+            "mana": "5.987670821476992e43",
+            "insight": "7.074190747344688e43"
+          },
+          "ratio": {
+            "mana": "30.814043149172534",
+            "insight": "30.814043149172033"
+          }
+        }
+      },
+      "wardRequirements": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.course",
+          "params": {
+            "n": 8
+          },
+          "progress": 0.375,
+          "ok": false
+        }
+      ],
+      "bestGeneratorP": 11098.66843661999,
+      "upgrades": {
+        "u.capacity": 24,
+        "u.slots": 5,
+        "u.junction": 5,
+        "u.capacity2": 10,
+        "f.cap": 12,
+        "u.crown.force": 5,
+        "u.ink": 89,
+        "u.aff.earth": 25,
+        "u.aff.fire": 26,
+        "u.condense": 59,
+        "u.aff.water": 25,
+        "u.insight": 70,
+        "u.aff.wind": 25,
+        "u.ink2": 41,
+        "u.ampT": 65,
+        "f.fire": 15,
+        "f.k": 10,
+        "u.steam": 27,
+        "u.magma": 27,
+        "u.crown.dust": 5,
+        "u.crown.yield": 4,
+        "u.thunder": 26,
+        "u.dust": 26
+      },
+      "researchLevels": {
+        "r.d.incircle": 6,
+        "r.d.rotation": 6,
+        "r.d.echo": 6,
+        "r.precision": 3,
+        "r.d.anchor": 6,
+        "r.d.starglow": 6,
+        "r.d.junction": 6,
+        "r.d.lead": 6,
+        "r.course.2.1": 16,
+        "r.d.interstice": 8,
+        "r.d.chamber": 8,
+        "r.course.2.2": 16,
+        "r.d.chain": 8,
+        "r.course.2.3": 16,
+        "r.course.2.4": 15
+      },
+      "multipliers": {
+        "output.mul": {
+          "value": 1.6051489239356216e+21,
+          "d": "1.6051489239356216e21",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ink",
+              "op": "add",
+              "value": 44.5,
+              "d": "44.5"
+            },
+            {
+              "source": "u.ink2",
+              "op": "mul",
+              "value": 49.785181124993684,
+              "d": "49.785181124993684"
+            },
+            {
+              "source": "u.magma",
+              "op": "mul",
+              "value": 43.53531483967176,
+              "d": "43.53531483967176"
+            },
+            {
+              "source": "f.fire",
+              "op": "mul",
+              "value": 15.407021574586361,
+              "d": "15.407021574586361"
+            },
+            {
+              "source": "u.crown.force",
+              "op": "mul",
+              "value": 1024.0000000000002,
+              "d": "1024.0000000000002"
+            },
+            {
+              "source": "r.course.1.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.4",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.4",
+              "op": "mul",
+              "value": 3.668016172818685,
+              "d": "3.668016172818685"
+            },
+            {
+              "source": "s.dawn",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s.ink",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.hexagram",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.seed",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.flower",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "named.yantra",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "t.light",
+              "op": "mul",
+              "value": 2.5432470705577175,
+              "d": "2.5432470705577175"
+            },
+            {
+              "source": "album.reviews",
+              "op": "mul",
+              "value": 1,
+              "d": "1"
+            },
+            {
+              "source": "ward.2",
+              "op": "mul",
+              "value": 1000,
+              "d": "1000"
+            },
+            {
+              "source": "milestone.u.ink",
+              "op": "mul",
+              "value": 256,
+              "d": "256"
+            },
+            {
+              "source": "milestone.f.fire",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            }
+          ]
+        },
+        "ampT.mul": {
+          "value": 31710051147450.406,
+          "d": "31710051147450.406",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ampT",
+              "op": "mul",
+              "value": 279210559319.21,
+              "d": "279210559319.21"
+            },
+            {
+              "source": "u.dust",
+              "op": "mul",
+              "value": 37.85679551275805,
+              "d": "37.85679551275805"
+            },
+            {
+              "source": "t.circles",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            }
+          ]
+        },
+        "insight.mul": {
+          "value": 384841238.29726046,
+          "d": "384841238.29726046",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.insight",
+              "op": "mul",
+              "value": 2787.799827698473,
+              "d": "2787.799827698473"
+            },
+            {
+              "source": "u.thunder",
+              "op": "mul",
+              "value": 37.85679551275805,
+              "d": "37.85679551275805"
+            },
+            {
+              "source": "s.insight",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "c.insight",
+              "op": "mul",
+              "value": 5,
+              "d": "5"
+            },
+            {
+              "source": "t.single",
+              "op": "mul",
+              "value": 1.8992185286978498,
+              "d": "1.8992185286978498"
+            },
+            {
+              "source": "milestone.u.insight",
+              "op": "mul",
+              "value": 127.99999999999999,
+              "d": "127.99999999999999"
+            }
+          ]
+        },
+        "condense.mul": {
+          "value": 9510904.855923008,
+          "d": "9510904.855923008",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.condense",
+              "op": "mul",
+              "value": 801.4258334741621,
+              "d": "801.4258334741621"
+            },
+            {
+              "source": "u.steam",
+              "op": "mul",
+              "value": 43.53531483967176,
+              "d": "43.53531483967176"
+            },
+            {
+              "source": "s.condense",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "s.ring",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "t.ten",
+              "op": "mul",
+              "value": 2.8395242175908963,
+              "d": "2.8395242175908963"
+            },
+            {
+              "source": "milestone.u.condense",
+              "op": "mul",
+              "value": 32.00000000000001,
+              "d": "32.00000000000001"
+            }
+          ]
+        },
+        "stardust.mul": {
+          "value": 599.8960147704787,
+          "d": "599.8960147704787",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.crown.dust",
+              "op": "mul",
+              "value": 32.00000000000001,
+              "d": "32.00000000000001"
+            },
+            {
+              "source": "s.echo",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s2.dust",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "c.dust",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "crown",
+              "op": "mul",
+              "value": 2.082972273508606,
+              "d": "2.082972273508606"
+            }
+          ]
+        },
+        "crown.mul": {
+          "value": 16,
+          "d": "16",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.crown.yield",
+              "op": "mul",
+              "value": 16,
+              "d": "16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ward2-late",
+      "seconds": 1110,
+      "ward": 2,
+      "rates": {
+        "mana": "1.050737412839122e50",
+        "insight": "4.537898110781258e49"
+      },
+      "capacity": 115,
+      "slots": 8,
+      "amps": [
+        {
+          "id": "growth-main-amp-0",
+          "name": "growth amp {\"n\":115,\"leads\":24,\"text\":\"\"}",
+          "m": 76.15651028003741,
+          "capacity": "1.3057364390247945e40",
+          "incoming": "1.981946227587989e42",
+          "outgoing": "2.9632921686138447e42",
+          "effectiveMultiplier": "1.4951425661129791"
+        },
+        {
+          "id": "growth-main-amp-1",
+          "name": "growth amp {\"n\":115,\"leads\":24,\"text\":\"\"}",
+          "m": 76.15651028003741,
+          "capacity": "1.3057364390247945e40",
+          "incoming": "1.0006002865620962e42",
+          "outgoing": "1.981946227587989e42",
+          "effectiveMultiplier": "1.9807572056546596"
+        },
+        {
+          "id": "growth-main-amp-2",
+          "name": "growth amp {\"n\":115,\"leads\":24,\"text\":\"\"}",
+          "m": 76.15651028003741,
+          "capacity": "1.3057364390247945e40",
+          "incoming": "1.9254345536245727e40",
+          "outgoing": "1.0006002865620962e42",
+          "effectiveMultiplier": "51.96750440977057"
+        },
+        {
+          "id": "growth-main-amp-3",
+          "name": "growth amp {\"n\":115,\"leads\":24,\"text\":\"\"}",
+          "m": 76.15651028003741,
+          "capacity": "1.3057364390247945e40",
+          "incoming": "2.528259956429832e38",
+          "outgoing": "1.9254345536245727e40",
+          "effectiveMultiplier": "76.15651028003813"
+        },
+        {
+          "id": "growth-main-amp-4",
+          "name": "growth amp {\"n\":115,\"leads\":24,\"text\":\"\"}",
+          "m": 76.15651028003741,
+          "capacity": "1.3057364390247945e40",
+          "incoming": "3.31982117764208e36",
+          "outgoing": "2.528259956429832e38",
+          "effectiveMultiplier": "76.15651028003688"
+        },
+        {
+          "id": "growth-main-amp-5",
+          "name": "growth amp {\"n\":115,\"leads\":24,\"text\":\"\"}",
+          "m": 76.15651028003741,
+          "capacity": "1.3057364390247945e40",
+          "incoming": "4.359208642090654e34",
+          "outgoing": "3.31982117764208e36",
+          "effectiveMultiplier": "76.15651028003813"
+        },
+        {
+          "id": "growth-main-amp-6",
+          "name": "growth amp {\"n\":115,\"leads\":24,\"text\":\"\"}",
+          "m": 76.15651028003741,
+          "capacity": "1.3057364390247945e40",
+          "incoming": "5.724013122530571e32",
+          "outgoing": "4.359208642090654e34",
+          "effectiveMultiplier": "76.15651028003688"
+        }
+      ],
+      "effects": {
+        "amplifiersBypassed": {
+          "alternative": {
+            "mana": "2.0296462168421145e40",
+            "insight": "8.765584646001702e39"
+          },
+          "ratio": {
+            "mana": "5176948593.89802",
+            "insight": "5176948593.89802"
+          }
+        },
+        "crownProductionRemoved": {
+          "alternative": {
+            "mana": "1.0261107547257036e47",
+            "insight": "4.431541123809744e46"
+          },
+          "ratio": {
+            "mana": "1024.0000000000014",
+            "insight": "1024.0000000000182"
+          }
+        },
+        "trialRewardsRemoved": {
+          "alternative": {
+            "mana": "4.912993797401379e48",
+            "insight": "3.172322990160152e48"
+          },
+          "ratio": {
+            "mana": "21.38690696892161",
+            "insight": "14.30465348218583"
+          }
+        },
+        "forgeProductionRemoved": {
+          "alternative": {
+            "mana": "3.4099303611422402e48",
+            "insight": "1.4726720829242976e48"
+          },
+          "ratio": {
+            "mana": "30.814043149173038",
+            "insight": "30.814043149173543"
+          }
+        }
+      },
+      "wardRequirements": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.course",
+          "params": {
+            "n": 8
+          },
+          "progress": 0.875,
+          "ok": false
+        }
+      ],
+      "bestGeneratorP": 20439.576818235586,
+      "upgrades": {
+        "u.capacity": 24,
+        "u.slots": 5,
+        "u.junction": 5,
+        "u.capacity2": 10,
+        "f.cap": 12,
+        "u.crown.force": 5,
+        "u.ink": 96,
+        "u.aff.earth": 27,
+        "u.aff.fire": 28,
+        "u.condense": 65,
+        "u.aff.water": 27,
+        "u.insight": 77,
+        "u.aff.wind": 25,
+        "u.ink2": 47,
+        "u.ampT": 71,
+        "f.fire": 15,
+        "f.k": 10,
+        "u.steam": 28,
+        "u.magma": 28,
+        "u.crown.dust": 5,
+        "u.crown.yield": 4,
+        "u.thunder": 26,
+        "u.dust": 26
+      },
+      "researchLevels": {
+        "r.d.incircle": 6,
+        "r.d.rotation": 6,
+        "r.d.echo": 6,
+        "r.precision": 3,
+        "r.d.anchor": 6,
+        "r.d.starglow": 6,
+        "r.d.junction": 6,
+        "r.d.lead": 6,
+        "r.course.2.1": 16,
+        "r.d.interstice": 8,
+        "r.d.chamber": 8,
+        "r.course.2.2": 16,
+        "r.d.chain": 8,
+        "r.course.2.3": 16,
+        "r.course.2.4": 16,
+        "r.d.concord": 8,
+        "r.course.2.5": 16,
+        "r.course.2.6": 16,
+        "r.d.confluence": 8,
+        "r.course.2.7": 16,
+        "r.course.2.8": 12
+      },
+      "multipliers": {
+        "output.mul": {
+          "value": 1.3903933413201893e+24,
+          "d": "1.3903933413201892e24",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ink",
+              "op": "add",
+              "value": 48,
+              "d": "48"
+            },
+            {
+              "source": "u.ink2",
+              "op": "mul",
+              "value": 88.19748525897496,
+              "d": "88.19748525897496"
+            },
+            {
+              "source": "u.magma",
+              "op": "mul",
+              "value": 50.06561206562252,
+              "d": "50.06561206562252"
+            },
+            {
+              "source": "f.fire",
+              "op": "mul",
+              "value": 15.407021574586361,
+              "d": "15.407021574586361"
+            },
+            {
+              "source": "u.crown.force",
+              "op": "mul",
+              "value": 1024.0000000000002,
+              "d": "1024.0000000000002"
+            },
+            {
+              "source": "r.course.1.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.4",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.4",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.5",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.6",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.7",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.8",
+              "op": "mul",
+              "value": 2.82842712474619,
+              "d": "2.82842712474619"
+            },
+            {
+              "source": "s.dawn",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s.ink",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.hexagram",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.seed",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.flower",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "named.yantra",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "t.light",
+              "op": "mul",
+              "value": 2.5432470705577175,
+              "d": "2.5432470705577175"
+            },
+            {
+              "source": "album.reviews",
+              "op": "mul",
+              "value": 1,
+              "d": "1"
+            },
+            {
+              "source": "ward.2",
+              "op": "mul",
+              "value": 1000,
+              "d": "1000"
+            },
+            {
+              "source": "milestone.u.ink",
+              "op": "mul",
+              "value": 512.0000000000001,
+              "d": "512.0000000000001"
+            },
+            {
+              "source": "milestone.f.fire",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            }
+          ]
+        },
+        "ampT.mul": {
+          "value": 361197301351427.8,
+          "d": "361197301351427.8",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ampT",
+              "op": "mul",
+              "value": 3180382777245.3813,
+              "d": "3180382777245.3813"
+            },
+            {
+              "source": "u.dust",
+              "op": "mul",
+              "value": 37.85679551275805,
+              "d": "37.85679551275805"
+            },
+            {
+              "source": "t.circles",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            }
+          ]
+        },
+        "insight.mul": {
+          "value": 850761370.3068875,
+          "d": "850761370.3068875",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.insight",
+              "op": "mul",
+              "value": 6162.937246662895,
+              "d": "6162.937246662895"
+            },
+            {
+              "source": "u.thunder",
+              "op": "mul",
+              "value": 37.85679551275805,
+              "d": "37.85679551275805"
+            },
+            {
+              "source": "s.insight",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "c.insight",
+              "op": "mul",
+              "value": 5,
+              "d": "5"
+            },
+            {
+              "source": "t.single",
+              "op": "mul",
+              "value": 1.8992185286978498,
+              "d": "1.8992185286978498"
+            },
+            {
+              "source": "milestone.u.insight",
+              "op": "mul",
+              "value": 127.99999999999999,
+              "d": "127.99999999999999"
+            }
+          ]
+        },
+        "condense.mul": {
+          "value": 43177531.45086925,
+          "d": "43177531.45086925",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.condense",
+              "op": "mul",
+              "value": 1581.8724906037967,
+              "d": "1581.8724906037967"
+            },
+            {
+              "source": "u.steam",
+              "op": "mul",
+              "value": 50.06561206562252,
+              "d": "50.06561206562252"
+            },
+            {
+              "source": "s.condense",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "s.ring",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "t.ten",
+              "op": "mul",
+              "value": 2.8395242175908963,
+              "d": "2.8395242175908963"
+            },
+            {
+              "source": "milestone.u.condense",
+              "op": "mul",
+              "value": 63.999999999999986,
+              "d": "63.999999999999986"
+            }
+          ]
+        },
+        "stardust.mul": {
+          "value": 599.8960147704787,
+          "d": "599.8960147704787",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.crown.dust",
+              "op": "mul",
+              "value": 32.00000000000001,
+              "d": "32.00000000000001"
+            },
+            {
+              "source": "s.echo",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s2.dust",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "c.dust",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "crown",
+              "op": "mul",
+              "value": 2.082972273508606,
+              "d": "2.082972273508606"
+            }
+          ]
+        },
+        "crown.mul": {
+          "value": 16,
+          "d": "16",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.crown.yield",
+              "op": "mul",
+              "value": 16,
+              "d": "16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "before-ward3",
+      "seconds": 1140,
+      "ward": 2,
+      "rates": {
+        "mana": "4.860350793978045e50",
+        "insight": "0"
+      },
+      "capacity": 117,
+      "slots": 8,
+      "amps": [
+        {
+          "id": "growth-main-amp-0",
+          "name": "growth amp {\"n\":117,\"leads\":24,\"text\":\"\"}",
+          "m": 77.58009932734548,
+          "capacity": "4.663582344755267e40",
+          "incoming": "6.124864363866317e42",
+          "outgoing": "9.696240355692526e42",
+          "effectiveMultiplier": "1.5830947070265862"
+        },
+        {
+          "id": "growth-main-amp-1",
+          "name": "growth amp {\"n\":117,\"leads\":24,\"text\":\"\"}",
+          "m": 77.58009932734548,
+          "capacity": "4.663582344755267e40",
+          "incoming": "2.553488372040227e42",
+          "outgoing": "6.124864363866317e42",
+          "effectiveMultiplier": "2.3986262991957843"
+        },
+        {
+          "id": "growth-main-amp-2",
+          "name": "growth amp {\"n\":117,\"leads\":24,\"text\":\"\"}",
+          "m": 77.58009932734548,
+          "capacity": "4.663582344755267e40",
+          "incoming": "3.2914218906396484e40",
+          "outgoing": "2.553488372040227e42",
+          "effectiveMultiplier": "77.58009932734534"
+        },
+        {
+          "id": "growth-main-amp-3",
+          "name": "growth amp {\"n\":117,\"leads\":24,\"text\":\"\"}",
+          "m": 77.58009932734548,
+          "capacity": "4.663582344755267e40",
+          "incoming": "4.2426110809057604e38",
+          "outgoing": "3.2914218906396484e40",
+          "effectiveMultiplier": "77.58009932734534"
+        },
+        {
+          "id": "growth-main-amp-4",
+          "name": "growth amp {\"n\":117,\"leads\":24,\"text\":\"\"}",
+          "m": 77.58009932734548,
+          "capacity": "4.663582344755267e40",
+          "incoming": "5.468684775723574e36",
+          "outgoing": "4.2426110809057604e38",
+          "effectiveMultiplier": "77.58009932734534"
+        },
+        {
+          "id": "growth-main-amp-5",
+          "name": "growth amp {\"n\":117,\"leads\":24,\"text\":\"\"}",
+          "m": 77.58009932734548,
+          "capacity": "4.663582344755267e40",
+          "incoming": "7.049081946452186e34",
+          "outgoing": "5.468684775723574e36",
+          "effectiveMultiplier": "77.58009932734534"
+        },
+        {
+          "id": "growth-main-amp-6",
+          "name": "growth amp {\"n\":117,\"leads\":24,\"text\":\"\"}",
+          "m": 77.58009932734548,
+          "capacity": "4.663582344755267e40",
+          "incoming": "9.086198661217e32",
+          "outgoing": "7.049081946452186e34",
+          "effectiveMultiplier": "77.5800993273466"
+        }
+      ],
+      "effects": {
+        "amplifiersBypassed": {
+          "alternative": {
+            "mana": "4.554560454079716e40",
+            "insight": "0"
+          },
+          "ratio": {
+            "mana": "10671393744.756245",
+            "insight": null
+          }
+        },
+        "crownProductionRemoved": {
+          "alternative": {
+            "mana": "4.746436322244178e47",
+            "insight": "0"
+          },
+          "ratio": {
+            "mana": "1024.0000000000014",
+            "insight": null
+          }
+        },
+        "trialRewardsRemoved": {
+          "alternative": {
+            "mana": "2.501784314555939e49",
+            "insight": "0"
+          },
+          "ratio": {
+            "mana": "19.427537240918173",
+            "insight": null
+          }
+        },
+        "forgeProductionRemoved": {
+          "alternative": {
+            "mana": "1.5773168001514406e49",
+            "insight": "0"
+          },
+          "ratio": {
+            "mana": "30.814043149172033",
+            "insight": null
+          }
+        }
+      },
+      "wardRequirements": [
+        {
+          "key": "ward.req.fusion",
+          "params": {},
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.ascend",
+          "params": {
+            "n": 1
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.crown",
+          "params": {
+            "n": 3
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.design",
+          "params": {
+            "p": 10
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.course",
+          "params": {
+            "n": 8
+          },
+          "progress": 1,
+          "ok": true
+        }
+      ],
+      "bestGeneratorP": 20439.576818235586,
+      "upgrades": {
+        "u.capacity": 24,
+        "u.slots": 5,
+        "u.junction": 5,
+        "u.capacity2": 10,
+        "f.cap": 12,
+        "u.crown.force": 5,
+        "u.ink": 98,
+        "u.aff.earth": 27,
+        "u.aff.fire": 28,
+        "u.condense": 66,
+        "u.aff.water": 27,
+        "u.insight": 79,
+        "u.aff.wind": 25,
+        "u.ink2": 48,
+        "u.ampT": 73,
+        "f.fire": 15,
+        "f.k": 10,
+        "u.steam": 29,
+        "u.magma": 28,
+        "u.crown.dust": 5,
+        "u.crown.yield": 4,
+        "u.thunder": 26,
+        "u.dust": 26
+      },
+      "researchLevels": {
+        "r.d.incircle": 6,
+        "r.d.rotation": 6,
+        "r.d.echo": 6,
+        "r.precision": 3,
+        "r.d.anchor": 6,
+        "r.d.starglow": 6,
+        "r.d.junction": 6,
+        "r.d.lead": 6,
+        "r.course.2.1": 16,
+        "r.d.interstice": 8,
+        "r.d.chamber": 8,
+        "r.course.2.2": 16,
+        "r.d.chain": 8,
+        "r.course.2.3": 16,
+        "r.course.2.4": 16,
+        "r.d.concord": 8,
+        "r.course.2.5": 16,
+        "r.course.2.6": 16,
+        "r.d.confluence": 8,
+        "r.course.2.7": 16,
+        "r.course.2.8": 16
+      },
+      "multipliers": {
+        "output.mul": {
+          "value": 2.2070861554704913e+24,
+          "d": "2.2070861554704915e24",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ink",
+              "op": "add",
+              "value": 49,
+              "d": "49"
+            },
+            {
+              "source": "u.ink2",
+              "op": "mul",
+              "value": 97.01723378487247,
+              "d": "97.01723378487247"
+            },
+            {
+              "source": "u.magma",
+              "op": "mul",
+              "value": 50.06561206562252,
+              "d": "50.06561206562252"
+            },
+            {
+              "source": "f.fire",
+              "op": "mul",
+              "value": 15.407021574586361,
+              "d": "15.407021574586361"
+            },
+            {
+              "source": "u.crown.force",
+              "op": "mul",
+              "value": 1024.0000000000002,
+              "d": "1024.0000000000002"
+            },
+            {
+              "source": "r.course.1.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.1.4",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.1",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.2",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.3",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.4",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.5",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.6",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.7",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "r.course.2.8",
+              "op": "mul",
+              "value": 4,
+              "d": "4"
+            },
+            {
+              "source": "s.dawn",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s.ink",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.hexagram",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.seed",
+              "op": "mul",
+              "value": 1.25,
+              "d": "1.25"
+            },
+            {
+              "source": "named.flower",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "named.yantra",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "t.light",
+              "op": "mul",
+              "value": 2.5432470705577175,
+              "d": "2.5432470705577175"
+            },
+            {
+              "source": "album.reviews",
+              "op": "mul",
+              "value": 1,
+              "d": "1"
+            },
+            {
+              "source": "ward.2",
+              "op": "mul",
+              "value": 1000,
+              "d": "1000"
+            },
+            {
+              "source": "milestone.u.ink",
+              "op": "mul",
+              "value": 512.0000000000001,
+              "d": "512.0000000000001"
+            },
+            {
+              "source": "milestone.f.fire",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            }
+          ]
+        },
+        "ampT.mul": {
+          "value": 812693928040709.5,
+          "d": "812693928040709.5",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.ampT",
+              "op": "mul",
+              "value": 7155861248802.082,
+              "d": "7155861248802.082"
+            },
+            {
+              "source": "u.dust",
+              "op": "mul",
+              "value": 37.85679551275805,
+              "d": "37.85679551275805"
+            },
+            {
+              "source": "t.circles",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            }
+          ]
+        },
+        "insight.mul": {
+          "value": 1067195062.9129591,
+          "d": "1067195062.9129591",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.insight",
+              "op": "mul",
+              "value": 7730.788482213931,
+              "d": "7730.788482213931"
+            },
+            {
+              "source": "u.thunder",
+              "op": "mul",
+              "value": 37.85679551275805,
+              "d": "37.85679551275805"
+            },
+            {
+              "source": "s.insight",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "c.insight",
+              "op": "mul",
+              "value": 5,
+              "d": "5"
+            },
+            {
+              "source": "t.single",
+              "op": "mul",
+              "value": 1.8992185286978498,
+              "d": "1.8992185286978498"
+            },
+            {
+              "source": "milestone.u.insight",
+              "op": "mul",
+              "value": 127.99999999999999,
+              "d": "127.99999999999999"
+            }
+          ]
+        },
+        "condense.mul": {
+          "value": 55612660.508719616,
+          "d": "55612660.508719616",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.condense",
+              "op": "mul",
+              "value": 1771.6971894762535,
+              "d": "1771.6971894762535"
+            },
+            {
+              "source": "u.steam",
+              "op": "mul",
+              "value": 57.57545387546588,
+              "d": "57.57545387546588"
+            },
+            {
+              "source": "s.condense",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "s.ring",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "t.ten",
+              "op": "mul",
+              "value": 2.8395242175908963,
+              "d": "2.8395242175908963"
+            },
+            {
+              "source": "milestone.u.condense",
+              "op": "mul",
+              "value": 63.999999999999986,
+              "d": "63.999999999999986"
+            }
+          ]
+        },
+        "stardust.mul": {
+          "value": 599.8960147704787,
+          "d": "599.8960147704787",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.crown.dust",
+              "op": "mul",
+              "value": 32.00000000000001,
+              "d": "32.00000000000001"
+            },
+            {
+              "source": "s.echo",
+              "op": "mul",
+              "value": 1.5,
+              "d": "1.5"
+            },
+            {
+              "source": "s2.dust",
+              "op": "mul",
+              "value": 2,
+              "d": "2"
+            },
+            {
+              "source": "c.dust",
+              "op": "mul",
+              "value": 3,
+              "d": "3"
+            },
+            {
+              "source": "crown",
+              "op": "mul",
+              "value": 2.082972273508606,
+              "d": "2.082972273508606"
+            }
+          ]
+        },
+        "crown.mul": {
+          "value": 16,
+          "d": "16",
+          "base": 1,
+          "parts": [
+            {
+              "source": "u.crown.yield",
+              "op": "mul",
+              "value": 16,
+              "d": "16"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "earlyRewards": {
+    "interval": [
+      930,
+      990
+    ],
+    "stardustGained": "85954149",
+    "intervalResetCount": 0,
+    "allSecondChartCost": "746200",
+    "firstFiveCrownForceCost": "431"
+  },
+  "scope": "Fresh ordinary-labelled expert controller stopped at ward III. Frozen ablations preserve the exact paid state and routing; these rate ratios are not whole-chapter speed ratios. No game parameters or player saves are changed."
+}
