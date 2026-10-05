@@ -11,6 +11,7 @@ import { ruleDesc, ruleParams, statName } from '../kit/ruleText'
 import { useStudio } from './studioStore'
 import { bonusSourceName, gatedBonusRules } from './bonusInfo'
 import { designRates } from './metrics'
+import { amplifierCapacity } from '../../content/economy/nodes'
 
 function Sources({ parts }: { parts: StatResult['parts'] }) {
   const nf = useUI(s => s.settings.numberFormat)
@@ -38,14 +39,14 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const futureStars = R.stars.all().filter(s => !game.state.stars.includes(s.id) && s.mods?.some(m => stats.includes(m.stat) || conditions.includes(m.stat) || m.stat.startsWith('tune.')))
   const isRelevant = (id: string) => ['condense.mul', 'insight.mul', 'stardust.mul', 'crown.mul', 'seal.mul'].includes(id)
     ? a.kind === 'generator' && a.total > 0
-    : a.kind === 'amplifier' ? id === 'ampT.mul' : id === 'output.mul' || id === 'k' ? ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) : ELEMENTS.some(e => id === `${e}.mul` && a.output[e] > 0)
+    : a.kind === 'amplifier' ? id === 'ampT.mul' || id === 'output.mul' : id === 'output.mul' || id === 'k' ? ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) : ELEMENTS.some(e => id === `${e}.mul` && a.output[e] > 0)
   const renderStat = (id: string) => {
       const result = game.stats.result(id)
       const relevant = isRelevant(id)
       return <details className="an-bonus" key={id}>
         <summary><span>{ELEMENTS.some(e => id === `${e}.mul`) ? t('studio.bonuses.element', { name: `res.${id.slice(0, -4)}` }) : statName(id)}</span><span className="mono gold">{id === 'k' ? fmt(result.d, nf) : fmtMul(result.d, nf)}</span></summary>
         <p className="an-bonus-note"><GlossaryText>{t(trial ? 'studio.bonuses.trial.reserve' : relevant && !pending ? 'studio.bonuses.applies' : 'studio.bonuses.reserve')}</GlossaryText></p>
-        {id === 'output.mul' || id === 'k' ? <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.four')}</GlossaryText></p> : null}
+        {a.kind === 'generator' && (id === 'output.mul' || id === 'k') ? <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.four')}</GlossaryText></p> : null}
         <Sources parts={result.parts} />
       </details>
   }
@@ -153,7 +154,7 @@ export function InstanceBonuses() {
           {eligible && leyParts.filter(p => (p.mul[alias] ?? 1) > 1).map(p => <div key={p.rule.id}><span>{t(p.rule.nameKey)}</span><span className="mono">+{fmtPct(p.mul[alias] - 1)}</span></div>)}
           {eligible && named && named.bonus > 1 && <div><span>{t(named.nameKey)}</span><span className="mono">{fmtMul(named.bonus, nf)}</span></div>}
           {amp && <div><span>{t('studio.amp.m')}</span><span className="mono">{fmtMul(a.m, nf)}</span></div>}
-          {amp && <div><span>{t('studio.amp.T')}</span><span className="mono">{fmt(game.stats.getD('ampT.mul').mul(a.T), nf)}/s</span></div>}
+          {amp && <div><span>{t('studio.amp.T')}</span><span className="mono">{fmt(amplifierCapacity(env), nf)}/s</span></div>}
         </div>
         {!amp && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.ley.help')}</GlossaryText></p>}
         {layout && eligible && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.ley.sum')}</GlossaryText></p>}

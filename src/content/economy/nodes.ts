@@ -38,11 +38,17 @@ export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pic
   return out
 }
 
+/** Real per-second budget, shared by the solver and the design preview. */
+export function amplifierCapacity(env: Pick<NodeEnv, 'stats' | 'analysis'>): Decimal {
+  const a = env.analysis
+  return a?.kind === 'amplifier' ? env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).mul(a.T) : new Decimal(0)
+}
+
 export function amplifierTerms(env: NodeEnv): { m: number; T: FlowAmount } {
   const a = env.analysis
   if (!a || a.kind !== 'amplifier') return { m: 1, T: 0 }
   // T in flow units.
-  return { m: a.m, T: compact(env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).div(env.unit).mul(a.T)) }
+  return { m: a.m, T: compact(amplifierCapacity(env).div(env.unit)) }
 }
 
 defineNodeType({
@@ -74,7 +80,7 @@ defineNodeType({
     const { m, T } = amplifierTerms(env)
     const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, inF[e]), 0)
     const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(inF.aether) : inF.aether)
-    const capacity = env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).mul(a.T)
+    const capacity = amplifierCapacity(env)
     // One shared Decimal budget also works when the independent aether scale is
     // hundreds of orders below the four-element scale.
     const factor = raw.gt(0) ? compact(capacity.div(raw).min(1).mul(m - 1).add(1)) : 1
@@ -83,7 +89,8 @@ defineNodeType({
     const out = node.cfg?.separate === 1
       ? Object.fromEntries(ELEMENTS.map(e => [e, { ...zeroFlow(), [e]: amplified[e] }]))
       : { out: amplified }
-    return { out, produce: {}, info: { util: new Decimal(tot).div(new Decimal(T).max('1e-9')).min(1).toNumber(), m, T, in: tot, total: outTot } }
+    const util = capacity.gt(0) ? raw.div(capacity).clamp(0, 1).toNumber() : 0
+    return { out, produce: {}, info: { util, m, T, in: tot, total: outTot } }
   },
 })
 

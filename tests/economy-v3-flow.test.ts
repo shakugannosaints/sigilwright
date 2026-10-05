@@ -10,6 +10,24 @@ import { graduationHex } from '../src/content/testing/graduationPresets'
 import { generatorRates } from '../src/content/economy/nodes'
 import { Game } from '../src/core/economy/game'
 
+describe('amplifier throughput uses real units', () => {
+  it.each(['1', '1e30', '1e400'])('keeps capacity and utilisation consistent with flow unit %s', magnitude => {
+    const stats = new StatSheet(new Map(R.stats.all().map(s => [s.id, s])), [])
+    const getD = stats.getD.bind(stats)
+    stats.getD = id => id === 'output.mul' ? new Decimal(5) : id === 'ampT.mul' ? new Decimal(2) : getD(id)
+    const unit = new Decimal(magnitude)
+    const analysis = { ...analyze(graduationHex(1), defaultContext()), kind: 'amplifier' as const, m: 3, T: 1 }
+    for (const incoming of [0, 5, 20]) {
+      const result = R.nodes.must('sigil').solve({ id: 'amp', type: 'sigil', x: 0, y: 0 },
+        { in: { ...zeroFlow(), fire: new Decimal(incoming).div(unit) } },
+        { stats, analysis, k: 1, unit, aetherUnit: new Decimal(1), inv: new Decimal(1).div(unit).toNumber() })
+      expect(unit.mul(result.info.T).toNumber()).toBeCloseTo(10, 10)
+      expect(Number(result.info.util)).toBeCloseTo(Math.min(1, incoming / 10), 10)
+      expect(unit.mul(result.out.out.fire).toNumber()).toBeCloseTo(incoming + Math.min(incoming, 10) * 2, 10)
+    }
+  })
+})
+
 describe('extreme delivery keeps independent channel scales', () => {
   it.each(['ee1000', 'eee20'])('uses raw channels to retain small coefficients beside %s', magnitude => {
     const g = new Game(), stats = g.stats, getD = stats.getD.bind(stats)

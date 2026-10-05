@@ -1846,7 +1846,7 @@
  "studio.geometry.ampFactor": "增幅阵律合计",
  "studio.geometry.baseT": "基础吞吐",
  "studio.geometry.throughputFactor": "阵律吞吐合计",
- "studio.geometry.ampBreakdown.help": "几何增幅倍率 = 1 + 系数 × 权重 × 阵律合计 × 承载效率。吞吐 = 基础吞吐 × 阵律吞吐合计，再乘工坊吞吐倍率；铭文加成另列。",
+ "studio.geometry.ampBreakdown.help": "几何增幅倍率 = 1 + 系数 × 权重 × 阵律合计 × 承载效率。吞吐 = 基础吞吐 × 阵律吞吐合计 × 工坊吞吐倍率 × 全局产出倍率；铭文加成另列。",
  "studio.bonuses.resonance": "实际共鸣倍率",
  "studio.bonuses.resonanceBase": "共鸣读取的几何量",
  "studio.bonuses.conditions": "解析条件与强化来源",

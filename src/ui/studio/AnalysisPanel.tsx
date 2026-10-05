@@ -21,6 +21,7 @@ import type { ResonanceHint } from '../../core/sigil/resonance'
 import { GlobalBonuses } from './GlobalBonuses'
 import { designP } from '../../core/economy/game'
 import { useDocumentAnalysis } from './useDocumentAnalysis'
+import { amplifierCapacity } from '../../content/economy/nodes'
 
 const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
@@ -247,7 +248,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
               <div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
             </Tip>
             <Tip content={<TipBody title={t('studio.amp.T')} body={t('studio.amp.T.help')} />}>
-              <div className="an-sub mono">T {fmt(trial ? new Decimal(a.T) : game.stats.getD('ampT.mul').mul(a.T), nf, true)}/s</div>
+              <div className="an-sub mono">T {fmt(trial ? new Decimal(a.T) : amplifierCapacity({ stats: game.stats, analysis: a }), nf, true)}/s</div>
             </Tip>
           </div>
         )}

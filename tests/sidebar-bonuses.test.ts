@@ -9,7 +9,9 @@ import { serialize } from '../src/core/save/save'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc, type SigilAnalysis } from '../src/core/sigil/types'
 import { PreviewEngine, unpackPreview } from '../src/ui/studio/preview'
-import { fmtMul, fmtPct } from '../src/core/math/format'
+import { fmt, fmtMul, fmtPct } from '../src/core/math/format'
+import Decimal from 'break_eternity.js'
+import { amplifierCapacity } from '../src/content/economy/nodes'
 import { t } from '../src/i18n'
 
 // SSR reads Zustand's initial snapshot; these scenarios must render the current editor selection.
@@ -140,5 +142,35 @@ describe('editor contribution coverage', () => {
     expect(instances()).toContain(fmtMul(env.analysis!.m))
     expect(instances()).toContain(t('studio.bonuses.leyLens'))
     expect(env.analysis!.m).toBeCloseTo(g.analysisFor(did)!.m * 1.4)
+    const capacity = amplifierCapacity(env)
+    expect(capacity.div(g.stats.getD('ampT.mul').mul(env.analysis!.T)).toNumber()).toBeCloseTo(g.stats.getD('output.mul').toNumber())
+    expect(instances()).toContain(`${fmt(capacity)}/s`)
+    expect(local(g.analysisFor(did)!)).toContain(`T ${fmt(capacity, 'standard', true)}/s`)
+  })
+  it('renders the blueprint capacity and saturated gauge despite a huge element scale', async () => {
+    const { ReactFlowProvider } = await import('@xyflow/react')
+    const { SigilNode } = await import('../src/ui/blueprint/nodes')
+    const g = runtime.game
+    g.state.research.push('r.amplifier')
+    g.state.upgrades['u.slots'] = 1
+    g.invalidate()
+    const getD = g.stats.getD.bind(g.stats)
+    g.stats.getD = id => id === 'fire.mul' ? new Decimal('1e30') : getD(id)
+    const generator = g.createDesign('火源', triangle())
+    const design = g.createDesign('增幅', addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .6 }).doc)
+    const from = g.addNode('sigil', 0, 0, generator)!
+    const nodeId = g.addNode('sigil', 300, 0, design)!
+    expect(g.connect(from, 'fire', nodeId, 'in')).toBeTruthy()
+    const node = g.state.blueprint.nodes.find(n => n.id === nodeId)!
+    const capacity = amplifierCapacity(g.nodeEnv(node))
+    const flow = g.flow.nodes.get(nodeId)!
+    expect(g.unitD(flow.info.T).div(capacity).toNumber()).toBeCloseTo(1, 10)
+    expect(flow.info.util).toBe(1)
+    const markup = renderToStaticMarkup(createElement(ReactFlowProvider, null,
+      createElement(SigilNode, { id: nodeId, type: 'sigil', data: { nodeId }, selected: false,
+        dragging: false, draggable: true, selectable: true, deletable: true, isConnectable: true,
+        zIndex: 0, positionAbsoluteX: 300, positionAbsoluteY: 0 })))
+    expect(markup).toContain(`${fmt(capacity, 'standard', true)}/s`)
+    expect(markup).toContain('width:100%')
   })
 })
