@@ -9,7 +9,7 @@ import { graduationHex } from '../src/content/testing/graduationPresets'
 
 describe('projects, queues and legacy rights', () => {
   it('organizes all chapters into the specified real research and work milestones', () => {
-    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([5,6,7,9,9,9])
+    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([5,6,7,10,9,9])
     expect(R.projects.all().flatMap(p => p.goals).every(g => g.kind === 'album' || g.kind === 'milestone' || !!R.research.get(g.id) || !!R.upgrades.get(g.id))).toBe(true)
   })
   it('uses identical operation opportunities for coarse and fine queue advances', () => {

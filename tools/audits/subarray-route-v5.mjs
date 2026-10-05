@@ -1,8 +1,8 @@
 /** Bounded III–VI route and offline fixed-price worksheet.
  * node tools/audits/subarray-route-v5.mjs OUTPUT [--compile] [--extreme]
  *   [--strategy=ordinary|skilled|dense] [--purchases=adaptive|growth|target] [--deadline-ms=300000]
- *   [--start=PAID_WARD3_SAVE] [--funding-step=0.5]
- * Default entry is counterfactual. --start retains an actual III checkpoint.
+ *   [--start=PAID_WARD3_OR_4_SAVE] [--stop-ward=5] [--funding-step=0.5]
+ * Default entry is counterfactual. --start retains an actual III or IV checkpoint.
  * Compilation uses one ordinary entry fixture, never the live player's rate. */
 import { createServer } from 'vite'
 import Decimal from 'break_eternity.js'
@@ -16,11 +16,13 @@ const out = resolve(process.argv[2]), compile = process.argv.includes('--compile
 const option = (key, fallback) => process.argv.find(a => a.startsWith(`--${key}=`))?.slice(key.length + 3) ?? fallback
 const strategyName = option('strategy', 'legacy'), purchases = option('purchases', 'growth')
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
+const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
 const quoteScale = Number(option('quote-scale', 1))
 if (!['legacy', 'ordinary', 'skilled', 'dense'].includes(strategyName) || !['adaptive', 'growth', 'target'].includes(purchases)) throw Error('Unknown strategy or purchase policy')
 if (compile && strategyName !== 'ordinary') throw Error('Offline price compilation requires the public ordinary construction policy')
 if (!(fundingStep > 0) || !Number.isFinite(fundingStep)) throw Error('Funding step must be finite and positive')
 if (!(quoteScale > 0) || !Number.isFinite(quoteScale)) throw Error('Quote scale must be finite and positive')
+if (![0, 4, 5, 6].includes(stopWard)) throw Error('Stop ward must be 4, 5 or 6')
 mkdirSync(out, { recursive: true })
 if (!process.argv.includes('--child')) {
   const fd = openSync(join(out, 'run.log'), 'w'), start = performance.now(), deadline = Number(option('deadline-ms', 300000))
@@ -35,8 +37,8 @@ const server = await createServer({ configFile: false, cacheDir: join(out, '.vit
   server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
 const input = startFile || 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
 const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), input,
-  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, strategyName, purchases, fundingStep, costs: {}, events: [], checkpoints: [],
-  boundary: (startFile ? 'Continuation of the complete supplied III state, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
+  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, strategyName, purchases, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
+  boundary: (startFile ? 'Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
     'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
 sources.push('src/content/economy/amplifier-progression.ts')
@@ -77,8 +79,10 @@ try {
     for (const [id, value] of Object.entries(old.named)) if ((R.named.get(id)?.tier ?? 1) <= 2) s.named[id] = value
     for (const [id, value] of Object.entries(old.flags)) if (id.startsWith('curio.') || id === 'altar') s.flags[id] = value
   }
-  if (s.ward !== 3 || s.economyVersion !== ECONOMY_VERSION) throw Error('Expected a current chapter III entry')
+  if (![3, 4].includes(s.ward) || s.economyVersion !== ECONOMY_VERSION) throw Error('Expected a current chapter III or IV entry')
+  if (stopWard && stopWard <= s.ward) throw Error('Stop ward must follow the supplied entry')
   report.economyVersion = ECONOMY_VERSION
+  report.entryWard = s.ward
   report.startTime = s.life.playTime
   report.entry = { resources: { ...s.res }, prestige: { ...s.prestige }, life: { ...s.life }, upgrades: { ...s.upgrades }, research: [...s.research] }
   writeFileSync(join(out, 'entry.txt.gz'), gzipSync(serialize(s)))
@@ -379,6 +383,11 @@ try {
     }
     const req = g.wardRequirements(); if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`)
     sources(); checkpoint(`ward${s.ward}`)
+    if (s.ward === stopWard) {
+      report.termination = 'stage_stop'; report.completed = false
+      report.elapsed = now() - report.startTime; report.totalPlayTime = now()
+      flush(true); throw stageStop
+    }
   }
   ids.fire = startFile && baseIds.fire || save('普通炎核', fireStack(3))
   // The campaign stops just after the transition, which can also have ascended.
@@ -388,18 +397,20 @@ try {
     amplifier(); const started = now(); restore()
     emit({ kind: 'opening-recovery', seconds: now() - started, restored: g.recoveryInvestmentsReady(), ...summary() })
   }
-  configure('insight')
-  research('r.pent', 0)
-  ids.aether = save('普通玄核', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
-  research('r.sub', 0); sources(); checkpoint('just-sub')
-  research('r.amp.5', 0)
-  research('r.sub.structure', 30); sources(); research('r.amp.6', 20)
-  if (strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
-  research('r.sub.bandwidth', 25); sources()
-  if (!strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
-  research('r.sub.depth2', 35); sources()
-  research('r.ins2', 15); sources(); research('r.ins.free', 15); research('r.ins3', 15); sources(); research('r.symcap3', 15); sources(); checkpoint('chapter3-end')
-  reset('crown', 500); invest(); sources(); advance()
+  if (s.ward === 3) {
+    configure('insight')
+    research('r.pent', 0)
+    ids.aether = save('普通玄核', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
+    research('r.sub', 0); sources(); checkpoint('just-sub')
+    research('r.amp.5', 0)
+    research('r.sub.structure', 30); sources(); research('r.amp.6', 20)
+    if (strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
+    research('r.sub.bandwidth', 25); sources()
+    if (!strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
+    research('r.sub.depth2', 35); sources()
+    research('r.ins2', 15); sources(); research('r.ins.free', 15); research('r.ins3', 15); sources(); research('r.symcap3', 15); sources(); checkpoint('chapter3-end')
+    reset('crown', 500); invest(); sources(); advance()
+  } else { sources(); checkpoint('ward4') }
   research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20); research('r.amp.7', 20)
   sources(); checkpoint('first-unity-funding')
   reset('seal', g.upgradeCost('u.law.force'))
@@ -410,11 +421,11 @@ try {
   research('r.sub.follow', 30); sources()
   // Recover already learned material recipes through real one-time funding.
   if (!strategy) for (let p = 0; p < 5; p++) { wait('mana', g.rate('mana').mul(60).add(s.res.mana), 'rebuild'); invest(); reset('crown', 100); invest(); sources() }
-  research('r.sub.resonance', 45); sources()
+  research('r.sub.resonance', 45); sources(); research('r.amp.8', 20)
   research('r.sub.depth3', 50); sources(); g.checkUnlocks()
   research('r.ins4', 15); sources()
   for (const id of ['r.rose', 'r.cycloid', 'r.spiral']) { research(id, 15); sources() }
-  research('r.sub.cycle', 20); sources(); research('r.amp.8', 20); advance()
+  research('r.sub.cycle', 20); sources(); advance()
   research('r.ley', 12); leyMode = true; research('r.amp.9', 20); research('r.ley2', 15); sources(); research('r.amp.10', 20)
   for (const id of ['rw.lines', 'rw.lens']) { fund({ seal: g.upgradeCost(id) }, id); if (!g.buyUpgrade(id)) throw Error(`Upgrade ${id}`) }
   sources(); configure('mana'); g.checkUnlocks(); research('r.sub.inscription', 45); sources(); research('r.sub.flux', 20); research('r.amp.11', 20)
@@ -447,5 +458,5 @@ try {
   report.ending = endingReached(s.album); report.elapsed = now() - report.startTime; report.totalPlayTime = now(); report.completed = true
   report.final = { album: s.album, resources: s.res, prestige: s.prestige, upgrades: s.upgrades, life: s.life }
   flush(true)
-} catch (e) { report.error = String(e?.stack ?? e); flush(true); console.error(report.error); process.exitCode = 1 }
+} catch (e) { if (e !== stageStop) { report.error = String(e?.stack ?? e); flush(true); console.error(report.error); process.exitCode = 1 } }
 finally { await server.close() }

@@ -128,6 +128,17 @@ describe('workshop progression and migration', () => {
     applyReset(g.state, g.stats, 'unity'); g.invalidate()
     expect(g.slotsMax()).toBe(slots + 1)
   })
+  it('lets the eighth stage fund chapter IV after resonance, before deep nesting or cycles', () => {
+    const g = new Game(); g.state.ward = 4; g.state.research.push('r.amp.7'); g.invalidate()
+    expect(g.researchReady('r.amp.8')).toBe(false)
+    g.state.research.push('r.sub.resonance'); g.invalidate()
+    g.state.res.insight = new Decimal(g.researchCost('r.amp.8').insight!)
+    expect(g.research('r.amp.8')).toBe(true)
+    expect(g.stats.get('amp.chain')).toBe(8)
+    expect(g.hasResearch('r.sub.depth3')).toBe(false)
+    expect(g.hasResearch('r.sub.cycle')).toBe(false)
+    expect(g.state.res.insight.eq(0)).toBe(true)
+  })
   it('separates first chart investment from rapid restoration and honors cheaper old receipts', () => {
     const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub'); g.invalidate()
     const price = g.starCost('s3.aether')
