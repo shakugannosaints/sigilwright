@@ -1,0 +1,980 @@
+{
+  "checkpoints": [
+    {
+      "folder": "ordinary-final",
+      "name": "ordinary-ward3-entry",
+      "firstProduceMs": 158.28230000000008,
+      "rates": {
+        "mana": "6.46135242302564e41",
+        "insight": "0",
+        "fire": "7.48494653340167e39",
+        "earth": "0",
+        "water": "1.0919665524262174e37",
+        "wind": "0",
+        "steam": "1.0919665524262174e37",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "maximumRelativeError": "1.643130076445207e-14",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d2",
+          "P": 20439.576818235586
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "just-unlocked-sub",
+      "firstProduceMs": 4.95679999999993,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0.55351296"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d196",
+          "P": 0.55351296
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "just-sub-optimized",
+      "firstProduceMs": 89.13490000000002,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.352633242980446e28"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d200",
+          "P": 1013.3999798052542
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "r-sub-depth2",
+      "firstProduceMs": 69.82470000000012,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "6.165630638981074e38"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d212",
+          "P": 106.19345833202068
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        },
+        {
+          "id": "d213",
+          "P": 1016.8560000000001
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "r-sub-depth3",
+      "firstProduceMs": 81.8931,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.8352580339851845e43"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d221",
+          "P": 115.16371193476364
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "ward4-entry",
+      "firstProduceMs": 19.769900000000007,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.8352580339851383e44"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d221",
+          "P": 115.16371193476364
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        },
+        {
+          "id": "d222",
+          "P": 1058.9328
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "ward4-complete",
+      "firstProduceMs": 358.73029999999994,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.1554318589756263e57"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d266",
+          "P": 205.33381150070386
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "ward5-entry",
+      "firstProduceMs": 41.746799999999894,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.1554318589756263e58"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d266",
+          "P": 205.33381150070386
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        },
+        {
+          "id": "d267",
+          "P": 1311.3936
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "ward5-completed-ley",
+      "firstProduceMs": 1745.8659000000002,
+      "rates": {
+        "mana": "1.2109138257842718e204",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "maximumRelativeError": "6.55031584528801e-14",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d287",
+          "P": 1722.5818053355254
+        },
+        {
+          "id": "d287",
+          "P": 1722.5818053355254
+        },
+        {
+          "id": "d287",
+          "P": 1722.5818053355254
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "ward6-entry",
+      "firstProduceMs": 89.67789999999968,
+      "rates": {
+        "mana": "1.2109138257842718e264",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d287",
+          "P": 1722.5818053355254
+        },
+        {
+          "id": "d287",
+          "P": 1722.5818053355254
+        },
+        {
+          "id": "d287",
+          "P": 1722.5818053355254
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "ending-before-extra-design-search",
+      "firstProduceMs": 105.9922000000006,
+      "rates": {
+        "mana": "1.5818822223206404e280",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "maximumRelativeError": "1.3078427230082605e-13",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": true,
+      "activeDrawings": [
+        {
+          "id": "d287",
+          "P": 4474.657732162975
+        },
+        {
+          "id": "d287",
+          "P": 4474.657732162975
+        },
+        {
+          "id": "d287",
+          "P": 4474.657732162975
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        },
+        {
+          "id": "d295",
+          "P": 1984.6224
+        }
+      ]
+    },
+    {
+      "folder": "ordinary-final",
+      "name": "final",
+      "firstProduceMs": 21250.2089,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.2439821092061494e94"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": true,
+      "activeDrawings": [
+        {
+          "id": "d325",
+          "P": 620.2174451589083
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        },
+        {
+          "id": "d326",
+          "P": 44850.49560614379
+        }
+      ]
+    },
+    {
+      "folder": "dense-final",
+      "name": "ordinary-ward3-entry",
+      "firstProduceMs": 5.138200000001234,
+      "rates": {
+        "mana": "6.46135242302564e41",
+        "insight": "0",
+        "fire": "7.48494653340167e39",
+        "earth": "0",
+        "water": "1.0919665524262174e37",
+        "wind": "0",
+        "steam": "1.0919665524262174e37",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0"
+      },
+      "maximumRelativeError": "1.643130076445207e-14",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d37",
+          "P": 2334.9680639999997
+        },
+        {
+          "id": "d2",
+          "P": 20439.576818235586
+        }
+      ]
+    },
+    {
+      "folder": "dense-final",
+      "name": "just-unlocked-sub",
+      "firstProduceMs": 1.1373999999923399,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "0.55351296"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d196",
+          "P": 0.55351296
+        }
+      ]
+    },
+    {
+      "folder": "dense-final",
+      "name": "just-sub-optimized",
+      "firstProduceMs": 151.07360000000335,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.0574447811448895e29"
+      },
+      "maximumRelativeError": "0",
+      "saveIdempotent": true,
+      "readPreservedState": true,
+      "ending": false,
+      "activeDrawings": [
+        {
+          "id": "d200",
+          "P": 170.0260861447049
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        },
+        {
+          "id": "d201",
+          "P": 671.4
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "filename": "毕业前十层-验证构筑.txt",
+      "designs": 23,
+      "roots": 3,
+      "verifiedRemapping": true,
+      "sha256": "ac69454a3a8700be8cfd7523e60dc940c4c7177f38850b7b3e8eaa6cb099a934"
+    },
+    {
+      "filename": "刚解锁子阵-极限构筑.txt",
+      "designs": 5,
+      "roots": 3,
+      "verifiedRemapping": true,
+      "sha256": "af03f90d47415d527409d2feccca999a9d1b2f6be503c5cf82c94118c906b6d4"
+    }
+  ],
+  "node": "v24.15.0",
+  "benchmarkBoundary": "First produce on a new Game; this process may already hold geometry caches. Not a browser frame-time measurement.",
+  "affine": {
+    "sha256": "c0f2aa312b266c8222a9eb74c6073b21ae3a392b3f0519c20fcbf5461502e362",
+    "verifiedStages": 5
+  },
+  "sourceHashes": {
+    "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+    "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/economy/balance.ts": "ba40cc36b74d9f8c4d7f3828fd22fcf36cda0504c2838036593364e8c6105cd7",
+    "src/content/economy/chapter2.ts": "7a7e791f314d613c4b7c066816b9e97b5c8d758654353728a36fc711d2277d50",
+    "src/content/economy/chapter3.ts": "7fc68a520270bb48ea19a7aba3e7089e8cea05a09b65e1ea1f1e0cbf87e98d14",
+    "src/content/economy/chapter4.ts": "fab783190838dea32c391442c6f970bb1e1650655085b2af188c1ae66f9b5623",
+    "src/content/economy/chapter5.ts": "5a41e650c23fa8b7413084dc6395c6d48a423e6e9ac9c1775513e3e53581d51b",
+    "src/content/economy/chapter6.ts": "0f00c2d79eb41269cb1d5c128d3e4addb83beeb58a826e2b9d2c32fbef4a66bb",
+    "src/content/economy/meta.ts": "ee0e7b2a7ef177a4c9ec6afd19c2dd7d14403e598e7c1b5462347d973b9c6041",
+    "src/content/economy/nodes.ts": "cb59801129158818f39daceee9dd01743f07946d78500cfc8a2e44804305be7b",
+    "src/content/economy/pricing.ts": "4b27aaeb68ab8a683859fdf01b85d671cfd8e4c04adc6e7cc9d4af7b421e7f6c",
+    "src/content/economy/progression.ts": "023df7d0e5cc34a31a2e267575e8470f702283a4043278283caf8172d56d9bc6",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/projects.ts": "94132b23c3cd0496919225ac224298d2d137860a7e20edb2b07908868656557c",
+    "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+    "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+    "src/content/economy/sub-progression.ts": "d7a5c3131e19a812b5233dd3ab6e76f92b5deed6f6acca3fb6b0818e68d2af59",
+    "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+    "src/content/guide.ts": "5c6870c472aa2317de71076c32f8f50c9e7a15415b028b7ba12e9fea5e8b6c80",
+    "src/content/index.ts": "4fcef19804cb508e23650f0fabf534df253b28b8ff52000f868ce61ee7355f5b",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "60eafad9ab3fd0571ab31b48f4866d7d4eae4eb2c6693bae74af05cee221ec70",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "2951a758c88fd7329d2efa7a6cf59a7d295363b87e84a9ccbdceb98beaf9fd92",
+    "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "adb7a2d7725a50ec3c920ee6af647269f77c11a6b2d6ac603ddb205dd1cf2bc1",
+    "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+    "src/content/rules/chapter2.ts": "35a90056c57d3970e1246db288cfdfa942230880b1986fcd40e5c2fe162a7480",
+    "src/content/rules/chapter3.ts": "f8c31e19467461970ff1ef206b9010b2ce3207aa3e9cc5b64caddc15a07aa80f",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "7ded7d981a9f04b2d34214dda3c3fdb4419344b8b0451051a3f93c5b8dd27ad0",
+    "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+    "src/content/rules/global.ts": "db9dcd95e5326027f289e503aa672e1625bef56219460944c61b8163b1fff9fc",
+    "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/testing/albumPresets.ts": "de7132e6c7f2ab84a983b7937c5d6c9690abe032b41652fec0b1876c387a4d32",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+    "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+    "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+    "src/core/economy/game.ts": "39c3964fd50b32ff70184956f759c5050bc8653db474007da3d9609275837bab",
+    "src/core/economy/goals.ts": "80cec12a373521a6f3d4019e7bc2209d4dd1f645b52935ec99041df581c72867",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/reset.ts": "7a0abc7596b3a8763da94056a2c7cf2ff8d41a6abf2dbc19c9d57839a08eccf8",
+    "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/state.ts": "2c65b62edd5d5aa4bd2626cf9808c7524f9ce3b8a21df9c20f7993867a0a87be",
+    "src/core/economy/supply.ts": "42ec8bebfa2cb0d14e3d9aa4af3fb7a6b76742a763c9d89ba290c8627d5e414a",
+    "src/core/economy/types.ts": "183e025ee897c62709c7b4b0e6bbf0c082b3f497b2219bfae3ab023a91e60adc",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "c34348ea03a2971a1dced5b1c3f49e8225ff5721c794eb716186c97f993ba630",
+    "src/core/geometry/facts.ts": "af542ddf072eda61943d5debb47c4d5b635af08e9097f8e54fa8d51d29296f12",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/core/graph/types.ts": "3d24de6b6733d62f8d43f2a816bd9523c20737d2e22c11125d558be1a20efdc4",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "909053093842f6dca2e1b9023573c9f775893d0f6f46ecb428d4efb79c5df569",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "5183c871c659ad6edf2936f16b2890a23d66dbc7a3dd6ad25a7b7d205524c72e",
+    "src/core/save/designPackage.ts": "a1c5452d1953a13c8fecb62cc1ee50b296aae41335985c0d0bdde96f85aafc0b",
+    "src/core/save/indexed.ts": "0d6d9f83eb50a3c0994de6e325f887af2a95461d16d3a0371d38226766fc4e33",
+    "src/core/save/parts.ts": "b1dd20f9576619cc27b3d5656fa78789630c16329c2f54968e2bd90aec4c4989",
+    "src/core/save/save.ts": "997a9b73f115bdae0df893e9ac1f732179fde70def7b7923682d746e03a69cf5",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "f01e5d01a6989a5a93a62b3df6b8323739299975e248b1686b6e643c1c6a65d3",
+    "src/core/sigil/defs.ts": "04c37ab793709e5b64675f68f98da61d810aa4ee9573152f0070928bc95e9791",
+    "src/core/sigil/economy.ts": "1c78f9c686ca5134fe302ae26f192ea5b4bc220ebf6ddf643e78ee19cd0ad2ec",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/inscription-settle.ts": "52eccf5aa45d9dbbf33f7049017a76e6a8e758198255df0fcedbb91229cc9bd3",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "58f85f66d0ce86edb2329c4d6c79da7a72d3b7233ea6f8156d7975369c29c546",
+    "src/core/sigil/ops.ts": "a78bcc53408539c4724f09f001f1ca48df1550cc165515a64a3907b72543c0ec",
+    "src/core/sigil/patterns.ts": "0c15c637e249eca6a85ad8f09649edfb88ce5b049a24c36209e068aca8a25c7e",
+    "src/core/sigil/resonance.ts": "00feea001ef50242bd74f0be7725e9686be4f887e9bb65c243fa2e192f008a6b",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/sigil/symmetry-geometry.ts": "3080e268bdcbada1eee95266fdb0ba37a5961a9497119f03ed9b942c0600b577",
+    "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/types.ts": "44d6360791544acec5b1237d724c9e72d8b728bbd43ccb72e90337634f5e07d3",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "tools/audits/subarray-extreme-v4.mjs": "abea56dde17fc17be30d1ca138b505e2ab2b8ba974fd880d1699cbebb1d9eaea",
+    "tools/audits/subarray-affine-v4.mjs": "eb01fd2a1c3269f2d305f0816786ad152b16cad113b4e3c3f1c405b100f5aa27",
+    "tools/audits/verify-subarray-v4.mjs": "1dcabee209647bfdc83cd771b128157696802fc2b5959ca204952e39507104b7",
+    "tools/audits/manual-economy-model.ts": "ecb5f56abcb40d529c5fa586acae2cd786bcdb2b258c5519c19784c9ad118aab",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb"
+  },
+  "passed": true
+}

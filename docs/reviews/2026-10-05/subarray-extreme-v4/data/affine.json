@@ -1,0 +1,487 @@
+{
+  "kind": "fixed-state-affine-subarray-audit",
+  "stages": [
+    {
+      "checkpoint": "just-sub-optimized",
+      "sha256": "bc7964b5e68f6c81f135262eb2f2a8dee8689bd1ca12b4d30684c4afa51d7cf9",
+      "chapter": 3,
+      "depth": 1,
+      "elements": {
+        "fire": {
+          "parameters": {
+            "copies": 96,
+            "rings": 1,
+            "ratio": 0.5,
+            "leads": 72,
+            "sym": 12,
+            "radius": 0.95
+          },
+          "first": "14010467611.199976",
+          "second": "14010467611.199976",
+          "A": "195231.68243475558",
+          "B": "2885.8872373054587",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "71763.2740269751",
+            "14010467611.199982"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "14010467611.199982",
+              "earth": "13072186.677507669",
+              "water": "8566374.999619016",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "0"
+            },
+            "deliveredElementNoLey": "3.090175098396151e62",
+            "count": 8
+          }
+        },
+        "aether": {
+          "parameters": {
+            "copies": 72,
+            "rings": 2,
+            "ratio": 0.5,
+            "leads": 30,
+            "sym": 5,
+            "radius": 0.95
+          },
+          "first": "622806679.1773813",
+          "second": "622806679.1773813",
+          "A": "47825.96767261804",
+          "B": "552.2182258642007",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "13022.342406586193",
+            "622806679.1773801"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "0",
+              "earth": "0",
+              "water": "0",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "622806679.1773801"
+            },
+            "deliveredElementNoLey": "2.0574447811448726e29",
+            "count": 8
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "r-sub-depth3",
+      "sha256": "22bf1b5b259168f8bf5a52ab9b079feff80aece5e5a4c38497f169ca6e2ba9ae",
+      "chapter": 3,
+      "depth": 3,
+      "elements": {
+        "fire": {
+          "parameters": {
+            "copies": 96,
+            "rings": 1,
+            "ratio": 0.5,
+            "leads": 72,
+            "sym": 12,
+            "radius": 0.95
+          },
+          "first": "76908308566.84393",
+          "second": "5.135227035088102e16",
+          "A": "667707.7068499461",
+          "B": "5035.694538944731",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "115182.59073866408",
+            "76908308566.84377",
+            "5.135227035088017e16",
+            "3.4288306677524765e22"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "3.4288306677524765e22",
+              "earth": "4.820602847017136e18",
+              "water": "3.1590064586763513e18",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "0"
+            },
+            "deliveredElementNoLey": "1.3414826290976332e90",
+            "count": 9
+          }
+        },
+        "aether": {
+          "parameters": {
+            "copies": 72,
+            "rings": 2,
+            "ratio": 0.5,
+            "leads": 30,
+            "sym": 5,
+            "radius": 0.95
+          },
+          "first": "3498688954.27796",
+          "second": "585648231893251.8",
+          "A": "167390.76824082315",
+          "B": "986.10327600329",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "20901.319737903155",
+            "3498688954.277965",
+            "585648231893256.9",
+            "9.803210745549208e19"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "0",
+              "earth": "0",
+              "water": "0",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "9.803210745549208e19"
+            },
+            "deliveredElementNoLey": "1.374115835287713e47",
+            "count": 9
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "ward4-complete",
+      "sha256": "bed4a99e05e25006995c4d8b711fe81595e8c8fd33bb17278201cfa766abb6b6",
+      "chapter": 4,
+      "depth": 5,
+      "elements": {
+        "fire": {
+          "parameters": {
+            "copies": 96,
+            "rings": 1,
+            "ratio": 0.5,
+            "leads": 72,
+            "sym": 12,
+            "radius": 0.95
+          },
+          "first": "185175717399.73096",
+          "second": "1.8648069431239997e17",
+          "A": "1007047.2356256153",
+          "B": "8847.271116842863",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "183879.86382527655",
+            "185175717399.73047",
+            "1.8648069431239844e17",
+            "1.8779486770484595e23",
+            "1.8911830238684295e29",
+            "1.904510636248791e35"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "1.904510636248791e35",
+              "earth": "8.558184454842296e29",
+              "water": "5.586550750646986e29",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "0"
+            },
+            "deliveredElementNoLey": "1.1155365936753205e137",
+            "count": 9
+          },
+          "cycles": {
+            "AB_A": "5.180339134499e25",
+            "self": "5.180339134499e25",
+            "referencesPerBody": 3,
+            "depth": 5,
+            "exactAliasAgreement": true,
+            "wallSeconds": 0.20861450000000015
+          }
+        },
+        "aether": {
+          "parameters": {
+            "copies": 72,
+            "rings": 2,
+            "ratio": 0.5,
+            "leads": 30,
+            "sym": 5,
+            "radius": 0.95
+          },
+          "first": "8945568364.897858",
+          "second": "2258410551948632.5",
+          "A": "252461.38197421143",
+          "B": "1737.586716286509",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "35433.40592275208",
+            "8945568364.897913",
+            "2258410551948651.5",
+            "5.701614490100989e20",
+            "1.4394374736550817e26",
+            "3.6340237386442875e31"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "0",
+              "earth": "0",
+              "water": "0",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "3.6340237386442875e31"
+            },
+            "deliveredElementNoLey": "2.9917099740767217e63",
+            "count": 9
+          },
+          "cycles": {
+            "AB_A": "1.0886860646310976e19",
+            "self": "1.0886860646310976e19",
+            "referencesPerBody": 2,
+            "depth": 5,
+            "exactAliasAgreement": true,
+            "wallSeconds": 0.049945600000000014
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "ward5-completed-ley",
+      "sha256": "c47eb17e28b96559123d763f7fae9e98cabc5fa3926cf54b9e7806f0abd3c2b4",
+      "chapter": 5,
+      "depth": 7,
+      "elements": {
+        "fire": {
+          "parameters": {
+            "copies": 96,
+            "rings": 1,
+            "ratio": 0.5,
+            "leads": 72,
+            "sym": 12,
+            "radius": 0.95
+          },
+          "first": "185175717399.73096",
+          "second": "1.8648069431239997e17",
+          "A": "1007047.2356256153",
+          "B": "8847.271116842863",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "183879.86382527655",
+            "185175717399.73047",
+            "1.8648069431239844e17",
+            "1.8779486770484595e23",
+            "1.8911830238684295e29",
+            "1.904510636248791e35",
+            "1.9179321714539392e41",
+            "1.9314482913801359e47"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "1.9314482913801359e47",
+              "earth": "1.481102870261627e41",
+              "water": "9.668237925117227e40",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "0"
+            },
+            "deliveredElementNoLey": "6.30417581165558e200",
+            "count": 9
+          },
+          "cycles": {
+            "AB_A": "3.5628326751232238e34",
+            "self": "3.5628326751232238e34",
+            "referencesPerBody": 3,
+            "depth": 7,
+            "exactAliasAgreement": true,
+            "wallSeconds": 0.14621859999999925
+          }
+        },
+        "aether": {
+          "parameters": {
+            "copies": 72,
+            "rings": 2,
+            "ratio": 0.5,
+            "leads": 30,
+            "sym": 5,
+            "radius": 0.95
+          },
+          "first": "8945568364.897858",
+          "second": "2258410551948632.5",
+          "A": "252461.38197421143",
+          "B": "1737.586716286509",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "35433.40592275208",
+            "8945568364.897913",
+            "2258410551948651.5",
+            "5.701614490100989e20",
+            "1.4394374736550817e26",
+            "3.6340237386442875e31",
+            "9.174506551852254e36",
+            "2.316208603012092e42"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "0",
+              "earth": "0",
+              "water": "0",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "2.316208603012092e42"
+            },
+            "deliveredElementNoLey": "7.924611179297449e76",
+            "count": 9
+          },
+          "cycles": {
+            "AB_A": "6.154285519285091e25",
+            "self": "6.154285519285091e25",
+            "referencesPerBody": 2,
+            "depth": 7,
+            "exactAliasAgreement": true,
+            "wallSeconds": 0.04398149999999987
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "final",
+      "sha256": "118a65c56fced1e6b2b9c1ae3548e27f0b0a09c0406c71f3509957dcab6897f8",
+      "chapter": 6,
+      "depth": 10,
+      "elements": {
+        "fire": {
+          "parameters": {
+            "copies": 96,
+            "rings": 1,
+            "ratio": 0.5,
+            "leads": 72,
+            "sym": 12,
+            "radius": 0.95
+          },
+          "first": "3994555954065.6055",
+          "second": "8.106423935317016e18",
+          "A": "2029367.976950301",
+          "B": "33874.578371542026",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "1968374.3734805416",
+            "3994555954065.6016",
+            "8.106423935316883e18",
+            "1.6450917141915582e25",
+            "3.3384964439266374e31",
+            "6.775037774467199e37",
+            "1.374904470213242e44",
+            "2.790187103216583e50",
+            "5.662316356967478e56",
+            "1.1490923490191731e63",
+            "2.331931215658079e69"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "2.331931215658079e69",
+              "earth": "6.933209536421307e62",
+              "water": "8.228756932925911e61",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "0"
+            },
+            "deliveredElementNoLey": "2.7146444668087466e298",
+            "count": 9
+          },
+          "cycles": {
+            "AB_A": "2.0030743328506e51",
+            "self": "2.0030743328506e51",
+            "referencesPerBody": 3,
+            "depth": 10,
+            "exactAliasAgreement": true,
+            "wallSeconds": 0.2067698999999993
+          }
+        },
+        "aether": {
+          "parameters": {
+            "copies": 72,
+            "rings": 2,
+            "ratio": 0.5,
+            "leads": 30,
+            "sym": 5,
+            "radius": 0.95
+          },
+          "first": "22559357254.751568",
+          "second": "8283164107244103",
+          "A": "367171.9904828809",
+          "B": "2527.092136890477",
+          "coefficientsStable": true,
+          "reproduced": true,
+          "levels": [
+            "61440.83784275264",
+            "22559357254.751537",
+            "8283164107244069",
+            "3.0413458527531687e21",
+            "1.1166970105022318e27",
+            "4.100198641123856e32",
+            "1.5054780964366443e38",
+            "5.527693892970193e43",
+            "2.0296143694619233e49",
+            "7.452175479479891e54",
+            "2.7362301042283392e60"
+          ],
+          "projected": {
+            "vector": {
+              "fire": "0",
+              "earth": "0",
+              "water": "0",
+              "wind": "0",
+              "steam": "0",
+              "magma": "0",
+              "thunder": "0",
+              "dust": "0",
+              "aether": "2.7362301042283392e60"
+            },
+            "deliveredElementNoLey": "2.8418813990186207e105",
+            "count": 9
+          },
+          "cycles": {
+            "AB_A": "8.271611079443332e35",
+            "self": "8.271611079443332e35",
+            "referencesPerBody": 2,
+            "depth": 10,
+            "exactAliasAgreement": true,
+            "wallSeconds": 0.08892209999999977
+          }
+        }
+      }
+    }
+  ],
+  "boundary": "Reached campaign checkpoints. Dense depth > 2 is an algebraic projection from matching local coefficients, not a fully evaluated deep drawing. Cycles use actual finite EconomicSigils evaluation. No currency, research, rules, time or chapter grants.",
+  "completed": true
+}

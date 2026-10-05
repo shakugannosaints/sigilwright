@@ -222,6 +222,9 @@ export function independentProduction(g: Game): Record<string, Decimal> {
       const count = Math.max(2, Math.min(3, n.cfg?.n ?? 2))
       const weights = Array.from({ length: count }, (_, i) => Math.max(0, n.cfg?.[`w${i + 1}`] ?? 1)), total = weights.reduce((x, y) => x + y, 0) || 1
       weights.forEach((w, i) => { output[`o${i + 1}`] = scaled(f, w / total) })
+    } else if (n.type === 'merger') {
+      if (n.cfg?.separate === 1) for (const e of ELEMENTS) { output[e] = zero(); output[e][e] = f[e] }
+      else output.out = f
     } else if (n.type === 'fusion') {
       const names = ['steam', 'magma', 'thunder', 'dust'], pairs = [['fire', 'water'], ['fire', 'earth'], ['wind', 'water'], ['earth', 'wind']]
       const i = Math.max(0, Math.min(3, n.cfg?.recipe ?? 0)), [a, b] = pairs[i], used = f[a].min(f[b]), x = { ...f }

@@ -1,0 +1,3 @@
+# Preserve the byte hashes of archived measurements and exported drawing packages.
+*.json -text
+*.txt -text

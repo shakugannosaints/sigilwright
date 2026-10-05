@@ -52,6 +52,32 @@ describe('independent hand-designed economy audit', () => {
     f.fire = f.aether = new Decimal(0)
     expect(amplify(g, f, a).multiplier.toNumber()).toBe(1)
   })
+  it.each([0, 1])('independently delivers merged sources with separate ports %s', separate => {
+    const g = load('ward3'), source = g.createDesign('merger audit source', fireStack(3))
+    const amp = g.createDesign('merger audit amplifier', circleAmp(48))
+    expect(g.research('r.merger')).toBe(true)
+    g.setBlueprint({
+      nodes: [
+        { id: 'a', type: 'sigil', design: source, cfg: { combined: 1 }, x: 0, y: 0 },
+        { id: 'b', type: 'sigil', design: source, cfg: { combined: 1 }, x: 0, y: 1 },
+        { id: 'merge', type: 'merger', cfg: { separate }, x: 1, y: 0 },
+        { id: 'amp', type: 'sigil', design: amp, x: 2, y: 0 },
+        { id: 'mana', type: 'condenser', x: 3, y: 0 },
+      ],
+      links: [
+        { id: 'a-m', from: 'a', fromPort: 'out', to: 'merge', toPort: 'in' },
+        { id: 'b-m', from: 'b', fromPort: 'out', to: 'merge', toPort: 'in' },
+        { id: 'm-a', from: 'merge', fromPort: separate ? 'fire' : 'out', to: 'amp', toPort: 'in' },
+        { id: 'a-c', from: 'amp', fromPort: 'out', to: 'mana', toPort: 'in' },
+      ],
+    })
+    const actual = g.produce, expected = independentProduction(g)
+    expect(actual.mana.gt(0)).toBe(true)
+    for (const id of new Set([...Object.keys(actual), ...Object.keys(expected)])) {
+      const a = actual[id] ?? new Decimal(0), b = expected[id] ?? new Decimal(0)
+      expect(a.sub(b).abs().div(a.abs().max(1)).toNumber(), id).toBeLessThan(1e-8)
+    }
+  })
   it('reuses fixed-benchmark imports within one evaluation and invalidates edited children',()=>{
     const g=load('before-ward4'), child=g.createDesign('benchmark child',fireStack(2)),did=Number(child.slice(1))
     const ctx=g.trialCtx({capacity:80} as Parameters<Game['trialCtx']>[0])
