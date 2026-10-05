@@ -273,6 +273,11 @@ function FamiliarOption({ option, labelKey }: { option: 'clockProtectAscend' | '
 const QTYS: BuyQty[] = [1, 10, 100, 'milestone', 'target', 'max']
 function AutomationTargets() {
   const options = game.state.automation
+  const upgradeLabel = (id: string) => {
+    const u = R.upgrades.must(id)
+    const status = game.upgradeMaxed(id) ? t('up.maxed') : !game.upgradeReady(id) ? t('auto.target.locked') : ''
+    return `${t(u.nameKey)}${status ? `（${status}）` : ''}`
+  }
   const reset = (layer: 'ascend' | 'unity') => {
     const key: keyof GameState['automation'] = layer === 'ascend' ? 'ascendTarget' : 'unityTarget'
     const gainKey = layer === 'ascend' ? 'ascendGain' : 'unityGain'
@@ -281,7 +286,8 @@ function AutomationTargets() {
     return <div className="up-auto-target" key={layer}>
       <label>{t(`auto.${layer}.target`)}<select value={options[key] as string} onChange={e => game.setAutomation({ [key]: e.target.value })}>
         <option value="">{t('auto.growth')}</option>
-        {R.upgrades.all().filter(u => u.currency === currency && u.visible(game.state) && !game.upgradeMaxed(u.id)).map(u => <option key={u.id} value={u.id}>{t(u.nameKey)}</option>)}
+        {R.upgrades.all().filter(u => u.currency === currency && (u.id === options[key] || game.upgradeReady(u.id))).map(u =>
+          <option key={u.id} value={u.id} disabled={!game.upgradeReady(u.id)}>{upgradeLabel(u.id)}</option>)}
         <option value="gain">{t('auto.gain')}</option>
       </select></label>
       {options[key] === 'gain' && <input aria-label={t('auto.gain')} type="text" value={String(options[gainKey])} onChange={e => { const v = new Decimal(e.target.value); if (v.gte(1) && v.isFinite()) game.setAutomation({ [gainKey]: v.toString() }) }} />}
@@ -292,8 +298,10 @@ function AutomationTargets() {
   return <div className="up-auto-targets">
     <label className="up-auto-target">{t('auto.protect')}<select value={options.target} onChange={e => game.setAutomation({ target: e.target.value })}>
       <option value="">{t('auto.protect.pinned')}</option>
-      {R.research.all().filter(r => game.researchReady(r.id)).map(r => <option key={r.id} value={r.id}>{t(r.nameKey)}</option>)}
-      {R.upgrades.all().filter(u => u.visible(game.state) && !game.upgradeMaxed(u.id)).map(u => <option key={u.id} value={u.id}>{t(u.nameKey)}</option>)}
+      {R.research.all().filter(r => r.id === options.target || game.researchReady(r.id)).map(r =>
+        <option key={r.id} value={r.id} disabled={!game.researchReady(r.id)}>{t(r.nameKey)}{!game.researchReady(r.id) ? `（${t(game.researchMaxed(r.id) ? 'codex.researched' : 'auto.target.locked')}）` : ''}</option>)}
+      {R.upgrades.all().filter(u => u.id === options.target || game.upgradeReady(u.id)).map(u =>
+        <option key={u.id} value={u.id} disabled={!game.upgradeReady(u.id)}>{upgradeLabel(u.id)}</option>)}
     </select></label>
     {reset('ascend')}{reset('unity')}
     <GoalQueue />

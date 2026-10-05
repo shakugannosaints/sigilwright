@@ -979,7 +979,7 @@ export class Game {
           if (this.canAfford(cost) || this.resetDelaysFundedGoal(layer, cost, this.goalFunding(cost).eta)) return true
         } else if (this.timeToAfford(cost) <= 900) return true
       }
-      if (u && !this.upgradeMaxed(selected) && !['crown', 'seal'].includes(u.currency)) return true
+      if (u && this.upgradeReady(selected) && !['crown', 'seal'].includes(u.currency)) return true
     }
     if (layer === 'reforge' && (this.canAdvanceWard() || this.state.automation.clockProtectAscend && this.automaticResetReady('ascend'))) return true
     // Ascension preserves the entire accumulated unity payout. Only a ready

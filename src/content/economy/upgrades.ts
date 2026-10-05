@@ -30,7 +30,7 @@ defineUpgrade({
 })
 defineUpgrade({
   id: 'u.slots', nameKey: 'up.slots', descKey: 'up.slots.desc', icon: 'slots', group: 'workshop', currency: 'mana', resetOn: 'never',
-  baseCost: U.slots.base, growth: U.slots.growth, max: U.slots.max, order: next(), visible: s => s.designOrder.length > 0,
+  baseCost: U.slots.base, growth: U.slots.growth, max: U.slots.max, order: next(), visible: s => (s.upgrades['u.slots'] ?? 0) > 0 || s.designOrder.length > 0,
   mods: L => (L ? m('slots', 'add', L, 'u.slots') : []),
   show: L => ({ cur: `+${L}`, next: `+${L + 1}` }),
 })
