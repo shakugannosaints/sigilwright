@@ -6,10 +6,11 @@ import { RELEASE_102 } from './release102'
 import { RELEASE_103 } from './release103'
 import { RELEASE_104 } from './release104'
 import { RELEASE_110 } from './release110'
+import { RELEASE_111 } from './release111'
 import './releaseNotes.css'
 
 // Latest first. Add future announcements here and keep the historical copy.
-const releases = [RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
+const releases = [RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
 
 export function ReleaseNotes() {
   const [page, setPage] = useState(0)

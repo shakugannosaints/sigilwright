@@ -1,5 +1,7 @@
 # 技术交接
 
+- 当前对外交付版本为 1.1.1（经济 v7／schema 10）。公告以 `ui/title/release111.ts` 为源，同步 `docs/releases/1.1.1.md`、`CHANGELOG.md`、首页版本和 `package.json`；保留历史翻页和三项醒目说明，其中重复研究提示更新为已替换。发布只写玩家可见变化，不写内部模拟时长或评估结论。部署继续使用从已提交 HEAD 导出的源码同步包，沿用已有运行资源，但本次必须附带更新的两份中文 WOFF2；范围与验证要求见 `SOURCE_PACKAGE.md`。
+
 - 性能边界提醒由 `core/performance.ts` 汇总实际计时，`ui/performanceMonitor.ts` 监测前台帧间隔；解算入口及工坊／阵图库 Worker、后台瓦片绘制提供耗时信号。10 秒内三次明显停顿，或单次严重停顿触发提醒；解算／帧间隔阈值为 250/1500 ms，后台绘制为 500/2000 ms。500 ms 内信号去重，确认后冷却 60 秒；隐藏页和恢复后 2 秒不计。弹窗必须确认，已有其他弹窗时排队；`settings.performanceWarnings` 持久化“不再提示”，显示设置可以重开。这里只提示风险，不限制图元、不暂停 Worker，也不能在主线程尚未恢复或页面已崩溃时显示。回归入口为 `tests/fixtures/performance-warning.html`。
 
 - 当前候选为经济 v7／schema 10，见 [串联能力与第二章重构](reviews/2026-10-06/amplifier-progression-v7/README.md)。II～VI 的重复课程与精研退为历史收据，第一章保留入门课程。II 改为星炉扩建、联合供给、复合构筑、冕晶整合四次永久能力；规则掌握直接补足 II 起的深化效果，旧收据继续提供原奖励，新增奖励抵扣已获部分。源阵传递、结构、共鸣、铭文与深度沿用 v6；当前研究、作品和串联费用在 BAL.v7，传递参数／律印价格在 BAL.v6，三层结算仍用 BAL.v5.prestige。

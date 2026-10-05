@@ -1,3 +1,3 @@
 // Build / credits facts shown on the title screen and in Settings → About.
-export const APP_VERSION = 'v1.1.0'
+export const APP_VERSION = 'v1.1.1'
 export const SPONSOR_URL = 'https://ifdian.net/a/sigilwright'
