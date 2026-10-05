@@ -105,6 +105,8 @@
 .is-mobile .studio-tools .tool { width: 40px; height: 40px; }
 .is-mobile .studio-tools .tool-sep { width: 1px; height: 22px; margin: 0 4px; }
 .is-mobile .studio-tools .tool-wrap { position: static; }
+.is-mobile .studio-tools.two-columns { grid-template-columns: none; grid-template-rows: repeat(2, 40px); grid-auto-flow: column; grid-auto-columns: max-content; }
+.is-mobile .studio-tools.two-columns > .tool-sep { grid-column: auto; grid-row: 1 / -1; height: auto; align-self: stretch; }
 .is-mobile .studio-tools .tool-pop { left: 50%; top: auto; bottom: calc(100% + 6px); transform: translateX(-50%); max-width: calc(100vw - 16px); flex-wrap: wrap; justify-content: center; }
 .is-mobile .studio-tools .tool-pop.sub-pick { flex-wrap: nowrap; justify-content: flex-start; }
 .is-mobile .studio-tools .tool-group-pop { align-items: center; }

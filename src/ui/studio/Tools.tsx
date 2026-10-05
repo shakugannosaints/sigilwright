@@ -20,6 +20,7 @@ import { numberFormat, useUI } from '../store'
 import { summariesFor } from '../blueprint/librarySummaries'
 import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 import { actionKey, editingText, runEditAction } from './actions'
+import { toolbarLayout } from './toolbarLayout'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
@@ -55,9 +56,6 @@ export function cycleToolVariant(direction: number) {
 }
 const SYM = [1, 2, 3, 4, 6, 8]
 
-const TOOL = 38, SEP = 9, PAD = 10
-/** Phone tool buttons are larger finger targets. */
-const TOOL_M = 44
 /** Last tool used in each group: the collapsed button shows it. */
 const lastInGroup: Record<string, string> = {}
 type Prim = NonNullable<ReturnType<typeof R.primitives.get>>
@@ -112,17 +110,17 @@ export function Toolbar() {
   const groups = GROUPS.map(g => ({ id: g.id, prims: g.members.map(unlocked).filter(Boolean) as Prim[] })).filter(g => g.prims.length)
   for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
-  // Adaptive layout: flat while everything fits; collapse the largest groups first.
-  const fixed = 2 + (symOn ? 1 : 0) + 2
-  const height = (slots: number) => PAD + slots * (mobile ? TOOL_M : TOOL) + 2 * SEP
-  const collapsed = new Set<string>()
-  let slots = fixed + groups.reduce((n, g) => n + g.prims.length, 0)
-  for (const g of [...groups].sort((a, b) => b.prims.length - a.prims.length)) {
-    if (height(slots) <= avail) break
-    if (g.prims.length < 2) continue
-    collapsed.add(g.id)
-    slots -= g.prims.length - 1
-  }
+  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 3 + (symOn ? 1 : 0), avail, mobile)
+  // Flyouts from either column open beyond the complete rail.
+  useLayoutEffect(() => {
+    const rail = ref.current
+    if (!rail || mobile || lanes === 1) return
+    const zoom = Number(getComputedStyle(rail).zoom) || 1
+    for (const popup of rail.querySelectorAll<HTMLElement>('.tool-pop')) {
+      const anchor = popup.parentElement!
+      popup.style.setProperty('--tool-pop-left', `${(rail.getBoundingClientRect().right - anchor.getBoundingClientRect().left) / zoom + 8}px`)
+    }
+  }, [pop, lanes, mobile, scale])
   const pick = (tool: string) => { st.setTool(tool); sfx('tap') }
   // Name + hotkey of the active tool, shown briefly beside its button after each change.
   const [now, setNow] = useState<{ top: number; n: number } | null>(null)
@@ -182,7 +180,7 @@ export function Toolbar() {
     )
   }
   return (
-    <div ref={ref} className="studio-tools panel" data-guide="toolbar" onPointerEnter={popDis.onPointerEnter} onPointerLeave={popDis.onPointerLeave}>
+    <div ref={ref} className={`studio-tools panel ${lanes === 2 ? 'two-columns' : ''}`} data-guide="toolbar" onPointerEnter={popDis.onPointerEnter} onPointerLeave={popDis.onPointerLeave}>
       {now && !pop && (
         <div key={now.n} className="tool-now" style={{ top: now.top }}>
           {nowPrim ? toolTip(nowPrim) : st.tool === 'rotate' ? t('studio.tool.rotate') : <>{t('studio.tool.select')} <span className="kbd">V</span></>}
