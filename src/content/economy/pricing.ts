@@ -39,28 +39,16 @@ for (const r of R.research.all()) {
   r.costCurves = curves
 }
 
-// New drawing methods enter through completed engineering work. Previously
-// purchased research remains effective; prerequisites govern new purchases only.
-// Basic elements arrive across chapter I; refinements then accompany chapter II
-// engineering rather than all appearing together at a chapter transition.
-for (const [id, chapter, course, level] of [
-  ['r.hex', 1, 1, 1], ['r.div6', 1, 1, 1],
-  ['r.segment', 1, 2, 1], ['r.symcap', 1, 2, 1], ['r.div12', 1, 2, 1],
-  ['r.ray', 1, 3, 1], ['r.star', 1, 3, 1], ['r.precision', 1, 3, 1],
-  ['r.div5', 2, 1, 8], ['r.d.interstice', 2, 1, 3], ['r.d.chamber', 2, 1, 16],
-  ['r.symcap2', 2, 2, 8], ['r.div7', 2, 2, 8], ['r.d.chain', 2, 2, 16],
-  ['r.div16', 2, 3, 8], ['r.junction2', 2, 4, 8], ['r.div10', 2, 4, 8],
-  ['r.d.concord', 2, 4, 16], ['r.div24', 2, 6, 8], ['r.d.confluence', 2, 6, 16],
-  ['r.d.pent', 3, 1, 3], ['r.ins', 3, 1, 12],
-  ['r.d.harmony', 3, 2, 3], ['r.symcap3', 3, 2, 12],
-  ['r.d.sub', 3, 3, 3], ['r.ins2', 3, 3, 24],
-  ['r.d.pentad', 3, 4, 3], ['r.ins.free', 3, 5, 12],
-  ['r.d.nest', 3, 6, 3], ['r.ins3', 3, 7, 12],
-  ['r.ins4', 4, 1, 12],
+// Basic drawing methods and drafting aids keep their native prerequisite chains
+// and prices: players need them to improve supply before expensive engineering.
+// Only chapter II production refinements accompany engineering grades.
+for (const [id, course, level] of [
+  ['r.d.interstice', 1, 3], ['r.d.chamber', 1, 16],
+  ['r.symcap2', 2, 8], ['r.d.chain', 2, 16],
+  ['r.junction2', 4, 8], ['r.d.concord', 4, 16], ['r.d.confluence', 6, 16],
 ] as const) {
-  if (chapter >= 3) continue
   const r = R.research.must(id)
-  r.requiresLevels = { ...r.requiresLevels, [`r.course.${chapter}.${course}`]: level }
+  r.requiresLevels = { ...r.requiresLevels, [`r.course.2.${course}`]: level }
 }
 // Late capabilities now have their own one-shot prerequisites. No retired
 // course levels may remain in purchase visibility or completion requirements.
