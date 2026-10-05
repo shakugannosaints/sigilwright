@@ -1,0 +1,746 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 16,
+  "viewport": [
+    1280,
+    720,
+    1
+  ],
+  "samples": [
+    {
+      "name": "small",
+      "baseline": {
+        "featuresMs": 5.119899999999689,
+        "coldMs": 20.428599999999733,
+        "warmMs": 1.736199999999826,
+        "active": 32,
+        "points": 291,
+        "curves": 32,
+        "total": 0,
+        "warmTotal": 0,
+        "profile": {
+          "core.tri": 0.042300000000068394,
+          "core.square": 0.004100000000107684,
+          "core.hex": 0.00279999999975189,
+          "core.spokes": 0.14350000000013097,
+          "core.pent": 0.032700000000204454,
+          "core.sub": 0.07659999999987122,
+          "core.itri": 0.042199999999411375,
+          "core.interstice": 0.17400000000043292,
+          "st.circum": 0.03670000000010987,
+          "st.incircle": 0.047000000000025466,
+          "st.echo": 0.045900000000074215,
+          "st.vesica": 0.20650000000023283,
+          "st.starglow": 0.2535999999995511,
+          "st.chamber": 0.06289999999989959,
+          "st.chain": 0.10590000000001965,
+          "st.harmony": 0.16830000000027212,
+          "st.pentad": 0.06590000000005602,
+          "st.nest": 0.07699999999977081,
+          "st.stream": 0.1952000000001135,
+          "st.width": 0.0884000000000924,
+          "st.petal": 0.09490000000005239,
+          "st.lock": 0.07029999999986103,
+          "st.growth": 0.13069999999970605,
+          "st.concur": 0.3265000000001237,
+          "st.coaxis": 0.12490000000025248,
+          "st.bindu": 0.04639999999972133,
+          "gl.rotation": 0.04749999999967258,
+          "gl.mirror": 0.030900000000201544,
+          "gl.junction": 0.16609999999991487,
+          "gl.lead": 0.04399999999986903,
+          "gl.concord": 0.03099999999994907,
+          "ld.anchor": 0.6765000000000327,
+          "ld.settle": 0.009900000000016007
+        }
+      },
+      "intersticeOriginal": {
+        "n": 3,
+        "medianMs": 0.09999999776482582,
+        "minMs": 0,
+        "maxMs": 0.30000000074505806
+      },
+      "intersticeFlatJs": {
+        "n": 3,
+        "medianMs": 0,
+        "minMs": 0,
+        "maxMs": 0
+      },
+      "intersticeWasm": {
+        "n": 3,
+        "medianMs": 0,
+        "minMs": 0,
+        "maxMs": 0
+      },
+      "coreCount": 0,
+      "outputEqual": true,
+      "csrComparison": {
+        "original": {
+          "n": 5,
+          "medianMs": 0,
+          "minMs": 0,
+          "maxMs": 0.09999999776482582
+        },
+        "flatCsr": {
+          "n": 5,
+          "medianMs": 0,
+          "minMs": 0,
+          "maxMs": 0.09999999776482582
+        },
+        "wasmCsr": {
+          "n": 5,
+          "medianMs": 0,
+          "minMs": 0,
+          "maxMs": 0.10000000149011612
+        }
+      },
+      "pathSerialization": {
+        "n": 7,
+        "medianMs": 0.09999999776482582,
+        "minMs": 0,
+        "maxMs": 0.20000000298023224
+      },
+      "projectionJs": {
+        "n": 7,
+        "medianMs": 0,
+        "minMs": 0,
+        "maxMs": 0.10000000149011612
+      },
+      "projectionWasm": {
+        "n": 7,
+        "medianMs": 0,
+        "minMs": 0,
+        "maxMs": 0.3999999985098839
+      },
+      "projectionEqual": true,
+      "pixelsEqual": true,
+      "renderJs": {
+        "n": 9,
+        "medianMs": 0.9000000022351742,
+        "minMs": 0.6999999992549419,
+        "maxMs": 1.2999999970197678
+      },
+      "renderWasm": {
+        "n": 9,
+        "medianMs": 0.6999999992549419,
+        "minMs": 0.5999999977648258,
+        "maxMs": 0.8999999985098839
+      },
+      "framesJs": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0,
+          "minMs": 0,
+          "maxMs": 0.20000000298023224
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.700000002980232,
+          "minMs": 0.30000000074505806,
+          "maxMs": 26.599999997764826
+        }
+      },
+      "framesWasm": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0,
+          "minMs": 0,
+          "maxMs": 0.20000000298023224
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.400000002235174,
+          "minMs": 8.600000001490116,
+          "maxMs": 26.799999997019768
+        }
+      },
+      "framesCachedCanvas": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.09999999776482582,
+          "minMs": 0,
+          "maxMs": 0.30000000074505806
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.699999999254942,
+          "minMs": 5.699999999254942,
+          "maxMs": 28
+        }
+      }
+    },
+    {
+      "name": "amplifier334",
+      "baseline": {
+        "featuresMs": 41.95040000000017,
+        "coldMs": 623.4220999999998,
+        "warmMs": 7.42890000000034,
+        "active": 328,
+        "points": 862,
+        "curves": 328,
+        "total": 0,
+        "warmTotal": 0,
+        "profile": {
+          "core.tri": 0.02889999999979409,
+          "core.square": 0.047599999999874854,
+          "core.hex": 0.017199999999775173,
+          "core.spokes": 0.03890000000001237,
+          "core.pent": 0.03230000000030486,
+          "core.sub": 0.03989999999976135,
+          "core.itri": 0.04580000000032669,
+          "core.interstice": 13.995500000000447,
+          "st.circum": 0.009999999999763531,
+          "st.incircle": 0.017400000000179716,
+          "st.echo": 0.004699999999957072,
+          "st.vesica": 2.1124000000004344,
+          "st.starglow": 0.46709999999984575,
+          "st.chamber": 0.030200000000604632,
+          "st.chain": 0.06830000000036307,
+          "st.harmony": 0.03099999999994907,
+          "st.pentad": 0.08140000000003056,
+          "st.nest": 0.0031000000003587047,
+          "st.stream": 0.07849999999962165,
+          "st.width": 0.016999999999825377,
+          "st.petal": 0.01779999999962456,
+          "st.lock": 0.04280000000017026,
+          "st.growth": 0.02140000000008513,
+          "st.concur": 0.7046000000000276,
+          "st.coaxis": 0.15120000000024447,
+          "st.bindu": 0.003800000000410364,
+          "gl.rotation": 0.12709999999970023,
+          "gl.mirror": 0.05400000000008731,
+          "gl.junction": 0.21649999999999636,
+          "gl.lead": 0.12550000000010186,
+          "gl.concord": 0.02129999999942811,
+          "ld.anchor": 8.711199999999735,
+          "ld.settle": 0.005999999999858119
+        }
+      },
+      "membershipEqual": true,
+      "membershipPairs": 14400,
+      "dedupPoints": 120,
+      "straightLines": 120,
+      "flatJsKernel": {
+        "n": 7,
+        "medianMs": 0.5,
+        "minMs": 0.3999999985098839,
+        "maxMs": 0.6999999992549419
+      },
+      "wasmResidentKernel": {
+        "n": 7,
+        "medianMs": 0.10000000149011612,
+        "minMs": 0,
+        "maxMs": 0.19999999925494194
+      },
+      "wasmTransferKernel": {
+        "n": 7,
+        "medianMs": 0.09999999776482582,
+        "minMs": 0.09999999776482582,
+        "maxMs": 0.20000000298023224
+      },
+      "pack": {
+        "n": 7,
+        "medianMs": 0.19999999925494194,
+        "minMs": 0,
+        "maxMs": 0.4000000022351742
+      },
+      "intersticeOriginal": {
+        "n": 3,
+        "medianMs": 2.5,
+        "minMs": 2.5,
+        "maxMs": 4.699999999254942
+      },
+      "intersticeFlatJs": {
+        "n": 3,
+        "medianMs": 3.399999998509884,
+        "minMs": 3.100000001490116,
+        "maxMs": 3.600000001490116
+      },
+      "intersticeWasm": {
+        "n": 3,
+        "medianMs": 4.100000001490116,
+        "minMs": 2.899999998509884,
+        "maxMs": 9.300000000745058
+      },
+      "coreCount": 0,
+      "outputEqual": true,
+      "csrComparison": {
+        "original": {
+          "n": 5,
+          "medianMs": 2.099999997764826,
+          "minMs": 1.699999999254942,
+          "maxMs": 2.600000001490116
+        },
+        "flatCsr": {
+          "n": 5,
+          "medianMs": 1.800000000745058,
+          "minMs": 1.300000000745058,
+          "maxMs": 2.599999997764826
+        },
+        "wasmCsr": {
+          "n": 5,
+          "medianMs": 1.9000000022351742,
+          "minMs": 1.2000000029802322,
+          "maxMs": 2.2000000029802322
+        }
+      },
+      "pathSerialization": {
+        "n": 7,
+        "medianMs": 0.30000000074505806,
+        "minMs": 0.19999999925494194,
+        "maxMs": 0.5
+      },
+      "projectionJs": {
+        "n": 7,
+        "medianMs": 0.19999999925494194,
+        "minMs": 0.09999999776482582,
+        "maxMs": 0.30000000074505806
+      },
+      "projectionWasm": {
+        "n": 7,
+        "medianMs": 0,
+        "minMs": 0,
+        "maxMs": 0.10000000149011612
+      },
+      "projectionEqual": true,
+      "pixelsEqual": true,
+      "renderJs": {
+        "n": 9,
+        "medianMs": 1.8999999985098839,
+        "minMs": 1.7000000029802322,
+        "maxMs": 2.399999998509884
+      },
+      "renderWasm": {
+        "n": 9,
+        "medianMs": 1.8999999985098839,
+        "minMs": 1.699999999254942,
+        "maxMs": 2.100000001490116
+      },
+      "framesJs": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.10000000149011612,
+          "minMs": 0,
+          "maxMs": 0.30000000074505806
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.200000002980232,
+          "minMs": 1.5999999977648258,
+          "maxMs": 19.600000001490116
+        }
+      },
+      "framesWasm": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.10000000149011612,
+          "minMs": 0,
+          "maxMs": 0.19999999925494194
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.600000001490116,
+          "minMs": 14.399999998509884,
+          "maxMs": 19
+        }
+      },
+      "framesCachedCanvas": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.19999999925494194,
+          "minMs": 0,
+          "maxMs": 0.5
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.800000000745058,
+          "minMs": 4.800000000745058,
+          "maxMs": 27
+        }
+      }
+    },
+    {
+      "name": "dense755",
+      "baseline": {
+        "featuresMs": 424.02790000000005,
+        "coldMs": 2881.3566,
+        "warmMs": 74.27379999999994,
+        "active": 576,
+        "points": 7970,
+        "curves": 2948,
+        "total": 2608328.8391426285,
+        "warmTotal": 2608328.8391426285,
+        "profile": {
+          "core.tri": 0.7596000000003187,
+          "core.square": 0.023200000000542786,
+          "core.hex": 0.01769999999942229,
+          "core.spokes": 0.03180000000065775,
+          "core.pent": 0.022800000000643195,
+          "core.sub": 0.0397000000002663,
+          "core.itri": 0.9140000000006694,
+          "core.interstice": 1038.7629000000006,
+          "st.circum": 4.3298999999988155,
+          "st.incircle": 1.4595999999992273,
+          "st.echo": 2.2929999999996653,
+          "st.vesica": 0.22820000000047003,
+          "st.starglow": 236.14759999999933,
+          "st.chamber": 2.7656999999999243,
+          "st.chain": 10.838600000000952,
+          "st.harmony": 22.447400000000926,
+          "st.pentad": 1.0715000000000146,
+          "st.nest": 0.011100000000624277,
+          "st.stream": 37.57749999999942,
+          "st.width": 2.1382000000003245,
+          "st.petal": 0.05680000000029395,
+          "st.lock": 3.1973000000007232,
+          "st.growth": 0.06400000000030559,
+          "st.concur": 11.587199999999939,
+          "st.coaxis": 3.42240000000038,
+          "st.bindu": 0.006099999999605643,
+          "gl.rotation": 0.06180000000040309,
+          "gl.mirror": 0.0026000000007115887,
+          "gl.junction": 2.7325999999993655,
+          "gl.lead": 0.12070000000039727,
+          "gl.concord": 0.041499999999359716,
+          "ld.anchor": 79.47029999999995,
+          "ld.settle": 0.0030999999999039574
+        }
+      },
+      "membershipEqual": true,
+      "membershipPairs": 7001412,
+      "dedupPoints": 6844,
+      "straightLines": 1023,
+      "flatJsKernel": {
+        "n": 7,
+        "medianMs": 80.39999999850988,
+        "minMs": 79.60000000149012,
+        "maxMs": 92
+      },
+      "wasmResidentKernel": {
+        "n": 7,
+        "medianMs": 49.19999999925494,
+        "minMs": 48,
+        "maxMs": 51.100000001490116
+      },
+      "wasmTransferKernel": {
+        "n": 7,
+        "medianMs": 50.80000000074506,
+        "minMs": 49.899999998509884,
+        "maxMs": 55.29999999701977
+      },
+      "pack": {
+        "n": 7,
+        "medianMs": 1.5999999977648258,
+        "minMs": 1.3999999985098839,
+        "maxMs": 1.800000000745058
+      },
+      "intersticeOriginal": {
+        "n": 3,
+        "medianMs": 626.7000000029802,
+        "minMs": 618.3999999985099,
+        "maxMs": 711.2999999970198
+      },
+      "intersticeFlatJs": {
+        "n": 3,
+        "medianMs": 748,
+        "minMs": 718.3999999985099,
+        "maxMs": 790.2000000029802
+      },
+      "intersticeWasm": {
+        "n": 3,
+        "medianMs": 675.6999999992549,
+        "minMs": 675.5,
+        "maxMs": 726.6999999992549
+      },
+      "coreCount": 2043,
+      "outputEqual": true,
+      "csrComparison": {
+        "original": {
+          "n": 5,
+          "medianMs": 614,
+          "minMs": 603.5999999977648,
+          "maxMs": 624.4000000022352
+        },
+        "flatCsr": {
+          "n": 5,
+          "medianMs": 690,
+          "minMs": 676.1999999992549,
+          "maxMs": 767.6000000014901
+        },
+        "wasmCsr": {
+          "n": 5,
+          "medianMs": 695.4000000022352,
+          "minMs": 674.0999999977648,
+          "maxMs": 769
+        }
+      },
+      "pathSerialization": {
+        "n": 7,
+        "medianMs": 1.1000000014901161,
+        "minMs": 1,
+        "maxMs": 1.7999999970197678
+      },
+      "projectionJs": {
+        "n": 7,
+        "medianMs": 3.7999999970197678,
+        "minMs": 1,
+        "maxMs": 5.5
+      },
+      "projectionWasm": {
+        "n": 7,
+        "medianMs": 0.5,
+        "minMs": 0.30000000074505806,
+        "maxMs": 0.8000000007450581
+      },
+      "projectionEqual": true,
+      "pixelsEqual": true,
+      "renderJs": {
+        "n": 9,
+        "medianMs": 2.199999999254942,
+        "minMs": 2.199999999254942,
+        "maxMs": 2.400000002235174
+      },
+      "renderWasm": {
+        "n": 9,
+        "medianMs": 2.300000000745058,
+        "minMs": 2.100000001490116,
+        "maxMs": 3.399999998509884
+      },
+      "framesJs": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.19999999925494194,
+          "minMs": 0.09999999776482582,
+          "maxMs": 0.4000000022351742
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.699999999254942,
+          "minMs": 2.5,
+          "maxMs": 16.899999998509884
+        }
+      },
+      "framesWasm": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.29999999701976776,
+          "minMs": 0.09999999776482582,
+          "maxMs": 0.4000000022351742
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.699999999254942,
+          "minMs": 15.599999997764826,
+          "maxMs": 17.600000001490116
+        }
+      },
+      "framesCachedCanvas": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.3999999985098839,
+          "minMs": 0.19999999925494194,
+          "maxMs": 0.6999999992549419
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.699999999254942,
+          "minMs": 16.5,
+          "maxMs": 16.899999998509884
+        }
+      }
+    },
+    {
+      "name": "yantra934",
+      "baseline": {
+        "featuresMs": 616.2690000000002,
+        "coldMs": 24858.9201,
+        "warmMs": 112.97439999999915,
+        "active": 934,
+        "points": 19701,
+        "curves": 6004,
+        "total": 14582980.40943274,
+        "warmTotal": 14582980.40943274,
+        "profile": {
+          "core.tri": 0.5182999999997264,
+          "core.square": 0.031500000000960426,
+          "core.hex": 0.02440000000206055,
+          "core.spokes": 0.2135999999991327,
+          "core.pent": 0.05370000000402797,
+          "core.sub": 0.016400000000430737,
+          "core.itri": 1.5462999999945168,
+          "core.interstice": 4644.6787,
+          "st.circum": 2.308899999996356,
+          "st.incircle": 1.6355000000003201,
+          "st.echo": 1.6418999999987136,
+          "st.vesica": 0.1867999999994936,
+          "st.starglow": 98.08929999999964,
+          "st.chamber": 2.6569000000017695,
+          "st.chain": 8.179799999998068,
+          "st.harmony": 16.634500000000116,
+          "st.pentad": 0.894800000005489,
+          "st.nest": 0.1323000000011234,
+          "st.stream": 47.65610000000015,
+          "st.width": 6.7941000000028,
+          "st.petal": 0.2492999999994936,
+          "st.lock": 12.091499999998632,
+          "st.growth": 0.3099999999976717,
+          "st.concur": 15.887900000001537,
+          "st.coaxis": 11.154399999999441,
+          "st.bindu": 0.13339999999880092,
+          "gl.rotation": 0.15600000000267755,
+          "gl.mirror": 0.0705999999991036,
+          "gl.junction": 6.8629000000000815,
+          "gl.lead": 0.19119999999384163,
+          "gl.concord": 0.08650000000125146,
+          "ld.anchor": 278.5175000000054,
+          "ld.settle": 0.052999999996245606
+        }
+      },
+      "membershipEqual": true,
+      "membershipPairs": 38275200,
+      "dedupPoints": 17720,
+      "straightLines": 2160,
+      "flatJsKernel": {
+        "n": 7,
+        "medianMs": 307.19999999925494,
+        "minMs": 305.5999999977648,
+        "maxMs": 312.6000000014901
+      },
+      "wasmResidentKernel": {
+        "n": 7,
+        "medianMs": 204.10000000149012,
+        "minMs": 203.30000000074506,
+        "maxMs": 207.80000000074506
+      },
+      "wasmTransferKernel": {
+        "n": 7,
+        "medianMs": 211.30000000074506,
+        "minMs": 208.89999999850988,
+        "maxMs": 214.19999999925494
+      },
+      "pack": {
+        "n": 7,
+        "medianMs": 2.599999997764826,
+        "minMs": 2.199999999254942,
+        "maxMs": 10
+      },
+      "intersticeOriginal": {
+        "n": 3,
+        "medianMs": 3256.400000002235,
+        "minMs": 3107.300000000745,
+        "maxMs": 3329.39999999851
+      },
+      "intersticeFlatJs": {
+        "n": 3,
+        "medianMs": 3516.699999999255,
+        "minMs": 3516,
+        "maxMs": 3531.699999999255
+      },
+      "intersticeWasm": {
+        "n": 3,
+        "medianMs": 3508.099999997765,
+        "minMs": 3402.699999999255,
+        "maxMs": 3544.60000000149
+      },
+      "coreCount": 588,
+      "outputEqual": true,
+      "csrComparison": {
+        "original": {
+          "n": 5,
+          "medianMs": 3215.5,
+          "minMs": 3187.699999999255,
+          "maxMs": 3289.89999999851
+        },
+        "flatCsr": {
+          "n": 5,
+          "medianMs": 3566.400000002235,
+          "minMs": 3489.5,
+          "maxMs": 3623.60000000149
+        },
+        "wasmCsr": {
+          "n": 5,
+          "medianMs": 3518.300000000745,
+          "minMs": 3451.5,
+          "maxMs": 3633.5
+        }
+      },
+      "pathSerialization": {
+        "n": 7,
+        "medianMs": 2,
+        "minMs": 1.800000000745058,
+        "maxMs": 2.800000000745058
+      },
+      "projectionJs": {
+        "n": 7,
+        "medianMs": 7.899999998509884,
+        "minMs": 2.100000001490116,
+        "maxMs": 8.300000000745058
+      },
+      "projectionWasm": {
+        "n": 7,
+        "medianMs": 0.8999999985098839,
+        "minMs": 0.7999999970197678,
+        "maxMs": 0.9000000022351742
+      },
+      "projectionEqual": true,
+      "pixelsEqual": true,
+      "renderJs": {
+        "n": 9,
+        "medianMs": 2.599999997764826,
+        "minMs": 2.2999999970197678,
+        "maxMs": 2.7000000029802322
+      },
+      "renderWasm": {
+        "n": 9,
+        "medianMs": 2.5,
+        "minMs": 2.300000000745058,
+        "maxMs": 2.800000000745058
+      },
+      "framesJs": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.5999999977648258,
+          "minMs": 0.19999999925494194,
+          "maxMs": 0.8000000007450581
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.699999999254942,
+          "minMs": 2.199999999254942,
+          "maxMs": 16.899999998509884
+        }
+      },
+      "framesWasm": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.5999999977648258,
+          "minMs": 0.5,
+          "maxMs": 1
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.699999999254942,
+          "minMs": 16.5,
+          "maxMs": 16.899999998509884
+        }
+      },
+      "framesCachedCanvas": {
+        "cpu": {
+          "n": 60,
+          "medianMs": 0.5,
+          "minMs": 0.3999999985098839,
+          "maxMs": 0.9000000022351742
+        },
+        "interval": {
+          "n": 59,
+          "medianMs": 16.699999999254942,
+          "minMs": 16.5,
+          "maxMs": 16.800000000745058
+        }
+      }
+    }
+  ],
+  "wasmInitMs": 0.5,
+  "wasmBytes": 20465,
+  "boundaryMasksEqual": true
+}

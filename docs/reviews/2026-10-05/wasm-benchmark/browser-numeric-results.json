@@ -1,0 +1,93 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 16,
+  "viewport": [
+    1280,
+    720,
+    1
+  ],
+  "samples": [
+    {
+      "name": "small",
+      "active": 32,
+      "js": {
+        "n": 5,
+        "medianMs": 0.09999999776482582,
+        "minMs": 0,
+        "maxMs": 0.3999999985098839
+      },
+      "wasm": {
+        "n": 5,
+        "medianMs": 0.09999999776482582,
+        "minMs": 0,
+        "maxMs": 0.3999999985098839
+      },
+      "coreCount": 0,
+      "maxNumericError": 0,
+      "wasmLinearMemoryBytes": 1114112,
+      "equivalent": true
+    },
+    {
+      "name": "amplifier334",
+      "active": 328,
+      "js": {
+        "n": 5,
+        "medianMs": 2.300000000745058,
+        "minMs": 1.9000000022351742,
+        "maxMs": 3.800000000745058
+      },
+      "wasm": {
+        "n": 5,
+        "medianMs": 4.099999997764826,
+        "minMs": 3.699999999254942,
+        "maxMs": 6.600000001490116
+      },
+      "coreCount": 0,
+      "maxNumericError": 0,
+      "wasmLinearMemoryBytes": 13303808,
+      "equivalent": true
+    },
+    {
+      "name": "dense755",
+      "active": 576,
+      "js": {
+        "n": 5,
+        "medianMs": 599.3999999985099,
+        "minMs": 538.6999999992549,
+        "maxMs": 674.5
+      },
+      "wasm": {
+        "n": 5,
+        "medianMs": 372.0999999977648,
+        "minMs": 340.5,
+        "maxMs": 428.80000000074506
+      },
+      "coreCount": 2043,
+      "maxNumericError": 0,
+      "wasmLinearMemoryBytes": 25362432,
+      "equivalent": true
+    },
+    {
+      "name": "yantra934",
+      "active": 934,
+      "js": {
+        "n": 5,
+        "medianMs": 3063.900000002235,
+        "minMs": 2948.2000000029802,
+        "maxMs": 3186.300000000745
+      },
+      "wasm": {
+        "n": 5,
+        "medianMs": 1485.1000000014901,
+        "minMs": 1457.1000000014901,
+        "maxMs": 1504.5
+      },
+      "coreCount": 588,
+      "maxNumericError": 0,
+      "wasmLinearMemoryBytes": 56360960,
+      "equivalent": true
+    }
+  ],
+  "wasmInitMs": 0.5999999977648258,
+  "wasmBytes": 36510
+}

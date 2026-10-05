@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-05",
+  "cpu": "AMD Ryzen 7 5800X (8 cores / 16 threads)",
+  "node": "24.15.0",
+  "rust": "1.91.1",
+  "context": {
+    "wardTier": 6,
+    "capacity": 1000000000,
+    "precision": 0.02,
+    "symCap": 32,
+    "junctionCap": 40,
+    "ruleState": "mastered",
+    "tune": "defaults"
+  },
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+  "viewport": [
+    1280,
+    720,
+    1
+  ],
+  "wasmBytes": 36510,
+  "hashes": {
+    "src/content/rules/chapter2.ts": "35a90056c57d3970e1246db288cfdfa942230880b1986fcd40e5c2fe162a7480",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/symmetry-geometry.ts": "c99a1ac4f72b63a702f6ca0b2225d1b4ab8de012cd3db6c91c4f171bbae68c22",
+    "src/ui/sigil/render.tsx": "7f2895fa701a6373a0dfb074836f0190f51abc6564f63bbfe757174f44675a99",
+    "tools/audits/wasm-bench/kernel.rs": "45ee8734754977e6a964231f379c1489e814e5c37af8986c32d0dcdb380a3f9e"
+  },
+  "validation": {
+    "checkedSummaries": 18,
+    "maxNumericError": 0,
+    "outputsExact": true,
+    "ownershipExact": true,
+    "browserPixelsEqual": true
+  },
+  "summaries": [
+    {
+      "name": "dense755",
+      "fullJs": {
+        "n": 3,
+        "medianMs": 2588.3139,
+        "minMs": 2370.1463999999996,
+        "maxMs": 2730.7755000000006
+      },
+      "fullWasm": {
+        "n": 3,
+        "medianMs": 2256.6903,
+        "minMs": 2090.8909999999996,
+        "maxMs": 2437.0848
+      },
+      "fullTimeReduction": 0.12812340883383577,
+      "fullSpeedup": 1.1469513118392896,
+      "intersticeJs": {
+        "n": 5,
+        "medianMs": 599.3999999985099,
+        "minMs": 538.6999999992549,
+        "maxMs": 674.5
+      },
+      "intersticeWasm": {
+        "n": 5,
+        "medianMs": 372.0999999977648,
+        "minMs": 340.5,
+        "maxMs": 428.80000000074506
+      },
+      "intersticeSpeedup": 1.6108572964313637,
+      "render": {
+        "name": "dense755",
+        "defaultCanvas": true,
+        "js": {
+          "n": 60,
+          "medianMs": 0.19999999925494194,
+          "minMs": 0.09999999776482582,
+          "maxMs": 0.5
+        },
+        "wasm": {
+          "n": 60,
+          "medianMs": 0.19999999925494194,
+          "minMs": 0.09999999776482582,
+          "maxMs": 0.4000000022351742
+        },
+        "interval": {
+          "n": 119,
+          "medianMs": 16.699999999254942,
+          "minMs": 16.399999998509884,
+          "maxMs": 16.899999998509884
+        },
+        "coordinatesEqual": true,
+        "pixelComparisonContext": "software Canvas (frame timing uses default Canvas)",
+        "pixelsEqual": true
+      }
+    },
+    {
+      "name": "yantra934",
+      "fullJs": {
+        "n": 3,
+        "medianMs": 23219.5217,
+        "minMs": 23192.7805,
+        "maxMs": 23423.0751
+      },
+      "fullWasm": {
+        "n": 3,
+        "medianMs": 21159.7403,
+        "minMs": 20891.9495,
+        "maxMs": 21213.5612
+      },
+      "fullTimeReduction": 0.08870903658622731,
+      "fullSpeedup": 1.0973443610742235,
+      "intersticeJs": {
+        "n": 5,
+        "medianMs": 3063.900000002235,
+        "minMs": 2948.2000000029802,
+        "maxMs": 3186.300000000745
+      },
+      "intersticeWasm": {
+        "n": 5,
+        "medianMs": 1485.1000000014901,
+        "minMs": 1457.1000000014901,
+        "maxMs": 1504.5
+      },
+      "intersticeSpeedup": 2.0630933943836514,
+      "render": {
+        "name": "yantra934",
+        "defaultCanvas": true,
+        "js": {
+          "n": 60,
+          "medianMs": 0.5999999977648258,
+          "minMs": 0.3999999985098839,
+          "maxMs": 0.8000000007450581
+        },
+        "wasm": {
+          "n": 60,
+          "medianMs": 0.5,
+          "minMs": 0.30000000074505806,
+          "maxMs": 0.7000000029802322
+        },
+        "interval": {
+          "n": 119,
+          "medianMs": 16.699999999254942,
+          "minMs": 16.300000000745058,
+          "maxMs": 17
+        },
+        "coordinatesEqual": true,
+        "pixelComparisonContext": "software Canvas (frame timing uses default Canvas)",
+        "pixelsEqual": true
+      }
+    }
+  ]
+}

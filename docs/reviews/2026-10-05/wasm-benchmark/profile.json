@@ -1,0 +1,187 @@
+{
+  "rules": {
+    "core.tri": 1,
+    "core.square": 0.0319999999992433,
+    "core.hex": 0.013100000000122236,
+    "core.spokes": 0.31160000000090804,
+    "core.pent": 0.10060000000157743,
+    "core.sub": 0.22750000000087311,
+    "core.itri": 1.2494999999980791,
+    "core.interstice": 5065.424799999997,
+    "st.circum": 1.1946000000025379,
+    "st.incircle": 0.9277000000001863,
+    "st.echo": 0.9320000000006985,
+    "st.vesica": 0.16609999999855063,
+    "st.starglow": 95.08439999999973,
+    "st.chamber": 1.1409999999996217,
+    "st.chain": 4.84599999999773,
+    "st.harmony": 12.605599999998958,
+    "st.pentad": 0.7598999999972875,
+    "st.nest": 0.0838000000003376,
+    "st.stream": 28.483400000000984,
+    "st.width": 4.429400000000896,
+    "st.petal": 0.18289999999979045,
+    "st.lock": 7.461800000000949,
+    "st.growth": 0.26009999999951106,
+    "st.concur": 8.659800000001269,
+    "st.coaxis": 7.7620999999999185,
+    "st.bindu": 0.15989999999874271,
+    "gl.rotation": 0.18900000000212458,
+    "gl.mirror": 0.11980000000039581,
+    "gl.junction": 4.1313999999983935,
+    "gl.lead": 0.17599999999947613,
+    "gl.concord": 0.08510000000023865,
+    "ld.anchor": 242.5126999999993,
+    "ld.settle": 0.020599999999831198
+  },
+  "named": {
+    "named.yantra": 12.896700000001147,
+    "named.seed": 0.1356999999989057,
+    "named.hexagram": 0.5872999999992317,
+    "named.flower": 0.06680000000051223,
+    "named.golden": 0.5607999999992899,
+    "named.reuleaux": 3.1504000000022643,
+    "named.trefoil": 0.11130000000048312,
+    "named.sequence": 0.07800000000133878,
+    "named.gauss": 98.12620000000243,
+    "named.c.twelve": 97.93920000000071,
+    "named.c.solar": 86.34950000000026,
+    "named.c.eight": 85.78570000000036,
+    "named.c.rings": 0.23619999999937136,
+    "named.c.trio": 0.09159999999974389,
+    "named.c.beads": 0.1915000000008149,
+    "named.c.medial": 0.6085999999995693,
+    "named.c.squared": 0.21840000000156579,
+    "named.c.cross": 0.16110000000116997,
+    "named.c.sun": 1.0341999999982363,
+    "named.c.wheel": 0.13460000000122818,
+    "named.c.hive": 0.2327000000004773,
+    "named.c.grid": 0.19759999999951106,
+    "named.c.pentacle": 0.16679999999905704,
+    "named.c.eye": 0.07849999999962165,
+    "named.c.moon": 0.05940000000191503,
+    "named.c.web": 21.331500000000233,
+    "named.c.cube": 0.6777000000001863,
+    "named.c.seven": 0.11029999999664142,
+    "named.c.eightfold": 0.18289999999979045,
+    "named.c.lotus": 0.07259999999951106,
+    "named.c.ten": 87.04260000000068,
+    "named.c.pent5": 0.5627999999996973,
+    "named.c.six": 0.1451999999990221,
+    "named.c.gemini": 0.08559999999852153,
+    "named.c.taiji": 0.45640000000275904,
+    "named.c.astroid": 0.06860000000233413,
+    "named.c.deltoid": 0.03139999999984866,
+    "named.c.triskele": 0.07980000000316068,
+    "named.c.clover": 0.055999999996856786,
+    "named.c.pentcusp": 0.016700000000128057,
+    "named.c.hexcusp": 0.01299999999901047,
+    "named.c.mandala": 0.08150000000023283,
+    "named.c.hourglass": 4.636500000000524,
+    "named.c.rhomb": 79.5051999999996,
+    "named.c.peak": 147.2547999999988
+  },
+  "totalMs": 25047.3469,
+  "top": [
+    {
+      "name": "assign",
+      "url": "file:///D:/games/sigilwright/src/core/sigil/symmetry-geometry.ts",
+      "hits": 2660
+    },
+    {
+      "name": "itemMatches",
+      "url": "",
+      "hits": 2033
+    },
+    {
+      "name": "findIntersticesUncached",
+      "url": "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+      "hits": 1629
+    },
+    {
+      "name": "radialExtent",
+      "url": "",
+      "hits": 1606
+    },
+    {
+      "name": "findXY",
+      "url": "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+      "hits": 952
+    },
+    {
+      "name": "same",
+      "url": "file:///D:/games/sigilwright/src/content/primitives/itri.ts",
+      "hits": 647
+    },
+    {
+      "name": "(garbage collector)",
+      "url": "",
+      "hits": 598
+    },
+    {
+      "name": "dist",
+      "url": "",
+      "hits": 565
+    },
+    {
+      "name": "within",
+      "url": "file:///D:/games/sigilwright/src/content/rules/chapter2.ts",
+      "hits": 442
+    },
+    {
+      "name": "must",
+      "url": "",
+      "hits": 333
+    },
+    {
+      "name": "covered",
+      "url": "",
+      "hits": 321
+    },
+    {
+      "name": "geom",
+      "url": "file:///D:/games/sigilwright/src/content/primitives/itri.ts",
+      "hits": 279
+    },
+    {
+      "name": "(program)",
+      "url": "",
+      "hits": 277
+    },
+    {
+      "name": "cycloidGeom",
+      "url": "file:///D:/games/sigilwright/src/content/primitives/curves.ts",
+      "hits": 238
+    },
+    {
+      "name": "physical",
+      "url": "",
+      "hits": 192
+    },
+    {
+      "name": "",
+      "url": "file:///D:/games/sigilwright/src/core/sigil/symmetry-geometry.ts",
+      "hits": 188
+    },
+    {
+      "name": "dist",
+      "url": "",
+      "hits": 165
+    },
+    {
+      "name": "same",
+      "url": "file:///D:/games/sigilwright/src/content/primitives/curves.ts",
+      "hits": 161
+    },
+    {
+      "name": "add",
+      "url": "file:///D:/games/sigilwright/src/core/geometry/intersect.ts",
+      "hits": 135
+    },
+    {
+      "name": "",
+      "url": "",
+      "hits": 93
+    }
+  ]
+}
