@@ -598,9 +598,15 @@ export class Game {
     return u.max !== undefined && (this.state.upgrades[id] ?? 0) >= u.max
   }
 
+  upgradeReady(id: string): boolean {
+    const u = R.upgrades.get(id)
+    return !!u && u.visible(this.state) && !this.upgradeMaxed(id) &&
+      (this.state.upgrades[id] ?? 0) < (u.levelCap?.(this.state) ?? Infinity)
+  }
+
   buyUpgrade(id: string, silent = false): boolean {
     const u = R.upgrades.get(id)
-    if (!u || !u.visible(this.state) || this.upgradeMaxed(id)) return false
+    if (!u || !this.upgradeReady(id)) return false
     const cost = { [u.currency]: this.upgradeCost(id) }
     if (!this.canAfford(cost) || this.automating && !this.canAutomatePurchase(cost, id)) return false
     this.pay(cost)
@@ -619,7 +625,7 @@ export class Game {
   upgradeBulk(id: string, n: number | 'max' | 'milestone', _chunk = 500): { k: number; cost: Decimal } {
     const u = R.upgrades.must(id)
     const L = this.state.upgrades[id] ?? 0
-    const room = u.max !== undefined ? Math.max(0, u.max - L) : Number.MAX_SAFE_INTEGER - L
+    const room = Math.max(0, Math.min(u.max ?? Number.MAX_SAFE_INTEGER, u.levelCap?.(this.state) ?? Number.MAX_SAFE_INTEGER) - L)
     const have = this.state.res[u.currency] ?? new Decimal(0)
     const price = (level: number) => this.upgradeCost(id, level)
     if (n === 'max') return affordableCount(price, L, have, room)
@@ -631,10 +637,11 @@ export class Game {
   buyUpgradeN(id: string, n: number): number {
     return this.actionBatch(() => {
       const u = R.upgrades.get(id)
-      if (!u || !u.visible(this.state) || n < 1) return 0
+      if (!u || !this.upgradeReady(id) || n < 1) return 0
       const level = this.state.upgrades[id] ?? 0
       const available = this.automating ? this.state.res[u.currency].sub(this.automaticCost({ [u.currency]: 0 }, id)[u.currency]) : this.state.res[u.currency]
-      const room = Math.max(0, Math.min(Math.floor(n), u.max === undefined ? Number.MAX_SAFE_INTEGER - level : u.max - level))
+      const room = Math.max(0, Math.min(Math.floor(n), (u.max ?? Number.MAX_SAFE_INTEGER) - level,
+        (u.levelCap?.(this.state) ?? Number.MAX_SAFE_INTEGER) - level))
       const p = affordableCount(l => this.upgradeCost(id, l), level, available, room)
       if (!p.k) return 0
       this.pay({ [u.currency]: p.cost })
@@ -654,7 +661,7 @@ export class Game {
         let best: string | null = null, bc: Decimal | null = null
         for (const id of ids) {
           const u = R.upgrades.get(id)
-          if (!u || u.max === undefined || !u.visible(this.state) || this.upgradeMaxed(id)) continue
+          if (!u || u.max === undefined || !this.upgradeReady(id)) continue
           const c = this.upgradeCost(id)
           if (!this.canAfford({ [u.currency]: c })) continue
           if (!bc || c.lt(bc)) { best = id; bc = c }
@@ -849,7 +856,7 @@ export class Game {
     if (!selected || selected === id) return out
     const r = R.research.get(selected), u = R.upgrades.get(selected)
     const reserve = r && this.researchReady(selected) ? this.researchCost(selected)
-      : u && u.visible(this.state) && !this.upgradeMaxed(selected) ? { [u.currency]: this.upgradeCost(selected) } : {}
+      : u && this.upgradeReady(selected) ? { [u.currency]: this.upgradeCost(selected) } : {}
     if (id && this.investmentHelpsGoal(id, out, reserve)) return out
     for (const key of Object.keys(out)) out[key] = out[key].add(reserve[key] ?? 0)
     return out

@@ -156,6 +156,9 @@ export interface UpgradeDef {
   /** Price growth steepens at fixed level bands, independent of earnings. */
   bands?: { every: number; factor: number }
   max?: number
+  /** Highest level currently unlocked by progression; independent of the final max. */
+  levelCap?(s: GameState): number
+  lockedKey?: string
   order: number
   visible(s: GameState): boolean
   mods(level: number): Modifier[]

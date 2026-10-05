@@ -70,5 +70,8 @@ for (const [id, course] of [['rw.lines', 'r.course.5.3'], ['rw.lens', 'r.course.
   u.visible = s => original(s) && ((s.upgrades[id] ?? 0) > 0 || (s.researchLv[course] ?? 0) >= R.research.must(course).levels! || !!s.flags['legacy.economy2'])
 }
 const depth = R.upgrades.must('a.depth'), depthVisible = depth.visible
-depth.visible = s => depthVisible(s) && (!!s.flags['legacy.economy2'] ||
-  (s.researchLv[`r.course.3.${(s.upgrades['a.depth'] ?? 0) > 0 ? 7 : 3}`] ?? 0) >= BAL.progression.courses[2].steps)
+depth.visible = s => depthVisible(s) && ((s.upgrades['a.depth'] ?? 0) > 0 || !!s.flags['legacy.economy2'] ||
+  (s.researchLv['r.course.3.3'] ?? 0) >= BAL.progression.courses[2].steps)
+depth.levelCap = s => !!s.flags['legacy.economy2'] ||
+  (s.researchLv['r.course.3.7'] ?? 0) >= BAL.progression.courses[2].steps ? 2 : 1
+depth.lockedKey = 'up.a.depth.locked'

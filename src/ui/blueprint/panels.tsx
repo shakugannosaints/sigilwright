@@ -187,6 +187,7 @@ function UpgradeRow({ id }: { id: string }) {
   const u = R.upgrades.must(id)
   const L = game.state.upgrades[id] ?? 0
   const maxed = game.upgradeMaxed(id)
+  const locked = !maxed && L >= (u.levelCap?.(game.state) ?? Infinity)
   const qty = useUI(s => s.settings.buyQty)
   const targetText = useUI(s => s.settings.buyLevel)
   const target = Number(targetText)
@@ -195,7 +196,7 @@ function UpgradeRow({ id }: { id: string }) {
   const invalidTarget = qty === 'target' && !validTarget
   const plan = qty === 1 ? null : game.upgradeBulk(id, qty === 'target' ? validTarget ? Math.max(0, target - L) : 0 : qty)
   const cost = plan && plan.k > 0 ? plan.cost : game.upgradeCost(id)
-  const afford = !targetReached && !invalidTarget && game.canAfford({ [u.currency]: cost })
+  const afford = game.upgradeReady(id) && !targetReached && !invalidTarget && game.canAfford({ [u.currency]: cost })
   const show = u.show(L)
   const after = targetReached || invalidTarget ? show.cur : plan && plan.k > 1 ? u.show(L + plan.k - 1).next : show.next
   const fam = R.familiars.all().find(f => f.upgrade === id && game.hasGrant(f.grant))
@@ -222,6 +223,7 @@ function UpgradeRow({ id }: { id: string }) {
           <div className="up-text">
             <span className="up-name">{t(u.nameKey)} <span className="up-lv mono">{L > 0 ? `Lv ${L}` : ''}</span></span>
             <span className="up-eff mono">{maxed ? tidyNums(show.cur, nf) : <>{tidyNums(show.cur, nf)} <span className="dim">→</span> {tidyNums(after, nf)}</>}</span>
+            {locked && u.lockedKey && <span className="dim">{t(u.lockedKey)}</span>}
           </div>
         </div>
       </Tip>
@@ -304,7 +306,7 @@ function BuyBar({ ids }: { ids: string[] }) {
   const setSettings = useUI(s => s.setSettings)
   const capped = ids.filter(id => {
     const u = R.upgrades.must(id)
-    return u.max !== undefined && !game.upgradeMaxed(id) && game.canAfford({ [u.currency]: game.upgradeCost(id) })
+    return u.max !== undefined && game.upgradeReady(id) && game.canAfford({ [u.currency]: game.upgradeCost(id) })
   })
   return (
     <div className="up-buybar">

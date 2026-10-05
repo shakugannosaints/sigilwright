@@ -25,7 +25,7 @@ export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
   } else if (goal.kind === 'upgrade') {
     const u = R.upgrades.get(goal.id)
     complete = !!u && (g.state.upgrades[goal.id] ?? 0) >= (goal.level ?? 1)
-    ready = !!u && !complete && u.visible(g.state) && !g.upgradeMaxed(goal.id)
+    ready = !!u && !complete && g.upgradeReady(goal.id)
     if (u && !complete) cost = { [u.currency]: g.upgradeCost(goal.id) }
   } else if (goal.kind === 'star') {
     complete = g.state.stars.includes(goal.id)
