@@ -1,5 +1,7 @@
 # 技术交接
 
+- 中文字体是静态 WOFF2 子集，新增文案后需运行 `tools/fonts/subset.py --check` 检查覆盖；缺字时用 `--font-src` 指定完整 TTF 目录，`--fonts sans serif` 仅重建中文字体。依赖 `fonttools[woff]`，完整字体文件名为 `NotoSansSC.ttf`／`NotoSerifSC.ttf`，与当前字重轴一致。脚本临时文件在 Windows 默认使用 `F:/temp/codex`，可用 `FONT_TEMP` 覆盖。源码同步包默认保留部署端字体，因此字体修改必须另行同步两份 WOFF2 并重新构建。
+
 - 编辑工具栏由 `ui/studio/toolbarLayout.ts` 按画布可用长度布局：先单列展开，不足时桌面双列／手机双排，双列仍不足才按组大小折叠。预算包括选择、旋转、辅助线、清除辅助线、吸附及可用对称工具；分隔线跨两列。双列选项菜单应在整个工具栏外侧展开，旋转／构造面板也避开加宽工具栏。布局夹具为 `tests/fixtures/toolbar-layout.html`。
 
 - 冕晶自动购买 `fam.crown` 与自动升阶 `fam.ascend` 分别保存开关，均首次归一后开放、新档默认关闭。冕晶使魔先恢复冕晶升级／冕晶星图，再购买新档；升阶使魔只检查重置条件并升阶。旧存档缺少 `fam.crown` 时复制显式的 `fam.ascend` 偏好，已有独立偏好不覆盖；模拟器旧自动升阶策略显式同时启用两者，以保持策略含义。
