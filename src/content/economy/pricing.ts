@@ -66,14 +66,23 @@ for (const [id, chapter, course, level] of [
 // course levels may remain in purchase visibility or completion requirements.
 for (const id of ['r.ins2', 'r.symcap3']) R.research.must(id).requires.push('r.sub.depth2')
 for (const id of ['r.ins3', 'r.ins.free']) R.research.must(id).requires.push('r.sub.depth2')
-for (const [id, base, growth] of [['rw.lines', BAL.v5.lineCost, BAL.v5.lineGrowth], ['rw.lens', BAL.v5.lensCost, 1]] as const) {
+for (const [id, base, growth] of [['rw.lines', BAL.v6.lineCost, BAL.v6.lineGrowth], ['rw.lens', BAL.v6.lensCost, 1]] as const) {
   const u = R.upgrades.must(id)
   u.baseCost = base; u.growth = growth
   u.costCurve = { base, linear: Math.log10(growth), quadratic: 0 }
 }
-for (const [id, cost] of Object.entries(BAL.v5.researchCosts)) {
+for (const [id, cost] of Object.entries(BAL.v6.researchCosts)) {
   const r = R.research.must(id)
   r.cost = cost; r.costCurves = Object.fromEntries(Object.entries(cost).map(([currency, base]) => [currency, { base, linear: 0 }]))
 }
 for (const u of R.upgrades.all()) if (u.group === 'law' || u.group === 'crown')
   u.costCurve = { ...u.costCurve!, quadratic: .02 }
+for (const [key, base] of Object.entries(BAL.v6.law.base)) {
+  const u = R.upgrades.must(`u.law.${key}`)
+  u.baseCost = base; u.growth = BAL.v6.law.growth
+  u.costCurve = { base, linear: Math.log10(u.growth), quadratic: BAL.v6.law.quadratic }
+}
+for (const u of R.upgrades.all()) if (u.group === 'rewrite' && !['rw.lines', 'rw.lens', 'rw.depth'].includes(u.id)) {
+  u.baseCost = new Decimal(u.baseCost).mul(BAL.v6.rewriteScale)
+  u.costCurve = { ...u.costCurve!, base: u.baseCost }
+}

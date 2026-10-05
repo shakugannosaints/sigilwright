@@ -101,8 +101,9 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
       {investmentName && investmentName !== active.title && <span className="dim"> · 当前投资：{investmentName}</span>}
       {status && <span className="dim"> · {!status.ready ? '待前置完成' : game.canAfford(status.cost) ? '可完成当前投资'
         : status.missing.length ? `待供给：${status.missing.map(id => t(R.resources.must(id).nameKey)).join('、')}`
-          : Number.isFinite(status.seconds) ? `预计 ${fmtDuration(status.seconds * 1000)} 筹齐` : `预计 ${fmt(status.eta.div(3600))} 小时筹齐`}</span>}
+          : Number.isFinite(status.seconds) ? `按当前供给约 ${fmtDuration(status.seconds * 1000)}` : `按当前供给约 ${fmt(status.eta.div(3600))} 小时`}</span>}
       {next?.kind === 'research' && <button className="btn small" onClick={() => onPick(next.id)}>查看目标与资金</button>}
+      {status?.ready && status.seconds > 3600 && <p className="dim">可先发展星尘与冕晶投资，或调整内核和放大回路。此估计按现有供给计算，后续成长会缩短筹资时间。</p>}
     </div>}
     {game.hasResearch('r.sub') && <SubarrayWorkbench />}
     <details className="stage-projects">
@@ -133,12 +134,15 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
 function SubarrayWorkbench() {
   const [notice, setNotice] = useState(''), [root, setRoot] = useState('')
   const policy = game.subTransfer(), depth = game.economicSubDepth()
+  const coupling = { source: '面积与嵌入效率', structure: '逐层结构耦合', field: '逐层结构 · 外围共鸣',
+    inscription: '逐层结构 · 外围共鸣与铭文', legacy: '已获逐层共鸣与铭文' }[policy.coupling]
   const examples: [SubarraySample, string, boolean][] = [
     ['fire', '炎核子阵', true], ['aether', '玄质子阵', true],
     ['curve', '曲线应用', game.hasResearch('r.arc')], ['cycle', '有限回环', game.stats.get('sub.cycles') > 0],
   ]
   return <details className="project-queue"><summary>子阵工作台 · {depth} 层 · {policy.power === 1 ? '完整传递' : `阈值 ${fmt(policy.reference)}，指数 ${policy.power}`}</summary>
     <p className="dim">每条引用路径最多展开 {depth} 层；超出部分保留末层本地阵核。下面的样机保存到阵图库，可继续修改并用于源阵预设。</p>
+    <p className="dim">当前耦合：{coupling}。{policy.coupling !== 'legacy' && '内部铭文增强各层本地阵核；外围共鸣与跨阵铭文解锁后，在最外层增强引入的产出。'}</p>
     {examples.filter(([, , ready]) => ready).map(([kind, label]) => <button className="btn small" key={kind} onClick={() => {
       const ids = createSubarraySample(game, kind)
       game.checkUnlocks(); saveNow()

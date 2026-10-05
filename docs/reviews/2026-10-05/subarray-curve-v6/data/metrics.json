@@ -1,0 +1,3777 @@
+{
+  "sourceHashes": {
+    "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+    "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/economy/balance.ts": "c88bbd6a1eb333c082d1c34c29d6905816144ea4cdd1966358415537c9fa670a",
+    "src/content/economy/chapter2.ts": "f8eac154281cfe521a75f9ec1871817f74749d48179c4f55780ddb15e0968999",
+    "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+    "src/content/economy/chapter4.ts": "14d4d796243ec08873b41ba4e532d86a087c2d961c6a33839533b0632a3ad73b",
+    "src/content/economy/chapter5.ts": "6969ecb84830da85cc6c80e46500db7d930da88ac0bad73daee36fb47a426480",
+    "src/content/economy/chapter6.ts": "ad4b93322d009b42e4786646dacdf27536d4e0d893e892df657e92a032c49714",
+    "src/content/economy/meta.ts": "c1341540bafe8e0520743b8e44dadd6e1dc6bed4810b069251d3c4d10a24f450",
+    "src/content/economy/nodes.ts": "cb59801129158818f39daceee9dd01743f07946d78500cfc8a2e44804305be7b",
+    "src/content/economy/pricing.ts": "2992464e8e06bffa55c968eceeda820ad5b500868347e2938c121d7cecf10951",
+    "src/content/economy/progression.ts": "498b9fa8d14a43790cff0e0fcc6919bc71b44f30a7d5b902dfec4ba9b0ee2b55",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/projects.ts": "8c6d5899e6fd7da2d6d2854b2bfb279cefc2b81f9e4957748b6745ebe271eb31",
+    "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+    "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+    "src/content/economy/sub-progression.ts": "c966f1d5263a33f0b7aa78057cdba7f7a1bfabcd3e4eca3285dd180afb735f24",
+    "src/content/economy/subarray-samples.ts": "a006474eb1d644cdac83ea8176aca99d8127e8e9a657bde6fe87a35fb4569b36",
+    "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+    "src/content/guide.ts": "5c6870c472aa2317de71076c32f8f50c9e7a15415b028b7ba12e9fea5e8b6c80",
+    "src/content/index.ts": "4fcef19804cb508e23650f0fabf534df253b28b8ff52000f868ce61ee7355f5b",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "94cfa5d07abe8562db23c8fffe817dc625b373858760c9ba6abcf5e8eb5fa562",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "2951a758c88fd7329d2efa7a6cf59a7d295363b87e84a9ccbdceb98beaf9fd92",
+    "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "adb7a2d7725a50ec3c920ee6af647269f77c11a6b2d6ac603ddb205dd1cf2bc1",
+    "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+    "src/content/rules/chapter2.ts": "35a90056c57d3970e1246db288cfdfa942230880b1986fcd40e5c2fe162a7480",
+    "src/content/rules/chapter3.ts": "f8c31e19467461970ff1ef206b9010b2ce3207aa3e9cc5b64caddc15a07aa80f",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "7e3eaad3bd8909e707b37efbbffbe4eda308a2cec927e851e840dfd570768521",
+    "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+    "src/content/rules/global.ts": "db9dcd95e5326027f289e503aa672e1625bef56219460944c61b8163b1fff9fc",
+    "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/testing/albumPresets.json": "3e69734b383526cf0c94ca00fb0760a1349e1a5423f3207743e7acfecb595c63",
+    "src/content/testing/albumPresets.ts": "5067d7299a67cf8abfab6c4d93ded47c6b83d6e012f889cbebdb5328aaf67b5e",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+    "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+    "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+    "src/core/economy/game.ts": "d8083c37793342208a90fdc8527da22a2993799a54a1f13562e04dc88afa1951",
+    "src/core/economy/goals.ts": "80cec12a373521a6f3d4019e7bc2209d4dd1f645b52935ec99041df581c72867",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/prestige-ledger.ts": "53fb45f6e82f046c937c57228aa4b06cfcc6fa736671f91bcd618dbc438af898",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/state.ts": "28b2f1bea66d3e29e107a5222765cc78dfbd74d5af3550f17b3768ff599c0a0a",
+    "src/core/economy/supply.ts": "42ec8bebfa2cb0d14e3d9aa4af3fb7a6b76742a763c9d89ba290c8627d5e414a",
+    "src/core/economy/types.ts": "087cb6855addda56ba9166e78b7206c3fe65dc77f6349974db138f6a18f83fb8",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "c34348ea03a2971a1dced5b1c3f49e8225ff5721c794eb716186c97f993ba630",
+    "src/core/geometry/facts.ts": "af542ddf072eda61943d5debb47c4d5b635af08e9097f8e54fa8d51d29296f12",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/core/graph/types.ts": "3d24de6b6733d62f8d43f2a816bd9523c20737d2e22c11125d558be1a20efdc4",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "5183c871c659ad6edf2936f16b2890a23d66dbc7a3dd6ad25a7b7d205524c72e",
+    "src/core/save/designPackage.ts": "a1c5452d1953a13c8fecb62cc1ee50b296aae41335985c0d0bdde96f85aafc0b",
+    "src/core/save/indexed.ts": "0d6d9f83eb50a3c0994de6e325f887af2a95461d16d3a0371d38226766fc4e33",
+    "src/core/save/parts.ts": "b1dd20f9576619cc27b3d5656fa78789630c16329c2f54968e2bd90aec4c4989",
+    "src/core/save/save.ts": "3f10f13ebe0e0a3ff3cef6e7b15e48e4ec1b158c5293584b48e3b0c61575fca4",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "f01e5d01a6989a5a93a62b3df6b8323739299975e248b1686b6e643c1c6a65d3",
+    "src/core/sigil/defs.ts": "04c37ab793709e5b64675f68f98da61d810aa4ee9573152f0070928bc95e9791",
+    "src/core/sigil/economy.ts": "1de669aedca17ae11d2ae3a2a912127f60acdc721e537fad62cc734561ac97a0",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/inscription-settle.ts": "52eccf5aa45d9dbbf33f7049017a76e6a8e758198255df0fcedbb91229cc9bd3",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "58f85f66d0ce86edb2329c4d6c79da7a72d3b7233ea6f8156d7975369c29c546",
+    "src/core/sigil/ops.ts": "a78bcc53408539c4724f09f001f1ca48df1550cc165515a64a3907b72543c0ec",
+    "src/core/sigil/patterns.ts": "0c15c637e249eca6a85ad8f09649edfb88ce5b049a24c36209e068aca8a25c7e",
+    "src/core/sigil/resonance.ts": "00feea001ef50242bd74f0be7725e9686be4f887e9bb65c243fa2e192f008a6b",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/types.ts": "44d6360791544acec5b1237d724c9e72d8b728bbd43ccb72e90337634f5e07d3",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "tools/audits/manual-economy-model.ts": "ecb5f56abcb40d529c5fa586acae2cd786bcdb2b258c5519c19784c9ad118aab",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb",
+    "tools/audits/subarray-route-v5.mjs": "98a928d86078b84784524f49d9498960596ccfc49f328ac7a4bc5a6caf3802bb",
+    "tools/audits/subarray-calibration-policy.ts": "29ab0f957f7d5ee236241121bbdff922e97f252bf9e3f107b1b4d0cc3ce26fac"
+  },
+  "runs": [
+    {
+      "name": "ordinary",
+      "strategy": "ordinary",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1500,
+      "continuationSeconds": 64066.62141056462,
+      "totalSeconds": 65566.62141056462,
+      "chapters": [
+        1290,
+        210,
+        6291.413704596794,
+        15888.750297401013,
+        12844.888745989949,
+        29041.568662576865
+      ],
+      "prefixWallSeconds": 27.369,
+      "routeWallSeconds": 272.82043940000005,
+      "prefixOperationCounts": {
+        "policyDecisions": 50,
+        "productionDesignChanges": 10,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 127,
+        "automatedLevels": 1470,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 382,
+        "fund": 1218,
+        "reforge": 47,
+        "opening-recovery": 1,
+        "research": 31,
+        "drawing-change": 15,
+        "support-investment": 679,
+        "ascend": 55,
+        "reset-recovery": 72,
+        "unity": 18,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 889,
+      "bulkInvestmentGroups": 2315,
+      "purchasedOrRestoredLevels": 119007,
+      "maxProgressionEventsIn60s": 3,
+      "fundSeconds": 64066.621410564614,
+      "rawFundingSeconds": 63616.029715171826,
+      "largestWaits": [
+        {
+          "label": "work.3",
+          "currency": "aether",
+          "seconds": 3593.003220750188,
+          "ward": 6
+        },
+        {
+          "label": "work.1",
+          "currency": "aether",
+          "seconds": 3593.001721294205,
+          "ward": 6
+        },
+        {
+          "label": "r.sub.full",
+          "currency": "aether",
+          "seconds": 3593.0008368933304,
+          "ward": 5
+        },
+        {
+          "label": "work.5",
+          "currency": "aether",
+          "seconds": 3592.9972628343353,
+          "ward": 6
+        },
+        {
+          "label": "r.sub.follow3",
+          "currency": "insight",
+          "seconds": 3159.886289715354,
+          "ward": 6
+        },
+        {
+          "label": "work.0",
+          "currency": "insight",
+          "seconds": 3085.4700763539086,
+          "ward": 6
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 4419.049832499665,
+        "seals": "3.672442549809309e24"
+      },
+      "unityUnits": [
+        {
+          "t": 12210.463537096459,
+          "dust": "1.9540476294409863e95",
+          "crown": "4.736661810788943e44",
+          "seal": "3.672442549809309e24",
+          "dustPerCrown": "4.736661810788943e50",
+          "crownPerSeal": "1.5428309301284246e20"
+        },
+        {
+          "t": 12217.463537096459,
+          "dust": "1.9967891977504206e96",
+          "crown": "1.4130779163975358e45",
+          "seal": "7.288272163222342e24",
+          "dustPerCrown": "1.4130779163975358e51",
+          "crownPerSeal": "1.938838019150997e20"
+        },
+        {
+          "t": 13841.902788368818,
+          "dust": "2.7362351748189075e104",
+          "crown": "1.862750709921576e49",
+          "seal": "9.903704236419568e27",
+          "dustPerCrown": "1.862750709921576e55",
+          "crownPerSeal": "2.1474969418363714e21"
+        },
+        {
+          "t": 13848.902788368818,
+          "dust": "2.5658448315963365e103",
+          "crown": "5.065416894675277e48",
+          "seal": "3.376458342322421e27",
+          "dustPerCrown": "5.065416894675277e54",
+          "crownPerSeal": "1.5002160196032934e21"
+        },
+        {
+          "t": 16947.166563863175,
+          "dust": "7.426620098977054e104",
+          "crown": "2.725182580859192e49",
+          "seal": "1.1927425242875025e28",
+          "dustPerCrown": "2.725182580859192e55",
+          "crownPerSeal": "2.284803740427641e21"
+        },
+        {
+          "t": 23705.108143245256,
+          "dust": "1.6230045293056516e114",
+          "crown": "1.2739719499681503e54",
+          "seal": "4.400814174185796e31",
+          "dustPerCrown": "1.2739719499681503e60",
+          "crownPerSeal": "3.5305660732966606e22"
+        },
+        {
+          "t": 23748.82652892722,
+          "dust": "3.3520344362396264e122",
+          "crown": "1.8308562030480784e58",
+          "seal": "7.708344134401805e34",
+          "dustPerCrown": "1.8308562030480784e64",
+          "crownPerSeal": "4.255857047368674e23"
+        },
+        {
+          "t": 24463.64147416478,
+          "dust": "8.827992930633716e127",
+          "crown": "9.395739955231688e60",
+          "seal": "5.509680587174973e36",
+          "dustPerCrown": "9.395739955231534e66",
+          "crownPerSeal": "1.7662091923101937e24"
+        },
+        {
+          "t": 27199.668995507393,
+          "dust": "1.6322967037459433e132",
+          "crown": "1.2776136754692098e63",
+          "seal": "2.9901414824752197e38",
+          "dustPerCrown": "1.2776136754692098e69",
+          "crownPerSeal": "6.686988546536812e24"
+        },
+        {
+          "t": 30830.13587729268,
+          "dust": "1.3215954096659825e134",
+          "crown": "1.2325828561193375e64",
+          "seal": "1.1698012797909216e39",
+          "dustPerCrown": "1.2325828561193375e70",
+          "crownPerSeal": "1.0536685823592506e25"
+        },
+        {
+          "t": 36555.69075939231,
+          "dust": "1.3770100035469879e145",
+          "crown": "3.710808542012088e69",
+          "seal": "1.6263808870121386e43",
+          "dustPerCrown": "3.710808542012088e75",
+          "crownPerSeal": "2.53361577239822e26"
+        },
+        {
+          "t": 40210.56880411663,
+          "dust": "1.4081404648342686e154",
+          "crown": "1.1866511665734523e74",
+          "seal": "3.595563815866189e46",
+          "dustPerCrown": "1.1866511665734523e80",
+          "crownPerSeal": "3.3005703990652244e27"
+        },
+        {
+          "t": 43837.80507023173,
+          "dust": "4.111554200369113e170",
+          "crown": "2.0276967722934103e82",
+          "seal": "5.704155775809335e52",
+          "dustPerCrown": "2.0276967722934103e88",
+          "crownPerSeal": "3.849436196926496e29"
+        },
+        {
+          "t": 50627.32843696091,
+          "dust": "9.26542948301358e180",
+          "crown": "3.043918885895067e87",
+          "seal": "4.101721624131486e56",
+          "dustPerCrown": "3.043918885895067e93",
+          "crownPerSeal": "7.429998523156982e30"
+        },
+        {
+          "t": 50634.32843696091,
+          "dust": "3.7819028542258835e181",
+          "crown": "6.149717761188609e87",
+          "seal": "6.944506493673961e56",
+          "dustPerCrown": "6.149717761188609e93",
+          "crownPerSeal": "8.855514451301389e30"
+        },
+        {
+          "t": 54269.575145645795,
+          "dust": "2.0248039684371872e196",
+          "crown": "1.422956066938536e95",
+          "seal": "3.292809125851583e62",
+          "dustPerCrown": "1.422956066938536e101",
+          "crownPerSeal": "6.905400187451933e32"
+        },
+        {
+          "t": 55528.541737425534,
+          "dust": "4.509376111454552e204",
+          "crown": "2.123529164258064e99",
+          "seal": "3.131771567548112e65",
+          "dustPerCrown": "2.123529164258064e105",
+          "crownPerSeal": "6.790942068606531e33"
+        },
+        {
+          "t": 59151.14991881984,
+          "dust": "6.042687352063095e219",
+          "crown": "7.773472423610374e106",
+          "seal": "1.6189037313734875e71",
+          "dustPerCrown": "7.773472423610374e112",
+          "crownPerSeal": "5.4501318391062865e35"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "ascend",
+          "t": 4829.99507883971,
+          "seconds": 5,
+          "ratio": "17102.564917826163",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 4844.12065902974,
+          "seconds": 5,
+          "ratio": "1306260.6175185295",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 4863.541418525968,
+          "seconds": 5,
+          "ratio": "844.5572950650613",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 4883.01574916533,
+          "seconds": 5,
+          "ratio": "351.5396196278908",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 4896.948132700765,
+          "seconds": 5,
+          "ratio": "67.92007484948589",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 4910.3052327191435,
+          "seconds": 5,
+          "ratio": "12.305117294845934",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 4918.290038452814,
+          "seconds": 5,
+          "ratio": "4.6514562066363165",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 4941.535368367152,
+          "seconds": 4,
+          "ratio": "2.0933485714286753",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 7240.811251390916,
+          "seconds": 4,
+          "ratio": "1.7315568756977515",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 7803.489326653627,
+          "seconds": 5.5,
+          "ratio": "26.965189536088445",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 7816.410410020608,
+          "seconds": 5.5,
+          "ratio": "18.583482620230395",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 7824.556197271348,
+          "seconds": 5.5,
+          "ratio": "10.123228070175541",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 7848.263370426403,
+          "seconds": 4,
+          "ratio": "4.188999323558152",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 7964.268873801859,
+          "seconds": 5.5,
+          "ratio": "4.518620689655315",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 8219.48981563288,
+          "seconds": 4,
+          "ratio": "1.3920175433992863",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 12216.963537096459,
+          "seconds": 6.5,
+          "ratio": "208.5105238669317",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 12223.963537096459,
+          "seconds": 6.5,
+          "ratio": "4.516721311475395",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 12230.68005884704,
+          "seconds": 4.5,
+          "ratio": "4.596681702256029",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 12236.191099313693,
+          "seconds": 4,
+          "ratio": "1.354926829268307",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 12254.056495291105,
+          "seconds": 4.5,
+          "ratio": "5.873683531457777",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 12267.66409407557,
+          "seconds": 4.5,
+          "ratio": "9.031111111111304",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 12342.359062734593,
+          "seconds": 4,
+          "ratio": "1.6393198183617266",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 13848.402788368818,
+          "seconds": 6.5,
+          "ratio": "1.4649252713178393",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 13855.402788368818,
+          "seconds": 6.5,
+          "ratio": "1",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 16953.666563863175,
+          "seconds": 6.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 16981.61279359674,
+          "seconds": 4,
+          "ratio": "1.354181818181796",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17667.127660557253,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23692.194660119927,
+          "seconds": 4.5,
+          "ratio": "21.982151588680345",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23701.90616317121,
+          "seconds": 4.5,
+          "ratio": "4.028571428571435",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 23711.608143245256,
+          "seconds": 6.5,
+          "ratio": "41.807784046001295",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23723.19596276618,
+          "seconds": 4.5,
+          "ratio": "4.028169014084551",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23731.06713462295,
+          "seconds": 4.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23742.965596455968,
+          "seconds": 4.5,
+          "ratio": "5.188027972027725",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 23755.32652892722,
+          "seconds": 6.5,
+          "ratio": "13.081600000000845",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 23814.00871076549,
+          "seconds": 4,
+          "ratio": "2.338339068493165",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 23846.3898402286,
+          "seconds": 4,
+          "ratio": "1.3440000000000678",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 24290.853684258956,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 24470.14147416478,
+          "seconds": 6.5,
+          "ratio": "10.968701462807845",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 27172.229139827225,
+          "seconds": 4.5,
+          "ratio": "4.600000000000002",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 27184.891158528928,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 27206.168995507393,
+          "seconds": 6.5,
+          "ratio": "4.509090909090931",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 27240.600753383795,
+          "seconds": 4,
+          "ratio": "1.623205161290426",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 27255.10141247397,
+          "seconds": 4,
+          "ratio": "1.2000000000000008",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 30836.63587729268,
+          "seconds": 6.5,
+          "ratio": "3.711891823589663",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 36537.331127281905,
+          "seconds": 4.5,
+          "ratio": "158.32406038812456",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 36551.52787755369,
+          "seconds": 4.5,
+          "ratio": "16.102064514267145",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 36562.19075939231,
+          "seconds": 6.5,
+          "ratio": "5.836947976878343",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 36571.13579198806,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 36609.52348412566,
+          "seconds": 4,
+          "ratio": "4.671406080000061",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 40217.06880411663,
+          "seconds": 6.5,
+          "ratio": "8.337077758138362",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 43819.56693290781,
+          "seconds": 4.5,
+          "ratio": "659.4559999999907",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 43829.17020591345,
+          "seconds": 4.5,
+          "ratio": "20.343745060908066",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 43844.30507023173,
+          "seconds": 6.5,
+          "ratio": "36.19123200000177",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 43852.01068151015,
+          "seconds": 4.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 43918.4747957457,
+          "seconds": 4,
+          "ratio": "4.672873937789871",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 47682.5682876558,
+          "seconds": 4.5,
+          "ratio": "4.626146693315246",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 47752.74280545611,
+          "seconds": 4,
+          "ratio": "1.5132444444445072",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 50633.82843696091,
+          "seconds": 6.5,
+          "ratio": "34.62437823413464",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 50640.82843696091,
+          "seconds": 6.5,
+          "ratio": "1.0051546391752575",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 54245.20204641319,
+          "seconds": 4.5,
+          "ratio": "73.56062060113983",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 54251.20204641319,
+          "seconds": 4.5,
+          "ratio": "5.204841025640598",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 54263.03314740144,
+          "seconds": 4.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 54276.075145645795,
+          "seconds": 6.5,
+          "ratio": "6.516694416243726",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 54323.538868740776,
+          "seconds": 4,
+          "ratio": "2.334102512562824",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 54793.5454646737,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 55535.041737425534,
+          "seconds": 6.5,
+          "ratio": "29.545915531607797",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 59137.04547480674,
+          "seconds": 4.5,
+          "ratio": "108.36788828940868",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 59148.73041838225,
+          "seconds": 4.5,
+          "ratio": "4.599575958706883",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 59157.64991881984,
+          "seconds": 6.5,
+          "ratio": "8.389041230769736",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 59164.798788077846,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 59178.38523361373,
+          "seconds": 4,
+          "ratio": "4.666982399999387",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 59288.585009154194,
+          "seconds": 4,
+          "ratio": "1.2000000000000008",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 1.2493522126049938e-12,
+      "geometryCheckedCommissions": 7,
+      "maxUsefulEventGapSeconds": 3593.0032211094876,
+      "maxCapabilityEventGapSeconds": 3607.0032211094876,
+      "researchFixedConstruction": [
+        {
+          "id": "r.pent",
+          "seconds": 1505.5,
+          "ratios": {
+            "fire": null,
+            "aether": null
+          }
+        },
+        {
+          "id": "r.sub",
+          "seconds": 1506,
+          "ratios": {
+            "fire": null,
+            "aether": null
+          }
+        },
+        {
+          "id": "r.sub.structure",
+          "seconds": 3306.001003461666,
+          "ratios": {
+            "fire": "5.484803035477376",
+            "aether": "3.8796353487703703"
+          }
+        },
+        {
+          "id": "r.sub.bandwidth",
+          "seconds": 4807.425737583779,
+          "ratios": {
+            "fire": "3.1191607731775104",
+            "aether": "2.4837484843679025"
+          }
+        },
+        {
+          "id": "r.ins",
+          "seconds": 4988.578464848876,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins.layout",
+          "seconds": 5118.518017003587,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.depth2",
+          "seconds": 7218.038588533031,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins2",
+          "seconds": 7362.318362014153,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins.free",
+          "seconds": 7505.337240597704,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins3",
+          "seconds": 7648.356119177643,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.symcap3",
+          "seconds": 7791.413704596794,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.arc",
+          "seconds": 11009.963245185787,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.curve",
+          "seconds": 12209.963537096459,
+          "ratios": {
+            "fire": "146.79702355597553",
+            "aether": "81.01745627368265"
+          }
+        },
+        {
+          "id": "r.sub.follow",
+          "seconds": 12239.036669094809,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.resonance",
+          "seconds": 13841.402788368818,
+          "ratios": {
+            "fire": "28.018160148681186",
+            "aether": "20.576225529485235"
+          }
+        },
+        {
+          "id": "r.sub.depth3",
+          "seconds": 16848.27007313138,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins4",
+          "seconds": 19051.131242852374,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.rose",
+          "seconds": 19956.363286366854,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.cycloid",
+          "seconds": 20882.309374518394,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.spiral",
+          "seconds": 22048.33404916275,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.cycle",
+          "seconds": 23680.164001997808,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ley",
+          "seconds": 24285.853684258956,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ley2",
+          "seconds": 24463.14147416478,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.inscription",
+          "seconds": 27163.019688308894,
+          "ratios": {
+            "fire": "2.0820269449219087",
+            "aether": "2.082026943463138"
+          }
+        },
+        {
+          "id": "r.sub.flux",
+          "seconds": 28154.653556057365,
+          "ratios": {
+            "fire": "1826.8896857800687",
+            "aether": "794.7651368172312"
+          }
+        },
+        {
+          "id": "r.sub.follow2",
+          "seconds": 30829.63587729268,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.full",
+          "seconds": 34429.63671454531,
+          "ratios": {
+            "fire": "11.633934812742893",
+            "aether": "5.228360168895134"
+          }
+        },
+        {
+          "id": "r.sub.depth5",
+          "seconds": 36525.05274798776,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.itri",
+          "seconds": 36809.968997103315,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.follow3",
+          "seconds": 47369.50746026796,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.follow4",
+          "seconds": 62000.25414521034,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        }
+      ],
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1506,
+          "depth": 1,
+          "rates": {
+            "mana": "1.3539104160706277e55",
+            "insight": "5.802064260072223e55",
+            "aether": "3.1405562728888468e24"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 7791.413704596794,
+          "depth": 2,
+          "rates": {
+            "mana": "5.58206016378692e93",
+            "insight": "7.198008971906437e97",
+            "aether": "5.428289257490791e37"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 7791.413704596794,
+          "depth": 2,
+          "rates": {
+            "mana": "5.58206016378692e98",
+            "insight": "7.198008971906437e102",
+            "aether": "5.428289257490791e38"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 12209.963537096459,
+          "depth": 2,
+          "rates": {
+            "mana": "2.213932817366155e107",
+            "insight": "5.022604441680414e111",
+            "aether": "1.4508103866630062e44"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 23680.164001997808,
+          "depth": 4,
+          "rates": {
+            "mana": "2.3005199308304265e126",
+            "insight": "5.844909277438554e130",
+            "aether": "9.502111581170627e50"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 36525.05274798776,
+          "depth": 6,
+          "rates": {
+            "mana": "6.311835009334603e157",
+            "insight": "5.57172171549747e161",
+            "aether": "8.640820531764508e82"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 40210.06880411663,
+          "depth": 7,
+          "rates": {
+            "mana": "9.429667102729336e168",
+            "insight": "9.46751406105832e172",
+            "aether": "7.0097092977743225e86"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 43810.070525770134,
+          "depth": 7,
+          "rates": {
+            "mana": "1.8214468865981983e172",
+            "insight": "9.054813959927346e175",
+            "aether": "4.116682745668711e88"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 50626.82843696091,
+          "depth": 8,
+          "rates": {
+            "mana": "3.6593267423883056e186",
+            "insight": "6.906812569903873e190",
+            "aether": "2.9273472682796116e92"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 54233.8316580704,
+          "depth": 8,
+          "rates": {
+            "mana": "2.6008134490478425e190",
+            "insight": "1.353241774921784e194",
+            "aether": "3.1606105798779685e94"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 55528.041737425534,
+          "depth": 9,
+          "rates": {
+            "mana": "2.1008378425766114e200",
+            "insight": "2.2210564309298535e204",
+            "aether": "3.4225309588907833e98"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 59128.03900061917,
+          "depth": 10,
+          "rates": {
+            "mana": "2.683484329081758e204",
+            "insight": "7.4804351148733526e207",
+            "aether": "2.396708498401003e102"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 65566.62141056462,
+          "depth": 10,
+          "rates": {
+            "mana": "5.436174430967567e214",
+            "insight": "5.067654137468765e218",
+            "aether": "4.996476692714932e103"
+          }
+        }
+      ],
+      "topology": []
+    },
+    {
+      "name": "skilled",
+      "strategy": "skilled",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1500,
+      "continuationSeconds": 21706.836642651564,
+      "totalSeconds": 23206.836642651564,
+      "chapters": [
+        1290,
+        210,
+        2372.962637280229,
+        10810.408725962592,
+        3494.6925548558047,
+        5028.772724552939
+      ],
+      "prefixWallSeconds": 27.369,
+      "routeWallSeconds": 285.19669569999996,
+      "prefixOperationCounts": {
+        "policyDecisions": 50,
+        "productionDesignChanges": 10,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 127,
+        "automatedLevels": 1470,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 379,
+        "fund": 1177,
+        "reforge": 46,
+        "opening-recovery": 1,
+        "research": 31,
+        "drawing-change": 15,
+        "support-investment": 662,
+        "ascend": 55,
+        "reset-recovery": 70,
+        "unity": 18,
+        "topology-choice": 16,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 864,
+      "bulkInvestmentGroups": 2295,
+      "purchasedOrRestoredLevels": 116674,
+      "maxProgressionEventsIn60s": 4,
+      "fundSeconds": 21706.836642651564,
+      "rawFundingSeconds": 21261.626897900012,
+      "largestWaits": [
+        {
+          "label": "r.arc",
+          "currency": "insight",
+          "seconds": 1901.6552017959314,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.follow3",
+          "currency": "insight",
+          "seconds": 1730.1731313471187,
+          "ward": 6
+        },
+        {
+          "label": "r.sub.follow2",
+          "currency": "insight",
+          "seconds": 1293.534110016396,
+          "ward": 5
+        },
+        {
+          "label": "work.0",
+          "currency": "insight",
+          "seconds": 1214.9934741458771,
+          "ward": 6
+        },
+        {
+          "label": "r.sub.resonance",
+          "currency": "insight",
+          "seconds": 1142.636011614167,
+          "ward": 4
+        },
+        {
+          "label": "r.sub.cycle",
+          "currency": "insight",
+          "seconds": 845.9026169181359,
+          "ward": 4
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 3664.146076692746,
+        "seals": "3.6690929632946214e24"
+      },
+      "unityUnits": [
+        {
+          "t": 7537.108713972975,
+          "dust": "1.9353974757408117e95",
+          "crown": "4.729772397547577e44",
+          "seal": "3.6690929632946214e24",
+          "dustPerCrown": "4.729772397547577e50",
+          "crownPerSeal": "1.5423617221849206e20"
+        },
+        {
+          "t": 7544.108713972975,
+          "dust": "1.9751647068898466e96",
+          "crown": "1.4054055311381946e45",
+          "seal": "7.258572914734268e24",
+          "dustPerCrown": "1.4054055311381946e51",
+          "crownPerSeal": "1.9362008863826998e20"
+        },
+        {
+          "t": 9114.481479511183,
+          "dust": "2.737270065473844e104",
+          "crown": "1.8630781372949168e49",
+          "seal": "9.924681488187064e27",
+          "dustPerCrown": "1.8630781372949168e55",
+          "crownPerSeal": "2.149012092605202e21"
+        },
+        {
+          "t": 9121.481479511183,
+          "dust": "2.8806863948781274e103",
+          "crown": "5.367202618662063e48",
+          "seal": "3.526232899638329e27",
+          "dustPerCrown": "5.367202618662063e54",
+          "crownPerSeal": "1.5220783117339056e21"
+        },
+        {
+          "t": 9906.118550428297,
+          "dust": "7.146528426030031e104",
+          "crown": "2.673299165091368e49",
+          "seal": "1.1756706382619997e28",
+          "dustPerCrown": "2.673299165091368e55",
+          "crownPerSeal": "2.273850411917508e21"
+        },
+        {
+          "t": 14707.571191739142,
+          "dust": "2.535320669149043e114",
+          "crown": "1.592269031649188e54",
+          "seal": "5.066709006413508e31",
+          "dustPerCrown": "1.592269031649188e60",
+          "crownPerSeal": "3.7003430425582353e22"
+        },
+        {
+          "t": 14744.685958557568,
+          "dust": "3.4165650219947223e122",
+          "crown": "1.8483952558894763e58",
+          "seal": "7.773702370852685e34",
+          "dustPerCrown": "1.8483952558894763e64",
+          "crownPerSeal": "4.267851531911567e23"
+        },
+        {
+          "t": 15354.299273730752,
+          "dust": "1.262487021693952e128",
+          "crown": "1.1236044774269778e61",
+          "seal": "6.274258873244479e36",
+          "dustPerCrown": "1.1236044774269778e67",
+          "crownPerSeal": "1.8443958846205848e24"
+        },
+        {
+          "t": 15852.615293510138,
+          "dust": "4.209594137239151e131",
+          "crown": "6.488138513656402e62",
+          "seal": "1.393785019088788e38",
+          "dustPerCrown": "6.488138513656402e68",
+          "crownPerSeal": "5.1847990724535515e24"
+        },
+        {
+          "t": 17872.9696102365,
+          "dust": "3.4624444410920665e134",
+          "crown": "1.9560175082191247e64",
+          "seal": "1.7044315133999661e39",
+          "dustPerCrown": "1.9560175082191247e70",
+          "crownPerSeal": "1.1945193385384283e25"
+        },
+        {
+          "t": 18217.567467653986,
+          "dust": "4.000921782565123e145",
+          "crown": "6.325284011461559e69",
+          "seal": "3.7327922543887664e43",
+          "dustPerCrown": "6.325284011461559e75",
+          "crownPerSeal": "3.3420371518208962e26"
+        },
+        {
+          "t": 19906.884411422077,
+          "dust": "2.9953915407768323e153",
+          "crown": "5.473018116592136e73",
+          "seal": "2.0121954577146646e46",
+          "dustPerCrown": "5.473018116592136e79",
+          "crownPerSeal": "2.719923701054406e27"
+        },
+        {
+          "t": 19939.44652048049,
+          "dust": "5.300181731573627e170",
+          "crown": "2.3022123558815393e82",
+          "seal": "6.356136699246427e52",
+          "dustPerCrown": "2.3022123558815393e88",
+          "crownPerSeal": "3.9908408558702058e29"
+        },
+        {
+          "t": 22909.193397723197,
+          "dust": "1.382777731650796e181",
+          "crown": "3.7185736082876675e87",
+          "seal": "4.765436546398146e56",
+          "dustPerCrown": "3.7185736082876675e93",
+          "crownPerSeal": "7.810896750216198e30"
+        },
+        {
+          "t": 22916.193397723197,
+          "dust": "8.233097053053623e181",
+          "crown": "9.073641525351293e87",
+          "seal": "9.296858332016416e56",
+          "dustPerCrown": "9.073641525351293e93",
+          "crownPerSeal": "9.759900819509735e30"
+        },
+        {
+          "t": 22949.727842100365,
+          "dust": "1.602371909617948e197",
+          "crown": "4.002963789016768e95",
+          "seal": "5.573003140615494e62",
+          "dustPerCrown": "4.002963789016768e101",
+          "crownPerSeal": "8.229303809990629e32"
+        },
+        {
+          "t": 23072.669610052744,
+          "dust": "1.4324117511444308e205",
+          "crown": "3.784722885781623e99",
+          "seal": "4.828410438296834e65",
+          "dustPerCrown": "3.784722885781623e105",
+          "crownPerSeal": "7.845152558307703e33"
+        },
+        {
+          "t": 23107.676230701047,
+          "dust": "9.994334699173335e221",
+          "crown": "9.997166948277563e107",
+          "seal": "1.3070672419213603e72",
+          "dustPerCrown": "9.997166948277563e113",
+          "crownPerSeal": "1.0933670375528146e36"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "ascend",
+          "t": 2252.814251705413,
+          "seconds": 5,
+          "ratio": "16979.57489178808",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2266.9992642531397,
+          "seconds": 5,
+          "ratio": "1299310.5941022013",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2286.3035672550463,
+          "seconds": 5,
+          "ratio": "856.7405803401381",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2304.843042339651,
+          "seconds": 5,
+          "ratio": "362.4309297873169",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2319.285661823468,
+          "seconds": 5,
+          "ratio": "68.26287299378538",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2332.3041796601824,
+          "seconds": 5,
+          "ratio": "4.904711212134222",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2343.51532990595,
+          "seconds": 5,
+          "ratio": "11.542231265525379",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 2367.02327858792,
+          "seconds": 4,
+          "ratio": "2.3447630769230265",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 3396.931621095255,
+          "seconds": 4,
+          "ratio": "1.648318360781739",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 3837.5398659077864,
+          "seconds": 5.5,
+          "ratio": "4.0428154748474885",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 3886.1553331940827,
+          "seconds": 5.5,
+          "ratio": "26.81648801095633",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 3900.462817958083,
+          "seconds": 5.5,
+          "ratio": "10.39438596491221",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 3911.887635917867,
+          "seconds": 5.5,
+          "ratio": "4.034782608695434",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 3929.219659942962,
+          "seconds": 4,
+          "ratio": "4.68895319454539",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 4029.691717523038,
+          "seconds": 5.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 4299.3620408536035,
+          "seconds": 4,
+          "ratio": "1.3917948717948505",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 7543.608713972975,
+          "seconds": 6.5,
+          "ratio": "208.44884528009558",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 7550.608713972975,
+          "seconds": 6.5,
+          "ratio": "4.516721311475544",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 7557.3658817145,
+          "seconds": 4.5,
+          "ratio": "4.600000000000002",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 7562.9001162832055,
+          "seconds": 4,
+          "ratio": "1.365853658536536",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 7580.65011979581,
+          "seconds": 4.5,
+          "ratio": "11.78770292793616",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 7589.40172024378,
+          "seconds": 4.5,
+          "ratio": "4.031496062992045",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 7657.947774476927,
+          "seconds": 4,
+          "ratio": "1.6420129070479137",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 9120.981479511183,
+          "seconds": 6.5,
+          "ratio": "1.62809540923067",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 9127.981479511183,
+          "seconds": 6.5,
+          "ratio": "1",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 9912.618550428297,
+          "seconds": 6.5,
+          "ratio": "4.513939393939318",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 9933.798646789184,
+          "seconds": 4,
+          "ratio": "1.3439999999999799",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 10422.427400228336,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 14694.33526946933,
+          "seconds": 4.5,
+          "ratio": "21.99610175783687",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 14702.408106488161,
+          "seconds": 4.5,
+          "ratio": "4.02995395297195",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 14714.071191739142,
+          "seconds": 6.5,
+          "ratio": "41.75774307529602",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 14723.797381916662,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 14730.551148591527,
+          "seconds": 4.5,
+          "ratio": "4.511328671328455",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 14740.516680246697,
+          "seconds": 4.5,
+          "ratio": "4.631944444444493",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 14751.185958557568,
+          "seconds": 6.5,
+          "ratio": "14.550347917240998",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 14795.073066419352,
+          "seconds": 4,
+          "ratio": "2.338339068493165",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 14820.836248464157,
+          "seconds": 4,
+          "ratio": "1.208163265306083",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 15218.921972630666,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 15360.799273730752,
+          "seconds": 6.5,
+          "ratio": "9.447675609353974",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 15847.153086258819,
+          "seconds": 4.5,
+          "ratio": "4.599999999999701",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 15859.115293510138,
+          "seconds": 6.5,
+          "ratio": "4.509090909091521",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 15873.382991095194,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 15906.866557460828,
+          "seconds": 4,
+          "ratio": "1.7502967741936053",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 17879.4696102365,
+          "seconds": 6.5,
+          "ratio": "4.156656848974243",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 18193.85108334127,
+          "seconds": 4.5,
+          "ratio": "360.09067020139685",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 18203.701537864545,
+          "seconds": 4.5,
+          "ratio": "5.230690057105736",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 18215.418043027326,
+          "seconds": 4.5,
+          "ratio": "4.022857142857248",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 18224.067467653986,
+          "seconds": 6.5,
+          "ratio": "5.046109090908936",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 18304.19644763914,
+          "seconds": 4,
+          "ratio": "4.67110616949133",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 19913.384411422077,
+          "seconds": 6.5,
+          "ratio": "29.781454128413255",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 19928.352288443268,
+          "seconds": 4.5,
+          "ratio": "331.5693585348496",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 19935.852288443268,
+          "seconds": 4.5,
+          "ratio": "23.909276404498478",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 19945.94652048049,
+          "seconds": 6.5,
+          "ratio": "35.05457218064315",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 19956.770165956823,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 19997.959343313487,
+          "seconds": 4,
+          "ratio": "6.046229351489231",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 22048.739304718125,
+          "seconds": 4.5,
+          "ratio": "4.000000000000263",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 22078.756699803667,
+          "seconds": 4,
+          "ratio": "3.0422501052630944",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 22915.693397723197,
+          "seconds": 6.5,
+          "ratio": "14.77796932266623",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 22922.693397723197,
+          "seconds": 6.5,
+          "ratio": "1.0051020408163822",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 22938.256296270032,
+          "seconds": 4.5,
+          "ratio": "71.67999999999894",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 22945.822797368273,
+          "seconds": 4.5,
+          "ratio": "20.817218274110527",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 22956.227842100365,
+          "seconds": 6.5,
+          "ratio": "7.297960522613282",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23023.18972765827,
+          "seconds": 4.5,
+          "ratio": "4.00118006417958",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 23030.042937748996,
+          "seconds": 4,
+          "ratio": "2.991292415999915",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 23079.169610052744,
+          "seconds": 6.5,
+          "ratio": "13.089530081464845",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23087.36174389854,
+          "seconds": 4.5,
+          "ratio": "104.91987928142376",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23094.861067275106,
+          "seconds": 4.5,
+          "ratio": "4.523504847101224",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 23100.861067275106,
+          "seconds": 4.5,
+          "ratio": "5.151999999999923",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 23114.176230701047,
+          "seconds": 6.5,
+          "ratio": "15.555912452830878",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 23120.09068600325,
+          "seconds": 4,
+          "ratio": "2.333335436619491",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 2.2915003228257965e-13,
+      "geometryCheckedCommissions": 7,
+      "maxUsefulEventGapSeconds": 1901.6552019860965,
+      "maxCapabilityEventGapSeconds": 3292.7383947236845,
+      "researchFixedConstruction": [
+        {
+          "id": "r.pent",
+          "seconds": 1505.5,
+          "ratios": {
+            "fire": null,
+            "aether": null
+          }
+        },
+        {
+          "id": "r.sub",
+          "seconds": 1506,
+          "ratios": {
+            "fire": null,
+            "aether": null
+          }
+        },
+        {
+          "id": "r.sub.structure",
+          "seconds": 2230.534537541077,
+          "ratios": {
+            "fire": "5.50232159850334",
+            "aether": "3.8977695869277746"
+          }
+        },
+        {
+          "id": "r.ins",
+          "seconds": 2413.310726705648,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins.layout",
+          "seconds": 2536.4755785135144,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.bandwidth",
+          "seconds": 2536.9755785135144,
+          "ratios": {
+            "fire": "3.2711826664721526",
+            "aether": "2.625496888904266"
+          }
+        },
+        {
+          "id": "r.sub.depth2",
+          "seconds": 3376.9388896922796,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins2",
+          "seconds": 3518.4209568023166,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins.free",
+          "seconds": 3661.4087215440627,
+          "ratios": {
+            "fire": "1",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.ins3",
+          "seconds": 3804.3964862821967,
+          "ratios": {
+            "fire": "1",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.symcap3",
+          "seconds": 3872.962637280229,
+          "ratios": {
+            "fire": "1",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.arc",
+          "seconds": 7165.7010320039135,
+          "ratios": {
+            "fire": "1",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.sub.curve",
+          "seconds": 7536.608713972975,
+          "ratios": {
+            "fire": "175.8018736149876",
+            "aether": "106.0773541385844"
+          }
+        },
+        {
+          "id": "r.sub.follow",
+          "seconds": 7566.069249279148,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.resonance",
+          "seconds": 9113.981479511183,
+          "ratios": {
+            "fire": "28.018170519995486",
+            "aether": "20.57625461648439"
+          }
+        },
+        {
+          "id": "r.sub.depth3",
+          "seconds": 9840.168072475264,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins4",
+          "seconds": 11445.913282676627,
+          "ratios": {
+            "fire": "1",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.rose",
+          "seconds": 12067.100911284926,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.cycloid",
+          "seconds": 12720.585064437182,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.spiral",
+          "seconds": 13553.354639888908,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.cycle",
+          "seconds": 14683.37136324282,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ley",
+          "seconds": 15213.921972630666,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ley2",
+          "seconds": 15353.799273730752,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.inscription",
+          "seconds": 15834.69788872024,
+          "ratios": {
+            "fire": "2.0820269454038383",
+            "aether": "2.08202694520845"
+          }
+        },
+        {
+          "id": "r.sub.flux",
+          "seconds": 16445.895715108076,
+          "ratios": {
+            "fire": "3667.865865078748",
+            "aether": "2050.6006282471835"
+          }
+        },
+        {
+          "id": "r.sub.follow2",
+          "seconds": 17872.4696102365,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.full",
+          "seconds": 18124.409587647344,
+          "ratios": {
+            "fire": "25.085716393724482",
+            "aether": "13.933048811210213"
+          }
+        },
+        {
+          "id": "r.sub.depth5",
+          "seconds": 18178.063918098625,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.itri",
+          "seconds": 18419.822251250203,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.follow3",
+          "seconds": 21962.855097090796,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.follow4",
+          "seconds": 23153.995690168682,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        }
+      ],
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1506,
+          "depth": 1,
+          "rates": {
+            "mana": "1.358698640617674e55",
+            "insight": "5.823417443255197e55",
+            "aether": "7.756043172866122e24"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 3872.962637280229,
+          "depth": 2,
+          "rates": {
+            "mana": "2.5335768407997348e94",
+            "insight": "2.907724683636365e98",
+            "aether": "1.7556050318964984e38"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 3872.962637280229,
+          "depth": 2,
+          "rates": {
+            "mana": "2.5335768407997348e99",
+            "insight": "2.907724683636365e103",
+            "aether": "1.7556050318964984e39"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 7536.608713972975,
+          "depth": 2,
+          "rates": {
+            "mana": "2.1595243531541866e107",
+            "insight": "4.3786770732100315e111",
+            "aether": "6.142912201903623e44"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 14683.37136324282,
+          "depth": 4,
+          "rates": {
+            "mana": "2.6118134058253e126",
+            "insight": "5.935568340638978e130",
+            "aether": "5.397127395123077e51"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 18178.063918098625,
+          "depth": 6,
+          "rates": {
+            "mana": "3.443053458162183e158",
+            "insight": "3.001752705013077e162",
+            "aether": "2.109116092296439e85"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 19906.384411422077,
+          "depth": 7,
+          "rates": {
+            "mana": "6.57688798569115e169",
+            "insight": "6.0144822666767634e173",
+            "aether": "4.277544021888357e89"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 19919.022755264603,
+          "depth": 7,
+          "rates": {
+            "mana": "4.777851183559307e173",
+            "insight": "1.2156059744171575e177",
+            "aether": "2.5121286662112117e91"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 22908.693397723197,
+          "depth": 8,
+          "rates": {
+            "mana": "4.029542627697647e187",
+            "insight": "6.4849264198037595e191",
+            "aether": "4.465897327367242e95"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 22924.79873624307,
+          "depth": 8,
+          "rates": {
+            "mana": "1.1932026202621147e191",
+            "insight": "5.334601687648688e194",
+            "aether": "4.821758762437982e97"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 23072.169610052744,
+          "depth": 9,
+          "rates": {
+            "mana": "2.286945238133119e201",
+            "insight": "1.179788820582768e205",
+            "aether": "1.3053346990776753e102"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 23079.86174389854,
+          "depth": 10,
+          "rates": {
+            "mana": "1.4757828688252548e207",
+            "insight": "3.2610237347268547e210",
+            "aether": "2.285228975365502e106"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 23206.836642651564,
+          "depth": 10,
+          "rates": {
+            "mana": "4.335492255578437e216",
+            "insight": "3.0160169460807666e220",
+            "aether": "4.764072610644418e107"
+          }
+        }
+      ],
+      "topology": [
+        {
+          "t": 14683.37136324282,
+          "depth": 4,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "2.1136915948115194"
+        },
+        {
+          "t": 14683.37136324282,
+          "depth": 4,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "2.1704290376234785"
+        },
+        {
+          "t": 18178.063918098625,
+          "depth": 5,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "95.6417478307931"
+        },
+        {
+          "t": 18178.063918098625,
+          "depth": 5,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "65.90596387987785"
+        },
+        {
+          "t": 18178.063918098625,
+          "depth": 6,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.03677446688963"
+        },
+        {
+          "t": 18178.063918098625,
+          "depth": 6,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "65.90596387987678"
+        },
+        {
+          "t": 19906.384411422077,
+          "depth": 7,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.03677446688963"
+        },
+        {
+          "t": 19906.384411422077,
+          "depth": 7,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "72.81548264535573"
+        },
+        {
+          "t": 22908.693397723197,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.03677446688963"
+        },
+        {
+          "t": 22908.693397723197,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "72.81548264535573"
+        },
+        {
+          "t": 22924.79873624307,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.03677446688963"
+        },
+        {
+          "t": 22924.79873624307,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "72.81548264535573"
+        },
+        {
+          "t": 23072.169610052744,
+          "depth": 9,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.03677446688963"
+        },
+        {
+          "t": 23072.169610052744,
+          "depth": 9,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "72.81548264535573"
+        },
+        {
+          "t": 23079.86174389854,
+          "depth": 10,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.03677446688963"
+        },
+        {
+          "t": 23079.86174389854,
+          "depth": 10,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "72.81548264535573"
+        }
+      ]
+    },
+    {
+      "name": "dense",
+      "strategy": "dense",
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "completed": true,
+      "startSeconds": 1500,
+      "continuationSeconds": 16252.7800703201,
+      "totalSeconds": 17752.7800703201,
+      "chapters": [
+        1290,
+        210,
+        842.6448084646663,
+        7468.909095446813,
+        7633.441762321303,
+        307.78440408731694
+      ],
+      "prefixWallSeconds": 27.369,
+      "routeWallSeconds": 486.3057241000001,
+      "prefixOperationCounts": {
+        "policyDecisions": 50,
+        "productionDesignChanges": 10,
+        "blueprintChanges": 34,
+        "leyChanges": 1,
+        "manualPurchaseGroups": 127,
+        "automatedLevels": 1470,
+        "automaticSupplyChanges": 0
+      },
+      "counts": {
+        "invest": 315,
+        "fund": 1004,
+        "reforge": 38,
+        "opening-recovery": 1,
+        "research": 31,
+        "drawing-change": 15,
+        "support-investment": 594,
+        "ascend": 47,
+        "reset-recovery": 60,
+        "unity": 12,
+        "topology-choice": 16,
+        "commission": 7
+      },
+      "actualFundingConfigurations": 748,
+      "bulkInvestmentGroups": 1879,
+      "purchasedOrRestoredLevels": 91320,
+      "maxProgressionEventsIn60s": 10,
+      "fundSeconds": 16252.780070320101,
+      "rawFundingSeconds": 15874.39930178064,
+      "largestWaits": [
+        {
+          "label": "r.sub.flux",
+          "currency": "insight",
+          "seconds": 3904.1909286341515,
+          "ward": 5
+        },
+        {
+          "label": "r.arc",
+          "currency": "insight",
+          "seconds": 1701.0420398973206,
+          "ward": 4
+        },
+        {
+          "label": "unity",
+          "currency": "mana",
+          "seconds": 1467.412453552705,
+          "ward": 5
+        },
+        {
+          "label": "r.sub.follow2",
+          "currency": "insight",
+          "seconds": 968.9836146038838,
+          "ward": 5
+        },
+        {
+          "label": "r.sub.cycle",
+          "currency": "insight",
+          "seconds": 789.5334022016063,
+          "ward": 4
+        },
+        {
+          "label": "r.spiral",
+          "currency": "insight",
+          "seconds": 737.2395253145763,
+          "ward": 4
+        }
+      ],
+      "firstUnity": {
+        "afterChapterEntry": 2884.697013634367,
+        "seals": "3.6692142063943334e24"
+      },
+      "unityUnits": [
+        {
+          "t": 5227.341822099033,
+          "dust": "1.9355424840893813e95",
+          "crown": "4.730021733208817e44",
+          "seal": "3.6692142063943334e24",
+          "dustPerCrown": "4.730021733208817e50",
+          "crownPerSeal": "1.542378710821087e20"
+        },
+        {
+          "t": 5234.341822099033,
+          "dust": "2.163400242540853e96",
+          "crown": "1.4708501768071502e45",
+          "seal": "7.510629310698911e24",
+          "dustPerCrown": "1.4708501768071502e51",
+          "crownPerSeal": "1.9583581028448844e20"
+        },
+        {
+          "t": 5458.211964039193,
+          "dust": "5.575271443251176e104",
+          "crown": "2.6542692033734885e49",
+          "seal": "1.2588114374745802e28",
+          "dustPerCrown": "2.6542692033734885e55",
+          "crownPerSeal": "2.326234862560519e21"
+        },
+        {
+          "t": 5616.78143199186,
+          "dust": "1.9326779856521235e104",
+          "crown": "1.3902078929695922e49",
+          "seal": "7.199623940562231e27",
+          "dustPerCrown": "1.3902078929695922e55",
+          "crownPerSeal": "1.9309451499782482e21"
+        },
+        {
+          "t": 5623.78143199186,
+          "dust": "2.2058137651341254e104",
+          "crown": "1.4851982242134578e49",
+          "seal": "7.565511852007949e27",
+          "dustPerCrown": "1.4851982242134578e55",
+          "crownPerSeal": "1.9631166446712711e21"
+        },
+        {
+          "t": 9840.731919742435,
+          "dust": "9.707731450448605e114",
+          "crown": "3.11572326281533e54",
+          "seal": "8.214399764932027e31",
+          "dustPerCrown": "3.11572326281533e60",
+          "crownPerSeal": "4.34702306821681e22"
+        },
+        {
+          "t": 9869.36848854465,
+          "dust": "1.3999949075912244e123",
+          "crown": "3.7416505817502843e58",
+          "seal": "1.0189749614089791e35",
+          "dustPerCrown": "3.7416505817502235e64",
+          "crownPerSeal": "4.670763067414724e23"
+        },
+        {
+          "t": 16377.249188782629,
+          "dust": "1.873958975365388e131",
+          "crown": "4.501982636059839e62",
+          "seal": "9.997772163352064e37",
+          "dustPerCrown": "4.501982636059839e68",
+          "crownPerSeal": "4.641244117955567e24"
+        },
+        {
+          "t": 17486.004581407968,
+          "dust": "1.574734901570687e145",
+          "crown": "3.9682929599144856e69",
+          "seal": "1.8799402492681492e43",
+          "dustPerCrown": "3.9682929599144856e75",
+          "crownPerSeal": "2.6589776203937596e26"
+        },
+        {
+          "t": 17531.408141298507,
+          "dust": "8.277274323929358e149",
+          "crown": "9.616797526989055e71",
+          "seal": "1.24139122046672e45",
+          "dustPerCrown": "9.616797526989055e77",
+          "crownPerSeal": "1.0747387056927646e27"
+        },
+        {
+          "t": 17569.221179900043,
+          "dust": "2.1194795197684764e171",
+          "crown": "4.6037805331797435e82",
+          "seal": "1.0661817919873429e53",
+          "dustPerCrown": "4.6037805331797435e88",
+          "crownPerSeal": "4.741805693948932e29"
+        },
+        {
+          "t": 17732.7800703201,
+          "dust": "1.0447968734072501e197",
+          "crown": "3.232331779702155e95",
+          "seal": "4.987514459008486e62",
+          "dustPerCrown": "3.232331779702155e101",
+          "crownPerSeal": "7.930393232832742e32"
+        }
+      ],
+      "recovery": [
+        {
+          "layer": "ascend",
+          "t": 1680.3500916787505,
+          "seconds": 5,
+          "ratio": "16758.238495030433",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 1694.7231060409845,
+          "seconds": 5,
+          "ratio": "1337180.0429522835",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 1715.0185611629986,
+          "seconds": 5,
+          "ratio": "845.1025108603475",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 1734.2820867347148,
+          "seconds": 5,
+          "ratio": "350.3725045981283",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 1750.0145813904642,
+          "seconds": 5,
+          "ratio": "68.56797804823412",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 1765.2747965029891,
+          "seconds": 5,
+          "ratio": "12.180553331167566",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 1773.1946881514398,
+          "seconds": 5,
+          "ratio": "6.241846153846215",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 1791.3795904404672,
+          "seconds": 4,
+          "ratio": "1.9537919999999371",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 2162.9375961613887,
+          "seconds": 4,
+          "ratio": "1.646880878389554",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2188.274289349109,
+          "seconds": 5.5,
+          "ratio": "4.037037037037083",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2356.0608110190788,
+          "seconds": 5.5,
+          "ratio": "53.65059660974181",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2367.0142544717114,
+          "seconds": 5.5,
+          "ratio": "4.634499029237319",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2381.1844116762722,
+          "seconds": 5.5,
+          "ratio": "4.518620689655315",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 2395.4023466259914,
+          "seconds": 4,
+          "ratio": "4.188268294327943",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 2494.27375086833,
+          "seconds": 5.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 2722.7559712877105,
+          "seconds": 4,
+          "ratio": "1.5586983050847156",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 5233.841822099033,
+          "seconds": 6.5,
+          "ratio": "208.34897633270882",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 5240.841822099033,
+          "seconds": 6.5,
+          "ratio": "5.193886178861673",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 5247.119318186381,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 5252.48401378217,
+          "seconds": 4,
+          "ratio": "1.3656774193548684",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 5268.211197418445,
+          "seconds": 4.5,
+          "ratio": "11.723662222222055",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 5275.843714500874,
+          "seconds": 4.5,
+          "ratio": "4.03125000000002",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 5332.355380352515,
+          "seconds": 4,
+          "ratio": "1.883475348837192",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 5464.711964039193,
+          "seconds": 6.5,
+          "ratio": "4.480000000000078",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 5623.28143199186,
+          "seconds": 6.5,
+          "ratio": "1.263903030302989",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 5630.28143199186,
+          "seconds": 6.5,
+          "ratio": "1",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 5904.104099147323,
+          "seconds": 4.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 5920.930957123655,
+          "seconds": 4,
+          "ratio": "1.364210526315804",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 9822.097423893334,
+          "seconds": 4.5,
+          "ratio": "43.99439329694402",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 9833.261876231649,
+          "seconds": 4.5,
+          "ratio": "5.168532194389992",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 9847.231919742435,
+          "seconds": 6.5,
+          "ratio": "32.34218242980962",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 9857.21438475333,
+          "seconds": 4.5,
+          "ratio": "16.000000000000007",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 9866.5526163497,
+          "seconds": 4.5,
+          "ratio": "5.270705705818014",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 9875.86848854465,
+          "seconds": 6.5,
+          "ratio": "14.549665315068342",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 9899.95178085266,
+          "seconds": 4,
+          "ratio": "2.1018122448979244",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 9915.764691045784,
+          "seconds": 4,
+          "ratio": "1.3439999999999799",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 10128.818998410963,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 10235.515655205098,
+          "seconds": 4.5,
+          "ratio": "39.0783780748982",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 10341.618256190734,
+          "seconds": 4,
+          "ratio": "1.361341935483892",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 10376.381995652368,
+          "seconds": 4,
+          "ratio": "1.3440000000001557",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 16383.749188782629,
+          "seconds": 6.5,
+          "ratio": "12.95724606652108",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17458.25324623106,
+          "seconds": 4.5,
+          "ratio": "583.2320145312764",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17475.12482995655,
+          "seconds": 4.5,
+          "ratio": "5.1811073446328795",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17483.310141909307,
+          "seconds": 4.5,
+          "ratio": "4.479999999999931",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 17492.504581407968,
+          "seconds": 6.5,
+          "ratio": "5.436404494382408",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17501.46358457387,
+          "seconds": 4.5,
+          "ratio": "4.0265717672116335",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17518.938175722877,
+          "seconds": 4.5,
+          "ratio": "4.022631609446359",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 17525.071841694837,
+          "seconds": 4,
+          "ratio": "14.517739192319718",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 17537.908141298507,
+          "seconds": 6.5,
+          "ratio": "8.96000000000045",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17555.846824274264,
+          "seconds": 4.5,
+          "ratio": "536.0040732335135",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17563.48669003615,
+          "seconds": 4.5,
+          "ratio": "5.83256303942393",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 17575.721179900043,
+          "seconds": 6.5,
+          "ratio": "58.41120202104384",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17583.55010090182,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17593.206016680753,
+          "seconds": 4.5,
+          "ratio": "4.000646617150725",
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "t": 17601.404084849135,
+          "seconds": 4,
+          "ratio": "14.507768217600905",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17724.0915060753,
+          "seconds": 4.5,
+          "ratio": "150.5314507044173",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17732.2800703201,
+          "seconds": 4.5,
+          "ratio": "20.61022822466769",
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "t": 17739.2800703201,
+          "seconds": 6.5,
+          "ratio": "58.6612087128762",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17744.2800703201,
+          "seconds": 4.5,
+          "ratio": "4.000000000000001",
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "t": 17751.7800703201,
+          "seconds": 4.5,
+          "ratio": "1951.4804382905122",
+          "restored": true
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 1.3078427230082605e-13,
+      "geometryCheckedCommissions": 7,
+      "maxUsefulEventGapSeconds": 3904.1909290245712,
+      "maxCapabilityEventGapSeconds": 4580.539832271954,
+      "researchFixedConstruction": [
+        {
+          "id": "r.pent",
+          "seconds": 1505.5,
+          "ratios": {
+            "fire": null,
+            "aether": null
+          }
+        },
+        {
+          "id": "r.sub",
+          "seconds": 1506,
+          "ratios": {
+            "fire": null,
+            "aether": null
+          }
+        },
+        {
+          "id": "r.sub.structure",
+          "seconds": 1657.4486085681604,
+          "ratios": {
+            "fire": "5.515567391085312",
+            "aether": "3.907443490861915"
+          }
+        },
+        {
+          "id": "r.ins",
+          "seconds": 1836.946064450044,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins.layout",
+          "seconds": 1967.3413273882948,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.bandwidth",
+          "seconds": 1967.8413273882948,
+          "ratios": {
+            "fire": "3.272002052803369",
+            "aether": "2.626425150231729"
+          }
+        },
+        {
+          "id": "r.sub.depth2",
+          "seconds": 2142.721043260454,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins2",
+          "seconds": 2222.417456932358,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins.free",
+          "seconds": 2262.520156837568,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins3",
+          "seconds": 2302.6228567417643,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.symcap3",
+          "seconds": 2342.6448084646663,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.arc",
+          "seconds": 5176.6286034625655,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.curve",
+          "seconds": 5226.841822099033,
+          "ratios": {
+            "fire": "249.1568141186033",
+            "aether": "161.08056014662984"
+          }
+        },
+        {
+          "id": "r.sub.follow",
+          "seconds": 5255.529547188424,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.resonance",
+          "seconds": 5616.28143199186,
+          "ratios": {
+            "fire": "28.018175333347905",
+            "aether": "20.57626286508212"
+          }
+        },
+        {
+          "id": "r.sub.depth3",
+          "seconds": 5694.233730806436,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ins4",
+          "seconds": 6766.02015883518,
+          "ratios": {
+            "fire": "0.9999999999999999",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.rose",
+          "seconds": 7364.638432503418,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.cycloid",
+          "seconds": 7992.580163116823,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.spiral",
+          "seconds": 8783.177074534971,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.cycle",
+          "seconds": 9811.55390391148,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.ley",
+          "seconds": 10120.97013462989,
+          "ratios": {
+            "fire": "1",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.ley2",
+          "seconds": 10196.67236785511,
+          "ratios": {
+            "fire": "1",
+            "aether": "0.9999999999999999"
+          }
+        },
+        {
+          "id": "r.sub.inscription",
+          "seconds": 10221.321015978,
+          "ratios": {
+            "fire": "2.0820269455706506",
+            "aether": "2.082026945564407"
+          }
+        },
+        {
+          "id": "r.sub.flux",
+          "seconds": 14801.860848249953,
+          "ratios": {
+            "fire": "14628.770230845523",
+            "aether": "9833.487787074202"
+          }
+        },
+        {
+          "id": "r.sub.follow2",
+          "seconds": 17439.67966795878,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.full",
+          "seconds": 17444.495666232782,
+          "ratios": {
+            "fire": "118.68840824252624",
+            "aether": "80.17020428143218"
+          }
+        },
+        {
+          "id": "r.sub.depth5",
+          "seconds": 17444.995666232782,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.itri",
+          "seconds": 17527.11292521831,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.follow3",
+          "seconds": 17634.056660937782,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        },
+        {
+          "id": "r.sub.follow4",
+          "seconds": 17752.2800703201,
+          "ratios": {
+            "fire": "1",
+            "aether": "1"
+          }
+        }
+      ],
+      "growth": [
+        {
+          "label": "just-sub",
+          "seconds": 1506,
+          "depth": 1,
+          "rates": {
+            "mana": "1.3919153824832722e55",
+            "insight": "5.966435120322191e55",
+            "aether": "3.698719444457845e25"
+          }
+        },
+        {
+          "label": "chapter3-end",
+          "seconds": 2342.6448084646663,
+          "depth": 2,
+          "rates": {
+            "mana": "2.522049850000607e94",
+            "insight": "2.5926066650184074e98",
+            "aether": "1.2915707329620596e39"
+          }
+        },
+        {
+          "label": "ward4",
+          "seconds": 2342.6448084646663,
+          "depth": 2,
+          "rates": {
+            "mana": "2.522049850000607e99",
+            "insight": "2.5926066650184074e103",
+            "aether": "1.2915707329620596e40"
+          }
+        },
+        {
+          "label": "first-unity-funding",
+          "seconds": 5226.841822099033,
+          "depth": 2,
+          "rates": {
+            "mana": "2.527629662550162e107",
+            "insight": "4.5795017380708005e111",
+            "aether": "6.861755556496936e45"
+          }
+        },
+        {
+          "label": "ward5",
+          "seconds": 9811.55390391148,
+          "depth": 4,
+          "rates": {
+            "mana": "3.3979504906823172e126",
+            "insight": "6.625125476751469e130",
+            "aether": "1.0382072341497386e53"
+          }
+        },
+        {
+          "label": "ward6",
+          "seconds": 17444.995666232782,
+          "depth": 6,
+          "rates": {
+            "mana": "6.348181875495238e158",
+            "insight": "6.763006630769973e162",
+            "aether": "1.2896375625088095e89"
+          }
+        },
+        {
+          "label": "work0",
+          "seconds": 17544.404197588345,
+          "depth": 7,
+          "rates": {
+            "mana": "4.968819536677368e173",
+            "insight": "1.3835297471893104e177",
+            "aether": "2.5109477584376334e94"
+          }
+        },
+        {
+          "label": "work1",
+          "seconds": 17544.904197588345,
+          "depth": 7,
+          "rates": {
+            "mana": "1.231821081317374e176",
+            "insight": "3.4299114641565804e179",
+            "aether": "7.373184017572451e95"
+          }
+        },
+        {
+          "label": "work2",
+          "seconds": 17716.5915060753,
+          "depth": 8,
+          "rates": {
+            "mana": "5.901829299552868e191",
+            "insight": "4.215798227021036e195",
+            "aether": "2.5166519463357266e101"
+          }
+        },
+        {
+          "label": "work3",
+          "seconds": 17717.0915060753,
+          "depth": 8,
+          "rates": {
+            "mana": "1.3158645978836965e194",
+            "insight": "9.39976201962671e197",
+            "aether": "6.792973329172677e102"
+          }
+        },
+        {
+          "label": "work4",
+          "seconds": 17744.7800703201,
+          "depth": 9,
+          "rates": {
+            "mana": "4.224309085610572e206",
+            "insight": "1.045931177091503e210",
+            "aether": "1.7654179862609691e108"
+          }
+        },
+        {
+          "label": "work5",
+          "seconds": 17744.7800703201,
+          "depth": 10,
+          "rates": {
+            "mana": "1.547277637403008e212",
+            "insight": "3.8310310349528227e215",
+            "aether": "7.417654960712964e112"
+          }
+        },
+        {
+          "label": "work6",
+          "seconds": 17752.7800703201,
+          "depth": 10,
+          "rates": {
+            "mana": "1.283891799775301e219",
+            "insight": "3.5134672609232873e222",
+            "aether": "7.731883153610995e113"
+          }
+        }
+      ],
+      "topology": [
+        {
+          "t": 9811.55390391148,
+          "depth": 4,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "1.9302617550695766"
+        },
+        {
+          "t": 9811.55390391148,
+          "depth": 4,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "1.8512601314847057"
+        },
+        {
+          "t": 17444.995666232782,
+          "depth": 5,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "95.93240289782523"
+        },
+        {
+          "t": 17444.995666232782,
+          "depth": 5,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "66.40458602406386"
+        },
+        {
+          "t": 17444.995666232782,
+          "depth": 6,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.59092024600275"
+        },
+        {
+          "t": 17444.995666232782,
+          "depth": 6,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "66.40458602406386"
+        },
+        {
+          "t": 17544.404197588345,
+          "depth": 7,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.59092024600275"
+        },
+        {
+          "t": 17544.404197588345,
+          "depth": 7,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "73.36718525944362"
+        },
+        {
+          "t": 17716.5915060753,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.59092024600574"
+        },
+        {
+          "t": 17716.5915060753,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "73.36718525944362"
+        },
+        {
+          "t": 17717.0915060753,
+          "depth": 8,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.59092024600574"
+        },
+        {
+          "t": 17717.0915060753,
+          "depth": 8,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "73.36718525944362"
+        },
+        {
+          "t": 17744.7800703201,
+          "depth": 9,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.59092024601173"
+        },
+        {
+          "t": 17744.7800703201,
+          "depth": 9,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "73.36718525944362"
+        },
+        {
+          "t": 17744.7800703201,
+          "depth": 10,
+          "element": "fire",
+          "selected": "chain",
+          "chainOverCycle": "182.59092024601173"
+        },
+        {
+          "t": 17744.7800703201,
+          "depth": 10,
+          "element": "aether",
+          "selected": "chain",
+          "chainOverCycle": "73.36718525944602"
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "ordinary-result.json.gz": {
+      "uncompressedSHA256": "709421e8d6bd26f85446b7cc134a55f476fd2084119b55266d2c5ca7526c85f3",
+      "uncompressedBytes": 1524251
+    },
+    "ordinary-prefix.json.gz": {
+      "uncompressedSHA256": "4ad8764cdea1f256e9f1b17b1680ddf5621a73ee6312303052d326c1d762cd73",
+      "uncompressedBytes": 1340947
+    },
+    "ordinary/entry.txt.gz": {
+      "sha256": "bfc2c27642ad298d1a163e7bb072c126a0d3ec3a3215e4700950894b73ea85ab",
+      "bytes": 20285
+    },
+    "ordinary/just-sub.txt.gz": {
+      "sha256": "00c0cab180df446a400f7a05d367cf9470929d7e0d67de062cea1ebb066b024a",
+      "bytes": 22573
+    },
+    "ordinary/chapter3-end.txt.gz": {
+      "sha256": "769d149a6cee6b2ee3114bf5e1cb66b80c5d8608bbf002e1a1a2d7d1a696b245",
+      "bytes": 29005
+    },
+    "ordinary/ward4.txt.gz": {
+      "sha256": "e4bf44014c92497f0b4b2f9b18b43737d2b2c308798723368c23c49b1cf795be",
+      "bytes": 29004
+    },
+    "ordinary/first-unity-funding.txt.gz": {
+      "sha256": "6a8166e3227eecc4abe045f24e96295418b7fd2e9fd945cf8ac0b53aba766042",
+      "bytes": 31146
+    },
+    "ordinary/ward5.txt.gz": {
+      "sha256": "d290bf21ff9da75a736cde8ce27bfaeac2d13aea1a093bb8e149fa86bd504a5a",
+      "bytes": 36124
+    },
+    "ordinary/ward6.txt.gz": {
+      "sha256": "0f23ba2d10f993cdc656516013932618030bb011eb875f8654f69dafeff24360",
+      "bytes": 42661
+    },
+    "ordinary/work0.txt.gz": {
+      "sha256": "5884a90638332e303a823bb5d074f0425cbf625dd8142480d4601a6927e1e480",
+      "bytes": 48238
+    },
+    "ordinary/work1.txt.gz": {
+      "sha256": "1b48a857402a33a8538ce4627f960299a1a4e676f443b3602a01bc05f9527740",
+      "bytes": 49951
+    },
+    "ordinary/work2.txt.gz": {
+      "sha256": "181712a9e5f44259add123526b7de244690888dd4b7a36379e4e5cd3b9c40249",
+      "bytes": 53775
+    },
+    "ordinary/work3.txt.gz": {
+      "sha256": "9049d99f7340d740a1401fa1df90163315f80a71966b1a465cf5313ba30f1755",
+      "bytes": 57879
+    },
+    "ordinary/work4.txt.gz": {
+      "sha256": "20706acee8cda62ccc2ab9d66954eae59a365d212afbe1aaa9461fd9d73936bc",
+      "bytes": 61534
+    },
+    "ordinary/work5.txt.gz": {
+      "sha256": "0eecb680d27d17892a8f125de511b54bb59c1aba56023e30fe6c3b4231c4814d",
+      "bytes": 64875
+    },
+    "ordinary/work6.txt.gz": {
+      "sha256": "2edfbea881ce8b15cb8fd94485a70466942d02f1f44cb88f9d772a789644a26e",
+      "bytes": 66378
+    },
+    "skilled-result.json.gz": {
+      "uncompressedSHA256": "8cd42d26acbb71b27ab0f56dca18dd3a3077887580cf83e47221e7fa91867dec",
+      "uncompressedBytes": 1494532
+    },
+    "skilled-prefix.json.gz": {
+      "uncompressedSHA256": "4ad8764cdea1f256e9f1b17b1680ddf5621a73ee6312303052d326c1d762cd73",
+      "uncompressedBytes": 1340947
+    },
+    "skilled/entry.txt.gz": {
+      "sha256": "bfc2c27642ad298d1a163e7bb072c126a0d3ec3a3215e4700950894b73ea85ab",
+      "bytes": 20285
+    },
+    "skilled/just-sub.txt.gz": {
+      "sha256": "8e074eab2bd2f92b00b0c2582ce428579f6d7505914585a55d54c3a0d4a9edb8",
+      "bytes": 23040
+    },
+    "skilled/chapter3-end.txt.gz": {
+      "sha256": "38df8f5c1f44d46f3ae517ad8345f2a87a70dcb0b2c143b4f1eca822b1e3a8bf",
+      "bytes": 30491
+    },
+    "skilled/ward4.txt.gz": {
+      "sha256": "153aa9cf600cf4aac8642c9bb7edf4c7f4a684a55fd8bc4737168dd23844437f",
+      "bytes": 30491
+    },
+    "skilled/first-unity-funding.txt.gz": {
+      "sha256": "b78a95b0b4d7b21228e8f2186e11cb037e87854f2bf893be6a8a03cb7c186de7",
+      "bytes": 32716
+    },
+    "skilled/ward5.txt.gz": {
+      "sha256": "05cf6b36674e8642cc483e3fbe83a8d3001ec4f330af45a151c81ae30365c154",
+      "bytes": 40194
+    },
+    "skilled/ward6.txt.gz": {
+      "sha256": "0e92c3f225618836874223c0445ddd07223745a23e9053dc1f4b165b2ac0706c",
+      "bytes": 51821
+    },
+    "skilled/work0.txt.gz": {
+      "sha256": "b759b87198041bd3cec3b25c7145cd20312dc4f254367f02fca40c2ceaf6989c",
+      "bytes": 59202
+    },
+    "skilled/work1.txt.gz": {
+      "sha256": "a8de1bcf9ee536604623a38dfc2c238b40c0bf4dd4e3ca924a916cb95f810cc2",
+      "bytes": 61033
+    },
+    "skilled/work2.txt.gz": {
+      "sha256": "c44217b6c21403c76171d186aa4d99fc4d2e04761d61129049a478af1998fe60",
+      "bytes": 67542
+    },
+    "skilled/work3.txt.gz": {
+      "sha256": "372b8597d16f2ce35e6360ba8ca9d629bb5406f6f78ea989d4dde863996c37e9",
+      "bytes": 74168
+    },
+    "skilled/work4.txt.gz": {
+      "sha256": "34b8f00604eee958facd69f9f2d657831d4132ff15174b9627b6adc39a62fef4",
+      "bytes": 80360
+    },
+    "skilled/work5.txt.gz": {
+      "sha256": "47759e74f353bcfe18dd316bd71dd67b710cd385d4f9406c04eae7a6548f7679",
+      "bytes": 86258
+    },
+    "skilled/work6.txt.gz": {
+      "sha256": "d5f4bff96a2d21f01e3c2d7f9ac79ed7dffa16c32f541d33f2aefd5a9dbca597",
+      "bytes": 87654
+    },
+    "dense-result.json.gz": {
+      "uncompressedSHA256": "af42bcf4c6e76d64e64039f16042b7981ca5f076158a337150bc40f8d0fef824",
+      "uncompressedBytes": 1290596
+    },
+    "dense-prefix.json.gz": {
+      "uncompressedSHA256": "4ad8764cdea1f256e9f1b17b1680ddf5621a73ee6312303052d326c1d762cd73",
+      "uncompressedBytes": 1340947
+    },
+    "dense/entry.txt.gz": {
+      "sha256": "bfc2c27642ad298d1a163e7bb072c126a0d3ec3a3215e4700950894b73ea85ab",
+      "bytes": 20285
+    },
+    "dense/just-sub.txt.gz": {
+      "sha256": "b39bf7c1a1ac9b3fad34417b061410f6b4284c8d3940819d458a182f4d414bfa",
+      "bytes": 25759
+    },
+    "dense/chapter3-end.txt.gz": {
+      "sha256": "cfc8d00f3bc00e86c5d6236e15ee93ba5195245cedec57de2c7813e8db1e6c8e",
+      "bytes": 45620
+    },
+    "dense/ward4.txt.gz": {
+      "sha256": "edd158f65484f478cdbf24aedb708e9d1327bfb98dafb9f8c955f3aef4b3f244",
+      "bytes": 45620
+    },
+    "dense/first-unity-funding.txt.gz": {
+      "sha256": "66bed3c723ada6699ec47f8c600d1db74b5636d82046a159a5fb5fbfea241b2c",
+      "bytes": 47855
+    },
+    "dense/ward5.txt.gz": {
+      "sha256": "415dd127fca5a240b2934eabd22a8eeabb90c4f1177aff56bb3e7b00792ffa7e",
+      "bytes": 73256
+    },
+    "dense/ward6.txt.gz": {
+      "sha256": "d5fe8060d50c5bee5c18fb925ea3f0253edbe3c7a4208e592acc6990484a3961",
+      "bytes": 101699
+    },
+    "dense/work0.txt.gz": {
+      "sha256": "f04466b0c495f5dfc113610bbabdb4fe5068953d447f30c398c96e7020632c1d",
+      "bytes": 119144
+    },
+    "dense/work1.txt.gz": {
+      "sha256": "3c0a49e1d9cda7ceeb1266457c884ee5e77de510438b429ec768f55804ca5bcd",
+      "bytes": 121097
+    },
+    "dense/work2.txt.gz": {
+      "sha256": "0aea6ed9f2a8032d292a30c3736f4481fec8961528d86549b26b9b34f901a29f",
+      "bytes": 138042
+    },
+    "dense/work3.txt.gz": {
+      "sha256": "462ffdca29e0c0ef22748e6021bf7516abee5748978c244f418054dc1b49e45f",
+      "bytes": 154668
+    },
+    "dense/work4.txt.gz": {
+      "sha256": "e57446152243384b2242604d65874fd74e42c19da7913778ded3b8b8a8bba58c",
+      "bytes": 172075
+    },
+    "dense/work5.txt.gz": {
+      "sha256": "fb21ed6c535961ed73d7e2928bcaf144bef56c5454d571eee57ef282c0c94484",
+      "bytes": 189588
+    },
+    "dense/work6.txt.gz": {
+      "sha256": "e4bf12223eca96bc5a5c24878e8a139165fc94796a4bbca55a907912c8f5d9a6",
+      "bytes": 191161
+    }
+  },
+  "scope": "Unfunded fresh I–II prefixes plus lossless III continuation with explicit policies. Ideal drawing and instantaneous decisions, not measured human completion time. Counts distinguish actual funding configurations from hypothetical search. The fine funding step is a sensitivity run, not equal-clock online/offline acceptance."
+}

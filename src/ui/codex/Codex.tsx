@@ -66,10 +66,10 @@ function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
 
 const levelsOf = (r: ResearchDef) => r.levels ?? 1
 /** Research entry that deepens a rule, if any. */
-const deepeningOf = (rule: string) => R.research.all().find(r => r.branch === 'deepen' && r.gateRule === rule)
+const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && r.branch === 'deepen' && r.gateRule === rule)
 
 function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
-  const all = R.research.all().filter(r => r.branch === branch)
+  const all = R.research.all().filter(r => r.branch === branch && !r.retired)
   if (!all.length) return null
   const cols = Math.max(...all.map(r => r.col)) + 1
   const rows = Math.max(...all.map(r => r.row)) + 1

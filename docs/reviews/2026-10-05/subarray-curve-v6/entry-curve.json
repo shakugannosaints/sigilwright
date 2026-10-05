@@ -1,0 +1,61 @@
+{
+  "input": "docs/reviews/2026-10-05/subarray-strategy-calibration/data/ordinary-adaptive/just-sub.txt.gz",
+  "inputSHA256": "ae3fd1b854584bb7c018d2cc068e82d656cd7ce685f7058fddad3cf4cf163859",
+  "rows": [
+    {
+      "mode": "earned-legacy",
+      "coupling": "legacy",
+      "ratios": {
+        "fire": {
+          "leaf": "5105.804315912318",
+          "root": "1835312.1238345832",
+          "rootPerLeaf": "359.45602500174255",
+          "geometricQuality": 36278.86343603483
+        },
+        "aether": {
+          "leaf": "1717.1325712922874",
+          "root": "749552.7692506305",
+          "rootPerLeaf": "436.5142108314495",
+          "geometricQuality": 0
+        }
+      }
+    },
+    {
+      "mode": "new-entry",
+      "coupling": "source",
+      "ratios": {
+        "fire": {
+          "leaf": "5105.804315912318",
+          "root": "12048.066124176861",
+          "rootPerLeaf": "2.3596803517574845",
+          "geometricQuality": 36278.86343603483
+        },
+        "aether": {
+          "leaf": "1717.1325712922874",
+          "root": "9506.74079330178",
+          "rootPerLeaf": "5.536404673837824",
+          "geometricQuality": 0
+        }
+      }
+    },
+    {
+      "mode": "structure",
+      "coupling": "structure",
+      "ratios": {
+        "fire": {
+          "leaf": "5105.804315912318",
+          "root": "65680.34362436166",
+          "rootPerLeaf": "12.863858377742337",
+          "geometricQuality": 36278.86343603483
+        },
+        "aether": {
+          "leaf": "1717.1325712922874",
+          "root": "36611.176952629816",
+          "rootPerLeaf": "21.3211126296887",
+          "geometricQuality": 0
+        }
+      }
+    }
+  ],
+  "scope": "Same archived geometry and paid investment. The new-entry rows intentionally apply current fresh-save transport instead of migration. Ratios compare each root with its own leaf, not the best possible pre-subarray construction. Not an output cap or a completion-time estimate."
+}

@@ -40,17 +40,19 @@ describe('smooth Decimal subarray transfer', () => {
     const g = new Game(); g.state.ward = 3
     g.state.research.push('r.ray', 'r.pent', 'r.star', 'r.sub', 'r.amplifier')
     g.state.upgrades['u.capacity'] = 24; g.invalidate()
-    expect(g.subTransfer()).toEqual({ reference: 100, power: 0 })
-    expect(g.researchReady('r.sub.bandwidth')).toBe(false)
+    expect(g.subTransfer()).toEqual({ reference: 100, power: 0, coupling: 'source' })
+    expect(g.researchReady('r.sub.structure')).toBe(false)
     const ids = createSubarraySample(g, 'fire')
     g.checkUnlocks()
     expect(g.state.flags['ability.subSource']).toBe(1)
+    g.state.res.aether = g.researchCost('r.sub.structure').aether
+    expect(g.research('r.sub.structure')).toBe(true)
     const before = g.productionShape(ids.at(-1)!)!.economy!.total
     g.state.res.aether = g.researchCost('r.sub.bandwidth').aether
     expect(g.research('r.sub.bandwidth')).toBe(true)
     expect(g.productionShape(ids.at(-1)!)!.economy!.total.gt(before)).toBe(true)
     expect(g.researchReady('r.sub.full')).toBe(false)
-    expect(g.subTransfer()).toEqual({ reference: 1000, power: .5 })
+    expect(g.subTransfer()).toEqual({ reference: 300, power: .25, coupling: 'structure' })
   })
 })
 
@@ -102,21 +104,31 @@ describe('actual lower-currency reset ledgers', () => {
     expect(serialize(deserialize(saved))).toBe(saved)
     expect(migrated.economicSnapshot().prestige.crownCycle.eq('1e14')).toBe(true)
   })
-  it('uses the same inverse and real payout for target-driven research funding', () => {
+  it('keeps a funded material research goal ready after its unity prerequisite', () => {
     const g = game(); g.state.research.push('r.sub', 'r.sub.curve')
+    expect(g.researchReady('r.sub.follow')).toBe(false)
+    g.state.life.unities = 1; g.state.flags['milestone.unity'] = 1; g.invalidate()
     g.enqueueGoal({ kind: 'research', id: 'r.sub.follow' })
-    const target = new Decimal(BAL.v5.researchCosts['r.sub.follow'].crown)
+    const target = new Decimal(BAL.v6.researchCosts['r.sub.follow'].insight)
+    g.state.res.insight = target
+    // A queued material purchase is already ready and must be preserved.
+    expect(g.researchReady('r.sub.follow')).toBe(true)
+    expect(goalStatus(g, { kind: 'research', id: 'r.sub.follow' }).missing).toEqual([])
+  })
+  it('uses the same inverse and payout for a crown investment goal', () => {
+    const g = game(); g.state.life.ascensions = 1
+    g.enqueueGoal({ kind: 'upgrade', id: 'u.crown.force', level: 1 })
+    const target = g.upgradeCost('u.crown.force')
     const mana = R.prestige.must('ascend').amountForGain!(g.state, g.stats, target, g.crystallizationFactor())
     g.state.run.manaTotal = mana.mul(1 + 1e-12)
     expect(g.ascendGain().gte(target)).toBe(true)
-    expect(goalStatus(g, { kind: 'research', id: 'r.sub.follow' }).missing).toEqual([])
     expect(g.automaticResetReady('ascend')).toBe(true)
   })
   it('wakes for the queued seal bill instead of the cheaper permanent-upgrade default', () => {
     const g = game(); g.state.ward = 5; g.state.life.unities = 1
     g.state.research.push('r.sub', 'r.sub.flux'); g.state.flags['ability.subLens'] = 1; g.invalidate()
-    g.enqueueGoal({ kind: 'research', id: 'r.sub.full' }); g.rate = () => new Decimal('1e80')
-    const mana = R.prestige.must('unity').amountForGain!(g.state, g.stats, new Decimal(6), g.crystallizationFactor())
+    g.enqueueGoal({ kind: 'upgrade', id: 'rw.lens', level: 1 }); g.rate = () => new Decimal('1e80')
+    const mana = R.prestige.must('unity').amountForGain!(g.state, g.stats, g.upgradeCost('rw.lens'), g.crystallizationFactor())
     expect(g.nextPrestigeTime('unity')).toBeCloseTo(mana.div('1e80').toNumber(), 14)
     g.state.run.manaTotal = mana.mul(1.000001)
     expect(g.automaticResetReady('unity')).toBe(true)

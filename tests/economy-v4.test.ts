@@ -44,7 +44,7 @@ describe('subarray capability progression', () => {
   it('pays once for each depth and requires full transfer in chapter V for the fifth layer', () => {
     const g = new Game(); g.state.ward = 4; g.state.research.push('r.pent', 'r.sub', 'r.arc'); g.invalidate()
     expect(g.economicSubDepth()).toBe(1); expect(g.stats.get('sub.cycles')).toBe(0)
-    g.state.research.push('r.sub.bandwidth', 'r.sub.curve')
+    g.state.research.push('r.sub.structure', 'r.sub.bandwidth', 'r.sub.curve', 'r.sub.resonance')
     for (const key of ['ability.subSource', 'ability.subCurve', 'ability.subThree']) g.state.flags[key] = 1
     for (const [id, depth] of [['r.sub.depth2', 2], ['r.sub.depth3', 3], ['r.sub.cycle', 4]] as const) {
       const cost = g.researchCost(id)
@@ -59,7 +59,7 @@ describe('subarray capability progression', () => {
     expect(g.researchReady('r.sub.depth5')).toBe(false)
     g.state.ward = 5; g.state.research.push('r.sub.full'); g.invalidate()
     expect(g.researchReady('r.sub.depth5')).toBe(true)
-    expect(g.upgradeCost('u.law.force').eq(1)).toBe(true)
+    expect(g.upgradeCost('u.law.force').eq(1e22)).toBe(true)
   })
   it('migrates paid nesting, resources, recognition openings and queued goals exactly once', () => {
     const g = new Game(); g.state.schema = 6; g.state.economyVersion = 3; g.state.ward = 6

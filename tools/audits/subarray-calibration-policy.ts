@@ -7,6 +7,20 @@ export const SUBARRAY_STRATEGIES = {
   dense: { references: { fire: 96, aether: 144 }, inscriptionFirst: true, compareCycles: true },
 } as const
 
+/** The fused element "dust" is not the reset currency "stardust". All material
+ * lanes must be produced and paid, never sent through a prestige fallback. */
+export function calibrationPrestigeLayer(currency: string): 'reforge' | 'ascend' | 'unity' | undefined {
+  return currency === 'stardust' ? 'reforge' : currency === 'crown' ? 'ascend' : currency === 'seal' ? 'unity' : undefined
+}
+
+/** Prefer affordable stepping stones while a distant bill is many orders away.
+ * Comparing only final ETA picks one large multiplier even if buying it means
+ * waiting months while cheaper, compounding growth is already available. */
+export function calibrationInvestmentScore(rate: Decimal, improved: Decimal, funding: number, recovery: number, decisionStep: number): number {
+  if (rate.lte(0) || improved.lte(rate) || !Number.isFinite(funding)) return 0
+  return improved.div(rate).ln().toNumber() / Math.max(decisionStep, funding + recovery)
+}
+
 /** A zero delivery is a valid comparison. Decimal.max accepts two arguments;
  * passing a third scale floor would silently turn zero/zero into NaN. */
 export function calibrationRelativeError(expected: Decimal, actual: Decimal): number {

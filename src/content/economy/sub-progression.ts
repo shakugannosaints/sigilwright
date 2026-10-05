@@ -7,9 +7,9 @@ import Decimal from 'break_eternity.js'
 /** Old receipts stay registered for exact save compatibility, but no longer form a ladder. */
 for (const r of R.research.all()) if ((r.tier ?? 1) >= 3 && (r.id.startsWith('r.course.') || r.id.startsWith('r.album.') || r.branch === 'deepen')) r.retired = true
 
-for (const [i, node] of BAL.v5.subResearch.entries()) defineResearch({
+for (const [i, node] of BAL.v6.subResearch.entries()) defineResearch({
   id: node.id, tier: node.tier, branch: 'system', nameKey: `rs.${node.id.slice(2)}`, descKey: `rs.${node.id.slice(2)}.desc`,
-  icon: 'sub', cost: BAL.v5.researchCosts[node.id], requires: [...node.requires], unlocks: {},
+  icon: 'sub', cost: BAL.v6.researchCosts[node.id], requires: [...node.requires], unlocks: {},
   requiresFlag: node.flag || undefined, col: 9 + i, row: 6,
 })
 defineResearch({ id: 'r.sub.depth6', tier: 5, branch: 'system', nameKey: 'rs.sub.depth6', descKey: 'rs.sub.depth6.desc',
@@ -36,10 +36,12 @@ Game.modHooks.push(g => {
   if (own('r.sub.full') || g.state.flags['legacy.subFull']) add('sub.full', 1)
   const completed = reviews(g)
   add('amp.follow', Math.max(g.state.flags['legacy.ampFollow'] ?? 0,
-    completed >= 6 ? .25 : completed >= 1 ? .025 : own('r.sub.flux') ? .005 : own('r.sub.follow') ? .001 : 0))
-  const reference = own('r.sub.flux') ? 1e8 : own('r.sub.curve') ? 1e5 : own('r.sub.bandwidth') ? 1e3 : 100
-  add('sub.reference', reference - 100)
-  add('sub.power', own('r.sub.depth3') ? .75 : own('r.sub.bandwidth') ? .5 : 0)
+    own('r.sub.follow4') ? BAL.v6.follow[3] : own('r.sub.follow3') ? BAL.v6.follow[2]
+      : own('r.sub.follow2') ? BAL.v6.follow[1] : own('r.sub.follow') ? BAL.v6.follow[0] : 0))
+  const transfer = BAL.v6.transfer[own('r.sub.flux') ? 'flux' : own('r.sub.curve') ? 'curve' : own('r.sub.bandwidth') ? 'bandwidth' : 'entry']
+  add('sub.reference', Math.max(transfer.reference, g.state.flags['legacy.subReference'] ?? 0) - 100)
+  add('sub.power', Math.max(transfer.power, g.state.flags['legacy.subPower'] ?? 0))
+  add('sub.coupling', g.state.flags['legacy.subCoupling'] ? 4 : own('r.sub.inscription') ? 3 : own('r.sub.resonance') ? 2 : own('r.sub.structure') ? 1 : 0)
   if (own('r.sub.cycle')) add('sub.cycles', 1)
   let depth = Math.max(1, g.state.flags['legacy.subDepth'] ?? 1)
   for (const [id, level] of [['r.sub.depth2', 2], ['r.sub.depth3', 3], ['r.sub.cycle', 4], ['r.sub.depth5', 5]] as const)
@@ -84,6 +86,7 @@ Game.unlockChecks.push(g => {
   if (!g.hasResearch('r.sub')) return
   let changed = false
   const grant = (id: string) => { if (!g.state.flags[id]) { g.state.flags[id] = 1; changed = true } }
+  if (reviews(g) >= 2) grant('ability.subWorks2')
   const key = `${g.designsKey()}|${g.geometryContextKey()}|${g.hasResearch('r.sub.depth3')}|${g.state.life.unities > 0}`
   if (certificateKeys.get(g) !== key) {
     certificateKeys.set(g, key)

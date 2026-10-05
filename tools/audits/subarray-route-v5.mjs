@@ -16,9 +16,11 @@ const out = resolve(process.argv[2]), compile = process.argv.includes('--compile
 const option = (key, fallback) => process.argv.find(a => a.startsWith(`--${key}=`))?.slice(key.length + 3) ?? fallback
 const strategyName = option('strategy', 'legacy'), purchases = option('purchases', 'growth')
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
+const quoteScale = Number(option('quote-scale', 1))
 if (!['legacy', 'ordinary', 'skilled', 'dense'].includes(strategyName) || !['adaptive', 'growth', 'target'].includes(purchases)) throw Error('Unknown strategy or purchase policy')
-if (compile && (strategyName !== 'legacy' || startFile)) throw Error('Strategy calibration must use committed prices')
+if (compile && strategyName !== 'ordinary') throw Error('Offline price compilation requires the public ordinary construction policy')
 if (!(fundingStep > 0) || !Number.isFinite(fundingStep)) throw Error('Funding step must be finite and positive')
+if (!(quoteScale > 0) || !Number.isFinite(quoteScale)) throw Error('Quote scale must be finite and positive')
 mkdirSync(out, { recursive: true })
 if (!process.argv.includes('--child')) {
   const fd = openSync(join(out, 'run.log'), 'w'), start = performance.now(), deadline = Number(option('deadline-ms', 300000))
@@ -38,12 +40,16 @@ const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
 report.sourceSHA256 = Object.fromEntries([...new Set([...sources, 'src/content/economy/subarray-samples.ts', 'src/core/economy/prestige-ledger.ts', 'tools/audits/subarray-route-v5.mjs'])]
   .concat('tools/audits/subarray-calibration-policy.ts').map(path => [path, createHash('sha256').update(readFileSync(path)).digest('hex')]))
-const flush = () => writeFileSync(join(out, 'result.json'), JSON.stringify(report, null, 2) + '\n')
+let lastFlush = 0
+const flush = (force = false) => {
+  if (!force && Date.now() - lastFlush < 1000) return
+  writeFileSync(join(out, 'result.json'), JSON.stringify(report, null, 2) + '\n'); lastFlush = Date.now()
+}
 const emit = row => { report.events.push(row); console.log(JSON.stringify(row)); flush() }
 try {
   await server.ssrLoadModule('/src/content/index.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
-  const { newState } = await server.ssrLoadModule('/src/core/economy/state.ts')
+  const { newState, ECONOMY_VERSION } = await server.ssrLoadModule('/src/core/economy/state.ts')
   const { deserialize, serialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { createSubarraySample } = await server.ssrLoadModule('/src/content/economy/subarray-samples.ts')
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
@@ -56,7 +62,7 @@ try {
   const { albumCommission, albumCheck, enshrine, endingReached } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
   report.prestigeRules = BAL.v5.prestige
-  const { SUBARRAY_STRATEGIES, investmentCompletionSeconds, calibrationRelativeError } = await server.ssrLoadModule('/tools/audits/subarray-calibration-policy.ts')
+  const { SUBARRAY_STRATEGIES, investmentCompletionSeconds, calibrationRelativeError, calibrationPrestigeLayer, calibrationInvestmentScore } = await server.ssrLoadModule('/tools/audits/subarray-calibration-policy.ts')
   const strategy = SUBARRAY_STRATEGIES[strategyName]
   report.strategy = strategy ?? { legacy: true, extreme }
   const bytes = readFileSync(input), old = deserialize((input.endsWith('.gz') ? gunzipSync(bytes) : bytes).toString()), s = startFile ? old : newState()
@@ -69,7 +75,8 @@ try {
     for (const [id, value] of Object.entries(old.named)) if ((R.named.get(id)?.tier ?? 1) <= 2) s.named[id] = value
     for (const [id, value] of Object.entries(old.flags)) if (id.startsWith('curio.') || id === 'altar') s.flags[id] = value
   }
-  if (s.ward !== 3 || s.economyVersion !== 5) throw Error('Expected a current v5 chapter III entry')
+  if (s.ward !== 3 || s.economyVersion !== ECONOMY_VERSION) throw Error('Expected a current chapter III entry')
+  report.economyVersion = ECONOMY_VERSION
   report.startTime = s.life.playTime
   report.entry = { resources: { ...s.res }, prestige: { ...s.prestige }, life: { ...s.life }, upgrades: { ...s.upgrades }, research: [...s.research] }
   writeFileSync(join(out, 'entry.txt.gz'), gzipSync(serialize(s)))
@@ -121,7 +128,8 @@ try {
     }
     amplifier()
     sourceKey = key
-    if (strategy) emit({ kind: 'drawing-change', sources: { ...ids }, references: strategy.references, ...summary() })
+    if (strategy) emit({ kind: 'drawing-change', sources: { ...ids }, references: strategy.references,
+      output: Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e]).economy.output[e]])), ...summary() })
     g.checkUnlocks()
   }
   function fixedConfiguration(currency, named = false, count = named ? 3 : 1) {
@@ -181,21 +189,27 @@ try {
         for (const c of ['mana', 'insight', 'aether']) if (c !== currency) payRates[c] = configure(c)
         configure(currency)
         let best
+        const consider = (candidate, improved, funding, recovery = 0) => {
+          const score = calibrationInvestmentScore(rate, improved, funding, recovery, fundingStep)
+          if (score > 0 && (!best || score > best.score)) best = { ...candidate, score }
+        }
         // Useful paid investments across currencies; no prestige grants or copied
         // future geometry. Each forecast retains the current real configuration.
         for (const u of R.upgrades.all()) {
-          const material = ['mana', 'insight', 'aether'].includes(u.currency)
-          if ((!material && purchases !== 'adaptive') || !g.upgradeReady(u.id) || g.upgradeMaxed(u.id) || u.group === 'rewrite') continue
+          const material = !calibrationPrestigeLayer(u.currency)
+          if ((!material && purchases !== 'adaptive') || !g.upgradeReady(u.id) || g.upgradeMaxed(u.id) || ['rw.lines', 'rw.lens'].includes(u.id)) continue
+          const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
+          if (improved.lte(rate)) continue
+          if (material && payRates[u.currency] === undefined) { payRates[u.currency] = configure(u.currency); configure(currency) }
           const price = g.upgradeCost(u.id), payRate = payRates[u.currency]
           if (material && price.sub(s.res[u.currency]).max(0).div(payRate).gte(base)) continue
           if (!material) {
-            const layer = u.currency === 'stardust' ? 'reforge' : u.currency === 'crown' ? 'ascend' : 'unity'
+            const layer = calibrationPrestigeLayer(u.currency)
             if (layer === 'unity' && !s.life.unities) continue
-            const reserve = u.currency === 'seal' ? 14 : 0, target = price.add(reserve)
+            const reserve = u.currency === 'seal' ? sealReserve() : new Decimal(0), target = price.add(reserve)
             if (target.lte(s.res[u.currency])) {
-              const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
               const eta = investmentCompletionSeconds(currency, amount, s.res, u.currency, price, new Decimal(1), improved)
-              if (eta < base * .99 && (!best || eta < best.eta)) best = { id: u.id, currency: u.currency, price, eta }
+              if (eta < base * .99) consider({ id: u.id, currency: u.currency, price, eta }, improved, 0)
               continue
             }
             // Include the already paid ledger and protect material stock that
@@ -205,22 +219,19 @@ try {
             const mana = R.prestige.must(layer).amountForGain(s, g.stats, target.sub(s.res[u.currency]), g.crystallizationFactor())
             const funding = mana.sub(s.run.manaTotal).max(0).div(payRates.mana).toNumber()
             if (funding >= base * .2) continue
-            const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
-            if (improved.lte(rate)) continue
             const clear = R.resources.must(currency).resetOn
             const erased = clear === 'reforge' || layer !== 'reforge' && clear === 'ascend' || layer === 'unity' && clear === 'unity'
             const remaining = amount.sub(erased ? 0 : s.res[currency]).max(0)
             const eta = funding + Math.min(30, base * .05) + remaining.div(improved).toNumber()
-            if (eta < base * .9 && (!best || eta < best.eta)) best = { id: u.id, currency: u.currency, price: target, eta, layer }
+            if (eta < base * .9) consider({ id: u.id, currency: u.currency, price: target, eta, layer }, improved, funding, Math.min(30, base * .05))
             continue
           }
-          const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
           const eta = investmentCompletionSeconds(currency, amount, s.res, u.currency, price, payRate, improved)
-          if (eta < base * .99 && (!best || eta < best.eta)) best = { id: u.id, currency: u.currency, price, eta }
+          if (eta < base * .99) consider({ id: u.id, currency: u.currency, price, eta }, improved, price.sub(s.res[u.currency]).max(0).div(payRate).toNumber())
         }
         if (!best) return
         const beforeLevel = s.upgrades[best.id] ?? 0
-        if (best.layer) { reset(best.currency, best.price); invest(); amplifier() }
+        if (best.layer) { reset(best.currency, best.price, best.id); amplifier() }
         else if (['stardust', 'crown', 'seal'].includes(best.currency)) { /* Existing earned stock. */ }
         else wait(best.currency, best.price, `investment:${best.id}`)
         if ((s.upgrades[best.id] ?? 0) <= beforeLevel && !g.buyUpgrade(best.id)) throw Error(`Investment failed ${best.id}`)
@@ -229,8 +240,9 @@ try {
       throw Error(`Investment decision budget exceeded for ${label}`)
     } finally { preparing = false }
   }
-  function reset(currency, target) {
-    const layer = currency === 'crown' ? 'ascend' : currency === 'seal' ? 'unity' : 'reforge'
+  function reset(currency, target, purchase) {
+    const layer = calibrationPrestigeLayer(currency)
+    if (!layer) throw Error(`Material funding cannot use a prestige reset: ${currency}`)
     const missing = new Decimal(target).sub(s.res[currency]).max(0)
     if (missing.eq(0)) return
     if (layer !== 'reforge' && !s.stars.includes('s2.gate')) {
@@ -241,17 +253,28 @@ try {
     }
     const mana = R.prestige.must(layer).amountForGain(s, g.stats, missing, g.crystallizationFactor())
     wait('mana', s.res.mana.add(mana.sub(s.run.manaTotal).max(0)).mul(1 + 1e-10), layer)
+    // Reading delivery may settle a newly discovered curio. Capture the payout
+    // only after that read, exactly as the player's refreshed preview does.
+    const rateBefore = g.rate('mana'), resetTime = now(), recovery = !restoring
     const before = { dust: g.reforgeGain(), crown: g.ascendGain(), seal: g.unityGain() }
     const ledger = { ...s.prestige }, wallet = { ...s.res }, runMana = s.run.manaTotal
     const crownUnlocked = s.stars.includes('s2.gate')
     const multipliers = Object.fromEntries(['stardust.mul', 'crown.mul', 'seal.mul'].map(id => [id, g.stats.getD(id)]))
     const factor = g.crystallizationFactor()
-    const rateBefore = g.rate('mana'), resetTime = now(), recovery = layer !== 'reforge' && !restoring
+    const resetSave = serialize(s)
     const payout = layer === 'ascend' ? g.ascend() : layer === 'unity' ? g.unify() : g.reforge()
     if (!payout.gt(0)) throw Error(`Blocked ${layer}`)
-    if (!payout.eq(before[currency === 'stardust' ? 'dust' : currency === 'crown' ? 'crown' : 'seal'])) throw Error(`Preview mismatch ${layer}`)
+    if (!payout.eq(before[currency === 'stardust' ? 'dust' : currency === 'crown' ? 'crown' : 'seal'])) {
+      writeFileSync(join(out, 'reset-mismatch.txt.gz'), gzipSync(resetSave))
+      const expected = before[currency === 'stardust' ? 'dust' : currency === 'crown' ? 'crown' : 'seal']
+      throw Error(`Preview mismatch ${layer}: actual ${payout} [${payout.sign},${payout.layer},${payout.mag}], expected ${expected} [${expected.sign},${expected.layer},${expected.mag}]`)
+    }
     emit({ kind: layer, preview: before, payout, ledger, wallet, runMana, multipliers, factor, crownUnlocked, ...summary() }); g.checkUnlocks()
-    if (layer !== 'reforge' && !restoring && (g.state.life.unities > 0 || strategy)) { restore(); invest(); sources() }
+    if (!restoring && (g.state.life.unities > 0 || strategy)) {
+      restore()
+      if (purchase && !g.buyUpgrade(purchase)) throw Error(`Reserved reset investment could not be paid: ${purchase}`)
+      invest(); sources()
+    }
     if (strategy && recovery) {
       const rateAfter = configure('mana')
       emit({ kind: 'reset-recovery', layer, resetTime, seconds: now() - resetTime, rateBefore, rateAfter,
@@ -271,13 +294,35 @@ try {
     }
     report.costs[id] = Object.fromEntries(Object.entries(g.researchCost(id)).map(([k, n]) => [k, n.toString()]))
   }
+  function sealReserve() {
+    if (s.ward < 5) return new Decimal(0)
+    return ['rw.lines', 'rw.lens'].filter(id => !(s.upgrades[id] > 0)).reduce((v, id) => v.add(g.upgradeCost(id)), new Decimal(0))
+  }
   function research(id, minutes = 20) {
     if (s.research.includes(id)) return
     g.checkUnlocks(); if (!g.researchReady(id)) throw Error(`Research not ready ${id}`)
     if (minutes) price(id, minutes)
+    const started = now()
     fund(g.researchCost(id), id)
+    if (compile && minutes) {
+      // An offline quotation, not an in-game timer: extend the fixed bill after
+      // observing real support purchases. A later run must replay this final
+      // table from scratch, with this branch disabled.
+      const goal = minutes * quoteScale * 60, r = R.research.must(id)
+      for (let pass = 0; pass < 12 && now() - started < goal * .95; pass++) {
+        const currency = Object.keys(r.cost).find(c => !['seal', 'crown', 'stardust'].includes(c))
+        if (!currency) break
+        const cost = s.res[currency].add(configure(currency).mul(goal - (now() - started)))
+        r.cost[currency] = cost.toPrecision(6); r.costCurves[currency] = { base: r.cost[currency], linear: 0 }
+        fund(g.researchCost(id), id)
+      }
+      report.costs[id] = Object.fromEntries(Object.entries(g.researchCost(id)).map(([k, n]) => [k, n.toString()]))
+      emit({ kind: 'offline-quote', id, target: goal, elapsed: now() - started, ...summary() })
+    }
+    const fixedBefore = Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e])?.economy?.output[e] ?? new Decimal(0)]))
     if (!g.research(id)) throw Error(`Research payment failed ${id}`)
-    emit({ kind: 'research', id, cost: report.costs[id], ...summary() })
+    const fixedAfter = Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e])?.economy?.output[e] ?? new Decimal(0)]))
+    emit({ kind: 'research', id, cost: report.costs[id], fixedBefore, fixedAfter, ...summary() })
   }
   function invest(restoreOnly = false) {
     const bought = []
@@ -285,7 +330,7 @@ try {
       let count = restoreOnly ? Math.max(0, (s.flags[`rebuild.${u.id}`] ?? 0) - (s.upgrades[u.id] ?? 0)) : Infinity
       // Keep the imminent one-time permanent abilities funded; remaining seals
       // participate in normal permanent growth instead of understating it.
-      if (!restoreOnly && u.currency === 'seal') count = affordableCount(l => g.upgradeCost(u.id, l), s.upgrades[u.id] ?? 0, s.res.seal.sub(14).max(0)).k
+      if (!restoreOnly && u.currency === 'seal') count = affordableCount(l => g.upgradeCost(u.id, l), s.upgrades[u.id] ?? 0, s.res.seal.sub(sealReserve()).max(0)).k
       const n = g.buyUpgradeN(u.id, count); if (n) bought.push([u.id, n])
     }
     for (let p = 0; p < 3; p++) for (const star of R.stars.all()) if ((!restoreOnly || s.starHistory.includes(star.id)) && g.lightStar(star.id)) bought.push([star.id, 1])
@@ -319,7 +364,7 @@ try {
       }
     }
     report.checkpoints.push({ label, ...summary(), rates, errors })
-    writeFileSync(join(out, `${label}.txt.gz`), gzipSync(serialize(s))); flush()
+    writeFileSync(join(out, `${label}.txt.gz`), gzipSync(serialize(s))); flush(true)
   }
   function advance() { const req = g.wardRequirements(); if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`); sources(); checkpoint(`ward${s.ward}`) }
   ids.fire = startFile && baseIds.fire || save('普通炎核', fireStack(3))
@@ -334,6 +379,7 @@ try {
   research('r.pent', 0)
   ids.aether = save('普通玄核', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
   research('r.sub', 0); sources(); checkpoint('just-sub')
+  research('r.sub.structure', 30); sources()
   if (strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
   research('r.sub.bandwidth', 25); sources()
   if (!strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
@@ -341,21 +387,24 @@ try {
   research('r.ins2', 15); sources(); research('r.ins.free', 15); research('r.ins3', 15); sources(); research('r.symcap3', 15); sources(); checkpoint('chapter3-end')
   reset('crown', 500); invest(); sources(); advance()
   research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20)
-  research('r.sub.follow', 0); sources(); checkpoint('first-unity-funding')
-  reset('seal', 2)
+  sources(); checkpoint('first-unity-funding')
+  reset('seal', g.upgradeCost('u.law.force'))
   if (!strategy || !(s.upgrades['u.law.force'] > 0)) {
     fund({ seal: g.upgradeCost('u.law.force') }, 'permanent-growth')
     if (!g.buyUpgrade('u.law.force')) throw Error('First permanent growth')
   }
+  research('r.sub.follow', 30); sources()
   // Recover already learned material recipes through real one-time funding.
   if (!strategy) for (let p = 0; p < 5; p++) { wait('mana', g.rate('mana').mul(60).add(s.res.mana), 'rebuild'); invest(); reset('crown', 100); invest(); sources() }
+  research('r.sub.resonance', 45); sources()
   research('r.sub.depth3', 50); sources(); g.checkUnlocks()
   research('r.ins4', 15); sources()
   for (const id of ['r.rose', 'r.cycloid', 'r.spiral']) { research(id, 15); sources() }
   research('r.sub.cycle', 20); sources(); advance()
   research('r.ley', 12); leyMode = true; research('r.ley2', 15); sources()
   for (const id of ['rw.lines', 'rw.lens']) { fund({ seal: g.upgradeCost(id) }, id); if (!g.buyUpgrade(id)) throw Error(`Upgrade ${id}`) }
-  sources(); configure('mana'); g.checkUnlocks(); research('r.sub.flux', 20)
+  sources(); configure('mana'); g.checkUnlocks(); research('r.sub.inscription', 45); sources(); research('r.sub.flux', 20)
+  research('r.sub.follow2', 45); sources()
   research('r.sub.full', 60); sources(); research('r.sub.depth5', 35); sources()
   configure('mana', true); g.wardRequirements(); g.checkUnlocks(); advance()
   research('r.itri', 5)
@@ -364,16 +413,24 @@ try {
     const check = albumCheck(g, work.did, slot, 3)
     if (!check?.geometryOk) throw Error(`Work ${slot}: ${JSON.stringify(check?.reqs.filter(r => !r.ok))}`)
     if (compile) {
-      const cost = BAL.v5.commissions[slot]
-      for (const currency of Object.keys(cost)) cost[currency] = configure(currency).mul((slot < 5 ? 30 : 15) * 60).toPrecision(3)
+      const cost = BAL.v6.commissions[slot]
+      for (const currency of Object.keys(cost)) cost[currency] = configure(currency).mul(60 * 60 * quoteScale).toPrecision(6)
+    }
+    const started = now()
+    fund(albumCommission(g, slot), `work.${slot}`)
+    if (compile) for (let pass = 0; pass < 12 && now() - started < 3600 * quoteScale * .95; pass++) {
+      const cost = BAL.v6.commissions[slot], currency = Object.keys(cost)[0]
+      cost[currency] = s.res[currency].add(configure(currency).mul(3600 * quoteScale - (now() - started))).toPrecision(6)
+      fund(albumCommission(g, slot), `work.${slot}`)
     }
     report.costs[`work.${slot}`] = albumCommission(g, slot)
-    fund(albumCommission(g, slot), `work.${slot}`)
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
     emit({ kind: 'commission', slot, ...summary() }); sources(); checkpoint(`work${slot}`)
+    if (slot === 1) { research('r.sub.follow3', 60); sources() }
+    if (slot === 5) { research('r.sub.follow4', 60); sources() }
   }
   report.ending = endingReached(s.album); report.elapsed = now() - report.startTime; report.totalPlayTime = now(); report.completed = true
   report.final = { album: s.album, resources: s.res, prestige: s.prestige, upgrades: s.upgrades, life: s.life }
-  flush()
-} catch (e) { report.error = String(e?.stack ?? e); flush(); console.error(report.error); process.exitCode = 1 }
+  flush(true)
+} catch (e) { report.error = String(e?.stack ?? e); flush(true); console.error(report.error); process.exitCode = 1 }
 finally { await server.close() }

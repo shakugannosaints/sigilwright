@@ -22,6 +22,7 @@ defineStat({ id: 'sub.full', base: 0 })
 defineStat({ id: 'sub.reference', base: 100 })
 defineStat({ id: 'sub.power', base: 0 })
 defineStat({ id: 'sub.cycles', base: 0 })
+defineStat({ id: 'sub.coupling', base: 0 })
 defineStat({ id: 'amp.follow', base: 0 })
 defineStat({ id: 'keep.skyII', base: 0 })
 

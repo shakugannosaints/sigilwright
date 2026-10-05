@@ -51,6 +51,24 @@ export function serialize(s: GameState): string {
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
+  8: j => {
+    const flags = { ...(j.flags as Record<string, number> ?? {}) }, research = [...(j.research as string[] ?? [])]
+    const own = (id: string) => research.includes(id)
+    if (own('r.sub')) {
+      // Preserve earned transport and repeated coupling, not future purchases.
+      flags['legacy.subCoupling'] = 1
+      flags['legacy.subReference'] = Math.max(flags['legacy.subReference'] ?? 0,
+        own('r.sub.flux') ? 1e8 : own('r.sub.curve') ? 1e5 : own('r.sub.bandwidth') ? 1e3 : 100)
+      flags['legacy.subPower'] = Math.max(flags['legacy.subPower'] ?? 0, own('r.sub.depth3') ? .75 : own('r.sub.bandwidth') ? .5 : 0)
+      const completed = Array.from({ length: 7 }, (_, i) => Number(!!flags[`album.${i}.3`])).reduce((a, b) => a + b, 0)
+      flags['legacy.ampFollow'] = Math.max(flags['legacy.ampFollow'] ?? 0,
+        completed >= 6 ? .25 : completed >= 1 ? .025 : own('r.sub.flux') ? .005 : own('r.sub.follow') ? .001 : 0)
+      for (const id of ['r.sub.structure', 'r.sub.resonance', 'r.sub.inscription']) if (!own(id)) research.push(id)
+      for (const [id, has] of [['r.sub.follow2', own('r.sub.flux')], ['r.sub.follow3', completed >= 1], ['r.sub.follow4', completed >= 6]] as const)
+        if (has && !own(id)) research.push(id)
+    }
+    return { ...j, flags, research, researchHistory: [...new Set([...(j.researchHistory as string[] ?? []), ...research])], economyVersion: 6 }
+  },
   7: j => {
     const flags = { ...(j.flags as Record<string, number> ?? {}) }, research = [...(j.research as string[] ?? [])]
     // v5 prices cannot reconstruct spending under the previous economy.

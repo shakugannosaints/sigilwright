@@ -357,8 +357,12 @@ export class Game {
   private productionShapeBytes = 0
   private economicSigils?: { key: string; engine: EconomicSigils }
   economicSubDepth(): number { return Math.max(this.state.flags['legacy.subDepth'] ?? 1, this.stats.get('sub.economicDepth')) }
-  subTransfer() { return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power') } }
-  economicContextKey(): string { const t = this.subTransfer(); return `${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}` }
+  subTransfer() {
+    const modes = ['source', 'structure', 'field', 'inscription', 'legacy'] as const
+    return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
+      coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
+  }
+  economicContextKey(): string { const t = this.subTransfer(); return `${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   /** Read-only draft evaluation, also used by background UI workers. A draft
    * replaces its own saved body so finite feedback sees the actual edited root. */
   economicForDoc(doc: SigilDoc, selfId = 'd-1') {

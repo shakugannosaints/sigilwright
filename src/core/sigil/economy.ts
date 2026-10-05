@@ -17,7 +17,10 @@ export type ProductionShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometric
 interface Body { analysis: SigilAnalysis; economy: SigilEconomy; identity: string }
 const empty = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)])) as SigilEconomy['output']
 
-export interface SubTransfer { reference: number; power: number }
+/** Source transport, local structure, outer field, outer inscription. The legacy
+ * mode retains the already-earned per-layer field/inscription of older saves. */
+export type SubCoupling = 'source' | 'structure' | 'field' | 'inscription' | 'legacy'
+export interface SubTransfer { reference: number; power: number; coupling?: SubCoupling }
 /** Continuous at Q with derivative 1; p=0 is the historic logarithm and p=1
  * is exact transfer. Apply to the whole vector once, preserving its shares. */
 export function transferSub(total: Decimal, { reference, power }: SubTransfer): Decimal {
@@ -75,16 +78,20 @@ export class EconomicSigils {
       subSymmetry: did => child(did)?.analysis.features.geometry?.order ?? 1 }
     const a = analyze(doc, context, { namedFilter: () => false })
     const global = a.factors?.global ?? 1
+    const coupling = this.transfer.coupling ?? 'legacy', outer = remaining === this.depth
+    const field = coupling === 'legacy' || outer && (coupling === 'field' || coupling === 'inscription')
+    const inscribed = coupling === 'legacy' || outer && coupling === 'inscription'
     const settle = (capacity: number) => {
-      const output = empty(), values = new Map<string, number>()
+      const output = empty(), imported = empty(), values = new Map<string, number>()
       const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
       for (const c of a.cores) {
         if (c.core.kind === 'sub') {
           const info = child(c.core.sub!.did)
           if (!info) continue
-          const factor = c.muls.reduce((v, m) => v * m.mul, c.core.circumR ** 2 * context.tune('core.sub.eff', 1)) * global * eta
+          const structure = coupling === 'source' ? 1 : c.muls.reduce((v, m) => v * m.mul, 1)
+          const factor = c.core.circumR ** 2 * context.tune('core.sub.eff', 1) * structure * (field ? global : 1) * eta
           const scale = info.economy.total.gt(0) ? transferSub(info.economy.total, this.transfer).div(info.economy.total) : new Decimal(0)
-          output[c.core.element] = output[c.core.element].add(info.economy.output[c.core.element].mul(scale).mul(factor))
+          imported[c.core.element] = imported[c.core.element].add(info.economy.output[c.core.element].mul(scale).mul(factor))
         } else {
           const value = c.value * global * eta
           values.set(c.core.id, value)
@@ -98,15 +105,20 @@ export class EconomicSigils {
         for (const hit of rule.derive?.(a.features, context, values) ?? [])
           for (const [e, value] of Object.entries(hit.produce ?? {})) output[e as ElementId] = output[e as ElementId].add(value ?? 0)
       }
-      return output
+      return { output, imported }
     }
-    const raw = settle(context.capacity), output = a.ins ? settle(a.capacity) : raw
+    const raw = settle(context.capacity), delivered = a.ins ? settle(a.capacity) : raw
+    const output = { ...delivered.output }, imported = { ...delivered.imported }
     if (a.ins) for (const house of a.ins.houses) {
       const target = R.houses.get(house.house)?.target
-      if (house.applies && target?.kind === 'element') for (const e of target.elements) output[e] = output[e].mul(house.eff)
+      if (house.applies && target?.kind === 'element') for (const e of target.elements) {
+        output[e] = output[e].mul(house.eff)
+        if (inscribed) imported[e] = imported[e].mul(house.eff)
+      }
     }
+    for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
     const economy: SigilEconomy = { output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
-      geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw[e]), new Decimal(0)) }
+      geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
     const signature = contentKey(doc, did => child(did)?.identity ?? `missing:${did}`,
       did => child(did)?.analysis.features.geometry?.order ?? 1)
     let identity = this.identities.get(signature)

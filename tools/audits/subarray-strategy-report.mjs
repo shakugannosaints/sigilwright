@@ -1,4 +1,4 @@
-/** Summarize and archive a matched v5 calibration manifest. Does not run the game.
+/** Summarize and archive a matched calibration manifest. Does not run the game.
  * node tools/audits/subarray-strategy-report.mjs MANIFEST.json OUTPUT_DIRECTORY
  * Manifest: [{name, prefix: PREFIX_REPORT.json, route: ROUTE_DIRECTORY}]. */
 import Decimal from 'break_eternity.js'
@@ -37,6 +37,10 @@ function maximumWindow(events, span) {
     max = Math.max(max, right - left + 1)
   }
   return max
+}
+function longestGap(events, start, end) {
+  const times = [start, ...events.map(e => e.t).filter(t => t >= start && t <= end), end].sort((a, b) => a - b)
+  return times.slice(1).reduce((max, time, i) => Math.max(max, time - times[i]), 0)
 }
 for (const run of manifest) {
   const route = resolve(run.route), r = read(join(route, 'result.json')), p = read(run.prefix), execution = read(join(route, 'run.json'))
@@ -90,6 +94,11 @@ for (const run of manifest) {
     firstUnity: firstUnity && { afterChapterEntry: firstUnity.t - stages.ward4, seals: firstUnity.payout },
     unityUnits, recovery, maxDeliveryRelativeError: Math.max(0, ...deliveries), maxLedgerRelativeError: settlementError,
     geometryCheckedCommissions: counts.commission ?? 0,
+    // Explicit helpful investment decisions, not restored levels or clicks.
+    maxUsefulEventGapSeconds: longestGap(events.filter(e => ['support-investment', 'research', 'commission', 'drawing-change'].includes(e.kind)), r.startTime, end),
+    maxCapabilityEventGapSeconds: longestGap(progression, r.startTime, end),
+    researchFixedConstruction: events.filter(e => e.kind === 'research' && e.fixedBefore).map(e => ({ id: e.id, seconds: e.t,
+      ratios: Object.fromEntries(Object.keys(e.fixedBefore).map(id => [id, D(e.fixedBefore[id]).gt(0) ? D(e.fixedAfter[id]).div(e.fixedBefore[id]).toString() : null])) })),
     growth: r.checkpoints.map(c => ({ label: c.label, seconds: c.t, depth: c.depth, rates: c.rates })),
     topology: events.filter(e => e.kind === 'topology-choice').map(e => ({ t: e.t, depth: e.depth, element: e.element, selected: e.selected, chainOverCycle: D(e.chain).div(e.cycle).toString() })) }
   rows.push(row)

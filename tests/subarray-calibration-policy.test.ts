@@ -1,8 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import Decimal from 'break_eternity.js'
-import { calibrationRelativeError, investmentCompletionSeconds } from '../tools/audits/subarray-calibration-policy'
+import { calibrationInvestmentScore, calibrationPrestigeLayer, calibrationRelativeError, investmentCompletionSeconds } from '../tools/audits/subarray-calibration-policy'
 
 describe('subarray calibration investment funding', () => {
+  it('takes affordable growth before a distant multiplier even when the final goal is enormous', () => {
+    const rate = new Decimal('1e80')
+    expect(calibrationInvestmentScore(rate, rate.mul(1.12), 1, 0, .5)).toBeGreaterThan(
+      calibrationInvestmentScore(rate, rate.mul(4), 7e6, 30, .5))
+    expect(calibrationInvestmentScore(rate, rate.mul(4), Infinity, 30, .5)).toBe(0)
+  })
+  it('never treats an elemental investment, including fused dust, as a reset bill', () => {
+    for (const currency of ['fire', 'earth', 'water', 'wind', 'steam', 'magma', 'thunder', 'dust', 'aether', 'insight', 'mana'])
+      expect(calibrationPrestigeLayer(currency)).toBeUndefined()
+    expect(calibrationPrestigeLayer('stardust')).toBe('reforge')
+    expect(calibrationPrestigeLayer('crown')).toBe('ascend')
+    expect(calibrationPrestigeLayer('seal')).toBe('unity')
+  })
   it('does not let zero deliveries hide a later production mismatch', () => {
     expect(calibrationRelativeError(new Decimal(0), new Decimal(0))).toBe(0)
     expect(calibrationRelativeError(new Decimal('1e1000'), new Decimal('2e1000'))).toBeCloseTo(.5)

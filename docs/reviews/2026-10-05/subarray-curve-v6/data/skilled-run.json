@@ -1,0 +1,9 @@
+{
+  "strategyName": "skilled",
+  "purchases": "adaptive",
+  "deadline": 600000,
+  "wallSeconds": 285.19669569999996,
+  "completed": true,
+  "exit": 0,
+  "signal": null
+}
