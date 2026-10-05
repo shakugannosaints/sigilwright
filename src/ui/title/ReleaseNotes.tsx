@@ -29,6 +29,7 @@ export function ReleaseNotes() {
       <h2 className="serif" id="release-title" aria-live="polite">{release.title}</h2>
       <p><GlossaryText>{release.intro}</GlossaryText></p>
       {'notice' in release && <div className="release-notice" role="note" aria-label="提前发布说明"><strong>提前发布说明</strong><p>{release.notice}</p></div>}
+      {'researchNotice' in release && <div className="release-notice" role="note" aria-label="重复研究说明"><strong>重复研究说明</strong><p>{release.researchNotice}</p></div>}
       {'saveWarning' in release && <div className="release-notice" role="note" aria-label="旧存档与阵图备份提醒"><strong>旧存档与阵图备份提醒</strong><p>{release.saveWarning}</p></div>}
       <div className="release-tags" aria-label="更新重点">{release.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
     </header>
