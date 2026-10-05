@@ -21,6 +21,7 @@ import { playTrack, setMusicVolume } from './audio/music'
 import { setSfxVolume } from './audio/sfx'
 import { detectLowPower, installDeviceWatch, useDevice } from './kit/device'
 import * as runtime from './runtime'
+import { usePerformanceMonitor } from './performanceMonitor'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -86,6 +87,7 @@ function useShellEffects() {
 }
 
 export function App() {
+  usePerformanceMonitor()
   useSuppressNativeMenu()
   useShellEffects()
   useGameToasts()

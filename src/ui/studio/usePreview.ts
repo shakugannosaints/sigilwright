@@ -8,6 +8,7 @@ import { unpackPreview, type PreviewReply, type PreviewRequest } from './preview
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { previewKey, previewsFor } from './previewCache'
+import { reportPerformance } from '../../core/performance'
 
 interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
@@ -71,6 +72,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
       const worker = new Worker(new URL('./analysis.worker.ts', import.meta.url), { type: 'module' })
       state.worker = worker
       worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
+        if (data.type === 'performance') { reportPerformance('solve', data.ms); return }
         if (data.type === 'error') { console.warn('[preview]', data.message); fallback(); return }
         if (data.type === 'hints') {
           if (data.id === state.seq) setSettled(old => old?.desired === latest.current ? { ...old, hints: data.hints } : old)

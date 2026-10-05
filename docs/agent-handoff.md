@@ -1,5 +1,7 @@
 # 技术交接
 
+- 性能边界提醒由 `core/performance.ts` 汇总实际计时，`ui/performanceMonitor.ts` 监测前台帧间隔；解算入口及工坊／阵图库 Worker、后台瓦片绘制提供耗时信号。10 秒内三次明显停顿，或单次严重停顿触发提醒；解算／帧间隔阈值为 250/1500 ms，后台绘制为 500/2000 ms。500 ms 内信号去重，确认后冷却 60 秒；隐藏页和恢复后 2 秒不计。弹窗必须确认，已有其他弹窗时排队；`settings.performanceWarnings` 持久化“不再提示”，显示设置可以重开。这里只提示风险，不限制图元、不暂停 Worker，也不能在主线程尚未恢复或页面已崩溃时显示。回归入口为 `tests/fixtures/performance-warning.html`。
+
 - 当前候选为经济 v6／schema 9，见 [分阶段耦合与固定费用校准](reviews/2026-10-05/subarray-curve-v6/README.md)。III～VI 重复研究退为历史收据；源阵传递、母体结构、外围共鸣、跨阵铭文、深度和随流承载分别开放。免费样机位于 content/economy/subarray-samples.ts，普通核验使用相同构图。当前研究／作品／律印投资费用在 BAL.v6；BAL.v5.prestige 与章节乘区仍生效，不要把整个 v5 表当作废弃内容。
 - core/economy/prestige-ledger.ts 统一重置与逆推。prestige.dustCycle/crownCycle 是消费不扣的本周期生产；dustClaimed/crownClaimed/sealClaimed 是拾遗已预支权益。高层结算原子提交下层产出；起始补助不入账。life.crownTotal 现为终身量，不能再当周期量使用。旧档只迁移明确的周期冕晶，不以新费用反推历史支出。
 - schema 7 实验完整传递／随流承载／深度通过 legacy.* 保留；legacy.chapterOutput 保留旧档高章乘区下限。schema 8 已学子阵者保留原逐层共鸣、逐层铭文及已获 Q/p、随流系数，补发对应能力；未学子阵者采用新路线。原位恢复仍按已购权益定价。迁移必须幂等，schema 6 的旧完整几何子阵不能冒充拥有 v4 完整经济传递。

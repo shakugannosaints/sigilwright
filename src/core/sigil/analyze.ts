@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { measurePerformance } from '../performance'
 import { buildFeatures } from './features'
 import { canonicalSubDoc } from './sub-contract'
 import { symmetryGeometry } from './symmetry-geometry'
@@ -50,6 +51,10 @@ export function recognizeNamed(f: Features, filter?: AnalyzeOptions['namedFilter
 }
 
 export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
+  return measurePerformance('solve', () => analyzeMeasured(doc, ctx, opts))
+}
+
+function analyzeMeasured(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions): SigilAnalysis {
   const f = buildFeatures(canonicalSubDoc(doc, ctx), ctx, opts.tol)
   f.ctx = ctx
   f.geometry ??= symmetryGeometry([...f.src.values()], ctx, new Map(f.active.map(s => [s.id, s.geom])))

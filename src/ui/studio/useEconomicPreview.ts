@@ -3,6 +3,7 @@ import type { Game } from '../../core/economy/game'
 import type { SigilDoc } from '../../core/sigil/types'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { economicContext, economicPreview, type EconomicPreview } from '../sigil/economicPreview'
+import { reportPerformance } from '../../core/performance'
 
 /** Economic nesting runs independently of geometry/inscription highlighting. */
 export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled = true) {
@@ -23,7 +24,10 @@ export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled 
       }
       try {
         worker = new Worker(new URL('./economy.worker.ts', import.meta.url), { type: 'module' })
-        worker.onmessage = ({ data }) => accept(data)
+        worker.onmessage = ({ data }) => {
+          if (typeof data.performanceMs === 'number') reportPerformance('solve', data.performanceMs)
+          else accept(data)
+        }
         worker.onerror = () => accept({ error: true })
         timeout = setTimeout(() => accept({ error: true }), 30000)
         worker.postMessage({ snapshot: analysisSnapshot(g), doc, id })

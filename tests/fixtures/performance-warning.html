@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>性能边界提醒回归</title></head><body><div id="root"></div>
+<script>
+// Isolated fixture settings persist across reloads without touching player saves.
+Object.defineProperty(window, 'localStorage', { value: { getItem: key => sessionStorage.getItem('perf-fixture.' + key), setItem: (key, value) => sessionStorage.setItem('perf-fixture.' + key, value), removeItem: key => sessionStorage.removeItem('perf-fixture.' + key) } });
+</script><script type="module" src="./performance-warning.tsx"></script></body></html>

@@ -7,6 +7,7 @@ import { setNumberFormat, type NumberFormat } from '../core/math/format'
 import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
 import type { StarSky } from '../core/economy/types'
 import type { ResetLayer } from '../core/economy/reset'
+import type { PerformanceSample } from '../core/performance'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
 export type Modal = null | { kind: 'settings' } | { kind: 'save-slots' } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
@@ -21,6 +22,8 @@ export interface Settings {
   guide: boolean
   /** Ask before saving an edit that changes a design between generator and amplifier. */
   promptKindChange: boolean
+  /** Warn when measured rendering or solving approaches the device's limits. */
+  performanceWarnings: boolean
   /** Interface layout: follow the device, or force desktop / phone. */
   layout: LayoutPref
   /** Rendering: follow the device, full effects, or power saving. */
@@ -52,7 +55,7 @@ const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [] }
+const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [] }
 
 function loadSettings(): Settings {
   try {
@@ -69,6 +72,7 @@ interface UIState {
   view: View
   prevView: View
   modal: Modal
+  performanceWarning: PerformanceSample | null
   settings: Settings
   toasts: Toast[]
   /** Design opened in the studio (undefined = new design). */
@@ -97,6 +101,7 @@ export const useUI = create<UIState>((set, get) => ({
   view: 'title',
   prevView: 'blueprint',
   modal: null,
+  performanceWarning: null,
   settings: loadSettings(),
   toasts: [],
   studioNonce: 0,

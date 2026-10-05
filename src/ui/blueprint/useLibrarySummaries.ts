@@ -3,6 +3,7 @@ import type { Game } from '../../core/economy/game'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { computeSummary, summariesFor, type SummaryResult } from './librarySummaries'
 import { economicContext } from '../sigil/economicPreview'
+import { reportPerformance } from '../../core/performance'
 
 /** Requests depend on drawing semantics, never ordinary income / purchase notifications. */
 export function useLibrarySummaries(g: Game) {
@@ -26,6 +27,7 @@ export function useLibrarySummaries(g: Game) {
       try {
         worker = new Worker(new URL('./library.worker.ts', import.meta.url), { type: 'module' })
         worker.onmessage = event => {
+          if (typeof event.data.performanceMs === 'number') { reportPerformance('solve', event.data.performanceMs); return }
           clearTimeout(timer)
           if (event.data.error) fail()
           else {

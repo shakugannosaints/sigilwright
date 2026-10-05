@@ -1,4 +1,5 @@
 import type { PaintTile, TileRequest, TileResponse, PaintStats } from './tile-plan'
+import { reportPerformance } from '../../core/performance'
 
 export interface PaintedTile { tile: PaintTile; blob: Blob }
 /** A client owns one Worker. New requests replace both active and queued work. */
@@ -20,7 +21,7 @@ export class NestedTileClient {
       this.worker.onmessage = ({ data }: MessageEvent<TileResponse>) => {
         if (data.id !== id || id !== this.id) return
         if (data.kind === 'tile') tiles.push({ tile: data.tile, blob: data.blob })
-        else if (data.kind === 'done') { cleanup(); resolve({ tiles, stats: data.stats }) }
+        else if (data.kind === 'done') { reportPerformance('render', data.stats.ms); cleanup(); resolve({ tiles, stats: data.stats }) }
         else { cleanup(); reject(new Error(data.message)) }
       }
       this.worker.onerror = e => { cleanup(); reject(new Error(e.message)) }

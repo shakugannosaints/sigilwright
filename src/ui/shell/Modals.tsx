@@ -22,7 +22,7 @@ import { useCurveScores } from '../stars/useCurveScores'
 import { defaultResourceOrder, resourceOrder } from './resourceOrder'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-function Shell({ title, children, onClose, wide }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean }) {
+function Shell({ title, children, onClose, wide, acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; acknowledgeOnly?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
   closeRef.current = onClose
@@ -39,7 +39,7 @@ function Shell({ title, children, onClose, wide }: { title: ReactNode; children:
   const onKey = (e: React.KeyboardEvent) => {
     // keep keyboard input inside the dialog: nothing behind it reacts
     e.stopPropagation()
-    if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); return }
+    if (e.key === 'Escape') { e.preventDefault(); if (!acknowledgeOnly) closeRef.current(); return }
     if (e.key !== 'Tab' || !box.current) return
     const items = [...box.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(x => x.offsetParent !== null)
     if (!items.length) { e.preventDefault(); return }
@@ -49,12 +49,12 @@ function Shell({ title, children, onClose, wide }: { title: ReactNode; children:
     else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus() }
   }
   return (
-    <div className="modal-back" onPointerDown={e => { if (e.target === e.currentTarget) onClose() }} onKeyDown={onKey}>
+    <div className="modal-back" onPointerDown={e => { if (!acknowledgeOnly && e.target === e.currentTarget) onClose() }} onKeyDown={onKey}>
       <div ref={box} tabIndex={-1} className={`modal panel ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
         <div className="modal-head">
           <span className="serif modal-title">{title}</span>
           <span className="spacer" />
-          <button className="btn ghost icon" onClick={onClose} aria-label={t('common.close')}><Icon name="close" /></button>
+          {!acknowledgeOnly && <button className="btn ghost icon" onClick={onClose} aria-label={t('common.close')}><Icon name="close" /></button>}
         </div>
         <div className="modal-body">{children}</div>
       </div>
@@ -154,6 +154,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <div className="eyebrow">{t('settings.display')}</div>
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
           <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>
+          <Row label={t('settings.performanceWarnings')}><Toggle on={s.performanceWarnings} onChange={v => p({ performanceWarnings: v })} /></Row>
           <Row label={t('settings.layout')}><Seg value={s.layout} options={(['auto', 'desktop', 'mobile'] as const).map(v => ({ v, label: t(`settings.layout.${v}`) }))} onChange={v => p({ layout: v })} /></Row>
           <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
           <Row label={t('settings.numberFormat')}>
@@ -403,8 +404,32 @@ function KeysModal({ onClose }: { onClose: () => void }) {
   )
 }
 
+function PerformanceWarningModal() {
+  const sample = useUI(s => s.performanceWarning)
+  const [suppress, setSuppress] = useState(false)
+  if (!sample) return null
+  const confirm = () => {
+    if (suppress) {
+      // Even if browser settings storage is unavailable, acknowledgement must work.
+      try { useUI.getState().setSettings({ performanceWarnings: false }) }
+      catch { useUI.setState(s => ({ settings: { ...s.settings, performanceWarnings: false } })) }
+    }
+    useUI.setState({ performanceWarning: null })
+  }
+  return <Shell title={t('performance.warning.title')} onClose={confirm} acknowledgeOnly>
+    <p>{t('performance.warning.body')}</p>
+    <p className="dim">{t('performance.warning.measurement', { source: t(`performance.source.${sample.source}`), ms: Math.round(sample.ms) })}</p>
+    <p>{t('performance.warning.advice')}</p>
+    <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <input type="checkbox" checked={suppress} onChange={e => setSuppress(e.target.checked)} />{t('performance.warning.suppress')}
+    </label>
+    <div className="set-foot"><button className="btn gold" data-autofocus onClick={confirm}>{t('performance.warning.confirm')}</button></div>
+  </Shell>
+}
+
 export function Modals() {
   const m = useUI(s => s.modal)
+  const performanceWarning = useUI(s => s.performanceWarning)
   const close = () => useUI.getState().setModal(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -412,6 +437,7 @@ export function Modals() {
       const tg = e.target as HTMLElement | null
       if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return
       const ui = useUI.getState()
+      if (ui.performanceWarning && !ui.modal) return
       if (ui.modal && ui.modal.kind !== 'keys') return
       e.preventDefault()
       ui.setModal(ui.modal ? null : { kind: 'keys' })
@@ -419,7 +445,8 @@ export function Modals() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-  if (!m) return null
+  // Preserve other dialogs and queue the warning until they are acknowledged.
+  if (!m) return performanceWarning ? <PerformanceWarningModal /> : null
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} />
   if (m.kind === 'save-slots') return <Shell title={t('settings.slots.title')} onClose={close} wide><SaveSlotsPanel /></Shell>

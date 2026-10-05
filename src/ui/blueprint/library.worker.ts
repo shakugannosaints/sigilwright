@@ -2,6 +2,9 @@ import '../../content'
 import { Game } from '../../core/economy/game'
 import { deserialize } from '../../core/save/save'
 import { computeSummary, type SummaryRequest } from './librarySummaries'
+import { observePerformance } from '../../core/performance'
+
+observePerformance(s => self.postMessage({ performanceMs: s.ms }))
 
 self.onmessage = (event: MessageEvent<{ snapshot: string; requests: SummaryRequest[] }>) => {
   try {

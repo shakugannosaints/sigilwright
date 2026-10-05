@@ -26,6 +26,7 @@ export interface PreviewResult {
   points: PackedPoints
 }
 export type PreviewReply = ({ type: 'analysis' } & PreviewResult) |
+  { type: 'performance'; id: number; ms: number } |
   { type: 'hints'; id: number; hints: ResonanceHint[] } | { type: 'error'; id: number; message: string }
 
 /** Transfer the quadratic point graph as compact buffers, without cloning its objects. */
