@@ -12,24 +12,30 @@ Game.unityCrownBudgetShare = P.unityCrownBudgetShare
 // retain their complete price curve; geometric skills have their own retention.
 for (const u of R.upgrades.all()) if (['workshop', 'element', 'forge', 'aether'].includes(u.group) && u.resetOn !== 'never')
   u.rebuildGrowth = P.investmentRebuildGrowth
-for (const course of P.courses) for (let level = 1; level <= course.count; level++) {
-  const id = `r.course.${course.chapter}.${level}`
-  const aether = P.courseAether[course.chapter as keyof typeof P.courseAether]
-  defineResearch({ id, branch: 'system', tier: course.chapter, col: course.chapter * 2 + Math.floor((level - 1) / 4), row: 6 + (level - 1) % 4,
-    nameKey: `rs.course.${course.chapter}.${level}`, descKey: `rs.course.${course.chapter}.desc`, icon: 'research',
-    cost: { insight: new Decimal(course.base).mul(Decimal.pow(course.growth, level - 1)), ...(aether ? { aether: new Decimal(aether.base).mul(Decimal.pow(aether.growth, level - 1)) } : {}) },
-    requires: level === 1 ? [course.requires] : [`r.course.${course.chapter}.${level - 1}`],
-    requiresLevels: level === 1 ? undefined : { [`r.course.${course.chapter}.${level - 1}`]: course.steps },
-    levels: course.steps, growth: course.stepGrowth,
-    requiresFlag: course.chapter === 4 && level === 4 ? 'milestone.unity' : undefined,
-    unlocks: {}, modsAt: L => [
-      ...mulPow('output.mul', P.courseOutput, L / course.steps, id),
-      { stat: 'capacity', op: 'add' as const,
-        value: Math.floor(L * BAL.v3.courseDrawingRewards[course.chapter - 1] / course.steps), source: id },
-      ...(course.chapter >= 3 ? mulPow('aether.mul', 2, L / course.steps, id) : []),
-      ...(course.chapter >= 4 ? mulPow('seal.mul', P.courseSeal, L / course.steps, id) : [])],
-    show: L => ({ cur: mulText(P.courseOutput, L / course.steps), next: mulText(P.courseOutput, (L + 1) / course.steps) }),
-  })
+// Each chapter reserves its actual column count; later chapters must not reuse
+// the third column of a chapter with more than eight projects.
+let courseCol = 2
+for (const course of P.courses) {
+  for (let level = 1; level <= course.count; level++) {
+    const id = `r.course.${course.chapter}.${level}`
+    const aether = P.courseAether[course.chapter as keyof typeof P.courseAether]
+    defineResearch({ id, branch: 'system', tier: course.chapter, col: courseCol + Math.floor((level - 1) / 4), row: 6 + (level - 1) % 4,
+      nameKey: `rs.course.${course.chapter}.${level}`, descKey: `rs.course.${course.chapter}.desc`, icon: 'research',
+      cost: { insight: new Decimal(course.base).mul(Decimal.pow(course.growth, level - 1)), ...(aether ? { aether: new Decimal(aether.base).mul(Decimal.pow(aether.growth, level - 1)) } : {}) },
+      requires: level === 1 ? [course.requires] : [`r.course.${course.chapter}.${level - 1}`],
+      requiresLevels: level === 1 ? undefined : { [`r.course.${course.chapter}.${level - 1}`]: course.steps },
+      levels: course.steps, growth: course.stepGrowth,
+      requiresFlag: course.chapter === 4 && level === 4 ? 'milestone.unity' : undefined,
+      unlocks: {}, modsAt: L => [
+        ...mulPow('output.mul', P.courseOutput, L / course.steps, id),
+        { stat: 'capacity', op: 'add' as const,
+          value: Math.floor(L * BAL.v3.courseDrawingRewards[course.chapter - 1] / course.steps), source: id },
+        ...(course.chapter >= 3 ? mulPow('aether.mul', 2, L / course.steps, id) : []),
+        ...(course.chapter >= 4 ? mulPow('seal.mul', P.courseSeal, L / course.steps, id) : [])],
+      show: L => ({ cur: mulText(P.courseOutput, L / course.steps), next: mulText(P.courseOutput, (L + 1) / course.steps) }),
+    })
+  }
+  courseCol += Math.max(2, Math.ceil(course.count / 4))
 }
 Game.wardRequirementHooks.push((g, nextTier) => {
   const course = P.courses.find(c => c.chapter === nextTier - 1)

@@ -1,5 +1,7 @@
 # 技术交接
 
+- 研究树的同一分支内，`col/row` 必须唯一；工程章节按实际项目数累计列宽，不按章节固定两列。`tests/research-layout.test.ts` 检查全注册表及章节边界。研究／阵律详情正文独立滚动，底部操作允许换行；顶部标签和分支导航在宽度不足时横向滚动。内存存档布局夹具为 `tests/fixtures/research-layout.html`。
+
 - 法阵库采用平面文件夹：`GameState.designFolders` 保存名称和稳定 ID，`Design.folderId` 可选，缺失表示未分类。移动、重命名和删除文件夹不改变阵图编号、几何或引用；删除文件夹将成员移回未分类。分块存档 `SavePartsBuilder` 的设计签名必须包含 `folderId`。筛选／排序在当前文件夹范围内执行，重置筛选保留范围；分享按文件夹完整成员导出，与当前列表筛选无关。
 - `core/save/designPackage.ts` 的 `SWDP1.` 分享包使用包内编号，单阵和文件夹都递归携带全部 `sub.p.did` 依赖并去重；导出拒绝缺失／循环引用，保留构造绑定、辅助线、朝向和铭文，不将几何压平或四舍五入。`Game.importDesignBundle` 在完整图校验后先分配所有新编号、重写引用，再安装阵图库；导入文件夹及单阵依赖各自动建立独立文件夹，外部依赖放入同名“· 子阵”文件夹。重复导入不覆盖原阵图，重名文件夹加序号。旧 `SWD1.` 保持可读，含子阵的旧码须在界面提示外部引用风险后确认；新包需要支持 `SWDP1.` 的版本读取。能力／嵌套深度仍按接收存档进度计算。内存存档 UI 夹具为 `tests/fixtures/library-folders.html`，回归为 `tests/design-package.test.ts`。
 
