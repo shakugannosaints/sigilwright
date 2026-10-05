@@ -50,6 +50,33 @@ export function serialize(s: GameState): string {
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
+  6: j => {
+    const flags = { ...(j.flags as Record<string, number> ?? {}) }
+    // Old purchases cannot be reconstructed from the cheaper v4 prices.
+    // Earlier schema migrations already handle their historical corrections.
+    flags['fix.seals'] = 1
+    const research = [...(j.research as string[] ?? [])], levels = j.researchLv as Record<string, number> ?? {}
+    const upgrades = j.upgrades as Record<string, number> ?? {}
+    const stars = [...(j.stars as string[] ?? []), ...(j.starHistory as string[] ?? [])]
+    flags['legacy.subStarDepth'] = Number(stars.includes('s3.depth'))
+    flags['legacy.subDepth'] = 1 + (upgrades['a.depth'] ?? 0) + Number((upgrades['rw.depth'] ?? 0) > 0) + flags['legacy.subStarDepth']
+    const grant = (id: string) => { if (!research.includes(id)) research.push(id) }
+    if (research.includes('r.sub') && flags['legacy.subDepth'] >= 2) grant('r.sub.depth2')
+    if (research.includes('r.sub') && (flags['legacy.subDepth'] >= 3 || Number(j.ward ?? 1) >= 4)) grant('r.sub.depth3')
+    // Retain every opened assignment. Keeping obsolete receipts also preserves
+    // their paid fractions and exact modifiers without repricing any expenditure.
+    let slots = Number(j.ward ?? 1) >= 6 ? 3 : 0
+    for (let slot = 3; slot < 7; slot++) {
+      if ((levels[`r.album.${slot}.1`] ?? 0) < (flags['fix.albumSteps'] ?? 6)) break
+      slots++
+    }
+    const automation = { ...(j.automation as object ?? {}) } as Record<string, unknown>
+    automation.queue = (automation.queue as { kind: string; id: string }[] ?? []).filter(g => g.kind !== 'research' || !R.research.get(g.id)?.retired)
+    if (typeof automation.target === 'string' && R.research.get(automation.target)?.retired) automation.target = ''
+    return { ...j, flags, research, automation, economyVersion: 4,
+      legacyAlbumSlots: Math.max(Number(j.legacyAlbumSlots ?? 0), slots),
+      pin: typeof j.pin === 'string' && R.research.get(j.pin)?.retired ? undefined : j.pin }
+  },
   5: j => {
     const flags = { ...(j.flags as Record<string, number> ?? {}) }
     flags['legacy.economy2'] = 1
@@ -252,6 +279,8 @@ export function deserialize(text: string): GameState {
   s.automation.scribeOnlyKnown = s.automation.scribeOnlyKnown === true
   s.automation.supply = s.automation.supply === true
   s.automation.supplyCurrency = typeof s.automation.supplyCurrency === 'string' ? s.automation.supplyCurrency : ''
+  s.automation.supplyMode = s.automation.supplyMode === 'weights' ? 'weights' : 'goal'
+  s.automation.supplyWeights = Object.fromEntries(Object.entries(s.automation.supplyWeights ?? {}).filter(([id, weight]) => R.resources.has(id) && Number.isFinite(weight) && weight >= 0 && weight <= 100))
   for (const key of ['target', 'ascendTarget', 'unityTarget'] as const) if (typeof s.automation[key] !== 'string') s.automation[key] = ''
   for (const key of ['ascendGain', 'unityGain'] as const) {
     const n = new Decimal(s.automation[key]); s.automation[key] = n.isFinite() && n.gte(1) ? n.toString() : '1'

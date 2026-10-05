@@ -27,7 +27,7 @@ export function subSearch({ clones = true, feedback = true, cacheTrials = true }
       const frozen = old.find(d => d.name === 'audit frozen leaf' && !d.doc.shapes.some(s => s.prim === 'sub'))
       if (frozen) {
         leaf = frozen.id; leafP = g.analysisFor(leaf)?.total ?? 0
-        for (let i = 0; i < Math.floor(g.stats.get('sub.depth')); i++) {
+        for (let i = 0; i < Math.floor(g.economicSubDepth()); i++) {
           const doc = sub(i ? layers[i - 1] : leaf)
           const shell = old.find(d => d.name === `audit shell ${i + 1}` && JSON.stringify(d.doc) === JSON.stringify(doc))
           if (!shell) break
@@ -50,7 +50,7 @@ export function subSearch({ clones = true, feedback = true, cacheTrials = true }
     if (!leaf && best) { leaf = g.createDesign('audit frozen leaf', best.d.doc); leafP = best.a.total }
     else if (best && best.a.total > leafP * 1.2 && best.d.id !== leaf) { g.saveDesign(leaf, best.d.doc); leafP = best.a.total }
     if (!leaf) return []
-    const depth = Math.max(0, Math.floor(g.stats.get('sub.depth')))
+    const depth = Math.max(0, Math.floor(g.economicSubDepth()))
     for (let i = layers.length; i < depth; i++) layers.push(g.createDesign(`audit shell ${i + 1}`, sub(i ? layers[i - 1] : leaf)))
     const rows: NonNullable<SimOpts['builders']> = []
     // Search real frames as well as exploit probes; legal noncoincident embeddings remain useful.

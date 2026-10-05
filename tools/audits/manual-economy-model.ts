@@ -9,6 +9,7 @@ import { addShape } from '../../src/core/sigil/ops'
 import { BAL } from '../../src/content/economy/balance'
 import type { Blueprint, BPNode } from '../../src/core/graph/types'
 import type { LeyState } from '../../src/core/ley/ley'
+import type { ProductionShape } from '../../src/core/sigil/economy'
 
 export type DFlow = Record<string, Decimal>
 const P = Math.PI, PHI = (1 + Math.sqrt(5)) / 2
@@ -167,16 +168,21 @@ export function manualAmps(g: Game) {
 }
 
 /** Actual resource amounts, deliberately independent of normalized engine flow units. */
-export function physicalGenerator(g: Game, a: ReturnType<Game['analyzeDoc']>, ley = 1): DFlow {
+export function physicalGenerator(g: Game, a: SigilAnalysis | ProductionShape, ley = 1): DFlow {
   const out = zero()
-  const resonance = 1 + Math.max(0, g.stats.get('k') - 1) * Math.log2(1 + a.geometricFour / 10)
-  for (const e of ELEMENTS) out[e] = new Decimal(a.output[e]).mul(ley).mul(e === 'aether'
+  const economic = 'economy' in a ? a.economy : undefined
+  const resonance = new Decimal(economic?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, g.stats.get('k') - 1)).add(1)
+  for (const e of ELEMENTS) out[e] = new Decimal(economic?.output[e] ?? a.output[e]).mul(ley).mul(e === 'aether'
     ? g.stats.getD('aether.mul') : g.stats.getD('output.mul').mul(g.stats.getD(`${e}.mul`)).mul(resonance))
   return out
 }
 
-export function amplify(g: Game, f: DFlow, a: ReturnType<Game['analyzeDoc']>, ley = 1) {
+export function amplify(g: Game, f: DFlow, a: Pick<SigilAnalysis, 'T' | 'm'>, ley = 1) {
   const K = g.stats.getD('output.mul').mul(g.stats.getD('ampT.mul')).mul(a.T)
+  if (g.stats.get('amp.follow') > 0) {
+    const flow = Object.fromEntries(ELEMENTS.map(e => [e, f[e].add(f[e].min(K.add(f[e].mul(g.stats.get('amp.follow')))).mul(a.m * ley - 1))]))
+    return { flow, input: sum(f), capacity: K, multiplier: sum(f).gt(0) ? sum(flow).div(sum(f)) : new Decimal(1) }
+  }
   const input = sum(f), multiplier = new Decimal(1).add(input.gt(0) ? K.div(input).min(1).mul(a.m * ley - 1) : 0)
   return { flow: scaled(f, multiplier), input, capacity: K, multiplier }
 }
@@ -200,12 +206,13 @@ export function independentProduction(g: Game): Record<string, Decimal> {
     if (R.nodes.must(n.type).usesSlot && !active.has(n.id)) continue
     const f = incoming.get(n.id) ?? zero(), output: Record<string, DFlow> = {}
     if (n.type === 'sigil') {
-      const a = g.analysisFor(n.design!)
+      const a = g.productionShape(n.design!)
       if (!a) continue
       const ley = g.leyOpen() ? g.ley().mul[n.id] ?? 1 : 1
       if (a.kind === 'generator') {
         const gen = physicalGenerator(g, a, ley)
-        for (const e of ELEMENTS) if (a.output[e] > 0) { output[e] = zero(); output[e][e] = gen[e] }
+        if (n.cfg?.combined === 1) output.out = gen
+        else for (const e of ELEMENTS) if (gen[e].gt(0)) { output[e] = zero(); output[e][e] = gen[e] }
       } else {
         const x = g.hasResearch('r.amplifier') ? amplify(g, f, a, g.stats.get('ley.lens') >= 1 ? ley : 1).flow : f
         if (n.cfg?.separate === 1) for (const e of ELEMENTS) { output[e] = zero(); output[e][e] = x[e] }
@@ -352,24 +359,21 @@ export function installPlan(g: Game, main: string, ether: string | undefined, am
   return bp
 }
 
-/** True 5x5 grid with 25 distinct sites; colocated production nodes count as one site.
- * Twelve real lines, capped support/cross rewards, and free unlocked routing nodes. */
+/** Place existing physical facilities only. Routing nodes never fabricate ley
+ * support; this fixture makes up to n*n distinct sites within the actual budget. */
 export function installManualLey(g: Game, n = 5) {
   if (!g.leyOpen()) return undefined
-  const bp = g.state.blueprint, layout: LeyState = { pos: {}, lines: [] }, gap = 1.2 / (n - 1)
-  for (const node of bp.nodes) layout.pos[node.id] = { x: 0, y: 0 }
-  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
-    if (x === (n - 1) / 2 && y === (n - 1) / 2) continue
-    const id = `ley-support-${x}-${y}`
-    bp.nodes.push({ id, type: 'splitter', x, y })
-    layout.pos[id] = { x: -.6 + x * gap, y: -.6 + y * gap }
-  }
+  const bp = g.state.blueprint, layout: LeyState = { pos: {}, lines: [] }
+  const points = g.leyPoints()
+  // Shared line benefit is independent of amplifier count once it has three
+  // real facilities; this makes before/after chain comparisons reproducible.
+  points.forEach((point, i) => { layout.pos[point.id] = { x: points.length > 1 ? -.6 + i * 1.2 / (points.length - 1) : 0, y: 0 } })
   const line = (ax: number, ay: number, bx: number, by: number) => layout.lines.push({ id: `ley-${layout.lines.length}`,
     a: { x: ax, y: ay }, b: { x: bx, y: by } })
   // Place the four central incidences first, useful even when the line budget is small.
   line(-.6, 0, .6, 0); line(0, -.6, 0, .6); line(-.6, -.6, .6, .6); line(-.6, .6, .6, -.6)
   for (let j = 0; j < n; j++) {
-    const t = -.6 + j * gap
+    const t = -.6 + j * 1.2 / (n - 1)
     if (Math.abs(t) < 1e-9) continue
     line(-.6, t, .6, t); line(t, -.6, t, .6)
   }

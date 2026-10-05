@@ -12,6 +12,8 @@ import { useStudio } from './studioStore'
 import { bonusSourceName, gatedBonusRules } from './bonusInfo'
 import { designRates } from './metrics'
 import { amplifierCapacity } from '../../content/economy/nodes'
+import Decimal from 'break_eternity.js'
+import type { EconomicPreview } from '../sigil/economicPreview'
 
 function Sources({ parts }: { parts: StatResult['parts'] }) {
   const nf = useUI(s => s.settings.numberFormat)
@@ -22,14 +24,14 @@ function Sources({ parts }: { parts: StatResult['parts'] }) {
   ))}</div> : <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.base')}</GlossaryText></p>
 }
 
-export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysis; pending: boolean }) {
+export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysis & { economy?: EconomicPreview }; pending: boolean }) {
   useGameChange()
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const focusCodex = useUI(s => s.focusCodex)
   const trial = useStudio(s => s.trial)
   const stats = ['output.mul', 'k', ...ELEMENTS.map(e => `${e}.mul`), 'ampT.mul', 'condense.mul', 'insight.mul', 'stardust.mul', 'crown.mul', 'seal.mul']
-  const conditions = ['capacity', 'precision', 'symCap', 'junctionCap', 'sub.depth', 'slots', 'precision.keep', 'ins.slots', 'ins.cap', 'ins.a', 'ins.p', 'ins.capRatio', 'ley.lines', 'ley.tol', 'ley.lens'].filter(id => R.stats.has(id))
+  const conditions = ['capacity', 'precision', 'symCap', 'junctionCap', 'sub.economicDepth', 'sub.depth', 'slots', 'precision.keep', 'ins.slots', 'ins.cap', 'ins.a', 'ins.p', 'ins.capRatio', 'ley.lines', 'ley.tol', 'ley.lens'].filter(id => R.stats.has(id))
   const tunes = game.stats.modifiers().filter(m => m.stat.startsWith('tune.'))
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
@@ -58,8 +60,8 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.effective.help')}</GlossaryText></p>
       <div className="an-bonus-sources">{ELEMENTS.filter(e => a.output[e] > 0).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(a.output[e]), nf)}</span></div>)}</div>
       {ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) && <div className="an-bonus-sources">
-        <div><span>{t('studio.bonuses.resonance')}</span><span className="mono gold">{fmtMul(1 + Math.max(0, game.stats.get('k') - 1) * Math.log2(1 + a.geometricFour / 10), nf)}</span></div>
-        <div><span>{t('studio.bonuses.resonanceBase')}</span><span className="mono">{fmt(a.geometricFour, nf)} P</span></div>
+        <div><span>{t('studio.bonuses.resonance')}</span><span className="mono gold">{fmtMul(new Decimal(a.economy?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, game.stats.get('k') - 1)).add(1), nf)}</span></div>
+        <div><span>{a.economy ? '经济共鸣基数' : t('studio.bonuses.resonanceBase')}</span><span className="mono">{fmt(a.economy?.geometricFour ?? a.geometricFour, nf)}{a.economy ? '' : ' P'}</span></div>
       </div>}
     </>}
     <details className="an-bonus-section">

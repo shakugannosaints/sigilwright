@@ -202,6 +202,7 @@ describe('goal-directed growth search', () => {
     expect(JSON.stringify(g.state.upgrades)).toBe(upgrades)
     expect(JSON.stringify(g.state.res)).toBe(res)
     expect(g.activeSigilNodes().size).toBe(g.slotsMax())
+    expect(g.slotsUsed()).toBeLessThanOrEqual(g.slotsMax())
     expect(new Set(g.state.blueprint.links.map(l => l.id)).size).toBe(g.state.blueprint.links.length)
     expect(g.state.blueprint.nodes.every(n => g.isUnlocked('node', n.type))).toBe(true)
     expect(g.state.blueprint.links.every(l => g.canConnect(l.from, l.fromPort, l.to, l.toPort))).toBe(true)
@@ -219,8 +220,9 @@ describe('goal-directed growth search', () => {
     growthPolicy(STRATEGIES.skilled, () => ({ aether: base.mul('1e30') }))(g)
     expect(g.state.blueprint.nodes.filter(n => n.id.startsWith('growth-aether-amp')).length).toBeGreaterThanOrEqual(10)
     expect(g.rate('aether').div(base).gt('1e20')).toBe(true)
-    expect(g.ley().model.points.length).toBeGreaterThanOrEqual(25)
-    expect(g.ley().named).toContain('pappus')
+    expect(g.slotsUsed()).toBe(g.slotsMax())
+    expect(g.ley().model.points.length).toBeGreaterThanOrEqual(3)
+    expect(g.ley().mean).toBeGreaterThan(1)
   }, 30_000)
   it('protects mixed currency recovery in the real source/slot budget', () => {
     const g = load('before-ward4'), main = Object.values(g.state.designs).find(d => d.name === 'sim')!
@@ -283,10 +285,11 @@ describe('goal-directed growth search', () => {
     const result = runSim({ start: serialize(g.state), strategy: STRATEGIES.skilled,
       maxHours: 30 / 3600, dt: 30, decideEvery: 30 }).game
     expect(result.state.life.unities).toBe(initialUnities)
-    expect(result.state.album.filter(e => e.stage === 1).length).toBeGreaterThanOrEqual(3)
+    expect(result.state.album.filter(e => (e.stage ?? 3) >= 1).length).toBeGreaterThanOrEqual(3)
     result.state.album = []
     for (const id of Object.keys(result.state.researchLv)) if (id.startsWith('r.album.')) result.state.researchLv[id] = 0
     for (let slot = 0; slot < 3; slot++) result.state.researchLv[`r.album.${slot}.1`] = 12
+    for (let slot = 0; slot < 7; slot++) for (let stage = 1; stage <= 3; stage++) result.state.flags[`album.${slot}.${stage}`] = 1
     result.invalidate()
     expect(claimableAlbumReward(result)).toBe(false)
   }, 60_000)

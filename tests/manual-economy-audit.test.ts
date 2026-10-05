@@ -104,7 +104,7 @@ describe('independent hand-designed economy audit', () => {
     const g = load('ward6-entry'); expect(g.research('r.itri')).toBe(true)
     const works = manualWorks(g)
     for (let pass = 0; pass < 3; pass++) for (const w of works) g.notice(g.analyzeDoc(w.doc))
-    for (const id of ['r.d.concur', 'r.d.coaxis']) while (!g.researchMaxed(id)) expect(g.research(id)).toBe(true)
+    for (const id of ['r.d.concur', 'r.d.coaxis']) expect(g.research(id)).toBe(false)
     for (const [slot, w] of works.entries()) {
       const a = g.analyzeDoc(w.doc), P = a.ins?.raw.total ?? a.total
       expect(P, w.name).toBeGreaterThanOrEqual(BAL.ch6.album.graduationP[slot])
@@ -115,12 +115,12 @@ describe('independent hand-designed economy audit', () => {
     expect(concurrences(a.features).points.length).toBeGreaterThanOrEqual(18)
     expect(yantraOf(a.features)?.length).toBe(9)
   })
-  it('counts co-located production as one site on the 25-site ley grid', () => {
+  it('uses existing physical facilities without injecting free routing supports', () => {
     const g = load('before-ward6'), previous = JSON.stringify(g.state.upgrades)
+    const nodes = JSON.stringify(g.state.blueprint.nodes), points = g.leyPoints().length
     const ley = installManualLey(g)!
-    expect(ley.model.points).toHaveLength(25)
-    expect(ley.model.active).toHaveLength(12)
-    expect(ley.named).toContain('pappus')
+    expect(ley.model.points).toHaveLength(points)
+    expect(JSON.stringify(g.state.blueprint.nodes)).toBe(nodes)
     expect(JSON.stringify(g.state.upgrades)).toBe(previous)
     expect(new Set(g.state.blueprint.nodes.map(n=>n.id)).size).toBe(g.state.blueprint.nodes.length)
   })
@@ -130,12 +130,14 @@ describe('independent hand-designed economy audit', () => {
     const main = g.createDesign('ley audit source', fireStack(5)), amp = g.createDesign('ley audit amplifier', circleAmp(32, 24))
     installPlan(g, main, undefined, undefined, { main: 1, aether: 0, mainAmps: 0, aetherAmps: 0, share: 0, amp: 'none' })
     const ley = installManualLey(g)!.mul.maingen0
-    expect(ley).toBeGreaterThan(1)
+    expect(ley).toBe(1) // one actual source has no three-point incidence
     const levels = { ...g.state.upgrades }, currencies = Object.fromEntries(Object.entries(g.state.res).map(([id, value]) => [id, value.toString()]))
     const p = fastestPlan(g, g.analyzeDoc(g.state.designs[main].doc), undefined,
       [{ name: 'actual amp', a: g.analyzeDoc(g.state.designs[amp].doc) }], { mana: new Decimal('1e300') }, false, 1, ley)
     installPlan(g, main, undefined, p.p.amp === '无放大器' ? undefined : amp, p.p)
-    const installed = installManualLey(g)!
+    // Preserve the evaluated source-only layout; newly added amplifiers must
+    // not secretly grant a better configuration during the prediction check.
+    const installed = g.ley()
     expect(installed.mul.maingen0).toBeCloseTo(ley, 12)
     const actual = g.rate('mana')
     expect(actual.gt(0)).toBe(true)

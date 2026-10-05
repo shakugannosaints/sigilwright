@@ -22,11 +22,11 @@ describe('actual work recognition identity', () => {
     const child = g.createDesign('reference', graduationHex(4)), events = []
     for (const work of graduationSamples(Number(child.slice(1)))) {
       const did = g.createDesign(work.name, work.doc)
-      for (let stage = 1; stage <= 3; stage++) {
+      {
         expect(enshrine(g, did, work.slot)).toBe(true)
         const entry = g.state.album.find(e => e.slot === work.slot)
-        events.push({ t: events.length * 30, what: `album ~${entry.name} slot=${work.slot + 1} P=${entry.P.toFixed(0)} n=7` })
-        if (events.length === 9) {
+        events.push({ t: events.length * 30, what: `album ~${entry.name} slot=${work.slot + 1} stage=${entry.stage} P=${entry.P.toFixed(0)} n=7` })
+        if (events.length === 3) {
           expect(graduationCount(g.state.album)).toBe(3)
           expect(endingReached(g.state.album)).toBe(false)
           expect(g.state.flags.ending).toBeUndefined()
@@ -54,6 +54,11 @@ describe('actual work recognition identity', () => {
     const audit = workRecognitionAudit(duplicate)
     expect(audit.complete).toBe(false)
     expect(audit.counts).toEqual([4, 3, 3, 3, 3, 3, 2])
+    const batch = completed()
+    batch.events = Array.from({ length: 7 }, (_, slot) => ({ t: slot, what: `album slot=${slot + 1} stage=3` }))
+    expect(workRecognitionAudit(batch).complete).toBe(true)
+    batch.events.push({ t: 7, what: 'album slot=1 stage=3' })
+    expect(workRecognitionAudit(batch).complete).toBe(false)
   })
   it('requires actual one-time reward flags and seven graduated works', () => {
     const missingReward = completed(); delete missingReward.final.flags['album.4.2']

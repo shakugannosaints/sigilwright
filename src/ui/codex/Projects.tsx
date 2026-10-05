@@ -1,42 +1,67 @@
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { goalStatus } from '../../core/economy/goals'
+import type { ProgressGoal } from '../../core/economy/goals'
 import { projectProgress } from '../../content/economy/projects'
 import { fmt, fmtDuration } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker } from '../store'
+import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
+
+const goalName = (goal: ProgressGoal) => goal.kind === 'research' ? t(R.research.get(goal.id)?.nameKey ?? goal.id)
+  : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id)
+    : goal.kind === 'star' ? t(R.stars.get(goal.id)?.nameKey ?? goal.id)
+      : goal.kind === 'album' ? `作品${goal.slot + 1} · ${t(`album.stage.${goal.stage}`)}` : '运行进阶地脉'
 
 export function GoalQueue() {
   useGameChange(); useTicker(4)
   const [currency,setCurrency]=useState('insight')
+  const [source, setSource] = useState(''), [design, setDesign] = useState(''), [notice, setNotice] = useState('')
+  const summaries = useLibrarySummaries(game)
   if (!game.hasGrant('automation.queue')) return null
   const queue = game.state.automation.queue
   const next = game.activeGoal()
-  const nextName = next && (next.kind === 'research' ? t(R.research.get(next.id)?.nameKey ?? next.id)
-    : next.kind === 'upgrade' ? t(R.upgrades.get(next.id)?.nameKey ?? next.id) : next.kind === 'star' ? t(R.stars.get(next.id)?.nameKey ?? next.id) : game.state.designs[next.id]?.name ?? next.id)
+  const nextName = next && goalName(next)
+  const sources = game.state.blueprint.nodes.filter(n => n.type === 'sigil' && summaries.cache.get(n.design ?? '')?.kind === 'generator')
+  const generators = game.state.designOrder.filter(id => summaries.cache.get(id)?.kind === 'generator')
   const move = (i: number) => {
     const copy = [...queue]; [copy[i - 1], copy[i]] = [copy[i], copy[i - 1]]; game.setAutomation({ queue: copy })
   }
   return <details className="project-queue"><summary>目标队列 · {queue.length} 项{nextName && ` · 下一项：${nextName}`}</summary>
     <div className="supply-controls">
       <label><input type="checkbox" checked={game.state.automation.supply} onChange={e=>game.setAutomation({supply:e.target.checked,supplyCurrency:''})} /> 供给方案自动切换</label>
-      <p className="dim">按目标资金缺口切换已保存的蓝图，完整放大回路可依次供给不同资源。</p>
+      <select className="field" aria-label="供给调度方式" value={game.state.automation.supplyMode} onChange={e => game.setAutomation({ supplyMode: e.target.value as 'goal' | 'weights', supplyCurrency: '' })}>
+        <option value="goal">按目标资金缺口调度</option><option value="weights">按时间权重轮流生产</option>
+      </select>
+      <p className="dim">源阵预设沿用当前放大回路和阵位图，自动在原位更换生成阵。权重表示每分钟分配的生产时间。</p>
       <select className="field" aria-label="供给方案资源" value={currency} onChange={e=>setCurrency(e.target.value)}>
         {R.resources.all().filter(r=>!['stardust','crown','seal'].includes(r.id)).map(r=><option key={r.id} value={r.id}>{t(r.nameKey)}</option>)}
       </select>
+      <select className="field" aria-label="供给源节点" value={source || sources[0]?.id || ''} onChange={e => setSource(e.target.value)}>
+        {sources.map(n => <option key={n.id} value={n.id}>{n.id} · {game.state.designs[n.design!]?.name}</option>)}
+      </select>
+      <select className="field" aria-label="供给源阵图" value={design || generators[0] || ''} onChange={e => setDesign(e.target.value)}>
+        {generators.map(id => <option key={id} value={id}>{game.state.designs[id].name}</option>)}
+      </select>
+      <button className="btn small" disabled={!sources.length || !generators.length} onClick={() => {
+        const ok = game.saveSourcePlan(currency, `${t(R.resources.must(currency).nameKey)}源阵`, source || sources[0].id, design || generators[0])
+        setNotice(ok ? '源阵预设已保存，源阵与串联放大器已改为共用输出。' : '请选用已解锁的生成阵；源阵与各放大器的输出需各自汇入同一入口。多支路可保存整张供给方案。')
+      }}>保存源阵预设</button>
+      {notice && <p className="dim" role="status">{notice}</p>}
       <button className="btn small" onClick={()=>game.saveSupplyPlan(currency,`${t(R.resources.must(currency).nameKey)}供给`)}>保存当前供给方案</button>
       {Object.entries(game.state.supplyPlans).map(([id,p])=><div className="project-queue-row" key={id}>
-        <span>{p.name}</span><span className="mono dim">{fmt(game.supplyPlanValid(p)?game.supplyRates(p)[id]??0:0)}/秒</span>
-        <button className="btn small" disabled={!game.supplyPlanValid(p)} onClick={()=>{game.setAutomation({supply:false});game.setBlueprint(p.blueprint);game.setLey(p.ley)}}>载入</button>
+        <span>{p.name}{p.source ? ' · 原位' : ' · 整张蓝图'}</span><span className="mono dim">{fmt(game.supplyPlanValid(p)?game.supplyRates(p)[id]??0:0)}/秒</span>
+        {game.state.automation.supplyMode === 'weights' && <input className="field" type="number" min={0} max={100} step={1} aria-label={`${p.name}时间权重`} value={game.state.automation.supplyWeights[id] ?? 0}
+          onChange={e => game.setAutomation({ supplyWeights: { ...game.state.automation.supplyWeights, [id]: Math.max(0, Math.min(100, Number(e.target.value) || 0)) } })} />}
+        <button className="btn small" disabled={!game.supplyPlanValid(p)} onClick={()=>{game.setAutomation({supply:false});game.applySupplyPlan(p)}}>载入</button>
         <button className="btn small" aria-label={`移除 ${p.name}`} onClick={()=>game.removeSupplyPlan(id)}>×</button>
       </div>)}
     </div>
     {queue.length === 0 && <p className="dim">选择研究或阶段工程加入队列，使魔按顺序完成投资。</p>}
     {queue.map((goal, i) => {
       const status = goalStatus(game, goal)
-      const name = goal.kind === 'research' ? t(R.research.get(goal.id)?.nameKey ?? goal.id)
-        : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id) : goal.kind === 'star' ? t(R.stars.get(goal.id)?.nameKey ?? goal.id) : game.state.designs[goal.id]?.name ?? goal.id
+      const name = goalName(goal)
       const researchMax = goal.kind === 'research' ? R.research.get(goal.id)?.levels ?? 1 : 1
       const showsLevel = goal.kind === 'upgrade' || goal.kind === 'research' && researchMax > 1
       const currentLevel = goal.kind === 'research' ? game.researchLevel(goal.id) : game.state.upgrades[goal.id] ?? 0
@@ -61,6 +86,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
   const done = rows.filter(p => projectProgress(game, p).complete).length
   const priority = game.activeGoal()
   const matchesPriority = (goal: typeof priority) => !!goal && !!priority && goal.kind === priority.kind && goal.id === priority.id
+    && (goal.kind !== 'album' || priority.kind === 'album' && goal.slot === priority.slot)
   const prioritized = rows.find(p => !projectProgress(game, p).complete && p.goals.some(matchesPriority))
   const active = prioritized ?? rows.find(p => !projectProgress(game, p).complete)
   const next = (prioritized && active?.goals.find(matchesPriority)) ?? active?.goals.find(goal => !goalStatus(game, goal).complete)

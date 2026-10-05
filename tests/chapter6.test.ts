@@ -227,7 +227,7 @@ describe('chapter VI · album', () => {
 })
 
 describe('album slots', () => {
-  it('opens graduation slots through research, and free slots after graduation', () => {
+  it('opens graduation slots through completed works, and free slots after graduation', () => {
     const s = newState(); s.ward = 6
     const g = new Game(s)
     expect(albumSlotsOpen(g)).toBe(3)
@@ -236,8 +236,10 @@ describe('album slots', () => {
     expect(albumSlotsOpen(g)).toBe(3)
     g.state.life.sealTotal = new Decimal(marks[6])
     expect(albumSlotsOpen(g)).toBe(3)
-    g.state.research.push(...[3, 4, 5, 6].map(i => `r.album.${i}.1`))
-    for (const i of [3, 4, 5, 6]) g.state.researchLv[`r.album.${i}.1`] = BAL.ch6.album.researchLevels
+    for (let i = 0; i < 5; i++) {
+      g.state.flags[`album.${i}.3`] = 1
+      expect(albumSlotsOpen(g)).toBe(Math.max(3, i + 3))
+    }
     expect(albumSlotsOpen(g)).toBe(7)
     g.state.life.sealTotal = new Decimal(marks[11])
     expect(albumSlotsOpen(g)).toBe(7)

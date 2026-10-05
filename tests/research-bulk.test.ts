@@ -5,12 +5,14 @@ import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { deserialize, serialize } from '../src/core/save/save'
 
+R.research.register({ id: 'test.bulk.mixed', nameKey: 'test.bulk', descKey: 'test.bulk', tier: 3, branch: 'system', icon: 'research', col: 0, row: 0, cost: { insight: '1e40', aether: '1e30' }, growth: 2, levels: 24, requires: ['r.sub'], unlocks: {} })
+
 describe('chosen research direction batches', () => {
   it('pays the full Decimal bill and matches individual research, without advancing time', () => {
     const batch = new Game(); batch.state.ward = 3
     batch.state.research.push('r.pent', 'r.sub')
     batch.state.res.insight = new Decimal('1e1000000'); batch.state.res.aether = new Decimal('1e1000000')
-    const single = new Game(deserialize(serialize(batch.state))), id = 'r.course.3.1'
+    const single = new Game(deserialize(serialize(batch.state))), id = 'test.bulk.mixed'
     const plan = batch.researchBulk(id, 7), before = serialize(batch.state)
     expect(plan.levels).toBe(7); expect(serialize(batch.state)).toBe(before)
     const expected: Record<string, Decimal> = {}
@@ -27,7 +29,7 @@ describe('chosen research direction batches', () => {
 
   it('stops at the actually affordable grade of a mixed-currency project, retaining unused funds', () => {
     const g = new Game(); g.state.ward = 3; g.state.research.push('r.pent', 'r.sub')
-    const reference = new Game(deserialize(serialize(g.state))), id = 'r.course.3.1'
+    const reference = new Game(deserialize(serialize(g.state))), id = 'test.bulk.mixed'
     reference.state.res.insight = new Decimal('1e1000000'); reference.state.res.aether = new Decimal('1e1000000')
     const paid: Record<string, Decimal> = {}
     for (let i = 0; i < 2; i++) {

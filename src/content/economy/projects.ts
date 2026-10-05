@@ -8,7 +8,7 @@ const upgrade = (id: string): ProgressGoal => ({ kind: 'upgrade', id, level: 1 }
 const ordinals = new Map<number, number>()
 const add = (chapter: number, title: string, description: string, goals: ProgressGoal[]) => {
   const n = (ordinals.get(chapter) ?? 0) + 1; ordinals.set(chapter, n)
-  return R.projects.register({ id: `project.${chapter}.${n}`, chapter, title, description, goals })
+  return R.projects.register({ id: `project.${chapter >= 3 ? 'sub.' : ''}${chapter}.${n}`, chapter, title, description, goals })
 }
 const course = (chapter: number, n: number) => research(`r.course.${chapter}.${n}`)
 
@@ -17,32 +17,28 @@ for (const [i, title] of ['元素供给', '分流与储备', '放大回路', '�
 for (const [title, ids] of [
   ['融合供给', [1]], ['星炉发展', [2]], ['串联配置', [3, 4]], ['冕晶投资', [5]], ['资源回响', [6]], ['持续共振', [7, 8]],
 ] as [string, number[]][]) add(2, title, '研究等级立即增加实际产出；每项研修逐步开放六点绘图预算，调整构筑参与后续成长。', ids.map(n => course(2, n)))
-const third = ['黄金阵核', '玄质支路', '匹配子阵', '嵌套供给', '铭文配置', '子阵效率', '双路分配', '嵌套预算', '高阶承载', '嵌套整合']
-third.forEach((title, i) => add(3, title, i === 2 ? '提高普通产出与玄质，完成后可投资第二层嵌套。'
-  : i === 6 ? '发展双路配送，完成后可投资第三层嵌套。'
-    : '同步发展普通产出与玄质；中段和完成时扩大绘图预算。', [course(3, i + 1)]))
-const fourth = ['流线构筑', '花瓣供给', '归一基础', '永久灌注', '冠冕循环', '玄质循环', '规则容量', '曲线匹配', '铭文发展', '规则深度', '复合曲线', '永久整合']
-fourth.forEach((title, i) => add(4, title, i === 0 ? '发展曲线经济与归一收益，完成后开放玫瑰线研究。'
-  : i === 3 ? '永久投资推动后续循环，完成后开放摆线研究。'
-    : i === 7 ? '匹配曲线与嵌套支路，完成后开放螺旋线研究。'
-      : '发展曲线经济、归一收益与绘图预算，永久投资推动后续循环。', [course(4, i + 1)]))
-add(5, '地脉入门', '解锁地脉配置，让真实生产节点获得布局奖励。', [research('r.ley')])
-for (let i = 1; i <= 12; i++) {
-  add(5, ['集中供给', '交汇支路', '比例配置', '地脉承载', '交轴布局', '多点联动', '嵌套地脉', '高产中心', '曲线支路', '律印回响', '高级布局', '地脉整合'][i - 1],
-    '每级提高生产、玄质和归一收益；每六小级扩大绘图预算。', [course(5, i)])
-  if (i === 3) add(5, '线路扩展', '增加可配置地脉线路，为高级构型提供空间。', [upgrade('rw.lines')])
-  if (i === 6) add(5, '地镜配置', '让放大器实际获得地脉增益，发展布局与串联的组合。', [upgrade('rw.lens')])
-  if (i === 9) add(5, '进阶地脉', '开放高级地脉研究，并以真实构型完成能力验证。', [research('r.ley2')])
-}
-for (let slot = 0; slot < 7; slot++) for (let stage = 1; stage <= 3; stage++)
-  add(6, `作品${slot + 1} · ${['入门', '进阶', '毕业'][stage - 1]}`, '研修每级立即成长，完成对应作品认可后获得永久经济奖励。', [research(`r.album.${slot}.${stage}`)])
+add(3, '黄金阵核', '获得五角阵核，建立独立的玄质供给。掌握规则时直接获得深化效果。', [research('r.pent')])
+add(3, '子阵传递', '开放子阵经济传递与放大器随流承载，增加八点绘图预算。供给预设可在原位替换源阵。', [research('r.sub')])
+add(3, '第二层嵌套', '经济展开深度提高至二层，增加六点绘图预算；组合已有子阵并配置铭文。', [research('r.sub.depth2')])
+add(3, '第三层嵌套', '经济展开深度提高至三层，再增加六点绘图预算；通过同调与和声验证嵌套构筑。', [research('r.sub.depth3')])
+add(4, '曲线入门', '解锁圆弧，增加六点绘图预算；让曲线实际参与产出和归一条件。', [research('r.arc')])
+add(4, '有限回环', '允许子阵循环引用，按路径展开至四层。深度耗尽后只保留该层的本地阵核与结构。', [research('r.sub.cycle')])
+add(4, '花瓣构筑', '解锁玫瑰线并增加六点绘图预算，调整子阵内部的匹配与覆盖。', [research('r.rose')])
+add(4, '归一后的展开', '首次归一后开放五层展开，用新获得的规则与永久投资重构子阵。', [research('r.sub.depth5')])
+add(4, '复合曲线', '解锁摆线和螺旋线，各增加六点绘图预算；掌握对应规则直接获得深化效果。', [research('r.cycloid'), research('r.spiral')])
+add(5, '地脉入门', '解锁地脉配置，增加二十四点绘图预算，让真实生产节点获得布局奖励。', [research('r.ley')])
+add(5, '第六层展开', '把曲线和子阵组合扩展至六层；地脉奖励仍只在实际生产节点结算一次。', [research('r.sub.depth6')])
+add(5, '线路扩展', '增加可配置地脉线路与二十四点绘图预算，为高级构型提供空间。', [upgrade('rw.lines')])
+add(5, '地镜配置', '让放大器获得地脉增益，增加二十四点绘图预算，发展布局与串联的组合。', [upgrade('rw.lens')])
+add(5, '进阶地脉', '开放高级构型并增加二十四点绘图预算。使用线路、地镜与有效地脉后解锁七层展开。', [research('r.ley2'), { kind: 'milestone', id: 'ability.subLey' }])
+for (let slot = 0; slot < 7; slot++)
+  add(6, `作品${slot + 1} · 毕业认可`, '提交满足指定方法与品质的作品，一次领取已达到的全部阶段奖励。累计完成二／四／六项作品，分别解锁八／九／十层展开。', [{ kind: 'album', id: '', slot, stage: 3 }])
 
 export function projectProgress(g: Game, p: StageProjectDef): { fraction: number; complete: boolean } {
   if (g.state.flags[`legacy.project.${p.id}`]) return { fraction: 1, complete: true }
   const values = p.goals.map(goal => goal.kind === 'research' ? Math.min(1, g.researchLevel(goal.id) / (R.research.get(goal.id)?.levels ?? 1)) : Number(goalStatus(g, goal).complete))
-  const reviewed = p.chapter !== 6 || Boolean(g.state.flags[`album.${Number(p.goals[0].id.split('.')[2])}.${Number(p.goals[0].id.split('.')[3])}`])
   const fraction = values.reduce((a, b) => a + b, 0) / values.length
-  return { fraction: reviewed ? fraction : fraction * .9, complete: reviewed && values.every(v => v === 1) }
+  return { fraction, complete: values.every(v => v === 1) }
 }
 
 Game.grantChecks.push((g, grant) => {

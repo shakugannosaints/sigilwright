@@ -39,7 +39,7 @@ describe('chapter IV economy', () => {
     const w = g.nextWardTier()
     expect(w?.tier).toBe(4)
     const reqs = g.wardRequirements()
-    expect(reqs.map(r => r.key)).toEqual(['ward.req.crownTotal', 'ward.req.nested', 'ward.req.course'])
+    expect(reqs.map(r => r.key)).toEqual(['ward.req.crownTotal', 'ward.req.nested', 'ward.req.research'])
     expect(g.skyOpen('IV')).toBe(false)
     g.state.ward = 4
     expect(g.skyOpen('IV')).toBe(true)

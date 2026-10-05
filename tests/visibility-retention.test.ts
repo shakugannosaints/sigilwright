@@ -31,12 +31,18 @@ const unlocked = () => {
 describe('purchase visibility audit', () => {
   it.each(R.upgrades.all())('$id remains visible after purchasing', u => {
     const g = unlocked()
+    if (['a.depth', 'rw.depth'].includes(u.id)) {
+      expect(u.visible(g.state)).toBe(false); expect(g.buyUpgrade(u.id)).toBe(false); return
+    }
     expect(u.visible(g.state)).toBe(true)
     expect(g.buyUpgrade(u.id)).toBe(true)
     expect(u.visible(g.state)).toBe(true)
   })
   it.each(R.research.all())('$id remains visible after researching', r => {
     const g = unlocked()
+    if (r.retired) {
+      expect(g.researchVisible(r.id)).toBe(false); expect(g.research(r.id)).toBe(false); return
+    }
     g.state.research = g.state.research.filter(id => id !== r.id)
     delete g.state.researchLv[r.id]
     g.invalidate()
@@ -111,6 +117,6 @@ describe('purchase visibility audit', () => {
     expect(g.automationProtected('ascend')).toBe(false)
     g.state.researchLv['r.course.3.7'] = R.research.must('r.course.3.7').levels!
     g.invalidate()
-    expect(g.automationProtected('ascend')).toBe(true)
+    expect(g.automationProtected('ascend')).toBe(false)
   })
 })

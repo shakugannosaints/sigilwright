@@ -106,7 +106,7 @@ export interface GameState {
   /** Saved on/off preferences, retained even while the granting stars are unlit. Missing means on. */
   familiars: Record<string, boolean>
   /** Automation preferences belong to the save and survive every prestige reset. */
-  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean; target: string; ascendTarget: string; unityTarget: string; ascendGain: DecimalSource; unityGain: DecimalSource; queue: ProgressGoal[]; supply: boolean; supplyCurrency: string }
+  automation: { clockProtectAscend: boolean; scribeOnlyKnown: boolean; target: string; ascendTarget: string; unityTarget: string; ascendGain: DecimalSource; unityGain: DecimalSource; queue: ProgressGoal[]; supply: boolean; supplyCurrency: string; supplyMode: 'goal' | 'weights'; supplyWeights: Record<string, number> }
   /** Phase of the shared half-second automation clock, including offline progress. */
   automationPhase: number
   /** Onboarding and feature flags. */
@@ -168,6 +168,8 @@ export interface UpgradeDef {
 }
 
 export interface ResearchDef {
+  /** Kept only to interpret paid historical effects; unavailable for new purchases. */
+  retired?: boolean
   id: string
   nameKey: string
   descKey: string

@@ -58,20 +58,20 @@ for (const [id, chapter, course, level] of [
   ['r.d.nest', 3, 6, 3], ['r.ins3', 3, 7, 12],
   ['r.ins4', 4, 1, 12],
 ] as const) {
+  if (chapter >= 3) continue
   const r = R.research.must(id)
   r.requiresLevels = { ...r.requiresLevels, [`r.course.${chapter}.${course}`]: level }
 }
-for (const [id, course] of [
-  ['r.rose', 'r.course.4.1'], ['r.cycloid', 'r.course.4.4'],
-  ['r.spiral', 'r.course.4.8'], ['r.ley2', 'r.course.5.9'],
-] as const) R.research.must(id).requiresLevels = { ...R.research.must(id).requiresLevels, [course]: R.research.must(course).levels! }
-for (const [id, course] of [['rw.lines', 'r.course.5.3'], ['rw.lens', 'r.course.5.6']] as const) {
-  const u = R.upgrades.must(id), original = u.visible
-  u.visible = s => original(s) && ((s.upgrades[id] ?? 0) > 0 || (s.researchLv[course] ?? 0) >= R.research.must(course).levels! || !!s.flags['legacy.economy2'])
+// Late capabilities now have their own one-shot prerequisites. No retired
+// course levels may remain in purchase visibility or completion requirements.
+for (const id of ['r.ins2', 'r.symcap3']) R.research.must(id).requires.push('r.sub.depth2')
+for (const id of ['r.ins3', 'r.ins.free']) R.research.must(id).requires.push('r.sub.depth3')
+for (const [id, base, growth] of [['rw.lines', BAL.v4.lineCost, BAL.v4.lineGrowth], ['rw.lens', BAL.v4.lensCost, 1]] as const) {
+  const u = R.upgrades.must(id)
+  u.baseCost = base; u.growth = growth
+  u.costCurve = { base, linear: Math.log10(growth), quadratic: 0 }
 }
-const depth = R.upgrades.must('a.depth'), depthVisible = depth.visible
-depth.visible = s => depthVisible(s) && ((s.upgrades['a.depth'] ?? 0) > 0 || !!s.flags['legacy.economy2'] ||
-  (s.researchLv['r.course.3.3'] ?? 0) >= BAL.progression.courses[2].steps)
-depth.levelCap = s => !!s.flags['legacy.economy2'] ||
-  (s.researchLv['r.course.3.7'] ?? 0) >= BAL.progression.courses[2].steps ? 2 : 1
-depth.lockedKey = 'up.a.depth.locked'
+for (const [id, base] of Object.entries(BAL.v4.lawCosts)) {
+  const u = R.upgrades.must(id)
+  u.baseCost = base; u.costCurve = { ...u.costCurve!, base }
+}

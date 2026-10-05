@@ -36,13 +36,14 @@ describe('finer engineering grades preserve paid progress', () => {
     expect(serialize(deserialize(saved))).toBe(saved)
   })
 
-  it('every fine grade adds real growth while method unlocks still require the completed engineering work', () => {
+  it('retains legacy grade effects while curve methods no longer require retired work', () => {
     const r = R.research.must('r.course.4.1')
     expect(r.levels).toBe(24)
     expect(modValue(r.modsAt!(1).find(m => m.stat === 'output.mul')!).gt(1)).toBe(true)
     const g = new Game(); g.state.ward = 4
     g.state.research = ['r.arc', 'r.course.4.1']; g.state.researchLv['r.course.4.1'] = 6
-    g.invalidate(); expect(g.researchReady('r.rose')).toBe(false)
+    g.invalidate(); expect(g.researchReady('r.rose')).toBe(true)
+    expect(g.researchReady(r.id)).toBe(false)
     g.state.researchLv['r.course.4.1'] = 24
     g.invalidate(); expect(g.researchReady('r.rose')).toBe(true)
   })

@@ -119,7 +119,7 @@ describe('ley map in the economy', () => {
     gens.slice(0, 3).forEach((p, i) => { pos[p.id] = { x: -0.5 + 0.5 * i, y: 0 } })
     g.setLey({ pos, lines: [{ id: 'l1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
     expect(g.ley().model.active.length).toBe(1)
-    expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.4, 6)
+    expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.8, 6)
     expect(g.flow.produce.mana ?? 0).toBeGreaterThan(Number(before))
     expect(g.leySealFactor()).toBeGreaterThan(1)
   })

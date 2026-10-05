@@ -8,6 +8,7 @@ import { libraryAnalysis } from '../src/ui/sigil/presentation'
 import { thumbAnalysisKey } from '../src/ui/sigil/bitmap'
 import { generatorRates } from '../src/content/economy/nodes'
 import { queryLibrary } from '../src/ui/blueprint/libraryQuery'
+import { economicPreview } from '../src/ui/sigil/economicPreview'
 
 const circle = (r = .5) => ({ nextSeq: 2, shapes: [{id:'s1',seq:1,prim:'circle',p:{cx:0,cy:0,r}}] })
 const fill = (cache: LibrarySummaries, g: Game) => {
@@ -60,7 +61,7 @@ describe('independent blueprint library summaries', () => {
     expect(cache.pending(g).map(x=>x.id)).toEqual([child,parent])
     expect(cache.accept(g,stale)).toBe(false)
     fill(cache,g)
-    expect(cache.get(parent)).toEqual(libraryAnalysis(g.analysisFor(parent)!))
+    expect(cache.get(parent)).toEqual({ ...libraryAnalysis(g.analysisFor(parent)!), economy: economicPreview(g, g.state.designs[parent].doc, parent) })
   })
 
   it('matches thumbnail pixels and exact current economy rates without storing economic rates in the summary', () => {
@@ -74,5 +75,34 @@ describe('independent blueprint library summaries', () => {
     expect(rates()).toEqual(generatorRates({stats:g.stats,k:g.stats.get('k'),...g.flowUnit(),analysis:g.analysisFor(id)}))
     const rate=new Decimal(1), rows=[{analysis:summary,rate,rates:{fire:new Decimal(2)}},{analysis:summary,rate,rates:{fire:new Decimal(3)}}]
     expect(queryLibrary(rows,{kind:'all',elements:['fire'],sort:'desc'})[0]).toBe(rows[1])
+  })
+
+  it('clones Decimal nesting previews safely and refreshes economic depth independently of P', () => {
+    const g = new Game(), cache = new LibrarySummaries()
+    g.state.ward = 4; g.state.research.push('r.sub', 'r.sub.cycle')
+    for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
+    g.invalidate()
+    const id = g.createDesign('feedback', { nextSeq: 3, shapes: [
+      { id: 's1', seq: 1, prim: 'tri', p: { cx: 0, cy: 0, R: .6, rot: 0 } },
+      { id: 's2', seq: 2, prim: 'sub', p: { did: g.state.nextId, cx: 0, cy: 0, r: .9, rot: .2 } },
+    ] })
+    fill(cache, g)
+    const before = structuredClone(cache.get(id)!), frozenP = before.P
+    expect(typeof before.economy?.output.fire).toBe('string')
+    const flow = generatorRates({ stats: g.stats, k: g.stats.get('k'), ...g.flowUnit(), analysis: before })
+    g.setBlueprint({ nodes: [{ id: 'source', type: 'sigil', design: id, x: 0, y: 0 }], links: [] })
+    expect(g.flowUnit().unit.mul(flow.fire).div(g.rate('fire')).toNumber()).toBeCloseTo(1, 10)
+    const stale = { id, key: cache.key(g, id), analysis: before }
+    g.state.research.push('r.sub.depth5'); g.invalidate()
+    expect(cache.accept(g, stale)).toBe(false); expect(cache.current(g, id, g.geometryContextKey())).toBeUndefined()
+    fill(cache, g)
+    expect(cache.current(g, id, g.geometryContextKey())?.P).toBe(frozenP)
+    expect(new Decimal(cache.get(id)!.economy!.total).gt(before.economy!.total)).toBe(true)
+    const state = JSON.stringify(g.state)
+    const draft = structuredClone(g.state.designs[id].doc); draft.shapes[0].p.R = .7
+    const preview = economicPreview(g, draft, id)!
+    expect(JSON.stringify(g.state)).toBe(state)
+    g.saveDesign(id, draft)
+    expect(new Decimal(preview.total).eq(g.productionShape(id)!.economy!.total)).toBe(true)
   })
 })

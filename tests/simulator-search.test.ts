@@ -31,7 +31,7 @@ describe('extreme strategy audit', () => {
   })
   it('optimizes the aether bottleneck with unique connections and preserves delivery on reload', () => {
     const g = new Game(); g.state.ward = 3
-    g.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 3 && !r.id.startsWith('r.course.3.')).map(r => r.id)
+    g.state.research = R.research.all().filter(r => (r.tier ?? 1) <= 3 && !r.retired && !r.id.startsWith('r.sub.')).map(r => r.id)
     for (const id of g.state.research) if (id.startsWith('r.course.')) g.state.researchLv[id] = R.research.must(id).levels ?? 1
     g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
     g.state.upgrades['u.capacity'] = 24; g.state.upgrades['u.slots'] = 5
@@ -45,9 +45,9 @@ describe('extreme strategy audit', () => {
       ...[2, 3, 4].map(i => ({ id: `g${i}`, type: 'sigil', design: 'el-aether', x: 0, y: 0 })),
       { id: 'c', type: 'condenser', x: 0, y: 0 }, { id: 'a', type: 'altar', x: 0, y: 0 }],
       links: [{ id: 'original', from: 'g0', fromPort: 'fire', to: 'c', toPort: 'in' }] })
-    const before = g.timeToAfford(g.researchCost('r.course.3.1'))
+    const before = g.timeToAfford(g.researchCost('r.sub.depth2'))
     expertPolicy({ allocate: true })(g)
-    expect(g.timeToAfford(g.researchCost('r.course.3.1'))).toBeLessThan(before)
+    expect(g.timeToAfford(g.researchCost('r.sub.depth2'))).toBeLessThan(before)
     expect(new Set(g.state.blueprint.links.map(l => l.id)).size).toBe(g.state.blueprint.links.length)
     const reloaded = new Game(deserialize(serialize(g.state)))
     expect(reloaded.state.blueprint).toEqual(g.state.blueprint)

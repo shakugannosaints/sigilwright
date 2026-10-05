@@ -23,7 +23,7 @@ defineWardTier({
     const seals = g.state.life.sealTotal.toNumber()
     const u = R.upgrades.all().filter(u => u.group === 'rewrite').reduce((n,u) => n + (g.state.upgrades[u.id] ?? 0), 0)
     return [
-      { key: 'ward.req.sealTotal', params: { n: C5.ward.sealTotal }, progress: Math.min(1, seals / C5.ward.sealTotal), ok: seals >= C5.ward.sealTotal },
+      { key: 'ward.req.sealTotal', params: { n: BAL.v4.ward5Seals }, progress: Math.min(1, seals / BAL.v4.ward5Seals), ok: seals >= BAL.v4.ward5Seals },
       { key: 'ward.req.rewrites', params: { n: C5.ward.rewrites }, progress: Math.min(1, u / C5.ward.rewrites), ok: u >= C5.ward.rewrites },
     ]
   },

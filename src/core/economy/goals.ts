@@ -4,6 +4,7 @@ import type { Game } from './game'
 
 export type ProgressGoal = { kind: 'research' | 'upgrade' | 'star'; id: string; level?: number }
   | { kind: 'album'; id: string; slot: number; stage: number }
+  | { kind: 'milestone'; id: string }
 export interface GoalStatus {
   complete: boolean; ready: boolean; cost: Record<string, Decimal>
   seconds: number; eta: Decimal; missing: string[]
@@ -19,7 +20,7 @@ export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
   let complete = false, ready = false, cost: Record<string, Decimal> = {}
   if (goal.kind === 'research') {
     const r = R.research.get(goal.id)
-    complete = !!r && g.researchLevel(goal.id) >= Math.min(goal.level ?? r.levels ?? 1, r.levels ?? 1)
+    complete = !!r && (r.retired === true || g.researchLevel(goal.id) >= Math.min(goal.level ?? r.levels ?? 1, r.levels ?? 1))
     ready = !!r && !complete && g.researchReady(goal.id)
     if (r && !complete) cost = g.researchCost(goal.id)
   } else if (goal.kind === 'upgrade') {
@@ -31,6 +32,8 @@ export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
     complete = g.state.stars.includes(goal.id)
     ready = !complete && g.starReady(goal.id)
     if (R.stars.has(goal.id) && !complete) cost = { [g.starCurrency(goal.id)]: g.starCost(goal.id) }
+  } else if (goal.kind === 'milestone') {
+    complete = !!g.state.flags[goal.id]
   } else {
     const custom = GOAL_HANDLERS.get(goal.kind)?.status(g, goal)
     if (custom) ({ complete, ready, cost } = custom)
@@ -50,7 +53,8 @@ export function actGoal(g: Game, goal: ProgressGoal): boolean {
 /** Unknown future goals remain suspended instead of being executed as a different kind. */
 export function cleanGoal(raw: unknown): ProgressGoal | undefined {
   const g = raw as ProgressGoal | undefined
-  if (!g || typeof g.id !== 'string' || !['research', 'upgrade', 'star', 'album'].includes(g.kind)) return
+  if (!g || typeof g.id !== 'string' || !['research', 'upgrade', 'star', 'album', 'milestone'].includes(g.kind)) return
+  if (g.kind === 'milestone') return g.id === 'ability.subLey' ? { kind: 'milestone', id: g.id } : undefined
   if (g.kind === 'album') return Number.isInteger(g.slot) && g.slot >= 0 && g.slot < 7 && Number.isInteger(g.stage) && g.stage >= 1 && g.stage <= 3 ? { ...g } : undefined
   return g.level === undefined || Number.isSafeInteger(g.level) && g.level >= 1 ? { ...g } : undefined
 }

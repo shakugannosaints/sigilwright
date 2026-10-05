@@ -166,7 +166,7 @@ function WardPanel() {
   if (!w) return null
   const reqs = game.wardRequirements()
   const can = game.canAdvanceWard()
-  const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : String(v))
+  const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : typeof v === 'string' ? t(v) : String(v))
   return (
     <MobileSheet id="ward" peek={<span className="m-peek"><span className="m-peek-title">{t('ward.eyebrow')}</span>{can && <span className="chip gold">{t('ward.ready')}</span>}</span>}><div className="ward-panel panel">
       <div className="wp-head">

@@ -16,9 +16,9 @@ export function scopeLibrary<T extends { design: { folderId?: string } }>(entrie
 
 /** Derive a view without changing the saved order. Missing analyses remain visible in the full library. */
 export function queryLibrary<T extends { analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'm'>; rate: Decimal; rates?: Partial<Record<ElementId, Decimal>> }>(entries: readonly T[], query: LibraryQuery): T[] {
-  const rows = entries.filter(({ analysis: a }) =>
+  const rows = entries.filter(({ analysis: a, rates }) =>
     (query.kind === 'all' || a?.kind === query.kind) &&
-    (query.elements.length === 0 || query.elements.some(e => (a?.output[e] ?? 0) > 0)),
+    (query.elements.length === 0 || query.elements.some(e => rates?.[e] ? rates[e]!.gt(0) : (a?.output[e] ?? 0) > 0)),
   )
   if (query.sort !== 'saved') {
     const direction = query.sort === 'desc' ? -1 : 1

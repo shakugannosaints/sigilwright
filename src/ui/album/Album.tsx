@@ -29,7 +29,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
   )
 }
 
-export function Album({ onResearch = (id: string) => useUI.getState().focusCodex(id) }: { onResearch?: (id: string) => void } = {}) {
+export function Album() {
   useGameChange()
   const album = game.state.album
   const slots = BAL.ch6.album.slots
@@ -47,13 +47,6 @@ export function Album({ onResearch = (id: string) => useUI.getState().focusCodex
   const task = GRADUATION_TASKS[slot]
   const taskName = (i: number) => t(GRADUATION_TASKS[i] ? `album.task.${GRADUATION_TASKS[i].id}` : 'album.task.free')
   const nextStage = albumNextStage(game, slot)
-  const reviewResearch = task && slot >= game.state.legacyAlbumSlots ? R.research.get(`r.album.${slot}.${nextStage}`) : undefined
-  const missingResearch = reviewResearch?.requires.filter(id => !game.researchMaxed(id)) ?? []
-  const missingRecognition = reviewResearch?.requiresFlag && !game.state.flags[reviewResearch.requiresFlag]
-    ? reviewResearch.requiresFlag === 'album.first3' ? t('album.review.first3')
-      : t('album.review.previous', { name: taskName(Number(reviewResearch.requiresFlag.split('.')[1])),
-        stage: t(`album.stage.${reviewResearch.requiresFlag.split('.')[2]}`) }) : undefined
-  const queuedReview = reviewResearch && game.state.automation.queue.some(goal => goal.kind === 'research' && goal.id === reviewResearch.id)
   const recognitions = Object.keys(game.state.flags).filter(id => /^album\.[0-6]\.[1-3]$/.test(id) && game.state.flags[id]).length
   const legacy = album.filter(e => e.slot === undefined)
   const summaries = useLibrarySummaries(game)
@@ -150,18 +143,7 @@ export function Album({ onResearch = (id: string) => useUI.getState().focusCodex
             <Help title={t('album.method.share')}>{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
             <div className="an-sub gold">{t('album.review.reward', { m: BAL.ch6.album.stageOutput, a: BAL.ch6.album.stageAether, s: BAL.ch6.album.stageSeal })}</div>
           </>}
-          {reviewResearch && !game.state.flags[`album.${slot}.${nextStage}`] && <div className="al-review-research">
-            <div className="an-sub mono">{t('album.review.research.progress', { name: t(reviewResearch.nameKey),
-              n: game.researchLevel(reviewResearch.id), max: reviewResearch.levels ?? 1 })}</div>
-            {missingResearch.length > 0 && <div className="an-sub">{t('album.review.research.before', { names: missingResearch.map(id => t(R.research.must(id).nameKey)).join('、') })}</div>}
-            {missingRecognition && <div className="an-sub">{missingRecognition}</div>}
-            <button className="btn sm" onClick={() => onResearch(reviewResearch.id)}>{t('album.review.research.view')}</button>
-            {game.hasGrant('automation.queue') && !game.researchMaxed(reviewResearch.id) && <button className="btn sm"
-              disabled={!game.researchReady(reviewResearch.id) || !!queuedReview}
-              onClick={() => game.enqueueGoal({ kind: 'research', id: reviewResearch.id, level: reviewResearch.levels ?? 1 })}>
-              {t(queuedReview ? 'album.review.research.queued' : 'album.review.research.queue')}
-            </button>}
-          </div>}
+          {task && <p className="an-sub">{t('album.review.direct')}</p>}
         </div>
         {opened ? (
           <div className="al-detail">

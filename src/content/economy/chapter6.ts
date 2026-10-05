@@ -29,7 +29,7 @@ defineWardTier({
     const ley = Boolean(g.state.flags['ability.ley'])
     return [
       { key: 'ward.req.rewrites', params: { n: C6.ward.rewrites }, progress: Math.min(1, rw / C6.ward.rewrites), ok: rw >= C6.ward.rewrites },
-      { key: 'ward.req.sealTotal', params: { n: C6.ward.sealTotal }, progress: Math.min(1, g.state.life.sealTotal.toNumber() / C6.ward.sealTotal), ok: g.state.life.sealTotal.toNumber() >= C6.ward.sealTotal },
+      { key: 'ward.req.sealTotal', params: { n: BAL.v4.ward6Seals }, progress: Math.min(1, g.state.life.sealTotal.toNumber() / BAL.v4.ward6Seals), ok: g.state.life.sealTotal.gte(BAL.v4.ward6Seals) },
       { key: 'ward.req.leyDesargues', params: {}, progress: ley ? 1 : 0, ok: ley },
     ]
   },
@@ -56,24 +56,26 @@ deepen6('coaxis', C6.coaxis, 4)
 
 // ── Album ───────────────────────────────────────────────────────
 export const albumOpen = (g: Game) => g.state.ward >= T6
+const goalDesign = (g: Game, id: string, slot: number, stage: number) => id || g.state.designOrder.find(did => {
+  const check = albumCheck(g, did, slot)
+  return check?.ok && check.stage >= stage
+}) || ''
 
 GOAL_HANDLERS.set('album', {
   status(g, goal) {
     if (goal.kind !== 'album') return { complete: false, ready: false, cost: {} }
     const complete = !!g.state.flags[`album.${goal.slot}.${goal.stage}`]
-    const research = `r.album.${goal.slot}.${goal.stage}`
-    if (!complete && !g.researchMaxed(research)) return { complete, ready: g.researchReady(research), cost: g.researchCost(research) }
-    return { complete, ready: !complete && !!albumCheck(g, goal.id, goal.slot)?.ok, cost: {} }
+    const check = complete ? null : albumCheck(g, goalDesign(g, goal.id, goal.slot, goal.stage), goal.slot)
+    return { complete, ready: !complete && !!check?.ok && check.stage >= goal.stage, cost: {} }
   },
-  act: (g, goal) => goal.kind === 'album' && (g.researchMaxed(`r.album.${goal.slot}.${goal.stage}`)
-    ? enshrine(g, goal.id, goal.slot) : g.research(`r.album.${goal.slot}.${goal.stage}`)),
+  act: (g, goal) => goal.kind === 'album' && enshrine(g, goalDesign(g, goal.id, goal.slot, goal.stage), goal.slot),
 })
 
 const readyReviewCache = new WeakMap<Game, { key: string; ready: boolean }>()
 Game.readyGoalChecks.push(g => {
   if (!albumOpen(g)) return false
   const slots = Array.from({ length: Math.min(7, albumSlotsOpen(g)) }, (_, slot) => ({ slot, stage: albumNextStage(g, slot) }))
-    .filter(x => !g.state.flags[`album.${x.slot}.${x.stage}`] && g.researchMaxed(`r.album.${x.slot}.${x.stage}`))
+    .filter(x => !g.state.flags[`album.${x.slot}.${x.stage}`])
   if (!slots.length) return false
   const ctx = g.ctx(), key = JSON.stringify([g.designsKey(), slots, g.state.album.map(e => [e.did, e.slot, e.stage, e.sig]), ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, ctx.ins,
     g.state.rules, g.stats.get('sub.eff'), g.stats.get('sub.depth'), g.stats.modifiers().filter(m => m.stat.startsWith('tune.'))])
@@ -163,14 +165,11 @@ export interface AlbumCheck {
   reqs: { key: string; params: Record<string, string | number>; ok: boolean }[]
 }
 
-/** Album slots open so far: every slot whose lifetime-seal mark has been reached. */
+/** Permanent completed works open subsequent assignments; removal cannot relock a slot. */
 export function albumSlotsOpen(g: Game): number {
   if (!albumOpen(g)) return 0
-  let count = 3
-  for (let slot = 3; slot < GRADUATION_TASKS.length; slot++) {
-    if (!g.researchMaxed(`r.album.${slot}.1`)) break
-    count++
-  }
+  const completed = GRADUATION_TASKS.filter((_, i) => g.state.flags[`album.${i}.3`]).length
+  let count = Math.min(7, 3 + Math.max(0, completed - 1))
   if (g.state.flags.ending) count = C6.album.slots
   return Math.max(count, g.state.legacyAlbumSlots)
 }
@@ -186,15 +185,18 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number): AlbumC
   const replaces = albumSlot(g.state.album, slot)
   const legacy = g.state.album.find(e => e.did === did && e.slot === undefined)
   const others = g.state.album.filter(e => e !== replaces && e !== legacy)
-  const stage = albumNextStage(g, slot)
+  const task = GRADUATION_TASKS[slot]
+  const methodShare = task ? albumMethodShare(a, task.rules) : 0
+  const earned = task ? [3, 2, 1].find(stage => P >= albumThreshold(slot, stage)
+    && methodShare + 1e-10 >= C6.album.stageShares[stage - 1]
+    && !(stage === 3 && 'named' in task && !a.named.some(n => n.id === task.named))) ?? 1 : 3
+  const stage = Math.max(albumNextStage(g, slot), earned)
   const need = albumThreshold(slot, stage)
   // Compare resolved content, including equivalent child aliases; shape IDs and names are irrelevant.
   const ids = designIdentities({ ...g.state.designs, 'd-1': { doc: d.doc },
     ...Object.fromEntries(others.map((e, i) => [`d${-2 - i}`, { doc: e.doc }])) })
   const identity = ids.identity(-1)
   const clash = others.filter((e, i) => e.did === did || ids.identity(-2 - i) === identity)
-  const task = GRADUATION_TASKS[slot]
-  const methodShare = task ? albumMethodShare(a, task.rules) : 0
   const reqs: AlbumCheck['reqs'] = [
     { key: 'album.req.generator', params: {}, ok: a.kind === 'generator' },
     { key: 'album.req.P', params: { n: Math.ceil(need) }, ok: P >= need },
@@ -204,7 +206,6 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number): AlbumC
   if (task) {
     const share = C6.album.stageShares[stage - 1]
     reqs.splice(2, 0, { key: 'album.req.method', params: { method: `album.task.${task.id}`, n: Math.round(share * 100) }, ok: methodShare + 1e-10 >= share })
-    reqs.push({ key: 'album.req.research', params: { n: stage }, ok: slot < g.state.legacyAlbumSlots || g.researchMaxed(`r.album.${slot}.${stage}`) })
   }
   if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: a.named.some(n => n.id === task.named) })
   if (replaces && stage <= (replaces.stage ?? 3)) reqs.push({ key: 'album.req.better', params: { n: Math.ceil(replaces.P) }, ok: P > replaces.P })

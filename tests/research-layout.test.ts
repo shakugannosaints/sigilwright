@@ -6,7 +6,7 @@ import { BAL } from '../src/content/economy/balance'
 describe('research tree layout', () => {
   it('gives every research node a distinct position within its branch', () => {
     const cells = new Map<string, string>()
-    for (const r of R.research.all()) {
+    for (const r of R.research.all().filter(r => !r.retired)) {
       const cell = `${r.branch}:${r.col}:${r.row}`
       expect(cells.get(cell), `${r.id} overlaps ${cells.get(cell)} at ${cell}`).toBeUndefined()
       cells.set(cell, r.id)

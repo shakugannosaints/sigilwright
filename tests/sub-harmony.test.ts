@@ -58,9 +58,10 @@ describe('sub-sigil harmony', () => {
     const a = g.analysisFor(id)!
     const imported = a.cores.filter(c => c.core.kind === 'sub')
     expect(imported.length).toBeGreaterThan(0)
-    for (const c of imported) expect(harmony(c)).toBeCloseTo(1.3)
-    expect(harmony(a.cores.find(c => c.core.shapeIds.includes('s8'))!)).toBeCloseTo(1.6)
-    expect(harmony(a.cores.find(c => c.core.shapeIds.includes('s7'))!)).toBeCloseTo(1.3)
+    const per = g.ctx().tune('st.harmony.per', .3)
+    for (const c of imported) expect(harmony(c)).toBeCloseTo(1 + per)
+    expect(harmony(a.cores.find(c => c.core.shapeIds.includes('s8'))!)).toBeCloseTo(1 + 2 * per)
+    expect(harmony(a.cores.find(c => c.core.shapeIds.includes('s7'))!)).toBeCloseTo(1 + per)
     expect(g.bestNestedP()).toBe(a.total)
     const snapshot = serialize(g.state)
     expect(new Game(deserialize(snapshot)).analysisFor(id)!.output).toEqual(a.output)

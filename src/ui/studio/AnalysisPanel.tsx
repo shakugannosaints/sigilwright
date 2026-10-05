@@ -22,6 +22,8 @@ import { GlobalBonuses } from './GlobalBonuses'
 import { designP } from '../../core/economy/game'
 import { useDocumentAnalysis } from './useDocumentAnalysis'
 import { amplifierCapacity } from '../../content/economy/nodes'
+import { useEconomicPreview } from './useEconomicPreview'
+import type { EconomicPreview } from '../sigil/economicPreview'
 
 const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
@@ -71,12 +73,12 @@ function SinceSave({ a }: { a: SigilAnalysis }) {
 }
 
 /** P → /s: logarithmic resonance, workshop output and element multipliers. */
-function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
+function RateBreakdown({ a, total }: { a: SigilAnalysis & { economy?: EconomicPreview }; total: Decimal }) {
   const nf = useUI(s => s.settings.numberFormat)
   if (a.total <= 0 || !total.gt(0)) return null
   const k = game.stats.get('k')
   // Resonance reads the geometric total (the inscription is a flat factor on top).
-  const boost = 1 + Math.max(0, k - 1) * Math.log2(1 + a.geometricFour / 10)
+  const boost = new Decimal(a.economy?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, k - 1)).add(1)
   const g = game.stats.getD('output.mul')
   const els = ELEMENTS.filter(e => a.output[e] > 0 && e !== 'aether')
   const body = (
@@ -88,7 +90,7 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis; total: Decimal }) {
   )
   return (
     <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} />}>
-      <div className="an-rate-bd mono">P {fmtP(a.total, nf)} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.total), nf)}</div>
+      <div className="an-rate-bd mono">{a.economy ? `经济基数 ${fmt(a.economy.total, nf)}` : `P ${fmtP(a.total, nf)}`} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
     </Tip>
   )
 }
@@ -187,10 +189,15 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
   </details>
 }
 
-export function AnalysisPanel({ analysis: a, pending = false }: { analysis: SigilAnalysis; pending?: boolean }) {
+export function AnalysisPanel({ analysis: geometry, pending: geometryPending = false }: { analysis: SigilAnalysis; pending?: boolean }) {
   const [tab, setTab] = useState<'sigil' | 'global'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
   const trial = useStudio(s => s.trial)
+  const doc = useStudio(s => s.doc), selfId = useStudio(s => s.designId)
+  const economic = useEconomicPreview(game, doc, selfId, !trial)
+  const pending = geometryPending || economic.pending || !!economic.error
+  const a: SigilAnalysis & { economy?: EconomicPreview } = economic.economy ? { ...geometry, economy: economic.economy,
+    kind: new Decimal(economic.economy.total).gt(0) ? 'generator' : geometry.kind } : geometry
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
   const rates = trial ? Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(a.output[e])])) as Record<typeof ELEMENTS[number], Decimal> : designRates(a)
@@ -212,6 +219,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
   return (
     <MobileSheet id="studio" peek={peek}>
     <aside className="studio-analysis panel" data-guide="analysis" aria-busy={pending}>
+      {economic.error && <p className="warn" role="status">子阵产出计算失败，请修改阵图或重新打开编辑器。</p>}
       <div className="an-tabs" role="tablist" aria-label={t('studio.analysis')} onKeyDown={e => {
         e.stopPropagation()
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
@@ -239,7 +247,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
         {a.kind === 'generator' || empty ? (
           <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: a.total.toFixed(3), k: k.toFixed(2) })} />}>
             <div className="an-big">
-              <span className="mono">{empty ? '—' : fmt(total, nf, true)}</span><small>{trial ? 'P' : '/s'}</small>
+              <span className="mono">{empty ? '—' : pending ? '…' : fmt(total, nf, true)}</span><small>{trial ? 'P' : '/s'}</small>
             </div>
           </Tip>
         ) : (
@@ -252,16 +260,16 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
             </Tip>
           </div>
         )}
-        {a.kind === 'generator' && !empty && (
+        {a.kind === 'generator' && !empty && !pending && (
           <div className="an-els">
             {ELEMENTS.filter(e => rates[e].gt(0)).map(e => (
               <span key={e} className="an-el mono" style={{ color: `var(--${e})` }}>{t(`res.${e}`)} {fmt(rates[e], nf, true)}</span>
             ))}
           </div>
         )}
-        {!trial && a.kind === 'generator' && !empty && <RateBreakdown a={a} total={total} />}
+        {!trial && a.kind === 'generator' && !empty && !pending && <RateBreakdown a={a} total={total} />}
       </div>
-      <SinceSave a={a} />
+      <SinceSave a={geometry} />
 
       <div className="an-load">
         <div className="an-load-row">
@@ -276,7 +284,7 @@ export function AnalysisPanel({ analysis: a, pending = false }: { analysis: Sigi
 
       <div className="an-lines scroll">
         {!empty && <div className="an-geometry">
-          <div className="an-load-row"><span>{t('studio.geometry.quality')}</span><Help title={t('studio.geometry.quality')}>{t('studio.geometry.quality.help')}</Help><span className="spacer" /><span className="mono">{fmtP(designP(a), nf)}</span></div>
+          <div className="an-load-row"><span>{t('studio.geometry.quality')}</span><Help title={t('studio.geometry.quality')}>{t('studio.geometry.quality.help')}</Help><span className="spacer" /><span className="mono">{fmtP(designP(geometry), nf)}</span></div>
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
             <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtP(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : `${(a.curveQuality.share * 100).toFixed(2)}%`}</span></div>

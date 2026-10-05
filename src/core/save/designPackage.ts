@@ -20,7 +20,7 @@ export class DesignPackageError extends Error {
   constructor(public reason: 'missing' | 'cycle' | 'invalid', public designName = '') { super(reason) }
 }
 
-/** Iterative DFS handles shared children once and rejects missing/cyclic dependencies. */
+/** Store each referenced document once, including finite cyclic programs. */
 function collect(roots: string[], library: Record<string, Pick<Design, 'name' | 'doc'>>): string[] {
   const status = new Map<string, number>(), order: string[] = []
   for (const root of roots) {
@@ -28,8 +28,7 @@ function collect(roots: string[], library: Record<string, Pick<Design, 'name' | 
     while (stack.length) {
       const { id, exit } = stack.pop()!
       if (exit) { status.set(id, 2); continue }
-      if (status.get(id) === 2) continue
-      if (status.get(id) === 1) throw new DesignPackageError('cycle', library[id]?.name ?? id)
+      if (status.has(id)) continue
       const d = library[id]
       if (!d) throw new DesignPackageError('missing', id)
       status.set(id, 1); order.push(id)

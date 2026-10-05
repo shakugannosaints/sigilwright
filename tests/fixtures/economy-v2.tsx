@@ -78,7 +78,7 @@ function Fixture() {
     <output style={{ padding: 12, display: 'block' }}>第 {game.state.ward} 章 · {game.state.life.playTime / 3600} 小时 ·
       经济 v{game.state.economyVersion} · 存档 {game.state.schema} · 归一 {game.state.life.unities} 次 · 法力/秒 {game.rate('mana').toString()} · 玄质/秒 {game.rate('aether').toString()} {error}</output>
     <div style={{ position: 'relative', height: 'calc(100vh - 130px)', minHeight: 600 }}>
-      {page === 'stars' ? <Stars /> : page === 'upgrades' ? <Upgrades /> : page === 'research' ? <Codex /> : page === 'projects' ? <Projects onPick={id => { togglePin(game, id); useUI.setState({ codexFocus: id }); setPage('research') }} /> : <Album onResearch={id => { useUI.setState({ codexFocus: id }); setPage('research') }} />}
+      {page === 'stars' ? <Stars /> : page === 'upgrades' ? <Upgrades /> : page === 'research' ? <Codex /> : page === 'projects' ? <Projects onPick={id => { togglePin(game, id); useUI.setState({ codexFocus: id }); setPage('research') }} /> : <Album />}
     </div><Modals /><TipLayer />
   </>
 }

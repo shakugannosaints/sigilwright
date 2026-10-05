@@ -20,7 +20,7 @@ import { ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
-import { scheduleSupply, type SupplyPlan } from './supply'
+import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
 
@@ -350,7 +350,14 @@ export class Game {
   private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
   private productionShapeBytes = 0
   private economicSigils?: { key: string; engine: EconomicSigils }
-  economicSubDepth(): number { return Math.max(this.stats.get('sub.depth'), this.stats.get('sub.economicDepth')) }
+  economicSubDepth(): number { return Math.max(this.state.flags['legacy.subDepth'] ?? 1, this.stats.get('sub.economicDepth')) }
+  /** Read-only draft evaluation, also used by background UI workers. A draft
+   * replaces its own saved body so finite feedback sees the actual edited root. */
+  economicForDoc(doc: SigilDoc, selfId = 'd-1') {
+    if (this.stats.get('sub.full') < 1 || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return undefined
+    return new EconomicSigils({ ...this.state.designs, [selfId]: { doc } }, this.ctx(),
+      this.economicSubDepth(), this.stats.get('sub.cycles') >= 1).evaluate(selfId)?.economy
+  }
   productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
@@ -690,7 +697,7 @@ export class Game {
 
   researchVisible(id: string): boolean {
     const r = R.research.get(id)
-    if (!r) return false
+    if (!r || r.retired) return false
     if ((r.tier ?? 1) > this.state.ward) return false
     if (r.gateRule) return this.state.rules[r.gateRule] !== 'unknown'
     return true
@@ -1142,14 +1149,16 @@ export class Game {
 
   private automationWake(): number {
     let next = Infinity
+    const weighted = weightedSupply(this)
+    if (weighted) next = this.state.automation.supplyCurrency !== weighted.currency ? 0 : weighted.next
     const goal = this.activeGoal()
-    if (goal && this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) next = goalStatus(this, goal).seconds
+    if (goal && this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) next = Math.min(next, goalStatus(this, goal).seconds)
     if (goal && this.state.automation.supply && this.familiarEnabled('fam.queue')) {
       const status = goalStatus(this,goal)
       if (status.ready) {
         const cost=this.supplyGoalCost(status.cost),choice=scheduleSupply(this,cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
         if(choice && choice.eta.lte(this.affordability(cost).eta))
-          next=Math.min(next,plan && blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)?0:choice.phase.toNumber())
+          next=Math.min(next,plan && blueprintMeaning(this.supplyBlueprint(plan))!==blueprintMeaning(this.state.blueprint)?0:choice.phase.toNumber())
       }
     }
     for (const f of R.familiars.all()) {
@@ -1246,7 +1255,7 @@ export class Game {
       const plan = choice?.currency ? g.state.supplyPlans[choice.currency] : undefined
       if (plan && choice!.eta.lte(g.affordability(funding).eta)) {
         g.state.automation.supplyCurrency = choice!.currency
-        g.setBlueprint(plan.blueprint); g.setLey(plan.ley)
+        g.applySupplyPlan(plan)
       }
       const missingStar = (currency: string) => stars.some(id => !g.state.stars.includes(id) && g.starCurrency(id) === currency)
       const crown = upgrades.some(([id, level]) => R.upgrades.must(id).currency === 'crown' && (g.state.upgrades[id] ?? 0) < level) || missingStar('crown')
@@ -2139,6 +2148,9 @@ export class Game {
   tick(dt: number, onlineSeconds = dt): void {
     if (!(dt > 0)) return
     this.applyCurioFloors()
+    // Select the interval's source before accruing any time, including the first
+    // frame after enabling a schedule or importing a save.
+    this.runWeightedSupply()
     if (this.state.speedrun && Number.isFinite(onlineSeconds) && onlineSeconds > 0) this.state.speedrun.elapsed += onlineSeconds
     let left = dt
     while (left > 1e-9) {
@@ -2224,6 +2236,45 @@ export class Game {
     this.invalidate('flow'); return true
   }
 
+  /** Create a source-only preset. The live amplifier chain, allocation and ley
+   * layout are reused even after the player edits them. No extra slot is used. */
+  saveSourcePlan(currency: string, name: string, node: string, design: string): boolean {
+    if (!this.hasGrant('automation.queue') || !R.resources.has(currency) || !name.trim() || this.productionShape(design)?.kind !== 'generator') return false
+    const original = this.state.blueprint.nodes.find(n => n.id === node)
+    if (!original || original.type !== 'sigil' || this.productionShape(original.design ?? '')?.kind !== 'generator') return false
+    const blueprint = clone(this.state.blueprint)
+    const visited = new Set<string>()
+    let current = blueprint.nodes.find(n => n.id === node)
+    while (current) {
+      if (visited.has(current.id)) return false
+      visited.add(current.id)
+      const outgoing = blueprint.links.filter(l => l.from === current!.id)
+      if (new Set(outgoing.map(l => `${l.to}:${l.toPort}`)).size > 1) return false
+      current.cfg = current.id === node ? { ...current.cfg, combined: 1 } : { ...current.cfg, separate: 0 }
+      blueprint.links = blueprint.links.filter(l => l.from !== current!.id)
+      if (outgoing[0]) blueprint.links.push({ ...outgoing[0], fromPort: 'out' })
+      const next = outgoing[0] && blueprint.nodes.find(n => n.id === outgoing[0].to)
+      current = next?.type === 'sigil' && this.productionShape(next.design ?? '')?.kind === 'amplifier' ? next : undefined
+    }
+    const plan: SupplyPlan = { name: name.trim().slice(0, 80), blueprint, ley: clone(this.state.ley), source: { node, design } }
+    if (!this.state.designs[design].doc.shapes.every(s => this.isUnlocked('prim', s.prim))) return false
+    this.setBlueprint(blueprint)
+    this.state.supplyPlans[currency] = plan
+    this.invalidate('flow'); return true
+  }
+
+  supplyBlueprint(plan: SupplyPlan): Blueprint {
+    if (!plan.source) return plan.blueprint
+    return { ...this.state.blueprint, nodes: this.state.blueprint.nodes.map(n => n.id === plan.source!.node
+      ? { ...n, design: plan.source!.design, cfg: { ...n.cfg, combined: 1 } } : n) }
+  }
+
+  applySupplyPlan(plan: SupplyPlan): void {
+    const bp = this.supplyBlueprint(plan)
+    if (blueprintMeaning(bp) !== blueprintMeaning(this.state.blueprint)) this.setBlueprint(bp)
+    if (!plan.source && JSON.stringify(plan.ley) !== JSON.stringify(this.state.ley)) this.setLey(plan.ley)
+  }
+
   removeSupplyPlan(currency: string): boolean {
     if (!this.state.supplyPlans[currency]) return false
     delete this.state.supplyPlans[currency]
@@ -2233,20 +2284,24 @@ export class Game {
 
   supplyPlanValid(plan: SupplyPlan): boolean {
     const stats=this.stats,designs=this.designsKey(),cached=this.supplyValidity.get(plan)
-    if(cached?.stats===stats && cached.designs===designs)return cached.valid
-    const valid=plan.blueprint.nodes.filter(n=>R.nodes.get(n.type)?.usesSlot).length<=this.slotsMax()
-      && plan.blueprint.nodes.every(n=>R.nodes.has(n.type) && this.isUnlocked('node',n.type) && (n.type!=='sigil'
+    if(!plan.source && cached?.stats===stats && cached.designs===designs)return cached.valid
+    const blueprint = this.supplyBlueprint(plan)
+    const valid=(!plan.source || this.state.blueprint.nodes.some(n => n.id === plan.source!.node && n.type === 'sigil' && n.cfg?.combined === 1)
+      && this.productionShape(plan.source.design)?.kind === 'generator')
+      && blueprint.nodes.filter(n=>R.nodes.get(n.type)?.usesSlot).length<=this.slotsMax()
+      && blueprint.nodes.every(n=>R.nodes.has(n.type) && this.isUnlocked('node',n.type) && (n.type!=='sigil'
         || !!this.state.designs[n.design??''] && this.state.designs[n.design!].doc.shapes.every(s=>this.isUnlocked('prim',s.prim))))
     this.supplyValidity.set(plan,{stats,designs,valid});return valid
   }
 
   supplyRates(plan: SupplyPlan): Record<string,Decimal> {
     const stats=this.stats,designs=this.designsKey(),direct=this.supplyPlanForecasts.get(plan)
-    if(direct?.stats===stats && direct.designs===designs)return direct.rates
-    const key=JSON.stringify([plan.blueprint,plan.ley])
+    if(!plan.source && direct?.stats===stats && direct.designs===designs)return direct.rates
+    const blueprint = this.supplyBlueprint(plan), ley = plan.source ? this.state.ley : plan.ley
+    const key=JSON.stringify([blueprint,ley])
     const cached=this.supplyForecasts.get(key)
     if (cached?.stats===stats && cached.designs===designs) {this.supplyPlanForecasts.set(plan,cached);return cached.rates}
-    const state=this.economicSnapshot();state.blueprint=plan.blueprint;state.ley=plan.ley
+    const state=this.economicSnapshot();state.blueprint=blueprint;state.ley=ley
     const probe=new Game(state)
     probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
     probe.subMemo=new Map(this.subMemo);probe.subMemoContext=this.subMemoContext
@@ -2259,19 +2314,29 @@ export class Game {
   }
 
   goalFunding(cost: Cost): {eta:Decimal;missing:string[]} {
+    const weighted = weightedFunding(this, Object.fromEntries(Object.entries(cost).map(([id, value]) => [id, new Decimal(value)])))
+    if (weighted) return weighted
     const current=this.affordability(cost), planned=scheduleSupply(this,cost)
     return planned && planned.eta.lt(current.eta) ? {eta:planned.eta,missing:planned.missing} : current
   }
 
   private runSupplyGoal(): void {
+    if (this.runWeightedSupply()) return
     if (!this.state.automation.supply || !this.familiarEnabled('fam.queue')) return
     const goal=this.activeGoal();if (!goal) return
     const status=goalStatus(this,goal);if (!status.ready || status.complete) return
     const cost=this.supplyGoalCost(status.cost),choice=scheduleSupply(this,cost), plan=choice?.currency ? this.state.supplyPlans[choice.currency] : undefined
     if (!plan || choice!.eta.gt(this.affordability(cost).eta)) return
     this.state.automation.supplyCurrency=choice!.currency
-    if (blueprintMeaning(plan.blueprint)!==blueprintMeaning(this.state.blueprint)) this.setBlueprint(plan.blueprint)
-    if (JSON.stringify(plan.ley)!==JSON.stringify(this.state.ley)) this.setLey(plan.ley)
+    this.applySupplyPlan(plan)
+  }
+
+  private runWeightedSupply(): boolean {
+    const choice = weightedSupply(this)
+    if (!choice) return false
+    this.state.automation.supplyCurrency = choice.currency
+    this.applySupplyPlan(this.state.supplyPlans[choice.currency])
+    return true
   }
 
   enqueueGoal(goal: ProgressGoal): void {

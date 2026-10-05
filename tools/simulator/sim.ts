@@ -34,7 +34,7 @@ export function claimableAlbumReward(g: Game): boolean {
     const slot = Number(match[1])
     if (slot >= GRADUATION_TASKS.length) return false
     const stage = albumNextStage(g, slot)
-    if (g.state.flags[`album.${slot}.${stage}`] || slot >= g.state.legacyAlbumSlots && !g.researchMaxed(`r.album.${slot}.${stage}`)) return false
+    if (g.state.flags[`album.${slot}.${stage}`]) return false
     const check = albumCheck(g, d.id, slot)
     return Boolean(check?.ok && !g.state.flags[`album.${slot}.${check.stage}`])
   })
@@ -377,7 +377,7 @@ export function runSim(opts: SimOpts = {}) {
       }
       log('nest child saved')
     }
-    if (!nest.child2 && g.stats.get('sub.depth') >= 2) {
+    if (!nest.child2 && g.economicSubDepth() >= 2) {
       nest.child2 = g.createDesign('child2', nestDoc(Number(nest.child.slice(1)), 12, 0.55))
       const id = 'N12x2'
       docs.set(id, nestDoc(Number(nest.child2.slice(1)), 12, 0.55))
@@ -843,7 +843,7 @@ export function runSim(opts: SimOpts = {}) {
           if (!fits(row, slot) || (old && (old.stage ?? 3) === 3 && row.P <= old.P * 1.05)) continue
           if (!albumCheck(g, row.did, slot)?.ok) continue
           if (enshrine(g, row.did, slot)) {
-            log(`album ${old ? '~' : '+'}${g.state.designs[row.did].name} slot=${slot + 1} P=${row.P.toFixed(0)} n=${g.state.album.length}`)
+            log(`album ${old ? '~' : '+'}${g.state.designs[row.did].name} slot=${slot + 1} stage=${g.state.album.find(e => e.slot === slot)!.stage} P=${row.P.toFixed(0)} n=${g.state.album.length}`)
             break
           }
         }

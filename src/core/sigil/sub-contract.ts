@@ -30,10 +30,11 @@ export function contentKey(doc: SigilDoc, identity: (did: number) => string, rot
 
 /** Intern exact, normalized document contents bottom-up; IDs are aliases, not geometry. */
 export function designIdentities(docs: Record<string, { doc: SigilDoc }>) {
+  const cyclic = Symbol('cyclic library')
   const keys = new Map<string, string>(), pool = new Map<string, string>(), active = new Set<string>()
   const visit = (id: string): string => {
     if (keys.has(id)) return keys.get(id)!
-    if (active.has(id)) return `cycle:${id}`
+    if (active.has(id)) throw cyclic
     const d = docs[id]?.doc
     if (!d) return `missing:${id}`
     active.add(id)
@@ -56,8 +57,32 @@ export function designIdentities(docs: Record<string, { doc: SigilDoc }>) {
     orders.set(did, n)
     return n
   }
-  for (const id of Object.keys(docs)) visit(id)
+  try { for (const id of Object.keys(docs)) visit(id) }
+  catch (error) { if (error === cyclic) return boundedIdentities(docs); throw error }
   return { identity, rotationOrder }
+}
+
+/** The graduation campaign has at most ten economic reference edges. For a
+ * cyclic library use that finite content graph, never a source ID as identity.
+ * Local rotation normalization still follows each bounded child. */
+function boundedIdentities(docs: Record<string, { doc: SigilDoc }>) {
+  const memo = new Map<string, { identity: string; rotation: number }>(), pool = new Map<string, string>()
+  const visit = (did: number, depth: number): { identity: string; rotation: number } => {
+    const key = `${did}:${depth}`, old = memo.get(key)
+    if (old) return old
+    const saved = docs[`d${did}`]?.doc
+    if (!saved) return { identity: 'missing', rotation: 1 }
+    const doc = depth ? saved : { ...saved, shapes: saved.shapes.map(s => s.prim === 'sub'
+      ? { ...s, prim: 'circle', p: { cx: s.p.cx, cy: s.p.cy, r: s.p.r }, bind: undefined } : s) }
+    const identity = (child: number) => depth ? visit(child, depth - 1).identity : 'terminal'
+    const rotation = (child: number) => depth ? visit(child, depth - 1).rotation : 1
+    const signature = contentKey(doc, identity, rotation)
+    let token = pool.get(signature)
+    if (!token) { token = `bounded:${pool.size}`; pool.set(signature, token) }
+    const result = { identity: token, rotation: identityRotationOrder(resolveDoc(cloneDoc(doc)).shapes.filter(s => !s.guide), identity, rotation) }
+    memo.set(key, result); return result
+  }
+  return { identity: (did: number) => visit(did, 10).identity, rotationOrder: (did: number) => visit(did, 10).rotation }
 }
 
 /** Export true active geometry; reward caps and unknown symmetry rules cannot alter it. */

@@ -276,12 +276,12 @@ describe('unity payout', () => {
     pos.n1 = { x: 0.8, y: 0.4 }
     g.setLey({ pos, lines: [{ id: 'l', a: { x: -0.9, y: 0 }, b: { x: 0.9, y: 0 } }] })
     expect(g.leyPoints().filter(p => p.gen)).toHaveLength(4)
-    expect(g.ley().mean).toBeCloseTo(1.4 ** 0.75, 10)
-    const f = 1 + 0.25 * 0.75 * Math.log2(1.4)
+    expect(g.ley().mean).toBeCloseTo(1.8 ** 0.75, 10)
+    const f = 1 + 0.25 * 0.75 * Math.log2(1.8)
     expect(g.leySealFactor()).toBeCloseTo(f, 10)
     expect(g.unityGain().toNumber()).toBe(Math.floor(125 * f))
     g.state.stars.push('s5.seal'); g.invalidate()
-    expect(g.leySealFactor()).toBeCloseTo(1 + 0.5 * 0.75 * Math.log2(1.4), 10)
+    expect(g.leySealFactor()).toBeCloseTo(1 + 0.5 * 0.75 * Math.log2(1.8), 10)
     const boosted = g.unityGain()
     expect(boosted.gt(125)).toBe(true)
     g.setLey({ pos, lines: [] })
@@ -368,8 +368,9 @@ describe('unity payout', () => {
       g.state.res.insight = new Decimal('1e120')
       g.state.res.crown = g.state.res.crown.max(10000)
       for (const s of R.stars.all()) if (!g.state.stars.includes(s.id)) expect(g.lightStar(s.id), s.id).toBe(true)
-      for (const r of R.research.all().filter(r => r.id.startsWith('r.d.ley.')))
-        while (!g.researchMaxed(r.id)) expect(g.research(r.id), r.id).toBe(true)
+      for (const r of R.research.all().filter(r => r.id.startsWith('r.d.ley.'))) {
+        expect(r.retired).toBe(true); expect(g.research(r.id)).toBe(false)
+      }
     }
     restore()
     const did = g.state.designOrder[0]

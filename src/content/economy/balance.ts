@@ -3,6 +3,21 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  v4: {
+    // Experimental fixed candidate. Move this research ID to test a later full-transfer unlock.
+    fullTransferResearch: 'r.sub', amplifierFollow: .25,
+    subResearch: [
+      { id: 'r.sub.depth2', tier: 3, depth: 2, requires: ['r.sub'], insight: '3e47', aether: '2e12' },
+      { id: 'r.sub.depth3', tier: 3, depth: 3, requires: ['r.sub.depth2'], insight: '1e51', aether: '2e15' },
+      { id: 'r.sub.cycle', tier: 4, depth: 4, requires: ['r.sub.depth3', 'r.arc'], insight: '8e84', aether: '8e19' },
+      { id: 'r.sub.depth5', tier: 4, depth: 5, requires: ['r.sub.cycle'], insight: '2e88', aether: '8e22' },
+      { id: 'r.sub.depth6', tier: 5, depth: 6, requires: ['r.sub.depth5', 'r.ley'], insight: '4e141', aether: '8e26' },
+    ],
+    // Root-layer resources lose the retired direct research multipliers; these
+    // fixed costs are candidates for dedicated pacing tests, never player-scaled.
+    lineCost: 4, lineGrowth: 8, lensCost: 8, ward5Seals: 3, ward6Seals: 15,
+    lawCosts: { 'u.law.force': 1, 'u.law.crown': 2, 'u.law.aether': 2 },
+  },
   v3: {
     upgradeQuadratic: .005,
     // Tutorial engineering opens useful drawing room at short, visible intervals.

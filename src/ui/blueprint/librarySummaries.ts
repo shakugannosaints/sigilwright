@@ -1,5 +1,6 @@
 import type { Game } from '../../core/economy/game'
 import { libraryAnalysis, type LibraryAnalysis } from '../sigil/presentation'
+import { economicPreview } from '../sigil/economicPreview'
 
 export interface SummaryRequest { id: string; key: string }
 export interface SummaryResult extends SummaryRequest { analysis: LibraryAnalysis }
@@ -9,7 +10,7 @@ export class LibrarySummaries {
   private entries = new Map<string, SummaryResult>()
   key(g: Game, id: string, context = g.geometryContextKey()): string {
     const d = g.state.designs[id]
-    return `${context}|${d.rev}|${g.referencedDesignKey(d.doc)}`
+    return `${context}|${g.economicSubDepth()}|${g.stats.get('sub.full')}|${g.stats.get('sub.cycles')}|${d.rev}|${g.referencedDesignKey(d.doc)}`
   }
   pending(g: Game): SummaryRequest[] {
     const context = g.geometryContextKey(), live = new Set(g.state.designOrder)
@@ -32,7 +33,10 @@ export class LibrarySummaries {
 }
 
 export function computeSummary(g: Game, request: SummaryRequest): SummaryResult {
-  return { ...request, analysis: libraryAnalysis(g.analyzeDoc(g.state.designs[request.id].doc, request.id)) }
+  const doc = g.state.designs[request.id].doc, analysis = libraryAnalysis(g.analyzeDoc(doc, request.id))
+  const economy = economicPreview(g, doc, request.id)
+  if (economy) { analysis.economy = economy; if (economy.total !== '0') analysis.kind = 'generator' }
+  return { ...request, analysis }
 }
 const caches = new WeakMap<Game, LibrarySummaries>()
 export function summariesFor(g: Game): LibrarySummaries {

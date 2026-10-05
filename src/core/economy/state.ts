@@ -3,8 +3,8 @@ import { R } from '../registry'
 import type { GameState } from './types'
 import { newSpeedrun, type SaveMode } from './speedrun'
 
-export const SCHEMA = 6
-export const ECONOMY_VERSION = 3
+export const SCHEMA = 7
+export const ECONOMY_VERSION = 4
 
 /** All prestige layers start a fresh run, including automation's per-run observations. */
 export function newRun(now = Date.now()): GameState['run'] {
@@ -49,7 +49,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     stars: [],
     named: {},
     familiars: {},
-    automation: { clockProtectAscend: true, scribeOnlyKnown: false, target: '', ascendTarget: '', unityTarget: '', ascendGain: '1', unityGain: '1', queue: [], supply: false, supplyCurrency: '' },
+    automation: { clockProtectAscend: true, scribeOnlyKnown: false, target: '', ascendTarget: '', unityTarget: '', ascendGain: '1', unityGain: '1', queue: [], supply: false, supplyCurrency: '', supplyMode: 'goal', supplyWeights: {} },
     // Stage counts accompany paid fractions when balance divides an existing course.
     flags: { 'fix.crownRebuild': 1, 'fix.investmentRebuild': 1, 'fix.courseStages': 1, 'fix.courseGranularity': 1,
       'fix.courseSteps.2': R.research.get('r.course.2.1')?.levels ?? 16,

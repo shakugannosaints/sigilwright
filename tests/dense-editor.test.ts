@@ -6,6 +6,7 @@ import { R } from '../src/core/registry'
 import { importDesign } from '../src/core/save/save'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { findResonance, resonanceSteps } from '../src/core/sigil/resonance'
+import { modValue } from '../src/core/stats/stats'
 
 describe('dense editor diagnostics', () => {
   it('merges repeated ink before scoring and shares each junction once in its highlight overlay', () => {
@@ -15,6 +16,10 @@ describe('dense editor diagnostics', () => {
     g.invalidate()
     // Freeze capacity independently of concurrent progression calibration.
     g.ctx().capacity = 8
+    // Isolate geometry/dedup from the chapter III–VI mastery reward policy.
+    const tunes = g.modifiers().filter(m => m.stat.startsWith('tune.') && !m.source.startsWith('mastery.'))
+    g.ctx().tune = (key, fallback) => (fallback + tunes.filter(m => m.stat === `tune.${key}` && m.op === 'add').reduce((n, m) => n + modValue(m).toNumber(), 0))
+      * tunes.filter(m => m.stat === `tune.${key}` && m.op === 'mul').reduce((n, m) => n * modValue(m).toNumber(), 1)
     const { doc } = importDesign(readFileSync(new URL('./fixtures/dense-editor-code.txt', import.meta.url), 'utf8').trim())
     const a = g.analyzeDoc(doc)
     expect(doc.shapes).toHaveLength(755)

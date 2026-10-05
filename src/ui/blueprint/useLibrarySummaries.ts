@@ -2,10 +2,11 @@ import { useEffect, useReducer, useState } from 'react'
 import type { Game } from '../../core/economy/game'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { computeSummary, summariesFor, type SummaryResult } from './librarySummaries'
+import { economicContext } from '../sigil/economicPreview'
 
 /** Requests depend on drawing semantics, never ordinary income / purchase notifications. */
 export function useLibrarySummaries(g: Game) {
-  const cache = summariesFor(g), version = `${g.geometryContextKey()}|${g.designsKey()}`
+  const cache = summariesFor(g), version = `${economicContext(g)}|${g.designsKey()}`
   const [, refresh] = useReducer(n => n + 1, 0)
   const [attempt, retry] = useReducer(n => n + 1, 0)
   const [error, setError] = useState(false)

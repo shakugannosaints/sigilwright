@@ -32,6 +32,7 @@ describe('strategy uses earned automatic unity', () => {
     const g = new Game(); g.state.ward = 5; g.state.life.unities = 1
     g.state.automation.unityTarget = 'u.law.aether'
     expect(g.prestigeTargets('unity')).toEqual(['u.law.aether', 'u.law.force'])
+    g.state.upgrades['u.law.force'] = 1; g.invalidate()
     g.setFamiliarEnabled('fam.unity', true)
     expect(g.prestigeTargets('unity')).toEqual(['u.law.aether', 'u.law.force', 'u.law.crown'])
     const bill = g.prestigeTargets('unity').reduce((sum, id) => sum.add(g.upgradeCost(id)), g.upgradeCost('u.law.force').mul(0))

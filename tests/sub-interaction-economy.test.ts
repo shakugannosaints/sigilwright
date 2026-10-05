@@ -80,6 +80,7 @@ describe('sub-sigil reward and production budgets', () => {
 
   it('preserves the previous legal centred frame chain and limits empty-shell growth', () => {
     const g = advanced(), leaf = g.createDesign('leaf', triangle())
+    g.ctx().tune = (_key, fallback) => fallback
     let framed = leaf, empty = leaf
     const expected = [0.4428816, 0.787710966, 1.2545237202225]
     const leafP = g.analysisFor(leaf)!.total
@@ -121,8 +122,9 @@ describe('sub-sigil reward and production budgets', () => {
     g.invalidate()
     const after = g.analysisFor(top)!
     expect(imported(after) / beforeImport).toBeCloseTo(1.96, 10)
-    const boost = 1 + (g.stats.get('k') - 1) * Math.log2(1 + after.geometricFour / 10)
-    const expected = g.stats.getD('output.mul').mul(g.stats.getD('fire.mul')).mul(g.stats.getD('condense.mul')).mul(after.output.fire * boost)
-    expect(g.rate('mana').toNumber()).toBeCloseTo(expected.toNumber(), 10)
+    const economic = g.productionShape(top)!.economy!
+    const boost = economic.geometricFour.div(10).add(1).log2().mul(g.stats.get('k') - 1).add(1)
+    const expected = g.stats.getD('output.mul').mul(g.stats.getD('fire.mul')).mul(g.stats.getD('condense.mul')).mul(economic.output.fire).mul(boost)
+    expect(g.rate('mana').div(expected).toNumber()).toBeCloseTo(1, 10)
   })
 })

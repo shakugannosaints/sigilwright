@@ -20,22 +20,22 @@ function production() {
   return g
 }
 describe('economy version 2', () => {
-  it('awards each research stage immediately and requires the entire previous course', () => {
-    const g = production(); g.state.ward = 3; g.state.research.push('r.sub')
+  it('retains chapter II incremental research and its previous-course requirement', () => {
+    const g = production(); g.state.ward = 2; g.state.research.push('r.fusion')
     g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100'); g.invalidate()
     const before = g.rate('mana'), output = g.stats.getD('output.mul'), id = g.state.designOrder[0], P = g.designQuality(id)
-    expect(g.research('r.course.3.1')).toBe(true)
-    const steps = R.research.must('r.course.3.1').levels!
+    expect(g.research('r.course.2.1')).toBe(true)
+    const steps = R.research.must('r.course.2.1').levels!
     expect(g.rate('mana').div(before).toNumber()).toBeCloseTo(4 ** (1 / steps))
     expect(g.designQuality(id)).toBe(P)
-    expect(g.researchReady('r.course.3.2')).toBe(false)
-    for (let i = 1; i < steps; i++) expect(g.research('r.course.3.1')).toBe(true)
+    expect(g.researchReady('r.course.2.2')).toBe(false)
+    for (let i = 1; i < steps; i++) expect(g.research('r.course.2.1')).toBe(true)
     expect(g.stats.getD('output.mul').div(output).toNumber()).toBeCloseTo(4)
     expect(g.rate('mana').div(before).toNumber()).toBeGreaterThanOrEqual(4)
-    expect(g.researchReady('r.course.3.2')).toBe(true)
-    delete g.state.flags['fix.courseStages']; delete g.state.researchLv['r.course.3.1']
+    expect(g.researchReady('r.course.2.2')).toBe(true)
+    delete g.state.flags['fix.courseStages']; delete g.state.researchLv['r.course.2.1']
     const legacy = deserialize(serialize(g.state))
-    expect(legacy.researchLv['r.course.3.1']).toBe(steps)
+    expect(legacy.researchLv['r.course.2.1']).toBe(steps)
     expect(serialize(deserialize(serialize(legacy)))).toBe(serialize(legacy))
   })
   it('learns paid production recipes without retaining investment or discounting new levels', () => {
@@ -69,11 +69,11 @@ describe('economy version 2', () => {
     const doc = g.state.designs[g.state.designOrder[0]].doc
     const capacity = g.stats.get('capacity'), trial = g.trialCheck('t.light', doc)?.score
     g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100')
-    while (!g.researchMaxed('r.course.3.1')) expect(g.research('r.course.3.1')).toBe(true)
-    expect(g.stats.get('capacity')).toBe(capacity + BAL.progression.courseCapacity)
+    expect(g.research('r.sub.depth2')).toBe(true)
+    expect(g.stats.get('capacity')).toBe(capacity + 6)
     expect(g.trialCheck('t.light', doc)?.score).toBe(trial)
     R.prestige.must('unity').apply(g.state, g.stats); g.invalidate()
-    expect(g.stats.get('capacity')).toBe(capacity + BAL.progression.courseCapacity)
+    expect(g.stats.get('capacity')).toBe(capacity + 6)
   })
   it('funds the entire forge rebuild before resetting and protects funded automatic research', () => {
     const g = production(); g.state.ward = 4; g.state.life.unities = 1
@@ -84,8 +84,8 @@ describe('economy version 2', () => {
     expect(g.nextForgeRecoveryTime()).toBeGreaterThan(0)
     g.state.run.manaTotal = amount.mul(1.01)
     expect(g.nextForgeRecoveryTime()).toBe(0)
-    g.state.research.push('r.arc'); g.state.automation.target = 'r.course.4.1'
-    for (const [currency, amount] of Object.entries(g.researchCost('r.course.4.1'))) g.state.res[currency] = amount
+    g.state.research.push('r.arc', 'r.sub.depth3'); g.state.automation.target = 'r.sub.cycle'
+    for (const [currency, amount] of Object.entries(g.researchCost('r.sub.cycle'))) g.state.res[currency] = amount
     expect(g.nextForgeRecoveryTime()).toBe(Infinity)
     g.state.automation.target = ''
     R.familiars.must('fam.forge').act!(g)
@@ -247,7 +247,7 @@ describe('economy version 2', () => {
     const again = deserialize(serialize(g.state))
     expect(serialize(deserialize(serialize(again)))).toBe(serialize(again))
   })
-  it('requires 21 ordered reviews and awards permanent growth once per review', () => {
+  it('recognizes all earned grades in seven submissions and rewards each grade only once', () => {
     const g = new Game(); g.state.ward = 6
     g.state.research = R.research.all().filter(r => !r.id.startsWith('r.album.')).map(r => r.id)
     for (const r of R.research.all()) if (r.levels) g.state.researchLv[r.id] = r.levels
@@ -256,14 +256,9 @@ describe('economy version 2', () => {
     const child = g.createDesign('child', graduationHex(4))
     const works = graduationSamples(Number(child.slice(1))).map(w => ({ ...w, did: g.createDesign(w.name, w.doc) }))
     expect(albumSlotsOpen(g)).toBe(3)
-    for (const work of works) for (let stage = 1; stage <= 3; stage++) {
-      const id = `r.album.${work.slot}.${stage}`
-      for (let part = 0; part < BAL.ch6.album.researchLevels; part++) {
-        expect(enshrine(g, work.did, work.slot), id).toBe(false)
-        expect(g.research(id), id).toBe(true)
-      }
-      expect(enshrine(g, work.did, work.slot), id).toBe(true)
-      expect(g.state.flags[`album.${work.slot}.${stage}`]).toBe(1)
+    for (const work of works) {
+      expect(enshrine(g, work.did, work.slot), work.name).toBe(true)
+      for (let stage = 1; stage <= 3; stage++) expect(g.state.flags[`album.${work.slot}.${stage}`]).toBe(1)
     }
     expect(graduationCount(g.state.album)).toBe(7); expect(g.state.flags.ending).toBe(1)
     const multiplier = g.stats.getD('output.mul')
@@ -323,8 +318,10 @@ describe('economy version 2', () => {
     expect(fine.state.upgrades).toEqual(coarse.state.upgrades)
     for (const key of Object.keys(fine.state.res)) expect(fine.state.res[key].sub(coarse.state.res[key]).abs().div(coarse.state.res[key].max(1)).toNumber()).toBeLessThan(1e-8)
     const protectedGame = new Game(deserialize(seed))
-    protectedGame.setAutomation({ target: 'r.course.5.1' })
-    for (const [currency, amount] of Object.entries(protectedGame.researchCost('r.course.5.1'))) protectedGame.state.res[currency] = amount
+    protectedGame.state.research = protectedGame.state.research.filter(id => id !== 'r.sub.depth6')
+    protectedGame.invalidate()
+    protectedGame.setAutomation({ target: 'r.sub.depth6' })
+    for (const [currency, amount] of Object.entries(protectedGame.researchCost('r.sub.depth6'))) protectedGame.state.res[currency] = amount
     protectedGame.tick(5)
     expect(protectedGame.state.life.unities).toBe(1); expect(protectedGame.state.life.ascensions).toBe(0)
     const rebuilding = new Game(deserialize(seed))

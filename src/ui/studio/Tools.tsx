@@ -252,7 +252,7 @@ function CurvePicker({ prim, inline, onPick }: { prim: string; inline?: boolean;
 export function embeddable(selfId?: string): { id: string; did: number; name: string }[] {
   const cache = summariesFor(game), context = game.geometryContextKey()
   return game.state.designOrder
-    .filter(id => id !== selfId && cache.current(game, id, context)?.kind === 'generator')
+    .filter(id => (id !== selfId || game.stats.get('sub.cycles') >= 1) && cache.current(game, id, context)?.kind === 'generator')
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 
@@ -433,7 +433,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
           selection: current.selection,
           unlocked: (k, id) => game.isUnlocked(k, id),
           num: s => tryEvaluate(s),
-          canEmbed: did => `d${did}` !== current.designId && game.analysisFor(`d${did}`)?.kind === 'generator',
+          canEmbed: did => (`d${did}` !== current.designId || game.stats.get('sub.cycles') >= 1) && game.productionShape(`d${did}`)?.kind === 'generator',
           runTestCode: code => {
             if (!executeTestCode(game, code)) return false
             saveNow()

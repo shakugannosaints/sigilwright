@@ -1,7 +1,7 @@
 import { defineNodeType, R } from '../../core/registry'
 import { ELEMENTS, type ElementId, type SigilAnalysis } from '../../core/sigil/types'
 import { compact, plus, times, scaleFlow, zeroFlow, type FlowAmount, type Flow, type NodeSolveResult, type PortDef } from '../../core/graph/types'
-import Decimal from 'break_eternity.js'
+import Decimal, { type DecimalSource } from 'break_eternity.js'
 import type { NodeEnv } from '../../core/economy/types'
 import { BAL } from './balance'
 import type { BPNode } from '../../core/graph/types'
@@ -20,7 +20,9 @@ export const unitTotal = (f: Flow, env: NodeEnv): FlowAmount => plus(ELEMENTS.re
   env.aetherUnit ? compact(env.aetherUnit.mul(f.aether).div(env.unit)) : times(f.aether, env.inv))
 
 /** Generator rate: per-element P × logarithmic four-element resonance × economy multipliers. */
-export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> & Pick<NonNullable<NodeEnv['analysis']>, 'economy'> }): Flow {
+export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'> & {
+  economy?: { output: Record<ElementId, DecimalSource>; geometricFour: DecimalSource }
+} }): Flow {
   const a = env.analysis
   const out = zeroFlow()
   if (!a || a.kind !== 'generator') return out
@@ -32,7 +34,7 @@ export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pic
     const value = new Decimal(a.economy?.output[e] ?? a.output[e])
     if (e === 'aether' || !value.gt(0)) continue
     // output.mul × element mul, expressed in flow units (exact for any magnitude).
-    out[e] = compact(value.mul(boost).mul(ley).mul(g).mul(env.stats.getD(`${e}.mul`)).div(env.unit))
+    out[e] = compact(g.mul(env.stats.getD(`${e}.mul`)).div(env.unit).mul(value).mul(boost).mul(ley))
   }
   // Aether keeps its own economy (raw units): pentagon geometry × aether multipliers only.
   out.aether = compact(env.stats.getD('aether.mul').mul(a.economy?.output.aether ?? a.output.aether).mul(ley).div(env.aetherUnit ?? 1))
@@ -40,7 +42,7 @@ export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pic
 }
 
 /** Real per-second budget, shared by the solver and the design preview. */
-export function amplifierCapacity(env: Pick<NodeEnv, 'stats' | 'analysis'>): Decimal {
+export function amplifierCapacity(env: { stats: NodeEnv['stats']; analysis?: Pick<SigilAnalysis, 'kind' | 'T'> }): Decimal {
   const a = env.analysis
   return a?.kind === 'amplifier' ? env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).mul(a.T) : new Decimal(0)
 }
@@ -65,6 +67,7 @@ defineNodeType({
     if (a.kind === 'amplifier') return [{ id: 'in', dir: 'in' }, ...(node.cfg?.separate === 1
       ? ELEMENTS.map(e => ({ id: e, dir: 'out' as const, element: e }))
       : [{ id: 'out', dir: 'out' as const }])]
+    if (node.cfg?.combined === 1) return [{ id: 'out', dir: 'out' }]
     return ELEMENTS.filter(e => new Decimal(a.economy?.output[e] ?? a.output[e]).gt(0)).map(e => ({ id: e, dir: 'out' as const, element: e as ElementId }))
   },
   solve(node, input, env): NodeSolveResult {
@@ -72,6 +75,7 @@ defineNodeType({
     if (!a) return { out: {}, produce: {}, info: {} }
     if (a.kind === 'generator') {
       const r = generatorRates(env)
+      if (node.cfg?.combined === 1) return { out: { out: r }, produce: {}, info: { total: unitTotal(r, env) } }
       const out: Record<string, Flow> = {}
       for (const e of ELEMENTS) if (new Decimal(a.economy?.output[e] ?? a.output[e]).gt(0)) out[e] = { ...zeroFlow(), [e]: r[e] }
       return { out, produce: {}, info: { total: unitTotal(r, env) } }

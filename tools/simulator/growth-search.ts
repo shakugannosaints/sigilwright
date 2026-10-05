@@ -7,11 +7,13 @@ import type { Blueprint, BPNode } from '../../src/core/graph/types'
 import { analyzeLey, type LeyState } from '../../src/core/ley/ley'
 import { BAL } from '../../src/content/economy/balance'
 import { circleAmp } from './growth-designs'
-import { desarguesLayout, pappusLayout, quadLayout, concentratedGrid, type LeyLayout } from './ley_layouts'
+import { desarguesLayout, type LeyLayout } from './ley_layouts'
 import type { StrategyConfig } from './strategy'
+import type { ProductionShape } from '../../src/core/sigil/economy'
+import { generatorRates } from '../../src/content/economy/nodes'
 
 type Rates = Record<string, Decimal>
-type SourceShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometricFour'>
+type SourceShape = Omit<ProductionShape, 'quality'>
 type Source = { id: string; analysis: SourceShape; flow: Rates }
 type Amp = { id: string; analysis: SigilAnalysis }
 export interface GrowthPlan {
@@ -20,7 +22,6 @@ export interface GrowthPlan {
   materialDesign?: string
   eta: Decimal; rates: Rates
 }
-const zero = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)]))
 const total = (f: Rates) => Object.values(f).reduce((s, x) => s.add(x), new Decimal(0))
 const need = (g: Game, cost: Rates, id: string) => (cost[id] ?? new Decimal(0)).sub(g.state.res[id] ?? 0).max(0)
 
@@ -46,7 +47,7 @@ const sourceTables = new WeakMap<Game, { stats: Game['stats']; version: string; 
 const sourceShapes = new WeakMap<Game, { context: string; rows: Map<string, { key: string; shape: SourceShape; bytes: number }>; bytes: number }>()
 function sourceShape(g: Game, id: string, cached: boolean): SourceShape {
   if (!cached) return g.productionShape(id)!
-  const context = g.geometryContextKey(), key = g.savedAnalysisKey(id)!
+  const context = `${g.geometryContextKey()}|${g.economicSubDepth()}|${g.stats.get('sub.full')}|${g.stats.get('sub.cycles')}`, key = g.savedAnalysisKey(id)!
   let memo = sourceShapes.get(g)
   if (!memo || memo.context !== context) {
     memo = { context, rows: new Map(), bytes: 0 }; sourceShapes.set(g, memo)
@@ -72,10 +73,8 @@ export function growthSource(g: Game, id: string, ley: number, cached = true): S
   }
   const hit = cached ? table.sources.get(id) : undefined
   if (hit) return hit
-  const a = sourceShape(g, id, cached), f = zero()
-  const boost = 1 + Math.max(0, g.stats.get('k') - 1) * Math.log2(1 + a.geometricFour / 10)
-  for (const e of ELEMENTS) f[e] = new Decimal(a.output[e]).mul(ley).mul(e === 'aether'
-    ? g.stats.getD('aether.mul') : g.stats.getD('output.mul').mul(g.stats.getD(`${e}.mul`)).mul(boost))
+  const a = sourceShape(g, id, cached), raw = generatorRates({ stats, analysis: a, k: stats.get('k'), ley, unit: new Decimal(1), aetherUnit: new Decimal(1), inv: 1 })
+  const f = Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(raw[e])]))
   const result = { id, analysis: a, flow: f }
   if (cached) table.sources.set(id, result)
   return result
@@ -130,21 +129,21 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
       if (!amp && spare !== 0) continue
       const f = Object.fromEntries(ELEMENTS.map(id => [id, main.flow[id].mul(m).add(ether?.flow[id].mul(e) ?? 0).add(material?.flow[id] ?? 0)]))
       let af = f.aether; f.aether = new Decimal(0)
-      const mainFactor = [new Decimal(1)], etherFlows = [af], ordinary = total(f)
+      const mainFlows = [f], etherFlows = [af], follow = g.stats.get('amp.follow')
       for (let j = 1; j <= spare; j++) {
-        const previous = mainFactor[j - 1], full = ordinary.mul(previous)
+        const previous = mainFlows[j - 1], full = total(previous)
         const next = full.gt(0) ? capacity.div(full).min(1).mul(multiplier - 1).add(1) : new Decimal(1)
-        mainFactor.push(previous.mul(next))
-        af = af.gt(0) ? af.add(af.min(capacity).mul(multiplier - 1)) : af
+        mainFlows.push(Object.fromEntries(ELEMENTS.map(id => [id, follow > 0
+          ? previous[id].add(previous[id].min(capacity.add(previous[id].mul(follow))).mul(multiplier - 1)) : previous[id].mul(next)])))
+        af = af.gt(0) ? af.add(af.min(capacity.add(af.mul(follow))).mul(multiplier - 1)) : af
         etherFlows.push(af)
       }
-      const initial = delivery(g, f, bank, altar ? .5 * (1 - bank) : 0, fusion)
       for (let ma = 0; ma <= spare; ma++) {
         if (!amp && ma || !e && ma !== spare || !m && ma) continue
-        const factor = mainFactor[ma]
-        const fullM = initial.mana.div(altar ? (1 - bank) / 2 : 1 - bank).mul(factor)
-        const fullI = altar ? initial.insight.div((1 - bank) / 2).mul(factor) : new Decimal(0)
-        const rates=Object.fromEntries(Object.entries(initial).map(([id,v])=>[id,id==='aether'?etherFlows[spare-ma]:v.mul(factor)]))
+        const initial = delivery(g, mainFlows[ma], bank, altar ? .5 * (1 - bank) : 0, fusion)
+        const fullM = initial.mana.div(altar ? (1 - bank) / 2 : 1 - bank)
+        const fullI = altar ? initial.insight.div((1 - bank) / 2) : new Decimal(0)
+        const rates = { ...initial, aether: etherFlows[spare - ma] }
         cells.push({main:m,aether:e,mainAmps:ma,aetherAmps:spare-ma,ampDesign:amp?.id,fullM,fullI,rates})
       }
     }
@@ -210,28 +209,27 @@ export function growthBlueprint(g: Game, p: GrowthPlan): Blueprint {
   }
   for (const [prefix, count, id] of [['main', p.main, p.mainDesign], ['aether', p.aether, p.aetherDesign]] as const)
     for (let i = 0; i < count; i++) { const node = `growth-${prefix}-gen-${i}`; add(node, 'sigil', undefined, id)
-      for (const channel of ELEMENTS) if (g.analysisFor(id!)!.output[channel] > 0) connect(node, channel, channel === 'aether' ? aetherInput : mainInput)
+      const shape = g.productionShape(id!)!
+      for (const channel of ELEMENTS) if (new Decimal(shape.economy?.output[channel] ?? shape.output[channel]).gt(0)) connect(node, channel, channel === 'aether' ? aetherInput : mainInput)
     }
   if (p.materialDesign) {
     add('growth-material', 'sigil', undefined, p.materialDesign)
-    for (const channel of ELEMENTS) if (g.analysisFor(p.materialDesign)!.output[channel] > 0)
+    const shape = g.productionShape(p.materialDesign)!
+    for (const channel of ELEMENTS) if (new Decimal(shape.economy?.output[channel] ?? shape.output[channel]).gt(0))
       connect('growth-material', channel, channel === 'aether' ? aetherInput : mainInput)
   }
   return { nodes, links }
 }
 
-function chooseLey(g: Game): { layout?: LeyLayout; site: { x: number; y: number }; multiplier: number } {
-  if (!g.leyOpen()) return { site: { x: 0, y: 0 }, multiplier: 1 }
-  const layouts = [concentratedGrid(), desarguesLayout(), pappusLayout(), quadLayout()]
-  const choices = layouts.map(layout => {
-    const points = layout.pts.map((v, i) => ({ ...v, id: String(i), gen: true }))
-    const a = analyzeLey(points, layout.lines, g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
-    const best = points.sort((x, y) => (a.mul[y.id] ?? 1) - (a.mul[x.id] ?? 1))[0]
-    // Meet the real fifth-chapter named-configuration capability before throughput optimization.
-    const ability = !g.state.flags['ability.ley'] && a.named.includes(BAL.ch6.ward.leyFlag)
-    return { layout, site: { x: best.x, y: best.y }, multiplier: a.mul[best.id] ?? 1, ability }
-  }).sort((a, b) => Number(b.ability) - Number(a.ability) || b.multiplier - a.multiplier)
-  return choices[0]
+function chooseLey(g: Game): { layout?: LeyLayout; multiplier: number } {
+  if (!g.leyOpen() || g.slotsMax() < 3) return { multiplier: 1 }
+  // A modest reproducible layout in the real slot budget. Three distinct sites
+  // have equal gain; the remaining active facilities share these sites. More
+  // elaborate heterogeneous placement needs a separate per-node search.
+  const pts = [{ x: -.5, y: 0 }, { x: 0, y: 0 }, { x: .5, y: 0 }]
+  const layout: LeyLayout = { id: 'three-point-line', pts, lines: [{ id: 'growth-line', a: pts[0], b: pts[2] }] }
+  const a = analyzeLey(pts.map((p, i) => ({ ...p, id: String(i), gen: true })), layout.lines, g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+  return { layout, multiplier: a.mul['0'] }
 }
 
 export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Rates) {
@@ -272,6 +270,19 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
         amps = options.filter((a, i) => a.analysis.kind === 'amplifier' && !options.some((b, j) => i !== j &&
           b.analysis.m >= a.analysis.m && b.analysis.T >= a.analysis.T && (b.analysis.m > a.analysis.m || b.analysis.T > a.analysis.T || j < i)))
       }
+    }
+    // Once per chapter, demonstrate Desargues with ten actual active facilities.
+    // This is a configuration task, not a uniform-multiplier production estimate.
+    const desargues = desarguesLayout()
+    if (g.state.ward === 5 && g.leyOpen() && !g.state.flags['ability.ley'] && g.slotsMax() >= desargues.pts.length
+      && g.leyCtx().maxLines >= desargues.lines.length && amps.length) {
+      const plan: GrowthPlan = { main: 3, aether: 0, mainAmps: g.slotsMax() - 3, aetherAmps: 0,
+        mainDesign: main.id, ampDesign: amps[0].id, insight: .45, bank: .1, eta: new Decimal(0), rates: {} }
+      const bp = growthBlueprint(g, plan), facilities = bp.nodes.filter(n => R.nodes.must(n.type).usesSlot)
+      g.setBlueprint(bp)
+      g.setLey({ pos: Object.fromEntries(facilities.map((n, i) => [n.id, desargues.pts[i % desargues.pts.length]])), lines: desargues.lines })
+      g.canAdvanceWard(); g.checkUnlocks()
+      if (g.state.flags['ability.ley']) return
     }
     const goal = nextGrowthResearch(g), requested = objective?.(g) ?? (goal ? g.researchCost(goal.id) : { mana: g.upgradeCost('u.condense').max(100) })
     const cost = objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? requested : g.supplyGoalCost(requested)
@@ -360,11 +371,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       let state:LeyState={pos:{},lines:[]}
       if (ley.layout) {
         state={pos:{},lines:ley.layout.lines}
-        for (const node of bp.nodes) state.pos[node.id]=ley.site
-        for (const [i,point] of ley.layout.pts.entries()) {
-          const id=`growth-ley-support-${i}`
-          bp.nodes.push({id,type:'splitter',x:0,y:0});state.pos[id]=point
-        }
+        bp.nodes.filter(n => R.nodes.must(n.type).usesSlot).forEach((node, i) => { state.pos[node.id] = ley.layout!.pts[i % ley.layout!.pts.length] })
       }
       return {bp,state}
     }
@@ -387,9 +394,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       const correction = id === 'mana' ? expected.add(chosen.rates.aether.mul(R.resources.must('aether').condense ?? 1).mul(g.stats.getD('condense.mul'))) : expected
       const error = actual.sub(correction).abs().div(actual.abs().max(1)).toNumber()
       if (error > 1e-7) throw new Error(`Growth prediction ${id}: ${actual} != ${correction} (${error}); ${JSON.stringify({ chosen,
-        ctx: [g.ctx().capacity, g.ctx().wardTier], amps: amps.map(a => [a.id, a.analysis.m, a.analysis.T]),
-        source: source(g, chosen.mainDesign, ley.multiplier).flow, unit: g.flowUnit(),
-        nodes: [...g.flow.nodes].map(([id, f]) => [id, f.active, f.info]) })}`)
+        ctx: [g.ctx().capacity, g.ctx().wardTier], ley: g.leyOpen() ? g.ley().mul : {} })}`)
     }
   }
 }

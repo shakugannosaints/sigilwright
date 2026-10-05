@@ -148,15 +148,19 @@ describe('library folders and dependency shares', () => {
     expect(target.state.designFolders[1].name).toBe('收藏 (2)')
   })
 
-  it('rejects missing and cyclic references, including self-reference', () => {
+  it('rejects missing references and preserves finite cyclic graphs through import', () => {
     const { g, a, c } = seed()
     delete g.state.designs[c]
     expect(() => buildDesignPackage(g.state, [a], '缺失', 'design')).toThrow('missing')
     g.state.designs[a].doc = sub([a])
-    expect(() => buildDesignPackage(g.state, [a], '自引用', 'design')).toThrow('cycle')
+    const self = buildDesignPackage(g.state, [a], '自引用', 'design')
+    expect(self.designs).toHaveLength(1)
+    expect(self.designs[0].doc.shapes[0].p.did).toBe(self.designs[0].id)
     const { g: cyclic, a: root, c: child } = seed()
     cyclic.state.designs[child].doc = sub([root])
-    expect(() => buildDesignPackage(cyclic.state, [root], '循环', 'design')).toThrow('cycle')
+    const bundle = buildDesignPackage(cyclic.state, [root], '循环', 'design'), target = new Game()
+    target.importDesignBundle(bundle)
+    expect(Object.values(target.state.designs).every(d => d.doc.shapes.filter(s => s.prim === 'sub').every(s => target.state.designs[`d${s.p.did}`]))).toBe(true)
   })
 
   it('rejects invalid imports before changing any state', () => {
