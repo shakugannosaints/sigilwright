@@ -57,6 +57,21 @@ describe('smooth Decimal subarray transfer', () => {
 })
 
 describe('actual lower-currency reset ledgers', () => {
+  it.each(['1e75', '1e110', '1e250', '1e1000000'])('keeps higher payouts orders below actual lower production at the same progress (%s)', mana => {
+    const g = game(); g.state.run.manaTotal = new Decimal(mana)
+    const dust = g.reforgeGain(), crown = g.ascendGain(), seal = g.unityGain()
+    expect(crown.gt(0)).toBe(true); expect(seal.gt(0)).toBe(true)
+    expect(dust.div(crown).gte(BAL.v5.prestige.crownDiv)).toBe(true)
+    expect(crown.div(seal).gte(BAL.v5.prestige.sealDiv)).toBe(true)
+    // Spending or settling the lower wallet must not erase that production.
+    g.reforge(); g.state.res.stardust = new Decimal(0)
+    expect(g.reforgeGain().eq(0)).toBe(true)
+    expect(g.state.prestige.dustCycle.div(g.ascendGain()).gte(BAL.v5.prestige.crownDiv)).toBe(true)
+    const paidCrown = g.ascend(); g.state.res.crown = new Decimal(0)
+    expect(g.state.prestige.crownCycle.div(g.unityGain()).gte(BAL.v5.prestige.sealDiv)).toBe(true)
+    expect(paidCrown.eq(crown)).toBe(true)
+    expect(g.unify().eq(seal)).toBe(true)
+  })
   it.each([1, 2, 4, 50, 1000])('settles integer conversion boundaries exactly (%s)', n => {
     expect(powerGain(new Decimal(1e6).mul(n ** 2), 1e6, .5, []).eq(n)).toBe(true)
     expect(powerGain(new Decimal(1e12).mul(n ** 4), 1e12, .75, []).eq(n ** 3)).toBe(true)

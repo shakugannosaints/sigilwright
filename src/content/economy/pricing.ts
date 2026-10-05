@@ -4,8 +4,9 @@ import { PROJECT_PRICES } from './project-prices'
 import { BAL } from './balance'
 import { curveCost, type CostCurve } from '../../core/economy/cost'
 
-for (const [sky, prices] of [['II', BAL.v7.sky2], ['III', BAL.v7.sky3]] as const)
+for (const [sky, prices] of [['II', BAL.v7.sky2], ['III', BAL.v7.sky3], ['IV', BAL.v7.sky4], ['V', BAL.v7.sky5]] as const)
   R.stars.all().filter(s => s.sky === sky && s.id !== 's2.aff').forEach((s, i) => { s.rebuildCost = s.cost; s.cost = prices[i] })
+for (const [id, requires] of Object.entries(BAL.v7.starResearch)) R.stars.must(id).requiresResearch = [...requires]
 
 /** Apply fixed v3 price profiles after content registration; effects stay untouched. */
 for (const u of R.upgrades.all()) {

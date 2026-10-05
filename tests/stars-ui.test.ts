@@ -29,6 +29,20 @@ const html = () => renderToStaticMarkup(createElement(stars.Stars))
 const button = () => html().match(/<button[^>]*class="[^"]*st-lightall[^"]*"[^>]*>/)?.[0]
 
 describe('persistent star bulk action', () => {
+  it('explains the late chart research prerequisite even when its full bill is affordable', () => {
+    const g = runtime.game
+    g.state.ward = 4
+    g.state.stars = R.stars.all().filter(st => st.sky === 'IV' && st.id !== 's4.growth').map(st => st.id)
+    g.state.res.stardust = new Decimal('1e200')
+    ui.useUI.setState({ starSky: 'IV' })
+    expect(g.starReady('s4.growth')).toBe(false)
+    expect(button()).toContain('disabled')
+    expect(html()).toContain('需先研究：黄金螺线')
+    g.state.research.push('r.spiral'); g.invalidate()
+    expect(button()).not.toContain('disabled')
+    expect(html()).not.toContain('需先研究：黄金螺线')
+    expect(g.lightAll('IV')).toBe(1)
+  })
   it('explains the inner crown tier gate with enough currency, then enables purchases at tier III', () => {
     const g = runtime.game
     g.state.ward = 2

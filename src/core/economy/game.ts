@@ -780,6 +780,7 @@ export class Game {
   starReady(id: string): boolean {
     const s = R.stars.get(id)
     return !!s && this.state.ward >= (s.tier ?? 1) && this.skyOpen(s.sky ?? 'I') && !this.state.stars.includes(id) && s.requires.every(q => this.state.stars.includes(q))
+      && (this.state.starHistory.includes(id) || (s.requiresResearch ?? []).every(q => this.hasResearch(q)))
   }
 
   lightStar(id: string): boolean {

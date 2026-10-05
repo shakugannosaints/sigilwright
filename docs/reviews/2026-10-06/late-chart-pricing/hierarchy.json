@@ -1,0 +1,200 @@
+{
+  "method": "Production input/payout ratios at the same recorded progress; wallets and already claimed lower payouts are not production inputs.",
+  "runs": [
+    {
+      "path": "docs/reviews/2026-10-06/late-chart-pricing/ordinary/result.json.gz",
+      "strategy": "ordinary",
+      "resets": 51,
+      "minDustPerCrown": {
+        "ratio": "9.055559547970011e19",
+        "kind": "ascend",
+        "t": 16421.72724473282,
+        "ward": 4
+      },
+      "minCrownPerSeal": {
+        "ratio": "3122606740679.31",
+        "kind": "ascend",
+        "t": 16421.72724473282,
+        "ward": 4
+      },
+      "prepaidDustSamples": 0,
+      "prepaidCrownSamples": 0,
+      "lifetime": [
+        {
+          "label": "entry",
+          "dust": "3.9941387684246656e82",
+          "crown": "2.088907301788896e38",
+          "seal": "0",
+          "dustPerCrown": "1.9120708539838842e44"
+        },
+        {
+          "label": "ward4",
+          "dust": "3.9941387684246656e82",
+          "crown": "2.088907301788896e38",
+          "seal": "0",
+          "dustPerCrown": "1.9120708539838842e44"
+        },
+        {
+          "label": "first-unity-funding",
+          "dust": "1.69065595264201e97",
+          "crown": "2.8640426182099943e45",
+          "seal": "0",
+          "dustPerCrown": "5.903040485126082e51"
+        },
+        {
+          "label": "ward5",
+          "dust": "1.536274303220123e105",
+          "crown": "5.330979593067127e49",
+          "seal": "2.5218548436200674e28",
+          "dustPerCrown": "2.8817861265461016e55",
+          "crownPerSeal": "2.1139121494457713e21"
+        },
+        {
+          "label": "ward6",
+          "dust": "4.850644675922842e129",
+          "crown": "2.073421790734256e61",
+          "seal": "1.6896506091943213e35",
+          "dustPerCrown": "2.3394394221182635e68",
+          "crownPerSeal": "1.2271304963592022e26"
+        }
+      ],
+      "rules": {
+        "dustDiv": 10000000,
+        "dustThreshold": 1000000000,
+        "firstDustThreshold": 8000000000,
+        "crownDiv": 1000000,
+        "sealDiv": 1000000000000
+      }
+    },
+    {
+      "path": "docs/reviews/2026-10-06/late-chart-pricing/skilled/result.json.gz",
+      "strategy": "skilled",
+      "resets": 42,
+      "minDustPerCrown": {
+        "ratio": "9.183444271267387e19",
+        "kind": "ascend",
+        "t": 11686.67738476395,
+        "ward": 4
+      },
+      "minCrownPerSeal": {
+        "ratio": "3166704921126.6895",
+        "kind": "ascend",
+        "t": 11686.67738476395,
+        "ward": 4
+      },
+      "prepaidDustSamples": 0,
+      "prepaidCrownSamples": 0,
+      "lifetime": [
+        {
+          "label": "entry",
+          "dust": "3.9941469581318043e82",
+          "crown": "2.088907301788896e38",
+          "seal": "0",
+          "dustPerCrown": "1.912074774553807e44"
+        },
+        {
+          "label": "ward4",
+          "dust": "3.9941469581318043e82",
+          "crown": "2.088907301788896e38",
+          "seal": "0",
+          "dustPerCrown": "1.912074774553807e44"
+        },
+        {
+          "label": "first-unity-funding",
+          "dust": "6.595196869222319e96",
+          "crown": "2.673534019021144e45",
+          "seal": "0",
+          "dustPerCrown": "2.4668460630386915e51"
+        },
+        {
+          "label": "ward5",
+          "dust": "3.438876424098245e102",
+          "crown": "6.2996588536836455e47",
+          "seal": "7.183250536902944e26",
+          "dustPerCrown": "5.4588296032687635e54",
+          "crownPerSeal": "8.769927794276464e20"
+        },
+        {
+          "label": "ward6",
+          "dust": "3.8047619532469725e130",
+          "crown": "3.3402447474126524e61",
+          "seal": "1.7051680195327623e35",
+          "dustPerCrown": "1.1390668172426803e69",
+          "crownPerSeal": "1.9588947887539678e26"
+        }
+      ],
+      "rules": {
+        "dustDiv": 10000000,
+        "dustThreshold": 1000000000,
+        "firstDustThreshold": 8000000000,
+        "crownDiv": 1000000,
+        "sealDiv": 1000000000000
+      }
+    },
+    {
+      "path": "docs/reviews/2026-10-06/late-chart-pricing/dense/result.json.gz",
+      "strategy": "dense",
+      "resets": 44,
+      "minDustPerCrown": {
+        "ratio": "8.993002767349612e19",
+        "kind": "ascend",
+        "t": 9044.850673508852,
+        "ward": 4
+      },
+      "minCrownPerSeal": {
+        "ratio": "3101035437017.1035",
+        "kind": "ascend",
+        "t": 9044.850673508852,
+        "ward": 4
+      },
+      "prepaidDustSamples": 0,
+      "prepaidCrownSamples": 0,
+      "lifetime": [
+        {
+          "label": "entry",
+          "dust": "3.994072399008004e82",
+          "crown": "2.088907301788896e38",
+          "seal": "0",
+          "dustPerCrown": "1.9120390816708648e44"
+        },
+        {
+          "label": "ward4",
+          "dust": "3.994072399008004e82",
+          "crown": "2.088907301788896e38",
+          "seal": "0",
+          "dustPerCrown": "1.9120390816708648e44"
+        },
+        {
+          "label": "first-unity-funding",
+          "dust": "2.3628655590793834e95",
+          "crown": "9.31877824800296e43",
+          "seal": "0",
+          "dustPerCrown": "2.5355958648181716e51"
+        },
+        {
+          "label": "ward5",
+          "dust": "1.2304857093706218e105",
+          "crown": "2.7827026202091383e49",
+          "seal": "1.2629294918234777e28",
+          "dustPerCrown": "4.42190876033366e55",
+          "crownPerSeal": "2.2033713190047846e21"
+        },
+        {
+          "label": "ward6",
+          "dust": "3.804069840423141e130",
+          "crown": "3.343729691623999e61",
+          "seal": "2.1930848328084442e35",
+          "dustPerCrown": "1.1376726563610355e69",
+          "crownPerSeal": "1.5246695620716368e26"
+        }
+      ],
+      "rules": {
+        "dustDiv": 10000000,
+        "dustThreshold": 1000000000,
+        "firstDustThreshold": 8000000000,
+        "crownDiv": 1000000,
+        "sealDiv": 1000000000000
+      }
+    }
+  ]
+}

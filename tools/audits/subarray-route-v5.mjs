@@ -259,6 +259,27 @@ try {
     }
     const mana = R.prestige.must(layer).amountForGain(s, g.stats, missing, g.crystallizationFactor())
     wait('mana', s.res.mana.add(mana.sub(s.run.manaTotal).max(0)).mul(1 + 1e-10), layer)
+    if (layer !== 'reforge' && !restoring) {
+      // An upper reset clears the stardust wallet. Buy useful new stars with
+      // already earned lower production first; their effects survive ascension.
+      // Each purchase is paid through the real reforge/restore path. Never
+      // extend this to paid recovery stars or to unfunded future purchases.
+      const sky = ['I', 'II', 'III', 'IV', 'V'][s.ward - 1]
+      for (let pass = 0; pass < R.stars.all().length; pass++) {
+        const next = R.stars.all().filter(st => st.sky === sky && !s.starHistory.includes(st.id) && g.starReady(st.id)
+          && g.starCost(st.id).lte(s.res.stardust.add(g.reforgeGain())))
+          .sort((a, b) => g.starCost(a.id).cmp(g.starCost(b.id)))[0]
+        if (!next) break
+        if (g.starCost(next.id).lte(s.res.stardust)) {
+          if (!g.lightStar(next.id)) throw Error(`Chart cash purchase failed ${next.id}`)
+          emit({ kind: 'chart-before-reset', id: next.id, layer, ...summary() })
+        } else {
+          const started = now()
+          reset('stardust', g.starCost(next.id), next.id)
+          emit({ kind: 'chart-before-reset', id: next.id, layer, seconds: now() - started, ...summary() })
+        }
+      }
+    }
     // Reading delivery may settle a newly discovered curio. Capture the payout
     // only after that read, exactly as the player's refreshed preview does.
     const rateBefore = g.rate('mana'), resetTime = now(), recovery = !restoring

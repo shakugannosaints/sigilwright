@@ -270,9 +270,11 @@ export function Stars() {
             const cost = game.starCost(st.id)
             const afford = ready && (s.res[cur]?.gte(cost) ?? false)
             const missing = st.requires.filter(id => !lit.has(id))
+            const missingResearch = s.starHistory.includes(st.id) ? [] : (st.requiresResearch ?? []).filter(id => !game.hasResearch(id))
             const conditions = !on ? [
               ...((st.tier ?? 1) > s.ward ? [t('stars.needTier', { tier: st.tier ?? 1 })] : []),
               ...(missing.length ? [t('stars.needStars', { names: missing.map(id => t(R.stars.must(id).nameKey)).join('、') })] : []),
+              ...(missingResearch.length ? [t('stars.needResearch', { names: missingResearch.map(id => t(R.research.must(id).nameKey)).join('、') })] : []),
               ...(!(s.res[cur]?.gte(cost) ?? false) ? [t('stars.needCurrency', { name: t(`res.${cur}`) })] : []),
             ] : []
             return (

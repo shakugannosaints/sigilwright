@@ -78,7 +78,7 @@ star('s4.width', S4[7], ['s4.fine'], 650, 460, [sm('s4.width', 'tune.st.width.mu
 star('s4.crown', S4[8], ['s4.lock'], 620, 70, [sm('s4.crown', 'crown.mul', 'mul', 1.6)])
 star('s4.growth', S4[9], ['s4.slot', 's4.width'], 700, 540, [sm('s4.growth', 'tune.st.growth.per', 'add', 0.1)])
 star('s4.dust', S4[10], ['s4.width', 's4.crown'], 850, 400, [sm('s4.dust', 'stardust.mul', 'mul', 4)])
-star('s4.gate', S4[11], ['s4.growth', 's4.dust'], 880, 210, [sm('s4.gate', 'seal.mul', 'mul', 1.6)])
+star('s4.gate', S4[11], ['s4.dust'], 880, 210, [sm('s4.gate', 'seal.mul', 'mul', 1.6)])
 
 // ── Unity (third reset) ─────────────────────────────────────────
 // Clears the whole ascension layer (crowns, charts, upgrades, stardust, aether) and keeps research,

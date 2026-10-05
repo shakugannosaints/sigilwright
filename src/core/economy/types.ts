@@ -217,6 +217,8 @@ export interface StarDef {
   /** Fixed restoration bill for an already learned chart; never a new-purchase discount. */
   rebuildCost?: DecimalSource
   requires: string[]
+  /** Tool research required for a first purchase; paid restoration keeps its rights. */
+  requiresResearch?: string[]
   x: number
   y: number
   mods?: Modifier[]

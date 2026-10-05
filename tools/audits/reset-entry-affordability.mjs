@@ -1,5 +1,5 @@
 /** Reprice archived reference checkpoints with current game code; never simulates time.
- * Run from repository root: node tools/audits/reset-entry-affordability.mjs [OUTPUT_DIRECTORY]
+ * Run from repository root: node tools/audits/reset-entry-affordability.mjs [OUTPUT_DIRECTORY] [--allow-repricing] [--entries=ROUTE_ARCHIVE]
  */
 import { createServer } from 'vite'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -7,6 +7,9 @@ import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 const output = process.argv[2] ?? 'docs/reviews/2026-10-06/reset-entry-affordability'
+const allowRepricing = process.argv.includes('--allow-repricing')
+const routeRoot = process.argv.find(arg=>arg.startsWith('--entries='))?.slice('--entries='.length)
+  ?? 'docs/reviews/2026-10-06/chapter4-pacing/data'
 mkdirSync(output, { recursive: true })
 const server = await createServer({ root:process.cwd(),configFile:false, server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom' })
 try {
@@ -39,15 +42,20 @@ try {
  }
  const unities=[], entries=[]
  for(const name of ['ordinary','skilled','dense']){
-  const result=JSON.parse(gunzipSync(readFileSync(`docs/reviews/2026-10-06/chapter4-pacing/data/${name}/result.json.gz`)))
+  const result=JSON.parse(gunzipSync(readFileSync(`${routeRoot}/${name}/result.json.gz`)))
   const differences=Object.entries(result.sourceSHA256).filter(([path,expected])=>{
    const bytes=readFileSync(path)
    return hash(bytes)!==expected&&hash(bytes.toString().replaceAll('\r\n','\n'))!==expected
   }).map(([path])=>path)
   sourceComparisons.push({name,differences})
-  if(differences.some(path=>path.startsWith('src/')))throw Error(`Archived game rules drifted: ${name}: ${differences}`)
+  // Explicit frozen-state comparison after the chart redesign. Prestige ledgers,
+  // resource production, geometry and transfer contracts must still match.
+  const repricing = new Set(['src/content/economy/balance.ts','src/content/economy/pricing.ts',
+    'src/content/economy/chapter4.ts','src/content/economy/chapter5.ts',
+    'src/core/economy/game.ts','src/core/economy/types.ts'])
+  if(differences.some(path=>path.startsWith('src/')&&!(allowRepricing&&repricing.has(path))))throw Error(`Archived game rules drifted: ${name}: ${differences}`)
   const e=result.events.find(e=>e.kind==='unity')
-  const g=load(`docs/reviews/2026-10-06/chapter4-pacing/data/${name}/first-unity-funding.txt.gz`)
+  const g=load(`${routeRoot}/${name}/first-unity-funding.txt.gz`)
   const preview=g.unityGain().toString(), payout=g.unify().toString(), wallet=g.state.res.seal
   if(preview!==payout)throw Error('Unity preview/payout mismatch')
   const bought=[]
@@ -58,7 +66,7 @@ try {
   const row={name,recorded:e.payout,preview,payout,snapshotTime:g.state.life.playTime,eventTime:e.t,rewritePurchases:bought,spent:wallet.sub(g.state.res.seal).toString(),remaining:g.state.res.seal.toString()}
   unities.push(row);console.log('UNITY',JSON.stringify(row))
   for(const ward of [2,3,4,5,6]){
-   const h=ward<4?load(`${root}/${name}/prefix/before-ward${ward}.txt.gz`):load(`docs/reviews/2026-10-06/chapter4-pacing/data/${name}/${ward===4?'entry':`ward${ward}`}.txt.gz`)
+   const h=ward<4?load(`${root}/${name}/prefix/before-ward${ward}.txt.gz`):load(`${routeRoot}/${name}/${ward===4?'entry':`ward${ward}`}.txt.gz`)
    if(ward<4&&!h.advanceWard())throw Error('Cannot advance archived entry')
    const sky=['','I','II','III','IV','V'][ward]??null
    const entry={name,ward,t:h.state.life.playTime,wallet:Object.fromEntries(['mana','insight','aether','stardust','crown','seal'].map(k=>[k,h.state.res[k].toString()])),reforge:h.reforgeGain().toString(),ascend:h.ascendGain().toString(),unity:h.unityGain().toString(),requirements:h.wardRequirements(),canAdvanceBefore:h.canAdvanceWard()}
@@ -75,5 +83,5 @@ try {
    entries.push(entry);console.log('ENTRY',name,ward,entry.instantStars??'-',entry.instantResearch.length)
   }
  }
- writeFileSync(`${output}/results.json`,JSON.stringify({ source: execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(), method:'Current Game methods on archived unfunded reference checkpoints; no time advancement or production. First unity historical event is 0.5 s after funding snapshot.', prefixHashes, sourceComparisons,charts,resets:rows,unities,entries},null,2))
+ writeFileSync(`${output}/results.json`,JSON.stringify({ source: execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(), allowRepricing, routeRoot, method:'Current Game methods on archived unfunded reference checkpoints; no time advancement or production. Historical unity events may follow funding/recovery after the saved snapshot; both timestamps are reported independently.', prefixHashes, sourceComparisons,charts,resets:rows,unities,entries},null,2))
 }finally{await server.close()}

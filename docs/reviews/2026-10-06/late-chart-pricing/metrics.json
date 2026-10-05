@@ -1,0 +1,1545 @@
+{
+  "sourceHashes": {
+    "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+    "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/economy/amplifier-progression.ts": "8d6494d0418a3e84d1ab1e4c56c8f6472318e8facd8a0ffbf90075585d0d3f92",
+    "src/content/economy/balance.ts": "027e671892b5fbaee818f90ec9b88ada3ae5eab0919d3e19b4b0e2ad186acc6a",
+    "src/content/economy/chapter2.ts": "6a90565e8b175258b595ad07999da47ffe2b126981160204616e4aac74a68fde",
+    "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+    "src/content/economy/chapter4.ts": "0c60de2b9cd2839daa775ee4cee25d5c137cfc583cc6b1dfc02c56dcf55d6480",
+    "src/content/economy/chapter5.ts": "9318e1618fe9e674c3ebc41085d5c3246ff0682b99fab4ee99632d7d312feac8",
+    "src/content/economy/chapter6.ts": "980aa69b04d74b1337753c0ab6d1c08c7e3f086369017a4620620ed2ad26b89b",
+    "src/content/economy/meta.ts": "c1341540bafe8e0520743b8e44dadd6e1dc6bed4810b069251d3c4d10a24f450",
+    "src/content/economy/nodes.ts": "0eb0b35db9d67165573e5a98ba03f2683652d676e2dcec225daf1603fad7b6ab",
+    "src/content/economy/pricing.ts": "b3314958e894238cc97b863906f126fc08de74067c13dd7735ab879278714cf5",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/projects.ts": "1418e5e499c129ee317a1968992f6bd5bdfebd411809928dabe7681f0dc6581d",
+    "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+    "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+    "src/content/economy/sub-progression.ts": "f1d17239604beaa11c4241aa29d80df77586b30244154ee0e31eeaeeb5cd22b0",
+    "src/content/economy/subarray-samples.ts": "8f79b92bbb6d91d8067d1a63e45c720eba48cd2a489d86bd4ab4281e8bea4d16",
+    "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+    "src/content/guide.ts": "5c6870c472aa2317de71076c32f8f50c9e7a15415b028b7ba12e9fea5e8b6c80",
+    "src/content/index.ts": "0ef32ec7157eb9cc3f65f676dfc5686215f1027904949c1205401e53a6259361",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "8c5e5da92038079bc7a37eb0c0342db5b57c51929e51bfd00a6d11c45dfc332b",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "2951a758c88fd7329d2efa7a6cf59a7d295363b87e84a9ccbdceb98beaf9fd92",
+    "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "adb7a2d7725a50ec3c920ee6af647269f77c11a6b2d6ac603ddb205dd1cf2bc1",
+    "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+    "src/content/rules/chapter2.ts": "35a90056c57d3970e1246db288cfdfa942230880b1986fcd40e5c2fe162a7480",
+    "src/content/rules/chapter3.ts": "f8c31e19467461970ff1ef206b9010b2ce3207aa3e9cc5b64caddc15a07aa80f",
+    "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+    "src/content/rules/chapter6.ts": "7e3eaad3bd8909e707b37efbbffbe4eda308a2cec927e851e840dfd570768521",
+    "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+    "src/content/rules/global.ts": "db9dcd95e5326027f289e503aa672e1625bef56219460944c61b8163b1fff9fc",
+    "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/testing/albumPresets.json": "3e69734b383526cf0c94ca00fb0760a1349e1a5423f3207743e7acfecb595c63",
+    "src/content/testing/albumPresets.ts": "5067d7299a67cf8abfab6c4d93ded47c6b83d6e012f889cbebdb5328aaf67b5e",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+    "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+    "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+    "src/core/economy/game.ts": "5724a39cf514692980f4269bdb2339691761f13e6aa81c60699d596b3a40804e",
+    "src/core/economy/goals.ts": "0b2a5647a06442785c48d045cb9d71eb3adf975df37289a5477dd9f3ce36f34a",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+    "src/core/economy/prestige-ledger.ts": "9678a2d28c24ea9a88615cf2b26741e9e3b0a8ad10ec2bf5a6a8ff6ec26b222e",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/state.ts": "b87b3ec86ff8951b01a6e681230b242c7ece92178833a560ef872128cd8b1ded",
+    "src/core/economy/supply.ts": "42ec8bebfa2cb0d14e3d9aa4af3fb7a6b76742a763c9d89ba290c8627d5e414a",
+    "src/core/economy/types.ts": "a07bcf8b9bee6798bf73ba6f20fd1cc9fb4040d564d8736c08cabd28afdcac36",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "c34348ea03a2971a1dced5b1c3f49e8225ff5721c794eb716186c97f993ba630",
+    "src/core/geometry/facts.ts": "af542ddf072eda61943d5debb47c4d5b635af08e9097f8e54fa8d51d29296f12",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/core/graph/types.ts": "dac80fbe0c7356e8ec059165b076b20aa46fbaa660aa685d6ea1e896fa78a465",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/performance.ts": "28b99e1825ea7204f7f8946ba6c78c179318ee24ffa097c49f613f3160300ece",
+    "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "f37f7e9928282ebde7dc57efefc33fab70161fe26539abf6cd5969df5e2f228c",
+    "src/core/save/designPackage.ts": "a1c5452d1953a13c8fecb62cc1ee50b296aae41335985c0d0bdde96f85aafc0b",
+    "src/core/save/indexed.ts": "0d6d9f83eb50a3c0994de6e325f887af2a95461d16d3a0371d38226766fc4e33",
+    "src/core/save/parts.ts": "b1dd20f9576619cc27b3d5656fa78789630c16329c2f54968e2bd90aec4c4989",
+    "src/core/save/save.ts": "00ca3101d00e2465357b7b41e6e7bbd2a3f02eb67cc5173c3ed2317fb5c38803",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "a61a3adb24ad79668a6fe2e86307fc25897cfccce19e361953dbc18697d3ec0d",
+    "src/core/sigil/defs.ts": "04c37ab793709e5b64675f68f98da61d810aa4ee9573152f0070928bc95e9791",
+    "src/core/sigil/economy.ts": "336bec069cb85d8d728c99fc4aee60d0d95bf3ef38b7901731804184d0989c00",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/inscription-settle.ts": "52eccf5aa45d9dbbf33f7049017a76e6a8e758198255df0fcedbb91229cc9bd3",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "58f85f66d0ce86edb2329c4d6c79da7a72d3b7233ea6f8156d7975369c29c546",
+    "src/core/sigil/ops.ts": "a78bcc53408539c4724f09f001f1ca48df1550cc165515a64a3907b72543c0ec",
+    "src/core/sigil/patterns.ts": "0c15c637e249eca6a85ad8f09649edfb88ce5b049a24c36209e068aca8a25c7e",
+    "src/core/sigil/resonance.ts": "00feea001ef50242bd74f0be7725e9686be4f887e9bb65c243fa2e192f008a6b",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/types.ts": "44d6360791544acec5b1237d724c9e72d8b728bbd43ccb72e90337634f5e07d3",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "tools/audits/manual-economy-model.ts": "ecb5f56abcb40d529c5fa586acae2cd786bcdb2b258c5519c19784c9ad118aab",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb",
+    "tools/audits/subarray-route-v5.mjs": "236d6a590ad06d752595031231f704497636c066c589d3068b54bcac37c522b5",
+    "tools/audits/subarray-calibration-policy.ts": "2a4e9b6a470468b75c7f1ec079ccc95a81503d063f116cd300b312fb02bbac74"
+  },
+  "runs": [
+    {
+      "name": "ordinary",
+      "input": "docs/reviews/2026-10-06/chapter4-pacing/data/ordinary/entry.txt.gz",
+      "inputSHA256": "273533a88dc695bbf8e5ef42eee40ede1b63b98c15b2cd25d4781edeac5ec96f",
+      "strategy": {
+        "references": {
+          "fire": 12,
+          "aether": 12
+        },
+        "inscriptionFirst": false,
+        "compareCycles": false
+      },
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "wallSeconds": 101.32966689999999,
+      "chapters": [
+        {
+          "ward": 4,
+          "seconds": 2858.5454372467084,
+          "maxUsefulEventGapSeconds": 1199.9388569258408,
+          "largestWaits": [
+            {
+              "label": "r.sub.curve",
+              "currency": "aether",
+              "seconds": 1199.938856805847,
+              "rate": "5.329802996572817e27"
+            },
+            {
+              "label": "r.cycloid",
+              "currency": "insight",
+              "seconds": 178.85667405887267,
+              "rate": "2.236427586919884e121"
+            },
+            {
+              "label": "r.ins4",
+              "currency": "insight",
+              "seconds": 171.32724472718914,
+              "rate": "1.1673566589976254e121"
+            },
+            {
+              "label": "r.rose",
+              "currency": "insight",
+              "seconds": 170.8359503693112,
+              "rate": "1.7560706591994677e121"
+            },
+            {
+              "label": "r.amp.7",
+              "currency": "insight",
+              "seconds": 166.63537389074529,
+              "rate": "3.0965994071482186e113"
+            },
+            {
+              "label": "r.sub.resonance",
+              "currency": "insight",
+              "seconds": 118.41662391393623,
+              "rate": "8.444760262070783e119"
+            }
+          ],
+          "research": [
+            {
+              "id": "r.arc",
+              "afterEntry": 243.57349470982626,
+              "cost": {
+                "insight": "2.7061399999999978e114"
+              }
+            },
+            {
+              "id": "r.sub.curve",
+              "afterEntry": 1443.512351635667,
+              "cost": {
+                "aether": "6.397560000000002e30"
+              }
+            },
+            {
+              "id": "r.amp.7",
+              "afterEntry": 1709.9116671013962,
+              "cost": {
+                "insight": "5.160030000000035e115"
+              }
+            },
+            {
+              "id": "r.sub.follow",
+              "afterEntry": 1839.1395345459223,
+              "cost": {
+                "insight": "3.0000000000000013e120"
+              }
+            },
+            {
+              "id": "r.sub.resonance",
+              "afterEntry": 1993.0027703542455,
+              "cost": {
+                "insight": "1e122"
+              }
+            },
+            {
+              "id": "r.amp.8",
+              "afterEntry": 2067.3517491190087,
+              "cost": {
+                "insight": "1e122"
+              }
+            },
+            {
+              "id": "r.sub.depth3",
+              "afterEntry": 2082.0482266246236,
+              "cost": {
+                "aether": "2.0000000000000004e38"
+              }
+            },
+            {
+              "id": "r.ins4",
+              "afterEntry": 2311.5961202001,
+              "cost": {
+                "insight": "2.0000000000000004e123"
+              }
+            },
+            {
+              "id": "r.rose",
+              "afterEntry": 2504.8619123732988,
+              "cost": {
+                "insight": "3.0000000000000013e123"
+              }
+            },
+            {
+              "id": "r.cycloid",
+              "afterEntry": 2704.574799924152,
+              "cost": {
+                "insight": "4.000000000000001e123"
+              }
+            },
+            {
+              "id": "r.spiral",
+              "afterEntry": 2795.7481522392354,
+              "cost": {
+                "insight": "4.999999999999999e123"
+              }
+            },
+            {
+              "id": "r.sub.cycle",
+              "afterEntry": 2854.0454372467084,
+              "cost": {
+                "insight": "6.999999999999887e123"
+              }
+            }
+          ],
+          "counts": {
+            "opening-recovery": 1,
+            "drawing-change": 4,
+            "fund": 263,
+            "support-investment": 101,
+            "reforge": 15,
+            "invest": 89,
+            "reset-recovery": 17,
+            "chart-before-reset": 2,
+            "ascend": 11,
+            "research": 12,
+            "unity": 4
+          }
+        },
+        {
+          "ward": 5,
+          "seconds": 16932.863381051113,
+          "maxUsefulEventGapSeconds": 3596.4252555710264,
+          "largestWaits": [
+            {
+              "label": "r.sub.full",
+              "currency": "aether",
+              "seconds": 3596.4252552113844,
+              "rate": "6.894777689380406e60"
+            },
+            {
+              "label": "r.sub.inscription",
+              "currency": "aether",
+              "seconds": 3231.651005886612,
+              "rate": "8.659052350003146e53"
+            },
+            {
+              "label": "r.sub.depth5",
+              "currency": "aether",
+              "seconds": 2096.9713071604865,
+              "rate": "1.387715697426648e65"
+            },
+            {
+              "label": "r.amp.12",
+              "currency": "aether",
+              "seconds": 1201.1635125587493,
+              "rate": "3.604838104454326e61"
+            },
+            {
+              "label": "r.amp.11",
+              "currency": "aether",
+              "seconds": 1198.0921634532315,
+              "rate": "1.7193993760544368e57"
+            },
+            {
+              "label": "r.amp.9",
+              "currency": "insight",
+              "seconds": 1123.08827122738,
+              "rate": "4.9232817594124e138"
+            }
+          ],
+          "research": [
+            {
+              "id": "r.ley",
+              "afterEntry": 660.4744152837557,
+              "cost": {
+                "insight": "5.619160000000173e140"
+              }
+            },
+            {
+              "id": "r.amp.9",
+              "afterEntry": 1878.5577639307667,
+              "cost": {
+                "insight": "5.5292799999998525e141"
+              }
+            },
+            {
+              "id": "r.ley2",
+              "afterEntry": 2776.811833427655,
+              "cost": {
+                "insight": "1.3000000000000325e142"
+              }
+            },
+            {
+              "id": "r.amp.10",
+              "afterEntry": 4051.210226219602,
+              "cost": {
+                "insight": "4.064180000000128e142"
+              }
+            },
+            {
+              "id": "r.sub.inscription",
+              "afterEntry": 7289.861232429379,
+              "cost": {
+                "aether": "2.7985200000000194e57"
+              }
+            },
+            {
+              "id": "r.sub.flux",
+              "afterEntry": 8141.039897200797,
+              "cost": {
+                "insight": "1.6919400000000282e147"
+              }
+            },
+            {
+              "id": "r.amp.11",
+              "afterEntry": 9339.132060773838,
+              "cost": {
+                "aether": "2.0600000000000036e60"
+              }
+            },
+            {
+              "id": "r.sub.follow2",
+              "afterEntry": 10038.303305431036,
+              "cost": {
+                "insight": "3.5170200000000507e149"
+              }
+            },
+            {
+              "id": "r.sub.full",
+              "afterEntry": 13634.728561002063,
+              "cost": {
+                "aether": "2.4800000000000337e64"
+              }
+            },
+            {
+              "id": "r.amp.12",
+              "afterEntry": 14835.892073680927,
+              "cost": {
+                "aether": "4.32999999999993e64"
+              }
+            },
+            {
+              "id": "r.sub.depth5",
+              "afterEntry": 16932.863381051113,
+              "cost": {
+                "aether": "2.9099999999999797e68"
+              }
+            }
+          ],
+          "counts": {
+            "fund": 237,
+            "support-investment": 100,
+            "chart-before-reset": 9,
+            "reforge": 8,
+            "invest": 72,
+            "reset-recovery": 15,
+            "ascend": 10,
+            "unity": 3,
+            "research": 11,
+            "drawing-change": 1
+          }
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 9.814371537685481e-14,
+      "firstUnitySeconds": 1710.4116671013962,
+      "recoveries": [
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "name": "skilled",
+      "input": "docs/reviews/2026-10-06/chapter4-pacing/data/skilled/entry.txt.gz",
+      "inputSHA256": "266ee3cf45b885684d1c23d92d38befbd5d1a6b3fa78a72cfeb4ea3be17d7b43",
+      "strategy": {
+        "references": {
+          "fire": 24,
+          "aether": 30
+        },
+        "inscriptionFirst": true,
+        "compareCycles": true
+      },
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "wallSeconds": 109.2563631,
+      "chapters": [
+        {
+          "ward": 4,
+          "seconds": 7373.31747699215,
+          "maxUsefulEventGapSeconds": 919.1609434623351,
+          "largestWaits": [
+            {
+              "label": "r.sub.cycle",
+              "currency": "insight",
+              "seconds": 919.1609433704185,
+              "rate": "7.615641254111568e120"
+            },
+            {
+              "label": "r.spiral",
+              "currency": "insight",
+              "seconds": 798.1928031030193,
+              "rate": "6.264150691615103e120"
+            },
+            {
+              "label": "r.cycloid",
+              "currency": "insight",
+              "seconds": 707.0986897336778,
+              "rate": "5.656918981431817e120"
+            },
+            {
+              "label": "r.ins4",
+              "currency": "insight",
+              "seconds": 679.1454079055599,
+              "rate": "2.9448774543994483e120"
+            },
+            {
+              "label": "r.rose",
+              "currency": "insight",
+              "seconds": 675.2383815635493,
+              "rate": "4.442875407723987e120"
+            },
+            {
+              "label": "r.sub.resonance",
+              "currency": "insight",
+              "seconds": 545.4046413401728,
+              "rate": "1.83350108194859e119"
+            }
+          ],
+          "research": [
+            {
+              "id": "r.arc",
+              "afterEntry": 261.6915982033279,
+              "cost": {
+                "insight": "2.7061399999999978e114"
+              }
+            },
+            {
+              "id": "r.sub.curve",
+              "afterEntry": 632.4726085822604,
+              "cost": {
+                "aether": "6.397560000000002e30"
+              }
+            },
+            {
+              "id": "r.amp.7",
+              "afterEntry": 1418.903792635605,
+              "cost": {
+                "insight": "5.160030000000035e115"
+              }
+            },
+            {
+              "id": "r.sub.follow",
+              "afterEntry": 2008.4788101442773,
+              "cost": {
+                "insight": "3.0000000000000013e120"
+              }
+            },
+            {
+              "id": "r.sub.resonance",
+              "afterEntry": 2742.4265493776147,
+              "cost": {
+                "insight": "1e122"
+              }
+            },
+            {
+              "id": "r.amp.8",
+              "afterEntry": 3037.9305325302703,
+              "cost": {
+                "insight": "1e122"
+              }
+            },
+            {
+              "id": "r.sub.depth3",
+              "afterEntry": 3045.4305325302703,
+              "cost": {
+                "aether": "2.0000000000000004e38"
+              }
+            },
+            {
+              "id": "r.ins4",
+              "afterEntry": 4034.3438090001637,
+              "cost": {
+                "insight": "2.0000000000000004e123"
+              }
+            },
+            {
+              "id": "r.rose",
+              "afterEntry": 4799.301557991006,
+              "cost": {
+                "insight": "3.0000000000000013e123"
+              }
+            },
+            {
+              "id": "r.cycloid",
+              "afterEntry": 5589.8251018894025,
+              "cost": {
+                "insight": "4.000000000000001e123"
+              }
+            },
+            {
+              "id": "r.spiral",
+              "afterEntry": 6388.01790507224,
+              "cost": {
+                "insight": "4.999999999999999e123"
+              }
+            },
+            {
+              "id": "r.sub.cycle",
+              "afterEntry": 7368.81747699215,
+              "cost": {
+                "insight": "6.999999999999887e123"
+              }
+            }
+          ],
+          "counts": {
+            "opening-recovery": 1,
+            "drawing-change": 4,
+            "fund": 215,
+            "support-investment": 95,
+            "reforge": 12,
+            "invest": 65,
+            "reset-recovery": 13,
+            "chart-before-reset": 2,
+            "ascend": 7,
+            "research": 12,
+            "unity": 2,
+            "topology-choice": 2
+          }
+        },
+        {
+          "ward": 5,
+          "seconds": 4517.507710345195,
+          "maxUsefulEventGapSeconds": 746.1095037428095,
+          "largestWaits": [
+            {
+              "label": "r.amp.9",
+              "currency": "insight",
+              "seconds": 746.1095036681988,
+              "rate": "7.41081566815517e138"
+            },
+            {
+              "label": "r.amp.10",
+              "currency": "insight",
+              "seconds": 645.1551802095562,
+              "rate": "6.299538660683093e139"
+            },
+            {
+              "label": "r.ley2",
+              "currency": "insight",
+              "seconds": 593.1307646011356,
+              "rate": "2.19175952004268e139"
+            },
+            {
+              "label": "r.sub.inscription",
+              "currency": "aether",
+              "seconds": 574.4437152994916,
+              "rate": "4.8695851816329645e54"
+            },
+            {
+              "label": "r.sub.follow2",
+              "currency": "insight",
+              "seconds": 403.3965683996543,
+              "rate": "8.71851739827902e146"
+            },
+            {
+              "label": "r.ley",
+              "currency": "insight",
+              "seconds": 245.86528250088105,
+              "rate": "2.2854629750257796e138"
+            }
+          ],
+          "research": [
+            {
+              "id": "r.ley",
+              "afterEntry": 552.0022953714979,
+              "cost": {
+                "insight": "5.619160000000173e140"
+              }
+            },
+            {
+              "id": "r.amp.9",
+              "afterEntry": 1380.814445927681,
+              "cost": {
+                "insight": "5.5292799999998525e141"
+              }
+            },
+            {
+              "id": "r.ley2",
+              "afterEntry": 2014.0199888034294,
+              "cost": {
+                "insight": "1.3000000000000325e142"
+              }
+            },
+            {
+              "id": "r.amp.10",
+              "afterEntry": 2819.892872981505,
+              "cost": {
+                "insight": "4.064180000000128e142"
+              }
+            },
+            {
+              "id": "r.sub.inscription",
+              "afterEntry": 3401.3365883384395,
+              "cost": {
+                "aether": "2.7985200000000194e57"
+              }
+            },
+            {
+              "id": "r.sub.flux",
+              "afterEntry": 3663.519614343684,
+              "cost": {
+                "insight": "1.6919400000000282e147"
+              }
+            },
+            {
+              "id": "r.amp.11",
+              "afterEntry": 3745.2727372423433,
+              "cost": {
+                "aether": "2.0600000000000036e60"
+              }
+            },
+            {
+              "id": "r.sub.follow2",
+              "afterEntry": 4187.616368965206,
+              "cost": {
+                "insight": "3.5170200000000507e149"
+              }
+            },
+            {
+              "id": "r.sub.full",
+              "afterEntry": 4433.057074918364,
+              "cost": {
+                "aether": "2.4800000000000337e64"
+              }
+            },
+            {
+              "id": "r.amp.12",
+              "afterEntry": 4463.813556212161,
+              "cost": {
+                "aether": "4.32999999999993e64"
+              }
+            },
+            {
+              "id": "r.sub.depth5",
+              "afterEntry": 4517.507710345195,
+              "cost": {
+                "aether": "2.9099999999999797e68"
+              }
+            }
+          ],
+          "counts": {
+            "fund": 237,
+            "support-investment": 94,
+            "chart-before-reset": 5,
+            "reforge": 8,
+            "invest": 71,
+            "reset-recovery": 15,
+            "ascend": 10,
+            "unity": 3,
+            "research": 11,
+            "topology-choice": 2,
+            "drawing-change": 1
+          }
+        }
+      ],
+      "maxDeliveryRelativeError": 3.2640556923978334e-14,
+      "maxLedgerRelativeError": 1.1457501614130293e-13,
+      "firstUnitySeconds": 1419.403792635605,
+      "recoveries": [
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "name": "dense",
+      "input": "docs/reviews/2026-10-06/chapter4-pacing/data/dense/entry.txt.gz",
+      "inputSHA256": "1ec22b4c277b8aefa0abe5628ab9b1eb312e6d6dca9df72938d0679202aaa65b",
+      "strategy": {
+        "references": {
+          "fire": 96,
+          "aether": 144
+        },
+        "inscriptionFirst": true,
+        "compareCycles": true
+      },
+      "purchases": "adaptive",
+      "fundingStep": 0.5,
+      "wallSeconds": 182.0336451,
+      "chapters": [
+        {
+          "ward": 4,
+          "seconds": 1707.3565903893386,
+          "maxUsefulEventGapSeconds": 810.4101259694035,
+          "largestWaits": [
+            {
+              "label": "r.amp.7",
+              "currency": "insight",
+              "seconds": 810.4101258883633,
+              "rate": "6.3671835224376645e112"
+            },
+            {
+              "label": "r.arc",
+              "currency": "insight",
+              "seconds": 109.15175928211745,
+              "rate": "2.4792454265492996e112"
+            },
+            {
+              "label": "r.sub.resonance",
+              "currency": "insight",
+              "seconds": 75.35636227302508,
+              "rate": "1.3270279639745222e120"
+            },
+            {
+              "label": "investment:u.ink2",
+              "currency": "mana",
+              "seconds": 58.05035418272453,
+              "rate": "6.328782410922346e109"
+            },
+            {
+              "label": "r.sub.curve",
+              "currency": "aether",
+              "seconds": 50.06133225786836,
+              "rate": "1.267859751973147e29"
+            },
+            {
+              "label": "r.sub.follow",
+              "currency": "insight",
+              "seconds": 49.7311620637809,
+              "rate": "6.032434947231798e118"
+            }
+          ],
+          "research": [
+            {
+              "id": "r.arc",
+              "afterEntry": 229.20014206331143,
+              "cost": {
+                "insight": "2.7061399999999978e114"
+              }
+            },
+            {
+              "id": "r.sub.curve",
+              "afterEntry": 279.26147432618563,
+              "cost": {
+                "aether": "6.397560000000002e30"
+              }
+            },
+            {
+              "id": "r.amp.7",
+              "afterEntry": 1174.031168960223,
+              "cost": {
+                "insight": "5.160030000000035e115"
+              }
+            },
+            {
+              "id": "r.sub.follow",
+              "afterEntry": 1329.5859911849666,
+              "cost": {
+                "insight": "3.0000000000000013e120"
+              }
+            },
+            {
+              "id": "r.sub.resonance",
+              "afterEntry": 1426.5274925622807,
+              "cost": {
+                "insight": "1e122"
+              }
+            },
+            {
+              "id": "r.amp.8",
+              "afterEntry": 1474.1016945529145,
+              "cost": {
+                "insight": "1e122"
+              }
+            },
+            {
+              "id": "r.sub.depth3",
+              "afterEntry": 1474.6016945529145,
+              "cost": {
+                "aether": "2.0000000000000004e38"
+              }
+            },
+            {
+              "id": "r.ins4",
+              "afterEntry": 1537.6268897172622,
+              "cost": {
+                "insight": "2.0000000000000004e123"
+              }
+            },
+            {
+              "id": "r.rose",
+              "afterEntry": 1575.376452163594,
+              "cost": {
+                "insight": "3.0000000000000013e123"
+              }
+            },
+            {
+              "id": "r.cycloid",
+              "afterEntry": 1618.1707206642031,
+              "cost": {
+                "insight": "4.000000000000001e123"
+              }
+            },
+            {
+              "id": "r.spiral",
+              "afterEntry": 1656.4006340076767,
+              "cost": {
+                "insight": "4.999999999999999e123"
+              }
+            },
+            {
+              "id": "r.sub.cycle",
+              "afterEntry": 1702.8565903893386,
+              "cost": {
+                "insight": "6.999999999999887e123"
+              }
+            }
+          ],
+          "counts": {
+            "opening-recovery": 1,
+            "drawing-change": 4,
+            "fund": 226,
+            "support-investment": 100,
+            "reforge": 11,
+            "invest": 74,
+            "reset-recovery": 14,
+            "chart-before-reset": 2,
+            "ascend": 9,
+            "research": 12,
+            "unity": 3,
+            "topology-choice": 2
+          }
+        },
+        {
+          "ward": 5,
+          "seconds": 2917.63231316129,
+          "maxUsefulEventGapSeconds": 670.263896625469,
+          "largestWaits": [
+            {
+              "label": "r.amp.9",
+              "currency": "insight",
+              "seconds": 670.2638965584428,
+              "rate": "8.249407477166192e138"
+            },
+            {
+              "label": "r.amp.10",
+              "currency": "insight",
+              "seconds": 604.627936753326,
+              "rate": "6.721786660559412e139"
+            },
+            {
+              "label": "r.ley2",
+              "currency": "insight",
+              "seconds": 487.8175754048045,
+              "rate": "2.6649306328620015e139"
+            },
+            {
+              "label": "r.sub.follow2",
+              "currency": "insight",
+              "seconds": 257.65078258095383,
+              "rate": "1.3650336959071305e147"
+            },
+            {
+              "label": "r.ley",
+              "currency": "insight",
+              "seconds": 172.02628494303082,
+              "rate": "3.266454310665981e138"
+            },
+            {
+              "label": "r.sub.flux",
+              "currency": "insight",
+              "seconds": 124.67596296943093,
+              "rate": "1.3570699272760958e145"
+            }
+          ],
+          "research": [
+            {
+              "id": "r.ley",
+              "afterEntry": 386.14501991584257,
+              "cost": {
+                "insight": "5.619160000000173e140"
+              }
+            },
+            {
+              "id": "r.amp.9",
+              "afterEntry": 1119.438333317872,
+              "cost": {
+                "insight": "5.5292799999998525e141"
+              }
+            },
+            {
+              "id": "r.ley2",
+              "afterEntry": 1637.6263849148163,
+              "cost": {
+                "insight": "1.3000000000000325e142"
+              }
+            },
+            {
+              "id": "r.amp.10",
+              "afterEntry": 2378.019358747655,
+              "cost": {
+                "insight": "4.064180000000128e142"
+              }
+            },
+            {
+              "id": "r.sub.inscription",
+              "afterEntry": 2414.6283397306834,
+              "cost": {
+                "aether": "2.7985200000000194e57"
+              }
+            },
+            {
+              "id": "r.sub.flux",
+              "afterEntry": 2624.932755311953,
+              "cost": {
+                "insight": "1.6919400000000282e147"
+              }
+            },
+            {
+              "id": "r.amp.11",
+              "afterEntry": 2625.8189580173093,
+              "cost": {
+                "aether": "2.0600000000000036e60"
+              }
+            },
+            {
+              "id": "r.sub.follow2",
+              "afterEntry": 2913.971595983925,
+              "cost": {
+                "insight": "3.5170200000000507e149"
+              }
+            },
+            {
+              "id": "r.sub.full",
+              "afterEntry": 2916.63231316129,
+              "cost": {
+                "aether": "2.4800000000000337e64"
+              }
+            },
+            {
+              "id": "r.amp.12",
+              "afterEntry": 2917.13231316129,
+              "cost": {
+                "aether": "4.32999999999993e64"
+              }
+            },
+            {
+              "id": "r.sub.depth5",
+              "afterEntry": 2917.63231316129,
+              "cost": {
+                "aether": "2.9099999999999797e68"
+              }
+            }
+          ],
+          "counts": {
+            "fund": 235,
+            "support-investment": 95,
+            "chart-before-reset": 10,
+            "reforge": 8,
+            "invest": 71,
+            "reset-recovery": 15,
+            "ascend": 10,
+            "unity": 3,
+            "research": 11,
+            "topology-choice": 2,
+            "drawing-change": 1
+          }
+        }
+      ],
+      "maxDeliveryRelativeError": 6.55031584528801e-14,
+      "maxLedgerRelativeError": 9.814371537685481e-14,
+      "firstUnitySeconds": 1174.531168960223,
+      "recoveries": [
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 5.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "unity",
+          "seconds": 6.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "ascend",
+          "seconds": 4.5,
+          "restored": true
+        },
+        {
+          "layer": "reforge",
+          "seconds": 4,
+          "restored": true
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "ordinary/result.json.gz": {
+      "sha256": "53aa9702b8823140bc864fc1ff6599eddb60578068a7c36e651c0f6be93d08e3",
+      "bytes": 50856
+    },
+    "ordinary/run.json": {
+      "sha256": "3ba8b2a8f23e3493efa75e723ae7f7d646345bc6600744dbedae362e0860c37f",
+      "bytes": 171
+    },
+    "ordinary/entry.txt.gz": {
+      "sha256": "273533a88dc695bbf8e5ef42eee40ede1b63b98c15b2cd25d4781edeac5ec96f",
+      "bytes": 32751
+    },
+    "ordinary/ward4.txt.gz": {
+      "sha256": "c1d6bd8bf834160fbc7fbb0068f526752f7283d7d781f86c0a6b8769f1a60bcf",
+      "bytes": 34949
+    },
+    "ordinary/first-unity-funding.txt.gz": {
+      "sha256": "2627ed7f0c4936a46ddd421952fc7fe94ea71c8a7b7eb11e17d2a854929806a7",
+      "bytes": 38182
+    },
+    "ordinary/ward5.txt.gz": {
+      "sha256": "c44604f0c53561138f38b5f2d95c2a729e8b8be4eb51e5dd8867a60bb6e8dc26",
+      "bytes": 45683
+    },
+    "ordinary/ward6.txt.gz": {
+      "sha256": "21be25a63d3734835a6e947614f7fdfc198ceb6bc5dd2a166b04d35d0a2073ca",
+      "bytes": 53709
+    },
+    "skilled/result.json.gz": {
+      "sha256": "d0586184368996e6018cb33bcc41e5e783bdcc44a76aa5449544a63a3894bbf5",
+      "bytes": 47407
+    },
+    "skilled/run.json": {
+      "sha256": "a592c21812ff64ee0d3950b2d84fc4da9406498aa44811620b141f5b38f47f74",
+      "bytes": 163
+    },
+    "skilled/entry.txt.gz": {
+      "sha256": "266ee3cf45b885684d1c23d92d38befbd5d1a6b3fa78a72cfeb4ea3be17d7b43",
+      "bytes": 34256
+    },
+    "skilled/ward4.txt.gz": {
+      "sha256": "168ec0fc019304cf000d7806127c13c6251e2c49bb51e36735e5675b06c4ec7e",
+      "bytes": 36705
+    },
+    "skilled/first-unity-funding.txt.gz": {
+      "sha256": "92c8440beb3795a59c87b54f5af5e4a71ead7b3ccaa0a84990e05a88b5b85d82",
+      "bytes": 40310
+    },
+    "skilled/ward5.txt.gz": {
+      "sha256": "6ae3d5e3cb99509b592fe167ee8106f74a3bd08295a0dbadecb82d49da675af2",
+      "bytes": 50604
+    },
+    "skilled/ward6.txt.gz": {
+      "sha256": "eb06f88ac51e5a77e6870710078159df9b7b55d8f39baf627b7023bc7f0cd795",
+      "bytes": 63428
+    },
+    "dense/result.json.gz": {
+      "sha256": "4db1b708ba975600a9c91f5b7fbd20274c68863424815c797672b6270f8dd6e1",
+      "bytes": 48702
+    },
+    "dense/run.json": {
+      "sha256": "0b6133c91542dd541c6ac65e5e70f3d3b5ed48787eada8652c3fb198cedbe902",
+      "bytes": 161
+    },
+    "dense/entry.txt.gz": {
+      "sha256": "1ec22b4c277b8aefa0abe5628ab9b1eb312e6d6dca9df72938d0679202aaa65b",
+      "bytes": 49475
+    },
+    "dense/ward4.txt.gz": {
+      "sha256": "4a189f9de9fb3b03824b7a5d4b746fc77cc522eb24610ab0d592ab28606ba406",
+      "bytes": 55850
+    },
+    "dense/first-unity-funding.txt.gz": {
+      "sha256": "73ad65f111351c77c40d316d2262b27a95830149dd84aedb3749aa2014e3d27e",
+      "bytes": 58220
+    },
+    "dense/ward5.txt.gz": {
+      "sha256": "4072aaeb25996f58604f94491a40b6ecff463d5af99e45604b0273a1b0d94928",
+      "bytes": 86432
+    },
+    "dense/ward6.txt.gz": {
+      "sha256": "e8d97e296773686432c7fc0b055c9ff87f8e291a4455a948ce4476da4a086a60",
+      "bytes": 116826
+    }
+  },
+  "scope": "Unfunded continuation from archived IV entries through entry to VI. No replay of I–III or VI. Fixed prices; instant drawing and explicit purchase policy. These are economic checks, not human completion times."
+}

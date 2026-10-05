@@ -33,6 +33,13 @@ export const BAL = {
     // learned charts keeps the original lower-layer prices.
     sky2: [1e5, 1e6, 2e6, 1e7, 5e8, 2e9, 2e10, 1e11, 1e12, 1e13, 1e15, 3e16],
     sky3: ['1e57', '3e57', '1e58', '3e59', '1e60', '3e61', '1e64', '1e67', '3e70', '1e73', '1e76', '3e78'],
+    // IV/V span their own real settlement growth, instead of being wholly
+    // prepaid by the preceding chapter. Paid stars retain their rebuild prices.
+    sky4: ['1e81', '3e81', '1e82', '3e82', '1e83', '3e83', '1e84', '1e85', '1e86', '1e100', '1e88', '1e89'],
+    sky5: ['1e102', '3e102', '1e103', '3e103', '1e104', '3e104', '1e115', '1e106', '1e124', '1e108', '1e109', '1e110'],
+    // Geometry rewards follow the tools that can use them; economic rewards
+    // stay available early. Paid star history bypasses these new prerequisites.
+    starResearch: { 's4.growth': ['r.spiral'], 's5.lines2': ['r.ley2'], 's5.slot2': ['r.sub.inscription'] } as Record<string, string[]>,
     // Fixed material bills. Candidate generation is offline; play never reprices them.
     researchCosts: {
       'r.pent': { insight: '5e10' }, 'r.sub': { insight: '2e11', aether: 20 },
