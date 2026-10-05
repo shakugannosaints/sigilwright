@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>地脉工具回归</title></head>
+<body><div id="root"></div><script>
+const leyToolsPrefix = 'sigilwright.fixture.ley-tools.';
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => sessionStorage.getItem(leyToolsPrefix + key),
+  setItem: (key, value) => sessionStorage.setItem(leyToolsPrefix + key, value),
+  removeItem: key => sessionStorage.removeItem(leyToolsPrefix + key),
+} });
+</script><script type="module" src="./ley-tools.tsx"></script></body></html>

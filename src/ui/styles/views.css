@@ -194,6 +194,8 @@
 .ley-tools { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 6px; z-index: 3; }
 .ley-tools .tool:disabled { opacity: 0.35; pointer-events: none; }
 .ley-stage { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 28px 330px 28px 80px; }
+.ley-tools-guide { position: absolute; z-index: 4; top: 16px; left: 80px; width: min(360px, calc(100% - 420px)); padding: 14px 16px; }
+.ley-tools-guide p { margin: 8px 0; line-height: 1.6; }
 .ley-svg { width: min(100%, calc(100vh - 110px)); height: auto; aspect-ratio: 1; overflow: visible; touch-action: none; user-select: none; }
 .ley-svg.tool-line { cursor: crosshair; }
 .ley-disk { fill: rgba(9, 14, 30, 0.55); stroke: var(--gold-a3); stroke-width: 0.004; }

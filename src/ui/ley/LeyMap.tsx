@@ -71,7 +71,8 @@ export function LeyMap() {
   const change = useGameChange()
   const thumbPrefix = `ley${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const thumbId = (id: string) => `${thumbPrefix}-${id}`
-  const [tool, setTool] = useState<Tool>('line')
+  const [tool, setTool] = useState<Tool>('move')
+  const [showToolsGuide, setShowToolsGuide] = useState(() => !game.state.seen.includes('help.ley.tools'))
   const [sel, setSel] = useState<string[]>([])
   const [drag, setDrag] = useState<Drag | null>(null)
   const [hoverNode, setHoverNode] = useState<string | null>(null)
@@ -184,7 +185,7 @@ export function LeyMap() {
   }
   const onLineDown = (e: React.PointerEvent, id: string) => {
     if (e.button === 2) { e.stopPropagation(); removeLines(sel.includes(id) ? sel : [id]); return }
-    if (tool !== 'move' || e.button !== 0) return
+    if (e.button !== 0) return
     e.stopPropagation()
     capture(e)
     let ids = sel
@@ -311,10 +312,10 @@ export function LeyMap() {
     <div className="ley-view">
       <div className="ley-tools panel">
         <Tip content={<TipBody title={t('ley.tool.move')} body={t('ley.tool.move.help')} />}>
-          <button className={`tool ${tool === 'move' ? 'on' : ''}`} onClick={() => setTool('move')}><Icon name="select" /></button>
+          <button className={`tool ${tool === 'move' ? 'on' : ''}`} aria-label={t('ley.tool.move')} aria-pressed={tool === 'move'} onClick={() => setTool('move')}><Icon name="select" /></button>
         </Tip>
         <Tip content={<TipBody title={t('ley.tool.line')} body={t('ley.tool.line.help')} />}>
-          <button className={`tool ${tool === 'line' ? 'on' : ''}`} onClick={() => setTool('line')}><Icon name="ley" /></button>
+          <button className={`tool ${tool === 'line' ? 'on' : ''}`} aria-label={t('ley.tool.line')} aria-pressed={tool === 'line'} onClick={() => setTool('line')}><Icon name="ley" /></button>
         </Tip>
         <span className="tool-sep" />
         <Tip content={t('studio.undo')}><button className="tool" onClick={() => step(true)} disabled={!undo.current.length}><Icon name="undo" /></button></Tip>
@@ -325,6 +326,12 @@ export function LeyMap() {
       </div>
 
       <div className="ley-stage">
+        {showToolsGuide && <aside className="ley-tools-guide panel" aria-label={t('ley.tools.guide.title')}>
+          <strong className="serif">{t('ley.tools.guide.title')}</strong>
+          <p>{t('ley.tools.guide.move')}</p>
+          <p>{t('ley.tools.guide.line')}</p>
+          <button className="btn sm" onClick={() => { game.markSeen(['help.ley.tools']); saveNow(); setShowToolsGuide(false) }}>{t('guide.ack')}</button>
+        </aside>}
         <svg ref={svg} className={`ley-svg tool-${tool}`} viewBox="-1.12 -1.12 2.24 2.24"
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => setHoverNode(null)}
           onContextMenu={e => e.preventDefault()}>
