@@ -22,6 +22,17 @@ import { useCurveScores } from '../stars/useCurveScores'
 import { defaultResourceOrder, resourceOrder } from './resourceOrder'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+function downloadText(text: string, filename: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 function Shell({ title, children, onClose, wide, acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; acknowledgeOnly?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
@@ -126,7 +137,41 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
   const [tab, setTab] = useState<'general' | 'save' | 'stats' | 'about' | 'speedrun'>('general')
   const [exportText, setExportText] = useState('')
   const [importText, setImportText] = useState('')
-  const [importErr, setImportErr] = useState(false)
+  const [importErr, setImportErr] = useState<false | 'invalid' | 'read'>(false)
+  const [readingFile, setReadingFile] = useState(false)
+  const importFile = useRef<HTMLInputElement>(null)
+  const mounted = useRef(true)
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
+  const makeExport = () => {
+    saveNow()
+    const text = exportSave(game.state)
+    setExportText(text)
+    return text
+  }
+  const downloadSave = () => {
+    downloadText(makeExport(), `sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)
+  }
+  const requestImport = (text: string) => {
+    try {
+      const st = importSave(text.trim())
+      setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', params: { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) }, confirmKey: 'settings.import.do', onConfirm: async () => {
+        const ok = await replaceGamePersisted(new Game(st))
+        if (ok) { game.recordAction('import'); saveNow() }
+        toast({ tone: ok ? 'gold' : 'plain', titleKey: ok ? 'settings.import.done' : 'settings.slots.storage' })
+      } })
+    } catch { setImportErr('invalid') }
+  }
+  const loadFile = async (file: File) => {
+    setReadingFile(true)
+    setImportErr(false)
+    try {
+      const text = await file.text()
+      if (!mounted.current) return
+      setImportText(text)
+      requestImport(text)
+    } catch { if (mounted.current) setImportErr('read') }
+    finally { if (mounted.current) setReadingFile(false) }
+  }
   const nf = s.numberFormat
   const L = game.state.life
   const p = (k: Partial<Settings>) => set(k)
@@ -174,24 +219,22 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <div className="set-code">
             <textarea className="field code" readOnly value={exportText} placeholder={t('settings.export.placeholder')} onFocus={e => e.target.select()} />
             <div className="set-code-acts">
-              <button className="btn" disabled={!canPlaySave()} onClick={() => { saveNow(); const c = exportSave(game.state); setExportText(c); void navigator.clipboard?.writeText(c).catch(() => undefined); toast({ tone: 'plain', titleKey: 'settings.export.done' }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
+              <button className="btn" disabled={!canPlaySave()} onClick={() => { const c = makeExport(); void navigator.clipboard?.writeText(c).catch(() => undefined); toast({ tone: 'plain', titleKey: 'settings.export.done' }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
+              <button className="btn" disabled={!canPlaySave()} onClick={downloadSave}><Icon name="export" size={14} />{t('settings.export.file')}</button>
             </div>
           </div>
           <div className="eyebrow">{t('settings.import')}</div>
           <div className="set-code">
-            <textarea className={`field code ${importErr ? 'bad' : ''}`} value={importText} placeholder={t('settings.import.placeholder')} onChange={e => { setImportText(e.target.value); setImportErr(false) }} />
+            <textarea className={`field code ${importErr ? 'bad' : ''}`} disabled={readingFile} value={importText} placeholder={t('settings.import.placeholder')} onChange={e => { setImportText(e.target.value); setImportErr(false) }} />
+            <input ref={importFile} type="file" accept=".txt,text/plain" hidden onChange={e => {
+              const file = e.currentTarget.files?.[0]
+              e.currentTarget.value = ''
+              if (file) void loadFile(file)
+            }} />
             <div className="set-code-acts">
-              <button className="btn" disabled={!importText.trim()} onClick={() => {
-                try {
-                  const st = importSave(importText.trim())
-                  setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', params: { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) }, confirmKey: 'settings.import.do', onConfirm: async () => {
-                    const ok = await replaceGamePersisted(new Game(st))
-                    if (ok) { game.recordAction('import'); saveNow() }
-                    toast({ tone: ok ? 'gold' : 'plain', titleKey: ok ? 'settings.import.done' : 'settings.slots.storage' })
-                  } })
-                } catch { setImportErr(true) }
-              }}><Icon name="import" size={14} />{t('settings.import.do')}</button>
-              {importErr && <span className="warn">{t('settings.import.bad')}</span>}
+              <button className="btn" disabled={readingFile || !importText.trim()} onClick={() => requestImport(importText)}><Icon name="import" size={14} />{t('settings.import.do')}</button>
+              <button className="btn" disabled={readingFile} onClick={() => importFile.current?.click()}><Icon name="import" size={14} />{t(readingFile ? 'settings.import.reading' : 'settings.import.file')}</button>
+              {importErr && <span className="warn" role="alert">{t(importErr === 'read' ? 'settings.import.file.bad' : 'settings.import.bad')}</span>}
             </div>
           </div>
         </div>
@@ -277,6 +320,7 @@ function ShareModal({ designId, folderId, onClose }: { designId?: string; folder
       {copyFailed && <p className="warn" role="alert">{t('share.copy.failed')}</p>}
       <textarea className="field code" aria-label={t('share.code')} readOnly value={result.code} onFocus={e => e.target.select()} />
       <div className="modal-acts">
+        <button className="btn" disabled={!result.code} onClick={() => downloadText(result.code, `sigilwright-${folderId ? 'folder' : 'design'}-${Date.now()}.txt`)}><Icon name="export" size={14} />{t('share.export.file')}</button>
         <button className="btn primary" disabled={!result.code} onClick={() => { setCopyFailed(false); if (!navigator.clipboard) { setCopyFailed(true); return }; void navigator.clipboard.writeText(result.code).then(() => setCopied(true)).catch(() => setCopyFailed(true)) }}>
           <Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.copy')}
         </button>
@@ -290,28 +334,52 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
   const [bad, setBad] = useState(false)
   const [error, setError] = useState('')
   const [legacyApproved, setLegacyApproved] = useState(false)
+  const [readingFile, setReadingFile] = useState(false)
+  const importFile = useRef<HTMLInputElement>(null)
+  const mounted = useRef(true)
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   const toast = useUI(s => s.toast)
+  const importText = (code: string, approved = false) => {
+    try {
+      const r = readDesignShare(code.trim())
+      if ('bundle' in r) {
+        const imported = game.importDesignBundle(r.bundle)
+        toast({ tone: 'gold', titleKey: 'share.package.done', params: { name: r.bundle.name, count: imported.count } })
+      } else {
+        if (designDependencies(r.legacy.doc).length && !approved) { setLegacyApproved(true); return }
+        game.createDesign(r.legacy.name, r.legacy.doc)
+        toast({ tone: 'gold', titleKey: 'share.import.done', params: { name: r.legacy.name } })
+      }
+      sfx('save')
+      onClose()
+    } catch (e) { setBad(true); setError(e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : '') }
+  }
+  const loadFile = async (file: File) => {
+    setReadingFile(true)
+    setBad(false)
+    setError('')
+    setLegacyApproved(false)
+    try {
+      const code = await file.text()
+      if (!mounted.current) return
+      setText(code)
+      importText(code)
+    } catch { if (mounted.current) { setBad(true); setError(t('settings.import.file.bad')) } }
+    finally { if (mounted.current) setReadingFile(false) }
+  }
   return (
     <Shell title={t('share.import')} onClose={onClose}>
-      <textarea className={`field code ${bad ? 'bad' : ''}`} aria-label={t('share.code')} value={text} placeholder={t('share.import.placeholder')} onChange={e => { setText(e.target.value); setBad(false); setError(''); setLegacyApproved(false) }} />
+      <textarea className={`field code ${bad ? 'bad' : ''}`} disabled={readingFile} aria-label={t('share.code')} value={text} placeholder={t('share.import.placeholder')} onChange={e => { setText(e.target.value); setBad(false); setError(''); setLegacyApproved(false) }} />
+      <input ref={importFile} type="file" accept=".txt,text/plain" hidden onChange={e => {
+        const file = e.currentTarget.files?.[0]
+        e.currentTarget.value = ''
+        if (file) void loadFile(file)
+      }} />
       {legacyApproved && <p className="warn" role="alert">{t('share.legacy.sub')}</p>}
       <div className="modal-acts">
         {bad && <span className="warn" role="alert">{error || t('share.import.bad')}</span>}
-        <button className="btn primary" disabled={!text.trim()} onClick={() => {
-          try {
-            const r = readDesignShare(text.trim())
-            if ('bundle' in r) {
-              const imported = game.importDesignBundle(r.bundle)
-              toast({ tone: 'gold', titleKey: 'share.package.done', params: { name: r.bundle.name, count: imported.count } })
-            } else {
-              if (designDependencies(r.legacy.doc).length && !legacyApproved) { setLegacyApproved(true); return }
-              game.createDesign(r.legacy.name, r.legacy.doc)
-              toast({ tone: 'gold', titleKey: 'share.import.done', params: { name: r.legacy.name } })
-            }
-            sfx('save')
-            onClose()
-          } catch (e) { setBad(true); setError(e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : '') }
-        }}><Icon name="import" size={14} />{t(legacyApproved ? 'share.legacy.confirm' : 'share.import.do')}</button>
+        <button className="btn" disabled={readingFile} onClick={() => importFile.current?.click()}><Icon name="import" size={14} />{t(readingFile ? 'settings.import.reading' : 'share.import.file')}</button>
+        <button className="btn primary" disabled={readingFile || !text.trim()} onClick={() => importText(text, legacyApproved)}><Icon name="import" size={14} />{t(legacyApproved ? 'share.legacy.confirm' : 'share.import.do')}</button>
       </div>
     </Shell>
   )
