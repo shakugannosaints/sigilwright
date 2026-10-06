@@ -1,0 +1,16 @@
+{
+  "origin": "http://127.0.0.1:55372",
+  "fixture": "dedicated local origin; actual src/main.ts, save Worker, IndexedDB and App",
+  "seed": { "healthyDatabaseSlot": 1, "malformedJournalSlot": 2, "journalBytes": "{broken" },
+  "observations": {
+    "titleStartDisabled": true,
+    "settingsAccessible": true,
+    "runtimePlayable": false,
+    "slotsDisplayedAsEmpty": [1, 2, 3],
+    "enableSlot3Succeeded": false,
+    "enableSlot3Message": "保存操作失败。请先导出存档备份，再检查浏览器存储权限和剩余空间后重试。",
+    "bootErrorNotificationsReplayedToUI": 0
+  },
+  "coverage": "native browser verification covers malformed journal scenario; ordinary malformed save and quota branches are verified by the module fault injection script",
+  "onlineSourceAuditOnly": true
+}

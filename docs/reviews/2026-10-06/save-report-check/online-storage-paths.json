@@ -1,0 +1,19 @@
+{
+  "bundle": "index-DWgFIfuX.js",
+  "sourceCharacters": 2160458,
+  "utf8Bytes": 2255103,
+  "schema10Economy7": true,
+  "methods": {
+    "initialize": "async initialize(){this.images=await this.transport.send();for(let e of Object.values(this.images))this.sequence=Math.max(this.sequence,e.seq);for(let t of Sp){let n=this.storage.getItem(Um(t));if(n){var e;let r=Ym(n);if(r.slot!==t||!Number.isSafeInteger(r.seq)||!Array.isArray(r.designs)||!r.records||typeof r.root!=`string`)throw Error(`unreadable save journal`);if(this.sequence=Math.max(this.sequence,r.seq),r.seq>(((e=this.images[t])==null?void 0:e.seq)??0)){let e=qm(this.images[t],r),n=Km(e);n&&kp(n),await this.transport.send(r),this.images[t]=e}this.storage.getItem(Um(t))===n&&(this.storage.removeItem(Um(t)),this.storage.removeItem(Ep(t)))}let r=this.storage.getItem(Ep(t));if(r!==null){if(this.images[t]){try{this.storage.removeItem(Ep(t))}catch(e){this.onError(e)}continue}let e;try{kp(r),e=lu(r)}catch{this.invalid.set(t,r);continue}let n={...new Gm().capture(e),slot:t,seq:++this.sequence};await this.transport.send(n),this.images[t]=n,this.storage.removeItem(Ep(t))}}this.storage.setItem(Wm,`indexed-v1`)}",
+    "read": "read(e){return this.invalid.get(e)??(this.images[e]?Km(this.images[e]):null)}",
+    "writeJournal": "writeJournal(e,t){let n=JSON.stringify(t),r=n;try{this.storage.setItem(Um(e),n)}catch(t){let i=t;if((i==null?void 0:i.name)!==`QuotaExceededError`&&(i==null?void 0:i.name)!==`NS_ERROR_DOM_QUOTA_REACHED`&&(i==null?void 0:i.code)!==22&&(i==null?void 0:i.code)!==1014)throw t;r=pu(Jm,n),this.storage.setItem(Um(e),r)}this.journalBytes.set(e,r)}",
+    "write": "write(e,t,n=!1){let r=n?new Gm:this.builders.get(e)??new Gm,i=r.capture(t),a=this.pending.get(e),o={...i,slot:e,seq:this.next(),records:{...a==null?void 0:a.records,...i.records}};try{this.writeJournal(e,o)}catch(t){throw this.builders.delete(e),t}this.builders.set(e,r),this.invalid.delete(e);let s=this.images[e],c=(s==null?void 0:s.records)??{};if(Object.assign(c,o.records),s){let e=new Set(o.designs);for(let t of s.designs)e.has(t)||delete c[`design:${t}`];for(let e=o.album;e<s.album;e++)delete c[`album:${e}`];for(let e=o.steps;e<s.steps;e++)delete c[`step:${e}`];o.draft||delete c.draft}this.images[e]={...o,records:c},this.pending.set(e,o),this.pump(e)}",
+    "pump": "pump(e){if(this.writing.has(e))return;let t=this.pending.get(e);if(!t)return;let n=this.journalBytes.get(e),r=this.transport.send(t).then(()=>{var r;((r=this.pending.get(e))==null?void 0:r.seq)===t.seq&&(this.storage.getItem(Um(e))===n&&this.storage.removeItem(Um(e)),this.storage.removeItem(Ep(e)),this.pending.delete(e),this.journalBytes.delete(e))}).catch(e=>{throw this.onError(e),e}).finally(()=>{this.writing.delete(e)});this.writing.set(e,r),r.then(()=>this.pump(e),()=>{})}",
+    "flush": "async flush(){for(;this.pending.size||this.writing.size;){for(let e of this.pending.keys())this.pump(e);await Promise.all(this.writing.values())}}"
+  },
+  "functions": {
+    "kh": "function kh(){if(ch)return!0;if(Hh||oh||lh)return!1;try{let e=Date.now(),t={...Z.state,lastSeen:e};return sh?sh.write(ah.active,t):ah.write(su(t)),Z.state.lastSeen=e,!0}catch(e){return ph(e),!1}}",
+    "Mh": "async function Mh(){if(sh)return;let e={getItem:e=>localStorage.getItem(e),setItem:(e,t)=>localStorage.setItem(e,t),removeItem:e=>localStorage.removeItem(e)},t=()=>{try{return!!e.getItem(`sigilwright.save.backend.v1`)||Sp.some(t=>e.getItem(Um(t))!==null)}catch{return!0}};if(typeof indexedDB>`u`){t()&&(oh=!0,lh=!0);return}let n;try{if(typeof Worker<`u`){n=new Xm(e,ih(),ph);try{await n.initialize()}catch{n.dispose(),n=void 0}}n||(n=new Xm(e,rh(),ph),await n.initialize()),sh=n;try{let e=n.read(ah.active);e===null?Fh(new Bu):(kp(e),Fh(new Bu(lu(e)))),n.prime(ah.active,Z.state)}catch(e){oh=!0,ph(e)}}catch(e){n==null||n.dispose(),(sh||t())&&(oh=!0,lh=!0),sh=void 0,ph(e)}}"
+  },
+  "className": "Xm"
+}

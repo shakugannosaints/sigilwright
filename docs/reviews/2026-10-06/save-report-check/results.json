@@ -1,0 +1,72 @@
+{
+  "schema": 12,
+  "economyVersion": 10,
+  "findings": [
+    {
+      "name": "journal-is-incremental",
+      "fullCharacters": 194994,
+      "incrementCharacters": 2925,
+      "changedRecords": 0,
+      "rootType": "string",
+      "topLevelLastSeen": null,
+      "actualLastSeen": 2
+    },
+    {
+      "name": "successful-save-clears-journal",
+      "journal": null,
+      "databaseLastSeen": 2
+    },
+    {
+      "name": "quota-blocks-database-write",
+      "attempts": 2,
+      "newDatabaseCalls": 0,
+      "priorSnapshotRetained": true,
+      "currentGameDataRetained": true
+    },
+    {
+      "name": "cache-invalidation-retries-full-data",
+      "retryCharacters": 194994,
+      "unchangedDesignIncluded": true,
+      "resumed": true
+    },
+    {
+      "name": "marker-does-not-skip-bad-legacy",
+      "marker": "indexed-v1",
+      "rawRetained": true,
+      "rereadOnSecondBoot": true,
+      "damaged": true
+    },
+    {
+      "name": "inactive-corrupt-journal-aborts-global-initialization",
+      "corruptSlot": 2,
+      "validSlot": 1,
+      "initializeRejected": true
+    },
+    {
+      "name": "corrupt-compressed-record-aborts-global-read",
+      "corruptSlot": 2,
+      "validSlot": 1,
+      "readRejected": true
+    },
+    {
+      "name": "ordinary-damaged-save-can-recover-in-game",
+      "initiallyPlayable": false,
+      "switchToSecondSlot": true,
+      "deleteDamagedSlot": true
+    },
+    {
+      "name": "corrupt-journal-locks-recovery-actions",
+      "playable": false,
+      "switchBlocked": true,
+      "deleteBlocked": true,
+      "resetBlocked": true,
+      "notificationAfterLateSubscription": 0
+    },
+    {
+      "name": "autosave-error-is-observable-and-can-resume",
+      "failureEventCount": 1,
+      "gameStillPlayable": true,
+      "retrySucceeded": true
+    }
+  ]
+}
