@@ -153,8 +153,10 @@ export const star = definePrimitive({
     const k = p.k
     const vs = regularVertices(c, p.R, p.rot, n)
     const curves = vs.map((a, i) => ({ t: 'seg' as const, a, b: vs[(i + k) % n] }))
-    const rin = (p.R * Math.cos((Math.PI * k) / n)) / Math.cos((Math.PI * (k - 1)) / n)
-    const inner = regularVertices(c, rin, p.rot + Math.PI / n, n)
+    // The central face is bounded by all chords, whose normals are offset by
+    // kπ/n. Adjacent boundary lines meet at a further π/n, modulo 2π/n.
+    const rin = (p.R * Math.cos((Math.PI * k) / n)) / Math.cos(Math.PI / n)
+    const inner = regularVertices(c, rin, p.rot + ((k + 1) % 2) * Math.PI / n, n)
     return {
       family: 'star', curves, vertices: vs, anchorPoints: vs, center: c, radius: p.R, sides: n, star: { n, k, inner },
       size: p.R, extent: Math.max(...vs.map(len)),
