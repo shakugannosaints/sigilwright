@@ -1,4 +1,4 @@
-// Frozen pre-optimization album check (c928bee runtime). Keep independent of the caches.
+// Uncached album check (c928bee algorithm), with the current catalogue acceptance policy.
 import { R } from '../../src/core/registry'
 import { Game, designP } from '../../src/core/economy/game'
 import { designIdentities } from '../../src/core/sigil/sub-contract'
@@ -11,6 +11,11 @@ export function referenceAlbumCheck(g: Game, did: string, requestedSlot?: number
   if (!d) return null
   const a = g.analysisFor(did)
   if (!a) return null
+  const named = a.named.filter(n => {
+    if (g.state.named[n.id]) return true
+    const p = R.named.must(n.id).progress
+    return g.state.ward >= p.tier && (p.research ?? []).every(id => g.hasResearch(id))
+  })
   const P = designP(a)
   const sig = albumSignature(a)
   const slot = requestedSlot ?? g.state.album.find(e => e.did === did && e.slot !== undefined)?.slot ??
@@ -22,7 +27,7 @@ export function referenceAlbumCheck(g: Game, did: string, requestedSlot?: number
   const methodShare = task ? albumMethodShare(a, task.rules) : 0
   const earned = task ? [3, 2, 1].find(stage => P >= albumThreshold(slot, stage)
     && methodShare + 1e-10 >= C6.album.stageShares[stage - 1]
-    && !(stage === 3 && 'named' in task && !a.named.some(n => n.id === task.named))) ?? 1 : 3
+    && !(stage === 3 && 'named' in task && !named.some(n => n.id === task.named))) ?? 1 : 3
   const stage = requestedStage !== undefined ? Math.max(1, Math.min(3, requestedStage)) : Math.max(albumNextStage(g, slot), earned)
   const need = albumThreshold(slot, stage)
   // Compare resolved content, including equivalent child aliases; shape IDs and names are irrelevant.
@@ -40,8 +45,8 @@ export function referenceAlbumCheck(g: Game, did: string, requestedSlot?: number
     const share = C6.album.stageShares[stage - 1]
     reqs.splice(2, 0, { key: 'album.req.method', params: { method: `album.task.${task.id}`, n: Math.round(share * 100) }, ok: methodShare + 1e-10 >= share })
   }
-  if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: a.named.some(n => n.id === task.named) })
+  if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: named.some(n => n.id === task.named) })
   if (replaces && stage <= (replaces.stage ?? 3)) reqs.push({ key: 'album.req.better', params: { n: Math.ceil(replaces.P) }, ok: P > replaces.P })
   const geometryOk = reqs.every(r => r.ok), cost = albumCommission(g, slot, stage)
-  return { ok: geometryOk && g.canAfford(cost), geometryOk, cost, P, need, sig, named: a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id), clash, replaces, slot, methodShare, stage, reqs }
+  return { ok: geometryOk && g.canAfford(cost), geometryOk, cost, P, need, sig, named: named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id), clash, replaces, slot, methodShare, stage, reqs }
 }

@@ -8,7 +8,7 @@ import { runCommand, suggest } from '../src/core/commands/parse'
 import { addShape, applyConstruct, clearGuides, setGuide } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { curvesPath } from '../src/ui/sigil/render'
-import { namedToolsReady, visibleNamed } from '../src/core/sigil/named-visibility'
+import { visibleNamed } from '../src/core/sigil/named-visibility'
 import { topoOrder, solveBlueprint } from '../src/core/graph/solve'
 import { zeroFlow, type BPNode, type Blueprint } from '../src/core/graph/types'
 import { calculationText } from '../src/ui/kit/calculations'
@@ -100,12 +100,14 @@ describe('routing and catalogue progress', () => {
     n.cfg!.n = NaN
     expect(R.nodes.must('splitter').ports(n, g.nodeEnv(n))).toHaveLength(3)
   })
-  it('only exposes riddles when their construction primitives are available', () => {
+  it('shares chapter and research gates between riddles and discoveries', () => {
     const g = new Game()
-    expect(namedToolsReady(R.named.must('named.golden'), p => g.isUnlocked('prim', p))).toBe(false)
-    expect(namedToolsReady(R.named.must('named.seed'), p => g.isUnlocked('prim', p))).toBe(true)
+    expect(g.namedReady('named.golden')).toBe(false)
+    expect(g.namedReady('named.seed')).toBe(true)
+    expect(g.namedReady('named.flower')).toBe(false)
     g.state.ward = 3; g.state.research.push('r.pent', 'r.star'); g.invalidate()
-    expect(namedToolsReady(R.named.must('named.golden'), p => g.isUnlocked('prim', p))).toBe(true)
+    expect(g.namedReady('named.golden')).toBe(true)
+    expect(g.namedReady('named.flower')).toBe(true)
     expect(visibleNamed({}).some(n => n.id === 'named.gauss')).toBe(false)
     expect(visibleNamed({ 'named.gauss': 1 }).some(n => n.id === 'named.gauss')).toBe(true)
   })

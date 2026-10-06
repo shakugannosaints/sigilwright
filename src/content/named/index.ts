@@ -7,6 +7,7 @@ import { growthChains, petalHits, reuleauxOf } from '../rules/chapter4'
 
 defineNamedSigil({
   id: 'named.seed',
+  progress: { tier: 1 },
   nameKey: 'named.seed',
   descKey: 'named.seed.desc',
   flavorKey: 'flavor.named.seed',
@@ -31,6 +32,7 @@ defineNamedSigil({
 
 defineNamedSigil({
   id: 'named.hexagram',
+  progress: { tier: 1 },
   nameKey: 'named.hexagram',
   descKey: 'named.hexagram.desc',
   flavorKey: 'flavor.named.hexagram',
@@ -61,6 +63,7 @@ const lattice = (c0: { x: number; y: number }, r: number, a0: number) => {
 }
 defineNamedSigil({
   id: 'named.flower',
+  progress: { tier: 3 },
   nameKey: 'named.flower',
   descKey: 'named.flower.desc',
   flavorKey: 'flavor.named.flower',
@@ -83,6 +86,7 @@ defineNamedSigil({
 })
 defineNamedSigil({
   id: 'named.golden',
+  progress: { tier: 3, research: ['r.pent', 'r.star'] },
   nameKey: 'named.golden',
   descKey: 'named.golden.desc',
   flavorKey: 'flavor.named.golden',
@@ -110,6 +114,7 @@ defineNamedSigil({
 // ── Chapter IV ──────────────────────────────────────────────────
 defineNamedSigil({
   id: 'named.reuleaux',
+  progress: { tier: 4, research: ['r.arc'] },
   nameKey: 'named.reuleaux',
   descKey: 'named.reuleaux.desc',
   flavorKey: 'flavor.named.reuleaux',
@@ -123,6 +128,7 @@ defineNamedSigil({
 })
 defineNamedSigil({
   id: 'named.trefoil',
+  progress: { tier: 4, research: ['r.rose'] },
   nameKey: 'named.trefoil',
   descKey: 'named.trefoil.desc',
   flavorKey: 'flavor.named.trefoil',
@@ -136,6 +142,7 @@ defineNamedSigil({
 })
 defineNamedSigil({
   id: 'named.sequence',
+  progress: { tier: 4, research: ['r.spiral'] },
   nameKey: 'named.sequence',
   descKey: 'named.sequence.desc',
   flavorKey: 'flavor.named.sequence',

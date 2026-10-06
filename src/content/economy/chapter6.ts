@@ -279,6 +279,9 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number, request
   if (!d) return null
   const a = albumGeometry(g, did)
   if (!a) return null
+  // Cached geometry may match a figure before its research. Apply the current
+  // acceptance licence here, without adding progression to geometric cache keys.
+  const named = a.named.filter(id => g.state.named[id] || g.namedReady(id))
   const P = a.P
   const sig = [...a.sig]
   const slot = requestedSlot ?? g.state.album.find(e => e.did === did && e.slot !== undefined)?.slot ??
@@ -290,7 +293,7 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number, request
   const methodShare = task ? a.methodShares[slot] : 0
   const earned = task ? [3, 2, 1].find(stage => P >= albumThreshold(slot, stage)
     && methodShare + 1e-10 >= C6.album.stageShares[stage - 1]
-    && !(stage === 3 && 'named' in task && !a.named.includes(task.named))) ?? 1 : 3
+    && !(stage === 3 && 'named' in task && !named.includes(task.named))) ?? 1 : 3
   const stage = requestedStage !== undefined ? Math.max(1, Math.min(3, requestedStage)) : Math.max(albumNextStage(g, slot), earned)
   const need = albumThreshold(slot, stage)
   // Compare resolved content, including equivalent child aliases; shape IDs and names are irrelevant.
@@ -305,10 +308,10 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number, request
     const share = C6.album.stageShares[stage - 1]
     reqs.splice(2, 0, { key: 'album.req.method', params: { method: `album.task.${task.id}`, n: Math.round(share * 100) }, ok: methodShare + 1e-10 >= share })
   }
-  if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: a.named.includes(task.named) })
+  if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: named.includes(task.named) })
   if (replaces && stage <= (replaces.stage ?? 3)) reqs.push({ key: 'album.req.better', params: { n: Math.ceil(replaces.P) }, ok: P > replaces.P })
   const geometryOk = reqs.every(r => r.ok), cost = albumCommission(g, slot, stage)
-  return { ok: geometryOk && g.canAfford(cost), geometryOk, cost, P, need, sig, named: a.named.filter(id => !R.named.get(id)?.minor), clash, replaces, slot, methodShare, stage, reqs }
+  return { ok: geometryOk && g.canAfford(cost), geometryOk, cost, P, need, sig, named: named.filter(id => !R.named.get(id)?.minor), clash, replaces, slot, methodShare, stage, reqs }
 }
 
 export function enshrine(g: Game, did: string, slot?: number, stage?: number): boolean {

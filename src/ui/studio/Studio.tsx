@@ -202,6 +202,7 @@ export function Studio() {
 
   const result = usePreview(st.doc, st.designId, st.trial)
   const { analysis, pending, background, hints: workerHints, trial: trialRes } = result
+  const namedProgress = game.namedProgressKey()
   const cachedHints = useCachedHints(st.doc, st.designId, result.geometry, background && !pending && workerHints === undefined)
 
   // Discovery + geometry voicing
@@ -215,7 +216,7 @@ export function Studio() {
       prevSym.current = n
     }, 260)
     return () => window.clearTimeout(id)
-  }, [analysis, settings.geometrySound, pending])
+  }, [analysis, settings.geometrySound, pending, namedProgress])
   // Geometry hints do not need to be rebuilt while writing an inscription.
   useEffect(() => {
     if (pending || background) return
@@ -224,11 +225,11 @@ export function Studio() {
     const hid = window.setTimeout(() => {
       const doc = useStudio.getState().doc
       if (doc.shapes !== shapes) return
-      const hints = findResonance(doc, game.ctx(), result.geometry, { namedFound: nid => (game.state.named[nid] ?? 0) > 0 })
+      const hints = findResonance(doc, game.ctx(), result.geometry, { namedFound: nid => (game.state.named[nid] ?? 0) > 0, namedReady: id => game.namedReady(id) })
       useStudio.setState({ hints })
     }, 520)
     return () => window.clearTimeout(hid)
-  }, [result.geometry, pending, background])
+  }, [result.geometry, pending, background, namedProgress])
   useEffect(() => { if (background && !pending && workerHints) useStudio.setState({ hints: workerHints }) }, [background, pending, workerHints])
   useEffect(() => { if (background && !pending && cachedHints) useStudio.setState({ hints: cachedHints }) }, [background, pending, cachedHints])
 

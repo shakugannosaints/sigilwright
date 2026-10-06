@@ -145,6 +145,6 @@ export class PreviewEngine {
     const t = request.trial ? R.trials.get(request.trial) : undefined
     const ctx = t ? this.game.trialCtx(t) : this.game.analysisContext(request.doc, request.selfId)
     const found = new Set(request.namedFound)
-    return yield* resonanceSteps(request.doc, ctx, a, { namedFound: id => found.has(id) })
+    return yield* resonanceSteps(request.doc, ctx, a, { namedFound: id => found.has(id), namedReady: id => this.game!.namedReady(id) })
   }
 }

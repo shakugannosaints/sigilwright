@@ -248,6 +248,8 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const inactive = a.features.shapes.filter(s => !s.active)
   const reasons = [...new Set(inactive.map(s => s.reason).filter(Boolean))] as string[]
   const empty = a.shapesTotal === 0
+  const named = a.named.filter(n => game.state.named[n.id] || game.namedReady(n.id))
+  const lockedNamed = a.named.some(n => !game.state.named[n.id] && !game.namedReady(n.id) && !R.named.get(n.id)?.hidden)
 
   const peek = (
     <span className="m-peek">
@@ -386,10 +388,10 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             {a.lines.filter(l => l.phase === 'inscription').map(l => <Line key={l.rule} l={l} kind={a.kind} ctx={ctx} />)}
           </div>
         )}
-        {a.named.length > 0 && (
+        {(named.length > 0 || lockedNamed) && (
           <div className="an-group">
             <div className="eyebrow an-eyebrow">{t('studio.phase.named')}</div>
-            {a.named.map(n => {
+            {named.map(n => {
               const def = R.named.get(n.id)!
               return (
                 <Tip key={n.id} content={<TipBody title={t(def.nameKey)} body={namedBonusText(def.id)} flavor={t(def.flavorKey)} />}>
@@ -397,6 +399,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
                 </Tip>
               )
             })}
+            {lockedNamed && <Tip content={t('studio.named.locked.help')}><div className="an-line pending named"><span className="an-ico"><Icon name="stars" size={15} /></span><span className="an-name">{t('studio.named.locked')}</span></div></Tip>}
           </div>
         )}
         <Resonance />

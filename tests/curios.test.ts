@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
@@ -126,12 +126,12 @@ describe('R7 curio rewards', () => {
 })
 
 describe('ley curios in the economy', () => {
-  it('discovering a ley curio rewards once and leaves the ley analysis intact', async () => {
+  it('accepts a prebuilt ley curio only after the map opens, rewards once and leaves analysis intact', async () => {
     const { readFileSync } = await import('node:fs')
     const { deserialize } = await import('../src/core/save/save')
     const s = deserialize(readFileSync('tests/fixtures/sim/ch4_120h.txt', 'utf8'))
-    s.ward = 5
-    s.research.push('r.ley')
+    s.ward = 4
+    s.research = s.research.filter(id => id !== 'r.ley')
     const g = new Game(s)
     g.invalidate('stats')
     const pts = g.leyPoints()
@@ -144,6 +144,15 @@ describe('ley curios in the economy', () => {
     pts.slice(0, 6).forEach((p, i) => { pos[p.id] = at[i] })
     const before = g.state.res.mana
     g.setLey({ pos, lines: [{ id: 'a', a: A, b: B }, { id: 'b', a: B, b: C }, { id: 'c', a: A, b: C }] })
+    const reward = vi.spyOn(g, 'grantCurio')
+    expect(g.ley().named).toContain('c.ltrio')
+    expect(g.state.flags['ley.c.ltrio']).toBeUndefined()
+    expect(reward).not.toHaveBeenCalled()
+    g.state.ward = 5; g.invalidate()
+    g.ley()
+    expect(g.state.flags['ley.c.ltrio']).toBeUndefined()
+    expect(reward).not.toHaveBeenCalled()
+    g.state.research.push('r.ley'); g.invalidate()
     const a = g.ley()
     expect(a).toBeDefined()
     expect(a.named).toContain('c.ltrio')
@@ -154,5 +163,6 @@ describe('ley curios in the economy', () => {
     g.ley()
     expect(g.state.res.mana.eq(after)).toBe(true)
     expect(after.gte(before)).toBe(true)
+    reward.mockRestore()
   })
 })

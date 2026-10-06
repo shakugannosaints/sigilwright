@@ -10,7 +10,7 @@ import { canCachePackedPreview, previewHintsKey, previewKey, previewsFor, rememb
 import { reportPerformance } from '../../core/performance'
 import { draftPreviewSignal } from './draftPreviewSignal'
 
-interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; version: string; selfId?: string; trial?: string; epoch: number }
+interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; namedProgress: string; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
 
 export function substantial(doc: SigilDoc): boolean {
@@ -21,10 +21,11 @@ export function substantial(doc: SigilDoc): boolean {
 export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string) {
   const doc = useMemo<SigilDoc>(() => ({ shapes: sourceDoc.shapes, nextSeq: sourceDoc.nextSeq }), [sourceDoc.shapes, sourceDoc.nextSeq])
   const contextKey = game.geometryContextKey(), version = game.designsKey()
+  const namedProgress = game.namedProgressKey()
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.
   const ctx = useMemo(() => trial ? game.ctx() : game.analysisContext(doc, selfId), [game, contextKey, version, doc, selfId, trial])
   const epoch = useUI(s => s.studioNonce)
-  const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, version, epoch])
+  const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, namedProgress, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, namedProgress, version, epoch])
   const dependencies = game.referencedDesignKey(doc)
   const cacheKey = useMemo(() => previewKey(doc, contextKey, dependencies, selfId), [doc, contextKey, dependencies, selfId])
   // A completed job writes this cache without changing its semantic key. Read
@@ -119,12 +120,12 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     if (state.fallback) {
       const trial = want.trial ? game.trialCheck(want.trial, want.doc) : undefined
       const analysis = trial?.a ?? game.analyzeDoc(want.doc, want.selfId)
-      const hints = findResonance(want.doc, want.ctx, analysis, { namedFound: id => (game.state.named[id] ?? 0) > 0 })
+      const hints = findResonance(want.doc, want.ctx, analysis, { namedFound: id => (game.state.named[id] ?? 0) > 0, namedReady: id => game.namedReady(id) })
       setSettled({ desired: want, analysis: { ...analysis, curveQuality: game.curveQuality(want.doc) }, trial, hints }); return
     }
     if (!state.worker) return
     // History is irrelevant to scoring and can dwarf the current geometry.
-    const snapshot = state.sent?.owner === want.owner && state.sent.contextKey === want.contextKey && state.sent.version === want.version ? undefined : analysisSnapshot(want.owner)
+    const snapshot = state.sent?.owner === want.owner && state.sent.contextKey === want.contextKey && state.sent.namedProgress === want.namedProgress && state.sent.version === want.version ? undefined : analysisSnapshot(want.owner)
     const request: PreviewRequest = { id: state.seq, snapshot, doc: want.doc, selfId: want.selfId, trial: want.trial,
       namedFound: Object.keys(game.state.named).filter(id => game.state.named[id] > 0) }
     const saved = want.selfId && game.state.designs[want.selfId]
@@ -132,7 +133,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
       ? game.peekGeometryAnalysis(saved.id) : undefined))
     if (seed) request.base = packPreview(request.id, settleInscription(seed, want.doc, want.ctx))
     state.busy = true; state.sent = want; state.job = { id: request.id, desired: want,
-      hintsKey: previewHintsKey(want.doc, want.contextKey, game.referencedDesignKey(want.doc), want.selfId, request.namedFound) }
+      hintsKey: previewHintsKey(want.doc, want.contextKey, game.referencedDesignKey(want.doc), want.selfId, request.namedFound, want.namedProgress) }
     const points = request.base?.points
     state.worker.postMessage(request, points ? pointTransfers(points) : [])
   }
@@ -151,5 +152,5 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     if (complete && !trial && game.rememberDraftAnalysis(sourceDoc, selfId, analysis, contextKey, version)) draftPreviewSignal(game).publish()
   }, [complete, trial, sourceDoc, selfId, analysis, contextKey, version])
   return { analysis, geometry,
-    trial: trialResult ?? retained?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending ? settled?.hints : undefined }
+    trial: trialResult ?? retained?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending && settled?.desired === desired ? settled.hints : undefined }
 }

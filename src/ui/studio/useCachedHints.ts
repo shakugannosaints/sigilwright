@@ -11,10 +11,11 @@ import type { HintsReply } from './hints.worker'
 /** Preserve diagnostic hints when the editor adopts an already solved drawing. */
 export function useCachedHints(source: SigilDoc, selfId: string | undefined, geometry: SigilAnalysis, enabled: boolean) {
   const owner = game, context = owner.geometryContextKey()
+  const progress = owner.namedProgressKey()
   const doc = useMemo(() => ({ shapes: source.shapes, nextSeq: source.nextSeq }), [source.shapes, source.nextSeq])
   const dependencies = owner.referencedDesignKey(doc)
   const found = enabled ? Object.keys(owner.state.named).filter(id => owner.state.named[id] > 0).sort() : []
-  const foundKey = JSON.stringify(found), key = enabled ? previewHintsKey(doc, context, dependencies, selfId, found) : ''
+  const foundKey = JSON.stringify(found), key = enabled ? previewHintsKey(doc, context, dependencies, selfId, found, progress) : ''
   const cache = previewsFor(owner), cached = cache.getHints(key)
   const [settled, setSettled] = useState<{ owner: typeof game; key: string; hints: ResonanceHint[] }>()
   const hints = cached ?? (settled?.owner === owner && settled.key === key ? settled.hints : undefined)
@@ -25,6 +26,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
     const accept = (result: ResonanceHint[]) => {
       if (cancelled || owner !== game || owner.state !== state || owner.geometryContextKey() !== context
         || owner.referencedDesignKey(doc) !== dependencies
+        || owner.namedProgressKey() !== progress
         || JSON.stringify(Object.keys(owner.state.named).filter(id => owner.state.named[id] > 0).sort()) !== foundKey) return
       cache.putHints(key, result); setSettled({ owner, key, hints: result })
       clearTimeout(timer); worker?.terminate()
@@ -45,7 +47,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
         worker.postMessage({ id: 1, snapshot: analysisSnapshot(owner), doc, selfId, namedFound: found, base } satisfies PreviewRequest,
           pointTransfers(base.points))
       } catch { clearTimeout(timer!); worker?.terminate() }
-    } else timer = setTimeout(() => accept(findResonance(doc, owner.ctx(), geometry, { namedFound: id => found.includes(id) })), 520)
+    } else timer = setTimeout(() => accept(findResonance(doc, owner.ctx(), geometry, { namedFound: id => found.includes(id), namedReady: id => owner.namedReady(id) })), 520)
     return () => {
       cancelled = true; clearTimeout(timer)
       if (worker) { worker.onmessage = worker.onerror = null; worker.terminate() }

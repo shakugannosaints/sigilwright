@@ -21,8 +21,8 @@ export function canCachePackedPreview(key: string, reply: PreviewResult, current
 export function previewKey(doc: SigilDoc, context: string, version: string, id?: string): string {
   return JSON.stringify([id, context, version, doc.shapes, doc.nextSeq])
 }
-export function previewHintsKey(doc: SigilDoc, context: string, dependencies: string, id: string | undefined, found: string[]): string {
-  return `${previewKey(doc, context, dependencies, id)}|${JSON.stringify([...found].sort())}`
+export function previewHintsKey(doc: SigilDoc, context: string, dependencies: string, id: string | undefined, found: string[], progress = ''): string {
+  return `${previewKey(doc, context, dependencies, id)}|${JSON.stringify([...found].sort())}|${progress}`
 }
 
 export class PreviewCache {

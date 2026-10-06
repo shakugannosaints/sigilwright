@@ -140,6 +140,7 @@ function recognize(edges: Edge[], tolerance: number): string[] | null {
 
 defineNamedSigil({
   id: 'named.gauss', nameKey: 'named.gauss', descKey: 'named.gauss.desc',
+  progress: { tier: 1, research: ['r.segment'] },
   hidden: true,
   flavorKey: 'flavor.named.gauss', difficulty: 3,
   bonusKey: 'named.gauss.bonus', bonus: [], detect: gaussOf,

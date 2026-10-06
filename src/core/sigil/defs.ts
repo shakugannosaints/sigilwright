@@ -119,12 +119,19 @@ export interface CurioReward {
   cut?: { layer: 'reforge' | 'ascend' | 'unity'; frac: number }
 }
 export interface CurioInfo {
-  /** Catalogue chapter grouping; this does not gate geometric discovery. */
+  /** Catalogue chapter, also the minimum progression tier for new discoveries. */
   tier: number
   reward: CurioReward
 }
+/** Acceptance licence, independent of the strokes used to construct a figure. */
+export interface NamedProgress {
+  tier: number
+  research?: readonly string[]
+}
 export interface NamedSigilDef {
   id: string
+  /** Geometry can match earlier; recording and rewards require this progress. */
+  progress: NamedProgress
   /** Secret discoveries have no card, count or near-miss hint before completion. */
   hidden?: boolean
   /** Minor named figure: constant-size reward, listed apart, no near-miss hint. */

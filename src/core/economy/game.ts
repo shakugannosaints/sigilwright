@@ -5,6 +5,7 @@ import { R } from '../registry'
 import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
 import { analyze, recognizeNamed } from '../sigil/analyze'
+import { namedProgressReady } from '../sigil/named-visibility'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import { EconomicSigils, type ProductionShape } from '../sigil/economy'
@@ -1480,6 +1481,10 @@ export class Game {
   leyOpen(): boolean {
     return R.stats.has('ley.lines') && this.state.ward >= 5 && this.hasResearch('r.ley')
   }
+  leyNamedReady(id: string): boolean {
+    const n = R.leyNamed.get(id)
+    return !!n && this.leyOpen() && this.state.ward >= (n.minor?.tier ?? 5)
+  }
   /** Slot-using facilities are ley points; active generator sigils receive the multiplier. */
   leyPoints(): LeyPoint[] {
     const nodes = this.state.blueprint.nodes.filter(n => R.nodes.get(n.type)?.usesSlot)
@@ -1499,7 +1504,7 @@ export class Game {
     const a = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
     this._ley = a
     // Mark first, then reward: a curio reward reads the flow (which reads this analysis) and may invalidate the cache.
-    const fresh = a.named.filter(id => !this.state.flags[`ley.${id}`])
+    const fresh = a.named.filter(id => !this.state.flags[`ley.${id}`] && this.leyNamedReady(id))
     for (const id of fresh) this.state.flags[`ley.${id}`] = 1
     for (const id of fresh) {
       const m = R.leyNamed.get(id)?.minor
@@ -2210,6 +2215,17 @@ export class Game {
       .map(t => t.id)
   }
 
+  /** Eligibility to record a new figure; previously earned discoveries stay earned. */
+  namedReady(id: string): boolean {
+    const n = R.named.get(id)
+    return !!n && namedProgressReady(n.progress, this.state.ward, r => this.hasResearch(r))
+  }
+
+  /** Only hint consumers need this key; geometric caches remain progression-independent. */
+  namedProgressKey(): string {
+    return R.named.all().filter(n => this.namedReady(n.id)).map(n => n.id).join(',')
+  }
+
   /**
    * Called with live studio analyses: explore rules present in the design are discovered
    * (active at once), hand-made constructions teach techniques, named figures are recorded.
@@ -2238,7 +2254,7 @@ export class Game {
       if (!learned) break
     }
     for (const n of a.named) {
-      if (this.state.named[n.id]) continue
+      if (this.state.named[n.id] || !this.namedReady(n.id)) continue
       this.state.named[n.id] = Date.now()
       found.named.push(n.id)
       const m = R.named.get(n.id)?.minor

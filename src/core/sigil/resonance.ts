@@ -26,6 +26,7 @@ export interface ResonanceHint {
 
 export interface ResonanceOptions {
   namedFound?: (id: string) => boolean
+  namedReady?: (id: string) => boolean
   max?: number
   steps?: number
 }
@@ -40,9 +41,9 @@ export function findResonance(doc: SigilDoc, ctx: AnalyzeContext, strict: SigilA
 /** Each yield precedes a full pass, allowing background consumers to discard old work. */
 export function* resonanceSteps(doc: SigilDoc, ctx: AnalyzeContext, strict: SigilAnalysis, opts: ResonanceOptions = {}): Generator<void, ResonanceHint[]> {
   if (strict.shapesActive === 0) return []
-  // Hidden/minor/already-found figures cannot produce a hint. In a dense
+  // Hidden/minor/locked/already-found figures cannot produce a hint. In a dense
   // drawing, fully recognizing them can cost far more than the useful pass.
-  const namedFilter = (id: string) => { const def = R.named.get(id); return !def?.minor && !def?.hidden && !opts.namedFound?.(id) }
+  const namedFilter = (id: string) => { const def = R.named.get(id); return !def?.minor && !def?.hidden && !opts.namedFound?.(id) && (opts.namedReady?.(id) ?? true) }
   yield
   const loose = analyze(doc, ctx, { tol: RESONANCE_TOL, namedFilter })
   const strictUnknown = new Set(strict.unknown)
@@ -54,7 +55,7 @@ export function* resonanceSteps(doc: SigilDoc, ctx: AnalyzeContext, strict: Sigi
     if (line) found.push({ kind: 'rule', id, shapes: line.highlight.filter(s => s !== 'ward'), deviation: RESONANCE_TOL })
   }
   for (const n of loose.named) {
-    if (strictNamed.has(n.id) || opts.namedFound?.(n.id) || R.named.get(n.id)?.minor || R.named.get(n.id)?.hidden) continue
+    if (strictNamed.has(n.id) || !namedFilter(n.id)) continue
     found.push({ kind: 'named', id: n.id, shapes: n.highlight, deviation: RESONANCE_TOL })
   }
   const max = opts.max ?? 2

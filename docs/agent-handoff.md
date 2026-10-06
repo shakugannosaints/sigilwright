@@ -1,6 +1,6 @@
 # 技术交接
 
-- 图谱“尘封”是谜面的工具提示门槛，`CurioInfo.tier` 只用于分组；几何合格即可提前发现，不能拿 `namedToolsReady` 给 `Game.notice` 增加解锁限制。发现、提示和奖励只记一次。拾遗的升级即时奖励与 `applyCurioFloors` 共用升级 `visible` 条件，未开放时仅保留由已发现图案推导出的保底，开放后或重置后应用；涌流／预支仍按首次发现时当前产出／所得计算，零额不补发。存档不新增奖励队列，也不撤销旧档已经获得的等级。黄金数列官方样例最小三角形半径须大于实际精度下限 0.02，不能只用绕过下限的分析测试验证示例。回归见 `tests/named-early-discovery.test.ts`，结论见 [提前发现验收](reviews/2026-10-07/named-early-discovery/README.md)。
+- 图谱采用进度锁与几何验收分离的机制：全部 `NamedSigilDef.progress` 明确声明章节和研究门槛，`minor.tier` 同时表示所属章节。`Game.namedReady` / `namedProgressReady` 是新发现、谜面、工坊显示与近似提示的共用判据，不能由示例所用工具、当前图元名称或阵核所有者推导门槛。`analyze` / `recognizeNamed` 保留原始几何匹配，提前拼出不写发现、不发奖励也不消耗首次机会，达标后重新打开原图或当前工坊进度变化即可验收。线段、直接及混合构图在达标后共用轮廓判定；地脉发现另外要求 `leyNamedReady`。图录认可须在读出缓存匹配后按当前 `namedReady`／已拥有发现过滤，不能缓存进度接受结果，避免手拼室利绕过等腰研究。旧档已有发现与权益保留，不重发。研究变化未必改变几何键，因此提示缓存和 Worker 快照必须纳入独立 `namedProgressKey`，Studio 发现 effect 也依赖它，禁止把图谱门槛塞入几何缓存。拾遗即时升级与 `applyCurioFloors` 继续检查升级 `visible`，保底在升级开放或重置后应用；一次性涌流／预支仍按首次有效发现时的当前值计算，零额不补发。存档不新增奖励队列。黄金数列示例最小成员须超过真实精度下限 0.02。回归见 `tests/named-progress.test.ts`、`tests/curios.test.ts`，结论见 [进度锁验收](reviews/2026-10-07/named-early-discovery/README.md)。
 
 - 完整轮廓实体接入探索、阵核和几何消费者，几何身份不再由绘制工具名称决定；生产许可保留现有间隙门槛，完整重合只结算一个轮廓／元素通道。当前全部阵律、36 个绘图拾遗及 9 个具名阵的绘制方式对照见 [几何一致性验收](reviews/2026-10-07/geometry-parity/README.md)，底层接口与缓存约束见本文末段。
 
