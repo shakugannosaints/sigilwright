@@ -1,14 +1,34 @@
 import { SIGIL_APPEARANCE as A } from './appearance'
-import { compose, IDENTITY, intersectsTile, junctionPaths, tileLayout, type PaintDefinition, type PaintPath, type PaintTile, type TileRequest, type TileResponse, type Transform } from './tile-plan'
+import { compose, IDENTITY, intersectsTile, junctionPaths, tileLayout, type PaintDefinition, type PaintPlan, type PaintTile, type TileMessage, type TileRequest, type TileResponse, type Transform } from './tile-plan'
 
-const host = self as unknown as { onmessage: ((e: MessageEvent<TileRequest | { kind: 'cancel'; id: number }>) => void) | null; postMessage: (m: TileResponse) => void }
-let latest = 0, pending: TileRequest | undefined, running = false
+const host = self as unknown as { onmessage: ((e: MessageEvent<TileMessage>) => void) | null; postMessage: (m: TileResponse) => void }
+interface Scene { id: number; plan: PaintPlan; definitions: Map<string, PaintDefinition>; paths?: Map<string, Path2D> }
+interface Job { request: TileRequest; scene: Scene }
+let latest = 0, pending: Job | undefined, running = false, resident: Scene | undefined
+let previousPaths = new Map<string, Path2D>()
 const yieldTask = () => new Promise<void>(resolve => setTimeout(resolve, 0))
 const fadeStops = [[0, 1], [.25, .8], [.5, .45], [.75, .15], [1, 0]] as const
 
 host.onmessage = ({ data }) => {
   latest = data.id
-  pending = data.kind === 'render' ? data : undefined
+  pending = undefined
+  if (data.kind === 'render') {
+    if (data.plan) {
+      const reusable = new Map<string, Path2D>()
+      for (const d of data.plan.definitions) for (const p of d.paths) {
+        const old = previousPaths.get(p.d)
+        if (old) reusable.set(p.d, old)
+      }
+      // Drop unused strings even if this upload is cancelled before painting.
+      // Never mutate the map still held by an in-flight scene.
+      previousPaths = reusable
+      resident = { id: data.sceneId, plan: data.plan, definitions: new Map(data.plan.definitions.map(d => [d.key, d])) }
+    }
+    if (!resident || resident.id !== data.sceneId) {
+      host.postMessage({ kind: 'error', id: data.id, message: 'Missing drawing scene' }); return
+    }
+    pending = { request: data, scene: resident }
+  }
   if (!running) void drain()
 }
 
@@ -17,19 +37,31 @@ async function drain() {
   while (pending) {
     const job = pending; pending = undefined
     try { await render(job) } catch (error) {
-      if (latest === job.id) host.postMessage({ kind: 'error', id: job.id, message: String(error) })
+      if (latest === job.request.id) host.postMessage({ kind: 'error', id: job.request.id, message: String(error) })
     }
   }
   running = false
 }
 
-async function render(job: TileRequest) {
+async function render({ request: job, scene }: Job) {
   const began = performance.now(), layout = tileLayout(job.view)
-  const defs = new Map(job.plan.definitions.map(d => [d.key, d]))
-  const paths = new Map<PaintPath, Path2D>()
-  for (const d of job.plan.definitions) for (const p of d.paths) paths.set(p, new Path2D(p.d))
-  const junctions = job.plan.junctions ? junctionPaths(job.plan.junctions, job.view).map(d => new Path2D(d)) : undefined
-  const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0 }
+  const defs = scene.definitions, plan = scene.plan
+  let compiledPaths = 0
+  if (!scene.paths) {
+    const paths = new Map<string, Path2D>()
+    for (const d of plan.definitions) for (const p of d.paths) {
+      if (paths.has(p.d)) continue
+      let path = previousPaths.get(p.d)
+      if (!path) { path = new Path2D(p.d); compiledPaths++ }
+      paths.set(p.d, path)
+    }
+    // A replacement retains only its own strings. An in-flight job owns its
+    // original scene until it observes cancellation; no scene history grows.
+    scene.paths = paths; previousPaths = paths
+  }
+  const paths = scene.paths
+  const junctions = plan.junctions ? junctionPaths(plan.junctions, job.view).map(d => new Path2D(d)) : undefined
+  const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0, compiledPaths }
   // Canvas supersampling occurs once, directly from the original paths. The
   // two-pixel gutter prevents neighbouring tile edges becoming visible seams.
   const ss = 2, gutter = 2 * ss
@@ -58,7 +90,7 @@ async function render(job: TileRequest) {
       if (stale()) return
       canvas.width = tile.pixelsW * ss + gutter * 2; canvas.height = tile.pixelsH * ss + gutter * 2
       // Stack frames are iterators, not expanded child lists: memory is O(depth).
-      const stack = [{ uses: job.plan.roots, i: 0, t: IDENTITY }]
+      const stack = [{ uses: plan.roots, i: 0, t: IDENTITY }]
       while (stack.length) {
         const f = stack[stack.length - 1]
         if (f.i >= f.uses.length) { stack.pop(); continue }
@@ -83,8 +115,8 @@ async function render(job: TileRequest) {
             for (const [at, color] of colors) g.addColorStop(at, color)
             ctx.strokeStyle = g
           }
-          if (path.fill) { ctx.fillStyle = path.fill; ctx.fill(paths.get(path)!) }
-          else ctx.stroke(paths.get(path)!)
+          if (path.fill) { ctx.fillStyle = path.fill; ctx.fill(paths.get(path.d)!) }
+          else ctx.stroke(paths.get(path.d)!)
           stats.paths++
           if (performance.now() - slice > 6) {
             await yieldTask(); slice = performance.now()

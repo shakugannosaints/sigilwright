@@ -1,0 +1,65 @@
+[
+  {
+    "path": "tests/economy-v5.test.ts",
+    "expected": "05d0655b5b187409579b7bf29763da2d0d2fbeb2",
+    "raw": "41db20191108bd3c3fb0117fa46836522dddd235",
+    "normalized": "05d0655b5b187409579b7bf29763da2d0d2fbeb2",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "tests/stars-ui.test.ts",
+    "expected": "5b2755c4e82c547257b56caba8be4c41afeb703d",
+    "raw": "e43b9c372a9cf34fa3fc4e9ac5d0586f4a77dcf6",
+    "normalized": "5b2755c4e82c547257b56caba8be4c41afeb703d",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "tests/sidebar-bonuses.test.ts",
+    "expected": "2c85add2def836f404ccd5b3c6faeaabeccf2290",
+    "raw": "38f93f2abf1e56a456f85fa0c6f7cfcfbd9a31e9",
+    "normalized": "2c85add2def836f404ccd5b3c6faeaabeccf2290",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "tests/manual-economy-audit.test.ts",
+    "expected": "d2d5d50f7ba430140a3dc513035f363b58b596b5",
+    "raw": "f6f1d282c18656034d0cba70630ebdd3652a4836",
+    "normalized": "d2d5d50f7ba430140a3dc513035f363b58b596b5",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "src/core/economy/game.ts",
+    "expected": "e33b57e623d30cf9b0c238576057b4abf98e864b",
+    "raw": "a4d3f2512debdfa1d5aef89356f4bd5849f6bcc7",
+    "normalized": "e33b57e623d30cf9b0c238576057b4abf98e864b",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "src/content/economy/balance.ts",
+    "expected": "8e6ec0a71820ba3a72175bd0a317e3993e193a47",
+    "raw": "77d05e0911be210b447cda7a4b6864a39923816f",
+    "normalized": "8e6ec0a71820ba3a72175bd0a317e3993e193a47",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "src/ui/stars/Stars.tsx",
+    "expected": "145cfaaca507f5e9ead7b4346f03724f18d2ab57",
+    "raw": "b7c176133b10740b702d05b2e6f5b4d45453df49",
+    "normalized": "145cfaaca507f5e9ead7b4346f03724f18d2ab57",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "src/ui/studio/GlobalBonuses.tsx",
+    "expected": "b0be00ebbaf68208c0e3a99010b66adce94b9632",
+    "raw": "bba538befa8fe4ba3254eb7cf09a79e87d292f60",
+    "normalized": "b0be00ebbaf68208c0e3a99010b66adce94b9632",
+    "gitNormalizedEqual": true
+  },
+  {
+    "path": "tools/audits/manual-economy-model.ts",
+    "expected": "5c9b3661ffff8cc1456e33e21f4557dca2678679",
+    "raw": "c65d3429e46aba11c306c7341f371d61efef07ac",
+    "normalized": "5c9b3661ffff8cc1456e33e21f4557dca2678679",
+    "gitNormalizedEqual": true
+  }
+]

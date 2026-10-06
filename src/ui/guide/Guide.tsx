@@ -14,20 +14,22 @@ import { guideFact, hasGuideFact, onGuideFact } from './facts'
 import { stagePos, stagesCompleted } from '../../core/guide/stages'
 import { designP } from '../../core/economy/game'
 import { fmtMul, fmtRate } from '../../core/math/format'
+import { useGuideGeometry } from './useGuideGeometry'
 
 function useGuideCtx(view: string): GuideCtx {
   const doc = useStudio(s => s.doc)
   const selection = useStudio(s => s.selection)
+  const selfId = useStudio(s => s.designId)
+  const trial = useStudio(s => s.trial)
+  const geometry = useGuideGeometry(doc, selfId, trial, view)
   const studio = useMemo(() => {
-    const a = doc.shapes.length ? game.analyzeDoc(doc) : null
     return {
       shapes: doc.shapes.length,
-      hasCore: !!a && a.cores.length > 0,
-      hasCircum: !!a && a.cores.some(k => k.muls.some(m => m.rule === 'st.circum')),
+      ...geometry,
       triSelected: selection.some(id => doc.shapes.find(s => s.id === id)?.prim === 'tri'),
       selection: selection.length,
     }
-  }, [doc, selection])
+  }, [doc, selection, geometry])
   return { game, view, studio, fact: hasGuideFact }
 }
 

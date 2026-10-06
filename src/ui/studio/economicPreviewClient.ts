@@ -1,0 +1,90 @@
+import type { Game } from '../../core/economy/game'
+import type { SigilDoc } from '../../core/sigil/types'
+import { reportPerformance } from '../../core/performance'
+import { analysisSnapshot } from '../sigil/analysisSnapshot'
+import { economicPreview, economicVersion, type EconomicPreview } from '../sigil/economicPreview'
+import type { EconomicPreviewReply, EconomicPreviewRequest } from './economicPreviewEngine'
+
+export interface EconomicPreviewDesired { key: string; context: string; doc: SigilDoc; id?: string }
+interface Result { key: string; economy?: EconomicPreview; error?: boolean }
+
+/** One in-flight job and the latest draft, on a warm Worker for this Game/context. */
+export class EconomicPreviewClient {
+  private listeners = new Set<() => void>()
+  private revision = 0
+  private desired?: EconomicPreviewDesired
+  private result?: Result
+  private worker?: Worker
+  private sentContext?: string
+  private job?: { seq: number; desired: EconomicPreviewDesired }
+  private seq = 0
+  private quiet = 0
+  private timer?: ReturnType<typeof setTimeout>
+  private watchdog?: ReturnType<typeof setTimeout>
+  constructor(private game: Game) {}
+
+  subscribe = (listener: () => void) => {
+    this.listeners.add(listener)
+    return () => {
+      this.listeners.delete(listener)
+      if (!this.listeners.size) { this.cancel(); this.desired = undefined }
+    }
+  }
+  snapshot = () => this.revision
+  private changed() { this.revision++; for (const listener of this.listeners) listener() }
+  current(key: string) { return this.result?.key === key ? this.result : undefined }
+
+  request(desired?: EconomicPreviewDesired) {
+    if (desired?.key === this.desired?.key) return
+    if (desired?.context !== this.desired?.context) this.cancel()
+    this.desired = desired; this.quiet = Date.now(); this.changed(); this.schedule()
+  }
+  private cancel() {
+    this.seq++; clearTimeout(this.timer); clearTimeout(this.watchdog)
+    this.timer = this.watchdog = undefined; this.job = undefined
+    this.worker?.terminate(); this.worker = undefined; this.sentContext = undefined
+  }
+  private schedule() {
+    clearTimeout(this.timer); this.timer = undefined
+    if (this.job || !this.listeners.size || !this.desired || this.current(this.desired.key)) return
+    this.timer = setTimeout(() => this.start(), Math.max(0, this.quiet + 80 - Date.now()))
+  }
+  private start() {
+    const desired = this.desired
+    if (this.job || !this.listeners.size || !desired || this.current(desired.key)
+      || desired.context !== economicVersion(this.game)) return
+    const seq = ++this.seq
+    this.job = { seq, desired }
+    const finish = (value: Omit<Result, 'key'>) => {
+      if (this.job?.seq !== seq) return
+      clearTimeout(this.watchdog); this.watchdog = undefined; this.job = undefined
+      if (this.desired?.key === desired.key && economicVersion(this.game) === desired.context) {
+        this.result = { ...value, key: desired.key }; this.changed()
+      }
+      this.schedule()
+    }
+    const fail = () => {
+      if (this.job?.seq !== seq) return
+      this.worker?.terminate(); this.worker = undefined; this.sentContext = undefined
+      finish({ error: true })
+    }
+    if (typeof Worker === 'undefined') {
+      try { finish({ economy: economicPreview(this.game, desired.doc, desired.id) }) } catch { fail() }
+      return
+    }
+    try {
+      this.worker ??= new Worker(new URL('./economy.worker.ts', import.meta.url), { type: 'module' })
+      this.worker.onmessage = ({ data }: MessageEvent<EconomicPreviewReply>) => {
+        if (data.seq !== seq || this.job?.seq !== seq) return
+        if (typeof data.performanceMs === 'number') reportPerformance('solve', data.performanceMs)
+        else if (data.error) fail()
+        else finish({ economy: data.economy })
+      }
+      this.worker.onerror = fail
+      this.watchdog = setTimeout(fail, 30000)
+      const request: EconomicPreviewRequest = { seq, doc: desired.doc, id: desired.id }
+      if (this.sentContext !== desired.context) request.snapshot = analysisSnapshot(this.game)
+      this.worker.postMessage(request); this.sentContext = desired.context
+    } catch { fail() }
+  }
+}

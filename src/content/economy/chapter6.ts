@@ -72,19 +72,23 @@ GOAL_HANDLERS.set('album', {
   act: (g, goal) => goal.kind === 'album' && enshrine(g, goalDesign(g, goal.id, goal.slot, goal.stage), goal.slot, goal.stage),
 })
 
-const readyReviewCache = new WeakMap<Game, { key: string; ready: boolean }>()
+const readyReviewCache = new WeakMap<Game, { state: Game['state']; key: string; ready: boolean }>()
 Game.readyGoalChecks.push(g => {
   if (!albumOpen(g)) return false
   const slots = Array.from({ length: Math.min(7, albumSlotsOpen(g)) }, (_, slot) => ({ slot, stage: albumNextStage(g, slot) }))
     .filter(x => !g.state.flags[`album.${x.slot}.${x.stage}`])
   if (!slots.length) return false
-  const ctx = g.ctx(), key = JSON.stringify([g.designsKey(), slots, g.state.album.map(e => [e.did, e.slot, e.stage, e.sig]), ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, ctx.ins,
-    g.state.rules, g.stats.get('sub.eff'), g.stats.get('sub.depth'), slots.map(x => g.canAfford(albumCommission(g, x.slot, x.stage))),
-    g.stats.modifiers().filter(m => m.stat.startsWith('tune.'))])
+  const key = JSON.stringify([g.designsKey(), g.geometryContextKey(), slots,
+    g.state.album.map(e => [e.did, e.slot, e.stage, e.P, e.doc]),
+    // Automatic review may select an already-earned final grade even when the
+    // next unrecognized grade is free, so its payable threshold must invalidate too.
+    slots.map(x => g.canAfford(albumCommission(g, x.slot, 3)))])
   const previous = readyReviewCache.get(g)
-  if (previous?.key === key) return previous.ready
+  if (previous?.state === g.state && previous.key === key) return previous.ready
   const ready = slots.some(x => Object.values(g.state.designs).some(d => albumCheck(g, d.id, x.slot)?.ok))
-  readyReviewCache.set(g, { key, ready }); return ready
+  if (key.length <= 500_000) readyReviewCache.set(g, { state: g.state, key, ready })
+  else readyReviewCache.delete(g)
+  return ready
 })
 
 /** Style signature: the three structure rules that lift the design's output the most. */
@@ -186,30 +190,111 @@ export function albumCommission(g: Game, slot: number, stage = 3): Record<string
   return Object.fromEntries(Object.entries(BAL.v9.commissions[slot] ?? {}).map(([id, n]) => [id, new Decimal(n)]))
 }
 
+interface AlbumGeometry {
+  P: number
+  kind: SigilAnalysis['kind']
+  sig: string[]
+  named: string[]
+  methodShares: number[]
+}
+// Keep small derived facts, not complete mutable analyses or payment / recognition results.
+// The saved analysis key includes the root revision, reachable children and geometry context.
+const albumGeometryCache = new WeakMap<Game, { state: Game['state']; bytes: number;
+  entries: Map<string, { key: string; geometry: AlbumGeometry; bytes: number }> }>()
+function albumGeometry(g: Game, did: string): AlbumGeometry | undefined {
+  const d = g.state.designs[did], key = g.savedAnalysisKey(did)
+  if (!d || key === undefined) return
+  let cache = albumGeometryCache.get(g)
+  if (!cache || cache.state !== g.state) {
+    cache = { state: g.state, bytes: 0, entries: new Map() }; albumGeometryCache.set(g, cache)
+  }
+  const old = cache.entries.get(did)
+  if (old?.key === key) {
+    cache.entries.delete(did); cache.entries.set(did, old)
+    return old.geometry
+  }
+  const a = g.analysisFor(did)
+  if (!a) return
+  const geometry: AlbumGeometry = { P: designP(a), kind: a.kind, sig: albumSignature(a), named: a.named.map(n => n.id),
+    methodShares: GRADUATION_TASKS.map(task => albumMethodShare(a, task.rules)) }
+  if (old) { cache.entries.delete(did); cache.bytes -= old.bytes }
+  const bytes = 2 * (key.length + JSON.stringify(geometry).length)
+  if (bytes <= 1_000_000) {
+    cache.entries.set(did, { key, geometry, bytes }); cache.bytes += bytes
+    while (cache.entries.size > 256 || cache.bytes > 1_000_000) {
+      const first = cache.entries.keys().next().value!
+      cache.bytes -= cache.entries.get(first)!.bytes; cache.entries.delete(first)
+    }
+  }
+  return geometry
+}
+
+interface AlbumIdentities {
+  state: Game['state']
+  library: Game['state']['designs']
+  version: string
+  snapshots: string
+  saved: Map<string, string>
+  recognized: string[]
+  shared: boolean
+}
+// One intern pool per library / frozen snapshot version. Tokens from distinct pools
+// must never be compared. Discard the large content strings after building this index.
+const albumIdentityCache = new WeakMap<Game, AlbumIdentities>()
+function albumClashes(g: Game, did: string, others: AlbumEntry[]): AlbumEntry[] {
+  if (!others.length) return []
+  const version = g.designsKey(), snapshots = JSON.stringify(g.state.album.map(e => e.doc))
+  let cached = albumIdentityCache.get(g)
+  if (!cached || cached.state !== g.state || cached.library !== g.state.designs || cached.version !== version || cached.snapshots !== snapshots) {
+    const docs = { ...g.state.designs } as Record<string, { doc: SigilDoc }>
+    // Public documents may contain negative / noncanonical references. Keep the old
+    // candidate-alias semantics there; valid saved IDs use the shared pool below.
+    const shared = Object.keys(docs).every(id => /^d(?:0|[1-9]\d*)$/.test(id) && Number.isSafeInteger(Number(id.slice(1))))
+      && [...Object.values(docs), ...g.state.album].every(d => d.doc.shapes.every(s => s.prim !== 'sub' || s.p.did >= 0))
+    const saved = new Map<string, string>(), recognized: string[] = []
+    if (shared) {
+      g.state.album.forEach((entry, i) => { docs[`d${-2 - i}`] = { doc: entry.doc } })
+      const ids = designIdentities(docs)
+      for (const id of Object.keys(g.state.designs)) saved.set(id, ids.identity(Number(id.slice(1))))
+      g.state.album.forEach((_, i) => recognized.push(ids.identity(-2 - i)))
+    }
+    cached = { state: g.state, library: g.state.designs, version, snapshots, saved, recognized, shared }
+    // Oversized libraries still receive the full exact comparison, without retaining
+    // an unbounded secondary index. This limit never excludes a candidate.
+    if (saved.size <= 4096 && snapshots.length + version.length <= 500_000) albumIdentityCache.set(g, cached)
+    else albumIdentityCache.delete(g)
+  }
+  if (cached.shared) {
+    const identity = cached.saved.get(did)
+    return others.filter(e => e.did === did || cached.recognized[g.state.album.indexOf(e)] === identity)
+  }
+  const ids = designIdentities({ ...g.state.designs, 'd-1': { doc: g.state.designs[did].doc },
+    ...Object.fromEntries(others.map((e, i) => [`d${-2 - i}`, { doc: e.doc }])) })
+  const identity = ids.identity(-1)
+  return others.filter((e, i) => e.did === did || ids.identity(-2 - i) === identity)
+}
+
 export function albumCheck(g: Game, did: string, requestedSlot?: number, requestedStage?: number): AlbumCheck | null {
   const d = g.state.designs[did]
   if (!d) return null
-  const a = g.analysisFor(did)
+  const a = albumGeometry(g, did)
   if (!a) return null
-  const P = designP(a)
-  const sig = albumSignature(a)
+  const P = a.P
+  const sig = [...a.sig]
   const slot = requestedSlot ?? g.state.album.find(e => e.did === did && e.slot !== undefined)?.slot ??
     Array.from({ length: C6.album.slots }, (_, i) => i).find(i => !albumSlot(g.state.album, i)) ?? C6.album.slots
   const replaces = albumSlot(g.state.album, slot)
   const legacy = g.state.album.find(e => e.did === did && e.slot === undefined)
   const others = g.state.album.filter(e => e !== replaces && e !== legacy)
   const task = GRADUATION_TASKS[slot]
-  const methodShare = task ? albumMethodShare(a, task.rules) : 0
+  const methodShare = task ? a.methodShares[slot] : 0
   const earned = task ? [3, 2, 1].find(stage => P >= albumThreshold(slot, stage)
     && methodShare + 1e-10 >= C6.album.stageShares[stage - 1]
-    && !(stage === 3 && 'named' in task && !a.named.some(n => n.id === task.named))) ?? 1 : 3
+    && !(stage === 3 && 'named' in task && !a.named.includes(task.named))) ?? 1 : 3
   const stage = requestedStage !== undefined ? Math.max(1, Math.min(3, requestedStage)) : Math.max(albumNextStage(g, slot), earned)
   const need = albumThreshold(slot, stage)
   // Compare resolved content, including equivalent child aliases; shape IDs and names are irrelevant.
-  const ids = designIdentities({ ...g.state.designs, 'd-1': { doc: d.doc },
-    ...Object.fromEntries(others.map((e, i) => [`d${-2 - i}`, { doc: e.doc }])) })
-  const identity = ids.identity(-1)
-  const clash = others.filter((e, i) => e.did === did || ids.identity(-2 - i) === identity)
+  const clash = albumClashes(g, did, others)
   const reqs: AlbumCheck['reqs'] = [
     { key: 'album.req.generator', params: {}, ok: a.kind === 'generator' },
     { key: 'album.req.P', params: { n: Math.ceil(need) }, ok: P >= need },
@@ -220,10 +305,10 @@ export function albumCheck(g: Game, did: string, requestedSlot?: number, request
     const share = C6.album.stageShares[stage - 1]
     reqs.splice(2, 0, { key: 'album.req.method', params: { method: `album.task.${task.id}`, n: Math.round(share * 100) }, ok: methodShare + 1e-10 >= share })
   }
-  if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: a.named.some(n => n.id === task.named) })
+  if (task && 'named' in task && stage === 3) reqs.push({ key: 'album.req.named', params: { name: R.named.get(task.named)?.nameKey ?? task.named }, ok: a.named.includes(task.named) })
   if (replaces && stage <= (replaces.stage ?? 3)) reqs.push({ key: 'album.req.better', params: { n: Math.ceil(replaces.P) }, ok: P > replaces.P })
   const geometryOk = reqs.every(r => r.ok), cost = albumCommission(g, slot, stage)
-  return { ok: geometryOk && g.canAfford(cost), geometryOk, cost, P, need, sig, named: a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id), clash, replaces, slot, methodShare, stage, reqs }
+  return { ok: geometryOk && g.canAfford(cost), geometryOk, cost, P, need, sig, named: a.named.filter(id => !R.named.get(id)?.minor), clash, replaces, slot, methodShare, stage, reqs }
 }
 
 export function enshrine(g: Game, did: string, slot?: number, stage?: number): boolean {

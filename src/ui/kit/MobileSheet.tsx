@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react'
 import { create } from 'zustand'
 import { useDevice } from './device'
 import { sfx } from '../audio/sfx'
+import { DisplayActivity } from './DisplayActivity'
 
 /**
  * Side panels on phones: a bottom drawer that rests as a one-line summary bar and opens to most of the
@@ -61,7 +62,9 @@ export function MobileSheet({ id, peek, children, tabs, className = '' }: {
         ))}
       </div>
       <div className="m-sheet-body">
-        {list.map(tb => <div key={tb.id} className="m-sheet-page" hidden={active?.id !== tb.id}>{tb.content}</div>)}
+        {list.map(tb => <div key={tb.id} className="m-sheet-page" hidden={active?.id !== tb.id}>
+          <DisplayActivity active={active?.id === tb.id}>{tb.content}</DisplayActivity>
+        </div>)}
       </div>
     </div>
   )

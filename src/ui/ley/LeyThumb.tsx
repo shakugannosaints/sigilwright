@@ -18,7 +18,7 @@ export const LeyThumbDef = memo(function LeyThumbDef({ id, doc, version, size }:
   return (
     <g id={id} data-ley-thumb="cached">
       <svg width={SIZE} height={SIZE} viewBox={`0 0 ${size} ${size}`} overflow="hidden">
-        <SigilThumb key={version} doc={doc} size={size} ward={false} />
+        <SigilThumb doc={doc} size={size} ward={false} drawingVersion={version} />
       </svg>
     </g>
   )

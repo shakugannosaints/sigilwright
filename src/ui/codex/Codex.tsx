@@ -4,7 +4,7 @@ import { openSheet } from '../kit/MobileSheet'
 import { isMobile } from '../kit/device'
 import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
@@ -25,7 +25,7 @@ import { useStudio } from '../studio/studioStore'
 import { divisionLabel } from '../../content/drafting'
 import { curioRewardText, namedBonusText } from '../curio'
 import { namedToolsReady, visibleNamed } from '../../core/sigil/named-visibility'
-import { costRows, togglePin } from '../../core/economy/pin'
+import { costBalanceRows, togglePin } from '../../core/economy/pin'
 import { CALCULATION_TERMS, calculationText } from '../kit/calculations'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
@@ -48,7 +48,7 @@ function Cost({ cost }: { cost: Record<string, number | { toString(): string }> 
 /** Held / needed / missing, one row per resource. */
 function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
   const nf = useUI(s => s.settings.numberFormat)
-  const rows = costRows(game, cost)
+  const rows = costBalanceRows(game, cost)
   return (
     <div className="cx-costs">
       <div className="cx-costs-row head"><span /><span>{t('codex.cost.have')}</span><span>{t('codex.cost.need')}</span><span>{t('codex.cost.gap')}</span></div>
@@ -69,12 +69,20 @@ const levelsOf = (r: ResearchDef) => r.levels ?? 1
 const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && r.branch === 'deepen' && r.gateRule === rule)
 
 function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
-  const all = R.research.all().filter(r => r.branch === branch && !r.retired)
+  const definitions = R.research.all()
+  // Geometry is fixed content; affordability, visibility and selection stay live below.
+  const layoutKey = JSON.stringify(definitions.filter(r => r.branch === branch && !r.retired).map(r => [r.id, r.col, r.row, r.requires]))
+  const { all, cols, rows, positions, links } = useMemo(() => {
+    const all = definitions.filter(r => r.branch === branch && !r.retired)
+    const positions = new Map(all.map(r => [r.id, { x: r.col * (CW + GX), y: r.row * (CH + GY) }]))
+    const links = all.flatMap(r => r.requires.filter(q => positions.has(q)).map(q => {
+      const a = positions.get(q)!, b = positions.get(r.id)!
+      const x1 = a.x + CW, y1 = a.y + CH / 2, x2 = b.x, y2 = b.y + CH / 2, mx = (x1 + x2) / 2
+      return { key: `${q}-${r.id}`, prerequisite: q, d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}` }
+    }))
+    return { all, positions, links, cols: Math.max(...all.map(r => r.col)) + 1, rows: Math.max(...all.map(r => r.row)) + 1 }
+  }, [branch, layoutKey])
   if (!all.length) return null
-  const cols = Math.max(...all.map(r => r.col)) + 1
-  const rows = Math.max(...all.map(r => r.row)) + 1
-  const inBranch = new Set(all.map(r => r.id))
-  const pos = (id: string) => { const r = R.research.must(id); return { x: r.col * (CW + GX), y: r.row * (CH + GY) } }
   return (
     <section className="cx-branch" data-branch={branch}>
       <div className="cx-branch-head">
@@ -83,21 +91,16 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
       </div>
       <div className="cx-tree" style={{ width: cols * (CW + GX) - GX, height: rows * (CH + GY) - GY }}>
         <svg className="cx-links" width={cols * (CW + GX)} height={rows * (CH + GY)}>
-          {all.flatMap(r => r.requires.filter(q => inBranch.has(q)).map(q => {
-            const a = pos(q), b = pos(r.id)
-            const x1 = a.x + CW, y1 = a.y + CH / 2, x2 = b.x, y2 = b.y + CH / 2
-            const mx = (x1 + x2) / 2
-            return <path key={`${q}-${r.id}`} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} className={game.hasResearch(q) ? 'on' : ''} />
-          }))}
+          {links.map(link => <path key={link.key} d={link.d} className={game.hasResearch(link.prerequisite) ? 'on' : ''} />)}
         </svg>
         {all.map(r => {
-          const p = pos(r.id)
+          const p = positions.get(r.id)!
           const L = game.researchLevel(r.id)
           const max = levelsOf(r)
           const maxed = L >= max
           const visible = game.researchVisible(r.id)
           const ready = game.researchReady(r.id)
-          const cost = game.researchCost(r.id)
+          const cost = visible && !maxed ? game.researchCost(r.id) : {}
           const afford = ready && game.canAfford(cost)
           const cls = maxed ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
           const muted = onlyReady && !(visible && ready && !maxed)

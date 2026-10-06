@@ -54,6 +54,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
   const v = frame.view
   return <g data-nested-renderer={renderer} data-state={pending ? 'refining' : 'ready'}
     data-paint-ms={frame.stats.ms.toFixed(2)} data-paint-paths={frame.stats.paths} data-pixels={frame.stats.pixels}
+    data-compiled-paths={frame.stats.compiledPaths}
     transform={`translate(${-v.ox / v.ppu} ${v.oy / v.ppu}) scale(${1 / v.ppu} ${-1 / v.ppu})`} pointerEvents="none">
     {tiles}
   </g>

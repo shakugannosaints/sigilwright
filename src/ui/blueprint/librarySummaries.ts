@@ -1,6 +1,6 @@
 import type { Game } from '../../core/economy/game'
 import { libraryAnalysis, type LibraryAnalysis } from '../sigil/presentation'
-import { economicPreview } from '../sigil/economicPreview'
+import { savedEconomicPreview } from '../sigil/economicPreview'
 
 export interface SummaryRequest { id: string; key: string }
 export interface SummaryResult extends SummaryRequest { analysis: LibraryAnalysis }
@@ -34,7 +34,7 @@ export class LibrarySummaries {
 
 export function computeSummary(g: Game, request: SummaryRequest): SummaryResult {
   const doc = g.state.designs[request.id].doc, analysis = libraryAnalysis(g.analyzeDoc(doc, request.id))
-  const economy = economicPreview(g, doc, request.id)
+  const economy = savedEconomicPreview(g, request.id)
   if (economy) { analysis.economy = economy; if (economy.total !== '0') analysis.kind = 'generator' }
   return { ...request, analysis }
 }

@@ -22,6 +22,7 @@ import { setSfxVolume } from './audio/sfx'
 import { detectLowPower, installDeviceWatch, useDevice } from './kit/device'
 import * as runtime from './runtime'
 import { usePerformanceMonitor } from './performanceMonitor'
+import { DisplayActivity } from './kit/DisplayActivity'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -94,10 +95,12 @@ export function App() {
   const view = useUI(s => s.view)
   const gameNonce = useUI(s => s.gameNonce)
   const mobile = useDevice(d => d.mobile)
+  const modal = useUI(s => s.modal)
   return (
     <div className={`app-root view-${view}`}>
       {view !== 'title' && <TopBar />}
       <main className="app-main" key={`view-${gameNonce}`}>
+        <DisplayActivity active={!modal}>
         {view === 'title' && <Title />}
         {view === 'blueprint' && <Blueprint />}
         {view === 'studio' && <Studio />}
@@ -105,6 +108,7 @@ export function App() {
         {view === 'album' && <Album />}
         {view === 'codex' && <Codex />}
         {view === 'stars' && <Stars />}
+        </DisplayActivity>
       </main>
       {mobile && view !== 'title' && <BottomNav />}
       <Guide key={`guide-${gameNonce}`} />

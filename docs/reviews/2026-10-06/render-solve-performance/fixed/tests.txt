@@ -1,0 +1,435 @@
+
+> sigilwright@1.1.1 test D:\games\sigilwright
+> vitest run "--maxWorkers=4" "--reporter=default" "--reporter=json" "--outputFile=F:/temp/codex/sigilwright-ui-fixes-20261006/final-tests.json"
+
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+ ❯ tests/economy-v5.test.ts (24 tests | 1 failed) 165ms
+   ❯ smooth Decimal subarray transfer (8)
+     ✓ preserves monotonic upgrades and the logarithmic baseline at 100 2ms
+     ✓ preserves monotonic upgrades and the logarithmic baseline at 100.0001 1ms
+     ✓ preserves monotonic upgrades and the logarithmic baseline at 101 0ms
+     ✓ preserves monotonic upgrades and the logarithmic baseline at 1e20 0ms
+     ✓ preserves monotonic upgrades and the logarithmic baseline at 1e1000000 0ms
+     ✓ preserves monotonic upgrades and the logarithmic baseline at ee1000 0ms
+     ✓ keeps the boundary continuous and its slope one 1ms
+     × unlocks by application and keeps full transfer in chapter V 118ms
+   ✓ actual lower-currency reset ledgers (15)
+     ✓ keeps higher payouts orders below actual lower production at the same progress (1e75) 3ms
+     ✓ keeps higher payouts orders below actual lower production at the same progress (1e110) 2ms
+     ✓ keeps higher payouts orders below actual lower production at the same progress (1e250) 1ms
+     ✓ keeps higher payouts orders below actual lower production at the same progress (1e1000000) 1ms
+     ✓ settles integer conversion boundaries exactly (1) 0ms
+     ✓ settles integer conversion boundaries exactly (2) 0ms
+     ✓ settles integer conversion boundaries exactly (4) 0ms
+     ✓ settles integer conversion boundaries exactly (50) 0ms
+     ✓ settles integer conversion boundaries exactly (1000) 0ms
+     ✓ keeps spent production, atomically settles both lower layers, and forbids a zero-time second payout 1ms
+     ✓ curio advances use existing rights and cannot recursively create fresh production 9ms
+     ✓ reserializes ledgers and restores old experimental rights without inventing wallet production 5ms
+     ✓ keeps a funded material research goal ready after its unity prerequisite 1ms
+     ✓ uses the same inverse and payout for a crown investment goal 2ms
+     ✓ wakes for the queued seal bill instead of the cheaper permanent-upgrade default 1ms
+   ✓ one-time graduation commissions (1)
+     ✓ recognizes free geometry first, charges one final bill, and preserves a paid commission on replacement 14ms
+ ❯ tests/stars-ui.test.ts (5 tests | 1 failed) 682ms
+   ❯ persistent star bulk action (5)
+     ✓ explains the late chart research prerequisite even when its full bill is affordable 64ms
+     × explains the inner crown tier gate with enough currency, then enables purchases at tier III 6ms
+     ✓ allows a single purchase after a partial chapter III bulk purchase and replenishment 42ms
+     ✓ shows the action when no stars are affordable, and enables it for the first prerequisite 32ms
+     ✓ retains the selected sky after leaving and returning, and resets it on save replacement 7ms
+ ❯ tests/sidebar-bonuses.test.ts (8 tests | 2 failed) 1099ms
+   ❯ editor contribution coverage (8)
+     ✓ shows parsing limits, retained precision and all owned modifier sources 152ms
+     ✓ includes future stars which change parsing rather than economic output 143ms
+     ✓ shows the real logarithmic resonance and its geometric base 62ms
+     ✓ uses geometry quality for an inscribed generator and nonzero amplifier quality 17ms
+     ✓ carries actual core and amplifier factors through the worker, matching settled outputs 10ms
+     × shows saved per-instance ley bonuses and slot eligibility without applying them to drafts 9ms
+     × matches the actual amplifier lens multiplier and throughput in the editor and blueprint 257ms
+     ✓ renders the blueprint capacity and saturated gauge despite a huge element scale 12ms
+ ❯ tests/manual-economy-audit.test.ts (30 tests | 1 failed) 5228ms
+   ❯ independent hand-designed economy audit (30)
+     ✓ keeps pre-reset paid investment and the last delivered mana configuration independently 631ms
+     ✓ recomputes the untouched checkpoint ward1 without the flow solver 4ms
+     ✓ recomputes the untouched checkpoint before-reforge without the flow solver 10ms
+     ✓ recomputes the untouched checkpoint before-ward2 without the flow solver 7ms
+     ✓ recomputes the untouched checkpoint ward2 without the flow solver 13ms
+     ✓ recomputes the untouched checkpoint before-ascend without the flow solver 111ms
+     ✓ recomputes the untouched checkpoint before-ward3 without the flow solver 14ms
+     ✓ recomputes the untouched checkpoint ward3 without the flow solver 14ms
+     ✓ recomputes the untouched checkpoint before-ward4 without the flow solver 53ms
+     ✓ recomputes the untouched checkpoint ward4 without the flow solver 41ms
+     ✓ recomputes the untouched checkpoint before-unify without the flow solver 36ms
+     ✓ recomputes the untouched checkpoint before-ward5 without the flow solver 38ms
+     ✓ recomputes the untouched checkpoint ward5 without the flow solver 33ms
+     ✓ recomputes the untouched checkpoint before-ward6 without the flow solver 40ms
+     ✓ recomputes the untouched checkpoint ward6-entry without the flow solver 35ms
+     ✓ recomputes the untouched checkpoint ward6 without the flow solver 52ms
+     ✓ recomputes the untouched checkpoint final without the flow solver 40ms
+     ✓ charges a single amplifier budget for the sum of ordinary and aether input 1ms
+     ✓ independently delivers merged sources with separate ports 0 14ms
+     ✓ independently delivers merged sources with separate ports 1 7ms
+     ✓ reuses fixed-benchmark imports within one evaluation and invalidates edited children 52ms
+     ✓ balances two prices by independent income times rather than comparing currencies 9ms
+     ✓ uses a circle count at the effective capacity peak, not an unbounded exponential 74ms
+     ✓ includes time-sharing the complete amplifier budget when two resources compete 1417ms
+     ✓ can devote every slot to aether once the insight stock covers the target 457ms
+     × checks seven distinct hand-built methods, including actual triple intersections 308ms
+     ✓ uses existing physical facilities without injecting free routing supports 40ms
+     ✓ ranks and predicts chains with the actually installed ley and lens 0 832ms
+     ✓ ranks and predicts chains with the actually installed ley and lens 1 835ms
+     ✓ preserves the actual simulation chapter VI entry instead of the UI seed 5ms
+ ✓ tests/balance.test.ts (1 test) 9905ms
+   ✓ pacing simulator (1)
+     ✓ the first reforge funds earned growth and the next cycle improves actual production 9903ms
+ ✓ tests/bignum.test.ts (8 tests) 5184ms
+   ✓ economy past the plain-number range (4)
+     ✓ flows, ticks, purchases, reforge and saves stay exact at ~1e1000 2146ms
+     ✓ runs past a hundred thousand digits 2508ms
+ ✓ tests/interstice-search-equivalence.test.ts (7 tests) 20834ms
+   ✓ matches complete-boundary identity, vertices and ownership on the dense player geometry 20828ms
+stdout | tests/preview.test.mjs > allows source requests through the supported preview host localhost
+17:24:56 [vite] (client) [optimizer] scanning dependencies...
+
+stdout | tests/preview.test.mjs > allows source requests through the supported preview host preview.manus-asia.computer
+17:24:58 [vite] (client) [optimizer] bundling dependencies...
+
+ ✓ tests/preview.test.mjs (9 tests) 3320ms
+   ✓ allows source requests through the supported preview host localhost 1878ms
+   ✓ allows source requests through the supported preview host preview.manuspre.computer 358ms
+   ✓ allows source requests through the supported preview host preview.manus-asia.computer 697ms
+ ✓ tests/dense-editor.test.ts (2 tests) 3219ms
+   ✓ dense editor diagnostics (2)
+     ✓ merges repeated ink before scoring and shares each junction once in its highlight overlay 3201ms
+ ✓ tests/simulator-growth-search.test.ts (26 tests) 24890ms
+   ✓ goal-directed growth search (26)
+     ✓ writes the winning inscription even when the resumed main geometry is unchanged 2042ms
+     ✓ compares the insight source in time-shared funding instead of forcing the mana source 1589ms
+     ✓ finds legal serial delivery at before-ward3 588ms
+     ✓ finds legal serial delivery at before-ward4 572ms
+     ✓ finds legal serial delivery at before-unify 1775ms
+     ✓ finds legal serial delivery at before-ward5 2346ms
+     ✓ finds legal serial delivery at before-ward6 5864ms
+     ✓ finds legal serial delivery at ward6-entry 1826ms
+     ✓ finds the audited aether chain instead of adding an idle generator to every slot 789ms
+     ✓ earns the chapter V ley capability with three real generators before optimizing throughput 757ms
+     ✓ includes fused thunder and dust when selecting a source for paid investment recovery 884ms
+     ✓ stores aether without counting its large balance as mana output 564ms
+     ✓ uses every available slot for aether when the ordinary goal is already funded 1521ms
+     ✓ claims funded work stages before resetting and does not protect an already paid reward 2356ms
+     ✓ keeps delivery and purchases on the same decision clock at different tick sizes 407ms
+ ✓ tests/simulator-search.test.ts (11 tests) 2159ms
+   ✓ extreme strategy audit (11)
+     ✓ can trade mana throughput for the unfinished portfolio research bottleneck 394ms
+     ✓ changes familiar policy only at the same decision boundaries in coarse and fine simulations 933ms
+ ✓ tests/performance.test.ts (15 tests) 1631ms
+   ✓ ordered streaming junction clusters (2)
+     ✓ matches the linear reference including centroid drift and first-match ties 660ms
+   ✓ background preview contract (1)
+     ✓ transfers points exactly and preserves ordinary / trial scoring without save writes 332ms
+ ✓ tests/simulator-disk-geometry.test.ts (6 tests) 1919ms
+   ✓ shared pure-geometry cache (6)
+     ✓ reuses a cold disk result and fully rescans damaged or changed facts 1553ms
+ ✓ tests/economy-v3-supply.test.ts (8 tests) 1321ms
+   ✓ goal-directed supply configurations (8)
+     ✓ finishes a thousand huge-number goals in one accelerated year without capping funds 1097ms
+ ✓ tests/economy-v6.test.ts (8 tests) 986ms
+   ✓ v5 earned-right preservation (4)
+     ✓ keeps the saved delivery and wallets at work6 and migrates idempotently 632ms
+ ✓ tests/speedrun.test.ts (16 tests) 1445ms
+   ✓ speedrun operations and persistence (16)
+     ✓ freezes the first real graduation time and continues logging later album changes 1103ms
+ ✓ tests/pure-detection-cache.test.ts (4 tests) 1070ms
+   ✓ bounded pure geometric detection caches (4)
+     ✓ matches cold curio detectors on every atlas sample and economic context 740ms
+ ✓ tests/economy-v3-preservation.test.ts (6 tests) 667ms
+ ✓ tests/r12.test.ts (4 tests) 700ms
+   ✓ R12 · element familiar (2)
+     ✓ a stardust star wakes 元灵, which buys element upgrades 506ms
+stdout | tests/chapter6.test.ts > chapter VI · concurrence and shared axis > bindu: a nested design at the centre draws on every concurrence
+bindu true 1 17.367289977600002 16.161599520000003 itri:undefined,itri:undefined,itri:undefined,itri:undefined,itri:undefined,itri:undefined,itri:undefined,itri:undefined,itri:undefined,sub:undefined 0.06000000000000076 13.78 56
+
+ ✓ tests/chapter6.test.ts (18 tests) 712ms
+   ✓ chapter VI · album (10)
+     ✓ accepts a real portfolio without maximum research or signature conflicts, then freezes certification 468ms
+ ✓ tests/economy-v8-balance.test.ts (5 tests) 497ms
+   ✓ economic baseline before amplifier redesign (5)
+     ✓ keeps geometric scores and existing amplifier laws while charts improve real bottlenecks 325ms
+ ✓ tests/economy-v2.test.ts (28 tests) 604ms
+ ✓ tests/studio-draft.test.ts (24 tests) 484ms
+ ✓ tests/cheats.test.ts (7 tests) 421ms
+ ✓ tests/pending-layout.test.ts (5 tests) 405ms
+ ✓ tests/core-geometry-relations.test.ts (23 tests) 341ms
+ ✓ tests/curios.test.ts (56 tests) 324ms
+ ✓ tests/rule-display.test.ts (8 tests) 442ms
+ ✓ tests/settled-recognition.test.ts (45 tests) 358ms
+ ✓ tests/sub-harmony.test.ts (4 tests) 327ms
+ ✓ tests/visibility-retention.test.ts (306 tests) 318ms
+ ✓ tests/rose-lead.test.ts (17 tests) 235ms
+ ✓ tests/background-saves.test.ts (14 tests) 258ms
+ ✓ tests/economy-v4.test.ts (10 tests) 246ms
+ ✓ tests/ley-snap.test.ts (10 tests) 245ms
+ ✓ tests/late-chart-pricing.test.ts (9 tests) 187ms
+ ✓ tests/progression-rebalance.test.ts (13 tests) 240ms
+ ✓ tests/prestige-investment.test.ts (3 tests) 13ms
+ ✓ tests/speedrun-runtime.test.ts (11 tests) 202ms
+ ✓ tests/symmetry-policy.test.ts (18 tests) 180ms
+ ✓ tests/geometric-facts.test.ts (16 tests) 170ms
+ ✓ tests/sub-matching-performance.test.ts (5 tests) 156ms
+ ✓ tests/work-recognitions.test.mjs (6 tests) 168ms
+ ✓ tests/simulator-retained-analysis.test.ts (1 test) 175ms
+ ✓ tests/album-cache.test.ts (10 tests) 145ms
+ ✓ tests/economy-v3-cost.test.ts (9 tests) 128ms
+ ✓ tests/growth-chain-projection.test.mjs (4 tests) 106ms
+ ✓ tests/economy-v3-granularity.test.ts (7 tests) 140ms
+ ✓ tests/chapter2.test.ts (16 tests) 127ms
+ ✓ tests/chapter5.test.ts (16 tests) 116ms
+ ✓ tests/unity-gain.test.ts (24 tests) 120ms
+ ✓ tests/studio-shortcuts.test.ts (7 tests) 108ms
+ ✓ tests/save-slots.test.ts (13 tests) 104ms
+ ✓ tests/gauss.test.ts (9 tests) 91ms
+ ✓ tests/familiars.test.ts (24 tests) 112ms
+ ✓ tests/star_variants.test.ts (10 tests) 88ms
+stdout | tests/interstice-index.test.ts > exact numeric interstice index > preserves every polygon and its order in 12-copy dense geometry
+{"copies":12,"tol":0.00001,"points":14328,"polygons":2058,"numericMs":3277.093200000001,"originalMs":11066.5701}
+{"copies":12,"tol":0.002,"points":10578,"polygons":3909,"numericMs":3247.6263,"originalMs":10657.755100000002}
+
+ ✓ tests/scribe.test.ts (16 tests) 109ms
+ ✓ tests/interstice-index.test.ts (9 tests) 38518ms
+   ✓ exact numeric interstice index (9)
+     ✓ does not share mutable results or reuse stale hand-edited features 612ms
+     ✓ preserves every polygon and its order in 4-copy dense geometry 854ms
+     ✓ preserves every polygon and its order in 8-copy dense geometry 7973ms
+     ✓ preserves every polygon and its order in 12-copy dense geometry 28503ms
+ ✓ tests/save.test.ts (6 tests) 98ms
+ ✓ tests/background-analysis.test.ts (8 tests) 96ms
+ ✓ tests/investment-production-cache.test.ts (9 tests) 96ms
+ ✓ tests/sub-interaction-economy.test.ts (7 tests) 98ms
+ ✓ tests/geometric-recognition-cache.test.ts (4 tests) 96ms
+ ✓ tests/inscription-settle.test.ts (8 tests) 91ms
+ ✓ tests/sub-economic-program.test.ts (6 tests) 89ms
+ ✓ tests/economic-preview-cache.test.ts (7 tests) 110ms
+ ✓ tests/prestige-display-performance.test.ts (3 tests) 87ms
+ ✓ tests/library-summaries.test.ts (5 tests) 81ms
+ ✓ tests/chapter4.test.ts (7 tests) 76ms
+ ✓ tests/chapter3.test.ts (12 tests) 78ms
+ ✓ tests/star-reward-balance.test.ts (8 tests) 73ms
+ ✓ tests/studio-rotation.test.ts (7 tests) 80ms
+ ✓ tests/simulator-onboarding.test.ts (1 test) 72ms
+ ✓ tests/simulator-financing.test.ts (5 tests) 63ms
+ ✓ tests/arc-bulge-snap.test.ts (3 tests) 50ms
+ ✓ tests/economy-v3-goals.test.ts (12 tests) 65ms
+ ✓ tests/amplifier-efficiency.test.ts (11 tests) 58ms
+ ✓ tests/starglow-boundary.test.ts (3 tests) 47ms
+ ✓ tests/round3.test.ts (13 tests) 57ms
+ ✓ tests/design-package.test.ts (13 tests) 49ms
+stdout | tests/research-performance.test.tsx > chapter six research performance > reads earned project progress without evaluating the drawing library or funding
+project progress { ms: 0.27060000000000173, analyses: 0 }
+
+stdout | tests/research-performance.test.tsx > chapter six research performance > does not solve saved designs while rendering collapsed research projects
+collapsed research { ms: 7.502499999999998, analyses: 0 }
+
+ ✓ tests/research-performance.test.tsx (5 tests) 45ms
+ ✓ tests/release-notes.test.tsx (2 tests) 43ms
+ ✓ tests/deepening-restoration.test.ts (29 tests) 48ms
+ ✓ tests/contour-identity.test.ts (12 tests) 47ms
+ ✓ tests/sidebar-curve-quality.test.ts (4 tests) 40ms
+ ✓ tests/economy-v3-flow.test.ts (9 tests) 36ms
+ ✓ tests/simulator-ability-library.test.ts (4 tests) 38ms
+ ✓ tests/chapter4_economy.test.ts (10 tests) 40ms
+ ✓ tests/nested-scene-cache.test.ts (10 tests) 36ms
+ ✓ tests/save-background.test.ts (5 tests) 30ms
+ ✓ tests/merger-routing.test.ts (7 tests) 29ms
+ ✓ tests/sigil.test.ts (14 tests) 33ms
+ ✓ tests/insert.test.ts (10 tests) 28ms
+ ✓ tests/economic-preview-lifecycle.test.ts (9 tests) 26ms
+ ✓ tests/amplifier-progression.test.ts (16 tests) 35ms
+ ✓ tests/r15.test.ts (7 tests) 25ms
+ ✓ tests/crown-automation.test.ts (9 tests) 36ms
+ ✓ tests/triangle-circles.test.ts (14 tests) 31ms
+ ✓ tests/round2.test.ts (11 tests) 24ms
+ ✓ tests/cleanup.test.ts (16 tests) 33ms
+stderr | tests/center-zoom.test.ts > reported central zoom drawing > retains the reported geometry while eliminating opaque ray masks at central zoom
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+
+stderr | tests/center-zoom.test.ts > reported central zoom drawing > retains fade at the boundary and clips only its offscreen buffer
+<radialGradient /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+
+ ✓ tests/center-zoom.test.ts (3 tests) 34ms
+ ✓ tests/amplifier-outputs.test.ts (2 tests) 35ms
+ ✓ tests/guide-performance.test.tsx (3 tests) 28ms
+ ✓ tests/inscription.test.ts (14 tests) 27ms
+ ✓ tests/research-costs.test.ts (4 tests) 28ms
+ ✓ tests/render.test.ts (4 tests | 1 skipped) 23ms
+ ✓ tests/moving-squares.test.ts (2 tests) 28ms
+ ✓ tests/glossary.test.tsx (13 tests) 25ms
+ ✓ tests/r6_3.test.ts (11 tests) 18ms
+ ✓ tests/onboarding-storage.test.ts (3 tests) 23ms
+ ✓ tests/workshop-improvements.test.ts (17 tests) 22ms
+ ✓ tests/recovery-worker-lifecycle.test.ts (8 tests) 20ms
+ ✓ tests/delta.test.ts (4 tests) 23ms
+ ✓ tests/ley-presets.test.ts (6 tests) 17ms
+ ✓ tests/reset-peak-decimal.test.ts (8 tests) 21ms
+ ✓ tests/thumbnail.test.ts (3 tests) 17ms
+ ✓ tests/nested-tiles.test.ts (11 tests) 16ms
+ ✓ tests/preview-cache.test.ts (4 tests) 16ms
+ ✓ tests/midpoint-snap.test.ts (12 tests) 15ms
+ ✓ tests/pacing-workload.test.mjs (6 tests) 9ms
+ ✓ tests/bonusInfo.test.ts (3 tests) 11ms
+ ✓ tests/ascend-cost.test.ts (4 tests) 10ms
+ ✓ tests/preview-scheduling.test.ts (1 test) 14ms
+ ✓ tests/research-bulk.test.ts (3 tests) 10ms
+ ✓ tests/early-research.test.ts (15 tests) 13ms
+ ✓ tests/depth-upgrade.test.ts (3 tests) 12ms
+ ✓ tests/calibration-pipeline.test.ts (10 tests) 8ms
+ ✓ tests/studio-paint.test.ts (6 tests) 13ms
+ ✓ tests/simulator-checkpoints.test.ts (3 tests) 9ms
+ ✓ tests/curve-worker-lifecycle.test.ts (2 tests) 12ms
+ ✓ tests/command-script.test.ts (6 tests) 9ms
+ ✓ tests/performance-boundary.test.ts (6 tests) 6ms
+ ✓ tests/copy.test.ts (3 tests) 7ms
+ ✓ tests/libraryQuery.test.ts (10 tests) 9ms
+ ✓ tests/guide-reforge.test.ts (1 test) 9ms
+ ✓ tests/simulator-automatic-unity.test.ts (3 tests) 11ms
+ ✓ tests/feedback.test.ts (8 tests) 7ms
+ ✓ tests/cadence-observation.test.mjs (4 tests) 7ms
+ ✓ tests/independent-campaign.test.mjs (9 tests) 6ms
+ ✓ tests/toolbar-layout.test.ts (5 tests) 4ms
+ ✓ tests/subarray-calibration-policy.test.ts (6 tests) 8ms
+ ✓ tests/research-layout.test.ts (2 tests) 5ms
+ ✓ tests/i18n.test.ts (3 tests) 8ms
+ ✓ tests/resource-order.test.ts (3 tests) 4ms
+ ✓ tests/cadence-windows.test.mjs (5 tests) 5ms
+ ✓ tests/prestige-progress.test.ts (3 tests) 6ms
+ ✓ tests/growth-summary.test.ts (5 tests) 6ms
+ ✓ tests/interface-workload.test.mjs (2 tests) 4ms
+ ✓ tests/r6_4.test.ts (4 tests) 3ms
+ ✓ tests/contrast.test.ts (1 test) 3ms
+ ✓ tests/tip-transit.test.ts (3 tests) 3ms
+ ✓ tests/pacing-target.test.ts (2 tests) 3ms
+ ↓ tests/snapshots.test.ts (1 test | 1 skipped)
+ ↓ tests/zz_ch2.test.ts (1 test | 1 skipped)
+ ↓ tests/zz_long.test.ts (1 test | 1 skipped)
+ ↓ tests/zz_sd.test.ts (1 test | 1 skipped)
+ ↓ tests/zz_seg.test.ts (1 test | 1 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/economy-v5.test.ts > smooth Decimal subarray transfer > unlocks by application and keeps full transfer in chapter V
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/economy-v5.test.ts:53:71
+     51|     g.state.res.aether = g.researchCost('r.sub.bandwidth').aether
+     52|     expect(g.research('r.sub.bandwidth')).toBe(true)
+     53|     expect(g.productionShape(ids.at(-1)!)!.economy!.total.gt(before)).…
+       |                                                                       ^
+     54|     expect(g.researchReady('r.sub.full')).toBe(false)
+     55|     expect(g.subTransfer()).toEqual({ reference: 300, power: .25, coup…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/manual-economy-audit.test.ts > independent hand-designed economy audit > checks seven distinct hand-built methods, including actual triple intersections
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/manual-economy-audit.test.ts:139:75
+    137|     const works = manualWorks(g)
+    138|     for (let pass = 0; pass < 3; pass++) for (const w of works) g.noti…
+    139|     for (const id of ['r.d.concur', 'r.d.coaxis']) expect(g.research(i…
+       |                                                                           ^
+    140|     for (const [slot, w] of works.entries()) {
+    141|       const a = g.analyzeDoc(w.doc), P = a.ins?.raw.total ?? a.total
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/sidebar-bonuses.test.ts > editor contribution coverage > shows saved per-instance ley bonuses and slot eligibility without applying them to drafts
+AssertionError: expected 1.4 to be close to 1.8, received difference is 0.40000000000000013, but expected 0.005
+ ❯ tests/sidebar-bonuses.test.ts:124:78
+    122|     studio.useStudio.getState().set({ designId: did })
+    123|     const html = instances()
+    124|     expect(g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!…
+       |                                                                              ^
+    125|     expect(html).toContain(fmtMul(1.8))
+    126|     expect(html).toContain(t('studio.bonuses.instance.active'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/sidebar-bonuses.test.ts > editor contribution coverage > matches the actual amplifier lens multiplier and throughput in the editor and blueprint
+AssertionError: expected 2.408 to be close to 3.096, received difference is 0.6880000000000002, but expected 0.005
+ ❯ tests/sidebar-bonuses.test.ts:148:29
+    146|     expect(instances()).toContain(fmtMul(env.analysis!.m))
+    147|     expect(instances()).toContain(t('studio.bonuses.leyLens'))
+    148|     expect(env.analysis!.m).toBeCloseTo(g.analysisFor(did)!.m * 1.8)
+       |                             ^
+    149|     const capacity = amplifierCapacity(env)
+    150|     expect(capacity.div(g.stats.getD('ampT.mul').mul(env.analysis!.T))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/stars-ui.test.ts > persistent star bulk action > explains the inner crown tier gate with enough currency, then enables purchases at tier III
+AssertionError: expected 4 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 4
+
+ ❯ tests/stars-ui.test.ts:52:33
+     50|     g.state.res.crown = new Decimal('1e6')
+     51|     const outer = R.stars.all().filter(st => st.sky === 'crown' && (st…
+     52|     expect(g.lightAll('crown')).toBe(outer.length)
+       |                                 ^
+     53|     g.state.res.crown = new Decimal(3310)
+     54|     ui.useUI.setState({ starSky: 'crown' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  4 failed | 148 passed | 5 skipped (157)
+      Tests  5 failed | 1671 passed | 6 skipped (1682)
+   Start at  17:24:32
+   Duration  50.16s (tests 84%, import 12%, transform 3%, worker 1%)
+
+    Isolate  157 workers spawned · ~225ms startup each (spawn + environment, per file)
+             at least ~8.60s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to F:/temp/codex/sigilwright-ui-fixes-20261006/final-tests.json
+ ELIFECYCLE  Test failed. See above for more details.

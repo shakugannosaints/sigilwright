@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { R } from '../../core/registry'
-import { goalComplete, goalStatus } from '../../core/economy/goals'
+import { goalComplete, goalProgress, goalStatus } from '../../core/economy/goals'
 import type { ProgressGoal } from '../../core/economy/goals'
 import { projectProgress } from '../../content/economy/projects'
 import { albumCommission } from '../../content/economy/chapter6'
@@ -129,7 +129,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
     <div className="project-cards">
       {rows.map(p => {
         const status = projectProgress(game, p), next = p.goals.find(g => !goalComplete(game, g))
-        const cost = next?.kind === 'album' ? albumCommission(game, next.slot, next.stage) : next ? goalStatus(game, next).cost : {}
+        const cost = next?.kind === 'album' ? albumCommission(game, next.slot, next.stage) : next ? goalProgress(game, next).cost : {}
         return <article key={p.id} className={`project-card ${status.complete ? 'complete' : ''}`}>
           <div><strong>{p.title}</strong><span className="mono">{Math.round(status.fraction * 100)}%</span></div>
           <progress max={1} value={status.fraction} /><p className="dim">{p.description}</p>
@@ -147,6 +147,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
 }
 
 function SubarrayWorkbench() {
+  const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState(''), [root, setRoot] = useState('')
   const policy = game.subTransfer(), depth = game.economicSubDepth()
   const coupling = { source: '面积与嵌入效率', structure: '逐层结构耦合', field: '逐层结构 · 外围共鸣',
@@ -155,7 +156,8 @@ function SubarrayWorkbench() {
     ['fire', '炎核子阵', true], ['aether', '玄质子阵', true],
     ['curve', '曲线应用', game.hasResearch('r.arc')], ['cycle', '有限回环', game.stats.get('sub.cycles') > 0],
   ]
-  return <details className="project-queue"><summary>子阵工作台 · {depth} 层 · {policy.power === 1 ? '完整传递' : `阈值 ${fmt(policy.reference)}，指数 ${policy.power}`}</summary>
+  return <details className="project-queue" onToggle={e => setOpen(e.currentTarget.open)}><summary>子阵工作台 · {depth} 层 · {policy.power === 1 ? '完整传递' : `阈值 ${fmt(policy.reference)}，指数 ${policy.power}`}</summary>
+    {open && <>
     <p className="dim">每条引用路径最多展开 {depth} 层；超出部分保留末层本地阵核。下面的样机保存到阵图库，可继续修改并用于源阵预设。</p>
     <p className="dim">当前耦合：{coupling}。{policy.coupling !== 'legacy' && '内部铭文增强各层本地阵核；外围共鸣与跨阵铭文解锁后，在最外层增强引入的产出。'}</p>
     {examples.filter(([, , ready]) => ready).map(([kind, label]) => <button className="btn small" key={kind} onClick={() => {
@@ -170,5 +172,6 @@ function SubarrayWorkbench() {
     </select></label>
     {root && subarrayReferences(game, root).map(r => <div key={`${r.id}:${r.depth}`} className="dim">{r.depth} 层 · {game.state.designs[r.id]?.name ?? '引用缺失'}{r.repeats ? ' · 有限回环' : ''}{r.depth === depth ? ' · 展开边界' : ''}</div>)}
     {root && <p className="dim">直接引用此图：{game.state.designOrder.filter(id => game.state.designs[id].doc.shapes.some(s => !s.guide && s.prim === 'sub' && `d${s.p.did}` === root)).map(id => game.state.designs[id].name).join('、') || '暂无'}</p>}
+    </>}
   </details>
 }

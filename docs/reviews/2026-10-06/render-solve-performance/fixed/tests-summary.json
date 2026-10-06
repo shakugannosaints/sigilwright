@@ -1,0 +1,38 @@
+{
+  "numTotalTestSuites": 359,
+  "numPassedTestSuites": 351,
+  "numFailedTestSuites": 8,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 1682,
+  "numPassedTests": 1671,
+  "numFailedTests": 5,
+  "numPendingTests": 6,
+  "failed": [
+    {
+      "fullName": "smooth Decimal subarray transfer unlocks by application and keeps full transfer in chapter V",
+      "status": "failed"
+    },
+    {
+      "fullName": "independent hand-designed economy audit checks seven distinct hand-built methods, including actual triple intersections",
+      "status": "failed"
+    },
+    {
+      "fullName": "editor contribution coverage shows saved per-instance ley bonuses and slot eligibility without applying them to drafts",
+      "status": "failed"
+    },
+    {
+      "fullName": "editor contribution coverage matches the actual amplifier lens multiplier and throughput in the editor and blueprint",
+      "status": "failed"
+    },
+    {
+      "fullName": "persistent star bulk action explains the inner crown tier gate with enough currency, then enables purchases at tier III",
+      "status": "failed"
+    }
+  ],
+  "files": {
+    "total": 157,
+    "passed": 148,
+    "failed": 4,
+    "skipped": 5
+  }
+}

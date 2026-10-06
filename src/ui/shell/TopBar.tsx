@@ -14,6 +14,8 @@ import { SpeedrunBadge } from './Speedrun'
 import { requestReforge } from './reforge'
 import { calculationText } from '../kit/calculations'
 import { defaultResourceOrder, resourceOrder } from './resourceOrder'
+import { useCurveScores } from '../stars/useCurveScores'
+import { usePrestigeDisplay } from '../stars/usePrestigeDisplay'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -131,8 +133,12 @@ export function TopBar() {
   }
   const visible = order.slice(0, fit)
   const hidden = order.slice(fit)
-  const canReforge = game.canReforge()
-  const reforgePastPeak = game.reforgePeak().gt(0) && game.reforgeRate().lt(game.reforgePeak().mul(0.95))
+  const curves = useCurveScores(game)
+  const reforge = usePrestigeDisplay(game, curves.pending, () => ({
+    can: game.canReforge(), gain: game.reforgeGain(),
+    pastPeak: game.reforgePeak().gt(0) && game.reforgeRate().lt(game.reforgePeak().mul(0.95)),
+  }))
+  const canReforge = reforge?.can ?? false, reforgePastPeak = reforge?.pastPeak ?? false
   return (
     <header className="topbar">
       <div className="tb-brand">
@@ -159,9 +165,9 @@ export function TopBar() {
       <div className="tb-right">
         <SpeedrunBadge />
         {canReforge && (
-          <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(game.reforgeGain(), nf) })} />}>
-            <button data-guide="reforge" className={`btn primary sm tb-reforge ${reforgePastPeak ? 'past-peak' : 'rising'}`} aria-label={`${t('reforge.name')} · ${t(reforgePastPeak ? 'reforge.state.past' : 'reforge.state.rising')}`} onClick={e => { sfx('tap'); if (e.shiftKey) requestReforge(); else setView('stars') }} onContextMenu={e => { e.preventDefault(); requestReforge() }}>
-              <Icon name="reforge" size={14} />{!mobile && <> {t('reforge.name')}</>} <span className="mono">+{fmt(game.reforgeGain(), nf)}</span>
+          <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(reforge!.gain, nf) })} />}>
+            <button data-guide="reforge" disabled={curves.pending} aria-busy={curves.pending} className={`btn primary sm tb-reforge ${reforgePastPeak ? 'past-peak' : 'rising'}`} aria-label={`${t('reforge.name')} · ${t(reforgePastPeak ? 'reforge.state.past' : 'reforge.state.rising')}`} onClick={e => { sfx('tap'); if (e.shiftKey) { if (!curves.pending) requestReforge() } else setView('stars') }} onContextMenu={e => { e.preventDefault(); if (!curves.pending) requestReforge() }}>
+              <Icon name="reforge" size={14} />{!mobile && <> {t('reforge.name')}</>} <span className="mono">+{fmt(reforge!.gain, nf)}</span>
             </button>
           </Tip>
         )}

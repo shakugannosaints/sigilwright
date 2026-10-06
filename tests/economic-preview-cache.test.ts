@@ -1,0 +1,123 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { R } from '../src/core/registry'
+import { serialize } from '../src/core/save/save'
+import { EconomicSigils } from '../src/core/sigil/economy'
+import type { SigilDoc } from '../src/core/sigil/types'
+import { economicPreview, economicVersion, packEconomy, savedEconomicPreview } from '../src/ui/sigil/economicPreview'
+import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
+import { EconomicPreviewEngine } from '../src/ui/studio/economicPreviewEngine'
+import { computeSummary, LibrarySummaries } from '../src/ui/blueprint/librarySummaries'
+
+afterEach(() => vi.restoreAllMocks())
+const frame = (child?: number, radius = .45): SigilDoc => ({ nextSeq: 4, shapes: [
+  { id: 's1', seq: 1, prim: 'tri', p: { cx: 0, cy: 0, R: radius, rot: 0 } },
+  { id: 's2', seq: 2, prim: 'circle', p: { cx: 0, cy: 0, r: radius } },
+  ...(child ? [{ id: 's3', seq: 3, prim: 'sub', p: { did: child, cx: 0, cy: 0, r: .9, rot: .1 } }] : []),
+] })
+const setup = (cycles = true) => {
+  const g = new Game()
+  g.state.ward = 4; g.state.research = ['r.sub', 'r.sub.depth5', ...(cycles ? ['r.sub.cycle'] : [])]
+  for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
+  g.invalidate()
+  const leaf = g.createDesign('leaf', frame())
+  const left = g.createDesign('left', frame(Number(leaf.slice(1))))
+  const right = g.createDesign('right', frame(Number(leaf.slice(1)), .55))
+  return { g, leaf, left, right }
+}
+
+it('shares the saved-design engine across library rows without inserting full Game analyses', () => {
+  const { g, left, right } = setup(), cache = new LibrarySummaries()
+  const expected = [left, right].map(id => packEconomy(g.economicForDoc(g.state.designs[id].doc, id)))
+  const evaluate = vi.spyOn(EconomicSigils.prototype, 'evaluate')
+  const overlay = vi.spyOn(g, 'economicForDoc')
+  const before = serialize(g.state)
+  for (const [index, id] of [left, right].entries()) {
+    const summary = computeSummary(g, { id, key: cache.key(g, id) })
+    expect(summary.analysis.economy).toEqual(expected[index])
+  }
+  expect(evaluate).toHaveBeenCalledTimes(2)
+  expect(evaluate.mock.contexts[0]).toBe(evaluate.mock.contexts[1])
+  expect(overlay).not.toHaveBeenCalled()
+  expect(serialize(g.state)).toBe(before)
+})
+
+it('rebuilds saved engines for child revisions and economic depth, but keeps rename-only results warm', () => {
+  const { g, leaf, left } = setup(), evaluate = vi.spyOn(EconomicSigils.prototype, 'evaluate')
+  const initial = savedEconomicPreview(g, left)
+  g.renameDesign(leaf, 'renamed'); expect(savedEconomicPreview(g, left)).toEqual(initial)
+  expect(evaluate.mock.contexts[1]).toBe(evaluate.mock.contexts[0])
+  g.saveDesign(leaf, frame(undefined, .6)); const revised = savedEconomicPreview(g, left)
+  expect(evaluate.mock.contexts[2]).not.toBe(evaluate.mock.contexts[1])
+  expect(revised).toEqual(packEconomy(g.economicForDoc(g.state.designs[left].doc, left)))
+  const previousEngine = evaluate.mock.contexts.at(-2)
+  g.state.flags['legacy.subDepth'] = 8; g.invalidate()
+  expect(savedEconomicPreview(g, left)).toEqual(packEconomy(g.economicForDoc(g.state.designs[left].doc, left)))
+  expect(evaluate.mock.contexts.at(-2)).not.toBe(previousEngine)
+})
+
+it('invalidates same-version state and design-table replacements on the same Game', () => {
+  const { g, leaf, left } = setup(), version = economicVersion(g)
+  const initial = savedEconomicPreview(g, left), replacement = setup().g
+  replacement.state.designs[leaf].doc = { nextSeq: 1, shapes: [] }
+  g.state = replacement.state; g.invalidate()
+  expect(economicVersion(g)).toBe(version)
+  const replaced = savedEconomicPreview(g, left)
+  expect(replaced).not.toEqual(initial)
+  expect(replaced).toEqual(packEconomy(g.economicForDoc(g.state.designs[left].doc, left)))
+  const state = g.state
+  g.state.designs = { ...g.state.designs, [leaf]: { ...g.state.designs[leaf], doc: frame(undefined, .7) } }
+  g.invalidate()
+  expect(g.state).toBe(state)
+  expect(economicVersion(g)).toBe(version)
+  const revised = savedEconomicPreview(g, left)
+  expect(revised).not.toEqual(replaced)
+  expect(revised).toEqual(packEconomy(g.economicForDoc(g.state.designs[left].doc, left)))
+})
+
+it.each([false, true])('preserves root-specific cycle semantics with cycles enabled=%s', cycles => {
+  const { g, left, right } = setup(cycles)
+  g.saveDesign(left, frame(Number(right.slice(1))))
+  g.saveDesign(right, frame(Number(left.slice(1)), .6))
+  for (const id of [left, right, left])
+    expect(savedEconomicPreview(g, id)).toEqual(packEconomy(g.economicForDoc(g.state.designs[id].doc, id)))
+  const draft = frame(Number(left.slice(1)), .7), before = serialize(g.state)
+  expect(economicPreview(g, draft, left)).toEqual(packEconomy(g.economicForDoc(draft, left)))
+  expect(serialize(g.state)).toBe(before)
+  const preview = economicPreview(g, draft, left)
+  g.saveDesign(left, draft)
+  expect(packEconomy(g.productionShape(left)?.economy)).toEqual(preview)
+})
+
+it('keeps unchanged saved clones cacheable, true drafts isolated and detached roots unchanged', () => {
+  const { g, left } = setup(), saved = g.state.designs[left].doc
+  const expected = packEconomy(g.economicForDoc(saved, left)), overlay = vi.spyOn(g, 'economicForDoc')
+  expect(economicPreview(g, structuredClone(saved), left)).toEqual(expected)
+  expect(overlay).not.toHaveBeenCalled()
+  const draft = structuredClone(saved); draft.shapes[0].p.R = .7
+  const before = serialize(g.state)
+  const preview = economicPreview(g, draft, left)
+  expect(overlay).toHaveBeenCalledOnce()
+  expect(preview).toEqual(packEconomy(g.economicForDoc(draft, left)))
+  expect(economicPreview(g, draft)).toEqual(packEconomy(g.economicForDoc(draft)))
+  expect(serialize(g.state)).toBe(before)
+  expect(savedEconomicPreview(new Game(), left)).toBeUndefined()
+})
+
+it('retains one Worker Game until a replacement snapshot and agrees with fresh evaluation', () => {
+  const { g, left } = setup(), engine = new EconomicPreviewEngine()
+  const first = frame(Number(left.slice(1)), .6), second = frame(Number(left.slice(1)), .7)
+  expect(() => engine.evaluate({ seq: 0, doc: first, id: left })).toThrow('initial snapshot')
+  const overlay = vi.spyOn(Game.prototype, 'economicForDoc')
+  const result1 = engine.evaluate({ seq: 1, snapshot: analysisSnapshot(g), doc: first, id: left })
+  const result2 = engine.evaluate({ seq: 2, doc: second, id: left })
+  expect(overlay.mock.contexts[0]).toBe(overlay.mock.contexts[1])
+  expect(result1).toEqual({ seq: 1, economy: packEconomy(g.economicForDoc(first, left)) })
+  expect(result2).toEqual({ seq: 2, economy: packEconomy(g.economicForDoc(second, left)) })
+  g.state.flags['legacy.subDepth'] = 8; g.invalidate()
+  const index = overlay.mock.contexts.length
+  const result3 = engine.evaluate({ seq: 3, snapshot: analysisSnapshot(g), doc: second, id: left })
+  expect(overlay.mock.contexts[index]).not.toBe(overlay.mock.contexts[0])
+  expect(result3).toEqual({ seq: 3, economy: packEconomy(g.economicForDoc(second, left)) })
+})

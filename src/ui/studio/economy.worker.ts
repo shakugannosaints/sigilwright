@@ -1,13 +1,13 @@
 import '../../content'
-import { Game } from '../../core/economy/game'
-import { deserialize } from '../../core/save/save'
-import { economicPreview } from '../sigil/economicPreview'
-import type { SigilDoc } from '../../core/sigil/types'
+import { EconomicPreviewEngine, type EconomicPreviewRequest } from './economicPreviewEngine'
 import { observePerformance } from '../../core/performance'
 
-observePerformance(s => self.postMessage({ performanceMs: s.ms }))
+const engine = new EconomicPreviewEngine()
+let seq = 0
+observePerformance(s => self.postMessage({ seq, performanceMs: s.ms }))
 
-self.onmessage = ({ data }: MessageEvent<{ snapshot: string; doc: SigilDoc; id?: string }>) => {
-  try { self.postMessage({ economy: economicPreview(new Game(deserialize(data.snapshot)), data.doc, data.id) }) }
-  catch { self.postMessage({ error: true }) }
+self.onmessage = ({ data }: MessageEvent<EconomicPreviewRequest>) => {
+  seq = data.seq
+  try { self.postMessage(engine.evaluate(data)) }
+  catch { self.postMessage({ seq, error: true }) }
 }

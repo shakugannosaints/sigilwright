@@ -6,8 +6,9 @@ import { useUI } from '../store'
 import { requiresBackgroundPreview, unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
-import { previewKey, previewsFor } from './previewCache'
+import { canCachePackedPreview, previewKey, previewsFor } from './previewCache'
 import { reportPerformance } from '../../core/performance'
+import { draftPreviewSignal } from './draftPreviewSignal'
 
 interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
@@ -70,12 +71,16 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
         }
         const job = state.job
         state.busy = false
-        const analysis = job && data.id === job.id ? unpackPreview(data) : undefined
+        const current = job && data.id === job.id && data.id === state.seq && job.desired === latest.current
+        const want = job?.desired, next = latest.current
+        const reusable = want && !want.trial && want.owner === next.owner && want.contextKey === next.contextKey && want.version === next.version
+        const key = reusable ? previewKey(want.doc, want.contextKey, want.version, want.selfId) : undefined
+        const analysis = job && data.id === job.id && (current || (key !== undefined && canCachePackedPreview(key, data))) ? unpackPreview(data) : undefined
         if (job && analysis && !job.desired.trial) {
-          const want = job.desired
-          previewsFor(want.owner).put(previewKey(want.doc, want.contextKey, want.version, want.selfId), analysis)
+          const completed = job.desired
+          previewsFor(completed.owner).put(key ?? previewKey(completed.doc, completed.contextKey, completed.version, completed.selfId), analysis)
         }
-        if (job && data.id === state.seq && job.desired === latest.current) {
+        if (job && current) {
           const want = job.desired
           if (want.selfId && !want.trial) game.rememberAnalysis(want.selfId, want.doc, analysis!, want.ctx, want.version, want.contextKey)
           setSettled({ desired: job.desired, analysis: analysis!, trial: data.trial ? { ...data.trial, a: analysis! } : undefined, hints: [] })
@@ -123,7 +128,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   const inscriptionCtx = useMemo(() => trial ? ctx : selfId ? { ...ctx, sub: game.subResolver(1, [selfId]) } : ctx, [ctx, selfId, trial])
   const analysis = useMemo(() => trial ? geometry : settleInscription(geometry, sourceDoc, inscriptionCtx), [geometry, sourceDoc.ins, inscriptionCtx, trial])
   useLayoutEffect(() => {
-    if (complete && !trial) game.rememberDraftAnalysis(sourceDoc, selfId, analysis, contextKey, version)
+    if (complete && !trial && game.rememberDraftAnalysis(sourceDoc, selfId, analysis, contextKey, version)) draftPreviewSignal(game).publish()
   }, [complete, trial, sourceDoc, selfId, analysis, contextKey, version])
   return { analysis, geometry,
     trial: trialResult ?? retained?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending ? settled?.hints : undefined }

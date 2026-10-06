@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+    "depth": 10,
+    "refs": 96,
+    "rootOnly": true,
+    "keepLibrary": true,
+    "inputSha": "0fc33217e6fe30a661dd3e0544b4ddc33ced25390be05c03ccb44e81931c6dae",
+    "sourceHashes": {
+      "src/core/sigil/symmetry-geometry.ts": "ffaeaab5f3d58bc02d9a57f18e3cfe02886598c1b5dd443458799f5626eee443",
+      "src/core/economy/game.ts": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be",
+      "src/content/economy/subarray-samples.ts": "8f79b92bbb6d91d8067d1a63e45c720eba48cd2a489d86bd4ab4281e8bea4d16"
+    },
+    "variantHashes": {
+      "array": "99c01634cbd8753bcae80227a1bd431d2ad21c788606569a0a5ad5b23c60bcd6",
+      "iterable": "ffaeaab5f3d58bc02d9a57f18e3cfe02886598c1b5dd443458799f5626eee443"
+    },
+    "order": [
+      "array",
+      "iterable",
+      "iterable",
+      "array",
+      "array",
+      "iterable"
+    ]
+  },
+  "runs": [
+    {
+      "index": 0,
+      "variant": "array",
+      "sampleMs": 668.9476999999999,
+      "productionMs": 2292.7993999999994,
+      "warmProductionMs": 0.08239999999932479,
+      "micro": {
+        "hint-hit": {
+          "ms": 138.85159999999996,
+          "accepted": 120,
+          "calls": 120
+        },
+        "alias-fallback": {
+          "ms": 70.54179999999997,
+          "accepted": 120,
+          "calls": 120
+        }
+      },
+      "result": {
+        "quality": 3.916998697527848,
+        "kind": "generator",
+        "economy": {
+          "output": {
+            "fire": "503028034849423.4",
+            "earth": "0",
+            "water": "66965195267.954704",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "total": "503095000044691.3",
+          "geometricFour": "304932440861585.2"
+        }
+      },
+      "librarySize": 69
+    },
+    {
+      "index": 1,
+      "variant": "iterable",
+      "sampleMs": 880.5379000000003,
+      "productionMs": 3892.5913,
+      "warmProductionMs": 0.055899999999383,
+      "micro": {
+        "hint-hit": {
+          "ms": 139.2473000000009,
+          "accepted": 120,
+          "calls": 120
+        },
+        "alias-fallback": {
+          "ms": 87.77330000000075,
+          "accepted": 120,
+          "calls": 120
+        }
+      },
+      "result": {
+        "quality": 3.916998697527848,
+        "kind": "generator",
+        "economy": {
+          "output": {
+            "fire": "503028034849423.4",
+            "earth": "0",
+            "water": "66965195267.954704",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "total": "503095000044691.3",
+          "geometricFour": "304932440861585.2"
+        }
+      },
+      "librarySize": 69
+    },
+    {
+      "index": 2,
+      "variant": "iterable",
+      "sampleMs": 844.2248999999993,
+      "productionMs": 3734.5362000000005,
+      "warmProductionMs": 0.055400000001100125,
+      "micro": {
+        "hint-hit": {
+          "ms": 136.35980000000018,
+          "accepted": 120,
+          "calls": 120
+        },
+        "alias-fallback": {
+          "ms": 93.71290000000045,
+          "accepted": 120,
+          "calls": 120
+        }
+      },
+      "result": {
+        "quality": 3.916998697527848,
+        "kind": "generator",
+        "economy": {
+          "output": {
+            "fire": "503028034849423.4",
+            "earth": "0",
+            "water": "66965195267.954704",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "total": "503095000044691.3",
+          "geometricFour": "304932440861585.2"
+        }
+      },
+      "librarySize": 69
+    },
+    {
+      "index": 3,
+      "variant": "array",
+      "sampleMs": 864.6391999999978,
+      "productionMs": 2503.0420000000013,
+      "warmProductionMs": 0.06679999999687425,
+      "micro": {
+        "hint-hit": {
+          "ms": 127.70470000000205,
+          "accepted": 120,
+          "calls": 120
+        },
+        "alias-fallback": {
+          "ms": 56.44089999999778,
+          "accepted": 120,
+          "calls": 120
+        }
+      },
+      "result": {
+        "quality": 3.916998697527848,
+        "kind": "generator",
+        "economy": {
+          "output": {
+            "fire": "503028034849423.4",
+            "earth": "0",
+            "water": "66965195267.954704",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "total": "503095000044691.3",
+          "geometricFour": "304932440861585.2"
+        }
+      },
+      "librarySize": 69
+    },
+    {
+      "index": 4,
+      "variant": "array",
+      "sampleMs": 848.5949,
+      "productionMs": 2521.393100000001,
+      "warmProductionMs": 0.0591999999996915,
+      "micro": {
+        "hint-hit": {
+          "ms": 141.17429999999877,
+          "accepted": 120,
+          "calls": 120
+        },
+        "alias-fallback": {
+          "ms": 53.17939999999726,
+          "accepted": 120,
+          "calls": 120
+        }
+      },
+      "result": {
+        "quality": 3.916998697527848,
+        "kind": "generator",
+        "economy": {
+          "output": {
+            "fire": "503028034849423.4",
+            "earth": "0",
+            "water": "66965195267.954704",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "total": "503095000044691.3",
+          "geometricFour": "304932440861585.2"
+        }
+      },
+      "librarySize": 69
+    },
+    {
+      "index": 5,
+      "variant": "iterable",
+      "sampleMs": 861.2049000000006,
+      "productionMs": 4111.328300000001,
+      "warmProductionMs": 0.07599999999729334,
+      "micro": {
+        "hint-hit": {
+          "ms": 144.23959999999715,
+          "accepted": 120,
+          "calls": 120
+        },
+        "alias-fallback": {
+          "ms": 94.14630000000034,
+          "accepted": 120,
+          "calls": 120
+        }
+      },
+      "result": {
+        "quality": 3.916998697527848,
+        "kind": "generator",
+        "economy": {
+          "output": {
+            "fire": "503028034849423.4",
+            "earth": "0",
+            "water": "66965195267.954704",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "0"
+          },
+          "total": "503095000044691.3",
+          "geometricFour": "304932440861585.2"
+        }
+      },
+      "librarySize": 69
+    }
+  ]
+}

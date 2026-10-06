@@ -4,7 +4,8 @@ import { Game } from '../src/core/economy/game'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
-import { PreviewCache, previewKey, previewsFor } from '../src/ui/studio/previewCache'
+import { canCachePackedPreview, PreviewCache, previewKey, previewsFor } from '../src/ui/studio/previewCache'
+import { packPreview } from '../src/ui/studio/preview'
 
 const doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .5, rot: 0 }).doc
 const analysis = analyze(doc, defaultContext())
@@ -36,4 +37,15 @@ it('isolates previews between games and never writes player state', () => {
   expect(previewsFor(first).get('same-key')).toBe(analysis)
   expect(previewsFor(second).get('same-key')).toBeUndefined()
   expect(JSON.stringify(first.state)).toBe(before)
+})
+
+it('rejects obsolete oversized packed replies before unpacking, with the same budget as the cache', () => {
+  const big = { ...analysis, features: { ...analysis.features,
+    points: Array.from({ length: 40_000 }, () => ({ p: { x: 0, y: 0 }, ids: ['s1', 's2'] })) } }
+  for (const value of [analysis, big]) {
+    const cache = new PreviewCache(), reply = packPreview(1, value)
+    cache.put('key', value)
+    expect(canCachePackedPreview('key', reply)).toBe(cache.get('key') === value)
+  }
+  expect(canCachePackedPreview('key', packPreview(1, big))).toBe(false)
 })

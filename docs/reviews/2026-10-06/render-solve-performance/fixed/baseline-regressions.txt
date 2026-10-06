@@ -1,0 +1,167 @@
+
+ RUN  v5.0.2 F:/temp/codex/sigilwright-ui-fixes-20261006/baseline
+
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > keeps pre-reset paid investment and the last delivered mana configuration independently
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint ward1 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-reforge without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-ward2 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint ward2 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-ascend without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-ward3 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint ward3 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-ward4 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint ward4 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-unify without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-ward5 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint ward5 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint before-ward6 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint ward6-entry without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint ward6 without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > recomputes the untouched checkpoint final without the flow solver
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > charges a single amplifier budget for the sum of ordinary and aether input
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > independently delivers merged sources with separate ports 0
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > independently delivers merged sources with separate ports 1
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > reuses fixed-benchmark imports within one evaluation and invalidates edited children
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > balances two prices by independent income times rather than comparing currencies
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > uses a circle count at the effective capacity peak, not an unbounded exponential
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > includes time-sharing the complete amplifier budget when two resources compete
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > can devote every slot to aether once the insight stock covers the target
+ × tests/manual-economy-audit.test.ts > independent hand-designed economy audit > checks seven distinct hand-built methods, including actual triple intersections 330ms
+   → expected true to be false // Object.is equality
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > uses existing physical facilities without injecting free routing supports
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > ranks and predicts chains with the actually installed ley and lens 0
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > ranks and predicts chains with the actually installed ley and lens 1
+ ↓ tests/manual-economy-audit.test.ts > independent hand-designed economy audit > preserves the actual simulation chapter VI entry instead of the UI seed
+ ↓ tests/sidebar-bonuses.test.ts > editor contribution coverage > shows parsing limits, retained precision and all owned modifier sources
+ ↓ tests/sidebar-bonuses.test.ts > editor contribution coverage > includes future stars which change parsing rather than economic output
+ ↓ tests/sidebar-bonuses.test.ts > editor contribution coverage > shows the real logarithmic resonance and its geometric base
+ ↓ tests/sidebar-bonuses.test.ts > editor contribution coverage > uses geometry quality for an inscribed generator and nonzero amplifier quality
+ ↓ tests/sidebar-bonuses.test.ts > editor contribution coverage > carries actual core and amplifier factors through the worker, matching settled outputs
+ × tests/sidebar-bonuses.test.ts > editor contribution coverage > shows saved per-instance ley bonuses and slot eligibility without applying them to drafts 31ms
+   → expected 1.4 to be close to 1.8, received difference is 0.40000000000000013, but expected 0.005
+ × tests/sidebar-bonuses.test.ts > editor contribution coverage > matches the actual amplifier lens multiplier and throughput in the editor and blueprint 103ms
+   → expected 2.408 to be close to 3.096, received difference is 0.6880000000000002, but expected 0.005
+ ↓ tests/sidebar-bonuses.test.ts > editor contribution coverage > renders the blueprint capacity and saturated gauge despite a huge element scale
+ ↓ tests/economy-v5.test.ts > smooth Decimal subarray transfer > preserves monotonic upgrades and the logarithmic baseline at 100
+ ↓ tests/economy-v5.test.ts > smooth Decimal subarray transfer > preserves monotonic upgrades and the logarithmic baseline at 100.0001
+ ↓ tests/economy-v5.test.ts > smooth Decimal subarray transfer > preserves monotonic upgrades and the logarithmic baseline at 101
+ ↓ tests/economy-v5.test.ts > smooth Decimal subarray transfer > preserves monotonic upgrades and the logarithmic baseline at 1e20
+ ↓ tests/economy-v5.test.ts > smooth Decimal subarray transfer > preserves monotonic upgrades and the logarithmic baseline at 1e1000000
+ ↓ tests/economy-v5.test.ts > smooth Decimal subarray transfer > preserves monotonic upgrades and the logarithmic baseline at ee1000
+ ↓ tests/economy-v5.test.ts > smooth Decimal subarray transfer > keeps the boundary continuous and its slope one
+ × tests/economy-v5.test.ts > smooth Decimal subarray transfer > unlocks by application and keeps full transfer in chapter V 93ms
+   → expected false to be true // Object.is equality
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > keeps higher payouts orders below actual lower production at the same progress (1e75)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > keeps higher payouts orders below actual lower production at the same progress (1e110)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > keeps higher payouts orders below actual lower production at the same progress (1e250)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > keeps higher payouts orders below actual lower production at the same progress (1e1000000)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > settles integer conversion boundaries exactly (1)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > settles integer conversion boundaries exactly (2)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > settles integer conversion boundaries exactly (4)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > settles integer conversion boundaries exactly (50)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > settles integer conversion boundaries exactly (1000)
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > keeps spent production, atomically settles both lower layers, and forbids a zero-time second payout
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > curio advances use existing rights and cannot recursively create fresh production
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > reserializes ledgers and restores old experimental rights without inventing wallet production
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > keeps a funded material research goal ready after its unity prerequisite
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > uses the same inverse and payout for a crown investment goal
+ ↓ tests/economy-v5.test.ts > actual lower-currency reset ledgers > wakes for the queued seal bill instead of the cheaper permanent-upgrade default
+ ↓ tests/economy-v5.test.ts > one-time graduation commissions > recognizes free geometry first, charges one final bill, and preserves a paid commission on replacement
+ ↓ tests/stars-ui.test.ts > persistent star bulk action > explains the late chart research prerequisite even when its full bill is affordable
+ × tests/stars-ui.test.ts > persistent star bulk action > explains the inner crown tier gate with enough currency, then enables purchases at tier III 7ms
+   → expected 4 to be 10 // Object.is equality
+ ↓ tests/stars-ui.test.ts > persistent star bulk action > allows a single purchase after a partial chapter III bulk purchase and replenishment
+ ↓ tests/stars-ui.test.ts > persistent star bulk action > shows the action when no stars are affordable, and enables it for the first prerequisite
+ ↓ tests/stars-ui.test.ts > persistent star bulk action > retains the selected sky after leaving and returning, and resets it on save replacement
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/economy-v5.test.ts > smooth Decimal subarray transfer > unlocks by application and keeps full transfer in chapter V
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/economy-v5.test.ts:53:71
+     51|     g.state.res.aether = g.researchCost('r.sub.bandwidth').aether
+     52|     expect(g.research('r.sub.bandwidth')).toBe(true)
+     53|     expect(g.productionShape(ids.at(-1)!)!.economy!.total.gt(before)).…
+       |                                                                       ^
+     54|     expect(g.researchReady('r.sub.full')).toBe(false)
+     55|     expect(g.subTransfer()).toEqual({ reference: 300, power: .25, coup…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/manual-economy-audit.test.ts > independent hand-designed economy audit > checks seven distinct hand-built methods, including actual triple intersections
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/manual-economy-audit.test.ts:139:75
+    137|     const works = manualWorks(g)
+    138|     for (let pass = 0; pass < 3; pass++) for (const w of works) g.noti…
+    139|     for (const id of ['r.d.concur', 'r.d.coaxis']) expect(g.research(i…
+       |                                                                           ^
+    140|     for (const [slot, w] of works.entries()) {
+    141|       const a = g.analyzeDoc(w.doc), P = a.ins?.raw.total ?? a.total
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/sidebar-bonuses.test.ts > editor contribution coverage > shows saved per-instance ley bonuses and slot eligibility without applying them to drafts
+AssertionError: expected 1.4 to be close to 1.8, received difference is 0.40000000000000013, but expected 0.005
+ ❯ tests/sidebar-bonuses.test.ts:124:78
+    122|     studio.useStudio.getState().set({ designId: did })
+    123|     const html = instances()
+    124|     expect(g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!…
+       |                                                                              ^
+    125|     expect(html).toContain(fmtMul(1.8))
+    126|     expect(html).toContain(t('studio.bonuses.instance.active'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/sidebar-bonuses.test.ts > editor contribution coverage > matches the actual amplifier lens multiplier and throughput in the editor and blueprint
+AssertionError: expected 2.408 to be close to 3.096, received difference is 0.6880000000000002, but expected 0.005
+ ❯ tests/sidebar-bonuses.test.ts:148:29
+    146|     expect(instances()).toContain(fmtMul(env.analysis!.m))
+    147|     expect(instances()).toContain(t('studio.bonuses.leyLens'))
+    148|     expect(env.analysis!.m).toBeCloseTo(g.analysisFor(did)!.m * 1.8)
+       |                             ^
+    149|     const capacity = amplifierCapacity(env)
+    150|     expect(capacity.div(g.stats.getD('ampT.mul').mul(env.analysis!.T))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/stars-ui.test.ts > persistent star bulk action > explains the inner crown tier gate with enough currency, then enables purchases at tier III
+AssertionError: expected 4 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 4
+
+ ❯ tests/stars-ui.test.ts:52:33
+     50|     g.state.res.crown = new Decimal('1e6')
+     51|     const outer = R.stars.all().filter(st => st.sky === 'crown' && (st…
+     52|     expect(g.lightAll('crown')).toBe(outer.length)
+       |                                 ^
+     53|     g.state.res.crown = new Decimal(3310)
+     54|     ui.useUI.setState({ starSky: 'crown' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  5 failed | 62 skipped (67)
+   Start at  17:19:13
+   Duration  4.72s (tests 42%, transform 42%, import 16%, worker 1%)
+
+    Isolate  4 workers spawned · ~217ms startup each (spawn + environment, per file)
+             at least ~651ms faster with isolate: false — reuses workers across files instead of one per file

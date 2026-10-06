@@ -172,7 +172,8 @@ function InsertMenu() {
 
 export function Studio() {
   useLibrarySummaries(game)
-  useGameChange()
+  // Preview acceptance also drives discoveries/rewards, including behind a modal.
+  useGameChange(true)
   useDiscoveryReveal()
   const st = useEditorState()
   const nonce = useUI(s => s.studioNonce)

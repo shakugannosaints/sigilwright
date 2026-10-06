@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { usePrestigeDisplay } from './usePrestigeDisplay'
 import { MobileSheet } from '../kit/MobileSheet'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
@@ -22,17 +22,6 @@ const W = 1000, H = 600
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
 const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', V: 'stardust', crown: 'crown' }
 
-/** Keep the last display while curve scoring runs; payout reads can synchronously score drawings. */
-function usePrestigeDisplay<T>(pending: boolean, read: () => T) {
-  const owner = game
-  const previous = useRef<{ owner: typeof game; value: T } | undefined>(undefined)
-  const value = pending ? previous.current?.owner === owner ? previous.current.value : undefined : read()
-  useEffect(() => {
-    if (!pending && value !== undefined) previous.current = { owner, value }
-  }, [owner, pending, value])
-  return value
-}
-
 /** Stardust per minute now vs. the run's best: the classic prestige-timing cue. */
 function ReforgeTiming({ gain }: { gain: Decimal }) {
   const nf = useUI(s => s.settings.numberFormat)
@@ -52,7 +41,7 @@ function ReforgePanel({ pending }: { pending: boolean }) {
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const display = usePrestigeDisplay(pending, () => ({ gain: game.reforgeGain(), can: game.canReforge() }))
+  const display = usePrestigeDisplay(game, pending, () => ({ gain: game.reforgeGain(), can: game.canReforge() }))
   const gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
   const total = s.run.manaTotal
   const prestige = R.prestige.must('reforge')
@@ -93,7 +82,7 @@ function AscendPanel({ pending }: { pending: boolean }) {
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
   const s = game.state
-  const display = usePrestigeDisplay(pending, () => ({ gain: game.ascendGain(), can: game.canAscend(), total: game.prestigeInput('ascend') }))
+  const display = usePrestigeDisplay(game, pending, () => ({ gain: game.ascendGain(), can: game.canAscend(), total: game.prestigeInput('ascend') }))
   const gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
   const gate = s.stars.includes('s2.gate')
   const total = display?.total ?? s.prestige.dustCycle
@@ -134,7 +123,7 @@ function UnityPanel({ pending }: { pending: boolean }) {
   const setModal = useUI(s => s.setModal)
   const s = game.state
   const U = BAL.ch4.unity
-  const display = usePrestigeDisplay(pending, () => ({ crowns: game.prestigeInput('unity'), p: game.bestCurveP(), gain: game.unityGain(), can: game.canUnify() }))
+  const display = usePrestigeDisplay(game, pending, () => ({ crowns: game.prestigeInput('unity'), p: game.bestCurveP(), gain: game.unityGain(), can: game.canUnify() }))
   const crowns = display?.crowns ?? s.prestige.crownCycle
   const need = s.prestige.sealClaimed.add(1).pow(4 / 3).mul(BAL.v5.prestige.sealDiv)
   const p = display?.p ?? 0, gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
@@ -175,7 +164,7 @@ function WardPanel() {
   const w = game.nextWardTier()
   if (!w) return null
   const reqs = game.wardRequirements()
-  const can = game.canAdvanceWard()
+  const can = reqs.every(r => r.ok) && game.canAfford(w.cost)
   const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : typeof v === 'string' ? t(v) : String(v))
   return (
     <MobileSheet id="ward" peek={<span className="m-peek"><span className="m-peek-title">{t('ward.eyebrow')}</span>{can && <span className="chip gold">{t('ward.ready')}</span>}</span>}><div className="ward-panel panel">

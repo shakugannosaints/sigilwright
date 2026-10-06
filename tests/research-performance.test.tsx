@@ -53,6 +53,8 @@ describe('chapter six research performance', () => {
       const html = renderToStaticMarkup(<Projects onPick={() => undefined} />)
       console.info('collapsed research', { ms: performance.now() - started, analyses: solve.mock.calls.length })
       expect(html).toContain('阶段工程')
+      expect(html).toContain('子阵工作台')
+      expect(html).not.toContain('查看子阵引用层级')
       expect(solve.mock.calls.length).toBe(0)
       expect(savedSolve.mock.calls.length).toBe(0)
     } finally { game.state = previous; game.invalidate() }

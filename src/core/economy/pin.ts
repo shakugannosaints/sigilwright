@@ -3,13 +3,13 @@ import type { Game } from './game'
 import { R } from '../registry'
 
 /** One resource line of a research cost: held / needed / still missing. */
-export interface CostRow {
+export interface CostBalanceRow {
   res: string
   have: Decimal
   need: Decimal
   gap: Decimal
-  rate: Decimal
 }
+export interface CostRow extends CostBalanceRow { rate: Decimal }
 
 export interface PinInfo {
   id: string
@@ -23,13 +23,20 @@ export interface PinInfo {
   idle: string[]
 }
 
+function balanceRow(game: Game, res: string, value: Decimal | number): CostBalanceRow {
+  const need = new Decimal(value)
+  const have = game.state.res[res] ?? new Decimal(0)
+  const gap = Decimal.max(0, need.sub(have))
+  return { res, have, need, gap }
+}
+
+export function costBalanceRows(game: Game, cost: Record<string, Decimal | number>): CostBalanceRow[] {
+  return Object.entries(cost).map(([res, value]) => balanceRow(game, res, value))
+}
+
+/** Income is needed by pinned targets, but not by a held / needed / missing table. */
 export function costRows(game: Game, cost: Record<string, Decimal | number>): CostRow[] {
-  return Object.entries(cost).map(([res, v]) => {
-    const need = new Decimal(v)
-    const have = game.state.res[res] ?? new Decimal(0)
-    const gap = Decimal.max(0, need.sub(have))
-    return { res, have, need, gap, rate: game.rate(res) }
-  })
+  return Object.entries(cost).map(([res, value]) => ({ ...balanceRow(game, res, value), rate: game.rate(res) }))
 }
 
 /** Status of the pinned research target, or undefined when nothing (valid) is pinned. */

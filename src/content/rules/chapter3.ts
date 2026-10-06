@@ -131,6 +131,7 @@ defineRule({
   evaluate(f, ctx): RuleHit[] {
     const mul = ctx.tune('st.pentad.mul', B.pentad.base)
     const stars = f.active.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
+    if (!stars.length) return []
     const hits: RuleHit[] = []
     for (const k of f.cores) {
       if (corePolygonFacts(k, f.tol)?.regular?.n !== 5) continue

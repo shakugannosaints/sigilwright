@@ -153,6 +153,10 @@ describe('actual lower-currency reset ledgers', () => {
 describe('one-time graduation commissions', () => {
   it('recognizes free geometry first, charges one final bill, and preserves a paid commission on replacement', () => {
     const g = new Game(); g.state.ward = 6; g.state.research.push('r.pent', 'r.sub', 'r.itri', 'r.rose')
+    // This fixture must meet the current graduation power threshold before testing its bill.
+    for (const id of ['r.d.incircle', 'r.d.rotation']) {
+      g.state.research.push(id); g.state.researchLv[id] = R.research.must(id).levels!
+    }
     for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
     g.state.upgrades['u.capacity'] = 24; g.invalidate()
     const d = g.createDesign('内切试制', graduationSamples(1)[0].doc)

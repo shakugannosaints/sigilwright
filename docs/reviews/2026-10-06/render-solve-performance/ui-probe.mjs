@@ -47,13 +47,16 @@ try{
   }
  }else if(mode==='ley'){
   const {analyzeLey,lineCross}=await server.ssrLoadModule('/src/core/ley/ley.ts'),{snap}=await server.ssrLoadModule('/src/ui/ley/LeyMap.tsx');
+  const indexed=process.env.SIGIL_UI_AUDIT_INDEXED==='1';
+  const buildIndex=indexed?(await server.ssrLoadModule('/src/ui/ley/snap.ts')).buildLeySnapIndex:undefined;
   const pts=Array.from({length:10},(_,i)=>({id:'n'+i,x:Math.cos(i)*.7,y:Math.sin(i)*.7,gen:true}));
   for(const n of [10,30,100,300,600]){
    const lines=Array.from({length:n},(_,i)=>{const a=i*Math.PI/n,cx=.25*Math.cos(i*2.399963229728653),cy=.25*Math.sin(i*2.399963229728653);return{id:'l'+i,a:{x:cx-Math.cos(a)*.7,y:cy-Math.sin(a)*.7},b:{x:cx+Math.cos(a)*.7,y:cy+Math.sin(a)*.7}}});
    const ctx={tol:.015,maxLines:10,tune:(_k,f)=>f};
    for(let i=0;i<5;i++)run('pure-ley-analyze',()=>analyzeLey(pts,lines,ctx,R.leyRules.all(),R.leyNamed.all()),{lines:n,maxLines:10,points:10,trial:i+1});
    const crosses=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const p=lineCross(lines[i],lines[j]);if(p&&Math.hypot(p.x,p.y)<=.97)crosses.push(p)}
-   for(let i=0;i<5;i++)run('snap-100-pointer-samples',()=>{for(let j=0;j<100;j++)snap({x:.55*Math.cos(j*.123),y:.55*Math.sin(j*.123)},lines,[])},{lines:n,pointSamples:100,crossNodes:crosses.length,trial:i+1});
+   const index=buildIndex?run('build-snap-index',()=>buildIndex(lines),{lines:n}):undefined;
+   for(let i=0;i<5;i++)run('snap-100-pointer-samples',()=>{for(let j=0;j<100;j++)snap({x:.55*Math.cos(j*.123),y:.55*Math.sin(j*.123)},lines,[],false,index)},{lines:n,pointSamples:100,crossNodes:crosses.length,indexed,trial:i+1});
   }
  }
  const files=['src/ui/guide/Guide.tsx','src/ui/shell/TopBar.tsx','src/ui/codex/Codex.tsx','src/ui/codex/Projects.tsx','src/ui/ley/LeyMap.tsx','src/core/ley/ley.ts','src/core/sigil/sub-contract.ts','src/content/economy/chapter6.ts','src/core/economy/game.ts','src/core/economy/pin.ts'];

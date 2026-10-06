@@ -1,10 +1,10 @@
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { placeLabels } from './labels'
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmtMul } from '../../core/math/format'
-import { chord, lineCross, type LeyLine, type LeyState, type LeyVec } from '../../core/ley/ley'
+import { chord, type LeyLine, type LeyState, type LeyVec } from '../../core/ley/ley'
 import { defaultLeyPos } from '../../core/economy/game'
 import { t } from '../../i18n'
 import { game, saveNow } from '../runtime'
@@ -15,33 +15,15 @@ import { Icon } from '../kit/Icon'
 import { LeyThumbDef } from './LeyThumb'
 import { curioRewardText } from '../curio'
 import { sfx } from '../audio/sfx'
+import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
 
 type Tool = 'move' | 'line'
-const SNAP = 0.04
-const LIMIT = 0.97
 const clone = (s: LeyState): LeyState => JSON.parse(JSON.stringify(s))
 const d2 = (a: LeyVec, b: LeyVec) => Math.hypot(a.x - b.x, a.y - b.y)
 
-/** Snap targets: node centres (line tool), crossings of drawn lines, then the nearest point on a line. */
-function snap(p: LeyVec, lines: LeyLine[], nodes: LeyVec[], skipLines = false): { p: LeyVec; kind: 'node' | 'cross' | 'line' | 'free' } {
-  let best: { p: LeyVec; kind: 'node' | 'cross' | 'line' | 'free'; d: number } = { p, kind: 'free', d: SNAP }
-  for (const n of nodes) { const d = d2(p, n); if (d < best.d) best = { p: n, kind: 'node', d } }
-  if (best.kind === 'node') return best
-  for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
-    const c = lineCross(lines[i], lines[j])
-    if (c && Math.hypot(c.x, c.y) <= LIMIT) { const d = d2(p, c); if (d < best.d) best = { p: c, kind: 'cross', d } }
-  }
-  if (best.kind === 'cross' || skipLines) return best
-  for (const l of lines) {
-    const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, L2 = dx * dx + dy * dy
-    if (L2 < 1e-12) continue
-    const s = ((p.x - l.a.x) * dx + (p.y - l.a.y) * dy) / L2
-    const q = { x: l.a.x + s * dx, y: l.a.y + s * dy }
-    const d = d2(p, q)
-    if (d < best.d) best = { p: q, kind: 'line', d }
-  }
-  return best
-}
+const LeyCrosses = memo(function LeyCrosses({ points }: { points: LeyVec[] }) {
+  return <>{points.map((c, i) => <circle key={i} className="ley-cross" cx={c.x} cy={c.y} r={0.008} />)}</>
+})
 /** Does segment c0–c1 touch the axis-aligned box? (Liang–Barsky clip) */
 function segHitsBox(c0: LeyVec, c1: LeyVec, lo: LeyVec, hi: LeyVec): boolean {
   let t0 = 0, t1 = 1
@@ -97,15 +79,18 @@ export function LeyMap() {
   }, [])
 
   const ley = game.state.ley
+  const snapIndex = useMemo(() => buildLeySnapIndex(ley.lines), [ley.lines])
   const an = game.ley()
   const pts = an.model.points
   const maxLines = Math.floor(game.stats.get('ley.lines'))
   const nodesById = useMemo(() => new Map(game.state.blueprint.nodes.map(n => [n.id, n])), [change])
   const designs = useMemo(() => {
     const ids = new Set(game.state.blueprint.nodes.flatMap(n => n.type === 'sigil' && n.design ? [n.design] : []))
-    return [...ids].flatMap(id => game.state.designs[id] ? [game.state.designs[id]] : [])
+    return [...ids].flatMap(id => {
+      const design = game.state.designs[id]
+      return design ? [{ design, version: game.referencedDesignKey(design.doc) }] : []
+    })
   }, [change])
-  const version = useMemo(() => game.designsKey(), [change])
   const nodeLabel = (id: string): string => {
     const n = nodesById.get(id)
     if (!n) return id
@@ -175,7 +160,7 @@ export function LeyMap() {
     capture(e)
     if (tool === 'move' && hit) { const q = pts.find(x => x.id === hit)!; setDrag({ kind: 'node', node: hit, cur: { x: q.x, y: q.y } }); return }
     if (tool === 'line') {
-      const s = snap(p, ley.lines, pts)
+      const s = snap(p, ley.lines, pts, false, snapIndex)
       setDrag({ kind: 'draw', start: s.p, cur: s.p, snapKind: s.kind })
       return
     }
@@ -206,13 +191,13 @@ export function LeyMap() {
     const p = toUnit(e)
     if (!drag) { setHoverNode(nodeAt(p)); return }
     if (drag.kind === 'node') {
-      const s = snap(p, ley.lines, [])
+      const s = snap(p, ley.lines, [], false, snapIndex)
       setDrag({ ...drag, cur: clampDisk(s.p), snapKind: s.kind })
     } else if (drag.kind === 'draw') {
-      const s = snap(p, ley.lines, pts)
+      const s = snap(p, ley.lines, pts, false, snapIndex)
       setDrag({ ...drag, cur: s.p, snapKind: s.kind })
     } else if (drag.kind === 'handle') {
-      const s = snap(p, ley.lines.filter(l => l.id !== drag.id), pts)
+      const s = snap(p, ley.lines, pts, false, snapIndex, drag.id)
       setDrag({ ...drag, cur: clampDisk(s.p), snapKind: s.kind })
     } else if (drag.kind === 'move') {
       setDrag({ ...drag, cur: p, moved: drag.moved || d2(p, drag.from) > 0.01 })
@@ -268,7 +253,8 @@ export function LeyMap() {
   }
 
   // Positions shown (a dragged node follows the pointer).
-  const shown = useMemo(() => pts.map(q => (drag?.kind === 'node' && drag.node === q.id ? { ...q, x: drag.cur.x, y: drag.cur.y } : q)), [pts, drag])
+  const nodeDrag = drag?.kind === 'node' ? drag : null
+  const shown = useMemo(() => nodeDrag ? pts.map(q => (nodeDrag.node === q.id ? { ...q, x: nodeDrag.cur.x, y: nodeDrag.cur.y } : q)) : pts, [pts, nodeDrag])
   const info = useMemo(() => new Map(an.model.lines.map(l => [l.id, l])), [an])
   const labelAt = useMemo(() => placeLabels(
     shown.map(q => ({ id: q.id, x: q.x, y: -q.y })),
@@ -282,15 +268,6 @@ export function LeyMap() {
     for (const l of an.model.lines) if (l.members.includes(hoverNode)) l.members.forEach(m => peers.add(m))
     return peers
   }, [hoverNode, an])
-  const crosses = useMemo(() => {
-    const out: LeyVec[] = []
-    const L = ley.lines
-    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
-      const c = lineCross(L[i], L[j])
-      if (c && Math.hypot(c.x, c.y) <= LIMIT) out.push(c)
-    }
-    return out
-  }, [ley.lines])
   const preview: LeyLine | null = drag?.kind === 'draw' && d2(drag.start, drag.cur) > 0.01 ? { id: 'preview', a: drag.start, b: drag.cur } : null
   /** Lines as shown: a moved selection or a dragged handle follows the pointer. */
   const shownLines: LeyLine[] = ley.lines.map(l => {
@@ -337,7 +314,7 @@ export function LeyMap() {
           onContextMenu={e => e.preventDefault()}>
           <defs>
             <clipPath id={`${thumbPrefix}-art`} clipPathUnits="userSpaceOnUse"><rect x={-0.044} y={-0.044} width={0.088} height={0.088} /></clipPath>
-            {designs.map(d => <LeyThumbDef key={d.id} id={thumbId(d.id)} doc={d.doc} version={version} size={thumbSize} />)}
+            {designs.map(({ design: d, version }) => <LeyThumbDef key={d.id} id={thumbId(d.id)} doc={d.doc} version={version} size={thumbSize} />)}
           </defs>
           <circle className="ley-disk" r={1} />
           <circle className="ley-ring" r={0.5} />
@@ -361,7 +338,7 @@ export function LeyMap() {
               )
             })}
             {preview && (() => { const c = chord(preview); return c ? <line className="ley-preview" x1={c[0].x} y1={c[0].y} x2={c[1].x} y2={c[1].y} /> : null })()}
-            {crosses.map((c, i) => <circle key={i} className="ley-cross" cx={c.x} cy={c.y} r={0.008} />)}
+            <LeyCrosses points={snapIndex.points} />
           </g>
           {shown.map(q => {
             const n = nodesById.get(q.id)

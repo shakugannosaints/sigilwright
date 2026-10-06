@@ -82,10 +82,11 @@ export function weightedSupply(g: Game): { currency: string; next: number } | un
 /** Exact constant-investment ETA for the same piecewise delivery schedule,
  * including enormous horizons. Full cycles are advanced algebraically. */
 export function weightedFunding(g: Game, cost: Record<string, Decimal>): { eta: Decimal; missing: string[] } | undefined {
-  const slots = weightedSlots(g).map(s => ({ ...s, rates: g.supplyRates(g.state.supplyPlans[s.currency]) }))
-  if (!slots.length) return
+  const schedule = weightedSlots(g)
+  if (!schedule.length) return
   const needs = Object.entries(cost).map(([id, value]) => ({ id, n: value.sub(g.state.res[id] ?? 0).max(0) })).filter(x => x.n.gt(0))
   if (!needs.length) return { eta: new Decimal(0), missing: [] }
+  const slots = schedule.map(s => ({ ...s, rates: g.supplyRates(g.state.supplyPlans[s.currency]) }))
   const income = Object.fromEntries(needs.map(({ id }) => [id, slots.reduce((sum, s) => sum.add((s.rates[id] ?? new Decimal(0)).mul(s.end - s.start)), new Decimal(0))]))
   const missing = needs.filter(({ id }) => !income[id].gt(0)).map(x => x.id)
   if (missing.length) return { eta: new Decimal(Infinity), missing }

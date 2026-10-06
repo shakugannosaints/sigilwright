@@ -30,7 +30,8 @@ export function goalComplete(g: Game, goal: ProgressGoal): boolean {
   return handler?.complete?.(g, goal) ?? handler?.status(g, goal).complete ?? false
 }
 
-export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
+/** Current prerequisites and price, without a production or funding forecast. */
+export function goalProgress(g: Game, goal: ProgressGoal): Omit<GoalStatus, 'seconds' | 'eta' | 'missing'> {
   let complete = false, ready = false, cost: Record<string, Decimal> = {}
   if (goal.kind === 'research') {
     const r = R.research.get(goal.id)
@@ -52,6 +53,11 @@ export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
     const custom = GOAL_HANDLERS.get(goal.kind)?.status(g, goal)
     if (custom) ({ complete, ready, cost } = custom)
   }
+  return { complete, ready, cost }
+}
+
+export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
+  const { complete, ready, cost } = goalProgress(g, goal)
   const { eta, missing } = g.goalFunding(cost)
   return { complete, ready, cost, missing, eta: complete ? new Decimal(0) : eta,
     seconds: complete ? 0 : ready ? eta.toNumber() : Infinity }

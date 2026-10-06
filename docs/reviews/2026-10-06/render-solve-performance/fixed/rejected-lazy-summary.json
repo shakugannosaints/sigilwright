@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+    "depth": 10,
+    "refs": 96,
+    "rootOnly": true,
+    "keepLibrary": true,
+    "inputSha": "0fc33217e6fe30a661dd3e0544b4ddc33ced25390be05c03ccb44e81931c6dae",
+    "sourceHashes": {
+      "src/core/sigil/symmetry-geometry.ts": "ffaeaab5f3d58bc02d9a57f18e3cfe02886598c1b5dd443458799f5626eee443",
+      "src/core/economy/game.ts": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be",
+      "src/content/economy/subarray-samples.ts": "8f79b92bbb6d91d8067d1a63e45c720eba48cd2a489d86bd4ab4281e8bea4d16"
+    },
+    "variantHashes": {
+      "array": "99c01634cbd8753bcae80227a1bd431d2ad21c788606569a0a5ad5b23c60bcd6",
+      "iterable": "ffaeaab5f3d58bc02d9a57f18e3cfe02886598c1b5dd443458799f5626eee443"
+    },
+    "order": [
+      "array",
+      "iterable",
+      "iterable",
+      "array",
+      "array",
+      "iterable"
+    ]
+  },
+  "summary": {
+    "array": {
+      "productionMedian": 2503.0420000000013,
+      "production": [
+        2292.7993999999994,
+        2503.0420000000013,
+        2521.393100000001
+      ],
+      "sampleMedian": 848.5949,
+      "hintHitMedian": 138.85159999999996,
+      "aliasFallbackMedian": 56.44089999999778
+    },
+    "iterable": {
+      "productionMedian": 3892.5913,
+      "production": [
+        3892.5913,
+        3734.5362000000005,
+        4111.328300000001
+      ],
+      "sampleMedian": 861.2049000000006,
+      "hintHitMedian": 139.2473000000009,
+      "aliasFallbackMedian": 93.71290000000045
+    }
+  },
+  "identicalResults": true
+}

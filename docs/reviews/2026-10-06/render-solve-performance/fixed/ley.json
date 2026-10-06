@@ -1,0 +1,527 @@
+{
+  "mode": "ley",
+  "head": "fc0e4769e6a0bafd4b957e87cf9b1e17b24e08db",
+  "runtime": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "rows": [
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.973700000000008,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.11880000000019209,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.06610000000000582,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.05019999999990432,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.04529999999999745,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "build-snap-index",
+      "ms": 0.1631999999999607,
+      "counts": {},
+      "lines": 10
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.6403000000000247,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "indexed": true,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.4459999999999127,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "indexed": true,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.3829999999998108,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "indexed": true,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.11749999999983629,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "indexed": true,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.11159999999995307,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "indexed": true,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.11440000000015971,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.060299999999870124,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.05180000000018481,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.05629999999996471,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.05649999999991451,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "build-snap-index",
+      "ms": 0.1712999999999738,
+      "counts": {},
+      "lines": 30
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.7289000000000669,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "indexed": true,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.326799999999821,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "indexed": true,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.17190000000005057,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "indexed": true,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.15579999999999927,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "indexed": true,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.15180000000009386,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "indexed": true,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.09290000000009968,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.0806999999999789,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.07709999999997308,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.14520000000015898,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.0991999999998825,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "build-snap-index",
+      "ms": 1.051300000000083,
+      "counts": {},
+      "lines": 100
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.1814999999999145,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "indexed": true,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.20870000000013533,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "indexed": true,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.19709999999986394,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "indexed": true,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.13879999999994652,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "indexed": true,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.15670000000000073,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "indexed": true,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.2338999999999487,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.1971000000000913,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.15069999999991524,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.17800000000011096,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.15640000000007603,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "build-snap-index",
+      "ms": 10.292500000000018,
+      "counts": {},
+      "lines": 300
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.9712999999999283,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "indexed": true,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.6982000000000426,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "indexed": true,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.6675999999999931,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "indexed": true,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.8047999999998865,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "indexed": true,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.6574000000000524,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "indexed": true,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.5847000000001117,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.49299999999993815,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.5138000000001739,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.49070000000006075,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.5414000000000669,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "build-snap-index",
+      "ms": 26.447900000000118,
+      "counts": {},
+      "lines": 600
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 2.824200000000019,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "indexed": true,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 2.164199999999937,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "indexed": true,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 1.826300000000174,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "indexed": true,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 1.775000000000091,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "indexed": true,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 1.8432000000000244,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "indexed": true,
+      "trial": 5
+    }
+  ],
+  "sourceSHA256": {
+    "src/ui/guide/Guide.tsx": "a8c4ede03bc920c0262eaab5a80cdd0306a5b1762ffd43d49744d8f1b6b6fd4e",
+    "src/ui/shell/TopBar.tsx": "fe9d5a4241c2671a62354294e0046c65f7de52b2be13ede94cfb1f681f638fec",
+    "src/ui/codex/Codex.tsx": "2771678e3b1a944d5069c958a172feb58f56f737447565ff1ec9ccce9026d660",
+    "src/ui/codex/Projects.tsx": "b474f8837838291fc444f6abc72a88885de6ba94bca7daa7a015721da29566e7",
+    "src/ui/ley/LeyMap.tsx": "ffcde7e88e7202dea046c36a44881dd23751492c39b086ecd708aae0b2ef153a",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/content/economy/chapter6.ts": "5ba203c2a3972ec9cb49500b8ab6aaca37122a8d90dddb9bfe0657a3580c5be3",
+    "src/core/economy/game.ts": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be",
+    "src/core/economy/pin.ts": "0dd3e928bcc8df4bfadf472b17f4753b87bac903a8c66fcd4452ab4c171530b2"
+  }
+}

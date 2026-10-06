@@ -1,6 +1,6 @@
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
-import { useEffect, useReducer } from 'react'
+import { useEffect, useReducer, useRef } from 'react'
 import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused } from './runtime'
 import { clearGuideFacts, guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
@@ -8,6 +8,7 @@ import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery
 import type { StarSky } from '../core/economy/types'
 import type { ResetLayer } from '../core/economy/reset'
 import type { PerformanceSample } from '../core/performance'
+import { useDisplayActive } from './kit/DisplayActivity'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
 export type Modal = null | { kind: 'settings' } | { kind: 'save-slots' } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
@@ -130,13 +131,20 @@ export const useUI = create<UIState>((set, get) => ({
 }))
 
 /** Re-render on every game `change` event (purchases, research, blueprint edits). */
-export function useGameChange(): number {
+export function useGameChange(always = false): number {
   const [n, bump] = useReducer((x: number) => x + 1, 0)
+  const active = useDisplayActive() || always
+  const previous = useRef(active)
   useEffect(() => {
+    const resumed = active && !previous.current
+    previous.current = active
+    if (!active) return
+    // A hidden panel may have missed changes; invalidate its derived memo state.
+    if (resumed) bump()
     let off = game.bus.on('change', bump)
     const offReplace = onGameReplaced(() => { off(); off = game.bus.on('change', bump); bump() })
     return () => { off(); offReplace() }
-  }, [])
+  }, [active])
   return n
 }
 
@@ -149,10 +157,12 @@ export function useSaveSlotsChange(): void {
 /** Re-render at a fixed rate while mounted (for live numbers). */
 export function useTicker(hz = 8): number {
   const [n, bump] = useReducer((x: number) => x + 1, 0)
+  const active = useDisplayActive()
   useEffect(() => {
+    if (!active) return
     const id = window.setInterval(bump, 1000 / hz)
     return () => window.clearInterval(id)
-  }, [hz])
+  }, [hz, active])
   return n
 }
 

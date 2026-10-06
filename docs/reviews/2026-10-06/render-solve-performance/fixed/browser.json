@@ -1,0 +1,185 @@
+[
+  {
+    "case": "sheet-resume",
+    "state": [
+      "false",
+      "{\"tick\":83,\"observed\":1,\"text\":\"保留测试\"}",
+      "{\"tick\":147,\"observed\":1,\"text\":\"保留内容\"}"
+    ]
+  },
+  {
+    "case": "covered-first",
+    "state": [
+      "true",
+      "{\"tick\":83,\"observed\":1,\"text\":\"保留测试\"}",
+      "{\"tick\":147,\"observed\":1,\"text\":\"保留内容\"}"
+    ]
+  },
+  {
+    "case": "covered-later",
+    "state": [
+      "true",
+      "{\"tick\":83,\"observed\":1,\"text\":\"保留测试\"}",
+      "{\"tick\":147,\"observed\":1,\"text\":\"保留内容\"}"
+    ]
+  },
+  {
+    "case": "uncovered",
+    "state": [
+      "false",
+      "{\"tick\":133,\"observed\":2,\"text\":\"保留测试\"}",
+      "{\"tick\":147,\"observed\":1,\"text\":\"保留内容\"}"
+    ]
+  },
+  {
+    "case": "studio-covered-notice",
+    "state": {
+      "status": "passed",
+      "displayActive": false,
+      "initial": {
+        "precision": 0.12,
+        "circleReason": "precision",
+        "hasIncircle": false,
+        "hasRings": false,
+        "capacityLevel": 0
+      },
+      "purchased": true,
+      "paid": true,
+      "precision": 0.08,
+      "researchLevel": 1,
+      "settledPreview": true,
+      "smallCircleActive": true,
+      "learnedIncircle": true,
+      "foundRings": true,
+      "capacityLevel": 1,
+      "noticeCalls": 3,
+      "noticesAfterResearch": 2,
+      "unchangedDraft": true,
+      "playTime": 0,
+      "memoryWrites": 0,
+      "events": [
+        {
+          "type": "explore",
+          "id": "st.incircle",
+          "afterResearch": true
+        },
+        {
+          "type": "named",
+          "id": "named.c.rings",
+          "afterResearch": true
+        }
+      ]
+    }
+  },
+  {
+    "case": "ley-undo",
+    "before": [
+      "translate(4.4087284769304716e-17,-0.72)",
+      "translate(0.6235382907247958,0.3599999999999999)",
+      "translate(-0.6235382907247957,0.3600000000000002)"
+    ],
+    "after": [
+      "translate(-0.5,0)",
+      "translate(0,0)",
+      "translate(0.5,0)"
+    ]
+  },
+  {
+    "case": "nested-rays-dark-background",
+    "state": {
+      "original": {
+        "empty": 77214,
+        "meanAlpha": 0.35252641612200436,
+        "edgeContrast": 0.014850255794053926,
+        "ms": 343.6000000014901
+      },
+      "bitmap": {
+        "empty": 74854,
+        "meanAlpha": 0.3569684398450738,
+        "edgeContrast": 0.008819311692488818,
+        "ms": 2849.800000000745
+      },
+      "direct": {
+        "empty": 76937,
+        "meanAlpha": 0.3562752057613169,
+        "edgeContrast": 0.014008623567037462,
+        "paths": 24892,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 129600,
+        "ms": 409,
+        "compiledPaths": 22,
+        "totalMs": 428.3999999985099
+      },
+      "reuse": {
+        "compiledPaths": 0,
+        "drawsEqual": true,
+        "pngEqual": false,
+        "difference": {
+          "channels": 131,
+          "maxDelta": 64,
+          "meanDelta": 0.0005420524691358025,
+          "maxAlphaDelta": 4,
+          "maxOnDark": 3.1882352941176464
+        }
+      },
+      "repeat": {
+        "compiledPaths": 22,
+        "drawsEqual": true,
+        "vsCold": {
+          "channels": 171,
+          "maxDelta": 64,
+          "meanDelta": 0.0008815586419753087,
+          "maxAlphaDelta": 4,
+          "maxOnDark": 3.1882352941176464
+        },
+        "vsWarm": {
+          "channels": 112,
+          "maxDelta": 64,
+          "meanDelta": 0.0004976851851851852,
+          "maxAlphaDelta": 4,
+          "maxOnDark": 3.0705882352941103
+        }
+      },
+      "compare": {
+        "meanAlphaError": 0.003748789639312522,
+        "retainedEdgeContrast": 0.9433254053877337,
+        "oldRetainedEdgeContrast": 0.5938828135216424
+      },
+      "frames": {
+        "count": 7,
+        "p95": 300,
+        "max": 300,
+        "longTasks": []
+      },
+      "heapBefore": 43471451,
+      "heapAfter": 34871169,
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "case": "research-collapsed",
+    "state": {
+      "details": [
+        {
+          "open": false,
+          "text": "子阵工作台 · 5 层 · 完整传递"
+        }
+      ],
+      "selects": 0
+    }
+  },
+  {
+    "case": "research-workbench-retained",
+    "state": {
+      "performance": "{\"analyses\":0,\"savedChecks\":0,\"cacheMisses\":0,\"solveMs\":0,\"renders\":423,\"maxRenderMs\":43.00000000372529}",
+      "selected": [
+        {
+          "label": "性能阵图 2",
+          "value": "d3"
+        }
+      ]
+    }
+  }
+]

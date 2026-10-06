@@ -230,6 +230,8 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
 
 export interface SigilThumbProps {
   doc: SigilDoc
+  /** Exact reachable drawing revisions, when the caller already tracks them. */
+  drawingVersion?: string
   analysis?: ThumbnailAnalysis
   size?: number
   ward?: boolean
@@ -306,17 +308,19 @@ export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
 
 function CachedThumb(props: SigilThumbProps) {
   const { doc, analysis, size = 64, ward = true, glow = false, stroke = 1, inscription = true, className } = props
-  const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? designVersion() : ''
+  const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? props.drawingVersion ?? designVersion() : ''
   const css = getComputedStyle(document.documentElement)
   const colors = new Map(THUMB_COLORS.map(k => [k, css.getPropertyValue(k).trim()]))
   const key = JSON.stringify(['thumb', A.version, bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, [...colors.values()]])
   const hit = cachedBitmap(key)
+  const [loaded, setLoaded] = useState<{ key: string; href: string }>()
   // A failed / cancelled raster keeps this finite immediate drawing. It never
   // falls back to an exponentially expanded live nested SVG.
-  const placeholder = useMemo(() => svgImage(renderToStaticMarkup(<SigilVector {...props}
+  const placeholder = useMemo(() => hit?.href ?? loaded?.href ?? svgImage(renderToStaticMarkup(<SigilVector {...props}
     {...(doc.shapes.length >= 96 ? { doc: { ...doc, shapes: [] }, analysis: undefined } : {})} className={undefined} nestedContent={null} />), colors), [key])
-  const [loaded, setLoaded] = useState<{ key: string; href: string }>()
   useEffect(() => {
+    const ready = cachedBitmap(key)
+    if (ready) { setLoaded({ key, href: ready.href }); return }
     const abort = new AbortController()
     const captured = new Map<string, SigilDoc>()
     for (const d of buildNestedDrawing(doc.shapes, designLookup).definitions) captured.set(d.key.split('/').at(-1)!, d.doc)

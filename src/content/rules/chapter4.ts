@@ -114,6 +114,7 @@ defineRule({
 /** Odd regular polygon cores wrapped by their Reuleaux arcs: arcs centred on each vertex through the two opposite vertices. */
 export function reuleauxOf(f: Features): { core: Core; arcs: string[] }[] {
   const arcs = f.active.filter(s => s.geom.arc)
+  if (arcs.length < 3) return []
   const out: { core: Core; arcs: string[] }[] = []
   const tol = Math.max(f.tol, 1e-3) * 1.5
   for (const k of f.cores) {

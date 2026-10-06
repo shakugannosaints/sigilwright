@@ -1,0 +1,252 @@
+{
+  "mode": "research",
+  "head": "fc0e4769e6a0bafd4b957e87cf9b1e17b24e08db",
+  "runtime": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "rows": [
+    {
+      "label": "album-one-warm",
+      "ms": 1.0618999999999232,
+      "counts": {
+        "analysisFor": 1
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.05180000000007112,
+      "counts": {},
+      "n": 12,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.04100000000005366,
+      "counts": {},
+      "n": 12,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 2.313600000000065,
+      "counts": {
+        "analysisFor": 11,
+        "goalFunding": 1
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.12649999999996453,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.08789999999999054,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.05990000000008422,
+      "counts": {
+        "analysisFor": 1
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.010800000000017462,
+      "counts": {},
+      "n": 32,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.006899999999973261,
+      "counts": {},
+      "n": 32,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.6114000000000033,
+      "counts": {
+        "analysisFor": 31,
+        "goalFunding": 1
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.2039999999999509,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.22410000000002128,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.06110000000001037,
+      "counts": {
+        "analysisFor": 1
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.013000000000033651,
+      "counts": {},
+      "n": 64,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.014699999999947977,
+      "counts": {},
+      "n": 64,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 1.8863000000000056,
+      "counts": {
+        "analysisFor": 63,
+        "goalFunding": 1
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.9183000000000447,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.48710000000005493,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.16330000000016298,
+      "counts": {
+        "analysisFor": 1,
+        "analysisMiss": 1
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.009900000000016007,
+      "counts": {},
+      "n": 128,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.004699999999957072,
+      "counts": {},
+      "n": 128,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 20.294599999999946,
+      "counts": {
+        "analysisFor": 127,
+        "analysisMiss": 127,
+        "goalFunding": 1
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.963799999999992,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 0.622899999999845,
+      "counts": {
+        "goalFunding": 1
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 3
+    }
+  ],
+  "sourceSHA256": {
+    "src/ui/guide/Guide.tsx": "a8c4ede03bc920c0262eaab5a80cdd0306a5b1762ffd43d49744d8f1b6b6fd4e",
+    "src/ui/shell/TopBar.tsx": "fe9d5a4241c2671a62354294e0046c65f7de52b2be13ede94cfb1f681f638fec",
+    "src/ui/codex/Codex.tsx": "2771678e3b1a944d5069c958a172feb58f56f737447565ff1ec9ccce9026d660",
+    "src/ui/codex/Projects.tsx": "b474f8837838291fc444f6abc72a88885de6ba94bca7daa7a015721da29566e7",
+    "src/ui/ley/LeyMap.tsx": "ffcde7e88e7202dea046c36a44881dd23751492c39b086ecd708aae0b2ef153a",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/content/economy/chapter6.ts": "5ba203c2a3972ec9cb49500b8ab6aaca37122a8d90dddb9bfe0657a3580c5be3",
+    "src/core/economy/game.ts": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be",
+    "src/core/economy/pin.ts": "0dd3e928bcc8df4bfadf472b17f4753b87bac903a8c66fcd4452ab4c171530b2"
+  }
+}
