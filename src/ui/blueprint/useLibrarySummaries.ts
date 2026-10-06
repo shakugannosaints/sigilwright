@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import type { Game } from '../../core/economy/game'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { computeSummary, summariesFor, type SummaryResult } from './librarySummaries'
@@ -11,36 +11,63 @@ export function useLibrarySummaries(g: Game) {
   const [, refresh] = useReducer(n => n + 1, 0)
   const [attempt, retry] = useReducer(n => n + 1, 0)
   const [error, setError] = useState(false)
+  const channel = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: ReturnType<typeof setTimeout>; queued?: () => void }>({ busy: false, seq: 0 })
   const pending = cache.pending(g)
+  useEffect(() => () => {
+    const work = channel.current
+    work.seq++; clearTimeout(work.timer); work.worker?.terminate()
+    work.worker = work.queued = undefined; work.busy = false
+  }, [g])
   useEffect(() => {
     const requests = cache.pending(g)
     if (!requests.length) { setError(false); return }
-    let cancelled = false, worker: Worker | undefined, timer: ReturnType<typeof setTimeout>
+    let cancelled = false, timer: ReturnType<typeof setTimeout>
     setError(false)
-    const fail = () => { if (!cancelled) { worker?.terminate(); setError(true) } }
     const accept = (results: SummaryResult[]) => {
-      if (cancelled) return
+      // A superseded batch can still provide valid unchanged rows. accept()
+      // checks each actual key; only the active effect refreshes React state.
       for (const result of results) cache.accept(g, result)
-      refresh()
+      if (!cancelled) refresh()
     }
-    if (typeof Worker !== 'undefined') {
+    const work = channel.current
+    const resume = () => {
+      work.busy = false; clearTimeout(work.timer)
+      const next = work.queued; work.queued = undefined; next?.()
+    }
+    const fail = () => {
+      work.worker?.terminate(); work.worker = undefined
+      if (!cancelled) setError(true)
+      resume()
+    }
+    const dispatch = () => {
+      if (cancelled) return
+      if (work.busy) { work.queued = dispatch; return }
+      const current = cache.pending(g)
+      if (!current.length) { setError(false); refresh(); return }
+      const seq = ++work.seq; work.busy = true
       try {
-        worker = new Worker(new URL('./library.worker.ts', import.meta.url), { type: 'module' })
+        work.worker ??= new Worker(new URL('./library.worker.ts', import.meta.url), { type: 'module' })
+        const worker = work.worker
         worker.onmessage = event => {
-          if (typeof event.data.performanceMs === 'number') { reportPerformance('solve', event.data.performanceMs); return }
-          clearTimeout(timer)
-          if (event.data.error) fail()
+          if (work.worker !== worker || !work.busy || event.data.seq !== seq || seq !== work.seq) return
+          clearTimeout(work.timer)
+          if (typeof event.data.performanceMs === 'number') {
+            reportPerformance('solve', event.data.performanceMs)
+            work.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
+          } else if (event.data.error) fail()
           else {
             accept(event.data.results)
-            if (event.data.done) worker?.terminate()
-            else timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
+            if (event.data.done) resume()
+            else work.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
           }
         }
-        worker.onerror = () => { clearTimeout(timer); fail() }
-        timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
-        // Analysis reads current drawings, never undo history or the speedrun log.
-        worker.postMessage({ snapshot: analysisSnapshot(g), requests })
+        worker.onerror = () => { if (work.worker === worker && work.busy && seq === work.seq) fail() }
+        work.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
+        work.worker.postMessage({ seq, snapshot: analysisSnapshot(g), requests: current })
       } catch { fail() }
+    }
+    if (typeof Worker !== 'undefined') {
+      dispatch()
     } else {
       // Compatibility branch: one design per task instead of a synchronous full-library scan.
       let i = 0
@@ -51,7 +78,10 @@ export function useLibrarySummaries(g: Game) {
       }
       timer = setTimeout(next, 0)
     }
-    return () => { cancelled = true; clearTimeout(timer); worker?.terminate() }
+    return () => {
+      cancelled = true; clearTimeout(timer)
+      if (work.queued === dispatch) work.queued = undefined
+    }
   }, [g, cache, version, attempt])
   return { cache, pending: pending.length > 0, error, retry }
 }

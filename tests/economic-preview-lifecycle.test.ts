@@ -9,6 +9,7 @@ import { economicPreview, economicVersion } from '../src/ui/sigil/economicPrevie
 import type { EconomicPreviewRequest } from '../src/ui/studio/economicPreviewEngine'
 import { DisplayActivity } from '../src/ui/kit/DisplayActivity'
 import { useEconomicPreview } from '../src/ui/studio/useEconomicPreview'
+import { ANALYSIS_IDLE_TIMEOUT } from '../src/core/performance'
 
 class FakeWorker {
   static instances: FakeWorker[] = []
@@ -23,8 +24,9 @@ const disposers: (() => void)[] = []
 beforeEach(() => { vi.useFakeTimers(); FakeWorker.instances = []; vi.stubGlobal('Worker', FakeWorker) })
 afterEach(() => { for (const off of disposers.splice(0)) off(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 const desired = (g: Game, radius = .5): EconomicPreviewDesired => {
-  const context = economicVersion(g), doc = { nextSeq: 2,
-    shapes: [{ id: 's1', seq: 1, prim: 'sub', p: { did: 1, cx: 0, cy: 0, r: radius } }] }
+  const doc = { nextSeq: 2,
+    shapes: [{ id: 's1', seq: 1, prim: 'sub', p: { did: 2, cx: 0, cy: 0, r: radius } }] }
+  const context = economicVersion(g, doc)
   return { key: `${context}|d1|${JSON.stringify(doc)}`, context, doc, id: 'd1' }
 }
 const setup = () => {
@@ -65,20 +67,51 @@ it('coalesces edits into the latest draft and refuses superseded and duplicate r
   expect(client.current(latest.key)).toEqual({ key: latest.key, economy: undefined })
 })
 
-it('cancels changed design versions and rejects replies arriving before the next UI render', () => {
+it('rejects changed references before the next render, then refreshes the same Worker', () => {
   const { g, client, want, worker, request } = setup()
-  g.createDesign('new', { nextSeq: 1, shapes: [] })
+  expect(g.createDesign('new', { nextSeq: 1, shapes: [] })).toBe('d2')
   worker.emit({ seq: request.seq, economy: undefined })
   expect(client.current(want.key)).toBeUndefined()
   const latest = desired(g); client.request(latest)
-  expect(worker.terminate).toHaveBeenCalledOnce()
+  expect(worker.terminate).not.toHaveBeenCalled()
   vi.advanceTimersByTime(80)
-  const replacement = FakeWorker.instances[1], next = replacement.postMessage.mock.calls[0][0]
+  const replacement = worker, next = replacement.postMessage.mock.calls[1][0]
   expect(typeof next.snapshot).toBe('string')
   worker.emit({ seq: request.seq, error: true })
   replacement.emit({ seq: next.seq, economy: undefined })
   expect(client.current(latest.key)?.error).toBeUndefined()
   expect(client.current(latest.key)).toBeDefined()
+})
+
+it('accepts an in-flight result after an unrelated library edit without submitting it again', () => {
+  const { g, client, want, worker, request } = setup()
+  g.state.nextId = 20; g.createDesign('unrelated', { nextSeq: 1, shapes: [] })
+  worker.emit({ seq: request.seq, economy: undefined })
+  expect(client.current(want.key)).toBeDefined()
+  const next = desired(g); expect(next.key).toBe(want.key)
+  client.request(next); vi.advanceTimersByTime(80)
+  expect(worker.postMessage).toHaveBeenCalledOnce(); expect(worker.terminate).not.toHaveBeenCalled()
+})
+
+it('keeps only the latest changed references behind the in-flight job', () => {
+  const { g, client, worker, request } = setup()
+  g.createDesign('referenced', { nextSeq: 1, shapes: [] })
+  const next = desired(g); client.request(next); vi.advanceTimersByTime(80)
+  expect(worker.postMessage).toHaveBeenCalledOnce()
+  worker.emit({ seq: request.seq, economy: undefined }); vi.advanceTimersByTime(1)
+  expect(worker.postMessage).toHaveBeenCalledTimes(2)
+  expect(worker.postMessage.mock.calls[1][0].snapshot).toBeDefined()
+  expect(worker.terminate).not.toHaveBeenCalled()
+})
+
+it('renews the idle watchdog when a slow solve reports progress', () => {
+  const { client, want, worker, request } = setup()
+  vi.advanceTimersByTime(ANALYSIS_IDLE_TIMEOUT - 1)
+  worker.emit({ seq: request.seq, performanceMs: 500 })
+  vi.advanceTimersByTime(2)
+  expect(worker.terminate).not.toHaveBeenCalled()
+  worker.emit({ seq: request.seq, economy: undefined })
+  expect(client.current(want.key)?.error).toBeUndefined()
 })
 
 it('isolates replacement Games, disabled previews and unmounted clients', () => {
@@ -111,7 +144,7 @@ it('cancels changed economic contexts while keeping the saved library unchanged'
 
 it('times out a stuck job and lets a subsequent edit create a fresh Worker', () => {
   const { g, client, want, worker } = setup()
-  vi.advanceTimersByTime(30000)
+  vi.advanceTimersByTime(ANALYSIS_IDLE_TIMEOUT)
   expect(worker.terminate).toHaveBeenCalledOnce()
   expect(client.current(want.key)?.error).toBe(true)
   const latest = desired(g, .8); client.request(latest); vi.advanceTimersByTime(80)

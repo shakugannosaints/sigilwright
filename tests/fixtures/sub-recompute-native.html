@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>子阵缓存原生界面回归</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+#diagnostics{position:fixed;left:0;right:0;top:0;z-index:9999;padding:8px 16px;background:#0b1020;border-bottom:1px solid #c7aa55;font:13px monospace;color:#efe7ce}
+#diagnostics details[open]{max-height:70vh;overflow:auto}#diagnostics button{padding:5px 8px;background:#25304a;color:#efe7ce;border:1px solid #93804c;border-radius:4px}
+#fixture-app{position:fixed;top:86px;bottom:0;left:0;right:0}#fixture-app .app-root{height:100%}
+</style><script>
+const diagnosticStorage=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:key=>diagnosticStorage.get(key)??null,setItem:(key,value)=>diagnosticStorage.set(key,String(value)),removeItem:key=>diagnosticStorage.delete(key)}})
+</script></head><body><canvas id="game" aria-hidden="true"></canvas><div id="fixture-app"></div><div id="fixture-metrics"></div>
+<script type="module" src="./sub-recompute-native.tsx"></script></body></html>

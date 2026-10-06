@@ -27,7 +27,9 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, version, epoch])
   const dependencies = game.referencedDesignKey(doc)
   const cacheKey = useMemo(() => previewKey(doc, contextKey, dependencies, selfId), [doc, contextKey, dependencies, selfId])
-  const cachedGeometry = useMemo(() => trial ? undefined : previewsFor(game).get(cacheKey) ?? savedPreview(game, doc, selfId), [game, cacheKey, trial])
+  // A completed job writes this cache without changing its semantic key. Read
+  // it on render so a previously memoized miss cannot cause a redundant job.
+  const cachedGeometry = trial ? undefined : previewsFor(game).get(cacheKey) ?? savedPreview(game, doc, selfId)
   const cached = useMemo(() => {
     if (!cachedGeometry) return
     const quality = cachedGeometry.curveQuality ?? game.peekCurveQuality(doc)
@@ -59,7 +61,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   const submit = useRef<() => void>(() => {})
 
   useEffect(() => {
-    if (!background || cached) return
+    if (!background) return
     const state = work.current
     state.busy = false; state.sent = undefined; state.fallback = false
     const fallback = () => {
@@ -108,7 +110,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
       worker.onerror = error => { console.warn('[preview] worker', error.message); fallback() }
     } catch (error) { console.warn('[preview] worker unavailable', error); fallback() }
     return () => { window.clearTimeout(state.timer); state.worker?.terminate(); state.worker = undefined; state.job = state.sent = undefined; state.busy = false }
-  }, [background, !!cached])
+  }, [background])
 
   submit.current = () => {
     if (cached) return

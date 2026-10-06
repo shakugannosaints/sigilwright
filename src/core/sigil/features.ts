@@ -2,7 +2,7 @@ import { R } from '../registry'
 import { contour, sameContour, INK_EPS } from '../geometry/contour'
 import { EPS, dist, len, type V2 } from '../math/vec'
 import { PointClusters, distToCurve, intersect } from '../geometry/intersect'
-import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, ShapeDef, SigilDoc } from './types'
+import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, Junction, ShapeDef, SigilDoc } from './types'
 import { sameSubGeometry, symmetryGeometry } from './symmetry-geometry'
 
 export const WARD: CircleF = { id: 'ward', c: { x: 0, y: 0 }, r: 1 }
@@ -14,11 +14,33 @@ export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
  */
 const geometryCache = new Map<string, { f: Features; weight: number }>()
 let geometryWeight = 0
+const junctionCache = new Map<string, { points: Junction[]; bytes: number }>()
+let junctionBytes = 0
+
+/** Active ink is already resolved and deduplicated in the current context.
+ * Only contacts are shared; loads, child geometry and rule settlement are not. */
+function cachedJunctions(active: FeatureShape[], tol: number): Junction[] {
+  const key = JSON.stringify([tol, active.map(s => [s.id, s.geom.curves])])
+  let entry = junctionCache.get(key)
+  if (!entry) {
+    const points = junctionsUncached(active, tol)
+    const bytes = key.length * 2 + points.reduce((n, p) => n + 64 + p.ids.reduce((m, id) => m + 24 + id.length * 2, 0), 0)
+    entry = { points, bytes }
+    if (bytes <= 32 * 1024 * 1024) {
+      junctionCache.set(key, entry); junctionBytes += bytes
+      while (junctionCache.size > 512 || junctionBytes > 32 * 1024 * 1024) {
+        const first = junctionCache.keys().next().value!
+        junctionBytes -= junctionCache.get(first)!.bytes; junctionCache.delete(first)
+      }
+    }
+  } else { junctionCache.delete(key); junctionCache.set(key, entry) }
+  return entry.points.map(p => ({ p: { ...p.p }, ids: [...p.ids] }))
+}
 
 export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS): Features {
   // Nested geometry and context-dependent primitive loads are resolved normally.
   // Ordinary intersections depend only on the drawing, precision and tolerance.
-  if (doc.shapes.some(s => R.primitives.get(s.prim)?.loadIn || R.primitives.get(s.prim)?.nested)) return buildFeaturesUncached(doc, ctx, tol)
+  if (doc.shapes.some(s => R.primitives.get(s.prim)?.loadIn || R.primitives.get(s.prim)?.nested)) return buildFeaturesUncached(doc, ctx, tol, true)
   const key = JSON.stringify([ctx.precision, tol, doc.shapes])
   let entry = geometryCache.get(key)
   if (!entry) {
@@ -37,7 +59,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
     src: new Map(f.src), byId: new Map(f.byId), cores: [], subCores: [], applied: new Set() }
 }
 
-export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS): Features {
+export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS, cachePoints = false): Features {
   const shapes: FeatureShape[] = []
   const active: FeatureShape[] = []
   const ink = new Map<string, ReturnType<typeof contour>>()
@@ -68,6 +90,15 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   const circles: CircleF[] = [WARD]
   for (const a of active) if (a.family === 'circle' && a.geom.center && a.geom.radius) circles.push({ id: a.id, c: a.geom.center, r: a.geom.radius })
 
+  const points = cachePoints ? cachedJunctions(active, tol) : junctionsUncached(active, tol)
+  const byId = new Map<string, FeatureShape>()
+  for (const s of shapes) byId.set(s.id, s)
+  const src = new Map<string, ShapeDef>()
+  for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
+  return { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, tol, applied: new Set() }
+}
+
+export function junctionsUncached(active: FeatureShape[], tol: number): Junction[] {
   // Junction points: intersections between curves of different shapes (the ward included).
   const bodies: { id: string; curves: Curve[] }[] = [{ id: WARD.id, curves: [WARD_CURVE] }, ...active.map(a => ({ id: a.id, curves: a.geom.curves }))]
   const clusters = new PointClusters<string>(tol === EPS ? EPS * 2 : tol)
@@ -101,15 +132,10 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
       }
     }
   }
-  const points = clusters.values()
+  return clusters.values()
     .map(c => ({ p: c.p, ids: [...new Set(c.tags)] }))
     .filter(c => c.ids.length >= 2)
 
-  const byId = new Map<string, FeatureShape>()
-  for (const s of shapes) byId.set(s.id, s)
-  const src = new Map<string, ShapeDef>()
-  for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
-  return { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, tol, applied: new Set() }
 }
 
 /** A repeated outline cannot act as independent physical support. Wider hint

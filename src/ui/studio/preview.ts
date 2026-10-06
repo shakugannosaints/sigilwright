@@ -82,7 +82,11 @@ export function unpackPreview(reply: PreviewResult): SigilAnalysis {
 export class PreviewEngine {
   private game?: Game
   private load(request: PreviewRequest): Game {
-    if (request.snapshot !== undefined) this.game = new Game(deserialize(request.snapshot))
+    if (request.snapshot !== undefined) {
+      const next = new Game(deserialize(request.snapshot))
+      if (this.game) next.reuseAnalysisCaches(this.game)
+      this.game = next
+    }
     if (!this.game) throw new Error('Missing preview context')
     return this.game
   }

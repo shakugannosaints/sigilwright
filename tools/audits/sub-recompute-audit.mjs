@@ -1,4 +1,4 @@
-// node tools/audits/sub-recompute-audit.mjs <output-directory>
+// node tools/audits/sub-recompute-audit.mjs <output-directory> [baseline-result.json]
 // Isolated, read-only Vite SSR diagnostics. Hooks exist only in transformed
 // diagnostic modules; no ticks, player storage, source rewriting or rule changes.
 import { createServer } from 'vite'
@@ -30,6 +30,9 @@ globalThis.__subRecomputeAudit = {
   geometry(doc) {
     if (recording) recording.geometryBuilds.push({ document: fingerprint(doc), shapes: doc.shapes.length })
   },
+  intersections(active) {
+    if (recording) recording.intersectionBuilds.push({ shapes: active.length })
+  },
 }
 const server = await createServer({ root: process.cwd(), configFile: false, cacheDir: join(out, 'vite'), appType: 'custom',
   plugins: [{ name: 'sub-recompute-read-only-observer', enforce: 'pre', transform(source, id) {
@@ -41,9 +44,11 @@ const server = await createServer({ root: process.cwd(), configFile: false, cach
   try { ${original} } finally { globalThis.__subRecomputeAudit?.end(token) }`)
     }
     if (path.endsWith('/src/core/sigil/features.ts')) {
-      const original = 'export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, \'precision\'> & Partial<AnalyzeContext>, tol = EPS): Features {'
-      if (!source.includes(original)) throw new Error('Geometry observer no longer matches source')
+      const original = source.match(/^export function buildFeaturesUncached.*\{$/m)?.[0]
+      if (!original) throw new Error('Geometry observer no longer matches source')
+      const junctions = 'export function junctionsUncached(active: FeatureShape[], tol: number): Junction[] {'
       return source.replace(original, `${original}\n  globalThis.__subRecomputeAudit?.geometry(doc)`)
+        .replace(junctions, `${junctions}\n  globalThis.__subRecomputeAudit?.intersections(active)`)
     }
   } }], server: { middlewareMode: true, ws: false, hmr: false, watch: null } })
 try {
@@ -79,15 +84,16 @@ try {
   const canonical = value => JSON.stringify(value, (key, v) => key === 'ctx' ? undefined
     : v instanceof Map ? { map: [...v] } : v instanceof Set ? { set: [...v] } : v)
   const timed = (name, run) => {
-    recording = { name, analyses: [], geometryBuilds: [] }
+    recording = { name, analyses: [], geometryBuilds: [], intersectionBuilds: [] }
     const start = performance.now(), value = run(), row = recording
     row.wallMs = performance.now() - start; recording = undefined
     row.analysisCount = row.analyses.length; row.geometryBuildCount = row.geometryBuilds.length
+    row.intersectionBuildCount = row.intersectionBuilds.length
     row.leafAnalysisCount = row.analyses.filter(a => a.document === leafFingerprint).length
     row.resultSHA256 = createHash('sha256').update(canonical(value) ?? 'undefined').digest('hex')
     rows.push(row)
     console.log(JSON.stringify({ name, wallMs: row.wallMs, analysisCount: row.analysisCount,
-      geometryBuildCount: row.geometryBuildCount, leafAnalysisCount: row.leafAnalysisCount }))
+      geometryBuildCount: row.geometryBuildCount, intersectionBuildCount: row.intersectionBuildCount, leafAnalysisCount: row.leafAnalysisCount }))
     return value
   }
   timed('standalone-leaf', () => g.analysisFor(leaf))
@@ -140,20 +146,39 @@ try {
   assert.equal(byName('first-parent-four-copies').leafAnalysisCount, 1)
   assert.equal(byName('same-parent-warm').analysisCount, 0)
   assert.equal(byName('parent-placement-edit').leafAnalysisCount, 0)
-  assert.equal(byName('other-parent-same-leaf').leafAnalysisCount, 1)
+  assert.equal(byName('other-parent-same-leaf').leafAnalysisCount, 0)
   assert.equal(byName('saved-economy-warm').analysisCount, 0)
   assert.equal(byName('geometric-parent-after-unrelated-edit').analysisCount, 0)
   assert.equal(byName('saved-economy-first').resultSHA256, byName('saved-economy-after-unrelated-edit').resultSHA256)
   assert.equal(byName('mixed-parent-A').resultSHA256, byName('mixed-parent-B-identical-body').resultSHA256)
-  assert.equal(byName('trial-diamond-shared-grandchild').leafAnalysisCount, 2)
+  assert.equal(byName('trial-diamond-shared-grandchild').leafAnalysisCount, 1)
   assert.equal(byName('trial-diamond-shared-grandchild').resultSHA256, byName('trial-identical-second-call').resultSHA256)
+  assert.equal(byName('saved-economy-after-unrelated-edit').analysisCount, 0)
+  assert.equal(byName('draft-economy-identical-second').analysisCount, 0)
+  assert.equal(byName('preview-reload-identical-snapshot').leafAnalysisCount, 0)
+  assert.equal(byName('mixed-economic-worker-placement-B').analysisCount, 1)
+  assert.equal(byName('mixed-economic-worker-placement-B').intersectionBuildCount, 0)
+  assert.equal(byName('trial-identical-second-call').leafAnalysisCount, 0)
   const sourceFiles = ['src/core/economy/game.ts', 'src/core/sigil/analyze.ts', 'src/core/sigil/features.ts',
-    'src/core/sigil/economy.ts', 'src/core/sigil/sub-contract.ts', 'src/ui/studio/preview.ts',
-    'src/ui/sigil/economicPreview.ts', 'src/ui/studio/economicPreviewEngine.ts', 'tools/audits/sub-recompute-audit.mjs']
+    'src/core/sigil/economy.ts', 'src/core/sigil/cache-weight.ts', 'src/core/sigil/sub-contract.ts', 'src/ui/studio/preview.ts',
+    'src/ui/sigil/economicPreview.ts', 'src/ui/studio/economicPreviewEngine.ts', 'src/ui/studio/economicPreviewClient.ts',
+    'src/ui/studio/usePreview.ts', 'src/ui/studio/useEconomicPreview.ts', 'src/ui/blueprint/library.worker.ts',
+    'src/ui/blueprint/useLibrarySummaries.ts', 'tools/audits/sub-recompute-audit.mjs']
   const result = { head: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     node: process.version, fixtureSHA256: createHash('sha256').update(fixture).digest('hex'),
     fixtureDesigns: imported.count, fixtureRoots: imported.roots.length, leafShapes: leafDoc.shapes.length,
-    geometryDepth: g.stats.get('sub.depth'), economicDepth: g.economicSubDepth(), assertionsPassed: 10,
+    geometryDepth: g.stats.get('sub.depth'), economicDepth: g.economicSubDepth(), assertionsPassed: 16,
     sourceSHA256: Object.fromEntries(sourceFiles.map(file => [file, createHash('sha256').update(readFileSync(file)).digest('hex')])), rows }
+  if (process.argv[3]) {
+    const baseline = JSON.parse(readFileSync(process.argv[3], 'utf8'))
+    result.comparison = rows.map(row => {
+      const before = baseline.rows.find(old => old.name === row.name)
+      assert.ok(before, `Missing baseline ${row.name}`)
+      return { name: row.name, beforeMs: before.wallMs, afterMs: row.wallMs,
+        beforeAnalyses: before.analysisCount, afterAnalyses: row.analysisCount, equivalent: before.resultSHA256 === row.resultSHA256 }
+    })
+    result.equivalent = result.comparison.every(row => row.equivalent)
+    assert.ok(result.equivalent, 'Full analysis / economy differs from the pre-fix baseline')
+  }
   writeFileSync(join(out, 'result.json'), JSON.stringify(result, null, 2))
 } finally { delete globalThis.__subRecomputeAudit; await server.close() }

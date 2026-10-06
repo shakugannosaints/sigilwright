@@ -9,7 +9,7 @@ import { useDisplayActive } from '../kit/DisplayActivity'
 export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled = true) {
   const visible = useDisplayActive()
   const active = visible && enabled && g.hasResearch('r.sub') && doc.shapes.some(s => !s.guide && s.prim === 'sub')
-  const context = active ? economicVersion(g) : ''
+  const context = active ? economicVersion(g, doc) : ''
   const key = useMemo(() => active ? `${context}|${id}|${JSON.stringify(doc)}` : '', [active, context, doc, id])
   const client = useMemo(() => new EconomicPreviewClient(g), [g])
   useSyncExternalStore(client.subscribe, client.snapshot, client.snapshot)

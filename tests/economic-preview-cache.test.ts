@@ -43,13 +43,13 @@ it('shares the saved-design engine across library rows without inserting full Ga
   expect(serialize(g.state)).toBe(before)
 })
 
-it('rebuilds saved engines for child revisions and economic depth, but keeps rename-only results warm', () => {
+it('invalidates changed child bodies within the saved engine and rebuilds changed economic contexts', () => {
   const { g, leaf, left } = setup(), evaluate = vi.spyOn(EconomicSigils.prototype, 'evaluate')
   const initial = savedEconomicPreview(g, left)
   g.renameDesign(leaf, 'renamed'); expect(savedEconomicPreview(g, left)).toEqual(initial)
   expect(evaluate.mock.contexts[1]).toBe(evaluate.mock.contexts[0])
   g.saveDesign(leaf, frame(undefined, .6)); const revised = savedEconomicPreview(g, left)
-  expect(evaluate.mock.contexts[2]).not.toBe(evaluate.mock.contexts[1])
+  expect(evaluate.mock.contexts[2]).toBe(evaluate.mock.contexts[1])
   expect(revised).toEqual(packEconomy(g.economicForDoc(g.state.designs[left].doc, left)))
   const previousEngine = evaluate.mock.contexts.at(-2)
   g.state.flags['legacy.subDepth'] = 8; g.invalidate()

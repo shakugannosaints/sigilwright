@@ -1,6 +1,6 @@
 import type { Game } from '../../core/economy/game'
 import type { SigilDoc } from '../../core/sigil/types'
-import { reportPerformance } from '../../core/performance'
+import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { economicPreview, economicVersion, type EconomicPreview } from '../sigil/economicPreview'
 import type { EconomicPreviewReply, EconomicPreviewRequest } from './economicPreviewEngine'
@@ -19,9 +19,14 @@ export class EconomicPreviewClient {
   private job?: { seq: number; desired: EconomicPreviewDesired }
   private seq = 0
   private quiet = 0
+  private semantics?: string
   private timer?: ReturnType<typeof setTimeout>
   private watchdog?: ReturnType<typeof setTimeout>
   constructor(private game: Game) {}
+
+  private currentContext(desired: EconomicPreviewDesired): boolean {
+    return desired.context === economicVersion(this.game, desired.doc)
+  }
 
   subscribe = (listener: () => void) => {
     this.listeners.add(listener)
@@ -36,7 +41,11 @@ export class EconomicPreviewClient {
 
   request(desired?: EconomicPreviewDesired) {
     if (desired?.key === this.desired?.key) return
-    if (desired?.context !== this.desired?.context) this.cancel()
+    const semantics = desired ? this.game.economicContextKey() : undefined
+    // Refresh changed references on the same Worker after its current job.
+    // Only a changed economic context or disabled preview starts clean.
+    if (!desired || semantics !== this.semantics) this.cancel()
+    this.semantics = semantics
     this.desired = desired; this.quiet = Date.now(); this.changed(); this.schedule()
   }
   private cancel() {
@@ -52,13 +61,13 @@ export class EconomicPreviewClient {
   private start() {
     const desired = this.desired
     if (this.job || !this.listeners.size || !desired || this.current(desired.key)
-      || desired.context !== economicVersion(this.game)) return
+      || !this.currentContext(desired)) return
     const seq = ++this.seq
     this.job = { seq, desired }
     const finish = (value: Omit<Result, 'key'>) => {
       if (this.job?.seq !== seq) return
       clearTimeout(this.watchdog); this.watchdog = undefined; this.job = undefined
-      if (this.desired?.key === desired.key && economicVersion(this.game) === desired.context) {
+      if (this.desired?.key === desired.key && this.currentContext(desired)) {
         this.result = { ...value, key: desired.key }; this.changed()
       }
       this.schedule()
@@ -76,12 +85,15 @@ export class EconomicPreviewClient {
       this.worker ??= new Worker(new URL('./economy.worker.ts', import.meta.url), { type: 'module' })
       this.worker.onmessage = ({ data }: MessageEvent<EconomicPreviewReply>) => {
         if (data.seq !== seq || this.job?.seq !== seq) return
-        if (typeof data.performanceMs === 'number') reportPerformance('solve', data.performanceMs)
+        if (typeof data.performanceMs === 'number') {
+          reportPerformance('solve', data.performanceMs)
+          clearTimeout(this.watchdog); this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
+        }
         else if (data.error) fail()
         else finish({ economy: data.economy })
       }
       this.worker.onerror = fail
-      this.watchdog = setTimeout(fail, 30000)
+      this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
       const request: EconomicPreviewRequest = { seq, doc: desired.doc, id: desired.id }
       if (this.sentContext !== desired.context) request.snapshot = analysisSnapshot(this.game)
       this.worker.postMessage(request); this.sentContext = desired.context

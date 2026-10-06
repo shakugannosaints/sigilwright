@@ -1,0 +1,2696 @@
+{
+  "beforeEdit": {
+    "elapsed": 44586.7,
+    "stopped": false,
+    "workers": [
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 7,
+        "posts": [
+          {
+            "at": 8.1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 907.6,
+            "type": "other"
+          },
+          {
+            "at": 909.7,
+            "type": "other"
+          },
+          {
+            "at": 911.2,
+            "type": "other"
+          },
+          {
+            "at": 912.7,
+            "type": "other"
+          },
+          {
+            "at": 913.9,
+            "type": "other"
+          },
+          {
+            "at": 915.4,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 915.4
+      },
+      {
+        "kind": "library",
+        "createdAt": 120.3,
+        "posts": [
+          {
+            "at": 120.4,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 918.5,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 1386.7,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 1397.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 1415.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 1415.8,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 1420.8,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ],
+        "terminatedAt": 37696.9
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 37726.6,
+        "posts": [
+          {
+            "at": 38139,
+            "id": 2,
+            "snapshot": true
+          }
+        ],
+        "replies": [
+          {
+            "at": 38147.7,
+            "id": 2,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 0
+            }
+          },
+          {
+            "at": 38844,
+            "id": 2,
+            "type": "performance",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 38844.1,
+            "id": 2,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "hints",
+        "createdAt": 37726.7,
+        "posts": [
+          {
+            "at": 37726.9,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38057.1
+      },
+      {
+        "kind": "economy",
+        "createdAt": 37807,
+        "posts": [
+          {
+            "at": 37807.1,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38058.2
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 38057.9,
+        "posts": [
+          {
+            "at": 38058.1,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38167.2
+      },
+      {
+        "kind": "library",
+        "createdAt": 38058.4,
+        "posts": [
+          {
+            "at": 38058.5,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 38389.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 39044.1,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39055.9,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 39082.1,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ]
+      },
+      {
+        "kind": "economy",
+        "createdAt": 38138.5,
+        "posts": [
+          {
+            "at": 38138.8,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [
+          {
+            "at": 39073.8,
+            "id": 4,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39073.9,
+            "id": 4,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "open A",
+        "at": 37677.1
+      }
+    ],
+    "errors": [],
+    "longtasks": [
+      {
+        "at": 179.9,
+        "ms": 50
+      },
+      {
+        "at": 180,
+        "ms": 63
+      },
+      {
+        "at": 882.4,
+        "ms": 612
+      },
+      {
+        "at": 37744,
+        "ms": 61
+      },
+      {
+        "at": 38066.2,
+        "ms": 75
+      }
+    ],
+    "pendingSummaries": 0,
+    "editorId": "d4",
+    "view": "studio",
+    "busyPanels": []
+  },
+  "afterEdit": {
+    "elapsed": 57186.7,
+    "stopped": false,
+    "workers": [
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 7,
+        "posts": [
+          {
+            "at": 8.1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 907.6,
+            "type": "other"
+          },
+          {
+            "at": 909.7,
+            "type": "other"
+          },
+          {
+            "at": 911.2,
+            "type": "other"
+          },
+          {
+            "at": 912.7,
+            "type": "other"
+          },
+          {
+            "at": 913.9,
+            "type": "other"
+          },
+          {
+            "at": 915.4,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 915.4
+      },
+      {
+        "kind": "library",
+        "createdAt": 120.3,
+        "posts": [
+          {
+            "at": 120.4,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 918.5,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 1386.7,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 1397.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 1415.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 1415.8,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 1420.8,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ],
+        "terminatedAt": 37696.9
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 37726.6,
+        "posts": [
+          {
+            "at": 38139,
+            "id": 2,
+            "snapshot": true
+          },
+          {
+            "at": 44869.9,
+            "id": 7,
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 38147.7,
+            "id": 2,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 0
+            }
+          },
+          {
+            "at": 38844,
+            "id": 2,
+            "type": "performance",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 38844.1,
+            "id": 2,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44875.7,
+            "id": 7,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 44875.8,
+            "id": 7,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ]
+      },
+      {
+        "kind": "hints",
+        "createdAt": 37726.7,
+        "posts": [
+          {
+            "at": 37726.9,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38057.1
+      },
+      {
+        "kind": "economy",
+        "createdAt": 37807,
+        "posts": [
+          {
+            "at": 37807.1,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38058.2
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 38057.9,
+        "posts": [
+          {
+            "at": 38058.1,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38167.2
+      },
+      {
+        "kind": "library",
+        "createdAt": 38058.4,
+        "posts": [
+          {
+            "at": 38058.5,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 38389.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 39044.1,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39055.9,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 39082.1,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ]
+      },
+      {
+        "kind": "economy",
+        "createdAt": 38138.5,
+        "posts": [
+          {
+            "at": 38138.8,
+            "id": "d4",
+            "snapshot": true
+          },
+          {
+            "at": 44869.7,
+            "id": "d4",
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 39073.8,
+            "id": 4,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39073.9,
+            "id": 4,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44871.9,
+            "id": 5,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "open A",
+        "at": 37677.1
+      },
+      {
+        "name": "rotate outer",
+        "at": 44775.1
+      }
+    ],
+    "errors": [],
+    "longtasks": [
+      {
+        "at": 179.9,
+        "ms": 50
+      },
+      {
+        "at": 180,
+        "ms": 63
+      },
+      {
+        "at": 882.4,
+        "ms": 612
+      },
+      {
+        "at": 37744,
+        "ms": 61
+      },
+      {
+        "at": 38066.2,
+        "ms": 75
+      }
+    ],
+    "pendingSummaries": 0,
+    "editorId": "d4",
+    "view": "studio",
+    "busyPanels": []
+  },
+  "afterUnrelatedSave": {
+    "elapsed": 65786,
+    "stopped": false,
+    "workers": [
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 7,
+        "posts": [
+          {
+            "at": 8.1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 907.6,
+            "type": "other"
+          },
+          {
+            "at": 909.7,
+            "type": "other"
+          },
+          {
+            "at": 911.2,
+            "type": "other"
+          },
+          {
+            "at": 912.7,
+            "type": "other"
+          },
+          {
+            "at": 913.9,
+            "type": "other"
+          },
+          {
+            "at": 915.4,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 915.4
+      },
+      {
+        "kind": "library",
+        "createdAt": 120.3,
+        "posts": [
+          {
+            "at": 120.4,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 918.5,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 1386.7,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 1397.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 1415.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 1415.8,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 1420.8,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ],
+        "terminatedAt": 37696.9
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 37726.6,
+        "posts": [
+          {
+            "at": 38139,
+            "id": 2,
+            "snapshot": true
+          },
+          {
+            "at": 44869.9,
+            "id": 7,
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 38147.7,
+            "id": 2,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 0
+            }
+          },
+          {
+            "at": 38844,
+            "id": 2,
+            "type": "performance",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 38844.1,
+            "id": 2,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44875.7,
+            "id": 7,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 44875.8,
+            "id": 7,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ]
+      },
+      {
+        "kind": "hints",
+        "createdAt": 37726.7,
+        "posts": [
+          {
+            "at": 37726.9,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38057.1
+      },
+      {
+        "kind": "economy",
+        "createdAt": 37807,
+        "posts": [
+          {
+            "at": 37807.1,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38058.2
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 38057.9,
+        "posts": [
+          {
+            "at": 38058.1,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38167.2
+      },
+      {
+        "kind": "library",
+        "createdAt": 38058.4,
+        "posts": [
+          {
+            "at": 38058.5,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          },
+          {
+            "at": 57310.6,
+            "id": 2,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 38389.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 39044.1,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39055.9,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 39082.1,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          },
+          {
+            "at": 57315.3,
+            "id": 2,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 0,
+              "solveCalls": 15
+            }
+          }
+        ]
+      },
+      {
+        "kind": "economy",
+        "createdAt": 38138.5,
+        "posts": [
+          {
+            "at": 38138.8,
+            "id": "d4",
+            "snapshot": true
+          },
+          {
+            "at": 44869.7,
+            "id": "d4",
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 39073.8,
+            "id": 4,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39073.9,
+            "id": 4,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44871.9,
+            "id": 5,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          }
+        ]
+      },
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 57308.9,
+        "posts": [
+          {
+            "at": 57309,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 57458.3,
+            "type": "other"
+          },
+          {
+            "at": 57459.8,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 57459.8
+      }
+    ],
+    "actions": [
+      {
+        "name": "open A",
+        "at": 37677.1
+      },
+      {
+        "name": "rotate outer",
+        "at": 44775.1
+      },
+      {
+        "name": "unrelated edit",
+        "at": 57292.6
+      }
+    ],
+    "errors": [],
+    "longtasks": [
+      {
+        "at": 179.9,
+        "ms": 50
+      },
+      {
+        "at": 180,
+        "ms": 63
+      },
+      {
+        "at": 882.4,
+        "ms": 612
+      },
+      {
+        "at": 37744,
+        "ms": 61
+      },
+      {
+        "at": 38066.2,
+        "ms": 75
+      }
+    ],
+    "pendingSummaries": 0,
+    "editorId": "d4",
+    "view": "studio",
+    "busyPanels": []
+  },
+  "afterSwitchParent": {
+    "elapsed": 72985.9,
+    "stopped": false,
+    "workers": [
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 7,
+        "posts": [
+          {
+            "at": 8.1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 907.6,
+            "type": "other"
+          },
+          {
+            "at": 909.7,
+            "type": "other"
+          },
+          {
+            "at": 911.2,
+            "type": "other"
+          },
+          {
+            "at": 912.7,
+            "type": "other"
+          },
+          {
+            "at": 913.9,
+            "type": "other"
+          },
+          {
+            "at": 915.4,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 915.4
+      },
+      {
+        "kind": "library",
+        "createdAt": 120.3,
+        "posts": [
+          {
+            "at": 120.4,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 918.5,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 1386.7,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 1397.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 1415.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 1415.8,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 1420.8,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ],
+        "terminatedAt": 37696.9
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 37726.6,
+        "posts": [
+          {
+            "at": 38139,
+            "id": 2,
+            "snapshot": true
+          },
+          {
+            "at": 44869.9,
+            "id": 7,
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 38147.7,
+            "id": 2,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 0
+            }
+          },
+          {
+            "at": 38844,
+            "id": 2,
+            "type": "performance",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 38844.1,
+            "id": 2,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44875.7,
+            "id": 7,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 44875.8,
+            "id": 7,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ]
+      },
+      {
+        "kind": "hints",
+        "createdAt": 37726.7,
+        "posts": [
+          {
+            "at": 37726.9,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38057.1
+      },
+      {
+        "kind": "economy",
+        "createdAt": 37807,
+        "posts": [
+          {
+            "at": 37807.1,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38058.2
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 38057.9,
+        "posts": [
+          {
+            "at": 38058.1,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38167.2
+      },
+      {
+        "kind": "library",
+        "createdAt": 38058.4,
+        "posts": [
+          {
+            "at": 38058.5,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          },
+          {
+            "at": 57310.6,
+            "id": 2,
+            "snapshot": true,
+            "requests": 1
+          },
+          {
+            "at": 65995.5,
+            "id": 3,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 38389.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 39044.1,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39055.9,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 39082.1,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          },
+          {
+            "at": 57315.3,
+            "id": 2,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 0,
+              "solveCalls": 15
+            }
+          },
+          {
+            "at": 66001.2,
+            "id": 3,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 0,
+              "solveCalls": 17
+            }
+          }
+        ]
+      },
+      {
+        "kind": "economy",
+        "createdAt": 38138.5,
+        "posts": [
+          {
+            "at": 38138.8,
+            "id": "d4",
+            "snapshot": true
+          },
+          {
+            "at": 44869.7,
+            "id": "d4",
+            "snapshot": false
+          },
+          {
+            "at": 66381.5,
+            "id": "d5",
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 39073.8,
+            "id": 4,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39073.9,
+            "id": 4,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44871.9,
+            "id": 5,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 66382.3,
+            "id": 6,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ]
+      },
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 57308.9,
+        "posts": [
+          {
+            "at": 57309,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 57458.3,
+            "type": "other"
+          },
+          {
+            "at": 57459.8,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 57459.8
+      }
+    ],
+    "actions": [
+      {
+        "name": "open A",
+        "at": 37677.1
+      },
+      {
+        "name": "rotate outer",
+        "at": 44775.1
+      },
+      {
+        "name": "unrelated edit",
+        "at": 57292.6
+      },
+      {
+        "name": "open B",
+        "at": 66258.7
+      }
+    ],
+    "errors": [],
+    "longtasks": [
+      {
+        "at": 179.9,
+        "ms": 50
+      },
+      {
+        "at": 180,
+        "ms": 63
+      },
+      {
+        "at": 882.4,
+        "ms": 612
+      },
+      {
+        "at": 37744,
+        "ms": 61
+      },
+      {
+        "at": 38066.2,
+        "ms": 75
+      }
+    ],
+    "pendingSummaries": 0,
+    "editorId": "d5",
+    "view": "studio",
+    "busyPanels": []
+  },
+  "afterReturnBlueprint": {
+    "elapsed": 81186.6,
+    "stopped": false,
+    "workers": [
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 7,
+        "posts": [
+          {
+            "at": 8.1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 907.6,
+            "type": "other"
+          },
+          {
+            "at": 909.7,
+            "type": "other"
+          },
+          {
+            "at": 911.2,
+            "type": "other"
+          },
+          {
+            "at": 912.7,
+            "type": "other"
+          },
+          {
+            "at": 913.9,
+            "type": "other"
+          },
+          {
+            "at": 915.4,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 915.4
+      },
+      {
+        "kind": "library",
+        "createdAt": 120.3,
+        "posts": [
+          {
+            "at": 120.4,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 918.5,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 1386.7,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 1397.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 1415.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 1415.8,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 1420.8,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ],
+        "terminatedAt": 37696.9
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 37726.6,
+        "posts": [
+          {
+            "at": 38139,
+            "id": 2,
+            "snapshot": true
+          },
+          {
+            "at": 44869.9,
+            "id": 7,
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 38147.7,
+            "id": 2,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 0
+            }
+          },
+          {
+            "at": 38844,
+            "id": 2,
+            "type": "performance",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 38844.1,
+            "id": 2,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44875.7,
+            "id": 7,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 44875.8,
+            "id": 7,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ],
+        "terminatedAt": 73125.5
+      },
+      {
+        "kind": "hints",
+        "createdAt": 37726.7,
+        "posts": [
+          {
+            "at": 37726.9,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38057.1
+      },
+      {
+        "kind": "economy",
+        "createdAt": 37807,
+        "posts": [
+          {
+            "at": 37807.1,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38058.2
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 38057.9,
+        "posts": [
+          {
+            "at": 38058.1,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38167.2
+      },
+      {
+        "kind": "library",
+        "createdAt": 38058.4,
+        "posts": [
+          {
+            "at": 38058.5,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          },
+          {
+            "at": 57310.6,
+            "id": 2,
+            "snapshot": true,
+            "requests": 1
+          },
+          {
+            "at": 65995.5,
+            "id": 3,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 38389.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 39044.1,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39055.9,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 39082.1,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          },
+          {
+            "at": 57315.3,
+            "id": 2,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 0,
+              "solveCalls": 15
+            }
+          },
+          {
+            "at": 66001.2,
+            "id": 3,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 0,
+              "solveCalls": 17
+            }
+          }
+        ],
+        "terminatedAt": 73125.5
+      },
+      {
+        "kind": "economy",
+        "createdAt": 38138.5,
+        "posts": [
+          {
+            "at": 38138.8,
+            "id": "d4",
+            "snapshot": true
+          },
+          {
+            "at": 44869.7,
+            "id": "d4",
+            "snapshot": false
+          },
+          {
+            "at": 66381.5,
+            "id": "d5",
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 39073.8,
+            "id": 4,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39073.9,
+            "id": 4,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44871.9,
+            "id": 5,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 66382.3,
+            "id": 6,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ],
+        "terminatedAt": 73125.8
+      },
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 57308.9,
+        "posts": [
+          {
+            "at": 57309,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 57458.3,
+            "type": "other"
+          },
+          {
+            "at": 57459.8,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 57459.8
+      }
+    ],
+    "actions": [
+      {
+        "name": "open A",
+        "at": 37677.1
+      },
+      {
+        "name": "rotate outer",
+        "at": 44775.1
+      },
+      {
+        "name": "unrelated edit",
+        "at": 57292.6
+      },
+      {
+        "name": "open B",
+        "at": 66258.7
+      },
+      {
+        "name": "blueprint",
+        "at": 73091.5
+      }
+    ],
+    "errors": [],
+    "longtasks": [
+      {
+        "at": 179.9,
+        "ms": 50
+      },
+      {
+        "at": 180,
+        "ms": 63
+      },
+      {
+        "at": 882.4,
+        "ms": 612
+      },
+      {
+        "at": 37744,
+        "ms": 61
+      },
+      {
+        "at": 38066.2,
+        "ms": 75
+      },
+      {
+        "at": 73165.3,
+        "ms": 58
+      }
+    ],
+    "pendingSummaries": 0,
+    "editorId": "d5",
+    "view": "blueprint",
+    "busyPanels": []
+  },
+  "afterReopen": {
+    "elapsed": 104786.2,
+    "stopped": false,
+    "workers": [
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 7,
+        "posts": [
+          {
+            "at": 8.1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 907.6,
+            "type": "other"
+          },
+          {
+            "at": 909.7,
+            "type": "other"
+          },
+          {
+            "at": 911.2,
+            "type": "other"
+          },
+          {
+            "at": 912.7,
+            "type": "other"
+          },
+          {
+            "at": 913.9,
+            "type": "other"
+          },
+          {
+            "at": 915.4,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 915.4
+      },
+      {
+        "kind": "library",
+        "createdAt": 120.3,
+        "posts": [
+          {
+            "at": 120.4,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          }
+        ],
+        "replies": [
+          {
+            "at": 918.5,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 1386.7,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 1397.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 1415.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 1415.8,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 1420.8,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          }
+        ],
+        "terminatedAt": 37696.9
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 37726.6,
+        "posts": [
+          {
+            "at": 38139,
+            "id": 2,
+            "snapshot": true
+          },
+          {
+            "at": 44869.9,
+            "id": 7,
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 38147.7,
+            "id": 2,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 0
+            }
+          },
+          {
+            "at": 38844,
+            "id": 2,
+            "type": "performance",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 38844.1,
+            "id": 2,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44875.7,
+            "id": 7,
+            "type": "analysis",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 44875.8,
+            "id": 7,
+            "type": "hints",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ],
+        "terminatedAt": 73125.5
+      },
+      {
+        "kind": "hints",
+        "createdAt": 37726.7,
+        "posts": [
+          {
+            "at": 37726.9,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38057.1
+      },
+      {
+        "kind": "economy",
+        "createdAt": 37807,
+        "posts": [
+          {
+            "at": 37807.1,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38058.2
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 38057.9,
+        "posts": [
+          {
+            "at": 38058.1,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 38167.2
+      },
+      {
+        "kind": "library",
+        "createdAt": 38058.4,
+        "posts": [
+          {
+            "at": 38058.5,
+            "id": 1,
+            "snapshot": true,
+            "requests": 5
+          },
+          {
+            "at": 57310.6,
+            "id": 2,
+            "snapshot": true,
+            "requests": 1
+          },
+          {
+            "at": 65995.5,
+            "id": 3,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 38389.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 0,
+              "callBodySolves": 0,
+              "solveCalls": 1
+            }
+          },
+          {
+            "at": 39044.1,
+            "id": 1,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39055.9,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 2,
+              "callBodySolves": 2,
+              "solveCalls": 5
+            }
+          },
+          {
+            "at": 39082.1,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 11
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": false,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 13
+            }
+          },
+          {
+            "at": 39082.4,
+            "id": 1,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 4,
+              "solveCalls": 14
+            }
+          },
+          {
+            "at": 57315.3,
+            "id": 2,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 0,
+              "solveCalls": 15
+            }
+          },
+          {
+            "at": 66001.2,
+            "id": 3,
+            "type": "summary",
+            "done": true,
+            "diagnostic": {
+              "bodySolves": 4,
+              "callBodySolves": 0,
+              "solveCalls": 17
+            }
+          }
+        ],
+        "terminatedAt": 73125.5
+      },
+      {
+        "kind": "economy",
+        "createdAt": 38138.5,
+        "posts": [
+          {
+            "at": 38138.8,
+            "id": "d4",
+            "snapshot": true
+          },
+          {
+            "at": 44869.7,
+            "id": "d4",
+            "snapshot": false
+          },
+          {
+            "at": 66381.5,
+            "id": "d5",
+            "snapshot": false
+          }
+        ],
+        "replies": [
+          {
+            "at": 39073.8,
+            "id": 4,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 39073.9,
+            "id": 4,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 44871.9,
+            "id": 5,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 4
+            }
+          },
+          {
+            "at": 66382.3,
+            "id": 6,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 0,
+              "solveCalls": 5
+            }
+          }
+        ],
+        "terminatedAt": 73125.8
+      },
+      {
+        "kind": "http://127.0.0.1:3188/src/ui/stars/curve.worker.ts?worker_file&type=module",
+        "createdAt": 57308.9,
+        "posts": [
+          {
+            "at": 57309,
+            "snapshot": true,
+            "requests": 1
+          }
+        ],
+        "replies": [
+          {
+            "at": 57458.3,
+            "type": "other"
+          },
+          {
+            "at": 57459.8,
+            "type": "other",
+            "done": true
+          }
+        ],
+        "terminatedAt": 57459.8
+      },
+      {
+        "kind": "analysis",
+        "createdAt": 81415.9,
+        "posts": [],
+        "replies": []
+      },
+      {
+        "kind": "hints",
+        "createdAt": 81416,
+        "posts": [
+          {
+            "at": 81416.1,
+            "id": 1,
+            "snapshot": true
+          }
+        ],
+        "replies": [],
+        "terminatedAt": 81429.8
+      },
+      {
+        "kind": "economy",
+        "createdAt": 81513.4,
+        "posts": [
+          {
+            "at": 81513.5,
+            "id": "d4",
+            "snapshot": true
+          }
+        ],
+        "replies": [
+          {
+            "at": 82130.5,
+            "id": 2,
+            "type": "other",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          },
+          {
+            "at": 82130.7,
+            "id": 2,
+            "type": "economy",
+            "diagnostic": {
+              "bodySolves": 1,
+              "callBodySolves": 1,
+              "solveCalls": 3
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "open A",
+        "at": 37677.1
+      },
+      {
+        "name": "rotate outer",
+        "at": 44775.1
+      },
+      {
+        "name": "unrelated edit",
+        "at": 57292.6
+      },
+      {
+        "name": "open B",
+        "at": 66258.7
+      },
+      {
+        "name": "blueprint",
+        "at": 73091.5
+      },
+      {
+        "name": "open A",
+        "at": 81392.7
+      }
+    ],
+    "errors": [],
+    "longtasks": [
+      {
+        "at": 179.9,
+        "ms": 50
+      },
+      {
+        "at": 180,
+        "ms": 63
+      },
+      {
+        "at": 882.4,
+        "ms": 612
+      },
+      {
+        "at": 37744,
+        "ms": 61
+      },
+      {
+        "at": 38066.2,
+        "ms": 75
+      },
+      {
+        "at": 73165.3,
+        "ms": 58
+      }
+    ],
+    "pendingSummaries": 0,
+    "editorId": "d4",
+    "view": "studio",
+    "busyPanels": []
+  }
+}

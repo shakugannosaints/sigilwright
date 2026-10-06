@@ -8,6 +8,7 @@ import { analyze, recognizeNamed } from '../sigil/analyze'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import { EconomicSigils, type ProductionShape } from '../sigil/economy'
+import { subInfoBytes } from '../sigil/cache-weight'
 import { remapDocument, validateDesignPackage, type DesignPackage } from '../save/designPackage'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
 import Dec from 'break_eternity.js'
@@ -276,31 +277,67 @@ export class Game {
   }
   private subMemo = new Map<string, SubInfo | null>()
   private subMemoContext = ''
-  private subGraphKey = ''
-  private subGraphAcyclic = false
+  private subMemoBytes = 0
+  private trialSubMemo = new Map<string, SubInfo | null>()
+  private trialSubMemoBytes = 0
 
-  private acyclicSubGraph(version: string): boolean {
-    if (version === this.subGraphKey) return this.subGraphAcyclic
-    const edges = new Map<string, string[]>()
-    const degree = new Map(Object.keys(this.state.designs).map(id => [id, 0]))
-    for (const [id, design] of Object.entries(this.state.designs)) {
-      const children = [...new Set(design.doc.shapes.flatMap(s => {
-        const nested = R.primitives.get(s.prim)?.nested?.(s.p)
-        const child = nested ? `d${nested.did}` : ''
-        return degree.has(child) ? [child] : []
-      }))]
-      edges.set(id, children)
-      for (const child of children) degree.set(child, degree.get(child)! + 1)
+  private keepSubInfo(memo: Map<string, SubInfo | null>, key: string, info: SubInfo | null, trial = false): void {
+    if (memo.has(key)) {
+      const removed = key.length * 2 + subInfoBytes(memo.get(key)!)
+      if (trial) this.trialSubMemoBytes -= removed
+      else this.subMemoBytes -= removed
     }
-    const ready = [...degree].filter(([, n]) => n === 0).map(([id]) => id)
-    for (let i = 0; i < ready.length; i++) for (const child of edges.get(ready[i]) ?? []) {
-      const n = degree.get(child)! - 1
-      degree.set(child, n)
-      if (n === 0) ready.push(child)
+    const bytes = key.length * 2 + subInfoBytes(info)
+    memo.set(key, info)
+    if (trial) this.trialSubMemoBytes += bytes
+    else this.subMemoBytes += bytes
+    while (memo.size > 1 && (memo.size > 1024 || (trial ? this.trialSubMemoBytes : this.subMemoBytes) > 32 * 1024 * 1024)) {
+      const first = memo.keys().next().value!, old = memo.get(first)!
+      const removed = first.length * 2 + subInfoBytes(old)
+      memo.delete(first)
+      if (trial) this.trialSubMemoBytes -= removed
+      else this.subMemoBytes -= removed
     }
-    this.subGraphKey = version
-    this.subGraphAcyclic = ready.length === degree.size
-    return this.subGraphAcyclic
+  }
+
+  /** Only ancestors actually reachable from this body can affect truncation.
+   * Includes the edited root when a draft introduces a prospective cycle. */
+  private blockedSubAncestors(references: string, stack: string[]): string {
+    const reachable = new Set(references.split(',').map(ref => ref.slice(0, ref.indexOf(':'))))
+    return stack.filter(id => reachable.has(id)).join(',')
+  }
+  /** Carry only verified bodies between background snapshots. A replacement
+   * save can have the same revisions but different document contents. */
+  reuseAnalysisCaches(previous: Game): void {
+    if (previous === this) return
+    const checked = new Map<string, boolean>()
+    const unchanged = (id: string): boolean => {
+      if (checked.has(id)) return checked.get(id)!
+      const d = this.state.designs[id], old = previous.state.designs[id]
+      let valid = !!d && !!old && d.rev === old.rev && sameDoc(d.doc, old.doc)
+      if (valid) {
+        const refs = this.referencedDesignKey(d.doc)
+        valid = refs === previous.referencedDesignKey(old.doc) && refs.split(',').filter(Boolean).every(ref => {
+          const childId = ref.slice(0, ref.indexOf(':')), child = this.state.designs[childId], before = previous.state.designs[childId]
+          return child && before ? child.rev === before.rev && sameDoc(child.doc, before.doc) : !child && !before
+        })
+      }
+      checked.set(id, valid); return valid
+    }
+    if (this.geometryContextKey() === previous.geometryContextKey()) {
+      this.subMemoContext = this._ctxKey
+      if (previous.subMemoContext === previous._ctxKey) for (const [key, info] of previous.subMemo)
+        if (unchanged(key.split('|', 1)[0])) this.keepSubInfo(this.subMemo, key, info)
+      for (const [id, row] of previous.cache) if (unchanged(id) && row.key === this.savedAnalysisKey(id)) {
+        const a = { ...row.a, features: { ...row.a.features, ctx: { ...this.ctx(), sub: this.subResolver(1, [id]) } } }
+        this.keepAnalysis(id, row.key, a, row.recognized)
+      }
+    }
+    for (const [key, info] of previous.trialSubMemo) if (unchanged(JSON.parse(key)[3])) this.keepSubInfo(this.trialSubMemo, key, info, true)
+    if (previous.economicSigils?.key === this.economicContextKey() && previous.economicSigils.key === previous.economicContextKey()) {
+      this.economicSigils = { ...previous.economicSigils, state: this.state, designs: this.state.designs }
+      this.economicSigils.engine.updateDocuments(this.state.designs)
+    }
   }
   private identityKey = ''
   private identityIndex?: ReturnType<typeof designIdentities>
@@ -330,10 +367,8 @@ export class Game {
       let referenceKey = refs.get(id)
       if (referenceKey === undefined) { referenceKey = this.referencedDesignKey(d.doc); refs.set(id, referenceKey) }
       const context = this._ctxKey
-      if (context !== this.subMemoContext) { this.subMemo.clear(); this.subMemoContext = context }
-      // In a DAG, intermediate ancestors cannot be reached again. Keep the
-      // edited root: an unsaved document can introduce a prospective cycle.
-      const ancestors = this.acyclicSubGraph(version) ? stack[0] ?? '' : stack.join(',')
+      if (context !== this.subMemoContext) { this.subMemo.clear(); this.subMemoBytes = 0; this.subMemoContext = context }
+      const ancestors = this.blockedSubAncestors(referenceKey, stack)
       const key = `${id}|${d.rev}|${depth}|${ancestors}|${referenceKey}`
       const hit = this.subMemo.get(key)
       if (hit !== undefined) { this.subMemo.delete(key); this.subMemo.set(key, hit); return hit }
@@ -342,8 +377,7 @@ export class Game {
         tune: (k, f) => k === 'core.sub.eff' ? 1 : ctx.tune(k, f),
         sub: this.subResolver(depth + 1, [...stack, id]) }, { namedFilter: () => false })
       const info = subInfoFromAnalysis(a)
-      this.subMemo.set(key, info)
-      if (this.subMemo.size > 1024) this.subMemo.delete(this.subMemo.keys().next().value!)
+      this.keepSubInfo(this.subMemo, key, info)
       return info
     }
   }
@@ -368,7 +402,7 @@ export class Game {
    * after production is settled; discovery and work checks use full analysis. */
   private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
   private productionShapeBytes = 0
-  private economicSigils?: { key: string; engine: EconomicSigils }
+  private economicSigils?: { key: string; engine: EconomicSigils; state: GameState; designs: GameState['designs'] }
   economicSubDepth(): number { return Math.max(this.state.flags['legacy.subDepth'] ?? 1, this.stats.get('sub.economicDepth')) }
   subTransfer() {
     const modes = ['source', 'structure', 'field', 'inscription', 'legacy'] as const
@@ -376,18 +410,26 @@ export class Game {
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
   economicContextKey(): string { const t = this.subTransfer(); return `${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  private economicEngine(): EconomicSigils {
+    const key = this.economicContextKey(), cached = this.economicSigils
+    if (!cached || cached.key !== key || cached.state !== this.state || cached.designs !== this.state.designs) {
+      this.economicSigils = { key, state: this.state, designs: this.state.designs,
+        engine: new EconomicSigils(this.state.designs, this.ctx(), this.economicSubDepth(), this.stats.get('sub.cycles') >= 1, this.subTransfer()) }
+    } else cached.engine.updateDocuments(this.state.designs)
+    return this.economicSigils!.engine
+  }
+  economicForDesign(id: string) { return this.economicEngine().evaluate(id)?.economy }
   /** Read-only draft evaluation, also used by background UI workers. A draft
    * replaces its own saved body so finite feedback sees the actual edited root. */
   economicForDoc(doc: SigilDoc, selfId = 'd-1') {
     if (!this.hasResearch('r.sub') || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return undefined
-    return new EconomicSigils({ ...this.state.designs, [selfId]: { doc } }, this.ctx(),
-      this.economicSubDepth(), this.stats.get('sub.cycles') >= 1, this.subTransfer()).evaluate(selfId)?.economy
+    return this.economicEngine().evaluate(selfId, doc)?.economy
   }
   productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
     const geometricKey = this.savedAnalysisKey(designId)!
-    const active = this.hasResearch('r.sub'), depth = this.economicSubDepth(), cycles = this.stats.get('sub.cycles') >= 1
+    const active = this.hasResearch('r.sub')
     const key = `${geometricKey}|${active}|${this.economicContextKey()}`, cached = this.productionShapes.get(designId)
     if (cached?.key === key) {
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
@@ -399,10 +441,7 @@ export class Game {
     if (geometric?.key !== geometricKey) this.keepAnalysis(designId, geometricKey, a, false)
     const shape: ProductionShape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, m: a.m, T: a.T, quality: designP(a) }
     if (active) {
-      const context = `${this.economicContextKey()}|${this.designsKey()}`
-      if (this.economicSigils?.key !== context) this.economicSigils = { key: context,
-        engine: new EconomicSigils(this.state.designs, this.ctx(), depth, cycles, this.subTransfer()) }
-      const result = this.economicSigils.engine.evaluate(designId)
+      const result = this.economicEngine().evaluate(designId)
       if (result) { shape.kind = result.analysis.kind; shape.m = result.analysis.m; shape.T = result.analysis.T; shape.economy = result.economy }
     }
     const bytes = key.length * 2 + 1024
@@ -980,6 +1019,7 @@ export class Game {
       // or rules; economic levels reuse the existing exact geometric analyses.
       probe.cache = new Map(this.cache); probe.cacheWeight = this.cacheWeight
       probe.subMemo = new Map(this.subMemo); probe.subMemoContext = this.subMemoContext
+      probe.subMemoBytes = this.subMemoBytes
       probe.productionShapes = new Map(this.productionShapes)
       probe.productionShapeBytes = this.productionShapeBytes
       prediction = { flow, rates: probe.produce }
@@ -1746,14 +1786,17 @@ export class Game {
       symCap: 24, junctionCap: 40, wardTier: 6,
       ruleState: () => 'mastered', tune: (_k, f) => f,
       subIdentity: did => this.subIdentity(did), subSymmetry: did => this.subIdentityRotationOrder(did) }
-    const imported=new Map<string,SubInfo|null>()
     const resolve = (depth: number, stack: string[]): NonNullable<AnalyzeContext['sub']> => did => {
-      const key=JSON.stringify([depth,stack,did])
-      if(imported.has(key))return imported.get(key)!
       const id = `d${did}`, d = this.state.designs[id]
       if (!d || stack.includes(id) || depth > 3) return null
+      const refs = this.referencedDesignKey(d.doc)
+      const key = JSON.stringify([base.capacity, depth, this.blockedSubAncestors(refs, stack), id, d.rev, refs])
+      if (this.trialSubMemo.has(key)) {
+        const hit = this.trialSubMemo.get(key)!
+        this.trialSubMemo.delete(key); this.trialSubMemo.set(key, hit); return hit
+      }
       const a = analyze(d.doc, { ...base, sub: resolve(depth + 1, [...stack, id]) }, { namedFilter: () => false })
-      const info=subInfoFromAnalysis(a);imported.set(key,info);return info
+      const info = subInfoFromAnalysis(a); this.keepSubInfo(this.trialSubMemo, key, info, true); return info
     }
     return { ...base, sub: resolve(1, []) }
   }
@@ -2425,6 +2468,7 @@ export class Game {
     const probe=new Game(state)
     probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
     probe.subMemo=new Map(this.subMemo);probe.subMemoContext=this.subMemoContext
+    probe.subMemoBytes=this.subMemoBytes
     probe.productionShapes=new Map(this.productionShapes);probe.productionShapeBytes=this.productionShapeBytes
     const rates=probe.produce
     const prediction={stats,designs,rates}
