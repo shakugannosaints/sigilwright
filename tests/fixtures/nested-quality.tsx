@@ -112,4 +112,6 @@ function Fixture() {
     <pre data-testid="quality-results" style={{ userSelect: 'text' }}>{JSON.stringify(result, null, 2)}</pre>
   </main>
 }
-createRoot(document.getElementById('root')!).render(<Fixture />)
+const root = createRoot(document.getElementById('root')!)
+root.render(<Fixture />)
+if (import.meta.hot) import.meta.hot.dispose(() => root.unmount())

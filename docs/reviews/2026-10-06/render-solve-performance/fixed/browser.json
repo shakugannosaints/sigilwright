@@ -85,6 +85,56 @@
     ]
   },
   {
+    "case": "nested-rays-final",
+    "state": {
+      "original": {
+        "empty": 77214,
+        "meanAlpha": 0.35252641612200436,
+        "edgeContrast": 0.014850255794053926,
+        "ms": 507.3999999985099
+      },
+      "bitmap": {
+        "empty": 74854,
+        "meanAlpha": 0.3569684398450738,
+        "edgeContrast": 0.008819311692488818,
+        "ms": 3983.199999999255
+      },
+      "direct": {
+        "empty": 76937,
+        "meanAlpha": 0.3562753267973856,
+        "edgeContrast": 0.014008744940254034,
+        "paths": 24892,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 129600,
+        "ms": 424.5,
+        "compiledPaths": 22,
+        "totalMs": 453.19999999925494
+      },
+      "reuse": {
+        "compiledPaths": 0,
+        "drawsEqual": true,
+        "pngEqual": false,
+        "pixelChannelDifferences": 17
+      },
+      "compare": {
+        "meanAlphaError": 0.003748910675381245,
+        "retainedEdgeContrast": 0.9433335785275271,
+        "oldRetainedEdgeContrast": 0.5938828135216424
+      },
+      "frames": {
+        "count": 11,
+        "p95": 283.1999999999998,
+        "max": 283.1999999999998,
+        "longTasks": []
+      },
+      "heapBefore": 33598602,
+      "heapAfter": 30983465,
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+    }
+  },
+  {
     "case": "nested-rays-dark-background",
     "state": {
       "original": {
@@ -181,5 +231,42 @@
         }
       ]
     }
+  },
+  {
+    "case": "guide-selection-final",
+    "state": [
+      "{\"view\":\"studio\",\"analyses\":2,\"done\":[\"g.draw\",\"g.undo\",\"g.core\"]}",
+      "{\"cores\":1,\"pending\":false}"
+    ]
+  },
+  {
+    "case": "guide-offpage-final",
+    "state": [
+      "{\"view\":\"codex\",\"analyses\":2,\"done\":[\"g.draw\",\"g.undo\",\"g.core\",\"g.circum\"]}"
+    ]
+  },
+  {
+    "case": "sheet-hidden-final",
+    "state": [
+      "false",
+      "{\"tick\":1,\"observed\":0,\"text\":\"最终保留输入\"}",
+      "{\"tick\":55,\"observed\":1,\"text\":\"保留内容\"}"
+    ]
+  },
+  {
+    "case": "sheet-covered-final",
+    "state": [
+      "true",
+      "{\"tick\":2,\"observed\":1,\"text\":\"最终保留输入\"}",
+      "{\"tick\":55,\"observed\":1,\"text\":\"保留内容\"}"
+    ]
+  },
+  {
+    "case": "sheet-resumed-final",
+    "state": [
+      "false",
+      "{\"tick\":50,\"observed\":2,\"text\":\"最终保留输入\"}",
+      "{\"tick\":55,\"observed\":1,\"text\":\"保留内容\"}"
+    ]
   }
 ]

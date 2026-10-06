@@ -1,7 +1,7 @@
 {
   "baseCommit": "fc0e4769e6a0bafd4b957e87cf9b1e17b24e08db",
   "workingTree": true,
-  "recordedAtUtc": "2026-10-06T09:27:08.0239292Z",
+  "recordedAtUtc": "2026-10-06T09:30:57.3095515Z",
   "changedSourceSHA256": {
     "src/content/economy/chapter6.ts": "5ba203c2a3972ec9cb49500b8ab6aaca37122a8d90dddb9bfe0657a3580c5be3",
     "src/content/rules/chapter3.ts": "2b5718115ffc766f327375dc44e608f91df1144ecf7c79e101c0cf2ffe38c895",
@@ -44,11 +44,11 @@
     "tests/economic-preview-cache.test.ts": "7ad3aa45daab102f800187db1f3eccf777243a26b376c9ae28c5edb25e51856e",
     "tests/economic-preview-lifecycle.test.ts": "8f102879ad9ed0886d4da5ff5302bfc7692fc628fd3e24e8e54f9f104eccd060",
     "tests/economy-v5.test.ts": "0571b9c8895554c59ab0a35564ba612dbeda0f6c71e9ca30af434939837e33db",
-    "tests/fixtures/nested-quality.tsx": "1be1086546b2c3b10a808c01819f67aeef6b417260665263b1587dadf527166a",
+    "tests/fixtures/nested-quality.tsx": "10577f0d4561b8a11c3698e8b170c02003c30276133b2639ccbe7a5639705b73",
     "tests/fixtures/studio-background-notice.html": "09838ee4d86c216820c75d85c3085fad9f221cb5c437ebe6f9b8a7c890f63e85",
     "tests/fixtures/studio-background-notice.tsx": "8a17194d69c82013f4cd932106a42be032b6dc61206fb71e65b37b4ccef9c470",
     "tests/fixtures/ui-performance-fixes.html": "07cc4548891bd966c072b73de0a201278459f8339b04358c0f11101f1796561b",
-    "tests/fixtures/ui-performance-fixes.tsx": "bf65aeaff6ab1dd43593ba66ce4da01017b0a65d826b230f5691ebe5e83ce0ca",
+    "tests/fixtures/ui-performance-fixes.tsx": "1ab6b358cf4654cceaa9490bf307866abb15e1f9f8173f87591d4029f777f614",
     "tests/guide-performance.test.tsx": "455f89e58dbae9f2333509f4ce503be40868fb335a6aa26a704de2bf34bf2856",
     "tests/ley-snap.test.ts": "bec06014520b6c855bd452894ded65be5bf190cf1a9f034652b7801260b39b07",
     "tests/nested-scene-cache.test.ts": "4a47e6edc0458b04b441eeb9fe0abd21b930ea6e9be654fca4c916a5794b737b",

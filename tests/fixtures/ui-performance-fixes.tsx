@@ -59,7 +59,7 @@ function Fixture() {
       <button className="btn" onClick={() => { circle(); useUI.setState({ view: 'codex' }) }}>离开并加入外接圆</button>
       <button className="btn" onClick={() => useUI.setState({ view: 'studio' })}>返回工坊</button>
       <pre data-testid="guide-state">{JSON.stringify({ view, analyses, done: game.state.guide.done })}</pre>
-      {view === 'studio' && <PreviewDriver key={epoch} />}<Guide key={epoch} />
+      {view === 'studio' && <PreviewDriver key={`preview-${epoch}`} />}<Guide key={`guide-${epoch}`} />
     </> : <>
       <button className="btn" onClick={() => { changes++; game.bus.emit('change', undefined) }}>触发数据变化</button>
       <button className="btn" onClick={() => setCovered(v => !v)}>切换遮挡</button>
