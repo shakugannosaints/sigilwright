@@ -2,23 +2,28 @@
  * node tools/audits/subarray-route-v5.mjs OUTPUT [--compile] [--extreme]
  *   [--strategy=ordinary|skilled|dense] [--purchases=adaptive|growth|target] [--deadline-ms=300000]
  *   [--start=PAID_WARD3_OR_4_SAVE] [--stop-ward=5] [--funding-step=0.5]
+ *   [--progression=required|completion] [--game-root=EXPORTED_SOURCE_TREE]
  * Default entry is counterfactual. --start retains an actual III or IV checkpoint.
  * Compilation uses one ordinary entry fixture, never the live player's rate. */
 import { createServer } from 'vite'
-import Decimal from 'break_eternity.js'
+import BaseDecimal from 'break_eternity.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { openSync, closeSync } from 'node:fs'
 import { resolve, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 const out = resolve(process.argv[2]), compile = process.argv.includes('--compile'), extreme = process.argv.includes('--extreme')
 const option = (key, fallback) => process.argv.find(a => a.startsWith(`--${key}=`))?.slice(key.length + 3) ?? fallback
 const strategyName = option('strategy', 'legacy'), purchases = option('purchases', 'growth')
+const progression = option('progression', 'completion'), gameRoot = resolve(option('game-root', '.'))
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
 const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
 const quoteScale = Number(option('quote-scale', 1))
 if (!['legacy', 'ordinary', 'skilled', 'dense'].includes(strategyName) || !['adaptive', 'growth', 'target'].includes(purchases)) throw Error('Unknown strategy or purchase policy')
+if (!['required', 'completion'].includes(progression)) throw Error('Unknown progression policy')
+if (compile && progression !== 'completion') throw Error('Historical price compilation requires the completion route')
 if (compile && strategyName !== 'ordinary') throw Error('Offline price compilation requires the public ordinary construction policy')
 if (!(fundingStep > 0) || !Number.isFinite(fundingStep)) throw Error('Funding step must be finite and positive')
 if (!(quoteScale > 0) || !Number.isFinite(quoteScale)) throw Error('Quote scale must be finite and positive')
@@ -33,17 +38,20 @@ if (!process.argv.includes('--child')) {
   writeFileSync(join(out, 'run.json'), JSON.stringify(run, null, 2) + '\n'); console.log(JSON.stringify(run))
   process.exit(child.status === 0 ? 0 : 1)
 }
-const server = await createServer({ configFile: false, cacheDir: join(out, '.vite'), optimizeDeps: { noDiscovery: true, include: [] },
+const server = await createServer({ root: gameRoot, configFile: false, cacheDir: join(out, '.vite'), optimizeDeps: { noDiscovery: true, include: [] },
+  resolve: { alias: { 'break_eternity.js': fileURLToPath(import.meta.resolve('break_eternity.js')).replace(/break_eternity\.js$/, 'break_eternity.esm.js'), fflate: fileURLToPath(import.meta.resolve('fflate')) } },
   server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
+const Decimal = (await server.ssrLoadModule('break_eternity.js')).default ?? BaseDecimal
 const input = startFile || 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
 const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), input,
-  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, strategyName, purchases, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
+  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, strategyName, purchases, progression, gameRoot, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
   boundary: (startFile ? 'Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
     'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
 sources.push('src/content/economy/amplifier-progression.ts')
 report.sourceSHA256 = Object.fromEntries([...new Set([...sources, 'src/content/economy/subarray-samples.ts', 'src/core/economy/prestige-ledger.ts', 'tools/audits/subarray-route-v5.mjs'])]
-  .concat('tools/audits/subarray-calibration-policy.ts').map(path => [path, createHash('sha256').update(readFileSync(path)).digest('hex')]))
+  .concat('tools/audits/subarray-calibration-policy.ts').map(path => [path, createHash('sha256').update(readFileSync(resolve(gameRoot, path))).digest('hex')]))
+report.controllerSHA256 = createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex')
 let lastFlush = 0
 const flush = (force = false) => {
   if (!force && Date.now() - lastFlush < 1000) return
@@ -65,6 +73,7 @@ try {
   const { desarguesLayout } = await server.ssrLoadModule('/tools/simulator/ley_layouts.ts')
   const { albumCommission, albumCheck, enshrine, endingReached } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
+  const commissions = (BAL.v8 ?? BAL.v7).commissions
   report.prestigeRules = BAL.v5.prestige
   const { SUBARRAY_STRATEGIES, investmentCompletionSeconds, calibrationRelativeError, calibrationPrestigeLayer, calibrationInvestmentScore } = await server.ssrLoadModule('/tools/audits/subarray-calibration-policy.ts')
   const strategy = SUBARRAY_STRATEGIES[strategyName]
@@ -113,6 +122,9 @@ try {
     ampKey = key
   }
   function sources() {
+    // Entry research now has a real bill: support resets can occur before the
+    // first subarray is learned. Restore the purchased non-nested sources.
+    if (!g.hasResearch('r.sub')) { amplifier(); g.checkUnlocks(); return }
     const key = `${g.economicSubDepth()}:${g.stats.get('ins.slots')}:${g.stats.get('sub.cycles')}`
     if (strategy && key === sourceKey) { amplifier(); g.checkUnlocks(); return }
     for (const kind of ['fire', 'aether']) {
@@ -173,7 +185,7 @@ try {
     return fixedConfiguration(currency, false, best.count)
   }
   function wait(currency, amount, label) {
-    if (strategy && purchases !== 'target' && !restoring && !preparing && amp && ids.aether) prepare(currency, new Decimal(amount), label)
+    if (strategy && purchases !== 'target' && !restoring && !preparing && amp) prepare(currency, new Decimal(amount), label)
     const need = new Decimal(amount).sub(s.res[currency]).max(0)
     if (need.eq(0)) return
     const rate = configure(currency)
@@ -192,7 +204,7 @@ try {
         const rate = configure(currency), base = amount.sub(s.res[currency]).max(0).div(rate).toNumber()
         if (!(base > fundingStep) || !Number.isFinite(base)) return
         const payRates = { [currency]: rate }
-        for (const c of ['mana', 'insight', 'aether']) if (c !== currency) payRates[c] = configure(c)
+        for (const c of ['mana', 'insight', 'aether']) if (c !== currency && (c !== 'aether' || ids.aether)) payRates[c] = configure(c)
         configure(currency)
         let best
         const consider = (candidate, improved, funding, recovery = 0) => {
@@ -203,6 +215,7 @@ try {
         // future geometry. Each forecast retains the current real configuration.
         for (const u of R.upgrades.all()) {
           const material = !calibrationPrestigeLayer(u.currency)
+          if (u.currency === 'aether' && !ids.aether) continue
           if ((!material && purchases !== 'adaptive') || !g.upgradeReady(u.id) || g.upgradeMaxed(u.id) || ['rw.lines', 'rw.lens'].includes(u.id)) continue
           const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
           if (improved.lte(rate)) continue
@@ -397,12 +410,14 @@ try {
     // New charts have their own fixed first-purchase budget. Actively fund an
     // unfinished chart instead of assuming a previous chapter buys it outright.
     const sky = ['I', 'II', 'III', 'IV', 'V'][s.ward - 1]
-    for (const star of R.stars.all().filter(st => st.sky === sky)) if (!s.stars.includes(star.id)) {
+    for (const star of R.stars.all().filter(st => progression === 'completion' && st.sky === sky)) if (!s.stars.includes(star.id)) {
       if (!g.starReady(star.id)) throw Error(`Chart prerequisite ${star.id}`)
       reset(g.starCurrency(star.id), g.starCost(star.id), star.id)
       if (!s.stars.includes(star.id) && !g.lightStar(star.id)) throw Error(`Chart payment ${star.id}`)
     }
     const req = g.wardRequirements(); if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`)
+    emit({ kind: 'chapter-entry', resources: { ...s.res }, ready: R.research.all().filter(r => !r.retired && g.researchReady(r.id))
+      .map(r => ({ id: r.id, cost: g.researchCost(r.id), affordable: g.canAfford(g.researchCost(r.id)) })), ...summary() })
     sources(); checkpoint(`ward${s.ward}`)
     if (s.ward === stopWard) {
       report.termination = 'stage_stop'; report.completed = false
@@ -429,9 +444,17 @@ try {
     research('r.sub.bandwidth', 25); sources()
     if (!strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
     research('r.sub.depth2', 35); sources()
-    research('r.ins2', 15); sources(); research('r.ins.free', 15); research('r.ins3', 15); sources(); research('r.symcap3', 15); sources(); checkpoint('chapter3-end')
+    if (progression === 'completion') {
+      research('r.ins2', 15); sources(); research('r.ins.free', 15); research('r.ins3', 15); sources(); research('r.symcap3', 15); sources()
+    }
+    checkpoint('chapter3-end')
     reset('crown', 500); invest(); sources(); advance()
   } else { sources(); checkpoint('ward4') }
+  if (progression === 'required') {
+    // These drafting tools are useful support, not conditions for leaving III.
+    // Buy after the chapter jump rather than forcing the old completion bill.
+    for (const id of ['r.ins2', 'r.ins.free', 'r.ins3', 'r.symcap3']) { research(id, 0); sources() }
+  }
   research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20); research('r.amp.7', 20)
   sources(); checkpoint('first-unity-funding')
   reset('seal', g.upgradeCost('u.law.force'))
@@ -459,13 +482,13 @@ try {
     const check = albumCheck(g, work.did, slot, 3)
     if (!check?.geometryOk) throw Error(`Work ${slot}: ${JSON.stringify(check?.reqs.filter(r => !r.ok))}`)
     if (compile) {
-      const cost = BAL.v7.commissions[slot]
+      const cost = commissions[slot]
       for (const currency of Object.keys(cost)) cost[currency] = configure(currency).mul(60 * 60 * quoteScale).toPrecision(6)
     }
     const started = now()
     fund(albumCommission(g, slot), `work.${slot}`)
     if (compile) for (let pass = 0; pass < 12 && now() - started < 3600 * quoteScale * .95; pass++) {
-      const cost = BAL.v7.commissions[slot], currency = Object.keys(cost)[0]
+      const cost = commissions[slot], currency = Object.keys(cost)[0]
       cost[currency] = s.res[currency].add(configure(currency).mul(3600 * quoteScale - (now() - started))).toPrecision(6)
       fund(albumCommission(g, slot), `work.${slot}`)
     }

@@ -3,6 +3,49 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  v8: {
+    // Fixed comparison baseline before changing amplifier mechanics. Economic
+    // star rewards never feed back into geometric P, trials or work quality.
+    workshopCosts: { 'r.crown.integration': { crown: '3e20' } } as Record<string, Record<string, number | string>>,
+    crownStars: [10, '1e3', '2e3', '1e5', '1e6', '1e7', '1e9', '1e11', '1e14', '1e17'],
+    crownStars2: ['1e22', '1e23', '3e23', '1e24', '1e25', '1e27', '1e28', '1e30'],
+    starEconomy: {
+      's4.cap': { 'aether.mul': 2 }, 's4.width': { 'aether.mul': 2 }, 's4.gate': { 'aether.mul': 2 },
+      's4.lock': { 'insight.mul': 2 }, 's4.growth': { 'insight.mul': 2 },
+      's5.lines': { 'aether.mul': 2 }, 's5.ratio': { 'aether.mul': 2 }, 's5.gate': { 'aether.mul': 2 },
+      's5.cross': { 'insight.mul': 2 }, 's5.seal': { 'insight.mul': 2 },
+    } as Record<string, Record<string, number>>,
+    researchCosts: {
+      // Entry tools cost this chapter's insight; the aether ladder is smoother.
+      'r.pent': { insight: '5e76' }, 'r.sub': { insight: '3e77', aether: 20 },
+      'r.amp.5': { crown: '3e21' }, 'r.sub.structure': { aether: '6e20' },
+      'r.amp.6': { aether: '8e20' }, 'r.sub.bandwidth': { aether: '3e23' },
+      'r.ins': { insight: '3e99' }, 'r.ins.layout': { insight: '6e99' },
+      'r.sub.depth2': { aether: '8e26' }, 'r.ins2': { insight: '2e100' },
+      'r.ins.free': { insight: '4e100' }, 'r.ins3': { insight: '1.5e101' }, 'r.symcap3': { insight: '2e101' },
+      'r.sub.curve': { aether: '2e30' }, 'r.amp.7': { insight: '1.5e115' },
+      'r.sub.follow': { insight: '1e120' }, 'r.sub.resonance': { insight: '3e121' },
+      'r.amp.8': { insight: '4e121' }, 'r.ins4': { insight: '8e122' },
+      'r.rose': { insight: '1.4e123' }, 'r.cycloid': { insight: '2.5e123' },
+      'r.spiral': { insight: '4e123' }, 'r.sub.cycle': { insight: '6e123' },
+      // These bills include the preceding chart's new economic rewards. They
+      // are not a multiplier applied to a player's measured income.
+      'r.ley': { insight: '2e141' }, 'r.ley2': { insight: '4e142' },
+      'r.amp.9': { insight: '1.6e142' }, 'r.amp.10': { insight: '1.2e143' },
+      'r.sub.inscription': { aether: '1.2e58' }, 'r.sub.flux': { insight: '6e147' },
+      'r.amp.11': { aether: '1.6e61' }, 'r.sub.follow2': { insight: '1.4e150' },
+      'r.sub.full': { aether: '2e65' }, 'r.amp.12': { aether: '3.5e65' },
+      'r.sub.depth5': { aether: '2.4e69' },
+      'r.itri': { insight: '1.8e170' }, 'r.amp.13': { insight: '1.4e171' },
+      'r.sub.follow3': { insight: '1.6e188' }, 'r.amp.14': { insight: '5.8e188' },
+      'r.amp.15': { aether: '4e95' }, 'r.sub.follow4': { insight: '2.6e219' },
+      'r.amp.16': { insight: '2e220' },
+    } as Record<string, Record<string, number | string>>,
+    commissions: [
+      { insight: '9e171' }, { aether: '1.3e85' }, { insight: '2.8e190' },
+      { aether: '3.2e94' }, { insight: '5.1e205' }, { aether: '5.2e103' }, { insight: '2.7e222' },
+    ] as Record<string, number | string>[],
+  },
   v7: {
     // Permanent, single-purchase depth steps. Bills are fixed, never rate-scaled.
     chain: [

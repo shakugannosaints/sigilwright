@@ -1,0 +1,411 @@
+{
+  "baseline": "F:\\temp\\codex\\sigilwright-economy-baseline-20261006\\before-source",
+  "scope": "Actual unchanged stored graphs; migration preserves resource delivery. No passage of time or resource grants.",
+  "rows": [
+    {
+      "input": "docs/reviews/2026-10-06/late-chart-pricing/ordinary/entry.txt.gz",
+      "sha256": "273533a88dc695bbf8e5ef42eee40ede1b63b98c15b2cd25d4781edeac5ec96f",
+      "ward": 4,
+      "slots": 11,
+      "depth": 6,
+      "capacityBefore": 149,
+      "capacityAfter": 149,
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "aether": {
+          "before": "2.35745700509986e27",
+          "after": "2.35745700509986e27",
+          "relativeChange": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        }
+      }
+    },
+    {
+      "input": "docs/reviews/2026-10-06/late-chart-pricing/ordinary/ward5.txt.gz",
+      "sha256": "c44604f0c53561138f38b5f2d95c2a729e8b8be4eb51e5dd8867a60bb6e8dc26",
+      "ward": 5,
+      "slots": 12,
+      "depth": 8,
+      "capacityBefore": 185,
+      "capacityAfter": 185,
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "aether": {
+          "before": "8.194142700129047e41",
+          "after": "6.55531416010324e42",
+          "relativeChange": 7.000000000000002
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        }
+      }
+    },
+    {
+      "input": "docs/reviews/2026-10-06/late-chart-pricing/skilled/ward5.txt.gz",
+      "sha256": "6ae3d5e3cb99509b592fe167ee8106f74a3bd08295a0dbadecb82d49da675af2",
+      "ward": 5,
+      "slots": 12,
+      "depth": 8,
+      "capacityBefore": 185,
+      "capacityAfter": 185,
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "aether": {
+          "before": "2.304067134362563e42",
+          "after": "1.8432537074900512e43",
+          "relativeChange": 7.000000000000002
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        }
+      }
+    },
+    {
+      "input": "docs/reviews/2026-10-06/late-chart-pricing/dense/ward5.txt.gz",
+      "sha256": "4072aaeb25996f58604f94491a40b6ecff463d5af99e45604b0273a1b0d94928",
+      "ward": 5,
+      "slots": 12,
+      "depth": 8,
+      "capacityBefore": 185,
+      "capacityAfter": 185,
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "aether": {
+          "before": "4.434621873500102e43",
+          "after": "3.5476974988000833e44",
+          "relativeChange": 7.000000000000002
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        }
+      }
+    },
+    {
+      "input": "F:/temp/codex/sigilwright-player-boundary-audit-20261006/input-decoded.json",
+      "sha256": "3c4890c336a85ef95e238e99190cd1f5e3f5bddab32e5a0134539f80a6c7ef14",
+      "ward": 5,
+      "slots": 16,
+      "depth": 12,
+      "capacityBefore": 293,
+      "capacityAfter": 293,
+      "rates": {
+        "mana": {
+          "before": "1.5329826922233096e164",
+          "after": "1.5329826922233096e164",
+          "relativeChange": 0
+        },
+        "fire": {
+          "before": "5.5457875925028555e146",
+          "after": "5.5457875925028555e146",
+          "relativeChange": 0
+        },
+        "earth": {
+          "before": "5.553241069159458e146",
+          "after": "5.553241069159458e146",
+          "relativeChange": 0
+        },
+        "water": {
+          "before": "5.582363982348957e146",
+          "after": "5.582363982348957e146",
+          "relativeChange": 0
+        },
+        "wind": {
+          "before": "5.539576852794665e146",
+          "after": "5.539576852794665e146",
+          "relativeChange": 0
+        },
+        "insight": {
+          "before": "2.767606834869388e166",
+          "after": "2.2140854678956563e167",
+          "relativeChange": 7.0000000000003455
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "steam": {
+          "before": "5.752158946556451e145",
+          "after": "5.752158946556451e145",
+          "relativeChange": 0
+        },
+        "magma": {
+          "before": "5.752158946556451e145",
+          "after": "5.752158946556451e145",
+          "relativeChange": 0
+        },
+        "thunder": {
+          "before": "5.562052668789994e145",
+          "after": "5.562052668789994e145",
+          "relativeChange": 0
+        },
+        "dust": {
+          "before": "5.562052668789994e145",
+          "after": "5.562052668789994e145",
+          "relativeChange": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        },
+        "aether": {
+          "before": "3.678436716512395e74",
+          "after": "2.3541994985679344e76",
+          "relativeChange": 62.999999999999034
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeChange": 0
+        }
+      }
+    }
+  ]
+}

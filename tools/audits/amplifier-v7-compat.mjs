@@ -14,7 +14,7 @@ const servers = []
 try {
   const environments = []
   for (const root of [resolve(baseline), process.cwd()]) {
-    const server = await createServer({ root, configFile: false, resolve: { alias: {
+    const server = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, resolve: { alias: {
       'break_eternity.js': fileURLToPath(import.meta.resolve('break_eternity.js')).replace(/break_eternity\.js$/, 'break_eternity.esm.js'),
       fflate: fileURLToPath(import.meta.resolve('fflate')),
     } }, server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
@@ -31,7 +31,9 @@ try {
     const before = pair[0], after = pair[1], rates = {}
     for (const currency of Object.keys(before.state.res)) {
       const old = before.rate(currency), next = after.rate(currency)
-      const error = new Decimal(next).sub(old).div(Decimal.max(old, 1)).toNumber()
+      // Each SSR tree owns its Decimal constructor. Pass scalars as strings,
+      // otherwise a foreign Decimal object can silently become zero.
+      const error = new Decimal(next.toString()).sub(old.toString()).div(Decimal.max(old.toString(), 1)).toNumber()
       if (error < -1e-10) throw Error(`Output regression ${input}/${currency}: ${old} -> ${next}`)
       rates[currency] = { before: old.toString(), after: next.toString(), relativeChange: error }
     }

@@ -6,9 +6,9 @@ import { resolve } from 'node:path'
 
 /** Exact geometric memoization and indexing shared by calibration diagnostics. */
 export const simulationLoader = () => {
+  const root = resolve(process.env.SIM_ROOT ?? fileURLToPath(new URL('../../', import.meta.url)))
   let diskSetup = ''
   if (process.env.SIM_GEOMETRY_CACHE) {
-    const root = fileURLToPath(new URL('../../', import.meta.url))
     const sources = ['src/core', 'src/content', 'tools/simulator'].flatMap(folder =>
       readdirSync(resolve(root, folder), { recursive: true }).filter(p => /\.(ts|mjs)$/.test(p) && p !== 'report.mjs')
         .map(p => `${folder}/${p.replaceAll('\\', '/')}`)).sort((a,b) => a.localeCompare(b))
@@ -16,7 +16,10 @@ export const simulationLoader = () => {
     const epoch = createHash('sha256').update(JSON.stringify(sources)).digest('hex')
     diskSetup = `\nimport { configureGeometryDiskCache } from "../../../tools/simulator/geometry-cache"\nconfigureGeometryDiskCache(${JSON.stringify(resolve(process.env.SIM_GEOMETRY_CACHE))},${JSON.stringify(epoch)})\n`
   }
-  return createServer({ configFile: false,
+  return createServer({ root, configFile: false, resolve: { alias: {
+    'break_eternity.js': fileURLToPath(import.meta.resolve('break_eternity.js')).replace(/break_eternity\.js$/, 'break_eternity.esm.js'),
+    fflate: fileURLToPath(import.meta.resolve('fflate')),
+  } },
   server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom',
   plugins: [{ name: 'exact-cluster-index', transform(code, id) {
     if (id.replaceAll('\\', '/').endsWith('/src/core/sigil/features.ts')) {

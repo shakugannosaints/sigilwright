@@ -1,0 +1,3 @@
+# Keep archived record bytes stable for SHA-256 verification.
+*.json -text
+*.gz -text

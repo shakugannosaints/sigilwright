@@ -7,6 +7,16 @@ import { curveCost, type CostCurve } from '../../core/economy/cost'
 for (const [sky, prices] of [['II', BAL.v7.sky2], ['III', BAL.v7.sky3], ['IV', BAL.v7.sky4], ['V', BAL.v7.sky5]] as const)
   R.stars.all().filter(s => s.sky === sky && s.id !== 's2.aff').forEach((s, i) => { s.rebuildCost = s.cost; s.cost = prices[i] })
 for (const [id, requires] of Object.entries(BAL.v7.starResearch)) R.stars.must(id).requiresResearch = [...requires]
+for (const [ids, prices] of [
+  [['c.hand', 'c.k', 'c.cap', 'c.keep', 'c.dust', 'c.fused', 'c.insight', 'c.slot', 'c.crown', 'c.k2'], BAL.v8.crownStars],
+  [['c2.keep', 'c2.aether', 'c2.k', 'c2.start', 'c2.cap', 'c2.slot', 'c2.crown', 'c2.k2'], BAL.v8.crownStars2],
+] as const) ids.forEach((id, i) => {
+  const star = R.stars.must(id); star.rebuildCost = star.cost; star.cost = prices[i]
+})
+for (const [id, rewards] of Object.entries(BAL.v8.starEconomy)) {
+  const star = R.stars.must(id)
+  star.mods = [...(star.mods ?? []), ...Object.entries(rewards).map(([stat, value]) => ({ stat, op: 'mul' as const, value, source: id }))]
+}
 
 /** Apply fixed v3 price profiles after content registration; effects stay untouched. */
 for (const u of R.upgrades.all()) {
@@ -57,7 +67,7 @@ for (const [id, base, growth] of [['rw.lines', BAL.v6.lineCost, BAL.v6.lineGrowt
   u.baseCost = base; u.growth = growth
   u.costCurve = { base, linear: Math.log10(growth), quadratic: 0 }
 }
-for (const [id, cost] of Object.entries(BAL.v7.researchCosts)) {
+for (const [id, cost] of Object.entries({ ...BAL.v7.researchCosts, ...BAL.v8.workshopCosts, ...BAL.v8.researchCosts })) {
   const r = R.research.must(id)
   r.cost = cost; r.costCurves = Object.fromEntries(Object.entries(cost).map(([currency, base]) => [currency, { base, linear: 0 }]))
 }

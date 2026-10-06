@@ -104,7 +104,7 @@ describe('workshop progression and migration', () => {
     expect(next.hasResearch('r.crown.integration')).toBe(true)
     expect(state.automation.queue).toEqual([{ kind: 'research', id: 'r.pent' }]); expect(state.pin).toBeUndefined()
     expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
-    expect(state.schema).toBe(10); expect(state.economyVersion).toBe(7)
+    expect(state.schema).toBe(10); expect(state.economyVersion).toBe(8)
   })
   it('opens the supply queue in chapter II and grants learned deepening without purchases', () => {
     const g = new Game(); g.state.ward = 2; g.state.research.push('r.fusion.control')

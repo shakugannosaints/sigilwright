@@ -1,5 +1,5 @@
 /** Reproducible economy-v3 campaign audit. All progress uses player Game APIs. */
-import Decimal from 'break_eternity.js'
+import BaseDecimal from 'break_eternity.js'
 import { simulationLoader } from './loader.mjs'
 import { mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -12,6 +12,7 @@ if (!['ordinary', 'skilled', 'extreme'].includes(cohort)) throw new Error('cohor
 const out = resolve(process.env.SIM_OUT ?? 'F:/temp/codex/sigilwright-v3')
 mkdirSync(out, { recursive: true })
 const server = await simulationLoader()
+const Decimal = (await server.ssrLoadModule('break_eternity.js')).default ?? BaseDecimal
 try {
   // Capture inputs before training writes any output. The recorded checksum
   // describes the exact bytes used, including when an output shares its path.
@@ -84,8 +85,8 @@ try {
   }
   const { blueprintMeaning } = await server.ssrLoadModule('/src/core/economy/speedrun.ts')
   const hashes = Object.fromEntries(['src/core', 'src/content', 'tools/simulator'].flatMap(root =>
-    readdirSync(root, { recursive: true }).filter(p => /\.(ts|mjs)$/.test(p) && p !== 'report.mjs').map(p => `${root}/${p.replaceAll('\\', '/')}`))
-    .map(p => [p, createHash('sha256').update(readFileSync(p)).digest('hex')]))
+    readdirSync(resolve(server.config.root, root), { recursive: true }).filter(p => /\.(ts|mjs)$/.test(p) && p !== 'report.mjs').map(p => `${root}/${p.replaceAll('\\', '/')}`))
+    .map(p => [p, createHash('sha256').update(readFileSync(resolve(server.config.root, p))).digest('hex')]))
   if (process.env.SIM_AUTOMATIC_UNITY && !['0', '1'].includes(process.env.SIM_AUTOMATIC_UNITY)) throw Error('SIM_AUTOMATIC_UNITY must be 0 or 1')
   const strategy = { ...STRATEGIES[cohort], ...(process.env.SIM_RESET_POLICY ? { resetPolicy: process.env.SIM_RESET_POLICY } : {}),
     ...(process.env.SIM_AUTOMATIC_UNITY ? { automaticUnity: process.env.SIM_AUTOMATIC_UNITY === '1' } : {}) }, dt = Number(process.env.SIM_DT ?? 30), maxHours = Number(process.env.SIM_HOURS ?? 320)

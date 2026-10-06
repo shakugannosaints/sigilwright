@@ -57,7 +57,7 @@ describe('projects, queues and legacy rights', () => {
     g.state.res.mana = new Decimal('1e1000000'); g.invalidate()
     const old = JSON.parse(serialize(g.state)); old.schema = 5; old.economyVersion = 2
     const state = deserialize(JSON.stringify(old)), after = new Game(state)
-    expect(state.schema).toBe(10); expect(state.economyVersion).toBe(7)
+    expect(state.schema).toBe(10); expect(state.economyVersion).toBe(8)
     expect(after.rate('fire').gte(g.rate('fire'))).toBe(true)
     expect(state.res.mana.eq(g.state.res.mana)).toBe(true)
     expect(state.flags['rebuild.u.ink']).toBe(80)
