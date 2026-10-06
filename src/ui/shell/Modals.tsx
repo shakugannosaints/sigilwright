@@ -20,19 +20,9 @@ import { SpeedrunPanel } from './Speedrun'
 import { PrestigeForecast } from './PrestigeForecast'
 import { useCurveScores } from '../stars/useCurveScores'
 import { defaultResourceOrder, resourceOrder } from './resourceOrder'
+import { downloadText } from '../kit/download'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-function downloadText(text: string, filename: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = filename
-  document.body.append(link)
-  link.click()
-  link.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
 function Shell({ title, children, onClose, wide, acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; acknowledgeOnly?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)

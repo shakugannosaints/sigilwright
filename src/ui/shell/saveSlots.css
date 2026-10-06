@@ -16,3 +16,12 @@
 .save-slot-status { font-size: 11px; line-height: 1.5; color: var(--ley); margin: 0; }
 .save-slot-status:not(:empty) { margin-top: 8px; }
 .ts-save-label { font-size: 12px; max-width: 280px; overflow-wrap: anywhere; text-align: center; color: var(--text-2); }
+.save-health { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; flex-shrink: 0; padding: 4px 16px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; color: var(--text-2); z-index: 10; }
+.save-health.warn { color: var(--gold); background: var(--gold-a1); }
+.save-health-note { color: var(--gold); }
+.save-health .btn { min-height: 28px; padding: 4px 8px; }
+.save-health-cause code { display: block; overflow-wrap: anywhere; max-width: 600px; }
+.save-slot-cause { font-size: 11px; margin: 6px 0 12px; line-height: 1.6; }
+.save-slot-cause code { display: block; overflow-wrap: anywhere; margin-top: 4px; }
+.is-mobile .save-health { padding: 4px 8px; gap: 4px; }
+.is-mobile .save-health .btn { min-height: 44px; }

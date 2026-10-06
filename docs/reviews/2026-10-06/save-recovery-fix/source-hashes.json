@@ -1,0 +1,62 @@
+[
+  {
+    "Path": "D:\\games\\sigilwright\\src\\core\\save\\background.ts",
+    "Hash": "45CB79199F8727E149C864DCCF07E4053605F2845BA57F944DBE4B371D4747AD"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\core\\save\\indexed.ts",
+    "Hash": "209C85A94C8541F3FAD360CD17AEC34369D3C1E61E50BAA85EB6F5E92843757B"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\core\\save\\parts.ts",
+    "Hash": "39B5D7BAFE22FE3855F4F7799A99959179230925442EAD7D63D7D3610D823029"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\core\\save\\slots.ts",
+    "Hash": "21F00B74B0E705E23AEDB17CD02C2FFF39B317173A29F24B2FC016DB166EA928"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\runtime.ts",
+    "Hash": "926F9CFA3930F41748DD017650B42BBA146B1AD7365193BC2D20D7B019EBB2DE"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\saveTransport.ts",
+    "Hash": "026DA9B19EA69368A7DE56B84198EFC0A25B3E5FA0214765968110D69D29A335"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\save.worker.ts",
+    "Hash": "5A7689F17124F79178700670CEB927F7CC3D5E5665253AEE71BE946B5584A4EC"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\shell\\SaveSlots.tsx",
+    "Hash": "CB940A6A13649D8C07ABF8637D139976CFEB4E556CB5855A3DD506856F2DA8B1"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\shell\\SaveStatus.tsx",
+    "Hash": "463B5BDD7B4F435AE0D9C95812A2B53074249F538967E6A96CA900064334645F"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\App.tsx",
+    "Hash": "99D04553E8B5AEF0288D6A474954BEA7DC600DE53DDB59EC8A390AE31E716621"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\title\\Title.tsx",
+    "Hash": "32C83BC9F6D783325909792E9D24F8DB7C7981FE29C6EC1B024F71695B1A965C"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\shell\\Modals.tsx",
+    "Hash": "A812AD835BEE9C725900C8968FDA2ED54A7287705AC2EBD9F6BF504A1DD5E6A4"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\ui\\kit\\download.ts",
+    "Hash": "29B5F53A5B632CF083D5BC4AF74E304D7558189F80889AF36697E9BDBBF01ADE"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\main.ts",
+    "Hash": "75E3B339FE2D1C996643DA6BD567ABA179037477E2933B2400B3722FB1A34248"
+  },
+  {
+    "Path": "D:\\games\\sigilwright\\src\\i18n\\zh-CN.json",
+    "Hash": "FF37D3C8A4AA8CE8723E8AC8D858F464BA64DD1D742EADA8FD848661F3E3CEEF"
+  }
+]

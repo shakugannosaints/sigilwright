@@ -1,0 +1,124 @@
+import { afterEach,beforeEach,describe,expect,it,vi } from 'vitest'
+import '../src/content'
+import Decimal from 'break_eternity.js'
+import { newState } from '../src/core/economy/state'
+import { importSave, serialize } from '../src/core/save/save'
+import { journalKey,mergeSave,SavePartsBuilder,type SaveImage,type SavePatch } from '../src/core/save/parts'
+const fixture=vi.hoisted(()=>({transport:{} as {send:(patch?:SavePatch)=>Promise<Record<number,SaveImage>|void>;dispose:()=>void}}))
+vi.mock('../src/ui/saveTransport',()=>({saveTransport:()=>fixture.transport,directSaveTransport:()=>fixture.transport}))
+let runtime:typeof import('../src/ui/runtime'),paused=false,failed=false,readFailed=false,quota=false,selectionFailed=false
+let values:Map<string,string>,images:Record<number,SaveImage>,gates:Array<()=>void>,reload:ReturnType<typeof vi.fn>
+beforeEach(async()=>{
+  vi.resetModules();paused=false;failed=false;readFailed=false;quota=false;selectionFailed=false;values=new Map();images={};gates=[];reload=vi.fn()
+  fixture.transport={async send(patch){
+    if(!patch){if(readFailed)throw new Error('database unavailable');return structuredClone(images)}
+    if(failed)throw new Error('database quota')
+    if(paused)await new Promise<void>(resolve=>gates.push(resolve))
+    images[patch.slot]=mergeSave(images[patch.slot],patch)
+  },dispose:()=>{}}
+  vi.stubGlobal('indexedDB',{})
+  vi.stubGlobal('localStorage',{getItem:(k:string)=>values.get(k)??null,setItem:(k:string,v:string)=>{if((quota&&k.startsWith('sigilwright.save.journal.'))||(selectionFailed&&k==='sigilwright.save.active.v1'))throw new DOMException('quota','QuotaExceededError');values.set(k,v)},removeItem:(k:string)=>{values.delete(k)}})
+  vi.stubGlobal('window',{clearInterval:vi.fn(),addEventListener:vi.fn(),removeEventListener:vi.fn(),location:{reload}})
+  vi.stubGlobal('document',{hidden:false})
+  vi.spyOn(console,'error').mockImplementation(()=>{})
+  const state=newState();state.lastSeen=Date.now()-1000;state.res.mana=new Decimal(77);state.flags.started=1
+  images[1]={...new SavePartsBuilder().capture(state),seq:1}
+  images[2]={...new SavePartsBuilder().capture({...state,res:{...state.res,mana:new Decimal(222)}}),seq:2}
+  runtime=await import('../src/ui/runtime')
+})
+afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals()})
+describe('runtime save recovery and durable transitions',()=>{
+  it('loads a healthy active slot even when an inactive journal is malformed',async()=>{
+    values.set(journalKey(2),'{broken');await runtime.initializeSaves()
+    expect(runtime.canPlaySave()).toBe(true);expect(runtime.game.state.res.mana.toNumber()).toBe(77)
+    expect(runtime.saveSlotInfos().map(s=>s.damaged)).toEqual([false,true,false])
+    await runtime.deleteSaveSlotPersisted(2)
+    expect(values.has(journalKey(2))).toBe(false);expect(runtime.game.state.res.mana.toNumber()).toBe(77)
+  })
+  it('replays startup damage to the persistent status and can switch away without touching it',async()=>{
+    values.set(journalKey(1),'{broken');await runtime.initializeSaves()
+    expect(runtime.saveStatus().phase).toBe('blocked');expect(runtime.canPlaySave()).toBe(false)
+    const before=serialize(runtime.game.state)
+    expect(runtime.applyOffline()).toBeNull();expect(serialize(runtime.game.state)).toBe(before)
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:true})
+    expect(runtime.canPlaySave()).toBe(true);expect(runtime.game.state.res.mana.toNumber()).toBe(222)
+    expect(values.get(journalKey(1))).toBe('{broken')
+  })
+  it('does not advance lastSeen or claim success until a database-only job is acknowledged',async()=>{
+    await runtime.initializeSaves();quota=true;paused=true
+    const oldSeen=runtime.game.state.lastSeen,oldGame=runtime.game
+    oldGame.state.res.mana=new Decimal(999)
+    const before=JSON.parse(serialize(oldGame.state))
+    expect(runtime.saveNow()).toBe(false)
+    expect(runtime.saveStatus().phase).toBe('saving');expect(oldGame.state.lastSeen).toBe(oldSeen)
+    gates.shift()!();await runtime.flushSaves()
+    expect(runtime.saveStatus().phase).toBe('saved');expect(oldGame.state.lastSeen).toBeGreaterThan(oldSeen)
+    const after=JSON.parse(serialize(oldGame.state));after.lastSeen=before.lastSeen
+    expect(after).toEqual(before);expect(runtime.game).toBe(oldGame)
+  })
+  it('retains the game and old timestamp when both stores fail, then retries the same in-memory progress',async()=>{
+    await runtime.initializeSaves();quota=true;failed=true
+    const oldGame=runtime.game,oldSeen=oldGame.state.lastSeen
+    oldGame.state.res.mana=new Decimal(999)
+    expect(runtime.saveNow()).toBe(false);await expect(runtime.flushSaves()).rejects.toThrow('database quota')
+    expect(runtime.saveStatus().phase).toBe('error');expect(runtime.game).toBe(oldGame);expect(oldGame.state.lastSeen).toBe(oldSeen)
+    failed=false
+    expect(await runtime.retrySave()).toBe(true);expect(runtime.game).toBe(oldGame)
+    expect(JSON.parse(images[1].root).res.mana).toBe('999')
+  })
+  it('waits before switching and preserves each slot’s own resources',async()=>{
+    await runtime.initializeSaves();quota=true;paused=true
+    runtime.game.state.res.mana=new Decimal(888)
+    const changing=runtime.switchSaveSlotPersisted(2)
+    expect(runtime.activeSaveSlot()).toBe(1);expect(runtime.saveIsBusy()).toBe(true)
+    gates.shift()!()
+    expect(await changing).toEqual({ok:true});expect(runtime.activeSaveSlot()).toBe(2)
+    expect(JSON.parse(images[1].root).res.mana).toBe('888');expect(runtime.game.state.res.mana.toNumber()).toBe(222)
+    gates.shift()!();await runtime.flushSaves()
+  })
+  it('does not reload for active deletion before its tombstone commits',async()=>{
+    await runtime.initializeSaves();paused=true
+    const slot2=structuredClone(images[2]),deleting=runtime.deleteSaveSlotPersisted(1)
+    await vi.waitFor(()=>expect(gates).toHaveLength(1));expect(reload).not.toHaveBeenCalled()
+    gates.shift()!();expect(await deleting).toBe(true);expect(reload).toHaveBeenCalledOnce()
+    expect(images[1].deleted).toBe(true);expect(images[2]).toEqual(slot2)
+  })
+  it('retains the current slot and game when persisting the selected slot fails',async()=>{
+    await runtime.initializeSaves();selectionFailed=true
+    const source=runtime.game,slot2=structuredClone(images[2])
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:false,reason:'storage'})
+    expect(runtime.activeSaveSlot()).toBe(1);expect(runtime.game).toBe(source)
+    expect(source.state.res.mana.toNumber()).toBe(77);expect(images[2]).toEqual(slot2)
+  })
+  it('keeps the healthy active game ticking while an inactive deletion waits for storage',async()=>{
+    await runtime.initializeSaves();paused=true
+    const callbacks:Array<()=>void>=[]
+    Object.assign(window,{setInterval:(fn:()=>void)=>{callbacks.push(fn);return callbacks.length}})
+    Object.assign(document,{addEventListener:vi.fn(),removeEventListener:vi.fn()})
+    runtime.startLoop()
+    const tick=vi.spyOn(runtime.game,'tick'),deleting=runtime.deleteSaveSlotPersisted(2)
+    await vi.waitFor(()=>expect(gates).toHaveLength(1))
+    expect(runtime.saveIsBusy()).toBe(true);expect(runtime.canPlaySave()).toBe(true)
+    callbacks[0]();expect(tick).toHaveBeenCalledOnce()
+    gates.shift()!();expect(await deleting).toBe(true);runtime.stopLoop()
+  })
+  it('exports a healthy inactive slot and restores a damaged slot without replacing the active game',async()=>{
+    values.set(journalKey(2),'{broken');await runtime.initializeSaves()
+    const source=runtime.game,slot3=structuredClone(images[3])
+    expect(importSave(runtime.exportSlotSave(1)).res.mana.toNumber()).toBe(77)
+    const {Game}=await import('../src/core/economy/game')
+    const replacement=new Game();replacement.state.res.mana=new Decimal(555)
+    expect(await runtime.replaceSaveSlotPersisted(2,replacement)).toBe(true)
+    expect(runtime.game).toBe(source);expect(source.state.res.mana.toNumber()).toBe(77)
+    expect(runtime.saveSlotInfos()[1].damaged).toBe(false);expect(values.has(journalKey(2))).toBe(false)
+    expect(importSave(runtime.exportSlotSave(2)).res.mana.toNumber()).toBe(555)
+    expect(images[3]).toEqual(slot3)
+  })
+  it('protects an unreadable database and makes retry available after startup',async()=>{
+    readFailed=true;await runtime.initializeSaves()
+    expect(runtime.canPlaySave()).toBe(false);expect(runtime.saveStatus().phase).toBe('blocked')
+    expect(runtime.saveSlotInfos().every(s=>s.damaged&&s.exists&&s.unavailable)).toBe(true)
+    readFailed=false;expect(await runtime.retrySave()).toBe(true)
+    expect(runtime.game.state.res.mana.toNumber()).toBe(77);expect(runtime.canPlaySave()).toBe(true)
+  })
+})

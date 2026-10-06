@@ -4,11 +4,12 @@ import { validateRegistry } from '../core/registry'
 import { Game } from '../core/economy/game'
 import { newState } from '../core/economy/state'
 import type { SaveMode } from '../core/economy/speedrun'
-import { deserialize, serialize } from '../core/save/save'
-import { SaveSlots, guideSlotKey, isSaveSlotId, saveHeader, type SaveSlotId } from '../core/save/slots'
+import { deserialize, exportSave, serialize } from '../core/save/save'
+import { SaveSlots, guideSlotKey, isSaveSlotId, saveHeader, saveSlotKey, type SaveSlotId } from '../core/save/slots'
 import { setDesignLookup } from './sigil/render'
 import { curveScoresFor } from './stars/curveScores'
-import { BackgroundSaves } from '../core/save/background'
+import { BackgroundSaves, type SaveUpdate } from '../core/save/background'
+import { openSaveDatabase, readRawSaveSlot } from '../core/save/indexed'
 import { BACKEND_KEY, journalKey } from '../core/save/parts'
 import { SAVE_SLOT_IDS } from '../core/save/slots'
 import { directSaveTransport, saveTransport } from './saveTransport'
@@ -21,11 +22,30 @@ const slots = new SaveSlots({
 let loadBlocked = false
 let backgroundSaves: BackgroundSaves | undefined
 let saveTransition = false
+let saveMaintenance = false
 let saveStorageBlocked = false
-export const saveIsBusy = () => saveTransition
+let saveLoading = false
+export const saveIsBusy = () => saveTransition || saveMaintenance || saveLoading
+export interface SaveStatus { phase:'loading'|'saving'|'journal'|'saved'|'error'|'blocked'; lastSaved:number; detail?:string }
+const statuses=new Map<SaveSlotId,SaveStatus>()
+const statusListeners=new Set<()=>void>()
+const emptyStatus:SaveStatus={phase:'saved',lastSaved:0}
+export const saveStatus=()=>statuses.get(slots.active)??emptyStatus
+export const onSaveStatusChanged=(fn:()=>void)=>{statusListeners.add(fn);return()=>{statusListeners.delete(fn)}}
+function setSaveStatus(id:SaveSlotId,status:SaveStatus):void {statuses.set(id,status);for(const fn of statusListeners)fn()}
+const pendingGames=new Map<SaveSlotId,Game>()
+function saveUpdated(update:SaveUpdate):void {
+  const lastSaved=Math.max(statuses.get(update.slot)?.lastSaved??0,update.lastSaved??0)
+  setSaveStatus(update.slot,{phase:update.phase,lastSaved})
+  if(update.lastSaved && pendingGames.get(update.slot)===game && slots.active===update.slot)game.state.lastSeen=Math.max(game.state.lastSeen,update.lastSaved)
+}
 const saveFailures = new Set<() => void>()
 export const onSaveFailure = (fn:()=>void) => {saveFailures.add(fn);return()=>{saveFailures.delete(fn)}}
-const saveFailed = (error:unknown) => {console.error('[save]',error);for(const fn of saveFailures)fn()}
+const saveFailed = (error:unknown,id=slots.active) => {
+  console.error('[save]',error)
+  setSaveStatus(id,{phase:'error',lastSaved:statuses.get(id)?.lastSaved??0,detail:String(error)})
+  if(id===slots.active)for(const fn of saveFailures)fn()
+}
 const readSlot = (id=slots.active) => backgroundSaves ? backgroundSaves.read(id) : slots.read(id)
 const TICK_MS = 100
 
@@ -54,9 +74,9 @@ if (typeof Worker !== 'undefined') curveScoresFor(game).watch()
 setDesignLookup(id => game.state.designs[id]?.doc, () => game.designsKey())
 export const activeSaveSlot = () => slots.active
 export const saveSlotName = (id = slots.active) => slots.name(id)
-export const saveSlotInfos = () => backgroundSaves ? backgroundSaves.infos(id=>slots.name(id)) : slots.list()
+export const saveSlotInfos = () => backgroundSaves ? backgroundSaves.infos(id=>slots.name(id)) : slots.list().map(info=>saveStorageBlocked?{...info,exists:true,damaged:true,unavailable:true,damage:saveStatus().detail??'save database unavailable'}:info)
 export const guideSaveKey = () => guideSlotKey(slots.active)
-export const canPlaySave = () => !loadBlocked && !saveTransition
+export const canPlaySave = () => !loadBlocked && !saveTransition && !saveLoading
 export const hasSave = () => { try { return backgroundSaves ? backgroundSaves.has(slots.active) : slots.read() !== null } catch { return false } }
 /** A waiting, empty first slot may be initialized even if its idle title screen was autosaved. */
 export function canCreateActiveSave(): boolean {
@@ -79,13 +99,15 @@ export function renameSaveSlot(id: SaveSlotId, name: string): boolean {
 }
 
 export function saveNow(): boolean {
-  if(saveTransition)return true
-  if (wiping || loadBlocked || saveStorageBlocked) return false
+  if(saveTransition)return false
+  if (wiping || loadBlocked || saveStorageBlocked || saveLoading) return false
   try {
     const now = Date.now()
     const state={...game.state,lastSeen:now}
-    if(backgroundSaves)backgroundSaves.write(slots.active,state)
-    else slots.write(serialize(state))
+    if(backgroundSaves) {
+      pendingGames.set(slots.active,game)
+      if(!backgroundSaves.write(slots.active,state))return false
+    } else {slots.write(serialize(state));setSaveStatus(slots.active,{phase:'saved',lastSaved:now})}
     game.state.lastSeen = now
     return true
   } catch (e) {
@@ -99,31 +121,89 @@ let saveInitialization:Promise<void>|undefined
 export const initializeSaves = () => saveInitialization ??= initializeSavesOnce()
 async function initializeSavesOnce(): Promise<void> {
   if(backgroundSaves)return
+  saveLoading=true
+  setSaveStatus(slots.active,{phase:'loading',lastSaved:saveStatus().lastSaved})
   const storage={getItem:(key:string)=>localStorage.getItem(key),setItem:(key:string,value:string)=>localStorage.setItem(key,value),removeItem:(key:string)=>localStorage.removeItem(key)}
   const protectedData=()=>{try{return !!storage.getItem(BACKEND_KEY)||SAVE_SLOT_IDS.some(id=>storage.getItem(journalKey(id))!==null)}catch{return true}}
-  if(typeof indexedDB==='undefined') {if(protectedData()){loadBlocked=true;saveStorageBlocked=true};return}
+  if(typeof indexedDB==='undefined') {
+    saveLoading=false
+    if(protectedData()){loadBlocked=true;saveStorageBlocked=true;saveFailed(new Error('save database unavailable'));setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})}
+    else setSaveStatus(slots.active,{phase:loadBlocked?'blocked':'saved',lastSaved:loadBlocked?0:game.state.lastSeen})
+    return
+  }
   let service:BackgroundSaves|undefined
   try {
     if(typeof Worker!=='undefined') {
-      service=new BackgroundSaves(storage,saveTransport(),saveFailed)
+      service=new BackgroundSaves(storage,saveTransport(),saveFailed,saveUpdated)
       try {await service.initialize()} catch {service.dispose();service=undefined}
     }
-    if(!service) {service=new BackgroundSaves(storage,directSaveTransport(),saveFailed);await service.initialize()}
+    if(!service) {service=new BackgroundSaves(storage,directSaveTransport(),saveFailed,saveUpdated);await service.initialize()}
     backgroundSaves=service
+    saveStorageBlocked=false
     try {
       const raw=service.read(slots.active)
       if(raw!==null) {saveHeader(raw);installGame(new Game(deserialize(raw)))}
       else installGame(new Game())
       service.prime(slots.active,game.state)
-    } catch(error) {loadBlocked=true;saveFailed(error)}
+      if(saveStatus().phase==='loading')setSaveStatus(slots.active,{phase:'saved',lastSaved:raw===null?0:game.state.lastSeen})
+    } catch(error) {loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})}
   } catch(error) {
     service?.dispose()
-    if(backgroundSaves || protectedData()){loadBlocked=true;saveStorageBlocked=true}
+    // A failed database read must never be interpreted as an empty database.
+    loadBlocked=true;saveStorageBlocked=true
     backgroundSaves=undefined
     saveFailed(error)
-  }
+    setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})
+  } finally {saveLoading=false;slotsChanged()}
 }
 export const flushSaves = async () => {if(backgroundSaves)await backgroundSaves.flush();else if(!saveNow())throw new Error('save failed')}
+
+async function reconnectSaves():Promise<boolean> {
+  if(saveIsBusy())return false
+  if(backgroundSaves&&!loadBlocked)return true
+  backgroundSaves?.dispose();backgroundSaves=undefined;saveInitialization=undefined
+  await initializeSaves()
+  if(canPlaySave()) {
+    const report=applyOffline()
+    if(report&&Object.keys(report.gains).length)reportListeners.forEach(fn=>fn(report))
+  }
+  return !!backgroundSaves
+}
+
+/** Retry persistence without reloading or replacing a healthy in-memory game. */
+export async function retrySave():Promise<boolean> {
+  if(saveIsBusy())return false
+  if((saveStorageBlocked || loadBlocked)&&!await reconnectSaves())return false
+  if(loadBlocked)return false
+  try {
+    const durable=saveNow()
+    if(backgroundSaves)await backgroundSaves.flush(slots.active)
+    else if(!durable)return false
+    return true
+  } catch(error){saveFailed(error);return false}
+}
+
+/** Original local bytes and compressed database records, including damaged data. */
+export async function rawSaveBackup(id:SaveSlotId) {
+  const storage:Record<string,string|null>={},errors:Record<string,string>={}
+  for(const key of [saveSlotKey(id),journalKey(id),guideSlotKey(id),BACKEND_KEY,'sigilwright.save.active.v1','sigilwright.save.names.v1']) {
+    try {storage[key]=localStorage.getItem(key)} catch(error){errors[key]=String(error)}
+  }
+  let database:unknown
+  try {
+    const db=await openSaveDatabase()
+    try {database={available:true,...await readRawSaveSlot(db,id)}} finally {db.close()}
+  } catch(error) {database={available:false,error:String(error)}}
+  return {format:'sigilwright-raw-save-v1',slot:id,at:new Date().toISOString(),storage,errors,database}
+}
+
+export function exportSlotSave(id:SaveSlotId):string {
+  if(id===slots.active&&!loadBlocked&&!saveStorageBlocked)return exportSave(game.state)
+  const raw=readSlot(id)
+  if(raw===null)throw new Error('save slot empty')
+  saveHeader(raw)
+  return exportSave(deserialize(raw))
+}
 
 const replaceListeners = new Set<Listener>()
 export const onGameReplaced = (fn: Listener) => { replaceListeners.add(fn); return () => replaceListeners.delete(fn) }
@@ -133,6 +213,8 @@ function installGame(next: Game): void {
   game = next
   if (typeof Worker !== 'undefined') curveScoresFor(game).watch()
   loadBlocked = false
+  pendingGames.delete(slots.active)
+  if(!statuses.has(slots.active))setSaveStatus(slots.active,{phase:'saved',lastSaved:next.state.lastSeen})
   last = performance.now()
   hiddenAt = typeof document !== 'undefined' && document.hidden ? Date.now() : 0
   clockHidden = !!hiddenAt
@@ -142,12 +224,12 @@ function installGame(next: Game): void {
 
 /** Import replaces only the active slot, after the new save has been written successfully. */
 export function replaceGame(next: Game): boolean {
-  if(saveTransition||saveStorageBlocked)return false
+  if(saveIsBusy()||saveStorageBlocked)return false
   const now = Date.now()
   try {
     const state={...next.state,lastSeen:now}
-    if(backgroundSaves)backgroundSaves.write(slots.active,state,true)
-    else slots.write(serialize(state))
+    if(backgroundSaves)backgroundSaves.write(slots.active,state,true,false)
+    else {slots.write(serialize(state));setSaveStatus(slots.active,{phase:'saved',lastSaved:now})}
   }
   catch (e) { console.error('[save] import failed', e); return false }
   next.state.lastSeen = now
@@ -157,6 +239,8 @@ export function replaceGame(next: Game): boolean {
 
 /** Player import waits for durable storage; ordinary autosaves never block the game loop. */
 export async function replaceGamePersisted(next:Game):Promise<boolean> {
+  if(saveIsBusy())return false
+  if(saveStorageBlocked)await reconnectSaves()
   if(!backgroundSaves)return replaceGame(next)
   if(saveTransition)return false
   saveTransition=true
@@ -168,10 +252,25 @@ export async function replaceGamePersisted(next:Game):Promise<boolean> {
   } catch(error) {saveFailed(error);return false} finally {saveTransition=false;slotsChanged()}
 }
 
+/** File recovery can target a damaged inactive slot without replacing the healthy active game. */
+export async function replaceSaveSlotPersisted(id:SaveSlotId,next:Game):Promise<boolean> {
+  if(saveIsBusy())return false
+  if(saveStorageBlocked&&!await reconnectSaves())return false
+  if(id===slots.active)return replaceGamePersisted(next)
+  saveMaintenance=true;slotsChanged()
+  try {
+    const state={...next.state,lastSeen:Date.now()}
+    if(backgroundSaves)await backgroundSaves.replace(id,state)
+    else {slots.write(serialize(state),id);setSaveStatus(id,{phase:'saved',lastSaved:state.lastSeen})}
+    return true
+  } catch(error){saveFailed(error,id);return false}
+  finally {saveMaintenance=false;slotsChanged()}
+}
+
 export type SlotResult = { ok: true } | { ok: false; reason: 'storage' | 'unreadable' | 'occupied' }
 export const createSaveSlot = (id: SaveSlotId, mode: SaveMode): SlotResult => switchSaveSlot(id, mode)
 export function switchSaveSlot(id: SaveSlotId, newMode?: SaveMode): SlotResult {
-  if(saveTransition||saveStorageBlocked)return {ok:false,reason:'storage'}
+  if(saveIsBusy()||saveStorageBlocked)return {ok:false,reason:'storage'}
   if (!isSaveSlotId(id)) return { ok: false, reason: 'unreadable' }
   if (id === slots.active && newMode === undefined) return loadBlocked ? { ok: false, reason: 'unreadable' } : { ok: true }
   let next: Game, raw: string | null
@@ -188,7 +287,7 @@ export function switchSaveSlot(id: SaveSlotId, newMode?: SaveMode): SlotResult {
   if (!loadBlocked && !saveNow()) return { ok: false, reason: 'storage' }
   try {
     if (raw === null || newMode !== undefined) {
-      if(backgroundSaves)backgroundSaves.write(id,next.state,true)
+      if(backgroundSaves)backgroundSaves.write(id,next.state,true,false)
       else slots.write(serialize(next.state),id)
     }
     slots.select(id)
@@ -202,8 +301,56 @@ export function switchSaveSlot(id: SaveSlotId, newMode?: SaveMode): SlotResult {
   return { ok: true }
 }
 
+/** UI transitions wait for database-only saves before leaving the current game. */
+export async function switchSaveSlotPersisted(id:SaveSlotId,newMode?:SaveMode):Promise<SlotResult> {
+  if(saveIsBusy())return {ok:false,reason:'storage'}
+  if(saveStorageBlocked&&!await reconnectSaves())return {ok:false,reason:'storage'}
+  if(!backgroundSaves)return switchSaveSlot(id,newMode)
+  if(!isSaveSlotId(id))return {ok:false,reason:'unreadable'}
+  if(id===slots.active&&newMode===undefined)return loadBlocked?{ok:false,reason:'unreadable'}:{ok:true}
+  let raw:string|null,next:Game
+  try {
+    raw=readSlot(id)
+    if(newMode!==undefined && raw!==null && !(id===slots.active&&canCreateActiveSave()))return {ok:false,reason:'occupied'}
+    if(newMode!==undefined && id===slots.active&&!canCreateActiveSave())return {ok:false,reason:'occupied'}
+    if(raw!==null)saveHeader(raw)
+    next=newMode!==undefined?new Game(newState(Date.now(),newMode)):raw===null?new Game():new Game(deserialize(raw))
+    if(newMode!==undefined)next.state.flags.started=1
+  } catch(error){console.error('[save] slot unreadable; data retained',error);return {ok:false,reason:'unreadable'}}
+  if(!loadBlocked)saveNow()
+  saveTransition=true;slotsChanged()
+  try {
+    if(!loadBlocked)await backgroundSaves.flush(slots.active)
+    if(raw===null || newMode!==undefined)await backgroundSaves.replace(id,next.state)
+    slots.select(id)
+    installGame(next)
+    if(raw!==null&&newMode===undefined)backgroundSaves.prime(id,next.state)
+  } catch(error){saveFailed(error);return {ok:false,reason:'storage'}}
+  finally {saveTransition=false;slotsChanged()}
+  const report=applyOffline()
+  if(!report)saveNow()
+  if(report&&Object.keys(report.gains).length)reportListeners.forEach(fn=>fn(report))
+  return {ok:true}
+}
+
+export async function deleteSaveSlotPersisted(id:SaveSlotId):Promise<boolean> {
+  if(saveIsBusy())return false
+  if(saveStorageBlocked&&!await reconnectSaves())return false
+  if(!backgroundSaves)return deleteSaveSlot(id)
+  const active=id===slots.active
+  if(active)saveTransition=true;else saveMaintenance=true
+  slotsChanged()
+  try {
+    await backgroundSaves.removePersisted(id)
+    try {localStorage.removeItem(guideSlotKey(id))} catch { /* Progress deletion is already committed. */ }
+    if(id===slots.active)finishWipe()
+    return true
+  } catch(error){saveFailed(error,id);return false}
+  finally {saveTransition=false;saveMaintenance=false;slotsChanged()}
+}
+
 export function deleteSaveSlot(id: SaveSlotId): boolean {
-  if(saveTransition||saveStorageBlocked)return false
+  if(saveIsBusy()||saveStorageBlocked)return false
   if (id === slots.active) return wipeSave()
   try { if(backgroundSaves){backgroundSaves.remove(id);localStorage.removeItem(guideSlotKey(id))}else slots.remove(id) }
   catch (e) { console.error('[save] delete failed', e); return false }
@@ -217,9 +364,13 @@ export function deleteSaveSlot(id: SaveSlotId): boolean {
  * settings stay as they are.
  */
 export function wipeSave(): boolean {
-  if(saveTransition||saveStorageBlocked)return false
+  if(saveIsBusy()||saveStorageBlocked)return false
   try { if(backgroundSaves){backgroundSaves.remove(slots.active);localStorage.removeItem(guideSlotKey(slots.active))}else slots.remove(slots.active) }
   catch (e) { console.error('[save] delete failed', e); return false }
+  finishWipe()
+  return true
+}
+function finishWipe():void {
   wiping = true
   if (saveId) window.clearInterval(saveId)
   window.removeEventListener('beforeunload', saveNow)
@@ -228,7 +379,6 @@ export function wipeSave(): boolean {
     if (raw) localStorage.setItem('sigilwright.settings.v1', JSON.stringify({ ...JSON.parse(raw), guide: true, promptKindChange: true }))
   } catch { /* settings stay */ }
   window.location.reload()
-  return true
 }
 let wiping = false
 
@@ -245,6 +395,7 @@ function catchUp(elapsed: number): OfflineReport | null {
 
 /** Offline progress since the last save. */
 export function applyOffline(): OfflineReport | null {
+  if(loadBlocked || saveLoading || saveStorageBlocked)return null
   if (game.state.speedrun) { saveNow(); return null }
   const elapsed = (Date.now() - game.state.lastSeen) / 1000
   return elapsed > 60 ? catchUp(elapsed) : null
@@ -283,7 +434,7 @@ export function startLoop(): void {
   hiddenAt = clockHidden ? Date.now() : 0
   loopId = window.setInterval(() => {
     const now = performance.now()
-    if (saveTransition || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
+    if (loadBlocked || saveStorageBlocked || saveLoading || saveTransition || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
     const elapsed = Math.max(0, (now - last) / 1000)
     const dt = Math.min(5, elapsed)
     last = now
@@ -295,6 +446,7 @@ export function startLoop(): void {
 }
 
 function onVisibilityChange(): void {
+  if(loadBlocked || saveStorageBlocked || saveLoading || saveTransition){last=performance.now();hiddenAt=0;clockHidden=document.hidden;return}
   if (document.visibilityState === 'hidden') {
     if (!clockHidden && !(game.state.speedrun && speedrunPaused)) {
       const elapsed = Math.max(0, (performance.now() - last) / 1000)

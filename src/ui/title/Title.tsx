@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { APP_VERSION } from '../about'
 import { t } from '../../i18n'
-import { activeSaveSlot, canCreateActiveSave, canPlaySave, createSaveSlot, game, hasSave, saveSlotName, wipeSave } from '../runtime'
+import { activeSaveSlot, canCreateActiveSave, canPlaySave, switchSaveSlotPersisted, deleteSaveSlotPersisted, game, hasSave, saveSlotName } from '../runtime'
 import { useSaveSlotsChange, useUI } from '../store'
 import { startMusic, playTrack } from '../audio/music'
 import { audioContext, sfx } from '../audio/sfx'
@@ -56,9 +56,9 @@ export function Title() {
   const [speedrun, setSpeedrun] = useState(false)
   const fresh = canCreateActiveSave()
   const saved = !fresh && hasSave() && (game.state.designOrder.length > 0 || !!game.state.studioDraft?.doc.shapes.length || game.state.life.playTime > 5)
-  const enter = () => {
+  const enter = async () => {
     if (fresh) {
-      const result = createSaveSlot(activeSaveSlot(), speedrun ? 'speedrun' : 'normal')
+      const result = await switchSaveSlotPersisted(activeSaveSlot(), speedrun ? 'speedrun' : 'normal')
       if (!result.ok) { useUI.getState().toast({ tone: 'plain', titleKey: `settings.slots.${result.reason}` }); return }
     }
     audioContext()
@@ -99,8 +99,8 @@ export function Title() {
         <span className="mono faint">{APP_VERSION} · {t('title.build')}</span>
         <span className="spacer" />
         {saved && (
-          <button className="btn ghost sm" onClick={() => setModal({ kind: 'confirm', titleKey: 'settings.reset', bodyKey: 'settings.reset.body', confirmKey: 'settings.reset.do', danger: true, onConfirm: () => {
-            if (!wipeSave()) useUI.getState().toast({ tone: 'plain', titleKey: 'settings.slots.storage' })
+          <button className="btn ghost sm" onClick={() => setModal({ kind: 'confirm', titleKey: 'settings.reset', bodyKey: 'settings.reset.body', confirmKey: 'settings.reset.do', danger: true, onConfirm: async () => {
+            if (!await deleteSaveSlotPersisted(activeSaveSlot())) useUI.getState().toast({ tone: 'plain', titleKey: 'settings.slots.storage' })
           } })}>
             <Icon name="trash" size={14} />{t('settings.reset')}
           </button>

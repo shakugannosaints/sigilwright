@@ -2,7 +2,7 @@ import type { GameState } from '../economy/types'
 import { serialize } from './save'
 
 export interface SaveParts { root: string; designs: string[]; album: number; steps: number; draft: boolean }
-export interface SaveImage extends SaveParts { records: Record<string, string>; seq: number; deleted?: boolean }
+export interface SaveImage extends SaveParts { records: Record<string, string>; seq: number; deleted?: boolean; damage?: string }
 export interface SavePatch extends SaveImage { slot: number }
 export const journalKey = (slot: number) => `sigilwright.save.journal.slot${slot}.v1`
 export const BACKEND_KEY = 'sigilwright.save.backend.v1'
@@ -12,6 +12,12 @@ export class SavePartsBuilder {
   private signatures = new Map<string, unknown[]>()
   private steps?: NonNullable<GameState['speedrun']>['steps']
   private stepCount = 0
+  /** Capture into a checkpoint; failed persistence must not advance the accepted signatures. */
+  fork(): SavePartsBuilder {
+    const next=new SavePartsBuilder()
+    next.signatures=new Map(this.signatures);next.steps=this.steps;next.stepCount=this.stepCount
+    return next
+  }
   capture(state: GameState): Omit<SaveImage, 'seq'> {
     const records: Record<string, string> = {}
     const record = (key: string, value: object | undefined, signature: unknown[]) => {
@@ -44,7 +50,12 @@ export class SavePartsBuilder {
 
 /** Used only at load/import/slot boundaries, never in the frequent save path. */
 export function joinSave(image: SaveImage): string | null {
+  if(image.damage)throw new Error(image.damage)
+  if(!validSaveManifest(image))throw new Error('unreadable save manifest')
   if (image.deleted) return null
+  // A corrupt count must fail before allocating an enormous array.
+  const count=Object.keys(image.records).length
+  if(image.designs.length>count || image.album>count || image.steps>count)throw new Error('missing save records')
   const root = JSON.parse(image.root)
   const read = (key: string) => {
     if (!(key in image.records)) throw new Error(`missing save record ${key}`)
@@ -55,6 +66,14 @@ export function joinSave(image: SaveImage): string | null {
   if (image.draft) root.studioDraft = read('draft')
   if (root.speedrun) root.speedrun.steps = Array.from({length:image.steps},(_,i)=>read(`step:${i}`))
   return JSON.stringify(root)
+}
+
+export function validSaveManifest(value: unknown): value is SaveParts & {seq:number;deleted?:boolean} {
+  const v=value as SaveImage|null
+  return !!v && typeof v.root==='string' && Number.isSafeInteger(v.seq) && v.seq>=0 &&
+    Array.isArray(v.designs) && v.designs.every(id=>typeof id==='string') &&
+    Number.isSafeInteger(v.album) && v.album>=0 && Number.isSafeInteger(v.steps) && v.steps>=0 &&
+    typeof v.draft==='boolean' && (v.deleted===undefined || typeof v.deleted==='boolean')
 }
 
 export function mergeSave(base: SaveImage | undefined, patch: SaveImage): SaveImage {

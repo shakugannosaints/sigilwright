@@ -23,6 +23,7 @@ import { detectLowPower, installDeviceWatch, useDevice } from './kit/device'
 import * as runtime from './runtime'
 import { usePerformanceMonitor } from './performanceMonitor'
 import { DisplayActivity } from './kit/DisplayActivity'
+import { SaveStatusBar } from './shell/SaveStatus'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -99,6 +100,7 @@ export function App() {
   return (
     <div className={`app-root view-${view}`}>
       {view !== 'title' && <TopBar />}
+      <SaveStatusBar />
       <main className="app-main" key={`view-${gameNonce}`}>
         <DisplayActivity active={!modal}>
         {view === 'title' && <Title />}

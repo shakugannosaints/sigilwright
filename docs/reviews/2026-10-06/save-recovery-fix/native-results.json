@@ -1,0 +1,448 @@
+{
+  "inactiveJournalAfterDelete": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1791285573883
+    },
+    "mana": "111",
+    "lastSeen": 1791285573883,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": false,
+        "damaged": false,
+        "designs": 0
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "activeRecordAtBoot": {
+    "active": 1,
+    "playable": false,
+    "status": {
+      "phase": "blocked",
+      "lastSaved": 0,
+      "detail": "Error: Error: unreadable compressed save record design:d2"
+    },
+    "mana": "0",
+    "lastSeen": 1791285657964,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": true,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "corruptRecordBackup": {
+    "format": "sigilwright-raw-save-v1",
+    "slot": 1,
+    "at": "2026-10-06T11:21:43.783Z",
+    "storage": {
+      "sigilwright.save.v1": null,
+      "sigilwright.save.journal.slot1.v1": null,
+      "sigilwright.guide.min": null,
+      "sigilwright.save.backend.v1": "indexed-v1",
+      "sigilwright.save.active.v1": null,
+      "sigilwright.save.names.v1": null
+    },
+    "errors": {},
+    "database": {
+      "available": true,
+      "head": {
+        "root": "{\"schema\":12,\"economyVersion\":11,\"starHistory\":[],\"starCosts\":{},\"legacyAlbumSlots\":0,\"automationPhase\":0,\"created\":1791285657732,\"lastSeen\":1791285657732,\"res\":{\"mana\":\"111\",\"fire\":\"0\",\"earth\":\"0\",\"water\":\"0\",\"wind\":\"0\",\"insight\":\"0\",\"stardust\":\"0\",\"steam\":\"0\",\"magma\":\"0\",\"thunder\":\"0\",\"dust\":\"0\",\"crown\":\"0\",\"aether\":\"0\",\"seal\":\"0\"},\"prestige\":{\"dustCycle\":\"0\",\"crownCycle\":\"0\",\"dustClaimed\":\"0\",\"crownClaimed\":\"0\",\"sealClaimed\":\"0\"},\"run\":{\"manaTotal\":\"0\",\"insightTotal\":\"0\",\"start\":1791285657732,\"time\":0},\"life\":{\"manaTotal\":\"0\",\"playTime\":0,\"reforges\":0,\"stardustTotal\":\"0\",\"shapesPlaced\":0,\"designsSaved\":1,\"fastestReforge\":0,\"ascensions\":0,\"crownTotal\":\"0\",\"unities\":0,\"sealTotal\":\"0\",\"precisionBest\":1},\"upgrades\":{},\"research\":[],\"researchHistory\":[],\"researchLv\":{},\"techniques\":[],\"rules\":{\"core.tri\":\"mastered\",\"core.square\":\"unknown\",\"core.hex\":\"unknown\",\"core.spokes\":\"unknown\",\"st.circum\":\"mastered\",\"st.incircle\":\"unknown\",\"st.echo\":\"unknown\",\"st.vesica\":\"unknown\",\"st.starglow\":\"unknown\",\"gl.rotation\":\"mastered\",\"gl.mirror\":\"mastered\",\"gl.junction\":\"unknown\",\"gl.lead\":\"unknown\",\"ld.anchor\":\"unknown\",\"ld.settle\":\"mastered\",\"core.interstice\":\"unknown\",\"st.chamber\":\"unknown\",\"st.chain\":\"unknown\",\"gl.concord\":\"unknown\",\"dv.confluence\":\"unknown\",\"core.pent\":\"unknown\",\"core.sub\":\"unknown\",\"st.harmony\":\"unknown\",\"st.pentad\":\"unknown\",\"st.nest\":\"unknown\",\"st.stream\":\"unknown\",\"st.width\":\"unknown\",\"st.petal\":\"unknown\",\"st.lock\":\"unknown\",\"st.growth\":\"unknown\",\"core.itri\":\"unknown\",\"st.concur\":\"unknown\",\"st.coaxis\":\"unknown\",\"st.bindu\":\"unknown\",\"ins.word\":\"unknown\",\"ins.period\":\"unknown\",\"ins.mirror\":\"unknown\",\"ins.close\":\"unknown\"},\"designs\":{},\"designOrder\":[\"d2\"],\"designFolders\":[],\"blueprint\":{\"nodes\":[{\"id\":\"n1\",\"type\":\"condenser\",\"x\":520,\"y\":220}],\"links\":[]},\"ley\":{\"pos\":{},\"lines\":[]},\"leyPresets\":[],\"supplyPlans\":{},\"album\":[],\"stars\":[],\"named\":{},\"familiars\":{},\"automation\":{\"clockProtectAscend\":true,\"scribeOnlyKnown\":false,\"target\":\"\",\"ascendTarget\":\"\",\"unityTarget\":\"\",\"ascendGain\":\"1\",\"unityGain\":\"1\",\"queue\":[],\"supply\":false,\"supplyCurrency\":\"\",\"supplyMode\":\"goal\",\"supplyWeights\":{}},\"flags\":{\"fix.crownRebuild\":1,\"fix.investmentRebuild\":1,\"fix.courseStages\":1,\"fix.courseGranularity\":1,\"fix.courseSteps.2\":16,\"fix.courseSteps.3\":24,\"fix.courseSteps.4\":24,\"fix.courseSteps.5\":48,\"fix.albumSteps\":24,\"fix.seals\":1,\"started\":1},\"seen\":[],\"guide\":{\"done\":[]},\"ward\":1,\"trials\":{},\"nextId\":3}",
+        "designs": [
+          "d2"
+        ],
+        "album": 0,
+        "steps": 0,
+        "draft": false,
+        "slot": 1,
+        "seq": 1834276513518593
+      },
+      "records": [
+        {
+          "key": [
+            1,
+            "design:d2"
+          ],
+          "data": "AAECAw==",
+          "encoding": "base64-zlib"
+        },
+        {
+          "key": [
+            1,
+            "draft"
+          ],
+          "data": "eF7LK83JAQAEXwG8",
+          "encoding": "base64-zlib"
+        }
+      ]
+    }
+  },
+  "quotaAwaitingAck": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "saving",
+      "lastSaved": 1791285689432
+    },
+    "mana": "999",
+    "lastSeen": 1791285689432,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 1
+  },
+  "quotaCommitted": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1791285764433
+    },
+    "mana": "999",
+    "lastSeen": 1791285764433,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "bothWritesFailed": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "error",
+      "lastSaved": 1791285764433,
+      "detail": "UnknownError: fixture database unavailable"
+    },
+    "mana": "1234",
+    "lastSeen": 1791285764433,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "switchedFromDamagedRecord": {
+    "active": 2,
+    "playable": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1791285777496
+    },
+    "mana": "222",
+    "lastSeen": 1791285777496,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": true,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "bothWritesRecovered": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1791285874187
+    },
+    "mana": "1234",
+    "lastSeen": 1791285874187,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "quotaAfterReload": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1791285980601
+    },
+    "mana": "1234",
+    "lastSeen": 1791285980601,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "databaseUnavailableAtBoot": {
+    "active": 1,
+    "playable": false,
+    "status": {
+      "phase": "blocked",
+      "lastSaved": 0,
+      "detail": "UnknownError: fixture database unavailable"
+    },
+    "mana": "0",
+    "lastSeen": 1791285875330,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": true,
+        "designs": 0
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": true,
+        "designs": 0
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": true,
+        "designs": 0
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "databaseAccessRecovered": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1791286177490
+    },
+    "mana": "111",
+    "lastSeen": 1791286177490,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  },
+  "activeJournalAtBoot": {
+    "active": 1,
+    "playable": false,
+    "status": {
+      "phase": "blocked",
+      "lastSaved": 0,
+      "detail": "Error: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    "mana": "0",
+    "lastSeen": 1791286178562,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": true,
+        "designs": 1
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": "{broken",
+    "journal2": null,
+    "held": 0
+  },
+  "activeDeletionAfterReload": {
+    "active": 1,
+    "playable": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1791286395431
+    },
+    "mana": "0",
+    "lastSeen": 1791286395431,
+    "slots": [
+      {
+        "id": 1,
+        "exists": true,
+        "damaged": false,
+        "designs": 0
+      },
+      {
+        "id": 2,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      },
+      {
+        "id": 3,
+        "exists": true,
+        "damaged": false,
+        "designs": 1
+      }
+    ],
+    "journal1": null,
+    "journal2": null,
+    "held": 0
+  }
+}

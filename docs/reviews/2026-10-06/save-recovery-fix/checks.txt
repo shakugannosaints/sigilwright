@@ -1,0 +1,53 @@
+Baseline: 85d3feb (other ongoing rule changes were left outside this fix)
+
+Related Vitest (exit 0)
+
+> sigilwright@0.1.1.1 test D:\games\sigilwright
+> vitest run "tests/background-saves.test.ts" "tests/indexed-save.test.ts" "tests/save-recovery-runtime.test.ts" "tests/save-transport.test.ts" "tests/save-slots.test.ts" "tests/onboarding-storage.test.ts" "tests/save.test.ts"
+
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+
+ Test Files  7 passed (7)
+      Tests  57 passed (57)
+   Start at  19:40:24
+   Duration  2.02s (transform 62%, tests 19%, import 18%, worker 1%)
+
+  Transform  transforming modules took 4.53s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+Typecheck: pnpm typecheck (exit 0)
+
+> sigilwright@0.1.1.1 typecheck D:\games\sigilwright
+> tsc --noEmit
+
+
+Production build (exit 0)
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 406 modules transformed.
+
+(!) outDir F:\temp\codex\sigilwright-save-fix-20261006\dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+F:/temp/codex/sigilwright-save-fix-20261006/dist/index.html                                      1.06 kB │ gzip:   0.62 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/nested.worker-B-XfPKIY.js                5.54 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/JetBrainsMono.subset-Dp18aKBt.woff2     13.72 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/Cormorant.subset-B6sKmZAL.woff2         19.50 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/save.worker-dUhMcbdx.js                 71.10 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/NotoSansSC.subset-B7Uraw-V.woff2       334.59 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/NotoSerifSC.subset-T-yk0rrH.woff2      434.79 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/curve.worker-BjHSooHg.js               484.41 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/recovery.worker-BJu2lQL1.js            484.42 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/economy.worker-ClRtx1aX.js             485.53 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/library.worker-BjORT2fa.js             485.75 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/analysis.worker-Cz9AMt_r.js            487.14 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/index-D7oSaeGF.css                     116.55 kB │ gzip:  23.96 kB
+F:/temp/codex/sigilwright-save-fix-20261006/dist/assets/index-ALmjigUS.js                    2,303.25 kB │ gzip: 677.32 kB
+
+✓ built in 1.18s

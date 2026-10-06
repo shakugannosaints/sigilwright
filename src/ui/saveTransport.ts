@@ -15,6 +15,7 @@ export function directSaveTransport(): SaveTransport {
 /** Lazy Worker; a crash/timeout rejects the job, preserving its recovery journal. */
 export function saveTransport(): SaveTransport {
   let worker:Worker|undefined,seq=0
+  let fallback:SaveTransport|undefined,stopped=false
   const jobs=new Map<number,{resolve:(value:Record<number,SaveImage>|void)=>void;reject:(error:unknown)=>void;timer:ReturnType<typeof setTimeout>}>()
   const dispose=()=>{
     if(worker){worker.onmessage=null;worker.onerror=null;worker.terminate();worker=undefined}
@@ -31,5 +32,14 @@ export function saveTransport(): SaveTransport {
     jobs.set(id,{resolve,reject,timer})
     try {worker.postMessage({id,patch})} catch(error){clearTimeout(timer);jobs.delete(id);reject(error)}
   })
-  return {send,dispose}
+  return {async send(patch){
+    if(stopped)throw new Error('save transport stopped')
+    if(fallback)return fallback.send(patch)
+    try {return await send(patch)} catch(error) {
+      if(stopped)throw error
+      // A worker/CSP failure must not strand otherwise usable database storage.
+      fallback??=directSaveTransport();dispose()
+      return fallback.send(patch)
+    }
+  },dispose(){stopped=true;dispose();fallback?.dispose()}}
 }
