@@ -4,7 +4,7 @@ import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { sameDoc } from '../../core/sigil/ops'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { unpackPreview, type PreviewReply } from './preview'
-import { reportPerformance } from '../../core/performance'
+import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
 
 /** Read-only geometry for baseline comparisons and hovered candidates; never replace the editor draft. */
 export function useDocumentAnalysis(g: Game, doc?: SigilDoc, id?: string, enabled = true): SigilAnalysis | undefined {
@@ -29,7 +29,7 @@ export function useDocumentAnalysis(g: Game, doc?: SigilDoc, id?: string, enable
           if (data.type === 'performance') reportPerformance('solve', data.ms)
           else if (data.type === 'analysis') complete(unpackPreview(data))
         }
-        timer = setTimeout(() => worker?.terminate(), 30000)
+        timer = setTimeout(() => worker?.terminate(), ANALYSIS_IDLE_TIMEOUT)
         worker.postMessage({ id: 1, snapshot: analysisSnapshot(g), doc, selfId: id, namedFound: [] })
       } catch { worker?.terminate() }
     } else timer = setTimeout(() => complete(g.analyzeDoc(doc, id)), 0)

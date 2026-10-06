@@ -1,6 +1,8 @@
 /** Local timing signals only; no document contents or external telemetry. */
 export type PerformanceSource = 'solve' | 'render' | 'frame'
 export interface PerformanceSample { source: PerformanceSource; ms: number; at: number }
+/** Cold geometry can legitimately exceed thirty seconds; stage replies renew it. */
+export const ANALYSIS_IDLE_TIMEOUT = 120_000
 const listeners = new Set<(sample: PerformanceSample) => void>()
 const recent: PerformanceSample[] = []
 let measuring = false

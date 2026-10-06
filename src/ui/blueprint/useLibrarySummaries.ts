@@ -3,7 +3,7 @@ import type { Game } from '../../core/economy/game'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { computeSummary, summariesFor, type SummaryResult } from './librarySummaries'
 import { economicContext } from '../sigil/economicPreview'
-import { reportPerformance } from '../../core/performance'
+import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
 
 /** Requests depend on drawing semantics, never ordinary income / purchase notifications. */
 export function useLibrarySummaries(g: Game) {
@@ -33,11 +33,11 @@ export function useLibrarySummaries(g: Game) {
           else {
             accept(event.data.results)
             if (event.data.done) worker?.terminate()
-            else timer = setTimeout(fail, 30000)
+            else timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
           }
         }
         worker.onerror = () => { clearTimeout(timer); fail() }
-        timer = setTimeout(fail, 30000)
+        timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         // Analysis reads current drawings, never undo history or the speedrun log.
         worker.postMessage({ snapshot: analysisSnapshot(g), requests })
       } catch { fail() }

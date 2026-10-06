@@ -9,6 +9,7 @@ import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { isDirty, nextDesignName, useEditorState, useStudio } from './studioStore'
 import { substantial, usePreview } from './usePreview'
+import { useCachedHints } from './useCachedHints'
 import { prepareSave } from './savePreview'
 import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
@@ -201,6 +202,7 @@ export function Studio() {
 
   const result = usePreview(st.doc, st.designId, st.trial)
   const { analysis, pending, background, hints: workerHints, trial: trialRes } = result
+  const cachedHints = useCachedHints(st.doc, st.designId, result.geometry, background && !pending && workerHints === undefined)
 
   // Discovery + geometry voicing
   const prevSym = useRef(1)
@@ -228,6 +230,7 @@ export function Studio() {
     return () => window.clearTimeout(hid)
   }, [result.geometry, pending, background])
   useEffect(() => { if (background && !pending && workerHints) useStudio.setState({ hints: workerHints }) }, [background, pending, workerHints])
+  useEffect(() => { if (background && !pending && cachedHints) useStudio.setState({ hints: cachedHints }) }, [background, pending, cachedHints])
 
   const onAction = (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => {
     const s = useStudio.getState()

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { CurveScores } from '../src/ui/stars/curveScores'
+import { ANALYSIS_IDLE_TIMEOUT } from '../src/core/performance'
 
 class FakeWorker {
   static instances: FakeWorker[] = []
@@ -44,7 +45,7 @@ it('ignores queued replies from a disposed game and supports timeout retry', () 
   vi.runOnlyPendingTimers()
   expect(FakeWorker.instances).toHaveLength(1)
   expect(g.pendingCurveScores()).toHaveLength(1)
-  cache.start(); vi.advanceTimersByTime(30000)
+  cache.start(); vi.advanceTimersByTime(ANALYSIS_IDLE_TIMEOUT)
   expect(cache.error).toBe(true)
   expect(FakeWorker.instances[1].terminate).toHaveBeenCalled()
   cache.retry(); expect(FakeWorker.instances).toHaveLength(3)

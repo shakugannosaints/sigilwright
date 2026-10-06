@@ -3,10 +3,10 @@ import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type AnalyzeContext, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { game } from '../runtime'
 import { useUI } from '../store'
-import { requiresBackgroundPreview, unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
+import { packPreview, requiresBackgroundPreview, unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
-import { canCachePackedPreview, previewKey, previewsFor } from './previewCache'
+import { canCachePackedPreview, previewHintsKey, previewKey, previewsFor, rememberSavedPreview, savedPreview, samePreviewGeometry } from './previewCache'
 import { reportPerformance } from '../../core/performance'
 import { draftPreviewSignal } from './draftPreviewSignal'
 
@@ -25,17 +25,24 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   const ctx = useMemo(() => currentCtx, [game, contextKey])
   const epoch = useUI(s => s.studioNonce)
   const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, version, epoch])
-  const cacheKey = useMemo(() => previewKey(doc, contextKey, version, selfId), [doc, contextKey, version, selfId])
-  const cached = useMemo(() => trial ? undefined : previewsFor(game).get(cacheKey), [game, cacheKey, trial])
+  const dependencies = game.referencedDesignKey(doc)
+  const cacheKey = useMemo(() => previewKey(doc, contextKey, dependencies, selfId), [doc, contextKey, dependencies, selfId])
+  const cachedGeometry = useMemo(() => trial ? undefined : previewsFor(game).get(cacheKey) ?? savedPreview(game, doc, selfId), [game, cacheKey, trial])
+  const cached = useMemo(() => {
+    if (!cachedGeometry) return
+    const quality = cachedGeometry.curveQuality ?? game.peekCurveQuality(doc)
+    return quality ? { ...cachedGeometry, curveQuality: quality } : undefined
+  }, [cachedGeometry, game, doc])
   const background = useMemo(() => substantial(doc), [doc, version])
   const latest = useRef(desired); latest.current = desired
   const [settled, setSettled] = useState<Settled>()
-  const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
+  const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired; hintsKey: string }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
   const synchronous = useMemo(() => {
+    if (cached) return { analysis: cached, trial: undefined }
     if (background) return undefined
     const res = trial ? game.trialCheck(trial, doc) : undefined
     return { analysis: { ...(res?.a ?? game.analyzeDoc(doc, selfId)), curveQuality: game.curveQuality(doc) }, trial: res }
-  }, [background, desired])
+  }, [background, desired, cached])
   const empty = useMemo(() => game.analyzeDoc(emptyDoc()), [ctx])
   const previous = useRef<{ desired: Desired; analysis: SigilAnalysis; trial?: Settled['trial']; game: typeof game } | undefined>(undefined)
   const complete = synchronous?.analysis ?? (settled?.desired === desired ? settled.analysis : undefined) ?? cached
@@ -43,7 +50,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   useLayoutEffect(() => {
     if (complete) {
       previous.current = { desired, analysis: complete, trial: trialResult, game }
-      if (!trial) previewsFor(game).put(cacheKey, complete)
+      if (!trial) { previewsFor(game).putCurrent(cacheKey, complete); rememberSavedPreview(game, doc, selfId, complete, contextKey, version) }
     }
   }, [complete, trialResult, desired, cacheKey, trial])
   const old = previous.current
@@ -52,7 +59,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   const submit = useRef<() => void>(() => {})
 
   useEffect(() => {
-    if (!background) return
+    if (!background || cached) return
     const state = work.current
     state.busy = false; state.sent = undefined; state.fallback = false
     const fallback = () => {
@@ -66,7 +73,11 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
         if (data.type === 'performance') { reportPerformance('solve', data.ms); return }
         if (data.type === 'error') { console.warn('[preview]', data.message); fallback(); return }
         if (data.type === 'hints') {
-          if (data.id === state.seq) setSettled(old => old?.desired === latest.current ? { ...old, hints: data.hints } : old)
+          if (data.id === state.seq) {
+            const job = state.job
+            if (job?.desired === latest.current && !job.desired.trial) previewsFor(job.desired.owner).putHints(job.hintsKey, data.hints)
+            setSettled(old => old?.desired === latest.current ? { ...old, hints: data.hints } : old)
+          }
           return
         }
         const job = state.job
@@ -74,19 +85,21 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
         const current = job && data.id === job.id && data.id === state.seq && job.desired === latest.current
         const want = job?.desired, next = latest.current
         const reusable = want && !want.trial && want.owner === next.owner && want.contextKey === next.contextKey && want.version === next.version
-        const key = reusable ? previewKey(want.doc, want.contextKey, want.version, want.selfId) : undefined
+        const key = reusable ? previewKey(want.doc, want.contextKey, want.owner.referencedDesignKey(want.doc), want.selfId) : undefined
         const analysis = job && data.id === job.id && (current || (key !== undefined && canCachePackedPreview(key, data))) ? unpackPreview(data) : undefined
         if (job && analysis && !job.desired.trial) {
           const completed = job.desired
-          previewsFor(completed.owner).put(key ?? previewKey(completed.doc, completed.contextKey, completed.version, completed.selfId), analysis)
+          const completedKey = key ?? previewKey(completed.doc, completed.contextKey, completed.owner.referencedDesignKey(completed.doc), completed.selfId)
+          if (current) previewsFor(completed.owner).putCurrent(completedKey, analysis)
+          else previewsFor(completed.owner).put(completedKey, analysis)
         }
         if (job && current) {
           const want = job.desired
-          if (want.selfId && !want.trial) game.rememberAnalysis(want.selfId, want.doc, analysis!, want.ctx, want.version, want.contextKey)
+          if (want.selfId && !want.trial) rememberSavedPreview(game, want.doc, want.selfId, analysis!, want.contextKey, want.version)
           setSettled({ desired: job.desired, analysis: analysis!, trial: data.trial ? { ...data.trial, a: analysis! } : undefined, hints: [] })
         } else {
           const want = latest.current
-          const reused = !want.trial && previewsFor(want.owner).get(previewKey(want.doc, want.contextKey, want.version, want.selfId))
+          const reused = !want.trial && previewsFor(want.owner).get(previewKey(want.doc, want.contextKey, want.owner.referencedDesignKey(want.doc), want.selfId))
           if (reused) { setSettled({ desired: want, analysis: reused, hints: [] }); return }
           window.clearTimeout(state.timer)
           state.timer = window.setTimeout(() => submit.current(), Math.max(0, state.quiet + 80 - performance.now()))
@@ -95,7 +108,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
       worker.onerror = error => { console.warn('[preview] worker', error.message); fallback() }
     } catch (error) { console.warn('[preview] worker unavailable', error); fallback() }
     return () => { window.clearTimeout(state.timer); state.worker?.terminate(); state.worker = undefined; state.job = state.sent = undefined; state.busy = false }
-  }, [background])
+  }, [background, !!cached])
 
   submit.current = () => {
     if (cached) return
@@ -112,8 +125,14 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     const snapshot = state.sent?.owner === want.owner && state.sent.contextKey === want.contextKey && state.sent.version === want.version ? undefined : analysisSnapshot(want.owner)
     const request: PreviewRequest = { id: state.seq, snapshot, doc: want.doc, selfId: want.selfId, trial: want.trial,
       namedFound: Object.keys(game.state.named).filter(id => game.state.named[id] > 0) }
-    state.busy = true; state.sent = want; state.job = { id: request.id, desired: want }
-    state.worker.postMessage(request)
+    const saved = want.selfId && game.state.designs[want.selfId]
+    const seed = !want.trial && (cachedGeometry ?? (saved && samePreviewGeometry(saved.doc, want.doc)
+      ? game.peekGeometryAnalysis(saved.id) : undefined))
+    if (seed) request.base = packPreview(request.id, settleInscription(seed, want.doc, want.ctx))
+    state.busy = true; state.sent = want; state.job = { id: request.id, desired: want,
+      hintsKey: previewHintsKey(want.doc, want.contextKey, game.referencedDesignKey(want.doc), want.selfId, request.namedFound) }
+    const points = request.base?.points
+    state.worker.postMessage(request, points ? [points.xy.buffer, points.offsets.buffer, points.ids.buffer] : [])
   }
   useEffect(() => {
     if (!background) return

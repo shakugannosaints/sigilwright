@@ -5,11 +5,12 @@ import { ELEMENTS, type AnalysisLine, type AnalyzeContext, type ElementId, type 
 /** Re-settle a geometry-only analysis; no intersections, cores or symmetry are rebuilt. */
 export function settleInscription(base: SigilAnalysis, doc: SigilDoc, ctx: AnalyzeContext): SigilAnalysis {
   const tokens = ctx.ins && doc.ins?.text ? transliterate(doc.ins.text) : []
-  if (!ctx.ins || !tokens.some(t => t.glyph)) return base
+  const inscribed = !!ctx.ins && tokens.some(t => t.glyph)
+  if (!inscribed && !base.ins) return base
   const present = (h: HouseDef) => h.target.kind === 'amp' ? base.kind === 'amplifier'
     : h.target.kind === 'capacity' ? base.shapesActive > 0
     : base.kind === 'generator' && h.target.elements.some(e => base.output[e] > 0)
-  const ev = evalInscription(tokens, ctx.ins, ctx, { symmetry: base.symmetry, kind: base.kind }, present)
+  const ev = evalInscription(tokens, ctx.ins ?? { slots: 0, cap: 1, a: 0, p: 0, capRatio: 0 }, ctx, { symmetry: base.symmetry, kind: base.kind }, present)
   const capacity = ctx.capacity * ev.result.capacityMul
   const eta = base.load <= capacity || base.load === 0 ? 1 : (capacity / base.load) ** 2
   const output = Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Record<ElementId, number>
@@ -26,6 +27,7 @@ export function settleInscription(base: SigilAnalysis, doc: SigilDoc, ctx: Analy
   lines.push(...ev.lines.map(l => ({ rule: l.rule, phase: 'inscription' as const, state: l.state, active: l.active, mul: l.mul, count: l.count, highlight: [], points: [] })))
   unknown.push(...ev.unknown); pending.push(...ev.pending)
   const features = { ...base.features, ctx, applied: new Set(base.features.applied) }
+  for (const id of deriveIds) features.applied.delete(id)
   for (const rule of derive) {
     const state = ctx.ruleState(rule.id), hits = rule.derive?.(features, ctx, finals) ?? []
     if (!hits.length) continue
@@ -47,5 +49,5 @@ export function settleInscription(base: SigilAnalysis, doc: SigilDoc, ctx: Analy
     if (def?.target.kind === 'amp') m = 1 + (m - 1) * h.eff
   }
   return { ...base, output, total: ELEMENTS.reduce((sum, e) => sum + output[e], 0), m, capacity, eta, lines, unknown, pending, features,
-    ins: { ...ev.result, tokens, raw: { total: base.total, m: base.m } } }
+    ins: inscribed ? { ...ev.result, tokens, raw: base.ins?.raw ?? { total: base.total, m: base.m } } : undefined }
 }

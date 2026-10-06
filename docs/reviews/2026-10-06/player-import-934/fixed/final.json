@@ -1,0 +1,18 @@
+{
+  "mode": "final",
+  "source": "2f76d7f2c1f4f1e37b9bac87cf3f6c7112364cb1",
+  "inputSHA256": "5299f3c088c7cae881a2199ac406347a6ed347a6157a2c4cf402bf5bedb6114f",
+  "curveMs": 32814.5717,
+  "curve": {
+    "contribution": 0,
+    "share": 0,
+    "total": 23103.321957239274,
+    "eligible": false
+  },
+  "analysisMs": 6047.072699999997,
+  "analysisSHA256": "2506183d4161e16957e2383dcf553fd7bf28d8c09e2685d83502f0e2b8c6bb67",
+  "points": 19701,
+  "cores": 2221,
+  "total": 228735.2375233662,
+  "equivalent": true
+}

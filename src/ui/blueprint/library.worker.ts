@@ -10,8 +10,9 @@ self.onmessage = (event: MessageEvent<{ snapshot: string; requests: SummaryReque
   try {
     const g = new Game(deserialize(event.data.snapshot))
     const requests = event.data.requests
-    for (let i = 0; i < requests.length; i += 8) {
-      self.postMessage({ results: requests.slice(i, i + 8).map(request => computeSummary(g, request)), done: i + 8 >= requests.length })
+    for (let i = 0; i < requests.length; i++) {
+      const result = computeSummary(g, requests[i]), points = result.preview!.points
+      self.postMessage({ results: [result], done: i + 1 >= requests.length }, { transfer: [points.xy.buffer, points.offsets.buffer, points.ids.buffer] })
     }
   } catch (error) { self.postMessage({ error: String(error) }) }
 }

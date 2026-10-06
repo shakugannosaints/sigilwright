@@ -1,0 +1,144 @@
+{
+  "context": "ward 6, all research and mastered rules, precision .02; fresh isolated save",
+  "started": 360.80000000447035,
+  "imports": [
+    {
+      "at": 34039.9,
+      "ms": 10.5,
+      "designs": 1
+    }
+  ],
+  "calls": [
+    {
+      "name": "importDesignBundle",
+      "at": 34039.9,
+      "ms": 10.5,
+      "stack": "Error\n    at game.<computed> [as importDesignBundle] (http://127.0.0.1:59213/@fs/F:/temp/codex/sigilwright-import-fix-20261006/import-check.tsx:38:83)\n    at importDesignInBackground (http://127.0.0.1:59213/src/ui/studio/designImport.ts:68:23)\n    at async importText (http://127.0.0.1:59213/src/ui/shell/Modals.tsx:1561:22)"
+    }
+  ],
+  "counts": {
+    "tick": 1247,
+    "importDesignBundle": 1
+  },
+  "workers": [
+    {
+      "url": "http://127.0.0.1:59213/src/ui/studio/import.worker.ts?worker_file&type=module",
+      "createdAt": 7035.6,
+      "messages": [
+        {
+          "at": 7158.3,
+          "type": "progress",
+          "progress": {
+            "index": 1,
+            "total": 1,
+            "phase": "geometry"
+          },
+          "result": false
+        },
+        {
+          "at": 20575,
+          "type": "progress",
+          "progress": {
+            "index": 1,
+            "total": 1,
+            "phase": "curve"
+          },
+          "result": false
+        },
+        {
+          "at": 34028.5,
+          "type": "result",
+          "result": false
+        },
+        {
+          "at": 34039.8,
+          "type": "done",
+          "result": false
+        }
+      ],
+      "posts": [
+        {
+          "at": 7036.8,
+          "ms": 0.8
+        }
+      ],
+      "terminatedAt": 34050.5
+    }
+  ],
+  "longtasks": [
+    {
+      "at": -73.4,
+      "ms": 87
+    },
+    {
+      "at": 15.8,
+      "ms": 77
+    },
+    {
+      "at": 93.1,
+      "ms": 57
+    },
+    {
+      "at": 151,
+      "ms": 68
+    },
+    {
+      "at": 222.6,
+      "ms": 63
+    },
+    {
+      "at": 34039.8,
+      "ms": 208
+    },
+    {
+      "at": 34251.4,
+      "ms": 159
+    }
+  ],
+  "frameGaps": [
+    {
+      "at": 285.8,
+      "ms": 200
+    },
+    {
+      "at": 34410.6,
+      "ms": 233.3
+    },
+    {
+      "at": 34439.2,
+      "ms": 150.1
+    }
+  ],
+  "clicks": [
+    {
+      "label": "",
+      "at": 6711.1,
+      "nextTaskAt": 6727.4,
+      "delayMs": 16.3
+    },
+    {
+      "label": "导入",
+      "at": 7023.9,
+      "nextTaskAt": 7040.9,
+      "delayMs": 17
+    },
+    {
+      "label": "响应测试 0",
+      "at": 7307.5,
+      "nextTaskAt": 7315.4,
+      "delayMs": 7.9
+    }
+  ],
+  "errors": [],
+  "elapsed": 125306.3,
+  "pings": 1,
+  "designs": [
+    {
+      "id": "d2",
+      "shapes": 934
+    }
+  ],
+  "curvePending": false,
+  "curveError": false,
+  "libraryState": "ready"
+}

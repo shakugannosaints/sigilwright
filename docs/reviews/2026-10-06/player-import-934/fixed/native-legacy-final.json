@@ -1,0 +1,110 @@
+{
+  "context": "ward 6, all research and mastered rules, precision .02; fresh isolated save",
+  "started": 351.70000000298023,
+  "imports": [],
+  "calls": [],
+  "counts": {
+    "tick": 163
+  },
+  "workers": [
+    {
+      "url": "http://127.0.0.1:59213/src/ui/studio/import.worker.ts?worker_file&type=module",
+      "createdAt": 16314.9,
+      "messages": [
+        {
+          "at": 16431.4,
+          "type": "progress",
+          "progress": {
+            "index": 1,
+            "total": 1,
+            "phase": "geometry"
+          },
+          "result": false
+        },
+        {
+          "at": 16444.6,
+          "type": "progress",
+          "progress": {
+            "index": 1,
+            "total": 1,
+            "phase": "curve"
+          },
+          "result": false
+        },
+        {
+          "at": 16446.9,
+          "type": "result",
+          "result": false
+        },
+        {
+          "at": 16447.1,
+          "type": "done",
+          "result": false
+        }
+      ],
+      "posts": [
+        {
+          "at": 16315.2,
+          "ms": 0.1
+        }
+      ],
+      "terminatedAt": 16448.1
+    }
+  ],
+  "longtasks": [
+    {
+      "at": -76.2,
+      "ms": 86
+    },
+    {
+      "at": 26.7,
+      "ms": 50
+    },
+    {
+      "at": 134.7,
+      "ms": 60
+    },
+    {
+      "at": 16447.1,
+      "ms": 87
+    }
+  ],
+  "frameGaps": [
+    {
+      "at": 195.2,
+      "ms": 116.6
+    }
+  ],
+  "clicks": [
+    {
+      "label": "",
+      "at": 303,
+      "nextTaskAt": 324.9,
+      "delayMs": 21.9
+    },
+    {
+      "label": "导入",
+      "at": 615,
+      "nextTaskAt": 623.6,
+      "delayMs": 8.6
+    },
+    {
+      "label": "按旧编号继续导入",
+      "at": 16314.2,
+      "nextTaskAt": 16323.5,
+      "delayMs": 9.3
+    }
+  ],
+  "errors": [],
+  "elapsed": 16544,
+  "pings": 0,
+  "designs": [
+    {
+      "id": "d2",
+      "shapes": 2
+    }
+  ],
+  "curvePending": false,
+  "curveError": false,
+  "libraryState": "ready"
+}

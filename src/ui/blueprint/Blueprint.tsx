@@ -2,7 +2,7 @@ import { noteMenuOpened } from '../kit/touch'
 import { isMobile, useDevice } from '../kit/device'
 import { MobileSheet } from '../kit/MobileSheet'
 import { openContextMenu, type MenuEntry } from '../kit/ContextMenu'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   Background, BackgroundVariant, ControlButton, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
   type Connection, type Edge, type FinalConnectionState, type Node, type NodeChange, type OnConnectStartParams,
@@ -19,6 +19,7 @@ import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 import { guideFact, clearGuideFact } from '../guide/facts'
+import { summariesFor } from './librarySummaries'
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 const GRID: [number, number] = [28, 28]
@@ -60,6 +61,8 @@ function toEdges(selected: Set<string>): Edge[] {
 interface PaletteState { x: number; y: number; flow: { x: number; y: number }; from?: { node: string; port: string } }
 
 function Palette({ state, onClose }: { state: PaletteState; onClose: () => void }) {
+  const summaries = summariesFor(game)
+  const summaryRevision = useSyncExternalStore(summaries.subscribe, summaries.snapshot)
   const snap = useUI(s => s.settings.blueprintSnap)
   const [q, setQ] = useState('')
   const [idx, setIdx] = useState(0)
@@ -78,7 +81,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     const out: { key: string; label: string; icon?: string; design?: string; type: string; enabled: boolean }[] = []
     for (const id of game.state.designOrder) {
       const d = game.state.designs[id]
-      const a = game.analysisFor(id)
+      const a = state.from ? summaries.current(game, id) : undefined
       if (state.from && a?.kind !== 'amplifier') continue
       out.push({ key: `d:${id}`, label: d.name, design: id, type: 'sigil', enabled: game.canAddNode('sigil') })
     }
@@ -88,7 +91,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     }
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
-  }, [q, state.from])
+  }, [q, state.from, summaryRevision])
   const hasAltar = items.some(i => i.type === 'altar')
   useEffect(() => {
     if (hasAltar) guideFact('altar-palette')

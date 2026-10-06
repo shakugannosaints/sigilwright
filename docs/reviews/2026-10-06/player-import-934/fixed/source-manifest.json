@@ -1,0 +1,90 @@
+{
+  "format": "SHA256 of worktree file bytes, before Git line-ending normalization",
+  "parentHEAD": "2f76d7f2c1f4f1e37b9bac87cf3f6c7112364cb1",
+  "files": [
+    {
+      "path": "src/core/economy/game.ts",
+      "sha256": "ad48da8762326221ed0e79906c8008986b96b40f615582f3525529572c847598"
+    },
+    {
+      "path": "src/core/performance.ts",
+      "sha256": "bcfeb7d4847259d6ff82105a909c3f0a8d852f575efd70efdad46a4d869fc1d8"
+    },
+    {
+      "path": "src/core/sigil/inscription-settle.ts",
+      "sha256": "1046b95af8f6920c8555fc87db0a56b7348087f5b08a4464f0906aadcd611660"
+    },
+    {
+      "path": "src/core/sigil/symmetry-geometry.ts",
+      "sha256": "fbd7730e232da64c5ec29b31b65cb9a8150b27442e2625b3496d25018af982b1"
+    },
+    {
+      "path": "src/i18n/zh-CN.json",
+      "sha256": "82e484740fe9a9f4bac62494001b33752cc594518e785d8ba7c207838a475620"
+    },
+    {
+      "path": "src/ui/blueprint/Blueprint.tsx",
+      "sha256": "f4427a4cf3d65b34fcac69c5872061d5eb4504ea57c3dc27803fc42f57a0c1f3"
+    },
+    {
+      "path": "src/ui/blueprint/library.worker.ts",
+      "sha256": "8c9eef05879a89cf8c8d08141334052347eb974bcfd15160e3557eb4bb1a5eb1"
+    },
+    {
+      "path": "src/ui/blueprint/librarySummaries.ts",
+      "sha256": "9895a1aa86a844af78471ad6eb6590da6b5cda587dab093d2cbb820b24599b00"
+    },
+    {
+      "path": "src/ui/blueprint/useLibrarySummaries.ts",
+      "sha256": "7ceadee593017a291c3fac0fbdaf2e771a6e51f9e914dfdfd02f1c1f894a2fdc"
+    },
+    {
+      "path": "src/ui/shell/Modals.tsx",
+      "sha256": "61ad3125e12b1be67160b34f74460abbe18c517e7e62f1e05e072ace002baf14"
+    },
+    {
+      "path": "src/ui/stars/curve.worker.ts",
+      "sha256": "0bdcfc1bbcfdefd77aa8669d740da989a2cca475a4aaa4f03db897dae61a66a1"
+    },
+    {
+      "path": "src/ui/stars/curveScores.ts",
+      "sha256": "50f8a69cb525841e4d9877a7ad8e2abe4b0d3091fc5d79bb5e27ef6cee7a2f80"
+    },
+    {
+      "path": "src/ui/studio/Studio.tsx",
+      "sha256": "7f2892053ddfe845cfaeb33daa6ce9ffe4c62bbb61454ed438aba1215c2b3b65"
+    },
+    {
+      "path": "src/ui/studio/preview.ts",
+      "sha256": "b21b2cae5d858b125f497d06e386371c7d5aa600bea02fcfaf88cc576217104d"
+    },
+    {
+      "path": "src/ui/studio/previewCache.ts",
+      "sha256": "8617566d727444a7fdf71b8322cdabfffadd656ecb5042e144738df52767e8c4"
+    },
+    {
+      "path": "src/ui/studio/useDocumentAnalysis.ts",
+      "sha256": "6af5081e69787b9a024b1bf667c6baa25b8fda80d9ed88a6f83c556d29016bab"
+    },
+    {
+      "path": "src/ui/studio/usePreview.ts",
+      "sha256": "0d94cee4b6cf58462cde6b1ed010578e117f4a07eecf171f8cd8d57724bd4faa"
+    },
+    {
+      "path": "src/ui/studio/designImport.ts",
+      "sha256": "eb1b4a9e2055d442637367373b1dc10f1556e719ec7f0a70fe1f737707685ea4"
+    },
+    {
+      "path": "src/ui/studio/import.worker.ts",
+      "sha256": "ee99c0c231e70c8df25656e7c3863fb709e653057ee6607b3b2b616bee5d0ce8"
+    },
+    {
+      "path": "src/ui/studio/hints.worker.ts",
+      "sha256": "9ac067ebb40c8cac6524d2625f0b732dba5d4275b5ce301ea83e3a9c4b79bfa5"
+    },
+    {
+      "path": "src/ui/studio/useCachedHints.ts",
+      "sha256": "b84082ebd053e4da33fb06d7e18e099fbb127e3a5d881e13f9874b6ae7312416"
+    }
+  ]
+}

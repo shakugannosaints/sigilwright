@@ -49,7 +49,12 @@ export interface GameEvents extends Record<string, unknown> {
 
 export type Cost = Record<string, Decimal>
 export interface CurveScoreRequest { id: string; key: string }
-export interface CurveScoreResult extends CurveScoreRequest { q: number }
+export interface CurveScoreResult extends CurveScoreRequest { q: number; quality?: NonNullable<SigilAnalysis['curveQuality']> }
+export interface PreparedDesignImport {
+  context: string; economy: string; research: string; version: string; nextId: number
+  analyses: { source: number; analysis: SigilAnalysis }[]
+  curves: CurveScoreResult[]
+}
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 
@@ -102,6 +107,12 @@ export class Game {
     const cached = this.cache.get(id)
     return cached?.recognized && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
   }
+  /** A production result may only lack named recognition; callers can finish
+   * that presentation in a worker without rebuilding the geometry. */
+  peekGeometryAnalysis(id: string): SigilAnalysis | undefined {
+    const cached = this.cache.get(id)
+    return cached && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
+  }
   /** Adopt an ordinary background preview only when it is the exact saved context / document. */
   rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string, contextKey?: string): boolean {
     const d = this.state.designs[id]
@@ -109,6 +120,8 @@ export class Game {
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     a.features.ctx = { ...context, sub: this.subResolver(1, [id]) }
     this.keepAnalysis(id, key, a)
+    if (a.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id),
+      q: a.curveQuality.eligible ? a.curveQuality.contribution : 0, quality: a.curveQuality })
     return true
   }
 
@@ -1513,7 +1526,10 @@ export class Game {
   }
   rememberCurveScore(result: CurveScoreResult): boolean {
     if (!this.state.designs[result.id] || this.curveScoreKey(result.id) !== result.key || !Number.isFinite(result.q) || result.q < 0) return false
+    if (result.quality && (![result.quality.contribution, result.quality.share, result.quality.total].every(n => Number.isFinite(n) && n >= 0)
+      || typeof result.quality.eligible !== 'boolean' || result.q !== (result.quality.eligible ? result.quality.contribution : 0))) return false
     this.curveScores.set(result.id, { key: result.key, q: result.q }); this.curveKey = ''
+    if (result.quality) this.keepCurveQuality(this.state.designs[result.id].doc, result.quality)
     return true
   }
   curveScoreSnapshot(): CurveScoreResult[] {
@@ -1559,10 +1575,29 @@ export class Game {
     return key
   }
   /** Fixed benchmark used by unity; independent of workshop upgrades and inscription. */
+  private curveQualityKey(doc: SigilDoc): string {
+    return `${JSON.stringify({ shapes: doc.shapes, nextSeq: doc.nextSeq })}|${this.referencedDesignKey(doc)}`
+  }
+  peekCurveQuality(doc: SigilDoc): ReturnType<Game['curveQuality']> | undefined {
+    if (!doc.shapes.some(s => ['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')))
+      return { contribution: 0, share: 0, total: 0, eligible: false }
+    const row = this.curveBenchmarks.get(this.curveQualityKey(doc))
+    return row && { ...row }
+  }
+  private keepCurveQuality(doc: SigilDoc, quality: ReturnType<Game['curveQuality']>): void {
+    const key = this.curveQualityKey(doc)
+    if (key.length * 2 > 4_000_000) return
+    if (!this.curveBenchmarks.has(key)) this.curveBenchmarkWeight += key.length * 2
+    this.curveBenchmarks.delete(key); this.curveBenchmarks.set(key, { ...quality })
+    while (this.curveBenchmarks.size > 256 || this.curveBenchmarkWeight > 4_000_000) {
+      const first = this.curveBenchmarks.keys().next().value!
+      this.curveBenchmarkWeight -= first.length * 2; this.curveBenchmarks.delete(first)
+    }
+  }
   curveQuality(doc: SigilDoc): { contribution: number; share: number; total: number; eligible: boolean } {
     const plain = { ...doc, shapes: doc.shapes.filter(s => !['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) }
     if (plain.shapes.length === doc.shapes.length) return { contribution: 0, share: 0, total: 0, eligible: false }
-    const key = `${JSON.stringify(doc)}|${this.referencedDesignKey(doc)}`
+    const key = this.curveQualityKey(doc)
     const cached = this.curveBenchmarks.get(key)
     if (cached) { this.curveBenchmarks.delete(key); this.curveBenchmarks.set(key, cached); return { ...cached } }
     const ctx = this.trialCtx({ capacity: 80 } as TrialDef)
@@ -1571,13 +1606,7 @@ export class Game {
     const contribution = Math.max(0, a.total - analyze(plain, ctx, { namedFilter: () => false }).total)
     const share = a.total > 0 ? contribution / a.total : 0
     const quality = { contribution, share, total: a.total, eligible: hasRule && share >= 0.2 }
-    if (key.length * 2 <= 4_000_000) {
-      this.curveBenchmarks.set(key, quality); this.curveBenchmarkWeight += key.length * 2
-      while (this.curveBenchmarks.size > 256 || this.curveBenchmarkWeight > 4_000_000) {
-        const first = this.curveBenchmarks.keys().next().value!
-        this.curveBenchmarkWeight -= first.length * 2; this.curveBenchmarks.delete(first)
-      }
-    }
+    this.keepCurveQuality(doc, quality)
     return { ...quality }
   }
   bestCurveP(): number {
@@ -1841,9 +1870,18 @@ export class Game {
     this.invalidate('flow')
   }
 
+  private preparedImportCurrent(prepared: PreparedDesignImport): boolean {
+    return prepared.context === this.geometryContextKey() && prepared.economy === this.economicContextKey()
+      && prepared.research === this.state.research.join(',') && prepared.version === this.designsKey() && prepared.nextId === this.state.nextId
+  }
+
   /** Allocate every ID and rewrite every reference before publishing the imported graph. */
-  importDesignBundle(raw: DesignPackage): { roots: string[]; folderId?: string; count: number } {
+  importDesignBundle(raw: DesignPackage, prepared?: PreparedDesignImport): { roots: string[]; folderId?: string; count: number } {
     const bundle = validateDesignPackage(raw)
+    if (prepared && (!this.preparedImportCurrent(prepared)
+      || prepared.analyses.length !== bundle.designs.length
+      || bundle.designs.some(d => prepared.analyses.filter(row => row.source === d.id).length !== 1)))
+      throw new Error('Stale prepared design import')
     let nextId = this.state.nextId
     const ids = new Map<number, string>()
     for (const d of bundle.designs) {
@@ -1867,13 +1905,23 @@ export class Game {
         this.state.life.designsSaved++
         this.recordAction('design-create', { id, name: d.name, revision: 1, doc: d.doc })
       }
+      if (prepared) {
+        const version = this.designsKey(), ctx = this.ctx()
+        for (const row of prepared.analyses) {
+          const id = ids.get(row.source)!
+          this.rememberAnalysis(id, this.state.designs[id].doc, row.analysis, ctx, version, prepared.context)
+        }
+        for (const row of prepared.curves) this.rememberCurveScore(row)
+      }
       this.invalidate('flow')
       for (const d of docs) this.bus.emit('design:saved', { id: ids.get(d.id)!, created: true })
     })
     return { roots: bundle.roots.map(id => ids.get(id)!), folderId, count: docs.length }
   }
 
-  createDesign(name: string, doc: SigilDoc): string {
+  createDesign(name: string, doc: SigilDoc, prepared?: PreparedDesignImport): string {
+    if (prepared && (!this.preparedImportCurrent(prepared) || prepared.analyses.length !== 1 || prepared.analyses[0].source !== 1))
+      throw new Error('Stale prepared design import')
     const preview = this.draftAnalysis(doc)
     const id = this.uid('d')
     const now = Date.now()
@@ -1881,8 +1929,12 @@ export class Game {
     this.state.designOrder.push(id)
     this.state.life.designsSaved++
     this.recordAction('design-create', { id, name, revision: 1, doc: this.state.designs[id].doc })
+    if (prepared) {
+      this.rememberAnalysis(id, this.state.designs[id].doc, prepared.analyses[0].analysis, this.ctx(), this.designsKey(), prepared.context)
+      for (const row of prepared.curves) this.rememberCurveScore(row)
+    }
     this.invalidate('flow')
-    if (preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
+    if (!prepared && preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
       this.rememberAnalysis(id, doc, preview, this.ctx(), this.designsKey())
       if (preview.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id), q: preview.curveQuality.eligible ? preview.curveQuality.contribution : 0 })
     }

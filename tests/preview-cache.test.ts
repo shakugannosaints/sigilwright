@@ -48,4 +48,8 @@ it('rejects obsolete oversized packed replies before unpacking, with the same bu
     expect(canCachePackedPreview('key', reply)).toBe(cache.get('key') === value)
   }
   expect(canCachePackedPreview('key', packPreview(1, big))).toBe(false)
+  expect(canCachePackedPreview('key', packPreview(1, big), true)).toBe(true)
+  const enormous = packPreview(1, analysis)
+  enormous.points.offsets = new Uint32Array(250_001)
+  expect(canCachePackedPreview('key', enormous, true)).toBe(false)
 })

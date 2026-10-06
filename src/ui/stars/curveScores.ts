@@ -1,5 +1,6 @@
 import type { Game, CurveScoreResult } from '../../core/economy/game'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
+import { ANALYSIS_IDLE_TIMEOUT } from '../../core/performance'
 
 /** One job per Game, shared by views and confirmations. Only scalar facts enter the main Game. */
 export class CurveScores {
@@ -38,10 +39,10 @@ export class CurveScores {
           if (data.error) { fail(); return }
           if (data.result) { this.g.rememberCurveScore(data.result); this.changed() }
           if (data.done) finish()
-          else this.timer = setTimeout(fail, 30000)
+          else this.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         }
         this.worker.onerror = fail
-        this.timer = setTimeout(fail, 30000)
+        this.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         this.worker.postMessage({ snapshot: analysisSnapshot(this.g), requests })
       } catch { fail() }
     } else {

@@ -9,7 +9,7 @@ import { exportSave, importSave } from '../../core/save/save'
 import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
 import { t } from '../../i18n'
-import { activeSaveSlot, canPlaySave, game, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
+import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { useUI, useTicker, type Settings } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
@@ -21,6 +21,7 @@ import { PrestigeForecast } from './PrestigeForecast'
 import { useCurveScores } from '../stars/useCurveScores'
 import { defaultResourceOrder, resourceOrder } from './resourceOrder'
 import { downloadText } from '../kit/download'
+import { importDesignInBackground, type ImportProgress } from '../studio/designImport'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide, acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; acknowledgeOnly?: boolean }) {
@@ -325,24 +326,39 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState('')
   const [legacyApproved, setLegacyApproved] = useState(false)
   const [readingFile, setReadingFile] = useState(false)
+  const [progress, setProgress] = useState<ImportProgress>()
+  const importJob = useRef<AbortController | undefined>(undefined)
   const importFile = useRef<HTMLInputElement>(null)
   const mounted = useRef(true)
-  useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
+  useEffect(() => {
+    mounted.current = true
+    const off = onGameReplaced(() => importJob.current?.abort())
+    return () => { off(); mounted.current = false; importJob.current?.abort() }
+  }, [])
   const toast = useUI(s => s.toast)
-  const importText = (code: string, approved = false) => {
+  const importText = async (code: string, approved = false) => {
+    if (importJob.current) return
     try {
       const r = readDesignShare(code.trim())
       if ('bundle' in r) {
-        const imported = game.importDesignBundle(r.bundle)
+        const job = new AbortController(); importJob.current = job
+        setProgress({ index: 1, total: r.bundle.designs.length, phase: 'geometry' })
+        const imported = await importDesignInBackground(game, r.bundle, job.signal, setProgress)
+        if (!mounted.current) return
         toast({ tone: 'gold', titleKey: 'share.package.done', params: { name: r.bundle.name, count: imported.count } })
       } else {
         if (designDependencies(r.legacy.doc).length && !approved) { setLegacyApproved(true); return }
-        game.createDesign(r.legacy.name, r.legacy.doc)
+        const job = new AbortController(); importJob.current = job
+        setProgress({ index: 1, total: 1, phase: 'geometry' })
+        await importDesignInBackground(game, { legacy: r.legacy }, job.signal, setProgress)
+        if (!mounted.current) return
         toast({ tone: 'gold', titleKey: 'share.import.done', params: { name: r.legacy.name } })
       }
       sfx('save')
       onClose()
-    } catch (e) { setBad(true); setError(e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : '') }
+    } catch (e) { if (mounted.current && !(e instanceof DOMException && e.name === 'AbortError')) {
+      setBad(true); setError(e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : t('share.import.failed'))
+    } } finally { importJob.current = undefined; if (mounted.current) setProgress(undefined) }
   }
   const loadFile = async (file: File) => {
     setReadingFile(true)
@@ -353,23 +369,24 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
       const code = await file.text()
       if (!mounted.current) return
       setText(code)
-      importText(code)
+      await importText(code)
     } catch { if (mounted.current) { setBad(true); setError(t('settings.import.file.bad')) } }
     finally { if (mounted.current) setReadingFile(false) }
   }
   return (
     <Shell title={t('share.import')} onClose={onClose}>
-      <textarea className={`field code ${bad ? 'bad' : ''}`} disabled={readingFile} aria-label={t('share.code')} value={text} placeholder={t('share.import.placeholder')} onChange={e => { setText(e.target.value); setBad(false); setError(''); setLegacyApproved(false) }} />
+      <textarea className={`field code ${bad ? 'bad' : ''}`} disabled={readingFile || !!progress} aria-label={t('share.code')} value={text} placeholder={t('share.import.placeholder')} onChange={e => { setText(e.target.value); setBad(false); setError(''); setLegacyApproved(false) }} />
       <input ref={importFile} type="file" accept=".txt,text/plain" hidden onChange={e => {
         const file = e.currentTarget.files?.[0]
         e.currentTarget.value = ''
         if (file) void loadFile(file)
       }} />
       {legacyApproved && <p className="warn" role="alert">{t('share.legacy.sub')}</p>}
+      {progress && <p role="status" aria-live="polite">{t(`share.import.${progress.phase}`, { n: progress.index, total: progress.total })}</p>}
       <div className="modal-acts">
         {bad && <span className="warn" role="alert">{error || t('share.import.bad')}</span>}
-        <button className="btn" disabled={readingFile} onClick={() => importFile.current?.click()}><Icon name="import" size={14} />{t(readingFile ? 'settings.import.reading' : 'share.import.file')}</button>
-        <button className="btn primary" disabled={readingFile || !text.trim()} onClick={() => importText(text, legacyApproved)}><Icon name="import" size={14} />{t(legacyApproved ? 'share.legacy.confirm' : 'share.import.do')}</button>
+        <button className="btn" disabled={readingFile || !!progress} onClick={() => importFile.current?.click()}><Icon name="import" size={14} />{t(readingFile ? 'settings.import.reading' : 'share.import.file')}</button>
+        <button className="btn primary" disabled={readingFile || !!progress || !text.trim()} onClick={() => void importText(text, legacyApproved)}><Icon name="import" size={14} />{t(legacyApproved ? 'share.legacy.confirm' : 'share.import.do')}</button>
       </div>
     </Shell>
   )

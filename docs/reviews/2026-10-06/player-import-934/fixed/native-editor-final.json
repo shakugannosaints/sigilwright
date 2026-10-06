@@ -1,0 +1,375 @@
+{
+  "states": [
+    {
+      "busy": "false",
+      "ordinarySolveJobs": 0,
+      "hintJobs": 2,
+      "errors": []
+    },
+    {
+      "busy": "false",
+      "ordinarySolveJobs": 0,
+      "hintJobs": 2,
+      "errors": []
+    },
+    {
+      "busy": "false",
+      "ordinarySolveJobs": 0,
+      "hintJobs": 2,
+      "errors": []
+    }
+  ],
+  "telemetry": {
+    "context": "ward 6, all research and mastered rules, precision .02; fresh isolated save",
+    "started": 356.6000000014901,
+    "imports": [
+      {
+        "at": 30343.2,
+        "ms": 15.1,
+        "designs": 1
+      }
+    ],
+    "calls": [
+      {
+        "name": "importDesignBundle",
+        "at": 30343.2,
+        "ms": 15.1,
+        "stack": "Error\n    at game.<computed> [as importDesignBundle] (http://127.0.0.1:59213/tests/fixtures/design-import-performance.tsx:38:83)\n    at importDesignInBackground (http://127.0.0.1:59213/src/ui/studio/designImport.ts:74:10)\n    at async importText (http://127.0.0.1:59213/src/ui/shell/Modals.tsx:1561:22)"
+      }
+    ],
+    "counts": {
+      "tick": 1906,
+      "importDesignBundle": 1,
+      "analyzeDoc": 4,
+      "curveQuality": 1
+    },
+    "workers": [
+      {
+        "url": "http://127.0.0.1:59213/src/ui/studio/import.worker.ts?worker_file&type=module",
+        "createdAt": 692.9,
+        "messages": [
+          {
+            "at": 839.4,
+            "type": "progress",
+            "progress": {
+              "index": 1,
+              "total": 1,
+              "phase": "geometry"
+            },
+            "result": false
+          },
+          {
+            "at": 15338.8,
+            "type": "progress",
+            "progress": {
+              "index": 1,
+              "total": 1,
+              "phase": "curve"
+            },
+            "result": false
+          },
+          {
+            "at": 30320.3,
+            "type": "result",
+            "result": false
+          },
+          {
+            "at": 30342.9,
+            "type": "done",
+            "result": false
+          }
+        ],
+        "posts": [
+          {
+            "at": 693.9,
+            "ms": 0.8,
+            "base": false
+          }
+        ],
+        "terminatedAt": 30358.6
+      },
+      {
+        "url": "http://127.0.0.1:59213/src/ui/sigil/nested.worker.ts?worker_file&type=module",
+        "createdAt": 95236.3,
+        "messages": [
+          {
+            "at": 95347.8,
+            "result": false,
+            "kind": "tile"
+          },
+          {
+            "at": 95352.6,
+            "result": false,
+            "kind": "tile"
+          },
+          {
+            "at": 95352.8,
+            "result": false,
+            "kind": "done"
+          }
+        ],
+        "posts": [
+          {
+            "at": 95299.7,
+            "ms": 0.1,
+            "id": 1,
+            "base": false
+          },
+          {
+            "at": 95301.4,
+            "ms": 1.6,
+            "id": 2,
+            "base": false
+          },
+          {
+            "at": 190271.7,
+            "ms": 0,
+            "id": 3,
+            "base": false
+          }
+        ],
+        "terminatedAt": 190271.7
+      },
+      {
+        "url": "http://127.0.0.1:59213/src/ui/studio/hints.worker.ts?worker_file&type=module",
+        "createdAt": 95258,
+        "messages": [
+          {
+            "at": 95480.6,
+            "type": "progress",
+            "result": false
+          },
+          {
+            "at": 95483.8,
+            "type": "progress",
+            "result": false
+          }
+        ],
+        "posts": [
+          {
+            "at": 95283.2,
+            "ms": 20.4,
+            "id": 1,
+            "base": true
+          }
+        ],
+        "terminatedAt": 95768.5
+      },
+      {
+        "url": "http://127.0.0.1:59213/src/ui/studio/hints.worker.ts?worker_file&type=module",
+        "createdAt": 95770.1,
+        "messages": [
+          {
+            "at": 95989.5,
+            "type": "progress",
+            "result": false
+          },
+          {
+            "at": 95992.4,
+            "type": "progress",
+            "result": false
+          },
+          {
+            "at": 101680.1,
+            "type": "hints",
+            "result": false
+          }
+        ],
+        "posts": [
+          {
+            "at": 95803.2,
+            "ms": 28.7,
+            "id": 1,
+            "base": true
+          }
+        ],
+        "terminatedAt": 101680.4
+      },
+      {
+        "url": "http://127.0.0.1:59213/src/ui/sigil/nested.worker.ts?worker_file&type=module",
+        "createdAt": 190589.4,
+        "messages": [
+          {
+            "at": 190684.7,
+            "result": false,
+            "kind": "tile"
+          },
+          {
+            "at": 190688.4,
+            "result": false,
+            "kind": "tile"
+          },
+          {
+            "at": 190688.7,
+            "result": false,
+            "kind": "done"
+          }
+        ],
+        "posts": [
+          {
+            "at": 190655.8,
+            "ms": 0.1,
+            "id": 1,
+            "base": false
+          },
+          {
+            "at": 190657.2,
+            "ms": 1.3,
+            "id": 2,
+            "base": false
+          },
+          {
+            "at": 190887.2,
+            "ms": 0.1,
+            "id": 3,
+            "base": false
+          }
+        ],
+        "terminatedAt": 190887.2
+      },
+      {
+        "url": "http://127.0.0.1:59213/src/ui/sigil/nested.worker.ts?worker_file&type=module",
+        "createdAt": 191212.8,
+        "messages": [],
+        "posts": []
+      }
+    ],
+    "longtasks": [
+      {
+        "at": -79.6,
+        "ms": 90
+      },
+      {
+        "at": 29.1,
+        "ms": 54
+      },
+      {
+        "at": 161.4,
+        "ms": 84
+      },
+      {
+        "at": 30287.4,
+        "ms": 55
+      },
+      {
+        "at": 30342.7,
+        "ms": 242
+      },
+      {
+        "at": 30589.6,
+        "ms": 171
+      },
+      {
+        "at": 30796.4,
+        "ms": 50
+      },
+      {
+        "at": 95128.5,
+        "ms": 160
+      },
+      {
+        "at": 95543.8,
+        "ms": 259
+      },
+      {
+        "at": 190543.3,
+        "ms": 53
+      },
+      {
+        "at": 191165.2,
+        "ms": 53
+      }
+    ],
+    "frameGaps": [
+      {
+        "at": 245.8,
+        "ms": 150.1
+      },
+      {
+        "at": 289.8,
+        "ms": 116.7
+      },
+      {
+        "at": 30760.7,
+        "ms": 283.3
+      },
+      {
+        "at": 30792.5,
+        "ms": 166.7
+      },
+      {
+        "at": 95306,
+        "ms": 166.7
+      },
+      {
+        "at": 95810.5,
+        "ms": 249.9
+      },
+      {
+        "at": 190849.6,
+        "ms": 133.3
+      }
+    ],
+    "clicks": [
+      {
+        "label": "",
+        "at": 365.7,
+        "nextTaskAt": 393,
+        "delayMs": 27.3
+      },
+      {
+        "label": "导入",
+        "at": 681.4,
+        "nextTaskAt": 699.4,
+        "delayMs": 18
+      },
+      {
+        "label": "响应测试 0",
+        "at": 979.2,
+        "nextTaskAt": 985,
+        "delayMs": 5.8
+      },
+      {
+        "label": "",
+        "at": 95128.7,
+        "nextTaskAt": 95292.3,
+        "delayMs": 163.6
+      },
+      {
+        "label": "地脉蓝图",
+        "at": 190258.3,
+        "nextTaskAt": 190292.8,
+        "delayMs": 34.5
+      },
+      {
+        "label": "",
+        "at": 190543.4,
+        "nextTaskAt": 190599.3,
+        "delayMs": 55.9
+      },
+      {
+        "label": "地脉蓝图",
+        "at": 190874.8,
+        "nextTaskAt": 190907.3,
+        "delayMs": 32.5
+      },
+      {
+        "label": "",
+        "at": 191165.4,
+        "nextTaskAt": 191221.2,
+        "delayMs": 55.8
+      }
+    ],
+    "errors": [],
+    "elapsed": 191264.6,
+    "pings": 1,
+    "designs": [
+      {
+        "id": "d2",
+        "shapes": 934
+      }
+    ],
+    "curvePending": false,
+    "curveError": false
+  }
+}

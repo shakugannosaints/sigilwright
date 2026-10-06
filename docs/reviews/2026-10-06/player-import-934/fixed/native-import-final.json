@@ -1,0 +1,149 @@
+{
+  "context": "ward 6, all research and mastered rules, precision .02; fresh isolated save",
+  "started": 356.6000000014901,
+  "imports": [
+    {
+      "at": 30343.2,
+      "ms": 15.1,
+      "designs": 1
+    }
+  ],
+  "calls": [
+    {
+      "name": "importDesignBundle",
+      "at": 30343.2,
+      "ms": 15.1,
+      "stack": "Error\n    at game.<computed> [as importDesignBundle] (http://127.0.0.1:59213/tests/fixtures/design-import-performance.tsx:38:83)\n    at importDesignInBackground (http://127.0.0.1:59213/src/ui/studio/designImport.ts:74:10)\n    at async importText (http://127.0.0.1:59213/src/ui/shell/Modals.tsx:1561:22)"
+    }
+  ],
+  "counts": {
+    "tick": 944,
+    "importDesignBundle": 1
+  },
+  "workers": [
+    {
+      "url": "http://127.0.0.1:59213/src/ui/studio/import.worker.ts?worker_file&type=module",
+      "createdAt": 692.9,
+      "messages": [
+        {
+          "at": 839.4,
+          "type": "progress",
+          "progress": {
+            "index": 1,
+            "total": 1,
+            "phase": "geometry"
+          },
+          "result": false
+        },
+        {
+          "at": 15338.8,
+          "type": "progress",
+          "progress": {
+            "index": 1,
+            "total": 1,
+            "phase": "curve"
+          },
+          "result": false
+        },
+        {
+          "at": 30320.3,
+          "type": "result",
+          "result": false
+        },
+        {
+          "at": 30342.9,
+          "type": "done",
+          "result": false
+        }
+      ],
+      "posts": [
+        {
+          "at": 693.9,
+          "ms": 0.8,
+          "base": false
+        }
+      ],
+      "terminatedAt": 30358.6
+    }
+  ],
+  "longtasks": [
+    {
+      "at": -79.6,
+      "ms": 90
+    },
+    {
+      "at": 29.1,
+      "ms": 54
+    },
+    {
+      "at": 161.4,
+      "ms": 84
+    },
+    {
+      "at": 30287.4,
+      "ms": 55
+    },
+    {
+      "at": 30342.7,
+      "ms": 242
+    },
+    {
+      "at": 30589.6,
+      "ms": 171
+    },
+    {
+      "at": 30796.4,
+      "ms": 50
+    }
+  ],
+  "frameGaps": [
+    {
+      "at": 245.8,
+      "ms": 150.1
+    },
+    {
+      "at": 289.8,
+      "ms": 116.7
+    },
+    {
+      "at": 30760.7,
+      "ms": 283.3
+    },
+    {
+      "at": 30792.5,
+      "ms": 166.7
+    }
+  ],
+  "clicks": [
+    {
+      "label": "",
+      "at": 365.7,
+      "nextTaskAt": 393,
+      "delayMs": 27.3
+    },
+    {
+      "label": "导入",
+      "at": 681.4,
+      "nextTaskAt": 699.4,
+      "delayMs": 18
+    },
+    {
+      "label": "响应测试 0",
+      "at": 979.2,
+      "nextTaskAt": 985,
+      "delayMs": 5.8
+    }
+  ],
+  "errors": [],
+  "elapsed": 95014.1,
+  "pings": 1,
+  "designs": [
+    {
+      "id": "d2",
+      "shapes": 934
+    }
+  ],
+  "curvePending": false,
+  "curveError": false,
+  "libraryState": "ready"
+}

@@ -4,6 +4,7 @@ import { deserialize } from '../../core/save/save'
 import { resonanceSteps, type ResonanceHint } from '../../core/sigil/resonance'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { R } from '../../core/registry'
+import { recognizeNamed } from '../../core/sigil/analyze'
 
 /** Preview work scales with boundary pieces, not just the number of tools used.
  * Nested drawings count their contents once; dense sampled curves stay costly. */
@@ -30,6 +31,7 @@ export interface PreviewRequest {
   selfId?: string
   trial?: string
   namedFound: string[]
+  base?: PreviewResult
 }
 export interface PackedPoints {
   xy: Float64Array
@@ -79,12 +81,28 @@ export function unpackPreview(reply: PreviewResult): SigilAnalysis {
 /** Reuse a context snapshot across editor changes; this Game has no tick or save writes. */
 export class PreviewEngine {
   private game?: Game
-  compute(request: PreviewRequest): PreviewResult {
+  private load(request: PreviewRequest): Game {
     if (request.snapshot !== undefined) this.game = new Game(deserialize(request.snapshot))
     if (!this.game) throw new Error('Missing preview context')
-    const trial = request.trial ? this.game.trialCheck(request.trial, request.doc) : undefined
-    const a = trial?.a ?? this.game.analyzeDoc(request.doc, request.selfId)
-    return packPreview(request.id, { ...a, curveQuality: this.game.curveQuality(request.doc) }, trial)
+    return this.game
+  }
+  /** The strict result is already complete; only the original loose-tolerance
+   * hint passes remain. Do not repeat scoring or named recognition here. */
+  hintBase(request: PreviewRequest): SigilAnalysis {
+    this.load(request)
+    if (!request.base) throw new Error('Missing cached geometry')
+    return unpackPreview(request.base)
+  }
+  compute(request: PreviewRequest): PreviewResult {
+    const game = this.load(request)
+    const trial = request.trial ? game.trialCheck(request.trial, request.doc) : undefined
+    const base = !request.trial && request.base ? unpackPreview(request.base) : undefined
+    if (base) {
+      base.features.ctx = request.selfId ? { ...game.ctx(), sub: game.subResolver(1, [request.selfId]) } : game.ctx()
+      base.named = recognizeNamed(base.features)
+    }
+    const a = trial?.a ?? base ?? game.analyzeDoc(request.doc, request.selfId)
+    return packPreview(request.id, { ...a, curveQuality: base?.curveQuality ?? game.curveQuality(request.doc) }, trial)
   }
   hints(request: PreviewRequest, a: SigilAnalysis): ResonanceHint[] {
     const steps = this.hintSteps(request, a)

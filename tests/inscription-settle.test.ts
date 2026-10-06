@@ -38,6 +38,20 @@ describe('inscription settlement reuses geometry without changing scoring', () =
     it(`${name}: worker transfer and undiscovered rules keep the same result`, () => {
       equivalent(doc, { ...ctx, capacity: .2, ruleState: id => id.startsWith('ins.') || id === 'dv.confluence' ? 'unknown' : 'mastered' }, 'ABC DEF GHI KLM NOP QRS TUV XYZ', true)
     })
+    it(`${name}: removes a saved inscription and settles a replacement without compounding its old rewards`, () => {
+      for (const capacity of [2000, .2]) for (const text of ['ABC DEF GHI KLM NOP QRS TUV XYZ', 'XYZXYZ', 'TUVTUV']) {
+        const context = { ...ctx, capacity }, full = analyze({ ...doc, ins: { text } }, context)
+        const base = unpackPreview(structuredClone(packPreview(1, full)))
+        const plain = settleInscription(base, doc, context), expected = analyze(doc, context)
+        for (const key of ['output', 'total', 'm', 'capacity', 'eta', 'ins', 'lines', 'unknown', 'pending', 'cores'] as const)
+          expect(plain[key], key).toEqual(expected[key])
+        expect(plain.features.applied).toEqual(expected.features.applied)
+        const changed = { ...doc, ins: { text: 'ABCXYZTUV' } }
+        const result = settleInscription(base, changed, context), replacement = analyze(changed, context)
+        expect(result.output).toEqual(replacement.output); expect(result.m).toEqual(replacement.m)
+        expect(result.ins).toEqual(replacement.ins)
+      }
+    })
   }
   it('keeps locked inscriptions inert', () => {
     equivalent(fusion, { ...ctx, ins: undefined }, 'XYZABC')

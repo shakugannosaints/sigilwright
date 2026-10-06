@@ -30,6 +30,37 @@ function touchComparison(memo: AngleMemo): void {
   comparisonWindows.delete(memo); comparisonWindows.set(memo, true); lastComparison = memo
 }
 const matchGroups = new WeakMap<SymmetryGeometry['shapes'], Map<string, number[]>>()
+const inkIndices = new WeakMap<number[], Map<number, Map<string, number[]>>>()
+
+/** Search likely identical ink first, then every original target. This is only
+ * an ordering hint: collisions, boundary roundoff and primitive aliases cannot
+ * change the exact predicate or the existence of a one-to-one match. */
+function preferredInk(body: SymmetryGeometry, group: number[], source: Contour, tol: number): number[] {
+  if (group.length < 48 || !(tol > 0) || !Number.isFinite(tol) || !source.bounds.every(Number.isFinite)) return []
+  const cell = tol * 4, x = Math.floor(source.bounds[0] / cell), y = Math.floor(source.bounds[1] / cell)
+  if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y)) return []
+  let tolerances = inkIndices.get(group)
+  if (!tolerances) { tolerances = new Map(); inkIndices.set(group, tolerances) }
+  let grid = tolerances.get(tol)
+  if (!grid) {
+    grid = new Map(); tolerances.set(tol, grid)
+    if (tolerances.size > 4) tolerances.delete(tolerances.keys().next().value!)
+    for (const j of group) {
+      const bounds = physical(body.shapes[j]).bounds
+      if (!bounds.every(Number.isFinite)) continue
+      const key = `${Math.floor(bounds[0] / cell)},${Math.floor(bounds[1] / cell)}`
+      const row = grid.get(key) ?? []; row.push(j); grid.set(key, row)
+    }
+  }
+  const likely: number[] = []
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    for (const j of grid.get(`${x + dx},${y + dy}`) ?? []) {
+      const target = physical(body.shapes[j]).bounds
+      if (source.bounds.every((v, i) => Math.abs(v - target[i]) <= cell)) likely.push(j)
+    }
+  }
+  return likely.sort((a, b) => a - b)
+}
 type PhaseTarget = { index: number; phase: number }
 type ReferenceIndex = { order: number; byW: Map<number, PhaseTarget[]> }
 const referenceIndices = new WeakMap<SymmetryGeometry, WeakMap<object, ReferenceIndex>>()
@@ -140,12 +171,25 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
   const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
   const transformed = new Map<number, Params>()
   const transformedInk = new Map<number, Contour>()
+  const inkFor = (i: number, p: Params): Contour => {
+    let value = transformedInk.get(i)
+    if (!value) { value = contour(R.primitives.must(a.shapes[i].prim).geom(p).curves); transformedInk.set(i, value) }
+    return value
+  }
   const candidateOrders = new Map<number, number[]>()
   const candidatesFor = (i: number): number[] => {
     const old = candidateOrders.get(i)
     if (old) return old
     const source = a.shapes[i], group = groups.get(matchClass(source)) ?? []
-    if (source.prim !== 'sub' || !source.child) return group
+    if (source.prim !== 'sub' || !source.child) {
+      if (group.length < 48 || geom(source).curves.some(c => c.t === 'ray')) return group
+      let p = transformed.get(i)
+      if (!p) { p = R.primitives.must(source.prim).transform(source.p, xf); transformed.set(i, p) }
+      const likely = preferredInk(b, group, inkFor(i, p), tol)
+      if (!likely.length) return group
+      const preferred = new Set(likely), result = likely.concat(group.filter(j => !preferred.has(j)))
+      candidateOrders.set(i, result); return result
+    }
     let p = transformed.get(i)
     if (!p) { p = R.primitives.must(source.prim).transform(source.p, xf); transformed.set(i, p) }
     const likely = preferredReferences(b, source.child, p, tol), preferred = new Set(likely)
@@ -164,11 +208,7 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
     if (sourceExtent !== targetExtent && Math.abs(sourceExtent - targetExtent) > tol * 4) { row.set(j, false); return false }
     let p = transformed.get(i)
     if (!p) { p = R.primitives.must(a.shapes[i].prim).transform(a.shapes[i].p, xf); transformed.set(i, p) }
-    const result = itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol, () => {
-      let value=transformedInk.get(i)
-      if (!value) { value=contour(R.primitives.must(a.shapes[i].prim).geom(p!).curves); transformedInk.set(i,value) }
-      return value
-    })
+    const result = itemMatches(a.shapes[i], b.shapes[j], p, mirror, tol, () => inkFor(i, p!))
     row.set(j, result); return result
   }
   const assign = (i: number, visited: Set<number>): boolean => {

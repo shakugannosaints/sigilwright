@@ -1,13 +1,20 @@
 import type { Game } from '../../core/economy/game'
 import { libraryAnalysis, type LibraryAnalysis } from '../sigil/presentation'
 import { savedEconomicPreview } from '../sigil/economicPreview'
+import { packPreview, unpackPreview, type PreviewResult } from '../studio/preview'
+import { canCachePackedPreview, previewKey, previewsFor } from '../studio/previewCache'
+import { settleInscription } from '../../core/sigil/inscription-settle'
 
 export interface SummaryRequest { id: string; key: string }
-export interface SummaryResult extends SummaryRequest { analysis: LibraryAnalysis }
+export interface SummaryResult extends SummaryRequest { analysis: LibraryAnalysis; preview?: PreviewResult }
 
 /** One compact entry per saved design. Full production analyses are never inserted or evicted. */
 export class LibrarySummaries {
   private entries = new Map<string, SummaryResult>()
+  private listeners = new Set<() => void>()
+  private revision = 0
+  subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener) } }
+  snapshot = () => this.revision
   key(g: Game, id: string, context = g.geometryContextKey()): string {
     const d = g.state.designs[id]
     return `${context}|${g.economicContextKey()}|${d.rev}|${g.referencedDesignKey(d.doc)}`
@@ -28,15 +35,26 @@ export class LibrarySummaries {
   accept(g: Game, result: SummaryResult): boolean {
     if (!g.state.designs[result.id] || this.key(g, result.id) !== result.key) return false
     g.rememberDesignQuality(result.id, g.savedAnalysisKey(result.id)!, result.analysis.kind, result.analysis.P)
-    this.entries.set(result.id, result); return true
+    if (result.preview) {
+      const doc = g.state.designs[result.id].doc
+      const key = previewKey(doc, g.geometryContextKey(), g.referencedDesignKey(doc), result.id)
+      if (canCachePackedPreview(key, result.preview, true)) {
+        const base = settleInscription(unpackPreview(result.preview), { ...doc, ins: undefined }, g.ctx())
+        previewsFor(g).putCurrent(key, base)
+      }
+    }
+    // Keep only the compact row here; full previews have a separate bounded cache.
+    this.entries.set(result.id, { id: result.id, key: result.key, analysis: result.analysis })
+    this.revision++; for (const listener of this.listeners) listener()
+    return true
   }
 }
 
 export function computeSummary(g: Game, request: SummaryRequest): SummaryResult {
-  const doc = g.state.designs[request.id].doc, analysis = libraryAnalysis(g.analyzeDoc(doc, request.id))
+  const doc = g.state.designs[request.id].doc, full = g.analyzeDoc(doc, request.id), analysis = libraryAnalysis(full)
   const economy = savedEconomicPreview(g, request.id)
   if (economy) { analysis.economy = economy; if (economy.total !== '0') analysis.kind = 'generator' }
-  return { ...request, analysis }
+  return { ...request, analysis, preview: packPreview(0, full) }
 }
 const caches = new WeakMap<Game, LibrarySummaries>()
 export function summariesFor(g: Game): LibrarySummaries {
