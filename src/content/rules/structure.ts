@@ -1,4 +1,5 @@
-import { corePolygonFacts, hexagramPairs, isPolygonIncircle, polygonFacts } from '../../core/geometry/facts'
+import { corePolygonFacts, hexagramPairs, isPolygonIncircle } from '../../core/geometry/facts'
+import { boundaryIndex } from '../../core/geometry/entities'
 import { defineRule } from '../../core/registry'
 import { dist, inConvexPolygon, nearV } from '../../core/math/vec'
 import { BAL } from '../economy/balance'
@@ -9,9 +10,9 @@ let starglowWeight = 0
 
 /** Pure enclosure relations; the current research coefficient is applied later. */
 export function starglowFactsUncached(f: Features): StarglowFact[] {
-  const stars = f.active.filter(s => s.family === 'star' && s.geom.star)
-    .map(s => ({ ids: [s.id], n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
-  for (const pair of hexagramPairs(f.active, f.tol)) stars.push({ ids: pair.ids, n: 6, regions: pair.regions })
+  const index = boundaryIndex(f)
+  const stars = index.stars.map(s => ({ ids: s.sourceIds, n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
+  for (const pair of hexagramPairs(index.polygons, f.tol)) stars.push({ ids: pair.ids, n: 6, regions: pair.regions })
   const facts: StarglowFact[] = []
   for (const [index, core] of f.cores.entries()) {
     if (!core.vertices.length) continue
@@ -29,7 +30,7 @@ export function starglowFactsUncached(f: Features): StarglowFact[] {
 
 function starglowFacts(f: Features): StarglowFact[] {
   const key = JSON.stringify([f.tol, f.cores.map(c => [c.shapeIds, c.vertices]),
-    f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3 || s.family === 'star').map(s => [s.id, s.geom.vertices, s.geom.curves, s.geom.star])])
+    boundaryIndex(f).outlines.filter(s => s.polygon?.regular?.n === 3 || s.geom.star).map(s => [s.sourceIds, s.geom.vertices, s.geom.curves, s.geom.star])])
   const cached = starglowCache.get(key)
   if (cached) { starglowCache.delete(key); starglowCache.set(key, cached); return cached }
   const facts = starglowFactsUncached(f)

@@ -1,4 +1,4 @@
-import { PreviewEngine, type PreviewReply, type PreviewRequest } from './preview'
+import { pointTransfers, PreviewEngine, type PreviewReply, type PreviewRequest } from './preview'
 import { observePerformance } from '../../core/performance'
 
 const worker = self as unknown as { onmessage: (e: MessageEvent<PreviewRequest>) => void; postMessage(reply: PreviewReply, transfer?: Transferable[]): void }
@@ -12,7 +12,7 @@ worker.onmessage = ({ data }) => {
     const result = engine.compute(data)
     const ms = performance.now() - started
     if (ms >= 250) worker.postMessage({ type: 'performance', id: data.id, ms })
-    worker.postMessage({ type: 'analysis', ...result }, [result.points.xy.buffer, result.points.offsets.buffer, result.points.ids.buffer])
+    worker.postMessage({ type: 'analysis', ...result }, pointTransfers(result.points))
     // Yield between diagnostic passes. A newer geometry request supersedes the
     // old hint search instead of waiting behind all of its bisection passes.
     const steps = engine.hintSteps(data, result.analysis)

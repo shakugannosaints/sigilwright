@@ -1,23 +1,25 @@
 import { polygonFacts } from '../../core/geometry/facts'
+import { directPolygons } from '../../core/geometry/entities'
 import { defineRule } from '../../core/registry'
 import { EPS, TAU, angleOf, dist, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
 import type { Core, ElementId, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 
-export function polygonCore(s: FeatureShape, rule: string, element: ElementId, base: number): Core {
-  const g = s.geom, circle = polygonFacts(g)?.circum
+export function polygonCore(s: Pick<FeatureShape, 'id' | 'geom'>, rule: string, element: ElementId, base: number): Core {
+  const g = s.geom, polygon = polygonFacts(g), circle = polygon?.circum
   return {
     id: `core:${s.id}`, kind: 'polygon', rule, element, base, sourceShapeId: s.id, shapeIds: [s.id], center: circle?.c ?? g.center!, vertices: g.vertices,
-    edges: g.curves.map(c => (c.t === 'seg' ? [c.a, c.b] : [g.center!, g.center!]) as [V2, V2]), circumR: circle?.r ?? g.radius ?? 0, sides: g.sides ?? 0,
+    edges: g.curves.map(c => (c.t === 'seg' ? [c.a, c.b] : [g.center!, g.center!]) as [V2, V2]), circumR: circle?.r ?? g.radius ?? 0, sides: polygon?.vertices.length ?? g.sides ?? 0,
   }
 }
 
 function polygonRule(id: string, prim: string, element: ElementId, base: number, discovery: 'start' | 'research', research: string | undefined, order: number) {
+  const sides = ({ tri: 3, square: 4, hex: 6 } as Record<string, number>)[prim]
   return defineRule({
     id, phase: 'core', order, nameKey: `rule.${id}`, descKey: `rule.${id}.desc`, flavorKey: `flavor.rule.${id}`, icon: prim,
     discovery, research,
     evaluate(f, ctx): RuleHit[] {
       const b = base * ctx.tune(`${id}.base`, 1)
-      return f.active.filter(s => s.prim === prim).map(s => ({ newCore: polygonCore(s, id, element, b), highlight: [s.id], value: b }))
+      return directPolygons(f, p => p.regular?.n === sides).map(s => ({ newCore: polygonCore(s, id, element, b), highlight: s.sourceIds, value: b }))
     },
   })
 }

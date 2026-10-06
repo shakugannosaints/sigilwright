@@ -1,10 +1,11 @@
 import { R } from '../registry'
-import { contour, distinctInk, sameContour, type Contour } from '../geometry/contour'
+import { contour, covered, distinctInk, INK_EPS, sameContour, type Contour } from '../geometry/contour'
+import { boundaryIndex, type BoundaryIndex } from '../geometry/entities'
 import { polygonFacts } from '../geometry/facts'
 import { EPS, TAU, angleNear, angleOf, len, modAngle, near, nearV } from '../math/vec'
 import { rotationalOrder } from './symmetry'
 import { xfReflect, xfRotate } from './xf'
-import type { AnalyzeContext, Params, ShapeDef, ShapeGeom, SymmetryGeometry, SymmetryShape } from './types'
+import type { AnalyzeContext, Params, ShapeDef, ShapeGeom, SymmetryGeometry, SymmetryShape, Xf } from './types'
 
 const TOL = EPS * 2
 const geoms = new WeakMap<SymmetryShape, ShapeGeom>()
@@ -77,12 +78,13 @@ function bodyKey(root: SymmetryGeometry): string {
     if (previous !== undefined) return previous
     const index = bodies.length; indices.set(body, index); bodies.push(null)
     bodies[index] = [body.opaque ?? null, String(body.order),
-      body.shapes.map(s => [s.prim, s.p, s.child ? visit(s.child) : null])]
+      body.shapes.map(s => [s.prim, s.p, s.outline, s.child ? visit(s.child) : null])]
     return index
   }
   visit(root); return JSON.stringify(bodies)
 }
 const geom = (s: SymmetryShape) => {
+  if (s.outline) return s.outline
   let g = geoms.get(s)
   if (!g) { g = R.primitives.must(s.prim).geom(s.p); geoms.set(s, g) }
   return g
@@ -92,7 +94,7 @@ const geom = (s: SymmetryShape) => {
 function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, _mirror: boolean, tol: number, transformedInk: () => Contour): boolean {
   if (a.prim !== 'sub' && b.prim !== 'sub') {
     const def=R.primitives.must(a.prim)
-    return a.prim === b.prim && def.same(p,b.p,tol) || !def.nested && !R.primitives.must(b.prim).nested && sameContour(transformedInk(),physical(b),tol)
+    return !a.outline && !b.outline && a.prim === b.prim && def.same(p,b.p,tol) || !def.nested && !R.primitives.must(b.prim).nested && sameContour(transformedInk(),physical(b),tol)
   }
   if (a.prim !== b.prim) return false
   if (!nearV({ x: p.cx, y: p.cy }, { x: b.p.cx, y: b.p.cy }, tol) || !near(p.r, b.p.r, tol)) return false
@@ -173,7 +175,7 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
   const transformedInk = new Map<number, Contour>()
   const inkFor = (i: number, p: Params): Contour => {
     let value = transformedInk.get(i)
-    if (!value) { value = contour(R.primitives.must(a.shapes[i].prim).geom(p).curves); transformedInk.set(i, value) }
+    if (!value) { value = contour(a.shapes[i].outline ? transformOutline(a.shapes[i].outline!, xf).curves : R.primitives.must(a.shapes[i].prim).geom(p).curves); transformedInk.set(i, value) }
     return value
   }
   const candidateOrders = new Map<number, number[]>()
@@ -293,7 +295,8 @@ function rotationCandidates(body: SymmetryGeometry): number[] | undefined {
       && (radialExtent(t) === radius || Math.abs(radialExtent(t) - radius) <= TOL * 2)
       && (!off || !!geom(t).center && len(geom(t).center!) > TOL)).length
     const own = off ? 1 : s.prim === 'sub' ? s.child?.order ?? 1
-      : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, polygonFacts(g)?.vertices.length ?? g.sides ?? g.curve?.n ?? 1))
+      : s.outline ? polygonFacts(g)?.regular?.n ?? g.star?.n ?? 1
+        : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, polygonFacts(g)?.vertices.length ?? g.sides ?? g.curve?.n ?? 1))
     const candidates = new Set<number>()
     // After L turns an instance returns to itself: n must divide L × ownOrder.
     for (let l = 1; l <= count; l++) for (const n of divisors(l * own)) if (n >= 2) candidates.add(n)
@@ -320,7 +323,9 @@ function reflectionAngles(a: SymmetryGeometry, b: SymmetryGeometry): number[] {
         candidates.add(modAngle(angleOf(g.center) + angleOf(h.center)))
       } else if (s.prim === 'sub' && s.child && t.child) {
         const sameW = (s.p.w ?? 1) === (t.p.w ?? 1)
-        const target = sameW ? t.child : { ...t.child, shapes: t.child.shapes.map(child => ({ ...child, p: R.primitives.must(child.prim).transform(child.p, xfReflect(0)) })) }
+        const target = sameW ? t.child : { ...t.child, shapes: t.child.shapes.map(child => ({ ...child,
+          p: R.primitives.must(child.prim).transform(child.p, xfReflect(0)),
+          outline: child.outline ? transformOutline(child.outline, xfReflect(0)) : undefined })) }
         for (const angle of reflectionAngles(s.child, target)) candidates.add(modAngle((t.p.w ?? 1) * (sameW ? angle : -angle) + s.p.rot + t.p.rot))
       } else if (g.family === 'ray') {
         const source = g.curves.find(c => c.t === 'ray'), target = h.curves.find(c => c.t === 'ray')
@@ -349,15 +354,41 @@ export function geometryRotationOrder(body: SymmetryGeometry): number {
 }
 
 /** Plain recursive geometry is shared by references; it contains no economic rewards. */
-export function symmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'> = {}, built?: ReadonlyMap<string, ShapeGeom>): SymmetryGeometry {
-  return buildSymmetryGeometry(shapes, ctx, built, true)
+export function symmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'> = {}, built?: ReadonlyMap<string, ShapeGeom>, boundaries?: BoundaryIndex): SymmetryGeometry {
+  return buildSymmetryGeometry(shapes, ctx, built, true, boundaries)
 }
 
 export function symmetryGeometryUncached(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'> = {}, built?: ReadonlyMap<string, ShapeGeom>): SymmetryGeometry {
   return buildSymmetryGeometry(shapes, ctx, built, false)
 }
 
-function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'>, built: ReadonlyMap<string, ShapeGeom> | undefined, cached: boolean): SymmetryGeometry {
+function transformOutline(g: ShapeGeom, xf: Xf): ShapeGeom {
+  return { ...g, center: g.center ? xf.point(g.center) : undefined, vertices: g.vertices.map(xf.point),
+    anchorPoints: g.anchorPoints.map(xf.point), star: g.star ? { ...g.star, inner: g.star.inner.map(xf.point) } : undefined,
+    curves: g.curves.map(c => c.t === 'seg' ? { ...c, a: xf.point(c.a), b: xf.point(c.b) }
+      : c.t === 'circle' ? { ...c, c: xf.point(c.c) } : { ...c, o: xf.point(c.o), d: { x: xf.point(c.d).x - xf.point({ x: 0, y: 0 }).x, y: xf.point(c.d).y - xf.point({ x: 0, y: 0 }).y } }) }
+}
+
+/** Source factorization cannot change an outline's symmetry. Group only complete
+ * source strokes; additional ink and nested component boundaries remain intact. */
+function assembledComponents(shapes: ShapeDef[], items: SymmetryShape[], boundaries?: BoundaryIndex): SymmetryShape[] {
+  if (!items.some(s => !s.child && !R.primitives.must(s.prim).nested && !geom(s).arc && !geom(s).curve &&
+    !geom(s).star && !polygonFacts(geom(s)) && geom(s).curves.some(c => c.t === 'seg'))) return items
+  const index = boundaries ?? boundaryIndex({ tol: INK_EPS, active: shapes.map((s, i) => ({
+    id: s.id, seq: s.seq, prim: s.prim, family: geom(items[i]).family, geom: geom(items[i]), active: true, load: 0, weight: 0 })) })
+  const byId = new Map(shapes.map((s, i) => [s.id, items[i]])), used = new Set<SymmetryShape>(), groups: SymmetryShape[] = []
+  for (const e of [...index.outlines].sort((a, b) => Number(!!b.directIds.length) - Number(!!a.directIds.length) || b.geom.curves.length - a.geom.curves.length)) {
+    const sources = e.sourceIds.map(id => byId.get(id)).filter((s): s is SymmetryShape => !!s)
+    if (!sources.length || sources.some(s => used.has(s) || R.primitives.must(s.prim).nested || !geom(s).curves.every(c => covered(c, e.geom.curves, INK_EPS)))) continue
+    const direct = e.directIds.map(id => byId.get(id)).find(s => !!s)
+    if (!direct && sources.length < 2) continue
+    const group = direct ?? { ...sources[0], outline: e.geom }
+    groups.push(group); sources.forEach(s => used.add(s))
+  }
+  return groups.concat(items.filter(s => !used.has(s)))
+}
+
+function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'>, built: ReadonlyMap<string, ShapeGeom> | undefined, cached: boolean, boundaries?: BoundaryIndex): SymmetryGeometry {
   const body: SymmetryGeometry = { shapes: shapes.map(s => {
     const item: SymmetryShape = { prim: s.prim, p: s.p }
     const g = built?.get(s.id)
@@ -368,6 +399,7 @@ function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'su
     }
     return item
   }), order: 1 }
+  body.shapes = assembledComponents(shapes, body.shapes, boundaries)
   if (body.shapes.length === 0) return body
   const key = cached ? bodyKey(body) : ''
   const facts = cached ? symmetryFacts.get(key) : undefined

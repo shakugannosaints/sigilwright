@@ -4,7 +4,7 @@ import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { ANALYSIS_IDLE_TIMEOUT } from '../../core/performance'
 import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
-import { packPreview, type PreviewRequest } from './preview'
+import { packPreview, pointTransfers, type PreviewRequest } from './preview'
 import { previewHintsKey, previewsFor } from './previewCache'
 import type { HintsReply } from './hints.worker'
 
@@ -43,7 +43,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
         renew()
         const base = packPreview(1, geometry)
         worker.postMessage({ id: 1, snapshot: analysisSnapshot(owner), doc, selfId, namedFound: found, base } satisfies PreviewRequest,
-          [base.points.xy.buffer, base.points.offsets.buffer, base.points.ids.buffer])
+          pointTransfers(base.points))
       } catch { clearTimeout(timer!); worker?.terminate() }
     } else timer = setTimeout(() => accept(findResonance(doc, owner.ctx(), geometry, { namedFound: id => found.includes(id) })), 520)
     return () => {

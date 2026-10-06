@@ -21,7 +21,8 @@ it('keeps trillion-scale recursive quality load out of local production settleme
   expect(geometry.load).toBeGreaterThan(1e13)
   expect(geometry.eta).toBeLessThan(1e-20)
   expect(local.references).toMatchObject({ total: 20, effective: 19, merged: 1 })
-  expect(local.load).toBeCloseTo(423.76, 2)
+  // Complete coincident segment copies no longer pay a second outline cost.
+  expect(local.load).toBeCloseTo(385.04, 2)
   expect(local.eta).toBeCloseTo((355 / local.load) ** 2, 12)
   expect(local.eta).toBeGreaterThan(.7)
   expect(detail.inspection.nodes.every(n => n.load < 1000 && n.eta > .1)).toBe(true)

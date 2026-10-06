@@ -1,4 +1,5 @@
 import { polygonFacts, regularPolygonKind } from '../../core/geometry/facts'
+import { boundaryHighlights, boundaryIndex } from '../../core/geometry/entities'
 import { defineLeyNamed, defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, modAngle, nearV, polar, sub, type V2 } from '../../core/math/vec'
 import type { LeyModel } from '../../core/ley/ley'
@@ -80,7 +81,7 @@ function ring(items: Pt[], f: Features, minK: number, ok: (d: number, r: number)
 
 type Poly = { id: string; prim: string; c: V2; R: number; n: number; rot: number; vs: V2[] }
 const polys = (f: Features, ...prims: string[]): Poly[] =>
-  f.active.flatMap(s => {
+  boundaryIndex(f).outlines.flatMap(s => {
     const facts = polygonFacts(s.geom, f.tol), regular = facts?.regular
     const kind = regular ? regularPolygonKind(regular.n) : s.geom.star ? 'star' : undefined
     if (!kind || !prims.includes(kind)) return []
@@ -124,11 +125,13 @@ function cachedCurio(detect: Detect, f: Features): string[] | null {
     }
   }
   if (!row.has(detect)) row.set(detect, detect(f)?.slice() ?? null)
-  return row.get(detect)?.slice() ?? null
+  const ids = row.get(detect)
+  return ids ? boundaryHighlights(f, ids) : null
 }
 
 export function detectCurioUncached(id: string, f: Features): string[] | null {
-  return uncachedCurios.get(id)?.(f) ?? null
+  const ids = uncachedCurios.get(id)?.(f)
+  return ids ? boundaryHighlights(f, ids) : null
 }
 function curio(key: keyof typeof BAL.curio, tier: number, detect: Detect, sample: () => SigilDoc): void {
   const id = `named.c.${key}`
@@ -429,7 +432,7 @@ curio('mandala', 5, f => {
 }, build(d => ngon(d, 'rose', 0.8, P / 2, 0, 0, { n: 8 }), d => ngon(d, 'star', 0.8, P / 2, 0, 0, { n: 8, k: 3 }), d => circ(d, 0.8)))
 
 // ── Tier VI ──────────────────────────────────────────────────────
-const itris = (f: Features) => f.active.flatMap(s =>
+const itris = (f: Features) => boundaryIndex(f).polygons.flatMap(s =>
   (polygonFacts(s.geom, f.tol)?.axes ?? []).map(axis => ({ id: s.id, ...axis })))
 const pairs = <T,>(xs: T[], ok: (a: T, b: T) => boolean): [T, T] | null => {
   for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) if (ok(xs[i], xs[j])) return [xs[i], xs[j]]

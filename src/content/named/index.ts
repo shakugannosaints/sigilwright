@@ -1,4 +1,5 @@
 import { hexagramPairs, polygonFacts } from '../../core/geometry/facts'
+import { boundaryIndex } from '../../core/geometry/entities'
 import { defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, nearV, sub } from '../../core/math/vec'
 import type { Features } from '../../core/sigil/types'
@@ -37,7 +38,7 @@ defineNamedSigil({
   bonusKey: 'named.bonus.global',
   bonus: [{ stat: 'output.mul', op: 'mul', value: 1.25, source: 'named.hexagram' }],
   detect(f: Features) {
-    for (const pair of hexagramPairs(f.active, f.tol)) {
+    for (const pair of hexagramPairs(boundaryIndex(f).polygons, f.tol)) {
       const outer = f.circles.find(c => nearV(c.c, pair.center, f.tol) && Math.abs(c.r - pair.radius) <= f.tol)
       const inner = f.circles.find(c => nearV(c.c, pair.center, f.tol) && Math.abs(c.r - pair.radius / 2) <= f.tol)
       if (outer && inner) return [...pair.ids, outer.id, inner.id].filter(id => id !== 'ward')
@@ -89,8 +90,9 @@ defineNamedSigil({
   bonusKey: 'named.bonus.aether',
   bonus: [{ stat: 'aether.mul', op: 'mul', value: 2, source: 'named.golden' }],
   detect(f: Features) {
-    const pents = f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 5)
-    const stars = f.active.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
+    const index = boundaryIndex(f)
+    const pents = index.polygons.filter(s => s.polygon?.regular?.n === 5)
+    const stars = index.stars.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
     const tol = Math.max(0.01, f.tol * 1.5)
     const inner = Math.cos(TAU / 5) / Math.cos(Math.PI / 5)
     for (const o of pents) {
@@ -99,7 +101,7 @@ defineNamedSigil({
       const st = stars.find(s => nearV(s.geom.center!, po.circum!.c, f.tol) && Math.abs(s.geom.radius! - R) <= f.tol && angleNear(angleOf(sub(s.geom.vertices[0], s.geom.center!)), rot, TAU / 5, tol))
       if (!st) continue
       const inn = pents.find(s => { const p = polygonFacts(s.geom, f.tol)!; return s !== o && nearV(p.circum!.c, po.circum!.c, f.tol) && Math.abs(p.circum!.r - R * inner) <= f.tol && angleNear(p.regular!.rot, rot + Math.PI / 5, TAU / 5, tol) })
-      if (inn) return [o.id, st.id, inn.id]
+      if (inn) return [...o.sourceIds, ...st.sourceIds, ...inn.sourceIds]
     }
     return null
   },

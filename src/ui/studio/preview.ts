@@ -5,6 +5,7 @@ import { resonanceSteps, type ResonanceHint } from '../../core/sigil/resonance'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { R } from '../../core/registry'
 import { recognizeNamed } from '../../core/sigil/analyze'
+import { boundaryIndex, boundaryMembership } from '../../core/geometry/entities'
 
 /** Preview work scales with boundary pieces, not just the number of tools used.
  * Nested drawings count their contents once; dense sampled curves stay costly. */
@@ -38,6 +39,8 @@ export interface PackedPoints {
   offsets: Uint32Array
   ids: Uint32Array
   names: string[]
+  geometryOffsets?: Uint32Array
+  geometryIds?: Uint32Array
 }
 export interface PreviewResult {
   id: number
@@ -53,29 +56,52 @@ export type PreviewReply = ({ type: 'analysis' } & PreviewResult) |
 export function packPreview(id: number, a: SigilAnalysis, trial?: ReturnType<Game['trialCheck']>): PreviewResult {
   const points = a.features.points, xy = new Float64Array(points.length * 2), offsets = new Uint32Array(points.length + 1)
   const ids = new Uint32Array(points.reduce((n, p) => n + p.ids.length, 0)), names: string[] = [], index = new Map<string, number>()
-  let cursor = 0
+  const geometryOffsets = new Uint32Array(points.length + 1)
+  const geometryIds = new Uint32Array(points.reduce((n, p) => n + (p.geometryIds ?? p.ids).length, 0))
+  const intern = (name: string) => {
+    let n = index.get(name)
+    if (n === undefined) { n = names.length; names.push(name); index.set(name, n) }
+    return n
+  }
+  let cursor = 0, geometryCursor = 0
   for (let i = 0; i < points.length; i++) {
     xy[2 * i] = points[i].p.x; xy[2 * i + 1] = points[i].p.y
     offsets[i] = cursor
-    for (const name of points[i].ids) {
-      let n = index.get(name)
-      if (n === undefined) { n = names.length; names.push(name); index.set(name, n) }
-      ids[cursor++] = n
-    }
+    for (const name of points[i].ids) ids[cursor++] = intern(name)
+    geometryOffsets[i] = geometryCursor
+    for (const name of points[i].geometryIds ?? points[i].ids) geometryIds[geometryCursor++] = intern(name)
   }
   offsets[points.length] = cursor
+  geometryOffsets[points.length] = geometryCursor
   const features = { ...a.features, points: [] }
   delete features.ctx // Context contains callbacks; the UI consumes the resolved data.
   const analysis = { ...a, features }
-  return { id, analysis, trial: trial ? { ...trial, a: analysis } : undefined, points: { xy, offsets, ids, names } }
+  return { id, analysis, trial: trial ? { ...trial, a: analysis } : undefined, points: { xy, offsets, ids, names, geometryOffsets, geometryIds } }
+}
+
+export function pointTransfers(points: PackedPoints): Transferable[] {
+  const buffers: Transferable[] = [points.xy.buffer, points.offsets.buffer, points.ids.buffer]
+  if (points.geometryOffsets) buffers.push(points.geometryOffsets.buffer)
+  if (points.geometryIds) buffers.push(points.geometryIds.buffer)
+  return buffers
 }
 
 export function unpackPreview(reply: PreviewResult): SigilAnalysis {
-  const { xy, offsets, ids, names } = reply.points
+  const { xy, offsets, ids, names, geometryOffsets, geometryIds } = reply.points
   const points = Array.from({ length: offsets.length - 1 }, (_, i) => ({
     p: { x: xy[2 * i], y: xy[2 * i + 1] }, ids: Array.from(ids.subarray(offsets[i], offsets[i + 1]), n => names[n]),
   }))
-  return { ...reply.analysis, features: { ...reply.analysis.features, points } }
+  const features = { ...reply.analysis.features, points }
+  if (geometryOffsets && geometryIds) {
+    for (const [i, p] of (points as SigilAnalysis['features']['points']).entries())
+      p.geometryIds = Array.from(geometryIds.subarray(geometryOffsets[i], geometryOffsets[i + 1]), n => names[n])
+  } else {
+    // Compatibility for previously packed replies. New workers transfer their
+    // settled membership; the receiving UI does no boundary analysis.
+    const index = boundaryIndex(features)
+    for (const p of points as SigilAnalysis['features']['points']) p.geometryIds = boundaryMembership(index, p, features.tol)
+  }
+  return { ...reply.analysis, features }
 }
 
 /** Reuse a context snapshot across editor changes; this Game has no tick or save writes. */

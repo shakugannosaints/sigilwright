@@ -101,6 +101,8 @@ export interface RuleDef {
   inscribe?(input: InscriptionInput, ctx: AnalyzeContext): RuleHit[]
   /** Current coefficients for the rule description (e.g. `{ v: 1.6 }` fills "{v}" in descKey). */
   params?(ctx: AnalyzeContext): Record<string, number>
+  /** Geometric evidence for exploration, independently of production eligibility. */
+  recognize?(f: Features, ctx: AnalyzeContext): RuleHit[]
   evaluate(f: Features, ctx: AnalyzeContext): RuleHit[]
 }
 

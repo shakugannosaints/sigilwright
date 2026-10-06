@@ -12,7 +12,8 @@ function previewWeight(key: string, a: SigilAnalysis, points: number): number {
 }
 /** Check the history or current-preview budget before allocating point objects. */
 export function canCachePackedPreview(key: string, reply: PreviewResult, current = false): boolean {
-  return previewWeight(key, reply.analysis, 4 * (reply.points.offsets.length - 1) + reply.points.ids.length)
+  return previewWeight(key, reply.analysis, 5 * (reply.points.offsets.length - 1) + reply.points.ids.length +
+    (reply.points.geometryIds?.length ?? reply.points.ids.length))
     <= (current ? MAX_CURRENT_WEIGHT : MAX_ENTRY_WEIGHT)
 }
 
@@ -46,13 +47,13 @@ export class PreviewCache {
 
   /** One large accepted current drawing, separate from the small history budget. */
   putCurrent(key: string, analysis: SigilAnalysis): void {
-    const weight = previewWeight(key, analysis, analysis.features.points.reduce((n, p) => n + 4 + p.ids.length, 0))
+    const weight = previewWeight(key, analysis, analysis.features.points.reduce((n, p) => n + 5 + p.ids.length + (p.geometryIds ?? p.ids).length, 0))
     if (weight <= MAX_ENTRY_WEIGHT) { this.put(key, analysis); return }
     if (weight <= MAX_CURRENT_WEIGHT) this.current = { key, analysis }
   }
 
   put(key: string, analysis: SigilAnalysis): void {
-    const weight = previewWeight(key, analysis, analysis.features.points.reduce((n, p) => n + 4 + p.ids.length, 0))
+    const weight = previewWeight(key, analysis, analysis.features.points.reduce((n, p) => n + 5 + p.ids.length + (p.geometryIds ?? p.ids).length, 0))
     // A huge one-off result must not evict every useful recent preview.
     if (weight > MAX_ENTRY_WEIGHT) return
     const old = this.entries.get(key)

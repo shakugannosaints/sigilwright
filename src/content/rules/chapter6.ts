@@ -1,7 +1,7 @@
-import { polygonFacts } from '../../core/geometry/facts'
+import { boundaryIndex, coreBoundary, directPolygons, type BoundaryEntity } from '../../core/geometry/entities'
 import { defineNamedSigil, defineRule } from '../../core/registry'
 import { polar, type V2 } from '../../core/math/vec'
-import type { Features, FeatureShape, RuleHit } from '../../core/sigil/types'
+import type { Core, Features, RuleHit } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
 import { polygonCore } from './cores'
 import { inPolygon } from '../primitives/curves'
@@ -10,9 +10,16 @@ import { inPolygon } from '../primitives/curves'
 const TIER = 6
 const C6 = () => BAL.ch6
 
-const itris = (f: Features) => f.active.filter(s => (polygonFacts(s.geom, f.tol)?.axes.length ?? 0) > 0)
-/** Membership belongs to a drawn triangle's own core, not to its edge provenance. */
-const triangleCores = (f: Features) => new Map(f.cores.flatMap(k => k.sourceShapeId ? [[k.sourceShapeId, k] as const] : []))
+const itris = (f: Features) => boundaryIndex(f).polygons.filter(s => (s.polygon?.axes.length ?? 0) > 0)
+/** Membership belongs to a core's own complete outline, including assembled paths. */
+const triangleCores = (f: Features) => {
+  const index = boundaryIndex(f), result = new Map<string, Core>()
+  for (const k of f.cores) {
+    const outline = coreBoundary(f, k, index)
+    if (outline?.polygon?.axes.length) result.set(outline.id, k)
+  }
+  return result
+}
 
 /** Per triangle: the crossing points where edges of three or more distinct triangles meet. */
 export function concurrences(f: Features): { points: V2[]; per: Map<string, number> } {
@@ -20,7 +27,7 @@ export function concurrences(f: Features): { points: V2[]; per: Map<string, numb
   const per = new Map<string, number>()
   const points: V2[] = []
   for (const j of f.points) {
-    const who = [...new Set(j.ids)].filter(id => ids.has(id))
+    const who = [...new Set(j.geometryIds ?? j.ids)].filter(id => ids.has(id))
     if (who.length < 3) continue
     points.push(j.p)
     for (const id of who) per.set(id, (per.get(id) ?? 0) + 1)
@@ -28,12 +35,12 @@ export function concurrences(f: Features): { points: V2[]; per: Map<string, numb
   return { points, per }
 }
 
-interface Axis { dir: V2; apex: V2; members: { s: FeatureShape; up: boolean }[] }
+interface Axis { dir: V2; apex: V2; members: { s: BoundaryEntity; up: boolean }[] }
 /** Triangles grouped by a shared axis line; `up` marks orientation relative to the group's first. */
 export function axes(f: Features): Axis[] {
   const tol = Math.max(f.tol, 1e-3) * 2
   const out: Axis[] = []
-  for (const s of itris(f)) for (const axis of polygonFacts(s.geom, f.tol)!.axes) {
+  for (const s of itris(f)) for (const axis of s.polygon!.axes) {
     const dir = polar(1, axis.rot)
     const apex = axis.A
     const g = out.find(a => {
@@ -54,7 +61,7 @@ defineRule({
   params: ctx => ({ v: ctx.tune('core.itri.v', C6().itriBase) }),
   evaluate(f, ctx): RuleHit[] {
     const v = ctx.tune('core.itri.v', C6().itriBase)
-    return f.active.filter(s => s.prim === 'itri').map(s => ({ newCore: polygonCore(s, 'core.itri', 'fire', v), highlight: [s.id], value: v }))
+    return directPolygons(f, p => p.axes.length > 0).map(s => ({ newCore: polygonCore(s, 'core.itri', 'fire', v), highlight: s.sourceIds, value: v }))
   },
 })
 
@@ -90,7 +97,7 @@ defineRule({
       const pairs = Math.min(u, a.members.length - u)
       if (pairs < 1) continue
       const m = 1 + per * pairs
-      const highlight = a.members.map(member => member.s.id)
+      const highlight = a.members.flatMap(member => member.s.sourceIds)
       for (const member of a.members) {
         const k = cores.get(member.s.id)
         if (k && (best.get(k.id)?.mul ?? 0) < m)
@@ -117,7 +124,7 @@ defineRule({
       const around = tris.filter(s => inPolygon(k.center, s.geom.vertices))
       if (around.length < C6().bindu.enclose) continue
       const m = 1 + per * pts
-      hits.push({ core: k.id, mul: m, count: pts, value: m, highlight: [...k.shapeIds, ...around.map(s => s.id)] })
+      hits.push({ core: k.id, mul: m, count: pts, value: m, highlight: [...k.shapeIds, ...around.flatMap(s => s.sourceIds)] })
     }
     return hits
   },
@@ -133,7 +140,7 @@ export function yantraOf(f: Features): string[] | null {
   })
   if (!a) return null
   if (concurrences(f).points.length < need.points) return null
-  return a.members.map(m => m.s.id)
+  return a.members.flatMap(m => m.s.sourceIds)
 }
 
 defineNamedSigil({

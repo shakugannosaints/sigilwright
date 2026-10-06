@@ -3,10 +3,11 @@ import { measurePerformance } from '../performance'
 import { buildFeatures } from './features'
 import { canonicalSubDoc } from './sub-contract'
 import { symmetryGeometry } from './symmetry-geometry'
+import { boundaryHighlights, boundaryIndex, coreBoundary, withBoundaries } from '../geometry/entities'
 import { evalInscription, transliterate, type HouseDef, type InscriptionResult } from './inscription'
 import type { RuleDef } from './defs'
 import {
-  ELEMENTS, type AnalysisLine, type AnalyzeContext, type CoreResult, type ElementId, type Features, type RulePhase, type SigilAnalysis, type SigilDoc,
+  ELEMENTS, type AnalysisLine, type AnalyzeContext, type Core, type CoreResult, type ElementId, type Features, type RulePhase, type SigilAnalysis, type SigilDoc,
 } from './types'
 
 const PHASES: RulePhase[] = ['core', 'structure', 'global', 'load', 'derive', 'inscription']
@@ -38,13 +39,16 @@ export interface AnalyzeOptions {
 /** Recognition consumes the already settled geometric facts. It never reruns
  * economic delivery or changes the settled output, load and amplifier terms. */
 export function recognizeNamed(f: Features, filter?: AnalyzeOptions['namedFilter']): SigilAnalysis['named'] {
+  return withBoundaries(f, () => recognizeNamedMeasured(f, filter))
+}
+function recognizeNamedMeasured(f: Features, filter?: AnalyzeOptions['namedFilter']): SigilAnalysis['named'] {
   const named: SigilAnalysis['named'] = []
   f.detectionKeys = new Map()
   try {
     for (const def of R.named.all()) {
       if (filter && !filter(def.id)) continue
       const ids = def.detect(f)
-      if (ids) named.push({ id: def.id, highlight: ids })
+      if (ids) named.push({ id: def.id, highlight: boundaryHighlights(f, ids) })
     }
   } finally { delete f.detectionKeys }
   return named
@@ -56,8 +60,11 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
 
 function analyzeMeasured(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions): SigilAnalysis {
   const f = buildFeatures(canonicalSubDoc(doc, ctx), ctx, opts.tol)
+  return withBoundaries(f, () => analyzeFeatures(doc, f, ctx, opts))
+}
+function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: AnalyzeOptions): SigilAnalysis {
   f.ctx = ctx
-  f.geometry ??= symmetryGeometry([...f.src.values()], ctx, new Map(f.active.map(s => [s.id, s.geom])))
+  f.geometry ??= symmetryGeometry([...f.src.values()], ctx, new Map(f.active.map(s => [s.id, s.geom])), boundaryIndex(f))
   const tier = ctx.wardTier ?? 1
   const deriveRules: RuleDef[] = []
   const lines: AnalysisLine[] = []
@@ -70,13 +77,43 @@ function analyzeMeasured(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOption
   let symmetry: SigilAnalysis['symmetry'] = { n: f.geometry.order, mirror: f.geometry.axis !== undefined, axis: f.geometry.axis }
   let leads = 0
   let junctions = 0
+  const candidates: Core[] = []
+  let coresSettled = false
+  const settleCores = () => {
+    if (coresSettled) return
+    coresSettled = true
+    const index = boundaryIndex(f), selected = new Map<string, Core>()
+    for (const core of candidates) {
+      const entity = coreBoundary(f, core, index)
+      if (entity) {
+        core.geometryId = entity.id
+        core.shapeIds = [...entity.sourceIds]
+      }
+      const key = entity ? `${entity.id}:${core.element}` : core.id
+      const previous = selected.get(key)
+      // Licences compete for one boundary/channel. The strongest earned source
+      // wins; rule order resolves equal bases, independently of drawing order.
+      if (!previous || core.base > previous.base) selected.set(key, core)
+    }
+    for (const core of selected.values()) (core.kind === 'sub' ? f.subCores : f.cores).push(core)
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const line = lines[i]
+      if (line.phase !== 'core' || !line.active) continue
+      const own = [...f.cores, ...f.subCores].filter(k => k.rule === line.rule)
+      if (!own.length) { lines.splice(i, 1); f.applied.delete(line.rule); continue }
+      line.count = own.length; line.value = own[0].base
+      line.highlight = [...new Set(own.flatMap(k => k.shapeIds))]
+    }
+  }
 
   for (const rule of sortedRules()) {
+    if (rule.phase !== 'core') settleCores()
     if ((rule.tier ?? 1) > tier) continue
     if (rule.phase === 'derive') { deriveRules.push(rule); continue }
     if (rule.phase === 'inscription') continue
     const state = ctx.ruleState(rule.id)
-    const hits = rule.evaluate(f, ctx)
+    const productionHits = rule.evaluate(f, ctx)
+    const hits = productionHits.length || state === 'mastered' ? productionHits : rule.recognize?.(f, ctx) ?? productionHits
     if (hits.length === 0) continue
     const active = state === 'mastered'
     if (active) f.applied.add(rule.id)
@@ -92,7 +129,7 @@ function analyzeMeasured(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOption
     const line: AnalysisLine = { rule: rule.id, phase: rule.phase, state, active, highlight, points, count: hits.length }
     if (rule.phase === 'core') {
       line.value = hits[0].newCore?.base
-      if (active) for (const h of hits) if (h.newCore) (h.newCore.kind === 'sub' ? f.subCores : f.cores).push(h.newCore)
+      if (active) for (const h of productionHits) if (h.newCore) candidates.push(h.newCore)
     } else if (rule.phase === 'structure') {
       line.mul = Math.max(...hits.map(h => h.mul ?? 1))
       if (active) for (const h of hits) if (h.core && h.mul) {
@@ -124,24 +161,27 @@ function analyzeMeasured(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOption
     }
     lines.push(line)
   }
+  settleCores()
 
   // Load settlement
   const pointLoad = ctx.tune('load.point', 0.05)
+  const physical = (s: Features['active'][number], field: 'load' | 'weight') =>
+    Math.max(s[field], ...(f.aliases?.get(s.id) ?? []).map(id => f.byId.get(id)?.[field] ?? 0))
   let load = f.points.length * pointLoad
   for (const s of f.active) {
     const discount = loadMuls.get(s.id) ?? 1
     // A parent anchor supports the reference ring. It cannot discount the entire
     // expanded child geometry a second time after the import discount.
-    load += s.prim === 'sub' ? Math.max(0, s.load - 1) + discount : s.load * discount
+    load += s.prim === 'sub' ? Math.max(0, s.load - 1) + discount : physical(s, 'load') * discount
   }
   load = Math.round(load * 1000) / 1000
   const expandedLoad = f.points.length * pointLoad + f.active.reduce((sum, s) => {
-    if (s.prim !== 'sub') return sum + s.load
+    if (s.prim !== 'sub') return sum + physical(s, 'load')
     const info = ctx.sub?.(f.src.get(s.id)!.p.did)
     return sum + 1 + (info?.expandedLoad ?? info?.load ?? 0)
   }, 0)
   const kind: SigilAnalysis['kind'] = f.cores.length + f.subCores.length > 0 ? 'generator' : 'amplifier'
-  const weight = f.active.reduce((a, s) => a + s.weight, 0)
+  const weight = f.active.reduce((a, s) => a + physical(s, 'weight'), 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
   const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
   const T = kind === 'amplifier' ? ctx.tune('amp.T', 2) * tMul : 0

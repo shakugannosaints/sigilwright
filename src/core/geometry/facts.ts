@@ -53,7 +53,7 @@ export function isPolygonIncircle(polygon: PolygonFacts, circle: Pick<CircleF, '
 }
 
 /** Both six-point-star consumers use the same actual congruent, opposite triangles. */
-export function hexagramPairs(shapes: FeatureShape[], tol: number) {
+export function hexagramPairs(shapes: (Pick<FeatureShape, 'id' | 'geom'> & { sourceIds?: string[] })[], tol: number) {
   const triangles = shapes.flatMap(s => {
     const p = polygonFacts(s.geom, tol)
     return p?.regular?.n === 3 && p.circum ? [{ s, p, circle: p.circum }] : []
@@ -63,7 +63,7 @@ export function hexagramPairs(shapes: FeatureShape[], tol: number) {
     const a = triangles[i], b = triangles[j], c = a.p.centroid
     if (!nearV(c, b.p.centroid, tol)) continue
     if (!a.p.vertices.every(v => b.p.vertices.some(w => nearV(w, { x: 2 * c.x - v.x, y: 2 * c.y - v.y }, tol)))) continue
-    pairs.push({ ids: [a.s.id, b.s.id], regions: [a.p.vertices, b.p.vertices], center: c, radius: a.circle.r })
+    pairs.push({ ids: [...(a.s.sourceIds ?? [a.s.id]), ...(b.s.sourceIds ?? [b.s.id])], regions: [a.p.vertices, b.p.vertices], center: c, radius: a.circle.r })
   }
   return pairs
 }

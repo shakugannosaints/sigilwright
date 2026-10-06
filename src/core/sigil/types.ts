@@ -139,6 +139,8 @@ export interface FeatureShape {
 export interface Junction {
   p: V2
   ids: string[]
+  /** Independent complete outlines at this point; source IDs remain provenance. */
+  geometryIds?: string[]
 }
 
 export interface Core {
@@ -149,6 +151,8 @@ export interface Core {
   base: number
   /** Primitive that directly owns this core, when one exists. */
   sourceShapeId?: string
+  /** Shared complete-boundary identity, independent of the editing tool. */
+  geometryId?: string
   /** Contributing ink for provenance/highlights; not geometric membership. */
   shapeIds: string[]
   center: V2
@@ -172,6 +176,8 @@ export interface Features {
   byId: Map<string, FeatureShape>
   /** Source shape definitions of active shapes (params for symmetry tests). */
   src: Map<string, ShapeDef>
+  /** Valid coincident source objects retained as alternative licences/provenance. */
+  aliases?: Map<string, string[]>
   /** Geometric tolerance (ward units) used by every relation test on these features. */
   tol: number
   /** Rules that produced at least one active hit so far in this pass (filled by the analyzer). */
@@ -187,6 +193,8 @@ export interface Features {
 export interface SymmetryShape {
   prim: string
   p: Params
+  /** A complete assembled outline; editing parameters remain in the source doc. */
+  outline?: ShapeGeom
   child?: SymmetryGeometry
 }
 

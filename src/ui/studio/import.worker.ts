@@ -1,7 +1,7 @@
 import '../../content'
 import { Game } from '../../core/economy/game'
 import { deserialize } from '../../core/save/save'
-import { packPreview } from './preview'
+import { packPreview, pointTransfers } from './preview'
 import { libraryAnalysis } from '../sigil/presentation'
 import { savedEconomicPreview } from '../sigil/economicPreview'
 import { summariesFor } from '../blueprint/librarySummaries'
@@ -31,7 +31,7 @@ self.onmessage = ({ data }: MessageEvent<ImportRequest>) => {
       const preview = packPreview(i, analysis)
       post({ type: 'result', source: 'legacy' in data.bundle ? 1 : data.bundle.designs[i].id, preview,
         summary: { id, key: summariesFor(g).key(g, id), analysis: summary } },
-      [preview.points.xy.buffer, preview.points.offsets.buffer, preview.points.ids.buffer])
+      pointTransfers(preview.points))
     }
     for (const request of g.pendingCurveScores()) {
       post({ type: 'progress', progress: { index: total, total, phase: 'curve' } })

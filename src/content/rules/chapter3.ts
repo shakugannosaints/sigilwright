@@ -1,4 +1,5 @@
 import { corePolygonFacts } from '../../core/geometry/facts'
+import { boundaryIndex, directPolygons } from '../../core/geometry/entities'
 import { defineRule } from '../../core/registry'
 import { dist } from '../../core/math/vec'
 import { nestFrameRotationOrder } from '../../core/sigil/symmetry-policy'
@@ -18,9 +19,10 @@ defineRule({
   id: 'core.pent', phase: 'core', order: 5, tier: TIER, nameKey: 'rule.core.pent', descKey: 'rule.core.pent.desc',
   flavorKey: 'flavor.rule.core.pent', icon: 'pent', discovery: 'explore', hintKey: 'hint.rule.core.pent',
   params: ctx => ({ v: ctx.tune('core.pent.v', B.pent.base) }),
+  recognize: f => boundaryIndex(f).polygons.filter(e => e.polygon?.regular?.n === 5).map(e => ({ highlight: e.sourceIds })),
   evaluate(f, ctx): RuleHit[] {
     const v = ctx.tune('core.pent.v', B.pent.base)
-    return f.active.filter(s => s.prim === 'pent').map(s => ({ newCore: polygonCore(s, 'core.pent', 'aether', v), highlight: [s.id], value: v }))
+    return directPolygons(f, p => p.regular?.n === 5).map(s => ({ newCore: polygonCore(s, 'core.pent', 'aether', v), highlight: s.sourceIds, value: v }))
   },
 })
 
@@ -130,13 +132,13 @@ defineRule({
   params: ctx => ({ v: ctx.tune('st.pentad.mul', B.pentad.base) }),
   evaluate(f, ctx): RuleHit[] {
     const mul = ctx.tune('st.pentad.mul', B.pentad.base)
-    const stars = f.active.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
+    const stars = boundaryIndex(f).stars.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
     if (!stars.length) return []
     const hits: RuleHit[] = []
     for (const k of f.cores) {
       if (corePolygonFacts(k, f.tol)?.regular?.n !== 5) continue
       const st = stars.find(s => k.vertices.every(v => s.geom.vertices.some(w => dist(v, w) <= f.tol)))
-      if (st) hits.push({ core: k.id, mul, highlight: [...k.shapeIds, st.id] })
+      if (st) hits.push({ core: k.id, mul, highlight: [...k.shapeIds, ...st.sourceIds] })
     }
     return hits
   },

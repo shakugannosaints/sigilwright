@@ -90,7 +90,7 @@ describe('geometry facts independent of tool and parameterization', () => {
     expect(rotationCopies(buildFeatures(d, ctx))).toHaveLength(3)
     const duplicate = addShape(d, 'itri', equivalentTriangle(orbit[0])).doc
     expect(analyze(duplicate, ctx).symmetry.n).toBe(3)
-    expect(analyze(duplicate, ctx).cores.filter(c => c.core.kind === 'polygon')).toHaveLength(4)
+    expect(analyze(duplicate, ctx).cores.filter(c => c.core.kind === 'polygon')).toHaveLength(3)
     expect(rotationalOrder(duplicate.shapes, 12)).toBe(3)
     const reflected = R.primitives.must('tri').transform(seed, xfReflect(.7))
     const pair = doc(['tri', seed], ['itri', equivalentTriangle(reflected, 2)])
@@ -130,7 +130,7 @@ describe('geometry facts independent of tool and parameterization', () => {
     const hits = R.rules.must('st.coaxis').evaluate(f, ctx).filter(h => polygonIds.has(h.core!))
     expect(hits).toHaveLength(2)
     expect(hits.every(h => h.count === 1)).toBe(true)
-    expect(f.cores.filter(k => k.kind === 'polygon').map(k => k.rule)).toEqual(['core.tri', 'core.itri'])
+    expect(f.cores.filter(k => k.kind === 'polygon').map(k => k.rule)).toEqual(['core.tri', 'core.tri'])
   })
 
   it('uses the strongest shared axis once for a triangle with several different opposing groups', () => {

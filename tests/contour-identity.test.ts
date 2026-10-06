@@ -58,16 +58,17 @@ describe('shared overlap and anchor contracts',()=>{
     expect(cleanOverlaps(d).doc.shapes).toHaveLength(1)
     expect(analyze(d,ctx).symmetry.n).toBe(3)
   })
-  it('retains different primitive identities but excludes their identical ink as support',()=>{
+  it('retains editing identities and settles identical ink as one physical entity',()=>{
     const f=buildFeatures(doc(['tri',tri],['itri',eq]),ctx)
-    expect(f.active).toHaveLength(2);expect(anchoredShapes(f)).toHaveLength(0)
+    expect(f.active).toHaveLength(1);expect(f.shapes.map(s=>s.prim)).toEqual(['tri','itri'])
+    expect(f.aliases?.get('s1')).toEqual(['s1','s2']);expect(anchoredShapes(f)).toHaveLength(0)
     expect(anchoredShapes({...f,active:[...f.active].reverse()})).toHaveLength(0)
     // Wide near-miss searches must exclude the same exact contour too.
     expect(anchoredShapes({...f,tol:.05})).toHaveLength(0)
   })
-  it('allows genuine external support for two coincident primitive identities',()=>{
+  it('allows genuine external support once for a coincident boundary',()=>{
     const d=doc(['tri',tri],['itri',eq],['circle',{cx:0,cy:0,r:.5}])
-    expect(anchoredShapes(buildFeatures(d,ctx)).map(s=>s.prim)).toEqual(['tri','itri'])
+    expect(anchoredShapes(buildFeatures(d,ctx)).map(s=>s.prim)).toEqual(['tri'])
   })
   it('keeps partial overlap, ward contacts and independent support from several shapes',()=>{
     const d=doc(['segment',{x1:-.5,y1:0,x2:.5,y2:0}],['segment',{x1:-.2,y1:0,x2:.2,y2:0}])
@@ -86,13 +87,14 @@ describe('shared overlap and anchor contracts',()=>{
   it('invalidates anchor cache facts after geometry edits',()=>{
     const f=buildFeatures(doc(['tri',tri],['itri',eq]),ctx)
     expect(anchoredShapes(f)).toHaveLength(0)
-    const changed={...f,active:[f.active[0],{...f.active[1],geom:{...f.active[1].geom,
-      curves:[...f.active[1].geom.curves,seg(0,.5,0,-.5)]}}]}
+    const other=f.shapes[1]
+    const changed={...f,active:[f.active[0],{...other,active:true,geom:{...other.geom,
+      curves:[...other.geom.curves,seg(0,.5,0,-.5)]}}]}
     expect(anchoredShapes(changed).map(s=>s.id)).toContain('s1')
   })
   it('applies one discount per eligible shape and retains intersection load',()=>{
     const d=doc(['tri',tri],['itri',eq]), a=analyze(d,ctx)
     expect(a.lines.find(l=>l.rule==='ld.anchor')).toBeUndefined()
-    expect(a.load).toBeCloseTo(2.3+a.features.points.length*.05,3)
+    expect(a.load).toBeCloseTo(1.2+a.features.points.length*.05,3)
   })
 })

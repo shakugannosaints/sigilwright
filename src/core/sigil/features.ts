@@ -1,9 +1,10 @@
 import { R } from '../registry'
-import { contour, sameContour, INK_EPS } from '../geometry/contour'
+import { contour, covered as curveCovered, sameContour, INK_EPS } from '../geometry/contour'
 import { EPS, dist, len, type V2 } from '../math/vec'
 import { PointClusters, distToCurve, intersect } from '../geometry/intersect'
 import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, Junction, ShapeDef, SigilDoc } from './types'
 import { sameSubGeometry, symmetryGeometry } from './symmetry-geometry'
+import { boundaryIndex, boundaryMembership } from '../geometry/entities'
 
 export const WARD: CircleF = { id: 'ward', c: { x: 0, y: 0 }, r: 1 }
 export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
@@ -46,7 +47,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
   if (!entry) {
     const frozen = { ...doc, shapes: doc.shapes.map(s => ({ ...s, p: { ...s.p } })) }
     const f = buildFeaturesUncached(frozen, ctx, tol)
-    f.geometry = symmetryGeometry([...f.src.values()], {}, new Map(f.active.map(s => [s.id, s.geom])))
+    f.geometry = symmetryGeometry([...f.src.values()], {}, new Map(f.active.map(s => [s.id, s.geom])), boundaryIndex(f))
     entry = { f, weight: f.points.length + f.shapes.reduce((n, s) => n + 8 + s.geom.curves.length + s.geom.vertices.length, 0) }
     geometryCache.set(key, entry); geometryWeight += entry.weight
     while (geometryCache.size > 1 && (geometryCache.size > 512 || geometryWeight > 400_000)) {
@@ -56,12 +57,13 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
   }
   const f = entry.f
   return { ...f, shapes: [...f.shapes], active: [...f.active], circles: [...f.circles], points: [...f.points],
-    src: new Map(f.src), byId: new Map(f.byId), cores: [], subCores: [], applied: new Set() }
+    src: new Map(f.src), byId: new Map(f.byId), aliases: new Map(f.aliases), cores: [], subCores: [], applied: new Set() }
 }
 
 export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS, cachePoints = false): Features {
   const shapes: FeatureShape[] = []
   const active: FeatureShape[] = []
+  const aliases = new Map<string, string[]>()
   const ink = new Map<string, ReturnType<typeof contour>>()
   const sourceById = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (!sourceById.has(s.id)) sourceById.set(s.id, s)
@@ -78,24 +80,46 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
       const dup = active.find(a => a.prim === s.prim && (s.prim === 'sub' && ctx.sub
         ? sameSubGeometry(sourceById.get(a.id)!.p, s.p, ctx, Math.max(EPS, tol))
         : def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol)) ||
-          !def.nested && sameContour(ink.get(a.id)!,physical,INK_EPS)))
+          !def.nested && sameContour(ink.get(a.id)!,physical,INK_EPS)) ||
+        !def.nested && !R.primitives.get(a.prim)?.nested && sameContour(ink.get(a.id)!, physical, INK_EPS))
       if (dup || (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
         fs.active = false
         fs.reason = 'merged'
+        if (dup) aliases.get(dup.id)!.push(s.id)
       }
     }
     shapes.push(fs)
-    if (fs.active) active.push(fs)
+    if (fs.active) { active.push(fs); aliases.set(fs.id, [fs.id]) }
   }
   const circles: CircleF[] = [WARD]
   for (const a of active) if (a.family === 'circle' && a.geom.center && a.geom.radius) circles.push({ id: a.id, c: a.geom.center, r: a.geom.radius })
 
-  const points = cachePoints ? cachedJunctions(active, tol) : junctionsUncached(active, tol)
+  let points = cachePoints ? cachedJunctions(active, tol) : junctionsUncached(active, tol)
   const byId = new Map<string, FeatureShape>()
   for (const s of shapes) byId.set(s.id, s)
   const src = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
-  return { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, tol, applied: new Set() }
+  const f: Features = { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, aliases, tol, applied: new Set() }
+  const index = boundaryIndex(f)
+  // A complete assembled copy of an existing outline remains editable evidence.
+  // It cannot supply extra physical strokes, load or independent junction members.
+  const covered = new Set<string>()
+  for (const e of index.outlines) if (e.directIds.length) {
+    const owner = e.directIds.find(id => byId.get(id)?.active)!
+    for (const id of e.sourceIds) if (id !== owner && byId.get(id)?.active && !e.directIds.includes(id) &&
+      byId.get(id)!.geom.curves.every(c => curveCovered(c, e.geom.curves, INK_EPS))) {
+      covered.add(id); aliases.get(owner)!.push(id)
+      const s = byId.get(id)!; s.active = false; s.reason = 'merged'; src.delete(id)
+    }
+  }
+  if (covered.size) {
+    f.active = active.filter(s => !covered.has(s.id))
+    points = cachePoints ? cachedJunctions(f.active, tol) : junctionsUncached(f.active, tol)
+    f.points = points
+  }
+  const settled = boundaryIndex(f)
+  for (const j of points) j.geometryIds = boundaryMembership(settled, j, tol)
+  return f
 }
 
 export function junctionsUncached(active: FeatureShape[], tol: number): Junction[] {

@@ -3,7 +3,7 @@ import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type AnalyzeContext, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { game } from '../runtime'
 import { useUI } from '../store'
-import { packPreview, requiresBackgroundPreview, unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
+import { packPreview, pointTransfers, requiresBackgroundPreview, unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { canCachePackedPreview, previewHintsKey, previewKey, previewsFor, rememberSavedPreview, savedPreview, samePreviewGeometry } from './previewCache'
@@ -134,7 +134,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     state.busy = true; state.sent = want; state.job = { id: request.id, desired: want,
       hintsKey: previewHintsKey(want.doc, want.contextKey, game.referencedDesignKey(want.doc), want.selfId, request.namedFound) }
     const points = request.base?.points
-    state.worker.postMessage(request, points ? [points.xy.buffer, points.offsets.buffer, points.ids.buffer] : [])
+    state.worker.postMessage(request, points ? pointTransfers(points) : [])
   }
   useEffect(() => {
     if (!background) return

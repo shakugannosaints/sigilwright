@@ -20,7 +20,7 @@ export function contour(curves: readonly Curve[]): Contour {
 }
 
 /** Cover the entire piece, not merely its endpoints (which could hide a gap). */
-function covered(piece: Curve, targets: readonly Curve[], tol: number): boolean {
+export function covered(piece: Curve, targets: readonly Curve[], tol: number): boolean {
   if (piece.t === 'circle') return targets.some(c => c.t === 'circle' && dist(piece.c,c.c)+Math.abs(piece.r-c.r) <= tol)
   const origin = piece.t === 'seg' ? piece.a : piece.o
   const delta = piece.t === 'seg' ? sub(piece.b,piece.a) : piece.d, length = len(delta)
