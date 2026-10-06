@@ -1,0 +1,166 @@
+{
+  "referenceCommit": "6ed133a3be8dd3bf2441f62420fe17014dd7c516",
+  "runtime": "Node 24.15.0, Vite SSR",
+  "context": {
+    "symCap": 30,
+    "wardTier": 6,
+    "precision": 0.02,
+    "capacity": 600
+  },
+  "reference": [
+    {
+      "file": "starglow-player-code.txt",
+      "shapes": 42,
+      "active": 41,
+      "P": 2063.1081078191855,
+      "load": 50.87,
+      "cores": 436,
+      "points": 301,
+      "boundaries": 29,
+      "names": [
+        "named.c.medial",
+        "named.c.rings",
+        "named.c.sun",
+        "named.c.twelve",
+        "named.hexagram"
+      ],
+      "cold": 92.85270000000003,
+      "warm": [
+        18.112600000000043,
+        12.913000000000011,
+        17.60469999999998
+      ],
+      "warmMedian": 17.60469999999998
+    },
+    {
+      "file": "complex-player-code.txt",
+      "shapes": 306,
+      "active": 306,
+      "P": 867666.7076152102,
+      "load": 923.02,
+      "cores": 10861,
+      "points": 13982,
+      "boundaries": 150,
+      "names": [
+        "named.c.rings",
+        "named.c.sun",
+        "named.c.twelve",
+        "named.hexagram",
+        "named.yantra"
+      ],
+      "cold": 3542.0609000000004,
+      "warm": [
+        678.4642000000003,
+        655.3846000000003,
+        729.7497999999996
+      ],
+      "warmMedian": 678.4642000000003
+    },
+    {
+      "file": "dense-editor-code.txt",
+      "shapes": 755,
+      "active": 567,
+      "P": 982573.6829531204,
+      "load": 790.765,
+      "cores": 2429,
+      "points": 7952,
+      "boundaries": 260,
+      "names": [
+        "named.c.hourglass",
+        "named.c.medial",
+        "named.c.rhomb",
+        "named.c.rings",
+        "named.c.sun",
+        "named.hexagram",
+        "named.yantra"
+      ],
+      "cold": 3029.952,
+      "warm": [
+        201.07390000000123,
+        194.8077000000012,
+        194.0596999999998
+      ],
+      "warmMedian": 194.8077000000012
+    }
+  ],
+  "candidate": [
+    {
+      "file": "starglow-player-code.txt",
+      "shapes": 42,
+      "active": 41,
+      "P": 22894.420600144593,
+      "load": 50.87,
+      "cores": 436,
+      "points": 301,
+      "boundaries": 89,
+      "names": [
+        "named.c.medial",
+        "named.c.rhomb",
+        "named.c.rings",
+        "named.c.sun",
+        "named.c.twelve",
+        "named.hexagram",
+        "named.yantra"
+      ],
+      "cold": 162.38330000000008,
+      "warm": [
+        20.679799999999886,
+        20.63740000000007,
+        21.469800000000077
+      ],
+      "warmMedian": 20.679799999999886
+    },
+    {
+      "file": "complex-player-code.txt",
+      "shapes": 306,
+      "active": 306,
+      "P": 580708.7708464203,
+      "load": 917.12,
+      "cores": 9982,
+      "points": 13864,
+      "boundaries": 150,
+      "names": [
+        "named.c.rings",
+        "named.c.sun",
+        "named.c.twelve",
+        "named.hexagram",
+        "named.yantra"
+      ],
+      "cold": 3694.0499,
+      "warm": [
+        642.9349999999995,
+        654.5182999999997,
+        576.0288
+      ],
+      "warmMedian": 642.9349999999995
+    },
+    {
+      "file": "dense-editor-code.txt",
+      "shapes": 755,
+      "active": 567,
+      "P": 2717796.1239702576,
+      "load": 784.665,
+      "cores": 3058,
+      "points": 7830,
+      "boundaries": 8411,
+      "names": [
+        "named.c.cross",
+        "named.c.hourglass",
+        "named.c.medial",
+        "named.c.peak",
+        "named.c.rhomb",
+        "named.c.rings",
+        "named.c.sun",
+        "named.hexagram",
+        "named.yantra"
+      ],
+      "cold": 5375.0406,
+      "warm": [
+        409.5591999999997,
+        402.9457999999995,
+        391.60009999999966
+      ],
+      "warmMedian": 402.9457999999995
+    }
+  ]
+}

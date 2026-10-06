@@ -1,9 +1,10 @@
 import { R } from '../registry'
+import { closedStraightPaths, spanSources, straightSpans, type StraightSpan } from './straight'
 import { INK_EPS, contour, sameContour } from './contour'
 import { polygonFacts, type PolygonFacts } from './facts'
 import { distToCurve } from './intersect'
 import { cross, dist, dot, len, modAngle, sub, TAU, type V2 } from '../math/vec'
-import type { Core, Curve, FeatureShape, Features, ShapeGeom } from '../sigil/types'
+import type { Core, Curve, Features, ShapeGeom } from '../sigil/types'
 
 /** An editing object is evidence, not the identity of the outline it draws. */
 export interface BoundaryEntity {
@@ -20,8 +21,10 @@ export interface BoundaryIndex {
   byId: Map<string, BoundaryEntity>
   owners: Map<string, string[]>
   polygonBuckets: Map<string, BoundaryEntity[]>
+  strokes: (StraightSpan & { id: string; sourceIds: string[] })[]
+  strokeIds: Map<string, string[]>
 }
-type BoundarySource = Pick<Features, 'active' | 'tol' | 'aliases'>
+type BoundarySource = Pick<Features, 'active' | 'tol' | 'aliases'> & Partial<Pick<Features, 'byId'>>
 const memo = new WeakMap<BoundarySource, { key: string; index: BoundaryIndex }>()
 const scopes = new WeakMap<BoundarySource, BoundaryIndex>()
 const coreScopes = new WeakMap<BoundarySource, Map<Core, BoundaryEntity | undefined>>()
@@ -56,137 +59,56 @@ function starGeometry(g: ShapeGeom, tol: number): ShapeGeom | undefined {
   return undefined
 }
 
-/** Join real straight strokes. Split/reversed/repeated edges produce the same graph.
- * Intersections do not become turns: an inserted collinear node continues straight. */
-function closedPaths(shapes: FeatureShape[]): { geom: ShapeGeom; ids: string[] }[] {
-  const strokes = shapes.filter(s => !s.geom.arc && !s.geom.curve && !R.primitives.get(s.prim)?.nested)
-    .flatMap(s => s.geom.curves.flatMap(c => c.t === 'seg' ? [{ c, id: s.id }] : []))
-  const points: V2[] = []
-  const cells = new Map<string, number[]>()
-  const node = (p: V2) => {
-    const x = Math.floor(p.x / INK_EPS), y = Math.floor(p.y / INK_EPS)
-    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
-      for (const i of cells.get(`${x + dx},${y + dy}`) ?? []) if (dist(points[i], p) <= INK_EPS) return i
-    const i = points.length, key = `${x},${y}`
-    points.push(p); cells.set(key, [...(cells.get(key) ?? []), i]); return i
-  }
-  for (const { c } of strokes) { node(c.a); node(c.b) }
-  type Edge = { a: number; b: number; ids: Set<string> }
-  const edges: Edge[] = [], lookup = new Map<string, number>()
-  for (const { c, id } of strokes) {
-    const d = sub(c.b, c.a), length = len(d)
-    if (length <= INK_EPS) continue
-    const on = points.flatMap((p, i) => {
-      const v = sub(p, c.a), t = dot(v, d) / (length * length)
-      return t >= -INK_EPS / length && t <= 1 + INK_EPS / length && Math.abs(cross(v, d)) <= INK_EPS * length ? [{ i, t }] : []
-    }).sort((a, b) => a.t - b.t)
-    for (let j = 1; j < on.length; j++) {
-      const a = on[j - 1].i, b = on[j].i, key = `${Math.min(a, b)}:${Math.max(a, b)}`
-      const old = lookup.get(key)
-      if (old !== undefined) edges[old].ids.add(id)
-      else { lookup.set(key, edges.length); edges.push({ a, b, ids: new Set([id]) }) }
-    }
-  }
-  const incident = new Map<number, number[]>()
-  edges.forEach((e, i) => { for (const at of [e.a, e.b]) incident.set(at, [...(incident.get(at) ?? []), i]) })
-  // Remove dangling strokes before walking boundaries. Their presence cannot
-  // break a closed outline or silently discard the rest of a source object.
-  const bridges = new Set<number>(), entered = new Map<number, number>(), low = new Map<number, number>()
-  let tick = 0
-  for (const root of incident.keys()) if (!entered.has(root)) {
-    entered.set(root, ++tick); low.set(root, tick)
-    const pending = [{ at: root, parent: -1, cursor: 0 }]
-    while (pending.length) {
-      const frame = pending[pending.length - 1], nextEdges = incident.get(frame.at)!
-      if (frame.cursor === nextEdges.length) {
-        pending.pop()
-        const parent = pending[pending.length - 1]
-        if (parent) {
-          low.set(parent.at, Math.min(low.get(parent.at)!, low.get(frame.at)!))
-          if (low.get(frame.at)! > entered.get(parent.at)!) bridges.add(frame.parent)
-        }
-        continue
-      }
-      const edge = nextEdges[frame.cursor++]
-      if (edge === frame.parent) continue
-      const e = edges[edge], next = e.a === frame.at ? e.b : e.a
-      if (!entered.has(next)) { entered.set(next, ++tick); low.set(next, tick); pending.push({ at: next, parent: edge, cursor: 0 }) }
-      else low.set(frame.at, Math.min(low.get(frame.at)!, entered.get(next)!))
-    }
-  }
-  const walked = new Set<string>(), loops: { geom: ShapeGeom; ids: string[] }[] = []
-  for (const hand of [-1, 1]) for (let first = 0; first < edges.length; first++) for (const start of [edges[first].a, edges[first].b]) {
-    if (bridges.has(first) || walked.has(`${hand}:${first}:${start}`)) continue
-    const vertices: V2[] = [], curves: Curve[] = [], ids = new Set<string>(), visited = new Set<string>()
-    let at = start, edge = first, closed = false
-    for (;;) {
-      const key = `${edge}:${at}`
-      if (visited.has(key)) { closed = at === start && edge === first; break }
-      visited.add(key); walked.add(`${hand}:${key}`)
-      const e = edges[edge], next = e.a === at ? e.b : e.a
-      vertices.push(points[at]); curves.push({ t: 'seg', a: points[at], b: points[next] }); e.ids.forEach(id => ids.add(id))
-      const options = (incident.get(next) ?? []).filter(i => i !== edge && !bridges.has(i))
-      const incoming = sub(points[next], points[at])
-      const straight = options.filter(i => {
-        const q = edges[i], out = sub(points[q.a === next ? q.b : q.a], points[next])
-        return dot(incoming, out) > 0 && Math.abs(cross(incoming, out)) <= INK_EPS * Math.min(len(incoming), len(out))
-      })
-      const candidate = straight.length === 1 ? straight[0] : options.length === 1 ? options[0] : options.sort((a, b) => {
-        const angle = (i: number) => {
-          const e = edges[i], out = sub(points[e.a === next ? e.b : e.a], points[next])
-          return modAngle(hand * Math.atan2(cross(incoming, out), dot(incoming, out)))
-        }
-        return angle(a) - angle(b)
-      })[0]
-      if (candidate === undefined) break
-      at = next; edge = candidate
-    }
-    if (!closed || vertices.length < 3) continue
-    // Remove only collinear subdivisions, keeping the contour's actual turns.
-    const turns = vertices.filter((v, i) => {
-      const u = sub(v, vertices[(i + vertices.length - 1) % vertices.length]), w = sub(vertices[(i + 1) % vertices.length], v)
-      return Math.abs(cross(u, w)) > INK_EPS * Math.min(len(u), len(w)) || dot(u, w) <= 0
-    })
-    const center = { x: turns.reduce((s, v) => s + v.x, 0) / turns.length, y: turns.reduce((s, v) => s + v.y, 0) / turns.length }
-    const radius = Math.max(...turns.map(v => dist(v, center)))
-    loops.push({ ids: [...ids], geom: { family: 'polygon', curves, vertices: turns, center, radius, size: radius,
-      extent: Math.max(...turns.map(len)), anchorPoints: turns, snaps: [] } })
-  }
-  return loops
-}
-
 /** Shared, context-free outline facts. Never expands children or creates cores. */
 export function boundaryIndex(f: BoundarySource): BoundaryIndex {
   const scoped = scopes.get(f)
   if (scoped) return scoped
-  const key = JSON.stringify([f.tol, f.active.map(s => [s.id, s.prim, s.geom]), [...(f.aliases ?? [])]])
+  // Duplicate sources are provenance, not extra corner coordinates. Whole
+  // contour sources keep their independent production licences in Features;
+  // only redundant fragments are folded into a complete representative.
+  const sources = f.active
+  const key = JSON.stringify([f.tol, sources.map(s => [s.id, s.prim, s.geom]), [...(f.aliases ?? [])]])
   const previous = memo.get(f)
   if (previous?.key === key) return previous.index
   let entry = shared.get(key)
   if (!entry) {
     const outlines: BoundaryEntity[] = []
+    const inks: ReturnType<typeof contour>[] = [], inkBuckets = new Map<string, number[]>()
     const sourceNames = new Set(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id]))
     let synthetic = 0
     const add = (g: ShapeGeom, sourceIds: string[], directIds: string[]) => {
       const polygon = polygonFacts(g, f.tol), star = polygon ? undefined : starGeometry(g, f.tol)
       if (!polygon && !star && g.family !== 'circle') return
       const geometry = star ?? g, ink = contour(geometry.curves)
-      const old = outlines.find(e => sameContour(contour(e.geom.curves), ink, INK_EPS))
+      const x = Math.floor(ink.bounds[0] / INK_EPS), y = Math.floor(ink.bounds[1] / INK_EPS)
+      // Equality already requires matching bounds. The neighboring cells only
+      // narrow the search; use the full contour predicate in original order.
+      const candidates: number[] = []
+      if (Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
+        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+          candidates.push(...(inkBuckets.get(`${x + dx}:${y + dy}`) ?? []))
+      } else candidates.push(...outlines.map((_, i) => i))
+      const old = candidates.sort((a, b) => a - b).map(i => ({ entity: outlines[i], ink: inks[i] }))
+        .find(previous => sameContour(previous.ink, ink, INK_EPS))?.entity
       if (old) { old.sourceIds = [...new Set([...old.sourceIds, ...sourceIds])]; old.directIds = [...new Set([...old.directIds, ...directIds])]; return }
       while (sourceNames.has(`boundary:${synthetic}`)) synthetic++
       const id = directIds[0] ?? `boundary:${synthetic++}`
+      const cell = `${x}:${y}`, bucket = inkBuckets.get(cell) ?? []
+      bucket.push(outlines.length); inkBuckets.set(cell, bucket); inks.push(ink)
       outlines.push({ id, sourceIds, directIds, geom: geometry, polygon })
     }
-    for (const s of f.active) {
+    for (const s of sources) {
       if (R.primitives.get(s.prim)?.nested) continue
       const ids = f.aliases?.get(s.id) ?? [s.id]
-      add(s.geom, ids, ids)
+      add(s.geom, ids, ids.filter(id => id === s.id || !!f.byId?.get(id) &&
+        sameContour(contour(f.byId.get(id)!.geom.curves), contour(s.geom.curves), INK_EPS)))
     }
-    for (const p of closedPaths(f.active)) {
+    const spans = straightSpans(sources)
+    for (const p of closedStraightPaths(spans)) {
       // Complete-source eligibility follows the actual stroke contour as well;
       // optional vertex/family metadata cannot turn a whole path into fragments.
       const ink = contour(p.geom.curves)
-      const direct = p.ids.filter(id => sameContour(contour(f.active.find(s => s.id === id)!.geom.curves), ink, INK_EPS))
+      const direct = p.ids.filter(id => sameContour(contour(sources.find(s => s.id === id)!.geom.curves), ink, INK_EPS))
       add(p.geom, [...new Set(p.ids.flatMap(id => f.aliases?.get(id) ?? [id]))], direct)
     }
     const owners = new Map<string, string[]>()
@@ -197,9 +119,15 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       const key = `${e.polygon!.vertices.length}:${Math.floor(bounds[0] / INK_EPS)}:${Math.floor(bounds[1] / INK_EPS)}`
       polygonBuckets.set(key, [...(polygonBuckets.get(key) ?? []), e])
     }
+    const strokes = spans.map((span, i) => {
+      let id = `stroke:${i}`
+      while (sourceNames.has(id)) id += ':'
+      return { ...span, id, sourceIds: spanSources(span) }
+    })
     const index: BoundaryIndex = { outlines, polygons: outlines.filter(e => e.polygon), stars: outlines.filter(e => e.geom.star),
-      byId: new Map(outlines.map(e => [e.id, e])), owners, polygonBuckets }
+      byId: new Map(outlines.map(e => [e.id, e])), owners, polygonBuckets, strokes, strokeIds: new Map(strokes.map(s => [s.id, s.sourceIds])) }
     const bytes = key.length * 2 + outlines.reduce((n, e) => n + 200 + e.geom.curves.length * 64 + e.sourceIds.length * 40, 0)
+      + strokes.reduce((n, s) => n + 160 + s.fragments.length * 96 + s.sourceIds.length * 40, 0)
     entry = { index, bytes }
     if (bytes <= 8 * 1024 * 1024) {
       shared.set(key, entry); retained += bytes
@@ -223,12 +151,14 @@ export function withBoundaries<T>(f: Features, read: () => T): T {
 
 export function boundaryHighlights(f: Features, ids: string[]): string[] {
   const index = boundaryIndex(f)
-  return [...new Set(ids.flatMap(id => index.byId.get(id)?.sourceIds ?? [id]))]
+  return [...new Set(ids.flatMap(id => index.byId.get(id)?.sourceIds ?? index.strokeIds.get(id) ?? [id]))]
 }
 /** Provenance is not membership: a source's other edges may lie elsewhere. */
 export function boundaryMembership(index: BoundaryIndex, p: { p: V2; ids: string[] }, tol: number): string[] {
   return [...new Set(p.ids.flatMap(id => {
-    const owners = index.owners.get(id)?.filter(owner => index.byId.get(owner)!.geom.curves.some(c => distToCurve(p.p, c) <= tol))
+    const sources = index.strokeIds.get(id) ?? [id]
+    const owners = [...new Set(sources.flatMap(source => index.owners.get(source) ?? []))]
+      .filter(owner => index.byId.get(owner)!.geom.curves.some(c => distToCurve(p.p, c) <= tol))
     return owners?.length ? owners : [id]
   }))]
 }

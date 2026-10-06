@@ -7,7 +7,7 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
 import { BAL } from '../src/content/economy/balance'
 import { graduationHex, graduationSamples } from '../src/content/testing/graduationPresets'
-import { albumSlotsOpen, enshrine, graduationCount } from '../src/content/economy/chapter6'
+import { albumCheck, albumSlotsOpen, enshrine, graduationCount } from '../src/content/economy/chapter6'
 import { unitTotal } from '../src/content/economy/nodes'
 import { zeroFlow } from '../src/core/graph/types'
 import { addShape } from '../src/core/sigil/ops'
@@ -262,6 +262,10 @@ describe('economy version 2', () => {
       for (let stage = 1; stage <= 3; stage++) expect(g.state.flags[`album.${work.slot}.${stage}`]).toBe(1)
     }
     expect(graduationCount(g.state.album)).toBe(7); expect(g.state.flags.ending).toBe(1)
+    // Later grade rewards can improve this first drawing's junction cap. Bring
+    // its frozen score up to date before checking repeat-submission rewards.
+    const current = albumCheck(g, works[0].did, 0)!, frozen = g.state.album.find(e => e.slot === 0)!
+    if (current.P > frozen.P) expect(enshrine(g, works[0].did, 0)).toBe(true)
     const multiplier = g.stats.getD('output.mul')
     expect(enshrine(g, works[0].did, 0)).toBe(false)
     g.state.album = g.state.album.filter(e => e.slot !== 0)

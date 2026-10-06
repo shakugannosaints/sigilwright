@@ -147,6 +147,12 @@ describe('album facts and content identity reuse', () => {
     for (const [res, amount] of Object.entries(albumCommission(g, 0))) g.state.res[res] = amount
     expect(enshrine(g, did, 0, 3)).toBe(true)
     expect(g.state.res.insight.eq(0)).toBe(true)
+    // The newly earned grade raises the junction cap. A legitimate quality
+    // improvement can replace its snapshot once, without a second commission.
+    const reviewed = sameCheck(g, did, 0, 3), score = g.state.album[0].P
+    expect(reviewed.reqs.find(r => r.key === 'album.req.better')?.ok).toBe(reviewed.P > score)
+    if (reviewed.P > score) expect(enshrine(g, did, 0, 3)).toBe(true)
+    expect(g.state.res.insight.eq(0)).toBe(true)
     expect(sameCheck(g, did, 0, 3).ok).toBe(false)
     unenshrine(g, g.state.album[0].id)
     expect(sameCheck(g, did, 0, 3).ok).toBe(true)

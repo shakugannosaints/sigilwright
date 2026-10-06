@@ -8,7 +8,7 @@ import { transferSub } from '../src/core/sigil/economy'
 import { BAL } from '../src/content/economy/balance'
 import { powerGain } from '../src/core/math/powerGain'
 import { createSubarraySample } from '../src/content/economy/subarray-samples'
-import { albumCommission, enshrine, albumSlotsOpen } from '../src/content/economy/chapter6'
+import { albumCheck, albumCommission, enshrine, albumSlotsOpen } from '../src/content/economy/chapter6'
 import { graduationSamples } from '../src/content/testing/graduationPresets'
 import { goalStatus } from '../src/core/economy/goals'
 
@@ -166,6 +166,12 @@ describe('one-time graduation commissions', () => {
     expect(enshrine(g, d, 0, 3)).toBe(true)
     expect(g.state.res.insight.eq(0)).toBe(true)
     expect(albumCommission(g, 0)).toEqual({})
+    // Grade progression may improve current geometric quality. Replacing that
+    // score neither charges the final bill again nor grants the grade twice.
+    const flags = { ...g.state.flags }, check = albumCheck(g, d, 0, 3)!
+    if (check.P > g.state.album[0].P) expect(enshrine(g, d, 0, 3)).toBe(true)
+    expect(g.state.flags).toEqual(flags)
+    expect(g.state.res.insight.eq(0)).toBe(true)
     expect(enshrine(g, d, 0, 3)).toBe(false)
     expect(g.economicSubDepth()).toBe(7)
     expect(albumSlotsOpen(g)).toBe(3)

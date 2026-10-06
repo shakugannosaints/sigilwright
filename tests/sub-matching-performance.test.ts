@@ -107,7 +107,7 @@ describe('exact recursive matching acceleration', () => {
     const fresh = () => symmetryGeometry(triangle(.61).shapes)
     const angle = .00123456789
     const expected = geometryMatches(a, a, angle)
-    const calls = vi.spyOn(R.primitives.must('tri'), 'same')
+    const calls = vi.spyOn(R.primitives.must(a.shapes[0].prim), 'same')
     try {
       for (let i = 0; i < 8; i++) expect(geometryMatches(fresh(), fresh(), angle)).toBe(expected)
       expect(calls).not.toHaveBeenCalled()

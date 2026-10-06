@@ -190,6 +190,11 @@ describe('chapter VI · album', () => {
     expect(enshrine(g, works[1].did, 1)).toBe(true)
     const [a, b] = g.state.album
     expect(a.sig.filter(r => b.sig.includes(r)).length).toBeGreaterThan(1)
+    // A certification unlocks additional junction capacity. A dense drawing can
+    // legitimately improve with that progression; certify its current score first.
+    const current = albumCheck(g, works[0].did, 0)!
+    expect(current.reqs.find(r => r.key === 'album.req.better')?.ok).toBe(current.P > a.P)
+    if (current.P > a.P) expect(enshrine(g, works[0].did, 0)).toBe(true)
     expect(albumCheck(g, works[0].did, 0)!.reqs.find(r => r.key === 'album.req.better')?.ok).toBe(false)
   })
   it('keeps legacy works/bonuses and completed endings, and recertifies a legacy source in place', () => {

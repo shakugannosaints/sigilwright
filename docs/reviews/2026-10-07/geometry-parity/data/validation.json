@@ -1,0 +1,83 @@
+{
+  "referenceCommit": "6ed133a3be8dd3bf2441f62420fe17014dd7c516",
+  "passed": 2360,
+  "failed": 10,
+  "skipped": 6,
+  "total": 2376,
+  "focused": {
+    "total": 716,
+    "passed": 716
+  },
+  "failures": [
+    {
+      "file": "chapter3.test.ts",
+      "name": "chapter III game nesting depth follows sub.depth",
+      "error": "AssertionError: expected 0 to be greater than 0\n    at D:/games/sigilwright/tests/chapter3.test.ts:122:45\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected 0 to be greater than 0"
+    },
+    {
+      "file": "chapter5.test.ts",
+      "name": "ley map in the economy opens at ward V with research, multiplies generator output, and scales unity seals",
+      "error": "AssertionError: expected +0 to be 8 // Object.is equality\n    at D:/games/sigilwright/tests/chapter5.test.ts:134:41\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected +0 to be 8 // Object.is equality"
+    },
+    {
+      "file": "economy-v5.test.ts",
+      "name": "smooth Decimal subarray transfer unlocks by application and keeps full transfer in chapter V",
+      "error": "AssertionError: expected false to be true // Object.is equality\n    at D:/games/sigilwright/tests/economy-v5.test.ts:53:71\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected false to be true // Object.is equality"
+    },
+    {
+      "file": "i18n.test.ts",
+      "name": "i18n states capabilities positively outside flavour text",
+      "error": "AssertionError: expected [ …(15) ] to deeply equal []\n    at D:/games/sigilwright/tests/i18n.test.ts:76:17\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected [ …(15) ] to deeply equal []"
+    },
+    {
+      "file": "library-summaries.test.ts",
+      "name": "independent blueprint library summaries clones Decimal nesting previews safely and refreshes economic depth independently of P",
+      "error": "AssertionError: expected 2.8672997521759105 to be 2.1374108248361403 // Object.is equality\n    at D:/games/sigilwright/tests/library-summaries.test.ts:99:61\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected 2.8672997521759105 to be 2.1374108248361403 // Object.is equality"
+    },
+    {
+      "file": "manual-economy-audit.test.ts",
+      "name": "independent hand-designed economy audit checks seven distinct hand-built methods, including actual triple intersections",
+      "error": "AssertionError: expected true to be false // Object.is equality\n    at D:/games/sigilwright/tests/manual-economy-audit.test.ts:139:75\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected true to be false // Object.is equality"
+    },
+    {
+      "file": "sidebar-bonuses.test.ts",
+      "name": "editor contribution coverage uses geometry quality for an inscribed generator and nonzero amplifier quality",
+      "error": "AssertionError: expected '<aside class=\"studio-analysis panel\" …' to match /法阵品质 P[\\s\\S]*?class=\"mono\">0.188/\n    at D:/games/sigilwright/tests/sidebar-bonuses.test.ts:90:18\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected '<aside class=\"studio-analysis panel\" …' to match /法阵品质 P[\\s\\S]*?class=\"mono\">0.188/"
+    },
+    {
+      "file": "sidebar-bonuses.test.ts",
+      "name": "editor contribution coverage shows saved per-instance ley bonuses and slot eligibility without applying them to drafts",
+      "error": "AssertionError: expected 1.4 to be close to 1.8, received difference is 0.40000000000000013, but expected 0.005\n    at D:/games/sigilwright/tests/sidebar-bonuses.test.ts:124:78\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected 1.4 to be close to 1.8, received difference is 0.40000000000000013, but expected 0.005"
+    },
+    {
+      "file": "sidebar-bonuses.test.ts",
+      "name": "editor contribution coverage matches the actual amplifier lens multiplier and throughput in the editor and blueprint",
+      "error": "AssertionError: expected 2.408 to be close to 3.096, received difference is 0.6880000000000002, but expected 0.005\n    at D:/games/sigilwright/tests/sidebar-bonuses.test.ts:148:29\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "inherited": true,
+      "baselineError": "AssertionError: expected 2.408 to be close to 3.096, received difference is 0.6880000000000002, but expected 0.005"
+    },
+    {
+      "file": "stars-ui.test.ts",
+      "name": "persistent star bulk action explains the inner crown tier gate with enough currency, then enables purchases at tier III",
+      "error": "AssertionError: expected 4 to be 10 // Object.is equality\n    at D:/games/sigilwright/tests/stars-ui.test.ts:52:33\n    at file:///D:/games/sigilwright/node_modules/.pnpm/vitest@5.0.2_@types+node@26_cfe74835a4c54e27bd2d0b93d26e7c7b/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35",
+      "inherited": true,
+      "baselineError": "AssertionError: expected 4 to be 10 // Object.is equality"
+    }
+  ]
+}

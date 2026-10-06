@@ -1,5 +1,6 @@
 import { contour, sameContour } from './contour'
 import { polygonFacts } from './facts'
+import { spanSources, straightSpans } from './straight'
 import { distToCurve } from './intersect'
 import { TAU, dist, type V2 } from '../math/vec'
 import type { Curve, Features } from '../sigil/types'
@@ -146,7 +147,7 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
     }
   }
   // Points on each straight curve → which point pairs share a line.
-  const share = new Map<number, string>()
+  const share = new Map<number, string[]>()
   const N = pts.length
   for (const l of lines) {
     const on: number[] = []
@@ -160,7 +161,17 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
     }
     for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
       const k = on[a] * N + on[b]
-      if (!share.has(k)) share.set(k, l.id)
+      if (!share.has(k)) share.set(k, [l.id])
+    }
+  }
+  // Keep the original matching order; only supply pairs that require multiple
+  // contiguous pieces. Gaps remain gaps under the strict ink identity tolerance.
+  for (const span of straightSpans(straight)) if (span.fragments.length > 1) {
+    const on: number[] = [], c: Curve = { t: 'seg', a: span.a, b: span.b }
+    for (let i = 0; i < N; i++) if (distToCurve(pts[i], c) <= tol) on.push(i)
+    for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
+      const key = on[a] * N + on[b]
+      if (!share.has(key)) share.set(key, spanSources(span, pts[on[a]], pts[on[b]]))
     }
   }
   const lineOf = (i: number, j: number) => share.get(Math.min(i, j) * N + Math.max(i, j))
@@ -208,7 +219,7 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
         for (let n = 0; n < k && ok; n++) {
           const l = lineOf(idx[n], idx[(n + 1) % k])
           if (!l) ok = false
-          else used.push(l)
+          else used.push(...l)
         }
         if (!ok) continue
         const vertices = idx.map(q => pts[q])

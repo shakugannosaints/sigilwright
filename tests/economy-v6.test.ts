@@ -68,8 +68,11 @@ describe('v5 earned-right preservation', () => {
   it.each([
     ['just-sub', '2.4761510832291256e26'],
     ['ward5', '7.169517277624569e53'],
-    ['work6', '3.174533425974618e102'],
-  ])('keeps the saved delivery and wallets at %s and migrates idempotently', (label, expected) => {
+    // Canonical closed-boundary membership now includes the same physical
+    // crossings as assembled drawings (121 rather than 41 for d228). Geometry
+    // is recalculated; the legacy economic transfer and earned rights persist.
+    ['work6', '4.957975972987055e102'],
+  ])('keeps legacy coupling and earned wallets at %s and migrates idempotently', (label, expected) => {
     const raw = JSON.parse(archive(label)), g = new Game(deserialize(JSON.stringify(raw)))
     expect(g.subTransfer().coupling).toBe('legacy')
     expect(g.rate('aether').div(expected).sub(1).abs().lt(1e-10)).toBe(true)

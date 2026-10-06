@@ -1,6 +1,7 @@
 import { R } from '../registry'
-import { contour, covered, distinctInk, INK_EPS, sameContour, type Contour } from '../geometry/contour'
-import { boundaryIndex, type BoundaryIndex } from '../geometry/entities'
+import { contour, distinctInk, sameContour, type Contour } from '../geometry/contour'
+import { type BoundaryIndex } from '../geometry/entities'
+import { straightSpans } from '../geometry/straight'
 import { polygonFacts } from '../geometry/facts'
 import { EPS, TAU, angleNear, angleOf, len, modAngle, near, nearV } from '../math/vec'
 import { rotationalOrder } from './symmetry'
@@ -295,7 +296,7 @@ function rotationCandidates(body: SymmetryGeometry): number[] | undefined {
       && (radialExtent(t) === radius || Math.abs(radialExtent(t) - radius) <= TOL * 2)
       && (!off || !!geom(t).center && len(geom(t).center!) > TOL)).length
     const own = off ? 1 : s.prim === 'sub' ? s.child?.order ?? 1
-      : s.outline ? polygonFacts(g)?.regular?.n ?? g.star?.n ?? 1
+      : s.outline ? polygonFacts(g)?.regular?.n ?? g.star?.n ?? (g.family === 'segment' ? 2 : 1)
         : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, polygonFacts(g)?.vertices.length ?? g.sides ?? g.curve?.n ?? 1))
     const candidates = new Set<number>()
     // After L turns an instance returns to itself: n must divide L × ownOrder.
@@ -369,23 +370,17 @@ function transformOutline(g: ShapeGeom, xf: Xf): ShapeGeom {
       : c.t === 'circle' ? { ...c, c: xf.point(c.c) } : { ...c, o: xf.point(c.o), d: { x: xf.point(c.d).x - xf.point({ x: 0, y: 0 }).x, y: xf.point(c.d).y - xf.point({ x: 0, y: 0 }).y } }) }
 }
 
-/** Source factorization cannot change an outline's symmetry. Group only complete
- * source strokes; additional ink and nested component boundaries remain intact. */
+/** Canonical maximal straight ink is invariant under editing factorization.
+ * Greedy polygon grouping is ambiguous when outlines share sides; compare the
+ * union of ordinary strokes while keeping analytic curves and child DAGs intact. */
 function assembledComponents(shapes: ShapeDef[], items: SymmetryShape[], boundaries?: BoundaryIndex): SymmetryShape[] {
-  if (!items.some(s => !s.child && !R.primitives.must(s.prim).nested && !geom(s).arc && !geom(s).curve &&
-    !geom(s).star && !polygonFacts(geom(s)) && geom(s).curves.some(c => c.t === 'seg'))) return items
-  const index = boundaries ?? boundaryIndex({ tol: INK_EPS, active: shapes.map((s, i) => ({
-    id: s.id, seq: s.seq, prim: s.prim, family: geom(items[i]).family, geom: geom(items[i]), active: true, load: 0, weight: 0 })) })
-  const byId = new Map(shapes.map((s, i) => [s.id, items[i]])), used = new Set<SymmetryShape>(), groups: SymmetryShape[] = []
-  for (const e of [...index.outlines].sort((a, b) => Number(!!b.directIds.length) - Number(!!a.directIds.length) || b.geom.curves.length - a.geom.curves.length)) {
-    const sources = e.sourceIds.map(id => byId.get(id)).filter((s): s is SymmetryShape => !!s)
-    if (!sources.length || sources.some(s => used.has(s) || R.primitives.must(s.prim).nested || !geom(s).curves.every(c => covered(c, e.geom.curves, INK_EPS)))) continue
-    const direct = e.directIds.map(id => byId.get(id)).find(s => !!s)
-    if (!direct && sources.length < 2) continue
-    const group = direct ?? { ...sources[0], outline: e.geom }
-    groups.push(group); sources.forEach(s => used.add(s))
-  }
-  return groups.concat(items.filter(s => !used.has(s)))
+  const ordinary = items.filter(s => !s.child && !R.primitives.must(s.prim).nested && !geom(s).arc && !geom(s).curve &&
+    geom(s).curves.length > 0 && geom(s).curves.every(c => c.t === 'seg'))
+  if (!ordinary.length) return items
+  const spans = boundaries?.strokes ?? straightSpans(shapes.flatMap((s, i) => ordinary.includes(items[i])
+    ? [{ id: s.id, prim: s.prim, geom: geom(items[i]) }] : []))
+  const strokes: SymmetryShape[] = spans.map(s => ({ prim: 'segment', p: { x1: s.a.x, y1: s.a.y, x2: s.b.x, y2: s.b.y } }))
+  return strokes.concat(items.filter(s => !ordinary.includes(s)))
 }
 
 function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'>, built: ReadonlyMap<string, ShapeGeom> | undefined, cached: boolean, boundaries?: BoundaryIndex): SymmetryGeometry {

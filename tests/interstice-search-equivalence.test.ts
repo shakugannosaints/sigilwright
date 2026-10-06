@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import '../src/content'
 import { defaultContext } from '../src/core/sigil/analyze'
-import { buildFeatures } from '../src/core/sigil/features'
+import { buildFeatures, junctionsUncached } from '../src/core/sigil/features'
 import { R } from '../src/core/registry'
 import { importDesign } from '../src/core/save/save'
 import type { Features, FeatureShape } from '../src/core/sigil/types'
@@ -15,7 +15,7 @@ it('matches complete-boundary identity, vertices and ownership on the dense play
   const { doc } = importDesign(readFileSync(new URL('./fixtures/complex-player-code.txt', import.meta.url), 'utf8'))
   const ctx = defaultContext({ precision: .08, wardTier: 6 })
   const f = buildFeatures(doc, ctx); f.ctx = ctx
-  const old = referenceInterstices(f, [3, 4, 6])
+  const old = referenceInterstices({ ...f, points: junctionsUncached(f.active, f.tol) }, [3, 4, 6])
   const current = findIntersticesUncached(f, [3, 4, 6])
   expect(current).toEqual(boundaryReference(f, [3, 4, 6]))
   // Keep the historical result as evidence of the deliberately changed identity.

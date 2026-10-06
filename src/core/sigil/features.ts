@@ -17,10 +17,11 @@ const geometryCache = new Map<string, { f: Features; weight: number }>()
 let geometryWeight = 0
 const junctionCache = new Map<string, { points: Junction[]; bytes: number }>()
 let junctionBytes = 0
+type ContactBody = { id: string; geom: { curves: Curve[] } }
 
 /** Active ink is already resolved and deduplicated in the current context.
  * Only contacts are shared; loads, child geometry and rule settlement are not. */
-function cachedJunctions(active: FeatureShape[], tol: number): Junction[] {
+function cachedJunctions(active: ContactBody[], tol: number): Junction[] {
   const key = JSON.stringify([tol, active.map(s => [s.id, s.geom.curves])])
   let entry = junctionCache.get(key)
   if (!entry) {
@@ -94,7 +95,7 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   const circles: CircleF[] = [WARD]
   for (const a of active) if (a.family === 'circle' && a.geom.center && a.geom.radius) circles.push({ id: a.id, c: a.geom.center, r: a.geom.radius })
 
-  let points = cachePoints ? cachedJunctions(active, tol) : junctionsUncached(active, tol)
+  let points: Junction[] = []
   const byId = new Map<string, FeatureShape>()
   for (const s of shapes) byId.set(s.id, s)
   const src = new Map<string, ShapeDef>()
@@ -102,27 +103,77 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   const f: Features = { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, aliases, tol, applied: new Set() }
   const index = boundaryIndex(f)
   // A complete assembled copy of an existing outline remains editable evidence.
-  // It cannot supply extra physical strokes, load or independent junction members.
+  // It cannot supply duplicate cores or independent junction members. Preserve
+  // any original corner evidence needed by a different proven closed boundary.
   const covered = new Set<string>()
+  const completeSources = new Set(index.outlines.flatMap(e => e.directIds))
+  let corners: Map<string, V2[]> | undefined, endpoints: Map<string, { p: V2; id: string }[]> | undefined
+  const cell = (p: V2) => `${Math.floor(p.x / INK_EPS)}:${Math.floor(p.y / INK_EPS)}`
+  const nearby = function* <T>(grid: Map<string, T[]>, p: V2) {
+    const x = Math.floor(p.x / INK_EPS), y = Math.floor(p.y / INK_EPS)
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+      yield* grid.get(`${x + dx}:${y + dy}`) ?? []
+  }
   for (const e of index.outlines) if (e.directIds.length) {
-    const owner = e.directIds.find(id => byId.get(id)?.active)!
-    for (const id of e.sourceIds) if (id !== owner && byId.get(id)?.active && !e.directIds.includes(id) &&
-      byId.get(id)!.geom.curves.every(c => curveCovered(c, e.geom.curves, INK_EPS))) {
-      covered.add(id); aliases.get(owner)!.push(id)
+    const owner = e.directIds.find(id => byId.get(id)?.active)
+    if (!owner) continue
+    const fragments = e.sourceIds.filter(id => id !== owner && byId.get(id)?.active && !completeSources.has(id) &&
+      byId.get(id)!.geom.curves.every(c => curveCovered(c, e.geom.curves, INK_EPS)))
+    // Partial coincident ink may prove a different closed path. Fold only a
+    // complete assembled copy, rather than every fragment touching its owner.
+    if (!sameContour(contour(fragments.flatMap(id => byId.get(id)!.geom.curves)), contour(e.geom.curves), INK_EPS)) continue
+    if (!corners || !endpoints) {
+      corners = new Map(); endpoints = new Map()
+      for (const outline of index.outlines) for (const p of outline.polygon?.vertices ?? outline.geom.vertices) {
+        const key = cell(p), bucket = corners.get(key) ?? []; bucket.push(p); corners.set(key, bucket)
+      }
+      for (const s of active) if (!s.geom.arc && !s.geom.curve && !R.primitives.get(s.prim)?.nested)
+        for (const c of s.geom.curves) if (c.t === 'seg') for (const p of [c.a, c.b]) {
+          const key = cell(p), bucket = endpoints.get(key) ?? []; bucket.push({ p, id: s.id }); endpoints.set(key, bucket)
+        }
+    }
+    const removable = new Set(fragments), keep = new Set<string>()
+    for (const id of fragments) for (const c of byId.get(id)!.geom.curves) if (c.t === 'seg') for (const p of [c.a, c.b]) {
+      const critical = [...nearby(corners, p)].some(v => dist(p, v) <= INK_EPS)
+      const retained = [...nearby(endpoints, p)].some(v => byId.get(v.id)?.active &&
+        (!removable.has(v.id) || keep.has(v.id)) && dist(p, v.p) <= INK_EPS)
+      // Removing duplicate ink must not erase the only corner evidence of a
+      // different closed boundary. Its remaining edges can use the owner ink.
+      if (critical && !retained) keep.add(id)
+    }
+    for (const id of fragments) if (!keep.has(id)) {
+      covered.add(id); aliases.get(owner)!.push(...(aliases.get(id) ?? [id])); aliases.delete(id)
       const s = byId.get(id)!; s.active = false; s.reason = 'merged'; src.delete(id)
     }
   }
   if (covered.size) {
     f.active = active.filter(s => !covered.has(s.id))
-    points = cachePoints ? cachedJunctions(f.active, tol) : junctionsUncached(f.active, tol)
-    f.points = points
   }
   const settled = boundaryIndex(f)
-  for (const j of points) j.geometryIds = boundaryMembership(settled, j, tol)
+  // The same physical stroke has the same contacts, whether drawn as a whole
+  // polygon, a reversed side or several touching segments. Include crossings
+  // within one editing object and exclude artificial collinear seams.
+  const bodies: ContactBody[] = settled.strokes.map(s => ({ id: s.id, geom: { curves: [{ t: 'seg', a: s.a, b: s.b }] } }))
+  for (const s of f.active) {
+    const curves = s.geom.arc || s.geom.curve || R.primitives.get(s.prim)?.nested
+      ? s.geom.curves : s.geom.curves.filter(c => c.t !== 'seg')
+    if (curves.length) bodies.push({ id: s.id, geom: { curves } })
+  }
+  bodies.sort((a, b) => JSON.stringify(contour(a.geom.curves).bounds).localeCompare(JSON.stringify(contour(b.geom.curves).bounds)))
+  points = cachePoints ? cachedJunctions(bodies, tol) : junctionsUncached(bodies, tol)
+  const strokes = new Map(settled.strokes.map(s => [s.id, s]))
+  for (const j of points) {
+    j.geometryIds = boundaryMembership(settled, j, tol)
+    j.ids = [...new Set(j.ids.flatMap(id => {
+      const stroke = strokes.get(id)
+      return stroke ? stroke.fragments.filter(c => distToCurve(j.p, { t: 'seg', a: c.a, b: c.b }) <= tol).map(c => c.id) : [id]
+    }))]
+  }
+  f.points = points.filter(j => j.geometryIds!.length >= 2)
   return f
 }
 
-export function junctionsUncached(active: FeatureShape[], tol: number): Junction[] {
+export function junctionsUncached(active: ContactBody[], tol: number): Junction[] {
   // Junction points: intersections between curves of different shapes (the ward included).
   const bodies: { id: string; curves: Curve[] }[] = [{ id: WARD.id, curves: [WARD_CURVE] }, ...active.map(a => ({ id: a.id, curves: a.geom.curves }))]
   const clusters = new PointClusters<string>(tol === EPS ? EPS * 2 : tol)

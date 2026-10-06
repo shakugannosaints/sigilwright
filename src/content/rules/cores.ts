@@ -1,5 +1,6 @@
 import { polygonFacts } from '../../core/geometry/facts'
 import { directPolygons } from '../../core/geometry/entities'
+import { spanArms, spanSources, straightSpans } from '../../core/geometry/straight'
 import { defineRule } from '../../core/registry'
 import { EPS, TAU, angleOf, dist, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
 import type { Core, ElementId, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
@@ -28,23 +29,17 @@ polygonRule('core.tri', 'tri', 'fire', 0.1, 'start', undefined, 1)
 polygonRule('core.square', 'square', 'earth', 0.08, 'research', 'r.square', 2)
 polygonRule('core.hex', 'hex', 'water', 0.06, 'research', 'r.hex', 3)
 
-/** Spokes: three or more segments sharing one endpoint, evenly spaced in angle. */
+/** Spokes: three or more continuous segment arms meeting at one hub. */
 export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[] {
   const segs = f.active.filter(s => s.prim === 'segment')
+  const spans = straightSpans(segs)
   const hubs: V2[] = []
   const tol = Math.max(f.tol, EPS * 2)
   const endpoints = segs.flatMap(s => s.geom.vertices).sort((a, b) => a.x - b.x || a.y - b.y)
   for (const v of endpoints) if (!hubs.some(h => nearV(h, v, tol))) hubs.push(v)
   const found: { hub: V2; ids: string[]; tips: V2[] }[] = []
   const groups = hubs.map(hub => {
-    const members = segs
-      .map(s => {
-        const [a, b] = s.geom.vertices
-        if (nearV(a, hub, tol)) return { id: s.id, tip: b }
-        if (nearV(b, hub, tol)) return { id: s.id, tip: a }
-        return null
-      })
-      .filter((m): m is { id: string; tip: V2 } => !!m && dist(m.tip, hub) > tol)
+    const members = spans.flatMap(s => spanArms(s, hub, tol).map(tip => ({ ids: spanSources(s, hub, tip), tip })))
     return { hub, members }
   })
   for (const g of groups) {
@@ -59,7 +54,7 @@ export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[
       if (Math.abs(next - angs[i].a - step) > Math.max(0.01, f.tol * 1.5)) { even = false; break }
     }
     if (!even) continue
-    found.push({ hub: g.hub, ids: angs.map(m => m.id), tips: angs.map(m => m.tip) })
+    found.push({ hub: g.hub, ids: [...new Set(angs.flatMap(m => m.ids))].sort(), tips: angs.map(m => m.tip) })
   }
   return found
 }
@@ -69,12 +64,12 @@ defineRule({
   icon: 'spokes', discovery: 'research', research: 'r.segment',
   evaluate(f, ctx) {
     return findSpokes(f).map(sp => {
-      const base = 0.05 * Math.sqrt(sp.ids.length) * ctx.tune('core.spokes.base', 1)
+      const base = 0.05 * Math.sqrt(sp.tips.length) * ctx.tune('core.spokes.base', 1)
       const core: Core = {
-        id: `core:spokes:${sp.ids[0]}`, kind: 'spokes', rule: 'core.spokes', element: 'wind', base, shapeIds: sp.ids, center: sp.hub,
-        vertices: sp.tips, edges: [], circumR: Math.max(...sp.tips.map(t => dist(t, sp.hub))), sides: sp.ids.length,
+        id: `core:spokes:${sp.hub.x}:${sp.hub.y}`, kind: 'spokes', rule: 'core.spokes', element: 'wind', base, shapeIds: sp.ids, center: sp.hub,
+        vertices: sp.tips, edges: [], circumR: Math.max(...sp.tips.map(t => dist(t, sp.hub))), sides: sp.tips.length,
       }
-      return { newCore: core, highlight: sp.ids, value: base, count: sp.ids.length }
+      return { newCore: core, highlight: sp.ids, value: base, count: sp.tips.length }
     })
   },
 })

@@ -1,5 +1,6 @@
 import { polygonFacts, regularPolygonKind } from '../../core/geometry/facts'
 import { boundaryHighlights, boundaryIndex } from '../../core/geometry/entities'
+import { spanArms } from '../../core/geometry/straight'
 import { defineLeyNamed, defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, modAngle, nearV, polar, sub, type V2 } from '../../core/math/vec'
 import type { LeyModel } from '../../core/ley/ley'
@@ -113,6 +114,7 @@ const uncachedCurios = new Map<string, Detect>()
 /** These detectors read only drawn geometry, source parameters and tolerance. */
 function cachedCurio(detect: Detect, f: Features): string[] | null {
   const key = f.detectionKeys?.get(curioFacts) ?? JSON.stringify([f.tol, f.active.map(s => [s.id, s.prim, s.family, s.geom, f.src.get(s.id)?.p]),
+    [...(f.aliases ?? [])].map(([id, aliases]) => [id, aliases.map(alias => [alias, f.byId.get(alias)?.geom])]),
     f.circles.map(c => [c, f.byId.get(c.id)?.prim])])
   f.detectionKeys?.set(curioFacts, key)
   let row = curioFacts.get(key)
@@ -198,7 +200,8 @@ curio('squared', 1, f => {
   }
   return null
 }, build(d => circ(d, 0.8), d => ngon(d, 'square', 0.8, P / 4), d => circ(d, 0.8 / Math.SQRT2), d => ngon(d, 'square', 0.8 / Math.SQRT2, 0)))
-const segs = (f: Features) => of(f, 'segment').map(s => { const p = par(f, s); return { id: s.id, a: { x: p.x1, y: p.y1 }, b: { x: p.x2, y: p.y2 } } })
+const segs = (f: Features, at?: V2) => boundaryIndex(f).strokes.flatMap(s =>
+  at ? spanArms(s, at, f.tol).map(b => ({ ...s, a: at, b })) : [s])
 curio('cross', 1, f => {
   const ss = segs(f)
   for (let i = 0; i < ss.length; i++) for (let j = i + 1; j < ss.length; j++) {
@@ -220,8 +223,8 @@ curio('sun', 1, f => {
   return null
 }, build(times(8, (d, i) => add(d, 'ray', { x: 0, y: 0, a: (i * TAU) / 8 }))))
 curio('wheel', 1, f => {
-  const ss = segs(f)
   for (const c of f.circles) {
+    const ss = segs(f, c.c)
     const sp = ss.filter(s => (nearV(s.a, c.c, f.tol) && Math.abs(dist(s.b, c.c) - c.r) <= f.tol) || (nearV(s.b, c.c, f.tol) && Math.abs(dist(s.a, c.c) - c.r) <= f.tol))
     if (sp.length < 8) continue
     const ds = dirs(sp.map(s => angleOf(sub(nearV(s.a, c.c, f.tol) ? s.b : s.a, c.c))), atol(f))
@@ -292,8 +295,8 @@ curio('moon', 1, f => {
 // ── Tier II ──────────────────────────────────────────────────────
 curio('web', 2, f => {
   const ps = polys(f, 'tri', 'square', 'pent', 'hex')
-  const ss = segs(f)
   for (const a of ps) {
+    const ss = segs(f, a.c)
     const g = ps.filter(b => b.prim === a.prim && nearV(b.c, a.c, f.tol) && angleNear(b.rot, a.rot, TAU / a.n, atol(f)))
     const rs: number[] = []
     for (const b of g) if (!rs.some(r => Math.abs(r - b.R) <= f.tol * 2)) rs.push(b.R)
@@ -306,8 +309,8 @@ curio('web', 2, f => {
   return null
 }, build(times(3, (d, i) => ngon(d, 'hex', 0.3 + 0.25 * i, 0)), times(6, (d, i) => seg(d, { x: 0, y: 0 }, polar(0.8, (i * P) / 3)))))
 curio('cube', 2, f => {
-  const ss = segs(f)
   for (const h of polys(f, 'hex')) {
+    const ss = segs(f, h.c)
     const hit = new Set<number>(), ids: string[] = []
     for (const s of ss) {
       const far = nearV(s.a, h.c, f.tol) ? s.b : nearV(s.b, h.c, f.tol) ? s.a : null
@@ -379,7 +382,7 @@ curio('taiji', 4, f => {
     for (let i = 0; i < half.length; i++) for (let j = i + 1; j < half.length; j++) {
       const a = half[i], b = half[j]
       if (!nearV(sub(a.c, c.c), sub(c.c, b.c), f.tol)) continue
-      const ma = a.path[a.path.length >> 1], mb = b.path[b.path.length >> 1]
+      const ma = a.bulge, mb = b.bulge
       if (nearV(sub(ma, c.c), sub(c.c, mb), f.tol * 2)) return noWard([c.id, a.id, b.id])
     }
   }
