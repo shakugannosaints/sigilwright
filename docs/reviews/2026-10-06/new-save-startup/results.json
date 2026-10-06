@@ -1,0 +1,744 @@
+{
+  "head": "387a90cb084c47fa9b8adfe006f22bfb2004a9ea",
+  "sourceHashes": {
+    "committed": {
+      "src/core/save/background.ts": "a8567ac21f7116513ce27e3db04a55a4d38f7fe202e87230a87c75e13bbcbd01",
+      "src/core/save/indexed.ts": "e8926f180bcb8eb6dfe6651ac16fcbb6ebd808f2a118e01a7ba8910a38efbb8b",
+      "src/core/save/parts.ts": "eb1ec52e0be881f04cc6b3a1f849673a0c716673371c30d14500e49dc97c2044",
+      "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+      "src/ui/runtime.ts": "796239e721e8334f1ac1170bb9da667d90a88583f8d7c25791d198e98de80247"
+    },
+    "working": {
+      "src/core/save/background.ts": "9c2f6c6839e9f8f45b512ca6cffb67b72f77cc4e6c45b1e1fcd96486fb9cfe40",
+      "src/core/save/indexed.ts": "209c85a94c8541f3fad360cd17aec34369d3c1e61e50baa85eb6f5e92843757b",
+      "src/core/save/parts.ts": "39b5d7bafe22fe3855f4f7799a99959179230925442ead7d63d7d3610d823029",
+      "src/core/save/slots.ts": "96eadd12ccb98a28ade28f4e09acea873645ac34948bc44e53c3bee0e2d90cc3",
+      "src/ui/runtime.ts": "fac7e9836d543aae6e0ba253d425d48ce33bfd784324fd4c519b7663220bf0b5"
+    }
+  },
+  "findings": [
+    {
+      "snapshot": "committed",
+      "scenario": "new-normal-round-trip",
+      "valid": true,
+      "schema": 12,
+      "economyVersion": 11
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "new-speedrun-round-trip",
+      "valid": true,
+      "schema": 12,
+      "economyVersion": 11
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "empty-new-visitor",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "new-visitor-database-read-denied",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": [
+        "[save] SecurityError: database access is denied"
+      ]
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "empty-local-slot-prior-backend-database-denied",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": [
+        "[save] SecurityError: database access is denied"
+      ]
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "new-visitor-local-storage-read-denied",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": true
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": true
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": true
+        }
+      ],
+      "errors": [
+        "[save] load failed; original data retained SecurityError: browser storage is denied",
+        "[save] SecurityError: browser storage is denied"
+      ]
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "new-visitor-local-storage-write-denied",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": [
+        "[save] QuotaExceededError: browser storage quota"
+      ]
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "empty-active-slot-broken-inactive-journal",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": [
+        "[save] SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      ]
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "damaged-active-legacy-save",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": [
+        "[save] load failed; original data retained SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "[save] SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      ]
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "valid-idle-new-save-migration",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "create-new-normal-slot",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "reload-new-normal-slot",
+      "playable": true,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "create-new-speedrun-slot",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "snapshot": "committed",
+      "scenario": "reload-new-speedrun-slot",
+      "playable": true,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "new-normal-round-trip",
+      "valid": true,
+      "schema": 12,
+      "economyVersion": 11
+    },
+    {
+      "snapshot": "working",
+      "scenario": "new-speedrun-round-trip",
+      "valid": true,
+      "schema": 12,
+      "economyVersion": 11
+    },
+    {
+      "snapshot": "working",
+      "scenario": "empty-new-visitor",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 0
+      },
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "new-visitor-database-read-denied",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 2,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 3,
+          "exists": true,
+          "damaged": true
+        }
+      ],
+      "status": {
+        "phase": "error",
+        "lastSaved": 0,
+        "detail": "SecurityError: database access is denied"
+      },
+      "errors": [
+        "[save] SecurityError: database access is denied"
+      ]
+    },
+    {
+      "snapshot": "working",
+      "scenario": "empty-local-slot-prior-backend-database-denied",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 2,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 3,
+          "exists": true,
+          "damaged": true
+        }
+      ],
+      "status": {
+        "phase": "error",
+        "lastSaved": 0,
+        "detail": "SecurityError: database access is denied"
+      },
+      "errors": [
+        "[save] SecurityError: database access is denied"
+      ]
+    },
+    {
+      "snapshot": "working",
+      "scenario": "new-visitor-local-storage-read-denied",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 2,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 3,
+          "exists": true,
+          "damaged": true
+        }
+      ],
+      "status": {
+        "phase": "blocked",
+        "lastSaved": 0,
+        "detail": "Error: SecurityError: browser storage is denied"
+      },
+      "errors": [
+        "[save] load failed; original data retained SecurityError: browser storage is denied",
+        "[save] SecurityError: browser storage is denied",
+        "[save] SecurityError: browser storage is denied",
+        "[save] SecurityError: browser storage is denied",
+        "[save] Error: SecurityError: browser storage is denied"
+      ]
+    },
+    {
+      "snapshot": "working",
+      "scenario": "new-visitor-local-storage-write-denied",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 0
+      },
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "empty-active-slot-broken-inactive-journal",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 0
+      },
+      "errors": [
+        "[save] SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      ]
+    },
+    {
+      "snapshot": "working",
+      "scenario": "damaged-active-legacy-save",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "blocked",
+        "lastSaved": 0,
+        "detail": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      },
+      "errors": [
+        "[save] load failed; original data retained SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "[save] SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "[save] SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      ]
+    },
+    {
+      "snapshot": "working",
+      "scenario": "valid-idle-new-save-migration",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1791285337424
+      },
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "create-new-normal-slot",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 0
+      },
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "reload-new-normal-slot",
+      "playable": true,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1791285337451
+      },
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "create-new-speedrun-slot",
+      "playable": true,
+      "fresh": true,
+      "slots": [
+        {
+          "id": 1,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 0
+      },
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "reload-new-speedrun-slot",
+      "playable": true,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": false
+        },
+        {
+          "id": 2,
+          "exists": false,
+          "damaged": false
+        },
+        {
+          "id": 3,
+          "exists": false,
+          "damaged": false
+        }
+      ],
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1791285337477
+      },
+      "errors": []
+    },
+    {
+      "snapshot": "working",
+      "scenario": "temporary-database-error",
+      "playable": false,
+      "fresh": false,
+      "slots": [
+        {
+          "id": 1,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 2,
+          "exists": true,
+          "damaged": true
+        },
+        {
+          "id": 3,
+          "exists": true,
+          "damaged": true
+        }
+      ],
+      "status": {
+        "phase": "error",
+        "lastSaved": 0,
+        "detail": "SecurityError: database access is denied"
+      },
+      "errors": [
+        "[save] SecurityError: database access is denied"
+      ]
+    },
+    {
+      "snapshot": "working",
+      "scenario": "temporary-database-error-retry",
+      "retry": true,
+      "playable": true
+    }
+  ]
+}
