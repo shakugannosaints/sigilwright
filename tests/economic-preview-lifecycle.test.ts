@@ -182,3 +182,34 @@ it('does not inspect economic context or schedule preview work in hidden display
   expect(context).not.toHaveBeenCalled()
   expect(FakeWorker.instances).toHaveLength(0)
 })
+
+it('rejects a stale saved baseline after the draft removed its reference, on the same warm Worker', () => {
+  const g = new Game(), child = g.createDesign('child', { nextSeq: 1, shapes: [] })
+  const id = g.createDesign('base', { nextSeq: 2, shapes: [{ id: 's1', seq: 1, prim: 'sub', p: { did: +child.slice(1), cx: 0, cy: 0, r: .5 } }] })
+  const doc = { nextSeq: 1, shapes: [] }
+  const want = () => {
+    const context = economicVersion(g, doc, id)
+    return { key: `${context}|${id}|${JSON.stringify(doc)}`, context, doc, id, compare: true }
+  }
+  const client = new EconomicPreviewClient(g)
+  disposers.push(client.subscribe(vi.fn()))
+  const first = want(); client.request(first); vi.advanceTimersByTime(80)
+  const worker = FakeWorker.instances[0], request = worker.postMessage.mock.calls[0][0]
+  expect(request.compare).toBe(true)
+  g.saveDesign(child, { nextSeq: 2, shapes: [{ id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .6 } }] })
+  worker.emit({ seq: request.seq, economy: undefined, baseline: {} })
+  expect(client.current(first.key)).toBeUndefined()
+  const next = want(); client.request(next); vi.advanceTimersByTime(80)
+  expect(FakeWorker.instances).toHaveLength(1)
+  const replacement = worker.postMessage.mock.calls[1][0]
+  expect(replacement.snapshot).toBeDefined()
+  worker.emit({ seq: replacement.seq, economy: undefined, baseline: {} })
+  expect(client.current(next.key)?.baseline).toEqual({})
+})
+
+it('still requests the saved nested baseline when the current draft has no references', () => {
+  const g = new Game(), id = g.createDesign('base', desired(g).doc)
+  g.state.research.push('r.sub'); g.invalidate()
+  function Probe() { return createElement('output', null, String(useEconomicPreview(g, { nextSeq: 1, shapes: [] }, id, true, true).pending)) }
+  expect(renderToStaticMarkup(createElement(Probe))).toContain('true')
+})

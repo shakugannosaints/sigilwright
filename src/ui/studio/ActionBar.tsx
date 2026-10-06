@@ -19,7 +19,7 @@ import { actionKey, availableConstructs, CONSTRUCT_VARIANTS as VARIANTS, constru
 function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc; id?: string; before: SigilAnalysis }) {
   const nf = useUI(s => s.settings.numberFormat), a = useDocumentAnalysis(game, doc, id)
   if (!a) return <><div className="tip-title">{name}</div><div role="status">{t('analysis.updating')}</div></>
-  const rate = designRate(a), baseRate = designRate(before)
+  const rate = designRate(a, game), baseRate = designRate(before, game)
   return <>
     <div className="tip-title">{name}</div>
     {a.kind === 'amplifier' ? <div className="mono">{fmtMul(before.m)} → {fmtMul(a.m)}</div>

@@ -1,10 +1,15 @@
 import type { Game } from '../../core/economy/game'
 import type { SigilDoc, ElementId } from '../../core/sigil/types'
 import type { SigilEconomy } from '../../core/sigil/economy'
+import type { SubInspection } from '../../core/sigil/sub-inspection'
 import { sameDoc } from '../../core/sigil/ops'
 
 /** Strings survive worker cloning and remain separate from geometric P. */
 export interface EconomicPreview { output: Record<ElementId, string>; geometricFour: string; total: string }
+export interface EconomicDetail {
+  economy?: EconomicPreview
+  inspection?: SubInspection
+}
 export function packEconomy(e?: SigilEconomy): EconomicPreview | undefined {
   return e && { output: Object.fromEntries(Object.entries(e.output).map(([id, value]) => [id, value.toString()])) as EconomicPreview['output'],
     geometricFour: e.geometricFour.toString(), total: e.total.toString() }
@@ -12,7 +17,10 @@ export function packEconomy(e?: SigilEconomy): EconomicPreview | undefined {
 export const economicContext = (g: Game) => g.economicContextKey()
 /** Legacy callers without a target still use a whole-library version. Editor
  * jobs depend only on the current draft's reachable saved bodies. */
-export const economicVersion = (g: Game, doc?: SigilDoc) => `${economicContext(g)}|${doc ? g.referencedDesignKey(doc) : g.designsKey()}`
+export function economicVersion(g: Game, doc?: SigilDoc, baselineId?: string) {
+  const base = baselineId && g.state.designs[baselineId]
+  return `${economicContext(g)}|${doc ? g.referencedDesignKey(doc) : g.designsKey()}${base ? `|base:${base.id}:${base.rev}:${g.referencedDesignKey(base.doc)}` : ''}`
+}
 /** Saved roots share their bounded reference program; drafts need their own overlay. */
 export function savedEconomicPreview(g: Game, id: string): EconomicPreview | undefined {
   const doc = g.state.designs[id]?.doc
@@ -25,7 +33,11 @@ export function economicPreview(g: Game, doc: SigilDoc, id?: string): EconomicPr
   return saved && sameDoc(saved.doc, doc) ? savedEconomicPreview(g, id)
     : packEconomy(g.economicForDoc(doc, id))
 }
-export function economicDetail(g: Game, doc: SigilDoc, id?: string) {
+export function economicDetail(g: Game, doc: SigilDoc, id?: string, compare = false): EconomicDetail & { baseline?: EconomicDetail } {
   const result = g.inspectEconomicDoc(doc, id)
-  return { economy: packEconomy(result?.economy), inspection: result?.inspection }
+  const saved = compare && id && g.state.designs[id]
+  const changed = saved && !sameDoc(saved.doc, doc)
+  const base = changed ? g.inspectEconomicDoc(saved.doc, id) : undefined
+  return { economy: packEconomy(result?.economy), inspection: result?.inspection,
+    ...(changed ? { baseline: { economy: packEconomy(base?.economy), inspection: base?.inspection } } : {}) }
 }

@@ -3,14 +3,15 @@ import Decimal from 'break_eternity.js'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { designDelta, fmtP } from './delta'
+import { designDelta, fmtP, pctDelta, productionDelta } from './delta'
 import { statName } from '../kit/ruleText'
 import { ELEMENTS, type AnalyzeContext, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
-import { designRates } from './metrics'
+import { designRates, productionAnalysis, type ProductionAnalysis } from './metrics'
+import { sameDoc } from '../../core/sigil/ops'
 import { useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
@@ -23,7 +24,7 @@ import { designP } from '../../core/economy/game'
 import { useDocumentAnalysis } from './useDocumentAnalysis'
 import { amplifierCapacity } from '../../content/economy/nodes'
 import { useEconomicPreview } from './useEconomicPreview'
-import type { EconomicPreview } from '../sigil/economicPreview'
+import type { EconomicDetail, EconomicPreview } from '../sigil/economicPreview'
 import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
 import { SubarrayBreakdown } from './SubarrayBreakdown'
 
@@ -42,28 +43,52 @@ function lineValue(l: AnalysisLine, kind: SigilAnalysis['kind']): string {
   return ''
 }
 
-function SinceSave({ a }: { a: SigilAnalysis }) {
+function DeltaRow({ label, before, after, up, pct }: { label: string; before: string; after: string; up: boolean; pct?: string }) {
+  return <div className="an-delta-row"><span>{label}</span><span className="an-delta-values mono">
+    <span>{before} → <span className={up ? 'gold' : 'warn'}>{after}</span></span>
+    {pct && <span className={up ? 'gold' : 'warn'}>({pct})</span>}
+  </span></div>
+}
+
+function SinceSave({ a, production, detail, baseline, pending, changed }: {
+  a: SigilAnalysis; production: ProductionAnalysis; detail?: EconomicDetail; baseline?: EconomicDetail; pending: boolean; changed: boolean
+}) {
   const nf = useUI(s => s.settings.numberFormat)
   const designId = useStudio(s => s.designId)
   const trial = useStudio(s => s.trial)
   const doc = designId ? game.state.designs[designId]?.doc : undefined
-  const base = useDocumentAnalysis(game, doc, designId, !trial && a.shapesTotal > 0)
-  if (!base || a.shapesTotal === 0) return null
+  const base = useDocumentAnalysis(game, doc, designId, !trial && changed)
+  if (trial || !changed) return null
+  if (!base || pending) return <div className="an-delta"><div className="an-delta-row">
+    <span className="eyebrow">{t('studio.delta')}</span><span className="dim" role="status">{t('studio.delta.pending')}</span>
+  </div></div>
   const d = designDelta(base, a)
-  if (d.same) return null
-  const up = d.pb >= d.pa
+  const before = productionAnalysis(base, baseline), actual = productionDelta(game, before, production)
+  if (d.same && actual.same) return null
+  const generator = !actual.kindChanged && production.kind === 'generator'
+  const baseLoad = baseline?.inspection?.nodes[0].load ?? base.load, curLoad = detail?.inspection?.nodes[0].load ?? a.load
+  const rate = (v: Decimal) => `${fmt(v, nf, true)}/s`
+  const changedElements = actual.elements.filter(e => !e.same)
   return (
     <div className="an-delta">
       <div className="an-delta-row">
         <span className="eyebrow">{t('studio.delta')}</span>
         <Help title={t('studio.delta')}>{t('studio.delta.help')}</Help>
         <span className="spacer" />
-        <span className={`mono ${up ? 'gold' : 'warn'}`}>{d.pct}</span>
+        {generator && <span className={`mono ${actual.output.b.gte(actual.output.a) ? 'gold' : 'warn'}`}>{t('studio.delta.output')} {pctDelta(actual.output.a, actual.output.b, nf)}</span>}
       </div>
-      <div className="an-delta-row"><span>P</span><span className="spacer" /><span className="mono">{fmtP(d.pa, nf)} → <span className={up ? 'gold' : 'warn'}>{fmtP(d.pb, nf)}</span></span></div>
-      {Math.abs(d.la - d.lb) > 1e-9 && (
-        <div className="an-delta-row dim"><span>{t('studio.sub.qualityLoad')}</span><span className="spacer" /><span className="mono">{d.la.toFixed(2)} → {d.lb.toFixed(2)}</span></div>
-      )}
+      {actual.kindChanged ? <DeltaRow label={t('studio.delta.kind')} before={t(`studio.kind.${before.kind}`)} after={t(`studio.kind.${production.kind}`)} up={true} />
+        : generator ? <DeltaRow label={t('studio.delta.output')} before={rate(actual.output.a)} after={rate(actual.output.b)} up={actual.output.b.gte(actual.output.a)} />
+          : <>
+            <DeltaRow label={t('studio.amp.m')} before={fmtMul(actual.m.a, nf)} after={fmtMul(actual.m.b, nf)} up={actual.m.b.gte(actual.m.a)} pct={pctDelta(actual.m.a, actual.m.b, nf)} />
+            <DeltaRow label={t('studio.amp.T')} before={rate(actual.throughput.a)} after={rate(actual.throughput.b)} up={actual.throughput.b.gte(actual.throughput.a)} pct={pctDelta(actual.throughput.a, actual.throughput.b, nf)} />
+          </>}
+      <DeltaRow label={t('studio.geometry.quality')} before={fmtP(d.pa, nf)} after={fmtP(d.pb, nf)} up={d.pb >= d.pa} pct={pctDelta(d.pa, d.pb, nf)} />
+      {Math.abs(baseLoad - curLoad) > 1e-9 && <DeltaRow label={t('studio.sub.localLoad')} before={baseLoad.toFixed(2)} after={curLoad.toFixed(2)} up={curLoad <= baseLoad} />}
+      {generator && changedElements.length > 1 && <details className="an-delta-elements">
+        <summary className="dim">{t('studio.delta.elements')}</summary>
+        {changedElements.map(e => <DeltaRow key={e.id} label={t(`res.${e.id}`)} before={rate(e.a)} after={rate(e.b)} up={e.b.gte(e.a)} pct={pctDelta(e.a, e.b, nf)} />)}
+      </details>}
       {(d.added.length > 0 || d.lost.length > 0) && (
         <div className="an-delta-rules">
           {d.added.map(l => <span key={`+${l.rule}`} className="chip gold">+{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}{lineValue(l, a.kind) && ` ${lineValue(l, a.kind)}`}</span>)}
@@ -198,7 +223,9 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const trial = useStudio(s => s.trial)
   const doc = useStudio(s => s.doc), selfId = useStudio(s => s.designId)
   const epoch = useUI(s => s.studioNonce)
-  const economic = useEconomicPreview(game, doc, selfId, !trial)
+  const savedDoc = selfId ? game.state.designs[selfId]?.doc : undefined
+  const compare = useMemo(() => !!savedDoc && !sameDoc(savedDoc, doc), [savedDoc, doc])
+  const economic = useEconomicPreview(game, doc, selfId, !trial, compare)
   const previousEconomy = useRef<{ owner: typeof game; selfId?: string; epoch: number; economy: EconomicPreview; inspection?: SubInspection } | undefined>(undefined)
   useLayoutEffect(() => {
     if (economic.economy) previousEconomy.current = { owner: game, selfId, epoch, economy: economic.economy, inspection: economic.inspection }
@@ -208,12 +235,10 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const inspection = economic.inspection ?? (economic.pending && old?.owner === game && old.selfId === selfId && old.epoch === epoch ? old.inspection : undefined)
   const pending = geometryPending || economic.pending || !!economic.error
   const settlement = inspection?.nodes[0]
-  const a: SigilAnalysis & { economy?: EconomicPreview } = economy ? { ...geometry, economy,
-    kind: settlement?.kind ?? (new Decimal(economy.total).gt(0) ? 'generator' : geometry.kind),
-    m: settlement?.m ?? geometry.m, T: settlement?.T ?? geometry.T } : geometry
+  const a = productionAnalysis(geometry, { economy, inspection })
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
-  const rates = trial ? Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(a.output[e])])) as Record<typeof ELEMENTS[number], Decimal> : designRates(a)
+  const rates = trial ? Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(a.output[e])])) as Record<typeof ELEMENTS[number], Decimal> : designRates(a, game)
   const total = ELEMENTS.reduce((s, e) => s.add(rates[e]), new Decimal(0))
   const load = settlement?.load ?? a.load, capacity = settlement?.capacity ?? a.capacity, eta = settlement?.eta ?? a.eta
   const over = load > capacity
@@ -284,7 +309,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         )}
         {!trial && a.kind === 'generator' && !empty && <RateBreakdown a={a} total={total} />}
       </div>
-      <SinceSave a={geometry} />
+      <SinceSave a={geometry} production={a} detail={{ economy, inspection }} baseline={economic.baseline} pending={pending} changed={compare} />
 
       <div className="an-load">
         <div className="an-load-row">

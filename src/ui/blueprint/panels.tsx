@@ -51,7 +51,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     const design = game.state.designs[id]
     if (!design) return []
     const analysis = summaries.cache.get(id)
-    const rates = analysis?.kind === 'generator' ? designRates(analysis) : undefined
+    const rates = analysis?.kind === 'generator' ? designRates(analysis, game) : undefined
     const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
     return [{ id, design, analysis, rate, rates }]
   }), scope)

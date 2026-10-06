@@ -37,7 +37,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
   const tier = ctx.wardTier ?? game.state.ward
   const gates = gatedBonusRules(a, tier)
-  const rates = designRates(a)
+  const rates = designRates(a, game)
   const futureStars = R.stars.all().filter(s => !game.state.stars.includes(s.id) && s.mods?.some(m => stats.includes(m.stat) || conditions.includes(m.stat) || m.stat.startsWith('tune.')))
   const isRelevant = (id: string) => ['condense.mul', 'insight.mul', 'stardust.mul', 'crown.mul', 'seal.mul'].includes(id)
     ? a.kind === 'generator' && a.total > 0

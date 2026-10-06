@@ -6,16 +6,19 @@ import { EconomicPreviewClient } from './economicPreviewClient'
 import { useDisplayActive } from '../kit/DisplayActivity'
 
 /** Economic nesting runs independently of geometry/inscription highlighting. */
-export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled = true) {
+export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled = true, compare = false) {
   const visible = useDisplayActive()
-  const active = visible && enabled && g.hasResearch('r.sub') && doc.shapes.some(s => !s.guide && s.prim === 'sub')
-  const context = active ? economicVersion(g, doc) : ''
-  const key = useMemo(() => active ? `${context}|${id}|${JSON.stringify(doc)}` : '', [active, context, doc, id])
+  const base = compare && id && g.state.designs[id]?.doc
+  const nested = (d?: SigilDoc) => d?.shapes.some(s => !s.guide && s.prim === 'sub')
+  const active = visible && enabled && g.hasResearch('r.sub') && !!(nested(doc) || nested(base || undefined))
+  const context = active ? economicVersion(g, doc, compare ? id : undefined) : ''
+  const key = useMemo(() => active ? `${context}|${id}|${compare}|${JSON.stringify(doc)}` : '', [active, context, doc, id, compare])
   const client = useMemo(() => new EconomicPreviewClient(g), [g])
   useSyncExternalStore(client.subscribe, client.snapshot, client.snapshot)
-  const desired = useMemo(() => active ? { key, context, doc, id } : undefined, [active, key, context, doc, id])
+  const desired = useMemo(() => active ? { key, context, doc, id, compare } : undefined, [active, key, context, doc, id, compare])
   useEffect(() => { client.request(desired) }, [client, desired])
   const result = client.current(key)
-  return { economy: active ? result?.economy : undefined, inspection: active ? result?.inspection : undefined, pending: active && !result,
+  return { economy: active ? result?.economy : undefined, inspection: active ? result?.inspection : undefined,
+    baseline: active ? result?.baseline : undefined, pending: active && !result,
     error: active && result?.error }
 }

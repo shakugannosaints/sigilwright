@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>保存变化预览验收</title></head>
+<body><div id="root"></div><script>
+const deltaStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => deltaStorage.get(key) ?? null,
+  setItem: (key, value) => deltaStorage.set(key, value),
+  removeItem: key => deltaStorage.delete(key),
+} });
+</script><script type="module" src="./production-delta.tsx"></script></body></html>
