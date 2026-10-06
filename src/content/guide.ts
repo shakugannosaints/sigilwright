@@ -1,4 +1,5 @@
-import { defineGuideStep } from '../core/registry'
+import Decimal from 'break_eternity.js'
+import { defineGuideStep, R } from '../core/registry'
 import type { GuideCtx } from '../core/guide/types'
 import { BAL } from './economy/balance'
 
@@ -119,7 +120,10 @@ defineGuideStep({
 defineGuideStep({
   id: 'g.grow', order: next(), stage: 4, goalKey: 'guide.grow',
   done: c => c.game.canReforge() || c.game.state.life.reforges > 0,
-  progress: c => ({ cur: num(c.game.state.run.manaTotal), max: BAL.reforge.threshold }),
+  progress: c => {
+    const reforge = R.prestige.must('reforge')
+    return { cur: num(c.game.state.run.manaTotal), max: num(new Decimal(reforge.thresholdForState?.(c.game.state) ?? reforge.threshold)) }
+  },
 })
 
 defineGuideStep({
