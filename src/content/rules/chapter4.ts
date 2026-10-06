@@ -1,5 +1,5 @@
 import { defineRule } from '../../core/registry'
-import { corePolygonFacts } from '../../core/geometry/facts'
+import { coreGeometryKey, corePolygonFacts } from '../../core/geometry/facts'
 import { dist, dot, len, type V2 } from '../../core/math/vec'
 import type { Core, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
@@ -218,33 +218,47 @@ defineRule({
 
 // ---------------------------------------------------------------- golden growth
 
-/** Longest chains of same-sided polygon cores centred on a golden spiral, each ×1/φ the size of the previous. */
+/** A longest chain through every eligible core. Alternate members and separate
+ * chains share support without being counted twice within a single chain. */
 export function growthChains(f: Features): { spiral: FeatureShape; cores: Core[] }[] {
-  const spirals = f.active.filter(s => s.geom.curve?.kind === 'spiral')
+  const spirals = f.active.filter(s => s.geom.curve?.kind === 'spiral').sort((a, b) => {
+    const x = a.geom.curve!, y = b.geom.curve!
+    return x.c.x - y.c.x || x.c.y - y.c.y || x.R - y.R || x.rot - y.rot || x.n - y.n
+  })
   const out: { spiral: FeatureShape; cores: Core[] }[] = []
   const tol = Math.max(f.tol, 1e-3) * 2
   for (const sp of spirals) {
     const onIt = f.cores.flatMap(core => {
       const polygon = corePolygonFacts(core, f.tol), circle = polygon?.circum
       return polygon && circle && sp.geom.curves.some(c => c.t === 'seg' && segDist(circle.c, c.a, c.b) <= tol)
-        ? [{ core, sides: polygon.vertices.length, radius: circle.r }] : []
+        ? [{ core, sides: polygon.vertices.length, radius: circle.r, key: coreGeometryKey(core) }] : []
     })
     const bySides = new Map<number, typeof onIt>()
     for (const k of onIt) bySides.set(k.sides, [...(bySides.get(k.sides) ?? []), k])
-    for (const list of bySides.values()) {
-      const s = [...list].sort((a, b) => b.radius - a.radius)
-      // Longest chain (DP over the size-sorted list).
+    for (const [, list] of [...bySides].sort((a, b) => a[0] - b[0])) {
+      const s = [...list].sort((a, b) => b.radius - a.radius || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+      // Longest larger-prefix and smaller-suffix at each core; their sum minus
+      // one is the longest chain containing that core, even when paths branch.
       const len_ = s.map(() => 1), prev = s.map(() => -1)
+      const tail = s.map(() => 1), next = s.map(() => -1)
       for (let i = 0; i < s.length; i++) for (let j = 0; j < i; j++) {
         const r = s[j].radius / s[i].radius
         if (Math.abs(r / PHI - 1) <= C4.growthTol && len_[j] + 1 > len_[i]) { len_[i] = len_[j] + 1; prev[i] = j }
       }
-      let end = 0
-      for (let i = 1; i < s.length; i++) if (len_[i] > len_[end]) end = i
-      if (s.length && len_[end] >= 3) {
+      for (let i = s.length - 1; i >= 0; i--) for (let j = i + 1; j < s.length; j++) {
+        const r = s[i].radius / s[j].radius
+        if (Math.abs(r / PHI - 1) <= C4.growthTol && tail[j] + 1 > tail[i]) { tail[i] = tail[j] + 1; next[i] = j }
+      }
+      const seen = new Set<string>()
+      for (let at = 0; at < s.length; at++) if (len_[at] + tail[at] - 1 >= 3) {
         const chain: Core[] = []
-        for (let i = end; i >= 0; i = prev[i]) chain.push(s[i].core)
-        out.push({ spiral: sp, cores: chain.reverse() })
+        for (let i = at; i >= 0; i = prev[i]) chain.push(s[i].core)
+        chain.reverse()
+        for (let i = next[at]; i >= 0; i = next[i]) chain.push(s[i].core)
+        const signature = JSON.stringify(chain.map(k => k.id))
+        if (seen.has(signature)) continue
+        seen.add(signature)
+        out.push({ spiral: sp, cores: chain })
       }
     }
   }

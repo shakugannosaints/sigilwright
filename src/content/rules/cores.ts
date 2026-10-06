@@ -29,10 +29,10 @@ polygonRule('core.hex', 'hex', 'water', 0.06, 'research', 'r.hex', 3)
 /** Spokes: three or more segments sharing one endpoint, evenly spaced in angle. */
 export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[] {
   const segs = f.active.filter(s => s.prim === 'segment')
-  const used = new Set<string>()
   const hubs: V2[] = []
   const tol = Math.max(f.tol, EPS * 2)
-  for (const s of segs) for (const v of s.geom.vertices) if (!hubs.some(h => nearV(h, v, tol))) hubs.push(v)
+  const endpoints = segs.flatMap(s => s.geom.vertices).sort((a, b) => a.x - b.x || a.y - b.y)
+  for (const v of endpoints) if (!hubs.some(h => nearV(h, v, tol))) hubs.push(v)
   const found: { hub: V2; ids: string[]; tips: V2[] }[] = []
   const groups = hubs.map(hub => {
     const members = segs
@@ -44,9 +44,10 @@ export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[
       })
       .filter((m): m is { id: string; tip: V2 } => !!m && dist(m.tip, hub) > tol)
     return { hub, members }
-  }).sort((a, b) => b.members.length - a.members.length)
+  })
   for (const g of groups) {
-    const ms = g.members.filter(m => !used.has(m.id))
+    // Each hub proves its own geometry; an edge may support both endpoints.
+    const ms = g.members
     if (ms.length < 3) continue
     const angs = ms.map(m => ({ ...m, a: modAngle(angleOf(sub(m.tip, g.hub))) })).sort((x, y) => x.a - y.a)
     const step = TAU / angs.length
@@ -56,7 +57,6 @@ export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[
       if (Math.abs(next - angs[i].a - step) > Math.max(0.01, f.tol * 1.5)) { even = false; break }
     }
     if (!even) continue
-    for (const m of angs) used.add(m.id)
     found.push({ hub: g.hub, ids: angs.map(m => m.id), tips: angs.map(m => m.tip) })
   }
   return found

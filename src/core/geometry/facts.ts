@@ -35,6 +35,14 @@ export function corePolygonFacts(core: Core, tol = INK_EPS): PolygonFacts | unde
   return polygonFacts(boundary, tol)
 }
 
+/** Stable tie ordering for equivalent-value relations, independent of source IDs
+ * and the order in which cores or boundary vertices were supplied. */
+export function coreGeometryKey(core: Core): string {
+  const vertices = [...core.vertices].sort((a, b) => a.x - b.x || a.y - b.y)
+  return JSON.stringify([core.center.x, core.center.y, vertices.map(v => [v.x, v.y]),
+    core.element, core.kind, core.rule])
+}
+
 /** A genuine incircle is inside a closed polygon and tangent to every boundary edge. */
 export function isPolygonIncircle(polygon: PolygonFacts, circle: Pick<CircleF, 'c' | 'r'>, tol: number): boolean {
   if (!inConvexPolygon(circle.c, polygon.vertices, tol)) return false
