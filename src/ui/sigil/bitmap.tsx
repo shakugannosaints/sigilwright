@@ -126,6 +126,10 @@ async function raster(markup: string, size: number, colors: Map<string, string>,
   return job
 }
 
+/** Explicit output resolution for an on-demand artwork, independent of device DPR. */
+export const rasterSvg = (markup: string, pixels: number, colors: Map<string, string>, signal?: AbortSignal) =>
+  raster(markup, pixels, colors, pixels, pixels, signal)
+
 /** Embed each PNG once even when a layer has hundreds of identical instances. */
 export function BitmapContents({ layers }: { layers: { n: NestedUse; bitmap: Bitmap }[] }) {
   const prefix = `bmp${useId().replace(/[^a-zA-Z0-9]/g, '')}`
@@ -145,9 +149,9 @@ export function BitmapContents({ layers }: { layers: { n: NestedUse; bitmap: Bit
  * Scale-sensitive keys and padding keep even subpixel non-scaling strokes.
  */
 export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>, colors: Map<string, string>, options: {
-  ppu: number; stroke?: number; opacity?: number; version?: string; signal?: AbortSignal
+  ppu: number; stroke?: number; opacity?: number; version?: string; signal?: AbortSignal; scalingStroke?: boolean
 }): Promise<{ n: NestedUse; bitmap: Bitmap }[]> {
-  const { stroke = 1, opacity = 0.5, version = '', signal } = options
+  const { stroke = 1, opacity = 0.5, version = '', signal, scalingStroke = false } = options
   const byKey = new Map(plan.definitions.map(d => [d.key, d]))
   const memo = new Map<string, Promise<Bitmap>>()
   const nested = (key: string, ppu: number): Promise<Bitmap> => {
@@ -157,7 +161,7 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
     // of instance scales. Strokes differ by at most one eighth of an octave.
     ppu = 2 ** (Math.ceil(Math.log2(Math.max(0.5, Math.min(4096, ppu))) * 8) / 8)
     const d = byKey.get(key)!
-    const cacheKey = JSON.stringify(['nested', A.version, bitmapIdentity(d.doc), key, ppu, stroke, opacity, version, [...colors]])
+    const cacheKey = JSON.stringify(['nested', A.version, bitmapIdentity(d.doc), key, ppu, stroke, opacity, scalingStroke ? options.ppu : 0, version, [...colors]])
     const ready = pool.get(cacheKey)
     if (ready) return Promise.resolve(ready)
     const hit = memo.get(cacheKey)
@@ -183,7 +187,7 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
         <svg xmlns="http://www.w3.org/2000/svg" width={displaySize} height={displaySize} viewBox={`${-span} ${-span} ${2 * span} ${2 * span}`}>
           <g transform="scale(1,-1)" fill="none" strokeLinecap="round" strokeLinejoin="round">
             {paths.map(p => <FadedPath key={p.id} curves={p.g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
-              strokeWidth={stroke * A.nestedStroke} vectorEffect="non-scaling-stroke" />)}
+              strokeWidth={stroke * A.nestedStroke / (scalingStroke ? options.ppu : 1)} vectorEffect={scalingStroke ? undefined : 'non-scaling-stroke'} />)}
             <BitmapContents layers={children.map(({ n, b }) => ({ n, bitmap: b }))} />
           </g>
         </svg>,
@@ -216,7 +220,7 @@ export async function nestedLayerBitmap(plan: ReturnType<typeof buildNestedDrawi
 
 export async function thumbBitmap(props: SigilThumbProps, lookup: (id: string) => SigilDoc | undefined, colors: Map<string, string>, signal?: AbortSignal, version = ''): Promise<Bitmap> {
   const { doc, size = 64, stroke = 1, ward = true, inscription = true } = props
-  const vr = ward && inscription && doc.ins?.text ? INS_VIEW_R : 1.12
+  const vr = props.frame?.radius ?? (ward && inscription && doc.ins?.text ? INS_VIEW_R : 1.12)
   const layers = await nestedBitmaps(buildNestedDrawing(doc.shapes, lookup), colors, { ppu: size / (2 * vr), stroke, signal, version })
   check(signal)
   const markup = renderToStaticMarkup(<SigilVector {...props} className={undefined} nestedContent={<BitmapContents layers={layers} />} />)

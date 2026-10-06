@@ -244,10 +244,12 @@ export interface SigilThumbProps {
   inscription?: boolean
   /** Internal raster composition: cached children in place of live SVG uses. */
   nestedContent?: ReactNode
+  /** Exhibition framing: leave room for the drawing beyond the ward. */
+  frame?: { radius: number; rayFade: RayFade }
 }
 
 /** Vector renderer, also retained for tracing ceremonies and DOM-free exports. */
-export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent }: SigilThumbProps) {
+export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame }: SigilThumbProps) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
     const m = new Map<string, { id: string; active: boolean }>()
@@ -260,15 +262,15 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
   }).filter(Boolean) as { id: string; curves: Curve[]; guide: boolean }[], [doc])
   const cores = analysis?.cores ?? []
   const ins = inscription && ward && doc.ins?.text ? doc.ins : undefined
-  const vr = ins ? INS_VIEW_R : 1.12
+  const vr = frame?.radius ?? (ins ? INS_VIEW_R : 1.12)
   // Thumbnails clip just outside the ward, so rays dissolve inside the frame.
-  const fade: RayFade = { from: ins ? 1.05 : 0.9, span: vr - 0.04 - (ins ? 1.05 : 0.9) }
+  const fade: RayFade = frame?.rayFade ?? { from: ins ? 1.05 : 0.9, span: vr - 0.04 - (ins ? 1.05 : 0.9) }
   return (
     <svg className={className} width={size} height={size} viewBox={`${-vr} ${-vr} ${2 * vr} ${2 * vr}`} aria-hidden>
       <defs>
         <clipPath id={clipId}><circle cx="0" cy="0" r={vr - 0.02} /></clipPath>
       </defs>
-      <g transform="scale(1,-1)" clipPath={`url(#${clipId})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <g transform="scale(1,-1)" clipPath={frame ? undefined : `url(#${clipId})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
         {cores.map(c => c.core.kind === 'polygon' && (
           <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={0.07} stroke="none" />
         ))}
@@ -279,7 +281,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
           // pathLength dashes need user-space widths, so drawing drops non-scaling strokes.
           if (draw) return (
             <FadedPath key={p.id} curves={p.curves} fade={fade} pathLength={1} className="draw-in" stroke={p.guide ? 'var(--ley)' : A.ink} strokeOpacity={p.guide ? A.thumbGuideOpacity : active ? A.thumbActiveOpacity : A.thumbInactiveOpacity}
-              strokeWidth={(stroke * 2.24) / size} style={{ animationDelay: `${i * draw.step}ms` }} />
+              strokeWidth={(stroke * 2 * vr) / size} style={{ animationDelay: `${i * draw.step}ms` }} />
           )
           return (
             <FadedPath key={p.id} curves={p.curves} fade={fade} stroke={p.guide ? 'var(--ley)' : A.ink} strokeOpacity={p.guide ? A.thumbGuideOpacity : active ? A.thumbActiveOpacity : A.thumbInactiveOpacity}
@@ -311,7 +313,7 @@ function CachedThumb(props: SigilThumbProps) {
   const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? props.drawingVersion ?? designVersion() : ''
   const css = getComputedStyle(document.documentElement)
   const colors = new Map(THUMB_COLORS.map(k => [k, css.getPropertyValue(k).trim()]))
-  const key = JSON.stringify(['thumb', A.version, bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, [...colors.values()]])
+  const key = JSON.stringify(['thumb', A.version, bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, props.frame, [...colors.values()]])
   const hit = cachedBitmap(key)
   const [loaded, setLoaded] = useState<{ key: string; href: string }>()
   // A failed / cancelled raster keeps this finite immediate drawing. It never

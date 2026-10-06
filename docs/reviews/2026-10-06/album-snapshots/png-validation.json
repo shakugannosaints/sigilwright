@@ -1,0 +1,32 @@
+[
+  {
+    "file": "ray-snapshot.png",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 371204,
+    "chunks": 94,
+    "crc": "passed",
+    "decodedBytes": 16779264,
+    "sha256": "c4068a98ba1ba39e2b76c0b687f34b44e6bf2f10f17ca3799c9a0d7c1a2c5691"
+  },
+  {
+    "file": "nested-snapshot.png",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 3990124,
+    "chunks": 975,
+    "crc": "passed",
+    "decodedBytes": 16779264,
+    "sha256": "1f06066c9cf891a75002e4c0ba1e25e61272bce64d8c7f7e2fda949a4bb4e59b"
+  },
+  {
+    "file": "inscription-snapshot.png",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 432252,
+    "chunks": 109,
+    "crc": "passed",
+    "decodedBytes": 16779264,
+    "sha256": "77a91033af3cf41f319c96d10f42773fe4de58e4bd7ba65a241556ef62dec776"
+  }
+]

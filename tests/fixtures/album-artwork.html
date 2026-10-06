@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>图录高清快照验收</title></head>
+<body><div id="root"></div>
+<script>
+const storage = new Map();
+let writes = 0;
+document.documentElement.dataset.memoryWrites = '0';
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => storage.get(key) ?? null,
+  setItem: (key, value) => { storage.set(key, value); document.documentElement.dataset.memoryWrites = String(++writes); },
+  removeItem: key => storage.delete(key),
+} });
+const NativeWorker = window.Worker;
+let live = 0, maxLive = 0, created = 0;
+window.Worker = class extends NativeWorker {
+  constructor(url, options) {
+    super(url, options);
+    this.tracked = String(url).includes('/nested.worker.ts');
+    if (this.tracked) { created++; live++; maxLive = Math.max(maxLive, live); }
+    this.publish();
+  }
+  publish() {
+    document.documentElement.dataset.artWorkers = JSON.stringify({ live, maxLive, created });
+  }
+  terminate() {
+    if (this.tracked) { live--; this.tracked = false; this.publish(); }
+    super.terminate();
+  }
+};
+if (new URLSearchParams(location.search).has('fallback-bitmap')) Object.defineProperty(window, 'OffscreenCanvas', { value: undefined, configurable: true });
+</script><script type="module" src="./album-artwork.tsx"></script></body></html>

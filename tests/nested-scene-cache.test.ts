@@ -140,6 +140,16 @@ async function mockPainter() {
 }
 
 describe('resident scene worker drawing', () => {
+  it('scales only exhibition strokes while preserving editor screen-space widths', async () => {
+    const worker = await mockPainter(), d = 'M0 0L1 1'
+    const p = plan({ ...path(d), width: 2 }, { ...path(d), width: 2, scalingStroke: true })
+    p.roots[0].r = .1
+    await worker.render(1, 1, p)
+    expect(worker.strokes[0].width).toBeCloseTo(2 / (view.ppu * .1))
+    expect(worker.strokes[1].width).toBeCloseTo(2 / view.ppu)
+    expect(worker.strokes[0].width / worker.strokes[1].width).toBeCloseTo(10)
+  })
+
   it('shares path compilation while keeping duplicate strokes and their individual styling', async () => {
     const worker = await mockPainter(), d = 'M0 0L1 1'
     const p = plan({ ...path(d), ink: '#123456', opacity: .2, width: 2 }, { ...path(d), fill: '#abcdef', opacity: .8 })

@@ -3,3 +3,23 @@
 .al-picker-controls .field { min-width: 0; width: 100%; }
 .al-picker-count { padding: 0 12px 6px; }
 .al-picker-pages { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; font-size: 11px; }
+
+.al-art { position: relative; display: block; width: 100%; height: 100%; min-height: 0; }
+.al-art img, .al-art > svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.al-art-error { position: absolute; inset: auto 8px 8px; color: var(--text-2); font-size: 11px; }
+.al-thumb > .al-art { flex: 1; }
+.al-slot.work { gap: 4px; }
+.al-work-head { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-left: 20px; }
+.al-work-head .al-task-name { padding-top: 0; }
+.al-detail .al-art-open { width: 240px; height: 240px; flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.al-art-open:focus-visible { outline: 1px solid var(--ley); outline-offset: 4px; }
+.al-snapshot-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.al-art-overlay { position: fixed; inset: 0; z-index: 800; background: rgba(5, 7, 14, .82); }
+.al-art-dialog { position: fixed; inset: 0; width: fit-content; height: fit-content; margin: auto; padding: 0; color: var(--text-0); background: var(--bg-0); max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
+.al-art-dialog[open] { display: block; }
+.al-art-dialog::backdrop { background: transparent; }
+.al-art-dialog .modal-head { max-width: 720px; }
+.al-art-dialog .modal-title { min-width: 0; overflow-wrap: anywhere; }
+.al-art-dialog .modal-head .icon { width: 44px; height: 44px; flex: none; }
+.al-art-large { width: min(720px, calc(100vw - 56px), calc(100vh - 184px)); width: min(720px, calc(100vw - 56px), calc(100dvh - 184px)); aspect-ratio: 1; margin: 12px auto 0; }
+.al-art-dialog .al-snapshot-actions { padding: 10px 18px 18px; }

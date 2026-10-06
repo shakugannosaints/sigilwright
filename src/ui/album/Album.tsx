@@ -1,6 +1,6 @@
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
@@ -13,6 +13,8 @@ import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
+import { AlbumArtworkDialog, AlbumArtworkImage, AlbumSnapshotButton } from './AlbumArtwork'
+import { albumArtwork } from './artwork'
 import './album.css'
 
 const ruleName = (id: string) => t(R.rules.get(id)?.nameKey ?? id)
@@ -39,6 +41,8 @@ export function Album() {
   const [pick, setPick] = useState<string | null>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [rite, setRite] = useState<string | null>(null)
+  const [artwork, setArtwork] = useState<string | null>(null)
+  const drawingVersion = game.designsKey()
   const [nameFilter, setNameFilter] = useState('')
   const [order, setOrder] = useState<'saved' | 'quality'>('saved')
   const [page, setPage] = useState(0)
@@ -83,9 +87,11 @@ export function Album() {
   }
 
   const riteEntry = album.find(e => e.id === rite)
+  const artworkEntry = album.find(e => e.id === artwork)
   return (
     <div className="al-view">
       {riteEntry && <AlbumRite e={riteEntry} n={(riteEntry.slot ?? album.indexOf(riteEntry)) + 1} onClose={() => setRite(null)} />}
+      {artworkEntry && <AlbumArtworkDialog key={artworkEntry.id} entry={artworkEntry} version={drawingVersion} onClose={() => setArtwork(null)} />}
       <div className="al-grid">
         {Array.from({ length: slots }, (_, i) => {
           const e = albumSlot(album, i)
@@ -109,9 +115,9 @@ export function Album() {
           return (
             <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => { setSlot(i); setOpen(open === e.id ? null : e.id) }}>
               <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
-              <span className="al-task-name">{taskName(i)}</span>
-              <span className="chip">{t(`album.stage.${e.stage ?? 3}`)}</span>
-              <div className="al-thumb"><SigilThumb doc={e.doc} size={120} /></div>
+              <div className="al-work-head"><span className="al-task-name">{taskName(i)}</span>
+                <span className="chip">{t(`album.stage.${e.stage ?? 3}`)}</span></div>
+              <div className="al-thumb" aria-hidden><AlbumArtworkImage doc={e.doc} version={drawingVersion} name={e.name} /></div>
               <span className="al-name serif">{e.name}</span>
               <span className="al-p mono">P {fmt(e.P)}</span>
             </button>
@@ -148,7 +154,11 @@ export function Album() {
         </div>
         {opened ? (
           <div className="al-detail">
-            <div className="al-detail-thumb"><SigilThumb doc={opened.doc} size={200} /></div>
+            <button className="al-detail-thumb al-art-open" aria-label={t('album.snapshot.view')} onClick={() => setArtwork(opened.id)}>
+              <AlbumArtworkImage doc={opened.doc} version={drawingVersion} name={opened.name} />
+            </button>
+            <button className="btn sm ghost" onClick={() => setArtwork(opened.id)}>{t('album.snapshot.view')}</button>
+            <AlbumSnapshotButton key={opened.id} entry={opened} version={drawingVersion} />
             <div className="al-detail-name serif">{opened.name}</div>
             <div className="an-sub mono">P {fmt(opened.P)} · {t('album.at', { t: fmtDuration(opened.at * 1000) })}</div>
             <div className="al-label">{t('album.sig')}</div>
@@ -250,13 +260,15 @@ export function Album() {
 function AlbumRite({ e, n, onClose }: { e: import('../../core/economy/types').AlbumEntry; n: number; onClose: () => void }) {
   const reduce = useUI(s => s.settings.reduceMotion)
   const nf = useUI(s => s.settings.numberFormat)
+  const version = game.designsKey()
+  const frame = useMemo(() => albumArtwork(e.doc, id => game.state.designs[id]?.doc).frame, [e.doc, version])
   const strokes = e.doc.shapes.length
   const step = Math.min(180, 2400 / Math.max(1, strokes))
   const plateAt = reduce ? 0 : Math.round(strokes * step + 700)
   return (
     <div className="al-rite" role="dialog" aria-label={e.name} onClick={onClose}>
       <div className="al-rite-work">
-        <SigilThumb doc={e.doc} size={300} stroke={1.3} draw={reduce ? undefined : { step }} />
+        <SigilThumb doc={e.doc} size={300} stroke={1.3} frame={frame} draw={reduce ? undefined : { step }} />
       </div>
       <div className="al-rite-plate" style={{ animationDelay: `${plateAt}ms` }}>
         <div className="al-rite-name serif">{e.name}</div>

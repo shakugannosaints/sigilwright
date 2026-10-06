@@ -1,5 +1,7 @@
 # 技术交接
 
+- 图录展示与 PNG 保存使用 `ui/album/artwork.tsx` 的纯绘图 DAG，不调用解算、不写存档或重新认证作品。取景包含有限几何、铭文、子阵边界与射线的完整渐隐；射线沿用工坊的 `from=1.1/span=.55`，去掉图录的圆形裁切。展示按实际容器／DPR 生成 128～1024 像素图，高清保存则从曲线重新绘制 1792 像素画面，合成 2048×2048 的深蓝金线作品卡。图录子阵显式使用 `PaintPath.scalingStroke`，编辑器仍保留固定屏幕线宽。全图录共用一个串行、可取消、空闲释放的绘图 Worker，并沿用有字节预算的图片池；PNG 编码走异步 `toBlob`。根快照及子阵引用继续遵循现有数据规则，保存图片时同步捕获当前可达 DAG，避免异步途中混用修订。回归入口为 `tests/fixtures/album-artwork.html`；加入 `?fallback-dialog&fallback-bitmap` 可检查兼容分支。验收与示例见 [高清快照](reviews/2026-10-06/album-snapshots/README.md)。
+
 - 经济 v10／schema 12 恢复 II～VI 的 20 项精研（各章 5／5／5／3／2 项）。它们是可选的有限等级投资，不加入章节或作品通关条件；重复课程与作品研修仍退役。删除随掌握自动补满的运行时奖励，旧档已获奖励迁为满级研究；未获得自动奖励的部分付费等级按原值保留，未发现阵律与未进入章节不补满。`Game.researchN` 一次结算完整累计账单，再逐级登记研究效果和事件，避免恰好备齐总费用却少买最后一级。费用仍使用原 `BAL.deepen`／`BAL.ch5.deepen`／`BAL.ch6.deepen` 及现行费用曲线。v9 校准是历史对照，恢复精研后的新档节奏尚未重新校准；购买与旧档核验见 [精研恢复](reviews/2026-10-06/deepening-restoration/README.md)。
 
 - 第六章研究页工程统计与 `activeGoal`／队列清理只用 `goalComplete` 读取已获权益，禁止为判断完成而调用包含作品几何与筹资预测的 `goalStatus`。工程与队列折叠时不挂载内部内容；作品工程的研究页只显示材料和完成状态，实际作品匹配仍在图录或展开队列时校验。`albumCheck` 对已保存图使用 `analysisFor` 的修订／上下文／子阵依赖缓存，不缓存支付能力、作品冲突或认可结果。回归见 `tests/research-performance.test.tsx` 和 `tests/fixtures/research-performance.html`。

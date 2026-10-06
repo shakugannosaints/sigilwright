@@ -103,7 +103,7 @@ async function render({ request: job, scene }: Job) {
           const ink = path.ink ?? job.ink
           ctx.strokeStyle = ink
           ctx.globalAlpha = path.opacity ?? job.opacity * A.nestedDepthOpacity ** d.depth
-          ctx.lineWidth = (path.width ?? job.stroke * A.nestedStroke) / (job.view.ppu * Math.hypot(t.a, t.b))
+          ctx.lineWidth = (path.width ?? job.stroke * A.nestedStroke) / (job.view.ppu * (path.scalingStroke ? 1 : Math.hypot(t.a, t.b)))
           ctx.setLineDash((path.dash ?? []).map(x => x / (job.view.ppu * Math.hypot(t.a, t.b))))
           if (path.fade) {
             const g = ctx.createRadialGradient(0, 0, path.fade.from, 0, 0, path.fade.to)

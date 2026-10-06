@@ -1,0 +1,42 @@
+{
+  "state": {
+    "unchanged": true,
+    "changes": [],
+    "writesUnchanged": true,
+    "workers": "{\"live\":0,\"maxLive\":1,\"created\":2}",
+    "drawings": [
+      {
+        "pixels": "128",
+        "status": "ready"
+      },
+      {
+        "pixels": "128",
+        "status": "ready"
+      },
+      {
+        "pixels": "128",
+        "status": "ready"
+      },
+      {
+        "pixels": "256",
+        "status": "ready"
+      }
+    ]
+  },
+  "downloads": {
+    "filename": "Sigilwright-三重星环.png",
+    "type": "image/png",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 3990124
+  },
+  "cancelledDownloadCount": 0,
+  "fallback": {
+    "nativeDialog": false,
+    "bitmap": true,
+    "tabTrap": true,
+    "escape": true,
+    "focusReturned": true
+  },
+  "mobileContainerWidth": 390
+}
