@@ -1,0 +1,13 @@
+{
+  "source": "7a32af8e4f21a7eef3abe5a0ce91c76ffde65343",
+  "economyVersion": 10,
+  "checkpoints": 18,
+  "configurations": 54,
+  "coalitions": 6912,
+  "independentMaxRelativeError": 9.814371537685481e-14,
+  "shapleyMaxReconstructionError": 5.684341886080802e-14,
+  "resourceAndClockGuards": true,
+  "statLedgerReconstruction": true,
+  "historicalManaIntegration": true,
+  "report": "docs\\reviews\\2026-10-06\\economy-contribution\\README.md"
+}
