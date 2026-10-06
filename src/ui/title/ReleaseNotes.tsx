@@ -7,14 +7,16 @@ import { RELEASE_103 } from './release103'
 import { RELEASE_104 } from './release104'
 import { RELEASE_110 } from './release110'
 import { RELEASE_111 } from './release111'
+import { RELEASE_112 } from './release112'
 import './releaseNotes.css'
 
 // Latest first. Add future announcements here and keep the historical copy.
-const releases = [RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
+const releases = [RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
 
 export function ReleaseNotes() {
   const [page, setPage] = useState(0)
   const release = releases[page]
+  const noticeTitle = 'noticeTitle' in release ? release.noticeTitle : '提前发布说明'
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle')
   const copyGroup = async () => {
     try {
@@ -29,7 +31,7 @@ export function ReleaseNotes() {
       <div className="release-kicker"><span>更新公告</span><time dateTime={release.date.replaceAll('.', '-')} className="mono">{release.date}</time></div>
       <h2 className="serif" id="release-title" aria-live="polite">{release.title}</h2>
       <p><GlossaryText>{release.intro}</GlossaryText></p>
-      {'notice' in release && <div className="release-notice" role="note" aria-label="提前发布说明"><strong>提前发布说明</strong><p>{release.notice}</p></div>}
+      {'notice' in release && <div className="release-notice" role="note" aria-label={noticeTitle}><strong>{noticeTitle}</strong><p>{release.notice}</p></div>}
       {'researchNotice' in release && <div className="release-notice" role="note" aria-label="重复研究说明"><strong>重复研究说明</strong><p>{release.researchNotice}</p></div>}
       {'saveWarning' in release && <div className="release-notice" role="note" aria-label="旧存档与阵图备份提醒"><strong>旧存档与阵图备份提醒</strong><p>{release.saveWarning}</p></div>}
       <div className="release-tags" aria-label="更新重点">{release.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
