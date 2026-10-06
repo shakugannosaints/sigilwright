@@ -2,11 +2,55 @@ import { R } from '../registry'
 import { cross, dist, dot, len, sub, type V2 } from '../math/vec'
 import type { Curve, FeatureShape } from '../sigil/types'
 import { INK_EPS } from './contour'
+import { distToCurve } from './intersect'
 
 export interface StraightSpan {
   a: V2
   b: V2
   fragments: { id: string; a: V2; b: V2 }[]
+}
+
+export interface StraightContact {
+  a: V2
+  b: V2
+  ids: string[]
+}
+
+/** Independent supporting lines at a point, with the outlines using each line.
+ * Splits, reversed edges and shared ink cannot supply additional lines. */
+export function straightContacts(p: V2, outlines: readonly { id: string; geom: { curves: readonly Curve[] } }[], tol: number): StraightContact[] {
+  const contacts: StraightContact[] = []
+  for (const outline of outlines) for (const edge of outline.geom.curves) {
+    if (edge.t !== 'seg' || dist(edge.a, edge.b) <= INK_EPS || distToCurve(p, edge) > tol) continue
+    const old = contacts.find(line => {
+      const delta = sub(line.b, line.a), size = len(delta)
+      return Math.abs(cross(sub(edge.a, line.a), delta)) <= INK_EPS * size &&
+        Math.abs(cross(sub(edge.b, line.a), delta)) <= INK_EPS * size
+    })
+    if (old) { if (!old.ids.includes(outline.id)) old.ids.push(outline.id) }
+    else contacts.push({ a: edge.a, b: edge.b, ids: [outline.id] })
+  }
+  return contacts
+}
+
+/** Require different lines to be supplied by different outlines. Merely counting
+ * owners also admits two lines owned by one polygon and a shared third line. */
+export function independentSupports(contacts: readonly Pick<StraightContact, 'ids'>[], count: number): boolean {
+  if (contacts.length < count) return false
+  const assigned = new Map<string, number>()
+  const assign = (line: number, seen: Set<string>): boolean => {
+    for (const id of contacts[line].ids) {
+      if (seen.has(id)) continue
+      seen.add(id)
+      const old = assigned.get(id)
+      if (old === undefined || assign(old, seen)) { assigned.set(id, line); return true }
+    }
+    return false
+  }
+  for (let line = 0; line < contacts.length; line++) {
+    if (assign(line, new Set()) && assigned.size >= count) return true
+  }
+  return false
 }
 
 /** The union of actual collinear ink. A source endpoint is not a geometric gap. */

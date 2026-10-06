@@ -14,6 +14,8 @@
 
 具名阵与拾遗采用进度锁与实际构图验收：达到所属章节和对应研究要求后，直接、拼接及混合绘制都可发现。提前构图不记录发现、不消耗首次奖励，达标后打开原阵图即可接受；保留旧档已有发现。谜面、奖励与工坊提示共用进度门槛，几何缓存保持独立。拾遗升级保底仍检查升级开放条件，黄金数列样例仍符合实际精度下限。补充验收见 docs/reviews/2026-10-07/named-early-discovery/README.md。
 
+本次同版本修正共享边造成的三线共点误判，验证不同直线与不同三角轮廓的独立来源；室利耶陀罗只统计同轴构图内部的有效共点，明点加成使用同一计数。参考图与结业构图已更换为 21 处有效共点的九三角示例，18 处门槛保留。参考构图集中于 src/content/testing/yantra.ts，源码同步包包含其完整运行依赖。受误判影响的结构收益按新规则重新计算，旧档已有发现与已认证毕业记录保留。完整验收见 docs/reviews/2026-10-07/yantra-false-positive/README.md。
+
 导出源码时使用 `git -c core.autocrlf=false archive` 从当前已提交版本生成，包名记录版本号与短提交号，并另附 SHA-256 校验文件。逐文件核验归档内容与该提交的 Git blob 一致，避免 Windows 换行转换改变交付内容。不包含 .git、node_modules 和 dist。
 
 分享构建脚本 scripts/manus-game-sharing/build.mjs 使用 https://sigilwright.manus.game 生成分享元数据；pnpm build 只生成本地产物，不执行部署。

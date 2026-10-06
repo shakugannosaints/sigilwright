@@ -1,6 +1,6 @@
 import { addShape } from '../../core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
-import legacy from './albumPresets.json'
+import { yantraDoc } from './yantra'
 
 const PI = Math.PI
 const circle = (d: SigilDoc, cx: number, cy: number, r: number) => addShape(d, 'circle', { cx, cy, r }).doc
@@ -57,9 +57,7 @@ export function graduationSamples(child: number): { slot: number; name: string; 
     }
   }
   concur = dressTriangles(concur)
-  const yantraBase = JSON.parse(JSON.stringify(legacy.works[0].doc)) as SigilDoc
-  yantraBase.shapes = yantraBase.shapes.filter(s => s.prim === 'itri')
-  let yantra = dressTriangles(yantraBase)
+  let yantra = dressTriangles(yantraDoc())
   yantra = addShape(yantra, 'sub', { did: child, cx: 0, cy: -0.12, r: 0.18, rot: 0 }).doc
   return [
     { slot: 0, name: '内切六芒阵', doc: graduationHex() },

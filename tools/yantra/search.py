@@ -2,8 +2,10 @@
 Each triangle: base y B, apex y A, half-width W (axis x = 0). Construction: each new triangle's base
 passes through an existing crossing, its left edge through two existing crossings (mirror gives the right)."""
 import itertools, json, math, random, sys
+from pathlib import Path
 
-TOL = 2e-3
+TOL = 1e-6
+POINT_SPACING = 4e-3  # Keep separate witnesses distinct at the game's 0.001 relation tolerance.
 
 def edges(t):
     B, A, W = t
@@ -37,12 +39,34 @@ def crossings(tris):
     return pts
 
 def triples(tris):
-    """Distinct points where edges of >= 3 distinct triangles meet."""
+    """Three different lines supplied by three different triangles; shared bases
+    and coincident sides are one line, irrespective of the number of owners."""
     out = []
     for p in crossings(tris):
-        who = {i for i, t in enumerate(tris) for e in edges(t) if on_seg(p, e)}
-        if len(who) >= 3 and not any(math.hypot(p[0]-q[0], p[1]-q[1]) < 4*TOL for q in out):
-            out.append(p)
+        if any(math.hypot(p[0]-q[0], p[1]-q[1]) < POINT_SPACING for q in out): continue
+        lines = []
+        for i, t in enumerate(tris):
+            for e in edges(t):
+                if not on_seg(p, e): continue
+                a, b = e
+                for old, owners in lines:
+                    u, v = old
+                    dx, dy = v[0]-u[0], v[1]-u[1]
+                    if all(abs((q[0]-u[0])*dy-(q[1]-u[1])*dx) <= 1e-7*math.hypot(dx,dy) for q in e):
+                        owners.add(i); break
+                else: lines.append((e, {i}))
+        if len(lines) < 3: continue
+        assigned = {}
+        def assign(line, seen):
+            for owner in lines[line][1]:
+                if owner in seen: continue
+                seen.add(owner)
+                if owner not in assigned or assign(assigned[owner], seen):
+                    assigned[owner] = line; return True
+            return False
+        for line in range(len(lines)):
+            if assign(line, set()) and len(assigned) >= 3:
+                out.append(p); break
     return out
 
 def fit_tri(base_pt, p1, p2, up):
@@ -55,6 +79,8 @@ def fit_tri(base_pt, p1, p2, up):
     if abs(k) < 1e-6: return None
     W = (A - B)/k                  # at y = B: x = -W  → B = A + k(-W)
     if W <= 0.05 or W > 1: return None
+    # Keep reference constructions above the initial drawing precision (0.12).
+    if max(abs(A - B), W) < 0.14: return None
     if up and A <= B: return None
     if not up and A >= B: return None
     # inside the unit circle
@@ -84,7 +110,7 @@ def search(seed, tries=4000):
                 bp, q1, q2 = rnd.sample(C, 3)
                 t = fit_tri(bp, q1, q2, up)
                 if t: cand.append(t)
-            cand = [t for t in cand if all(max(abs(t[0]-o[0]), abs(t[1]-o[1]), abs(t[2]-o[2])) > 0.03 for o in tris)]
+            cand = list(dict.fromkeys(t for t in cand if all(max(abs(t[0]-o[0]), abs(t[1]-o[1]), abs(t[2]-o[2])) > 0.03 for o in tris)))
             if not cand: ok = False; break
             scored = [(len(triples(tris + [t])), rnd.random(), t) for t in cand]
             scored.sort(reverse=True)
@@ -97,6 +123,11 @@ def search(seed, tries=4000):
 
 if __name__ == '__main__':
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    n, tris, ups = search(seed, int(sys.argv[2]) if len(sys.argv) > 2 else 600)
-    print(n)
-    json.dump({'n': n, 'tris': tris, 'ups': ups}, open(f'/tmp/yantra_{seed}.json', 'w'))
+    result = search(seed, int(sys.argv[2]) if len(sys.argv) > 2 else 600)
+    if result is None: raise SystemExit('No valid nine-triangle construction found.')
+    n, tris, ups = result
+    data = {'n': n, 'tris': tris, 'ups': ups}
+    if len(sys.argv) > 3:
+        Path(sys.argv[3]).write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+        print(n)
+    else: print(json.dumps(data, indent=2))

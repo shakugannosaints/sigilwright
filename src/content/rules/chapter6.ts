@@ -1,4 +1,5 @@
 import { boundaryIndex, coreBoundary, directPolygons, type BoundaryEntity } from '../../core/geometry/entities'
+import { independentSupports, straightContacts, type StraightContact } from '../../core/geometry/straight'
 import { defineNamedSigil, defineRule } from '../../core/registry'
 import { polar, type V2 } from '../../core/math/vec'
 import type { Core, Features, RuleHit } from '../../core/sigil/types'
@@ -21,15 +22,34 @@ const triangleCores = (f: Features) => {
   return result
 }
 
-/** Per triangle: the crossing points where edges of three or more distinct triangles meet. */
-export function concurrences(f: Features): { points: V2[]; per: Map<string, number> } {
-  const ids = new Set(itris(f).map(s => s.id))
+interface Concurrence { p: V2; contacts: StraightContact[]; ids: string[] }
+const concurrenceCache = new WeakMap<Features, { index: ReturnType<typeof boundaryIndex>; points: Features['points']; hits: Concurrence[] }>()
+
+/** Shared edges belong to several outlines, but remain one supporting line. */
+function concurrenceHits(f: Features): Concurrence[] {
+  const index = boundaryIndex(f), cached = concurrenceCache.get(f)
+  if (cached?.index === index && cached.points === f.points) return cached.hits
+  const tris = new Map(itris(f).map(s => [s.id, s])), hits: Concurrence[] = []
+  for (const j of f.points) {
+    const who = [...new Set(j.geometryIds ?? j.ids)].flatMap(id => tris.has(id) ? [tris.get(id)!] : [])
+    if (who.length < 3) continue
+    const contacts = straightContacts(j.p, who, f.tol)
+    if (!independentSupports(contacts, 3)) continue
+    hits.push({ p: j.p, contacts, ids: [...new Set(contacts.flatMap(c => c.ids))] })
+  }
+  concurrenceCache.set(f, { index, points: f.points, hits })
+  return hits
+}
+
+/** Per triangle: three distinct triangle outlines supply three distinct lines.
+ * A restricted group must itself supply the whole incidence witness. */
+export function concurrences(f: Features, members?: ReadonlySet<string>): { points: V2[]; per: Map<string, number> } {
   const per = new Map<string, number>()
   const points: V2[] = []
-  for (const j of f.points) {
-    const who = [...new Set(j.geometryIds ?? j.ids)].filter(id => ids.has(id))
-    if (who.length < 3) continue
-    points.push(j.p)
+  for (const hit of concurrenceHits(f)) {
+    if (members && !independentSupports(hit.contacts.map(c => ({ ids: c.ids.filter(id => members.has(id)) })), 3)) continue
+    const who = members ? hit.ids.filter(id => members.has(id)) : hit.ids
+    points.push(hit.p)
     for (const id of who) per.set(id, (per.get(id) ?? 0) + 1)
   }
   return { points, per }
@@ -136,11 +156,11 @@ export function yantraOf(f: Features): string[] | null {
   const a = axes(f).find(x => {
     const u = x.members.filter(m => m.up).length
     const d = x.members.length - u
-    return Math.min(u, d) >= 4 && Math.max(u, d) >= 5
+    return Math.min(u, d) >= 4 && Math.max(u, d) >= 5 &&
+      concurrences(f, new Set(x.members.map(m => m.s.id))).points.length >= need.points
   })
   if (!a) return null
-  if (concurrences(f).points.length < need.points) return null
-  return a.members.flatMap(m => m.s.sourceIds)
+  return [...new Set(a.members.flatMap(m => m.s.sourceIds))]
 }
 
 defineNamedSigil({

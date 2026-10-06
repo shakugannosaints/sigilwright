@@ -2,7 +2,7 @@ import { R } from '../../core/registry'
 import { addShape } from '../../core/sigil/ops'
 import { emptyDoc, type Params, type SigilDoc } from '../../core/sigil/types'
 import { PHI } from '../primitives/curves'
-import { yantraDoc } from '../../../tools/simulator/yantra'
+import { yantraDoc } from '../testing/yantra'
 
 // Example constructions of the major named figures: the atlas draws these once a figure is found,
 // and tests check each one is recognised.
