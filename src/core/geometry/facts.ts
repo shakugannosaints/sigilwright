@@ -1,5 +1,5 @@
-import { angleOf, dist, modAngle, sub, TAU, type V2 } from '../math/vec'
-import type { ShapeGeom } from '../sigil/types'
+import { angleOf, closestOnSegment, dist, inConvexPolygon, modAngle, nearV, sub, TAU, type V2 } from '../math/vec'
+import type { CircleF, Core, FeatureShape, ShapeGeom } from '../sigil/types'
 import { contour, INK_EPS, sameContour } from './contour'
 
 export interface TriangleAxis { A: V2; M: V2; rot: number; h: number; w: number }
@@ -11,19 +11,56 @@ export interface PolygonFacts {
   axes: TriangleAxis[]
 }
 
-/** Facts describe the ink, not the tool, vertex numbering or chosen apex.
- * Geometry objects are immutable within an analysis; tolerance is part of the cache key. */
-const cache = new WeakMap<ShapeGeom, Map<number, PolygonFacts | undefined>>()
-export function polygonFacts(g: ShapeGeom, tol = INK_EPS): PolygonFacts | undefined {
+type PolygonBoundary = Pick<ShapeGeom, 'vertices' | 'curves'>
+/** Facts describe complete ink. Public feature edits must invalidate cached facts. */
+const cache = new WeakMap<PolygonBoundary, { key: string; values: Map<number, PolygonFacts | undefined> }>()
+export function polygonFacts(g: PolygonBoundary, tol = INK_EPS): PolygonFacts | undefined {
+  if (g.vertices.length < 3) return undefined
+  const key = JSON.stringify([g.vertices, g.curves])
   let memo = cache.get(g)
-  if (!memo) { memo = new Map(); cache.set(g, memo) }
-  if (memo.has(tol)) return memo.get(tol)
+  if (!memo || memo.key !== key) { memo = { key, values: new Map() }; cache.set(g, memo) }
+  if (memo.values.has(tol)) return memo.values.get(tol)
   const value = derive(g, tol)
-  memo.set(tol, value)
+  memo.values.set(tol, value)
   return value
 }
 
-function derive(g: ShapeGeom, tol: number): PolygonFacts | undefined {
+/** A core's boundary is distinct from the larger shapes that contributed its edges. */
+const coreBoundaries = new WeakMap<Core, PolygonBoundary>()
+export function corePolygonFacts(core: Core, tol = INK_EPS): PolygonFacts | undefined {
+  let boundary = coreBoundaries.get(core)
+  if (!boundary) { boundary = { vertices: [], curves: [] }; coreBoundaries.set(core, boundary) }
+  boundary.vertices = core.vertices
+  boundary.curves = core.edges.map(([a, b]) => ({ t: 'seg', a, b }))
+  return polygonFacts(boundary, tol)
+}
+
+/** A genuine incircle is inside a closed polygon and tangent to every boundary edge. */
+export function isPolygonIncircle(polygon: PolygonFacts, circle: Pick<CircleF, 'c' | 'r'>, tol: number): boolean {
+  if (!inConvexPolygon(circle.c, polygon.vertices, tol)) return false
+  return polygon.vertices.every((a, i) => {
+    const q = closestOnSegment(circle.c, a, polygon.vertices[(i + 1) % polygon.vertices.length])
+    return q.t > 1e-6 && q.t < 1 - 1e-6 && Math.abs(dist(q.point, circle.c) - circle.r) <= tol
+  })
+}
+
+/** Both six-point-star consumers use the same actual congruent, opposite triangles. */
+export function hexagramPairs(shapes: FeatureShape[], tol: number) {
+  const triangles = shapes.flatMap(s => {
+    const p = polygonFacts(s.geom, tol)
+    return p?.regular?.n === 3 && p.circum ? [{ s, p, circle: p.circum }] : []
+  })
+  const pairs: { ids: string[]; regions: V2[][]; center: V2; radius: number }[] = []
+  for (let i = 0; i < triangles.length; i++) for (let j = i + 1; j < triangles.length; j++) {
+    const a = triangles[i], b = triangles[j], c = a.p.centroid
+    if (!nearV(c, b.p.centroid, tol)) continue
+    if (!a.p.vertices.every(v => b.p.vertices.some(w => nearV(w, { x: 2 * c.x - v.x, y: 2 * c.y - v.y }, tol)))) continue
+    pairs.push({ ids: [a.s.id, b.s.id], regions: [a.p.vertices, b.p.vertices], center: c, radius: a.circle.r })
+  }
+  return pairs
+}
+
+function derive(g: PolygonBoundary, tol: number): PolygonFacts | undefined {
   if (g.vertices.length < 3 || !g.vertices.every(v => Number.isFinite(v.x) && Number.isFinite(v.y))) return undefined
   // Convex boundary vertices are geometric: order, duplicate points and collinear
   // subdivisions must not change the number of sides or the available axes.

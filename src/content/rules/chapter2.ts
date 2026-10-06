@@ -1,5 +1,7 @@
 import { R, defineRule } from '../../core/registry'
-import { TAU, closestOnSegment, dist, type V2 } from '../../core/math/vec'
+import { corePolygonFacts, isPolygonIncircle, polygonFacts } from '../../core/geometry/facts'
+import { contour, sameContour } from '../../core/geometry/contour'
+import { TAU, dist, type V2 } from '../../core/math/vec'
 import { distToCurve } from '../../core/geometry/intersect'
 import type { CircleF, Core, Curve, ElementId, Features, RuleHit } from '../../core/sigil/types'
 import { fusionOf } from '../../core/sigil/types'
@@ -30,7 +32,7 @@ export function findInterstices(f: Features, sides: number[]): Interstice[] {
     straight.flatMap(s => s.geom.curves.filter(c => c.t !== 'circle').map(c => [s.id, c])),
     f.points.filter(p => p.ids.some(id => ids.has(id))).map(p => p.p),
     straight.filter(s => ids.has(s.id)).map(s => s.geom.vertices),
-    f.active.filter(s => s.family === 'polygon' && s.geom.center).map(s => [s.geom.sides, s.geom.center, s.geom.radius])])
+    f.active.flatMap(s => polygonFacts(s.geom, f.tol) ? [[s.geom.vertices, s.geom.curves]] : [])])
   let entry = intersticeCache.get(key)
   if (!entry) {
     const value = findIntersticesUncached(f, sides)
@@ -166,7 +168,10 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
     }
   }
   const lineOf = (i: number, j: number) => share.get(Math.min(i, j) * N + Math.max(i, j))
-  const prims = f.active.filter(s => s.family === 'polygon' && s.geom.center)
+  const prims = f.active.flatMap(s => {
+    const polygon = polygonFacts(s.geom, f.tol)
+    return polygon ? [{ n: polygon.vertices.length, ink: contour(s.geom.curves) }] : []
+  })
   const out: { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] = []
   const seen = new Set<string>()
   // The same turns are used for every edge. Evaluate trig once without
@@ -214,10 +219,13 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
         const center = { x: vertices.reduce((a, v) => a + v.x, 0) / k, y: vertices.reduce((a, v) => a + v.y, 0) / k }
         const r = dist(center, vertices[0])
         if (r < (f.ctx?.precision ?? 0) - 1e-9) continue
-        const sig = `${k}:${Math.round(center.x / tol)}:${Math.round(center.y / tol)}:${Math.round(r / tol)}`
+        // Junction identity determines the complete boundary. Equal centers and
+        // radii do not make differently oriented polygons the same interstice.
+        const sig = `${k}:${[...idx].sort((a, b) => a - b).join(',')}`
         if (seen.has(sig)) continue
         seen.add(sig)
-        if (prims.some(p => p.geom.sides === k && dist(p.geom.center!, center) <= tol && Math.abs((p.geom.radius ?? 0) - r) <= tol)) continue
+        const boundary = contour(vertices.map((a, i) => ({ t: 'seg', a, b: vertices[(i + 1) % k] })))
+        if (prims.some(p => p.n === k && sameContour(p.ink, boundary, tol))) continue
         out.push({ sides: k, vertices, center, r, lines: [...new Set(used)] })
       }
     }
@@ -275,14 +283,6 @@ defineRule({
 
 // ── Chain: a circle inscribed in one core and circumscribing another ──
 
-function tangentToAllEdges(core: Core, c: CircleF, tol: number): boolean {
-  if (core.edges.length < 3 || core.kind === 'spokes') return false
-  return core.edges.every(([a, b]) => {
-    const { point, t } = closestOnSegment(c.c, a, b)
-    return t > 1e-6 && t < 1 - 1e-6 && Math.abs(dist(point, c.c) - c.r) <= tol
-  })
-}
-
 defineRule({
   id: 'st.chain', phase: 'structure', order: 7, tier: TIER, nameKey: 'rule.st.chain', descKey: 'rule.st.chain.desc',
   flavorKey: 'flavor.rule.st.chain', icon: 'chain', discovery: 'explore', hintKey: 'hint.rule.st.chain',
@@ -290,9 +290,13 @@ defineRule({
   evaluate(f, ctx) {
     const mul = ctx.tune('st.chain.mul', BAL.rules.chain.base)
     const links = new Map<string, { n: number; ids: Set<string> }>()
+    const polygons = f.cores.flatMap(core => {
+      const polygon = corePolygonFacts(core, f.tol)
+      return polygon ? [{ core, polygon }] : []
+    })
     for (const c of f.circles) {
-      const inner = f.cores.filter(k => k.kind !== 'spokes' && k.vertices.length >= 3 && k.vertices.every(v => Math.abs(dist(v, c.c) - c.r) <= f.tol))
-      const outer = f.cores.filter(k => tangentToAllEdges(k, c, f.tol))
+      const inner = polygons.filter(k => k.polygon.vertices.every(v => Math.abs(dist(v, c.c) - c.r) <= f.tol)).map(k => k.core)
+      const outer = polygons.filter(k => isPolygonIncircle(k.polygon, c, f.tol)).map(k => k.core)
       if (inner.length === 0 || outer.length === 0) continue
       for (const k of [...inner, ...outer]) {
         const e = links.get(k.id) ?? { n: 0, ids: new Set<string>() }

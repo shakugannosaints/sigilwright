@@ -147,6 +147,9 @@ export interface Core {
   rule: string
   element: ElementId
   base: number
+  /** Primitive that directly owns this core, when one exists. */
+  sourceShapeId?: string
+  /** Contributing ink for provenance/highlights; not geometric membership. */
   shapeIds: string[]
   center: V2
   vertices: V2[]

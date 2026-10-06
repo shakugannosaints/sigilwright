@@ -7,6 +7,7 @@ import { importDesign } from '../src/core/save/save'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { findResonance, resonanceSteps } from '../src/core/sigil/resonance'
 import { modValue } from '../src/core/stats/stats'
+import { polygonFacts } from '../src/core/geometry/facts'
 
 describe('dense editor diagnostics', () => {
   it('merges repeated ink before scoring and shares each junction once in its highlight overlay', () => {
@@ -26,11 +27,18 @@ describe('dense editor diagnostics', () => {
     // 146 equivalent isosceles outlines used different apex parameters. They
     // remain in the editable document but cannot produce duplicate rule hits.
     expect(a.shapesActive).toBe(547)
-    // Physical symmetry, all isosceles axes and mixed-tool concurrences now
-    // participate; core types and base values remain unchanged.
-    expect(a.total).toBeCloseTo(542.5112194380621, 8)
+    // Repeated physical ink cannot change settled quality. Keep this geometric
+    // invariant independent of research prices and evolving rule eligibility.
+    const unique = { ...doc, shapes: doc.shapes.filter(s => a.features.byId.get(s.id)?.active) }
+    expect(analyze(unique, g.ctx()).total).toBeCloseTo(a.total, 8)
     const line = a.lines.find(l => l.rule === 'st.concur')!
-    expect(line.count).toBe(1279)
+    const triangles = new Set(a.features.active.filter(s => (polygonFacts(s.geom, a.features.tol)?.axes.length ?? 0) > 0).map(s => s.id))
+    const participating = new Set(a.features.points.flatMap(j => {
+      const members = j.ids.filter(id => triangles.has(id))
+      return members.length >= 3 ? members : []
+    }))
+    expect(line.count).toBe(a.cores.filter(c => c.core.sourceShapeId && participating.has(c.core.sourceShapeId)).length)
+    expect(a.cores.filter(c => c.core.kind === 'derived').every(c => !c.muls.some(m => m.rule === 'st.concur'))).toBe(true)
     expect(line.points).toHaveLength(5092)
     expect(new Set(line.points).size).toBe(line.points.length)
     expect(a.named.some(n => n.id === 'named.gauss')).toBe(false)

@@ -1,0 +1,1999 @@
+{
+  "baseline": "ca129d4",
+  "context": "ward 6, all rules mastered, base coefficients, capacity 1000; no player save loaded",
+  "currentSourceHash": "61a39dd356a658e6530cd18aebddc9278fe4f2c418b870e84d158ee026f1061f",
+  "economicSourcesIdentical": true,
+  "geometrySources": [
+    {
+      "path": "src/core/geometry/facts.ts",
+      "before": "c1940f4df90dc1d234eb05bfa1b29b7c1c456ab117e599f9f17fdccbc52ee122",
+      "after": "f1ffb771f9bcd60deac73ddde0217073c788c2d59af35aa2d15744982e29a4ef"
+    },
+    {
+      "path": "src/core/sigil/types.ts",
+      "before": "3a73a825012b673ceed9f4ca152280b782fe1d303798f5bec96e468d79f18e1b",
+      "after": "102dbd41d67145d26f89d86c278b4d64034cebe77882c202f3733c0ce6d94041"
+    },
+    {
+      "path": "src/content/rules/cores.ts",
+      "before": "c2b1ed2cdfaab7f335872ce62855a0e61ef9b91ad403dd3a1d75ee381aa4b93b",
+      "after": "8be1dbf4f2cf028f720262352c67d938c4b1d18d5e588e73062e15711a542e16"
+    },
+    {
+      "path": "src/content/rules/structure.ts",
+      "before": "dd304e077af593a34899bb35df86a65bc8544f938e14c66c394f53c08e2e5988",
+      "after": "a8514d0ffb5cb73b7f29778020cf3fc1936493f312a6ed6789c6412a157bfb74"
+    },
+    {
+      "path": "src/content/rules/chapter2.ts",
+      "before": "595192c84b05f690fed4465f0db94b002e735163281c1794be931b6497e24120",
+      "after": "5eee3cb2e42c1519310239a766c3a9e0bc61e0c987c1ee4b5d9f4ef04dd81f8f"
+    },
+    {
+      "path": "src/content/rules/chapter3.ts",
+      "before": "2e3747457c55cfe9f8e511842e5984519609371318315edf2c016536634768b5",
+      "after": "1a2eb459d563a5c75da56905ccce02ceed4b74ce0fcbf0d5e08a0d209a4ec584"
+    },
+    {
+      "path": "src/content/rules/chapter4.ts",
+      "before": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+      "after": "e0c5c6321925c9f6d52f4f81f5eef8f0ee7b695d79242235244ead35c678c376"
+    },
+    {
+      "path": "src/content/rules/chapter6.ts",
+      "before": "1399c7df3116810ad80a2147ce6b711aeffd63af66856a608080e31e66f74001",
+      "after": "e6a64e3dcf805076f37b83084746d38116c2b61633d79558342556ec6f753431"
+    },
+    {
+      "path": "src/content/named/index.ts",
+      "before": "704e5e12a15c1ecf974335c2c6ec2e44cf2013ade0a68412ade42559aa508c6c",
+      "after": "1c4ee87461a8c5f5e32c43fdfdff85101b5e7b7decb2b9819b2f13bb59f1ee2f"
+    }
+  ],
+  "before": [
+    {
+      "name": "player",
+      "precision": 0.03,
+      "shapes": 42,
+      "activeShapes": 41,
+      "coreCount": 362,
+      "derived": 338,
+      "starCount": 272,
+      "derivedConcur": 0,
+      "quality": 2866.8980303907215,
+      "coldMs": 73.57449999999994,
+      "warmMs": 4.369099999999889,
+      "rules": {
+        "core.tri": {
+          "count": 24
+        },
+        "core.interstice": {
+          "count": 338
+        },
+        "st.circum": {
+          "count": 24,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 20,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 30,
+          "mul": 1.276672
+        },
+        "st.starglow": {
+          "count": 272,
+          "mul": 1.6
+        },
+        "st.chain": {
+          "count": 34,
+          "mul": 1.5625
+        },
+        "st.harmony": {
+          "count": 106,
+          "mul": 1.9
+        },
+        "st.coaxis": {
+          "count": 24,
+          "mul": 2.8
+        },
+        "gl.rotation": {
+          "mul": 3.2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 40,
+          "mul": 1.6
+        },
+        "gl.lead": {
+          "count": 12,
+          "mul": 1.48
+        },
+        "gl.concord": {
+          "count": 7,
+          "mul": 1.4
+        },
+        "ld.anchor": {
+          "count": 41,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s19",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s20",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s21",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s22",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s23",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s24",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s25",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s26",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s27",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s28",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s29",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s47",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s48",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s49",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s50",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s51",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s52",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s53",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s54",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s56",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s57",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s58",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s59",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "player",
+      "precision": 0.02,
+      "shapes": 42,
+      "activeShapes": 41,
+      "coreCount": 423,
+      "derived": 399,
+      "starCount": 333,
+      "derivedConcur": 0,
+      "quality": 2866.8980304028087,
+      "coldMs": 28.997700000000123,
+      "warmMs": 5.8128999999999,
+      "rules": {
+        "core.tri": {
+          "count": 24
+        },
+        "core.interstice": {
+          "count": 399
+        },
+        "st.circum": {
+          "count": 24,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 20,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 31,
+          "mul": 1.2860032
+        },
+        "st.starglow": {
+          "count": 333,
+          "mul": 1.6
+        },
+        "st.chain": {
+          "count": 34,
+          "mul": 1.5625
+        },
+        "st.harmony": {
+          "count": 131,
+          "mul": 1.9
+        },
+        "st.coaxis": {
+          "count": 24,
+          "mul": 2.8
+        },
+        "gl.rotation": {
+          "mul": 3.2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 40,
+          "mul": 1.6
+        },
+        "gl.lead": {
+          "count": 12,
+          "mul": 1.48
+        },
+        "gl.concord": {
+          "count": 7,
+          "mul": 1.4
+        },
+        "ld.anchor": {
+          "count": 41,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s19",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s20",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s21",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s22",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s23",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s24",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s25",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s26",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s27",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s28",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s29",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s47",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s48",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s49",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s50",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s51",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s52",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s53",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s54",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s56",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s57",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s58",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s59",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "dense-306",
+      "precision": 0.08,
+      "shapes": 306,
+      "activeShapes": 255,
+      "coreCount": 1984,
+      "derived": 1916,
+      "starCount": 1519,
+      "derivedConcur": 1878,
+      "quality": 675042.1023772579,
+      "coldMs": 1588.5515,
+      "warmMs": 44.846700000000055,
+      "rules": {
+        "core.tri": {
+          "count": 68
+        },
+        "core.interstice": {
+          "count": 1916
+        },
+        "st.circum": {
+          "count": 81,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 48,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 98,
+          "mul": 1.2999999761240166
+        },
+        "st.starglow": {
+          "count": 1519,
+          "mul": 1.6
+        },
+        "st.chain": {
+          "count": 67,
+          "mul": 1.5625
+        },
+        "st.harmony": {
+          "count": 88,
+          "mul": 1.9
+        },
+        "st.concur": {
+          "count": 1942,
+          "mul": 13.75
+        },
+        "st.coaxis": {
+          "count": 68,
+          "mul": 6.1
+        },
+        "gl.rotation": {
+          "mul": 3.2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 40,
+          "mul": 1.6
+        },
+        "gl.lead": {
+          "count": 156,
+          "mul": 7.24
+        },
+        "gl.concord": {
+          "count": 8,
+          "mul": 1.48
+        },
+        "ld.anchor": {
+          "count": 255,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s2",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s3",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s4",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s13",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s14",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s15",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s16",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s19",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s20",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s21",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s22",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s25",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s26",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s27",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s28",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s31",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s32",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s33",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s34",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s37",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s38",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s39",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s40",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s43",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s44",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s45",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s46",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s49",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s50",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s51",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s52",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s55",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s56",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s57",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s58",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s61",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s62",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s63",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s64",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s67",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s68",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s69",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s70",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s73",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s74",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s75",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s76",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s79",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s80",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s81",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s82",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s85",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s86",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s87",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s88",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s91",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s92",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s93",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s94",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s97",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s98",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s99",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s100",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s103",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s104",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s105",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s106",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "named.hexagram",
+      "precision": 0.02,
+      "shapes": 4,
+      "activeShapes": 4,
+      "coreCount": 9,
+      "derived": 7,
+      "starCount": 0,
+      "derivedConcur": 0,
+      "quality": 8.2509144672,
+      "coldMs": 3.115400000000136,
+      "warmMs": 0.4335999999998421,
+      "rules": {
+        "core.tri": {
+          "count": 2
+        },
+        "core.interstice": {
+          "count": 7
+        },
+        "st.circum": {
+          "count": 2,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 2,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 3,
+          "mul": 1.192
+        },
+        "st.harmony": {
+          "count": 3,
+          "mul": 1.6
+        },
+        "st.coaxis": {
+          "count": 2,
+          "mul": 1.3
+        },
+        "gl.rotation": {
+          "mul": 2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.concord": {
+          "count": 5,
+          "mul": 1.24
+        },
+        "ld.anchor": {
+          "count": 2,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s2",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "named.reuleaux",
+      "precision": 0.02,
+      "shapes": 4,
+      "activeShapes": 4,
+      "coreCount": 1,
+      "derived": 0,
+      "starCount": 0,
+      "derivedConcur": 0,
+      "quality": 1.2741442560000003,
+      "coldMs": 3.8777000000000044,
+      "warmMs": 0.506800000000112,
+      "rules": {
+        "core.tri": {
+          "count": 1
+        },
+        "st.echo": {
+          "count": 1,
+          "mul": 1.12
+        },
+        "st.stream": {
+          "count": 1,
+          "mul": 2
+        },
+        "st.width": {
+          "count": 1,
+          "mul": 3
+        },
+        "gl.rotation": {
+          "mul": 1.4
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 3,
+          "mul": 1.045
+        },
+        "gl.concord": {
+          "count": 3,
+          "mul": 1.08
+        },
+        "ld.anchor": {
+          "count": 4,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "named.sequence",
+      "precision": 0.02,
+      "shapes": 6,
+      "activeShapes": 5,
+      "coreCount": 4,
+      "derived": 0,
+      "starCount": 0,
+      "derivedConcur": 0,
+      "quality": 0.8800000000000001,
+      "coldMs": 5.5952000000002045,
+      "warmMs": 0.8816999999999098,
+      "rules": {
+        "core.tri": {
+          "count": 4
+        },
+        "st.growth": {
+          "count": 4,
+          "mul": 2.2
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s2",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s3",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s4",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s5",
+          "core.tri",
+          0.1
+        ]
+      ]
+    }
+  ],
+  "after": [
+    {
+      "name": "player",
+      "precision": 0.03,
+      "shapes": 42,
+      "activeShapes": 41,
+      "coreCount": 373,
+      "derived": 349,
+      "starCount": 330,
+      "derivedConcur": 0,
+      "quality": 2870.4112804435645,
+      "coldMs": 106.04089999999997,
+      "warmMs": 18.76240000000007,
+      "rules": {
+        "core.tri": {
+          "count": 24
+        },
+        "core.interstice": {
+          "count": 349
+        },
+        "st.circum": {
+          "count": 24,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 45,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 45,
+          "mul": 1.276672
+        },
+        "st.starglow": {
+          "count": 330,
+          "mul": 1.6
+        },
+        "st.chain": {
+          "count": 49,
+          "mul": 1.5625
+        },
+        "st.harmony": {
+          "count": 121,
+          "mul": 1.9
+        },
+        "st.coaxis": {
+          "count": 24,
+          "mul": 2.8
+        },
+        "gl.rotation": {
+          "mul": 3.2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 40,
+          "mul": 1.6
+        },
+        "gl.lead": {
+          "count": 12,
+          "mul": 1.48
+        },
+        "gl.concord": {
+          "count": 7,
+          "mul": 1.4
+        },
+        "ld.anchor": {
+          "count": 41,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s19",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s20",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s21",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s22",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s23",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s24",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s25",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s26",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s27",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s28",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s29",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s47",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s48",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s49",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s50",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s51",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s52",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s53",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s54",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s56",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s57",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s58",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s59",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "player",
+      "precision": 0.02,
+      "shapes": 42,
+      "activeShapes": 41,
+      "coreCount": 436,
+      "derived": 412,
+      "starCount": 393,
+      "derivedConcur": 0,
+      "quality": 2870.4112804440856,
+      "coldMs": 56.69660000000022,
+      "warmMs": 18.04230000000007,
+      "rules": {
+        "core.tri": {
+          "count": 24
+        },
+        "core.interstice": {
+          "count": 412
+        },
+        "st.circum": {
+          "count": 24,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 45,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 48,
+          "mul": 1.2860032
+        },
+        "st.starglow": {
+          "count": 393,
+          "mul": 1.6
+        },
+        "st.chain": {
+          "count": 49,
+          "mul": 1.5625
+        },
+        "st.harmony": {
+          "count": 148,
+          "mul": 1.9
+        },
+        "st.coaxis": {
+          "count": 24,
+          "mul": 2.8
+        },
+        "gl.rotation": {
+          "mul": 3.2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 40,
+          "mul": 1.6
+        },
+        "gl.lead": {
+          "count": 12,
+          "mul": 1.48
+        },
+        "gl.concord": {
+          "count": 7,
+          "mul": 1.4
+        },
+        "ld.anchor": {
+          "count": 41,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s19",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s20",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s21",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s22",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s23",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s24",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s25",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s26",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s27",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s28",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s29",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s47",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s48",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s49",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s50",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s51",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s52",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s53",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s54",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s56",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s57",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s58",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s59",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "dense-306",
+      "precision": 0.08,
+      "shapes": 306,
+      "activeShapes": 255,
+      "coreCount": 1929,
+      "derived": 1861,
+      "starCount": 1587,
+      "derivedConcur": 0,
+      "quality": 708270.5129829571,
+      "coldMs": 1932.37,
+      "warmMs": 111.23819999999978,
+      "rules": {
+        "core.tri": {
+          "count": 68
+        },
+        "core.interstice": {
+          "count": 1861
+        },
+        "st.circum": {
+          "count": 94,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 108,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 144,
+          "mul": 1.2999999761240166
+        },
+        "st.starglow": {
+          "count": 1587,
+          "mul": 1.6
+        },
+        "st.chain": {
+          "count": 101,
+          "mul": 1.5625
+        },
+        "st.harmony": {
+          "count": 131,
+          "mul": 1.9
+        },
+        "st.concur": {
+          "count": 64,
+          "mul": 13.75
+        },
+        "st.coaxis": {
+          "count": 68,
+          "mul": 6.1
+        },
+        "gl.rotation": {
+          "mul": 3.2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 40,
+          "mul": 1.6
+        },
+        "gl.lead": {
+          "count": 156,
+          "mul": 7.24
+        },
+        "gl.concord": {
+          "count": 8,
+          "mul": 1.48
+        },
+        "ld.anchor": {
+          "count": 255,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s2",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s3",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s4",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s13",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s14",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s15",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s16",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s19",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s20",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s21",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s22",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s25",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s26",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s27",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s28",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s31",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s32",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s33",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s34",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s37",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s38",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s39",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s40",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s43",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s44",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s45",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s46",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s49",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s50",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s51",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s52",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s55",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s56",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s57",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s58",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s61",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s62",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s63",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s64",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s67",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s68",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s69",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s70",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s73",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s74",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s75",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s76",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s79",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s80",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s81",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s82",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s85",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s86",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s87",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s88",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s91",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s92",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s93",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s94",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s97",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s98",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s99",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s100",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s103",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s104",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s105",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s106",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "named.hexagram",
+      "precision": 0.02,
+      "shapes": 4,
+      "activeShapes": 4,
+      "coreCount": 9,
+      "derived": 7,
+      "starCount": 1,
+      "derivedConcur": 0,
+      "quality": 8.918089183871999,
+      "coldMs": 3.5635999999994965,
+      "warmMs": 0.7565000000004147,
+      "rules": {
+        "core.tri": {
+          "count": 2
+        },
+        "core.interstice": {
+          "count": 7
+        },
+        "st.circum": {
+          "count": 2,
+          "mul": 5
+        },
+        "st.incircle": {
+          "count": 3,
+          "mul": 1.4
+        },
+        "st.echo": {
+          "count": 3,
+          "mul": 1.192
+        },
+        "st.starglow": {
+          "count": 1,
+          "mul": 1.6
+        },
+        "st.harmony": {
+          "count": 3,
+          "mul": 1.6
+        },
+        "st.coaxis": {
+          "count": 2,
+          "mul": 1.3
+        },
+        "gl.rotation": {
+          "mul": 2
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.concord": {
+          "count": 6,
+          "mul": 1.32
+        },
+        "ld.anchor": {
+          "count": 2,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s2",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "named.reuleaux",
+      "precision": 0.02,
+      "shapes": 4,
+      "activeShapes": 4,
+      "coreCount": 1,
+      "derived": 0,
+      "starCount": 0,
+      "derivedConcur": 0,
+      "quality": 1.2741442560000003,
+      "coldMs": 4.222799999999552,
+      "warmMs": 0.7358000000003813,
+      "rules": {
+        "core.tri": {
+          "count": 1
+        },
+        "st.echo": {
+          "count": 1,
+          "mul": 1.12
+        },
+        "st.stream": {
+          "count": 1,
+          "mul": 2
+        },
+        "st.width": {
+          "count": 1,
+          "mul": 3
+        },
+        "gl.rotation": {
+          "mul": 1.4
+        },
+        "gl.mirror": {
+          "mul": 1.2
+        },
+        "gl.junction": {
+          "count": 3,
+          "mul": 1.045
+        },
+        "gl.concord": {
+          "count": 3,
+          "mul": 1.08
+        },
+        "ld.anchor": {
+          "count": 4,
+          "mul": 0.9
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s1",
+          "core.tri",
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "named.sequence",
+      "precision": 0.02,
+      "shapes": 6,
+      "activeShapes": 5,
+      "coreCount": 4,
+      "derived": 0,
+      "starCount": 0,
+      "derivedConcur": 0,
+      "quality": 0.8800000000000001,
+      "coldMs": 5.8684000000002925,
+      "warmMs": 1.1638000000002648,
+      "rules": {
+        "core.tri": {
+          "count": 4
+        },
+        "st.growth": {
+          "count": 4,
+          "mul": 2.2
+        }
+      },
+      "primitiveBases": [
+        [
+          "core:s2",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s3",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s4",
+          "core.tri",
+          0.1
+        ],
+        [
+          "core:s5",
+          "core.tri",
+          0.1
+        ]
+      ]
+    }
+  ]
+}

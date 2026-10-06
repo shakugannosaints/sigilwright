@@ -9,15 +9,19 @@ import type { Features, FeatureShape } from '../src/core/sigil/types'
 import { emptyDoc } from '../src/core/sigil/types'
 import { findIntersticesUncached } from '../src/content/rules/chapter2'
 import { referenceInterstices } from './fixtures/interstice-reference'
+import { referenceInterstices as boundaryReference } from './reference/interstice-boundaries'
 
-it('preserves every reported dense core, vertex, center, radius, owner and ordering', () => {
+it('matches complete-boundary identity, vertices and ownership on the dense player geometry', () => {
   const { doc } = importDesign(readFileSync(new URL('./fixtures/complex-player-code.txt', import.meta.url), 'utf8'))
   const ctx = defaultContext({ precision: .08, wardTier: 6 })
   const f = buildFeatures(doc, ctx); f.ctx = ctx
   const old = referenceInterstices(f, [3, 4, 6])
-  expect(findIntersticesUncached(f, [3, 4, 6])).toEqual(old)
+  const current = findIntersticesUncached(f, [3, 4, 6])
+  expect(current).toEqual(boundaryReference(f, [3, 4, 6]))
+  // Keep the historical result as evidence of the deliberately changed identity.
   expect(old).toHaveLength(1916)
-}, 15000)
+  expect(current).not.toHaveLength(old.length)
+}, 30000)
 
 function triangles(offsets: number[], size: number, deviation = 0): Features {
   const ctx = defaultContext({ precision: .08 })

@@ -1,4 +1,4 @@
-import { polygonFacts } from '../../core/geometry/facts'
+import { corePolygonFacts } from '../../core/geometry/facts'
 import { defineRule } from '../../core/registry'
 import { dist } from '../../core/math/vec'
 import { nestFrameRotationOrder } from '../../core/sigil/symmetry-policy'
@@ -133,8 +133,7 @@ defineRule({
     const stars = f.active.filter(s => s.geom.star?.n === 5 && s.geom.star.k === 2)
     const hits: RuleHit[] = []
     for (const k of f.cores) {
-      const source = f.byId.get(k.shapeIds[0])
-      if (k.kind !== 'polygon' || !source || polygonFacts(source.geom, f.tol)?.regular?.n !== 5) continue
+      if (corePolygonFacts(k, f.tol)?.regular?.n !== 5) continue
       const st = stars.find(s => k.vertices.every(v => s.geom.vertices.some(w => dist(v, w) <= f.tol)))
       if (st) hits.push({ core: k.id, mul, highlight: [...k.shapeIds, st.id] })
     }

@@ -1,4 +1,4 @@
-import { polygonFacts } from '../../core/geometry/facts'
+import { hexagramPairs, polygonFacts } from '../../core/geometry/facts'
 import { defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, nearV, sub } from '../../core/math/vec'
 import type { Features } from '../../core/sigil/types'
@@ -37,18 +37,11 @@ defineNamedSigil({
   bonusKey: 'named.bonus.global',
   bonus: [{ stat: 'output.mul', op: 'mul', value: 1.25, source: 'named.hexagram' }],
   detect(f: Features) {
-    const tris = f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3)
-    for (let i = 0; i < tris.length; i++)
-      for (let j = i + 1; j < tris.length; j++) {
-        const a = tris[i].geom, b = tris[j].geom
-        if (!nearV(a.center!, b.center!, f.tol) || Math.abs(a.radius! - b.radius!) > f.tol) continue
-        const ra = polygonFacts(a, f.tol)!.regular!.rot
-        const rb = polygonFacts(b, f.tol)!.regular!.rot
-        if (!angleNear(ra + Math.PI / 3, rb, TAU / 3, Math.max(0.01, f.tol * 1.5))) continue
-        const outer = f.circles.find(c => nearV(c.c, a.center!, f.tol) && Math.abs(c.r - a.radius!) <= f.tol)
-        const inner = f.circles.find(c => nearV(c.c, a.center!, f.tol) && Math.abs(c.r - a.radius! / 2) <= f.tol)
-        if (outer && inner) return [tris[i].id, tris[j].id, outer.id, inner.id].filter(id => id !== 'ward')
-      }
+    for (const pair of hexagramPairs(f.active, f.tol)) {
+      const outer = f.circles.find(c => nearV(c.c, pair.center, f.tol) && Math.abs(c.r - pair.radius) <= f.tol)
+      const inner = f.circles.find(c => nearV(c.c, pair.center, f.tol) && Math.abs(c.r - pair.radius / 2) <= f.tol)
+      if (outer && inner) return [...pair.ids, outer.id, inner.id].filter(id => id !== 'ward')
+    }
     return null
   },
 })

@@ -1,4 +1,5 @@
 import { defineRule } from '../../core/registry'
+import { corePolygonFacts } from '../../core/geometry/facts'
 import { dist, dot, len, type V2 } from '../../core/math/vec'
 import type { Core, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
@@ -116,18 +117,19 @@ export function reuleauxOf(f: Features): { core: Core; arcs: string[] }[] {
   const out: { core: Core; arcs: string[] }[] = []
   const tol = Math.max(f.tol, 1e-3) * 1.5
   for (const k of f.cores) {
-    const n = k.vertices.length
-    if (k.kind !== 'polygon' || n < 3 || n % 2 === 0 || arcs.length < n) continue
+    const polygon = corePolygonFacts(k, f.tol), n = polygon?.regular?.n ?? 0
+    if (n < 3 || n % 2 === 0 || arcs.length < n) continue
+    const vertices = polygon!.vertices, circle = polygon!.circum!
     const used: string[] = []
     for (let i = 0; i < n; i++) {
-      const v = k.vertices[i]
-      const p = k.vertices[(i + (n - 1) / 2) % n], q = k.vertices[(i + (n + 1) / 2) % n]
+      const v = vertices[i]
+      const p = vertices[(i + (n - 1) / 2) % n], q = vertices[(i + (n + 1) / 2) % n]
       const hit = arcs.find(s => {
         const A = s.geom.arc!
         if (used.includes(s.id) || dist(A.c, v) > tol) return false
         const ends = (dist(A.p0, p) <= tol && dist(A.p1, q) <= tol) || (dist(A.p0, q) <= tol && dist(A.p1, p) <= tol)
         // The short arc: its midpoint lies beyond the opposite edge.
-        return ends && dist(A.path[Math.floor(A.path.length / 2)], k.center) > k.circumR * Math.cos(Math.PI / n) * 1.01
+        return ends && dist(A.path[Math.floor(A.path.length / 2)], circle.c) > circle.r * Math.cos(Math.PI / n) * 1.01
       })
       if (!hit) break
       used.push(hit.id)
@@ -197,10 +199,11 @@ defineRule({
     const ward = ctx.tune('rw.lock', 0) >= 1
     const hits: RuleHit[] = []
     for (const k of f.cores) {
-      if (k.kind !== 'polygon') continue
+      const polygon = corePolygonFacts(k, f.tol)
+      if (!polygon) continue
       const by = new Set<string>()
       let locked = 0
-      for (const v of k.vertices) {
+      for (const v of polygon.vertices) {
         // Vertices on the ward belong to anchoring (the rewrite «共锁» lets them lock as well).
         if (!ward && Math.abs(len(v) - 1) <= tol) continue
         const c = cyc.find(s => s.geom.curve!.cusps!.some(q => dist(q, v) <= tol))
@@ -220,22 +223,26 @@ export function growthChains(f: Features): { spiral: FeatureShape; cores: Core[]
   const out: { spiral: FeatureShape; cores: Core[] }[] = []
   const tol = Math.max(f.tol, 1e-3) * 2
   for (const sp of spirals) {
-    const onIt = f.cores.filter(k => k.kind === 'polygon' && sp.geom.curves.some(c => c.t === 'seg' && segDist(k.center, c.a, c.b) <= tol))
-    const bySides = new Map<number, Core[]>()
+    const onIt = f.cores.flatMap(core => {
+      const polygon = corePolygonFacts(core, f.tol), circle = polygon?.circum
+      return polygon && circle && sp.geom.curves.some(c => c.t === 'seg' && segDist(circle.c, c.a, c.b) <= tol)
+        ? [{ core, sides: polygon.vertices.length, radius: circle.r }] : []
+    })
+    const bySides = new Map<number, typeof onIt>()
     for (const k of onIt) bySides.set(k.sides, [...(bySides.get(k.sides) ?? []), k])
     for (const list of bySides.values()) {
-      const s = [...list].sort((a, b) => b.circumR - a.circumR)
+      const s = [...list].sort((a, b) => b.radius - a.radius)
       // Longest chain (DP over the size-sorted list).
       const len_ = s.map(() => 1), prev = s.map(() => -1)
       for (let i = 0; i < s.length; i++) for (let j = 0; j < i; j++) {
-        const r = s[j].circumR / s[i].circumR
+        const r = s[j].radius / s[i].radius
         if (Math.abs(r / PHI - 1) <= C4.growthTol && len_[j] + 1 > len_[i]) { len_[i] = len_[j] + 1; prev[i] = j }
       }
       let end = 0
       for (let i = 1; i < s.length; i++) if (len_[i] > len_[end]) end = i
       if (s.length && len_[end] >= 3) {
         const chain: Core[] = []
-        for (let i = end; i >= 0; i = prev[i]) chain.push(s[i])
+        for (let i = end; i >= 0; i = prev[i]) chain.push(s[i].core)
         out.push({ spiral: sp, cores: chain.reverse() })
       }
     }

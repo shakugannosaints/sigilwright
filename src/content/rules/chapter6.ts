@@ -11,6 +11,8 @@ const TIER = 6
 const C6 = () => BAL.ch6
 
 const itris = (f: Features) => f.active.filter(s => (polygonFacts(s.geom, f.tol)?.axes.length ?? 0) > 0)
+/** Membership belongs to a drawn triangle's own core, not to its edge provenance. */
+const triangleCores = (f: Features) => new Map(f.cores.flatMap(k => k.sourceShapeId ? [[k.sourceShapeId, k] as const] : []))
 
 /** Per triangle: the crossing points where edges of three or more distinct triangles meet. */
 export function concurrences(f: Features): { points: V2[]; per: Map<string, number> } {
@@ -65,8 +67,8 @@ defineRule({
     const { points, per: n } = concurrences(f)
     if (points.length === 0) return []
     const hits: RuleHit[] = []
-    for (const k of f.cores) {
-      const c = Math.max(0, ...k.shapeIds.map(id => n.get(id) ?? 0))
+    for (const [id, k] of triangleCores(f)) {
+      const c = n.get(id) ?? 0
       if (c > 0) hits.push({ core: k.id, mul: 1 + per * c, count: c, value: 1 + per * c, highlight: k.shapeIds, points })
     }
     return hits
@@ -81,8 +83,7 @@ defineRule({
     const per = ctx.tune('st.coaxis.per', C6().coaxis)
     // Axis membership identifies the triangle geometry. Only its own polygon
     // core receives this relation; derived cores must not inherit their sources.
-    const cores = new Map(f.cores.filter(k => k.kind === 'polygon' && k.shapeIds.length === 1)
-      .map(k => [k.shapeIds[0], k]))
+    const cores = triangleCores(f)
     const best = new Map<string, RuleHit>()
     for (const a of axes(f)) {
       const u = a.members.filter(m => m.up).length

@@ -1,0 +1,94 @@
+{
+  "sourceHeadBeforeGeometryCommit": "d5ea949b033525c21e4a77d64041a0f8db4168d5",
+  "current": {
+    "command": "pnpm exec vitest run --maxWorkers=2",
+    "passed": 1596,
+    "failed": 6,
+    "skipped": 6,
+    "files": 147,
+    "failures": [
+      {
+        "file": "tests/economy-v5.test.ts",
+        "title": "smooth Decimal subarray transfer unlocks by application and keeps full transfer in chapter V"
+      },
+      {
+        "file": "tests/economy-v5.test.ts",
+        "title": "one-time graduation commissions recognizes free geometry first, charges one final bill, and preserves a paid commission on replacement"
+      },
+      {
+        "file": "tests/manual-economy-audit.test.ts",
+        "title": "independent hand-designed economy audit checks seven distinct hand-built methods, including actual triple intersections"
+      },
+      {
+        "file": "tests/sidebar-bonuses.test.ts",
+        "title": "editor contribution coverage shows saved per-instance ley bonuses and slot eligibility without applying them to drafts"
+      },
+      {
+        "file": "tests/sidebar-bonuses.test.ts",
+        "title": "editor contribution coverage matches the actual amplifier lens multiplier and throughput in the editor and blueprint"
+      },
+      {
+        "file": "tests/stars-ui.test.ts",
+        "title": "persistent star bulk action explains the inner crown tier gate with enough currency, then enables purchases at tier III"
+      }
+    ]
+  },
+  "oldGeometry": {
+    "baseline": "ca129d4",
+    "economicSources": "current",
+    "passed": 61,
+    "failed": 6,
+    "skipped": 0,
+    "files": 4,
+    "failures": [
+      {
+        "file": "tests/economy-v5.test.ts",
+        "title": "smooth Decimal subarray transfer unlocks by application and keeps full transfer in chapter V"
+      },
+      {
+        "file": "tests/economy-v5.test.ts",
+        "title": "one-time graduation commissions recognizes free geometry first, charges one final bill, and preserves a paid commission on replacement"
+      },
+      {
+        "file": "tests/manual-economy-audit.test.ts",
+        "title": "independent hand-designed economy audit checks seven distinct hand-built methods, including actual triple intersections"
+      },
+      {
+        "file": "tests/sidebar-bonuses.test.ts",
+        "title": "editor contribution coverage shows saved per-instance ley bonuses and slot eligibility without applying them to drafts"
+      },
+      {
+        "file": "tests/sidebar-bonuses.test.ts",
+        "title": "editor contribution coverage matches the actual amplifier lens multiplier and throughput in the editor and blueprint"
+      },
+      {
+        "file": "tests/stars-ui.test.ts",
+        "title": "persistent star bulk action explains the inner crown tier gate with enough currency, then enables purchases at tier III"
+      }
+    ]
+  },
+  "sameFailingAssertionsWithOldGeometry": true,
+  "focusedRegression": {
+    "file": "tests/core-geometry-relations.test.ts",
+    "passed": 23,
+    "failed": 0
+  },
+  "sourceBuild": {
+    "command": "pnpm run manus:build-source",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "bundleSizeCheck": "passed"
+  },
+  "limitations": [
+    "No player save loaded; sample counts use the controlled context in results.json.",
+    "Six existing economic assertions still fail with old geometry; the full suite is not green."
+  ],
+  "gatingFollowUp": {
+    "command": "pnpm exec vitest run tests/core-geometry-relations.test.ts tests/chapter2.test.ts --maxWorkers=2",
+    "passed": 39,
+    "failed": 0,
+    "files": 2,
+    "addedGatingTests": 7
+  },
+  "fullSuiteNote": "The full run preceded the seven additional core-creation gating tests; geometry implementation did not change, and the two related suites subsequently passed."
+}

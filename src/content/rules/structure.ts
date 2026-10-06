@@ -1,10 +1,8 @@
-import { polygonFacts } from '../../core/geometry/facts'
+import { corePolygonFacts, hexagramPairs, isPolygonIncircle, polygonFacts } from '../../core/geometry/facts'
 import { defineRule } from '../../core/registry'
-import { closestOnSegment, dist, inConvexPolygon, nearV } from '../../core/math/vec'
+import { dist, inConvexPolygon, nearV } from '../../core/math/vec'
 import { BAL } from '../economy/balance'
-import type { Core, Features, RuleHit } from '../../core/sigil/types'
-
-const circleIds = (f: Features, core: Core) => f.circles.filter(c => !core.shapeIds.includes(c.id))
+import type { Features, RuleHit } from '../../core/sigil/types'
 type StarglowFact = { core: number; ids: string[]; n: number }
 const starglowCache = new Map<string, StarglowFact[]>()
 let starglowWeight = 0
@@ -13,18 +11,14 @@ let starglowWeight = 0
 export function starglowFactsUncached(f: Features): StarglowFact[] {
   const stars = f.active.filter(s => s.family === 'star' && s.geom.star)
     .map(s => ({ ids: [s.id], n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
-  const triangles = f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3)
-  for (let i = 0; i < triangles.length; i++) for (let j = i + 1; j < triangles.length; j++) {
-    const a = triangles[i], b = triangles[j], c = a.geom.center!
-    if (!nearV(c, b.geom.center!, f.tol)) continue
-    if (!a.geom.vertices.every(v => b.geom.vertices.some(w => nearV(w, { x: 2 * c.x - v.x, y: 2 * c.y - v.y }, f.tol)))) continue
-    stars.push({ ids: [a.id, b.id], n: 6, regions: [a.geom.vertices, b.geom.vertices] })
-  }
+  for (const pair of hexagramPairs(f.active, f.tol)) stars.push({ ids: pair.ids, n: 6, regions: pair.regions })
   const facts: StarglowFact[] = []
   for (const [index, core] of f.cores.entries()) {
+    if (!core.vertices.length) continue
     let best: { ids: string[]; n: number } | undefined
     for (const s of stars) {
-      if (s.ids.some(id => core.shapeIds.includes(id))) continue
+      // Provenance is for highlighting. Enclosure depends on this core's own
+      // vertices; the outer star triangles naturally fail that geometric test.
       if (core.vertices.every(v => s.regions.every(region => inConvexPolygon(v, region, f.tol))))
         if (!best || s.n > best.n) best = s
     }
@@ -35,7 +29,7 @@ export function starglowFactsUncached(f: Features): StarglowFact[] {
 
 function starglowFacts(f: Features): StarglowFact[] {
   const key = JSON.stringify([f.tol, f.cores.map(c => [c.shapeIds, c.vertices]),
-    f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3 || s.family === 'star').map(s => [s.id, s.prim, s.family, s.geom.center, s.geom.vertices, s.geom.star])])
+    f.active.filter(s => polygonFacts(s.geom, f.tol)?.regular?.n === 3 || s.family === 'star').map(s => [s.id, s.geom.vertices, s.geom.curves, s.geom.star])])
   const cached = starglowCache.get(key)
   if (cached) { starglowCache.delete(key); starglowCache.set(key, cached); return cached }
   const facts = starglowFactsUncached(f)
@@ -54,7 +48,7 @@ defineRule({
     const mul = 5 * ctx.tune('st.circum.mul', 1)
     const hits: RuleHit[] = []
     for (const core of f.cores) {
-      const c = circleIds(f, core).find(c => core.vertices.every(v => Math.abs(dist(v, c.c) - c.r) <= f.tol))
+      const c = f.circles.find(c => core.vertices.length > 0 && core.vertices.every(v => Math.abs(dist(v, c.c) - c.r) <= f.tol))
       if (c) hits.push({ core: core.id, mul, highlight: [...core.shapeIds, c.id] })
     }
     return hits
@@ -69,11 +63,9 @@ defineRule({
     const mul = ctx.tune('st.incircle.mul', BAL.rules.incircle.base)
     const hits: RuleHit[] = []
     for (const core of f.cores) {
-      if (core.kind !== 'polygon' || core.edges.length < 3) continue
-      const c = circleIds(f, core).find(c => core.edges.every(([a, b]) => {
-        const q = closestOnSegment(c.c, a, b)
-        return q.t > 1e-6 && q.t < 1 - 1e-6 && Math.abs(dist(q.point, c.c) - c.r) <= f.tol
-      }))
+      const polygon = corePolygonFacts(core, f.tol)
+      if (!polygon) continue
+      const c = f.circles.find(c => isPolygonIncircle(polygon, c, f.tol))
       if (c) hits.push({ core: core.id, mul, highlight: [...core.shapeIds, c.id] })
     }
     return hits
@@ -93,7 +85,7 @@ defineRule({
     const decay = ctx.tune('st.echo.decay', 0.6)
     const hits: RuleHit[] = []
     for (const core of f.cores) {
-      const rings = circleIds(f, core).filter(c => nearV(c.c, core.center, f.tol) && c.r > core.circumR + f.tol)
+      const rings = f.circles.filter(c => nearV(c.c, core.center, f.tol) && c.r > core.circumR + f.tol)
       if (rings.length === 0) continue
       const n = rings.length
       hits.push({ core: core.id, mul: 1 + a * 0.4 * ((1 - decay ** n) / (1 - decay)), count: n, highlight: [...core.shapeIds, ...rings.map(r => r.id)] })

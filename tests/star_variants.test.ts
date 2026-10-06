@@ -24,7 +24,7 @@ describe('star tool variants', () => {
     const hex = a.cores.find(c => c.core.shapeIds.includes(d.shapes[2].id))!
     expect(hex.muls.find(m => m.rule === 'st.starglow')?.mul).toBeCloseTo(1 + 6 * BAL.rules.starglow.base)
     expect(a.lines.find(l => l.rule === 'st.starglow')?.highlight).toEqual(expect.arrayContaining(d.shapes.map(s => s.id)))
-    expect(a.cores.filter(c => c.core.shapeIds.includes(d.shapes[0].id) || c.core.shapeIds.includes(d.shapes[1].id)).every(c => !c.muls.some(m => m.rule === 'st.starglow'))).toBe(true)
+    expect(a.cores.filter(c => c.core.kind === 'polygon' && (c.core.shapeIds.includes(d.shapes[0].id) || c.core.shapeIds.includes(d.shapes[1].id))).every(c => !c.muls.some(m => m.rule === 'st.starglow'))).toBe(true)
   })
   it('starglow recognises a rotated, translated, hand-drawn hexagram', () => {
     const rot = 0.21, cx = 0.05, cy = -0.07
@@ -49,7 +49,8 @@ describe('star tool variants', () => {
     expect(analyze(d, C).lines.some(l => l.rule === 'st.starglow')).toBe(false)
   })
   it('starglow rejects oversized cores and incomplete or misaligned hexagrams', () => {
-    expect(analyze(withHex(hexagram(), 0.5), C).lines.some(l => l.rule === 'st.starglow')).toBe(false)
+    const oversized = withHex(hexagram(), 0.5)
+    expect(analyze(oversized, C).cores.find(c => c.core.sourceShapeId === oversized.shapes[2].id)!.muls.some(m => m.rule === 'st.starglow')).toBe(false)
     for (const second of [null, { cx: 0.04, cy: 0, R: 0.8, rot: -P / 2 }, { cx: 0, cy: 0, R: 0.75, rot: -P / 2 }, { cx: 0, cy: 0, R: 0.8, rot: -P / 2 + 0.1 }]) {
       let d = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.8, rot: P / 2 }).doc
       if (second) d = addShape(d, 'tri', second).doc

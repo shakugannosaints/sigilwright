@@ -4,7 +4,7 @@ import { buildFeatures } from '../src/core/sigil/features'
 import { defaultContext } from '../src/core/sigil/analyze'
 import { findInterstices, findIntersticesUncached } from '../src/content/rules/chapter2'
 import { circleAmp, fireStack, goldenStack, roseChambers } from '../tools/simulator/growth-designs'
-import { referenceInterstices } from './reference/interstices'
+import { referenceInterstices } from './reference/interstice-boundaries'
 
 describe('exact numeric interstice index',()=>{
   it('does not share mutable results or reuse stale hand-edited features', () => {
