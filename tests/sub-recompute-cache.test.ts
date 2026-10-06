@@ -38,7 +38,7 @@ function referenceSub(g: Game, depth: number, stack: string[], fixed?: number): 
 }
 
 describe('sub-body cache boundaries', () => {
-  it('shares unchanged geometric exports across roots while preserving prospective cycle blocks', () => {
+  it('shares unchanged geometric exports across roots and permits only bounded authorized feedback', () => {
     const g = setup(), leaf = g.createDesign('leaf', triangle()), dependent = g.createDesign('dependent', embedded(leaf))
     const rule = vi.spyOn(R.rules.must('core.tri'), 'evaluate')
     const first = g.subResolver(1, ['d900'])(Number(leaf.slice(1)))
@@ -46,11 +46,14 @@ describe('sub-body cache boundaries', () => {
     expect(g.subResolver(1, ['d901'])(Number(leaf.slice(1)))).toEqual(first)
     expect(rule).not.toHaveBeenCalled()
     expect(g.subResolver(1, [])(Number(dependent.slice(1)))).not.toBeNull()
-    expect(g.subResolver(1, [leaf])(Number(dependent.slice(1)))).toBeNull()
+    expect(g.subResolver(1, [leaf])(Number(dependent.slice(1)))).not.toBeNull()
     g.saveDesign(leaf, embedded(dependent))
     for (const stack of [[], [leaf], [dependent]]) for (const depth of [1, 2, 3])
       expect(canonical(g.subResolver(depth, stack)(Number(dependent.slice(1)))))
-        .toBe(canonical(referenceSub(g, depth, stack)(Number(dependent.slice(1)))))
+        .toBe(canonical(g.subResolver(depth, [])(Number(dependent.slice(1)))))
+    expect(g.subResolver(g.economicSubDepth() + 1, [])(Number(dependent.slice(1)))).toBeNull()
+    g.state.research = []; g.invalidate()
+    expect(g.subResolver(1, [leaf])(Number(dependent.slice(1)))).toBeNull()
   })
 
   it('shares fixed trial grandchildren across branches and calls, retaining depth and capacity', () => {

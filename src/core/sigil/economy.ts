@@ -2,7 +2,7 @@ import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { analyze } from './analyze'
 import { subInfoFromAnalysis, contentKey } from './sub-contract'
-import { analysisBytes } from './cache-weight'
+import { ReferenceProgram, resolvedContext, type ReferenceDocuments } from './reference-program'
 import { ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc, type SubInfo } from './types'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
@@ -16,19 +16,7 @@ export type ProductionShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometric
   economy?: SigilEconomy
 }
 interface Body { analysis: SigilAnalysis; economy: SigilEconomy; identity: string }
-type Documents = Record<string, { doc: SigilDoc }>
-interface Program { docs: Documents; references: Map<string, { key: string; ids: Set<string> }> }
 const empty = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)])) as SigilEconomy['output']
-
-/** Resolved diagnostic callbacks retain only this body's children. Keeping the
- * evaluation closures would pin a whole saved-library snapshot per draft. */
-function retainedContext(ctx: AnalyzeContext, children: Map<number, Body | undefined>): AnalyzeContext {
-  return { ...ctx, sub: did => {
-    const child = children.get(did)
-    return child ? subInfoFromAnalysis(child.analysis) : null
-  }, subIdentity: did => children.get(did)?.identity ?? `missing:${did}`,
-  subSymmetry: did => children.get(did)?.analysis.features.geometry?.order ?? 1 }
-}
 
 /** Source transport, local structure, outer field, outer inscription. The legacy
  * mode retains the already-earned per-layer field/inscription of older saves. */
@@ -46,78 +34,24 @@ export function transferSub(total: Decimal, { reference, power }: SubTransfer): 
 /** A bounded reference program. Each path spends its own edge budget; memoized
  * bodies preserve all parallel instances without expanding a tree of copies. */
 export class EconomicSigils {
-  private memo = new Map<string, Body>()
-  private memoBytes = 0
-  private identities = new Map<string, string>()
-  private identityBytes = 0
-  private nextIdentity = 0
-  private docs: Documents
-  constructor(docs: Documents, private ctx: AnalyzeContext,
-    readonly depth: number, private cycles: boolean, private transfer: SubTransfer = { reference: 100, power: 1 }) {
-    this.docs = {}; this.updateDocuments(docs)
+  private program: ReferenceProgram<Body>
+  constructor(docs: ReferenceDocuments, private ctx: AnalyzeContext,
+    readonly depth: number, cycles: boolean, private transfer: SubTransfer = { reference: 100, power: 1 }) {
+    this.program = new ReferenceProgram(docs, depth, cycles, (doc, child, children, outer) => this.build(doc, child, children, outer))
   }
-
-  /** Capture immutable document references, not mutable saved-design records.
-   * Memo keys read exact reachable contents; unrelated edits stay warm. */
-  updateDocuments(docs: Documents): void {
-    this.docs = Object.fromEntries(Object.entries(docs).map(([id, saved]) => [id, { doc: saved.doc }]))
-  }
-
-  evaluate(id: string, draft?: SigilDoc): Body | undefined {
-    const program: Program = { docs: draft ? { ...this.docs, [id]: { doc: draft } } : this.docs, references: new Map() }
-    try { return this.body(id, this.depth, [], program) }
-    finally {
-      // Interned identities must live as long as the bodies using them. Evict
-      // both atomically after a whole evaluation, never halfway through alias
-      // recognition. Limits govern retention only, not a legal program's size.
-      if (this.memo.size > 1024 || this.memoBytes + this.identityBytes > 32 * 1024 * 1024) {
-        this.memo.clear(); this.identities.clear(); this.memoBytes = this.identityBytes = 0
-      }
-    }
-  }
-
-  private references(id: string, program: Program): { key: string; ids: Set<string> } {
-    const cached = program.references.get(id)
-    if (cached) return cached
-    const ids = new Set<string>(), pending = [id]
-    for (let i = 0; i < pending.length; i++) {
-      const current = pending[i]
-      if (ids.has(current)) continue
-      ids.add(current)
-      // Includes guide references conservatively: canonicalisation may inspect
-      // them even though they cannot produce energy.
-      for (const s of program.docs[current]?.doc.shapes ?? []) if (s.prim === 'sub') pending.push(`d${s.p.did}`)
-    }
-    const key = JSON.stringify([...ids].sort().map(child => [child, program.docs[child]?.doc ?? null]))
-    const result = { key, ids }; program.references.set(id, result); return result
-  }
-
-  private body(id: string, remaining: number, ancestors: string[], program: Program): Body | undefined {
-    const saved = program.docs[id]
-    if (!saved || !this.cycles && ancestors.includes(id)) return
-    const refs = this.references(id, program)
-    const key = JSON.stringify([id, remaining, this.cycles ? [] : ancestors.filter(parent => refs.ids.has(parent)), refs.key])
-    const cached = this.memo.get(key)
-    if (cached) { this.memo.delete(key); this.memo.set(key, cached); return cached }
-    const children = new Map<number, Body | undefined>()
-    const child = (did: number) => {
-      if (!children.has(did)) children.set(did, remaining > 0 ? this.body(`d${did}`, remaining - 1, [...ancestors, id], program) : undefined)
-      return children.get(did)
-    }
+  updateDocuments(docs: ReferenceDocuments): void { this.program.updateDocuments(docs) }
+  evaluate(id: string, draft?: SigilDoc): Body | undefined { return this.program.evaluate(id, draft) }
+  private build(doc: SigilDoc, child: (did: number) => Body | undefined, children: Map<number, Body | undefined>, outer: boolean): Body {
     const sub = (did: number): SubInfo | null => {
       const body = child(did)
       return body ? subInfoFromAnalysis(body.analysis) : null
     }
-    // A truncated reference still has a drawn ring but cannot import energy or
-    // further geometry. This also gives a finite, ID-independent leaf identity.
-    const doc: SigilDoc = remaining === 0 ? { ...saved.doc, shapes: saved.doc.shapes.map(s => s.prim === 'sub'
-      ? { ...s, prim: 'circle', p: { cx: s.p.cx, cy: s.p.cy, r: s.p.r }, bind: undefined } : s) } : saved.doc
     const context: AnalyzeContext = { ...this.ctx, localSubLoad: true, sub,
       subIdentity: did => child(did)?.identity ?? `missing:${did}`,
       subSymmetry: did => child(did)?.analysis.features.geometry?.order ?? 1 }
     const a = analyze(doc, context, { namedFilter: () => false })
     const global = a.factors?.global ?? 1
-    const coupling = this.transfer.coupling ?? 'legacy', outer = remaining === this.depth
+    const coupling = this.transfer.coupling ?? 'legacy'
     const field = coupling === 'legacy' || outer && (coupling === 'field' || coupling === 'inscription')
     const inscribed = coupling === 'legacy' || outer && coupling === 'inscription'
     const settle = (capacity: number) => {
@@ -160,15 +94,8 @@ export class EconomicSigils {
       geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
     const signature = contentKey(doc, did => child(did)?.identity ?? `missing:${did}`,
       did => child(did)?.analysis.features.geometry?.order ?? 1)
-    let identity = this.identities.get(signature)
-    if (!identity) {
-      identity = `economic:${this.nextIdentity++}`; this.identities.set(signature, identity)
-      this.identityBytes += signature.length * 2 + 64
-    }
-    const result = { analysis: a, economy, identity }
-    a.features.ctx = retainedContext(context, children)
-    this.memo.set(key, result)
-    this.memoBytes += key.length * 2 + analysisBytes(a) + 512
-    return result
+    const identity = this.program.intern(signature)
+    a.features.ctx = resolvedContext(context, children)
+    return { analysis: a, economy, identity }
   }
 }

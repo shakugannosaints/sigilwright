@@ -8,6 +8,7 @@ import { analyze, recognizeNamed } from '../sigil/analyze'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import { EconomicSigils, type ProductionShape } from '../sigil/economy'
+import { ReferenceGeometry } from '../sigil/reference-geometry'
 import { subInfoBytes } from '../sigil/cache-weight'
 import { remapDocument, validateDesignPackage, type DesignPackage } from '../save/designPackage'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
@@ -119,7 +120,7 @@ export class Game {
     const d = this.state.designs[id]
     if (!d || (contextKey ? this.geometryContextKey() !== contextKey : this.ctx() !== context) || this.designsKey() !== version || !sameDoc(d.doc, doc)) return false
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
-    a.features.ctx = { ...context, sub: this.subResolver(1, [id]) }
+    a.features.ctx = this.analysisContext(doc, id)
     this.keepAnalysis(id, key, a)
     if (a.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id),
       q: a.curveQuality.eligible ? a.curveQuality.contribution : 0, quality: a.curveQuality })
@@ -129,7 +130,7 @@ export class Game {
   /** A single editor result, never a queue. Trial previews must not be registered here. */
   rememberDraftAnalysis(doc: SigilDoc, id: string | undefined, analysis: SigilAnalysis, context: string, version: string): boolean {
     if (this.geometryContextKey() !== context || this.designsKey() !== version) return false
-    analysis.features.ctx = id ? { ...this.ctx(), sub: this.subResolver(1, [id]) } : this.ctx()
+    analysis.features.ctx = this.analysisContext(doc, id)
     this.draftPreview = { doc: JSON.stringify(doc), id, analysis, context, version }
     return true
   }
@@ -236,15 +237,15 @@ export class Game {
         wardTier: this.state.ward,
         ruleState: id => rules[id] ?? 'unknown',
         sub: this.subResolver(1, []),
-        subIdentity: did => this.subIdentity(did),
-        subSymmetry: did => this.subIdentityRotationOrder(did),
+        subIdentity: did => this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - 1)?.identity ?? `missing:${did}`,
+        subSymmetry: did => this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - 1)?.analysis.features.geometry?.order ?? 1,
         tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
       }
       const slots = st.get('ins.slots')
       if (slots > 0) {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
-      this._ctxKey = JSON.stringify([this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, st.get('sub.depth'), rules, [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -260,12 +261,30 @@ export class Game {
     this.bus.emit('change', undefined)
   }
 
-  /** Analyses a document; `selfId` is the design being edited (it may embed other designs, never itself). */
+  /** Analysis uses the same finite reference policy as economic settlement. */
   analyzeDoc(doc: SigilDoc, selfId?: string): SigilAnalysis {
     const preview = this.draftAnalysis(doc, selfId)
     if (preview) return preview
-    const ctx = this.ctx()
-    return analyze(doc, selfId ? { ...ctx, sub: this.subResolver(1, [selfId]) } : ctx)
+    const a = this.geometryAnalysis(doc, selfId)
+    a.named = recognizeNamed(a.features)
+    return a
+  }
+  private geometrySigils?: { key: string; engine: ReferenceGeometry }
+  private geometryEngine(): ReferenceGeometry {
+    const key = this.geometryContextKey()
+    if (this.geometrySigils?.key !== key) this.geometrySigils = { key,
+      engine: new ReferenceGeometry(this.state.designs, this.ctx(), this.economicSubDepth(), this.stats.get('sub.cycles') >= 1) }
+    else this.geometrySigils.engine.updateDocuments(this.state.designs)
+    return this.geometrySigils.engine
+  }
+  /** Restore worker callbacks against the edited body, including feedback edges. */
+  analysisContext(doc: SigilDoc, selfId = 'd-1'): AnalyzeContext {
+    return this.geometryEngine().context(this.ctx(), doc, selfId)
+  }
+  private geometryAnalysis(doc: SigilDoc, selfId = 'd-1'): SigilAnalysis {
+    return doc.shapes.some(s => s.prim === 'sub')
+      ? this.geometryEngine().evaluate(selfId, doc)!.analysis
+      : analyze(doc, this.ctx(), { namedFilter: () => false })
   }
   /** Revision signature of every design (embedded designs change their parents). */
   designsKey(): string {
@@ -275,28 +294,16 @@ export class Game {
     this.designKeyCache = { library, order, length: order.length, value }
     return value
   }
-  private subMemo = new Map<string, SubInfo | null>()
-  private subMemoContext = ''
-  private subMemoBytes = 0
   private trialSubMemo = new Map<string, SubInfo | null>()
   private trialSubMemoBytes = 0
 
-  private keepSubInfo(memo: Map<string, SubInfo | null>, key: string, info: SubInfo | null, trial = false): void {
-    if (memo.has(key)) {
-      const removed = key.length * 2 + subInfoBytes(memo.get(key)!)
-      if (trial) this.trialSubMemoBytes -= removed
-      else this.subMemoBytes -= removed
-    }
-    const bytes = key.length * 2 + subInfoBytes(info)
-    memo.set(key, info)
-    if (trial) this.trialSubMemoBytes += bytes
-    else this.subMemoBytes += bytes
-    while (memo.size > 1 && (memo.size > 1024 || (trial ? this.trialSubMemoBytes : this.subMemoBytes) > 32 * 1024 * 1024)) {
-      const first = memo.keys().next().value!, old = memo.get(first)!
-      const removed = first.length * 2 + subInfoBytes(old)
+  private keepSubInfo(memo: Map<string, SubInfo | null>, key: string, info: SubInfo | null): void {
+    if (memo.has(key)) this.trialSubMemoBytes -= key.length * 2 + subInfoBytes(memo.get(key)!)
+    memo.set(key, info); this.trialSubMemoBytes += key.length * 2 + subInfoBytes(info)
+    while (memo.size > 1 && (memo.size > 1024 || this.trialSubMemoBytes > 32 * 1024 * 1024)) {
+      const first = memo.keys().next().value!
+      this.trialSubMemoBytes -= first.length * 2 + subInfoBytes(memo.get(first)!)
       memo.delete(first)
-      if (trial) this.trialSubMemoBytes -= removed
-      else this.subMemoBytes -= removed
     }
   }
 
@@ -325,15 +332,13 @@ export class Game {
       checked.set(id, valid); return valid
     }
     if (this.geometryContextKey() === previous.geometryContextKey()) {
-      this.subMemoContext = this._ctxKey
-      if (previous.subMemoContext === previous._ctxKey) for (const [key, info] of previous.subMemo)
-        if (unchanged(key.split('|', 1)[0])) this.keepSubInfo(this.subMemo, key, info)
+      if (previous.geometrySigils?.key === this._ctxKey) this.geometryEngine().reuse(previous.geometrySigils.engine)
       for (const [id, row] of previous.cache) if (unchanged(id) && row.key === this.savedAnalysisKey(id)) {
-        const a = { ...row.a, features: { ...row.a.features, ctx: { ...this.ctx(), sub: this.subResolver(1, [id]) } } }
+        const a = { ...row.a, features: { ...row.a.features, ctx: this.analysisContext(this.state.designs[id].doc, id) } }
         this.keepAnalysis(id, row.key, a, row.recognized)
       }
     }
-    for (const [key, info] of previous.trialSubMemo) if (unchanged(JSON.parse(key)[3])) this.keepSubInfo(this.trialSubMemo, key, info, true)
+    for (const [key, info] of previous.trialSubMemo) if (unchanged(JSON.parse(key)[3])) this.keepSubInfo(this.trialSubMemo, key, info)
     if (previous.economicSigils?.key === this.economicContextKey() && previous.economicSigils.key === previous.economicContextKey()) {
       this.economicSigils = { ...previous.economicSigils, state: this.state, designs: this.state.designs }
       this.economicSigils.engine.updateDocuments(this.state.designs)
@@ -355,37 +360,16 @@ export class Game {
   }
   /** Resolves embedded designs at `depth` (1 = directly inside the analysed design). */
   subResolver(depth: number, stack: string[]): (did: number) => SubInfo | null {
-    let refsVersion = ''
-    const refs = new Map<string, string>()
     return did => {
-      const id = `d${did}`
-      const d = this.state.designs[id]
-      if (!d || stack.includes(id) || depth > this.stats.get('sub.depth')) return null
-      const ctx = this.ctx()
-      const version = this.designsKey()
-      if (version !== refsVersion) { refs.clear(); refsVersion = version }
-      let referenceKey = refs.get(id)
-      if (referenceKey === undefined) { referenceKey = this.referencedDesignKey(d.doc); refs.set(id, referenceKey) }
-      const context = this._ctxKey
-      if (context !== this.subMemoContext) { this.subMemo.clear(); this.subMemoBytes = 0; this.subMemoContext = context }
-      const ancestors = this.blockedSubAncestors(referenceKey, stack)
-      const key = `${id}|${d.rev}|${depth}|${ancestors}|${referenceKey}`
-      const hit = this.subMemo.get(key)
-      if (hit !== undefined) { this.subMemo.delete(key); this.subMemo.set(key, hit); return hit }
-      // Embedded designs contribute their geometry only: the outermost inscription is the one that counts.
-      const a = analyze(d.doc, { ...ctx, ins: undefined,
-        tune: (k, f) => k === 'core.sub.eff' ? 1 : ctx.tune(k, f),
-        sub: this.subResolver(depth + 1, [...stack, id]) }, { namedFilter: () => false })
-      const info = subInfoFromAnalysis(a)
-      this.keepSubInfo(this.subMemo, key, info)
-      return info
+      const body = this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - depth, stack)
+      return body ? subInfoFromAnalysis(body.analysis) : null
     }
   }
 
   analysisFor(designId: string): SigilAnalysis | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
-    const ctx = this.ctx()
+    this.ctx()
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     const hit = this.cache.get(designId)
     if (hit && hit.key === key) {
@@ -393,7 +377,8 @@ export class Game {
       this.cache.delete(designId); this.cache.set(designId, hit)
       return hit.a
     }
-    const a = analyze(d.doc, { ...ctx, sub: this.subResolver(1, [designId]) })
+    const a = this.geometryAnalysis(d.doc, designId)
+    a.named = recognizeNamed(a.features)
     this.keepAnalysis(designId, key, a)
     return a
   }
@@ -437,7 +422,7 @@ export class Game {
     if (cached) { this.productionShapes.delete(designId); this.productionShapeBytes -= cached.bytes }
     const geometric = this.cache.get(designId)
     const a = geometric?.key === geometricKey ? geometric.a
-      : analyze(d.doc, { ...this.ctx(), sub: this.subResolver(1, [designId]) }, { namedFilter: () => false })
+      : this.geometryAnalysis(d.doc, designId)
     if (geometric?.key !== geometricKey) this.keepAnalysis(designId, geometricKey, a, false)
     const shape: ProductionShape = { kind: a.kind, output: { ...a.output }, geometricFour: a.geometricFour, m: a.m, T: a.T, quality: designP(a) }
     if (active) {
@@ -1018,8 +1003,7 @@ export class Game {
       // Geometry is immutable here. Keys still invalidate changed drawing budgets
       // or rules; economic levels reuse the existing exact geometric analyses.
       probe.cache = new Map(this.cache); probe.cacheWeight = this.cacheWeight
-      probe.subMemo = new Map(this.subMemo); probe.subMemoContext = this.subMemoContext
-      probe.subMemoBytes = this.subMemoBytes
+      if (this.geometrySigils?.key === probe.geometryContextKey()) probe.geometryEngine().reuse(this.geometrySigils.engine)
       probe.productionShapes = new Map(this.productionShapes)
       probe.productionShapeBytes = this.productionShapeBytes
       prediction = { flow, rates: probe.produce }
@@ -1796,7 +1780,7 @@ export class Game {
         this.trialSubMemo.delete(key); this.trialSubMemo.set(key, hit); return hit
       }
       const a = analyze(d.doc, { ...base, sub: resolve(depth + 1, [...stack, id]) }, { namedFilter: () => false })
-      const info = subInfoFromAnalysis(a); this.keepSubInfo(this.trialSubMemo, key, info, true); return info
+      const info = subInfoFromAnalysis(a); this.keepSubInfo(this.trialSubMemo, key, info); return info
     }
     return { ...base, sub: resolve(1, []) }
   }
@@ -2467,8 +2451,7 @@ export class Game {
     const state=this.economicSnapshot();state.blueprint=blueprint;state.ley=ley
     const probe=new Game(state)
     probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
-    probe.subMemo=new Map(this.subMemo);probe.subMemoContext=this.subMemoContext
-    probe.subMemoBytes=this.subMemoBytes
+    if (this.geometrySigils?.key === probe.geometryContextKey()) probe.geometryEngine().reuse(this.geometrySigils.engine)
     probe.productionShapes=new Map(this.productionShapes);probe.productionShapeBytes=this.productionShapeBytes
     const rates=probe.produce
     const prediction={stats,designs,rates}

@@ -91,6 +91,9 @@ describe('sub-sigil reward and production budgets', () => {
       expect(g.analysisFor(empty)!.total).toBeCloseTo(leafP * 0.95 ** (2 * (i + 1)), 10)
       expect(g.analysisFor(empty)!.lines.find(l => l.rule === 'st.nest')).toBeUndefined()
     }
+    // Geometry and delivery now share the economic depth, rather than silently
+    // stopping geometry at the older star-depth budget.
+    for (let i = 3; i < g.economicSubDepth(); i++) empty = g.createDesign(`empty-${i}`, embed(emptyDoc(), +empty.slice(1)))
     expect(g.analyzeDoc(embed(emptyDoc(), +empty.slice(1))).total).toBe(0)
   })
 

@@ -102,7 +102,7 @@ export class PreviewEngine {
     const trial = request.trial ? game.trialCheck(request.trial, request.doc) : undefined
     const base = !request.trial && request.base ? unpackPreview(request.base) : undefined
     if (base) {
-      base.features.ctx = request.selfId ? { ...game.ctx(), sub: game.subResolver(1, [request.selfId]) } : game.ctx()
+      base.features.ctx = game.analysisContext(request.doc, request.selfId)
       base.named = recognizeNamed(base.features)
     }
     const a = trial?.a ?? base ?? game.analyzeDoc(request.doc, request.selfId)
@@ -117,8 +117,8 @@ export class PreviewEngine {
   *hintSteps(request: PreviewRequest, a: SigilAnalysis): Generator<void, ResonanceHint[]> {
     if (!this.game) return []
     const t = request.trial ? R.trials.get(request.trial) : undefined
-    const ctx = t ? this.game.trialCtx(t) : this.game.ctx()
+    const ctx = t ? this.game.trialCtx(t) : this.game.analysisContext(request.doc, request.selfId)
     const found = new Set(request.namedFound)
-    return yield* resonanceSteps(request.doc, request.selfId && !t ? { ...ctx, sub: this.game.subResolver(1, [request.selfId]) } : ctx, a, { namedFound: id => found.has(id) })
+    return yield* resonanceSteps(request.doc, ctx, a, { namedFound: id => found.has(id) })
   }
 }

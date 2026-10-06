@@ -1,0 +1,190 @@
+{
+  "coldMs": 4576.523999999999,
+  "warm100Ms": 1.8963000000003376,
+  "graphWarmMs": 0.43109999999978754,
+  "cache": {
+    "bodies": 6,
+    "bytes": 15591860
+  },
+  "depth": 5,
+  "name": "阵图 26",
+  "root": "d1",
+  "sourceDesigns": 1,
+  "subReferences": [
+    {
+      "id": "s321",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 0,
+      "did": 1
+    },
+    {
+      "id": "s1316",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 0.7853981633974483,
+      "did": 1
+    },
+    {
+      "id": "s1317",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 1.5707963267948966,
+      "did": 1
+    },
+    {
+      "id": "s1318",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 2.356194490192345,
+      "did": 1
+    },
+    {
+      "id": "s1319",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 3.141592653589793,
+      "did": 1
+    },
+    {
+      "id": "s1320",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 3.9269908169872414,
+      "did": 1
+    },
+    {
+      "id": "s1321",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 4.71238898038469,
+      "did": 1
+    },
+    {
+      "id": "s1322",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.999,
+      "rot": 5.497787143782138,
+      "did": 1
+    }
+  ],
+  "actual": {
+    "kind": "generator",
+    "symmetry": {
+      "n": 120,
+      "mirror": true,
+      "axis": 1.5707963267948966
+    },
+    "frameOrder": 120,
+    "geometryOrder": 120,
+    "subCores": 3,
+    "localCores": 160,
+    "rules": [
+      {
+        "rule": "st.nest",
+        "state": "mastered",
+        "count": 3
+      },
+      {
+        "rule": "gl.rotation",
+        "state": "mastered",
+        "value": 120
+      },
+      {
+        "rule": "gl.mirror",
+        "state": "mastered",
+        "value": 1.5707963267948966
+      }
+    ]
+  },
+  "local": {
+    "kind": "generator",
+    "symmetry": {
+      "n": 120,
+      "mirror": true,
+      "axis": 1.5707963267948966
+    },
+    "frameOrder": 120,
+    "geometryOrder": 120,
+    "subCores": 0,
+    "localCores": 160,
+    "rules": [
+      {
+        "rule": "gl.rotation",
+        "state": "mastered",
+        "value": 120
+      },
+      {
+        "rule": "gl.mirror",
+        "state": "mastered",
+        "value": 1.5707963267948966
+      }
+    ]
+  },
+  "economic": {
+    "kind": "generator",
+    "symmetry": {
+      "n": 120,
+      "mirror": true,
+      "axis": 1.5707963267948966
+    },
+    "frameOrder": 120,
+    "geometryOrder": 120,
+    "subCores": 3,
+    "localCores": 160,
+    "rules": [
+      {
+        "rule": "st.nest",
+        "state": "mastered",
+        "count": 3
+      },
+      {
+        "rule": "gl.rotation",
+        "state": "mastered",
+        "value": 120
+      },
+      {
+        "rule": "gl.mirror",
+        "state": "mastered",
+        "value": 1.5707963267948966
+      }
+    ]
+  },
+  "acyclic": {
+    "kind": "generator",
+    "symmetry": {
+      "n": 120,
+      "mirror": true,
+      "axis": 1.5707963267948966
+    },
+    "frameOrder": 120,
+    "geometryOrder": 120,
+    "subCores": 3,
+    "localCores": 160,
+    "rules": [
+      {
+        "rule": "st.nest",
+        "state": "mastered",
+        "count": 3
+      },
+      {
+        "rule": "gl.rotation",
+        "state": "mastered",
+        "value": 120
+      },
+      {
+        "rule": "gl.mirror",
+        "state": "mastered",
+        "value": 1.5707963267948966
+      }
+    ]
+  }
+}

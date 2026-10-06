@@ -20,9 +20,9 @@ export function substantial(doc: SigilDoc): boolean {
 /** One background job plus the latest desired document; mouse moves never build a job queue. */
 export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string) {
   const doc = useMemo<SigilDoc>(() => ({ shapes: sourceDoc.shapes, nextSeq: sourceDoc.nextSeq }), [sourceDoc.shapes, sourceDoc.nextSeq])
-  const currentCtx = game.ctx(), contextKey = game.geometryContextKey(), version = game.designsKey()
+  const contextKey = game.geometryContextKey(), version = game.designsKey()
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.
-  const ctx = useMemo(() => currentCtx, [game, contextKey])
+  const ctx = useMemo(() => trial ? game.ctx() : game.analysisContext(doc, selfId), [game, contextKey, version, doc, selfId, trial])
   const epoch = useUI(s => s.studioNonce)
   const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, version, epoch])
   const dependencies = game.referencedDesignKey(doc)
@@ -146,8 +146,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   }, [background, desired, cached])
   const pending = background && !complete
   const geometry = complete ?? retained?.analysis ?? empty
-  const inscriptionCtx = useMemo(() => trial ? ctx : selfId ? { ...ctx, sub: game.subResolver(1, [selfId]) } : ctx, [ctx, selfId, trial])
-  const analysis = useMemo(() => trial ? geometry : settleInscription(geometry, sourceDoc, inscriptionCtx), [geometry, sourceDoc.ins, inscriptionCtx, trial])
+  const analysis = useMemo(() => trial ? geometry : settleInscription(geometry, sourceDoc, ctx), [geometry, sourceDoc.ins, ctx, trial])
   useLayoutEffect(() => {
     if (complete && !trial && game.rememberDraftAnalysis(sourceDoc, selfId, analysis, contextKey, version)) draftPreviewSignal(game).publish()
   }, [complete, trial, sourceDoc, selfId, analysis, contextKey, version])
