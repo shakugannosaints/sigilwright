@@ -1,7 +1,7 @@
 {
   "name": "sigilwright",
   "private": true,
-  "version": "1.1.1",
+  "version": "0.1.1.1",
   "type": "module",
   "scripts": {
     "dev": "vite",

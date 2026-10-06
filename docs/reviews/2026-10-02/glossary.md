@@ -33,4 +33,4 @@
 
 证据：[双固定窗](glossary/desktop-pinned.jpg)、[窄屏长说明](glossary/mobile-long.jpg)、[研究详情集成](glossary/research-integration.jpg)、[布局与交互记录](glossary/browser.json)。
 
-源码已更新；之前交付的 1.0.3 ZIP 保持原样，本批改进在 CHANGELOG 中标记为待打包。
+源码已更新；之前交付的 0.1.0.3 ZIP 保持原样，本批改进在 CHANGELOG 中标记为待打包。

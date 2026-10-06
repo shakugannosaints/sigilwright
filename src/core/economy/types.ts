@@ -36,7 +36,7 @@ export interface StudioDraft {
   trial?: string
 }
 
-/** One enshrined work. Missing `slot` identifies a preserved pre-1.0.3 snapshot. */
+/** One enshrined work. Missing `slot` identifies a preserved pre-0.1.0.3 snapshot. */
 export interface AlbumEntry {
   id: string; did: string; name: string; doc: SigilDoc; P: number; sig: string[]; named: string[]; at: number
   slot?: number

@@ -1,4 +1,4 @@
-/** Calibrate the 1.0.3 assignments against modest, repeatable geometry at a chapter-VI checkpoint.
+/** Calibrate the 0.1.0.3 assignments against modest, repeatable geometry at a chapter-VI checkpoint.
  * This is a geometry benchmark, not a fresh-save pacing simulation. */
 import { createServer } from 'vite'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -32,7 +32,7 @@ try {
   casual = addShape(casual, 'circle', { cx: 0, cy: 0, r: .4 }).doc
   const rejected = albumCheck(g, g.createDesign('casual incircle', casual), 0)
   for (const w of works) if (!enshrine(g, w.did, w.slot)) throw new Error('Reference rejected: ' + w.name)
-  const report = { version: '1.0.3', source,
+  const report = { version: '0.1.0.3', source,
     adjustments: { discoveredMethods: 'all', vesicaDeepen: 2, sealTotal: 1000, previousAlbum: 'cleared' },
     context: { capacity: g.ctx().capacity, precision: g.ctx().precision, symCap: g.ctx().symCap, researchLv: g.state.researchLv },
     child: { shapes: graduationHex().shapes.length, P: designP(g.analysisFor(child)) }, works: rows,

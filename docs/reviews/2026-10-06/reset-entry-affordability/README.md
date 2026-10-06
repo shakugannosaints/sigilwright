@@ -1,6 +1,6 @@
 # 首次重置与章节入口购买力核验
 
-核验源码：`11d08055ab2b0c9652f9f5fb172f43d4451a4fde`（1.1.1，经济 v7）。本次不修改游戏经济，不改动已交付源码包。
+核验源码：`11d08055ab2b0c9652f9f5fb172f43d4451a4fde`（0.1.1.1，经济 v7）。本次不修改游戏经济，不改动已交付源码包。
 
 复现：在仓库根目录运行 `node tools/audits/reset-entry-affordability.mjs`。详细 Decimal 结果见 `results.json`。
 

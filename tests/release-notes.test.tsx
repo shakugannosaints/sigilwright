@@ -3,10 +3,22 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { APP_VERSION } from '../src/ui/about'
 import { ReleaseNotes } from '../src/ui/title/ReleaseNotes'
+import { RELEASE_101 } from '../src/ui/title/release101'
+import { RELEASE_102 } from '../src/ui/title/release102'
+import { RELEASE_103 } from '../src/ui/title/release103'
+import { RELEASE_104 } from '../src/ui/title/release104'
 import { RELEASE_110 } from '../src/ui/title/release110'
 import { RELEASE_111 } from '../src/ui/title/release111'
 
-describe('1.1.1 release announcement', () => {
+describe('0.1.1.1 release announcement', () => {
+  it('uses four-part development versions throughout the release history', () => {
+    for (const release of [RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
+      expect(release.version).toMatch(/^0\.1\.\d+\.\d+$/)
+      expect(release.title).toContain(release.version)
+      expect(JSON.stringify(release)).not.toMatch(/(?<![\d.])1\.[01]\.\d+/)
+    }
+  })
+
   it('opens with the requested notice and digest before the detailed changes', () => {
     const html = renderToStaticMarkup(<ReleaseNotes />)
     const visibleText = html.replace(/<[^>]*>/g, '')

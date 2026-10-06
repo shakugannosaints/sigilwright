@@ -29,4 +29,4 @@
   - 工坊显示交融贡献及熔产出；纯炎三角形上的 `DEF`、`DEDEDE`、`DED`、`DEEF` 分别显示成词、同律、回文、闭环。
   - 统计修复前为 `38 / 37`，修复后为 `37 / 37`；交融未知时为 `36 / 37`。
 
-浏览器记录：[rule-display-browser.json](rule-display-browser.json)，包含工坊交融行及四种铭文行的界面文本。截图：[交融卡片](rule-display-confluence.jpg)、[统计](rule-display-stats.jpg)。修复已写入 1.0.3 首页公告和开发更新日志。
+浏览器记录：[rule-display-browser.json](rule-display-browser.json)，包含工坊交融行及四种铭文行的界面文本。截图：[交融卡片](rule-display-confluence.jpg)、[统计](rule-display-stats.jpg)。修复已写入 0.1.0.3 首页公告和开发更新日志。

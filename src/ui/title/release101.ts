@@ -1,8 +1,8 @@
 /** Player-facing notes, reviewed against 08dc1a6..a910b7b. Keep released copy stable. */
 export const RELEASE_101 = {
-  version: '1.0.1',
+  version: '0.1.0.1',
   tags: ['工坊新功能', '性能优化', '成长平衡'],
-  title: '1.0.1 更新',
+  title: '0.1.0.1 更新',
   date: '2026.10.02',
   intro: '制图桌说它快被元素撑爆了，所以我们迎来了一波更新！尽管魔力和元素们可能不喜欢这些改动。',
   community: '609375590',

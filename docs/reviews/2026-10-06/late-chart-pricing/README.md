@@ -1,6 +1,6 @@
 # 第四、五章星图费用与重置资源数量级
 
-基于 `b909855` 的 1.1.1 源码调整，经济版本仍为 v7／schema 10。固定价格、研究前置与实际交付散列见 `metrics.json`，真实入口和停止存档在 `ordinary/`、`skilled/`、`dense/`。本轮只续跑 IV～V，到 VI 入口停止，不能据此报告新的完整毕业时长。
+基于 `b909855` 的 0.1.1.1 源码调整，经济版本仍为 v7／schema 10。固定价格、研究前置与实际交付散列见 `metrics.json`，真实入口和停止存档在 `ordinary/`、`skilled/`、`dense/`。本轮只续跑 IV～V，到 VI 入口停止，不能据此报告新的完整毕业时长。
 
 ## 星图分段购买
 
@@ -86,7 +86,7 @@
 
 - 相关回归覆盖入口预算、研究前置与旧权益、目标队列保护、超大数、整数边界、预支结算、零时间重复重置、存档、几何防滥用及界面缺失条件。
 - 全量检查首次并行运行有 6 项计算超时；限制为单个 worker 后，5 个相关文件的原失败项全部通过。新增星图界面检查也通过。没有修改测试超时阈值掩盖失败。
-- 类型检查、生产构建和中文字体覆盖检查通过。构建未部署，既有 1.1.1 源码包未重打。
+- 类型检查、生产构建和中文字体覆盖检查通过。构建未部署，既有 0.1.1.1 源码包未重打。
 
 ```powershell
 node tools/audits/subarray-route-v5.mjs F:/temp/codex/check-ordinary --start=docs/reviews/2026-10-06/chapter4-pacing/data/ordinary/entry.txt.gz --strategy=ordinary --purchases=adaptive --stop-ward=6 --deadline-ms=300000

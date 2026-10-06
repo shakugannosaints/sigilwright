@@ -1,6 +1,6 @@
 # 绘图与渲染路径性能检查
 
-检查基线：`406614d`，1.0.2。本次交付诊断报告、隔离复现页面及原始数据，未实施产品性能修复。测量使用当次独立生产构建（主包 `render-performance-DYctqycN.js`、补充夹具主包 `render-performance-BmFkopBI.js`，Worker 均为 `analysis.worker-CsQUXob0.js`）。
+检查基线：`406614d`，0.1.0.2。本次交付诊断报告、隔离复现页面及原始数据，未实施产品性能修复。测量使用当次独立生产构建（主包 `render-performance-DYctqycN.js`、补充夹具主包 `render-performance-BmFkopBI.js`，Worker 均为 `analysis.worker-CsQUXob0.js`）。
 
 ## 结论
 
