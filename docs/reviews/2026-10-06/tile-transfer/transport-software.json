@@ -1,0 +1,234 @@
+{
+  "rows": [
+    {
+      "mode": "bitmap",
+      "totalMs": 491.29999999701977,
+      "firstVisibleMs": 333.0999999977648,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 491.0999999977648,
+        "compiledPaths": 0,
+        "deliveryMs": 9.899999994784594,
+        "yieldMs": 46.70000001043081,
+        "firstTileMs": 332.3999999985099
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 471.5,
+      "firstVisibleMs": 471.5,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 466.70000000298023,
+        "compiledPaths": 0,
+        "deliveryMs": 18.400000002235174,
+        "yieldMs": 43.099999994039536,
+        "firstTileMs": 309.9000000022352
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 466.20000000298023,
+      "firstVisibleMs": 466.20000000298023,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 461.19999999925494,
+        "compiledPaths": 0,
+        "deliveryMs": 18.899999998509884,
+        "yieldMs": 51.00000000372529,
+        "firstTileMs": 305.29999999701977
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 474.3999999985099,
+      "firstVisibleMs": 316.5999999977648,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 474.20000000298023,
+        "compiledPaths": 0,
+        "deliveryMs": 9.899999998509884,
+        "yieldMs": 55.900000002235174,
+        "firstTileMs": 315.9000000022352
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 484,
+      "firstVisibleMs": 324.8999999985099,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 484,
+        "compiledPaths": 0,
+        "deliveryMs": 10.199999995529652,
+        "yieldMs": 65.59999999776483,
+        "firstTileMs": 324.3999999985099
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 483.8999999985099,
+      "firstVisibleMs": 483.8999999985099,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 478.80000000074506,
+        "compiledPaths": 0,
+        "deliveryMs": 21.100000005215406,
+        "yieldMs": 70.70000000298023,
+        "firstTileMs": 319.30000000074506
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 493.1000000014901,
+      "firstVisibleMs": 493.1000000014901,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 488.1000000014901,
+        "compiledPaths": 0,
+        "deliveryMs": 21.600000001490116,
+        "yieldMs": 60.80000000074506,
+        "firstTileMs": 325.30000000074506
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 486.29999999701977,
+      "firstVisibleMs": 325.8999999985099,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 486.1000000014901,
+        "compiledPaths": 0,
+        "deliveryMs": 12.50000000372529,
+        "yieldMs": 58.30000000447035,
+        "firstTileMs": 325.30000000074506
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 521.5,
+      "firstVisibleMs": 326.3999999985099,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 521.3999999985099,
+        "compiledPaths": 0,
+        "deliveryMs": 11.299999997019768,
+        "yieldMs": 58,
+        "firstTileMs": 325.8999999985099
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 521.1000000014901,
+      "firstVisibleMs": 521.1000000014901,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 516.5,
+        "compiledPaths": 0,
+        "deliveryMs": 19.200000002980232,
+        "yieldMs": 57.400000002235174,
+        "firstTileMs": 356.80000000074506
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 488.1000000014901,
+      "firstVisibleMs": 488.1000000014901,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 483,
+        "compiledPaths": 0,
+        "deliveryMs": 21.199999999254942,
+        "yieldMs": 51.399999998509884,
+        "firstTileMs": 318.5999999977648
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 482.1000000014901,
+      "firstVisibleMs": 319.19999999925494,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 482,
+        "compiledPaths": 0,
+        "deliveryMs": 12.900000002235174,
+        "yieldMs": 48.30000000074506,
+        "firstTileMs": 318.80000000074506
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 481.1000000014901,
+      "firstVisibleMs": 311,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 481,
+        "compiledPaths": 0,
+        "deliveryMs": 11.300000000745058,
+        "yieldMs": 66.79999999329448,
+        "firstTileMs": 310.6000000014901
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 514.5,
+      "firstVisibleMs": 514.5,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 509,
+        "compiledPaths": 0,
+        "deliveryMs": 19.49999999627471,
+        "yieldMs": 20.80000000819564,
+        "firstTileMs": 327.8999999985099
+      }
+    }
+  ],
+  "pixels": {
+    "changed": 0,
+    "maxAlpha": 0,
+    "maxOnDark": 0
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0"
+}

@@ -1,0 +1,29 @@
+{
+  "state": {
+    "unchanged": true,
+    "changes": [],
+    "writesUnchanged": true,
+    "workers": "{\"live\":1,\"maxLive\":1,\"created\":1}",
+    "drawings": [
+      {
+        "pixels": "160",
+        "status": "ready"
+      },
+      {
+        "pixels": "160",
+        "status": "ready"
+      },
+      {
+        "pixels": "160",
+        "status": "ready"
+      }
+    ]
+  },
+  "quality": {
+    "oldPixels": 128,
+    "freshPixels": 640,
+    "ms": 243,
+    "radius": 1.1807359880000001
+  },
+  "errors": []
+}

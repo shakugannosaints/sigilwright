@@ -54,7 +54,7 @@ export function renderAlbumArtwork(art: AlbumArtwork, pixels: number, colors: Ma
     clearTimeout(idle)
     const stroke = Math.max(1, pixels / 640 * 1.6), ppu = pixels / (2 * art.frame.radius)
     // Older browsers keep the finite bitmap DAG rather than expanding a live SVG.
-    if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
+    if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' || typeof OffscreenCanvas.prototype.transferToImageBitmap !== 'function') {
       const layers = await nestedBitmaps(art.nested, colors, { ppu, stroke, opacity: A.nestedThumbOpacity, signal, version: art.identity, scalingStroke: true })
       return rasterSvg(renderToStaticMarkup(<SigilVector doc={art.doc} size={pixels} stroke={stroke} frame={art.frame}
         nestedContent={<BitmapContents layers={layers} />} />), pixels, colors, signal)
@@ -69,17 +69,15 @@ export function renderAlbumArtwork(art: AlbumArtwork, pixels: number, colors: Ma
     let canvas: HTMLCanvasElement | undefined
     try {
       client ??= new NestedTileClient()
-      const painted = await client.render({ plan, view: { width: pixels, height: pixels, ox: pixels / 2, oy: pixels / 2, ppu, dpr: 1 },
-        ink, opacity: A.nestedThumbOpacity, stroke }, signal, 20000)
-      check(signal)
       canvas = document.createElement('canvas'); canvas.width = canvas.height = pixels
       const ctx = canvas.getContext('2d')
       if (!ctx) throw new Error('Artwork canvas unavailable')
-      for (const { tile, blob } of painted.tiles) {
+      await client.paint({ plan, view: { width: pixels, height: pixels, ox: pixels / 2, oy: pixels / 2, ppu, dpr: 1 },
+        ink, opacity: A.nestedThumbOpacity, stroke }, (tile, image) => {
         check(signal)
-        const image = await createImageBitmap(blob)
-        try { check(signal); ctx.drawImage(image, tile.x, tile.y, tile.width, tile.height) } finally { image.close() }
-      }
+        ctx.drawImage(image, tile.x, tile.y, tile.width, tile.height)
+      }, signal, 20000)
+      check(signal)
       if (art.doc.ins?.text) {
         const r = art.frame.radius
         const markup = renderToStaticMarkup(<svg width={pixels} height={pixels} viewBox={`${-r} ${-r} ${2 * r} ${2 * r}`}>

@@ -1,0 +1,234 @@
+{
+  "rows": [
+    {
+      "mode": "bitmap",
+      "totalMs": 74.60000000149012,
+      "firstVisibleMs": 47.30000000074506,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 74.5,
+        "compiledPaths": 0,
+        "deliveryMs": 0.4000000022351742,
+        "yieldMs": 2.399999998509884,
+        "firstTileMs": 44.80000000074506
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 514.8999999985099,
+      "firstVisibleMs": 514.8999999985099,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 510.29999999701977,
+        "compiledPaths": 0,
+        "deliveryMs": 437.8999999985099,
+        "yieldMs": 1.0999999977648258,
+        "firstTileMs": 394.8999999985099
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 244.60000000149012,
+      "firstVisibleMs": 244.60000000149012,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 239.80000000074506,
+        "compiledPaths": 0,
+        "deliveryMs": 179.59999999776483,
+        "yieldMs": 0.6999999992549419,
+        "firstTileMs": 156.19999999925494
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 69.30000000074506,
+      "firstVisibleMs": 45.600000001490116,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 69.09999999776483,
+        "compiledPaths": 0,
+        "deliveryMs": 0.4999999962747097,
+        "yieldMs": 3.0000000037252903,
+        "firstTileMs": 44.099999997764826
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 64.70000000298023,
+      "firstVisibleMs": 40.70000000298023,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 64.70000000298023,
+        "compiledPaths": 0,
+        "deliveryMs": 0.19999999925494194,
+        "yieldMs": 2,
+        "firstTileMs": 39.400000002235174
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 433.9000000022352,
+      "firstVisibleMs": 433.9000000022352,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 429.3999999985099,
+        "compiledPaths": 0,
+        "deliveryMs": 328.90000000596046,
+        "yieldMs": 1,
+        "firstTileMs": 342.5
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 241.60000000149012,
+      "firstVisibleMs": 241.60000000149012,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 236.80000000074506,
+        "compiledPaths": 0,
+        "deliveryMs": 182.69999999925494,
+        "yieldMs": 1.1000000014901161,
+        "firstTileMs": 156.80000000074506
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 54.400000002235174,
+      "firstVisibleMs": 35,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 54.100000001490116,
+        "compiledPaths": 0,
+        "deliveryMs": 0.30000000074505806,
+        "yieldMs": 1.2000000029802322,
+        "firstTileMs": 33.600000001490116
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 56.69999999925494,
+      "firstVisibleMs": 36.5,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 56.69999999925494,
+        "compiledPaths": 0,
+        "deliveryMs": 0.29999999329447746,
+        "yieldMs": 0.9000000022351742,
+        "firstTileMs": 35.5
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 455.20000000298023,
+      "firstVisibleMs": 455.20000000298023,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 450.19999999925494,
+        "compiledPaths": 0,
+        "deliveryMs": 390.5,
+        "yieldMs": 1.2999999970197678,
+        "firstTileMs": 369.6000000014901
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 234.09999999776483,
+      "firstVisibleMs": 234.09999999776483,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 229.30000000074506,
+        "compiledPaths": 0,
+        "deliveryMs": 168.30000000074506,
+        "yieldMs": 0.6000000014901161,
+        "firstTileMs": 147.39999999850988
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 64.40000000223517,
+      "firstVisibleMs": 42.100000001490116,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 64.30000000074506,
+        "compiledPaths": 0,
+        "deliveryMs": 0.30000000074505806,
+        "yieldMs": 1.0999999977648258,
+        "firstTileMs": 41.100000001490116
+      }
+    },
+    {
+      "mode": "bitmap",
+      "totalMs": 74.40000000223517,
+      "firstVisibleMs": 43.30000000074506,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 74.40000000223517,
+        "compiledPaths": 0,
+        "deliveryMs": 0.30000000074505806,
+        "yieldMs": 1.7000000067055225,
+        "firstTileMs": 42.100000001490116
+      }
+    },
+    {
+      "mode": "png",
+      "totalMs": 253.10000000149012,
+      "firstVisibleMs": 253.10000000149012,
+      "stats": {
+        "paths": 33712,
+        "culled": 916,
+        "tiles": 4,
+        "pixels": 545600,
+        "ms": 247.19999999925494,
+        "compiledPaths": 0,
+        "deliveryMs": 176.29999999701977,
+        "yieldMs": 1.2000000029802322,
+        "firstTileMs": 156.19999999925494
+      }
+    }
+  ],
+  "pixels": {
+    "changed": 1270,
+    "maxAlpha": 5,
+    "maxOnDark": 3.588235294117638
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0"
+}

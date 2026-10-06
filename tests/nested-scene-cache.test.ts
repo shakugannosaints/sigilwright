@@ -30,6 +30,34 @@ class FakeWorker {
 }
 
 describe('resident scene client protocol', () => {
+  it('streams transferable tiles before completion and closes their owned pixels', async () => {
+    vi.stubGlobal('Worker', FakeWorker)
+    const client = new NestedTileClient(), consume = vi.fn(), result = client.paint({ ...settings, plan: plan() }, consume)
+    const worker = FakeWorker.last, id = worker.renders().at(-1)!.id
+    expect(worker.renders().at(-1)?.transport).toBe('bitmap')
+    const bitmap = { close: vi.fn() } as unknown as ImageBitmap
+    const tile = { x: 0, y: 0, width: 20, height: 20, pixelsW: 20, pixelsH: 20 }
+    worker.onmessage?.({ data: { kind: 'tile', id, tile, bitmap } })
+    expect(consume).toHaveBeenCalledWith(tile, bitmap)
+    expect(bitmap.close).toHaveBeenCalledOnce()
+    worker.finish(); await expect(result).resolves.toEqual(stats); client.dispose()
+  })
+
+  it('closes stale bitmaps, and rejects a failed consumer without accepting later pixels', async () => {
+    vi.stubGlobal('Worker', FakeWorker)
+    const client = new NestedTileClient(), consume = vi.fn(() => { throw new Error('Canvas failed') })
+    const first = client.paint({ ...settings, plan: plan() }, consume), checked = expect(first).rejects.toThrow('Canvas failed')
+    const worker = FakeWorker.last, id = worker.renders().at(-1)!.id
+    const tile = { x: 0, y: 0, width: 20, height: 20, pixelsW: 20, pixelsH: 20 }
+    const one = { close: vi.fn() } as unknown as ImageBitmap, late = { close: vi.fn() } as unknown as ImageBitmap
+    worker.onmessage?.({ data: { kind: 'tile', id: id - 1, tile, bitmap: late } })
+    expect(late.close).toHaveBeenCalledOnce(); expect(consume).not.toHaveBeenCalled()
+    worker.onmessage?.({ data: { kind: 'tile', id, tile, bitmap: one } }); await checked
+    expect(one.close).toHaveBeenCalledOnce()
+    worker.onmessage?.({ data: { kind: 'tile', id, tile, bitmap: late } })
+    expect(late.close).toHaveBeenCalledTimes(2); expect(consume).toHaveBeenCalledOnce(); client.dispose()
+  })
+
   it('uploads only changed plan identities, including a return to an older plan', async () => {
     vi.stubGlobal('Worker', FakeWorker)
     const client = new NestedTileClient(), worker = FakeWorker.last, first = plan(path('M0 0L1 1'))
@@ -120,12 +148,13 @@ async function mockPainter() {
     fill(p: FakePath) { strokes.push({ d: p.d, ink: this.fillStyle, opacity: this.globalAlpha, width: this.lineWidth, fill: true }) }
   }
   let encode: (() => Promise<Blob>) | undefined
-  const canvases: Canvas[] = []
+  const canvases: Canvas[] = [], bitmaps: ImageBitmap[] = []
   class Canvas {
     context = new Context()
     constructor(public width: number, public height: number) { canvases.push(this) }
     getContext() { return this.context }
     convertToBlob() { return encode?.() ?? Promise.resolve(new Blob(['png'], { type: 'image/png' })) }
+    transferToImageBitmap() { const bitmap = { close: vi.fn() } as unknown as ImageBitmap; bitmaps.push(bitmap); return bitmap }
   }
   vi.stubGlobal('self', host); vi.stubGlobal('Path2D', FakePath); vi.stubGlobal('OffscreenCanvas', Canvas)
   await import('../src/ui/sigil/nested.worker')
@@ -136,10 +165,20 @@ async function mockPainter() {
     await vi.runAllTimersAsync()
     return responses().find((r): r is Extract<TileResponse, { kind: 'done' }> => r.kind === 'done' && r.id === id)
   }
-  return { send, render, responses, compiled, strokes, canvases, setEncoder: (next?: () => Promise<Blob>) => { encode = next } }
+  return { send, render, responses, compiled, strokes, canvases, bitmaps, setEncoder: (next?: () => Promise<Blob>) => { encode = next } }
 }
 
 describe('resident scene worker drawing', () => {
+  it('transfers the rendered tile without invoking the PNG encoder', async () => {
+    const worker = await mockPainter()
+    worker.setEncoder(() => { throw new Error('PNG encoding must not run') })
+    worker.send({ ...settings, kind: 'render', id: 1, sceneId: 1, plan: plan(path('M0 0L1 1')), transport: 'bitmap' })
+    await vi.runAllTimersAsync()
+    expect(worker.bitmaps).toHaveLength(1)
+    expect(worker.responses().some(r => r.kind === 'done' && r.id === 1)).toBe(true)
+    expect(worker.responses().some(r => r.kind === 'tile' && 'bitmap' in r && r.bitmap === worker.bitmaps[0])).toBe(true)
+    expect(worker.canvases.every(c => c.width === 0 && c.height === 0)).toBe(true)
+  })
   it('scales only exhibition strokes while preserving editor screen-space widths', async () => {
     const worker = await mockPainter(), d = 'M0 0L1 1'
     const p = plan({ ...path(d), width: 2 }, { ...path(d), width: 2, scalingStroke: true })

@@ -43,7 +43,7 @@ function Fixture() {
           else setCamera({ zoom: 1 + .18 * Math.sin(i / 20), x: 20 * Math.sin(i / 15), y: 10 * Math.cos(i / 15) })
         })
         handlers.push(performance.now() - begin)
-        counts.push(document.querySelectorAll('#probe image').length)
+        counts.push(document.querySelectorAll('#probe image, #probe canvas').length)
         if (++i < 120) requestAnimationFrame(step); else resolve()
       }
       requestAnimationFrame(step)

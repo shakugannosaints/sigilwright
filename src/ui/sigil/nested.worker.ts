@@ -1,12 +1,20 @@
 import { SIGIL_APPEARANCE as A } from './appearance'
 import { compose, IDENTITY, intersectsTile, junctionPaths, tileLayout, type PaintDefinition, type PaintPlan, type PaintTile, type TileMessage, type TileRequest, type TileResponse, type Transform } from './tile-plan'
 
-const host = self as unknown as { onmessage: ((e: MessageEvent<TileMessage>) => void) | null; postMessage: (m: TileResponse) => void }
+const host = self as unknown as { onmessage: ((e: MessageEvent<TileMessage>) => void) | null; postMessage: (m: TileResponse, transfer?: Transferable[]) => void }
 interface Scene { id: number; plan: PaintPlan; definitions: Map<string, PaintDefinition>; paths?: Map<string, Path2D> }
 interface Job { request: TileRequest; scene: Scene }
 let latest = 0, pending: Job | undefined, running = false, resident: Scene | undefined
 let previousPaths = new Map<string, Path2D>()
-const yieldTask = () => new Promise<void>(resolve => setTimeout(resolve, 0))
+// A task boundary admits newer render/cancel messages without nested timers'
+// minimum delay. Keep the timer fallback for hosts without MessageChannel.
+const channel = typeof self.MessageChannel === 'function' ? new self.MessageChannel() : undefined
+const wakeups: (() => void)[] = []
+if (channel) channel.port1.onmessage = () => wakeups.shift()?.()
+const yieldTask = () => new Promise<void>(resolve => {
+  if (channel) { wakeups.push(resolve); channel.port2.postMessage(null) }
+  else setTimeout(resolve, 0)
+})
 const fadeStops = [[0, 1], [.25, .8], [.5, .45], [.75, .15], [1, 0]] as const
 
 host.onmessage = ({ data }) => {
@@ -61,7 +69,7 @@ async function render({ request: job, scene }: Job) {
   }
   const paths = scene.paths
   const junctions = plan.junctions ? junctionPaths(plan.junctions, job.view).map(d => new Path2D(d)) : undefined
-  const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0, compiledPaths }
+  const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0, compiledPaths, deliveryMs: 0, yieldMs: 0, firstTileMs: 0 }
   // Canvas supersampling occurs once, directly from the original paths. The
   // two-pixel gutter prevents neighbouring tile edges becoming visible seams.
   const ss = 2, gutter = 2 * ss
@@ -73,6 +81,10 @@ async function render({ request: job, scene }: Job) {
   const rgb = hex ? [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16)) : normalized.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [232, 196, 122]
   const fadeColors = fadeStops.map(([at, alpha]) => [at, `rgba(${rgb.join(',')},${alpha})`] as const)
   let slice = performance.now()
+  const pause = async () => {
+    const at = performance.now(); await yieldTask()
+    slice = performance.now(); stats.yieldMs += slice - at
+  }
   const stale = () => latest !== job.id
   const paint = (d: PaintDefinition, t: Transform, tile: PaintTile) => {
     const scale = job.view.ppu * Math.hypot(t.a, t.b)
@@ -119,13 +131,13 @@ async function render({ request: job, scene }: Job) {
           else ctx.stroke(paths.get(path.d)!)
           stats.paths++
           if (performance.now() - slice > 6) {
-            await yieldTask(); slice = performance.now()
+            await pause()
             if (stale()) return
           }
         }
         if (d.children.length) stack.push({ uses: d.children, i: 0, t })
         if (performance.now() - slice > 6) {
-          await yieldTask(); slice = performance.now()
+          await pause()
           if (stale()) return
         }
       }
@@ -141,10 +153,20 @@ async function render({ request: job, scene }: Job) {
       out.width = tile.pixelsW; out.height = tile.pixelsH
       output.imageSmoothingEnabled = true; output.imageSmoothingQuality = 'high'
       output.drawImage(canvas, gutter, gutter, tile.pixelsW * ss, tile.pixelsH * ss, 0, 0, tile.pixelsW, tile.pixelsH)
-      const blob = await out.convertToBlob({ type: 'image/png' })
-      if (stale()) return
-      host.postMessage({ kind: 'tile', id: job.id, tile, blob }); stats.tiles++
-      await yieldTask(); slice = performance.now()
+      const delivery = performance.now()
+      if (job.transport === 'bitmap') {
+        const bitmap = out.transferToImageBitmap()
+        try { host.postMessage({ kind: 'tile', id: job.id, tile, bitmap }, [bitmap]) }
+        catch (error) { bitmap.close(); throw error }
+      } else {
+        const blob = await out.convertToBlob({ type: 'image/png' })
+        if (stale()) return
+        host.postMessage({ kind: 'tile', id: job.id, tile, blob })
+      }
+      stats.deliveryMs += performance.now() - delivery
+      if (!stats.tiles) stats.firstTileMs = performance.now() - began
+      stats.tiles++
+      await pause()
     }
     stats.ms = performance.now() - began
     if (!stale()) host.postMessage({ kind: 'done', id: job.id, stats })

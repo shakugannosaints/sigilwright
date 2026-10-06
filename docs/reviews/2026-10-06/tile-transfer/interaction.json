@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "mode": "current",
+      "motion": "camera",
+      "settleMs": 100.5,
+      "frames": {
+        "count": 119,
+        "median": 16.700000000000045,
+        "p95": 16.799999999999955,
+        "max": 16.800000000000182
+      },
+      "handlerMs": {
+        "count": 120,
+        "median": 1.0999999977648258,
+        "p95": 1.4000000022351742,
+        "max": 2.2000000029802322
+      },
+      "longTasks": [],
+      "missingImageFrames": 0,
+      "refineMs": 100.89999999850988,
+      "ready": true,
+      "heapBefore": 31614159,
+      "heapAfter": 32725688,
+      "dpr": 1,
+      "viewport": [
+        1100,
+        860
+      ],
+      "retainedPixels": "545600"
+    },
+    {
+      "mode": "current",
+      "motion": "edit",
+      "settleMs": 100.59999999776483,
+      "frames": {
+        "count": 119,
+        "median": 16.699999999999818,
+        "p95": 33.40000000000009,
+        "max": 100
+      },
+      "handlerMs": {
+        "count": 120,
+        "median": 1.3999999985098839,
+        "p95": 1.7000000029802322,
+        "max": 2.100000001490116
+      },
+      "longTasks": [],
+      "missingImageFrames": 0,
+      "refineMs": 101,
+      "ready": true,
+      "heapBefore": 33257338,
+      "heapAfter": 35334753,
+      "dpr": 1,
+      "viewport": [
+        1100,
+        860
+      ],
+      "retainedPixels": "545600"
+    }
+  ],
+  "errors": []
+}

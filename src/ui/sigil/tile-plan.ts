@@ -88,11 +88,13 @@ export interface PaintStats {
   paths: number; culled: number; tiles: number; pixels: number; ms: number
   /** Newly compiled scene paths; screen-space junction markers are view dependent. */
   compiledPaths?: number
+  deliveryMs?: number; yieldMs?: number; firstTileMs?: number
 }
 export interface PaintRequest { plan: PaintPlan; view: PaintView; ink: string; opacity: number; stroke: number }
 /** Plans are immutable scenes. Camera-only jobs refer to the last uploaded scene. */
-export interface TileRequest extends Omit<PaintRequest, 'plan'> { kind: 'render'; id: number; sceneId: number; plan?: PaintPlan }
+export interface TileRequest extends Omit<PaintRequest, 'plan'> { kind: 'render'; id: number; sceneId: number; plan?: PaintPlan; transport?: 'bitmap' }
 export type TileMessage = TileRequest | { kind: 'cancel'; id: number }
 export type TileResponse = { kind: 'tile'; id: number; tile: PaintTile; blob: Blob }
+  | { kind: 'tile'; id: number; tile: PaintTile; bitmap: ImageBitmap }
   | { kind: 'done'; id: number; stats: PaintStats }
   | { kind: 'error'; id: number; message: string }

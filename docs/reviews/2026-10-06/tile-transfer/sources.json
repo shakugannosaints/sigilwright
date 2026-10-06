@@ -1,0 +1,11 @@
+{
+  "baseline": "b3dc472fb2137259c4fa5cddf85203fae8102071",
+  "sha256": {
+    "src/ui/sigil/nested.worker.ts": "77c6db64cf7af4c7179d835cda382869cd0b6c1a5318e87164da84da1bf5aa5c",
+    "src/ui/sigil/tile-client.ts": "8ae08ba6ae10b6af2dc8d427935d983f037522ff06b92604c4171d635a909fee",
+    "src/ui/sigil/tile-plan.ts": "6d858e389a0e5c2de2382f95ef4420c9a5ae32d177de85897cd31b6dd6e89056",
+    "src/ui/sigil/TiledNested.tsx": "0f522bc241cb2581414f2d1e5cf05d743cef9cd4341d12d2ee1f4974f3b0cfbb",
+    "src/ui/album/artwork.tsx": "8c77be3ba5764f2ca82bc8a12f83dfb000679f9c2090a12869906d2b1893d3eb",
+    "tests/fixtures/tile-transport.ts": "6139934058d1e13aa129654e12b5ff117ffb695543f6c8b38ca6e6ff3b1d4a0c"
+  }
+}
