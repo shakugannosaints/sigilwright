@@ -1,0 +1,2189 @@
+{
+  "gameSource": "232e8fdcb545c2f8bb78b8d8e0f84c2c567a4d55",
+  "economyVersion": 10,
+  "controllerSHA256": "255815c32a4969f720349df3f3ac2644f75626e4eed082652f5b503dfb390cdb",
+  "rulesSHA256": {
+    "src/core/performance.ts": "28b99e1825ea7204f7f8946ba6c78c179318ee24ffa097c49f613f3160300ece",
+    "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+    "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+    "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+    "src/core/economy/game.ts": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be",
+    "src/core/economy/goals.ts": "04970fb24c5459f316427f585d1f7e6c671fcf1b0c46b94cd05a53a61cc436cf",
+    "src/core/economy/pin.ts": "0dd3e928bcc8df4bfadf472b17f4753b87bac903a8c66fcd4452ab4c171530b2",
+    "src/core/economy/prestige-ledger.ts": "9678a2d28c24ea9a88615cf2b26741e9e3b0a8ad10ec2bf5a6a8ff6ec26b222e",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+    "src/core/economy/state.ts": "24711882ef5b6ad0d53b484fa9de2d3fe7d91ffb94f487002d56a4337f9239de",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/supply.ts": "4e3a17ab072b9f1b99955ff4b9bfdb88fd83fe7387b3dcc7eef4fcc3bacd1d9e",
+    "src/core/economy/types.ts": "a07bcf8b9bee6798bf73ba6f20fd1cc9fb4040d564d8736c08cabd28afdcac36",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/contour.ts": "c34348ea03a2971a1dced5b1c3f49e8225ff5721c794eb716186c97f993ba630",
+    "src/core/geometry/facts.ts": "3ee733fd49a6cb1743761bf09af1297e754a26b5de20e79fd84d6b39fa7d682a",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/core/graph/types.ts": "63a8199fba1fb5106bfb52b706df1c1905dcfde05273f42d49dcfae28a6bf1ea",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "f37f7e9928282ebde7dc57efefc33fab70161fe26539abf6cd5969df5e2f228c",
+    "src/core/save/designPackage.ts": "a1c5452d1953a13c8fecb62cc1ee50b296aae41335985c0d0bdde96f85aafc0b",
+    "src/core/save/indexed.ts": "0d6d9f83eb50a3c0994de6e325f887af2a95461d16d3a0371d38226766fc4e33",
+    "src/core/save/parts.ts": "b1dd20f9576619cc27b3d5656fa78789630c16329c2f54968e2bd90aec4c4989",
+    "src/core/save/save.ts": "b45036d6b1ef92bf9fcd60ecd3c01d87ddb8c62bfe1670b43eb2cdc30f996d22",
+    "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+    "src/core/sigil/analyze.ts": "a61a3adb24ad79668a6fe2e86307fc25897cfccce19e361953dbc18697d3ec0d",
+    "src/core/sigil/defs.ts": "04c37ab793709e5b64675f68f98da61d810aa4ee9573152f0070928bc95e9791",
+    "src/core/sigil/economy.ts": "336bec069cb85d8d728c99fc4aee60d0d95bf3ef38b7901731804184d0989c00",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/inscription-settle.ts": "52eccf5aa45d9dbbf33f7049017a76e6a8e758198255df0fcedbb91229cc9bd3",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "58f85f66d0ce86edb2329c4d6c79da7a72d3b7233ea6f8156d7975369c29c546",
+    "src/core/sigil/ops.ts": "a78bcc53408539c4724f09f001f1ca48df1550cc165515a64a3907b72543c0ec",
+    "src/core/sigil/patterns.ts": "0c15c637e249eca6a85ad8f09649edfb88ce5b049a24c36209e068aca8a25c7e",
+    "src/core/sigil/resonance.ts": "00feea001ef50242bd74f0be7725e9686be4f887e9bb65c243fa2e192f008a6b",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/types.ts": "102dbd41d67145d26f89d86c278b4d64034cebe77882c202f3733c0ce6d94041",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/guide.ts": "6b1867cdeffc7a7ff33615f4bb2f6412f464ce16c212e3de5335dff2d4a7ab58",
+    "src/content/index.ts": "0ef32ec7157eb9cc3f65f676dfc5686215f1027904949c1205401e53a6259361",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+    "src/content/economy/amplifier-progression.ts": "b9840a91b6ad567b2b40ac39221db2093819c47cb50bd50fa9a9cec4f692a121",
+    "src/content/economy/balance.ts": "46ae6bf7325e9177407996152d6cfc0e9864ddc68fae9c3ca6c1603dd0a1f870",
+    "src/content/economy/chapter2.ts": "6a90565e8b175258b595ad07999da47ffe2b126981160204616e4aac74a68fde",
+    "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+    "src/content/economy/chapter4.ts": "0c60de2b9cd2839daa775ee4cee25d5c137cfc583cc6b1dfc02c56dcf55d6480",
+    "src/content/economy/chapter5.ts": "9318e1618fe9e674c3ebc41085d5c3246ff0682b99fab4ee99632d7d312feac8",
+    "src/content/economy/chapter6.ts": "5ba203c2a3972ec9cb49500b8ab6aaca37122a8d90dddb9bfe0657a3580c5be3",
+    "src/content/economy/meta.ts": "c1341540bafe8e0520743b8e44dadd6e1dc6bed4810b069251d3c4d10a24f450",
+    "src/content/economy/nodes.ts": "cad8814d6d6b89b10daec2e0f8520f4dfd6f01ad95ac0a2547534783a56e8fdf",
+    "src/content/economy/pricing.ts": "fa3a0fa47c3883cd1892ce7193d1a20c11ba7b56135631d48c47e81caf297008",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/projects.ts": "698e2eec9bc05138659627d15cb7e18adf5c49e544d54843ae87c631eee4aeaa",
+    "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+    "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+    "src/content/economy/sub-progression.ts": "3ff7ab901314f31f3fd63a060b855d59c83d078511130fa849d81663152b9f42",
+    "src/content/economy/subarray-samples.ts": "8f79b92bbb6d91d8067d1a63e45c720eba48cd2a489d86bd4ab4281e8bea4d16",
+    "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "8c5e5da92038079bc7a37eb0c0342db5b57c51929e51bfd00a6d11c45dfc332b",
+    "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+    "src/content/named/gauss.ts": "2951a758c88fd7329d2efa7a6cf59a7d295363b87e84a9ccbdceb98beaf9fd92",
+    "src/content/named/index.ts": "1c4ee87461a8c5f5e32c43fdfdff85101b5e7b7decb2b9819b2f13bb59f1ee2f",
+    "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+    "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+    "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "b2d06d4f4d98c5d8f80e7e68ff5a09f4d6fbe5f047e7311ec023ab8be0130b31",
+    "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+    "src/content/rules/chapter2.ts": "96cbb518f209c14f97c7b030280c123c0620ec98f5d3c68f8ea9011e59908e7e",
+    "src/content/rules/chapter3.ts": "2b5718115ffc766f327375dc44e608f91df1144ecf7c79e101c0cf2ffe38c895",
+    "src/content/rules/chapter4.ts": "d481ad7cf715a4711c5815ecdefeadbcdfbd1079dd8690d73705de7aba068f00",
+    "src/content/rules/chapter6.ts": "e6a64e3dcf805076f37b83084746d38116c2b61633d79558342556ec6f753431",
+    "src/content/rules/cores.ts": "93955e420d03b56d47d954b23000f6a621f8d8b2e057cce5675b29487a6ffd3e",
+    "src/content/rules/global.ts": "db9dcd95e5326027f289e503aa672e1625bef56219460944c61b8163b1fff9fc",
+    "src/content/rules/structure.ts": "a8514d0ffb5cb73b7f29778020cf3fc1936493f312a6ed6789c6412a157bfb74",
+    "src/content/testing/albumPresets.ts": "5067d7299a67cf8abfab6c4d93ded47c6b83d6e012f889cbebdb5328aaf67b5e",
+    "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+    "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca",
+    "tools/simulator/ability-library.ts": "1687cb5e65cc9401ef30ae8ef40cf1813e9b548535120ae40a4f1ac7c800177f",
+    "tools/simulator/archive-diagnostic.mjs": "a14b908dfbb3f705939142e884bc667b7c81379ce6d74bd21f99c3ff49215a8c",
+    "tools/simulator/archive-interrupted.mjs": "c94ae7aa092a520c347b2d252f245754b1394508b07d9816c28e6bdc28cd8a74",
+    "tools/simulator/benchmark.ts": "40b769c077dfd0002915d05e3c0b732213febb057f799c6babd1df4371e189b8",
+    "tools/simulator/calibrate.mjs": "092afd2f446317e24d53468903d2fd2261e498896a13da50371c8d1279d84897",
+    "tools/simulator/ch2-forge-audit.mjs": "41d5e4032915438a47dcce198bab2f63d3c340b64d0a20e3ad3d6003bfbfd9a5",
+    "tools/simulator/checkpoints.ts": "e59311fe72163682de6c77821cd225be236a289cdbd08c3b628fc640df2b9d9a",
+    "tools/simulator/compare-pacing.mjs": "acb2506e9cd7e3082d0d6c02376cdb43ec8adbc71cf77e9c2275378810ba3c10",
+    "tools/simulator/compile-prices.mjs": "1f3b5b4cfa957a504bdb87be179390971d393a447bc44329c826576b74b0f4da",
+    "tools/simulator/disk-geometry-cache.ts": "3e71b97d1722bafd6b987168170df0a93badd3cd6b6b0eeb9062e53486b1aa5d",
+    "tools/simulator/expert-policy.ts": "be585349b44ab746863dbc379189f74e58d5aebc487fd89d9ca7604053d4e634",
+    "tools/simulator/extreme-designs.ts": "22cbf386b8a63834a77013ae7b14a1b83835b3df4927fb9435ec2df78c1e2b9a",
+    "tools/simulator/fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+    "tools/simulator/fast-sub-cache.ts": "10cd9bb0a52d72e4796448b34e61238654408f0861d55f129884accacf326017",
+    "tools/simulator/full-audit.mjs": "e54bede12d49804db1a0add26bfaea1429513f97f424b800dfc08d1ca0d66329",
+    "tools/simulator/geometry-cache.ts": "35fa08f107753b481dac21c773d42ff7a789b4b3aa89b567237e87a5c7f81d9f",
+    "tools/simulator/graduation-audit.mjs": "8f913bd61eb004925c9fbb11768d786cd81351102b323a17242fab3f86482117",
+    "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+    "tools/simulator/growth-preflight.mjs": "1344642dfec0be0adc495a81716050da280a7b3f99f311eed468a85156aec0b3",
+    "tools/simulator/growth-search.ts": "5a63eeb336bfbc63ee6de44a8eb86fc95196c89a935e8f2d52979b493eb68838",
+    "tools/simulator/inspect-economy.mjs": "44be2471fa02d2bf77e544a784b9baa76632ae33775598e44dd36130b1c2823f",
+    "tools/simulator/inspect-v3.mjs": "01787062d2d4946cc9c8d41cd9047eaf4795025cdebfd83226c6f84a1e988dbe",
+    "tools/simulator/inspect.mjs": "ed1b840a3d32f0315d029cb94d2894026ef61129e25a35e2d26d20ee0738ae5f",
+    "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb",
+    "tools/simulator/loader.mjs": "d319cd369481d4c03d5c5bf2cc90b229eba14dc2e727925e17d56e42c58a673b",
+    "tools/simulator/multiplier-audit.mjs": "e46439d9bdf2853fb4151a7ccd55a28293c76dac029c1d022b23b2aab188f1f7",
+    "tools/simulator/nesting-audit.mjs": "514f436bf76433967ac98930af3e1b0e0acfb92e8e85bf56965cdeeb2a4e9e1c",
+    "tools/simulator/pacing-target.ts": "2dd00d184bba231f2f507aab83c40df5c6440ccbe5322056a5c2f25ca6189cd7",
+    "tools/simulator/pacing-workload.mjs": "06ba7f6b2c250a98366b1dae7d13f1bc57dd59a0400bf2d038a7b172b655e434",
+    "tools/simulator/plain-kind-cache.ts": "06447b7848dc805820b44e16d64249d52b002a5ae53ade7f2d749b02d1936ee6",
+    "tools/simulator/portfolio-check.mjs": "200c563e43af21f7186428c32328df61e4e08f42229d01e3f5fc97375d483d77",
+    "tools/simulator/price-profile.mjs": "837c4f4c4c2093138847b8e82124aac510663f8e3f566a8ce369b019f4c56294",
+    "tools/simulator/reset-economy-audit.mjs": "3062718d6b0b23bb1df0072c053b5fefb6a4d083115676c512b4ad147fc08d1c",
+    "tools/simulator/reset-frequency.mjs": "30fd2c65c102f24a2e283688ec43d960b9de5f48ce9714a219ce6b0ff0c3ad4a",
+    "tools/simulator/retained-analysis.ts": "aed40c78c9ce01b59a642a37da546d584e9cd462a28b7a5b98fb8121e02cb818",
+    "tools/simulator/sim.ts": "c1db402ba94e881740995903859586178b30c8ba1d3d4f147824d0f43271f63a",
+    "tools/simulator/star-tier-audit.mjs": "9e3629337f4249dcee91fbd23289456c6725c5d679f26aee9d269331fcdd0294",
+    "tools/simulator/strategy.ts": "1e7eb1749a58437546359a5e9746580969e9d1cf99fa18db839e34752b47b351",
+    "tools/simulator/sub-interaction-audit.mjs": "50ab19f8ed922338185f3f653f0b47010fcfc71d650221cb5605fe01e5d473f9",
+    "tools/simulator/sub-search.ts": "33293805ac3aa2965423ef6b800adfaeb698cb19d5bb9443d114d92d23ee9116",
+    "tools/simulator/summarize-audit.mjs": "8b3a0cf39d8c725303d37dcaf761590121b8e5a0cfabfdc50ebae1e8f9675772",
+    "tools/simulator/yantra.ts": "9f394b3261219eabdbd7e62f023260521192f140557435d21c41e007efb8ab62"
+  },
+  "scope": "Untuned fresh ordinary I-II prefix shared by three construction references; actual paid III-VI continuation with optional affordable finite research. Instant drawings/decisions, explicit adaptive investment and currency allocation. Not measured human or native-automation time.",
+  "checks": {
+    "freshPrefix": true,
+    "unchangedGameSource": true,
+    "previewEqualsSettlement": true,
+    "noLegacyRights": true
+  },
+  "prefix": {
+    "chapterMinutes": [
+      28,
+      22
+    ],
+    "longestPurchaseGapSeconds": 126
+  },
+  "runs": [
+    {
+      "strategy": "ordinary",
+      "ending": true,
+      "totalMinutes": 266.1391251863599,
+      "chapterMinutes": [
+        28.0,
+        22.0,
+        31.249759458966068,
+        13.896993213872959,
+        57.73238127673832,
+        113.25999123678251
+      ],
+      "wallSeconds": 286.87649,
+      "maxDeliveryRelativeError": 1.3078427230082605e-13,
+      "resetCount": 108,
+      "deepeningPurchases": [
+        {
+          "kind": "deepening",
+          "id": "r.d.pent",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.068728889192229e17",
+            "aether": "5343640"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.sub",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "8.549831113537836e17",
+            "aether": "32061864"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.harmony",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.1374577783844586e17",
+            "aether": "8549829"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.pentad",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "3.2061866675766884e17",
+            "aether": "12824744"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.nest",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "5.343644445961145e17",
+            "aether": "21374575"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.stream",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "3.568342750337308e20",
+            "aether": "71366852"
+          },
+          "t": 5297.4302171693735,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 7,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 12,
+          "capacity": 161
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.width",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "7.136685500674617e20",
+            "aether": "107050281"
+          },
+          "t": 5297.4302171693735,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 7,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 12,
+          "capacity": 161
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.petal",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.0705028251011928e21",
+            "aether": "142733706"
+          },
+          "t": 5706.789376041636,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 173
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.lock",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.7841713751686539e21",
+            "aether": "214100563"
+          },
+          "t": 5707.394204828594,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 179
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.growth",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.8546742002698475e21",
+            "aether": "356834272"
+          },
+          "t": 5707.999513220301,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 185
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.line",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.2449054250434788e29"
+          },
+          "t": 5798.289670834564,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.cross",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.489810850086958e29"
+          },
+          "t": 5798.289670834564,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.ratio",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "4.979621700173916e29"
+          },
+          "t": 5798.289670834564,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.concur",
+          "level": 0,
+          "levels": 12,
+          "cost": {
+            "insight": "2.489371590695507e26"
+          },
+          "t": 9764.261613903835,
+          "ward": 6,
+          "depth": 7,
+          "amplifierDepth": 13,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 18,
+          "capacity": 287
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.coaxis",
+          "level": 0,
+          "levels": 12,
+          "cost": {
+            "insight": "4.978743181391015e26"
+          },
+          "t": 9764.261613903835,
+          "ward": 6,
+          "depth": 7,
+          "amplifierDepth": 13,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 18,
+          "capacity": 287
+        }
+      ],
+      "chapters": [
+        {
+          "ward": 3,
+          "fundingSecondsByCurrency": {
+            "mana": 30.65127177673878,
+            "fire": 5.856305170390769,
+            "insight": 48.73965495432658,
+            "aether": 1724.0620012969678,
+            "magma": 4.175207926610809,
+            "thunder": 2.5011264129286968,
+            "dust": 1.5
+          },
+          "fundingPercentByCurrency": {
+            "mana": 1.6864657592995465,
+            "fire": 0.3222201746737361,
+            "insight": 2.681707949975703,
+            "aether": 94.85973545487072,
+            "magma": 0.22972440613471873,
+            "thunder": 0.1376146505700631,
+            "dust": 0.08253160447551494
+          },
+          "maxObservedUsefulGapSeconds": 524.112166875173,
+          "largestFunds": [
+            {
+              "id": "r.sub.depth2",
+              "currency": "aether",
+              "seconds": 524.1121668227613,
+              "rate": "7.610495522481051e18"
+            },
+            {
+              "id": "r.sub.structure",
+              "currency": "aether",
+              "seconds": 449.7644324760896,
+              "rate": "6708409850221816"
+            },
+            {
+              "id": "r.sub.bandwidth",
+              "currency": "aether",
+              "seconds": 374.4914800860814,
+              "rate": "1.1268614172475837e17"
+            },
+            {
+              "id": "r.amp.6",
+              "currency": "aether",
+              "seconds": 299.6886531324777,
+              "rate": "2.609374735399603e16"
+            }
+          ]
+        },
+        {
+          "ward": 4,
+          "fundingSecondsByCurrency": {
+            "mana": 39.974263460735116,
+            "fire": 4.112468258459019,
+            "magma": 2.4877599869141553,
+            "thunder": 2.5,
+            "insight": 51.77055514345967,
+            "dust": 1.5,
+            "aether": 658.9745459828108
+          },
+          "fundingPercentByCurrency": {
+            "mana": 5.250654762741188,
+            "fire": 0.5401763329325572,
+            "magma": 0.3267694684775951,
+            "thunder": 0.3283772049920735,
+            "insight": 6.800108079558919,
+            "dust": 0.1970263229952441,
+            "aether": 86.55688782830242
+          },
+          "maxObservedUsefulGapSeconds": 359.2184429379504,
+          "largestFunds": [
+            {
+              "id": "r.sub.depth3",
+              "currency": "aether",
+              "seconds": 359.21844290202864,
+              "rate": "4.426210163654545e27"
+            },
+            {
+              "id": "r.sub.curve",
+              "currency": "aether",
+              "seconds": 299.7561030148847,
+              "rate": "2.281371353170399e22"
+            },
+            {
+              "id": "r.amp.7",
+              "currency": "insight",
+              "seconds": 15.619745530463293,
+              "rate": "1.2804305909461757e109"
+            },
+            {
+              "id": "r.ins3",
+              "currency": "insight",
+              "seconds": 6.749056263470897,
+              "rate": "5.052558264266526e105"
+            }
+          ]
+        },
+        {
+          "ward": 5,
+          "fundingSecondsByCurrency": {
+            "mana": 273.29995938917307,
+            "magma": 31.80704896526633,
+            "thunder": 2.541801943189097,
+            "dust": 3.0627029149196634,
+            "insight": 404.69506413562726,
+            "aether": 2685.036299256122,
+            "fire": 0.5
+          },
+          "fundingPercentByCurrency": {
+            "mana": 8.036005581547782,
+            "magma": 0.9352420819553539,
+            "thunder": 0.07473815454751132,
+            "dust": 0.09005452387890876,
+            "insight": 11.899496075620617,
+            "aether": 78.94976177715226,
+            "fire": 0.014701805297571759
+          },
+          "maxObservedUsefulGapSeconds": 897.5434771438977,
+          "largestFunds": [
+            {
+              "id": "r.sub.full",
+              "currency": "aether",
+              "seconds": 897.5434770541439,
+              "rate": "1.0016227881478632e39"
+            },
+            {
+              "id": "r.sub.inscription",
+              "currency": "aether",
+              "seconds": 666.5288511654087,
+              "rate": "5.879010699197427e35"
+            },
+            {
+              "id": "r.sub.depth5",
+              "currency": "aether",
+              "seconds": 522.6723956062624,
+              "rate": "5.242289477837879e39"
+            },
+            {
+              "id": "r.sub.follow2",
+              "currency": "insight",
+              "seconds": 329.4195661934352,
+              "rate": "3.2481373597934997e137"
+            }
+          ]
+        },
+        {
+          "ward": 6,
+          "fundingSecondsByCurrency": {
+            "mana": 653.2640763913103,
+            "magma": 9.910357644676777,
+            "thunder": 66.4584708948144,
+            "fire": 14.378583838600456,
+            "dust": 35.47744506008665,
+            "insight": 2932.453595803907,
+            "aether": 2948.1569445735554
+          },
+          "fundingPercentByCurrency": {
+            "mana": 9.808623413527881,
+            "magma": 0.14880194632313432,
+            "thunder": 0.9978600342561388,
+            "fire": 0.21589142766238612,
+            "dust": 0.5326864140315429,
+            "insight": 44.03017713414991,
+            "aether": 44.26595963004901
+          },
+          "maxObservedUsefulGapSeconds": 886.2885523693185,
+          "largestFunds": [
+            {
+              "id": "work.5",
+              "currency": "aether",
+              "seconds": 886.2885522806904,
+              "rate": "1.635574669899894e63"
+            },
+            {
+              "id": "work.1",
+              "currency": "aether",
+              "seconds": 885.0608289795703,
+              "rate": "2.1461388902132716e51"
+            },
+            {
+              "id": "work.3",
+              "currency": "aether",
+              "seconds": 879.1965855072442,
+              "rate": "7.7321353133435595e57"
+            },
+            {
+              "id": "r.sub.follow3",
+              "currency": "insight",
+              "seconds": 669.4075822088581,
+              "rate": "3.271549438943676e171"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "skilled",
+      "ending": true,
+      "totalMinutes": 118.04600187724003,
+      "chapterMinutes": [
+        28.0,
+        22.0,
+        12.08562837610457,
+        30.95758033783885,
+        6.676286387736612,
+        18.32650677556
+      ],
+      "wallSeconds": 288.4328282,
+      "maxDeliveryRelativeError": 2.6179058920654456e-13,
+      "resetCount": 100,
+      "deepeningPurchases": [
+        {
+          "kind": "deepening",
+          "id": "r.d.pent",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.068728889192229e17",
+            "aether": "5343640"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.sub",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "8.549831113537836e17",
+            "aether": "32061864"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.harmony",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.1374577783844586e17",
+            "aether": "8549829"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.pentad",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "3.2061866675766884e17",
+            "aether": "12824744"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.nest",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "5.343644445961145e17",
+            "aether": "21374575"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.stream",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "3.568342750337308e20",
+            "aether": "71366852"
+          },
+          "t": 4027.9391145258946,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 7,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 12,
+          "capacity": 161
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.width",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "7.136685500674617e20",
+            "aether": "107050281"
+          },
+          "t": 4027.9391145258946,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 7,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 12,
+          "capacity": 161
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.petal",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.0705028251011928e21",
+            "aether": "142733706"
+          },
+          "t": 5178.652465150469,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 173
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.lock",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.7841713751686539e21",
+            "aether": "214100563"
+          },
+          "t": 5306.665943567338,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 179
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.growth",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.8546742002698475e21",
+            "aether": "356834272"
+          },
+          "t": 5432.670188234076,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 185
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.line",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.2449054250434788e29"
+          },
+          "t": 5697.579362765983,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.cross",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.489810850086958e29"
+          },
+          "t": 5697.579362765983,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.ratio",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "4.979621700173916e29"
+          },
+          "t": 5697.579362765983,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.concur",
+          "level": 0,
+          "levels": 12,
+          "cost": {
+            "insight": "2.489371590695507e26"
+          },
+          "t": 6282.605573510039,
+          "ward": 6,
+          "depth": 7,
+          "amplifierDepth": 13,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 18,
+          "capacity": 287
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.coaxis",
+          "level": 0,
+          "levels": 12,
+          "cost": {
+            "insight": "4.978743181391015e26"
+          },
+          "t": 6282.605573510039,
+          "ward": 6,
+          "depth": 7,
+          "amplifierDepth": 13,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 18,
+          "capacity": 287
+        }
+      ],
+      "chapters": [
+        {
+          "ward": 3,
+          "fundingSecondsByCurrency": {
+            "mana": 33.532106169471604,
+            "fire": 6.756206684959697,
+            "insight": 76.50672820207052,
+            "aether": 546.8992867598556,
+            "magma": 4.110086315021011,
+            "thunder": 2.7924951238134765,
+            "dust": 2.04079331108131
+          },
+          "fundingPercentByCurrency": {
+            "mana": 4.985166017536428,
+            "fire": 1.0044347290054,
+            "insight": 11.374136167238188,
+            "aether": 81.30666548623493,
+            "magma": 0.6110401333942554,
+            "thunder": 0.41515590237648614,
+            "dust": 0.3034015642143158
+          },
+          "maxObservedUsefulGapSeconds": 209.79658540101673,
+          "largestFunds": [
+            {
+              "id": "r.sub.depth2",
+              "currency": "aether",
+              "seconds": 209.7965853800373,
+              "rate": "1.9018422024210793e19"
+            },
+            {
+              "id": "r.sub.structure",
+              "currency": "aether",
+              "seconds": 180.41103997320934,
+              "rate": "1.6700882732344995e16"
+            },
+            {
+              "id": "r.amp.6",
+              "currency": "aether",
+              "seconds": 120.00449358030907,
+              "rate": "6.516422649178044e16"
+            },
+            {
+              "id": "r.ins.layout",
+              "currency": "insight",
+              "seconds": 46.125372771086106,
+              "rate": "3.7289671532749553e92"
+            }
+          ]
+        },
+        {
+          "ward": 4,
+          "fundingSecondsByCurrency": {
+            "mana": 232.96244874766168,
+            "fire": 4.858228255794234,
+            "magma": 7.359521376061698,
+            "thunder": 14.190372247284964,
+            "dust": 4.358881513535273,
+            "insight": 1276.1256465506497,
+            "aether": 263.59972157934294
+          },
+          "fundingPercentByCurrency": {
+            "mana": 12.917565005190514,
+            "fire": 0.26938452802859825,
+            "magma": 0.40807905434296027,
+            "thunder": 0.7868437893641209,
+            "dust": 0.24169618581750194,
+            "insight": 70.7600563211982,
+            "aether": 14.616375116058103
+          },
+          "maxObservedUsefulGapSeconds": 268.5777887598151,
+          "largestFunds": [
+            {
+              "id": "r.sub.resonance",
+              "currency": "insight",
+              "seconds": 268.57778873295774,
+              "rate": "9.01042491768603e112"
+            },
+            {
+              "id": "r.sub.depth3",
+              "currency": "aether",
+              "seconds": 171.00910776837364,
+              "rate": "9.297458822508327e27"
+            },
+            {
+              "id": "r.amp.8",
+              "currency": "insight",
+              "seconds": 153.55135656866128,
+              "rate": "4.617347679756673e113"
+            },
+            {
+              "id": "r.sub.cycle",
+              "currency": "insight",
+              "seconds": 137.10125419226517,
+              "rate": "3.5885886155012123e114"
+            }
+          ]
+        },
+        {
+          "ward": 5,
+          "fundingSecondsByCurrency": {
+            "fire": 1.5,
+            "mana": 71.8992466956156,
+            "magma": 5.310691230322195,
+            "thunder": 2.803671960121309,
+            "dust": 2.9083804129701405,
+            "insight": 51.470309258428365,
+            "aether": 178.6848837067406
+          },
+          "fundingPercentByCurrency": {
+            "fire": 0.4768305140364304,
+            "mana": 22.855836507135006,
+            "magma": 1.6881997528288637,
+            "thunder": 0.8912508946227802,
+            "dust": 0.9245363515533586,
+            "insight": 16.36174268087363,
+            "aether": 56.80160329894994
+          },
+          "maxObservedUsefulGapSeconds": 117.39299746922825,
+          "largestFunds": [
+            {
+              "id": "r.sub.inscription",
+              "currency": "aether",
+              "seconds": 117.39299745748929,
+              "rate": "3.339193025577384e36"
+            },
+            {
+              "id": "r.sub.full",
+              "currency": "aether",
+              "seconds": 30.375008972473516,
+              "rate": "2.9355093440398616e40"
+            },
+            {
+              "id": "r.sub.flux",
+              "currency": "insight",
+              "seconds": 23.6621080989332,
+              "rate": "5.155922688281425e135"
+            },
+            {
+              "id": "r.amp.11",
+              "currency": "aether",
+              "seconds": 20.39094196572054,
+              "rate": "1.42710425290388e40"
+            }
+          ]
+        },
+        {
+          "ward": 6,
+          "fundingSecondsByCurrency": {
+            "mana": 215.8485790145864,
+            "magma": 7.7166111112808995,
+            "thunder": 61.25799332707394,
+            "dust": 8.197909343480081,
+            "insight": 683.7320991339463,
+            "aether": 2.700778827169057,
+            "fire": 7.1364357760615125
+          },
+          "fundingPercentByCurrency": {
+            "mana": 21.878236154046334,
+            "magma": 0.782149416837869,
+            "thunder": 6.209060307235799,
+            "dust": 0.8309334136223331,
+            "insight": 69.30252864876827,
+            "aether": 0.27374874205986743,
+            "fire": 0.7233433174295195
+          },
+          "maxObservedUsefulGapSeconds": 343.3966129213277,
+          "largestFunds": [
+            {
+              "id": "work.4",
+              "currency": "insight",
+              "seconds": 343.39661288698824,
+              "rate": "1.8054924735208444e187"
+            },
+            {
+              "id": "work.0",
+              "currency": "insight",
+              "seconds": 157.52381525898818,
+              "rate": "2.983675828453356e156"
+            },
+            {
+              "id": "work.2",
+              "currency": "insight",
+              "seconds": 87.41011488271211,
+              "rate": "4.4159649088384425e173"
+            },
+            {
+              "id": "r.amp.13",
+              "currency": "insight",
+              "seconds": 46.67344676980215,
+              "rate": "1.2876700599447224e156"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "ending": true,
+      "totalMinutes": 61.72686251113512,
+      "chapterMinutes": [
+        28.0,
+        22.0,
+        3.986845554279974,
+        2.1418986899988415,
+        3.802417235708026,
+        1.7957010311482766
+      ],
+      "wallSeconds": 390.28263150000004,
+      "maxDeliveryRelativeError": 1.3078427230082605e-13,
+      "resetCount": 76,
+      "deepeningPurchases": [
+        {
+          "kind": "deepening",
+          "id": "r.d.pent",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.068728889192229e17",
+            "aether": "5343640"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.sub",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "8.549831113537836e17",
+            "aether": "32061864"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.harmony",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.1374577783844586e17",
+            "aether": "8549829"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.pentad",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "3.2061866675766884e17",
+            "aether": "12824744"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.nest",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "5.343644445961145e17",
+            "aether": "21374575"
+          },
+          "t": 3016,
+          "ward": 3,
+          "depth": 1,
+          "amplifierDepth": 4,
+          "amplifierEfficiency": 0.5,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100,
+            "power": 0,
+            "coupling": "source"
+          },
+          "follow": 0,
+          "slots": 9,
+          "capacity": 129
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.stream",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "3.568342750337308e20",
+            "aether": "71366852"
+          },
+          "t": 3313.7590037643786,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 7,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 12,
+          "capacity": 161
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.width",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "7.136685500674617e20",
+            "aether": "107050281"
+          },
+          "t": 3313.7590037643786,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 7,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 12,
+          "capacity": 161
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.petal",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.0705028251011928e21",
+            "aether": "142733706"
+          },
+          "t": 3367.224654656729,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 173
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.lock",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.7841713751686539e21",
+            "aether": "214100563"
+          },
+          "t": 3367.224654656729,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 179
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.growth",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.8546742002698475e21",
+            "aether": "356834272"
+          },
+          "t": 3367.724654656729,
+          "ward": 4,
+          "depth": 3,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 185
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.line",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "1.2449054250434788e29"
+          },
+          "t": 3435.7844238610082,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.cross",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "2.489810850086958e29"
+          },
+          "t": 3435.7844238610082,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.ley.ratio",
+          "level": 0,
+          "levels": 8,
+          "cost": {
+            "insight": "4.979621700173916e29"
+          },
+          "t": 3435.7844238610082,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 9,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 15,
+          "capacity": 233
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.concur",
+          "level": 0,
+          "levels": 12,
+          "cost": {
+            "insight": "2.489371590695507e26"
+          },
+          "t": 3634.0851755628287,
+          "ward": 6,
+          "depth": 7,
+          "amplifierDepth": 13,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 18,
+          "capacity": 287
+        },
+        {
+          "kind": "deepening",
+          "id": "r.d.coaxis",
+          "level": 0,
+          "levels": 12,
+          "cost": {
+            "insight": "4.978743181391015e26"
+          },
+          "t": 3634.0851755628287,
+          "ward": 6,
+          "depth": 7,
+          "amplifierDepth": 13,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 18,
+          "capacity": 287
+        }
+      ],
+      "chapters": [
+        {
+          "ward": 3,
+          "fundingSecondsByCurrency": {
+            "mana": 38.33604936657721,
+            "fire": 2.5,
+            "insight": 21.977724027264443,
+            "aether": 114.37262854223232,
+            "magma": 5.011629768921702,
+            "thunder": 3.0127015518028952,
+            "dust": 1.5
+          },
+          "fundingPercentByCurrency": {
+            "mana": 20.532322217304184,
+            "fire": 1.338969622363137,
+            "insight": 11.771001936475006,
+            "aether": 61.256590099148866,
+            "magma": 2.6841680076467793,
+            "thunder": 1.613566343644144,
+            "dust": 0.8033817734178822
+          },
+          "maxObservedUsefulGapSeconds": 43.717115618866046,
+          "largestFunds": [
+            {
+              "id": "r.sub.depth2",
+              "currency": "aether",
+              "seconds": 43.71711561449416,
+              "rate": "9.126860141416826e19"
+            },
+            {
+              "id": "r.sub.structure",
+              "currency": "aether",
+              "seconds": 37.33820950681778,
+              "rate": "7.9986348813094e16"
+            },
+            {
+              "id": "r.amp.6",
+              "currency": "aether",
+              "seconds": 25.01516273373816,
+              "rate": "3.1261039885838504e17"
+            },
+            {
+              "id": "investment:u.insight",
+              "currency": "mana",
+              "seconds": 16.06045421026167,
+              "rate": "8.521187384509657e87"
+            }
+          ]
+        },
+        {
+          "ward": 4,
+          "fundingSecondsByCurrency": {
+            "mana": 27.896038603739594,
+            "fire": 1.5,
+            "magma": 2.0,
+            "thunder": 2.5,
+            "dust": 1.5,
+            "insight": 10.739684366963257,
+            "aether": 13.878198429227801
+          },
+          "fundingPercentByCurrency": {
+            "mana": 46.4826126222304,
+            "fire": 2.4994200762254026,
+            "magma": 3.3325601016338706,
+            "thunder": 4.165700127042338,
+            "dust": 2.4994200762254026,
+            "insight": 17.89532181274138,
+            "aether": 23.12496518390121
+          },
+          "maxObservedUsefulGapSeconds": 10.5,
+          "largestFunds": [
+            {
+              "id": "r.sub.depth3",
+              "currency": "aether",
+              "seconds": 7.699358720831169,
+              "rate": "2.0636665412767767e29"
+            },
+            {
+              "id": "r.sub.curve",
+              "currency": "aether",
+              "seconds": 6.178839707008811,
+              "rate": "1.085371607402464e24"
+            },
+            {
+              "id": "r.amp.7",
+              "currency": "insight",
+              "seconds": 4.739684366489287,
+              "rate": "4.219690269125268e109"
+            },
+            {
+              "id": "investment:u.ampT",
+              "currency": "mana",
+              "seconds": 3.3251229961771047,
+              "rate": "2.4387535402134097e109"
+            }
+          ]
+        },
+        {
+          "ward": 5,
+          "fundingSecondsByCurrency": {
+            "mana": 72.07283699034367,
+            "magma": 3.318582720939083,
+            "thunder": 2.5388598327861356,
+            "fire": 0.7451563810333856,
+            "dust": 3.058289749312338,
+            "insight": 85.31075729032257,
+            "aether": 7.60055117774319
+          },
+          "fundingPercentByCurrency": {
+            "mana": 41.26818569118009,
+            "magma": 1.900187278289109,
+            "thunder": 1.45372575020648,
+            "fire": 0.426669091790761,
+            "dust": 1.75114612581386,
+            "insight": 48.84808646819218,
+            "aether": 4.351999594527518
+          },
+          "maxObservedUsefulGapSeconds": 66.14672754497906,
+          "largestFunds": [
+            {
+              "id": "r.sub.follow2",
+              "currency": "insight",
+              "seconds": 66.14672753836437,
+              "rate": "1.6176159272267496e138"
+            },
+            {
+              "id": "investment:u.insight",
+              "currency": "mana",
+              "seconds": 26.816356151462863,
+              "rate": "4.596303951800038e132"
+            },
+            {
+              "id": "investment:u.ampT",
+              "currency": "mana",
+              "seconds": 12.450030421014194,
+              "rate": "3.207970080303196e132"
+            },
+            {
+              "id": "r.amp.10",
+              "currency": "insight",
+              "seconds": 7.165736819429348,
+              "rate": "3.614422445682586e134"
+            }
+          ]
+        },
+        {
+          "ward": 6,
+          "fundingSecondsByCurrency": {
+            "fire": 6.86731877851439,
+            "magma": 3.0,
+            "thunder": 3.4944100575858066,
+            "mana": 21.44547456548419,
+            "insight": 6.4348584673124725,
+            "aether": 1.0
+          },
+          "fundingPercentByCurrency": {
+            "fire": 16.257063397681463,
+            "magma": 7.101926059648432,
+            "thunder": 8.27234728368874,
+            "mana": 50.768058226046605,
+            "insight": 15.233296346385275,
+            "aether": 2.3673086865494777
+          },
+          "maxObservedUsefulGapSeconds": 7.0,
+          "largestFunds": [
+            {
+              "id": "investment:u.aff.fire",
+              "currency": "fire",
+              "seconds": 2.82875974489429,
+              "rate": "1.8806539842520686e164"
+            },
+            {
+              "id": "work.0",
+              "currency": "insight",
+              "seconds": 2.458678788882325,
+              "rate": "1.911595781113194e158"
+            },
+            {
+              "id": "investment:u.ink2",
+              "currency": "mana",
+              "seconds": 1.2806282961778028,
+              "rate": "6.119008630208078e144"
+            },
+            {
+              "id": "investment:u.insight",
+              "currency": "mana",
+              "seconds": 1.0976449945613487,
+              "rate": "1.3219585964978764e166"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "withoutDeepening": {
+    "chapter3Minutes": 138.0248960139316,
+    "largestFund": {
+      "kind": "fund",
+      "label": "r.sub.depth2",
+      "currency": "aether",
+      "rate": "1.1549168583406455e18",
+      "seconds": 3454.642785938401,
+      "advanced": 3454.6427862838655,
+      "configuration": {
+        "currency": "aether",
+        "generators": 5,
+        "amplifiers": 6
+      },
+      "t": 11281.493760835896,
+      "ward": 3,
+      "depth": 1,
+      "amplifierDepth": 6,
+      "amplifierEfficiency": 0.56,
+      "amplifierFullDepth": 3,
+      "transfer": {
+        "reference": 300,
+        "power": 0.25,
+        "coupling": "structure"
+      },
+      "follow": 0,
+      "slots": 11,
+      "capacity": 143
+    }
+  },
+  "staticChecks": {
+    "checkpoints": 18,
+    "configurations": 54,
+    "maxIndependentRelativeError": 9.814371537686384e-14,
+    "walletsAndClockUnchanged": true
+  },
+  "automationProbe": {
+    "input": "F:\\temp\\codex\\sigilwright-current-bottlenecks-20261006\\ordinary-current\\chapter3-end.txt.gz",
+    "inputSHA256": "679c7ceb3a6335535efe370a420afacdc18d50d094ad5e13da847b24beaeabe0",
+    "target": "r.ins2",
+    "candidate": "r.d.sub",
+    "targetReady": true,
+    "targetCost": {
+      "insight": "5.169999999999968e105"
+    },
+    "candidateBatchCost": {
+      "insight": "8.549831113537836e17",
+      "aether": "32061864"
+    },
+    "availableWallet": {
+      "mana": "1.7987448939321016e55",
+      "fire": "1.9804968287370355e72",
+      "earth": "5.027140272392379e69",
+      "water": "3.3693345185175567e70",
+      "wind": "9.344609892696202e67",
+      "insight": "1.7199581314741832e84",
+      "stardust": "9.991606561832807e76",
+      "steam": "1.2251972250130185e71",
+      "magma": "8.099987163617115e69",
+      "thunder": "5.0460893420559545e68",
+      "dust": "3.364059561370636e68",
+      "crown": "1.3911619333408358e33",
+      "aether": "398957507030.67267",
+      "seal": "0"
+    },
+    "automaticAllowedWithoutQueue": true,
+    "automaticAllowedWithQueue": false,
+    "manuallyPurchasedLevels": 8,
+    "aetherBefore": "1.0445080664025637e19",
+    "aetherAfter": "1.6233346364054173e19",
+    "deliveryFactor": "1.554161895557605",
+    "boundary": "Actual earned checkpoint. Queue changes and manual payment occur only in an isolated copy; no time or grants. This is one reproduced research-protection case, not an automated-flow campaign."
+  },
+  "files": {
+    "prefix.json.gz": {
+      "sha256": "76c8709b4b0dfb6065a643221b1983f753f2bfa390111c4983ad204ebf852c9d",
+      "bytes": 1659477,
+      "compressed": true
+    },
+    "prefix-ward3.txt.gz": {
+      "sha256": "acfc7951ebd7b0ffaea7f726950066675104935982b440d15f4964737a19312c",
+      "bytes": 448425,
+      "compressed": true
+    },
+    "without-iii-deepening/result.json.gz": {
+      "sha256": "c7f9e665c75943cc63af4fcf3c09abd85487e2f0a1534e4d112fb4d0f1a84c0a",
+      "bytes": 270244,
+      "compressed": true
+    },
+    "without-iii-deepening/chapter3-end.txt.gz": {
+      "sha256": "679c7ceb3a6335535efe370a420afacdc18d50d094ad5e13da847b24beaeabe0",
+      "bytes": 30642,
+      "compressed": false
+    },
+    "static.json.gz": {
+      "sha256": "7027c740c13a2806788cec87b13955ec147e584346535c58f5a6e6d538a2c826",
+      "bytes": 50997,
+      "compressed": true
+    },
+    "ordinary/result.json.gz": {
+      "sha256": "7fcb705b5de82f09a9f4f10cb7da3d190900a8c2af3b27ad703447cee2ff3d52",
+      "bytes": 1573697,
+      "compressed": true
+    },
+    "ordinary/run.json.gz": {
+      "sha256": "6bbcc4c80c8f0252c9dd236b45b81c43a9e0090ac67e9a3c998ef7b58dd2eda9",
+      "bytes": 162,
+      "compressed": true
+    },
+    "ordinary/just-sub.txt.gz": {
+      "sha256": "93e3167a8e47bec89736ba6c271df30f62e96ebf9c28c589fdc05f26004484c0",
+      "bytes": 26621,
+      "compressed": false
+    },
+    "ordinary/chapter3-end.txt.gz": {
+      "sha256": "c811a07f58953f25eb81d896358b31c7fdf002ebd8041ccc7604038f2c5d16d8",
+      "bytes": 30721,
+      "compressed": false
+    },
+    "ordinary/ward4.txt.gz": {
+      "sha256": "b34395a2e7f2e92d3a350424738d19037484790a39e5353d8f79dba5f9a75e03",
+      "bytes": 30721,
+      "compressed": false
+    },
+    "ordinary/first-unity-funding.txt.gz": {
+      "sha256": "5a6141f91124056c14d4dfcf56c61d3adba119889410f6f9317ad5593a29129a",
+      "bytes": 34361,
+      "compressed": false
+    },
+    "ordinary/ward5.txt.gz": {
+      "sha256": "399b750bc0c1a8b0c3bcc486374d6c93e5f4334437ac589049145d2ec4e774bb",
+      "bytes": 39589,
+      "compressed": false
+    },
+    "ordinary/ward6.txt.gz": {
+      "sha256": "92a24df96d545a4ba17cfb657fd2c548c0c9d23a44e969780fc918de6eb1a524",
+      "bytes": 45079,
+      "compressed": false
+    },
+    "ordinary/work0.txt.gz": {
+      "sha256": "2c74f5e16c14ba0301c667a5a168886bf3a98b820b6016e17e70b88564d70d38",
+      "bytes": 51605,
+      "compressed": false
+    },
+    "ordinary/work1.txt.gz": {
+      "sha256": "c8193c2345056d81cb2b438001e8fee82cb838d745fa8f4d3e862c9239dbe522",
+      "bytes": 53333,
+      "compressed": false
+    },
+    "ordinary/work2.txt.gz": {
+      "sha256": "963b19607075d87e15f9397f7527a6c39cc43e3a6492de7610997a493279ad51",
+      "bytes": 57082,
+      "compressed": false
+    },
+    "ordinary/work3.txt.gz": {
+      "sha256": "f7f6c59506dbe84c570246d4b9055e5461304fdf7779bbf58965e1dfe5e831ee",
+      "bytes": 61354,
+      "compressed": false
+    },
+    "ordinary/work4.txt.gz": {
+      "sha256": "42b65acc3ac9eb86328da34d4c50652539249c411a2a58ae594983d04e71ceb0",
+      "bytes": 64819,
+      "compressed": false
+    },
+    "ordinary/work5.txt.gz": {
+      "sha256": "3345fbc0541d44b322f0393f7333f2dd5d2969c2ae4784f1cdd4653b1ba62d9b",
+      "bytes": 68057,
+      "compressed": false
+    },
+    "ordinary/work6.txt.gz": {
+      "sha256": "c90235b6f0a167656e67ec36b09511c44085b7e14c3b2f82b320e8d5586c167d",
+      "bytes": 69755,
+      "compressed": false
+    },
+    "skilled/result.json.gz": {
+      "sha256": "af98b7a024239b9c99bbfa4fcacf4ee3ce0f9ec08af384cbbbc741eebfb20664",
+      "bytes": 1499124,
+      "compressed": true
+    },
+    "skilled/run.json.gz": {
+      "sha256": "c96e6576dc1821bd74118460779f18c8919b84945dc5618bcc5913754ac6344d",
+      "bytes": 163,
+      "compressed": true
+    },
+    "skilled/just-sub.txt.gz": {
+      "sha256": "e4783b4cb7fa4535db02a28049b4b8a10ad39f55bed8c575ad20d0c077c3094a",
+      "bytes": 27093,
+      "compressed": false
+    },
+    "skilled/chapter3-end.txt.gz": {
+      "sha256": "1de421d75df59c9d46a3e10600b1a4af83a88a85bf09ba45fbb3b3296f9009f3",
+      "bytes": 31614,
+      "compressed": false
+    },
+    "skilled/ward4.txt.gz": {
+      "sha256": "b55d8a1480a3fbe5a7f0b59781d315ccc420824307f81cc4f170072af44a3bf1",
+      "bytes": 31607,
+      "compressed": false
+    },
+    "skilled/first-unity-funding.txt.gz": {
+      "sha256": "b85f10f98d30efdd1f950c9e99dd7a9169d3ad11a85049271472eb0cd262c57d",
+      "bytes": 35839,
+      "compressed": false
+    },
+    "skilled/ward5.txt.gz": {
+      "sha256": "f45225b7380e87cbf8e82c961ea78f4f439988ea493a4d420bd91afdfad32285",
+      "bytes": 43773,
+      "compressed": false
+    },
+    "skilled/ward6.txt.gz": {
+      "sha256": "4951a48a2b1a6211b341a0490e1b9d70b368f94a702712881c9bb3be81a88a34",
+      "bytes": 54262,
+      "compressed": false
+    },
+    "skilled/work0.txt.gz": {
+      "sha256": "eb0923bcaa118aa04176074a1ec551b92f72ccc2ade92545315ad0fbb5bdf45b",
+      "bytes": 62668,
+      "compressed": false
+    },
+    "skilled/work1.txt.gz": {
+      "sha256": "0c76588c214f7c1ee745be3d8bcb5decaecc01397edff2833ae9ee1f343ea4c8",
+      "bytes": 64653,
+      "compressed": false
+    },
+    "skilled/work2.txt.gz": {
+      "sha256": "d90905802b07afe9f0e9603e7abec7bbfc183b6494891d9e8e521a0e9506f103",
+      "bytes": 70978,
+      "compressed": false
+    },
+    "skilled/work3.txt.gz": {
+      "sha256": "27b6677ddc335ab323709142e89d9c99ab81f48d07ef29d978c4efde962b89be",
+      "bytes": 77625,
+      "compressed": false
+    },
+    "skilled/work4.txt.gz": {
+      "sha256": "0a57b152ba85131df6b3236434fdbb2fd15333c5acbce420140ce04ad56b87fe",
+      "bytes": 83804,
+      "compressed": false
+    },
+    "skilled/work5.txt.gz": {
+      "sha256": "22472f9d85f24ecbab521434e3d3d355ae2ed03bb27561ec33b4353c1a8dba98",
+      "bytes": 89617,
+      "compressed": false
+    },
+    "skilled/work6.txt.gz": {
+      "sha256": "9eea2e4b9385e7ef598dc9f5ae2b0b62bc3f712a617c3bc2d6843b640d60c636",
+      "bytes": 90945,
+      "compressed": false
+    },
+    "dense/result.json.gz": {
+      "sha256": "6ae39902dc45afd87a0b102f49c547f2642318790347be7658253cd6d8dc8285",
+      "bytes": 1190011,
+      "compressed": true
+    },
+    "dense/run.json.gz": {
+      "sha256": "cd53a0b950dad7cab7c2360a4a956b739e6b4bfca994d1acc102a0d9516daea6",
+      "bytes": 168,
+      "compressed": true
+    },
+    "dense/just-sub.txt.gz": {
+      "sha256": "91b846244c75d3fba6fba679281caf1cda779c321662cd26a147a2ea62ebf3c2",
+      "bytes": 29632,
+      "compressed": false
+    },
+    "dense/chapter3-end.txt.gz": {
+      "sha256": "9e92ea95b12def04a96e81c6152366e40852e4aa3ededbab37dcd57d9956a634",
+      "bytes": 38505,
+      "compressed": false
+    },
+    "dense/ward4.txt.gz": {
+      "sha256": "80106ce03fa7297da47f6adc2ce9035ada19daa88d6045fa7cf9e210dd806d4f",
+      "bytes": 38502,
+      "compressed": false
+    },
+    "dense/first-unity-funding.txt.gz": {
+      "sha256": "d78a2ed1d796864b3e6bab497706ced91e1c14418f25238ee70de8a92ef6706d",
+      "bytes": 51034,
+      "compressed": false
+    },
+    "dense/ward5.txt.gz": {
+      "sha256": "00197d16e6ade42111a904ca2239c2270e94ce4a88abd1733f31db1cfe06f312",
+      "bytes": 76748,
+      "compressed": false
+    },
+    "dense/ward6.txt.gz": {
+      "sha256": "f0bb2d17e844d917b18dd5dcda142408aa3791cf0a1931281516fafb3c0b3bdb",
+      "bytes": 104229,
+      "compressed": false
+    },
+    "dense/work0.txt.gz": {
+      "sha256": "4ac046de08ec2e73e42bcefb54f5dd4aab51ef97e196080abb2219a45cdd6950",
+      "bytes": 122827,
+      "compressed": false
+    },
+    "dense/work1.txt.gz": {
+      "sha256": "670401528c13db3517b6f9a890709d47943ea2e71e084c08b178aac383096180",
+      "bytes": 124842,
+      "compressed": false
+    },
+    "dense/work2.txt.gz": {
+      "sha256": "8b7149396856ae4aa4b1ff8c286ae556d21e6718c3be001c83909caa1d0e01e6",
+      "bytes": 141650,
+      "compressed": false
+    },
+    "dense/work3.txt.gz": {
+      "sha256": "10fefb390161764b860fd53e8c605e8f7b124dcfb233b169e51b261446ac3aaf",
+      "bytes": 158212,
+      "compressed": false
+    },
+    "dense/work4.txt.gz": {
+      "sha256": "f4f669ef190209519b8952ef4d32c3354ebafba05e163aa289e23c2ebee0e123",
+      "bytes": 175388,
+      "compressed": false
+    },
+    "dense/work5.txt.gz": {
+      "sha256": "02200601eee155bd0f85c447a77f09c537c94f48b31c00270bf5789368824fe0",
+      "bytes": 193356,
+      "compressed": false
+    },
+    "dense/work6.txt.gz": {
+      "sha256": "a4ca0f0df2780bc3c816f7c75506682b8d1ae006a7b73361c645284c313488f9",
+      "bytes": 194785,
+      "compressed": false
+    }
+  }
+}

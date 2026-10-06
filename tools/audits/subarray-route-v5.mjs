@@ -3,6 +3,7 @@
  *   [--strategy=ordinary|skilled|dense] [--purchases=adaptive|growth|target] [--deadline-ms=300000]
  *   [--start=PAID_WARD3_OR_4_SAVE] [--stop-ward=5] [--funding-step=0.5]
  *   [--progression=required|completion] [--game-root=EXPORTED_SOURCE_TREE]
+ *   [--deepening=none|affordable] (explicit current-save optional research policy)
  * Default entry is counterfactual. --start retains an actual III or IV checkpoint.
  * Compilation designs fixed bills offline; it is not campaign acceptance.
  * --price-design=baseline uses the required route with --compile only. */
@@ -20,11 +21,13 @@ const option = (key, fallback) => process.argv.find(a => a.startsWith(`--${key}=
 const strategyName = option('strategy', 'legacy'), purchases = option('purchases', 'growth')
 const priceDesign = option('price-design', 'historical')
 const progression = option('progression', 'completion'), gameRoot = resolve(option('game-root', '.'))
+const deepening = option('deepening', 'none')
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
 const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
 const quoteScale = Number(option('quote-scale', 1))
 if (!['legacy', 'ordinary', 'skilled', 'dense'].includes(strategyName) || !['adaptive', 'growth', 'target'].includes(purchases)) throw Error('Unknown strategy or purchase policy')
 if (!['required', 'completion'].includes(progression)) throw Error('Unknown progression policy')
+if (!['none', 'affordable'].includes(deepening)) throw Error('Unknown deepening policy')
 if (!['historical', 'baseline'].includes(priceDesign)) throw Error('Unknown offline price design')
 if (compile && progression !== 'completion' && priceDesign !== 'baseline') throw Error('Historical price compilation requires the completion route')
 if (compile && strategyName !== 'ordinary') throw Error('Offline price compilation requires the public ordinary construction policy')
@@ -47,7 +50,7 @@ const server = await createServer({ root: gameRoot, configFile: false, cacheDir:
 const Decimal = (await server.ssrLoadModule('break_eternity.js')).default ?? BaseDecimal
 const input = startFile || 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
 const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), input,
-  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, priceDesign, extreme, strategyName, purchases, progression, gameRoot, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
+  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, priceDesign, extreme, strategyName, purchases, progression, deepening, gameRoot, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
   boundary: (startFile ? 'Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
     'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
@@ -118,6 +121,16 @@ try {
     amplifierFullDepth: R.stats.has('amp.fullDepth') ? g.stats.get('amp.fullDepth') : g.stats.get('amp.chain'),
     transfer: g.subTransfer(), follow: g.stats.get('amp.follow'), slots: g.slotsMax(), capacity: g.stats.get('capacity') })
   function save(name, doc) { const id = g.createDesign(name, doc); for (let p = 0; p < 3; p++) g.notice(g.analysisFor(id)); return id }
+  function affordableDeepening() {
+    if (deepening !== 'affordable') return
+    for (const r of R.research.all()) if (r.branch === 'deepen' && (r.tier ?? 1) >= 2 && g.researchReady(r.id)) {
+      const plan = g.researchBulk(r.id)
+      if (!plan.levels) continue
+      const level = g.researchLevel(r.id), bought = g.researchN(r.id, plan.levels)
+      if (bought !== plan.levels) throw Error(`Deepening preview differs ${r.id}`)
+      emit({ kind: 'deepening', id: r.id, level, levels: bought, cost: plan.cost, ...summary() })
+    }
+  }
   function amplifier() {
     const capacity = Math.max(1, Math.floor(g.stats.get('capacity'))), length = Math.min(36, Math.floor(g.stats.get('ins.slots')))
     const key = `${capacity}:${length}`
@@ -128,6 +141,7 @@ try {
     ampKey = key
   }
   function sources() {
+    affordableDeepening()
     // Entry research now has a real bill: support resets can occur before the
     // first subarray is learned. Restore the purchased non-nested sources.
     if (!g.hasResearch('r.sub')) { amplifier(); g.checkUnlocks(); return }
@@ -150,6 +164,7 @@ try {
         if (useCycle) ids[kind] = a
       }
     }
+    affordableDeepening()
     amplifier()
     sourceKey = key
     if (strategy) emit({ kind: 'drawing-change', sources: { ...ids }, references: strategy.references,
@@ -383,6 +398,7 @@ try {
       const n = g.buyUpgradeN(u.id, count); if (n) bought.push([u.id, n])
     }
     for (let p = 0; p < 3; p++) for (const star of R.stars.all()) if ((!restoreOnly || s.starHistory.includes(star.id)) && g.lightStar(star.id)) bought.push([star.id, 1])
+    if (!restoreOnly) affordableDeepening()
     if (bought.length) emit({ kind: 'invest', bought, ...summary() })
   }
   function restore() {
