@@ -96,7 +96,7 @@ Game.unlockChecks.push(g => {
       if (g.state.life.unities > 0 && g.hasResearch('r.sub.depth3') && !g.state.flags['ability.subThree'] && depth(id, 3)
         && g.productionShape(id)?.economy?.total.gt(0)) grant('ability.subThree')
     }
-    if (g.state.ward >= 4 && g.bestCurveP() >= BAL.ch4.unity.designP) grant('ability.subCurve')
+    if (g.state.ward >= 4 && !g.state.flags['ability.subCurve'] && g.bestCurveP() >= BAL.ch4.unity.designP) grant('ability.subCurve')
   }
   if (g.state.ward >= 5 && g.hasResearch('r.ley2') && (g.state.upgrades['rw.lens'] ?? 0) > 0 && !g.state.flags['ability.subLens']) {
     const lensRunning = g.leyOpen() && g.state.blueprint.nodes.some(n => g.activeSigilNodes().has(n.id)

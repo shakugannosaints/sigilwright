@@ -63,7 +63,8 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
   // must not lose all derived cores merely because it crosses a point-count limit.
   const buckets = new Map<number, Map<number, number[]>>()
   let neighborhoods: Map<number, Map<number, number[]>> | undefined
-  let grid: (number[] | undefined)[] | undefined
+  let grid: Int32Array | undefined
+  const gridPoints: number[] = []
   let minX = 0, minY = 0, width = 0, height = 0
   const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
   let indexed = Number.isFinite(tol)
@@ -79,7 +80,9 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
       if (grid) {
         const gx = x - minX, gy = y - minY
         if (gx < 0 || gy < 0 || gx >= width || gy >= height) return -1
-        for (const i of grid[gx * height + gy] ?? []) if (within(px, py, i)) return i
+        const start = grid[gx * height + gy]
+        if (start >= 0) for (let at = start + 1, end = at + gridPoints[start]; at < end; at++)
+          if (within(px, py, gridPoints[at])) return gridPoints[at]
         return -1
       }
       if(neighborhoods){
@@ -143,9 +146,13 @@ export function findIntersticesUncached(f: Features, sides: number[]): Interstic
     }
     width = maxX - minX + 1; height = maxY - minY + 1
     if (Number.isSafeInteger(width * height) && width * height <= 1_100_000) {
-      grid = new Array(width * height)
-      for (const [x, column] of neighborhoods) for (const [y, indices] of column)
-        grid[(x - minX) * height + y - minY] = indices
+      // Store ordered neighbours once in a compact arena. Empty cells occupy
+      // one integer rather than a sparse JS array slot, and queries allocate no iterators.
+      grid = new Int32Array(width * height).fill(-1)
+      for (const [x, column] of neighborhoods) for (const [y, indices] of column) {
+        grid[(x - minX) * height + y - minY] = gridPoints.length
+        gridPoints.push(indices.length, ...indices)
+      }
       neighborhoods = undefined
     }
   }

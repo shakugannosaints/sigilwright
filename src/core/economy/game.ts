@@ -1566,9 +1566,9 @@ export class Game {
     const cached = this.curveBenchmarks.get(key)
     if (cached) { this.curveBenchmarks.delete(key); this.curveBenchmarks.set(key, cached); return { ...cached } }
     const ctx = this.trialCtx({ capacity: 80 } as TrialDef)
-    const a = analyze(doc, ctx)
+    const a = analyze(doc, ctx, { namedFilter: () => false })
     const hasRule = a.kind === 'generator' && a.cores.some(c => c.muls.some(h => ['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'].includes(h.rule)))
-    const contribution = Math.max(0, a.total - analyze(plain, ctx).total)
+    const contribution = Math.max(0, a.total - analyze(plain, ctx, { namedFilter: () => false }).total)
     const share = a.total > 0 ? contribution / a.total : 0
     const quality = { contribution, share, total: a.total, eligible: hasRule && share >= 0.2 }
     if (key.length * 2 <= 4_000_000) {
