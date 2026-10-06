@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
 import type { ResetLayer } from '../../core/economy/reset'
@@ -11,7 +12,13 @@ import { previewInvestment } from './prestige-investment'
 
 /** Shared live explanation beside buttons and inside their confirmation. */
 export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
-  const nf = useUI(s => s.settings.numberFormat), estimate = useRecoveryEstimate(game, layer), p = estimate.preview
+  const owner = game
+  const nf = useUI(s => s.settings.numberFormat), estimate = useRecoveryEstimate(owner, layer)
+  const previous = useRef<{ owner: typeof game; layer: ResetLayer; preview: NonNullable<typeof estimate.preview> } | undefined>(undefined)
+  useEffect(() => {
+    if (estimate.preview) previous.current = { owner, layer, preview: estimate.preview }
+  }, [owner, layer, estimate.preview])
+  const p = estimate.preview ?? (previous.current?.owner === owner && previous.current.layer === layer ? previous.current.preview : undefined)
   if (!p) return <div className="rf-forecast dim" role="status">{t('analysis.updating')}{estimate.error && <button className="btn sm" onClick={estimate.retry}>{t('analysis.retry')}</button>}</div>
   const investment = previewInvestment(game, p)
   // Resource growth has its own contribution; a production-only ratio would

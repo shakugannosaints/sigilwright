@@ -1,0 +1,46 @@
+[
+  {
+    "path": "src/ui/shell/PrestigeForecast.tsx",
+    "sha256": "404650c7dd4d9371b28557de4172277dd61c0bc5633d611cc4b6486430813b20"
+  },
+  {
+    "path": "src/ui/stars/Stars.tsx",
+    "sha256": "cd48871fb2d0b59f4335e8492f4d1ee426b51a695258f0c6f861bd747778c723"
+  },
+  {
+    "path": "src/ui/studio/AnalysisPanel.tsx",
+    "sha256": "cddd17ae928a207eeb519de14eec481c759be47f9609a793ccf334af43ec2764"
+  },
+  {
+    "path": "src/ui/studio/GlobalBonuses.tsx",
+    "sha256": "45616aabe4ae764df42f9d6e359149358c4094bf1da3dcc73b63d715fc8213d4"
+  },
+  {
+    "path": "src/ui/studio/Studio.tsx",
+    "sha256": "a70e6700fcfca7ddf77815bc9393efd2ab2a97a69b07977f2fd8edd50cddc537"
+  },
+  {
+    "path": "src/ui/studio/TrialBar.tsx",
+    "sha256": "e55c615de5a99614b5ec6162b361c9b291521d940ad4f6f89a7f5de30be58772"
+  },
+  {
+    "path": "src/ui/studio/usePreview.ts",
+    "sha256": "d3a336aaec0e117675b7aae4691517eccb827726bc2ea40b28ac08ca39c37607"
+  },
+  {
+    "path": "src/ui/styles/studio.css",
+    "sha256": "ecce737baae0407a7af633d71e4aedbfa5ec0754128a3c01690b5b711b1ac482"
+  },
+  {
+    "path": "tests/pending-layout.test.ts",
+    "sha256": "1a0dd7a46bbc83689dcaa777c630f0de21e419a91e8e2ecb167ba8ba92c66c94"
+  },
+  {
+    "path": "tests/fixtures/page-jitter.html",
+    "sha256": "b7a8cec8a55d15910a40c502716490be04364aed0e4bb035afd78d49cf4d660f"
+  },
+  {
+    "path": "tests/fixtures/page-jitter.tsx",
+    "sha256": "7e1de5b010ab228c26c2650e581e8f5e7a133cc46185e75364cc92161d33f4d2"
+  }
+]

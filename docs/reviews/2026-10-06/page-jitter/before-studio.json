@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "view": "studio",
+  "elapsedMs": 5501.4000000003725,
+  "frames": 331,
+  "pendingFrames": 117,
+  "missingTrialFrames": 117,
+  "pendingSubmitFrames": 0,
+  "metrics": {
+    "stageTop": {
+      "min": 134,
+      "max": 243.5,
+      "delta": 109.5
+    },
+    "stageHeight": {
+      "min": 836.5,
+      "max": 946,
+      "delta": 109.5
+    },
+    "trialHeight": {
+      "min": 0,
+      "max": 99.5,
+      "delta": 99.5
+    },
+    "analysisHeadHeight": {
+      "min": 90,
+      "max": 114,
+      "delta": 24
+    },
+    "analysisLoadTop": {
+      "min": 322.5,
+      "max": 346.5,
+      "delta": 24
+    },
+    "ascendHeight": {
+      "min": 0,
+      "max": 0,
+      "delta": 0
+    },
+    "unityHeight": {
+      "min": 0,
+      "max": 0,
+      "delta": 0
+    }
+  }
+}

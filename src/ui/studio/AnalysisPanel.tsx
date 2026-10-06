@@ -1,7 +1,7 @@
 import { GlossaryText } from '../kit/Tip'
 import Decimal from 'break_eternity.js'
 import { MobileSheet } from '../kit/MobileSheet'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { designDelta, fmtP } from './delta'
 import { statName } from '../kit/ruleText'
@@ -194,10 +194,17 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const nf = useUI(s => s.settings.numberFormat)
   const trial = useStudio(s => s.trial)
   const doc = useStudio(s => s.doc), selfId = useStudio(s => s.designId)
+  const epoch = useUI(s => s.studioNonce)
   const economic = useEconomicPreview(game, doc, selfId, !trial)
+  const previousEconomy = useRef<{ owner: typeof game; selfId?: string; epoch: number; economy: EconomicPreview } | undefined>(undefined)
+  useLayoutEffect(() => {
+    if (economic.economy) previousEconomy.current = { owner: game, selfId, epoch, economy: economic.economy }
+  }, [game, selfId, epoch, economic.economy])
+  const old = previousEconomy.current
+  const economy = economic.economy ?? (economic.pending && old?.owner === game && old.selfId === selfId && old.epoch === epoch ? old.economy : undefined)
   const pending = geometryPending || economic.pending || !!economic.error
-  const a: SigilAnalysis & { economy?: EconomicPreview } = economic.economy ? { ...geometry, economy: economic.economy,
-    kind: new Decimal(economic.economy.total).gt(0) ? 'generator' : geometry.kind } : geometry
+  const a: SigilAnalysis & { economy?: EconomicPreview } = economy ? { ...geometry, economy,
+    kind: new Decimal(economy.total).gt(0) ? 'generator' : geometry.kind } : geometry
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
   const rates = trial ? Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(a.output[e])])) as Record<typeof ELEMENTS[number], Decimal> : designRates(a)
@@ -213,7 +220,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
     <span className="m-peek">
       <span className="m-peek-title">{t('studio.analysis')}</span>
       <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}${trial ? ' P' : '/s'}` : fmtMul(a.m)}</span>
-      {!pending && <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t('studio.load')} {a.load.toFixed(1)}/{a.capacity.toFixed(0)}</span>}
+      <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t('studio.load')} {a.load.toFixed(1)}/{a.capacity.toFixed(0)}</span>
     </span>
   )
   return (
@@ -260,14 +267,14 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             </Tip>
           </div>
         )}
-        {a.kind === 'generator' && !empty && !pending && (
+        {a.kind === 'generator' && !empty && (
           <div className="an-els">
             {ELEMENTS.filter(e => rates[e].gt(0)).map(e => (
               <span key={e} className="an-el mono" style={{ color: `var(--${e})` }}>{t(`res.${e}`)} {fmt(rates[e], nf, true)}</span>
             ))}
           </div>
         )}
-        {!trial && a.kind === 'generator' && !empty && !pending && <RateBreakdown a={a} total={total} />}
+        {!trial && a.kind === 'generator' && !empty && <RateBreakdown a={a} total={total} />}
       </div>
       <SinceSave a={geometry} />
 
@@ -288,8 +295,8 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
             <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtP(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : `${(a.curveQuality.share * 100).toFixed(2)}%`}</span></div>
-            <p className={`an-bonus-note ${!pending && a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}><GlossaryText>
-              {pending ? t('studio.analyzing') : t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { p: fmtP(game.stats.get('unity.designP'), nf) })}
+            <p className={`an-bonus-note ${a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}><GlossaryText>
+              {t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { p: fmtP(game.stats.get('unity.designP'), nf) })}
             </GlossaryText></p>
           </div>}
           <details>

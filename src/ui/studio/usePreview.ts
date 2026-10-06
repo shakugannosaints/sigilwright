@@ -47,17 +47,18 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     return { analysis: { ...(res?.a ?? game.analyzeDoc(doc, selfId)), curveQuality: game.curveQuality(doc) }, trial: res }
   }, [background, desired])
   const empty = useMemo(() => game.analyzeDoc(emptyDoc()), [ctx])
-  const previous = useRef<{ desired: Desired; analysis: SigilAnalysis; game: typeof game } | undefined>(undefined)
+  const previous = useRef<{ desired: Desired; analysis: SigilAnalysis; trial?: Settled['trial']; game: typeof game } | undefined>(undefined)
   const complete = synchronous?.analysis ?? (settled?.desired === desired ? settled.analysis : undefined) ?? cached
+  const trialResult = synchronous?.trial ?? (settled?.desired === desired ? settled.trial : undefined)
   useLayoutEffect(() => {
     if (complete) {
-      previous.current = { desired, analysis: complete, game }
+      previous.current = { desired, analysis: complete, trial: trialResult, game }
       if (!trial) previewsFor(game).put(cacheKey, complete)
     }
-  }, [complete, desired, cacheKey, trial])
+  }, [complete, trialResult, desired, cacheKey, trial])
   const old = previous.current
   const retained = old?.game === game && old.desired.selfId === selfId && old.desired.trial === trial
-    && old.desired.epoch === epoch && doc.shapes.length > 0 ? old.analysis : undefined
+    && old.desired.epoch === epoch && doc.shapes.length > 0 ? old : undefined
   const submit = useRef<() => void>(() => {})
 
   useEffect(() => {
@@ -129,12 +130,12 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     return () => window.clearTimeout(state.timer)
   }, [background, desired, cached])
   const pending = background && !complete
-  const geometry = complete ?? retained ?? empty
+  const geometry = complete ?? retained?.analysis ?? empty
   const inscriptionCtx = useMemo(() => trial ? ctx : selfId ? { ...ctx, sub: game.subResolver(1, [selfId]) } : ctx, [ctx, selfId, trial])
   const analysis = useMemo(() => trial ? geometry : settleInscription(geometry, sourceDoc, inscriptionCtx), [geometry, sourceDoc.ins, inscriptionCtx, trial])
   useLayoutEffect(() => {
     if (complete && !trial) game.rememberDraftAnalysis(sourceDoc, selfId, analysis, contextKey, version)
   }, [complete, trial, sourceDoc, selfId, analysis, contextKey, version])
   return { analysis, geometry,
-    trial: background ? (!pending ? settled?.trial : undefined) : synchronous?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending ? settled?.hints : undefined }
+    trial: trialResult ?? retained?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending ? settled?.hints : undefined }
 }

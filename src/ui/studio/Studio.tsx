@@ -349,7 +349,7 @@ export function Studio() {
       </div>
       <div className="studio-body">
         <div className="studio-col">
-          {st.trial && trialRes && <TrialBar id={st.trial} res={trialRes} />}
+          {st.trial && <TrialBar id={st.trial} res={trialRes} pending={pending} />}
           <div className="studio-stage">
             <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} />
             <Toolbar />

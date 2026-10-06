@@ -149,6 +149,7 @@ html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .construction-
 .an-bonus summary > span:first-of-type { flex: 1; }
 .an-bonus-state { flex: none; font-size: var(--fs-micro); }
 .an-bonus-note { margin: 8px; font-size: var(--fs-func); line-height: 1.7; color: var(--text-2); }
+.an-bonuses-status { min-height: 1.7em; margin: 0 8px; font-size: var(--fs-func); line-height: 1.7; }
 .an-bonus-sources { padding: 4px 8px; font-size: var(--fs-func); color: var(--text-2); }
 .an-bonus-sources > div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 .an-bonus-sources .mono { flex: none; }

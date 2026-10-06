@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { MobileSheet } from '../kit/MobileSheet'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
@@ -21,10 +22,21 @@ const W = 1000, H = 600
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
 const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', V: 'stardust', crown: 'crown' }
 
+/** Keep the last display while curve scoring runs; payout reads can synchronously score drawings. */
+function usePrestigeDisplay<T>(pending: boolean, read: () => T) {
+  const owner = game
+  const previous = useRef<{ owner: typeof game; value: T } | undefined>(undefined)
+  const value = pending ? previous.current?.owner === owner ? previous.current.value : undefined : read()
+  useEffect(() => {
+    if (!pending && value !== undefined) previous.current = { owner, value }
+  }, [owner, pending, value])
+  return value
+}
+
 /** Stardust per minute now vs. the run's best: the classic prestige-timing cue. */
-function ReforgeTiming() {
+function ReforgeTiming({ gain }: { gain: Decimal }) {
   const nf = useUI(s => s.settings.numberFormat)
-  const rate = game.reforgeRate()
+  const rate = game.state.run.time > 0 ? gain.div(game.state.run.time / 60) : new Decimal(0)
   const peak = Decimal.max(rate, game.reforgePeak())
   const past = peak.gt(0) && rate.lt(peak.mul(0.95))
   return (
@@ -36,12 +48,12 @@ function ReforgeTiming() {
   )
 }
 
-function ReforgePanel() {
+function ReforgePanel({ pending }: { pending: boolean }) {
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const gain = game.reforgeGain()
-  const can = game.canReforge()
+  const display = usePrestigeDisplay(pending, () => ({ gain: game.reforgeGain(), can: game.canReforge() }))
+  const gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
   const total = s.run.manaTotal
   const prestige = R.prestige.must('reforge')
   const threshold = new Decimal(prestige.thresholdForState?.(s) ?? prestige.threshold)
@@ -49,7 +61,7 @@ function ReforgePanel() {
   const mul = game.stats.getD('stardust.mul')
   const nextAt = new Decimal(gain.div(mul).floor().add(1).pow(2).mul(BAL.reforge.div)).max(threshold)
   return (
-    <div className="reforge panel">
+    <div className="reforge panel" aria-busy={pending}>
       <div className="rf-head">
         <Icon name="reforge" size={18} />
         <span className="serif rf-title">{t('reforge.name')}</span>
@@ -63,12 +75,12 @@ function ReforgePanel() {
           {!can && <div className="gauge thin"><i style={{ width: `${logProgress(total, threshold) * 100}%` }} /></div>}
           {!can && <span className="dim mono rf-sub">{t('reforge.goal', { n: fmt(threshold, nf) })}</span>}
           {can && <span className="dim mono rf-sub">{t('reforge.next', { n: fmt(nextAt, nf) })}</span>}
-          {can && <ReforgeTiming />}
+          {can && <ReforgeTiming gain={gain} />}
         </div>
         <div className="rf-col right">
           <span className="eyebrow">{t('reforge.gain')}</span>
           <span className="mono rf-num gold"><ResGlyph id="stardust" size={16} />+{fmt(gain, nf)}</span>
-          <button data-guide="reforge-go" className="btn primary" disabled={!can} onClick={requestReforge}>{t('reforge.do')}</button>
+          <button data-guide="reforge-go" className="btn primary" disabled={pending || !can} onClick={requestReforge}>{t('reforge.do')}</button>
         </div>
       </div>
       <PrestigeForecast layer="reforge" />
@@ -76,18 +88,18 @@ function ReforgePanel() {
   )
 }
 
-function AscendPanel() {
+function AscendPanel({ pending }: { pending: boolean }) {
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
   const s = game.state
-  const gain = game.ascendGain()
-  const can = game.canAscend()
+  const display = usePrestigeDisplay(pending, () => ({ gain: game.ascendGain(), can: game.canAscend(), total: game.prestigeInput('ascend') }))
+  const gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
   const gate = s.stars.includes('s2.gate')
-  const total = game.prestigeInput('ascend')
+  const total = display?.total ?? s.prestige.dustCycle
   const dustCost = s.prestige.crownClaimed.add(1).pow(2).mul(BAL.v5.prestige.crownDiv)
   return (
-    <div className="reforge ascend panel">
+    <div className="reforge ascend panel" aria-busy={pending}>
       <div className="rf-head">
         <Icon name="ascend" size={18} />
         <span className="serif rf-title">{t('ascend.name')}</span>
@@ -105,7 +117,7 @@ function AscendPanel() {
         <div className="rf-col right">
           <span className="eyebrow">{t('ascend.gain')}</span>
           <span className="mono rf-num crown"><ResGlyph id="crown" size={16} />+{fmt(gain, nf)}</span>
-          <button className="btn primary" disabled={!can} onClick={() => setModal({
+          <button className="btn primary" disabled={pending || !can} onClick={() => setModal({
             kind: 'confirm', prestige: 'ascend', titleKey: 'ascend.confirm.title', bodyKey: 'ascend.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'ascend.confirm.go',
             onConfirm: () => { if (game.ascend().gt(0)) sfx('reforge') },
           })}>{t('ascend.do')}</button>
@@ -116,19 +128,18 @@ function AscendPanel() {
   )
 }
 
-function UnityPanel() {
+function UnityPanel({ pending }: { pending: boolean }) {
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
   const s = game.state
   const U = BAL.ch4.unity
-  const crowns = game.prestigeInput('unity')
+  const display = usePrestigeDisplay(pending, () => ({ crowns: game.prestigeInput('unity'), p: game.bestCurveP(), gain: game.unityGain(), can: game.canUnify() }))
+  const crowns = display?.crowns ?? s.prestige.crownCycle
   const need = s.prestige.sealClaimed.add(1).pow(4 / 3).mul(BAL.v5.prestige.sealDiv)
-  const p = game.bestCurveP()
-  const gain = game.unityGain()
-  const can = game.canUnify()
+  const p = display?.p ?? 0, gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
   return (
-    <div className="reforge ascend unity panel">
+    <div className="reforge ascend unity panel" aria-busy={pending}>
       <div className="rf-head">
         <Icon name="seal" size={18} />
         <span className="serif rf-title">{t('unity.name')}</span>
@@ -146,7 +157,7 @@ function UnityPanel() {
         <div className="rf-col right">
           <span className="eyebrow">{t('unity.gain')}</span>
           <span className="mono rf-num seal"><ResGlyph id="seal" size={16} />+{fmt(gain, nf)}</span>
-          <button className="btn primary" disabled={!can} onClick={() => setModal({
+          <button className="btn primary" disabled={pending || !can} onClick={() => setModal({
             kind: 'confirm', prestige: 'unity', titleKey: 'unity.confirm.title', bodyKey: 'unity.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'unity.confirm.go',
             onConfirm: () => { if (game.unify().gt(0)) sfx('reforge') },
           })}>{t('unity.do')}</button>
@@ -318,14 +329,9 @@ export function Stars() {
         </div>
       </div>
       <div className="st-panels">
-        <ReforgePanel />
-        {curves.pending ? <div className="panel" role="status" aria-busy="true">
-          {t('analysis.updating')}
-          {curves.error && <button className="btn sm" onClick={curves.retry}>{t('analysis.retry')}</button>}
-        </div> : <>
-          {s.ward >= 2 && <AscendPanel />}
-          {s.ward >= 4 && <UnityPanel />}
-        </>}
+        <ReforgePanel pending={curves.pending} />
+        {s.ward >= 2 && <AscendPanel pending={curves.pending} />}
+        {s.ward >= 4 && <UnityPanel pending={curves.pending} />}
       </div>
     </div>
   )

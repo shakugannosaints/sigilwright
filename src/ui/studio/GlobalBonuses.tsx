@@ -47,15 +47,16 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       const relevant = isRelevant(id)
       return <details className="an-bonus" key={id}>
         <summary><span>{ELEMENTS.some(e => id === `${e}.mul`) ? t('studio.bonuses.element', { name: `res.${id.slice(0, -4)}` }) : statName(id)}</span><span className="mono gold">{id === 'k' ? fmt(result.d, nf) : fmtMul(result.d, nf)}</span></summary>
-        <p className="an-bonus-note"><GlossaryText>{t(trial ? 'studio.bonuses.trial.reserve' : relevant && !pending ? 'studio.bonuses.applies' : 'studio.bonuses.reserve')}</GlossaryText></p>
+        <p className="an-bonus-note"><GlossaryText>{t(trial ? 'studio.bonuses.trial.reserve' : relevant ? 'studio.bonuses.applies' : 'studio.bonuses.reserve')}</GlossaryText></p>
         {a.kind === 'generator' && (id === 'output.mul' || id === 'k') ? <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.four')}</GlossaryText></p> : null}
         <Sources parts={result.parts} />
       </details>
   }
-  return <div className="an-lines an-bonuses scroll" role="tabpanel" id="studio-global-panel" aria-labelledby="studio-global-tab">
+  return <div className="an-lines an-bonuses scroll" role="tabpanel" id="studio-global-panel" aria-labelledby="studio-global-tab" aria-busy={pending}>
+    <div className="an-bonuses-status dim" role="status">{pending ? t('studio.analyzing') : ''}</div>
     <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.help')}</GlossaryText></p>
     {trial && <p className="an-bonus-note ley"><GlossaryText>{t('studio.bonuses.trial')}</GlossaryText></p>}
-    {!trial && !pending && a.kind === 'generator' && a.total > 0 && <>
+    {!trial && a.kind === 'generator' && a.total > 0 && <>
       <div className="eyebrow an-eyebrow">{t('studio.bonuses.effective')}</div>
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.effective.help')}</GlossaryText></p>
       <div className="an-bonus-sources">{ELEMENTS.filter(e => a.output[e] > 0).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(a.output[e]), nf)}</span></div>)}</div>

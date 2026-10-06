@@ -1,0 +1,807 @@
+[
+  {
+    "name": "trial-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5501.0999999996275,
+    "frames": 330,
+    "pendingFrames": 104,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 243.5,
+        "max": 243.5,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 836.5,
+        "max": 836.5,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 99.5,
+        "max": 99.5,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 114,
+        "max": 114,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 346.5,
+        "max": 346.5,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "free-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5501.4000000003725,
+    "frames": 330,
+    "pendingFrames": 6,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 134,
+        "max": 134,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 946,
+        "max": 946,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 138,
+        "max": 138,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 431.5,
+        "max": 431.5,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "global-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5500.5,
+    "frames": 331,
+    "pendingFrames": 0,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 134,
+        "max": 134,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 946,
+        "max": 946,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "bonusScrollHeight": {
+        "min": 2898,
+        "max": 2898,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "nested-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5500,
+    "frames": 331,
+    "pendingFrames": 190,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 134,
+        "max": 134,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 946,
+        "max": 946,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "bonusScrollHeight": {
+        "min": 2670,
+        "max": 2670,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "stars-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "stars",
+    "elapsedMs": 5501.799999999814,
+    "frames": 330,
+    "pendingFrames": 95,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "panelsHeight": {
+        "min": 312.1875,
+        "max": 312.1875,
+        "delta": 0
+      },
+      "starChartHeight": {
+        "min": 681.8125,
+        "max": 681.8125,
+        "delta": 0
+      },
+      "forecastHeight": {
+        "min": 100.1875,
+        "max": 100.1875,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 294.1875,
+        "max": 294.1875,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 294.1875,
+        "max": 294.1875,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 3,
+        "max": 3,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "nested-sigil-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5501,
+    "frames": 330,
+    "pendingFrames": 182,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 134,
+        "max": 134,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 946,
+        "max": 946,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 138,
+        "max": 138,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 370.5,
+        "max": 370.5,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "nested-analysis-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5501.800000000745,
+    "frames": 330,
+    "pendingFrames": 194,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 134,
+        "max": 134,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 946,
+        "max": 946,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 138,
+        "max": 138,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 370.5,
+        "max": 370.5,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "trial-1366-100",
+    "height": 768,
+    "width": 1366,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5502,
+    "frames": 330,
+    "pendingFrames": 106,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 269.5,
+        "max": 269.5,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 498.5,
+        "max": 498.5,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 125.5,
+        "max": 125.5,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 114,
+        "max": 114,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 346.5,
+        "max": 346.5,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "stars-1366-100",
+    "height": 768,
+    "width": 1366,
+    "status": "complete",
+    "view": "stars",
+    "elapsedMs": 5500.200000000186,
+    "frames": 330,
+    "pendingFrames": 112,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "panelsHeight": {
+        "min": 330.1875,
+        "max": 330.1875,
+        "delta": 0
+      },
+      "starChartHeight": {
+        "min": 351.8125,
+        "max": 351.8125,
+        "delta": 0
+      },
+      "forecastHeight": {
+        "min": 100.1875,
+        "max": 100.1875,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 312.1875,
+        "max": 312.1875,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 312.1875,
+        "max": 312.1875,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 3,
+        "max": 3,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "trial-1920-150",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5501.5999999996275,
+    "frames": 330,
+    "pendingFrames": 104,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 322.75,
+        "max": 322.75,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 757.25,
+        "max": 757.25,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 147.75,
+        "max": 147.75,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 170.5,
+        "max": 170.5,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 476.75,
+        "max": 476.75,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "stars-1920-150",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "stars",
+    "elapsedMs": 5501.299999999814,
+    "frames": 330,
+    "pendingFrames": 105,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "panelsHeight": {
+        "min": 484.25,
+        "max": 484.25,
+        "delta": 0
+      },
+      "starChartHeight": {
+        "min": 483.75,
+        "max": 483.75,
+        "delta": 0
+      },
+      "forecastHeight": {
+        "min": 149.75,
+        "max": 149.75,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 466.25,
+        "max": 466.25,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 466.25,
+        "max": 466.25,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 3,
+        "max": 3,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "trial-390-100",
+    "height": 844,
+    "width": 390,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5501.799999999814,
+    "frames": 330,
+    "pendingFrames": 105,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 338,
+        "max": 338,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 506,
+        "max": 506,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 172,
+        "max": 172,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "stars-390-100",
+    "height": 844,
+    "width": 390,
+    "status": "complete",
+    "view": "stars",
+    "elapsedMs": 5502,
+    "frames": 330,
+    "pendingFrames": 108,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "panelsHeight": {
+        "min": 360.1875,
+        "max": 360.1875,
+        "delta": 0
+      },
+      "starChartHeight": {
+        "min": 518.5,
+        "max": 518.5,
+        "delta": 0
+      },
+      "forecastHeight": {
+        "min": 100.1875,
+        "max": 100.1875,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 348.1875,
+        "max": 348.1875,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 348.1875,
+        "max": 348.1875,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 3,
+        "max": 3,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "trial-final-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "studio",
+    "elapsedMs": 5500.299999999814,
+    "frames": 330,
+    "pendingFrames": 104,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "stageTop": {
+        "min": 243.5,
+        "max": 243.5,
+        "delta": 0
+      },
+      "stageHeight": {
+        "min": 836.5,
+        "max": 836.5,
+        "delta": 0
+      },
+      "trialHeight": {
+        "min": 99.5,
+        "max": 99.5,
+        "delta": 0
+      },
+      "analysisHeadHeight": {
+        "min": 114,
+        "max": 114,
+        "delta": 0
+      },
+      "analysisLoadTop": {
+        "min": 346.5,
+        "max": 346.5,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "name": "stars-final-1920-100",
+    "height": 1080,
+    "width": 1920,
+    "status": "complete",
+    "view": "stars",
+    "elapsedMs": 5501.100000000559,
+    "frames": 330,
+    "pendingFrames": 73,
+    "missingTrialFrames": 0,
+    "pendingSubmitFrames": 0,
+    "missingResetFrames": 0,
+    "pendingResetSubmitFrames": 0,
+    "metrics": {
+      "trialHeight": {
+        "min": 0,
+        "max": 0,
+        "delta": 0
+      },
+      "panelsHeight": {
+        "min": 312.1875,
+        "max": 312.1875,
+        "delta": 0
+      },
+      "starChartHeight": {
+        "min": 681.8125,
+        "max": 681.8125,
+        "delta": 0
+      },
+      "forecastHeight": {
+        "min": 100.1875,
+        "max": 100.1875,
+        "delta": 0
+      },
+      "ascendHeight": {
+        "min": 294.1875,
+        "max": 294.1875,
+        "delta": 0
+      },
+      "unityHeight": {
+        "min": 294.1875,
+        "max": 294.1875,
+        "delta": 0
+      },
+      "resetPanels": {
+        "min": 3,
+        "max": 3,
+        "delta": 0
+      }
+    }
+  }
+]

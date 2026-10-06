@@ -1,0 +1,41 @@
+{
+  "status": "complete",
+  "view": "stars",
+  "elapsedMs": 5501.100000000559,
+  "frames": 330,
+  "pendingFrames": 172,
+  "missingTrialFrames": 0,
+  "pendingSubmitFrames": 0,
+  "metrics": {
+    "trialHeight": {
+      "min": 0,
+      "max": 0,
+      "delta": 0
+    },
+    "panelsHeight": {
+      "min": 278.390625,
+      "max": 312.1875,
+      "delta": 33.796875
+    },
+    "starChartHeight": {
+      "min": 681.8125,
+      "max": 715.609375,
+      "delta": 33.796875
+    },
+    "forecastHeight": {
+      "min": 100.1875,
+      "max": 100.1875,
+      "delta": 0
+    },
+    "ascendHeight": {
+      "min": 0,
+      "max": 294.1875,
+      "delta": 294.1875
+    },
+    "unityHeight": {
+      "min": 0,
+      "max": 294.1875,
+      "delta": 294.1875
+    }
+  }
+}
