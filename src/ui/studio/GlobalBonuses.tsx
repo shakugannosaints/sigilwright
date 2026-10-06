@@ -31,7 +31,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const focusCodex = useUI(s => s.focusCodex)
   const trial = useStudio(s => s.trial)
   const stats = ['output.mul', 'k', ...ELEMENTS.map(e => `${e}.mul`), 'ampT.mul', 'condense.mul', 'insight.mul', 'stardust.mul', 'crown.mul', 'seal.mul']
-  const conditions = ['capacity', 'precision', 'symCap', 'junctionCap', 'sub.economicDepth', 'sub.depth', 'slots', 'precision.keep', 'ins.slots', 'ins.cap', 'ins.a', 'ins.p', 'ins.capRatio', 'ley.lines', 'ley.tol', 'ley.lens'].filter(id => R.stats.has(id))
+  const conditions = ['amp.chain', 'amp.efficiency', 'amp.fullDepth', 'capacity', 'precision', 'symCap', 'junctionCap', 'sub.economicDepth', 'sub.depth', 'slots', 'precision.keep', 'ins.slots', 'ins.cap', 'ins.a', 'ins.p', 'ins.capRatio', 'ley.lines', 'ley.tol', 'ley.lens'].filter(id => R.stats.has(id))
   const tunes = game.stats.modifiers().filter(m => m.stat.startsWith('tune.'))
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
@@ -67,12 +67,12 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
     </>}
     <details className="an-bonus-section">
     <summary className="eyebrow an-eyebrow">{t('studio.bonuses.conditions')}</summary>
-    {conditions.filter(id => !id.startsWith('ins.') || ctx.ins || game.stats.result(id).parts.length).filter(id => id !== 'precision.keep' || game.stats.get(id) > 0).map(id => {
+    {conditions.filter(id => !id.startsWith('amp.') || a.kind === 'amplifier').filter(id => !id.startsWith('ins.') || ctx.ins || game.stats.result(id).parts.length).filter(id => id !== 'precision.keep' || game.stats.get(id) > 0).map(id => {
       const result = game.stats.result(id)
       const key = `studio.bonuses.condition.${id}`
       const effective = id === 'precision' ? ctx.precision : id === 'capacity' ? a.capacity : id === 'symCap' ? ctx.symCap : id === 'junctionCap' ? ctx.junctionCap : result.value
       return <details className="an-bonus" key={id}>
-        <summary><span>{hasKey(key) ? t(key) : statName(id)}</span><span className="mono gold">{['precision', 'ins.a', 'ins.capRatio'].includes(id) ? fmtPct(effective) : fmt(effective, nf)}</span></summary>
+        <summary><span>{hasKey(key) ? t(key) : statName(id)}</span><span className="mono gold">{['precision', 'ins.a', 'ins.capRatio', 'amp.efficiency'].includes(id) ? fmtPct(effective) : fmt(effective, nf)}</span></summary>
         <p className="an-bonus-note"><GlossaryText>{t(trial ? 'studio.bonuses.conditions.trial' : id.startsWith('ins.') && !ctx.ins ? 'studio.bonuses.ins.reserve' : 'studio.bonuses.conditions.help')}</GlossaryText></p>
         {id === 'precision' && !trial && effective < result.value && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.precisionBest', { v: fmtPct(game.state.life.precisionBest) })}</GlossaryText></p>}
         {id === 'capacity' && a.ins && a.ins.capacityMul !== 1 && <div className="an-bonus-sources"><div><span>{t('studio.bonuses.insCapacity')}</span><span className="mono">{fmtMul(a.ins.capacityMul, nf)}</span></div></div>}

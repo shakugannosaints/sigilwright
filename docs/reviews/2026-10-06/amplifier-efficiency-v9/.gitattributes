@@ -1,0 +1,3 @@
+# Preserve original report and checkpoint bytes for SHA-256 verification.
+*.json -text
+*.gz -text

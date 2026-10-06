@@ -38,16 +38,26 @@ export function elementFlow(f: Flow, element: ElementId): Flow {
   return f[FLOW_DEPTHS] ? layeredFlow(new Map([...flowDepths(f)].map(([n, a]) => [n, pick(a)]))) : pick(f)
 }
 
-/** Amplify the eligible pool once, sharing its real capacity across all depths. */
-export function amplifyFlow(input: Flow, limit: number, apply: (eligible: Flow) => Flow): { flow: Flow; eligible: Flow; blocked: Flow; depth: number } {
+/** Logarithmic gain retained by the next stage of this resource's own history. */
+export function amplifierChainWeight(usedDepth: number, efficiency: number, fullDepth: number): number {
+  const retention = Number.isFinite(efficiency) ? Math.max(0, Math.min(1, efficiency)) : 1
+  return retention ** Math.max(0, usedDepth + 1 - Math.max(1, fullDepth))
+}
+
+/** Amplify the eligible pool once, sharing its real capacity across all depths.
+ * Attenuation applies to the resulting gain, so mixing does not create separate
+ * capacity budgets. Every layer keeps its own spent-stage history. */
+export function amplifyFlow(input: Flow, limit: number, apply: (eligible: Flow) => Flow,
+  attenuation?: { efficiency: number; fullDepth: number }): { flow: Flow; eligible: Flow; blocked: Flow; depth: number } {
   const allowed = new Map<number, Flow>(), passed = new Map<number, Flow>()
   for (const [n, f] of flowDepths(input)) (n < limit ? allowed : passed).set(n, f)
   const eligible = [...allowed.values()].reduce(rawAdd, zeroFlow())
   const blocked = [...passed.values()].reduce(rawAdd, zeroFlow())
   const amplified = apply(eligible)
   for (const [n, f] of allowed) {
+    const weight = attenuation ? amplifierChainWeight(n, attenuation.efficiency, attenuation.fullDepth) : 1
     const out = Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(eligible[e]).gt(0)
-      ? compact(new Decimal(f[e]).mul(new Decimal(amplified[e]).div(eligible[e]))) : 0])) as Flow
+      ? compact(new Decimal(f[e]).mul(new Decimal(amplified[e]).div(eligible[e]).pow(weight))) : 0])) as Flow
     passed.set(n + 1, rawAdd(passed.get(n + 1) ?? zeroFlow(), out))
   }
   return { flow: layeredFlow(passed), eligible, blocked, depth: Math.max(1, ...[...flowDepths(input)].filter(([, f]) => positive(f)).map(([n]) => n + 1)) }

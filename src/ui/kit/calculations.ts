@@ -14,7 +14,7 @@ export function calculationText(id: string): string | undefined {
     case 'generator': case 'resonance': case 'k':
       return '普通元素每秒产出 = 对应几何产出 × 共鸣增益 × 总产出倍率 × 对应元素倍率 × 地脉倍率。共鸣增益 = 1 + max(0, k − 1) × log₂(1 + 四元几何产出 ÷ 10)。四元几何产出取铭文强化前的炎、磐、潮、岚总和；熔合元素也享受此增益。玄质每秒产出 = 玄质几何产出 × 玄质倍率 × 地脉倍率。'
     case 'amplifier': case 'capacity':
-      return '实际吞吐 T = 几何吞吐 × 总产出倍率 × 吞吐倍率。输入总量为 F 时，实际放大系数 = 1 + (m − 1) × min(1, T ÷ F)；每种元素输出 = 该元素输入 × 实际放大系数。所有元素共用吞吐预算，超量部分仍原样流过；多个增幅阵串联时逐节点结算。'
+      return `实际吞吐 T = 几何吞吐 × 总产出倍率 × 吞吐倍率。常规模式先计算 G = 1 + (m − 1) × min(1, T ÷ F)，F 为可增幅输入总量。随流模式按每个元素通道的输入 f 计算 G = 1 + (m − 1) × min(1, T ÷ f + 随流系数)。然后按该流量已增幅的次数 n 计算权重 w = 串联效率^max(0, n + 1 − D)，实际输出 = 输入 × G^w。新档完整深度 D 为 ${BAL.v9.amplifier.fullDepth}，效率初始为 ${BAL.v9.amplifier.efficiency * 100}%，永久调谐逐档提高。混合来源保留各自层级，共用本节点的基础承载计算；达到已学串联上限的部分原样通过。旧档已学深度保留完整效力，可在蓝图节点查看。`
     case 'condenser': case 'mana':
       return `魔力每秒产出 = Σ(各元素输入 × 对应凝华系数) × 凝华倍率。当前系数：${ELEMENTS.map(e => `${R.resources.get(e)?.glyph ?? e} ${R.resources.get(e)?.condense ?? 1}`).join('、')}。玄质经过凝华器时同时存入资源栏。`
     case 'altar': case 'insight':

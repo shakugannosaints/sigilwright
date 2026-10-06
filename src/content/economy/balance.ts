@@ -3,6 +3,49 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  v9: {
+    // The basic three-stage circuit keeps its full gain. Deeper stages retain
+    // progressively less of the actual gain's logarithm, including throughput.
+    amplifier: {
+      fullDepth: 3, efficiency: .4,
+      facilityStages: [10, 13, 15],
+      tuning: [
+        { grade: 1, tier: 2, efficiency: .50, cost: { crown: '3e17' }, requires: ['r.amp.4'] },
+        { grade: 2, tier: 3, efficiency: .56, cost: { aether: '3.05e18' }, requires: ['r.sub.structure', 'r.amp.6'] },
+        { grade: 3, tier: 4, efficiency: .60, cost: { insight: '2.35e115' }, requires: ['r.amp.8'] },
+        { grade: 4, tier: 5, efficiency: .63, cost: { insight: '1.47e135' }, requires: ['r.amp.10'] },
+        { grade: 5, tier: 6, efficiency: .67, cost: { insight: '3.91e173' }, requires: ['r.amp.14'] },
+      ] as { grade: number; tier: number; efficiency: number; cost: Record<string, number | string>; requires: string[] }[],
+    },
+    // Offline quotes rounded to three significant digits, then verified using
+    // untuned fresh campaigns. Live prices never read the player's income.
+    researchCosts: {
+      'r.sub.structure': { aether: '3.02e18' }, 'r.amp.6': { aether: '7.82e18' },
+      'r.sub.bandwidth': { aether: '4.22e19' }, 'r.ins': { insight: '4.06e93' },
+      'r.ins.layout': { insight: '1.72e94' }, 'r.sub.depth2': { aether: '3.99e21' },
+      'r.ins2': { insight: '5.17e105' }, 'r.ins.free': { insight: '2.52e106' },
+      'r.ins3': { insight: '3.41e106' }, 'r.symcap3': { insight: '5.04e106' },
+      'r.arc': { insight: '8.74e106' }, 'r.sub.curve': { aether: '6.84e24' },
+      'r.amp.7': { insight: '2e110' }, 'r.sub.follow': { insight: '6.35e114' },
+      'r.sub.resonance': { insight: '2.42e115' }, 'r.amp.8': { insight: '7.09e115' },
+      'r.sub.depth3': { aether: '1.59e30' }, 'r.ins4': { insight: '2.52e116' },
+      'r.rose': { insight: '3.05e116' }, 'r.cycloid': { insight: '3.25e116' },
+      'r.spiral': { insight: '3.47e116' }, 'r.sub.cycle': { insight: '4.92e116' },
+      'r.ley': { insight: '6.95e131' }, 'r.amp.9': { insight: '4.83e132' },
+      'r.ley2': { insight: '4.19e132' }, 'r.amp.10': { insight: '2.59e135' },
+      'r.sub.inscription': { aether: '3.92e38' }, 'r.sub.flux': { insight: '1.22e137' },
+      'r.amp.11': { aether: '2.91e41' }, 'r.sub.follow2': { insight: '1.07e140' },
+      'r.sub.full': { aether: '8.99e41' }, 'r.amp.12': { aether: '1.57e42' },
+      'r.sub.depth5': { aether: '2.74e42' }, 'r.itri': { insight: '1.04e156' },
+      'r.amp.13': { insight: '6.01e157' }, 'r.sub.follow3': { insight: '2.19e174' },
+      'r.amp.14': { insight: '1.42e174' }, 'r.amp.15': { aether: '3.54e61' },
+      'r.sub.follow4': { insight: '8.69e203' }, 'r.amp.16': { insight: '8.16e203' },
+    } as Record<string, Record<string, number | string>>,
+    commissions: [
+      { insight: '4.70e158' }, { aether: '1.90e54' }, { insight: '3.86e175' },
+      { aether: '6.80e60' }, { insight: '6.20e189' }, { aether: '1.45e66' }, { insight: '2.72e204' },
+    ] as Record<string, number | string>[],
+  },
   v8: {
     // Fixed comparison baseline before changing amplifier mechanics. Economic
     // star rewards never feed back into geometric P, trials or work quality.

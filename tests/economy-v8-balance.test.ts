@@ -46,7 +46,7 @@ describe('economic baseline before amplifier redesign', () => {
     const inventory = Object.fromEntries(Object.entries(g.state.res).map(([id, n]) => [id, n.toString()]))
     const bought = { ...g.state.upgrades }, research = [...g.state.research]
     const loaded = new Game(deserialize(serialize(g.state)))
-    expect(loaded.state.economyVersion).toBe(8)
+    expect(loaded.state.economyVersion).toBe(9)
     expect(Object.fromEntries(Object.entries(loaded.state.res).map(([id, n]) => [id, n.toString()]))).toEqual(inventory)
     expect(loaded.state.upgrades).toEqual(bought); expect(loaded.state.research).toEqual(research)
     for (const id of loaded.state.starHistory) expect(loaded.starCost(id).lte(R.stars.must(id).rebuildCost ?? R.stars.must(id).cost)).toBe(true)

@@ -1,4 +1,5 @@
 import { R, defineFamiliar } from '../../core/registry'
+import { BAL } from './balance'
 import { Game } from '../../core/economy/game'
 import { goalComplete, goalStatus, type ProgressGoal } from '../../core/economy/goals'
 import type { StageProjectDef } from '../../core/economy/types'
@@ -34,7 +35,7 @@ add(4, '曲线耦合', '用真实曲线应用提高传递阈值至十万，超�
 add(4, '首次永久投资', '用曲线满足归一条件，在重置面板结算律印并投入永久生产。恢复已有投资后继续研究随流承载与外围共鸣。', [upgrade('u.law.force')], 'project.sub.unity')
 add(4, '动态调谐', '首次归一后，放大器承载可随输入增长，改善子阵扩展后的实际交付。', [research('r.sub.follow')], 'project.sub.4.6')
 add(4, '外围共鸣', '完成首次归一后，让最外层对称、射线与交点的全阵加成作用于子源。', [research('r.sub.resonance')], 'project.sub.resonance')
-add(4, '八级串联', '掌握外围共鸣后扩展增幅链，用新增的一级串联发展三层子阵与后续曲线。', [research('r.amp.8')], 'project.amp.8')
+add(4, '八级串联', '掌握外围共鸣后扩展串联上限，比较增加源阵、延长链条与提高串联效率的收益。', [research('r.amp.8')], 'project.amp.8')
 add(4, '三层共振', '开放三层子阵与六点绘图预算，编排更深的几何组合。', [research('r.sub.depth3')])
 add(4, '有限回环', '允许子阵循环引用，按路径展开至四层。深度耗尽后只保留该层的本地阵核与结构。', [research('r.sub.cycle')])
 add(4, '花瓣构筑', '解锁玫瑰线并增加六点绘图预算，调整子阵内部的匹配与覆盖。', [research('r.rose')])
@@ -53,6 +54,10 @@ for (let slot = 0; slot < 7; slot++) {
   if (slot === 1) add(6, '作品联调', '完成两项作品后，研究更强的随流承载，重新比较发生器与放大器的分工。', [research('r.sub.follow3')], 'project.sub.follow3')
   if (slot === 5) add(6, '终阶调谐', '研究最终随流承载档位，继续改善最后一项作品的材料供给。', [research('r.sub.follow4')], 'project.sub.follow4')
 }
+
+for (const node of BAL.v9.amplifier.tuning) add(node.tier, `串联调谐 ${node.grade}`,
+  `后续串联保留的倍率指数提高至 ${Math.round(node.efficiency * 100)}%，立即增强已有增幅链；三种重置均保留。`,
+  [research(`r.amp.eff.${node.grade}`)], `project.amp.eff.${node.grade}`)
 
 export function projectProgress(g: Game, p: StageProjectDef): { fraction: number; complete: boolean } {
   if (g.state.flags[`legacy.project.${p.id}`]) return { fraction: 1, complete: true }

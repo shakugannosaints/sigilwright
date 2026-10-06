@@ -67,7 +67,7 @@ for (const [id, base, growth] of [['rw.lines', BAL.v6.lineCost, BAL.v6.lineGrowt
   u.baseCost = base; u.growth = growth
   u.costCurve = { base, linear: Math.log10(growth), quadratic: 0 }
 }
-for (const [id, cost] of Object.entries({ ...BAL.v7.researchCosts, ...BAL.v8.workshopCosts, ...BAL.v8.researchCosts })) {
+for (const [id, cost] of Object.entries({ ...BAL.v7.researchCosts, ...BAL.v8.workshopCosts, ...BAL.v8.researchCosts, ...BAL.v9.researchCosts })) {
   const r = R.research.must(id)
   r.cost = cost; r.costCurves = Object.fromEntries(Object.entries(cost).map(([currency, base]) => [currency, { base, linear: 0 }]))
 }

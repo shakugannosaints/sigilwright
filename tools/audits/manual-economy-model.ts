@@ -11,12 +11,44 @@ import type { Blueprint, BPNode } from '../../src/core/graph/types'
 import type { LeyState } from '../../src/core/ley/ley'
 import type { ProductionShape } from '../../src/core/sigil/economy'
 
-export type DFlow = Record<string, Decimal>
+const HISTORY = Symbol('independent amplifier history')
+export type DFlow = Record<string, Decimal> & { [HISTORY]?: Map<number, DFlow> }
 const P = Math.PI, PHI = (1 + Math.sqrt(5)) / 2
 const zero = (): DFlow => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)]))
 const sum = (f: DFlow) => Object.values(f).reduce((a, b) => a.add(b), new Decimal(0))
-const scaled = (f: DFlow, k: Decimal | number): DFlow => Object.fromEntries(Object.entries(f).map(([e, x]) => [e, x.mul(k)]))
-const merged = (a: DFlow, b: DFlow): DFlow => Object.fromEntries(ELEMENTS.map(e => [e, a[e].add(b[e])]))
+const rawScale = (f: DFlow, k: Decimal | number): DFlow => Object.fromEntries(ELEMENTS.map(e => [e, f[e].mul(k)]))
+const rawMerge = (a: DFlow, b: DFlow): DFlow => Object.fromEntries(ELEMENTS.map(e => [e, a[e].add(b[e])]))
+const history = (f: DFlow) => f[HISTORY] ?? new Map([[0, f]])
+const assembled = (layers: Map<number, DFlow>): DFlow => {
+  const kept = new Map([...layers].filter(([, f]) => ELEMENTS.some(e => f[e].gt(0))))
+  const flow = [...kept.values()].reduce(rawMerge, zero())
+  if ([...kept.keys()].some(n => n > 0)) flow[HISTORY] = kept
+  return flow
+}
+const scaled = (f: DFlow, k: Decimal | number): DFlow => f[HISTORY]
+  ? assembled(new Map([...history(f)].map(([n, part]) => [n, rawScale(part, k)]))) : rawScale(f, k)
+const merged = (a: DFlow, b: DFlow): DFlow => {
+  if (!a[HISTORY] && !b[HISTORY]) return rawMerge(a, b)
+  const layers = new Map(history(a))
+  for (const [n, part] of history(b)) layers.set(n, rawMerge(layers.get(n) ?? zero(), part))
+  return assembled(layers)
+}
+const oneElement = (f: DFlow, e: string): DFlow => assembled(new Map([...history(f)].map(([n, part]) => [n, { ...zero(), [e]: part[e] }])))
+function fused(f: DFlow, a: string, b: string, product: string, multiplier: Decimal): DFlow {
+  const used = f[a].min(f[b])
+  if (!used.gt(0)) return f
+  let seenA = new Decimal(0), seenB = new Decimal(0), paired = new Decimal(0)
+  const layers = new Map<number, DFlow>()
+  for (const [depth, part] of [...history(f)].sort(([x], [y]) => x - y)) {
+    const ua = part[a].mul(used).div(f[a]), ub = part[b].mul(used).div(f[b])
+    seenA = seenA.add(ua); seenB = seenB.add(ub)
+    const next = seenA.min(seenB)
+    layers.set(depth, { ...part, [a]: part[a].sub(ua).max(0), [b]: part[b].sub(ub).max(0),
+      [product]: part[product].add(next.sub(paired).max(0).mul(multiplier)) })
+    paired = next
+  }
+  return assembled(layers)
+}
 const put = (d: SigilDoc, prim: string, p: Record<string, number>) => addShape(d, prim, p).doc
 const circle = (d: SigilDoc, r: number, cx = 0, cy = 0) => put(d, 'circle', { cx, cy, r })
 const poly = (d: SigilDoc, prim: string, r: number, rot = P / 2, cx = 0, cy = 0) => put(d, prim, { cx, cy, R: r, rot })
@@ -179,12 +211,23 @@ export function physicalGenerator(g: Game, a: SigilAnalysis | ProductionShape, l
 
 export function amplify(g: Game, f: DFlow, a: Pick<SigilAnalysis, 'T' | 'm'>, ley = 1) {
   const K = g.stats.getD('output.mul').mul(g.stats.getD('ampT.mul')).mul(a.T)
-  if (g.stats.get('amp.follow') > 0) {
-    const flow = Object.fromEntries(ELEMENTS.map(e => [e, f[e].add(f[e].min(K.add(f[e].mul(g.stats.get('amp.follow')))).mul(a.m * ley - 1))]))
-    return { flow, input: sum(f), capacity: K, multiplier: sum(f).gt(0) ? sum(flow).div(sum(f)) : new Decimal(1) }
+  const limit = Math.max(1, Math.floor(g.stats.get('amp.chain')))
+  const eligible = [...history(f)].filter(([depth]) => depth < limit)
+  const pool = eligible.reduce((total, [, part]) => rawMerge(total, part), zero()), input = sum(pool)
+  const factor = new Decimal(1).add(input.gt(0) ? K.div(input).min(1).mul(a.m * ley - 1) : 0)
+  const follow = g.stats.get('amp.follow')
+  const fullDepth = R.stats.has('amp.fullDepth') ? g.stats.get('amp.fullDepth') : limit
+  const efficiency = R.stats.has('amp.efficiency') ? g.stats.get('amp.efficiency') : 1
+  const gains = Object.fromEntries(ELEMENTS.map(e => [e, follow > 0 && pool[e].gt(0)
+    ? pool[e].add(pool[e].min(K.add(pool[e].mul(follow))).mul(a.m * ley - 1)).div(pool[e]) : factor]))
+  const layers = new Map([...history(f)].filter(([depth]) => depth >= limit))
+  for (const [depth, part] of eligible) {
+    const retained = Math.pow(efficiency, Math.max(0, depth + 1 - fullDepth))
+    const next = Object.fromEntries(ELEMENTS.map(e => [e, part[e].mul(gains[e].pow(retained))]))
+    layers.set(depth + 1, rawMerge(layers.get(depth + 1) ?? zero(), next))
   }
-  const input = sum(f), multiplier = new Decimal(1).add(input.gt(0) ? K.div(input).min(1).mul(a.m * ley - 1) : 0)
-  return { flow: scaled(f, multiplier), input, capacity: K, multiplier }
+  const flow = assembled(layers), totalInput = sum(f)
+  return { flow, input: totalInput, capacity: K, multiplier: totalInput.gt(0) ? sum(flow).div(totalInput) : new Decimal(1) }
 }
 
 function altar(g: Game, f: DFlow) {
@@ -215,22 +258,20 @@ export function independentProduction(g: Game): Record<string, Decimal> {
         else for (const e of ELEMENTS) if (gen[e].gt(0)) { output[e] = zero(); output[e][e] = gen[e] }
       } else {
         const x = g.hasResearch('r.amplifier') ? amplify(g, f, a, g.stats.get('ley.lens') >= 1 ? ley : 1).flow : f
-        if (n.cfg?.separate === 1) for (const e of ELEMENTS) { output[e] = zero(); output[e][e] = x[e] }
+        if (n.cfg?.separate === 1) for (const e of ELEMENTS) { output[e] = oneElement(x, e) }
         else output.out = x
       }
     } else if (n.type === 'splitter') {
-      const count = Math.max(2, Math.min(3, n.cfg?.n ?? 2))
+      const count = Math.max(2, Math.min(g.stats.get('routing.ports') >= 6 ? 6 : 3, n.cfg?.n ?? 2))
       const weights = Array.from({ length: count }, (_, i) => Math.max(0, n.cfg?.[`w${i + 1}`] ?? 1)), total = weights.reduce((x, y) => x + y, 0) || 1
       weights.forEach((w, i) => { output[`o${i + 1}`] = scaled(f, w / total) })
     } else if (n.type === 'merger') {
-      if (n.cfg?.separate === 1) for (const e of ELEMENTS) { output[e] = zero(); output[e][e] = f[e] }
+      if (n.cfg?.separate === 1) for (const e of ELEMENTS) { output[e] = oneElement(f, e) }
       else output.out = f
     } else if (n.type === 'fusion') {
       const names = ['steam', 'magma', 'thunder', 'dust'], pairs = [['fire', 'water'], ['fire', 'earth'], ['wind', 'water'], ['earth', 'wind']]
-      const i = Math.max(0, Math.min(3, n.cfg?.recipe ?? 0)), [a, b] = pairs[i], used = f[a].min(f[b]), x = { ...f }
-      x[a] = x[a].sub(used); x[b] = x[b].sub(used)
-      x[names[i]] = x[names[i]].add(used.mul(2 * BAL.ch2.fusionRatio).mul(g.stats.getD('fusion.mul')).mul(g.stats.getD(`${names[i]}.mul`)))
-      output.out = x
+      const i = Math.max(0, Math.min(3, n.cfg?.recipe ?? 0)), [a, b] = pairs[i]
+      output.out = fused(f, a, b, names[i], new Decimal(2 * BAL.ch2.fusionRatio).mul(g.stats.getD('fusion.mul')).mul(g.stats.getD(`${names[i]}.mul`)))
     } else if (n.type === 'condenser') { add('mana', condenser(g, f)); add('aether', f.aether) }
     else if (n.type === 'altar') add('insight', altar(g, f))
     else throw new Error(`Independent formula missing node ${n.type}`)
@@ -246,7 +287,7 @@ export function independentProduction(g: Game): Record<string, Decimal> {
 export interface Plan { main: number; aether: number; mainAmps: number; aetherAmps: number; share: number; amp: string }
 export function planRates(g: Game, mg: DFlow, ag: DFlow, a: ReturnType<Game['analyzeDoc']> | undefined, p: Plan) {
   let m = merged(scaled(mg, p.main), scaled(ag, p.aether)), ether = zero()
-  ether.aether = m.aether; m.aether = new Decimal(0)
+  ether = oneElement(m, 'aether'); m = assembled(new Map([...history(m)].map(([n, part]) => [n, { ...part, aether: new Decimal(0) }])))
   if (a) {
     for (let j = 0; j < p.mainAmps; j++) m = amplify(g, m, a).flow
     for (let j = 0; j < p.aetherAmps; j++) ether = amplify(g, ether, a).flow

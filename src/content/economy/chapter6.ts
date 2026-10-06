@@ -183,7 +183,7 @@ export function albumSlotsOpen(g: Game): number {
 
 export function albumCommission(g: Game, slot: number, stage = 3): Record<string, Decimal> {
   if (stage < 3 || slot >= 7 || g.state.flags[`album.${slot}.3`]) return {}
-  return Object.fromEntries(Object.entries(BAL.v8.commissions[slot] ?? {}).map(([id, n]) => [id, new Decimal(n)]))
+  return Object.fromEntries(Object.entries(BAL.v9.commissions[slot] ?? {}).map(([id, n]) => [id, new Decimal(n)]))
 }
 
 export function albumCheck(g: Game, did: string, requestedSlot?: number, requestedStage?: number): AlbumCheck | null {

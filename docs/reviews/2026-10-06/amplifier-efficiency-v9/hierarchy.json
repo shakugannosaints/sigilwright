@@ -1,0 +1,410 @@
+{
+  "method": "Production input/payout ratios at the same recorded progress; wallets and already claimed lower payouts are not production inputs.",
+  "runs": [
+    {
+      "path": "F:/temp/codex/sigilwright-amplifier-efficiency-20261006/after-ordinary-accepted/result.json",
+      "strategy": "ordinary",
+      "resets": 110,
+      "minDustPerCrown": {
+        "ratio": "3.9480597694478354e18",
+        "kind": "ascend",
+        "t": 5480.06511686571,
+        "ward": 4
+      },
+      "minCrownPerSeal": {
+        "ratio": "1967546320816.714",
+        "kind": "ascend",
+        "t": 5499.505569636456,
+        "ward": 4
+      },
+      "prepaidDustSamples": 0,
+      "prepaidCrownSamples": 0,
+      "lifetime": [
+        {
+          "label": "entry",
+          "dust": "1.8949341399046433e50",
+          "crown": "1.3766297050183616e22",
+          "seal": "0",
+          "dustPerCrown": "1.3765024341671956e28"
+        },
+        {
+          "label": "just-sub",
+          "dust": "2.072303528360502e59",
+          "crown": "4.55239333863328e26",
+          "seal": "0",
+          "dustPerCrown": "4.55211879600599e32"
+        },
+        {
+          "label": "chapter3-end",
+          "dust": "1.5524905337795745e77",
+          "crown": "4.166340758297021e35",
+          "seal": "0",
+          "dustPerCrown": "3.7262687423919454e41"
+        },
+        {
+          "label": "ward4",
+          "dust": "1.5524905337795745e77",
+          "crown": "4.166340758297021e35",
+          "seal": "0",
+          "dustPerCrown": "3.7262687423919454e41"
+        },
+        {
+          "label": "first-unity-funding",
+          "dust": "1.0370736622005736e91",
+          "crown": "3.35739295629115e42",
+          "seal": "0",
+          "dustPerCrown": "3.088925471941806e48"
+        },
+        {
+          "label": "ward5",
+          "dust": "1.398236087427807e98",
+          "crown": "1.6091054003300787e46",
+          "seal": "5.070899250802886e25",
+          "dustPerCrown": "8.689524546626867e51",
+          "crownPerSeal": "3.1732150862104107e20"
+        },
+        {
+          "label": "ward6",
+          "dust": "1.1657841265978097e122",
+          "crown": "1.871079713561145e57",
+          "seal": "4.780604774876687e33",
+          "dustPerCrown": "6.230542280740265e64",
+          "crownPerSeal": "3.913897512285794e23"
+        },
+        {
+          "label": "work0",
+          "dust": "1.0852160511319378e135",
+          "crown": "3.750814646683027e64",
+          "seal": "5.718943555130247e38",
+          "dustPerCrown": "2.893280935893836e70",
+          "crownPerSeal": "6.5585795882148785e25"
+        },
+        {
+          "label": "work1",
+          "dust": "1.197347414272631e142",
+          "crown": "1.0946087428131481e68",
+          "seal": "1.0706859259524175e42",
+          "dustPerCrown": "1.0938588076644118e74",
+          "crownPerSeal": "1.022343449447559e26"
+        },
+        {
+          "label": "work2",
+          "dust": "5.150670320724121e163",
+          "crown": "8.443109673527571e78",
+          "seal": "4.129073552438678e49",
+          "dustPerCrown": "6.100442277652123e84",
+          "crownPerSeal": "2.0447951740992782e29"
+        },
+        {
+          "label": "work3",
+          "dust": "1.843933374669687e170",
+          "crown": "1.3587592050549326e82",
+          "seal": "3.983596038741229e52",
+          "dustPerCrown": "1.357071486846074e88",
+          "crownPerSeal": "3.410886023182926e29"
+        },
+        {
+          "label": "work4",
+          "dust": "1.0831648231069066e188",
+          "crown": "3.104098991406688e90",
+          "seal": "1.3552308106602011e58",
+          "dustPerCrown": "3.489466109507183e97",
+          "crownPerSeal": "2.2904578076221016e32"
+        },
+        {
+          "label": "work5",
+          "dust": "6.842954719736591e193",
+          "crown": "8.275319002370507e93",
+          "seal": "2.7449871084303563e61",
+          "dustPerCrown": "8.269112910059892e99",
+          "crownPerSeal": "3.0147023193498774e32"
+        },
+        {
+          "label": "work6",
+          "dust": "7.321632072984403e211",
+          "crown": "6.362088916086941e102",
+          "seal": "2.2973880221275422e67",
+          "dustPerCrown": "1.1508220286691053e109",
+          "crownPerSeal": "2.7692705171306677e35"
+        }
+      ],
+      "rules": {
+        "dustDiv": 10000000,
+        "dustThreshold": 1000000000,
+        "firstDustThreshold": 8000000000,
+        "crownDiv": 1000000,
+        "sealDiv": 1000000000000
+      }
+    },
+    {
+      "path": "F:/temp/codex/sigilwright-amplifier-efficiency-20261006/after-skilled-accepted/result.json",
+      "strategy": "skilled",
+      "resets": 96,
+      "minDustPerCrown": {
+        "ratio": "2.104268789624673e18",
+        "kind": "ascend",
+        "t": 6294.832677925071,
+        "ward": 4
+      },
+      "minCrownPerSeal": {
+        "ratio": "1966344572683.2002",
+        "kind": "ascend",
+        "t": 6330.410922192405,
+        "ward": 4
+      },
+      "prepaidDustSamples": 0,
+      "prepaidCrownSamples": 0,
+      "lifetime": [
+        {
+          "label": "entry",
+          "dust": "1.8949341399046433e50",
+          "crown": "1.3766297050183616e22",
+          "seal": "0",
+          "dustPerCrown": "1.3765024341671956e28"
+        },
+        {
+          "label": "just-sub",
+          "dust": "2.072303528360502e59",
+          "crown": "4.55239333863328e26",
+          "seal": "0",
+          "dustPerCrown": "4.55211879600599e32"
+        },
+        {
+          "label": "chapter3-end",
+          "dust": "8.04192544790665e77",
+          "crown": "4.248720788095918e35",
+          "seal": "0",
+          "dustPerCrown": "1.892787464508976e42"
+        },
+        {
+          "label": "ward4",
+          "dust": "8.04192544790665e77",
+          "crown": "4.248720788095918e35",
+          "seal": "0",
+          "dustPerCrown": "1.892787464508976e42"
+        },
+        {
+          "label": "first-unity-funding",
+          "dust": "3.8376172868248526e89",
+          "crown": "1.27091084222041e41",
+          "seal": "0",
+          "dustPerCrown": "3.0195802564089758e48"
+        },
+        {
+          "label": "ward5",
+          "dust": "6.307669301378914e99",
+          "crown": "9.879810462858503e46",
+          "seal": "5.458723099214602e25",
+          "dustPerCrown": "6.38440314729877e52",
+          "crownPerSeal": "1.8099123702171307e21"
+        },
+        {
+          "label": "ward6",
+          "dust": "9.918718049150945e120",
+          "crown": "4.80701712538415e56",
+          "seal": "4.944036702274569e31",
+          "dustPerCrown": "2.063383131458775e64",
+          "crownPerSeal": "9.72285890024364e24"
+        },
+        {
+          "label": "work0",
+          "dust": "1.1079537056836335e135",
+          "crown": "3.61610579683215e64",
+          "seal": "4.007568992007246e38",
+          "dustPerCrown": "3.063941620995282e70",
+          "crownPerSeal": "9.023190378117416e25"
+        },
+        {
+          "label": "work1",
+          "dust": "2.2609271854311705e142",
+          "crown": "1.5039995571259823e68",
+          "seal": "1.358493355270146e42",
+          "dustPerCrown": "1.5032764968040373e74",
+          "crownPerSeal": "1.1071085120080706e26"
+        },
+        {
+          "label": "work2",
+          "dust": "5.160535025583366e163",
+          "crown": "8.311930134425115e78",
+          "seal": "3.829256636122165e49",
+          "dustPerCrown": "6.208588068143439e84",
+          "crownPerSeal": "2.1706380439527004e29"
+        },
+        {
+          "label": "work3",
+          "dust": "4.318184480160668e170",
+          "crown": "2.0788552458264005e82",
+          "seal": "5.478390856751112e52",
+          "dustPerCrown": "2.07719344039468e88",
+          "crownPerSeal": "3.7946457275215995e29"
+        },
+        {
+          "label": "work4",
+          "dust": "2.0958301694722663e187",
+          "crown": "2.9130289477498668e90",
+          "seal": "6.926765183729903e57",
+          "dustPerCrown": "7.19467676794343e96",
+          "crownPerSeal": "4.205468022204944e32"
+        },
+        {
+          "label": "work5",
+          "dust": "2.0958301694722663e187",
+          "crown": "2.9130289477498668e90",
+          "seal": "6.926765183729903e57",
+          "dustPerCrown": "7.19467676794343e96",
+          "crownPerSeal": "4.205468022204944e32"
+        },
+        {
+          "label": "work6",
+          "dust": "1.6827700867706314e213",
+          "crown": "1.1548500795565246e103",
+          "seal": "4.704742445485888e67",
+          "dustPerCrown": "1.4571329357459402e110",
+          "crownPerSeal": "2.45465100999223e35"
+        }
+      ],
+      "rules": {
+        "dustDiv": 10000000,
+        "dustThreshold": 1000000000,
+        "firstDustThreshold": 8000000000,
+        "crownDiv": 1000000,
+        "sealDiv": 1000000000000
+      }
+    },
+    {
+      "path": "F:/temp/codex/sigilwright-amplifier-efficiency-20261006/after-dense-accepted/result.json",
+      "strategy": "dense",
+      "resets": 78,
+      "minDustPerCrown": {
+        "ratio": "1.5074756112759642e19",
+        "kind": "ascend",
+        "t": 3303.46714044702,
+        "ward": 4
+      },
+      "minCrownPerSeal": {
+        "ratio": "2153536587536.857",
+        "kind": "ascend",
+        "t": 3303.46714044702,
+        "ward": 4
+      },
+      "prepaidDustSamples": 0,
+      "prepaidCrownSamples": 0,
+      "lifetime": [
+        {
+          "label": "entry",
+          "dust": "1.8949341399046433e50",
+          "crown": "1.3766297050183616e22",
+          "seal": "0",
+          "dustPerCrown": "1.3765024341671956e28"
+        },
+        {
+          "label": "just-sub",
+          "dust": "2.072303528360502e59",
+          "crown": "4.55239333863328e26",
+          "seal": "0",
+          "dustPerCrown": "4.55211879600599e32"
+        },
+        {
+          "label": "chapter3-end",
+          "dust": "1.0223724493097033e78",
+          "crown": "4.669581837340166e35",
+          "seal": "0",
+          "dustPerCrown": "2.189430413520829e42"
+        },
+        {
+          "label": "ward4",
+          "dust": "1.0223724493097033e78",
+          "crown": "4.669581837340166e35",
+          "seal": "0",
+          "dustPerCrown": "2.189430413520829e42"
+        },
+        {
+          "label": "first-unity-funding",
+          "dust": "9.816000698392413e92",
+          "crown": "3.6444127347622866e42",
+          "seal": "0",
+          "dustPerCrown": "2.6934382609198844e50"
+        },
+        {
+          "label": "ward5",
+          "dust": "5.902724076271462e101",
+          "crown": "3.4614962655973636e47",
+          "seal": "6.429428230803115e25",
+          "dustPerCrown": "1.7052521867311061e54",
+          "crownPerSeal": "5.383832187461839e21"
+        },
+        {
+          "label": "ward6",
+          "dust": "1.576618602896338e122",
+          "crown": "1.4427989766217038e57",
+          "seal": "3.4334104575720583e32",
+          "dustPerCrown": "1.09275001468879e65",
+          "crownPerSeal": "4.202232720063367e24"
+        },
+        {
+          "label": "work0",
+          "dust": "1.9364955365784717e137",
+          "crown": "5.341224835276315e64",
+          "seal": "9.351655509845251e38",
+          "dustPerCrown": "3.6255645405316326e72",
+          "crownPerSeal": "5.711528648219741e25"
+        },
+        {
+          "label": "work1",
+          "dust": "1.9364955365784717e137",
+          "crown": "5.341224835276315e64",
+          "seal": "9.351655509845251e38",
+          "dustPerCrown": "3.6255645405316326e72",
+          "crownPerSeal": "5.711528648219741e25"
+        },
+        {
+          "label": "work2",
+          "dust": "2.262393777258823e166",
+          "crown": "2.4791393949111664e79",
+          "seal": "3.3342132013975534e49",
+          "dustPerCrown": "9.125722345031308e86",
+          "crownPerSeal": "7.435455518777329e29"
+        },
+        {
+          "label": "work3",
+          "dust": "2.262393777258823e166",
+          "crown": "2.4791393949111664e79",
+          "seal": "3.3342132013975534e49",
+          "dustPerCrown": "9.125722345031308e86",
+          "crownPerSeal": "7.435455518777329e29"
+        },
+        {
+          "label": "work4",
+          "dust": "8.215926427421214e188",
+          "crown": "4.091978304146832e91",
+          "seal": "5.116229197538714e59",
+          "dustPerCrown": "2.007812802696229e97",
+          "crownPerSeal": "7.99803555735028e31"
+        },
+        {
+          "label": "work5",
+          "dust": "8.215926427421214e188",
+          "crown": "4.091978304146832e91",
+          "seal": "5.116229197538714e59",
+          "dustPerCrown": "2.007812802696229e97",
+          "crownPerSeal": "7.99803555735028e31"
+        },
+        {
+          "label": "work6",
+          "dust": "1.0221087994678593e206",
+          "crown": "1.0109939701807253e100",
+          "seal": "5.116229197538714e59",
+          "dustPerCrown": "1.0109939619967734e106",
+          "crownPerSeal": "1.9760529310670614e40"
+        }
+      ],
+      "rules": {
+        "dustDiv": 10000000,
+        "dustThreshold": 1000000000,
+        "firstDustThreshold": 8000000000,
+        "crownDiv": 1000000,
+        "sealDiv": 1000000000000
+      }
+    }
+  ]
+}

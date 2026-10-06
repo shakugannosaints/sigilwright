@@ -77,6 +77,11 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
               <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
               <div className="bpn-stat" title={t('bp.amp.chain.help')}><span className="dim">{t('stat.amp.chain')}</span>
                 <span className="mono">{Number(flow?.info.chainDepth ?? 1)} / {Number(flow?.info.chainLimit ?? game.stats.get('amp.chain'))}</span></div>
+              <div className="bpn-stat" title={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}><span className="dim">{t('bp.amp.effective')}</span>
+                <span className="mono">{fmtMul(flow?.info.effectiveM ?? 1)}</span></div>
+              <div className="bpn-stat" title={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}><span className="dim">{t('stat.amp.efficiency')}</span>
+                <span className="mono">{Math.round(Number(flow?.info.chainEfficiency ?? game.stats.get('amp.efficiency')) * 100)}%</span></div>
+              {Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) > 3 && <div className="bpn-note">{t('bp.amp.legacy', { n: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}</div>}
               {new Decimal(flow?.info.chainBlocked ?? 0).gt(0) && <div className="bpn-note">{t('bp.amp.chain.blocked')}</div>}
               {separate && outs.map(p => <div key={p.id} className="bpn-out">
                 <ResGlyph id={p.element!} size={13} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id]), nf, true)}</span><span className="dim">/s</span>

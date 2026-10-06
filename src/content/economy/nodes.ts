@@ -86,6 +86,8 @@ defineNodeType({
     // hundreds of orders below the four-element scale.
     const follow = env.stats.get('amp.follow')
     const chainLimit = Math.max(1, Math.floor(env.stats.get('amp.chain')))
+    const chainEfficiency = env.stats.get('amp.efficiency')
+    const chainFullDepth = Math.max(1, Math.floor(env.stats.get('amp.fullDepth')))
     const result = amplifyFlow(inF, chainLimit, eligible => {
       const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, eligible[e]), 0)
       const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(eligible.aether) : eligible.aether)
@@ -95,7 +97,7 @@ defineNodeType({
         const input = unit.mul(eligible[e])
         return [e, compact(input.add(input.min(capacity.add(input.mul(follow))).mul(m - 1)).div(unit))]
       })) as Flow : scaleFlow(eligible, factor)
-    })
+    }, { efficiency: chainEfficiency, fullDepth: chainFullDepth })
     const amplified = result.flow
     const outTot = unitTotal(amplified, env)
     const out = node.cfg?.separate === 1
@@ -105,7 +107,9 @@ defineNodeType({
     const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(result.eligible.aether) : result.eligible.aether)
     const util = capacity.gt(0) ? raw.div(capacity).clamp(0, 1).toNumber() : 0
     return { out, produce: {}, info: { util, m, T, in: tot, total: outTot,
-      chainLimit, chainDepth: result.depth, chainBlocked: unitTotal(result.blocked, env) } }
+      chainLimit, chainDepth: result.depth, chainEfficiency, chainFullDepth,
+      effectiveM: new Decimal(tot).gt(0) ? compact(new Decimal(outTot).div(tot)) : 1,
+      chainBlocked: unitTotal(result.blocked, env) } }
   },
 })
 

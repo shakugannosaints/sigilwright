@@ -1,0 +1,30 @@
+{
+  "samePaidEntryExceptWallClock": true,
+  "keys": [
+    "res",
+    "prestige",
+    "upgrades",
+    "research",
+    "flags",
+    "life",
+    "stars",
+    "starHistory",
+    "researchHistory",
+    "album",
+    "designs",
+    "designOrder",
+    "blueprint",
+    "ley",
+    "rules",
+    "trials",
+    "named"
+  ],
+  "ignoredWallClockDifferences": 205,
+  "ignoredFields": [
+    "design.created",
+    "design.updated",
+    "design.history.at",
+    "named.discoveryTime"
+  ],
+  "currentPrefixSHA256": "2b85d534c90f1ae46e8e9897c13c0bd8d2dddb6333011c21645fb0ac7b6e40d5"
+}

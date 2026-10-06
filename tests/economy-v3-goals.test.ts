@@ -9,7 +9,7 @@ import { graduationHex } from '../src/content/testing/graduationPresets'
 
 describe('projects, queues and legacy rights', () => {
   it('organizes all chapters into the specified real research and work milestones', () => {
-    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([5,6,7,10,9,9])
+    expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([5,7,8,11,10,10])
     expect(R.projects.all().flatMap(p => p.goals).every(g => g.kind === 'album' || g.kind === 'milestone' || !!R.research.get(g.id) || !!R.upgrades.get(g.id))).toBe(true)
   })
   it('uses identical operation opportunities for coarse and fine queue advances', () => {
@@ -57,7 +57,7 @@ describe('projects, queues and legacy rights', () => {
     g.state.res.mana = new Decimal('1e1000000'); g.invalidate()
     const old = JSON.parse(serialize(g.state)); old.schema = 5; old.economyVersion = 2
     const state = deserialize(JSON.stringify(old)), after = new Game(state)
-    expect(state.schema).toBe(10); expect(state.economyVersion).toBe(8)
+    expect(state.schema).toBe(11); expect(state.economyVersion).toBe(9)
     expect(after.rate('fire').gte(g.rate('fire'))).toBe(true)
     expect(state.res.mana.eq(g.state.res.mana)).toBe(true)
     expect(state.flags['rebuild.u.ink']).toBe(80)

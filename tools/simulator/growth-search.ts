@@ -110,7 +110,9 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
   material:Source|undefined,minimumGenerators:number,cached:boolean):GrowthCell[] {
   const slots = g.slotsMax() - (material ? 1 : 0), altar = g.isUnlocked('node', 'altar'), splitter = g.hasResearch('r.splitter'), fusion = g.hasResearch('r.fusion')
   const depth = Math.max(1, Math.floor(g.stats.get('amp.chain')))
-  const stats=g.stats,key=JSON.stringify([slots,depth,altar,splitter,fusion,ley,minimumMain,bank,minimumGenerators,
+  const efficiency = R.stats.has('amp.efficiency') ? g.stats.get('amp.efficiency') : 1
+  const fullDepth = R.stats.has('amp.fullDepth') ? g.stats.get('amp.fullDepth') : depth
+  const stats=g.stats,key=JSON.stringify([slots,depth,efficiency,fullDepth,altar,splitter,fusion,ley,minimumMain,bank,minimumGenerators,
     [main.id,main.flow],ether&&[ether.id,ether.flow],material&&[material.id,material.flow],
     amps.map(a=>[a.id,a.analysis.m,a.analysis.T]),ELEMENTS.map(e=>R.resources.must(e).condense),
     BAL.altar.ratio,BAL.altar.perKind,BAL.ch2.fusionRatio])
@@ -134,10 +136,11 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
       const mainFlows = [f], etherFlows = [af], follow = g.stats.get('amp.follow')
       for (let j = 1; j <= spare; j++) {
         const previous = mainFlows[j - 1], full = total(previous)
-        const next = full.gt(0) ? capacity.div(full).min(1).mul(multiplier - 1).add(1) : new Decimal(1)
-        mainFlows.push(Object.fromEntries(ELEMENTS.map(id => [id, follow > 0
-          ? previous[id].add(previous[id].min(capacity.add(previous[id].mul(follow))).mul(multiplier - 1)) : previous[id].mul(next)])))
-        af = af.gt(0) ? af.add(af.min(capacity.add(af.mul(follow))).mul(multiplier - 1)) : af
+        const retained = Math.pow(efficiency, Math.max(0, j - fullDepth))
+        const next = full.gt(0) ? capacity.div(full).min(1).mul(multiplier - 1).add(1).pow(retained) : new Decimal(1)
+        mainFlows.push(Object.fromEntries(ELEMENTS.map(id => [id, follow > 0 && previous[id].gt(0)
+          ? previous[id].mul(previous[id].add(previous[id].min(capacity.add(previous[id].mul(follow))).mul(multiplier - 1)).div(previous[id]).pow(retained)) : previous[id].mul(next)])))
+        af = af.gt(0) ? af.mul(af.add(af.min(capacity.add(af.mul(follow))).mul(multiplier - 1)).div(af).pow(retained)) : af
         etherFlows.push(af)
       }
       for (let ma = 0; ma <= spare; ma++) {
@@ -297,7 +300,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       insightSource?.id, insightSource?.rev,
       resourceSources.map(d => [d.id, d.rev]),
       goal?.id, cost, Object.keys(cost).map(id => need(g, cost, id).gt(0)),
-      ['output.mul', 'aether.mul', 'ampT.mul', 'amp.chain', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
+      ['output.mul', 'aether.mul', 'ampT.mul', 'amp.chain', 'amp.efficiency', 'amp.fullDepth', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
     if (!chosen || signature !== lastSignature || g.state.life.playTime >= nextSearch) {
       lastSignature = signature; nextSearch = g.state.life.playTime + config.decisionSeconds
       const m = source(g, main.id, ley.multiplier), e = g.state.designs['el-aether'] ? source(g, 'el-aether', ley.multiplier) : undefined

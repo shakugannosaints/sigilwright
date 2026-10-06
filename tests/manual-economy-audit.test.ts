@@ -107,6 +107,10 @@ describe('independent hand-designed economy audit', () => {
   })
   it('includes time-sharing the complete amplifier budget when two resources compete',()=>{
     const g=load('ward6-entry'), main=g.analyzeDoc(fireStack(5)), ether=g.analysisFor('el-aether')!
+    // This scheduling fixture assumes every occupied stage was learned with
+    // full gain. New facility rewards may expand slots beyond that old budget.
+    g.state.flags['legacy.ampChain']=g.slotsMax()-1
+    g.state.flags['legacy.ampFullDepth']=g.slotsMax()-1;g.invalidate()
     const getD=g.stats.getD.bind(g.stats)
     g.stats.getD=id=>id==='ampT.mul'?new Decimal('1e1000000'):getD(id)
     const amps=[{name:'32 circles',a:g.analyzeDoc(circleAmp(32,24))}]
@@ -119,6 +123,8 @@ describe('independent hand-designed economy audit', () => {
   })
   it('can devote every slot to aether once the insight stock covers the target', () => {
     const g = load('ward6-entry'), main = g.analyzeDoc(fireStack(5))
+    g.state.flags['legacy.ampChain']=g.slotsMax()-1
+    g.state.flags['legacy.ampFullDepth']=g.slotsMax()-1;g.invalidate()
     const ether = g.analysisFor('el-aether')!, amp = g.analyzeDoc(circleAmp(32, 24))
     const p = fastestPlan(g, main, ether, [{ name: '32 circles', a: amp }], {
       insight: new Decimal('1e200'), aether: new Decimal('1e82'),

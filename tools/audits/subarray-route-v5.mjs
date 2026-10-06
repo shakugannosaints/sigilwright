@@ -4,7 +4,8 @@
  *   [--start=PAID_WARD3_OR_4_SAVE] [--stop-ward=5] [--funding-step=0.5]
  *   [--progression=required|completion] [--game-root=EXPORTED_SOURCE_TREE]
  * Default entry is counterfactual. --start retains an actual III or IV checkpoint.
- * Compilation uses one ordinary entry fixture, never the live player's rate. */
+ * Compilation designs fixed bills offline; it is not campaign acceptance.
+ * --price-design=baseline uses the required route with --compile only. */
 import { createServer } from 'vite'
 import BaseDecimal from 'break_eternity.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -17,13 +18,15 @@ import { fileURLToPath } from 'node:url'
 const out = resolve(process.argv[2]), compile = process.argv.includes('--compile'), extreme = process.argv.includes('--extreme')
 const option = (key, fallback) => process.argv.find(a => a.startsWith(`--${key}=`))?.slice(key.length + 3) ?? fallback
 const strategyName = option('strategy', 'legacy'), purchases = option('purchases', 'growth')
+const priceDesign = option('price-design', 'historical')
 const progression = option('progression', 'completion'), gameRoot = resolve(option('game-root', '.'))
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
 const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
 const quoteScale = Number(option('quote-scale', 1))
 if (!['legacy', 'ordinary', 'skilled', 'dense'].includes(strategyName) || !['adaptive', 'growth', 'target'].includes(purchases)) throw Error('Unknown strategy or purchase policy')
 if (!['required', 'completion'].includes(progression)) throw Error('Unknown progression policy')
-if (compile && progression !== 'completion') throw Error('Historical price compilation requires the completion route')
+if (!['historical', 'baseline'].includes(priceDesign)) throw Error('Unknown offline price design')
+if (compile && progression !== 'completion' && priceDesign !== 'baseline') throw Error('Historical price compilation requires the completion route')
 if (compile && strategyName !== 'ordinary') throw Error('Offline price compilation requires the public ordinary construction policy')
 if (!(fundingStep > 0) || !Number.isFinite(fundingStep)) throw Error('Funding step must be finite and positive')
 if (!(quoteScale > 0) || !Number.isFinite(quoteScale)) throw Error('Quote scale must be finite and positive')
@@ -44,7 +47,7 @@ const server = await createServer({ root: gameRoot, configFile: false, cacheDir:
 const Decimal = (await server.ssrLoadModule('break_eternity.js')).default ?? BaseDecimal
 const input = startFile || 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
 const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), input,
-  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, extreme, strategyName, purchases, progression, gameRoot, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
+  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, priceDesign, extreme, strategyName, purchases, progression, gameRoot, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
   boundary: (startFile ? 'Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
     'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
@@ -73,7 +76,7 @@ try {
   const { desarguesLayout } = await server.ssrLoadModule('/tools/simulator/ley_layouts.ts')
   const { albumCommission, albumCheck, enshrine, endingReached } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
-  const commissions = (BAL.v8 ?? BAL.v7).commissions
+  const commissions = BAL.v9?.commissions ?? BAL.v8?.commissions ?? BAL.v7.commissions
   report.prestigeRules = BAL.v5.prestige
   const { SUBARRAY_STRATEGIES, investmentCompletionSeconds, calibrationRelativeError, calibrationPrestigeLayer, calibrationInvestmentScore } = await server.ssrLoadModule('/tools/audits/subarray-calibration-policy.ts')
   const strategy = SUBARRAY_STRATEGIES[strategyName]
@@ -110,7 +113,10 @@ try {
   }
   let amp, leyMode = false, restoring = false, selectedPlan, ampKey = '', preparing = false, sourceKey = ''
   const now = () => g.state.life.playTime
-  const summary = () => ({ t: now(), ward: s.ward, depth: g.economicSubDepth(), amplifierDepth: g.stats.get('amp.chain'), transfer: g.subTransfer(), follow: g.stats.get('amp.follow'), slots: g.slotsMax(), capacity: g.stats.get('capacity') })
+  const summary = () => ({ t: now(), ward: s.ward, depth: g.economicSubDepth(), amplifierDepth: g.stats.get('amp.chain'),
+    amplifierEfficiency: R.stats.has('amp.efficiency') ? g.stats.get('amp.efficiency') : 1,
+    amplifierFullDepth: R.stats.has('amp.fullDepth') ? g.stats.get('amp.fullDepth') : g.stats.get('amp.chain'),
+    transfer: g.subTransfer(), follow: g.stats.get('amp.follow'), slots: g.slotsMax(), capacity: g.stats.get('capacity') })
   function save(name, doc) { const id = g.createDesign(name, doc); for (let p = 0; p < 3; p++) g.notice(g.analysisFor(id)); return id }
   function amplifier() {
     const capacity = Math.max(1, Math.floor(g.stats.get('capacity'))), length = Math.min(36, Math.floor(g.stats.get('ins.slots')))
@@ -149,6 +155,9 @@ try {
     if (strategy) emit({ kind: 'drawing-change', sources: { ...ids }, references: strategy.references,
       output: Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e]).economy.output[e]])), ...summary() })
     g.checkUnlocks()
+  }
+  function efficiency(grade) {
+    for (let n = 1; n <= grade; n++) if (R.research.has(`r.amp.eff.${n}`) && !g.hasResearch(`r.amp.eff.${n}`)) research(`r.amp.eff.${n}`, compile && priceDesign === 'baseline' ? 5 : 0)
   }
   function fixedConfiguration(currency, named = false, count = named ? 3 : 1) {
     const nodes = [], links = [], active = []
@@ -328,7 +337,7 @@ try {
   function price(id, minutes) {
     const r = R.research.must(id)
     if (compile) for (const [currency, amount] of Object.entries(r.cost)) if (!['seal', 'crown', 'stardust'].includes(currency)) {
-      const rate = configure(currency), cost = rate.mul(minutes * 60).max(amount === 20 ? 20 : 1)
+      const rate = configure(currency), cost = rate.mul(minutes * quoteScale * 60).max(amount === 20 ? 20 : 1)
       const fixed = new Decimal(cost.toPrecision(3))
       r.cost[currency] = fixed; r.costCurves[currency] = { base: fixed, linear: 0 }
     }
@@ -433,13 +442,14 @@ try {
     amplifier(); const started = now(); restore()
     emit({ kind: 'opening-recovery', seconds: now() - started, restored: g.recoveryInvestmentsReady(), ...summary() })
   }
+  efficiency(1)
   if (s.ward === 3) {
     configure('insight')
     research('r.pent', 0)
     ids.aether = save('普通玄核', addShape(emptyDoc(), 'pent', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
     research('r.sub', 0); sources(); checkpoint('just-sub')
     research('r.amp.5', 0)
-    research('r.sub.structure', 30); sources(); research('r.amp.6', 20)
+    research('r.sub.structure', 30); sources(); research('r.amp.6', 20); efficiency(2)
     if (strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
     research('r.sub.bandwidth', 25); sources()
     if (!strategy?.inscriptionFirst) { research('r.ins', 12); sources(); research('r.ins.layout', 10) }
@@ -453,7 +463,7 @@ try {
   if (progression === 'required') {
     // These drafting tools are useful support, not conditions for leaving III.
     // Buy after the chapter jump rather than forcing the old completion bill.
-    for (const id of ['r.ins2', 'r.ins.free', 'r.ins3', 'r.symcap3']) { research(id, 0); sources() }
+    for (const id of ['r.ins2', 'r.ins.free', 'r.ins3', 'r.symcap3']) { research(id, compile && priceDesign === 'baseline' ? 6 : 0); sources() }
   }
   research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20); research('r.amp.7', 20)
   sources(); checkpoint('first-unity-funding')
@@ -465,12 +475,12 @@ try {
   research('r.sub.follow', 30); sources()
   // Recover already learned material recipes through real one-time funding.
   if (!strategy) for (let p = 0; p < 5; p++) { wait('mana', g.rate('mana').mul(60).add(s.res.mana), 'rebuild'); invest(); reset('crown', 100); invest(); sources() }
-  research('r.sub.resonance', 45); sources(); research('r.amp.8', 20)
+  research('r.sub.resonance', 45); sources(); research('r.amp.8', 20); efficiency(3)
   research('r.sub.depth3', 50); sources(); g.checkUnlocks()
   research('r.ins4', 15); sources()
   for (const id of ['r.rose', 'r.cycloid', 'r.spiral']) { research(id, 15); sources() }
   research('r.sub.cycle', 20); sources(); advance()
-  research('r.ley', 12); leyMode = true; research('r.amp.9', 20); research('r.ley2', 15); sources(); research('r.amp.10', 20)
+  research('r.ley', 12); leyMode = true; research('r.amp.9', 20); research('r.ley2', 15); sources(); research('r.amp.10', 20); efficiency(4)
   for (const id of ['rw.lines', 'rw.lens']) { fund({ seal: g.upgradeCost(id) }, id); if (!g.buyUpgrade(id)) throw Error(`Upgrade ${id}`) }
   sources(); configure('mana'); g.checkUnlocks(); research('r.sub.inscription', 45); sources(); research('r.sub.flux', 20); research('r.amp.11', 20)
   research('r.sub.follow2', 45); sources()
@@ -495,7 +505,7 @@ try {
     report.costs[`work.${slot}`] = albumCommission(g, slot)
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
     emit({ kind: 'commission', slot, ...summary() }); sources(); checkpoint(`work${slot}`)
-    if (slot === 1) { research('r.sub.follow3', 60); sources(); research('r.amp.14', 20) }
+    if (slot === 1) { research('r.sub.follow3', 60); sources(); research('r.amp.14', 20); efficiency(5) }
     if (slot === 3) research('r.amp.15', 20)
     if (slot === 5) { research('r.sub.follow4', 60); sources(); research('r.amp.16', 20) }
   }

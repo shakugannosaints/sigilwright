@@ -52,6 +52,16 @@ export function serialize(s: GameState): string {
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
+  10: j => {
+    const flags = { ...(j.flags as Record<string, number> ?? {}) }
+    const research = j.research as string[] ?? []
+    const depth = Math.max(1, flags['legacy.ampChain'] ?? 1, ...research.map(id =>
+      /^r\.amp\.\d+$/.test(id) ? Number(id.slice(6)) : 1))
+    // Keep the full gain of every previously purchased stage, including stages
+    // learned before the present blueprint was built. Future stages use v9.
+    flags['legacy.ampFullDepth'] = Math.max(flags['legacy.ampFullDepth'] ?? 1, depth)
+    return { ...j, flags, economyVersion: 9 }
+  },
   9: j => {
     const flags = { ...(j.flags as Record<string, number> ?? {}) }, research = [...(j.research as string[] ?? [])]
     const levels = j.researchLv as Record<string, number> ?? {}, upgrades = j.upgrades as Record<string, number> ?? {}

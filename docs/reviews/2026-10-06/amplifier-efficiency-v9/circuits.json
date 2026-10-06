@@ -1,0 +1,3860 @@
+{
+  "scope": "Static real paid checkpoints. Next-grade effects are isolated unfunded probes; drawings and choices are not timed.",
+  "sourceHashes": {
+    "before": {
+      "src/core/performance.ts": "c607896daba7ce445a4c6b2d70aef21e9a41f3f2b94d0f1722cb047a0f8fc666",
+      "src/core/commands/parse.ts": "35c4afdca61612e9f59dc5aa18158cfcd7cbaf1a5308cba9b7aab9f4353a03e7",
+      "src/core/commands/types.ts": "fa6b59f8d8bf493d758bb0844c8b2c5da375892be249b14daa5d75b306e0ab8d",
+      "src/core/economy/cost.ts": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+      "src/core/economy/game.ts": "c9d5627fd2624f4026838cc36b9b3ee04109f8442d10bcc773a653e61c7fb9e3",
+      "src/core/economy/goals.ts": "012ba2a0947d93cb982cef0b5e64f87a80f1127f4dc0117921a2059b5c39e840",
+      "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+      "src/core/economy/prestige-ledger.ts": "53fb45f6e82f046c937c57228aa4b06cfcc6fa736671f91bcd618dbc438af898",
+      "src/core/economy/reset.ts": "7a9c64167ec2e354ba9a3d7fef08245c175b3bd6a81a2f37f34e1d4ff5a20e0f",
+      "src/core/economy/speedrun.ts": "8ef49bfe245c1eec95a924231d8ce8448b6c00064e954c432d84e704304aeb98",
+      "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+      "src/core/economy/state.ts": "596b1fe9d05cd95463ab93e48aa3dffbbb41955812f108aae10bb9b22f464266",
+      "src/core/economy/supply.ts": "126536aec248f69e09c3c215db46b99b64fa19a5913e7932d308a23c6f1f9538",
+      "src/core/economy/types.ts": "f741d16056d16b25e9b9e403ecddec16e4653b31a547c46efaa7eb839fd389db",
+      "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+      "src/core/geometry/contour.ts": "ba9c81bd176b06246c2887830a34ce5331ed59576d7d1608d1f7eed46cc7eedd",
+      "src/core/geometry/facts.ts": "c1940f4df90dc1d234eb05bfa1b29b7c1c456ab117e599f9f17fdccbc52ee122",
+      "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+      "src/core/graph/routing.ts": "5d47001d7fc0c2d235180e715d704490062caaa7d9beb4b33bfcffc94a4f5b12",
+      "src/core/graph/solve.ts": "472c8e04e0a24f0a0c3607db6a232035260818aa66ff524892cc43e6377bd1e3",
+      "src/core/graph/types.ts": "08ecdcc7f1a6931c077d0d39110df8e673065e8ad4964b89a4ec735708ceec16",
+      "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+      "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+      "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+      "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+      "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+      "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+      "src/core/math/powerGain.ts": "9a3c89190c326a978d7d76d06b0c8515816ea6a2c96ffb8e2750d2459c1a7ed6",
+      "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+      "src/core/registry/index.ts": "a7ce187258d93068ea1f686a8bd598046c5b1443410b05fb62b5daf874cb5625",
+      "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+      "src/core/save/background.ts": "a8567ac21f7116513ce27e3db04a55a4d38f7fe202e87230a87c75e13bbcbd01",
+      "src/core/save/designPackage.ts": "4143528e9556a9d0c7d95f7867bb401a95ec1dd41862a90751fdfdd8ffa40a32",
+      "src/core/save/indexed.ts": "e8926f180bcb8eb6dfe6651ac16fcbb6ebd808f2a118e01a7ba8910a38efbb8b",
+      "src/core/save/parts.ts": "eb1ec52e0be881f04cc6b3a1f849673a0c716673371c30d14500e49dc97c2044",
+      "src/core/save/save.ts": "d31689dbc7ff6ccc8f6b8d987325d722c29fb317735239751f4bc864e13cc744",
+      "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+      "src/core/sigil/analyze.ts": "e47f74c36161ed9e726d4cef4d70d0923061198353a0381f528998bc29cbd07f",
+      "src/core/sigil/defs.ts": "657f45e05cd912b543ff34f4397b682f3b35456f7180d402d7b49e7a37053586",
+      "src/core/sigil/economy.ts": "1de669aedca17ae11d2ae3a2a912127f60acdc721e537fad62cc734561ac97a0",
+      "src/core/sigil/features.ts": "88c134ebda96fd7976a7f11cde91c409deaa95396f84ccbacceefb54e521e1b3",
+      "src/core/sigil/inscription-settle.ts": "7a95be231ac3cce0b2b1709631e4265e45a399eb46fc2ab97f75813d45eff1e4",
+      "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+      "src/core/sigil/named-visibility.ts": "a1efdb6d7fecde782f32861db21d71e1735124d258e09a18ed6175c7f58379c2",
+      "src/core/sigil/ops.ts": "f48f72ec1da451b089d0f4c2c4e87458adbfe9ce316fa408a6ea00ad65706179",
+      "src/core/sigil/patterns.ts": "055d2f93d5075f894848df31446fb1e94999d0a0de08de0b11bc30b128453403",
+      "src/core/sigil/resonance.ts": "ae72960b1b83e1df13ead83a6a617c4485f180e8c639abb9a4687fe829c63359",
+      "src/core/sigil/sub-contract.ts": "48c483f503ff6e9d6f7c29fe25d9a849714f1c73366c406eef18040d05b33e93",
+      "src/core/sigil/symmetry-geometry.ts": "a7a3d71d6fccc65b15981aa31561e2f3942dcfece54a00750e17cfa267bb685b",
+      "src/core/sigil/symmetry-policy.ts": "4388623f5021e3ee5d1be69d315f0d89edd69d5190034f7f1d5d3da868124acf",
+      "src/core/sigil/symmetry.ts": "7eaf680035f1853294699eef9dc020b79ad306c35c09c924733635699c4494d5",
+      "src/core/sigil/types.ts": "3a73a825012b673ceed9f4ca152280b782fe1d303798f5bec96e468d79f18e1b",
+      "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+      "src/core/stats/stats.ts": "8f08a6e6b24254ef9f9477bc4835954185edf8f3029fa9ff5352ae7511a9e670",
+      "src/content/commands.ts": "2e875438c1118a5a10ff9e42c60fffd246ab7ba790930ed2093fcd91dc2fd336",
+      "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+      "src/content/guide.ts": "3ca14b1e92a0f1c2fba61d3a50c0a4c3316abf031258541ffc3085b45aa1ba2e",
+      "src/content/index.ts": "a07e17b5d7d383839653315d6642df8b45f685fe19a30871b65f0f80d73ff232",
+      "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+      "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+      "src/content/constructs/index.ts": "490f213b7d08f3e367bb6682bb416ba05ad346baab10bd7777c9e04bd3dfd973",
+      "src/content/economy/amplifier-progression.ts": "b4847c7f1dc0d48689752fbae82cfb9c77b958a2ed9b2eb97fe814be154cc3a2",
+      "src/content/economy/balance.ts": "c6b9a09c025a3a32a566f4aa77cda29136a988afae85a630f0996a480c11be63",
+      "src/content/economy/chapter2.ts": "6bc8f718a77cb4393326ea98a0a559b746a956635a11760712775d25c99a9ec5",
+      "src/content/economy/chapter3.ts": "7efd3e2ef3b150dbd3c4d9ab8990d6953848fbf0b6f42d9b02a9ea0b6a5bfbf5",
+      "src/content/economy/chapter4.ts": "65c3dcd299a699229a1fe25604b22afa788f3d61f07c035f43fcb2d99e313613",
+      "src/content/economy/chapter5.ts": "2f126e3228492fe414f0a93407fb415357e555d9ecb013ba76852b5063e5b5ec",
+      "src/content/economy/chapter6.ts": "5236d6a765bbd026cc7e6ba878bca2872db355af9f9f927fe738e655af672f5d",
+      "src/content/economy/meta.ts": "7321aed1c815616004dbbd9e8399bd5df6283a8aa3445a03ad148772b2cc29f5",
+      "src/content/economy/nodes.ts": "617d295959d683f2b781c2072cec21d95eed82de2bc4b8c57179a3057d65f719",
+      "src/content/economy/pricing.ts": "3d1057f83cbabfae11bf03821f533ada332f32ff57cc6aed8bbdb804144143b4",
+      "src/content/economy/progression.ts": "7098f27b8f7239322b42043f2ba730ba8e463bd8d226bc5d64bed62b919bd3d4",
+      "src/content/economy/project-prices.ts": "21d17578585f9c94acefbc6bcdacafab32f25669cd22e701ffb05ccd0cde422f",
+      "src/content/economy/projects.ts": "f1224bd1962b53989cd013db8dc53530b82dca0d98ac203654f36e10de141eba",
+      "src/content/economy/research.ts": "1b1f756c17fe07a34828f0f1f9524ff615b1ae3d986fd40f720398b6688d56da",
+      "src/content/economy/resources.ts": "923bbb01f299ada17641868b8e45703160789acc8dfcc7caa4095c2cbfa2699f",
+      "src/content/economy/sub-progression.ts": "7dc0c3d522b40a263e4f24d846b69cb957bff34476cf61d1ec933a6436dd74ee",
+      "src/content/economy/subarray-samples.ts": "a006474eb1d644cdac83ea8176aca99d8127e8e9a657bde6fe87a35fb4569b36",
+      "src/content/economy/upgrades.ts": "f615485b220b1f20bb1fe8f27a227ea14d9894b26c33e71d06dbb3502739d980",
+      "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+      "src/content/ley/index.ts": "94cfa5d07abe8562db23c8fffe817dc625b373858760c9ba6abcf5e8eb5fa562",
+      "src/content/named/curios.ts": "daf97dbea458872949c51b8b34fb0e0d9ba15f58c0ea190192664134eda140a0",
+      "src/content/named/gauss.ts": "8c5220b94f05fd6b3b2573c2954ddb41c04b5ae4b99d3914cb609a75c5155234",
+      "src/content/named/index.ts": "704e5e12a15c1ecf974335c2c6ec2e44cf2013ade0a68412ade42559aa508c6c",
+      "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+      "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+      "src/content/primitives/itri.ts": "fdd38bfebc7ec0bdb2843003083b2dc358d0dbd39e5f487068e3f0a18c01c4c1",
+      "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+      "src/content/primitives/shapes.ts": "502f98f1adc3daeb32ba1866412ffcceab52200ed65c9646a4e5bc3d334da474",
+      "src/content/primitives/sub.ts": "f8a745367d3ae82645c36f4ca5f3b0515b39eb6be0c125e58e5b89769306f13d",
+      "src/content/rules/chapter2.ts": "595192c84b05f690fed4465f0db94b002e735163281c1794be931b6497e24120",
+      "src/content/rules/chapter3.ts": "2e3747457c55cfe9f8e511842e5984519609371318315edf2c016536634768b5",
+      "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+      "src/content/rules/chapter6.ts": "1399c7df3116810ad80a2147ce6b711aeffd63af66856a608080e31e66f74001",
+      "src/content/rules/cores.ts": "c2b1ed2cdfaab7f335872ce62855a0e61ef9b91ad403dd3a1d75ee381aa4b93b",
+      "src/content/rules/global.ts": "c78f671df4a54066e9841223c689f9781a479b69e138d1b22c1fbc86dd3ed9ce",
+      "src/content/rules/structure.ts": "dd304e077af593a34899bb35df86a65bc8544f938e14c66c394f53c08e2e5988",
+      "src/content/testing/albumPresets.ts": "b56bfd2e1499b7bca978b5104db0ef174851285d650af3932bface93800179fd",
+      "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+      "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca"
+    },
+    "after": {
+      "src/core/performance.ts": "28b99e1825ea7204f7f8946ba6c78c179318ee24ffa097c49f613f3160300ece",
+      "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+      "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+      "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+      "src/core/economy/game.ts": "6f88833827d6e8f8873f11122946402c45969bf740f81096fd2f0cd3e61c7c63",
+      "src/core/economy/goals.ts": "905ca71803d59536fca7906c40557eba11d578bf20d378597a3dcb26a89f13d9",
+      "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550",
+      "src/core/economy/prestige-ledger.ts": "9678a2d28c24ea9a88615cf2b26741e9e3b0a8ad10ec2bf5a6a8ff6ec26b222e",
+      "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+      "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+      "src/core/economy/state.ts": "9ef084e63023521a87366bfe24e23bd1c29c27bccb80a59ad9bee99c6a2a6308",
+      "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+      "src/core/economy/supply.ts": "42ec8bebfa2cb0d14e3d9aa4af3fb7a6b76742a763c9d89ba290c8627d5e414a",
+      "src/core/economy/types.ts": "a07bcf8b9bee6798bf73ba6f20fd1cc9fb4040d564d8736c08cabd28afdcac36",
+      "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+      "src/core/geometry/contour.ts": "c34348ea03a2971a1dced5b1c3f49e8225ff5721c794eb716186c97f993ba630",
+      "src/core/geometry/facts.ts": "af542ddf072eda61943d5debb47c4d5b635af08e9097f8e54fa8d51d29296f12",
+      "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+      "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+      "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+      "src/core/graph/types.ts": "63a8199fba1fb5106bfb52b706df1c1905dcfde05273f42d49dcfae28a6bf1ea",
+      "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+      "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+      "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+      "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+      "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+      "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+      "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+      "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+      "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+      "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+      "src/core/save/background.ts": "f37f7e9928282ebde7dc57efefc33fab70161fe26539abf6cd5969df5e2f228c",
+      "src/core/save/designPackage.ts": "a1c5452d1953a13c8fecb62cc1ee50b296aae41335985c0d0bdde96f85aafc0b",
+      "src/core/save/indexed.ts": "0d6d9f83eb50a3c0994de6e325f887af2a95461d16d3a0371d38226766fc4e33",
+      "src/core/save/parts.ts": "b1dd20f9576619cc27b3d5656fa78789630c16329c2f54968e2bd90aec4c4989",
+      "src/core/save/save.ts": "65b0877af875f100f333b5e42a901ae27dba9030a80f3a1b451daa22f25ed3fc",
+      "src/core/save/slots.ts": "d7803a3d4dd609013a980a233dd794f089f87b34ad2858b7600748f7a745a2de",
+      "src/core/sigil/analyze.ts": "a61a3adb24ad79668a6fe2e86307fc25897cfccce19e361953dbc18697d3ec0d",
+      "src/core/sigil/defs.ts": "04c37ab793709e5b64675f68f98da61d810aa4ee9573152f0070928bc95e9791",
+      "src/core/sigil/economy.ts": "336bec069cb85d8d728c99fc4aee60d0d95bf3ef38b7901731804184d0989c00",
+      "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+      "src/core/sigil/inscription-settle.ts": "52eccf5aa45d9dbbf33f7049017a76e6a8e758198255df0fcedbb91229cc9bd3",
+      "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+      "src/core/sigil/named-visibility.ts": "58f85f66d0ce86edb2329c4d6c79da7a72d3b7233ea6f8156d7975369c29c546",
+      "src/core/sigil/ops.ts": "a78bcc53408539c4724f09f001f1ca48df1550cc165515a64a3907b72543c0ec",
+      "src/core/sigil/patterns.ts": "0c15c637e249eca6a85ad8f09649edfb88ce5b049a24c36209e068aca8a25c7e",
+      "src/core/sigil/resonance.ts": "00feea001ef50242bd74f0be7725e9686be4f887e9bb65c243fa2e192f008a6b",
+      "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+      "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+      "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+      "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+      "src/core/sigil/types.ts": "44d6360791544acec5b1237d724c9e72d8b728bbd43ccb72e90337634f5e07d3",
+      "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+      "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+      "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+      "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+      "src/content/guide.ts": "6b1867cdeffc7a7ff33615f4bb2f6412f464ce16c212e3de5335dff2d4a7ab58",
+      "src/content/index.ts": "0ef32ec7157eb9cc3f65f676dfc5686215f1027904949c1205401e53a6259361",
+      "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+      "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+      "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+      "src/content/economy/amplifier-progression.ts": "b9840a91b6ad567b2b40ac39221db2093819c47cb50bd50fa9a9cec4f692a121",
+      "src/content/economy/balance.ts": "46ae6bf7325e9177407996152d6cfc0e9864ddc68fae9c3ca6c1603dd0a1f870",
+      "src/content/economy/chapter2.ts": "6a90565e8b175258b595ad07999da47ffe2b126981160204616e4aac74a68fde",
+      "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+      "src/content/economy/chapter4.ts": "0c60de2b9cd2839daa775ee4cee25d5c137cfc583cc6b1dfc02c56dcf55d6480",
+      "src/content/economy/chapter5.ts": "9318e1618fe9e674c3ebc41085d5c3246ff0682b99fab4ee99632d7d312feac8",
+      "src/content/economy/chapter6.ts": "099448f7bb4a4a0da3a2bc6821da7b9cc0c0fc82bf363882474d3d8a8566006a",
+      "src/content/economy/meta.ts": "c1341540bafe8e0520743b8e44dadd6e1dc6bed4810b069251d3c4d10a24f450",
+      "src/content/economy/nodes.ts": "cad8814d6d6b89b10daec2e0f8520f4dfd6f01ad95ac0a2547534783a56e8fdf",
+      "src/content/economy/pricing.ts": "fa3a0fa47c3883cd1892ce7193d1a20c11ba7b56135631d48c47e81caf297008",
+      "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+      "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+      "src/content/economy/projects.ts": "ed6200f7d2a012b9b32a09b5b8b7705f2abbb590f1885d1889e8a195f7e2667e",
+      "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+      "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+      "src/content/economy/sub-progression.ts": "f1d17239604beaa11c4241aa29d80df77586b30244154ee0e31eeaeeb5cd22b0",
+      "src/content/economy/subarray-samples.ts": "8f79b92bbb6d91d8067d1a63e45c720eba48cd2a489d86bd4ab4281e8bea4d16",
+      "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+      "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+      "src/content/ley/index.ts": "8c5e5da92038079bc7a37eb0c0342db5b57c51929e51bfd00a6d11c45dfc332b",
+      "src/content/named/curios.ts": "b9cd3b6dc2bb7883dad2029d5e678f2c4c3749a7fb0d367fcdc97f60d42af452",
+      "src/content/named/gauss.ts": "2951a758c88fd7329d2efa7a6cf59a7d295363b87e84a9ccbdceb98beaf9fd92",
+      "src/content/named/index.ts": "315625a12b289b5d22fd87e703f89e1d99dcd74e85fa364323ae08f4a72a9e7b",
+      "src/content/named/samples.ts": "42c89dd2c3c39ec034c8bd0494217f1e8c5dd2282f9ec90d03ff64cd6825396b",
+      "src/content/primitives/curves.ts": "f1eac10d04a85abe18db9ddf7c6f8a70f5ce61e2cc1f7f6b39bcf59dbc7af2f7",
+      "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+      "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+      "src/content/primitives/shapes.ts": "adb7a2d7725a50ec3c920ee6af647269f77c11a6b2d6ac603ddb205dd1cf2bc1",
+      "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+      "src/content/rules/chapter2.ts": "35a90056c57d3970e1246db288cfdfa942230880b1986fcd40e5c2fe162a7480",
+      "src/content/rules/chapter3.ts": "f8c31e19467461970ff1ef206b9010b2ce3207aa3e9cc5b64caddc15a07aa80f",
+      "src/content/rules/chapter4.ts": "2ecbe474a4ea8d6b2ae141e47a9bf39f71214944b373b3ce56ac9812a699f7ba",
+      "src/content/rules/chapter6.ts": "7e3eaad3bd8909e707b37efbbffbe4eda308a2cec927e851e840dfd570768521",
+      "src/content/rules/cores.ts": "cc40780786e25a1ac1dd303cd9e2623038a0797b4e6993959909a80c6c2aa450",
+      "src/content/rules/global.ts": "db9dcd95e5326027f289e503aa672e1625bef56219460944c61b8163b1fff9fc",
+      "src/content/rules/structure.ts": "57516e88474355859e54fe292f52857f52a387165b3d242b1efe08577a1f249a",
+      "src/content/testing/albumPresets.ts": "5067d7299a67cf8abfab6c4d93ded47c6b83d6e012f889cbebdb5328aaf67b5e",
+      "src/content/testing/cheats.ts": "bca73b8a5015106776f2975255937076b27ad130ab57173104f798a851331923",
+      "src/content/testing/graduationPresets.ts": "f3c4ee0daf8d191193e82921cfd060334977628f538145cfcaf46876d107b6ca"
+    }
+  },
+  "rows": [
+    {
+      "side": "before",
+      "name": "ordinary",
+      "checkpoint": "just-sub",
+      "t": 3556,
+      "ward": 3,
+      "slots": 9,
+      "sources": 5,
+      "amplifiers": 4,
+      "learnedDepth": 4,
+      "efficiency": 1,
+      "fullDepth": 4,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.099630121696315e16"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "336.7",
+          "actual": "336.69999999999743",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "336.7",
+          "actual": "336.70000000000294",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "336.7",
+          "actual": "336.69999999999743",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "336.7",
+          "actual": "336.69999999999743",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "ordinary",
+      "checkpoint": "chapter3-end",
+      "t": 4543.283271588197,
+      "ward": 3,
+      "slots": 11,
+      "sources": 5,
+      "amplifiers": 6,
+      "learnedDepth": 6,
+      "efficiency": 1,
+      "fullDepth": 6,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.6761381186063584e25"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "ordinary",
+      "checkpoint": "first-unity-funding",
+      "t": 5522.452660684471,
+      "ward": 4,
+      "slots": 12,
+      "sources": 5,
+      "amplifiers": 7,
+      "learnedDepth": 7,
+      "efficiency": 1,
+      "fullDepth": 7,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "3.3120198447770717e33"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "ordinary",
+      "checkpoint": "ward5",
+      "t": 6555.29276421593,
+      "ward": 5,
+      "slots": 12,
+      "sources": 4,
+      "amplifiers": 8,
+      "learnedDepth": 8,
+      "efficiency": 1,
+      "fullDepth": 8,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "3.2429838441814542e42"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022369",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "ordinary",
+      "checkpoint": "ward6",
+      "t": 10339.461695475711,
+      "ward": 6,
+      "slots": 16,
+      "sources": 4,
+      "amplifiers": 12,
+      "learnedDepth": 12,
+      "efficiency": 1,
+      "fullDepth": 12,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "9.926375685937533e73"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729245",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 9,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 10,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729088",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 11,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 12,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "ordinary",
+      "checkpoint": "work6",
+      "t": 21710.20850394263,
+      "ward": 6,
+      "slots": 17,
+      "sources": 1,
+      "amplifiers": 16,
+      "learnedDepth": 16,
+      "efficiency": 1,
+      "fullDepth": 16,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.0354662458095976e109"
+      },
+      "stages": [
+        {
+          "id": "amp1",
+          "depth": 1,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp2",
+          "depth": 2,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp3",
+          "depth": 3,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp4",
+          "depth": 4,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 5,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 6,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 7,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 8,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 9,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 10,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 11,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 12,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 13,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 14,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 15,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        },
+        {
+          "id": "amp16",
+          "depth": 16,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.363100414158642e+34",
+          "blocked": "0"
+        }
+      ],
+      "threeFewerAmplifiers": {
+        "sources": 4,
+        "amplifiers": 13,
+        "aetherRetained": "1.5509571396219897e-11",
+        "sameInvestment": true,
+        "extraResources": false
+      }
+    },
+    {
+      "side": "before",
+      "name": "skilled",
+      "checkpoint": "just-sub",
+      "t": 3556,
+      "ward": 3,
+      "slots": 9,
+      "sources": 5,
+      "amplifiers": 4,
+      "learnedDepth": 4,
+      "efficiency": 1,
+      "fullDepth": 4,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.7156904563965774e16"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "336.7",
+          "actual": "336.69999999999743",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "336.7",
+          "actual": "336.69999999999743",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "336.7",
+          "actual": "336.70000000000294",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "336.7",
+          "actual": "336.70000000000294",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "skilled",
+      "checkpoint": "chapter3-end",
+      "t": 4240.838889016673,
+      "ward": 3,
+      "slots": 11,
+      "sources": 5,
+      "amplifiers": 6,
+      "learnedDepth": 6,
+      "efficiency": 1,
+      "fullDepth": 6,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.4256168196020464e25"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "20654514914922156000",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "skilled",
+      "checkpoint": "first-unity-funding",
+      "t": 5072.10073739639,
+      "ward": 4,
+      "slots": 12,
+      "sources": 5,
+      "amplifiers": 7,
+      "learnedDepth": 7,
+      "efficiency": 1,
+      "fullDepth": 7,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.402350527984871e34"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "skilled",
+      "checkpoint": "ward5",
+      "t": 6141.370132638067,
+      "ward": 5,
+      "slots": 12,
+      "sources": 4,
+      "amplifiers": 8,
+      "learnedDepth": 8,
+      "efficiency": 1,
+      "fullDepth": 8,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.8432537074900512e43"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.729194802155",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "skilled",
+      "checkpoint": "ward6",
+      "t": 7726.371227519968,
+      "ward": 6,
+      "slots": 16,
+      "sources": 4,
+      "amplifiers": 12,
+      "learnedDepth": 12,
+      "efficiency": 1,
+      "fullDepth": 12,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.4229040078345108e76"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729245",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 9,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729245",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 10,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 11,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 12,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "skilled",
+      "checkpoint": "work6",
+      "t": 10711.308083630856,
+      "ward": 6,
+      "slots": 17,
+      "sources": 1,
+      "amplifiers": 16,
+      "learnedDepth": 16,
+      "efficiency": 1,
+      "fullDepth": 16,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.9407893977953512e113"
+      },
+      "stages": [
+        {
+          "id": "amp1",
+          "depth": 1,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp2",
+          "depth": 2,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp3",
+          "depth": 3,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp4",
+          "depth": 4,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 5,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 6,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 7,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 8,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 9,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 10,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 11,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 12,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 13,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 14,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 15,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        },
+        {
+          "id": "amp16",
+          "depth": 16,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.787391048046567e+32",
+          "blocked": "0"
+        }
+      ],
+      "threeFewerAmplifiers": {
+        "sources": 4,
+        "amplifiers": 13,
+        "aetherRetained": "1.5509571396219897e-11",
+        "sameInvestment": true,
+        "extraResources": false
+      }
+    },
+    {
+      "side": "before",
+      "name": "dense",
+      "checkpoint": "just-sub",
+      "t": 3556,
+      "ward": 3,
+      "slots": 9,
+      "sources": 5,
+      "amplifiers": 4,
+      "learnedDepth": 4,
+      "efficiency": 1,
+      "fullDepth": 4,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.2950646189467883e17"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "336.7",
+          "actual": "336.69999999999743",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "336.7",
+          "actual": "336.70000000000294",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "336.7",
+          "actual": "336.69999999999743",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "336.7",
+          "actual": "336.70000000000294",
+          "throughput": "128088126072473.66",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "dense",
+      "checkpoint": "chapter3-end",
+      "t": 3807.6702127576286,
+      "ward": 3,
+      "slots": 11,
+      "sources": 5,
+      "amplifiers": 6,
+      "learnedDepth": 6,
+      "efficiency": 1,
+      "fullDepth": 6,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "3.995521333093793e26"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "23944907724894724000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "23944907724894724000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "23944907724894724000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "23944907724894724000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "23944907724894724000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "23944907724894724000",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "dense",
+      "checkpoint": "first-unity-funding",
+      "t": 4452.543878981273,
+      "ward": 4,
+      "slots": 12,
+      "sources": 5,
+      "amplifiers": 7,
+      "learnedDepth": 7,
+      "efficiency": 1,
+      "fullDepth": 7,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.5664535339728058e35"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "4.280640407506893e+21",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "dense",
+      "checkpoint": "ward5",
+      "t": 4844.629529929016,
+      "ward": 5,
+      "slots": 12,
+      "sources": 4,
+      "amplifiers": 8,
+      "learnedDepth": 8,
+      "efficiency": 1,
+      "fullDepth": 8,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "3.5476974988000833e44"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.729194802155",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "4.936945900261149e+22",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "dense",
+      "checkpoint": "ward6",
+      "t": 5781.029114639082,
+      "ward": 6,
+      "slots": 16,
+      "sources": 4,
+      "amplifiers": 12,
+      "learnedDepth": 12,
+      "efficiency": 1,
+      "fullDepth": 12,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.757315062922238e80"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 9,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 10,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 11,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 12,
+          "nominal": "4811.990362729137",
+          "actual": "4811.99036272901",
+          "throughput": "7.867024045348785e+25",
+          "blocked": "0"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "name": "dense",
+      "checkpoint": "work6",
+      "t": 6535.539229415932,
+      "ward": 6,
+      "slots": 17,
+      "sources": 1,
+      "amplifiers": 16,
+      "learnedDepth": 16,
+      "efficiency": 1,
+      "fullDepth": 16,
+      "grade": 0,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "3.1498169897730453e119"
+      },
+      "stages": [
+        {
+          "id": "amp1",
+          "depth": 1,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp2",
+          "depth": 2,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp3",
+          "depth": 3,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp4",
+          "depth": 4,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 5,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 6,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 7,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 8,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 9,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 10,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 11,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 12,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 13,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 14,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 15,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp16",
+          "depth": 16,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "9.144947883000733e+28",
+          "blocked": "0"
+        }
+      ],
+      "threeFewerAmplifiers": {
+        "sources": 4,
+        "amplifiers": 13,
+        "aetherRetained": "1.5509571396219897e-11",
+        "sameInvestment": true,
+        "extraResources": false
+      }
+    },
+    {
+      "side": "after",
+      "name": "ordinary",
+      "checkpoint": "just-sub",
+      "t": 3016,
+      "ward": 3,
+      "slots": 9,
+      "sources": 5,
+      "amplifiers": 4,
+      "learnedDepth": 4,
+      "efficiency": 0.5,
+      "fullDepth": 3,
+      "grade": 1,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "996584215871525.9"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "347.44239999999996",
+          "actual": "347.442400000002",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "347.44239999999996",
+          "actual": "347.442400000002",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "347.44239999999996",
+          "actual": "347.442400000002",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "347.44239999999996",
+          "actual": "18.639806865951982",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 2,
+        "funded": false,
+        "ratios": {
+          "aether": "1.4205383702688896"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "ordinary",
+      "checkpoint": "chapter3-end",
+      "t": 4886.919063846491,
+      "ward": 3,
+      "slots": 11,
+      "sources": 5,
+      "amplifiers": 6,
+      "learnedDepth": 6,
+      "efficiency": 0.56,
+      "fullDepth": 3,
+      "grade": 2,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.144041051789011e19"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "669.9556117169718",
+          "actual": "38.24597848323913",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "669.9556117169718",
+          "actual": "7.695698324142534",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "669.9556117169718",
+          "actual": "3.135442923716748",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 3,
+        "funded": false,
+        "ratios": {
+          "aether": "2.28190426339263"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "ordinary",
+      "checkpoint": "first-unity-funding",
+      "t": 5478.56511686571,
+      "ward": 4,
+      "slots": 12,
+      "sources": 5,
+      "amplifiers": 7,
+      "learnedDepth": 7,
+      "efficiency": 0.56,
+      "fullDepth": 3,
+      "grade": 2,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "6.15287600169425e24"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "1150.5206799999999",
+          "actual": "51.772707858542866",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "1150.5206799999999",
+          "actual": "9.11793502413124",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "1150.5206799999999",
+          "actual": "3.447799767923989",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "1150.5206799999999",
+          "actual": "1.9999702717685623",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 3,
+        "funded": false,
+        "ratios": {
+          "aether": "3.0460765772815903"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "ordinary",
+      "checkpoint": "ward5",
+      "t": 6022.922763499618,
+      "ward": 5,
+      "slots": 12,
+      "sources": 4,
+      "amplifiers": 8,
+      "learnedDepth": 8,
+      "efficiency": 0.6,
+      "fullDepth": 3,
+      "grade": 3,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "7.282750506608945e30"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "1667.7291948021918",
+          "actual": "85.75813324626125",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "1667.7291948021918",
+          "actual": "14.453239234886288",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "1667.7291948021918",
+          "actual": "4.965684409199446",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "1667.7291948021918",
+          "actual": "2.6156972083666306",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "1667.7291948021918",
+          "actual": "1.7805430615205962",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 4,
+        "funded": false,
+        "ratios": {
+          "aether": "3.0512630264474185"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "ordinary",
+      "checkpoint": "ward6",
+      "t": 9641.260099271773,
+      "ward": 6,
+      "slots": 16,
+      "sources": 5,
+      "amplifiers": 11,
+      "learnedDepth": 12,
+      "efficiency": 0.63,
+      "fullDepth": 3,
+      "grade": 4,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.8352704347219895e46"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729245",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "4811.990362729137",
+          "actual": "208.86448130217232",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "4811.990362729137",
+          "actual": "28.941077273930897",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "4811.990362729137",
+          "actual": "8.332095834302258",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "4811.990362729137",
+          "actual": "3.802552173627186",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 8,
+          "nominal": "4811.990362729137",
+          "actual": "2.3197830155806773",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 9,
+          "nominal": "4811.990362729137",
+          "actual": "1.6991504684693006",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 10,
+          "nominal": "4811.990362729137",
+          "actual": "1.3965164602038036",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 11,
+          "nominal": "4811.990362729137",
+          "actual": "1.2341814571990821",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 5,
+        "funded": false,
+        "ratios": {
+          "aether": "11.437638110626876"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "ordinary",
+      "checkpoint": "work6",
+      "t": 16517.05374491351,
+      "ward": 6,
+      "slots": 20,
+      "sources": 7,
+      "amplifiers": 13,
+      "learnedDepth": 16,
+      "efficiency": 0.67,
+      "fullDepth": 3,
+      "grade": 5,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "9.665012792068604e67"
+      },
+      "stages": [
+        {
+          "id": "amp7",
+          "depth": 1,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 2,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 3,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 4,
+          "nominal": "6365.317411996353",
+          "actual": "353.63842163136934",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 5,
+          "nominal": "6365.317411996353",
+          "actual": "50.9958490800468",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 6,
+          "nominal": "6365.317411996353",
+          "actual": "13.933118610476757",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 7,
+          "nominal": "6365.317411996353",
+          "actual": "5.8413386344908265",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 8,
+          "nominal": "6365.317411996353",
+          "actual": "3.2625959836815897",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 9,
+          "nominal": "6365.317411996353",
+          "actual": "2.2084491762012455",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp16",
+          "depth": 10,
+          "nominal": "6365.317411996353",
+          "actual": "1.7003509333049152",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp17",
+          "depth": 11,
+          "nominal": "6365.317411996353",
+          "actual": "1.42712113525368",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp18",
+          "depth": 12,
+          "nominal": "6365.317411996353",
+          "actual": "1.2690793031022827",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        },
+        {
+          "id": "amp19",
+          "depth": 13,
+          "nominal": "6365.317411996353",
+          "actual": "1.1731065783539527",
+          "throughput": "2.2571300567729208e+30",
+          "blocked": "0"
+        }
+      ],
+      "threeFewerAmplifiers": {
+        "sources": 10,
+        "amplifiers": 10,
+        "aetherRetained": "0.6723801603812011",
+        "sameInvestment": true,
+        "extraResources": false
+      }
+    },
+    {
+      "side": "after",
+      "name": "skilled",
+      "checkpoint": "just-sub",
+      "t": 3016,
+      "ward": 3,
+      "slots": 9,
+      "sources": 5,
+      "amplifiers": 4,
+      "learnedDepth": 4,
+      "efficiency": 0.5,
+      "fullDepth": 3,
+      "grade": 1,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2471152556606000"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "347.44239999999996",
+          "actual": "347.442400000002",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "347.44239999999996",
+          "actual": "347.4423999999963",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "347.44239999999996",
+          "actual": "347.442400000002",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "347.44239999999996",
+          "actual": "18.639806865951982",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 2,
+        "funded": false,
+        "ratios": {
+          "aether": "1.4205383702688894"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "skilled",
+      "checkpoint": "chapter3-end",
+      "t": 3735.4998913980044,
+      "ward": 3,
+      "slots": 11,
+      "sources": 5,
+      "amplifiers": 6,
+      "learnedDepth": 6,
+      "efficiency": 0.56,
+      "fullDepth": 3,
+      "grade": 2,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.6651131157685004e20"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "669.9556117169718",
+          "actual": "38.24597848323913",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "669.9556117169718",
+          "actual": "7.6956983241426595",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "669.9556117169718",
+          "actual": "3.135442923716748",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 3,
+        "funded": false,
+        "ratios": {
+          "aether": "2.2819042633926485"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "skilled",
+      "checkpoint": "first-unity-funding",
+      "t": 6288.832677925071,
+      "ward": 4,
+      "slots": 12,
+      "sources": 5,
+      "amplifiers": 7,
+      "learnedDepth": 7,
+      "efficiency": 0.56,
+      "fullDepth": 3,
+      "grade": 2,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.3026022357940035e25"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "1150.5206799999999",
+          "actual": "51.77270785854371",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "1150.5206799999999",
+          "actual": "9.11793502413124",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "1150.5206799999999",
+          "actual": "3.447799767923989",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "1150.5206799999999",
+          "actual": "1.9999702717685623",
+          "throughput": "481839370414096500000",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 3,
+        "funded": false,
+        "ratios": {
+          "aether": "3.0460765772815903"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "skilled",
+      "checkpoint": "ward5",
+      "t": 6537.659377265655,
+      "ward": 5,
+      "slots": 12,
+      "sources": 4,
+      "amplifiers": 8,
+      "learnedDepth": 8,
+      "efficiency": 0.6,
+      "fullDepth": 3,
+      "grade": 3,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "4.136547117480132e31"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "1667.7291948021918",
+          "actual": "85.75813324625985",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "1667.7291948021918",
+          "actual": "14.453239234886524",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "1667.7291948021918",
+          "actual": "4.965684409199446",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "1667.7291948021918",
+          "actual": "2.6156972083666306",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "1667.7291948021918",
+          "actual": "1.7805430615205962",
+          "throughput": "3.72229600652761e+21",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 4,
+        "funded": false,
+        "ratios": {
+          "aether": "3.0512630264474434"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "skilled",
+      "checkpoint": "ward6",
+      "t": 7599.133914934535,
+      "ward": 6,
+      "slots": 16,
+      "sources": 5,
+      "amplifiers": 11,
+      "learnedDepth": 12,
+      "efficiency": 0.63,
+      "fullDepth": 3,
+      "grade": 4,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.42431644443153e49"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729245",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "4811.990362729137",
+          "actual": "208.86448130217232",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "4811.990362729137",
+          "actual": "28.941077273930897",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "4811.990362729137",
+          "actual": "8.332095834302258",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "4811.990362729137",
+          "actual": "3.802552173627186",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 8,
+          "nominal": "4811.990362729137",
+          "actual": "2.3197830155806773",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 9,
+          "nominal": "4811.990362729137",
+          "actual": "1.6991504684693006",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 10,
+          "nominal": "4811.990362729137",
+          "actual": "1.3965164602038036",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 11,
+          "nominal": "4811.990362729137",
+          "actual": "1.2341814571990821",
+          "throughput": "4.470100307627756e+24",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 5,
+        "funded": false,
+        "ratios": {
+          "aether": "11.437638110626876"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "skilled",
+      "checkpoint": "work6",
+      "t": 8836.54558135004,
+      "ward": 6,
+      "slots": 20,
+      "sources": 7,
+      "amplifiers": 13,
+      "learnedDepth": 16,
+      "efficiency": 0.67,
+      "fullDepth": 3,
+      "grade": 5,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "9.21545832313312e71"
+      },
+      "stages": [
+        {
+          "id": "amp7",
+          "depth": 1,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 2,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 3,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 4,
+          "nominal": "6365.317411996353",
+          "actual": "353.63842163136934",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 5,
+          "nominal": "6365.317411996353",
+          "actual": "50.9958490800468",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 6,
+          "nominal": "6365.317411996353",
+          "actual": "13.933118610476757",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 7,
+          "nominal": "6365.317411996353",
+          "actual": "5.8413386344908265",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 8,
+          "nominal": "6365.317411996353",
+          "actual": "3.2625959836815897",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 9,
+          "nominal": "6365.317411996353",
+          "actual": "2.2084491762012455",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp16",
+          "depth": 10,
+          "nominal": "6365.317411996353",
+          "actual": "1.7003509333049152",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp17",
+          "depth": 11,
+          "nominal": "6365.317411996353",
+          "actual": "1.42712113525368",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp18",
+          "depth": 12,
+          "nominal": "6365.317411996353",
+          "actual": "1.2690793031022827",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        },
+        {
+          "id": "amp19",
+          "depth": 13,
+          "nominal": "6365.317411996353",
+          "actual": "1.1731065783539527",
+          "throughput": "3.40365986116978e+28",
+          "blocked": "0"
+        }
+      ],
+      "threeFewerAmplifiers": {
+        "sources": 10,
+        "amplifiers": 10,
+        "aetherRetained": "0.6723801603812231",
+        "sameInvestment": true,
+        "extraResources": false
+      }
+    },
+    {
+      "side": "after",
+      "name": "dense",
+      "checkpoint": "just-sub",
+      "t": 3016,
+      "ward": 3,
+      "slots": 9,
+      "sources": 5,
+      "amplifiers": 4,
+      "learnedDepth": 4,
+      "efficiency": 0.5,
+      "fullDepth": 3,
+      "grade": 1,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.18100287769519e16"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "347.44239999999996",
+          "actual": "347.442400000002",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "347.44239999999996",
+          "actual": "347.4423999999963",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "347.44239999999996",
+          "actual": "347.442400000002",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "347.44239999999996",
+          "actual": "18.639806865952288",
+          "throughput": "128088126072475.75",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 2,
+        "funded": false,
+        "ratios": {
+          "aether": "1.4205383702688876"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "dense",
+      "checkpoint": "chapter3-end",
+      "t": 3226.999298184517,
+      "ward": 3,
+      "slots": 11,
+      "sources": 5,
+      "amplifiers": 6,
+      "learnedDepth": 6,
+      "efficiency": 0.56,
+      "fullDepth": 3,
+      "grade": 2,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.2262191004773715e21"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169664",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "669.9556117169718",
+          "actual": "669.9556117169773",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "669.9556117169718",
+          "actual": "38.24597848323913",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "669.9556117169718",
+          "actual": "7.6956983241426595",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "669.9556117169718",
+          "actual": "3.135442923716748",
+          "throughput": "2335924474496861000",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 3,
+        "funded": false,
+        "ratios": {
+          "aether": "2.2819042633926485"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "dense",
+      "checkpoint": "first-unity-funding",
+      "t": 3301.96714044702,
+      "ward": 4,
+      "slots": 12,
+      "sources": 5,
+      "amplifiers": 7,
+      "learnedDepth": 7,
+      "efficiency": 0.56,
+      "fullDepth": 3,
+      "grade": 2,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.910065400770339e26"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206800000121",
+          "throughput": "722759055621145000000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "722759055621145000000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "1150.5206799999999",
+          "actual": "1150.5206799999935",
+          "throughput": "722759055621145000000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "1150.5206799999999",
+          "actual": "51.77270785854371",
+          "throughput": "722759055621145000000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "1150.5206799999999",
+          "actual": "9.11793502413124",
+          "throughput": "722759055621145000000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "1150.5206799999999",
+          "actual": "3.447799767923989",
+          "throughput": "722759055621145000000",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "1150.5206799999999",
+          "actual": "1.9999702717685623",
+          "throughput": "722759055621145000000",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 3,
+        "funded": false,
+        "ratios": {
+          "aether": "3.0460765772815903"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "dense",
+      "checkpoint": "ward5",
+      "t": 3357.3126453942828,
+      "ward": 5,
+      "slots": 12,
+      "sources": 4,
+      "amplifiers": 8,
+      "learnedDepth": 8,
+      "efficiency": 0.6,
+      "fullDepth": 3,
+      "grade": 3,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "7.95718319647178e32"
+      },
+      "stages": [
+        {
+          "id": "amp4",
+          "depth": 1,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp5",
+          "depth": 2,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948022096",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 3,
+          "nominal": "1667.7291948021918",
+          "actual": "1667.7291948021823",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 4,
+          "nominal": "1667.7291948021918",
+          "actual": "85.75813324626125",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 5,
+          "nominal": "1667.7291948021918",
+          "actual": "14.453239234886288",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 6,
+          "nominal": "1667.7291948021918",
+          "actual": "4.965684409199446",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 7,
+          "nominal": "1667.7291948021918",
+          "actual": "2.6156972083666306",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 8,
+          "nominal": "1667.7291948021918",
+          "actual": "1.7805430615205962",
+          "throughput": "3.629595687925251e+21",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 4,
+        "funded": false,
+        "ratios": {
+          "aether": "3.0512630264474185"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "dense",
+      "checkpoint": "ward6",
+      "t": 3603.8838576186204,
+      "ward": 6,
+      "slots": 16,
+      "sources": 5,
+      "amplifiers": 11,
+      "learnedDepth": 12,
+      "efficiency": 0.63,
+      "fullDepth": 3,
+      "grade": 4,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.741821604175386e53"
+      },
+      "stages": [
+        {
+          "id": "amp5",
+          "depth": 1,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp6",
+          "depth": 2,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp7",
+          "depth": 3,
+          "nominal": "4811.990362729137",
+          "actual": "4811.990362729167",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 4,
+          "nominal": "4811.990362729137",
+          "actual": "208.86448130217232",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 5,
+          "nominal": "4811.990362729137",
+          "actual": "28.941077273930897",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 6,
+          "nominal": "4811.990362729137",
+          "actual": "8.332095834302258",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 7,
+          "nominal": "4811.990362729137",
+          "actual": "3.802552173627186",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 8,
+          "nominal": "4811.990362729137",
+          "actual": "2.3197830155806773",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 9,
+          "nominal": "4811.990362729137",
+          "actual": "1.6991504684693006",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 10,
+          "nominal": "4811.990362729137",
+          "actual": "1.3965164602038036",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 11,
+          "nominal": "4811.990362729137",
+          "actual": "1.2341814571990821",
+          "throughput": "5.811130399916038e+24",
+          "blocked": "0"
+        }
+      ],
+      "nextGrade": {
+        "grade": 5,
+        "funded": false,
+        "ratios": {
+          "aether": "11.437638110626876"
+        }
+      }
+    },
+    {
+      "side": "after",
+      "name": "dense",
+      "checkpoint": "work6",
+      "t": 3736.275328993005,
+      "ward": 6,
+      "slots": 20,
+      "sources": 7,
+      "amplifiers": 13,
+      "learnedDepth": 16,
+      "efficiency": 0.67,
+      "fullDepth": 3,
+      "grade": 5,
+      "rates": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.4956289037709851e78"
+      },
+      "stages": [
+        {
+          "id": "amp7",
+          "depth": 1,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp8",
+          "depth": 2,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp9",
+          "depth": 3,
+          "nominal": "6365.317411996353",
+          "actual": "6365.317411996462",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp10",
+          "depth": 4,
+          "nominal": "6365.317411996353",
+          "actual": "353.63842163136934",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp11",
+          "depth": 5,
+          "nominal": "6365.317411996353",
+          "actual": "50.9958490800468",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp12",
+          "depth": 6,
+          "nominal": "6365.317411996353",
+          "actual": "13.933118610476757",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp13",
+          "depth": 7,
+          "nominal": "6365.317411996353",
+          "actual": "5.8413386344908265",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp14",
+          "depth": 8,
+          "nominal": "6365.317411996353",
+          "actual": "3.2625959836815897",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp15",
+          "depth": 9,
+          "nominal": "6365.317411996353",
+          "actual": "2.2084491762012455",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp16",
+          "depth": 10,
+          "nominal": "6365.317411996353",
+          "actual": "1.7003509333049152",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp17",
+          "depth": 11,
+          "nominal": "6365.317411996353",
+          "actual": "1.42712113525368",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp18",
+          "depth": 12,
+          "nominal": "6365.317411996353",
+          "actual": "1.2690793031022827",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        },
+        {
+          "id": "amp19",
+          "depth": 13,
+          "nominal": "6365.317411996353",
+          "actual": "1.1731065783539527",
+          "throughput": "1.3011090146972707e+27",
+          "blocked": "0"
+        }
+      ],
+      "threeFewerAmplifiers": {
+        "sources": 10,
+        "amplifiers": 10,
+        "aetherRetained": "0.6723801603812231",
+        "sameInvestment": true,
+        "extraResources": false
+      }
+    }
+  ],
+  "compatibility": [
+    {
+      "name": "ordinary",
+      "checkpoint": "ward5",
+      "fullDepth": 8,
+      "ratios": {
+        "aether": "1"
+      },
+      "resourcesRetained": true,
+      "idempotent": true
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "work6",
+      "fullDepth": 16,
+      "ratios": {
+        "aether": "1"
+      },
+      "resourcesRetained": true,
+      "idempotent": true
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "ward5",
+      "fullDepth": 8,
+      "ratios": {
+        "aether": "1"
+      },
+      "resourcesRetained": true,
+      "idempotent": true
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "work6",
+      "fullDepth": 16,
+      "ratios": {
+        "aether": "1"
+      },
+      "resourcesRetained": true,
+      "idempotent": true
+    },
+    {
+      "name": "dense",
+      "checkpoint": "ward5",
+      "fullDepth": 8,
+      "ratios": {
+        "aether": "1"
+      },
+      "resourcesRetained": true,
+      "idempotent": true
+    },
+    {
+      "name": "dense",
+      "checkpoint": "work6",
+      "fullDepth": 16,
+      "ratios": {
+        "aether": "1"
+      },
+      "resourcesRetained": true,
+      "idempotent": true
+    },
+    {
+      "name": "input-decoded.json",
+      "checkpoint": "user",
+      "fullDepth": 12,
+      "ratios": {
+        "insight": "1",
+        "mana": "1",
+        "fire": "1",
+        "earth": "1",
+        "water": "1",
+        "wind": "1",
+        "steam": "1",
+        "magma": "1",
+        "thunder": "1",
+        "dust": "1",
+        "aether": "1"
+      },
+      "resourcesRetained": true,
+      "idempotent": true
+    }
+  ]
+}
