@@ -5,6 +5,24 @@ import { resonanceSteps, type ResonanceHint } from '../../core/sigil/resonance'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { R } from '../../core/registry'
 
+/** Preview work scales with boundary pieces, not just the number of tools used.
+ * Nested drawings count their contents once; dense sampled curves stay costly. */
+export function requiresBackgroundPreview(doc: SigilDoc, nestedDoc: (id: string) => SigilDoc | undefined = () => undefined): boolean {
+  let weight = 0
+  const seen = new Set<string>(), pending = [doc]
+  while (pending.length) {
+    for (const s of pending.pop()!.shapes) {
+      const def = R.primitives.get(s.prim), n = def?.nested?.(s.p)
+      weight += ['rose', 'cycloid', 'spiral'].includes(s.prim) ? 64
+        : n ? 1 : Math.max(1, def?.geom(s.p).curves.length ?? 1)
+      if (weight >= 96) return true
+      const id = n ? `d${n.did}` : ''
+      if (id && !seen.has(id)) { seen.add(id); const child = nestedDoc(id); if (child) pending.push(child) }
+    }
+  }
+  return false
+}
+
 export interface PreviewRequest {
   id: number
   snapshot?: string

@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { R } from '../../core/registry'
 import { findResonance, type ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type AnalyzeContext, type SigilAnalysis, type SigilDoc } from '../../core/sigil/types'
 import { game } from '../runtime'
 import { useUI } from '../store'
-import { unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
+import { requiresBackgroundPreview, unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { previewKey, previewsFor } from './previewCache'
@@ -14,17 +13,7 @@ interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; cont
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
 
 export function substantial(doc: SigilDoc): boolean {
-  let weight = 0
-  const seen = new Set<string>(), pending = [doc]
-  while (pending.length) {
-    for (const s of pending.pop()!.shapes) {
-      weight += ['rose', 'cycloid', 'spiral'].includes(s.prim) ? 64 : 1
-      if (weight >= 96) return true
-      const n = R.primitives.get(s.prim)?.nested?.(s.p), id = n ? `d${n.did}` : ''
-      if (id && !seen.has(id)) { seen.add(id); const child = game.state.designs[id]?.doc; if (child) pending.push(child) }
-    }
-  }
-  return false
+  return requiresBackgroundPreview(doc, id => game.state.designs[id]?.doc)
 }
 
 /** One background job plus the latest desired document; mouse moves never build a job queue. */
