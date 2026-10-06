@@ -17,6 +17,8 @@ import { sfx } from '../audio/sfx'
 import { routingCount, routingLimit } from '../../content/economy/nodes'
 
 export interface BPData extends Record<string, unknown> { nodeId: string }
+/** Canvas owns the edit history; node controls record before changing the graph. */
+export const nodeActions = { beforeEdit: () => {} }
 
 const EL_VAR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
@@ -56,6 +58,8 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const outs = ports.filter(p => p.dir === 'out')
   const ins = ports.filter(p => p.dir === 'in')
   const amp = a.kind === 'amplifier'
+  const enabled = game.generatorEnabled(node)
+  const full = !enabled && game.slotsUsed() >= game.slotsMax()
   const separate = node.cfg?.separate === 1
   const wires = game.state.blueprint.links.filter(l => l.from === nodeId)
   const canMerge = !wires.length || (wires.length === ELEMENTS.length && new Set(wires.map(l => `${l.to}:${l.toPort}`)).size === 1)
@@ -66,6 +70,16 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
       <div className="bpn-head">
         <span className="bpn-title serif">{d.name}</span>
         <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(amp ? 'studio.kind.amplifier' : 'studio.kind.generator')}</span>
+        {!amp && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
+          aria-label={t('bp.generator.switch', { name: d.name })}
+          title={t(full ? 'bp.generator.full' : enabled ? 'bp.generator.turnOff' : 'bp.generator.turnOn')}
+          onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}
+          onClick={e => {
+            e.stopPropagation()
+            if (full) { useUI.getState().toast({ tone: 'plain', titleKey: 'bp.generator.full' }); return }
+            nodeActions.beforeEdit()
+            if (game.setGeneratorEnabled(nodeId, !enabled)) { saveNow(); sfx('tap') }
+          }}><Icon name="power" size={16} /></button>}
       </div>
       <div className="bpn-body">
         <SigilThumb doc={d.doc} analysis={a} size={78} glow={active} />
@@ -105,7 +119,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
           if (game.setAmplifierSeparate(nodeId, !separate)) { saveNow(); sfx('tap') }
         }}>{t(separate ? 'bp.amp.merge' : 'bp.amp.separate')}</button>
       </Tip>}
-      {!active && <div className="bpn-inactive">{t('bp.slotHint')}</div>}
+      {!active && <div className="bpn-inactive">{t(enabled ? 'bp.slotHint' : 'bp.generator.off')}</div>}
       {ins.map(p => <Handle key={p.id} id={p.id} type="target" position={Position.Left} className="bp-handle in" />)}
       {amp && !separate && outs.map(outputHandle)}
     </Frame>

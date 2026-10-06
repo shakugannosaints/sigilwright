@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../../favicon.svg"><title>生成阵开关交互回归</title></head>
+<body><div id="root"></div><script>
+// Use isolated memory storage: this fixture never reads or writes player saves.
+const fixtureStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => fixtureStorage.get(key) ?? null,
+  setItem: (key, value) => fixtureStorage.set(key, String(value)),
+  removeItem: key => fixtureStorage.delete(key),
+} });
+</script><script type="module" src="./generator-switch.tsx"></script></body></html>

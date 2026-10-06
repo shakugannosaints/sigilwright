@@ -124,6 +124,7 @@ const P: Record<string, string> = {
   detach: 'M9 15l6-6M7 12l-2 2a3 3 0 0 0 4 4l2-2M17 12l2-2a3 3 0 0 0-4-4l-2 2',
   sigil: circ(8.5) + tri(7.4, 12, 12.4) + circ(3.4, 12, 12.6),
   play: 'M8 5l11 7-11 7Z',
+  power: 'M12 3v9M7.4 5.8a8 8 0 1 0 9.2 0',
   reforge: 'M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4l-5.6 4.1 2.1-6.7L3 9.8h6.8Z',
   export: 'M12 4v11M8 8l4-4 4 4M5 15v5h14v-5',
   import: 'M12 15V4M8 11l4 4 4-4M5 15v5h14v-5',

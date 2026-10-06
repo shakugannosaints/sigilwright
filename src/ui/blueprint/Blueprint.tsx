@@ -13,7 +13,7 @@ import type { Blueprint as BP } from '../../core/graph/types'
 import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
-import { DEPLOY_FLAG, deployFx, edgeActions, edgeHover, edgeTypes, nodeTypes, type BPData } from './nodes'
+import { DEPLOY_FLAG, deployFx, edgeActions, edgeHover, edgeTypes, nodeActions, nodeTypes, type BPData } from './nodes'
 import { DND_TYPE, Library, Upgrades } from './panels'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
@@ -63,6 +63,7 @@ interface PaletteState { x: number; y: number; flow: { x: number; y: number }; f
 function Palette({ state, onClose }: { state: PaletteState; onClose: () => void }) {
   const summaries = summariesFor(game)
   const summaryRevision = useSyncExternalStore(summaries.subscribe, summaries.snapshot)
+  const canAddSigil = game.canAddNode('sigil')
   const snap = useUI(s => s.settings.blueprintSnap)
   const [q, setQ] = useState('')
   const [idx, setIdx] = useState(0)
@@ -81,9 +82,9 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     const out: { key: string; label: string; icon?: string; design?: string; type: string; enabled: boolean }[] = []
     for (const id of game.state.designOrder) {
       const d = game.state.designs[id]
-      const a = state.from ? summaries.current(game, id) : undefined
+      const a = summaries.current(game, id)
       if (state.from && a?.kind !== 'amplifier') continue
-      out.push({ key: `d:${id}`, label: d.name, design: id, type: 'sigil', enabled: game.canAddNode('sigil') })
+      out.push({ key: `d:${id}`, label: d.name, design: id, type: 'sigil', enabled: a?.kind === 'generator' || canAddSigil })
     }
     for (const nt of R.nodes.all()) {
       if (nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
@@ -91,7 +92,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     }
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
-  }, [q, state.from, summaryRevision])
+  }, [q, state.from, summaryRevision, canAddSigil])
   const hasAltar = items.some(i => i.type === 'altar')
   useEffect(() => {
     if (hasAltar) guideFact('altar-palette')
@@ -210,8 +211,9 @@ function Canvas() {
   }, [rf])
 
   useEffect(() => {
+    nodeActions.beforeEdit = record
     edgeActions.cut = id => { record(); game.disconnect([id]); sfx('delete'); edgeHover.leave(id) }
-    return () => { edgeActions.cut = () => {} }
+    return () => { nodeActions.beforeEdit = () => {}; edgeActions.cut = () => {} }
   }, [])
 
   const onDelete = useCallback((ns: Node[], es: Edge[]) => {
@@ -273,7 +275,7 @@ function Canvas() {
     const items: MenuEntry[] = []
     items.push({ label: t('bp.snap'), icon: 'snap', hint: t(snap ? 'bp.snap.on' : 'bp.snap.off'), onSelect: toggleSnap }, 'sep')
     if (!many && bn?.design) items.push({ label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(bn.design!) })
-    items.push({ label: t('ctx.dup'), icon: 'duplicate', hint: 'Ctrl D', disabled: !group.every(g => { const n = game.state.blueprint.nodes.find(x => x.id === g); return n && game.canAddNode(n.type) }), onSelect: () => dupNodes(group) })
+    items.push({ label: t('ctx.dup'), icon: 'duplicate', hint: 'Ctrl D', disabled: !game.canDuplicateNodes(group), onSelect: () => dupNodes(group) })
     items.push({ label: t('ctx.unlink'), icon: 'cut', disabled: !links.length, onSelect: () => { record(); game.disconnect(links.map(l => l.id)); sfx('delete') } })
     items.push('sep')
     items.push({ label: many ? t('ctx.delete.n', { n: group.length }) : t('ctx.delete'), icon: 'trash', hint: 'Del', danger: true,

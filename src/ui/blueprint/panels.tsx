@@ -117,18 +117,19 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
       <div className="lib-list scroll">
         {rows.map(({ id, design: d, analysis: a, rate }, i) => {
           const n = game.instancesOf(id)
+          const canPlace = game.canAddNode('sigil') || summaries.cache.current(game, id)?.kind === 'generator'
           return (
             <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {
                 // Phone: a tap places the design and lowers the drawer so the new node is in view.
-                if (!mobile || (e.target as Element).closest('button, input, select') || !game.canAddNode('sigil')) return
+                if (!mobile || (e.target as Element).closest('button, input, select') || !canPlace) return
                 onPlace(id); openSheet('bp', null)
               }}
               onDoubleClick={() => openStudio(id)}
               onContextMenu={e => {
                 e.preventDefault()
                 openContextMenu(e.clientX, e.clientY, [
-                  { label: t('bp.place'), icon: 'plus', disabled: !game.canAddNode('sigil'), onSelect: () => onPlace(id) },
+                  { label: t('bp.place'), icon: 'plus', disabled: !canPlace, onSelect: () => onPlace(id) },
                   { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
                   { label: t('ctx.rename'), icon: 'edit', hint: t('ctx.dbl.name'), onSelect: () => setRenaming(id) },
                   { label: t('share.title'), icon: 'share', onSelect: () => setModal({ kind: 'share', designId: id }) },
@@ -157,7 +158,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                 </select>
               </div>
               <div className="lib-acts">
-                <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!game.canAddNode('sigil')} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
+                <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!canPlace} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
                 <Tip content={t('bp.edit')}><button className="btn sm icon ghost" onClick={() => openStudio(id)}><Icon name="edit" size={14} /></button></Tip>
                 <Tip content={t('share.title')}><button className="btn sm icon ghost" onClick={() => setModal({ kind: 'share', designId: id })}><Icon name="share" size={14} /></button></Tip>
                 <Tip content={t('bp.delete')}>

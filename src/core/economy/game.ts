@@ -629,7 +629,7 @@ export class Game {
 
   activeSigilNodes(): Set<string> {
     const max = Math.floor(this.stats.get('slots'))
-    const ids = this.state.blueprint.nodes.filter(n => R.nodes.get(n.type)?.usesSlot).map(n => n.id)
+    const ids = this.state.blueprint.nodes.filter(n => this.nodeUsesSlot(n)).map(n => n.id)
     return new Set(ids.slice(0, max))
   }
 
@@ -1487,12 +1487,15 @@ export class Game {
   }
   /** Slot-using facilities are ley points; active generator sigils receive the multiplier. */
   leyPoints(): LeyPoint[] {
+    // Resolve legacy default positions before filtering: toggling a generator must
+    // not rotate the other points whose layout has not yet been saved.
     const nodes = this.state.blueprint.nodes.filter(n => R.nodes.get(n.type)?.usesSlot)
     const active = this.activeSigilNodes()
-    return nodes.map((n, i) => {
+    return nodes.flatMap((n, i) => {
+      if (!this.nodeUsesSlot(n)) return []
       const p = this.state.ley.pos[n.id] ?? defaultLeyPos(i, nodes.length)
       const gen = n.type === 'sigil' && active.has(n.id) && !!n.design && this.productionShape(n.design)?.kind === 'generator'
-      return { id: n.id, x: p.x, y: p.y, gen }
+      return [{ id: n.id, x: p.x, y: p.y, gen }]
     })
   }
   leyCtx(): LeyCtx {
@@ -2028,29 +2031,57 @@ export class Game {
   }
 
   // ── Blueprint ───────────────────────────────────────────────
-  slotsUsed(): number {
-    return this.state.blueprint.nodes.filter(n => R.nodes.get(n.type)?.usesSlot).length
+  isGeneratorNode(node: BPNode): boolean {
+    return node.type === 'sigil' && !!node.design && this.productionShape(node.design)?.kind === 'generator'
+  }
+
+  /** The switch belongs to the instance. Amplifiers keep their existing behavior. */
+  generatorEnabled(node: BPNode): boolean {
+    return node.cfg?.disabled !== 1 || !this.isGeneratorNode(node)
+  }
+
+  /** Shared by slot allocation, production, ley geometry and supply validation. */
+  private nodeUsesSlot(node: BPNode): boolean {
+    return !!R.nodes.get(node.type)?.usesSlot && this.generatorEnabled(node)
+  }
+
+  slotsUsed(blueprint = this.state.blueprint): number {
+    return blueprint.nodes.filter(n => this.nodeUsesSlot(n)).length
   }
 
   slotsMax(): number {
     return Math.floor(this.stats.get('slots'))
   }
 
-  canAddNode(type: string): boolean {
+  canAddNode(type: string, design?: string): boolean {
     const t = R.nodes.get(type)
     if (!t || !this.isUnlocked('node', type)) return false
     return !t.usesSlot || this.slotsUsed() < this.slotsMax()
+      || type === 'sigil' && !!design && this.productionShape(design)?.kind === 'generator'
   }
 
   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
-    if (!this.canAddNode(type)) return null
+    if (!this.canAddNode(type, design)) return null
     const id = this.uid('n')
     if (type === 'sigil' && design && this.productionShape(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
+    if (type === 'sigil' && design && this.productionShape(design)?.kind === 'generator' && this.slotsUsed() >= this.slotsMax()) cfg = { ...cfg, disabled: 1 }
     if (type === 'merger') cfg = { separate: 1, ...cfg }
+    if (type === 'sigil' && cfg?.disabled === 1 && design && this.productionShape(design)?.kind === 'generator') {
+      // Staging an off card must not change unsaved ley positions of the live graph.
+      const points = this.state.blueprint.nodes.filter(n => R.nodes.get(n.type)?.usesSlot)
+      points.forEach((n, i) => { this.state.ley.pos[n.id] ??= defaultLeyPos(i, points.length) })
+    }
     this.state.blueprint.nodes.push({ id, type, x, y, ...(design ? { design } : {}), ...(cfg ? { cfg } : {}) })
     this.recordAction('node-add', { id, type, design, name: design ? this.state.designs[design]?.name : undefined, cfg })
     this.blueprintChanged()
     return id
+  }
+
+  /** Generators can be staged while off; the other slot users still need room. */
+  canDuplicateNodes(ids: string[]): boolean {
+    const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
+    return src.length > 0 && src.every(n => this.isUnlocked('node', n.type))
+      && src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length <= Math.max(0, this.slotsMax() - this.slotsUsed())
   }
 
   /** Copy a complete selected module, including its internal wires and settings. */
@@ -2059,14 +2090,21 @@ export class Game {
     const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
     if (!src.length || src.some(n => !this.isUnlocked('node', n.type))) return []
     const wires = this.state.blueprint.links.filter(l => ids.includes(l.from) && ids.includes(l.to))
-    const slots = src.filter(n => R.nodes.get(n.type)?.usesSlot).length
+    const fixedSlots = src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length
     const made: string[] = []
     this.actionBatch(() => {
       for (let i = 1; i <= copies; i++) {
-        if (this.slotsUsed() + slots > this.slotsMax()) break
+        if (!this.canDuplicateNodes(ids)) break
+        // Reserve amplifier slots even when they follow their generators in node order.
+        let generatorSlots = Math.max(0, this.slotsMax() - this.slotsUsed() - fixedSlots)
         const map = new Map<string, string>()
         for (const n of src) {
-          const id = this.addNode(n.type, n.x + offset.x * i, n.y + offset.y * i, n.design, n.cfg && { ...n.cfg })
+          let cfg = n.cfg && { ...n.cfg }
+          if (this.isGeneratorNode(n) && this.generatorEnabled(n)) {
+            if (generatorSlots > 0) generatorSlots--
+            else cfg = { ...cfg, disabled: 1 }
+          }
+          const id = this.addNode(n.type, n.x + offset.x * i, n.y + offset.y * i, n.design, cfg)
           if (id) { map.set(n.id, id); made.push(id) }
         }
         for (const l of wires) this.connect(map.get(l.from)!, l.fromPort, map.get(l.to)!, l.toPort)
@@ -2091,6 +2129,17 @@ export class Game {
     if (n) { n.x = x; n.y = y }
   }
 
+  setGeneratorEnabled(id: string, enabled: boolean): boolean {
+    const n = this.state.blueprint.nodes.find(n => n.id === id)
+    if (!n || !this.isGeneratorNode(n)) return false
+    if (this.generatorEnabled(n) === enabled) return true
+    if (enabled && this.slotsUsed() >= this.slotsMax()) return false
+    n.cfg = { ...n.cfg, disabled: enabled ? 0 : 1 }
+    this.recordAction('node-config', { id, type: n.type, cfg: n.cfg })
+    this.blueprintChanged()
+    return true
+  }
+
   setNodeCfg(id: string, cfg: Record<string, number>): void {
     const n = this.state.blueprint.nodes.find(n => n.id === id)
     if (!n) return
@@ -2098,6 +2147,8 @@ export class Game {
       if (cfg.separate !== undefined) this.setMergerSeparate(id, cfg.separate === 1)
       return
     }
+    if (cfg.disabled !== undefined && n.cfg?.disabled === 1 && cfg.disabled !== 1 && this.isGeneratorNode(n)
+      && this.slotsUsed() >= this.slotsMax()) return
     if (Object.entries(cfg).every(([key, value]) => n.cfg?.[key] === value)) return
     n.cfg = { ...(n.cfg ?? {}), ...cfg }
     // Drop links from ports that no longer exist.
@@ -2459,7 +2510,7 @@ export class Game {
     const blueprint = this.supplyBlueprint(plan)
     const valid=(!plan.source || this.state.blueprint.nodes.some(n => n.id === plan.source!.node && n.type === 'sigil' && n.cfg?.combined === 1)
       && this.productionShape(plan.source.design)?.kind === 'generator')
-      && blueprint.nodes.filter(n=>R.nodes.get(n.type)?.usesSlot).length<=this.slotsMax()
+      && this.slotsUsed(blueprint)<=this.slotsMax()
       && blueprint.nodes.every(n=>R.nodes.has(n.type) && this.isUnlocked('node',n.type) && (n.type!=='sigil'
         || !!this.state.designs[n.design??''] && this.state.designs[n.design!].doc.shapes.every(s=>this.isUnlocked('prim',s.prim))))
     this.supplyValidity.set(plan,{stats,designs,valid});return valid

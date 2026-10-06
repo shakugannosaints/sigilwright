@@ -88,7 +88,9 @@ export interface BPNode {
   y: number
   /** Design instance (sigil nodes). */
   design?: string
-  /** Node-specific settings, e.g. splitter ratios. */
+  /** Node-specific settings, e.g. splitter ratios.
+   * Sigil cfg.disabled = 1 switches off generation; ignored for amplifiers.
+   * Missing / 0 keeps the legacy enabled state. */
   cfg?: Record<string, number>
 }
 
