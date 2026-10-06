@@ -3,6 +3,29 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  v11: {
+    // Fixed repairs for prices left behind by the v8/v9 economy. These quotes
+    // follow their actual method/workshop gates, not the player's live income.
+    // Partial currency overrides preserve the other materials and, for finite
+    // deepening, every existing level, effect and growth coefficient.
+    researchCosts: {
+      'r.div6': { insight: 1200 },
+      'r.symcap2': { insight: '1e23', water: '1e17' },
+      'r.junction2': { insight: '2e52', wind: '1e41' },
+      'r.d.pent': { insight: '1e77' }, 'r.d.harmony': { insight: '2e77' },
+      'r.d.pentad': { insight: '3e77' }, 'r.d.nest': { insight: '5e77' },
+      'r.d.sub': { insight: '8e77' },
+      'r.d.stream': { insight: '1e107' }, 'r.d.width': { insight: '2e107' },
+      'r.d.petal': { insight: '4e116' }, 'r.d.lock': { insight: '5e116' },
+      'r.d.growth': { insight: '8e116' },
+      'r.d.ley.line': { insight: '1e132' }, 'r.d.ley.cross': { insight: '2e132' },
+      'r.d.ley.ratio': { insight: '4e132' },
+      'r.d.concur': { insight: '2e156' }, 'r.d.coaxis': { insight: '4e156' },
+      'r.amp.eff.2': { aether: '8.6e18' }, 'r.amp.eff.3': { insight: '7.8e115' },
+      'r.amp.eff.4': { insight: '2.85e135' }, 'r.amp.eff.5': { insight: '1.56e174' },
+    } as Record<string, Record<string, number | string>>,
+    starCosts: { 's2.aff': '3e6' } as Record<string, number | string>,
+  },
   v9: {
     // The basic three-stage circuit keeps its full gain. Deeper stages retain
     // progressively less of the actual gain's logarithm, including throughput.

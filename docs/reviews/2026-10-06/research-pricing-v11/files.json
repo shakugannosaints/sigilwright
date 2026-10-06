@@ -1,0 +1,148 @@
+{
+  "files": [
+    {
+      "file": "before.json.gz",
+      "bytes": 11812,
+      "sha256": "0228f1d98a899e00cf2ff52929f3acd65c815572078afe9f4e3db596ee0afde3",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/before.json",
+      "originalBytes": 117600,
+      "originalSHA256": "5b9eadbb2821e673224156c1adae83f7dbf0a7c0bae7d09bad0122bc1596681e"
+    },
+    {
+      "file": "after.json.gz",
+      "bytes": 11458,
+      "sha256": "299b10637ba5ad291562771ee056633465bb88b189caa2837973e2f06f66b68b",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/after.json",
+      "originalBytes": 113241,
+      "originalSHA256": "250e710aa21d66dc7950ed0d00a91e333a81b4b205ef2641f48a17af264e413d"
+    },
+    {
+      "file": "quotes.json.gz",
+      "bytes": 5135,
+      "sha256": "af6d440fbd3d6ffa3caed60f459b3dfe18ac80d91656dc886a0b15e736a89c43",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/quotes.json",
+      "originalBytes": 41148,
+      "originalSHA256": "b73677a9e0219d0c5711cfde63557a2a29f9d1a8531481283bd35ada016ef2db"
+    },
+    {
+      "file": "prefix.json.gz",
+      "bytes": 96545,
+      "sha256": "c3bafbcbcf101986a69ab035e4fd91ffd202af87cac12537c22fc0d17906fd77",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/prefix/v11-prices.json",
+      "originalBytes": 1659553,
+      "originalSHA256": "9779163c8b34af00e0fa23bdd8a1a6c3d5f5dcfea64097c6d35c635d177f220b"
+    },
+    {
+      "file": "prefix-ward3.txt.gz",
+      "bytes": 22462,
+      "sha256": "2bca4f43963af04c522218623e06ad5c2c14a3c23925ad0d3a46a01b4f3c9425",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/prefix/v11-prices-ward3.txt",
+      "originalBytes": 448429,
+      "originalSHA256": "ab5e48fc541bc212e5ca8234a623554d203ca2729da8b96e79113a648e7409b1"
+    },
+    {
+      "file": "manual-route.mjs.gz",
+      "bytes": 12221,
+      "sha256": "7267ae6d5f0974a00d0772b0688b7f4cc90f5206cc142d38471a3309db7b39e0",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/manual-route.mjs",
+      "originalBytes": 40007,
+      "originalSHA256": "3055c1fa65e645f84015deb83e05fc5c9a62dbae4913c028ad0433ded527b9c2"
+    },
+    {
+      "file": "chapter3/result.json.gz",
+      "bytes": 23802,
+      "sha256": "3f727a18c4cf1e685421619f19d46c4307963caeff923b7d2747287b541b544a",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3/result.json",
+      "originalBytes": 276397,
+      "originalSHA256": "600fe6b7ff2cd78027152f56f0b35206eda329fa2ad7510c7835ad21363392cc"
+    },
+    {
+      "file": "chapter3/run.json.gz",
+      "bytes": 141,
+      "sha256": "387436ddb53badc3f7b61e808fbf88d2bb6683cc5e714006aae4caa5085f30a6",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3/run.json",
+      "originalBytes": 160,
+      "originalSHA256": "cc1f908f24d921d52ce9caa097c227bf1fc9d2601e00b52b4ad756c3fb3473f4"
+    },
+    {
+      "file": "chapter3/entry.txt.gz",
+      "bytes": 23628,
+      "sha256": "b6203c0edc9ee51684e5ca0620ed8d065ff86d1db531bc52f381f71886fb53d2",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3/entry.txt.gz",
+      "originalBytes": 23628,
+      "originalSHA256": "b6203c0edc9ee51684e5ca0620ed8d065ff86d1db531bc52f381f71886fb53d2"
+    },
+    {
+      "file": "chapter3/just-sub.txt.gz",
+      "bytes": 26602,
+      "sha256": "616a4b897df8997a3a157a26756ac86b192fd2cdb85d127932ba1e0ec1a82460",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3/just-sub.txt.gz",
+      "originalBytes": 26602,
+      "originalSHA256": "616a4b897df8997a3a157a26756ac86b192fd2cdb85d127932ba1e0ec1a82460"
+    },
+    {
+      "file": "chapter3/chapter3-end.txt.gz",
+      "bytes": 30712,
+      "sha256": "a2c6c971cc1d167bab0170313fbbceb7423b3b63342e5ca53f88533c70ed207e",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3/chapter3-end.txt.gz",
+      "originalBytes": 30712,
+      "originalSHA256": "a2c6c971cc1d167bab0170313fbbceb7423b3b63342e5ca53f88533c70ed207e"
+    },
+    {
+      "file": "chapter3/ward4.txt.gz",
+      "bytes": 30709,
+      "sha256": "7cb3c4ffa428a1c30d87ccaa924e03a9530d46fa1bdc31a4738878c63a5659b0",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3/ward4.txt.gz",
+      "originalBytes": 30709,
+      "originalSHA256": "7cb3c4ffa428a1c30d87ccaa924e03a9530d46fa1bdc31a4738878c63a5659b0"
+    },
+    {
+      "file": "chapter3-studies/result.json.gz",
+      "bytes": 24086,
+      "sha256": "aedd36587604f29317dbb04618ef6223f722e009c0640043ba5f72811bc11047",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3-studies/result.json",
+      "originalBytes": 287590,
+      "originalSHA256": "3ca163bff8e9fb68278a4808b7b444706e2f6a88cac282520585c0c29a11d05e"
+    },
+    {
+      "file": "chapter3-studies/run.json.gz",
+      "bytes": 143,
+      "sha256": "e5a75d9a06a0b953d332da6c3a43edc15f07338ff91be38d53c8fe9571c0d70d",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3-studies/run.json",
+      "originalBytes": 162,
+      "originalSHA256": "dfde5ecbb372d77b822fc448f9c4a0800edbce99ffa3ac61bce2cdfb3f6ae643"
+    },
+    {
+      "file": "chapter3-studies/entry.txt.gz",
+      "bytes": 23628,
+      "sha256": "b6203c0edc9ee51684e5ca0620ed8d065ff86d1db531bc52f381f71886fb53d2",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3-studies/entry.txt.gz",
+      "originalBytes": 23628,
+      "originalSHA256": "b6203c0edc9ee51684e5ca0620ed8d065ff86d1db531bc52f381f71886fb53d2"
+    },
+    {
+      "file": "chapter3-studies/just-sub.txt.gz",
+      "bytes": 26602,
+      "sha256": "ea08b7378bd29f7f7edd5a2bdd3c3e82602101ee057cdc04ebcb520e03290663",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3-studies/just-sub.txt.gz",
+      "originalBytes": 26602,
+      "originalSHA256": "ea08b7378bd29f7f7edd5a2bdd3c3e82602101ee057cdc04ebcb520e03290663"
+    },
+    {
+      "file": "chapter3-studies/chapter3-end.txt.gz",
+      "bytes": 30710,
+      "sha256": "74585330b71220d337ee6389c6b82f63239d8260729a0017da7eaaa1ba0985eb",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3-studies/chapter3-end.txt.gz",
+      "originalBytes": 30710,
+      "originalSHA256": "74585330b71220d337ee6389c6b82f63239d8260729a0017da7eaaa1ba0985eb"
+    },
+    {
+      "file": "chapter3-studies/ward4.txt.gz",
+      "bytes": 30709,
+      "sha256": "7ea3762c99eb1d84e232bf385d8a319b3de94e96318902c8972fb2f63f7148ae",
+      "original": "F:/temp/codex/sigilwright-research-prices-20261006-1920/chapter3-studies/ward4.txt.gz",
+      "originalBytes": 30709,
+      "originalSHA256": "7ea3762c99eb1d84e232bf385d8a319b3de94e96318902c8972fb2f63f7148ae"
+    }
+  ]
+}

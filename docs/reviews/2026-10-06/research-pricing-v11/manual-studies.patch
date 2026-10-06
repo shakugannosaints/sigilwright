@@ -1,0 +1,17 @@
+--- a/tools/audits/subarray-route-v5.mjs
++++ b/tools/audits/subarray-route-v5.mjs
+@@ -466,2 +466,14 @@
+     research('r.sub', 0); sources(); checkpoint('just-sub')
++    // Diagnostic only: fund four finite grades deliberately before aether targets.
++    // All costs and funding remain the current player APIs; no grants or overrides.
++    for (const r of R.research.all()) if (r.branch === 'deepen' && r.tier === 3 && g.researchReady(r.id)) {
++      while (g.researchLevel(r.id) < Math.min(4, r.levels)) {
++        const level = g.researchLevel(r.id), cost = g.researchCost(r.id)
++        fund(cost, r.id)
++        if (g.researchLevel(r.id) !== level) continue
++        if (!g.research(r.id)) throw Error('Diagnostic finite study payment failed ' + r.id)
++        emit({kind:'deliberate-deepening',id:r.id,level,cost,...summary()})
++      }
++    }
++    sources()
+     research('r.amp.5', 0)

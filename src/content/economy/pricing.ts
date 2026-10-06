@@ -71,6 +71,19 @@ for (const [id, cost] of Object.entries({ ...BAL.v7.researchCosts, ...BAL.v8.wor
   const r = R.research.must(id)
   r.cost = cost; r.costCurves = Object.fromEntries(Object.entries(cost).map(([currency, base]) => [currency, { base, linear: 0 }]))
 }
+// Replace only stale currency bases. Finite optional research keeps its full
+// original growth curve; the shared purchase/queue/UI bill reads this same data.
+for (const [id, currencies] of Object.entries(BAL.v11.researchCosts)) {
+  const r = R.research.must(id)
+  r.cost = { ...r.cost, ...currencies }
+  for (const [currency, base] of Object.entries(currencies))
+    r.costCurves![currency] = { ...r.costCurves![currency], base }
+}
+for (const [id, cost] of Object.entries(BAL.v11.starCosts)) {
+  const star = R.stars.must(id)
+  star.rebuildCost ??= star.cost
+  star.cost = cost
+}
 for (const u of R.upgrades.all()) if (u.group === 'law' || u.group === 'crown')
   u.costCurve = { ...u.costCurve!, quadratic: .02 }
 for (const [key, base] of Object.entries(BAL.v6.law.base)) {
