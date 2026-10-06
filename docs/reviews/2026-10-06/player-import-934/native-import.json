@@ -1,0 +1,144 @@
+{
+  "context": "ward 6, all research and mastered rules, precision .02; fresh isolated save",
+  "started": 1374.6999999955297,
+  "imports": [
+    {
+      "at": 9799.8,
+      "ms": 5.3,
+      "designs": 1
+    }
+  ],
+  "calls": [
+    {
+      "name": "importDesignBundle",
+      "at": 9799.8,
+      "ms": 5.3,
+      "stack": "Error\n    at game.<computed> [as importDesignBundle] (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/import-check.tsx:38:83)\n    at importText (http://127.0.0.1:59212/src/ui/shell/Modals.tsx:1547:27)\n    at onClick (http://127.0.0.1:59212/src/ui/shell/Modals.tsx:1671:22)\n    at executeDispatch (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/vite-browser/deps/react-dom_client.js?v=60b6d29a:9906:5)\n    at runWithFiberInDEV (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/vite-browser/deps/react-dom_client.js?v=60b6d29a:944:66)\n    at processDispatchQueue (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/vite-browser/deps/react-dom_client.js?v=60b6d29a:9932:27)\n    at http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/vite-browser/deps/react-dom_client.js?v=60b6d29a:10201:5\n    at batchedUpdates$1 (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/vite-browser/deps/react-dom_client.js?v=60b6d29a:2145:12)\n    at dispatchEventForPluginEventSystem (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/vite-browser/deps/react-dom_client.js?v=60b6d29a:10005:4)\n    at dispatchEvent (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/vite-browser/deps/react-dom_client.js?v=60b6d29a:12513:29)"
+    },
+    {
+      "name": "curveQuality",
+      "at": 9896.7,
+      "ms": 34073.6,
+      "stack": "Error\n    at game.<computed> [as curveQuality] (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/import-check.tsx:38:83)\n    at Game.bestCurveP (http://127.0.0.1:59212/src/core/economy/game.ts:1807:25)\n    at http://127.0.0.1:59212/src/content/economy/sub-progression.ts:139:68\n    at http://127.0.0.1:59212/src/core/economy/game.ts:2916:40\n    at SpeedrunRecorder.batch (http://127.0.0.1:59212/src/core/economy/speedrun.ts:44:54)\n    at Game.actionBatch (http://127.0.0.1:59212/src/core/economy/game.ts:50:32)\n    at Game.checkUnlocks (http://127.0.0.1:59212/src/core/economy/game.ts:2915:8)\n    at Game.tick (http://127.0.0.1:59212/src/core/economy/game.ts:2670:9)\n    at game.<computed> [as tick] (http://127.0.0.1:59212/@fs/F:/temp/codex/sigilwright-player-934-20261006/import-check.tsx:40:11)\n    at http://127.0.0.1:59212/src/ui/runtime.ts:700:8"
+    },
+    {
+      "name": "tick",
+      "at": 9896,
+      "ms": 34074.4,
+      "stack": ""
+    }
+  ],
+  "counts": {
+    "tick": 412,
+    "importDesignBundle": 1,
+    "curveQuality": 1
+  },
+  "workers": [
+    {
+      "url": "http://127.0.0.1:59212/src/ui/stars/curve.worker.ts?worker_file&type=module",
+      "createdAt": 9876.8,
+      "messages": [],
+      "posts": [
+        {
+          "at": 9878.2,
+          "ms": 0.3
+        }
+      ],
+      "terminatedAt": 44116.4
+    },
+    {
+      "url": "http://127.0.0.1:59212/src/ui/blueprint/library.worker.ts?worker_file&type=module",
+      "createdAt": 9880,
+      "messages": [],
+      "posts": [
+        {
+          "at": 9881,
+          "ms": 0.4
+        }
+      ],
+      "terminatedAt": 44118.5
+    }
+  ],
+  "longtasks": [
+    {
+      "at": -71,
+      "ms": 81
+    },
+    {
+      "at": 14.3,
+      "ms": 55
+    },
+    {
+      "at": 144.7,
+      "ms": 66
+    },
+    {
+      "at": 9790.5,
+      "ms": 103
+    },
+    {
+      "at": 9896,
+      "ms": 34074
+    },
+    {
+      "at": 43971.4,
+      "ms": 127
+    },
+    {
+      "at": 44155.5,
+      "ms": 52
+    }
+  ],
+  "frameGaps": [
+    {
+      "at": 210.9,
+      "ms": 133.3
+    },
+    {
+      "at": 44098.8,
+      "ms": 34082.6
+    },
+    {
+      "at": 44153.5,
+      "ms": 133.3
+    }
+  ],
+  "clicks": [
+    {
+      "label": "",
+      "at": 5994.5,
+      "nextTaskAt": 6012.5,
+      "delayMs": 18
+    },
+    {
+      "label": "导入",
+      "at": 9790.5,
+      "nextTaskAt": 43971,
+      "delayMs": 34180.5
+    },
+    {
+      "label": "响应测试 0",
+      "at": 75306.2,
+      "nextTaskAt": 75314.3,
+      "delayMs": 8.1
+    },
+    {
+      "label": "停止诊断运行",
+      "at": 75601.5,
+      "nextTaskAt": 75614.1,
+      "delayMs": 12.6
+    }
+  ],
+  "errors": [],
+  "elapsed": 75727.6,
+  "pings": 1,
+  "designs": [
+    {
+      "id": "d2",
+      "shapes": 934
+    }
+  ],
+  "curvePending": false,
+  "curveError": false,
+  "libraryState": "error"
+}

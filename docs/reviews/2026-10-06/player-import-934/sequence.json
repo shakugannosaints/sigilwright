@@ -1,0 +1,97 @@
+{
+  "source": "097c9e5d381a0e4def652ab56b015877106420dd",
+  "mode": "sequence",
+  "node": "v24.15.0",
+  "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+  "inputSHA256": "5299f3c088c7cae881a2199ac406347a6ed347a6157a2c4cf402bf5bedb6114f",
+  "importMs": 9.566500000000133,
+  "designCount": 1,
+  "root": "d2",
+  "shapeCount": 934,
+  "primitives": {
+    "itri": 640,
+    "tri": 40,
+    "circle": 4,
+    "cycloid": 10,
+    "arc": 120,
+    "ray": 120
+  },
+  "context": {
+    "wardTier": 6,
+    "precision": 0.02,
+    "capacity": 156,
+    "symCap": 20,
+    "junctionCap": 25,
+    "inscription": {
+      "slots": 24,
+      "cap": 1.7999999999999998,
+      "a": 0.08,
+      "p": 0.7,
+      "capRatio": 0.25
+    }
+  },
+  "analysis": {
+    "active": 934,
+    "points": 19701,
+    "curves": 6004,
+    "cores": 2221,
+    "named": [
+      "named.yantra",
+      "named.hexagram",
+      "named.c.medial",
+      "named.c.hourglass"
+    ],
+    "quality": 228735.2375233662,
+    "load": 1754.21
+  },
+  "memoryBefore": {
+    "rss": 435511296,
+    "heapTotal": 180133888,
+    "heapUsed": 73598352,
+    "external": 25629188,
+    "arrayBuffers": 1895748
+  },
+  "memoryAfter": {
+    "rss": 853954560,
+    "heapTotal": 446930944,
+    "heapUsed": 240076952,
+    "external": 28001580,
+    "arrayBuffers": 4273587
+  },
+  "timings": [
+    {
+      "name": "cold-analysisFor",
+      "ms": 22934.9383
+    },
+    {
+      "name": "warm-analysisFor",
+      "ms": 0.2239000000008673
+    },
+    {
+      "name": "warm-analyzeDoc",
+      "ms": 293.1205000000009
+    },
+    {
+      "name": "snap-index",
+      "ms": 3.1507000000019616
+    },
+    {
+      "name": "snap-0.01-0.01",
+      "ms": 0.7505999999993946
+    },
+    {
+      "name": "snap-0.3-0.2",
+      "ms": 0.4422999999987951
+    },
+    {
+      "name": "snap-0-0.8",
+      "ms": 1.5267999999996391
+    },
+    {
+      "name": "single-ray-edited-analysis",
+      "ms": 20599.3036
+    }
+  ],
+  "rules": [],
+  "named": []
+}

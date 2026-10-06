@@ -1,0 +1,621 @@
+{
+  "source": "097c9e5d381a0e4def652ab56b015877106420dd",
+  "mode": "profile",
+  "node": "v24.15.0",
+  "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+  "inputSHA256": "5299f3c088c7cae881a2199ac406347a6ed347a6157a2c4cf402bf5bedb6114f",
+  "importMs": 9.53489999999988,
+  "designCount": 1,
+  "root": "d2",
+  "shapeCount": 934,
+  "primitives": {
+    "itri": 640,
+    "tri": 40,
+    "circle": 4,
+    "cycloid": 10,
+    "arc": 120,
+    "ray": 120
+  },
+  "context": {
+    "wardTier": 6,
+    "precision": 0.02,
+    "capacity": 156,
+    "symCap": 20,
+    "junctionCap": 25,
+    "inscription": {
+      "slots": 24,
+      "cap": 1.7999999999999998,
+      "a": 0.08,
+      "p": 0.7,
+      "capRatio": 0.25
+    }
+  },
+  "analysis": {
+    "active": 934,
+    "points": 19701,
+    "curves": 6004,
+    "cores": 2221,
+    "named": [
+      "named.yantra",
+      "named.hexagram",
+      "named.c.medial",
+      "named.c.hourglass"
+    ],
+    "quality": 228735.2375233662,
+    "load": 1754.21
+  },
+  "memoryBefore": {
+    "rss": 452255744,
+    "heapTotal": 179720192,
+    "heapUsed": 87054840,
+    "external": 25758659,
+    "arrayBuffers": 2025219
+  },
+  "memoryAfter": {
+    "rss": 850210816,
+    "heapTotal": 415510528,
+    "heapUsed": 172703936,
+    "external": 28001580,
+    "arrayBuffers": 4273587
+  },
+  "timings": [
+    {
+      "name": "cold-analysisFor",
+      "ms": 24178.7202
+    }
+  ],
+  "rules": [
+    {
+      "id": "core.interstice",
+      "phase": "core",
+      "ms": 3154.2940000000017,
+      "hits": 1541
+    },
+    {
+      "id": "ld.anchor",
+      "phase": "load",
+      "ms": 240.71099999999933,
+      "hits": 930
+    },
+    {
+      "id": "st.starglow",
+      "phase": "structure",
+      "ms": 162.93420000000333,
+      "hits": 1871
+    },
+    {
+      "id": "st.stream",
+      "phase": "structure",
+      "ms": 47.1746000000021,
+      "hits": 2221
+    },
+    {
+      "id": "st.harmony",
+      "phase": "structure",
+      "ms": 44.592500000002474,
+      "hits": 400
+    },
+    {
+      "id": "st.lock",
+      "phase": "structure",
+      "ms": 36.55199999999968,
+      "hits": 0
+    },
+    {
+      "id": "st.incircle",
+      "phase": "structure",
+      "ms": 32.04530000000159,
+      "hits": 429
+    },
+    {
+      "id": "st.chain",
+      "phase": "structure",
+      "ms": 23.685800000002928,
+      "hits": 350
+    },
+    {
+      "id": "st.width",
+      "phase": "structure",
+      "ms": 19.735200000002806,
+      "hits": 0
+    },
+    {
+      "id": "st.coaxis",
+      "phase": "structure",
+      "ms": 14.062299999997776,
+      "hits": 680
+    },
+    {
+      "id": "st.concur",
+      "phase": "structure",
+      "ms": 14.004499999999098,
+      "hits": 680
+    },
+    {
+      "id": "gl.junction",
+      "phase": "global",
+      "ms": 4.367200000000594,
+      "hits": 1
+    },
+    {
+      "id": "core.itri",
+      "phase": "core",
+      "ms": 2.815500000000611,
+      "hits": 640
+    },
+    {
+      "id": "st.chamber",
+      "phase": "structure",
+      "ms": 2.6085999999995693,
+      "hits": 0
+    },
+    {
+      "id": "st.echo",
+      "phase": "structure",
+      "ms": 1.6687999999994645,
+      "hits": 353
+    },
+    {
+      "id": "st.circum",
+      "phase": "structure",
+      "ms": 1.6473999999980151,
+      "hits": 200
+    },
+    {
+      "id": "core.tri",
+      "phase": "core",
+      "ms": 0.8994999999995343,
+      "hits": 40
+    },
+    {
+      "id": "st.growth",
+      "phase": "structure",
+      "ms": 0.41790000000037253,
+      "hits": 0
+    },
+    {
+      "id": "st.petal",
+      "phase": "structure",
+      "ms": 0.3208999999988009,
+      "hits": 0
+    },
+    {
+      "id": "st.vesica",
+      "phase": "structure",
+      "ms": 0.2900000000008731,
+      "hits": 0
+    },
+    {
+      "id": "core.spokes",
+      "phase": "core",
+      "ms": 0.19909999999799766,
+      "hits": 0
+    },
+    {
+      "id": "core.pent",
+      "phase": "core",
+      "ms": 0.1690999999991618,
+      "hits": 0
+    },
+    {
+      "id": "st.pentad",
+      "phase": "structure",
+      "ms": 0.16849999999976717,
+      "hits": 0
+    },
+    {
+      "id": "core.sub",
+      "phase": "core",
+      "ms": 0.16600000000107684,
+      "hits": 0
+    },
+    {
+      "id": "gl.lead",
+      "phase": "global",
+      "ms": 0.16560000000026776,
+      "hits": 1
+    },
+    {
+      "id": "gl.rotation",
+      "phase": "global",
+      "ms": 0.14210000000093714,
+      "hits": 1
+    },
+    {
+      "id": "gl.mirror",
+      "phase": "global",
+      "ms": 0.12700000000040745,
+      "hits": 1
+    },
+    {
+      "id": "gl.concord",
+      "phase": "global",
+      "ms": 0.11079999999856227,
+      "hits": 1
+    },
+    {
+      "id": "st.nest",
+      "phase": "structure",
+      "ms": 0.1077000000004773,
+      "hits": 0
+    },
+    {
+      "id": "st.bindu",
+      "phase": "structure",
+      "ms": 0.07370000000082655,
+      "hits": 0
+    },
+    {
+      "id": "core.square",
+      "phase": "core",
+      "ms": 0.043900000000576256,
+      "hits": 0
+    },
+    {
+      "id": "core.hex",
+      "phase": "core",
+      "ms": 0.029500000000552973,
+      "hits": 0
+    },
+    {
+      "id": "ld.settle",
+      "phase": "load",
+      "ms": 0.023000000001047738,
+      "hits": 0
+    }
+  ],
+  "named": [
+    {
+      "id": "named.c.peak",
+      "ms": 169.4248000000007,
+      "hits": 0
+    },
+    {
+      "id": "named.c.twelve",
+      "ms": 100.46350000000166,
+      "hits": 0
+    },
+    {
+      "id": "named.gauss",
+      "ms": 100.22369999999864,
+      "hits": 0
+    },
+    {
+      "id": "named.c.rhomb",
+      "ms": 92.33039999999892,
+      "hits": 0
+    },
+    {
+      "id": "named.c.ten",
+      "ms": 89.00560000000041,
+      "hits": 0
+    },
+    {
+      "id": "named.c.eight",
+      "ms": 87.47880000000077,
+      "hits": 0
+    },
+    {
+      "id": "named.c.solar",
+      "ms": 87.10620000000199,
+      "hits": 0
+    },
+    {
+      "id": "named.c.web",
+      "ms": 23.025799999999435,
+      "hits": 0
+    },
+    {
+      "id": "named.yantra",
+      "ms": 22.496600000002218,
+      "hits": 18
+    },
+    {
+      "id": "named.hexagram",
+      "ms": 17.10269999999946,
+      "hits": 3
+    },
+    {
+      "id": "named.reuleaux",
+      "ms": 16.55370000000039,
+      "hits": 0
+    },
+    {
+      "id": "named.c.hourglass",
+      "ms": 9.743899999997666,
+      "hits": 2
+    },
+    {
+      "id": "named.golden",
+      "ms": 4.936000000001513,
+      "hits": 0
+    },
+    {
+      "id": "named.c.seven",
+      "ms": 4.850000000002183,
+      "hits": 0
+    },
+    {
+      "id": "named.c.cube",
+      "ms": 4.3994000000020606,
+      "hits": 0
+    },
+    {
+      "id": "named.c.pent5",
+      "ms": 4.383200000000215,
+      "hits": 0
+    },
+    {
+      "id": "named.c.medial",
+      "ms": 4.3518999999978405,
+      "hits": 2
+    },
+    {
+      "id": "named.c.eightfold",
+      "ms": 4.202900000000227,
+      "hits": 0
+    },
+    {
+      "id": "named.c.hive",
+      "ms": 4.201900000000023,
+      "hits": 0
+    },
+    {
+      "id": "named.c.pentacle",
+      "ms": 4.055799999998271,
+      "hits": 0
+    },
+    {
+      "id": "named.c.squared",
+      "ms": 3.4834999999984575,
+      "hits": 0
+    },
+    {
+      "id": "named.c.grid",
+      "ms": 3.3127999999996973,
+      "hits": 0
+    },
+    {
+      "id": "named.c.sun",
+      "ms": 1.1129000000000815,
+      "hits": 0
+    },
+    {
+      "id": "named.c.taiji",
+      "ms": 0.674299999998766,
+      "hits": 0
+    },
+    {
+      "id": "named.c.rings",
+      "ms": 0.20939999999973224,
+      "hits": 0
+    },
+    {
+      "id": "named.c.gemini",
+      "ms": 0.20600000000194996,
+      "hits": 0
+    },
+    {
+      "id": "named.c.beads",
+      "ms": 0.19250000000101863,
+      "hits": 0
+    },
+    {
+      "id": "named.c.six",
+      "ms": 0.19230000000243308,
+      "hits": 0
+    },
+    {
+      "id": "named.seed",
+      "ms": 0.1889999999984866,
+      "hits": 0
+    },
+    {
+      "id": "named.c.cross",
+      "ms": 0.16979999999966822,
+      "hits": 0
+    },
+    {
+      "id": "named.c.triskele",
+      "ms": 0.1396999999997206,
+      "hits": 0
+    },
+    {
+      "id": "named.trefoil",
+      "ms": 0.1363999999994121,
+      "hits": 0
+    },
+    {
+      "id": "named.sequence",
+      "ms": 0.12969999999768334,
+      "hits": 0
+    },
+    {
+      "id": "named.c.astroid",
+      "ms": 0.11089999999967404,
+      "hits": 0
+    },
+    {
+      "id": "named.c.wheel",
+      "ms": 0.10789999999906286,
+      "hits": 0
+    },
+    {
+      "id": "named.flower",
+      "ms": 0.10580000000118162,
+      "hits": 0
+    },
+    {
+      "id": "named.c.trio",
+      "ms": 0.09749999999985448,
+      "hits": 0
+    },
+    {
+      "id": "named.c.eye",
+      "ms": 0.09249999999883585,
+      "hits": 0
+    },
+    {
+      "id": "named.c.mandala",
+      "ms": 0.08700000000317232,
+      "hits": 0
+    },
+    {
+      "id": "named.c.clover",
+      "ms": 0.06979999999748543,
+      "hits": 0
+    },
+    {
+      "id": "named.c.lotus",
+      "ms": 0.06720000000132131,
+      "hits": 0
+    },
+    {
+      "id": "named.c.moon",
+      "ms": 0.05949999999938882,
+      "hits": 0
+    },
+    {
+      "id": "named.c.hexcusp",
+      "ms": 0.04920000000129221,
+      "hits": 0
+    },
+    {
+      "id": "named.c.deltoid",
+      "ms": 0.04790000000139116,
+      "hits": 0
+    },
+    {
+      "id": "named.c.pentcusp",
+      "ms": 0.03240000000005239,
+      "hits": 0
+    }
+  ],
+  "hot": [
+    {
+      "frame": "geometryMatches symmetry-geometry.ts:174",
+      "samples": 2046,
+      "microseconds": 3240691
+    },
+    {
+      "frame": "matches symmetry-geometry.ts:232",
+      "samples": 1866,
+      "microseconds": 2963865
+    },
+    {
+      "frame": " symmetry-geometry.ts:285",
+      "samples": 1685,
+      "microseconds": 2671137
+    },
+    {
+      "frame": "itemMatches :87",
+      "samples": 1378,
+      "microseconds": 2175559
+    },
+    {
+      "frame": "findIntersticesUncached chapter2.ts:88",
+      "samples": 1410,
+      "microseconds": 2163356
+    },
+    {
+      "frame": "radialExtent :319",
+      "samples": 1046,
+      "microseconds": 1663833
+    },
+    {
+      "frame": "(garbage collector) :0",
+      "samples": 706,
+      "microseconds": 1118334
+    },
+    {
+      "frame": "dist :53",
+      "samples": 560,
+      "microseconds": 880466
+    },
+    {
+      "frame": "same :181",
+      "samples": 351,
+      "microseconds": 560375
+    },
+    {
+      "frame": "must :22",
+      "samples": 311,
+      "microseconds": 495741
+    },
+    {
+      "frame": "geom itri.ts:121",
+      "samples": 264,
+      "microseconds": 414789
+    },
+    {
+      "frame": "physical :27",
+      "samples": 241,
+      "microseconds": 385832
+    },
+    {
+      "frame": "findXY chapter2.ts:114",
+      "samples": 239,
+      "microseconds": 369372
+    },
+    {
+      "frame": "covered contour.ts:44",
+      "samples": 232,
+      "microseconds": 368166
+    },
+    {
+      "frame": "cycloidGeom curves.ts:428",
+      "samples": 202,
+      "microseconds": 316679
+    },
+    {
+      "frame": "within chapter2.ts:108",
+      "samples": 191,
+      "microseconds": 298647
+    },
+    {
+      "frame": " curios.ts:32",
+      "samples": 127,
+      "microseconds": 203285
+    },
+    {
+      "frame": "add intersect.ts:140",
+      "samples": 124,
+      "microseconds": 190492
+    },
+    {
+      "frame": "same curves.ts:208",
+      "samples": 117,
+      "microseconds": 186517
+    },
+    {
+      "frame": "polygonFacts facts.ts:16",
+      "samples": 98,
+      "microseconds": 149279
+    },
+    {
+      "frame": "buildFeaturesUncached features.ts:85",
+      "samples": 107,
+      "microseconds": 147945
+    },
+    {
+      "frame": " curios.ts:729",
+      "samples": 89,
+      "microseconds": 138995
+    },
+    {
+      "frame": "len :52",
+      "samples": 76,
+      "microseconds": 121486
+    },
+    {
+      "frame": " :250",
+      "samples": 75,
+      "microseconds": 118116
+    },
+    {
+      "frame": "transform itri.ts:165",
+      "samples": 73,
+      "microseconds": 115951
+    }
+  ]
+}
