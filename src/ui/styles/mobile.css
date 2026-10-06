@@ -120,9 +120,17 @@
 .is-mobile .studio-props { left: 6px; right: 6px; top: 60px; bottom: auto; width: auto; max-height: 46%; overflow: auto; }
 .is-mobile .canvas-hint { top: 64px; width: max-content; max-width: calc(100% - 24px); text-align: center; font-size: 12px; }
 .is-mobile .coord-readout { display: none; }
-.is-mobile .trial-bar { margin: 6px 6px 0; padding: 6px 10px 8px; grid-template-columns: minmax(0, 1fr) auto; }
+.is-mobile .trial-bar { margin: 6px 6px 0; padding: 6px 10px 8px; grid-template-columns: minmax(0, 1fr); }
+.is-mobile .trial-bar .tr-head { grid-column: 1; grid-row: 1; min-width: 0; }
+.is-mobile .trial-bar .tr-name { min-width: 0; overflow-wrap: anywhere; }
+.is-mobile .trial-bar .tr-head > svg, .is-mobile .trial-bar .tr-head > .help { flex: none; }
+.is-mobile .trial-bar .tr-head .btn.icon { flex: none; width: 44px; height: 44px; }
 .is-mobile .trial-bar .tr-rules { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; }
-.is-mobile .trial-bar .tr-score { grid-column: 2; grid-row: 1; gap: 12px; }
+.is-mobile .trial-bar .tr-score { grid-column: 1; grid-row: 3; flex-wrap: wrap; gap: 10px 12px; margin-top: 8px; }
+.is-mobile .trial-bar .tr-num { overflow-wrap: anywhere; }
+.is-mobile .trial-bar .tr-col { min-width: 0; max-width: 100%; }
+.is-mobile .trial-bar .tr-go { min-height: 44px; }
+.is-mobile .trial-bar .tr-issues { grid-row: 4; }
 .is-mobile .an-lines { padding-bottom: calc(10px + var(--safe-b)); }
 
 /* ── Blueprint ── */
@@ -141,6 +149,11 @@
 .is-mobile .lib-acts .btn.sm.icon { width: 32px; height: 32px; }
 .is-mobile .up-row { min-height: 52px; }
 .is-mobile .up-cost { min-width: 76px; height: 36px; }
+/* One scroll surface keeps late-game familiar settings from consuming the upgrade list. */
+.is-mobile .bp-upgrades { overflow-y: auto; overscroll-behavior: contain; }
+.is-mobile .bp-upgrades > .panel-title, .is-mobile .bp-upgrades > .up-buybar { flex: none; }
+.is-mobile .bp-upgrades > .up-list { flex: none; overflow: visible; }
+.is-mobile .bp-upgrades > .up-fams { max-height: none; overflow: visible; }
 .is-mobile .bp-upgrades .panel-title { overflow-x: auto; scrollbar-width: none; }
 .is-mobile .bp-upgrades .panel-title .tab { flex: none; }
 .is-touch .react-flow__handle { width: 14px; height: 14px; }
