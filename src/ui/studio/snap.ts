@@ -123,7 +123,37 @@ export interface SnapOpts {
   prev?: Snap
 }
 
-function pointSnap(p: V2, idx: SnapIndex, radius: number): Snap | undefined {
+/** An arc's bulge can only move along the chord's perpendicular bisector.
+ * Snap on that line, so the subsequent drag projection preserves the target. */
+export function snapArcBulge(p: V2, idx: SnapIndex, o: SnapOpts, a: V2, b: V2): Snap {
+  const chord = sub(b, a), L = len(chord)
+  if (L < 1e-9) return { p, kind: 'free' }
+  const origin = scale(add(a, b), .5), direction = { x: -chord.y / L, y: chord.x / L }
+  const projected = add(origin, scale(direction, dot(sub(p, origin), direction)))
+  const onLine = (q: V2) => Math.abs(dot(sub(q, origin), scale(chord, 1 / L))) < 1e-9
+  const rays: Curve[] = [
+    { t: 'ray', o: origin, d: direction },
+    { t: 'ray', o: origin, d: scale(direction, -1) },
+  ]
+  const constrained: SnapIndex = {
+    centers: idx.centers.filter(onLine), vertices: idx.vertices.filter(onLine),
+    midpoints: idx.midpoints.filter(onLine), curves: [], radii: [], points: [],
+    *intersections(q, radius) {
+      for (const c of idx.curves) {
+        if (distToCurve(q, c) > radius + 1e-9) continue
+        for (const ray of rays) for (const hit of intersect(ray, c, 1e-9))
+          if (dist(q, hit) <= radius) yield hit
+      }
+    },
+  }
+  const best = pointSnap(projected, constrained, o.radius, true) ?? { p: projected, kind: 'free' as const }
+  const prev = o.prev
+  if (prev && onLine(prev.p) && POINT_KINDS.has(prev.kind) && dist(projected, prev.p) <= o.radius * HOLD
+    && (!POINT_KINDS.has(best.kind) || dist(projected, prev.p) <= dist(projected, best.p) + 1e-9)) return prev
+  return best
+}
+
+function pointSnap(p: V2, idx: SnapIndex, radius: number, compareIntersections = false): Snap | undefined {
   let best: Snap | undefined
   let bestD = Infinity
   const consider = (q: V2, kind: SnapKind) => {
@@ -139,7 +169,7 @@ function pointSnap(p: V2, idx: SnapIndex, radius: number): Snap | undefined {
   for (const q of idx.centers) consider(q, 'center')
   for (const q of idx.vertices) consider(q, 'vertex')
   for (const q of idx.midpoints) consider(q, 'mid')
-  if (!best) for (const q of idx.intersections?.(p, radius) ?? idx.points) consider(q, 'intersection')
+  if (!best || compareIntersections) for (const q of idx.intersections?.(p, radius) ?? idx.points) consider(q, 'intersection')
   return best
 }
 

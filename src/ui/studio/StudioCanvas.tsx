@@ -18,7 +18,7 @@ const subTarget = (did: number, selfId?: string) => {
   const list = embeddable(selfId)
   return list.some(d => d.did === did) ? did : list[0]?.did ?? 0
 }
-import { buildAngles, buildSnapIndex, snapMove, snapPoint, type Snap, type SnapIndex } from './snap'
+import { buildAngles, buildSnapIndex, snapArcBulge, snapMove, snapPoint, type Snap, type SnapIndex } from './snap'
 import { useStudio } from './studioStore'
 import { REVEAL_STEP_MS, revealTargets } from './reveal'
 import { useUI } from '../store'
@@ -434,7 +434,10 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     if (cur.kind === 'handle') {
       const s = cur.base.shapes.find(x => x.id === cur.id)
       if (!s) return
-      const to = snapAt(w, { origin: cur.origin, idx: cur.idx, radial: cur.radial, prev: cur.last })
+      const to = s.prim === 'arc' && cur.handle === 'bulge' && st.snap
+        ? snapArcBulge(w, cur.idx, { radius: px(SNAP_PX * tk.current), angles, prev: cur.last },
+          { x: s.p.x1, y: s.p.y1 }, { x: s.p.x2, y: s.p.y2 })
+        : snapAt(w, { origin: cur.origin, idx: cur.idx, radial: cur.radial, prev: cur.last })
       feel(to)
       g.current = { ...cur, last: to }
       setCursor({ world: w, snap: to })
