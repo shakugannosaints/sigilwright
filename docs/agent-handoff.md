@@ -1,5 +1,7 @@
 # 技术交接
 
+- 图谱“尘封”是谜面的工具提示门槛，`CurioInfo.tier` 只用于分组；几何合格即可提前发现，不能拿 `namedToolsReady` 给 `Game.notice` 增加解锁限制。发现、提示和奖励只记一次。拾遗的升级即时奖励与 `applyCurioFloors` 共用升级 `visible` 条件，未开放时仅保留由已发现图案推导出的保底，开放后或重置后应用；涌流／预支仍按首次发现时当前产出／所得计算，零额不补发。存档不新增奖励队列，也不撤销旧档已经获得的等级。黄金数列官方样例最小三角形半径须大于实际精度下限 0.02，不能只用绕过下限的分析测试验证示例。回归见 `tests/named-early-discovery.test.ts`，结论见 [提前发现验收](reviews/2026-10-07/named-early-discovery/README.md)。
+
 - 完整轮廓实体接入探索、阵核和几何消费者，几何身份不再由绘制工具名称决定；生产许可保留现有间隙门槛，完整重合只结算一个轮廓／元素通道。当前全部阵律、36 个绘图拾遗及 9 个具名阵的绘制方式对照见 [几何一致性验收](reviews/2026-10-07/geometry-parity/README.md)，底层接口与缓存约束见本文末段。
 
 - 工坊“相对上次保存”的主百分比按同一当前属性下的本阵每秒产出比较，包含 Decimal 子阵结算与铭文；品质 P 单列，不能替代产出增益。增幅阵分别比较 m 与真实吞吐，不合并为一个收益百分比；元素重分配即使总量相等也保留明细。经济预览在原暖 Worker 中同时返回草稿与保存基准，`economicVersion` 的比较键必须包含已保存文档及其引用闭包（草稿可能已删除这些引用）；计算中隐藏旧百分比，保存后立即清除对比。`metrics.ts` 显式传入 Game，不导入 runtime，以供纯计算与回归复用。回归见 `tests/production-delta.test.ts` 与 `tests/economic-preview-lifecycle.test.ts`，界面入口为 `tests/fixtures/production-delta.html`。

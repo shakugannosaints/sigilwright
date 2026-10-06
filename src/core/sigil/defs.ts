@@ -108,7 +108,8 @@ export interface RuleDef {
 
 /**
  * Reward of a minor named figure ("curio"): constant-size time savings only.
- * - floor: the upgrade gains `now` levels at once and every later run starts at ≥ `lv` levels.
+ * - floor: an available upgrade gains `now` levels at once; its earned `lv` floor
+ *   applies when the upgrade opens and after later resets.
  * - burst: `min` minutes of the resource's current production, granted at once.
  * - cut: a fraction of what the prestige layer would pay if performed now.
  */
@@ -118,7 +119,7 @@ export interface CurioReward {
   cut?: { layer: 'reforge' | 'ascend' | 'unity'; frac: number }
 }
 export interface CurioInfo {
-  /** Chapter (ward tier) the curio belongs to; shown veiled from that tier on. */
+  /** Catalogue chapter grouping; this does not gate geometric discovery. */
   tier: number
   reward: CurioReward
 }

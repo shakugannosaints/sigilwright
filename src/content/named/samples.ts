@@ -62,7 +62,8 @@ const SAMPLES: Record<string, () => SigilDoc> = {
     let d = add(emptyDoc(), 'spiral', { cx: 0, cy: 0, R: Rs, rot, q, w: 1 })
     for (let j = 0; j < 5; j++) {
       const th = (q * P) / 2 - (j * P) / 2, rho = Rs * PHI ** -j
-      d = ngon(d, 'tri', rho * Math.cos(rot + th), rho * Math.sin(rot + th), 0.12 * PHI ** -j)
+      // Keep the smallest member above the live 0.02 precision floor.
+      d = ngon(d, 'tri', rho * Math.cos(rot + th), rho * Math.sin(rot + th), 0.15 * PHI ** -j)
     }
     return d
   },

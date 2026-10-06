@@ -12,6 +12,8 @@
 
 绘制方式对照现已覆盖当前全部 9 个具名阵和 36 个绘图拾遗，以及结构、全局、派生和阵核规则。修正分段、反向、混合绘制下的闭合搜索、交汇、对称、辐条与部分拾遗判定。原有笔画成本和阵核许可保留；更完整的几何识别可能使旧图的品质、收益或图案发现重新计算。完整仓库中的验收报告见 docs/reviews/2026-10-07/geometry-parity/README.md。
 
+提前发现尘封图案继续按真实构图记录。拾遗升级奖励在对应升级开放后应用保底，避免提前激活隐藏升级；一次性产出及重置预支维持首次发现时的结算规则。黄金数列样例已调整到实际精度下限以上。补充验收见 docs/reviews/2026-10-07/named-early-discovery/README.md。
+
 导出源码时使用 `git -c core.autocrlf=false archive` 从当前已提交版本生成，包名记录版本号与短提交号，并另附 SHA-256 校验文件。逐文件核验归档内容与该提交的 Git blob 一致，避免 Windows 换行转换改变交付内容。不包含 .git、node_modules 和 dist。
 
 分享构建脚本 scripts/manus-game-sharing/build.mjs 使用 https://sigilwright.manus.game 生成分享元数据；pnpm build 只生成本地产物，不执行部署。

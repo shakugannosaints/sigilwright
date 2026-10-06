@@ -2271,11 +2271,13 @@ export class Game {
     if (changed) this.invalidate('stats')
     return changed
   }
-  /** Pays a curio reward at discovery time. */
+  /** Pays current rewards once; an unopened upgrade keeps only its earned floor. */
   grantCurio(r: import('../sigil/defs').CurioReward): void {
     if (r.floor) {
       const u = R.upgrades.get(r.floor.up)
-      if (u) {
+      // Discovery does not open the upgrade. Its earned floor is already
+      // stored by the named figure and applies when the upgrade is visible.
+      if (u?.visible(this.state)) {
         const cur = this.state.upgrades[u.id] ?? 0
         let lv = Math.max(cur + (r.floor.now ?? 0), r.floor.lv)
         if (u.max !== undefined) lv = Math.min(u.max, lv)
