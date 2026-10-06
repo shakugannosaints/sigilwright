@@ -1,5 +1,7 @@
 # 技术交接
 
+- 第六章研究页工程统计与 `activeGoal`／队列清理只用 `goalComplete` 读取已获权益，禁止为判断完成而调用包含作品几何与筹资预测的 `goalStatus`。工程与队列折叠时不挂载内部内容；作品工程的研究页只显示材料和完成状态，实际作品匹配仍在图录或展开队列时校验。`albumCheck` 对已保存图使用 `analysisFor` 的修订／上下文／子阵依赖缓存，不缓存支付能力、作品冲突或认可结果。回归见 `tests/research-performance.test.tsx` 和 `tests/fixtures/research-performance.html`。
+
 - 存档与阵图／文件夹分享支持 TXT 文件下载与文件选择加载，仍保存原始 `SW1.`／`SWDP1.` 文本。文件导入复用粘贴入口的校验与提交：存档保留替换确认和持久化流程，旧 `SWD1.` 子阵码保留显式确认；关闭弹窗后忽略尚未完成的文件读取。浏览器回归入口为 `tests/fixtures/text-file-transfer.html`，须用独立测试源，显式存档操作会写入该源的浏览器存储。
 
 - 手机升级抽屉由 `.bp-upgrades` 整体滚动，升级列表、购买栏和使魔区保持内容高度；不要恢复使魔区固定占高、升级列表独立滚动的组合，后期使魔会把升级挤空。手机试炼标题、规则和成绩分别占一行，关闭按钮保留 44×44 触控区域；回归入口为 `tests/fixtures/mobile-upgrades-trial.html`，使用内存状态，不写玩家存档。

@@ -62,6 +62,7 @@ const goalDesign = (g: Game, id: string, slot: number, stage: number) => id || g
 }) || ''
 
 GOAL_HANDLERS.set('album', {
+  complete: (g, goal) => goal.kind === 'album' && !!g.state.flags[`album.${goal.slot}.${goal.stage}`],
   status(g, goal) {
     if (goal.kind !== 'album') return { complete: false, ready: false, cost: {} }
     const complete = !!g.state.flags[`album.${goal.slot}.${goal.stage}`]
@@ -188,7 +189,8 @@ export function albumCommission(g: Game, slot: number, stage = 3): Record<string
 export function albumCheck(g: Game, did: string, requestedSlot?: number, requestedStage?: number): AlbumCheck | null {
   const d = g.state.designs[did]
   if (!d) return null
-  const a = g.analyzeDoc(d.doc, did)
+  const a = g.analysisFor(did)
+  if (!a) return null
   const P = designP(a)
   const sig = albumSignature(a)
   const slot = requestedSlot ?? g.state.album.find(e => e.did === did && e.slot !== undefined)?.slot ??

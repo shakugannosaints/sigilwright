@@ -1,6 +1,6 @@
 import { R, defineFamiliar } from '../../core/registry'
 import { Game } from '../../core/economy/game'
-import { goalStatus, type ProgressGoal } from '../../core/economy/goals'
+import { goalComplete, goalStatus, type ProgressGoal } from '../../core/economy/goals'
 import type { StageProjectDef } from '../../core/economy/types'
 
 const research = (id: string): ProgressGoal => ({ kind: 'research', id })
@@ -56,7 +56,7 @@ for (let slot = 0; slot < 7; slot++) {
 
 export function projectProgress(g: Game, p: StageProjectDef): { fraction: number; complete: boolean } {
   if (g.state.flags[`legacy.project.${p.id}`]) return { fraction: 1, complete: true }
-  const values = p.goals.map(goal => goal.kind === 'research' ? Math.min(1, g.researchLevel(goal.id) / (R.research.get(goal.id)?.levels ?? 1)) : Number(goalStatus(g, goal).complete))
+  const values = p.goals.map(goal => goal.kind === 'research' ? Math.min(1, g.researchLevel(goal.id) / (R.research.get(goal.id)?.levels ?? 1)) : Number(goalComplete(g, goal)))
   const fraction = values.reduce((a, b) => a + b, 0) / values.length
   return { fraction, complete: values.every(v => v === 1) }
 }

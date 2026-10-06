@@ -13,7 +13,7 @@ import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/
 import Dec from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
 import { curveCost, sumCosts, affordableCount } from './cost'
-import { actGoal, goalStatus, type ProgressGoal } from './goals'
+import { actGoal, goalComplete, goalStatus, type ProgressGoal } from './goals'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
@@ -2284,7 +2284,7 @@ export class Game {
   static readyGoalChecks: ((g: Game) => boolean)[] = []
 
   activeGoal(): ProgressGoal | undefined {
-    return this.state.automation.queue.find(goal => !goalStatus(this, goal).complete)
+    return this.state.automation.queue.find(goal => !goalComplete(this, goal))
   }
 
   saveSupplyPlan(currency: string, name: string, blueprint = this.state.blueprint, ley = this.state.ley): boolean {
@@ -2421,7 +2421,7 @@ export class Game {
       const goal = this.activeGoal()
       if (!goal || !actGoal(this, goal)) break
     }
-    this.state.automation.queue = this.state.automation.queue.filter(g => !goalStatus(this, g).complete)
+    this.state.automation.queue = this.state.automation.queue.filter(g => !goalComplete(this, g))
   }
 
   checkUnlocks(): void {

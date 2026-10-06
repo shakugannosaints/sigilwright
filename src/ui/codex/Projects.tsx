@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { R } from '../../core/registry'
-import { goalStatus } from '../../core/economy/goals'
+import { goalComplete, goalStatus } from '../../core/economy/goals'
 import type { ProgressGoal } from '../../core/economy/goals'
 import { projectProgress } from '../../content/economy/projects'
+import { albumCommission } from '../../content/economy/chapter6'
 import { createSubarraySample, subarrayReferences, type SubarraySample } from '../../content/economy/subarray-samples'
 import { fmt, fmtDuration } from '../../core/math/format'
 import { t } from '../../i18n'
@@ -18,19 +19,28 @@ const goalName = (goal: ProgressGoal) => goal.kind === 'research' ? t(R.research
 
 export function GoalQueue() {
   useGameChange(); useTicker(4)
+  const [open, setOpen] = useState(false)
+  if (!game.hasGrant('automation.queue')) return null
+  const next = game.activeGoal()
+  return <details className="project-queue" onToggle={e => setOpen(e.currentTarget.open)}>
+    <summary>目标队列 · {game.state.automation.queue.length} 项{next && ` · 下一项：${goalName(next)}`}</summary>
+    {open && <GoalQueueContents />}
+  </details>
+}
+
+function GoalQueueContents() {
+  useGameChange(); useTicker(4)
   const [currency,setCurrency]=useState('insight')
   const [source, setSource] = useState(''), [design, setDesign] = useState(''), [notice, setNotice] = useState('')
   const summaries = useLibrarySummaries(game)
   if (!game.hasGrant('automation.queue')) return null
   const queue = game.state.automation.queue
-  const next = game.activeGoal()
-  const nextName = next && goalName(next)
   const sources = game.state.blueprint.nodes.filter(n => n.type === 'sigil' && summaries.cache.get(n.design ?? '')?.kind === 'generator')
   const generators = game.state.designOrder.filter(id => summaries.cache.get(id)?.kind === 'generator')
   const move = (i: number) => {
     const copy = [...queue]; [copy[i - 1], copy[i]] = [copy[i], copy[i - 1]]; game.setAutomation({ queue: copy })
   }
-  return <details className="project-queue"><summary>目标队列 · {queue.length} 项{nextName && ` · 下一项：${nextName}`}</summary>
+  return <>
     <div className="supply-controls">
       <label><input type="checkbox" checked={game.state.automation.supply} onChange={e=>game.setAutomation({supply:e.target.checked,supplyCurrency:''})} /> 供给方案自动切换</label>
       <select className="field" aria-label="供给调度方式" value={game.state.automation.supplyMode} onChange={e => game.setAutomation({ supplyMode: e.target.value as 'goal' | 'weights', supplyCurrency: '' })}>
@@ -77,12 +87,13 @@ export function GoalQueue() {
         <button className="btn small" aria-label={`移除 ${name}`} onClick={() => game.setAutomation({ queue: queue.filter((_, j) => j !== i) })}>×</button>
       </div>
     })}
-  </details>
+  </>
 }
 
 export function Projects({ onPick }: { onPick: (id: string) => void }) {
   useTicker(4); useGameChange()
   const [selected, setSelected] = useState<number>()
+  const [expanded, setExpanded] = useState(false)
   const chapter = selected ?? game.state.ward
   const rows = R.projects.all().filter(p => p.chapter === chapter)
   const done = rows.filter(p => projectProgress(game, p).complete).length
@@ -91,8 +102,9 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
     && (goal.kind !== 'album' || priority.kind === 'album' && goal.slot === priority.slot)
   const prioritized = rows.find(p => !projectProgress(game, p).complete && p.goals.some(matchesPriority))
   const active = prioritized ?? rows.find(p => !projectProgress(game, p).complete)
-  const next = (prioritized && active?.goals.find(matchesPriority)) ?? active?.goals.find(goal => !goalStatus(game, goal).complete)
-  const status = next && goalStatus(game, next)
+  const next = (prioritized && active?.goals.find(matchesPriority)) ?? active?.goals.find(goal => !goalComplete(game, goal))
+  // Research plans show earned reviews and materials; certify drawings on the album page.
+  const status = next && next.kind !== 'album' ? goalStatus(game, next) : undefined
   const investmentName = next?.kind === 'research' ? t(R.research.get(next.id)?.nameKey ?? next.id)
     : next?.kind === 'upgrade' ? t(R.upgrades.get(next.id)?.nameKey ?? next.id) : undefined
   return <>
@@ -104,30 +116,32 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
         : status.missing.length ? `待供给：${status.missing.map(id => t(R.resources.must(id).nameKey)).join('、')}`
           : Number.isFinite(status.seconds) ? `按当前供给约 ${fmtDuration(status.seconds * 1000)}` : `按当前供给约 ${fmt(status.eta.div(3600))} 小时`}</span>}
       {next?.kind === 'research' && <button className="btn small" onClick={() => onPick(next.id)}>查看目标与资金</button>}
+      {next?.kind === 'album' && <span className="dim"> · 在图录中提交符合课题的作品</span>}
       {status?.ready && status.seconds > 3600 && <p className="dim">可先发展星尘与冕晶投资，或调整内核和放大回路。此估计按现有供给计算，后续成长会缩短筹资时间。</p>}
     </div>}
     {game.hasResearch('r.sub') && <SubarrayWorkbench />}
-    <details className="stage-projects">
+    <details className="stage-projects" onToggle={e => setExpanded(e.currentTarget.open)}>
     <summary>阶段工程 · {done}/{rows.length}{active && ` · ${active.title}`}</summary>
+    {expanded && <>
     <select className="field" aria-label="工程章节" value={chapter} onChange={e => setSelected(Number(e.target.value))}>
       {Array.from({ length: game.state.ward }, (_, i) => <option value={i + 1} key={i}>第 {i + 1} 章</option>)}
     </select>
     <div className="project-cards">
       {rows.map(p => {
-        const status = projectProgress(game, p), next = p.goals.find(g => !goalStatus(game, g).complete)
-        const s = next && goalStatus(game, next)
+        const status = projectProgress(game, p), next = p.goals.find(g => !goalComplete(game, g))
+        const cost = next?.kind === 'album' ? albumCommission(game, next.slot, next.stage) : next ? goalStatus(game, next).cost : {}
         return <article key={p.id} className={`project-card ${status.complete ? 'complete' : ''}`}>
           <div><strong>{p.title}</strong><span className="mono">{Math.round(status.fraction * 100)}%</span></div>
           <progress max={1} value={status.fraction} /><p className="dim">{p.description}</p>
-          {next && <div className="project-cost">{Object.entries(s!.cost).map(([id, n]) => <span key={id}>{t(R.resources.must(id).nameKey)} {fmt(game.state.res[id])}/{fmt(n)}</span>)}</div>}
+          {next && <div className="project-cost">{Object.entries(cost).map(([id, n]) => <span key={id}>{t(R.resources.must(id).nameKey)} {fmt(game.state.res[id])}/{fmt(n)}</span>)}</div>}
           <div className="project-actions">
             {p.goals.some(g => R.research.has(g.id)) && <button className="btn small" onClick={() => onPick(p.goals.find(g => R.research.has(g.id))!.id)}>查看研究</button>}
-            {!status.complete && game.hasGrant('automation.queue') && <button className="btn small" onClick={() => p.goals.forEach(goal => { if (!goalStatus(game, goal).complete) game.enqueueGoal(goal) })}>加入队列</button>}
+            {!status.complete && game.hasGrant('automation.queue') && <button className="btn small" onClick={() => p.goals.forEach(goal => { if (!goalComplete(game, goal)) game.enqueueGoal(goal) })}>加入队列</button>}
             {!status.complete && !next && <span className="dim">研修完成，可在图录中认可作品。</span>}
           </div>
         </article>
       })}
-    </div><GoalQueue />
+    </div><GoalQueue /></>}
     </details>
   </>
 }

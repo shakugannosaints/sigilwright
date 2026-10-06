@@ -10,11 +10,25 @@ export interface GoalStatus {
   seconds: number; eta: Decimal; missing: string[]
 }
 export interface GoalHandler {
+  complete?(g: Game, goal: ProgressGoal): boolean
   status(g: Game, goal: ProgressGoal): Omit<GoalStatus, 'seconds' | 'eta' | 'missing'>
   act(g: Game, goal: ProgressGoal): boolean
 }
 /** Content supplies its own settlement API; core does not import chapter modules. */
 export const GOAL_HANDLERS = new Map<string, GoalHandler>()
+
+/** Earned progress only: no candidate solving, production or funding forecast. */
+export function goalComplete(g: Game, goal: ProgressGoal): boolean {
+  if (goal.kind === 'research') {
+    const r = R.research.get(goal.id)
+    return !!r && (r.retired === true || g.researchLevel(goal.id) >= Math.min(goal.level ?? r.levels ?? 1, r.levels ?? 1))
+  }
+  if (goal.kind === 'upgrade') return R.upgrades.has(goal.id) && (g.state.upgrades[goal.id] ?? 0) >= (goal.level ?? 1)
+  if (goal.kind === 'star') return g.state.stars.includes(goal.id)
+  if (goal.kind === 'milestone') return !!g.state.flags[goal.id]
+  const handler = GOAL_HANDLERS.get(goal.kind)
+  return handler?.complete?.(g, goal) ?? handler?.status(g, goal).complete ?? false
+}
 
 export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
   let complete = false, ready = false, cost: Record<string, Decimal> = {}
