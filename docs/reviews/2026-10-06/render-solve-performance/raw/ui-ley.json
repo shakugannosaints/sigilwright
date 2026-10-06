@@ -1,0 +1,472 @@
+{
+  "mode": "ley",
+  "head": "3bfb4f86b42c3cd5be5ab07546f96eaff8fcb113",
+  "runtime": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "rows": [
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.6949000000000751,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.12810000000001764,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.07999999999992724,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.05480000000000018,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.053200000000060754,
+      "counts": {},
+      "lines": 10,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 1.529299999999921,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.6123000000000047,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.48070000000006985,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.44820000000004256,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 0.4456000000000131,
+      "counts": {},
+      "lines": 10,
+      "pointSamples": 100,
+      "crossNodes": 42,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.15200000000004366,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.10440000000005512,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.058400000000006,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.07159999999998945,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.0747000000000071,
+      "counts": {},
+      "lines": 30,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 6.0482999999999265,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 2.171600000000012,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 2.102999999999952,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 2.1398000000000366,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 3.860900000000015,
+      "counts": {},
+      "lines": 30,
+      "pointSamples": 100,
+      "crossNodes": 377,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.14010000000007494,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.11570000000006075,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.12779999999997926,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.18880000000001473,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.12560000000007676,
+      "counts": {},
+      "lines": 100,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 31.40719999999999,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 24.66229999999996,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 25.026599999999917,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 24.30690000000004,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 24.266599999999926,
+      "counts": {},
+      "lines": 100,
+      "pointSamples": 100,
+      "crossNodes": 4304,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.27289999999993597,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.327199999999948,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.18309999999996762,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.15489999999999782,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.14979999999991378,
+      "counts": {},
+      "lines": 300,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 219.96720000000005,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 217.8044,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 219.95440000000008,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 218.85840000000007,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 219.69809999999984,
+      "counts": {},
+      "lines": 300,
+      "pointSamples": 100,
+      "crossNodes": 38966,
+      "trial": 5
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.3605000000002292,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 1
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.23829999999998108,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 2
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.22149999999965075,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 3
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.21980000000030486,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 4
+    },
+    {
+      "label": "pure-ley-analyze",
+      "ms": 0.22060000000010405,
+      "counts": {},
+      "lines": 600,
+      "maxLines": 10,
+      "points": 10,
+      "trial": 5
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 896.703,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "trial": 1
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 906.9605000000001,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "trial": 2
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 921.6059,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "trial": 3
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 924.7981,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "trial": 4
+    },
+    {
+      "label": "snap-100-pointer-samples",
+      "ms": 978.0258000000003,
+      "counts": {},
+      "lines": 600,
+      "pointSamples": 100,
+      "crossNodes": 155692,
+      "trial": 5
+    }
+  ],
+  "sourceSHA256": {
+    "src/ui/guide/Guide.tsx": "8bc914022a0e5a24fde692d789bc957dd2206aaf0c501c3f9cdd56d6ea51a72e",
+    "src/ui/shell/TopBar.tsx": "b3d05d7a5c6ea8b21970d2b2b04742d3204e7800e04475ba87da86e37796a1b0",
+    "src/ui/codex/Codex.tsx": "fd88e647a489654620318d523a7ba6849b0d8f4781d8a52f52f5c7388ddb0291",
+    "src/ui/codex/Projects.tsx": "8e4798a88faebfb886bf6b7d9ac12a3dff2f792c29a51c1d22b14e57e6f754db",
+    "src/ui/ley/LeyMap.tsx": "3b271e2d16bfd3f61939f4f3f345a6919129218805ebc42494f4c7be3baa7a97",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/content/economy/chapter6.ts": "099448f7bb4a4a0da3a2bc6821da7b9cc0c0fc82bf363882474d3d8a8566006a",
+    "src/core/economy/game.ts": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550"
+  }
+}

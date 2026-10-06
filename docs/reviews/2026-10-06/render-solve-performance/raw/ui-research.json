@@ -1,0 +1,302 @@
+{
+  "mode": "research",
+  "head": "3bfb4f86b42c3cd5be5ab07546f96eaff8fcb113",
+  "runtime": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "rows": [
+    {
+      "label": "album-one-warm",
+      "ms": 1.2800999999999476,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 156
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.3932999999999538,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 156
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.32580000000007203,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 156
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 5.266799999999989,
+      "counts": {
+        "analysisFor": 12,
+        "primitiveGeom": 1872,
+        "goalFunding": 1
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 5.4483000000000175,
+      "counts": {
+        "analysisFor": 12,
+        "primitiveGeom": 1872,
+        "goalFunding": 1
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 2.4266999999999825,
+      "counts": {
+        "analysisFor": 12,
+        "primitiveGeom": 1872,
+        "goalFunding": 1
+      },
+      "n": 12,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.8009999999999309,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 396
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.5712999999999511,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 396
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.5819000000000187,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 396
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 18.656499999999937,
+      "counts": {
+        "analysisFor": 32,
+        "primitiveGeom": 12672,
+        "goalFunding": 1
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 19.095000000000027,
+      "counts": {
+        "analysisFor": 32,
+        "primitiveGeom": 12672,
+        "goalFunding": 1
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 16.422699999999963,
+      "counts": {
+        "analysisFor": 32,
+        "primitiveGeom": 12672,
+        "goalFunding": 1
+      },
+      "n": 32,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 1.6479999999999109,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 780
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 2.0919999999999845,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 780
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 0.9247000000000298,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 780
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 56.82549999999992,
+      "counts": {
+        "analysisFor": 64,
+        "primitiveGeom": 49920,
+        "goalFunding": 1
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 56.775800000000004,
+      "counts": {
+        "analysisFor": 64,
+        "primitiveGeom": 49920,
+        "goalFunding": 1
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 55.65019999999993,
+      "counts": {
+        "analysisFor": 64,
+        "primitiveGeom": 49920,
+        "goalFunding": 1
+      },
+      "n": 64,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 2.022699999999986,
+      "counts": {
+        "analysisFor": 1,
+        "analysisMiss": 1,
+        "primitiveGeom": 1548
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 1.7674999999999272,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 1548
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-one-warm",
+      "ms": 1.7166999999999462,
+      "counts": {
+        "analysisFor": 1,
+        "primitiveGeom": 1548
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 3
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 242.94320000000016,
+      "counts": {
+        "analysisFor": 128,
+        "primitiveGeom": 198144,
+        "analysisMiss": 127,
+        "goalFunding": 1
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 1
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 232.85899999999992,
+      "counts": {
+        "analysisFor": 128,
+        "analysisMiss": 128,
+        "primitiveGeom": 198144,
+        "goalFunding": 1
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 2
+    },
+    {
+      "label": "album-goal-all-candidates",
+      "ms": 230.52290000000016,
+      "counts": {
+        "analysisFor": 128,
+        "analysisMiss": 128,
+        "primitiveGeom": 198144,
+        "goalFunding": 1
+      },
+      "n": 128,
+      "pieces": 12,
+      "trial": 3
+    }
+  ],
+  "sourceSHA256": {
+    "src/ui/guide/Guide.tsx": "8bc914022a0e5a24fde692d789bc957dd2206aaf0c501c3f9cdd56d6ea51a72e",
+    "src/ui/shell/TopBar.tsx": "b3d05d7a5c6ea8b21970d2b2b04742d3204e7800e04475ba87da86e37796a1b0",
+    "src/ui/codex/Codex.tsx": "fd88e647a489654620318d523a7ba6849b0d8f4781d8a52f52f5c7388ddb0291",
+    "src/ui/codex/Projects.tsx": "8e4798a88faebfb886bf6b7d9ac12a3dff2f792c29a51c1d22b14e57e6f754db",
+    "src/ui/ley/LeyMap.tsx": "3b271e2d16bfd3f61939f4f3f345a6919129218805ebc42494f4c7be3baa7a97",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/content/economy/chapter6.ts": "099448f7bb4a4a0da3a2bc6821da7b9cc0c0fc82bf363882474d3d8a8566006a",
+    "src/core/economy/game.ts": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be",
+    "src/core/economy/pin.ts": "4c8c26c8d91c785cf4a2ee088b6d23d1c99e2fc981b12b8ae67b1015332a1550"
+  }
+}
