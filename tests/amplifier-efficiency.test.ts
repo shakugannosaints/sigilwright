@@ -9,6 +9,7 @@ import { R } from '../src/core/registry'
 import { fireStack, circleAmp, independentProduction } from '../tools/audits/manual-economy-model'
 import { calculationText } from '../src/ui/kit/calculations'
 import { BAL } from '../src/content/economy/balance'
+import { SCHEMA } from '../src/core/economy/state'
 
 const fire = (n: number | string): Flow => ({ ...zeroFlow(), fire: new Decimal(n) })
 const layer = (f: Flow, depth: number) => layeredFlow(new Map([[depth, f]]))
@@ -78,7 +79,7 @@ describe('permanent, finite circuit efficiency investments', () => {
     const g = new Game(); g.state.schema = 10; g.state.economyVersion = 8
     g.state.research.push('r.amplifier', 'r.amp.6'); g.invalidate()
     const loaded = new Game(deserialize(serialize(g.state)))
-    expect(loaded.state.schema).toBe(11)
+    expect(loaded.state.schema).toBe(SCHEMA)
     expect(loaded.stats.get('amp.fullDepth')).toBe(6)
     let f = fire(1)
     for (let i = 0; i < 6; i++) f = amplifyFlow(f, 6, full, { efficiency: loaded.stats.get('amp.efficiency'), fullDepth: loaded.stats.get('amp.fullDepth') }).flow

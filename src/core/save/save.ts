@@ -52,6 +52,21 @@ export function serialize(s: GameState): string {
 
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
+  11: j => {
+    const research = [...(j.research as string[] ?? [])], levels = { ...(j.researchLv as Record<string, number> ?? {}) }
+    const rules = { ...initialRuleStates(), ...(j.rules as GameState['rules'] ?? {}) }
+    const ward = Number(j.ward ?? 1)
+    // v7-v9 awarded the remaining deepening effect on mastery. Convert only
+    // earned rewards to completed research; no charge or second bonus applies.
+    for (const r of R.research.all()) if (r.branch === 'deepen' && (r.tier ?? 1) >= 2 && (r.tier ?? 1) <= ward) {
+      const mastered = r.gateRule ? rules[r.gateRule] === 'mastered' : r.requires.every(id => research.includes(id))
+      if (!mastered) continue
+      if (!research.includes(r.id)) research.push(r.id)
+      levels[r.id] = Math.max(levels[r.id] ?? 0, r.levels ?? 1)
+    }
+    return { ...j, research, researchLv: levels,
+      researchHistory: [...new Set([...(j.researchHistory as string[] ?? []), ...research])], economyVersion: 10 }
+  },
   10: j => {
     const flags = { ...(j.flags as Record<string, number> ?? {}) }
     const research = j.research as string[] ?? []

@@ -1,0 +1,2120 @@
+{
+  "method": "Frozen static comparison; no ticks, grants, purchases or simulation. Shared geometry uses the same working-source snapshot; only four restoration files differ from ca129d4.",
+  "baselineCommit": "ca129d4",
+  "sourceDigest": {
+    "before": "cca1b97630b220e7e4634a89d492859421e1d081d5ed824908fb69ec4bce1760",
+    "after": "129c2bc44b923ca69e6eec132ebcdae3d0ace003aeb84a958a3abce9ca81f100"
+  },
+  "changedSourceHashes": {
+    "content/economy/sub-progression.ts": {
+      "before": "f1d17239604beaa11c4241aa29d80df77586b30244154ee0e31eeaeeb5cd22b0",
+      "after": "3ff7ab901314f31f3fd63a060b855d59c83d078511130fa849d81663152b9f42"
+    },
+    "core/economy/game.ts": {
+      "before": "6f88833827d6e8f8873f11122946402c45969bf740f81096fd2f0cd3e61c7c63",
+      "after": "86761636783277c539d343f4eb801901708b0c423df5b7a71a42e6761ba0b4be"
+    },
+    "core/economy/state.ts": {
+      "before": "9ef084e63023521a87366bfe24e23bd1c29c27bccb80a59ad9bee99c6a2a6308",
+      "after": "24711882ef5b6ad0d53b484fa9de2d3fe7d91ffb94f487002d56a4337f9239de"
+    },
+    "core/save/save.ts": {
+      "before": "65b0877af875f100f333b5e42a901ae27dba9030a80f3a1b451daa22f25ed3fc",
+      "after": "b45036d6b1ef92bf9fcd60ecd3c01d87ddb8c62bfe1670b43eb2cdc30f996d22"
+    }
+  },
+  "checksPassed": 18,
+  "rows": [
+    {
+      "name": "ordinary/just-sub",
+      "inputSha256": "17a2b3f269dbe71f1844f2b47d13c93e9a6fdf1532e5441b4cd576a11316bd41",
+      "chapter": 3,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "996584215871525.9",
+          "after": "996584215871525.9",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d76": {
+          "before": 13301.215534242216,
+          "after": 13301.215534242216,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 692.8847999999999,
+          "after": 692.8847999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "ordinary/chapter3-end",
+      "inputSha256": "a4af7250a814cfd6ea3f8b12e36097bfd58a7b16ec1de8e04985b8a115a8cab4",
+      "chapter": 3,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "5.144041051789011e19",
+          "after": "5.144041051789011e19",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d86": {
+          "before": 1114.1747733984805,
+          "after": 1114.1747733984805,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 1044.9071999999999,
+          "after": 1044.9071999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "ordinary/ward5",
+      "inputSha256": "4d6a56172222eebd9aef40f7d5f0c59123d1ac2740bd310f1d9e0020a250fd94",
+      "chapter": 5,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "7.282750506608945e30",
+          "after": "7.282750506608945e30",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d125": {
+          "before": 1996.8237657950506,
+          "after": 1996.8237657950506,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 1601.0639999999999,
+          "after": 1601.0639999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "ordinary/ward6",
+      "inputSha256": "f7eee7bbaf1ad5857669c504ab37260df1619060eafd4b7ff707ac3a6ed5149c",
+      "chapter": 6,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth",
+        "r.d.ley.line",
+        "r.d.ley.cross",
+        "r.d.ley.ratio",
+        "r.d.coaxis"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "5.8352704347219895e46",
+          "after": "5.8352704347219895e46",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d151": {
+          "before": 2565.331151617373,
+          "after": 2565.331151617373,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 2431.8864,
+          "after": 2431.8864,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "ordinary/work6",
+      "inputSha256": "6a9ff1bacdac62c4b1ce73fcfdc30f1cd9e12051da3ec6d27cab1ee89ffa8c1b",
+      "chapter": 6,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth",
+        "r.d.ley.line",
+        "r.d.ley.cross",
+        "r.d.ley.ratio",
+        "r.d.concur",
+        "r.d.coaxis"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "9.665012792068604e67",
+          "after": "9.665012792068604e67",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d253": {
+          "before": 2565.331151617373,
+          "after": 2565.331151617373,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 2968.4592,
+          "after": 2968.4592,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "skilled/just-sub",
+      "inputSha256": "bbc9460296e99e0427ce9a52aa19cd6e07954cc868769812ea0deb523369b380",
+      "chapter": 3,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "2471152556606000",
+          "after": "2471152556606000",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d76": {
+          "before": 5502.399612843697,
+          "after": 5502.399612843697,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 692.8847999999999,
+          "after": 692.8847999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "skilled/chapter3-end",
+      "inputSha256": "c3e722ae5b52d5fd98204d5f0a038414fde22714268f126a3ab7947676d3155e",
+      "chapter": 3,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "1.6651131157685004e20",
+          "after": "1.6651131157685004e20",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d86": {
+          "before": 143.3760635786723,
+          "after": 143.3760635786723,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 1044.9071999999999,
+          "after": 1044.9071999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "skilled/ward5",
+      "inputSha256": "b51ec30c7864da414b4b1a059793afb15ce467de5ad66780f20568e6b6496a19",
+      "chapter": 5,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "4.136547117480132e31",
+          "after": "4.136547117480132e31",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d127": {
+          "before": 258.22856775838494,
+          "after": 258.22856775838494,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 1601.0639999999999,
+          "after": 1601.0639999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "skilled/ward6",
+      "inputSha256": "5304ac4bd3589fcb7e73a19c4b0328b4dd6e0187269745dc41e788e5a409630d",
+      "chapter": 6,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth",
+        "r.d.ley.line",
+        "r.d.ley.cross",
+        "r.d.ley.ratio",
+        "r.d.coaxis"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "1.42431644443153e49",
+          "after": "1.42431644443153e49",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d161": {
+          "before": 595.7629200517121,
+          "after": 595.7629200517121,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 2431.8864,
+          "after": 2431.8864,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "skilled/work6",
+      "inputSha256": "b1107f8d3408960a14aa6f4c97ba4489f1af5a097dd8d2e3800abfbdd5bfa046",
+      "chapter": 6,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth",
+        "r.d.ley.line",
+        "r.d.ley.cross",
+        "r.d.ley.ratio",
+        "r.d.concur",
+        "r.d.coaxis"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "9.21545832313312e71",
+          "after": "9.21545832313312e71",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d283": {
+          "before": 887.6649457474424,
+          "after": 887.6649457474424,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 2968.4592,
+          "after": 2968.4592,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "dense/just-sub",
+      "inputSha256": "728a32eba52008a345e8a9effab14c7d9d62d3cad80e47e0d96237f8b121fc1f",
+      "chapter": 3,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "1.18100287769519e16",
+          "after": "1.18100287769519e16",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d76": {
+          "before": 1167.155429547883,
+          "after": 1167.155429547883,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 692.8847999999999,
+          "after": 692.8847999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "dense/chapter3-end",
+      "inputSha256": "6029eb47e6d2bfb7b76263a015daecc998be558b225a454042ba0364eb880ae4",
+      "chapter": 3,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "1.2262191004773715e21",
+          "after": "1.2262191004773715e21",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d86": {
+          "before": 2.064440770074458,
+          "after": 2.064440770074458,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 1044.9071999999999,
+          "after": 1044.9071999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "dense/ward5",
+      "inputSha256": "7e044f168c371d2fc322ad580f25e9413a60d5a3a6b792474b63abcea9dda224",
+      "chapter": 5,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "7.95718319647178e32",
+          "after": "7.95718319647178e32",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d127": {
+          "before": 3.7182105667277354,
+          "after": 3.7182105667277354,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 1601.0639999999999,
+          "after": 1601.0639999999999,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "dense/ward6",
+      "inputSha256": "2552e4567ccc71c023f2b8f54e2c35a07b49cc0d5f631b23cd43effbaee71bf3",
+      "chapter": 6,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth",
+        "r.d.ley.line",
+        "r.d.ley.cross",
+        "r.d.ley.ratio",
+        "r.d.coaxis"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "1.741821604175386e53",
+          "after": "1.741821604175386e53",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d161": {
+          "before": 8.57833819019398,
+          "after": 8.57833819019398,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 2431.8864,
+          "after": 2431.8864,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "dense/work6",
+      "inputSha256": "5adf66571a75915ecacbfb4db41d8e98b74d127204785afc63a49384da70e241",
+      "chapter": 6,
+      "completedResearch": [
+        "r.d.interstice",
+        "r.d.chamber",
+        "r.d.chain",
+        "r.d.concord",
+        "r.d.confluence",
+        "r.d.pent",
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.nest",
+        "r.d.sub",
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth",
+        "r.d.ley.line",
+        "r.d.ley.cross",
+        "r.d.ley.ratio",
+        "r.d.concur",
+        "r.d.coaxis"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "1.4956289037709851e78",
+          "after": "1.4956289037709851e78",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d283": {
+          "before": 12.781409933234524,
+          "after": 12.781409933234524,
+          "relativeError": 0
+        },
+        "d71": {
+          "before": 2968.4592,
+          "after": 2968.4592,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "ordinary/chapter2",
+      "inputSha256": "c828cb6315f4195fb3feb0b346fc985453c5f7a205aaae7a808fa9d7aa00f88a",
+      "chapter": 2,
+      "completedResearch": [],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "21555435699140.863",
+          "after": "21555435699140.863",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "275523152445.87964",
+          "after": "275523152445.87964",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "236304277717.823",
+          "after": "236304277717.823",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d46": {
+          "before": 445.1235555321698,
+          "after": 445.1235555321698,
+          "relativeError": 0
+        },
+        "d2": {
+          "before": 865.9758693519362,
+          "after": 865.9758693519362,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "feedback/chapter3",
+      "inputSha256": "70df810a16d3fc0aecca8d2566d8bf1edbfcbcfdf49f7f26f234819dd69cd36f",
+      "chapter": 3,
+      "completedResearch": [
+        "r.d.harmony",
+        "r.d.pentad",
+        "r.d.sub"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "1.2455844208827302e35",
+          "after": "1.2455844208827302e35",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d21": {
+          "before": 17335.641600000003,
+          "after": 17335.641600000003,
+          "relativeError": 0
+        },
+        "d135": {
+          "before": 491957.615162508,
+          "after": 491957.615162508,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    },
+    {
+      "name": "feedback/extreme",
+      "inputSha256": "b03cd92363fe3710629baf76e4acb251ccab462353629b7744a132af2c661100",
+      "chapter": 5,
+      "completedResearch": [
+        "r.d.stream",
+        "r.d.width",
+        "r.d.petal",
+        "r.d.lock",
+        "r.d.growth",
+        "r.d.ley.line",
+        "r.d.ley.cross",
+        "r.d.ley.ratio"
+      ],
+      "checks": {
+        "resources": true,
+        "upgrades": true,
+        "originalResearch": true,
+        "blueprint": true,
+        "speedrunVersion": true,
+        "rates": true,
+        "geometry": true,
+        "idempotence": true
+      },
+      "rates": {
+        "mana": {
+          "before": "1.5330607955629472e164",
+          "after": "1.5330607955629472e164",
+          "relativeError": 0
+        },
+        "fire": {
+          "before": "5.545932177284745e146",
+          "after": "5.545932177284745e146",
+          "relativeError": 0
+        },
+        "earth": {
+          "before": "5.558233689739721e146",
+          "after": "5.558233689739721e146",
+          "relativeError": 0
+        },
+        "water": {
+          "before": "5.587055412927062e146",
+          "after": "5.587055412927062e146",
+          "relativeError": 0
+        },
+        "wind": {
+          "before": "5.539637538990987e146",
+          "after": "5.539637538990987e146",
+          "relativeError": 0
+        },
+        "insight": {
+          "before": "2.2143261428258634e167",
+          "after": "2.2143261428258634e167",
+          "relativeError": 0
+        },
+        "stardust": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "steam": {
+          "before": "5.752303628849228e145",
+          "after": "5.752303628849228e145",
+          "relativeError": 0
+        },
+        "magma": {
+          "before": "5.752303628849228e145",
+          "after": "5.752303628849228e145",
+          "relativeError": 0
+        },
+        "thunder": {
+          "before": "5.562111380247775e145",
+          "after": "5.562111380247775e145",
+          "relativeError": 0
+        },
+        "dust": {
+          "before": "5.562111380247775e145",
+          "after": "5.562111380247775e145",
+          "relativeError": 0
+        },
+        "crown": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        },
+        "aether": {
+          "before": "2.3541994985679344e76",
+          "after": "2.3541994985679344e76",
+          "relativeError": 0
+        },
+        "seal": {
+          "before": "0",
+          "after": "0",
+          "relativeError": 0
+        }
+      },
+      "qualities": {
+        "d23": {
+          "before": 281293.42230000003,
+          "after": 281293.42230000003,
+          "relativeError": 0
+        },
+        "d193": {
+          "before": 162270058.84880686,
+          "after": 162270058.84880686,
+          "relativeError": 0
+        },
+        "d89": {
+          "before": 215227.60717712544,
+          "after": 215227.60717712544,
+          "relativeError": 0
+        }
+      },
+      "worstRateError": 0,
+      "worstQualityError": 0
+    }
+  ]
+}

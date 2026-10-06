@@ -5,7 +5,7 @@ import { BAL } from './balance'
 import Decimal from 'break_eternity.js'
 
 /** Old receipts stay registered for exact save compatibility, but no longer form a ladder. */
-for (const r of R.research.all()) if ((r.tier ?? 1) >= 2 && (r.id.startsWith('r.course.') || r.id.startsWith('r.album.') || r.branch === 'deepen')) r.retired = true
+for (const r of R.research.all()) if ((r.tier ?? 1) >= 2 && (r.id.startsWith('r.course.') || r.id.startsWith('r.album.'))) r.retired = true
 
 for (const [i, node] of BAL.v6.subResearch.entries()) defineResearch({
   id: node.id, tier: node.tier, branch: 'system', nameKey: `rs.${node.id.slice(2)}`, descKey: `rs.${node.id.slice(2)}.desc`,
@@ -56,18 +56,6 @@ Game.modHooks.push(g => {
   add('sub.economicDepth', depth - 1)
   add('sub.depth', g.state.flags['legacy.subStarDepth'] ?? 0)
 
-  // Full mastery replaces repeated deepening. Apply only the unowned remainder,
-  // retaining exactly the old paid modifier and its source for migrated saves.
-  for (const r of R.research.all()) if (r.retired && r.branch === 'deepen' && (r.tier ?? 1) <= g.state.ward) {
-    const mastered = r.gateRule ? g.state.rules[r.gateRule] === 'mastered' : r.requires.every(own)
-    if (!mastered) continue
-    const paid = r.modsAt?.(g.researchLevel(r.id)) ?? []
-    for (const m of r.modsAt?.(r.levels ?? 1) ?? []) {
-      const previous = paid.find(p => p.stat === m.stat && p.op === m.op)
-      mods.push({ ...m, value: m.op === 'mul' ? modValue(m).div(previous ? modValue(previous) : 1)
-        : modValue(m).sub(previous ? modValue(previous) : 0), source: `mastery.${r.id}` })
-    }
-  }
   const budgets: [number, number][] = [
     [3, Number(own('r.sub')) * 8 + Number(own('r.sub.depth2')) * 6 + Number(own('r.sub.depth3')) * 6],
     [4, ['r.arc', 'r.rose', 'r.cycloid', 'r.spiral'].filter(own).length * 6],

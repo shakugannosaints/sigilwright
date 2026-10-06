@@ -22,7 +22,7 @@ import { newState } from './state'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
 import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
-import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky } from './types'
+import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky, ResearchDef } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
 
 export interface GameEvents extends Record<string, unknown> {
@@ -733,6 +733,12 @@ export class Game {
     const cost = this.researchCost(id)
     if (!this.canAfford(cost) || this.automating && !this.canAutomatePurchase(cost, id)) return false
     this.pay(cost)
+    this.completeResearch(r, cost)
+    return true
+  }
+
+  private completeResearch(r: ResearchDef, cost: Record<string, Decimal>): void {
+    const id = r.id
     const level = this.researchLevel(id) + 1
     if (level === 1) this.state.research.push(id)
     if ((r.levels ?? 1) > 1) this.state.researchLv[id] = level
@@ -750,15 +756,19 @@ export class Game {
     this.invalidate('stats')
     this.recordAction('research', { id, level, cost: Object.fromEntries(Object.entries(cost).map(([k, v]) => [k, v.toString()])) })
     this.bus.emit('research:done', { id, level })
-    return true
   }
 
   researchN(id: string, n = Infinity): number {
-    const count = this.researchBulk(id, n).levels
+    const r = R.research.get(id), plan = this.researchBulk(id, n)
+    if (!r || !plan.levels || this.automating && !this.canAutomatePurchase(plan.cost, id)) return 0
+    const start = this.researchLevel(id)
+    const receipts = Array.from({ length: plan.levels }, (_, i) => this.researchCostAt(id, start + i))
     return this.actionBatch(() => {
-      let bought = 0
-      while (bought < count && this.research(id)) bought++
-      return bought
+      // Settle the preview's cumulative bill once: sequential subtraction can
+      // leave the last level just below its price through Decimal rounding.
+      this.pay(plan.cost)
+      for (const cost of receipts) this.completeResearch(r, cost)
+      return plan.levels
     })
   }
 

@@ -7,6 +7,7 @@ import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import { deserialize, serialize } from '../src/core/save/save'
 import { BAL } from '../src/content/economy/balance'
+import { ECONOMY_VERSION } from '../src/core/economy/state'
 
 const checkpoint = (name: string, ward: number) => new Game(deserialize(gunzipSync(readFileSync(
   `docs/reviews/2026-10-06/late-chart-pricing/${name}/${ward === 4 ? 'entry' : `ward${ward}`}.txt.gz`,
@@ -46,7 +47,7 @@ describe('economic baseline before amplifier redesign', () => {
     const inventory = Object.fromEntries(Object.entries(g.state.res).map(([id, n]) => [id, n.toString()]))
     const bought = { ...g.state.upgrades }, research = [...g.state.research]
     const loaded = new Game(deserialize(serialize(g.state)))
-    expect(loaded.state.economyVersion).toBe(9)
+    expect(loaded.state.economyVersion).toBe(ECONOMY_VERSION)
     expect(Object.fromEntries(Object.entries(loaded.state.res).map(([id, n]) => [id, n.toString()]))).toEqual(inventory)
     expect(loaded.state.upgrades).toEqual(bought); expect(loaded.state.research).toEqual(research)
     for (const id of loaded.state.starHistory) expect(loaded.starCost(id).lte(R.stars.must(id).rebuildCost ?? R.stars.must(id).cost)).toBe(true)

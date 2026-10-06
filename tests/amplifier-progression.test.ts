@@ -10,6 +10,7 @@ import { addFlow, amplifyFlow, elementFlow, flowDepths, fuseFlow, layeredFlow, s
 import { solveBlueprint } from '../src/core/graph/solve'
 import { applyReset } from '../src/core/economy/reset'
 import { deserialize, serialize } from '../src/core/save/save'
+import { SCHEMA, ECONOMY_VERSION } from '../src/core/economy/state'
 
 const fire = (n: string | number): Flow => ({ ...zeroFlow(), fire: new Decimal(n) })
 const triple = (f: Flow) => scaleFlow(f, 3)
@@ -72,10 +73,10 @@ describe('per-flow permanent amplifier depth', () => {
 })
 
 describe('workshop progression and migration', () => {
-  it('retires all chapter II repeat research and leaves no live prerequisite pointing at it', () => {
+  it('retires chapter II courses and leaves no live prerequisite pointing at them', () => {
     const g = new Game(); g.state.ward = 2
-    const retired = R.research.all().filter(r => r.tier === 2 && (r.id.startsWith('r.course.') || r.branch === 'deepen'))
-    expect(retired).toHaveLength(13)
+    const retired = R.research.all().filter(r => r.tier === 2 && r.id.startsWith('r.course.'))
+    expect(retired).toHaveLength(8)
     for (const r of retired) { expect(r.retired).toBe(true); expect(g.researchReady(r.id)).toBe(false) }
     for (const r of R.research.all().filter(r => !r.retired))
       for (const id of [...r.requires, ...Object.keys(r.requiresLevels ?? {})]) expect(R.research.get(id)?.retired, `${r.id} requires ${id}`).not.toBe(true)
@@ -102,16 +103,17 @@ describe('workshop progression and migration', () => {
     expect(next.stats.get('capacity')).toBe(capacity)
     expect(next.stats.getD('output.mul').eq(before)).toBe(true)
     expect(next.hasResearch('r.crown.integration')).toBe(true)
-    expect(state.automation.queue).toEqual([{ kind: 'research', id: 'r.pent' }]); expect(state.pin).toBeUndefined()
+    expect(state.automation.queue).toEqual([{ kind: 'research', id: 'r.pent' }]); expect(state.pin).toBe('r.d.chain')
     expect(serialize(deserialize(serialize(state)))).toBe(serialize(state))
-    expect(state.schema).toBe(11); expect(state.economyVersion).toBe(9)
+    expect(state.schema).toBe(SCHEMA); expect(state.economyVersion).toBe(ECONOMY_VERSION)
   })
-  it('opens the supply queue in chapter II and grants learned deepening without purchases', () => {
+  it('opens the supply queue in chapter II and offers deepening as an optional investment', () => {
     const g = new Game(); g.state.ward = 2; g.state.research.push('r.fusion.control')
     g.state.rules['st.chain'] = 'mastered'; g.invalidate()
     expect(g.hasGrant('automation.queue')).toBe(true)
-    expect(g.ctx().tune('st.chain.mul', 1.25)).toBeCloseTo(1.65)
+    expect(g.ctx().tune('st.chain.mul', 1.25)).toBeCloseTo(1.25)
     expect(g.researchLevel('r.d.chain')).toBe(0)
+    expect(g.researchReady('r.d.chain')).toBe(true)
   })
   it('recognizes any crown investment and retains that chapter accomplishment after reset', () => {
     const g = new Game(); g.state.ward = 2; g.state.upgrades['u.crown.yield'] = 1; g.checkUnlocks()

@@ -6,6 +6,7 @@ import { R } from '../src/core/registry'
 import { goalStatus } from '../src/core/economy/goals'
 import { serialize, deserialize } from '../src/core/save/save'
 import { graduationHex } from '../src/content/testing/graduationPresets'
+import { SCHEMA, ECONOMY_VERSION } from '../src/core/economy/state'
 
 describe('projects, queues and legacy rights', () => {
   it('organizes all chapters into the specified real research and work milestones', () => {
@@ -57,7 +58,7 @@ describe('projects, queues and legacy rights', () => {
     g.state.res.mana = new Decimal('1e1000000'); g.invalidate()
     const old = JSON.parse(serialize(g.state)); old.schema = 5; old.economyVersion = 2
     const state = deserialize(JSON.stringify(old)), after = new Game(state)
-    expect(state.schema).toBe(11); expect(state.economyVersion).toBe(9)
+    expect(state.schema).toBe(SCHEMA); expect(state.economyVersion).toBe(ECONOMY_VERSION)
     expect(after.rate('fire').gte(g.rate('fire'))).toBe(true)
     expect(state.res.mana.eq(g.state.res.mana)).toBe(true)
     expect(state.flags['rebuild.u.ink']).toBe(80)
