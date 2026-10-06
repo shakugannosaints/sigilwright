@@ -1,0 +1,1704 @@
+{
+  "source": "a71b92156e1fff335b08287c448a9b6fbb07390e",
+  "inputSHA256": "b03cd92363fe3710629baf76e4acb251ccab462353629b7744a132af2c661100",
+  "method": "Static production and affordability calculations on a deserialized working copy. No time simulation, injected resources, gameplay edits or original-save writes. Historical action gaps do not prove continuous idle waits.",
+  "sourceSHA256": {
+    "src/content/economy/balance.ts": "027e671892b5fbaee818f90ec9b88ada3ae5eab0919d3e19b4b0e2ad186acc6a",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/content/economy/amplifier-progression.ts": "8d6494d0418a3e84d1ab1e4c56c8f6472318e8facd8a0ffbf90075585d0d3f92",
+    "src/content/economy/sub-progression.ts": "f1d17239604beaa11c4241aa29d80df77586b30244154ee0e31eeaeeb5cd22b0",
+    "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+    "src/content/economy/chapter4.ts": "0c60de2b9cd2839daa775ee4cee25d5c137cfc583cc6b1dfc02c56dcf55d6480",
+    "src/content/economy/chapter5.ts": "9318e1618fe9e674c3ebc41085d5c3246ff0682b99fab4ee99632d7d312feac8",
+    "src/content/economy/nodes.ts": "0eb0b35db9d67165573e5a98ba03f2683652d676e2dcec225daf1603fad7b6ab",
+    "src/core/economy/game.ts": "6f88833827d6e8f8873f11122946402c45969bf740f81096fd2f0cd3e61c7c63",
+    "src/ui/codex/Projects.tsx": "8e4798a88faebfb886bf6b7d9ac12a3dff2f792c29a51c1d22b14e57e6f754db",
+    "tools/audits/subarray-route-v5.mjs": "236d6a590ad06d752595031231f704497636c066c589d3068b54bcac37c522b5"
+  },
+  "player": {
+    "schema": 10,
+    "economyVersion": 7,
+    "runEconomyVersion": 3,
+    "ward": 5,
+    "playTimeSeconds": 13348.60749999968,
+    "legacyFlags": {
+      "legacy.subStarDepth": 1,
+      "legacy.subDepth": 2,
+      "legacy.chapterOutput": 100000000000000000000,
+      "legacy.prestigeLedger": 1,
+      "legacy.subCoupling": 1,
+      "legacy.subReference": 1000,
+      "legacy.subPower": 0.5,
+      "legacy.ampFollow": 0,
+      "legacy.ampChain": 10
+    },
+    "transitions": [
+      {
+        "at": 3901.066700000085,
+        "ward": 2
+      },
+      {
+        "at": 4820.175800000094,
+        "ward": 3
+      },
+      {
+        "at": 10234.602499999637,
+        "ward": 4
+      },
+      {
+        "at": 10592.402999999626,
+        "ward": 5
+      }
+    ],
+    "current": {
+      "rates": {
+        "mana": "1.5329826922233096e164",
+        "insight": "2.767606834869388e166",
+        "aether": "3.678436716512395e74"
+      },
+      "wallet": {
+        "mana": "1.019612167943179e165",
+        "fire": "3.751022716899613e149",
+        "earth": "3.774091361267595e149",
+        "water": "3.8123142780892425e149",
+        "wind": "3.7505023307623384e149",
+        "insight": "8.78620461462577e168",
+        "stardust": "4.1661852102903705e149",
+        "steam": "2.9606721822487447e148",
+        "magma": "2.97430277601611e148",
+        "thunder": "2.9375771107056705e148",
+        "dust": "2.9380228947382094e148",
+        "crown": "5.812511866669525e71",
+        "aether": "3.504584311804178e76",
+        "seal": "7.050311406806358e41"
+      },
+      "stats": {
+        "output.mul": "5.058098817420486e101",
+        "aether.mul": "39410508.414630555",
+        "insight.mul": "2.2558780259612625e19",
+        "condense.mul": "1.4667672692521718e17",
+        "slots": "16",
+        "capacity": "293",
+        "amp.chain": "12",
+        "amp.follow": "0.0012",
+        "sub.full": "1",
+        "sub.coupling": "4",
+        "sub.economicDepth": "6"
+      },
+      "requirements": [
+        {
+          "key": "ward.req.leyDesargues",
+          "params": {},
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.research",
+          "params": {
+            "name": "rs.sub.depth5"
+          },
+          "progress": 1,
+          "ok": true
+        },
+        {
+          "key": "ward.req.leyInvestments",
+          "params": {},
+          "progress": 1,
+          "ok": true
+        }
+      ],
+      "canAdvance": true,
+      "withoutLegacyOutput": {
+        "rates": {
+          "mana": "1.5329826922233096e162",
+          "insight": "2.767606834869388e164",
+          "aether": "3.678436716512395e74"
+        },
+        "ordinaryRatio": "100"
+      },
+      "withoutDepth5": {
+        "rates": {
+          "mana": "1.5329826922233096e164",
+          "insight": "2.767606834869388e166",
+          "aether": "3.678436716512395e74"
+        }
+      },
+      "nextWardAdvanced": true,
+      "nextWard": {
+        "ward": 6,
+        "rates": {
+          "mana": "1.5329826922232093e169",
+          "insight": "2.767606834869388e171",
+          "aether": "3.678436716512395e76"
+        },
+        "research": [
+          {
+            "id": "r.itri",
+            "name": "rs.itri",
+            "ready": true,
+            "cost": {
+              "insight": "4.361240000000022e168"
+            },
+            "affordable": true,
+            "eta": 0
+          },
+          {
+            "id": "r.amp.13",
+            "name": "rs.amp.13",
+            "ready": false,
+            "cost": {
+              "insight": "3.4939999999998954e169"
+            },
+            "affordable": false,
+            "eta": 0.009449967768491734
+          },
+          {
+            "id": "r.sub.follow3",
+            "name": "rs.sub.follow3",
+            "ready": false,
+            "cost": {
+              "insight": "3.067630000000014e187"
+            },
+            "affordable": false,
+            "eta": 11084052696179966
+          },
+          {
+            "id": "r.sub.follow4",
+            "name": "rs.sub.follow4",
+            "ready": false,
+            "cost": {
+              "insight": "4.871429999999932e218"
+            },
+            "affordable": false,
+            "eta": 1.7601596941531724e+47
+          }
+        ]
+      }
+    },
+    "blueprintFacilities": [
+      {
+        "id": "n24",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n32",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n97",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n122",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n145",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n147",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n149",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n155",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n156",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n195",
+        "design": "d193",
+        "active": true,
+        "kind": "generator",
+        "subShapes": 0
+      },
+      {
+        "id": "n265",
+        "design": "d89",
+        "active": true,
+        "kind": "generator",
+        "subShapes": 0
+      },
+      {
+        "id": "n278",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n282",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n283",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n284",
+        "design": "d23",
+        "active": true,
+        "kind": "amplifier",
+        "subShapes": 0
+      },
+      {
+        "id": "n285",
+        "design": "d193",
+        "active": true,
+        "kind": "generator",
+        "subShapes": 0
+      }
+    ],
+    "starInstantAttribution": [
+      {
+        "sky": "III",
+        "method": "Remove all modifiers of that sky while retaining final investment and blueprint; includes facility and layout changes.",
+        "rates": {
+          "mana": "4.1326970929236655e163",
+          "insight": "8.302202309358368e165",
+          "aether": "9.836852702974715e72"
+        },
+        "ratio": {
+          "mana": "3.7094000788206936",
+          "insight": "3.3335815386595673",
+          "aether": "37.39444746793877"
+        }
+      },
+      {
+        "sky": "IV",
+        "method": "Remove all modifiers of that sky while retaining final investment and blueprint; includes facility and layout changes.",
+        "rates": {
+          "mana": "1.5328553984230013e164",
+          "insight": "2.767330449094574e166",
+          "aether": "2.5796961939517864e74"
+        },
+        "ratio": {
+          "mana": "1.0000830435802617",
+          "insight": "1.000099874510796",
+          "aether": "1.4259185733330362"
+        }
+      },
+      {
+        "sky": "V",
+        "method": "Remove all modifiers of that sky while retaining final investment and blueprint; includes facility and layout changes.",
+        "rates": {
+          "mana": "8.150565161975551e163",
+          "insight": "1.5657781792238297e166",
+          "aether": "9.935236641282707e73"
+        },
+        "ratio": {
+          "mana": "1.880829932352497",
+          "insight": "1.7675599721547504",
+          "aether": "3.7024147982825335"
+        }
+      }
+    ],
+    "missingStar": {
+      "bought": true,
+      "before": {
+        "mana": "1.5329826922233096e164",
+        "insight": "2.767606834869388e166",
+        "aether": "3.678436716512395e74"
+      },
+      "after": {
+        "mana": "1.5329826922233096e164",
+        "insight": "2.767606834869388e166",
+        "aether": "3.678436716512395e74"
+      }
+    },
+    "chartCost": {
+      "IV": "1.0000000000109945e100",
+      "V": "1.0000000010000079e124"
+    },
+    "routingCounterfactuals": [
+      {
+        "cutoff": 13235,
+        "method": "Final investments and drawings held fixed; only later links removed and node configs restored.",
+        "removedLinks": [
+          "l290",
+          "l291",
+          "l292",
+          "l293",
+          "l294",
+          "l295",
+          "l296",
+          "l297",
+          "l298",
+          "l299",
+          "l300",
+          "l301",
+          "l302"
+        ],
+        "rates": {
+          "mana": "7.993469689472506e163",
+          "insight": "1.2565354786908043e166",
+          "aether": "1.3334752196072335e65"
+        },
+        "depth5FromZeroSeconds": "2182.26777461759"
+      },
+      {
+        "cutoff": 13253.3,
+        "method": "Final investments and drawings held fixed; only later links removed and node configs restored.",
+        "removedLinks": [
+          "l293",
+          "l294",
+          "l295",
+          "l296",
+          "l297",
+          "l298",
+          "l299",
+          "l300",
+          "l301",
+          "l302"
+        ],
+        "rates": {
+          "mana": "7.642971451250842e163",
+          "insight": "1.2014379140717915e166",
+          "aether": "5.3897723776182715e69"
+        },
+        "depth5FromZeroSeconds": "0.05399114834763954"
+      },
+      {
+        "cutoff": 13256.14,
+        "method": "Final investments and drawings held fixed; only later links removed and node configs restored.",
+        "removedLinks": [
+          "l294",
+          "l295",
+          "l296",
+          "l297",
+          "l298",
+          "l299",
+          "l300",
+          "l301",
+          "l302"
+        ],
+        "rates": {
+          "mana": "7.642971451250842e163",
+          "insight": "1.2014379140717915e166",
+          "aether": "3.678436716512395e74"
+        },
+        "depth5FromZeroSeconds": "7.910969317311005e-7"
+      },
+      {
+        "cutoff": 13320.2,
+        "method": "Final investments and drawings held fixed; only later links removed and node configs restored.",
+        "removedLinks": [],
+        "rates": {
+          "mana": "1.5329826922233096e164",
+          "insight": "2.767606834869388e166",
+          "aether": "3.678436716512395e74"
+        },
+        "depth5FromZeroSeconds": "7.910969317311005e-7"
+      }
+    ],
+    "routingIndependentChecks": [
+      {
+        "cutoff": 13235,
+        "predicted": "1.3334752196072335e65",
+        "relativeError": "0",
+        "minimumCapacityToAether": "1.0735543924072342e79"
+      },
+      {
+        "cutoff": 13253.3,
+        "predicted": "5.3897723776182715e69",
+        "relativeError": "0",
+        "minimumCapacityToAether": "1.928808571113057e74"
+      },
+      {
+        "cutoff": 13256.14,
+        "predicted": "3.678436716512515e74",
+        "relativeError": "3.2640556923979402e-14",
+        "minimumCapacityToAether": "4.772035352783984e69"
+      },
+      {
+        "cutoff": 13320.2,
+        "predicted": "3.678436716512515e74",
+        "relativeError": "3.2640556923979402e-14",
+        "minimumCapacityToAether": "4.772035352783984e69"
+      }
+    ],
+    "historicalResearch": [
+      {
+        "at": 10290.802999999629,
+        "ward": 4,
+        "id": "r.arc",
+        "cost": {
+          "insight": "2.7061399999999978e114"
+        }
+      },
+      {
+        "at": 10346.30449999962,
+        "ward": 4,
+        "id": "r.sub.curve",
+        "cost": {
+          "aether": "6.397560000000002e30"
+        }
+      },
+      {
+        "at": 10346.30449999962,
+        "ward": 4,
+        "id": "r.sub.depth3",
+        "cost": {
+          "aether": "2.0000000000000004e38"
+        }
+      },
+      {
+        "at": 10417.80269999963,
+        "ward": 4,
+        "id": "r.sub.follow",
+        "cost": {
+          "insight": "3.000000000000001e120"
+        }
+      },
+      {
+        "at": 10418.402699999631,
+        "ward": 4,
+        "id": "r.ins4",
+        "cost": {
+          "insight": "2.0000000000000004e123"
+        }
+      },
+      {
+        "at": 10418.802299999632,
+        "ward": 4,
+        "id": "r.rose",
+        "cost": {
+          "insight": "3.000000000000001e123"
+        }
+      },
+      {
+        "at": 10419.40239999963,
+        "ward": 4,
+        "id": "r.cycloid",
+        "cost": {
+          "insight": "4.000000000000001e123"
+        }
+      },
+      {
+        "at": 10419.90539999963,
+        "ward": 4,
+        "id": "r.spiral",
+        "cost": {
+          "insight": "4.999999999999999e123"
+        }
+      },
+      {
+        "at": 10573.300999999627,
+        "ward": 4,
+        "id": "r.sub.cycle",
+        "cost": {
+          "insight": "6.999999999999887e123"
+        }
+      },
+      {
+        "at": 10710.301599999642,
+        "ward": 5,
+        "id": "r.ley",
+        "cost": {
+          "insight": "5.619160000000173e140"
+        }
+      },
+      {
+        "at": 10712.804299999641,
+        "ward": 5,
+        "id": "r.ley2",
+        "cost": {
+          "insight": "1.3000000000000325e142"
+        }
+      },
+      {
+        "at": 11144.395799999551,
+        "ward": 5,
+        "id": "r.sub.flux",
+        "cost": {
+          "insight": "1.6919400000000282e147"
+        }
+      },
+      {
+        "at": 11144.892499999552,
+        "ward": 5,
+        "id": "r.sub.follow2",
+        "cost": {
+          "insight": "3.5170200000000507e149"
+        }
+      },
+      {
+        "at": 11157.894699999546,
+        "ward": 5,
+        "id": "r.amp.11",
+        "cost": {
+          "aether": "2.0600000000000036e60"
+        }
+      },
+      {
+        "at": 11234.392599999568,
+        "ward": 5,
+        "id": "r.sub.full",
+        "cost": {
+          "aether": "2.4800000000000337e64"
+        }
+      },
+      {
+        "at": 11239.892999999563,
+        "ward": 5,
+        "id": "r.amp.12",
+        "cost": {
+          "aether": "4.32999999999993e64"
+        }
+      },
+      {
+        "at": 13253.337599999639,
+        "ward": 5,
+        "id": "r.sub.depth5",
+        "cost": {
+          "aether": "2.9099999999999797e68"
+        }
+      }
+    ],
+    "testToolBoundary": "25 calls are logged, but speedrun saves are rejected by Game.simulate(). This guard predates the start of the run. Do not count these calls as 1250 minutes of granted production."
+  },
+  "references": {
+    "sharedChapter2Prefix": true,
+    "chapter2MainAbilityIntervalMinutes": 16.441666666666666,
+    "chapter2LongestPurchaseGapSeconds": 95.5,
+    "routes": [
+      {
+        "name": "ordinary",
+        "chapter3OptionalResearchIntervalMinutes": 48.943611429174325,
+        "maxFundMinutes": {
+          "3": {
+            "label": "r.sub.depth2",
+            "currency": "aether",
+            "minutes": 34.99481619323165
+          },
+          "4": {
+            "label": "r.sub.curve",
+            "currency": "aether",
+            "minutes": 19.998980946764117
+          },
+          "5": {
+            "label": "r.sub.full",
+            "currency": "aether",
+            "minutes": 59.94042092018974
+          }
+        }
+      },
+      {
+        "name": "skilled",
+        "chapter3OptionalResearchIntervalMinutes": 48.76689029321772,
+        "maxFundMinutes": {
+          "3": {
+            "label": "r.sub.depth2",
+            "currency": "aether",
+            "minutes": 14.00368564476109
+          },
+          "4": {
+            "label": "r.sub.cycle",
+            "currency": "insight",
+            "minutes": 15.319349056173643
+          },
+          "5": {
+            "label": "r.amp.9",
+            "currency": "insight",
+            "minutes": 12.435158394469982
+          }
+        }
+      },
+      {
+        "name": "dense",
+        "chapter3OptionalResearchIntervalMinutes": 46.055252248227376,
+        "maxFundMinutes": {
+          "3": {
+            "label": "r.ins3",
+            "currency": "insight",
+            "minutes": 10.891625727415528
+          },
+          "4": {
+            "label": "r.amp.7",
+            "currency": "insight",
+            "minutes": 13.506835431472721
+          },
+          "5": {
+            "label": "r.amp.9",
+            "currency": "insight",
+            "minutes": 11.171064942640713
+          }
+        }
+      }
+    ],
+    "chapterBoundaries": [
+      {
+        "name": "ordinary",
+        "label": "II-before-entry",
+        "ward": 2,
+        "rates": {
+          "mana": "2.0270554095915956e66",
+          "insight": "0",
+          "aether": "0"
+        },
+        "wallet": {
+          "insight": "2.714485070777963e67",
+          "aether": "0",
+          "stardust": "20",
+          "crown": "2.0659047324535553e21",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.fusion",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.ascend",
+            "params": {
+              "n": 1
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.crown",
+            "params": {
+              "n": 3
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.design",
+            "params": {
+              "p": 10
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.workshop",
+            "params": {
+              "n": 4
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.fusionInvestment",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.crownInvestment",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "research": [
+          {
+            "id": "r.pent",
+            "cost": {
+              "insight": "50000000000"
+            },
+            "affordable": true,
+            "currentBlueprintETA": 0
+          },
+          {
+            "id": "r.sub",
+            "cost": {
+              "insight": "200000000000",
+              "aether": "20"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          }
+        ]
+      },
+      {
+        "name": "ordinary",
+        "label": "III-end",
+        "ward": 3,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "2.35745700509986e26"
+        },
+        "wallet": {
+          "insight": "5.888156666022966e91",
+          "aether": "1.8368700466925592e25",
+          "stardust": "1.066665887150457e74",
+          "crown": "3.9301546013456137e27",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.crownTotal",
+            "params": {
+              "n": 500
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.nested",
+            "params": {
+              "p": 100
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth2"
+            },
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "research": [
+          {
+            "id": "r.arc",
+            "cost": {
+              "insight": "2.7061399999999978e114"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.curve",
+            "cost": {
+              "aether": "6.397560000000002e30"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 27137.468965329143
+          }
+        ]
+      },
+      {
+        "name": "ordinary",
+        "label": "IV-entry",
+        "ward": 4,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "2.35745700509986e27"
+        },
+        "wallet": {
+          "insight": "5.888156666022966e91",
+          "aether": "1.8368700466925592e25",
+          "stardust": "1.066665887150457e74",
+          "crown": "3.9301546013456137e27",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.unity",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.cycle"
+            },
+            "progress": 0,
+            "ok": false
+          }
+        ],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.arc",
+            "cost": {
+              "insight": "2.7061399999999978e114"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.curve",
+            "cost": {
+              "aether": "6.397560000000002e30"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 2713.7468965329144
+          }
+        ]
+      },
+      {
+        "name": "ordinary",
+        "label": "V-entry",
+        "ward": 5,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "8.194142700129047e41"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "8.18169932230041e39",
+          "stardust": "4.4066551346335245e104",
+          "crown": "3629470659016985",
+          "seal": "3.172975341179834e17"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.leyDesargues",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth5"
+            },
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.leyInvestments",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          }
+        ],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.ley",
+            "cost": {
+              "insight": "5.619160000000173e140"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.ley2",
+            "cost": {
+              "insight": "1.3000000000000325e142"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.inscription",
+            "cost": {
+              "aether": "2.7985200000000194e57"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 3415268811410797.5
+          }
+        ]
+      },
+      {
+        "name": "ordinary",
+        "label": "VI-entry",
+        "ward": 6,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "1.5509962009277383e72"
+        },
+        "wallet": {
+          "insight": "3.5169343881148736e139",
+          "aether": "2.908972862591926e58",
+          "stardust": "4.66769288399233e129",
+          "crown": "6.832051583950297e60",
+          "seal": "9.642328808377032e33"
+        },
+        "requirements": [],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.itri",
+            "cost": {
+              "insight": "4.361240000000022e168"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.amp.13",
+            "cost": {
+              "insight": "3.4939999999998954e169"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          }
+        ]
+      },
+      {
+        "name": "skilled",
+        "label": "II-before-entry",
+        "ward": 2,
+        "rates": {
+          "mana": "2.0270554095915956e66",
+          "insight": "0",
+          "aether": "0"
+        },
+        "wallet": {
+          "insight": "2.714485070777963e67",
+          "aether": "0",
+          "stardust": "20",
+          "crown": "2.0659047324535553e21",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.fusion",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.ascend",
+            "params": {
+              "n": 1
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.crown",
+            "params": {
+              "n": 3
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.design",
+            "params": {
+              "p": 10
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.workshop",
+            "params": {
+              "n": 4
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.fusionInvestment",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.crownInvestment",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "research": [
+          {
+            "id": "r.pent",
+            "cost": {
+              "insight": "50000000000"
+            },
+            "affordable": true,
+            "currentBlueprintETA": 0
+          },
+          {
+            "id": "r.sub",
+            "cost": {
+              "insight": "200000000000",
+              "aether": "20"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          }
+        ]
+      },
+      {
+        "name": "skilled",
+        "label": "III-end",
+        "ward": 3,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "7.624434116000037e26"
+        },
+        "wallet": {
+          "insight": "5.888156666022966e91",
+          "aether": "5.942944519954634e25",
+          "stardust": "1.090559457994781e74",
+          "crown": "3.9301546013456137e27",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.crownTotal",
+            "params": {
+              "n": 500
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.nested",
+            "params": {
+              "p": 100
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth2"
+            },
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "research": [
+          {
+            "id": "r.arc",
+            "cost": {
+              "insight": "2.7061399999999978e114"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.curve",
+            "cost": {
+              "aether": "6.397560000000002e30"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 8390.78739906677
+          }
+        ]
+      },
+      {
+        "name": "skilled",
+        "label": "IV-entry",
+        "ward": 4,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "7.624434116000037e27"
+        },
+        "wallet": {
+          "insight": "5.888156666022966e91",
+          "aether": "5.942944519954634e25",
+          "stardust": "1.090559457994781e74",
+          "crown": "3.9301546013456137e27",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.unity",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.cycle"
+            },
+            "progress": 0,
+            "ok": false
+          }
+        ],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.arc",
+            "cost": {
+              "insight": "2.7061399999999978e114"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.curve",
+            "cost": {
+              "aether": "6.397560000000002e30"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 839.0787399066771
+          }
+        ]
+      },
+      {
+        "name": "skilled",
+        "label": "V-entry",
+        "ward": 5,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "2.304067134362563e42"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "1.2348459902820033e38",
+          "stardust": "1.5578857309627157e102",
+          "crown": "1424027161827016",
+          "seal": "6.78284953690292e26"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.leyDesargues",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth5"
+            },
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.leyInvestments",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          }
+        ],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.ley",
+            "cost": {
+              "insight": "5.619160000000173e140"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.ley2",
+            "cost": {
+              "insight": "1.3000000000000325e142"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.inscription",
+            "cost": {
+              "aether": "2.7985200000000194e57"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 1214600025434697.5
+          }
+        ]
+      },
+      {
+        "name": "skilled",
+        "label": "VI-entry",
+        "ward": 6,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "3.78578751224142e74"
+        },
+        "wallet": {
+          "insight": "3.5169343881148736e139",
+          "aether": "2.908972862591926e58",
+          "stardust": "3.7847511660967665e130",
+          "crown": "1.945881588090181e61",
+          "seal": "1.1194069842221661e34"
+        },
+        "requirements": [],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.itri",
+            "cost": {
+              "insight": "4.361240000000022e168"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.amp.13",
+            "cost": {
+              "insight": "3.4939999999998954e169"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          }
+        ]
+      },
+      {
+        "name": "dense",
+        "label": "II-before-entry",
+        "ward": 2,
+        "rates": {
+          "mana": "2.0270554095915956e66",
+          "insight": "0",
+          "aether": "0"
+        },
+        "wallet": {
+          "insight": "2.714485070777963e67",
+          "aether": "0",
+          "stardust": "20",
+          "crown": "2.0659047324535553e21",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.fusion",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.ascend",
+            "params": {
+              "n": 1
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.crown",
+            "params": {
+              "n": 3
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.design",
+            "params": {
+              "p": 10
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.workshop",
+            "params": {
+              "n": 4
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.fusionInvestment",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.crownInvestment",
+            "params": {},
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "research": [
+          {
+            "id": "r.pent",
+            "cost": {
+              "insight": "50000000000"
+            },
+            "affordable": true,
+            "currentBlueprintETA": 0
+          },
+          {
+            "id": "r.sub",
+            "cost": {
+              "insight": "200000000000",
+              "aether": "20"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          }
+        ]
+      },
+      {
+        "name": "dense",
+        "label": "III-end",
+        "ward": 3,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "5.609175059714536e27"
+        },
+        "wallet": {
+          "insight": "5.888156666022966e91",
+          "aether": "4.373978346431857e26",
+          "stardust": "1.2860866950710583e74",
+          "crown": "3.9301546013456137e27",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.crownTotal",
+            "params": {
+              "n": 500
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.nested",
+            "params": {
+              "p": 100
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth2"
+            },
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "research": [
+          {
+            "id": "r.arc",
+            "cost": {
+              "insight": "2.7061399999999978e114"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.curve",
+            "cost": {
+              "aether": "6.397560000000002e30"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 1140.474763947002
+          }
+        ]
+      },
+      {
+        "name": "dense",
+        "label": "IV-entry",
+        "ward": 4,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "5.609175059714536e28"
+        },
+        "wallet": {
+          "insight": "5.888156666022966e91",
+          "aether": "4.373978346431857e26",
+          "stardust": "1.2860866950710583e74",
+          "crown": "3.9301546013456137e27",
+          "seal": "0"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.unity",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.cycle"
+            },
+            "progress": 0,
+            "ok": false
+          }
+        ],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.arc",
+            "cost": {
+              "insight": "2.7061399999999978e114"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.curve",
+            "cost": {
+              "aether": "6.397560000000002e30"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 114.0474763947002
+          }
+        ]
+      },
+      {
+        "name": "dense",
+        "label": "V-entry",
+        "ward": 5,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "4.434621873500102e43"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "8.69508165336021e40",
+          "stardust": "6.138893869030173e104",
+          "crown": "3387968625642999",
+          "seal": "2.9309796445893257e17"
+        },
+        "requirements": [
+          {
+            "key": "ward.req.leyDesargues",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth5"
+            },
+            "progress": 0,
+            "ok": false
+          },
+          {
+            "key": "ward.req.leyInvestments",
+            "params": {},
+            "progress": 0,
+            "ok": false
+          }
+        ],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.ley",
+            "cost": {
+              "insight": "5.619160000000173e140"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.ley2",
+            "cost": {
+              "insight": "1.3000000000000325e142"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.sub.inscription",
+            "cost": {
+              "aether": "2.7985200000000194e57"
+            },
+            "affordable": false,
+            "currentBlueprintETA": 63106169586252.44
+          }
+        ]
+      },
+      {
+        "name": "dense",
+        "label": "VI-entry",
+        "ward": 6,
+        "rates": {
+          "mana": "0",
+          "insight": "0",
+          "aether": "4.629706062455192e78"
+        },
+        "wallet": {
+          "insight": "3.5169343881148736e139",
+          "aether": "1.1476343570062897e69",
+          "stardust": "3.785092055254884e130",
+          "crown": "1.9459691785916489e61",
+          "seal": "5.998575116978911e34"
+        },
+        "requirements": [],
+        "canAdvance": false,
+        "research": [
+          {
+            "id": "r.itri",
+            "cost": {
+              "insight": "4.361240000000022e168"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          },
+          {
+            "id": "r.amp.13",
+            "cost": {
+              "insight": "3.4939999999998954e169"
+            },
+            "affordable": false,
+            "currentBlueprintETA": null
+          }
+        ]
+      }
+    ],
+    "optionalThirdResearchChecks": [
+      {
+        "name": "ordinary",
+        "removed": [
+          "r.ins2",
+          "r.ins.free",
+          "r.ins3",
+          "r.symcap3"
+        ],
+        "requirements": [
+          {
+            "key": "ward.req.crownTotal",
+            "params": {
+              "n": 500
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.nested",
+            "params": {
+              "p": 100
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth2"
+            },
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "method": "Final chapter III state minus four late optional researches; investments retained, no claim to reproduce earlier state."
+      },
+      {
+        "name": "skilled",
+        "removed": [
+          "r.ins2",
+          "r.ins.free",
+          "r.ins3",
+          "r.symcap3"
+        ],
+        "requirements": [
+          {
+            "key": "ward.req.crownTotal",
+            "params": {
+              "n": 500
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.nested",
+            "params": {
+              "p": 100
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth2"
+            },
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "method": "Final chapter III state minus four late optional researches; investments retained, no claim to reproduce earlier state."
+      },
+      {
+        "name": "dense",
+        "removed": [
+          "r.ins2",
+          "r.ins.free",
+          "r.ins3",
+          "r.symcap3"
+        ],
+        "requirements": [
+          {
+            "key": "ward.req.crownTotal",
+            "params": {
+              "n": 500
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.nested",
+            "params": {
+              "p": 100
+            },
+            "progress": 1,
+            "ok": true
+          },
+          {
+            "key": "ward.req.research",
+            "params": {
+              "name": "rs.sub.depth2"
+            },
+            "progress": 1,
+            "ok": true
+          }
+        ],
+        "canAdvance": true,
+        "method": "Final chapter III state minus four late optional researches; investments retained, no claim to reproduce earlier state."
+      }
+    ],
+    "archivedBoundary": "Historical archived reference paths; current static recalculation does not revalidate complete fresh campaigns. The simulator additionally completes optional research and full chapter charts before advancing."
+  }
+}
