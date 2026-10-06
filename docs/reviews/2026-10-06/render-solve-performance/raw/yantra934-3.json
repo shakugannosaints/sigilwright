@@ -1,0 +1,72 @@
+{
+  "head": "c928bee38fadc39a8f64a25149a4db8f106f4c50",
+  "name": "yantra934",
+  "tag": "3",
+  "profiling": false,
+  "shapes": 934,
+  "active": 934,
+  "points": 19701,
+  "cores": 2221,
+  "docSHA256": "6ec8259fadbf040ecfa8332b6667977619216eaaf9165626b0ffbf2740745eb3",
+  "canonicalSHA256": "e32f0cccdab3912e001e4714bf8cff39855f341aca08dc8f122ca6335ee58824",
+  "total": 14567004.988373702,
+  "coldMs": 25685.9406,
+  "warmMs": [
+    308.488400000002,
+    288.34669999999824,
+    283.8904999999977
+  ],
+  "transport": [
+    {
+      "packMs": 4.807700000001205,
+      "cloneMs": 45.900699999998324,
+      "unpackMs": 11.903699999998935,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 5.744299999998475,
+      "cloneMs": 52.315999999998894,
+      "unpackMs": 12.091499999998632,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 2.539999999997235,
+      "cloneMs": 46.39970000000176,
+      "unpackMs": 10.086699999999837,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 2.5292999999983294,
+      "cloneMs": 56.040100000001985,
+      "unpackMs": 11.049599999998463,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 2.5909000000028755,
+      "cloneMs": 45.24539999999979,
+      "unpackMs": 9.93869999999879,
+      "v8Bytes": 3458348
+    }
+  ],
+  "rules": {},
+  "named": {},
+  "runtime": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "memory": {
+    "rss": 706215936,
+    "heapTotal": 509460480,
+    "heapUsed": 357855888,
+    "external": 31500563,
+    "arrayBuffers": 4318452
+  },
+  "sourceSHA256": {
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/analyze.ts": "a61a3adb24ad79668a6fe2e86307fc25897cfccce19e361953dbc18697d3ec0d",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/content/rules/chapter2.ts": "5eee3cb2e42c1519310239a766c3a9e0bc61e0c987c1ee4b5d9f4ef04dd81f8f",
+    "src/ui/studio/preview.ts": "5534991b2e13315d5b718b6f493e720c0186b21d39b921fece6b681ec2ea64af"
+  }
+}

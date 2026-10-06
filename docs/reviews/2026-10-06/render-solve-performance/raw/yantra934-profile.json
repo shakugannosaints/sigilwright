@@ -1,0 +1,254 @@
+{
+  "head": "c928bee38fadc39a8f64a25149a4db8f106f4c50",
+  "name": "yantra934",
+  "tag": "profile",
+  "profiling": true,
+  "shapes": 934,
+  "active": 934,
+  "points": 19701,
+  "cores": 2221,
+  "docSHA256": "6ec8259fadbf040ecfa8332b6667977619216eaaf9165626b0ffbf2740745eb3",
+  "canonicalSHA256": "e32f0cccdab3912e001e4714bf8cff39855f341aca08dc8f122ca6335ee58824",
+  "total": 14567004.988373702,
+  "coldMs": 25758.609800000002,
+  "warmMs": [
+    299.3142999999982,
+    286.78349999999773,
+    291.11569999999847
+  ],
+  "transport": [
+    {
+      "packMs": 4.558499999999185,
+      "cloneMs": 47.576200000003155,
+      "unpackMs": 16.399399999998423,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 5.227199999997538,
+      "cloneMs": 47.1336999999985,
+      "unpackMs": 18.743999999998778,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 2.843699999997625,
+      "cloneMs": 47.91179999999804,
+      "unpackMs": 11.511099999999715,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 3.023700000001554,
+      "cloneMs": 49.25050000000192,
+      "unpackMs": 23.153699999998935,
+      "v8Bytes": 3458348
+    },
+    {
+      "packMs": 4.8501000000032946,
+      "cloneMs": 56.053799999997864,
+      "unpackMs": 12.066999999999098,
+      "v8Bytes": 3458348
+    }
+  ],
+  "rules": {
+    "core.tri": 1.3816999999980908,
+    "core.square": 0.05430000000342261,
+    "core.hex": 0.024900000000343425,
+    "core.spokes": 0.3194000000003143,
+    "core.pent": 0.12279999999736901,
+    "core.sub": 0.19859999999971478,
+    "core.itri": 4.689599999997881,
+    "core.interstice": 4716.2874999999985,
+    "st.circum": 1.716099999997823,
+    "st.incircle": 37.43339999999807,
+    "st.echo": 1.3888999999981024,
+    "st.vesica": 0.3786000000000058,
+    "st.starglow": 182.96730000000025,
+    "st.chamber": 2.491700000002311,
+    "st.chain": 31.703700000001845,
+    "st.harmony": 51.81789999999819,
+    "st.pentad": 11.468199999999342,
+    "st.nest": 0.16660000000047148,
+    "st.stream": 44.78429999999935,
+    "st.width": 19.515900000002148,
+    "st.petal": 0.7232000000003609,
+    "st.lock": 42.11399999999776,
+    "st.growth": 0.3886999999995169,
+    "st.concur": 12.894400000001042,
+    "st.coaxis": 14.831199999996898,
+    "st.bindu": 0.11240000000179862,
+    "gl.rotation": 0.13769999999931315,
+    "gl.mirror": 0.2556000000004133,
+    "gl.junction": 4.679199999998673,
+    "gl.lead": 0.18700000000171713,
+    "gl.concord": 0.11059999999997672,
+    "ld.anchor": 259.2706999999973,
+    "ld.settle": 0.03649999999834108
+  },
+  "named": {
+    "named.yantra": 25.45629999999801,
+    "named.seed": 0.2374999999992724,
+    "named.hexagram": 15.620100000000093,
+    "named.flower": 0.11930000000211294,
+    "named.golden": 6.313099999999395,
+    "named.reuleaux": 20.504799999998795,
+    "named.trefoil": 0.1647000000011758,
+    "named.sequence": 0.1396999999997206,
+    "named.gauss": 105.84189999999944,
+    "named.c.twelve": 116.2912000000033,
+    "named.c.solar": 93.94959999999992,
+    "named.c.eight": 93.22230000000127,
+    "named.c.rings": 0.25530000000071595,
+    "named.c.trio": 0.09249999999883585,
+    "named.c.beads": 0.19429999999920256,
+    "named.c.medial": 5.617799999999988,
+    "named.c.squared": 5.240700000002107,
+    "named.c.cross": 0.28770000000076834,
+    "named.c.sun": 1.3111000000026252,
+    "named.c.wheel": 0.17320000000108848,
+    "named.c.hive": 5.760900000001129,
+    "named.c.grid": 4.2951000000030035,
+    "named.c.pentacle": 3.8760000000002037,
+    "named.c.eye": 0.1216999999996915,
+    "named.c.moon": 0.06529999999838765,
+    "named.c.web": 24.694600000002538,
+    "named.c.cube": 5.078300000001036,
+    "named.c.seven": 6.8400000000001455,
+    "named.c.eightfold": 4.648499999999331,
+    "named.c.lotus": 0.12480000000141445,
+    "named.c.ten": 96.66790000000037,
+    "named.c.pent5": 4.158100000000559,
+    "named.c.six": 0.1448999999993248,
+    "named.c.gemini": 0.0724000000009255,
+    "named.c.taiji": 0.4275000000016007,
+    "named.c.astroid": 0.09299999999711872,
+    "named.c.deltoid": 0.042100000002392335,
+    "named.c.triskele": 0.12310000000070431,
+    "named.c.clover": 0.04620000000068103,
+    "named.c.pentcusp": 0.017400000000634464,
+    "named.c.hexcusp": 0.013300000002345769,
+    "named.c.mandala": 0.0805000000000291,
+    "named.c.hourglass": 7.685199999999895,
+    "named.c.rhomb": 85.74239999999918,
+    "named.c.peak": 162.43139999999767
+  },
+  "runtime": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "memory": {
+    "rss": 708263936,
+    "heapTotal": 486887424,
+    "heapUsed": 331899104,
+    "external": 29876227,
+    "arrayBuffers": 2694116
+  },
+  "sourceSHA256": {
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/analyze.ts": "a61a3adb24ad79668a6fe2e86307fc25897cfccce19e361953dbc18697d3ec0d",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/content/rules/chapter2.ts": "5eee3cb2e42c1519310239a766c3a9e0bc61e0c987c1ee4b5d9f4ef04dd81f8f",
+    "src/ui/studio/preview.ts": "5534991b2e13315d5b718b6f493e720c0186b21d39b921fece6b681ec2ea64af"
+  },
+  "top": [
+    [
+      "geometryMatches symmetry-geometry.ts:174",
+      2164
+    ],
+    [
+      "matches symmetry-geometry.ts:232",
+      1846
+    ],
+    [
+      " symmetry-geometry.ts:285",
+      1769
+    ],
+    [
+      "findIntersticesUncached chapter2.ts:88",
+      1680
+    ],
+    [
+      "itemMatches :87",
+      1214
+    ],
+    [
+      "radialExtent :319",
+      1044
+    ],
+    [
+      "findXY chapter2.ts:113",
+      786
+    ],
+    [
+      "(garbage collector) :0",
+      726
+    ],
+    [
+      "dist :53",
+      628
+    ],
+    [
+      "same :181",
+      374
+    ],
+    [
+      "within chapter2.ts:107",
+      332
+    ],
+    [
+      "covered contour.ts:44",
+      289
+    ],
+    [
+      "geom itri.ts:121",
+      258
+    ],
+    [
+      "cycloidGeom curves.ts:428",
+      237
+    ],
+    [
+      "hexagramPairs facts.ts:59",
+      221
+    ],
+    [
+      "must :22",
+      217
+    ],
+    [
+      "physical :27",
+      188
+    ],
+    [
+      " curios.ts:32",
+      130
+    ],
+    [
+      "add intersect.ts:140",
+      127
+    ],
+    [
+      "polygonFacts facts.ts:15",
+      114
+    ],
+    [
+      "recognize gauss.ts:99",
+      100
+    ],
+    [
+      "len :52",
+      94
+    ],
+    [
+      " :250",
+      93
+    ],
+    [
+      "same curves.ts:208",
+      92
+    ],
+    [
+      " curios.ts:729",
+      82
+    ]
+  ]
+}

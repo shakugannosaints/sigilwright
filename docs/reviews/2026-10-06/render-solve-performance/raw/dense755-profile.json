@@ -1,0 +1,336 @@
+{
+  "head": "c928bee38fadc39a8f64a25149a4db8f106f4c50",
+  "name": "dense755",
+  "tag": "profile",
+  "profiling": true,
+  "shapes": 755,
+  "active": 576,
+  "points": 7970,
+  "cores": 2438,
+  "docSHA256": "482ed75fb90e6e216d7e8397b15f3365e6bd2d884e81adbcb02960ae9c750e07",
+  "canonicalSHA256": "fc4c13557aa66e78c414807d14163b5df7470140426658d17f83260c369fcb35",
+  "total": 2607562.995606323,
+  "coldMs": 3003.1473,
+  "warmMs": [
+    207.13749999999982,
+    207.3033000000005,
+    192.64999999999964
+  ],
+  "transport": [
+    {
+      "packMs": 2.8523999999997613,
+      "cloneMs": 32.29809999999998,
+      "unpackMs": 5.118199999999888,
+      "v8Bytes": 2356870
+    },
+    {
+      "packMs": 2.55580000000009,
+      "cloneMs": 34.77300000000014,
+      "unpackMs": 5.314100000000508,
+      "v8Bytes": 2356870
+    },
+    {
+      "packMs": 1.2653999999993175,
+      "cloneMs": 56.58140000000003,
+      "unpackMs": 5.150499999999738,
+      "v8Bytes": 2356870
+    },
+    {
+      "packMs": 1.4877000000005864,
+      "cloneMs": 35.01540000000023,
+      "unpackMs": 4.396299999999428,
+      "v8Bytes": 2356870
+    },
+    {
+      "packMs": 1.514999999999418,
+      "cloneMs": 35.099200000000565,
+      "unpackMs": 4.04950000000008,
+      "v8Bytes": 2356870
+    }
+  ],
+  "rules": {
+    "core.tri": 0.6276000000002568,
+    "core.square": 0.02779999999984284,
+    "core.hex": 0.016599999999925785,
+    "core.spokes": 0.23209999999971842,
+    "core.pent": 0.06590000000005602,
+    "core.sub": 0.10759999999982028,
+    "core.itri": 1.1385000000000218,
+    "core.interstice": 1021.7192,
+    "st.circum": 2.279700000000048,
+    "st.incircle": 49.41289999999981,
+    "st.echo": 2.234599999999773,
+    "st.vesica": 0.40919999999960055,
+    "st.starglow": 255.19570000000022,
+    "st.chamber": 3.0704000000000633,
+    "st.chain": 28.842599999999948,
+    "st.harmony": 40.08620000000019,
+    "st.pentad": 11.251500000000306,
+    "st.nest": 0.1641999999997097,
+    "st.stream": 26.228500000000167,
+    "st.width": 16.883100000000013,
+    "st.petal": 0.5167999999998756,
+    "st.lock": 30.704099999999926,
+    "st.growth": 0.46680000000014843,
+    "st.concur": 7.073499999999967,
+    "st.coaxis": 4.532600000000002,
+    "st.bindu": 0.09929999999985739,
+    "gl.rotation": 0.11549999999988358,
+    "gl.mirror": 0.059500000000298314,
+    "gl.junction": 1.5851999999999862,
+    "gl.lead": 0.22419999999965512,
+    "gl.concord": 0.11999999999989086,
+    "ld.anchor": 71.58050000000003,
+    "ld.settle": 0.021200000000135333
+  },
+  "named": {
+    "named.yantra": 7.396400000000085,
+    "named.seed": 0.12330000000019936,
+    "named.hexagram": 6.553200000000288,
+    "named.flower": 0.08039999999982683,
+    "named.golden": 1.597099999999955,
+    "named.reuleaux": 16.549199999999928,
+    "named.trefoil": 0.15229999999974098,
+    "named.sequence": 0.10159999999996217,
+    "named.gauss": 28.960099999999784,
+    "named.c.twelve": 39.934799999999996,
+    "named.c.solar": 35.570300000000316,
+    "named.c.eight": 37.20629999999983,
+    "named.c.rings": 0.24769999999989523,
+    "named.c.trio": 0.10980000000017753,
+    "named.c.beads": 0.32209999999986394,
+    "named.c.medial": 2.255899999999656,
+    "named.c.squared": 1.5603000000000975,
+    "named.c.cross": 0.17239999999992506,
+    "named.c.sun": 0.663300000000163,
+    "named.c.wheel": 0.08890000000019427,
+    "named.c.hive": 2.030499999999847,
+    "named.c.grid": 1.7080000000000837,
+    "named.c.pentacle": 1.6696000000001732,
+    "named.c.eye": 0.10559999999986758,
+    "named.c.moon": 0.08719999999993888,
+    "named.c.web": 7.4724999999998545,
+    "named.c.cube": 1.9484000000002197,
+    "named.c.seven": 1.3785000000002583,
+    "named.c.eightfold": 1.2993999999998778,
+    "named.c.lotus": 0.05999999999994543,
+    "named.c.ten": 32.882300000000214,
+    "named.c.pent5": 2.0248999999998887,
+    "named.c.six": 0.10570000000006985,
+    "named.c.gemini": 0.05860000000029686,
+    "named.c.taiji": 0.2891999999997097,
+    "named.c.astroid": 0.058800000000246655,
+    "named.c.deltoid": 0.015100000000074942,
+    "named.c.triskele": 0.05370000000038999,
+    "named.c.clover": 0.035899999999855936,
+    "named.c.pentcusp": 0.012400000000070577,
+    "named.c.hexcusp": 14.567799999999806,
+    "named.c.mandala": 0.13570000000026994,
+    "named.c.hourglass": 3.185399999999845,
+    "named.c.rhomb": 3.3596999999999753,
+    "named.c.peak": 27.451100000000224
+  },
+  "warmRules": {
+    "core.tri": 0.11706666666683911,
+    "core.square": 0.006933333333108749,
+    "core.hex": 0.005966666666912109,
+    "core.spokes": 0.02973333333360036,
+    "core.pent": 0.015133333333172535,
+    "core.sub": 0.0280000000000958,
+    "core.itri": 0.9555333333331267,
+    "core.interstice": 7.923499999999724,
+    "st.circum": 1.440366666666402,
+    "st.incircle": 28.20676666666638,
+    "st.echo": 1.2776000000003478,
+    "st.vesica": 0.08166666666617554,
+    "st.starglow": 7.139033333332918,
+    "st.chamber": 2.1687666666668215,
+    "st.chain": 22.05619999999999,
+    "st.harmony": 7.086800000000191,
+    "st.pentad": 13.517966666666931,
+    "st.nest": 0.0049000000000584505,
+    "st.stream": 18.448999999999916,
+    "st.width": 12.48896666666648,
+    "st.petal": 0.03173333333340148,
+    "st.lock": 24.818933333333614,
+    "st.growth": 0.0474333333334774,
+    "st.concur": 3.5801666666667793,
+    "st.coaxis": 3.118633333333643,
+    "st.bindu": 0.0022333333333032592,
+    "gl.rotation": 0.038866666666763194,
+    "gl.mirror": 0.0018333333334036677,
+    "gl.junction": 1.4002999999994852,
+    "gl.lead": 0.06650000000020857,
+    "gl.concord": 0.018233333333531238,
+    "ld.anchor": 2.090066666666644,
+    "ld.settle": 0.000999999999900562
+  },
+  "warmNamed": {
+    "named.yantra": 5.908533333333708,
+    "named.seed": 0.013366666667025129,
+    "named.hexagram": 6.456566666666731,
+    "named.flower": 0.004233333333407548,
+    "named.golden": 1.4081999999995485,
+    "named.reuleaux": 12.783033333332696,
+    "named.trefoil": 0.036433333333358554,
+    "named.sequence": 0.01486666666672439,
+    "named.gauss": 1.1443333333331793,
+    "named.c.twelve": 4.167133333333065,
+    "named.c.solar": 0.002166666666501745,
+    "named.c.eight": 0.0011333333332004258,
+    "named.c.rings": 0.0019666666670066966,
+    "named.c.trio": 0.0009333333330990475,
+    "named.c.beads": 0.0012333333329479501,
+    "named.c.medial": 0.0012000000001535227,
+    "named.c.squared": 0.001033333333604484,
+    "named.c.cross": 0.0009666666663482223,
+    "named.c.sun": 0.001033333333301319,
+    "named.c.wheel": 0.0008666666667522804,
+    "named.c.hive": 0.0005666666666002129,
+    "named.c.grid": 0.00063333333294698,
+    "named.c.pentacle": 0.0009000000000014552,
+    "named.c.eye": 0.0004666666663979413,
+    "named.c.moon": 0.0006333333334017274,
+    "named.c.web": 0.0007333333329976691,
+    "named.c.cube": 0.0004666666670042711,
+    "named.c.seven": 0.0008666666670554454,
+    "named.c.eightfold": 0.0005666666666002129,
+    "named.c.lotus": 0.000799999999950766,
+    "named.c.ten": 0.0005333333331994557,
+    "named.c.pent5": 0.0005999999998493877,
+    "named.c.six": 0.0005666666666002129,
+    "named.c.gemini": 0.0006333333330985624,
+    "named.c.taiji": 0.0008333333333515233,
+    "named.c.astroid": 0.0006000000001525526,
+    "named.c.deltoid": 0.0005333333333510382,
+    "named.c.triskele": 0.0006333333330985624,
+    "named.c.clover": 0.0006333333334017274,
+    "named.c.pentcusp": 0.0006000000004557174,
+    "named.c.hexcusp": 0.0008000000001023485,
+    "named.c.mandala": 0.0006333333335533098,
+    "named.c.hourglass": 0.0008666666670554454,
+    "named.c.rhomb": 0.000733333333603999,
+    "named.c.peak": 0.0005333333335026206
+  },
+  "runtime": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor             "
+  },
+  "memory": {
+    "rss": 453132288,
+    "heapTotal": 302825472,
+    "heapUsed": 226246728,
+    "external": 30318222,
+    "arrayBuffers": 1875232
+  },
+  "sourceSHA256": {
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/analyze.ts": "a61a3adb24ad79668a6fe2e86307fc25897cfccce19e361953dbc18697d3ec0d",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/symmetry-geometry.ts": "92448befe085ab0b0601261f8c60052c07d8d13348262b09379a898f68e82dc2",
+    "src/content/rules/chapter2.ts": "5eee3cb2e42c1519310239a766c3a9e0bc61e0c987c1ee4b5d9f4ef04dd81f8f",
+    "src/ui/studio/preview.ts": "5534991b2e13315d5b718b6f493e720c0186b21d39b921fece6b681ec2ea64af"
+  },
+  "top": [
+    [
+      "findIntersticesUncached chapter2.ts:88",
+      376
+    ],
+    [
+      "rotationCandidates symmetry-geometry.ts:333",
+      301
+    ],
+    [
+      "findXY chapter2.ts:113",
+      165
+    ],
+    [
+      "recognize gauss.ts:99",
+      138
+    ],
+    [
+      "add intersect.ts:140",
+      81
+    ],
+    [
+      "polygonFacts facts.ts:15",
+      79
+    ],
+    [
+      "len :52",
+      74
+    ],
+    [
+      "dist :53",
+      67
+    ],
+    [
+      "covered contour.ts:44",
+      66
+    ],
+    [
+      "matches symmetry-geometry.ts:232",
+      66
+    ],
+    [
+      "(garbage collector) :0",
+      65
+    ],
+    [
+      "buildFeaturesUncached features.ts:85",
+      57
+    ],
+    [
+      " curios.ts:32",
+      56
+    ],
+    [
+      "starglowFactsUncached structure.ts:16",
+      53
+    ],
+    [
+      "itemMatches :87",
+      46
+    ],
+    [
+      " symmetry-geometry.ts:285",
+      45
+    ],
+    [
+      "geometryMatches symmetry-geometry.ts:174",
+      41
+    ],
+    [
+      "lineLine intersect.ts:33",
+      37
+    ],
+    [
+      "within chapter2.ts:107",
+      34
+    ],
+    [
+      "closestOnCurve intersect.ts:106",
+      33
+    ],
+    [
+      "radialExtent symmetry-geometry.ts:319",
+      27
+    ],
+    [
+      "findInterstices chapter2.ts:44",
+      21
+    ],
+    [
+      " structure.ts:34",
+      21
+    ],
+    [
+      "len vec.ts:52",
+      16
+    ],
+    [
+      " contour.ts:83",
+      14
+    ]
+  ]
+}
