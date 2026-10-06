@@ -2,7 +2,8 @@ import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { analyze } from './analyze'
 import { subInfoFromAnalysis, contentKey } from './sub-contract'
-import { ReferenceProgram, resolvedContext, type ReferenceDocuments } from './reference-program'
+import { ReferenceProgram, resolvedContext, type ReferenceDocuments, type ReferenceStep } from './reference-program'
+import { inspectSubarray, type SubInspection } from './sub-inspection'
 import { ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc, type SubInfo } from './types'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
@@ -15,7 +16,10 @@ export type ProductionShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometric
   quality: number
   economy?: SigilEconomy
 }
-interface Body { analysis: SigilAnalysis; economy: SigilEconomy; identity: string }
+interface Body {
+  analysis: SigilAnalysis; economy: SigilEconomy; identity: string; step: ReferenceStep
+  children: Map<number, Body | undefined>; transfers: Map<string, Map<ElementId, Decimal>>; structure: boolean
+}
 const empty = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)])) as SigilEconomy['output']
 
 /** Source transport, local structure, outer field, outer inscription. The legacy
@@ -35,13 +39,21 @@ export function transferSub(total: Decimal, { reference, power }: SubTransfer): 
  * bodies preserve all parallel instances without expanding a tree of copies. */
 export class EconomicSigils {
   private program: ReferenceProgram<Body>
+  private inspections = new WeakMap<Body, SubInspection>()
   constructor(docs: ReferenceDocuments, private ctx: AnalyzeContext,
-    readonly depth: number, cycles: boolean, private transfer: SubTransfer = { reference: 100, power: 1 }) {
-    this.program = new ReferenceProgram(docs, depth, cycles, (doc, child, children, outer) => this.build(doc, child, children, outer))
+    readonly depth: number, private cycles: boolean, private transfer: SubTransfer = { reference: 100, power: 1 }) {
+    this.program = new ReferenceProgram(docs, depth, cycles, (doc, child, children, outer, step) => this.build(doc, child, children, outer, step))
   }
   updateDocuments(docs: ReferenceDocuments): void { this.program.updateDocuments(docs) }
   evaluate(id: string, draft?: SigilDoc): Body | undefined { return this.program.evaluate(id, draft) }
-  private build(doc: SigilDoc, child: (did: number) => Body | undefined, children: Map<number, Body | undefined>, outer: boolean): Body {
+  inspect(id: string, draft?: SigilDoc): { economy: SigilEconomy; inspection: SubInspection } | undefined {
+    const body = this.evaluate(id, draft)
+    if (!body) return
+    let inspection = this.inspections.get(body)
+    if (!inspection) { inspection = inspectSubarray(body, this.depth, this.cycles); this.inspections.set(body, inspection) }
+    return { economy: body.economy, inspection }
+  }
+  private build(doc: SigilDoc, child: (did: number) => Body | undefined, children: Map<number, Body | undefined>, outer: boolean, step: ReferenceStep): Body {
     const sub = (did: number): SubInfo | null => {
       const body = child(did)
       return body ? subInfoFromAnalysis(body.analysis) : null
@@ -56,6 +68,7 @@ export class EconomicSigils {
     const inscribed = coupling === 'legacy' || outer && coupling === 'inscription'
     const settle = (capacity: number) => {
       const output = empty(), imported = empty(), values = new Map<string, number>()
+      const transfers = new Map<string, Map<ElementId, Decimal>>()
       const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
       for (const c of a.cores) {
         if (c.core.kind === 'sub') {
@@ -64,7 +77,10 @@ export class EconomicSigils {
           const structure = coupling === 'source' ? 1 : c.muls.reduce((v, m) => v * m.mul, 1)
           const factor = c.core.circumR ** 2 * context.tune('core.sub.eff', 1) * structure * (field ? global : 1) * eta
           const scale = info.economy.total.gt(0) ? transferSub(info.economy.total, this.transfer).div(info.economy.total) : new Decimal(0)
-          imported[c.core.element] = imported[c.core.element].add(info.economy.output[c.core.element].mul(scale).mul(factor))
+          const value = info.economy.output[c.core.element].mul(scale).mul(factor)
+          imported[c.core.element] = imported[c.core.element].add(value)
+          const id = c.core.shapeIds[0], channels = transfers.get(id) ?? new Map<ElementId, Decimal>()
+          channels.set(c.core.element, (channels.get(c.core.element) ?? new Decimal(0)).add(value)); transfers.set(id, channels)
         } else {
           const value = c.value * global * eta
           values.set(c.core.id, value)
@@ -78,7 +94,7 @@ export class EconomicSigils {
         for (const hit of rule.derive?.(a.features, context, values) ?? [])
           for (const [e, value] of Object.entries(hit.produce ?? {})) output[e as ElementId] = output[e as ElementId].add(value ?? 0)
       }
-      return { output, imported }
+      return { output, imported, transfers }
     }
     const raw = settle(context.capacity), delivered = a.ins ? settle(a.capacity) : raw
     const output = { ...delivered.output }, imported = { ...delivered.imported }
@@ -86,7 +102,10 @@ export class EconomicSigils {
       const target = R.houses.get(house.house)?.target
       if (house.applies && target?.kind === 'element') for (const e of target.elements) {
         output[e] = output[e].mul(house.eff)
-        if (inscribed) imported[e] = imported[e].mul(house.eff)
+        if (inscribed) {
+          imported[e] = imported[e].mul(house.eff)
+          for (const channels of delivered.transfers.values()) if (channels.has(e)) channels.set(e, channels.get(e)!.mul(house.eff))
+        }
       }
     }
     for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
@@ -96,6 +115,6 @@ export class EconomicSigils {
       did => child(did)?.analysis.features.geometry?.order ?? 1)
     const identity = this.program.intern(signature)
     a.features.ctx = resolvedContext(context, children)
-    return { analysis: a, economy, identity }
+    return { analysis: a, economy, identity, step, children, transfers: delivered.transfers, structure: coupling !== 'source' }
   }
 }

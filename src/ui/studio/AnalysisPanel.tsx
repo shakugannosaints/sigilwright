@@ -1,7 +1,7 @@
 import { GlossaryText } from '../kit/Tip'
 import Decimal from 'break_eternity.js'
 import { MobileSheet } from '../kit/MobileSheet'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { designDelta, fmtP } from './delta'
 import { statName } from '../kit/ruleText'
@@ -24,6 +24,8 @@ import { useDocumentAnalysis } from './useDocumentAnalysis'
 import { amplifierCapacity } from '../../content/economy/nodes'
 import { useEconomicPreview } from './useEconomicPreview'
 import type { EconomicPreview } from '../sigil/economicPreview'
+import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
+import { SubarrayBreakdown } from './SubarrayBreakdown'
 
 const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
@@ -60,7 +62,7 @@ function SinceSave({ a }: { a: SigilAnalysis }) {
       </div>
       <div className="an-delta-row"><span>P</span><span className="spacer" /><span className="mono">{fmtP(d.pa, nf)} → <span className={up ? 'gold' : 'warn'}>{fmtP(d.pb, nf)}</span></span></div>
       {Math.abs(d.la - d.lb) > 1e-9 && (
-        <div className="an-delta-row dim"><span>{t('studio.load')}</span><span className="spacer" /><span className="mono">{d.la.toFixed(2)} → {d.lb.toFixed(2)}</span></div>
+        <div className="an-delta-row dim"><span>{t('studio.sub.qualityLoad')}</span><span className="spacer" /><span className="mono">{d.la.toFixed(2)} → {d.lb.toFixed(2)}</span></div>
       )}
       {(d.added.length > 0 || d.lost.length > 0) && (
         <div className="an-delta-rules">
@@ -90,12 +92,12 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis & { economy?: EconomicPr
   )
   return (
     <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} />}>
-      <div className="an-rate-bd mono">{a.economy ? `经济基数 ${fmt(a.economy.total, nf)}` : `P ${fmtP(a.total, nf)}`} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
+      <div className="an-rate-bd mono">{a.economy ? `经济基数 ${fmt(a.economy.total, nf, true)}` : `P ${fmtP(a.total, nf)}`} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
     </Tip>
   )
 }
 
-function Line({ l, kind, ctx }: { l: AnalysisLine; kind: SigilAnalysis['kind']; ctx?: AnalyzeContext }) {
+function Line({ l, kind, ctx, nest, quality = false }: { l: AnalysisLine; kind: SigilAnalysis['kind']; ctx?: AnalyzeContext; nest?: NestSummary; quality?: boolean }) {
   const set = useStudio(s => s.set)
   const val = lineValue(l, kind) + (l.active ? 'a' : '')
   const prev = useRef(val)
@@ -116,11 +118,12 @@ function Line({ l, kind, ctx }: { l: AnalysisLine; kind: SigilAnalysis['kind']; 
   const fresh = !l.active && rule.discovery === 'explore'
   const pending = !l.active && !fresh
   const name = t(rule.nameKey)
-  const detail = l.phase === 'core' ? t('studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
+  const detail = nest ? t('studio.sub.nestCount', { instances: nest.instances, channels: nest.channelHits })
+    : l.phase === 'core' ? t(quality ? 'studio.sub.coreBase' : 'studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
     <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
-          extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : undefined} />}>
-      <div className={`an-line ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focused ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
+          extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : nest ? <p>{t('studio.sub.nestHelp')}{!nest.applied && ` ${t('studio.sub.structureLocked')}`}</p> : undefined} />}>
+      <div className={`an-line ${nest ? 'has-subcount' : ''} ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focused ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
         onClick={() => { if (pending) focusCodex(l.rule) }}>
         <span className="an-ico"><Icon name={rule.icon} size={15} /></span>
@@ -196,21 +199,26 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const doc = useStudio(s => s.doc), selfId = useStudio(s => s.designId)
   const epoch = useUI(s => s.studioNonce)
   const economic = useEconomicPreview(game, doc, selfId, !trial)
-  const previousEconomy = useRef<{ owner: typeof game; selfId?: string; epoch: number; economy: EconomicPreview } | undefined>(undefined)
+  const previousEconomy = useRef<{ owner: typeof game; selfId?: string; epoch: number; economy: EconomicPreview; inspection?: SubInspection } | undefined>(undefined)
   useLayoutEffect(() => {
-    if (economic.economy) previousEconomy.current = { owner: game, selfId, epoch, economy: economic.economy }
-  }, [game, selfId, epoch, economic.economy])
+    if (economic.economy) previousEconomy.current = { owner: game, selfId, epoch, economy: economic.economy, inspection: economic.inspection }
+  }, [game, selfId, epoch, economic.economy, economic.inspection])
   const old = previousEconomy.current
   const economy = economic.economy ?? (economic.pending && old?.owner === game && old.selfId === selfId && old.epoch === epoch ? old.economy : undefined)
+  const inspection = economic.inspection ?? (economic.pending && old?.owner === game && old.selfId === selfId && old.epoch === epoch ? old.inspection : undefined)
   const pending = geometryPending || economic.pending || !!economic.error
+  const settlement = inspection?.nodes[0]
   const a: SigilAnalysis & { economy?: EconomicPreview } = economy ? { ...geometry, economy,
-    kind: new Decimal(economy.total).gt(0) ? 'generator' : geometry.kind } : geometry
+    kind: settlement?.kind ?? (new Decimal(economy.total).gt(0) ? 'generator' : geometry.kind),
+    m: settlement?.m ?? geometry.m, T: settlement?.T ?? geometry.T } : geometry
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
   const rates = trial ? Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(a.output[e])])) as Record<typeof ELEMENTS[number], Decimal> : designRates(a)
   const total = ELEMENTS.reduce((s, e) => s.add(rates[e]), new Decimal(0))
-  const over = a.load > a.capacity
-  const pct = Math.min(1, a.load / Math.max(1e-9, a.capacity))
+  const load = settlement?.load ?? a.load, capacity = settlement?.capacity ?? a.capacity, eta = settlement?.eta ?? a.eta
+  const over = load > capacity
+  const pct = Math.min(1, load / Math.max(1e-9, capacity))
+  const nest = useMemo(() => inspection?.nodes[0].nest ?? nestSummary(geometry), [inspection, geometry])
   const k = game.stats.get('k')
   const inactive = a.features.shapes.filter(s => !s.active)
   const reasons = [...new Set(inactive.map(s => s.reason).filter(Boolean))] as string[]
@@ -220,7 +228,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
     <span className="m-peek">
       <span className="m-peek-title">{t('studio.analysis')}</span>
       <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}${trial ? ' P' : '/s'}` : fmtMul(a.m)}</span>
-      <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t('studio.load')} {a.load.toFixed(1)}/{a.capacity.toFixed(0)}</span>
+      <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t(trial ? 'studio.load' : 'studio.sub.localLoad')} {pending ? '…' : `${load.toFixed(1)}/${capacity.toFixed(0)}`}</span>
     </span>
   )
   return (
@@ -280,18 +288,22 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
 
       <div className="an-load">
         <div className="an-load-row">
-          <span>{t('studio.load')}</span>
-          <Help title={t('studio.load')}>{t('studio.load.help')}</Help>
+          <span>{t(trial ? 'studio.load' : 'studio.sub.localLoad')}</span>
+          <Help title={t(trial ? 'studio.load' : 'studio.sub.localLoad')}>{t(trial ? 'studio.load.help' : 'studio.sub.loadHelp')}</Help>
           <span className="spacer" />
-          <span className={`mono ${over ? 'warn' : ''}`}>{a.load.toFixed(2)} / {a.capacity.toFixed(0)}</span>
+          <span className={`mono ${over ? 'warn' : ''}`}>{pending ? '…' : `${load.toFixed(2)} / ${capacity.toFixed(0)}`}</span>
         </div>
         <div className={`gauge ${over ? 'over' : ''}`}><i style={{ width: `${pct * 100}%` }} /></div>
-        {over && <div className="an-eta mono">{t('studio.efficiency')} {fmtPct(a.eta)}</div>}
+        <div className={`an-eta mono ${over ? 'warn' : ''}`}>{t(trial ? 'studio.efficiency' : 'studio.sub.localEfficiency')} {pending ? '…' : fmtPct(eta)}</div>
       </div>
 
       <div className="an-lines scroll">
-        {!empty && <div className="an-geometry">
-          <div className="an-load-row"><span>{t('studio.geometry.quality')}</span><Help title={t('studio.geometry.quality')}>{t('studio.geometry.quality.help')}</Help><span className="spacer" /><span className="mono">{fmtP(designP(geometry), nf)}</span></div>
+        {!trial && inspection && <SubarrayBreakdown inspection={inspection} pending={pending} nf={nf}
+          name={id => game.state.designs[id]?.name ?? useStudio.getState().name}
+          focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
+        {!empty && <details className="an-geometry">
+          <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><span className="spacer" /><span className="mono">P {pending ? '…' : fmtP(designP(geometry), nf)}</span></summary>
+          <p className="an-sub-note dim">{t(trial ? 'studio.bonuses.trial' : 'studio.sub.qualityHelp')}</p>
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
             <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtP(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : `${(a.curveQuality.share * 100).toFixed(2)}%`}</span></div>
@@ -302,7 +314,8 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           <details>
             <summary className="eyebrow an-eyebrow">{t('studio.geometry')}</summary>
             <div className="an-bonus-sources">
-              <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
+              <div><span>{t('studio.sub.qualityLoad')}</span><span className="mono">{a.load.toFixed(2)} / {a.capacity.toFixed(0)}</span></div>
+              <div><span>{t('studio.sub.qualityEfficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
               <div><span>{t('studio.geometry.expandedLoad')}</span><span className="mono">{a.expandedLoad.toFixed(2)}</span></div>
               <div><span>{t('studio.geometry.cores')}</span><span className="mono">{a.cores.length}</span></div>
               <div><span>{t('studio.geometry.junctions')}</span><span className="mono">{a.junctions} / {ctx.junctionCap}</span></div>
@@ -322,14 +335,14 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             </div>
             <p className="an-bonus-note"><GlossaryText>{t('studio.geometry.ampBreakdown.help')}</GlossaryText></p>
           </details>}
-        </div>}
+        </details>}
         {PHASES.map(ph => {
           const lines = a.lines.filter(l => l.phase === ph && !(ph === 'load' && l.rule === 'ld.settle'))
           if (!lines.length) return null
           return (
             <div key={ph} className="an-group">
-              <div className="eyebrow an-eyebrow">{t(`studio.phase.${ph}`)}</div>
-              {lines.map(l => <Line key={l.rule} l={l} kind={a.kind} ctx={ctx} />)}
+              <div className="eyebrow an-eyebrow">{t(inspection && ph === 'core' ? 'studio.sub.coreTitle' : `studio.phase.${ph}`)}</div>
+              {lines.map(l => <Line key={l.rule} l={l} kind={a.kind} ctx={ctx} quality={!!inspection} nest={l.rule === 'st.nest' ? nest : undefined} />)}
             </div>
           )
         })}

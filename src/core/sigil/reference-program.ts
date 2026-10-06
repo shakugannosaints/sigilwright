@@ -4,6 +4,7 @@ import type { AnalyzeContext, SigilAnalysis, SigilDoc } from './types'
 
 export type ReferenceDocuments = Record<string, { doc: SigilDoc }>
 export interface ReferenceBody { analysis: SigilAnalysis; identity: string }
+export interface ReferenceStep { id: string; remaining: number; source: SigilDoc }
 interface Program { docs: ReferenceDocuments; references: Map<string, { key: string; ids: Set<string> }> }
 
 /** Context callbacks retain a resolved child DAG, never a whole draft program. */
@@ -26,7 +27,7 @@ export class ReferenceProgram<B extends ReferenceBody> {
   private identityBytes = 0
   private nextIdentity = 0
   constructor(docs: ReferenceDocuments, readonly depth: number, private cycles: boolean,
-    private build: (doc: SigilDoc, child: (did: number) => B | undefined, children: Map<number, B | undefined>, outer: boolean) => B) {
+    private build: (doc: SigilDoc, child: (did: number) => B | undefined, children: Map<number, B | undefined>, outer: boolean, step: ReferenceStep) => B) {
     this.updateDocuments(docs)
   }
   updateDocuments(docs: ReferenceDocuments): void {
@@ -99,7 +100,7 @@ export class ReferenceProgram<B extends ReferenceBody> {
     }
     const doc: SigilDoc = remaining === 0 ? { ...saved.doc, shapes: saved.doc.shapes.map(s => s.prim === 'sub'
       ? { ...s, prim: 'circle', p: { cx: s.p.cx, cy: s.p.cy, r: s.p.r }, bind: undefined } : s) } : saved.doc
-    const result = this.build(doc, child, children, remaining === this.depth)
+    const result = this.build(doc, child, children, remaining === this.depth, { id, remaining, source: saved.doc })
     this.memo.set(key, result); this.memoBytes += key.length * 2 + analysisBytes(result.analysis) + 512
     return result
   }

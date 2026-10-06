@@ -2,11 +2,12 @@ import type { Game } from '../../core/economy/game'
 import type { SigilDoc } from '../../core/sigil/types'
 import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
-import { economicPreview, economicVersion, type EconomicPreview } from '../sigil/economicPreview'
+import { economicDetail, economicVersion, type EconomicPreview } from '../sigil/economicPreview'
+import type { SubInspection } from '../../core/sigil/sub-inspection'
 import type { EconomicPreviewReply, EconomicPreviewRequest } from './economicPreviewEngine'
 
 export interface EconomicPreviewDesired { key: string; context: string; doc: SigilDoc; id?: string }
-interface Result { key: string; economy?: EconomicPreview; error?: boolean }
+interface Result { key: string; economy?: EconomicPreview; inspection?: SubInspection; error?: boolean }
 
 /** One in-flight job and the latest draft, on a warm Worker for this Game/context. */
 export class EconomicPreviewClient {
@@ -78,7 +79,7 @@ export class EconomicPreviewClient {
       finish({ error: true })
     }
     if (typeof Worker === 'undefined') {
-      try { finish({ economy: economicPreview(this.game, desired.doc, desired.id) }) } catch { fail() }
+      try { finish(economicDetail(this.game, desired.doc, desired.id)) } catch { fail() }
       return
     }
     try {
@@ -90,11 +91,11 @@ export class EconomicPreviewClient {
           clearTimeout(this.watchdog); this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         }
         else if (data.error) fail()
-        else finish({ economy: data.economy })
+        else finish({ economy: data.economy, inspection: data.inspection })
       }
       this.worker.onerror = fail
       this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
-      const request: EconomicPreviewRequest = { seq, doc: desired.doc, id: desired.id }
+      const request: EconomicPreviewRequest = { seq, doc: desired.doc, id: desired.id, inspect: true }
       if (this.sentContext !== desired.context) request.snapshot = analysisSnapshot(this.game)
       this.worker.postMessage(request); this.sentContext = desired.context
     } catch { fail() }

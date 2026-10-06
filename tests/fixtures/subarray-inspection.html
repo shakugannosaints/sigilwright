@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>子阵展开明细验收</title></head>
+<body><div id="root"></div><script>
+const inspectionStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => inspectionStorage.get(key) ?? null,
+  setItem: (key, value) => inspectionStorage.set(key, value),
+  removeItem: key => inspectionStorage.delete(key),
+} });
+</script><script type="module" src="./subarray-inspection.tsx"></script></body></html>

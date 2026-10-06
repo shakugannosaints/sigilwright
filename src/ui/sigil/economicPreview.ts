@@ -25,3 +25,7 @@ export function economicPreview(g: Game, doc: SigilDoc, id?: string): EconomicPr
   return saved && sameDoc(saved.doc, doc) ? savedEconomicPreview(g, id)
     : packEconomy(g.economicForDoc(doc, id))
 }
+export function economicDetail(g: Game, doc: SigilDoc, id?: string) {
+  const result = g.inspectEconomicDoc(doc, id)
+  return { economy: packEconomy(result?.economy), inspection: result?.inspection }
+}

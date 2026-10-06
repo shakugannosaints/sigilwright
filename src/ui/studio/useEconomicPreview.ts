@@ -16,6 +16,6 @@ export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled 
   const desired = useMemo(() => active ? { key, context, doc, id } : undefined, [active, key, context, doc, id])
   useEffect(() => { client.request(desired) }, [client, desired])
   const result = client.current(key)
-  return { economy: active ? result?.economy : undefined, pending: active && !result,
+  return { economy: active ? result?.economy : undefined, inspection: active ? result?.inspection : undefined, pending: active && !result,
     error: active && result?.error }
 }

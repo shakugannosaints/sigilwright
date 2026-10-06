@@ -132,6 +132,10 @@
 .is-mobile .trial-bar .tr-go { min-height: 44px; }
 .is-mobile .trial-bar .tr-issues { grid-row: 4; }
 .is-mobile .an-lines { padding-bottom: calc(10px + var(--safe-b)); }
+/* Scroll the analysis page as one document: fixed headers must not squeeze
+   nested breakdowns into a few pixels on short phone sheets. */
+.is-mobile .an-sigil-page { display: block; overflow: auto; overscroll-behavior: contain; }
+.is-mobile .an-sigil-page > .an-lines { overflow: visible; min-height: auto; }
 
 /* ── Blueprint ── */
 .is-mobile .bp-canvas .react-flow { left: 0; }

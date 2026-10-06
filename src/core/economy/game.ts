@@ -410,6 +410,12 @@ export class Game {
     if (!this.hasResearch('r.sub') || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return undefined
     return this.economicEngine().evaluate(selfId, doc)?.economy
   }
+  /** Read-only presentation summaries from the settled DAG; no new solve. */
+  inspectEconomicDoc(doc: SigilDoc, selfId = 'd-1') {
+    if (!this.hasResearch('r.sub') || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return
+    const saved = this.state.designs[selfId]
+    return this.economicEngine().inspect(selfId, saved && sameDoc(saved.doc, doc) ? undefined : doc)
+  }
   productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
     if (!d) return undefined
