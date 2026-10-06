@@ -1,0 +1,9 @@
+{
+  "strategyName": "dense",
+  "purchases": "adaptive",
+  "deadline": 1800000,
+  "wallSeconds": 405.58881049999997,
+  "completed": true,
+  "exit": 0,
+  "signal": null
+}

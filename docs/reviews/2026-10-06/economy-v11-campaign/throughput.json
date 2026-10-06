@@ -1,0 +1,2123 @@
+{
+  "scope": "Static copies of newly paid checkpoints. Actual saved drawings; only source/amplifier slot allocation searched. One extra throughput level is an unfunded effect probe, not campaign progression. Fixed capacity excludes follow capacity; mixed channels share one fixed budget.",
+  "rows": [
+    {
+      "name": "ordinary",
+      "checkpoint": "just-sub",
+      "currency": "mana",
+      "level": 89,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1.3726507765899782e77",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "3.190997560480897e-9",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.000001108687850807628",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.00038520516773544414",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "0.13383660797040525",
+          "effectiveMultiplier": "18.639806865952227"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "just-sub",
+      "currency": "aether",
+      "level": 89,
+      "follow": 0,
+      "generators": 5,
+      "rate": "466015245172147.8",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "3.579284429155799e-62",
+          "effectiveMultiplier": "347.442400000002"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "1.243595172348528e-59",
+          "effectiveMultiplier": "347.4423999999963"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "4.320776913091816e-57",
+          "effectiveMultiplier": "347.442400000002"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.5012211005492204e-54",
+          "effectiveMultiplier": "18.639806865952288"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "chapter3-end",
+      "currency": "mana",
+      "level": 114,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1.7059276135113797e90",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "1.4949268286792956e-10",
+          "effectiveMultiplier": "669.9556117169718"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "1.0015346179799502e-7",
+          "effectiveMultiplier": "669.955611716972"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.00006709837376444812",
+          "effectiveMultiplier": "669.9556117169718"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "0.04495293204057486",
+          "effectiveMultiplier": "38.24597848323944"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1.7192688715823508",
+          "effectiveMultiplier": "6.4951675735072225"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "11.166939424842038",
+          "effectiveMultiplier": "2.0578495674107895"
+        }
+      ],
+      "nextLevelGain": "1.1913728212224097"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "chapter3-end",
+      "currency": "aether",
+      "level": 114,
+      "follow": 0,
+      "generators": 5,
+      "rate": "5.150788132384378e19",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "1.433335646975704e-71",
+          "effectiveMultiplier": "669.9556117169664"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "9.602712601653257e-69",
+          "effectiveMultiplier": "669.9556117169773"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "6.433391195182934e-66",
+          "effectiveMultiplier": "669.9556117169773"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "4.310086533583398e-63",
+          "effectiveMultiplier": "38.24597848323913"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1.6484347682432938e-61",
+          "effectiveMultiplier": "7.695698324142534"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "1.2685856683428203e-60",
+          "effectiveMultiplier": "3.135442923716748"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "first-unity-funding",
+      "currency": "mana",
+      "level": 128,
+      "follow": 0,
+      "generators": 5,
+      "rate": "7.38152191725859e102",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "2.958711109771245e-10",
+          "effectiveMultiplier": "1150.5206799999996"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "3.4040583179375625e-7",
+          "effectiveMultiplier": "1150.5206800000076"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.0003916439490713206",
+          "effectiveMultiplier": "1150.5206800000028"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "0.45059446260342223",
+          "effectiveMultiplier": "51.77270785854329"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "23.32849547504429",
+          "effectiveMultiplier": "3.416213973524826"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "79.69513222315697",
+          "effectiveMultiplier": "1.6168371855047767"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "128.85405328212016",
+          "effectiveMultiplier": "1.2531603997057303"
+        }
+      ],
+      "nextLevelGain": "1.2121827451847524"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "first-unity-funding",
+      "currency": "aether",
+      "level": 128,
+      "follow": 0,
+      "generators": 5,
+      "rate": "3.081448290582294e24",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "1.5199931769637682e-79",
+          "effectiveMultiplier": "1150.5206799999935"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "1.7487835835557337e-76",
+          "effectiveMultiplier": "1150.5206799999935"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.012011677725335e-73",
+          "effectiveMultiplier": "1150.5206800000121"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "2.314861043624518e-70",
+          "effectiveMultiplier": "51.77270785854371"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1.1984662454469577e-68",
+          "effectiveMultiplier": "9.117935024131091"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "1.0927537354599526e-67",
+          "effectiveMultiplier": "3.4477997679240455"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "3.7675960755170204e-67",
+          "effectiveMultiplier": "1.9999702717685623"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "ward5",
+      "currency": "mana",
+      "level": 134,
+      "follow": 0.001,
+      "generators": 4,
+      "rate": "2.356587012838283e117",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "4.849449525825154e-8",
+          "effectiveMultiplier": "1667.7291948022096"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.00008087568552938341",
+          "effectiveMultiplier": "1667.7291948022369"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.1348787419069975",
+          "effectiveMultiplier": "1667.7291948022369"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "224.94121563649566",
+          "effectiveMultiplier": "4.492428931934423"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1010.532425109893",
+          "effectiveMultiplier": "1.8432868093589527"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "1862.7010896345794",
+          "effectiveMultiplier": "1.3700311535869478"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "2551.9585226197273",
+          "effectiveMultiplier": "1.1922355645942377"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "3042.5357100366077",
+          "effectiveMultiplier": "1.107036263220269"
+        }
+      ],
+      "nextLevelGain": "1.3108673013136838"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "ward5",
+      "currency": "aether",
+      "level": 134,
+      "follow": 0.001,
+      "generators": 4,
+      "rate": "7.2968824433369734e30",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "7.959379971791937e-87",
+          "effectiveMultiplier": "1667.7291948022096"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "1.3274090351481183e-83",
+          "effectiveMultiplier": "1667.7291948022096"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.2137588013607856e-80",
+          "effectiveMultiplier": "1667.7291948021823"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "3.691950183279667e-77",
+          "effectiveMultiplier": "85.75813324626125"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "3.1661475575625113e-75",
+          "effectiveMultiplier": "14.453239234886288"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "4.576108810240263e-74",
+          "effectiveMultiplier": "4.965684409199446"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "2.27235121738103e-73",
+          "effectiveMultiplier": "2.6156972083666306"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "5.943782735732075e-73",
+          "effectiveMultiplier": "1.7805430615205962"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "ward6",
+      "currency": "mana",
+      "level": 153,
+      "follow": 0.0012,
+      "generators": 4,
+      "rate": "1.5782251251965835e140",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "2.914233083451961",
+          "effectiveMultiplier": "1320.5283549033404"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "3848.327419495707",
+          "effectiveMultiplier": "7.5313409280600325"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "28983.06579902367",
+          "effectiveMultiplier": "5.819607630476675"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "168670.07087860568",
+          "effectiveMultiplier": "2.961287673563541"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "499480.6017919037",
+          "effectiveMultiplier": "1.9774895842489126"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "987717.6875778685",
+          "effectiveMultiplier": "1.5360505710359622"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "1517184.318026305",
+          "effectiveMultiplier": "1.3103958133211964"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "1988111.9783782447",
+          "effectiveMultiplier": "1.1856442188258585"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "2357193.473542606",
+          "effectiveMultiplier": "1.1132388263381097"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "2624119.2959384224",
+          "effectiveMultiplier": "1.0699159187439604"
+        },
+        {
+          "id": "a10",
+          "depth": 11,
+          "inputOverFixedCapacity": "2807587.0074077123",
+          "effectiveMultiplier": "1.0434938949168964"
+        },
+        {
+          "id": "a11",
+          "depth": 12,
+          "inputOverFixedCapacity": "2929699.9016779466",
+          "effectiveMultiplier": "1.0271846179599082"
+        }
+      ],
+      "nextLevelGain": "1.4933435500602978"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "ward6",
+      "currency": "aether",
+      "level": 153,
+      "follow": 0.0012,
+      "generators": 5,
+      "rate": "1.5402863566738754e46",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "1.0074992561752971e-92",
+          "effectiveMultiplier": "3798.939760049375"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "3.8274289825045074e-89",
+          "effectiveMultiplier": "3798.939760049313"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "1.4540172140401697e-85",
+          "effectiveMultiplier": "3798.939760049313"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "5.523723806213242e-82",
+          "effectiveMultiplier": "179.96469569948982"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "9.940752739131774e-80",
+          "effectiveMultiplier": "26.349234909935113"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "2.6193122910496833e-78",
+          "effectiveMultiplier": "7.8538724861985605"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "2.0571744735436823e-77",
+          "effectiveMultiplier": "3.6635559028627434"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "7.536573685769638e-77",
+          "effectiveMultiplier": "2.2659941191957254"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "1.7077831650838973e-76",
+          "effectiveMultiplier": "1.6742219458875571"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "2.8592080538007734e-76",
+          "effectiveMultiplier": "1.3835734168814624"
+        },
+        {
+          "id": "a10",
+          "depth": 11,
+          "inputOverFixedCapacity": "3.9559242565721324e-76",
+          "effectiveMultiplier": "1.226962789029196"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "work6",
+      "currency": "mana",
+      "level": 191,
+      "follow": 0.0018,
+      "generators": 10,
+      "rate": "1.6154458598704027e199",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "3158015.306735183",
+          "effectiveMultiplier": "12.459801922064843"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "39348245.18876923",
+          "effectiveMultiplier": "12.45609482831498"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "490125473.3990981",
+          "effectiveMultiplier": "12.455797311749462"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "6104903553.984419",
+          "effectiveMultiplier": "5.41874069191474"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "33080889308.190285",
+          "effectiveMultiplier": "3.1025006452222583"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "102633480423.18646",
+          "effectiveMultiplier": "2.135241281201081"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "219147244232.93073",
+          "effectiveMultiplier": "1.6623767677741665"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "364305287534.55524",
+          "effectiveMultiplier": "1.405687356792296"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "512099336699.90643",
+          "effectiveMultiplier": "1.256277133408268"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "643338686729.6339",
+          "effectiveMultiplier": "1.165164528426124"
+        }
+      ],
+      "nextLevelGain": "1.0002634898404925"
+    },
+    {
+      "name": "ordinary",
+      "checkpoint": "work6",
+      "currency": "aether",
+      "level": 191,
+      "follow": 0.0018,
+      "generators": 7,
+      "rate": "9.764011903275481e67",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "7.586216709422532e-122",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "4.828867731166574e-118",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "3.0737275849422447e-114",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.9565251716166705e-110",
+          "effectiveMultiplier": "353.63842163136934"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "6.919024735725634e-108",
+          "effectiveMultiplier": "50.9958490800468"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "3.5284154120417512e-106",
+          "effectiveMultiplier": "13.933118610476757"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "4.916183044301194e-105",
+          "effectiveMultiplier": "5.8413386344908265"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "2.8717089950905295e-104",
+          "effectiveMultiplier": "3.2625959836815897"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "9.369226233684655e-104",
+          "effectiveMultiplier": "2.2084491762012455"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "2.069145995742397e-103",
+          "effectiveMultiplier": "1.7003509333049152"
+        },
+        {
+          "id": "a10",
+          "depth": 11,
+          "inputOverFixedCapacity": "3.5182743250047133e-103",
+          "effectiveMultiplier": "1.42712113525368"
+        },
+        {
+          "id": "a11",
+          "depth": 12,
+          "inputOverFixedCapacity": "5.021003648834601e-103",
+          "effectiveMultiplier": "1.2690793031022827"
+        },
+        {
+          "id": "a12",
+          "depth": 13,
+          "inputOverFixedCapacity": "6.372051811537034e-103",
+          "effectiveMultiplier": "1.1731065783539527"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "just-sub",
+      "currency": "mana",
+      "level": 89,
+      "follow": 0,
+      "generators": 5,
+      "rate": "2.9584991140294656e77",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "6.879631607472813e-9",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.0000023902757168162118",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.0008304831317123449",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "0.28854505244165324",
+          "effectiveMultiplier": "18.63980686595225"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "just-sub",
+      "currency": "aether",
+      "level": 89,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1159293422929623.2",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "8.90408831149273e-62",
+          "effectiveMultiplier": "347.4423999999963"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "3.0936578127569487e-59",
+          "effectiveMultiplier": "347.442400000002"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "1.074867895243031e-56",
+          "effectiveMultiplier": "347.442400000002"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "3.7345468120618945e-54",
+          "effectiveMultiplier": "18.639806865952288"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "chapter3-end",
+      "currency": "mana",
+      "level": 114,
+      "follow": 0,
+      "generators": 5,
+      "rate": "2.9285762669269277e90",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "3.859781256659491e-10",
+          "effectiveMultiplier": "669.9556117169717"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "2.5858821128990117e-7",
+          "effectiveMultiplier": "669.9556117169718"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.00017324262327752328",
+          "effectiveMultiplier": "669.9556117169745"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "0.11606486765334649",
+          "effectiveMultiplier": "38.24597848323944"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "4.439014430929923",
+          "effectiveMultiplier": "4.8301019415603506"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "21.440892221449037",
+          "effectiveMultiplier": "1.8399397069963541"
+        }
+      ],
+      "nextLevelGain": "1.1902081548104555"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "chapter3-end",
+      "currency": "aether",
+      "level": 114,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1.667283381788067e20",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "4.639633087802342e-71",
+          "effectiveMultiplier": "669.9556117169773"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "3.1083482234809465e-68",
+          "effectiveMultiplier": "669.9556117169664"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.0824553354914888e-65",
+          "effectiveMultiplier": "669.9556117169773"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.3951526381624837e-62",
+          "effectiveMultiplier": "38.24597848323913"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "5.335897777999666e-61",
+          "effectiveMultiplier": "7.6956983241426595"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "4.106345958794857e-60",
+          "effectiveMultiplier": "3.135442923716748"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "first-unity-funding",
+      "currency": "mana",
+      "level": 129,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1.8212726921153006e103",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "6.062031800427769e-10",
+          "effectiveMultiplier": "1150.5206799999999"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "6.974492949209798e-7",
+          "effectiveMultiplier": "1150.5206800000028"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.0008024298370580082",
+          "effectiveMultiplier": "1150.5206800000028"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "0.923212121784271",
+          "effectiveMultiplier": "51.77270785854329"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "47.797191472602954",
+          "effectiveMultiplier": "2.7457810429218075"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "131.24062225037704",
+          "effectiveMultiplier": "1.491950642060365"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "195.80453063085187",
+          "effectiveMultiplier": "1.2086906940940112"
+        }
+      ],
+      "nextLevelGain": "1.2072610947264473"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "first-unity-funding",
+      "currency": "aether",
+      "level": 129,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1.3046710362577547e25",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "4.290387476466598e-79",
+          "effectiveMultiplier": "1150.5206799999935"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "4.936179516887886e-76",
+          "effectiveMultiplier": "1150.5206799999935"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "5.679176614371797e-73",
+          "effectiveMultiplier": "1150.5206800000121"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "6.534010140207207e-70",
+          "effectiveMultiplier": "51.772707858542866"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "3.3828339813371e-68",
+          "effectiveMultiplier": "9.117935024131091"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "3.0844460439253862e-67",
+          "effectiveMultiplier": "3.4477997679240455"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "1.0634552354420013e-66",
+          "effectiveMultiplier": "1.9999702717685623"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "ward5",
+      "currency": "mana",
+      "level": 134,
+      "follow": 0.001,
+      "generators": 5,
+      "rate": "8.136687698177607e117",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "2.3544355481064743e-7",
+          "effectiveMultiplier": "1667.729194802196"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.00039265609008572774",
+          "effectiveMultiplier": "1667.7291948022369"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.6548440249528653",
+          "effectiveMultiplier": "1667.7291948022369"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1092.102498455698",
+          "effectiveMultiplier": "2.5467107980983155"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "2781.2692254472745",
+          "effectiveMultiplier": "1.6007932780403615"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "4452.23708051652",
+          "effectiveMultiplier": "1.2979945356972973"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "5778.979402139332",
+          "effectiveMultiplier": "1.1626967363139922"
+        }
+      ],
+      "nextLevelGain": "1.1992282383206516"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "ward5",
+      "currency": "aether",
+      "level": 134,
+      "follow": 0.001,
+      "generators": 4,
+      "rate": "4.1445236639177e31",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "9.493108627954511e-87",
+          "effectiveMultiplier": "1667.7291948021823"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "1.5831934408268227e-83",
+          "effectiveMultiplier": "1667.7291948022096"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.6403379222863e-80",
+          "effectiveMultiplier": "1667.7291948022096"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "4.403368637140198e-77",
+          "effectiveMultiplier": "85.75813324625985"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "3.776246743162707e-75",
+          "effectiveMultiplier": "14.453239234886524"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "5.45789975888917e-74",
+          "effectiveMultiplier": "4.965684409199446"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "2.7102207739689366e-73",
+          "effectiveMultiplier": "2.6156972083666306"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "7.089116912527795e-73",
+          "effectiveMultiplier": "1.7805430615205962"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "ward6",
+      "currency": "mana",
+      "level": 153,
+      "follow": 0.0012,
+      "generators": 6,
+      "rate": "4.578197673591282e142",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "313.7277380039227",
+          "effectiveMultiplier": "30.341079513473282"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "9518.83824435913",
+          "effectiveMultiplier": "6.534075653644098"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "62196.80922344333",
+          "effectiveMultiplier": "5.835683772588101"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "362960.91029200616",
+          "effectiveMultiplier": "3.0039342070584767"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1090310.6942512402",
+          "effectiveMultiplier": "1.9976092213714143"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "2178014.6969961463",
+          "effectiveMultiplier": "1.5461560421095082"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "3367550.5835639015",
+          "effectiveMultiplier": "1.3158741252228596"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "4431272.678290879",
+          "effectiveMultiplier": "1.18877815683213"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "5267800.166919207",
+          "effectiveMultiplier": "1.1150957923508582"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "5874101.801076756",
+          "effectiveMultiplier": "1.0710412828877471"
+        }
+      ],
+      "nextLevelGain": "1.2025080604234928"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "ward6",
+      "currency": "aether",
+      "level": 153,
+      "follow": 0.0012,
+      "generators": 5,
+      "rate": "9.052829536740001e48",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "2.2789035359836345e-91",
+          "effectiveMultiplier": "3925.571085384276"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "8.945997827237342e-88",
+          "effectiveMultiplier": "3925.571085384276"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "3.5118150400513466e-84",
+          "effectiveMultiplier": "3925.571085384276"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.378587957844319e-80",
+          "effectiveMultiplier": "183.72099678865905"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "2.53275553775996e-78",
+          "effectiveMultiplier": "26.69439236507605"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "6.761037008978467e-77",
+          "effectiveMultiplier": "7.918531067332172"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "5.353748160297858e-76",
+          "effectiveMultiplier": "3.682528475269534"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "1.9715330049718742e-75",
+          "effectiveMultiplier": "2.2733800872333805"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "4.4820438748265214e-75",
+          "effectiveMultiplier": "1.6776578469857983"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "7.519336077137348e-75",
+          "effectiveMultiplier": "1.3853615737680414"
+        },
+        {
+          "id": "a10",
+          "depth": 11,
+          "inputOverFixedCapacity": "1.0416999261513464e-74",
+          "effectiveMultiplier": "1.2279615729951083"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "work6",
+      "currency": "mana",
+      "level": 181,
+      "follow": 0.0018,
+      "generators": 10,
+      "rate": "3.6207084989062035e202",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "234488447781.41965",
+          "effectiveMultiplier": "12.455771395876344"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "2920734500539.2505",
+          "effectiveMultiplier": "12.455771345951785"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "36380001100949.59",
+          "effectiveMultiplier": "12.455771341944109"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "453140975133103.06",
+          "effectiveMultiplier": "5.4187400842045"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "2455453165749260.5",
+          "effectiveMultiplier": "3.102500602200341"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "7618044925411815",
+          "effectiveMultiplier": "2.1352412748068694"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "1.6266363958072327e16",
+          "effectiveMultiplier": "1.6623767662120823"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "2.7040825514649045e16",
+          "effectiveMultiplier": "1.4056873562599328"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "3.8010946528773153e16",
+          "effectiveMultiplier": "1.2562771331814984"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "4.775228293468237e16",
+          "effectiveMultiplier": "1.165164528313957"
+        }
+      ],
+      "nextLevelGain": "1.0000000035503047"
+    },
+    {
+      "name": "skilled",
+      "checkpoint": "work6",
+      "currency": "aether",
+      "level": 181,
+      "follow": 0.0018,
+      "generators": 7,
+      "rate": "9.309854506129273e71",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "6.008733902855144e-116",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "3.8247498535897306e-112",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.434574683958563e-108",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.5496840626607227e-104",
+          "effectiveMultiplier": "353.63842163136934"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "5.48027825946626e-102",
+          "effectiveMultiplier": "50.9958490800468"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "2.7947144303640297e-100",
+          "effectiveMultiplier": "13.933118610476757"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "3.8939087640673016e-99",
+          "effectiveMultiplier": "5.8413386344908265"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "2.274563970272875e-98",
+          "effectiveMultiplier": "3.2625959836815897"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "7.420983274039133e-98",
+          "effectiveMultiplier": "2.2084491762012455"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "1.6388864398154943e-97",
+          "effectiveMultiplier": "1.7003509333049152"
+        },
+        {
+          "id": "a10",
+          "depth": 11,
+          "inputOverFixedCapacity": "2.786682087521046e-97",
+          "effectiveMultiplier": "1.42712113525368"
+        },
+        {
+          "id": "a11",
+          "depth": 12,
+          "inputOverFixedCapacity": "3.9769329043341295e-97",
+          "effectiveMultiplier": "1.2690793031022827"
+        },
+        {
+          "id": "a12",
+          "depth": 13,
+          "inputOverFixedCapacity": "5.047043238716894e-97",
+          "effectiveMultiplier": "1.1731065783539527"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "just-sub",
+      "currency": "mana",
+      "level": 89,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1.182628857225999e78",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "3.1704017005577265e-8",
+          "effectiveMultiplier": "347.4423999999999"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.000011015319758058577",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.003827189133507291",
+          "effectiveMultiplier": "347.44239999999996"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.3297277777996934",
+          "effectiveMultiplier": "16.17208501290622"
+        }
+      ],
+      "nextLevelGain": "1.1525914469950294"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "just-sub",
+      "currency": "aether",
+      "level": 89,
+      "follow": 0,
+      "generators": 5,
+      "rate": "5550039203257515",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "4.262772324988128e-61",
+          "effectiveMultiplier": "347.442400000002"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "1.4810678472474637e-58",
+          "effectiveMultiplier": "347.442400000002"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "5.145857674104952e-56",
+          "effectiveMultiplier": "347.4423999999963"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.7878891403494233e-53",
+          "effectiveMultiplier": "18.639806865952288"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "chapter3-end",
+      "currency": "mana",
+      "level": 114,
+      "follow": 0,
+      "generators": 5,
+      "rate": "8.186429110180887e90",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "2.899198288134224e-9",
+          "effectiveMultiplier": "669.9556117169717"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.0000019423341626157617",
+          "effectiveMultiplier": "669.9556117169717"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.001301277672074015",
+          "effectiveMultiplier": "669.9556117169718"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "0.8717982788079837",
+          "effectiveMultiplier": "38.24597848323944"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "33.34277821301533",
+          "effectiveMultiplier": "2.6004938871323873"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "86.7076909229573",
+          "effectiveMultiplier": "1.4626034086038906"
+        }
+      ],
+      "nextLevelGain": "1.1815917142081767"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "chapter3-end",
+      "currency": "aether",
+      "level": 114,
+      "follow": 0,
+      "generators": 5,
+      "rate": "1.227805161962478e21",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "3.9291762543763826e-70",
+          "effectiveMultiplier": "669.9556117169664"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "2.6323736810444647e-67",
+          "effectiveMultiplier": "669.9556117169773"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "1.7635735197518156e-64",
+          "effectiveMultiplier": "669.9556117169773"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1.1815159762331904e-61",
+          "effectiveMultiplier": "38.24597848323913"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "4.518823460461787e-60",
+          "effectiveMultiplier": "7.695698324142534"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "3.4775502131771745e-59",
+          "effectiveMultiplier": "3.135442923716748"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "first-unity-funding",
+      "currency": "mana",
+      "level": 129,
+      "follow": 0,
+      "generators": 5,
+      "rate": "4.910756187608789e105",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "5.5338185040270265e-9",
+          "effectiveMultiplier": "1150.5206799999999"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.000006366772628249746",
+          "effectiveMultiplier": "1150.520679999998"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "0.007325103573659273",
+          "effectiveMultiplier": "1150.5206800000028"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "8.427683144636918",
+          "effectiveMultiplier": "15.749593776765309"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "132.7325860073235",
+          "effectiveMultiplier": "2.036548825328132"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "270.3163921159799",
+          "effectiveMultiplier": "1.3381593043775517"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "361.7263952357692",
+          "effectiveMultiplier": "1.150980117397231"
+        }
+      ],
+      "nextLevelGain": "1.3546859241080735"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "first-unity-funding",
+      "currency": "aether",
+      "level": 129,
+      "follow": 0,
+      "generators": 5,
+      "rate": "2.9145904069773674e26",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "5.603424429820597e-79",
+          "effectiveMultiplier": "1150.5206799999935"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "6.446855685325874e-76",
+          "effectiveMultiplier": "1150.5206799999935"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "7.417240786942827e-73",
+          "effectiveMultiplier": "1150.5206800000121"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "8.533688913917286e-70",
+          "effectiveMultiplier": "51.77270785854371"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "4.418121830959328e-68",
+          "effectiveMultiplier": "9.117935024131091"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "4.028414778338159e-67",
+          "effectiveMultiplier": "3.4477997679240455"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "1.3889167537856328e-66",
+          "effectiveMultiplier": "1.9999702717685623"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "ward5",
+      "currency": "mana",
+      "level": 134,
+      "follow": 0.001,
+      "generators": 4,
+      "rate": "1.3613816210553764e119",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "0.000002810275172171674",
+          "effectiveMultiplier": "1667.729194802196"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "0.004686777950058468",
+          "effectiveMultiplier": "1667.7291948022369"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "7.816276416867888",
+          "effectiveMultiplier": "236.07519581139152"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "1845.2289856280483",
+          "effectiveMultiplier": "2.392803674540125"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "4415.270697178741",
+          "effectiveMultiplier": "1.5512797178055175"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "6849.319881154408",
+          "effectiveMultiplier": "1.2801283714402167"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "8768.00870493529",
+          "effectiveMultiplier": "1.1548190951799318"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "10125.463879163137",
+          "effectiveMultiplier": "1.0888373395397544"
+        }
+      ],
+      "nextLevelGain": "1.425736376714874"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "ward5",
+      "currency": "aether",
+      "level": 134,
+      "follow": 0.001,
+      "generators": 4,
+      "rate": "7.972452675285019e32",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "8.649971672631244e-86",
+          "effectiveMultiplier": "1667.7291948022096"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "1.4425810292659464e-82",
+          "effectiveMultiplier": "1667.7291948022096"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.4058344983746003e-79",
+          "effectiveMultiplier": "1667.7291948021823"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "4.012280430801584e-76",
+          "effectiveMultiplier": "85.75813324626125"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "3.4408567980605436e-74",
+          "effectiveMultiplier": "14.453239234886288"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "4.973152647535303e-73",
+          "effectiveMultiplier": "4.965684409199446"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "2.4695106566435006e-72",
+          "effectiveMultiplier": "2.6156972083666306"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "6.459492130614049e-72",
+          "effectiveMultiplier": "1.7805430615205962"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "ward6",
+      "currency": "mana",
+      "level": 153,
+      "follow": 0.0012,
+      "generators": 8,
+      "rate": "8.008702696277934e145",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "1982520.5210577212",
+          "effectiveMultiplier": "5.713444475689167"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "11327020.918977646",
+          "effectiveMultiplier": "5.710178259791098"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "64679308.59974514",
+          "effectiveMultiplier": "5.709606657224394"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "369293410.96577585",
+          "effectiveMultiplier": "2.9967954652698165"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1106696819.3362598",
+          "effectiveMultiplier": "1.9966114037053517"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "2209643489.9312177",
+          "effectiveMultiplier": "1.5459123526977052"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "3415915166.1427374",
+          "effectiveMultiplier": "1.3157896062124177"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "4494625671.313977",
+          "effectiveMultiplier": "1.1887415976872697"
+        }
+      ],
+      "nextLevelGain": "1.0006267133436944"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "ward6",
+      "currency": "aether",
+      "level": 153,
+      "follow": 0.0012,
+      "generators": 5,
+      "rate": "1.107086559888952e53",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "1.3842882788509505e-87",
+          "effectiveMultiplier": "3925.571085384276"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "5.434122041293657e-84",
+          "effectiveMultiplier": "3925.571085384276"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.133203235975176e-80",
+          "effectiveMultiplier": "3925.571085384276"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "8.374040942392321e-77",
+          "effectiveMultiplier": "183.72099678865905"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1.5384871490853338e-74",
+          "effectiveMultiplier": "26.69439236507605"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "4.106897960631183e-73",
+          "effectiveMultiplier": "7.918531067332172"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "3.252059909162116e-72",
+          "effectiveMultiplier": "3.682528475269534"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "1.1975803218771945e-71",
+          "effectiveMultiplier": "2.2733800872333805"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "2.722555256618201e-71",
+          "effectiveMultiplier": "1.6776578469857983"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "4.567516190117959e-71",
+          "effectiveMultiplier": "1.3853615737680414"
+        },
+        {
+          "id": "a10",
+          "depth": 11,
+          "inputOverFixedCapacity": "6.327661417352617e-71",
+          "effectiveMultiplier": "1.2279615729951083"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "work6",
+      "currency": "mana",
+      "level": 171,
+      "follow": 0.0018,
+      "generators": 10,
+      "rate": "3.1585271413519846e204",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "1.9092706135751374e19",
+          "effectiveMultiplier": "12.455771341592781"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "2.378143819191446e20",
+          "effectiveMultiplier": "12.455771341593188"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "2.9621615629271782e21",
+          "effectiveMultiplier": "12.455771341593188"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "3.6896007104677233e22",
+          "effectiveMultiplier": "5.418740084196167"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "1.999298726449011e23",
+          "effectiveMultiplier": "3.102500602199783"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "6.202825502785315e23",
+          "effectiveMultiplier": "2.1352412748067997"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "1.3244529033971444e24",
+          "effectiveMultiplier": "1.6623767662120823"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "2.2017397345495486e24",
+          "effectiveMultiplier": "1.4056873562599328"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "3.0949577066314014e24",
+          "effectiveMultiplier": "1.2562771331814984"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "3.8881245950048817e24",
+          "effectiveMultiplier": "1.165164528313957"
+        }
+      ],
+      "nextLevelGain": "1"
+    },
+    {
+      "name": "dense",
+      "checkpoint": "work6",
+      "currency": "aether",
+      "level": 171,
+      "follow": 0.0018,
+      "generators": 7,
+      "rate": "1.510949156091154e78",
+      "stages": [
+        {
+          "id": "a0",
+          "depth": 1,
+          "inputOverFixedCapacity": "8.12693613427434e-104",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a1",
+          "depth": 2,
+          "inputOverFixedCapacity": "5.173052808167967e-100",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a2",
+          "depth": 3,
+          "inputOverFixedCapacity": "3.292812311300876e-96",
+          "effectiveMultiplier": "6365.317411996462"
+        },
+        {
+          "id": "a3",
+          "depth": 4,
+          "inputOverFixedCapacity": "2.095979553955978e-92",
+          "effectiveMultiplier": "353.63842163136934"
+        },
+        {
+          "id": "a4",
+          "depth": 5,
+          "inputOverFixedCapacity": "7.412189012326135e-90",
+          "effectiveMultiplier": "50.9958490800468"
+        },
+        {
+          "id": "a5",
+          "depth": 6,
+          "inputOverFixedCapacity": "3.779908722253648e-88",
+          "effectiveMultiplier": "13.933118610476757"
+        },
+        {
+          "id": "a6",
+          "depth": 7,
+          "inputOverFixedCapacity": "5.266591656393572e-87",
+          "effectiveMultiplier": "5.8413386344908265"
+        },
+        {
+          "id": "a7",
+          "depth": 8,
+          "inputOverFixedCapacity": "3.076394531457881e-86",
+          "effectiveMultiplier": "3.2625959836815897"
+        },
+        {
+          "id": "a8",
+          "depth": 9,
+          "inputOverFixedCapacity": "1.0037032442554488e-85",
+          "effectiveMultiplier": "2.2084491762012455"
+        },
+        {
+          "id": "a9",
+          "depth": 10,
+          "inputOverFixedCapacity": "2.216627602926463e-85",
+          "effectiveMultiplier": "1.7003509333049152"
+        },
+        {
+          "id": "a10",
+          "depth": 11,
+          "inputOverFixedCapacity": "3.7690448134254484e-85",
+          "effectiveMultiplier": "1.42712113525368"
+        },
+        {
+          "id": "a11",
+          "depth": 12,
+          "inputOverFixedCapacity": "5.378883512957721e-85",
+          "effectiveMultiplier": "1.2690793031022827"
+        },
+        {
+          "id": "a12",
+          "depth": 13,
+          "inputOverFixedCapacity": "6.826229740092742e-85",
+          "effectiveMultiplier": "1.1731065783539527"
+        }
+      ],
+      "nextLevelGain": "1"
+    }
+  ]
+}

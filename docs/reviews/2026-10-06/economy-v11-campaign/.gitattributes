@@ -1,0 +1,2 @@
+# Preserve archived JSON bytes for checksum verification across Windows checkouts.
+*.json -text
