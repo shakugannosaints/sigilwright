@@ -1,0 +1,958 @@
+{
+  "head": "dbf8b6bd1f16c33435b29472579f159a985db49e",
+  "node": "v24.15.0",
+  "fixtureSHA256": "03aac1ec0c6b2edc8b2e809fd5ac1ba80e1cb51104dbb7c38dc653afd48bb4e5",
+  "fixtureDesigns": 2,
+  "fixtureRoots": 1,
+  "leafShapes": 80,
+  "geometryDepth": 1,
+  "economicDepth": 5,
+  "assertionsPassed": 10,
+  "sourceSHA256": {
+    "src/core/economy/game.ts": "ad48da8762326221ed0e79906c8008986b96b40f615582f3525529572c847598",
+    "src/core/sigil/analyze.ts": "a61a3adb24ad79668a6fe2e86307fc25897cfccce19e361953dbc18697d3ec0d",
+    "src/core/sigil/features.ts": "dea1da17233fad8d720303e7fd274d6998ae02d19683e954ae8088e16575beb6",
+    "src/core/sigil/economy.ts": "336bec069cb85d8d728c99fc4aee60d0d95bf3ef38b7901731804184d0989c00",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/ui/studio/preview.ts": "b21b2cae5d858b125f497d06e386371c7d5aa600bea02fcfaf88cc576217104d",
+    "src/ui/sigil/economicPreview.ts": "f462993209186eb0dabcdb04c710299594c7805b5f16e5da4ba18a7b09b168c3",
+    "src/ui/studio/economicPreviewEngine.ts": "f2afbf49aa078e283675df4a60c884a7f181af1a8f53f2fab19039adc4cbf411",
+    "tools/audits/sub-recompute-audit.mjs": "5cab04d315e467395d31fed481a9be6e4ee425cf0ce116f93aec5a88d3c2b5db"
+  },
+  "rows": [
+    {
+      "name": "standalone-leaf",
+      "analyses": [
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 2721.7596000000003
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80
+        }
+      ],
+      "wallMs": 2724.6659000000004,
+      "analysisCount": 1,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "02786ff96f093b7b5ca379aea9d8ed058ff4dd559a2a8da77e24c80b06016ceb"
+    },
+    {
+      "name": "first-parent-four-copies",
+      "analyses": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 20.9333000000006
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 15.337800000000243
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 21.18119999999999,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "e24d5efa1f4edfb990667bd02b728527ff0ca371be600049e641184bbeb180e7"
+    },
+    {
+      "name": "same-parent-warm",
+      "analyses": [],
+      "geometryBuilds": [],
+      "wallMs": 0.05139999999937572,
+      "analysisCount": 0,
+      "geometryBuildCount": 0,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "e24d5efa1f4edfb990667bd02b728527ff0ca371be600049e641184bbeb180e7"
+    },
+    {
+      "name": "parent-placement-edit",
+      "analyses": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 1.2411000000001877
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 1.3416999999999462,
+      "analysisCount": 1,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "2d15605ac6424cb974e7415efdd8104d13bc2add87b24a73b21a7bc79af6a1eb"
+    },
+    {
+      "name": "other-parent-same-leaf",
+      "analyses": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 15.05749999999989
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 14.398400000000038
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 15.14509999999973,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "e24d5efa1f4edfb990667bd02b728527ff0ca371be600049e641184bbeb180e7"
+    },
+    {
+      "name": "saved-economy-first",
+      "analyses": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 15.627800000000207
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 13.165100000000166
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 16.761199999999917,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "ad4712a2d59b2a1df74a3337274232e50ffc111f664340450890b472484814d5"
+    },
+    {
+      "name": "saved-economy-warm",
+      "analyses": [],
+      "geometryBuilds": [],
+      "wallMs": 0.08910000000014406,
+      "analysisCount": 0,
+      "geometryBuildCount": 0,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "ad4712a2d59b2a1df74a3337274232e50ffc111f664340450890b472484814d5"
+    },
+    {
+      "name": "saved-economy-after-unrelated-edit",
+      "analyses": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 14.160600000000159
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 12.265400000000227
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 14.426300000000083,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "ad4712a2d59b2a1df74a3337274232e50ffc111f664340450890b472484814d5"
+    },
+    {
+      "name": "geometric-parent-after-unrelated-edit",
+      "analyses": [],
+      "geometryBuilds": [],
+      "wallMs": 0.12219999999979336,
+      "analysisCount": 0,
+      "geometryBuildCount": 0,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "e24d5efa1f4edfb990667bd02b728527ff0ca371be600049e641184bbeb180e7"
+    },
+    {
+      "name": "draft-economy-first",
+      "analyses": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 16.81590000000051
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 14.794799999999668
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 17.250099999999293,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "ad4712a2d59b2a1df74a3337274232e50ffc111f664340450890b472484814d5"
+    },
+    {
+      "name": "draft-economy-identical-second",
+      "analyses": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 15.320299999999406
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 13.849700000000666
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 15.561000000000604,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "ad4712a2d59b2a1df74a3337274232e50ffc111f664340450890b472484814d5"
+    },
+    {
+      "name": "preview-new-game-cold",
+      "analyses": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 12.274800000000141
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 10.686299999999392
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 15.38000000000011,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "71dc6762ec875c73a36a143707ecb93dead21967e6b687fd3d891498408a757b"
+    },
+    {
+      "name": "preview-same-game-placement-edit",
+      "analyses": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 0.4366999999992913
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 0.5599999999994907,
+      "analysisCount": 1,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "51f6d1fff2685fbb33e4089e9026a57c7e860e2e6a4262adafc1a97a49f9872e"
+    },
+    {
+      "name": "preview-reload-identical-snapshot",
+      "analyses": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 14.175700000000688
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 12.990499999999884
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "c2b14aef9c5a57284aa60c5b31cf8e6c2a9e28578eaf1470ee33b337f1c5480e",
+          "shapes": 4
+        }
+      ],
+      "wallMs": 15.856399999999667,
+      "analysisCount": 2,
+      "geometryBuildCount": 1,
+      "leafAnalysisCount": 1,
+      "resultSHA256": "d5236964f5231db473b6b8bce46f9979ab936c1a97904cb39c81c0452b48aec9"
+    },
+    {
+      "name": "mixed-body-standalone",
+      "analyses": [
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81,
+          "references": 1,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 2816.8527999999997
+        },
+        {
+          "document": "6d16ddca2f4105cc41d8d9773697f2d2bd5caae40714c664c80812e5712d56d9",
+          "shapes": 1,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 0.8645000000005894
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "6d16ddca2f4105cc41d8d9773697f2d2bd5caae40714c664c80812e5712d56d9",
+          "shapes": 1
+        },
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81
+        }
+      ],
+      "wallMs": 2818.1769000000004,
+      "analysisCount": 2,
+      "geometryBuildCount": 2,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "09c5cc672ebe7e5677768042b2a7da58e11730144356c7d43c68b6bf4df439cd"
+    },
+    {
+      "name": "mixed-parent-A",
+      "analyses": [
+        {
+          "document": "e721c8b5fc2f423e0cfb72573b6e4f6e6988d334ab3492bcfdc7894a2360116b",
+          "shapes": 1,
+          "references": 1,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 77.68179999999938
+        },
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81,
+          "references": 1,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 76.88679999999931
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81
+        },
+        {
+          "document": "e721c8b5fc2f423e0cfb72573b6e4f6e6988d334ab3492bcfdc7894a2360116b",
+          "shapes": 1
+        }
+      ],
+      "wallMs": 77.94340000000011,
+      "analysisCount": 2,
+      "geometryBuildCount": 2,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "86a747a89fbc966b0b8f9a546bc2b7f1d7ed244c469d7362b264f3c9e807c34b"
+    },
+    {
+      "name": "mixed-parent-B-identical-body",
+      "analyses": [
+        {
+          "document": "e721c8b5fc2f423e0cfb72573b6e4f6e6988d334ab3492bcfdc7894a2360116b",
+          "shapes": 1,
+          "references": 1,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 67.34090000000015
+        },
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81,
+          "references": 1,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 66.64379999999983
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81
+        },
+        {
+          "document": "e721c8b5fc2f423e0cfb72573b6e4f6e6988d334ab3492bcfdc7894a2360116b",
+          "shapes": 1
+        }
+      ],
+      "wallMs": 67.47000000000025,
+      "analysisCount": 2,
+      "geometryBuildCount": 2,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "86a747a89fbc966b0b8f9a546bc2b7f1d7ed244c469d7362b264f3c9e807c34b"
+    },
+    {
+      "name": "mixed-economic-worker-draft-A",
+      "analyses": [
+        {
+          "document": "ea294d7d378ed2996c1c4f9eb0aca59576011c67ee49979ce668ceb148c54bbb",
+          "shapes": 1,
+          "references": 1,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 78.9324000000006
+        },
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81,
+          "references": 1,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 76.81580000000031
+        },
+        {
+          "document": "6d16ddca2f4105cc41d8d9773697f2d2bd5caae40714c664c80812e5712d56d9",
+          "shapes": 1,
+          "references": 0,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 0.2179999999998472
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81
+        },
+        {
+          "document": "ea294d7d378ed2996c1c4f9eb0aca59576011c67ee49979ce668ceb148c54bbb",
+          "shapes": 1
+        }
+      ],
+      "wallMs": 80.95510000000013,
+      "analysisCount": 3,
+      "geometryBuildCount": 2,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "8a1968d67ca36a25bb607204c359df54a3e4619a344a7b78f16b88d4caf82162"
+    },
+    {
+      "name": "mixed-economic-worker-placement-B",
+      "analyses": [
+        {
+          "document": "c78a72323a74031d4d91ed4aecb528fb34c8d5a3cbf3cd5f56d2e74b089f885a",
+          "shapes": 1,
+          "references": 1,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 76.08579999999984
+        },
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81,
+          "references": 1,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 74.48500000000058
+        },
+        {
+          "document": "6d16ddca2f4105cc41d8d9773697f2d2bd5caae40714c664c80812e5712d56d9",
+          "shapes": 1,
+          "references": 0,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 0.2614000000003216
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "f204df93f0e6406d3013958df23c49e49e6cffbac322070082dfdac3f3a9d72e",
+          "shapes": 81
+        },
+        {
+          "document": "c78a72323a74031d4d91ed4aecb528fb34c8d5a3cbf3cd5f56d2e74b089f885a",
+          "shapes": 1
+        }
+      ],
+      "wallMs": 76.32800000000043,
+      "analysisCount": 3,
+      "geometryBuildCount": 2,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "ab4c5a545d9d730e77e614822aedbfae863cc11521218d5b3bf9b8195b78fb00"
+    },
+    {
+      "name": "trial-diamond-shared-grandchild",
+      "analyses": [
+        {
+          "document": "d6f36a53e22471619eb04719074a0b3562c5e79a526361f250ece2c47f880d89",
+          "shapes": 2,
+          "references": 2,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 3076.6561999999994
+        },
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 3063.2289
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 3062.603399999999
+        },
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 11.906100000000151
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 11.408800000001065
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80
+        },
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        },
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        },
+        {
+          "document": "df98dcb7e63c4285ee57a8ce912dc220793b4813d454d3ca3cc93e422e318acb",
+          "shapes": 2
+        }
+      ],
+      "wallMs": 3077.4076000000005,
+      "analysisCount": 5,
+      "geometryBuildCount": 4,
+      "leafAnalysisCount": 2,
+      "resultSHA256": "f67785d80fce574f15a5fc49b6557ae6f995c2a70d90404b6e05efb6d064029a"
+    },
+    {
+      "name": "trial-identical-second-call",
+      "analyses": [
+        {
+          "document": "d6f36a53e22471619eb04719074a0b3562c5e79a526361f250ece2c47f880d89",
+          "shapes": 2,
+          "references": 2,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 25.511399999999412
+        },
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 11.478300000000672
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 10.95470000000023
+        },
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4,
+          "references": 4,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 13.560600000000704
+        },
+        {
+          "document": "f6830fb00ea435795bb0a5ca8114b662c0cf719c41cdb24692d15a8177fdbb08",
+          "shapes": 80,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 30,
+          "precision": 0.03,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 13.078899999998612
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        },
+        {
+          "document": "fd29fa0cc5e4431709de3652142ba013d7beb9576c322a8cdb485b68ff9e1686",
+          "shapes": 4
+        },
+        {
+          "document": "df98dcb7e63c4285ee57a8ce912dc220793b4813d454d3ca3cc93e422e318acb",
+          "shapes": 2
+        }
+      ],
+      "wallMs": 25.678400000000693,
+      "analysisCount": 5,
+      "geometryBuildCount": 3,
+      "leafAnalysisCount": 2,
+      "resultSHA256": "f67785d80fce574f15a5fc49b6557ae6f995c2a70d90404b6e05efb6d064029a"
+    },
+    {
+      "name": "actual-nested-fixture-summaries",
+      "analyses": [
+        {
+          "document": "984f59eb8651748c0d7c099536d12faa308b98fe1135b21935e39ecb3a1af6b9",
+          "shapes": 3,
+          "references": 1,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 207.52210000000014
+        },
+        {
+          "document": "f71e4e595e068b156ee7351c8f09c58cc1d4fabaa091cb6878eedac93996e5d5",
+          "shapes": 119,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": false,
+          "subEfficiency": 1,
+          "tolerance": null,
+          "inclusiveMs": 167.50740000000042
+        },
+        {
+          "document": "984f59eb8651748c0d7c099536d12faa308b98fe1135b21935e39ecb3a1af6b9",
+          "shapes": 3,
+          "references": 1,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 34.78199999999924
+        },
+        {
+          "document": "f71e4e595e068b156ee7351c8f09c58cc1d4fabaa091cb6878eedac93996e5d5",
+          "shapes": 119,
+          "references": 0,
+          "localSubLoad": true,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 31.59740000000056
+        },
+        {
+          "document": "f71e4e595e068b156ee7351c8f09c58cc1d4fabaa091cb6878eedac93996e5d5",
+          "shapes": 119,
+          "references": 0,
+          "localSubLoad": false,
+          "capacity": 156,
+          "precision": 0.02,
+          "inscription": true,
+          "subEfficiency": 1.05,
+          "tolerance": null,
+          "inclusiveMs": 38.3169999999991
+        }
+      ],
+      "geometryBuilds": [
+        {
+          "document": "f71e4e595e068b156ee7351c8f09c58cc1d4fabaa091cb6878eedac93996e5d5",
+          "shapes": 119
+        },
+        {
+          "document": "984f59eb8651748c0d7c099536d12faa308b98fe1135b21935e39ecb3a1af6b9",
+          "shapes": 3
+        },
+        {
+          "document": "984f59eb8651748c0d7c099536d12faa308b98fe1135b21935e39ecb3a1af6b9",
+          "shapes": 3
+        }
+      ],
+      "wallMs": 283.22160000000076,
+      "analysisCount": 5,
+      "geometryBuildCount": 3,
+      "leafAnalysisCount": 0,
+      "resultSHA256": "3de60904b68c5d6ea1092af95bbc9eb0b9cd2850c17c23f7ff71b6bc2a22fc23"
+    }
+  ]
+}
