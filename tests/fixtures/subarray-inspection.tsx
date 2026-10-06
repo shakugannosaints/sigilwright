@@ -12,6 +12,7 @@ import { TipLayer } from '../../src/ui/kit/Tip'
 import { installDeviceWatch } from '../../src/ui/kit/device'
 import reported from './recursive-display-code.txt?raw'
 import reportedLoad from './recursive-load-code.txt?raw'
+import reportedOverload from './recursive-overload-code.txt?raw'
 import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
@@ -41,6 +42,7 @@ useUI.setState(s => ({ settings: { ...s.settings, reduceMotion: true, geometrySo
 installDeviceWatch()
 const reportId = game.importDesignBundle(importDesignPackage(reported)).roots[0]
 const loadId = game.importDesignBundle(importDesignPackage(reportedLoad)).roots[0]
+const overloadId = game.importDesignBundle(importDesignPackage(reportedOverload)).roots[0]
 let simple = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .8, rot: 0 }).doc
 const simpleId = game.createDesign('九层自引用', simple)
 simple = addShape(simple, 'sub', { did: Number(simpleId.slice(1)), cx: 0, cy: 0, r: .3, rot: 0 }).doc
@@ -74,6 +76,7 @@ function Probe() {
     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
       <button className="btn sm" onClick={() => load(reportId)}>玩家阵图 · 八份重合</button>
       <button className="btn sm" onClick={() => load(loadId)}>玩家阵图 · 负载对照</button>
+      <button className="btn sm" onClick={() => load(overloadId)}>玩家阵图 · 极大品质负载</button>
       <button className="btn sm" onClick={() => load(simpleId)}>九层自引用</button>
       <button className="btn sm" onClick={() => load(parallelId)}>二十份共享子阵</button>
       <button className="btn sm" onClick={() => load(pagedId)}>十三种子阵分页</button>
