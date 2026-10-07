@@ -110,7 +110,7 @@ export function Toolbar() {
   const groups = GROUPS.map(g => ({ id: g.id, prims: g.members.map(unlocked).filter(Boolean) as Prim[] })).filter(g => g.prims.length)
   for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
-  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 3 + (symOn ? 1 : 0), avail, mobile)
+  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 4 + (symOn ? 1 : 0), avail, mobile)
   // Flyouts from either column open beyond the complete rail.
   useLayoutEffect(() => {
     const rail = ref.current
@@ -128,7 +128,7 @@ export function Toolbar() {
   useEffect(() => {
     if (first.current) { first.current = false; return }
     const root = ref.current
-    const btn = root?.querySelector<HTMLElement>('.tool.on[data-tool]:not([data-tool="guide"]):not([data-tool="snap"]):not([data-tool="symbrush"])')
+    const btn = root?.querySelector<HTMLElement>('.tool.on[data-tool]:not([data-tool="guide"]):not([data-tool="guide-visibility"]):not([data-tool="snap"]):not([data-tool="symbrush"])')
     if (!root || !btn) return
     const top = btn.getBoundingClientRect().top - root.getBoundingClientRect().top
     setNow({ top: top / scale, n: Date.now() })
@@ -214,6 +214,10 @@ export function Toolbar() {
       )}
       <Tip content={<TipBody title={`${t('studio.tool.guideMode')} · ${actionKey('guideMode')}`} body={t('studio.tool.guideMode.help')} />}>
         <button data-tool="guide" className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => runEditAction('guideMode')}><Icon name="guide" /></button>
+      </Tip>
+      <Tip content={<TipBody title={t(st.showGuides ? 'studio.tool.hideGuides' : 'studio.tool.showGuides')} body={t('studio.tool.guideVisibility.help')} />}>
+        <button data-tool="guide-visibility" className={`tool ${st.showGuides ? 'on' : ''}`} aria-label={t(st.showGuides ? 'studio.tool.hideGuides' : 'studio.tool.showGuides')}
+          aria-pressed={st.showGuides} onClick={() => st.setGuideVisibility(!st.showGuides)}><Icon name={st.showGuides ? 'eye' : 'eyeOff'} /></button>
       </Tip>
       <Tip content={<>{t('studio.tool.clearGuides')} <span className="kbd">{actionKey('clearGuides')}</span></>}>
         <button data-tool="clear-guides" className="tool" disabled={!st.doc.shapes.some(s => s.guide)} onClick={() => runEditAction('clearGuides')}><Icon name="trash" /></button>

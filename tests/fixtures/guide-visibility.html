@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工坊辅助线显隐验证</title></head>
+<body><div id="root"></div><script>
+  const guideFixtureStorage = new Map();
+  Object.defineProperty(window, 'localStorage', { value: {
+    getItem: key => guideFixtureStorage.get(key) ?? null,
+    setItem: (key, value) => guideFixtureStorage.set(key, value),
+    removeItem: key => guideFixtureStorage.delete(key),
+  } });
+</script><script type="module" src="./guide-visibility.tsx"></script></body></html>

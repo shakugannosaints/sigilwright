@@ -140,6 +140,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
 
   const geometryCache = useRef(new WeakMap<ShapeDef, ShapeGeom>())
   const geoms = useMemo(() => studioGeometries(doc.shapes, geometryCache.current), [doc.shapes])
+  const visibleGeoms = useMemo(() => st.showGuides ? geoms : geoms.filter(({ s }) => !s.guide), [geoms, st.showGuides])
   const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const selectedIds = useMemo(() => new Set(selection), [selection])
@@ -179,7 +180,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return rings.join('')
   }, [highlight.points, ox, oy, base, size.w, size.h])
 
-  const geomById = useMemo(() => new Map(geoms.map(x => [x.s.id, x.g])), [geoms])
+  const geomById = useMemo(() => new Map(visibleGeoms.map(x => [x.s.id, x.g])), [visibleGeoms])
   const paintEmphasis = useMemo(()=>new Set([...selection,...highlight.set]),[selection,highlight])
   // Large selections stay in the painter too; only a small immediate overlay is SVG.
   const directPaint = useMemo(()=>paintEmphasis.size<=8?paintEmphasis:new Set<string>(),[paintEmphasis])
@@ -192,8 +193,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const hitShape = (w: V2): string | undefined => {
     let best: string | undefined
     let bd = px(HIT_PX * tk.current)
-    for (let i = geoms.length - 1; i >= 0; i--) {
-      const { s, g: geom } = geoms[i]
+    for (let i = visibleGeoms.length - 1; i >= 0; i--) {
+      const { s, g: geom } = visibleGeoms[i]
       for (const c of geom.curves) {
         const d = distToCurve(w, c)
         if (d < bd) { bd = d; best = s.id }
@@ -205,7 +206,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   /** Every shape under the pointer, nearest first (for click-to-cycle through overlaps). */
   const hitAll = (w: V2): string[] => {
     const out: { id: string; d: number }[] = []
-    for (const { s, g: geom } of geoms) {
+    for (const { s, g: geom } of visibleGeoms) {
       let d = Infinity
       for (const c of geom.curves) d = Math.min(d, distToCurve(w, c))
       if (d < px(HIT_PX * tk.current)) out.push({ id: s.id, d })
@@ -215,7 +216,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const handlesFor = () => {
     if (tool !== 'select' || selection.length !== 1) return []
     const s = doc.shapes.find(x => x.id === selection[0])
-    if (!s) return []
+    if (!s || (s.guide && !st.showGuides)) return []
     return R.primitives.must(s.prim).handles(s.p).map(h => ({ ...h, shape: s }))
   }
 
@@ -510,7 +511,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       const y0 = Math.min(cur.a.y, cur.b.y), y1 = Math.max(cur.a.y, cur.b.y)
       if (x1 - x0 < px(3) && y1 - y0 < px(3)) { if (cur.mode === 'replace') st.select([]); return }
       const inside = (p: V2) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1
-      const ids = geoms.filter(({ g: geom }) => {
+      const ids = visibleGeoms.filter(({ g: geom }) => {
         const pts = geom.vertices.length ? geom.vertices : geom.center ? [geom.center] : []
         return pts.length > 0 && pts.every(inside)
       }).map(x => x.s.id)
@@ -632,8 +633,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}
           {/* shapes */}
-          {workerPaint && <StudioPaint geoms={geoms} analysis={analysis} fade={rayFade} emphasis={highlight.set} selected={selectedIds} direct={directPaint} dim={highlight.set.size>0} view={{width:size.w,height:size.h,ox,oy,ppu:base,dpr:window.devicePixelRatio||1}} />}
-          {geoms.map(({ s, g: geom }) => {
+          {workerPaint && <StudioPaint geoms={visibleGeoms} analysis={analysis} fade={rayFade} emphasis={highlight.set} selected={selectedIds} direct={directPaint} dim={highlight.set.size>0} view={{width:size.w,height:size.h,ox,oy,ppu:base,dpr:window.devicePixelRatio||1}} />}
+          {visibleGeoms.map(({ s, g: geom }) => {
             const fs = fsById.get(s.id)
             const sel = selectedIds.has(s.id)
             const hi = highlight.set.has(s.id)
@@ -718,7 +719,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             if (h.kind === 'rotate') return <rect key={h.id} x={q.x - 4} y={q.y - 4} width={8} height={8} transform={`rotate(45 ${q.x} ${q.y})`} className="handle" />
             return <rect key={h.id} x={q.x - 3.5} y={q.y - 3.5} width={7} height={7} className="handle" />
           })}
-          {showLabels && geoms.map(({ s, g: geom }) => {
+          {showLabels && visibleGeoms.map(({ s, g: geom }) => {
             const anchor = geom.vertices[0] ?? geom.center
             if (!anchor) return null
             const q = toScreen(anchor)
@@ -763,7 +764,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         </g>
       </svg>
   ), [doc.shapes, analysis, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
-    focusRule, focusShapes, hoverShape, showLabels, st.snap, st.symN, st.designId,
+    focusRule, focusShapes, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
     st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey])
 
   return (

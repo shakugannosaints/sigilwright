@@ -40,6 +40,9 @@ interface StudioState {
   symN: number
   snap: boolean
   guideMode: boolean
+  /** Display only; hidden guides remain in the document and snapping index. */
+  showGuides: boolean
+  setGuideVisibility(visible: boolean): void
   focusRule?: string
   /** Shapes highlighted from the resonance list. */
   focusShapes?: string[]
@@ -103,6 +106,12 @@ const scheduleLiveSave = () => {
 const draftChanged = (a: StudioState, b: StudioState) =>
   a.doc !== b.doc || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
 
+function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): string[] {
+  if (showGuides) return ids
+  const visible = new Set(doc.shapes.filter(s => !s.guide).map(s => s.id))
+  return ids.filter(id => visible.has(id))
+}
+
 export const nextDesignName = () => t('studio.defaultName', { n: game.state.designOrder.length + 1 })
 
 export const useStudio = create<StudioState>((set, get) => ({
@@ -121,6 +130,10 @@ export const useStudio = create<StudioState>((set, get) => ({
   symN: 1,
   snap: true,
   guideMode: false,
+  showGuides: true,
+  setGuideVisibility(visible) {
+    set(s => ({ showGuides: visible, selection: visibleSelection(s.doc, s.selection, visible), hoverShape: undefined, preview: undefined }))
+  },
   showLabels: false,
   labelsPinned: false,
   fitSelection: 0,
@@ -148,12 +161,13 @@ export const useStudio = create<StudioState>((set, get) => ({
     const base = dragBase ?? get().doc
     dragBase = undefined
     const shared = shareDoc(base, doc)
+    const selected = select ? visibleSelection(shared, select, get().showGuides) : undefined
     if (shared === base) {
-      set({ doc: base, ...(select ? { selection: select } : {}) })
+      set({ doc: base, ...(selected ? { selection: selected } : {}) })
       if (liveSaveTimer !== undefined) saveDraftNow()
       return
     }
-    set(s => ({ doc: shared, undo: history(s.undo, base), redo: [], preview: undefined, ...(select ? { selection: select } : {}) }))
+    set(s => ({ doc: shared, undo: history(s.undo, base), redo: [], preview: undefined, ...(selected ? { selection: selected } : {}) }))
     saveDraftNow()
   },
   live(doc, persist = false) {
@@ -180,7 +194,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     set({ doc: nx, redo: s.redo.slice(0, -1), undo: history(s.undo, s.doc), selection: s.selection.filter(id => nx.shapes.some(x => x.id === id)), preview: undefined })
     saveDraftNow()
   },
-  select(ids) { set({ selection: ids }) },
+  select(ids) { set(s => ({ selection: visibleSelection(s.doc, ids, s.showGuides) })) },
   setTool(tool) {
     const s = get()
     set({ tool, preview: undefined, showLabels: false, rotationCandidate: undefined,
