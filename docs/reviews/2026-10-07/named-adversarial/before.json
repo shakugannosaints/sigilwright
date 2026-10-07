@@ -1,0 +1,243 @@
+{
+  "revision": "c4ffa3ca98007bd4e952c44753fe9f555ef2c31b",
+  "hashes": {
+    "src/content/named/curios.ts": "d632d3a3ef30c8843f2414d4bce91ec2dd63137d39d0f05a3fcf1969d97bc03e",
+    "src/content/named/index.ts": "7c491a2cc1d5eefed7e98f1edfe5c591c2dd4aa84377537557eeb894d5f5d75e",
+    "src/content/named/gauss.ts": "4132794159f118609e8734c3e934333bff7ea7b8d8a314e53cf144d26bce21df",
+    "tests/fixtures/named-attacks.ts": "6bae81b997cd408fd961e627ca786b041d842c03fc760df23de6dc65739abaaf",
+    "tools/audits/named-adversarial.mjs": "fd35e43b974756dbea1a14418839e8f25aaf5c31381eb35d150deeff6485a71a"
+  },
+  "boundary": "Finite editable drawings and geometric recognition. Tool admission and reward effects are checked by named-adversarial.test.ts; no arbitrary analysis or state injection is used as a gameplay exploit.",
+  "context": {
+    "wardTier": 6,
+    "precision": 0.005,
+    "capacity": 2000,
+    "symCap": 60
+  },
+  "cases": 18,
+  "failures": 18,
+  "results": [
+    {
+      "key": "missing-sun",
+      "id": "named.c.sun",
+      "expected": false,
+      "reason": "One angular slot is absent; two distinct strokes occupy its neighbour.",
+      "accepted": true,
+      "pass": false,
+      "active": 8,
+      "names": [
+        "named.c.sun"
+      ],
+      "share": "SWD1.eNqNyz0KAjEUBOC7TB3Dvvzuy1XEYitJYRCD4hJyd8NCwO5tM8XMfA0FCY9cay73S30XKFSka0NGIoXnWF_bPtoPUsMXaVHYj9xG9q6OpxGfOsZgeZ3AngDs_oCTAGkfl8hhAi8Bo60PxG6CIAGryZFnO0GUAZvATBOsEnA6krEr937rP8dsaBE"
+    },
+    {
+      "key": "missing-wheel",
+      "id": "named.c.wheel",
+      "expected": false,
+      "reason": "One angular slot is absent; two distinct strokes occupy its neighbour.",
+      "accepted": true,
+      "pass": false,
+      "active": 9,
+      "names": [
+        "named.c.cross",
+        "named.c.wheel"
+      ],
+      "share": "SWD1.eNqdkMEOwiAMQP-lZ2bYZE74FeOJkEmyLWYY3UL4dwuz03hiu1BKeY9SDwMo6K1zdmiL182YDhg4UBcPFlTJ4I51bUfdGSw8QXnQEyjOQM8pjLgemhBYAqoFcKbtzfAgYirT1XkJU5UQzOOGyGM2KaQUXH5wzHhNDrHBweuvIfrIgcd5DsLXv58yySI-KWTz00DMSIODydX8z_C8r4M1JQ8Od8sMYichXMMbwxeXtQ"
+    },
+    {
+      "key": "missing-beads",
+      "id": "named.c.beads",
+      "expected": false,
+      "reason": "One angular slot is absent; two distinct strokes occupy its neighbour.",
+      "accepted": true,
+      "pass": false,
+      "active": 8,
+      "names": [
+        "named.c.beads"
+      ],
+      "share": "SWD1.eNqNkNEKwiAUht_lv3bhzGz5KtFF2QihRkyIQnz3zjIjLLfd-XP4vt9zPDpoXKxztjtVh3Z_dGBw0FsPC10zXGlubG_OLQ1u0B7mDs0XisE86MHQD7EWIbAXI8qMFA1XqzdIiUux-eGXY3wkEh9tGS-LfALp6xlDlv9MNdRIoUiaSmPKBKQsCoqXWs9s_YqZoZnYNbZ_oF14AnKBgKk"
+    },
+    {
+      "key": "missing-triskele",
+      "id": "named.c.triskele",
+      "expected": false,
+      "reason": "One angular slot is absent; two distinct strokes occupy its neighbour.",
+      "accepted": true,
+      "pass": false,
+      "active": 3,
+      "names": [
+        "named.c.triskele"
+      ],
+      "share": "SWD1.eNqVzMsKg0AMBdB_uetURgeLzWd0W7ooIiXU-piID4b5d4fZ6sZNQsi9x6MD4y-q0n1vkxP9NW0DgoJfHgLOCUOM6CDu08bHDPaoV7Ah1FtazziziuD6Kd0j-E5YYjcESkhxESkyU5X2UZ5Z9rKVG3uw3mEHBHtC0g"
+    },
+    {
+      "key": "missing-twelve",
+      "id": "named.c.twelve",
+      "expected": false,
+      "reason": "Four triangles duplicate three vertex slots and leave three of the twelve slots absent.",
+      "accepted": true,
+      "pass": false,
+      "active": 4,
+      "names": [
+        "named.c.twelve"
+      ],
+      "share": "SWD1.eNqVy0sKxCAQBNC71LpHYhxnYh9jtkNWIQQhP6Lkg3j3iJADuOkuinoBMxiTdc7Ow8sf_bj3IDjwP8CCJWFNA7_Z1O7ggO4EV4Tuyu-XrvgStsWnFCNlVRcpoWuljXmwKsFSVKqRpnnwuxDrT8ZtvAEuHEXd"
+    },
+    {
+      "key": "missing-hive",
+      "id": "named.c.hive",
+      "expected": false,
+      "reason": "One angular slot is absent; two distinct strokes occupy its neighbour.",
+      "accepted": true,
+      "pass": false,
+      "active": 7,
+      "names": [
+        "named.c.hive"
+      ],
+      "share": "SWD1.eNqVkcEOwiAMht_lP7MFKNuEx_BqPC2L4-A0YpYZwrvbkHgSMr1A0_J9oW3EAoerD8Evl2b26wSBAHeK8HBK4M7ledo4u8JFjBucFBhf-Try2epO4HF7cpiSyJguYy0N_DSjrVZ9J_uqgSoGKelgh4_EkLaW2YrEFCXNnxZOlC2_d8OVHQXHOw7-bn0VjBsiqXhsX_g5vQFnMXo8"
+    },
+    {
+      "key": "missing-web",
+      "id": "named.c.web",
+      "expected": false,
+      "reason": "One angular slot is absent; two distinct strokes occupy its neighbour.",
+      "accepted": true,
+      "pass": false,
+      "active": 9,
+      "names": [
+        "named.c.web",
+        "named.c.cube",
+        "named.c.rhomb"
+      ],
+      "share": "SWD1.eNqVkMsOgyAQRf_lrtEIKAqf0W3TTQ2xLrRNMS3G-O-d-qiJm-KGmUDOmcsMaGHQ1M7VbRW97RUMDuY8oIbhDA96vVlPty-YAaWHSRjKfionOmPJ8Lx31I0jmygRQmXZHiPPf6zYU-lMOVs1tu1W0vMJ6efixYL232YlKUAgmSZKcL3gsSo012K1qGCL1DJPN4tWcrPkgZaIwmwGUfwE9LlQwX4PFOngbOqW4ZfxA0LblBA"
+    },
+    {
+      "key": "missing-rhomb",
+      "id": "named.c.rhomb",
+      "expected": false,
+      "reason": "Unequal triangle heights make a kite, not a rhombus.",
+      "accepted": true,
+      "pass": false,
+      "active": 2,
+      "names": [
+        "named.c.rhomb"
+      ],
+      "share": "SWD1.eNp9zDkOhDAMheG7vNqJwmxofJXRFNCACxYliEVR7o5B0FBQPfm39EW0YDQSgrSV8XXXlCAE8C9CwBmh178MXjSP4IhiBjtCsejYD8F3A9hk9p27_Kt3ffRp21dKtEOPW8g4-zykC6T5hP5pBQA3LWo"
+    },
+    {
+      "key": "gapped-gauss",
+      "id": "named.gauss",
+      "expected": false,
+      "reason": "Every side has a .0005 gap, above INK_EPS and below relation tolerance.",
+      "accepted": true,
+      "pass": false,
+      "active": 34,
+      "names": [
+        "named.gauss"
+      ],
+      "share": "SWD1.eNp9lstuFEEMRf-l1wPysx7zK4gFElHEgihSAAVF8-_Y9XA1i65lTemerrF9bX8cL8f9eP72-vr0_dPzt99vb8fteDvuXz6OH8cdb8erXb89Pf98evllN3-O-8fxjscdPqekivl2_G0nEOVSbsc7tTuSUqrdtRNyToqPx60xacckSSWYyAUhmFoENJjEwDmYvGGGrp26LphIRXQyGTBTmUzZMZGk2h_pTAaCYqfOFEHK9urBzCwcTPvUJTN0ndl0k8lSoXpc-hdQSCcybZAsJdnf6ERTicYrSZNovFJUKQXSPnSJDF1nNt1komo-MRMARYbs50um6ejENJ3npDNB7RsnphQIpiX1khm6wXRdZ37yYkWwuA0mU0kTiXDJ7DrlFVCmfIJalaPHd1AB8qJe--gs7FQXBpRQcl4FyklYgnrtpKZU9P_YC4EToj18UqtVWjyVMuYSJYrXXjorezE0ZWBZsFLEFYvZfoXg2k5NSauVmJDJcjupFdkf1alQlWFRrw11VvaKaMrAWlOw93asp9ZqbpnKI3fNNal4Sp3bpArDV36JtRl3cBGkKAX32lpn6aiLJj3FwZw3SsEzAQxQA3ztry7t_3UkEayfrEhYq-FpMT8CJl1Fdm2ys3Qcm3SBMUkaHduPxYZCTIGt0UyJcw40pVK1RM7y1UqzG3rY0inCtLVaKEfAXbkMnO2j7u5-tHLQZWHamg2z5jxs0aXFR85sN-aKObn8tlDFCDBt_RbSAW7S6I3e5IaN7TJBgsrB3c0vU1ZeWFPaBIs2Dlbgi2qRLzmouwk2hQPahDFvgG2ELar1fI3q9aZxPXFA_sOiSo0BziDURtwMAaa0QrAbZKGcIXBlYCtZza2M2ZSr0RxoN8tMWbxWZsKUTkPXhpA5fGHNh2Vhd-MslAPblLHFiIqne_rBqryu1ejaaE2ZZQXBlFYKscQhkOd72lcKYsSWt6vhVM7u7srACrEu95L7LNoCb7dDe98cE10JKwgpi28is-1q0vXW3Xo4dcPIrltI67ArrmDvXAuN7wEbqE3xVQWmZC-KgZ2LczdxW5wfj6-Pfw2pwro"
+    },
+    {
+      "key": "extra-named.flower",
+      "id": "named.flower",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 20,
+      "names": [
+        "named.seed",
+        "named.c.trio"
+      ],
+      "share": "SWD1.eNqNklsOgjAQRfcy34VQ3u1WjB-k1oQE0VSjGMLeHdRERC71r6Wc6Z3p6aklTba7uCpoq4PdhfvmeLOOBJ1Jb3qqSUtBJ_7J1M40lg-upHsyHekojFUhSyXI3MddlEaqiAW5cZMMg3ji_AHgb24OJPg-PlpEUozkAMkwkvLZq6M4U2VUzlEuiVDpQQt_b2EmVT7W-Sa51PoYAcevs8wF_rSSa0PYk1dCbZj1TVhCaSYX_0BQHIaQBhKqM4nJS5ATWjSZLqahSJ8ueQXmi1XykVilPzJDn_yRY6jT6qi3wwPdIDOv"
+    },
+    {
+      "key": "extra-named.c.twelve",
+      "id": "named.c.twelve",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 3,
+      "names": [],
+      "share": "SWD1.eNqrVspTslJKrSgpStTNS8xNTdFL1ispT80pS1XSUSpWsoquVspUsjLUUSoAKstIrQCKlilZVSslVyhZGegoJVeCqSAgqWeho1SUXwJiGRqb19bqgHUakaQTpsuYNPtMjYxNLS1ra2NrAUb-N54"
+    },
+    {
+      "key": "extra-named.c.solar",
+      "id": "named.c.solar",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 6,
+      "names": [],
+      "share": "SWD1.eNqVzk0KwjAUBOC7zDoNsTU_zTHciosQAxZqK2mRSMjdjZEiSBftauAxH28iBmi4MHtTDeburtTSaeyNB8EEfY7ooA8Ej9y6uZCvT-gIG6AZgX2VOJWKH-ecVDIpW5ESKbTeQ3m2P9psp4xKxZtWLfS4gy6GbzfV_z_xtbbztnfr3H9WKiFYzVO6pDfho2MG"
+    },
+    {
+      "key": "extra-named.c.eight",
+      "id": "named.c.eight",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 3,
+      "names": [],
+      "share": "SWD1.eNqrVspTslJKrSgpStTNS8xNTdFL1kvNTM8oUdJRKlayiq5WylSyMtRRKgCqKi4sTSxKBUqUKVlVKyVXKFkZ6CglV4KpICCpZ6GjVJRfAmIZGpvX1uqANRuRqhmm0ZhkW80tTI0tLWprY2sBhRE7Aw"
+    },
+    {
+      "key": "extra-named.c.beads",
+      "id": "named.c.beads",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 9,
+      "names": [],
+      "share": "SWD1.eNqNkMsOwiAQRf_lrmnTIn3xK8YFUhZNtDHUmBrCvztVSQyKYXlhzj2ZcZghYdarVcWszmYsdXk0alzAsEDuHSbImuFCU3qy-mTo4wbpoFfIqmwGset6Bn3fUtXXlBnsFmruPXvyPM23b_SLoZYUI7jgrQjOkCKeXhJ8AEkdMU2KKTKlVJksSG7aZVo_YtRA9_-768seQUPegX9ZD_4BZLaS4Q"
+    },
+    {
+      "key": "extra-named.c.lotus",
+      "id": "named.c.lotus",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 13,
+      "names": [],
+      "share": "SWD1.eNqN0k0OgjAQBeC7vHUhLX_VXsW4IJUFCaIBNBjC3R1R1BRaumym37zMZAbUUCj6rsmDOj8Xp1CH1aW7tWBooQ4DSijBcKVfumx0VVDhDjVA91A8jJNMRlTXj9eLJ3LH0EyFdBzZpCOHTj9ygWIH4rHg-zlSSOph4MSOp-9vOfcxMNUt-AuXiZkNBT6R0qG3p6WN27V1wdTSK3MewOCCOm5P_NfL9Pab-tGVWMcx-aR6ntVi6OP4BAe-0FE"
+    },
+    {
+      "key": "extra-named.c.sun",
+      "id": "named.c.sun",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 9,
+      "names": [],
+      "share": "SWD1.eNqF0TsOwjAMgOG7eA5WnZfjXAUxRNCBgQq1gFpVvTtRJc9ePFj_58U7TFBhXD9zu0ztNT7wjst3AgcL1OsOT6jk4N2buW19-4O6wwp1cLCds_WJFPg43Fl7s9Yy2He5pCBFQbQAYeKBJStIFvAYUiaJCrIFAlKkJEEB20B8FiEFxQIRmXwookAskDAKc-kPuB1_ADx1iQ"
+    },
+    {
+      "key": "extra-named.c.triskele",
+      "id": "named.c.triskele",
+      "expected": true,
+      "reason": "The complete original sample remains after a finite extra stroke is prepended.",
+      "accepted": false,
+      "pass": false,
+      "active": 4,
+      "names": [],
+      "share": "SWD1.eNqVz0EOwiAQBdC7_DWS1goUjuHWuCDIglhrBaI1hLs76c7ohs2fZObnJVMww8CvOdrdbG_-wh3PMaSrnzwYEsypIMD0DAsV0xKinejwhClwK0zH4N7bOFLykSHeM_W56pTSkuEBQ_miVa1ss_bNliDsvzU0WgOXUvSa3vm1Do2W4EpoMapv61w_WZtZnQ"
+    },
+    {
+      "key": "two-trefoils",
+      "id": "named.trefoil",
+      "expected": true,
+      "reason": "Two disjoint complete three-petal constructions still contain a trefoil.",
+      "accepted": false,
+      "pass": false,
+      "active": 8,
+      "names": [],
+      "share": "SWD1.eNqV0MsKwyAQBdB_uWsrPqJGP6Pb0lVIIVCakkgfhPx7JymhEJQmG2FGPY53wA0B8dkeYldf2ubag6FHOA1oECTDnba7tq-p_UAYUL0QDoLrkqF6IwiGI61cS8PoXKQ73DjhvGWTrMeRzZL6SrFrchCXXpExa0KvtcXROccU1tG4E0WV8DaBaW6tkV4uWJHDlNTK_8EMd8ab0i0Y9VNZ7Y-KysRUu5NyGWbL39ZB0ctJa0vov5zO4wcSJZpJ"
+    }
+  ]
+}

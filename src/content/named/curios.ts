@@ -21,14 +21,53 @@ const of = (f: Features, ...prims: string[]) => f.active.filter(s => prims.inclu
 const drawn = (f: Features) => f.circles.filter(c => c.id !== 'ward' && f.byId.get(c.id)?.prim !== 'sub')
 const noWard = (ids: string[]) => ids.filter(id => id !== 'ward')
 
-/** Distinct directions (mod TAU) within tolerance. */
-function dirs(angs: number[], tol: number): number[] {
-  const out: number[] = []
-  for (const a of angs) if (!out.some(b => angleNear(a, b, TAU, tol))) out.push(modAngle(a))
-  return out
+/** One distinct witness in every angular slot. Extra strokes do not disqualify a
+ * complete figure, and two near directions cannot stand in for a missing slot. */
+function directionSlots(angs: number[], k: number, tol: number, phase?: number): number[] | null {
+  if (angs.length < k || angs.some(a => !Number.isFinite(a))) return null
+  const sorted = angs.map((a, i) => ({ a: modAngle(a), i })).sort((a, b) => a.a - b.a || a.i - b.i)
+  const wrapped = [-TAU, 0, TAU].flatMap(offset => sorted.map(s => ({ a: s.a + offset, i: s.i })))
+  const candidates = (a: number) => {
+    let lo = 0, hi = wrapped.length
+    while (lo < hi) { const mid = (lo + hi) >>> 1; wrapped[mid].a < a - tol ? lo = mid + 1 : hi = mid }
+    const ids: number[] = []
+    for (let j = lo; j < wrapped.length && wrapped[j].a <= a + tol; j++) ids.push(wrapped[j].i)
+    return ids
+  }
+  for (const start of phase === undefined ? angs : [phase]) {
+    const slots = Array.from({ length: k }, (_, i) => candidates(modAngle(start + i * TAU / k)))
+    if (slots.some(s => !s.length)) continue
+    const owner = new Int32Array(angs.length).fill(-1), chosen = new Int32Array(k).fill(-1)
+    const place = (slot: number, seen: Set<number>): boolean => {
+      // Prefer free evidence; reroute earlier choices only when bands overlap.
+      for (const i of slots[slot]) if (owner[i] < 0) { owner[i] = slot; chosen[slot] = i; return true }
+      for (const i of slots[slot]) {
+        if (seen.has(i)) continue
+        seen.add(i)
+        if (place(owner[i], seen)) { owner[i] = slot; chosen[slot] = i; return true }
+      }
+      return false
+    }
+    if (slots.every((_s, i) => place(i, new Set()))) return Array.from(chosen)
+  }
+  return null
 }
-/** Exactly k directions, evenly spaced. */
-const even = (ds: number[], k: number, tol: number) => ds.length === k && ds.every(a => angleNear(a, ds[0], TAU / k, tol))
+
+/** Preserve figures with any complete regular order above their declared minimum. */
+function regularSubset(angs: number[], minK: number, tol: number): number[] | null {
+  if (angs.length < minK) return null
+  const sorted = angs.map(a => modAngle(a)).sort((a, b) => a - b)
+  let gap = 0
+  for (let i = 0; i < sorted.length; i++) gap = Math.max(gap, (i + 1 < sorted.length ? sorted[i + 1] : sorted[0] + TAU) - sorted[i])
+  // A complete k-slot grid cannot leave a gap wider than its step plus the
+  // two endpoint tolerances. This only rejects impossible orders, not phases.
+  const maxK = gap > tol * 2 ? Math.min(angs.length, Math.floor(TAU / (gap - tol * 2) + 1e-9)) : angs.length
+  for (let k = minK; k <= maxK; k++) {
+    const hit = directionSlots(angs, k, tol)
+    if (hit) return hit
+  }
+  return null
+}
 
 type Pt = { id: string; c: V2; r: number }
 /** Items of equal size whose centres sit evenly on a ring (≥ minK of them). */
@@ -71,8 +110,43 @@ function ring(items: Pt[], f: Features, minK: number, ok: (d: number, r: number)
           mem = sorted.slice(lo, hi).sort((a, b) => a.i - b.i).map(({ i }) => same[i])
         }
         if (mem.length < minK) continue
-        const ds = dirs(mem.map(b => angleOf(sub(b.c, O))), at)
-        if (ds.length >= minK && even(ds, ds.length, at)) return mem.map(b => b.id)
+        const hit = regularSubset(mem.map(b => angleOf(sub(b.c, O))), minK, at)
+        if (hit) return hit.map(i => mem[i].id)
+      }
+    }
+    // An extra member shifts the mean of a translated ring. Recover its centre
+    // from an adjacent pair and a possible regular order instead of assuming
+    // the drawing is centred on the ward or all equal-size items participate.
+    const xs = [...same].sort((a, b) => a.c.x - b.c.x)
+    const low = { x: xs[0].c.x, y: Math.min(...same.map(b => b.c.y)) }
+    const high = { x: xs[xs.length - 1].c.x, y: Math.max(...same.map(b => b.c.y)) }
+    const bounded = at < P / 2 - P / minK, diameter = dist(low, high)
+    const hasPoint = (p: V2, radius: number) => {
+      let lo = 0, hi = xs.length
+      while (lo < hi) { const mid = (lo + hi) >>> 1; xs[mid].c.x < p.x - radius ? lo = mid + 1 : hi = mid }
+      for (let i = lo; i < xs.length && xs[i].c.x <= p.x + radius; i++) if (nearV(xs[i].c, p, radius)) return true
+      return false
+    }
+    for (let i = 0; i < same.length; i++) for (let j = i + 1; j < same.length; j++) {
+      const a = same[i].c, b = same[j].c, chord = dist(a, b)
+      if (chord < 1e-10) continue
+      // A full angular grid surrounds its centre. Thus its centre is inside
+      // this cohort's box and its orbital radius cannot exceed the box diagonal.
+      const maxK = bounded ? Math.min(same.length, Math.floor(P / Math.asin(Math.min(1, chord / (2 * diameter))) + 1e-9)) : same.length
+      for (let k = minK; k <= maxK; k++) {
+        const step = TAU / k, h = 1 / (2 * Math.tan(P / k)), radius = chord / (2 * Math.sin(P / k))
+        if (radius < .02 || !ok(radius, same[i].r)) continue
+        for (const sign of [-1, 1]) {
+          const O = { x: (a.x + b.x) / 2 - sign * (b.y - a.y) * h, y: (a.y + b.y) / 2 + sign * (b.x - a.x) * h }
+          if (bounded && (O.x < low.x || O.x > high.x || O.y < low.y || O.y > high.y)) continue
+          const third = polar(radius, angleOf(sub(b, O)) + sign * step)
+          // A full proof must supply this neighbour too. Index rejection avoids
+          // scanning the whole cohort for every impossible pair/order.
+          if (!hasPoint({ x: O.x + third.x, y: O.y + third.y }, tol * 2 + radius * at * 2)) continue
+          const mem = same.filter(c => Math.abs(dist(c.c, O) - radius) <= tol)
+          const hit = regularSubset(mem.map(c => angleOf(sub(c.c, O))), minK, at)
+          if (hit) return hit.map(i => mem[i].id)
+        }
       }
     }
   }
@@ -95,8 +169,15 @@ function union(f: Features, m: number): string[] | null {
   for (const a of ps) {
     const g = ps.filter(b => nearV(b.c, a.c, f.tol) && Math.abs(b.R - a.R) <= f.tol)
     if (g.length < 2) continue
-    const ds = dirs(g.flatMap(b => b.vs.map(v => angleOf(sub(v, a.c)))), at)
-    if (even(ds, m, at)) return g.map(b => b.id)
+    const angles = (b: Poly) => b.vs.map(v => angleOf(sub(v, a.c)))
+    for (const phase of g.flatMap(angles)) {
+      // The construction combines at least two complete aligned outlines.
+      // Off-grid noise must not make a lone m-point star count as a union.
+      const aligned = g.filter(b => angles(b).every(v => angleNear(v, phase, TAU / m, at)))
+      if (aligned.length < 2) continue
+      const hit = directionSlots(aligned.flatMap(angles), m, at, phase)
+      if (hit) return aligned.map(b => b.id)
+    }
   }
   return null
 }
@@ -217,8 +298,8 @@ curio('sun', 1, ['ray'], f => {
   const rs = of(f, 'ray').map(s => { const p = par(f, s); return { id: s.id, o: { x: p.x, y: p.y }, a: p.a } })
   for (const r0 of rs) {
     const g = rs.filter(r => nearV(r.o, r0.o, f.tol))
-    const ds = dirs(g.map(r => r.a), atol(f))
-    if (ds.length >= 8 && even(ds, ds.length, atol(f))) return g.map(r => r.id)
+    const hit = regularSubset(g.map(r => r.a), 8, atol(f))
+    if (hit) return hit.map(i => g[i].id)
   }
   return null
 }, build(times(8, (d, i) => add(d, 'ray', { x: 0, y: 0, a: (i * TAU) / 8 }))))
@@ -227,8 +308,8 @@ curio('wheel', 1, ['segment', 'circle'], f => {
     const ss = segs(f, c.c)
     const sp = ss.filter(s => (nearV(s.a, c.c, f.tol) && Math.abs(dist(s.b, c.c) - c.r) <= f.tol) || (nearV(s.b, c.c, f.tol) && Math.abs(dist(s.a, c.c) - c.r) <= f.tol))
     if (sp.length < 8) continue
-    const ds = dirs(sp.map(s => angleOf(sub(nearV(s.a, c.c, f.tol) ? s.b : s.a, c.c))), atol(f))
-    if (ds.length >= 8 && even(ds, ds.length, atol(f))) return noWard([c.id, ...sp.map(s => s.id)])
+    const hit = regularSubset(sp.map(s => angleOf(sub(nearV(s.a, c.c, f.tol) ? s.b : s.a, c.c))), 8, atol(f))
+    if (hit) return noWard([c.id, ...hit.map(i => sp[i].id)])
   }
   return null
 }, build(d => circ(d, 0.7), times(8, (d, i) => seg(d, { x: 0, y: 0 }, polar(0.7, (i * TAU) / 8)))))
@@ -238,8 +319,8 @@ function cell7(f: Features, prim: string, k: number, off: number, n: number): st
   for (const c0 of ps) {
     const nb = ps.filter(p => p !== c0 && Math.abs(p.R - c0.R) <= f.tol && angleNear(p.rot, c0.rot, TAU / n, atol(f)) && Math.abs(dist(p.c, c0.c) - k * c0.R) <= f.tol * 2)
     if (nb.length < 6) continue
-    const ds = dirs(nb.map(p => angleOf(sub(p.c, c0.c))), atol(f))
-    if (ds.length === 6 && ds.every(a => angleNear(a, c0.rot + off, P / 3, atol(f)))) return [c0.id, ...nb.map(p => p.id)]
+    const hit = directionSlots(nb.map(p => angleOf(sub(p.c, c0.c))), 6, atol(f), c0.rot + off)
+    if (hit) return [c0.id, ...hit.map(i => nb[i].id)]
   }
   return null
 }
@@ -303,8 +384,8 @@ curio('web', 2, ['hex', 'segment'], f => {
     if (rs.length < 3) continue
     const Rm = Math.max(...rs)
     const sp = ss.filter(s => (nearV(s.a, a.c, f.tol) && dist(s.b, a.c) >= 0.9 * Rm) || (nearV(s.b, a.c, f.tol) && dist(s.a, a.c) >= 0.9 * Rm))
-    const ds = dirs(sp.map(s => angleOf(sub(nearV(s.a, a.c, f.tol) ? s.b : s.a, a.c))).filter(x => angleNear(x, a.rot, TAU / a.n, atol(f))), atol(f))
-    if (ds.length === a.n) return [...g.map(b => b.id), ...sp.map(s => s.id)]
+    const hit = directionSlots(sp.map(s => angleOf(sub(nearV(s.a, a.c, f.tol) ? s.b : s.a, a.c))), a.n, atol(f), a.rot)
+    if (hit) return [...g.map(b => b.id), ...hit.map(i => sp[i].id)]
   }
   return null
 }, build(times(3, (d, i) => ngon(d, 'hex', 0.3 + 0.25 * i, 0)), times(6, (d, i) => seg(d, { x: 0, y: 0 }, polar(0.8, (i * P) / 3)))))
@@ -410,8 +491,8 @@ curio('triskele', 4, ['spiral'], f => {
   const sp = of(f, 'spiral').map(s => ({ id: s.id, p: par(f, s) }))
   for (const a of sp) {
     const g = sp.filter(b => nearV({ x: b.p.cx, y: b.p.cy }, { x: a.p.cx, y: a.p.cy }, f.tol) && Math.abs(b.p.R - a.p.R) <= f.tol && b.p.q === a.p.q && b.p.w === a.p.w)
-    const ds = dirs(g.map(b => b.p.rot), atol(f))
-    if (ds.length >= 3 && even(ds, ds.length, atol(f))) return g.map(b => b.id)
+    const hit = regularSubset(g.map(b => b.p.rot), 3, atol(f))
+    if (hit) return hit.map(i => g[i].id)
   }
   return null
 }, build(times(3, (d, i) => ngon(d, 'spiral', 0.8, P / 2 + (i * TAU) / 3, 0, 0, { q: 6, w: 1 }))))
@@ -451,7 +532,7 @@ curio('hourglass', 6, ['itri'], f => {
   return hit && hit.map(t => t.id)
 }, build(d => add(d, 'itri', { ax: 0, ay: 0, rot: P / 2, h: 0.6, w: 0.35 }), d => add(d, 'itri', { ax: 0, ay: 0, rot: -P / 2, h: 0.6, w: 0.35 })))
 curio('rhomb', 6, ['itri'], f => {
-  const hit = pairs(itris(f), (a, b) => a.id !== b.id && nearV(a.M, b.M, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.w - b.w) <= f.tol)
+  const hit = pairs(itris(f), (a, b) => a.id !== b.id && nearV(a.M, b.M, f.tol) && angleNear(a.rot, b.rot + P, TAU, atol(f)) && Math.abs(a.h - b.h) <= f.tol && Math.abs(a.w - b.w) <= f.tol)
   return hit && hit.map(t => t.id)
 }, build(d => add(d, 'itri', { ax: 0, ay: 0.6, rot: -P / 2, h: 0.6, w: 0.4 }), d => add(d, 'itri', { ax: 0, ay: -0.6, rot: P / 2, h: 0.6, w: 0.4 })))
 curio('peak', 6, ['itri'], f => {

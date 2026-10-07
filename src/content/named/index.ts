@@ -77,11 +77,16 @@ defineNamedSigil({
     if (cs.length < 19) return null
     for (const c0 of cs) {
       const same = cs.filter(c => c.id !== c0.id && Math.abs(c.r - c0.r) <= f.tol)
-      const first = same.find(c => Math.abs(dist(c.c, c0.c) - c0.r) <= f.tol)
-      if (!first) continue
-      const want = lattice(c0.c, c0.r, angleOf(sub(first.c, c0.c)))
-      const pick = want.map(p => same.find(c => nearV(c.c, p, Math.max(f.tol, 1e-4) * 2)))
-      if (pick.every(Boolean)) return [c0.id, ...pick.map(c => c!.id)]
+      for (const first of same.filter(c => Math.abs(dist(c.c, c0.c) - c0.r) <= f.tol)) {
+        const want = lattice(c0.c, c0.r, angleOf(sub(first.c, c0.c)))
+        const used = new Set<string>([c0.id])
+        for (const p of want) {
+          const c = same.find(c => !used.has(c.id) && nearV(c.c, p, Math.max(f.tol, 1e-4) * 2))
+          if (!c) break
+          used.add(c.id)
+        }
+        if (used.size === 19) return [...used]
+      }
     }
     return null
   },
@@ -139,8 +144,13 @@ defineNamedSigil({
   bonusKey: 'named.bonus.global',
   bonus: [{ stat: 'output.mul', op: 'mul', value: 1.5, source: 'named.trefoil' }],
   detect(f: Features) {
-    const hits = petalHits(f).filter(h => h.full && h.rose.geom.curve!.n === 3 && h.core.vertices.length === 3)
-    return hits.length === 3 ? [hits[0].rose.id, ...hits.flatMap(h => h.core.shapeIds)] : null
+    for (const rose of f.active.filter(s => s.geom.curve?.kind === 'rose' && s.geom.curve.n === 3)) {
+      // Scope the proof to one rose; the economic best-per-core assignment may
+      // belong to another rose or include a second complete flower elsewhere.
+      const hits = petalHits({ ...f, active: [rose] }).filter(h => h.full && h.core.vertices.length === 3)
+      if (hits.length === 3) return [rose.id, ...hits.flatMap(h => h.core.shapeIds)]
+    }
+    return null
   },
 })
 defineNamedSigil({

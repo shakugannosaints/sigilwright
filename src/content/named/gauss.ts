@@ -1,4 +1,5 @@
 import { defineNamedSigil } from '../../core/registry'
+import { INK_EPS } from '../../core/geometry/contour'
 import { EPS, TAU, add, angleNear, angleOf, cross, dist, dot, len, nearV, polar, scale, sub, type V2 } from '../../core/math/vec'
 import { addShape } from '../../core/sigil/ops'
 import { emptyDoc, type Features } from '../../core/sigil/types'
@@ -48,11 +49,11 @@ function cover(a: V2, b: V2, edges: Edge[], tol: number): string[] | null {
   let reach = 0
   const ids: string[] = []
   for (const interval of intervals) {
-    if (interval.lo > reach + tol) return null
+    if (interval.lo > reach + INK_EPS) return null
     if (interval.hi <= reach) continue
     reach = interval.hi
     ids.push(interval.id)
-    if (reach >= size - tol) return ids
+    if (reach >= size - INK_EPS) return ids
   }
   return null
 }
@@ -122,7 +123,8 @@ function recognize(edges: Edge[], tolerance: number): string[] | null {
         const vs = Array.from({ length: N }, (_, k) => add(center, polar(radius, rot + sign * TURN * k)))
         if (vs.some(v => len(v) > 1 + EPS * 2)) continue
         const ids = new Set<string>()
-        // Keep tolerance small relative to the side, so tiny gaps cannot erase a side.
+        // Relation tolerance admits near-collinear sides; coverage must still
+        // join actual ink using INK_EPS, not bridge a physical gap with this tol.
         const tol = Math.min(tolerance, side * 0.01)
         let complete = true
         for (let k = 0; k < N; k++) {
