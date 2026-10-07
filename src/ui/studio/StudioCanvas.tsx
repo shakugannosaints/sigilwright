@@ -71,6 +71,33 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
   const [view, setView] = useState({ zoom: 1, px: 0, py: 0 })
+  const [coreViewport, setCoreViewport] = useState<number>()
+  const locatedCore = useRef('')
+  useLayoutEffect(() => {
+    if (!st.coreTarget || !wrap.current) return
+    const canvas = wrap.current, sheet = document.querySelector<HTMLElement>('[data-sheet="studio"]')
+    const measure = () => {
+      const r = canvas.getBoundingClientRect(), panel = sheet?.getBoundingClientRect()
+      setCoreViewport(panel && panel.top < r.bottom && panel.top > r.top && panel.left < r.right && panel.right > r.left ? panel.top - r.top : r.height)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(canvas)
+    if (sheet) observer.observe(sheet)
+    return () => observer.disconnect()
+  }, [st.coreTarget, size.w, size.h])
+  useEffect(() => {
+    const target = st.coreTarget
+    if (!target) { locatedCore.current = ''; return }
+    const visibleHeight = coreViewport ?? size.h, signature = `${target.nonce}/${size.w}/${size.h}/${visibleHeight}`
+    if (locatedCore.current === signature) return
+    const core = analysis.cores.find(c => c.core.id === target.id)?.core
+    if (!core || !size.w || !size.h) return
+    locatedCore.current = signature
+    const zoom = Math.min(12, Math.max(.35, Math.min(size.w, visibleHeight) / Math.min(size.w, size.h) * .65 / Math.max(.05, core.circumR)))
+    const base = Math.min(size.w, size.h) * .42 * zoom
+    setView({ zoom, px: -core.center.x * base, py: core.center.y * base + (visibleHeight - size.h) / 2 })
+  }, [st.coreTarget, analysis, size.w, size.h, coreViewport])
   const [cursor, setCursor] = useState<{ world: V2; snap?: Snap } | null>(null)
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const g = useRef<Gesture | null>(null)
@@ -144,6 +171,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const selectedIds = useMemo(() => new Set(selection), [selection])
+  const coreIndex = st.coreHover || st.coreTarget ? analysis.cores.findIndex(c => c.core.id === (st.coreHover ?? st.coreTarget?.id)) : -1
+  const shownCore = analysis.cores[coreIndex]?.core
   const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc.shapes, geoms, st.snap])
   const junctionDots = useMemo(() => {
     if (workerPaint) return ['', '']
@@ -723,7 +752,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             const anchor = geom.vertices[0] ?? geom.center
             if (!anchor) return null
             const q = toScreen(anchor)
-            return <text key={`lb${s.id}`} x={q.x + 6} y={q.y - 6} className="seq-label">#{s.seq}</text>
+            return <text key={`lb${s.id}`} x={q.x + 6} y={q.y - 6} className="seq-label">#{s.seq}{s.name ? ` · ${s.name}` : ''}</text>
           })}
           {gesture?.kind === 'marquee' && (() => {
             const a = toScreen(gesture.a), b = toScreen(gesture.b)
@@ -774,6 +803,14 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       {tool === 'rotate' && <RotationControls />}
       {doc.ins?.text && <svg className="studio-inscription-layer" data-studio-layer="inscription" width={size.w} height={size.h} aria-hidden="true">
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`}><InscriptionRing spec={doc.ins} counted={inscriptionAnalysis.ins?.counted ?? 0} rite={st.insRite} stroke={1.1} /></g>
+      </svg>}
+      {shownCore && <svg className="studio-core-layer" width={size.w} height={size.h} aria-hidden="true">
+        <g className="core-highlight" data-core-highlight={shownCore.id}>
+          {shownCore.edges.length ? <path d={shownCore.edges.map(([a, b]) => { const p = toScreen(a), q = toScreen(b); return `M${p.x},${p.y}L${q.x},${q.y}` }).join('')} />
+            : <circle cx={toScreen(shownCore.center).x} cy={toScreen(shownCore.center).y} r={shownCore.circumR * base} />}
+          <circle className="core-marker" cx={toScreen(shownCore.center).x} cy={toScreen(shownCore.center).y} r={5} />
+          <text x={toScreen(shownCore.center).x + 12} y={toScreen(shownCore.center).y - 12}>{t('studio.geometry.coreMark', { n: coreIndex + 1 })}</text>
+        </g>
       </svg>}
       {cursor && (
         <div className="coord-readout mono">

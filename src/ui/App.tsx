@@ -24,6 +24,7 @@ import * as runtime from './runtime'
 import { usePerformanceMonitor } from './performanceMonitor'
 import { DisplayActivity } from './kit/DisplayActivity'
 import { SaveStatusBar } from './shell/SaveStatus'
+import { PageSearch } from './kit/PageSearch'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -123,6 +124,7 @@ export function App() {
       <WardRite key={`ward-${gameNonce}`} />
       <ContextMenuHost key={`context-${gameNonce}`} />
       <Modals />
+      <PageSearch />
       <TipLayer />
     </div>
   )

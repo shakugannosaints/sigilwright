@@ -1,6 +1,6 @@
 import { GlossaryText } from '../kit/Tip'
 import Decimal from 'break_eternity.js'
-import { MobileSheet } from '../kit/MobileSheet'
+import { MobileSheet, openSheet } from '../kit/MobileSheet'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { designDelta, fmtP, pctDelta, productionDelta } from './delta'
@@ -11,7 +11,7 @@ import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
 import { designRates, productionAnalysis, type ProductionAnalysis } from './metrics'
-import { sameDoc } from '../../core/sigil/ops'
+import { sameDoc, withoutShapeNames } from '../../core/sigil/ops'
 import { useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
@@ -27,6 +27,8 @@ import { useEconomicPreview } from './useEconomicPreview'
 import type { EconomicDetail, EconomicPreview } from '../sigil/economicPreview'
 import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
 import { SubarrayBreakdown } from './SubarrayBreakdown'
+import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
+import { coreLabels, relatedCoreIndices, studioSearchItems } from './search'
 
 const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
@@ -192,19 +194,55 @@ function Resonance() {
 
 function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters<typeof fmt>[1]> }) {
   const [open, setOpen] = useState(false), [page, setPage] = useState(0)
+  const section = useRef<HTMLDetailsElement>(null), scrolled = useRef(0), selectionSeen = useRef('')
+  const doc = useStudio(s => s.doc), selection = useStudio(s => s.selection), hoverShape = useStudio(s => s.hoverShape)
+  const target = useStudio(s => s.coreTarget), hoverCore = useStudio(s => s.coreHover)
+  const set = useStudio(s => s.set), locate = useStudio(s => s.locateCore)
+  const byId = useMemo(() => new Map(doc.shapes.map(s => [s.id, s])), [doc.shapes])
+  const related = new Set(relatedCoreIndices(a, hoverShape ? [...selection, hoverShape] : selection))
+  const selectionKey = selection.join('\0')
   const pages = Math.ceil(a.cores.length / 40), current = Math.min(page, Math.max(0, pages - 1))
-  return <details className="an-bonus-section" onToggle={e => {
+  useEffect(() => {
+    if (!open || target || selectionSeen.current === selectionKey) return
+    selectionSeen.current = selectionKey
+    const first = relatedCoreIndices(a, selection)[0]
+    if (first !== undefined) setPage(Math.floor(first / 40))
+  }, [open, target, selectionKey, a.cores])
+  useLayoutEffect(() => {
+    if (!target) { scrolled.current = 0; return }
+    const index = a.cores.findIndex(c => c.core.id === target.id)
+    if (index < 0 || !section.current) return
+    const parent = section.current.parentElement?.closest('details.an-geometry') as HTMLDetailsElement | null
+    if (parent) parent.open = true
+    section.current.open = true
+    setOpen(true); setPage(Math.floor(index / 40))
+  }, [target, a.cores])
+  useLayoutEffect(() => {
+    if (!target || !open || scrolled.current === target.nonce) return
+    const row = [...(section.current?.querySelectorAll<HTMLDetailsElement>('[data-core-id]') ?? [])].find(el => el.dataset.coreId === target.id)
+    if (!row) return
+    scrolled.current = target.nonce
+    row.open = true
+    row.querySelector('summary')?.scrollIntoView({ block: 'start' })
+  }, [target, open, current, a.cores])
+  return <details ref={section} className="an-bonus-section" onToggle={e => {
     if (e.target === e.currentTarget) setOpen(e.currentTarget.open)
   }}>
     <summary className="eyebrow an-eyebrow">{t('studio.geometry.coreBreakdown')}</summary>
     {open && <>
+      <p className="an-bonus-note dim">{t('studio.geometry.coreLocateHelp')}</p>
       {pages > 1 && <div className="an-bonus-sources">
         <button className="btn sm" disabled={current === 0} onClick={() => setPage(current - 1)}>{t('studio.geometry.previousPage')}</button>
         <span className="mono">{current + 1} / {pages}</span>
         <button className="btn sm" disabled={current + 1 >= pages} onClick={() => setPage(current + 1)}>{t('studio.geometry.nextPage')}</button>
       </div>}
-      {a.cores.slice(current * 40, (current + 1) * 40).map((c, i) => <details className="an-bonus" key={c.core.id}>
-        <summary><span>{t('studio.geometry.coreIndex', { n: current * 40 + i + 1, element: `res.${c.core.element}` })}</span><span className="mono">{fmtP(c.value * (c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1) * a.eta, nf)} P</span></summary>
+      {a.cores.slice(current * 40, (current + 1) * 40).map((c, i) => <details className={`an-bonus an-core ${related.has(current * 40 + i) ? 'related' : ''} ${hoverCore === c.core.id || target?.id === c.core.id ? 'focus' : ''}`} key={c.core.id} data-core-id={c.core.id}
+        onPointerEnter={() => set({ coreHover: c.core.id })} onPointerLeave={() => set({ coreHover: undefined })}
+        onFocus={() => set({ coreHover: c.core.id })} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) set({ coreHover: undefined }) }}>
+        <summary><span className="an-core-title"><span>{t('studio.geometry.coreIndex', { n: current * 40 + i + 1, element: `res.${c.core.element}` })}</span>
+          <span className="an-core-shapes dim">{coreLabels(c.core, byId)}</span></span><span className="mono">{fmtP(c.value * (c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1) * a.eta, nf)} P</span>
+          <button className="btn ghost icon an-core-locate" aria-label={t('studio.geometry.locateCore', { n: current * 40 + i + 1 })}
+            onClick={e => { e.preventDefault(); e.stopPropagation(); locate(c.core.id) }}><Icon name="search" size={14} /></button></summary>
         <div className="an-bonus-sources">
           <div><span>{t('studio.parameter.base')}</span><span className="mono">{fmt(c.core.base, nf)}</span></div>
           {c.muls.map((m, j) => <div key={j}><span>{t(R.rules.must(m.rule).nameKey)}</span><span className="mono">{fmtMul(m.mul, nf)}</span></div>)}
@@ -222,9 +260,19 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const nf = useUI(s => s.settings.numberFormat)
   const trial = useStudio(s => s.trial)
   const doc = useStudio(s => s.doc), selfId = useStudio(s => s.designId)
+  const searchSource = useMemo<SearchSource>(() => ({
+    view: 'studio', scope: 'studio', title: t('nav.studio'),
+    items: studioSearchItems(doc, geometryPending ? { ...geometry, cores: [] } : geometry, id => {
+      const st = useStudio.getState(), shape = st.doc.shapes.find(s => s.id === id)
+      if (!shape) return
+      if (shape.guide && !st.showGuides) st.setGuideVisibility(true)
+      st.setTool('select'); st.select([id]); st.set({ fitSelection: st.fitSelection + 1, labelsPinned: true })
+    }, id => { setTab('sigil'); openSheet('studio'); useStudio.getState().locateCore(id) }),
+  }), [doc.shapes, geometry, geometryPending])
+  usePageSearchSource(searchSource)
   const epoch = useUI(s => s.studioNonce)
   const savedDoc = selfId ? game.state.designs[selfId]?.doc : undefined
-  const compare = useMemo(() => !!savedDoc && !sameDoc(savedDoc, doc), [savedDoc, doc])
+  const compare = useMemo(() => !!savedDoc && !sameDoc(withoutShapeNames(savedDoc), withoutShapeNames(doc)), [savedDoc, doc])
   const economic = useEconomicPreview(game, doc, selfId, !trial, compare)
   const previousEconomy = useRef<{ owner: typeof game; selfId?: string; epoch: number; economy: EconomicPreview; inspection?: SubInspection } | undefined>(undefined)
   useLayoutEffect(() => {

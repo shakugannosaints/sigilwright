@@ -46,6 +46,10 @@ interface StudioState {
   focusRule?: string
   /** Shapes highlighted from the resonance list. */
   focusShapes?: string[]
+  /** Inspect one core without changing the document or geometric selection. */
+  coreHover?: string
+  coreTarget?: { id: string; nonce: number }
+  locateCore(id: string): void
   /** Near-miss relations of the current document. */
   hints: ResonanceHint[]
   hoverShape?: string
@@ -131,6 +135,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   snap: true,
   guideMode: false,
   showGuides: true,
+  locateCore(id) { set(s => ({ coreTarget: { id, nonce: (s.coreTarget?.nonce ?? 0) + 1 } })) },
   setGuideVisibility(visible) {
     set(s => ({ showGuides: visible, selection: visibleSelection(s.doc, s.selection, visible), hoverShape: undefined, preview: undefined }))
   },
@@ -151,7 +156,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     set({
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
-      undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, hints: [], hoverShape: undefined,
+      undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
       tool: d ? 'select' : 'tri', rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
     })
     if (!opts.resume) saveDraftNow()
@@ -194,7 +199,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     set({ doc: nx, redo: s.redo.slice(0, -1), undo: history(s.undo, s.doc), selection: s.selection.filter(id => nx.shapes.some(x => x.id === id)), preview: undefined })
     saveDraftNow()
   },
-  select(ids) { set(s => ({ selection: visibleSelection(s.doc, ids, s.showGuides) })) },
+  select(ids) { set(s => ({ selection: visibleSelection(s.doc, ids, s.showGuides), coreTarget: undefined })) },
   setTool(tool) {
     const s = get()
     set({ tool, preview: undefined, showLabels: false, rotationCandidate: undefined,
@@ -240,7 +245,7 @@ export const useStudio = create<StudioState>((set, get) => ({
 /** Editor controls follow edits, not canvas hover, hint or discovery overlays. */
 export function useEditorState() {
   return useStudio(useShallow(s => {
-    const { focusRule, focusShapes, hoverShape, hints, reveal, ...editor } = s
+    const { focusRule, focusShapes, coreHover, coreTarget, hoverShape, hints, reveal, ...editor } = s
     return editor
   }))
 }

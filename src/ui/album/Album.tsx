@@ -113,7 +113,7 @@ export function Album() {
             )
           }
           return (
-            <button key={e.id} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => { setSlot(i); setOpen(open === e.id ? null : e.id) }}>
+            <button key={e.id} data-search-title={e.name} data-search-text={taskName(i)} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => { setSlot(i); setOpen(open === e.id ? null : e.id) }}>
               <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
               <div className="al-work-head"><span className="al-task-name">{taskName(i)}</span>
                 <span className="chip">{t(`album.stage.${e.stage ?? 3}`)}</span></div>
@@ -203,7 +203,7 @@ export function Album() {
                 const d = game.state.designs[id]
                 const inAlbum = album.some(e => e.did === id)
                 return (
-                  <button key={id} className={`al-row ${pick === id ? 'on' : ''}`} onClick={() => setPick(pick === id ? null : id)}>
+                  <button key={id} data-search-title={d.name} className={`al-row ${pick === id ? 'on' : ''}`} onClick={() => setPick(pick === id ? null : id)}>
                     <SigilThumb doc={d.doc} analysis={analysis} size={34} ward={false} />
                     <span className="al-row-name">{d.name}</span>
                     {inAlbum && <Icon name="album" size={12} />}
@@ -247,7 +247,7 @@ export function Album() {
         {legacy.length > 0 && <div className="al-archive">
           <div className="al-label">{t('album.legacy.title')}</div>
           <div className="an-sub"><GlossaryText>{t('album.legacy.help')}</GlossaryText></div>
-          {legacy.map(e => <button key={e.id} className={`al-row ${open === e.id ? 'on' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
+          {legacy.map(e => <button key={e.id} data-search-title={e.name} className={`al-row ${open === e.id ? 'on' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
             <span className="al-row-name">{e.name}</span><span className="spacer" /><span className="mono">P {fmt(e.P, nf)}</span>
           </button>)}
         </div>}

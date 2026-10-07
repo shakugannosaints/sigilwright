@@ -9,6 +9,7 @@ import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { canCachePackedPreview, previewHintsKey, previewKey, previewsFor, rememberSavedPreview, savedPreview, samePreviewGeometry } from './previewCache'
 import { reportPerformance } from '../../core/performance'
 import { draftPreviewSignal } from './draftPreviewSignal'
+import { geometryDoc, sameDoc } from '../../core/sigil/ops'
 
 interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; namedProgress: string; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
@@ -19,7 +20,13 @@ export function substantial(doc: SigilDoc): boolean {
 
 /** One background job plus the latest desired document; mouse moves never build a job queue. */
 export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string) {
-  const doc = useMemo<SigilDoc>(() => ({ shapes: sourceDoc.shapes, nextSeq: sourceDoc.nextSeq }), [sourceDoc.shapes, sourceDoc.nextSeq])
+  const previousDoc = useRef<SigilDoc>(undefined)
+  const doc = useMemo(() => {
+    const next = geometryDoc(sourceDoc)
+    if (previousDoc.current && sameDoc(previousDoc.current, next)) return previousDoc.current
+    previousDoc.current = next
+    return next
+  }, [sourceDoc.shapes, sourceDoc.nextSeq])
   const contextKey = game.geometryContextKey(), version = game.designsKey()
   const namedProgress = game.namedProgressKey()
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.

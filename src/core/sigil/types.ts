@@ -17,6 +17,8 @@ export interface ShapeDef {
   seq: number
   prim: string
   p: Params
+  /** Player label; presentation only, never a geometric parameter. */
+  name?: string
   /** Guides participate in snapping only. */
   guide?: boolean
   bind?: Binding

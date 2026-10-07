@@ -435,7 +435,7 @@ export function LeyMap() {
               const h = an.hits.find(x => x.rule === r.id)
               return (
                 <Tip key={r.id} content={<TipBody title={t(r.nameKey)} body={t(`${r.nameKey}.desc`)} />}>
-                  <div className={`an-line ${h ? 'active' : ''}`}>
+                  <div data-search-title={t(r.nameKey)} data-search-text={t(`${r.nameKey}.desc`)} className={`an-line ${h ? 'active' : ''}`}>
                     <span className="an-ico"><Icon name={r.icon} size={14} /></span>
                     <span className="an-name">{t(r.nameKey)}</span>
                     {h && <span className="an-note faint">{t('ley.points', { n: h.points })}</span>}
@@ -452,7 +452,7 @@ export function LeyMap() {
               const now = an.named.includes(n.id)
               return (
                 <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={n.minor ? curioRewardText(n.minor.reward) : t(`${n.nameKey}.desc`)} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
-                  <div className={`an-line named ${now ? 'active' : ''}`}>
+                  <div data-search-title={t(n.nameKey)} className={`an-line named ${now ? 'active' : ''}`}>
                     <span className="an-ico"><Icon name={n.icon} size={14} /></span>
                     <span className="an-name">{t(n.nameKey)}</span>
                     <span className="spacer" />
@@ -466,7 +466,7 @@ export function LeyMap() {
           <div className="an-group">
             <div className="an-eyebrow eyebrow">{t('ley.nodes')}</div>
             {pts.filter(q => q.gen).map(q => (
-              <div key={q.id} className={`an-line ${hoverNode === q.id ? 'focus' : ''} ${(an.mul[q.id] ?? 1) > 1.0001 ? 'active' : ''}`} onMouseEnter={() => setHoverNode(q.id)} onMouseLeave={() => setHoverNode(null)}>
+              <div key={q.id} data-search-title={nodeLabel(q.id)} className={`an-line ${hoverNode === q.id ? 'focus' : ''} ${(an.mul[q.id] ?? 1) > 1.0001 ? 'active' : ''}`} onMouseEnter={() => setHoverNode(q.id)} onMouseLeave={() => setHoverNode(null)}>
                 <span className="an-ico"><Icon name="sigil" size={14} /></span>
                 <span className="an-name">{nodeLabel(q.id)}</span>
                 <span className="an-note faint">{t('ley.degree', { n: an.model.degree.get(q.id) ?? 0 })}</span>

@@ -10,7 +10,7 @@ const sameParams = (a: Params, b: Params): boolean => a === b ||
   (Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => Object.prototype.hasOwnProperty.call(b, k) && Object.is(a[k], b[k])))
 
 function sameShape(a: ShapeDef, b: ShapeDef): boolean {
-  return a === b || (a.id === b.id && a.seq === b.seq && a.prim === b.prim && a.guide === b.guide && sameParams(a.p, b.p) &&
+  return a === b || (a.id === b.id && a.seq === b.seq && a.prim === b.prim && a.name === b.name && a.guide === b.guide && sameParams(a.p, b.p) &&
     (a.bind === b.bind || (!!a.bind && !!b.bind && a.bind.source === b.bind.source && a.bind.construct === b.bind.construct && sameParams(a.bind.args, b.bind.args))))
 }
 
@@ -22,6 +22,36 @@ const sameIns = (a: SigilDoc, b: SigilDoc) => a.ins === b.ins ||
 export function sameDoc(a: SigilDoc, b: SigilDoc): boolean {
   return a === b || (a.nextSeq === b.nextSeq && sameIns(a, b) && a.shapes.length === b.shapes.length &&
     a.shapes.every((s, i) => sameShape(s, b.shapes[i])))
+}
+
+export const cleanShapeName = (value: unknown): string | undefined =>
+  typeof value === 'string' ? Array.from(value.trim()).slice(0, 64).join('') || undefined : undefined
+
+/** Change only the label, retaining numeric parameters and construction bindings. */
+export function renameShape(doc: SigilDoc, id: string, value: string): SigilDoc {
+  const name = cleanShapeName(value), old = doc.shapes.find(s => s.id === id)
+  if (!old || old.name === name) return doc
+  return { ...doc, shapes: doc.shapes.map(s => {
+    if (s.id !== id) return s
+    const next = { ...s }
+    if (name) next.name = name; else delete next.name
+    return next
+  }) }
+}
+
+/** Presentation labels never participate in geometric or economic cache identity. */
+export function withoutShapeNames(doc: SigilDoc): SigilDoc {
+  if (!doc.shapes.some(s => s.name !== undefined)) return doc
+  return { ...doc, shapes: doc.shapes.map(s => {
+    if (s.name === undefined) return s
+    const { name: _name, ...shape } = s
+    return shape
+  }) }
+}
+
+/** The geometric preview also settles the outer inscription separately. */
+export function geometryDoc(doc: SigilDoc): SigilDoc {
+  return { nextSeq: doc.nextSeq, shapes: withoutShapeNames(doc).shapes }
 }
 
 /**
@@ -103,7 +133,7 @@ export function applyConstruct(doc: SigilDoc, sourceId: string, constructId: str
     const seq = next.nextSeq++
     const id = shapeId(seq)
     const d = con.derive(src, sp.args, sp.prim)
-    next.shapes.push({ id, seq, prim: d.prim, p: normalize(d.prim, d.p), ...(src.guide ? { guide: true } : {}), bind: { construct: con.id, source: src.id, args: sp.args } })
+    next.shapes.push({ id, seq, prim: d.prim, p: normalize(d.prim, d.p), ...(src.guide ? { guide: true } : {}), ...(con.group && src.name ? { name: src.name } : {}), bind: { construct: con.id, source: src.id, args: sp.args } })
     ids.push(id)
   }
   return { doc: resolveDoc(next), ids }
@@ -311,7 +341,7 @@ export function insertShapes(doc: SigilDoc, shapes: readonly ShapeDef[], xf?: Xf
     map.set(src.id, id)
     const p = xf ? def.transform(src.p, xf) : { ...src.p }
     const bind = src.bind && map.has(src.bind.source) ? { construct: src.bind.construct, source: map.get(src.bind.source)!, args: { ...src.bind.args } } : undefined
-    next.shapes.push({ id, seq, prim: src.prim, p: normalize(src.prim, p), ...(src.guide ? { guide: true } : {}), ...(bind ? { bind } : {}) })
+    next.shapes.push({ id, seq, prim: src.prim, p: normalize(src.prim, p), ...(src.name ? { name: src.name } : {}), ...(src.guide ? { guide: true } : {}), ...(bind ? { bind } : {}) })
     targets.set(id, p)
   }
   return { doc: settle(next, targets), ids: [...map.values()] }

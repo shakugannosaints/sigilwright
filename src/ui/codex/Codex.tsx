@@ -28,6 +28,8 @@ import { visibleNamed } from '../../core/sigil/named-visibility'
 import type { NamedProgress } from '../../core/sigil/defs'
 import { costBalanceRows, togglePin } from '../../core/economy/pin'
 import { CALCULATION_TERMS, calculationText } from '../kit/calculations'
+import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
+import { codexSearchItems, ruleKnown } from './search'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
@@ -246,18 +248,13 @@ function EngineeringRewards({ research, level }: { research: ResearchDef; level:
   </div>
 }
 
-const ruleKnown = (id: string) => {
-  const r = R.rules.must(id)
-  return (game.state.rules[id] ?? 'unknown') !== 'unknown' || r.discovery !== 'explore'
-}
-
 export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
   const phases = ['core', 'structure', 'global', 'load', 'derive', 'inscription'] as const
   return (
     <div className="cx-rules">
       <details className="cx-calculations panel">
         <summary className="serif">{t('codex.calculations')}</summary>
-        {CALCULATION_TERMS.map(id => <details key={id}><summary>{t(`calculation.${id}`)}</summary><p className="calculation-text"><GlossaryText>{calculationText(id)}</GlossaryText></p></details>)}
+        {CALCULATION_TERMS.map(id => <details key={id} data-search-title={t(`calculation.${id}`)} data-search-text={calculationText(id)}><summary>{t(`calculation.${id}`)}</summary><p className="calculation-text"><GlossaryText>{calculationText(id)}</GlossaryText></p></details>)}
       </details>
       {phases.map(ph => (
         <div key={ph} className="cx-rule-group">
@@ -265,7 +262,7 @@ export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => v
           <div className="cx-rule-grid">
             {R.rules.all().filter(r => r.phase === ph && r.id !== 'ld.settle').sort((a, b) => a.order - b.order).map(r => {
               const st = game.state.rules[r.id] ?? 'unknown'
-              const known = ruleKnown(r.id)
+              const known = ruleKnown(game, r.id)
               const deep = deepeningOf(r.id)
               const L = deep ? game.researchLevel(deep.id) : 0
               return (
@@ -291,7 +288,7 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.rules')}</div>
   const r = R.rules.must(id)
   const st = game.state.rules[r.id] ?? 'unknown'
-  const known = ruleKnown(id)
+  const known = ruleKnown(game, id)
   const research = r.research ? R.research.get(r.research) : undefined
   const deep = deepeningOf(r.id)
   return (
@@ -326,7 +323,7 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
           ...(d.grants.tools ?? []).map(x => ({ icon: x, label: t(`tool.${x}`) })),
         ]
         return (
-          <div key={d.id} className={`cx-tech panel ${learned ? 'learned' : open ? 'open' : 'locked'}`}>
+          <div key={d.id} data-search-title={t(d.nameKey)} data-search-text={t(learned ? d.descKey : d.hintKey)} className={`cx-tech panel ${learned ? 'learned' : open ? 'open' : 'locked'}`}>
             <div className="cx-tech-head">
               <Icon name={d.icon} size={20} />
               <span className="serif">{t(d.nameKey)}</span>
@@ -355,7 +352,7 @@ function Trials() {
       {[...R.trials.all()].filter(x => game.trialOpen(x.id)).sort((a, b) => a.order - b.order).map(d => {
         const rec = game.state.trials[d.id] ?? 0
         return (
-          <div key={d.id} className={`cx-tech panel ${rec > 0 ? 'learned' : 'open'}`}>
+          <div key={d.id} data-search-title={t(d.nameKey)} data-search-text={t(d.descKey)} className={`cx-tech panel ${rec > 0 ? 'learned' : 'open'}`}>
             <div className="cx-tech-head">
               <Icon name={d.icon} size={20} />
               <span className="serif">{t(d.nameKey)}</span>
@@ -398,7 +395,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
         const lock = dusty ? lockText(n.progress) : undefined
         const doc = found ? n.sample?.() : undefined
         return (
-          <Tip key={n.id} content={lock}><div className={`cx-named-card panel ${found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
+          <Tip key={n.id} content={lock}><div data-search-title={found ? t(n.nameKey) : undefined} className={`cx-named-card panel ${found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
             <div className="cx-named-fig">{found && !back && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
             <div className="cx-named-name serif">{dusty ? t('codex.named.dust', { name: t('codex.named.unknown') }) : found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
             {found && !back ? <div className="cx-named-bonus mono"><GlossaryText>{namedBonusText(n.id)}</GlossaryText></div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
@@ -414,7 +411,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
           const ley = c.key.startsWith('ley:')
           const dusty = !c.found && !(ley ? game.leyNamedReady(c.id) : game.namedReady(c.id)), back = c.found && flipped.has(c.key)
           const lock = dusty ? ley ? t('codex.named.dust.help', { progress: t('rs.ley') }) : lockText(R.named.must(c.id).progress) : undefined
-          return <Tip key={c.key} content={lock}><div className={`cx-curio panel ${c.found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
+          return <Tip key={c.key} content={lock}><div data-search-title={c.found ? t(c.name) : undefined} className={`cx-curio panel ${c.found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
             <div className="cx-curio-fig">{c.found && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found && !back ? '◇' : '？'}</span>}</div>
             <div className="cx-curio-text">
               <div className="cx-curio-name serif">{dusty ? t('codex.named.dust', { name: t('codex.named.curio.unknown') }) : c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
@@ -457,6 +454,10 @@ export function Codex() {
   const jumpBranch = (b: string) => setFocusOn(f => ({ sel: `[data-branch="${b}"]`, nonce: (f?.nonce ?? 0) + 1, align: 'start' }))
   const showResearch = (id: string) => { setTab('research'); setPicked(id); setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const showRule = (id: string) => { setTab('rules'); setPicked(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
+  const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
+    items: codexSearchItems(game, tab, showResearch, showRule),
+  }), [tab, gv])
+  usePageSearchSource(searchSource)
   useEffect(() => {
     if (!focus) return
     const rule = R.rules.get(focus)

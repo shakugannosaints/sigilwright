@@ -1,6 +1,7 @@
 import { R } from '../registry'
 import type { Design } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
+import { cleanShapeName } from '../sigil/ops'
 import { cleanInscription, importDesign, pack, unpack } from './save'
 
 export interface DesignPackage {
@@ -77,7 +78,8 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
     for (const s of d.doc.shapes) {
       if (++shapes > 100000 || !s || typeof s.id !== 'string' || !s.id || shapeIds.has(s.id) ||
         !Number.isSafeInteger(s.seq) || s.seq < 1 || seqs.has(s.seq) || !R.primitives.has(s.prim) ||
-        !s.p || typeof s.p !== 'object' || Object.values(s.p).some(x => typeof x !== 'number' || !Number.isFinite(x))) return fail()
+        !s.p || typeof s.p !== 'object' || Object.values(s.p).some(x => typeof x !== 'number' || !Number.isFinite(x)) ||
+        (s.name !== undefined && typeof s.name !== 'string')) return fail()
       shapeIds.add(s.id); seqs.add(s.seq)
       if (R.primitives.must(s.prim).params.some(param =>
         !(s.prim === 'spiral' && param.key === 'w' && s.p.w === undefined) && !Number.isFinite(s.p[param.key]))) return fail()
@@ -87,6 +89,10 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
     if (d.doc.nextSeq < 1 || [...seqs].some(seq => seq >= d.doc.nextSeq) ||
       d.doc.shapes.some(s => s.bind && !shapeIds.has(s.bind.source))) return fail()
     const doc = structuredClone(d.doc), ins = cleanInscription(doc.ins)
+    for (const shape of doc.shapes) {
+      const name = cleanShapeName(shape.name)
+      if (name) shape.name = name; else delete shape.name
+    }
     if (ins) doc.ins = ins; else delete doc.ins
     return { id: d.id, name: d.name.trim().slice(0, 24), doc }
   })

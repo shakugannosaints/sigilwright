@@ -79,6 +79,20 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     })
   }, [focus?.nonce]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const frame = vp.current
+    const center = (event: Event) => {
+      const el = event.target as Element
+      if (!ct.current?.contains(el)) return
+      event.preventDefault(); event.stopPropagation()
+      measureNow()
+      const c = ct.current.getBoundingClientRect(), r = el.getBoundingClientRect()
+      setView(v => clamp({ k: v.k, x: sizeRef.current.vw / 2 - (r.left - c.left + r.width / 2), y: sizeRef.current.vh / 2 - (r.top - c.top + r.height / 2) }))
+    }
+    frame?.addEventListener('sw:search-focus', center)
+    return () => frame?.removeEventListener('sw:search-focus', center)
+  }, [clamp])
+
   // Wheel: pan, or zoom around the cursor with Ctrl / ⌘ (native listener so it can prevent page zoom).
   useEffect(() => {
     const el = vp.current

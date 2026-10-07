@@ -1,7 +1,7 @@
 import type { Game } from '../../core/economy/game'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import type { PreviewResult } from './preview'
-import { sameDoc } from '../../core/sigil/ops'
+import { geometryDoc, sameDoc } from '../../core/sigil/ops'
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 
@@ -19,7 +19,7 @@ export function canCachePackedPreview(key: string, reply: PreviewResult, current
 
 /** Geometry-only previews; context, referenced revisions and self identity are exact. */
 export function previewKey(doc: SigilDoc, context: string, version: string, id?: string): string {
-  return JSON.stringify([id, context, version, doc.shapes, doc.nextSeq])
+  return JSON.stringify([id, context, version, geometryDoc(doc).shapes, doc.nextSeq])
 }
 export function previewHintsKey(doc: SigilDoc, context: string, dependencies: string, id: string | undefined, found: string[], progress = ''): string {
   return `${previewKey(doc, context, dependencies, id)}|${JSON.stringify([...found].sort())}|${progress}`
@@ -66,9 +66,9 @@ export class PreviewCache {
   }
 }
 
-/** Ignore only the outer inscription; shape metadata and self identity stay exact. */
+/** Ignore labels and the outer inscription; IDs, guides and construction bindings stay exact. */
 export function samePreviewGeometry(a: SigilDoc, b: SigilDoc): boolean {
-  return sameDoc({ ...a, ins: undefined }, { ...b, ins: undefined })
+  return sameDoc(geometryDoc(a), geometryDoc(b))
 }
 export function savedPreview(game: Game, doc: SigilDoc, id?: string): SigilAnalysis | undefined {
   const saved = id && game.state.designs[id], analysis = id && game.peekAnalysis(id)

@@ -119,7 +119,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const n = game.instancesOf(id)
           const canPlace = game.canAddNode('sigil') || summaries.cache.current(game, id)?.kind === 'generator'
           return (
-            <div key={id} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
+            <div key={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {
                 // Phone: a tap places the design and lowers the drawer so the new node is in view.
                 if (!mobile || (e.target as Element).closest('button, input, select') || !canPlace) return
@@ -217,7 +217,7 @@ function UpgradeRow({ id }: { id: string }) {
     if (game.buyUpgradeN(id, game.upgradeBulk(id, 'max').k)) sfx('buy')
   }
   return (
-    <div data-guide={`upg-${id}`} className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
+    <div data-search-title={t(u.nameKey)} data-search-text={t(u.descKey)} data-guide={`upg-${id}`} className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
       <Tip content={<TipBody title={t(u.nameKey)} body={t(u.descKey)} extra={<div className="dim" style={{ marginTop: 6 }}>{t('up.shiftHint')}</div>} />}>
         <div className="up-main">
           <span className="up-ico"><Icon name={u.icon} size={16} /></span>

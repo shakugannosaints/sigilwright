@@ -8,7 +8,7 @@ import zh from '../src/i18n/zh-CN.json'
 const dict = zh as Record<string, string>
 
 /** Namespaces whose quoted strings in UI source are i18n keys. */
-const NS = ['studio', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary']
+const NS = ['studio', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary', 'search']
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const f of readdirSync(dir)) {

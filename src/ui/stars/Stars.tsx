@@ -282,7 +282,7 @@ export function Stars() {
                 extra={!on ? <div style={{ marginTop: 6 }}><div className="mono"><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div>
                   {conditions.map(text => <div key={text} className="dim">{text}</div>)}
                 </div> : undefined} />}>
-                <g data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
+                <g data-search-title={t(st.nameKey)} data-search-text={t(st.descKey)} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
                   onClick={() => { if (game.lightStar(st.id)) sfx('star') }}>
                   <title>{[t(st.nameKey), ...conditions].join(' · ')}</title>
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />

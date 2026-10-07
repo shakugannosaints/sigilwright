@@ -130,7 +130,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
       {rows.map(p => {
         const status = projectProgress(game, p), next = p.goals.find(g => !goalComplete(game, g))
         const cost = next?.kind === 'album' ? albumCommission(game, next.slot, next.stage) : next ? goalProgress(game, next).cost : {}
-        return <article key={p.id} className={`project-card ${status.complete ? 'complete' : ''}`}>
+        return <article key={p.id} data-search-title={p.title} data-search-text={p.description} className={`project-card ${status.complete ? 'complete' : ''}`}>
           <div><strong>{p.title}</strong><span className="mono">{Math.round(status.fraction * 100)}%</span></div>
           <progress max={1} value={status.fraction} /><p className="dim">{p.description}</p>
           {next && <div className="project-cost">{Object.entries(cost).map(([id, n]) => <span key={id}>{t(R.resources.must(id).nameKey)} {fmt(game.state.res[id])}/{fmt(n)}</span>)}</div>}

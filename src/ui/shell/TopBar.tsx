@@ -16,6 +16,7 @@ import { calculationText } from '../kit/calculations'
 import { defaultResourceOrder, resourceOrder } from './resourceOrder'
 import { useCurveScores } from '../stars/useCurveScores'
 import { usePrestigeDisplay } from '../stars/usePrestigeDisplay'
+import { SearchButton } from '../kit/PageSearch'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -163,6 +164,7 @@ export function TopBar() {
         )}
       </div>
       <div className="tb-right">
+        <SearchButton />
         <SpeedrunBadge />
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(reforge!.gain, nf) })} />}>

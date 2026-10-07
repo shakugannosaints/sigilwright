@@ -149,6 +149,18 @@ function Canvas() {
   const [nodes, setNodes] = useState<Node[]>(() => toNodes(new Set()))
   const [palette, setPalette] = useState<PaletteState | null>(null)
   const wrap = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = wrap.current
+    if (!root) return
+    const focus = (event: Event) => {
+      const id = (event.target as Element).closest<HTMLElement>('.react-flow__node')?.dataset.id
+      if (!id) return
+      event.preventDefault(); event.stopPropagation()
+      void rf.fitView({ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300, nodes: [{ id }] })
+    }
+    root.addEventListener('sw:search-focus', focus)
+    return () => root.removeEventListener('sw:search-focus', focus)
+  }, [rf])
   const connectFrom = useRef<OnConnectStartParams | null>(null)
   const connectEndAt = useRef(0)
   const clipboard = useRef<string[]>([])

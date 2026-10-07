@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
-import { updateShape } from '../../core/sigil/ops'
+import { renameShape, updateShape } from '../../core/sigil/ops'
 import { commandAt, runCommands, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
 import { t } from '../../i18n'
@@ -356,6 +356,17 @@ function NumField({ spec, value, onCommit }: { spec: ParamSpec; value: number; o
   )
 }
 
+function ShapeNameField({ value, placeholder, onCommit }: { value: string; placeholder: string; onCommit: (name: string) => void }) {
+  const [text, setText] = useState(value), edited = useRef(false)
+  useEffect(() => { setText(value); edited.current = false }, [value])
+  const commit = () => { if (edited.current) { edited.current = false; onCommit(text) } }
+  return <label className="prop-field wide shape-name-field"><span className="prop-key">{t('studio.shape.name')}</span>
+    <input className="field" value={text} maxLength={64} placeholder={placeholder} aria-label={t('studio.shape.name')} onChange={e => { edited.current = true; setText(e.target.value) }} onBlur={commit}
+      onKeyDown={e => { if (e.nativeEvent.isComposing) return; if (e.key === 'Enter') { commit(); e.currentTarget.blur() }
+        if (e.key === 'Escape') { edited.current = false; setText(value); e.currentTarget.blur() } e.stopPropagation() }} />
+  </label>
+}
+
 export function PropsPanel() {
   const st = useEditorState()
   if (st.selection.length !== 1) return null
@@ -368,12 +379,16 @@ export function PropsPanel() {
     <div className="studio-props panel">
       <div className="props-head">
         <Icon name={def.icon} size={15} />
-        <span className="serif">{t(def.nameKey)}</span>
+        <span className="serif">{s.name || t(def.nameKey)}</span>
         <span className="mono faint">#{s.seq}</span>
         <span className="spacer" />
         <Tip content={<TipBody title={t('studio.props')} body={t('studio.props.help')} />}><span className="help">?</span></Tip>
       </div>
       <div className="props-grid">
+        <ShapeNameField key={s.id} value={s.name ?? ''} placeholder={`${t(def.nameKey)} #${s.seq}`} onCommit={name => {
+          const current = useStudio.getState()
+          if (current.savedDoc === st.savedDoc) current.commit(renameShape(current.doc, s.id, name), current.selection)
+        }} />
         {def.params.map(spec => (s.prim === 'sub' && spec.key === 'did' ? (
           <label key={spec.key} className="prop-field wide">
             <span className="prop-key mono">{t('param.did')}</span>

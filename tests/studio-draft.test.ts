@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
-import { addShape, applyConstruct, cloneDoc, deleteShapes, setGuide, updateShape } from '../src/core/sigil/ops'
+import { addShape, applyConstruct, cloneDoc, deleteShapes, renameShape, setGuide, updateShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { deserialize, exportSave, importSave, serialize } from '../src/core/save/save'
 import Decimal from 'break_eternity.js'
@@ -36,6 +36,18 @@ beforeEach(() => {
 afterAll(() => { vi.unstubAllGlobals() })
 
 describe('editor design management and reforge shortcut', () => {
+  it('saves and undoes primitive names while core inspection changes only UI state', () => {
+    canvas().commit(triangle(), ['s1'])
+    const doc = canvas().doc, before = serialize(runtime.game.state), history = canvas().undo
+    canvas().locateCore('core:test'); canvas().set({ coreHover: 'core:test' })
+    expect(canvas().doc).toBe(doc); expect(canvas().undo).toBe(history)
+    expect(serialize(runtime.game.state)).toBe(before)
+    canvas().select(['s1']); expect(canvas().coreTarget).toBeUndefined()
+    canvas().commit(renameShape(doc, 's1', '主核'))
+    expect(saved().studioDraft!.doc.shapes[0].name).toBe('主核')
+    canvas().undoAct(); expect(canvas().doc.shapes[0].name).toBeUndefined()
+    canvas().redoAct(); expect(canvas().doc.shapes[0].name).toBe('主核')
+  })
   it('hides guides as a display preference without changing saved geometry or edit history', () => {
     const doc = addShape(triangle(), 'circle', { cx: .4, cy: 0, r: .2 }, { guide: true }).doc
     canvas().commit(doc, doc.shapes.map(s => s.id))

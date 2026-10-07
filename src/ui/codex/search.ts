@@ -1,0 +1,29 @@
+import { R } from '../../core/registry'
+import type { Game } from '../../core/economy/game'
+import { t } from '../../i18n'
+import { ruleDesc } from '../kit/ruleText'
+import type { SearchItem } from '../kit/PageSearch'
+
+export function ruleKnown(g: Game, id: string): boolean {
+  const r = R.rules.must(id)
+  return (g.state.rules[id] ?? 'unknown') !== 'unknown' || r.discovery !== 'explore'
+}
+
+/** Match the public codex entries, including visible but unaffordable research. */
+export function codexSearchItems(g: Game, tab: string, showResearch: (id: string) => void, showRule: (id: string) => void): SearchItem[] {
+  if (tab === 'research') return R.research.all().filter(r => !r.disabled && !r.retired && g.researchVisible(r.id)).map(r => ({
+    id: `research:${r.id}`, label: t(r.nameKey), detail: t(`codex.branch.${r.branch}`),
+    text: [t(r.descKey),
+      ...(r.unlocks.prims ?? []).map(id => t(R.primitives.must(id).nameKey)),
+      ...(r.unlocks.constructs ?? []).map(id => t(R.constructs.must(id).nameKey)),
+      ...(r.unlocks.rules ?? []).map(id => t(R.rules.must(id).nameKey)),
+      ...R.rules.all().filter(rule => rule.research === r.id).map(rule => t(rule.nameKey)),
+      ...(r.unlocks.nodes ?? []).map(id => t(R.nodes.must(id).nameKey)),
+      ...(r.unlocks.tools ?? []).map(id => t(`tool.${id}`)),
+    ].join(' '), select: () => showResearch(r.id),
+  }))
+  if (tab === 'rules') return R.rules.all().filter(r => r.id !== 'ld.settle' && ruleKnown(g, r.id)).map(r => ({
+    id: `rule:${r.id}`, label: t(r.nameKey), detail: t(`studio.phase.${r.phase}`), text: ruleDesc(r), select: () => showRule(r.id),
+  }))
+  return []
+}

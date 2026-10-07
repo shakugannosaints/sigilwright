@@ -4,6 +4,7 @@ import type { SigilDoc } from '../../core/sigil/types'
 import { economicVersion } from '../sigil/economicPreview'
 import { EconomicPreviewClient } from './economicPreviewClient'
 import { useDisplayActive } from '../kit/DisplayActivity'
+import { withoutShapeNames } from '../../core/sigil/ops'
 
 /** Economic nesting runs independently of geometry/inscription highlighting. */
 export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled = true, compare = false) {
@@ -12,7 +13,7 @@ export function useEconomicPreview(g: Game, doc: SigilDoc, id?: string, enabled 
   const nested = (d?: SigilDoc) => d?.shapes.some(s => !s.guide && s.prim === 'sub')
   const active = visible && enabled && g.hasResearch('r.sub') && !!(nested(doc) || nested(base || undefined))
   const context = active ? economicVersion(g, doc, compare ? id : undefined) : ''
-  const key = useMemo(() => active ? `${context}|${id}|${compare}|${JSON.stringify(doc)}` : '', [active, context, doc, id, compare])
+  const key = useMemo(() => active ? `${context}|${id}|${compare}|${JSON.stringify(withoutShapeNames(doc))}` : '', [active, context, doc, id, compare])
   const client = useMemo(() => new EconomicPreviewClient(g), [g])
   useSyncExternalStore(client.subscribe, client.snapshot, client.snapshot)
   const desired = useMemo(() => active ? { key, context, doc, id, compare } : undefined, [active, key, context, doc, id, compare])

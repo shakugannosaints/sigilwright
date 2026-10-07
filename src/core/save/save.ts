@@ -4,6 +4,7 @@ import { R } from '../registry'
 import { SCHEMA, ECONOMY_VERSION, initialRuleStates, newState } from '../economy/state'
 import type { GameState, StudioDraft } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
+import { cleanShapeName } from '../sigil/ops'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 import { cleanLeyPresets } from '../ley/presets'
 import { readSpeedrun } from '../economy/speedrun'
@@ -321,7 +322,10 @@ export function deserialize(text: string): GameState {
     if (!f || typeof f.id !== 'string' || !/^f\d+$/.test(f.id) || folderIds.has(f.id) || typeof f.name !== 'string' || !f.name.trim()) return false
     folderIds.add(f.id); return true
   }).map(f => ({ id: f.id, name: f.name.trim().slice(0, 24) }))
-  for (const d of Object.values(s.designs)) if (!folderIds.has(d.folderId ?? '')) delete d.folderId
+  for (const d of Object.values(s.designs)) {
+    if (!folderIds.has(d.folderId ?? '')) delete d.folderId
+    cleanShapeNames(d.doc)
+  }
   s.studioDraft = cleanStudioDraft(s.studioDraft, s.designs)
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
@@ -419,6 +423,7 @@ export function deserialize(text: string): GameState {
   s.supplyPlans = cleanSupplyPlans(j.supplyPlans)
   for (const plan of Object.values(s.supplyPlans)) normalizeMergerInputs(plan.blueprint)
   s.album = s.album ?? []
+  for (const entry of s.album) cleanShapeNames(entry.doc)
   // Grandfather completed 0.1.0.2 portfolios. Their snapshots and bonus remain intact;
   // missing slots form a separate archive and never consume a new assignment slot.
   if (s.album.filter(e => e.slot === undefined).length >= 7 && s.album.some(e => e.slot === undefined && e.named.includes('named.yantra'))) s.flags.ending = 1
@@ -433,10 +438,19 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   if (typeof draft.name !== 'string' || !doc || !Array.isArray(doc.shapes) || !Number.isInteger(doc.nextSeq) || doc.nextSeq < 1) return undefined
   if (doc.shapes.some(s => !s || typeof s.id !== 'string' || typeof s.prim !== 'string' || !Number.isInteger(s.seq) || s.seq < 1 || !params(s.p) ||
     (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' || !params(s.bind.args))))) return undefined
+  cleanShapeNames(doc)
   return {
     name: draft.name, doc: { ...doc, ins: cleanInscription(doc.ins) },
     designId: typeof draft.designId === 'string' && Object.prototype.hasOwnProperty.call(designs, draft.designId) && designs[draft.designId] ? draft.designId : undefined,
     trial: typeof draft.trial === 'string' && R.trials.has(draft.trial) ? draft.trial : undefined,
+  }
+}
+
+function cleanShapeNames(doc: SigilDoc | undefined): void {
+  if (!Array.isArray(doc?.shapes)) return
+  for (const shape of doc.shapes) {
+    const name = cleanShapeName(shape.name)
+    if (name) shape.name = name; else delete shape.name
   }
 }
 
@@ -466,13 +480,13 @@ export const importSave = (code: string): GameState => deserialize(unpack('SW1.'
 const round = (x: number) => Math.round(x * 1e6) / 1e6
 
 export function exportDesign(name: string, doc: SigilDoc): string {
-  const slim = { n: name, s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
+  const slim = { n: name, s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
   return pack('SWD1.', JSON.stringify(slim))
 }
 
 export function importDesign(code: string): { name: string; doc: SigilDoc } {
-  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; g?: number; b?: SigilDoc['shapes'][number]['bind'] }[]; w?: unknown }
-  const shapes = j.s.filter(x => R.primitives.has(x.p)).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}) }))
+  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind'] }[]; w?: unknown }
+  const shapes = j.s.filter(x => R.primitives.has(x.p)).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(cleanShapeName(x.n) ? { name: cleanShapeName(x.n) } : {}), ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}) }))
   const nextSeq = shapes.reduce((a, s) => Math.max(a, s.seq), 0) + 1
   const ins = cleanInscription(j.w)
   return { name: String(j.n ?? '').slice(0, 24), doc: { shapes, nextSeq, ...(ins ? { ins } : {}) } }

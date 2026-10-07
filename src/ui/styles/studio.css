@@ -27,7 +27,7 @@
 .rotation-pivot { stroke: var(--gold); fill: none; stroke-width: 1.5; }
 .is-mobile .rotation-controls { left: 12px; max-width: calc(100% - 24px); }
 .studio-canvas svg { display: block; touch-action: none; }
-.studio-inscription-layer { position: absolute; inset: 0; pointer-events: none; }
+.studio-inscription-layer, .studio-core-layer { position: absolute; inset: 0; pointer-events: none; }
 .dm-item { display: flex; align-items: center; min-width: 0; }
 .dm-item .dm-row { flex: 1; min-width: 0; }
 .dm-item .dm-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -42,6 +42,9 @@
 .handle { fill: var(--bg-0); stroke: var(--ley); stroke-width: 1; cursor: grab; }
 .handle:hover { fill: var(--ley-a2); }
 .seq-label { font-family: var(--f-mono); font-size: var(--fs-micro); fill: var(--text-2); }
+.core-highlight path, .core-highlight circle { fill: none; stroke: var(--ley); stroke-width: 2; }
+.core-highlight .core-marker { fill: var(--ley); stroke: var(--bg-0); }
+.core-highlight text { fill: var(--ley); font-size: var(--fs-func); font-weight: 600; paint-order: stroke; stroke: var(--bg-0); stroke-width: 3; }
 .marquee { fill: rgba(111, 227, 255, 0.05); stroke: var(--ley-a3); stroke-width: 1; stroke-dasharray: 3 3; }
 .snap-mark { stroke: var(--ley); fill: none; stroke-width: 1; }
 .snap-mark .snap-ring { stroke-opacity: 0.35; }
@@ -109,8 +112,11 @@ html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .construction-
 .studio-props { position: absolute; left: 66px; bottom: 64px; width: 244px; padding: 10px 12px 12px; z-index: 5; animation: view-in 200ms var(--ease); }
 .props-head { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gold); margin-bottom: 8px; }
 .props-head .serif { color: var(--text-0); letter-spacing: 0.08em; }
+.props-head > .serif { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .props-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
 .prop-field { position: relative; display: flex; align-items: center; gap: 6px; }
+.shape-name-field .field { flex: 1; min-width: 0; }
+.shape-name-field .prop-key { width: auto; white-space: nowrap; text-align: left; }
 .prop-key { width: 18px; font-size: var(--fs-func); color: var(--text-2); text-align: right; flex: none; }
 .prop-unit { position: absolute; right: 7px; font-size: var(--fs-func); color: var(--text-2); pointer-events: none; }
 .props-row { display: flex; gap: 6px; margin-top: 10px; }
@@ -146,6 +152,13 @@ html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .construction-
 .an-bonus summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-1); cursor: pointer; }
 .an-bonus summary::before { content: '›'; color: var(--text-3); }
 .an-bonus[open] summary::before { content: '⌄'; }
+.an-core { border: 1px solid transparent; border-bottom-color: var(--line-soft); border-radius: 4px; }
+.an-core.related { background: var(--gold-a1); border-color: var(--gold-a3); }
+.an-core.focus { background: var(--ley-a1); border-color: var(--ley); }
+.an-core-title { min-width: 0; display: grid; gap: 3px; }
+.an-core-shapes { font-size: var(--fs-micro); line-height: 1.5; overflow-wrap: anywhere; }
+.an-core summary > .mono { font-size: 11px; flex: none; }
+.an-core .an-core-locate { margin: 0; width: 26px; height: 28px; flex: none; }
 .an-bonus summary > span:first-of-type { flex: 1; }
 .an-bonus-state { flex: none; font-size: var(--fs-micro); }
 .an-bonus-note { margin: 8px; font-size: var(--fs-func); line-height: 1.7; color: var(--text-2); }

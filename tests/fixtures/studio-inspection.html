@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>阵核定位与页面搜索回归</title></head>
+<body><div id="root"></div>
+<script>
+  // In-memory storage keeps every fixture edit separate from the player's save.
+  const inspectionStorage = new Map();
+  Object.defineProperty(window, 'localStorage', { value: {
+    getItem: key => inspectionStorage.get(key) ?? null,
+    setItem: (key, value) => inspectionStorage.set(key, value),
+    removeItem: key => inspectionStorage.delete(key),
+  } });
+</script>
+<script type="module" src="./studio-inspection.tsx"></script></body></html>
