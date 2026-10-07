@@ -2,6 +2,7 @@ import { defineRule } from '../../core/registry'
 import { coreGeometryKey, corePolygonFacts } from '../../core/geometry/facts'
 import { boundaryIndex } from '../../core/geometry/entities'
 import { coversCircularArc } from '../../core/geometry/circular'
+import { polylineProjector } from '../../core/geometry/path'
 import { dist, dot, len, type V2 } from '../../core/math/vec'
 import type { Core, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
@@ -222,13 +223,25 @@ export function growthChains(f: Features): { spiral: FeatureShape; cores: Core[]
     return x.c.x - y.c.x || x.c.y - y.c.y || x.R - y.R || x.rot - y.rot || x.n - y.n
   })
   const out: { spiral: FeatureShape; cores: Core[] }[] = []
+  if (!spirals.length) return out
   const tol = Math.max(f.tol, 1e-3) * 2
+  const candidates = f.cores.flatMap(core => {
+    const polygon = corePolygonFacts(core, f.tol), circle = polygon?.circum
+    return polygon && circle ? [{ core, sides: polygon.vertices.length,
+      radius: circle.r, center: circle.c, key: coreGeometryKey(core) }] : []
+  })
   for (const sp of spirals) {
-    const onIt = f.cores.flatMap(core => {
-      const polygon = corePolygonFacts(core, f.tol), circle = polygon?.circum
-      return polygon && circle && sp.geom.curves.some(c => c.t === 'seg' && segDist(circle.c, c.a, c.b) <= tol)
-        ? [{ core, sides: polygon.vertices.length, radius: circle.r, key: coreGeometryKey(core) }] : []
+    // Spiral samples run inner → outer in either winding. Project once per core;
+    // membership, distinct placement and direction must describe the same path.
+    const project = polylineProjector(sp.geom.curve!.path)
+    const onIt = candidates.flatMap(k => {
+      const position = project(k.center, tol)
+      return position ? [{ ...k, position }] : []
     })
+    const follows = (a: typeof onIt[number], b: typeof onIt[number]) =>
+      Math.abs(a.radius / b.radius / PHI - 1) <= C4.growthTol &&
+      a.position.offset - b.position.offset > tol &&
+      dist(a.position.point, b.position.point) > tol && dist(a.center, b.center) > tol
     const bySides = new Map<number, typeof onIt>()
     for (const k of onIt) bySides.set(k.sides, [...(bySides.get(k.sides) ?? []), k])
     for (const [, list] of [...bySides].sort((a, b) => a[0] - b[0])) {
@@ -238,12 +251,10 @@ export function growthChains(f: Features): { spiral: FeatureShape; cores: Core[]
       const len_ = s.map(() => 1), prev = s.map(() => -1)
       const tail = s.map(() => 1), next = s.map(() => -1)
       for (let i = 0; i < s.length; i++) for (let j = 0; j < i; j++) {
-        const r = s[j].radius / s[i].radius
-        if (Math.abs(r / PHI - 1) <= C4.growthTol && len_[j] + 1 > len_[i]) { len_[i] = len_[j] + 1; prev[i] = j }
+        if (len_[j] + 1 > len_[i] && follows(s[j], s[i])) { len_[i] = len_[j] + 1; prev[i] = j }
       }
       for (let i = s.length - 1; i >= 0; i--) for (let j = i + 1; j < s.length; j++) {
-        const r = s[i].radius / s[j].radius
-        if (Math.abs(r / PHI - 1) <= C4.growthTol && tail[j] + 1 > tail[i]) { tail[i] = tail[j] + 1; next[i] = j }
+        if (tail[j] + 1 > tail[i] && follows(s[i], s[j])) { tail[i] = tail[j] + 1; next[i] = j }
       }
       const seen = new Set<string>()
       for (let at = 0; at < s.length; at++) if (len_[at] + tail[at] - 1 >= 3) {
