@@ -37,6 +37,12 @@ export function validateSaveData(value: unknown): asserts value is Json {
     if (typeof level !== 'number' || !Number.isFinite(level) || (key !== 'flags' && (!Number.isSafeInteger(level) || level < 0))) bad(`${key}.${id}`)
   }
   for (const key of ['created', 'lastSeen']) if (value[key] != null && (typeof value[key] !== 'number' || !Number.isFinite(value[key]))) bad(key)
+  if(value.offlineProgress!=null) {
+    const p=value.offlineProgress
+    if(!record(p)||typeof p.total!=='number'||!Number.isFinite(p.total)||p.total<0||typeof p.remaining!=='number'||!Number.isFinite(p.remaining)||p.remaining<0||p.remaining>p.total||typeof p.until!=='number'||!Number.isFinite(p.until)||typeof p.started!=='boolean'||typeof p.capped!=='boolean'||!record(p.before))bad('offlineProgress')
+    for(const n of Object.values(p.before))if(typeof n!=='string'||!new Decimal(n).isFinite())bad('offlineProgress.before')
+    if(value.speedrun!=null)bad('offlineProgress.speedrun')
+  }
   if (value.nextId != null && (!Number.isSafeInteger(value.nextId) || (value.nextId as number) < 1)) bad('nextId')
   if (value.automationPhase != null && (typeof value.automationPhase !== 'number' || !Number.isFinite(value.automationPhase) || value.automationPhase < 0 || value.automationPhase >= .5)) bad('automationPhase')
   for (const [id, amount] of Object.entries(value.res as Json ?? {})) {

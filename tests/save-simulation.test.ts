@@ -155,3 +155,39 @@ describe('cancellable startup simulation', () => {
     dense.dispose()
   })
 })
+
+
+it('splits the original offline iterator without changing purchases, resources or final state',()=>{
+  const initial=deployed();initial.state.res.mana=new Decimal(1e8);initial.state.stars=['s.ink','s.ring','s.condense']
+  const raw=serialize(initial.state),seconds=3600,now=initial.state.lastSeen+seconds*1000
+  const expected=new Game(deserialize(raw)),gains=expected.simulate(seconds);expected.state.lastSeen=now
+  let clock=0;vi.spyOn(performance,'now').mockImplementation(()=>clock+=101)
+  const engine=new SaveSimulationEngine()
+  let reply=engine.compute({id:1,kind:'begin',raw,now,offline:true}),chunks=0
+  expect(reply.progress).toEqual({total:seconds,done:0});expect(deserialize(reply.raw).res.mana.eq(1e8)).toBe(true)
+  while(reply.progress){reply=engine.compute({id:++chunks+1,kind:'advance',now});expect(chunks).toBeLessThan(100)}
+  expect(chunks).toBeGreaterThan(1)
+  expect(JSON.parse(reply.raw)).toEqual(JSON.parse(serialize(expected.state)))
+  expect(reply.report?.gains).toEqual(Object.fromEntries(Object.entries(gains).map(([id,n])=>[id,n.toString()])))
+})
+
+it('resumes an unfinished cursor from a saved checkpoint without re-running interval setup',()=>{
+  const initial=deployed(),raw=serialize(initial.state),now=initial.state.lastSeen+3600_000
+  const expected=new Game(deserialize(raw));expected.simulate(3600);expected.state.lastSeen=now
+  let clock=0;vi.spyOn(performance,'now').mockImplementation(()=>clock+=101)
+  let engine=new SaveSimulationEngine(),reply=engine.compute({id:1,kind:'begin',raw,now,offline:true})
+  reply=engine.compute({id:2,kind:'advance',now});expect(reply.progress!.done).toBeGreaterThan(0)
+  const completed=reply.progress!.done,saved=reply.raw
+  engine=new SaveSimulationEngine();reply=engine.compute({id:3,kind:'begin',raw:saved,now:now+5000,offline:true})
+  expect(reply.progress!.done).toBe(completed)
+  for(let i=4;reply.progress;i++){reply=engine.compute({id:i,kind:'advance',now});expect(i).toBeLessThan(100)}
+  expect(JSON.parse(reply.raw)).toEqual(JSON.parse(serialize(expected.state)))
+})
+
+it('never creates an offline cursor or counts preparation time for speedruns',()=>{
+  const initial=deployed();initial.state.speedrun=newState(1_000_000,'speedrun').speedrun
+  const engine=new SaveSimulationEngine(),raw=serialize(initial.state)
+  const reply=engine.compute({id:1,kind:'begin',raw,now:100_000_000,offline:true})
+  expect(reply.progress).toBeUndefined();expect(reply.report).toBeUndefined()
+  expect(deserialize(reply.raw).speedrun!.elapsed).toBe(0)
+})

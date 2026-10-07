@@ -1,0 +1,701 @@
+{
+  "before": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 46,
+    "maxHeartbeatGapMs": 259.1,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 344.5,
+        "ms": 83
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          149.5,
+          480.1
+        ],
+        "received": [
+          344,
+          485.7
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          344.4
+        ],
+        "received": [
+          476.7
+        ],
+        "terminated": 487.8
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 4756,
+    "status": "saved",
+    "progress": null,
+    "playable": true,
+    "designs": 1,
+    "mana": "0",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "running": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 125,
+    "maxHeartbeatGapMs": 259.1,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 344.5,
+        "ms": 83
+      },
+      {
+        "start": 4846.6,
+        "ms": 86
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          149.5,
+          480.1,
+          9380.6
+        ],
+        "received": [
+          344,
+          485.7,
+          9381.6
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          344.4
+        ],
+        "received": [
+          476.7
+        ],
+        "terminated": 487.8
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          4923,
+          9380.9
+        ],
+        "received": [
+          9376.3
+        ]
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 12657,
+    "status": "preparing",
+    "progress": {
+      "phase": "offline",
+      "total": 28800,
+      "done": 0,
+      "startedAt": 1791392863049
+    },
+    "playable": false,
+    "designs": 1,
+    "mana": "0",
+    "rawRetained": false,
+    "view": "app-root view-blueprint"
+  },
+  "after": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 250,
+    "maxHeartbeatGapMs": 259.1,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 344.5,
+        "ms": 83
+      },
+      {
+        "start": 4846.6,
+        "ms": 86
+      },
+      {
+        "start": 19301.7,
+        "ms": 145
+      },
+      {
+        "start": 19502.9,
+        "ms": 52
+      },
+      {
+        "start": 19583.1,
+        "ms": 141
+      },
+      {
+        "start": 23211.8,
+        "ms": 84
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          149.5,
+          480.1,
+          9380.6,
+          13121.2,
+          17203.4,
+          19008.6,
+          19135,
+          19175.1,
+          19372.4,
+          19459.2
+        ],
+        "received": [
+          344,
+          485.7,
+          9381.6,
+          13122.2,
+          17204.5,
+          19009.5,
+          19136.4,
+          19176.1,
+          19459,
+          19483.1
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          344.4
+        ],
+        "received": [
+          476.7
+        ],
+        "terminated": 487.8
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          4923,
+          9380.9,
+          13121.8,
+          17203.7,
+          19008.9,
+          19135.2,
+          19175.5
+        ],
+        "received": [
+          9376.3,
+          13118.5,
+          17200.6,
+          19006,
+          19132.3,
+          19173,
+          19301.8
+        ],
+        "terminated": 19373.1
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/library.worker-DEZWFYJ1.js",
+        "sent": [
+          19431.4
+        ],
+        "received": [
+          23081.6,
+          23211.9
+        ]
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 25256.1,
+    "status": "saved",
+    "progress": null,
+    "playable": true,
+    "designs": 1,
+    "mana": "8.443219585272193e55",
+    "rawRetained": false,
+    "view": "app-root view-blueprint"
+  },
+  "checkpoint": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 154,
+    "maxHeartbeatGapMs": 144.8,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 11390.4,
+        "ms": 70
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          130,
+          265.9
+        ],
+        "received": [
+          213.6,
+          270.2
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          214.1
+        ],
+        "received": [
+          263.8
+        ],
+        "terminated": 271.8
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          11456.8
+        ],
+        "received": []
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 15446.2,
+    "status": "preparing",
+    "progress": {
+      "phase": "analysis",
+      "done": 0,
+      "total": 0,
+      "startedAt": 1791392998120
+    },
+    "playable": false,
+    "designs": 1,
+    "mana": "0",
+    "rawRetained": false,
+    "view": "app-root view-blueprint"
+  },
+  "cancelledCold": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 240,
+    "maxHeartbeatGapMs": 144.8,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 11390.4,
+        "ms": 70
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          130,
+          265.9
+        ],
+        "received": [
+          213.6,
+          270.2
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          214.1
+        ],
+        "received": [
+          263.8
+        ],
+        "terminated": 271.8
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          11456.8
+        ],
+        "received": [],
+        "terminated": 15540.1
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 24045.2,
+    "status": "saved",
+    "progress": null,
+    "playable": true,
+    "designs": 1,
+    "mana": "0",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "pending": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 338,
+    "maxHeartbeatGapMs": 144.8,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 11390.4,
+        "ms": 70
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          130,
+          265.9,
+          28744.8,
+          32839.6
+        ],
+        "received": [
+          213.6,
+          270.2,
+          28745.8,
+          32843.4
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          214.1
+        ],
+        "received": [
+          263.8
+        ],
+        "terminated": 271.8
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          11456.8
+        ],
+        "received": [],
+        "terminated": 15540.1
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          24188.2,
+          28745,
+          32840.1
+        ],
+        "received": [
+          28740.6,
+          32835
+        ]
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 33845.6,
+    "status": "preparing",
+    "pendingOffline": {
+      "total": 28800,
+      "remaining": 28799,
+      "until": 1791393010852,
+      "capped": true,
+      "started": true,
+      "before": {
+        "mana": "0",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "crown": "0",
+        "aether": "0",
+        "seal": "0"
+      }
+    },
+    "progress": {
+      "phase": "offline",
+      "total": 28800,
+      "done": 1,
+      "startedAt": 1791393010852
+    },
+    "playable": false,
+    "designs": 1,
+    "mana": "3.4372369218606154e40",
+    "rawRetained": false,
+    "view": "app-root view-blueprint"
+  },
+  "cancelled": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 399,
+    "maxHeartbeatGapMs": 144.8,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 11390.4,
+        "ms": 70
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          130,
+          265.9,
+          28744.8,
+          32839.6
+        ],
+        "received": [
+          213.6,
+          270.2,
+          28745.8,
+          32843.4
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          214.1
+        ],
+        "received": [
+          263.8
+        ],
+        "terminated": 271.8
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          11456.8
+        ],
+        "received": [],
+        "terminated": 15540.1
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          24188.2,
+          28745,
+          32840.1
+        ],
+        "received": [
+          28740.6,
+          32835
+        ],
+        "terminated": 33972.2
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 39946.1,
+    "status": "saved",
+    "pendingOffline": {
+      "total": 28800,
+      "remaining": 28799,
+      "until": 1791393010852,
+      "capped": true,
+      "started": true,
+      "before": {
+        "mana": "0",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "crown": "0",
+        "aether": "0",
+        "seal": "0"
+      }
+    },
+    "progress": null,
+    "playable": true,
+    "designs": 1,
+    "mana": "3.4372369218606154e40",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "reloaded": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 63,
+    "maxHeartbeatGapMs": 138,
+    "clicks": [],
+    "longtasks": [],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          84.7
+        ],
+        "received": [
+          171.6
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          172.4
+        ],
+        "received": [
+          220.6
+        ],
+        "terminated": 222.9
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 6329.9,
+    "status": "saved",
+    "pendingOffline": {
+      "total": 28800,
+      "remaining": 28799,
+      "until": 1791393010852,
+      "capped": true,
+      "started": true,
+      "before": {
+        "mana": "0",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "crown": "0",
+        "aether": "0",
+        "seal": "0"
+      }
+    },
+    "progress": null,
+    "playable": true,
+    "designs": 1,
+    "mana": "3.4372369218606154e40",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "resumed": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 713,
+    "maxHeartbeatGapMs": 246.7,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 6421.6,
+        "ms": 66
+      },
+      {
+        "start": 17457.8,
+        "ms": 151
+      },
+      {
+        "start": 17664.2,
+        "ms": 50
+      },
+      {
+        "start": 17741.3,
+        "ms": 142
+      },
+      {
+        "start": 21821.6,
+        "ms": 106
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-lKAl_-XQ.js",
+        "sent": [
+          84.7,
+          11447.9,
+          15480.1,
+          17254.6,
+          17315.1,
+          17553.9,
+          17622,
+          30149,
+          45150.5,
+          60149
+        ],
+        "received": [
+          171.6,
+          11449.9,
+          15481.4,
+          17255.6,
+          17316.5,
+          17621.8,
+          17641.6,
+          30152.4,
+          45151.3,
+          60149.8
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          172.4
+        ],
+        "received": [
+          220.6
+        ],
+        "terminated": 222.9
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-CeMVTpjw.js",
+        "sent": [
+          6484.9,
+          11448.2,
+          15480.4,
+          17254.8,
+          17315.4
+        ],
+        "received": [
+          11444.1,
+          15477,
+          17251.3,
+          17312.6,
+          17457.9
+        ],
+        "terminated": 17554.3
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/library.worker-DEZWFYJ1.js",
+        "sent": [
+          17593.4
+        ],
+        "received": [
+          21680.5,
+          21821.7
+        ]
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 71631.1,
+    "status": "saved",
+    "progress": null,
+    "playable": true,
+    "designs": 1,
+    "mana": "8.481650835715378e55",
+    "rawRetained": false,
+    "view": "app-root view-blueprint"
+  }
+}

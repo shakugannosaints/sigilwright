@@ -26,7 +26,7 @@ import { importDesignInBackground, type ImportProgress } from '../studio/designI
 import { DesignShare } from '../share/DesignShare'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
+export function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
   useLocale()
   const box = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)

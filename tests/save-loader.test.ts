@@ -20,6 +20,14 @@ beforeEach(() => { LoaderWorker.instances = []; vi.stubGlobal('Worker', LoaderWo
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 describe('legacy save compatibility', () => {
+  it('validates resumable offline cursors without restricting legitimate large resource values', () => {
+    const p={total:3600,remaining:3599,until:Date.now(),started:true,capped:false,before:{mana:'1e400'}}
+    expect(deserialize(JSON.stringify({...rawSave(),offlineProgress:p})).offlineProgress).toEqual(p)
+    for(const change of [{remaining:3601},{remaining:-1},{total:'3600'},{until:null},{started:1},{before:{mana:'NaN'}}]) {
+      expect(()=>deserialize(JSON.stringify({...rawSave(),offlineProgress:{...p,...change}}))).toThrow('offlineProgress')
+    }
+    expect(()=>deserialize(JSON.stringify({...rawSave(),offlineProgress:p,speedrun:{}}))).toThrow('offlineProgress.speedrun')
+  })
   it.each([0, -1e99, 1.5, SCHEMA + 1])('rejects schema %s before any migration', schema => {
     expect(() => deserialize(JSON.stringify({ ...rawSave(), schema }))).toThrow('schema')
   })

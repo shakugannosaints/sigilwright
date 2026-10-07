@@ -1,7 +1,7 @@
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer, useRef } from 'react'
-import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused, setTitleActive, enterPreparedGame, needsPreparedGame, canPlaySave } from './runtime'
+import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused, setTitleActive, enterPreparedGame, needsPreparedGame, canPlaySave, getEntryProgress } from './runtime'
 import { clearGuideFacts, guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
 import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
@@ -104,7 +104,7 @@ interface UIState {
 let toastSeq = 1
 const withPreparedGame = (apply:()=>void):void => {
   if(useUI.getState().view==='title'&&!canPlaySave())return
-  if(useUI.getState().view==='title'&&needsPreparedGame())void enterPreparedGame().then(ok=>{if(ok)apply()})
+  if(useUI.getState().view==='title'&&needsPreparedGame()){const preparing=enterPreparedGame();apply();void preparing.then(ok=>{if(!ok&&!getEntryProgress())useUI.setState({view:'title'})})}
   else apply()
 }
 

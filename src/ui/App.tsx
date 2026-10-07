@@ -3,7 +3,7 @@ import { ContextMenuHost, useSuppressNativeMenu } from './kit/ContextMenu'
 import { PinPill } from './codex/PinPill'
 import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
-import { useEffect } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { useUI } from './store'
 import { initializeSaves, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
@@ -25,6 +25,9 @@ import * as runtime from './runtime'
 import { usePerformanceMonitor } from './performanceMonitor'
 import { DisplayActivity } from './kit/DisplayActivity'
 import { SaveStatusBar } from './shell/SaveStatus'
+import { EntryProgress } from './shell/EntryProgress'
+import { getEntryProgress, onEntryProgress } from './runtime'
+import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
@@ -49,7 +52,7 @@ function useShellEffects() {
     const canvas = document.getElementById('game') as HTMLCanvasElement | null
     if (canvas && !bg) bg = createBackground(canvas)
     startLoop()
-    // Initialization includes background settlement; it publishes the completed report once.
+    // Read first; deferred entry later publishes the completed offline report.
     const offR = onOfflineReport(showReport)
     void initializeSaves()
     const offSave=onSaveFailure(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))
@@ -100,12 +103,13 @@ export function App() {
   const gameNonce = useUI(s => s.gameNonce)
   const mobile = useDevice(d => d.mobile)
   const modal = useUI(s => s.modal)
+  const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
   return (
     <div className={`app-root view-${view}`}>
-      {view !== 'title' && <TopBar />}
+      {view !== 'title'&&!progress && <TopBar />}
       <SaveStatusBar />
       <main className="app-main" key={`view-${gameNonce}`}>
-        <DisplayActivity active={!modal}>
+        {progress?<div className="entry-placeholder"><span className="serif">{t('game.title')}</span><span>{t('save.entry.title')}</span></div>:<DisplayActivity active={!modal}>
         {view === 'title' && <Title />}
         {view === 'blueprint' && <Blueprint />}
         {view === 'studio' && <Studio />}
@@ -113,16 +117,16 @@ export function App() {
         {view === 'album' && <Album />}
         {view === 'codex' && <Codex />}
         {view === 'stars' && <Stars />}
-        </DisplayActivity>
+        </DisplayActivity>}
       </main>
-      {mobile && view !== 'title' && <BottomNav />}
-      {view !== 'title' && <Guide key={`guide-${gameNonce}`} />}
-      <PinPill />
+      {mobile && !progress && view !== 'title' && <BottomNav />}
+      {view !== 'title' && !progress && <Guide key={`guide-${gameNonce}`} />}
+      {!progress&&<PinPill />}
       <Toasts />
-      <WardRite key={`ward-${gameNonce}`} />
+      {!progress&&<WardRite key={`ward-${gameNonce}`} />}
       <ContextMenuHost key={`context-${gameNonce}`} />
-      <Modals />
-      <PageSearch />
+      {progress?<EntryProgress progress={progress}/>:<Modals />}
+      {!progress&&<PageSearch />}
       <TipLayer />
     </div>
   )

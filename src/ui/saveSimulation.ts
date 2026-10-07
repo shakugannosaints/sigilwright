@@ -74,7 +74,7 @@ export function createSaveSimulation() {
     }
     if (engine) {
       if (raw === undefined) throw new Error('Missing simulation save')
-      validateSynchronousSimulation(raw, request.absent ?? (request.offline ? Math.max(0, (request.now - JSON.parse(raw).lastSeen) / 1000) : request.dt ?? 0))
+      validateSynchronousSimulation(raw, JSON.parse(raw).offlineProgress?.remaining ?? request.absent ?? (request.offline ? Math.max(0, (request.now - JSON.parse(raw).lastSeen) / 1000) : request.dt ?? 0))
       const result = engine.compute({ ...request, id: ++sequence }); raw = result.raw
       return result
     }

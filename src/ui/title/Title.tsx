@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { APP_VERSION } from '../about'
 import { fmtDuration, t, useLocale } from '../../i18n'
-import { activeSaveSlot, canCreateActiveSave, canPlaySave, enterPreparedGame, switchSaveSlotPersisted, deleteSaveSlotPersisted, game, hasSave, saveSlotName, saveStatus } from '../runtime'
+import { activeSaveSlot, canCreateActiveSave, canPlaySave, switchSaveSlotPersisted, deleteSaveSlotPersisted, game, hasSave, saveSlotName, saveStatus } from '../runtime'
 import { useSaveSlotsChange, useUI } from '../store'
 import { startMusic, playTrack } from '../audio/music'
 import { audioContext, sfx } from '../audio/sfx'
@@ -68,7 +68,6 @@ export function Title() {
       const result = await switchSaveSlotPersisted(activeSaveSlot(), speedrun ? 'speedrun' : 'normal')
       if (!result.ok) { useUI.getState().toast({ tone: 'plain', titleKey: `settings.slots.${result.reason}` }); return }
     }
-    if(!await enterPreparedGame())return
     audioContext()
     startMusic()
     playTrack('workshop')

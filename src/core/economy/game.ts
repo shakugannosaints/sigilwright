@@ -2435,11 +2435,16 @@ export class Game {
   }
 
   tick(dt: number, onlineSeconds = dt): void {
+    for(const _remaining of this.tickSteps(dt,onlineSeconds)) { /* Preserve the original synchronous API. */ }
+  }
+
+  /** Yield only after a complete original automation step; resume never repeats interval setup. */
+  *tickSteps(dt:number,onlineSeconds=dt,resumed=false):Generator<number,void> {
     if (!(dt > 0)) return
-    this.applyCurioFloors()
+    if(!resumed)this.applyCurioFloors()
     // Select the interval's source before accruing any time, including the first
     // frame after enabling a schedule or importing a save.
-    this.runWeightedSupply()
+    if(!resumed)this.runWeightedSupply()
     if (this.state.speedrun && Number.isFinite(onlineSeconds) && onlineSeconds > 0) this.state.speedrun.elapsed += onlineSeconds
     let left = dt
     while (left > 1e-9) {
@@ -2461,6 +2466,7 @@ export class Game {
         this.applyCurioFloors()
       }
       this.checkUnlocks()
+      yield left
     }
     this.bus.emit('tick', dt)
   }

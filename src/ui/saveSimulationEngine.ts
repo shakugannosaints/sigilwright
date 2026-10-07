@@ -4,8 +4,8 @@ import { deserialize, serialize } from '../core/save/save'
 import { packPreview, type PreviewResult } from './studio/preview'
 
 export interface SimulationRequest {
-  id: number; kind: 'prepare' | 'tick' | 'handoff'; now: number
-  raw?: string; offline?: boolean; dt?: number; onlineSeconds?: number; absent?: number
+  id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance'; now: number
+  raw?: string; offline?: boolean; waiting?:number; dt?: number; onlineSeconds?: number; absent?: number
 }
 type StoredProduction = Omit<ProductionCacheEntry, 'shape'> & { shape: Omit<ProductionCacheEntry['shape'], 'economy'> & {
   economy?: { output: Record<string, string>; geometricFour: string; total: string }
@@ -15,6 +15,7 @@ export interface SimulationReply {
   geometry?: (Omit<GeometryCacheEntry, 'analysis'> & { preview: PreviewResult })[]
   curves?:CurveScoreResult[]
   report?: { seconds: number; capped: boolean; gains: Record<string, string> }
+  progress?: {total:number;done:number}
   events: { type: string; payload: unknown }[]
 }
 const eventTypes = ['album:enshrine', 'ending', 'ley:named', 'rule:mastered', 'technique:learned', 'named:found',
@@ -24,11 +25,13 @@ const eventTypes = ['album:enshrine', 'ending', 'ley:named', 'rule:mastered', 't
 /** The real settlement algorithm and its caches stay together throughout the title screen. */
 export class SaveSimulationEngine {
   private game?: Game
+  private cursor?:Generator<number,void>
   private events: SimulationReply['events'] = []
   compute(request: SimulationRequest): SimulationReply {
-    if (request.kind === 'prepare') {
+    if (request.kind === 'prepare'||request.kind==='begin') {
       if (request.raw === undefined) throw new Error('Missing simulation save')
       this.game = new Game(deserialize(request.raw))
+      this.cursor=undefined
       for (const type of eventTypes) this.game.bus.on(type, payload => this.events.push({ type,
         payload: ['reforge', 'ascend', 'unity'].includes(type) ? { ...(payload as object), gain: (payload as { gain: Decimal }).gain.toString() } : payload }))
     }
@@ -37,10 +40,30 @@ export class SaveSimulationEngine {
     this.events = []
     let report: SimulationReply['report']
     const absent = request.absent ?? (request.offline ? (request.now - g.state.lastSeen) / 1000 : 0)
-    if (!g.state.speedrun && absent > (request.absent !== undefined ? 0 : 60) && g.state.designOrder.length) {
+    if (request.kind!=='begin'&&request.kind!=='advance'&&!g.state.speedrun && absent > (request.absent !== undefined ? 0 : 60) && g.state.designOrder.length) {
       const cap = g.stats.get('offline.cap') * 3600, seconds = Math.min(absent, cap)
       const gains = g.simulate(seconds)
       report = { seconds, capped: absent > cap, gains: Object.fromEntries(Object.entries(gains).map(([k, n]) => [k, n.toString()])) }
+    }
+    const queued=absent>60?absent:Math.max(0,request.waiting??0)
+    if(request.kind==='begin'&&!g.state.speedrun&&!g.state.offlineProgress&&g.state.designOrder.length&&queued>0) {
+      const cap=g.stats.get('offline.cap')*3600,total=Math.min(queued,cap)
+      g.state.offlineProgress={total,remaining:total,until:request.now,capped:queued>cap,started:false,before:Object.fromEntries(Object.entries(g.state.res).map(([id,n])=>[id,n.toString()]))}
+      g.state.lastSeen=request.now
+    }
+    if(request.kind==='advance'&&g.state.offlineProgress) {
+      const p=g.state.offlineProgress
+      this.cursor??=g.tickSteps(p.remaining,0,p.started)
+      const start=performance.now()
+      for(let steps=0;steps<2000;steps++) {
+        const row=this.cursor.next()
+        if(row.done) {
+          report={seconds:p.total,capped:p.capped,gains:Object.fromEntries(Object.entries(g.state.res).flatMap(([id,n])=>{const gain=n.sub(p.before[id]??0);return gain.gt(0)?[[id,gain.toString()]]:[]}))}
+          delete g.state.offlineProgress;this.cursor=undefined;break
+        }
+        p.started=true;p.remaining=Math.max(0,row.value)
+        if(performance.now()-start>=100)break
+      }
     }
     if (request.kind !== 'handoff' && !g.state.speedrun && request.dt) g.tick(request.dt, request.onlineSeconds)
     // Purchases at the end of a tick may invalidate its geometry. Finish that work here as well.
@@ -51,7 +74,8 @@ export class SaveSimulationEngine {
     const handingOff=request.kind==='handoff'||!!g.state.speedrun
     if(handingOff)for(const row of g.geometryCacheEntries())g.analysisFor(row.id)
     const geometry = handingOff ? g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) })) : undefined
-    return { id: request.id, raw: serialize(g.state), at: request.now, production, geometry,
+    const p=g.state.offlineProgress
+    return { progress:p?{total:p.total,done:p.total-p.remaining}:undefined,id: request.id, raw: serialize(g.state), at: request.now, production, geometry,
       curves:handingOff?g.curveScoreSnapshot():undefined, report, events: this.events }
   }
 }

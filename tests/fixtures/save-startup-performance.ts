@@ -11,6 +11,8 @@ import historicalURL from '../../docs/reviews/2026-10-05/subarray-extreme-v4/dat
 // Dedicated local origin only. This fixture deliberately resets its own test saves.
 if (location.hostname !== '127.0.0.1' || location.port !== '3214') throw new Error('Use the dedicated 127.0.0.1:3214 audit origin')
 const scenario = new URLSearchParams(location.search).get('case') ?? 'small'
+const resume=new URLSearchParams(location.search).has('resume')
+if(!resume) {
 await new Promise<void>((resolve, reject) => {
   const request = indexedDB.deleteDatabase(SAVE_DATABASE)
   request.onsuccess = () => resolve(); request.onerror = () => reject(request.error)
@@ -20,6 +22,7 @@ for (const id of SAVE_SLOT_IDS) { localStorage.removeItem(saveSlotKey(id)); loca
 localStorage.removeItem(BACKEND_KEY)
 localStorage.setItem('sigilwright.save.active.v1', '1')
 localStorage.setItem('sigilwright.settings.v1', JSON.stringify({ music: 0, sfx: 0, reduceMotion: true, perf: 'saver', guide: false, geometrySound: false }))
+}
 const seed = new Game(), complex = scenario.startsWith('dense')
 const doc = complex ? importDesign(code.trim()).doc
   : { shapes: [{ id: 's1', seq: 1, prim: 'tri', p: { cx: 0, cy: 0, R: .65, rot: 0 } }], nextSeq: 2 }
@@ -50,7 +53,7 @@ if (scenario === 'historical') {
   state.lastSeen = Date.now() - 8 * 3600_000
   raw = JSON.stringify(state)
 }
-localStorage.setItem(saveSlotKey(1), raw)
+if(!resume)localStorage.setItem(saveSlotKey(1), raw)
 
 const started = performance.now()
 const metrics = { scenario, rawBytes: new TextEncoder().encode(raw).length, heartbeats: 0, maxHeartbeatGapMs: 0,
@@ -103,7 +106,7 @@ window.setInterval(() => {
   const now = performance.now()
   metrics.heartbeats++; metrics.maxHeartbeatGapMs = Math.max(metrics.maxHeartbeatGapMs, +(now - last).toFixed(2)); last = now
   probe.querySelector('pre')!.textContent = JSON.stringify({ ...metrics, elapsedMs: at(), status: runtime.saveStatus().phase,
-    playable: runtime.canPlaySave(), designs: runtime.game.state.designOrder.length, mana: runtime.game.state.res.mana.toString(),
+    pendingOffline:runtime.game.state.offlineProgress, progress:runtime.getEntryProgress(), playable: runtime.canPlaySave(), designs: runtime.game.state.designOrder.length, mana: runtime.game.state.res.mana.toString(),
     rawRetained: localStorage.getItem(saveSlotKey(1)) === raw, view: document.querySelector('.app-root')?.className }, null, 2)
 }, 100)
 await import('../../src/main')
