@@ -1,0 +1,149 @@
+{
+  "date": "2026-10-07",
+  "fixture": "tests/fixtures/boundary-disabled.html",
+  "graduationPopup": "- button \"毕业前一步\"\n- button \"提交最后毕业课题\"\n- button \"全部研究作弊码\"\n- button \"全解锁作弊码\"\n- button \"载入旧无穷演示存档\"\n- button \"保存旧回环\"\n- button \"重读当前内存档\"\n- status: \"{\\\"action\\\":\\\"毕业前一步\\\",\\\"graduated\\\":true,\\\"visible\\\":[],\\\"active\\\":[],\\\"infinityPresent\\\":false,\\\"precision\\\":0.03,\\\"researchCount\\\":172,\\\"designCount\\\":8,\\\"albumCount\\\":7,\\\"view\\\":\\\"album\\\"}\"\n- banner:\n  - navigation:\n    - button \"地脉蓝图\":\n    - button \"阵图工坊\":\n    - button \"阵位图\":\n    - button \"图录\":\n    - button \"阵律典\":\n  - generic: 魔\n  - generic: \"0\"\n  - button \"设置\":\n- status:\n  - generic: 存档已保存 · 上次确认保存 19:52:30\n  - button \"存档管理\"\n- main:\n  - dialog \"明点室利耶陀罗\":\n    - generic: 明点室利耶陀罗\n    - generic: P 1.31e4 · 图录第 7 幅 · 历时 33 秒\n    - button \"收起\"\n  - button \"01 内切 毕业 内切六芒阵 P 4.69e5\":\n    - generic: \"01\"\n    - generic: 内切\n    - generic: 毕业\n    - generic: 内切六芒阵\n    - generic: P 4.69e5\n  - button \"02 和声 毕业 谐比六芒阵 P 4.71e5\":\n    - generic: \"02\"\n    - generic: 和声\n    - generic: 毕业\n    - generic: 谐比六芒阵\n    - generic: P 4.71e5\n  - button \"03 双鱼 毕业 双鱼六芒阵 P 9.75e5\":\n    - generic: \"03\"\n    - generic: 双鱼\n    - generic: 毕业\n    - generic: 双鱼六芒阵\n    - generic: P 9.75e5\n  - button \"04 同调嵌套 毕业 六环同调阵 P 1.46e3\":\n    - generic: \"04\"\n    - generic: 同调嵌套\n    - generic: 毕业\n    - generic: 六环同调阵\n    - generic: P 1.46e3\n  - button \"05 曲线 毕业 六瓣曲线阵 P 7.82e3\":\n    - generic: \"05\"\n    - generic: 曲线\n    - generic: 毕业\n    - generic: 六瓣曲线阵\n    - generic: P 7.82e3\n  - button \"06 共点 毕业 三旋共点阵 P 4.82e3\":\n    - generic: \"06\"\n    - generic: 共点\n    - generic: 毕业\n    - generic: 三旋共点阵\n    - generic: P 4.82e3\n  - button \"07 室利耶陀罗 毕业 明点室利耶陀罗 P 1.31e4\":\n    - generic: \"07\"\n    - generic: 室利耶陀罗\n    - generic: 毕业\n    - generic: 明点室利耶陀罗\n    - generic: P 1.31e4\n  - button \"08 自由收录 P ≥ 308\":\n    - generic: \"08\"\n    - generic: 自由收录\n    - generic: P ≥ 308\n  - button \"09 自由收录 P ≥ 333\":\n    - generic: \"09\"\n    - generic: 自由收录\n    - generic: P ≥ 333\n  - button \"10 自由收录 P ≥ 360\":\n    - generic: \"10\"\n    - generic: 自由收录\n    - generic: P ≥ 360\n  - button \"11 自由收录 P ≥ 389\":\n    - generic: \"11\"\n    - generic: 自由收录\n    - generic: P ≥ 389\n  - button \"12 自由收录 P ≥ 420\":\n    - generic: \"12\"\n    - generic: 自由收录\n    - generic: P ≥ 420\n  - complementary:\n    - generic: 图录\n    - button \"图录 · ?\": \"?\"\n    - generic \"图录倍率\":\n      - generic: ×4.22\n    - generic: 7 / 12 件（已开放）\n    - generic: 毕业设计：已完成 7 / 7 个课题\n    - generic: 阶段认可：21 / 21\n    - generic: 07 · 室利耶陀罗\n    - generic: 毕业 · P ≥ 300\n    - text: 完成室利耶陀罗，并让本层共点或\n    - button \"查看明点的解释\": 明点\n    - text: 贡献达到课题要求。\n    - button \"方法贡献 · ?\": \"?\"\n    - generic: 每档首次认可：产出 ×4，玄质 ×2，律印结晶 ×4。\n    - paragraph: 入门、进阶可直接认可，毕业时支付一次试制材料。完成第一／三／五／六件毕业作品，依次解锁七／八／九／十层展开；第二件增加承载，第四件增加铭位。\n    - button \"查看大图\":\n      - img \"明点室利耶陀罗\"\n    - button \"查看大图\"\n    - button \"分享作品\":\n      - text: 分享作品\n    - button \"保存高清快照\":\n      - text: 保存高清快照\n    - generic: PNG · 2048 × 2048\n    - generic: 明点室利耶陀罗\n    - generic: P 1.31e4 · 收录于 33 秒\n    - generic: 风格\n    - generic \"三线共点\":\n      - text: 三线共点\n    - generic \"同轴\":\n      - text: 同轴\n    - generic \"外接\":\n      - text: 外接\n    - text: 室利耶陀罗\n    - generic: 方法贡献 84%\n    - button \"选择新版作品\"\n    - button \"移出图录\":\n      - text: 移出图录\n- dialog \"法阵工学 · 毕业设计\":\n  - generic: 法阵工学 · 毕业设计\n  - button \"关闭\":\n  - paragraph:\n    - text: 你已完成七项毕业课题，包括室利耶陀罗课题。全部进度保留，可以继续游玩、探索\n    - button \"查看阵图的解释\" [active]: 阵图\n    - text: 与打磨\n    - button \"查看图录的解释\": 图录\n    - text: 中的作品。\n  - generic: 累计游戏时间 33 秒\n  - generic: 图录作品 7 件\n  - button \"继续打磨\"",
+  "cases": [
+    {
+      "stage": "正常毕业后的研究页",
+      "state": {
+        "action": "毕业前一步",
+        "graduated": true,
+        "visible": [],
+        "active": [],
+        "infinityPresent": false,
+        "precision": 0.03,
+        "researchCount": 172,
+        "designCount": 8,
+        "albumCount": 7,
+        "view": "codex"
+      },
+      "nav": [
+        "地脉蓝图",
+        "阵图工坊",
+        "阵位图",
+        "图录",
+        "阵律典"
+      ],
+      "withdrawnResearchInMain": false
+    },
+    {
+      "stage": "全部研究作弊码之后",
+      "state": {
+        "action": "blacksheepwall",
+        "graduated": true,
+        "visible": [],
+        "active": [],
+        "infinityPresent": false,
+        "precision": 0.03,
+        "researchCount": 172,
+        "designCount": 8,
+        "albumCount": 7,
+        "view": "codex"
+      },
+      "nav": [
+        "地脉蓝图",
+        "阵图工坊",
+        "阵位图",
+        "图录",
+        "阵律典"
+      ],
+      "withdrawnResearchInMain": false
+    },
+    {
+      "stage": "全解锁作弊码之后",
+      "state": {
+        "action": "whosyourdaddy",
+        "graduated": true,
+        "visible": [],
+        "active": [],
+        "infinityPresent": false,
+        "precision": 0.02,
+        "researchCount": 172,
+        "designCount": 16,
+        "albumCount": 7,
+        "view": "codex"
+      },
+      "nav": [
+        "地脉蓝图",
+        "阵图工坊",
+        "阵位图",
+        "图录",
+        "阵律典",
+        "星图"
+      ],
+      "withdrawnResearchInMain": false
+    },
+    {
+      "stage": "载入旧分形演示存档",
+      "state": {
+        "action": "旧演示存档",
+        "graduated": true,
+        "visible": [],
+        "active": [],
+        "infinityPresent": false,
+        "precision": 0.02,
+        "researchCount": 177,
+        "designCount": 10,
+        "albumCount": 7,
+        "view": "codex"
+      },
+      "nav": [
+        "地脉蓝图",
+        "阵图工坊",
+        "阵位图",
+        "图录",
+        "阵律典",
+        "星图"
+      ],
+      "withdrawnResearchInMain": false
+    },
+    {
+      "stage": "旧演示回环再次保存",
+      "state": {
+        "action": "保存回环未重置",
+        "graduated": true,
+        "visible": [],
+        "active": [],
+        "infinityPresent": false,
+        "precision": 0.02,
+        "researchCount": 177,
+        "designCount": 10,
+        "albumCount": 7,
+        "view": "codex"
+      },
+      "nav": [
+        "地脉蓝图",
+        "阵图工坊",
+        "阵位图",
+        "图录",
+        "阵律典",
+        "星图"
+      ],
+      "withdrawnResearchInMain": false
+    },
+    {
+      "stage": "旧演示存档重读后",
+      "state": {
+        "action": "重读普通存档",
+        "graduated": true,
+        "visible": [],
+        "active": [],
+        "infinityPresent": false,
+        "precision": 0.02,
+        "researchCount": 177,
+        "designCount": 10,
+        "albumCount": 7,
+        "view": "codex"
+      },
+      "nav": [
+        "地脉蓝图",
+        "阵图工坊",
+        "阵位图",
+        "图录",
+        "阵律典",
+        "星图"
+      ],
+      "withdrawnResearchInMain": false
+    }
+  ]
+}

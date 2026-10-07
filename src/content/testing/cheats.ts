@@ -22,9 +22,10 @@ function discoverAll(g: Game): void {
 }
 
 function researchAll(g: Game): void {
-  g.state.research = [...new Set([...g.state.research, ...R.research.all().map(r => r.id)])]
+  const research = R.research.all().filter(r => !r.disabled)
+  g.state.research = [...new Set([...g.state.research, ...research.map(r => r.id)])]
   g.state.researchHistory = [...new Set([...g.state.researchHistory, ...g.state.research])]
-  for (const r of R.research.all()) {
+  for (const r of research) {
     if ((r.levels ?? 1) > 1) g.state.researchLv[r.id] = r.levels!
     for (const rule of R.rules.all()) if (rule.research === r.id || r.unlocks.rules?.includes(rule.id)) g.state.rules[rule.id] = 'mastered'
   }

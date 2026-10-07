@@ -3,13 +3,12 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
-import { INFINITY_STUDIES } from '../src/core/infinity/model'
 import zh from '../src/i18n/zh-CN.json'
 
 const dict = zh as Record<string, string>
 
 /** Namespaces whose quoted strings in UI source are i18n keys. */
-const NS = ['studio', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary', 'infinity']
+const NS = ['studio', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary']
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const f of readdirSync(dir)) {
@@ -44,12 +43,6 @@ function requiredKeys(): Set<string> {
     ['settings.tab.', ['general', 'save', 'stats']],
     ['snap.', ['center', 'vertex', 'mid', 'intersection', 'tangent', 'equal', 'curve', 'polar']],
     ['toast.unlock.', ['altar', 'altar.body']],
-    ['nav.', ['infinity', 'infinity.short']],
-    ['infinity.color.', ['gold', 'blue', 'red']],
-    ['infinity.study.', [...INFINITY_STUDIES]],
-    ['infinity.desc.', [...INFINITY_STUDIES]],
-    ['infinity.threshold.rite.title', ['0', '1', '2', '3']],
-    ['infinity.reason.', ['target', 'boundary', 'overlap', 'colorLocked', 'exchangeLocked', 'palette', 'angle', 'alignment', 'attenuation', 'terminal', 'unreachable', 'live']],
   ]
   for (const [pre, xs] of expand) for (const x of xs) keys.add(pre + x)
   const re = /['"`]([a-z][a-zA-Z]*(?:\.[a-zA-Z0-9]+)+)['"`]/g

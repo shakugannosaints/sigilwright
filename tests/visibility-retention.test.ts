@@ -40,7 +40,7 @@ describe('purchase visibility audit', () => {
   })
   it.each(R.research.all())('$id remains visible after researching', r => {
     const g = unlocked()
-    if (r.retired) {
+    if (r.retired || r.disabled) {
       expect(g.researchVisible(r.id)).toBe(false); expect(g.research(r.id)).toBe(false); return
     }
     g.state.research = g.state.research.filter(id => id !== r.id)

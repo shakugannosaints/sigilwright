@@ -10,7 +10,6 @@ import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
 import type { SpeedrunState } from './speedrun'
-import type { InfinityState } from '../infinity/model'
 
 export interface DesignRevision {
   rev: number
@@ -59,7 +58,6 @@ export interface GameState {
   lastSeen: number
   /** Present only on saves created for a speedrun; survives every reset and import/export. */
   speedrun?: SpeedrunState
-  infinity?: InfinityState
   res: Record<string, Decimal>
   /** Produced lower currencies in this upper cycle, including spent amounts.
    * Claimed fields are advances against the current settlement, never wallets. */
@@ -174,6 +172,8 @@ export interface UpgradeDef {
 }
 
 export interface ResearchDef {
+  /** Dormant content: hidden, unavailable to all grants, and without active effects. */
+  disabled?: boolean
   /** Kept only to interpret paid historical effects; unavailable for new purchases. */
   retired?: boolean
   id: string

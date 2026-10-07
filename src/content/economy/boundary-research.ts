@@ -1,9 +1,11 @@
 import { defineResearch } from '../../core/registry'
-import { BOUNDARY_STUDIES } from '../../core/infinity/entry'
 import { BAL } from './balance'
+
+export const BOUNDARY_STUDIES = ['r.boundary.scale', 'r.boundary.precision', 'r.boundary.feedback', 'r.boundary.recursion', 'r.boundary.anchor'] as const
 
 const names = ['scale', 'precision', 'feedback', 'recursion', 'anchor'] as const
 for (const [i, id] of BOUNDARY_STUDIES.entries()) defineResearch({
+  disabled: true,
   id, branch: 'boundary', tier: 6, visibleAfter: 'ending', requiresFlag: 'ending',
   nameKey: `rs.boundary.${names[i]}`, descKey: `rs.boundary.${names[i]}.desc`,
   icon: i < 2 ? 'precision' : 'sub', cost: BAL.boundaryResearch[names[i]],

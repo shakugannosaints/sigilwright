@@ -12,7 +12,6 @@ import { cleanSupplyPlans } from '../economy/supply'
 import type { SpeedrunState } from '../economy/speedrun'
 import { normalizeMergerInputs } from '../graph/routing'
 import { modValue } from '../stats/stats'
-import { readInfinity } from '../infinity/model'
 
 type Json = Record<string, unknown>
 
@@ -45,6 +44,8 @@ export function readStoredSpeedrun(raw: unknown): SpeedrunState | undefined {
 export function serialize(s: GameState): string {
   const out: Json = { ...s, res: Object.fromEntries(Object.entries(s.res).map(([k, v]) => [k, v.toString()])),
     starCosts: Object.fromEntries(Object.entries(s.starCosts ?? {}).map(([id, v]) => [id, v.toString()])) }
+  // The withdrawn prototype must not survive in legacy state passed by callers.
+  delete out.infinity
   if (s.speedrun) out.speedrun = storedSpeedrun(s.speedrun)
   for (const a of new Set(DEC_FIELDS.map(f => f[0]))) out[a] = { ...(s[a] as object) }
   for (const [a, b] of DEC_FIELDS) (out[a] as Json)[b] = ((s[a] as unknown as Json)[b] as Decimal).toString()
@@ -288,6 +289,8 @@ export function deserialize(text: string): GameState {
   if (typeof j !== 'object' || j === null) throw new Error('bad save')
   let v = Number(j.schema ?? 1)
   while (v < SCHEMA) { j = migrations[v]?.(j) ?? j; v++ }
+  // Keep the ordinary save intact while discarding the removed prototype.
+  delete j.infinity
   const base = newState()
   const s: GameState = { ...base, ...(j as unknown as GameState) }
   s.schema = SCHEMA
@@ -385,6 +388,8 @@ export function deserialize(text: string): GameState {
   s.automation.supplyMode = s.automation.supplyMode === 'weights' ? 'weights' : 'goal'
   s.automation.supplyWeights = Object.fromEntries(Object.entries(s.automation.supplyWeights ?? {}).filter(([id, weight]) => R.resources.has(id) && Number.isFinite(weight) && weight >= 0 && weight <= 100))
   for (const key of ['target', 'ascendTarget', 'unityTarget'] as const) if (typeof s.automation[key] !== 'string') s.automation[key] = ''
+  if (R.research.get(s.automation.target)?.disabled) s.automation.target = ''
+  if (s.pin && R.research.get(s.pin)?.disabled) s.pin = undefined
   for (const key of ['ascendGain', 'unityGain'] as const) {
     const n = new Decimal(s.automation[key]); s.automation[key] = n.isFinite() && n.gte(1) ? n.toString() : '1'
   }
@@ -415,7 +420,6 @@ export function deserialize(text: string): GameState {
   s.album = s.album ?? []
   // Grandfather completed 0.1.0.2 portfolios. Their snapshots and bonus remain intact;
   // missing slots form a separate archive and never consume a new assignment slot.
-  s.infinity = readInfinity(j.infinity)
   if (s.album.filter(e => e.slot === undefined).length >= 7 && s.album.some(e => e.slot === undefined && e.named.includes('named.yantra'))) s.flags.ending = 1
   return s
 }

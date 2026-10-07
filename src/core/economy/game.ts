@@ -3,7 +3,7 @@ import { captureLey, LEY_PRESET_LIMIT } from '../ley/presets'
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { EventBus } from '../events/bus'
-import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
+import { StatSheet, modValue, type Modifier } from '../stats/stats'
 import { analyze, recognizeNamed } from '../sigil/analyze'
 import { namedProgressReady } from '../sigil/named-visibility'
 import type { CurioReward, CurioGrantResult } from '../sigil/defs'
@@ -28,8 +28,6 @@ import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky, ResearchDef } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
-import { discoverInfinity } from '../infinity/entry'
-import { advanceInfinity } from '../infinity/progression'
 
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
@@ -149,15 +147,16 @@ export class Game {
     normalizeMergerInputs(this.state.blueprint)
     this.state.starCosts ??= {}
     this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
-    // Saves made before auto-unpinning may still track a finished target.
+    // Old saves may still track a finished or disabled target.
     const pin = this.state.pin
     const def = pin ? R.research.get(pin) : undefined
-    if (pin && def && this.researchLevel(pin) >= (def.levels ?? 1)) this.state.pin = undefined
+    if (pin && def && (def.disabled || this.researchLevel(pin) >= (def.levels ?? 1))) this.state.pin = undefined
+    if (R.research.get(this.state.automation.target)?.disabled) this.state.automation.target = ''
+    this.state.automation.queue = this.state.automation.queue.filter(goal => goal.kind !== 'research' || !R.research.get(goal.id)?.disabled)
     this.restoreSeals()
     for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => this.recordAction(type, { gain: e.gain.toString() }))
     this.bus.on('ward:advance', e => this.recordAction('ward', e))
     this.bus.on('ley:named', e => this.actionBatch(() => this.recordAction('discovery', { ley: [e.id] }), 'system'))
-    this.bus.on('design:saved', ({ id }) => discoverInfinity(this, id))
     this.bus.on('ending', () => {
       const run = this.state.speedrun
       if (run && run.finishedAt === undefined) { run.finishedAt = run.elapsed; this.recordAction('ending') }
@@ -197,7 +196,7 @@ export class Game {
     }
     for (const id of s.research) {
       const r = R.research.get(id)
-      if (!r) continue
+      if (!r || r.disabled) continue
       mods.push(...(r.mods ?? []))
       if (r.modsAt) mods.push(...r.modsAt(this.researchLevel(id)))
     }
@@ -212,13 +211,7 @@ export class Game {
   }
 
   get stats(): StatSheet {
-    if (!this._stats) {
-      const defs = new Map<string, StatDef>(R.stats.all().map(d => [d.id, d]))
-      const precision = defs.get('precision')!
-      if (this.hasResearch('r.boundary.precision')) defs.set('precision', { ...precision, min: 0 })
-      else if (this.hasResearch('r.boundary.scale')) defs.set('precision', { ...precision, min: (precision.min ?? 0) / 10 })
-      this._stats = new StatSheet(defs, this.modifiers())
-    }
+    if (!this._stats) this._stats = new StatSheet(new Map(R.stats.all().map(d => [d.id, d])), this.modifiers())
     return this._stats
   }
 
@@ -454,7 +447,7 @@ export class Game {
 
   // ── Unlocks ─────────────────────────────────────────────────
   hasResearch(id: string): boolean {
-    return this.state.research.includes(id)
+    return !R.research.get(id)?.disabled && this.state.research.includes(id)
   }
 
   /** Ever researched, including entries cleared by ascension or unity. */
@@ -464,7 +457,7 @@ export class Game {
 
   /** Level of a research entry: 0 = untouched; one-shot research reads 1 once done. */
   researchLevel(id: string): number {
-    if (!this.state.research.includes(id)) return 0
+    if (!this.hasResearch(id)) return 0
     return this.state.researchLv[id] ?? 1
   }
 
@@ -765,7 +758,7 @@ export class Game {
 
   researchVisible(id: string): boolean {
     const r = R.research.get(id)
-    if (!r || r.retired) return false
+    if (!r || r.retired || r.disabled) return false
     if ((r.tier ?? 1) > this.state.ward) return false
     if (r.visibleAfter && !this.state.flags[r.visibleAfter]) return false
     if (r.gateRule) return this.state.rules[r.gateRule] !== 'unknown'
@@ -1446,8 +1439,9 @@ export class Game {
   /** Learned drawing precision is permanent across every reset layer. */
   precision(): number {
     const raw = this.stats.get('precision')
-    if (raw < this.state.life.precisionBest) this.state.life.precisionBest = raw
-    return Math.min(raw, this.state.life.precisionBest)
+    // Withdrawn boundary studies could leave a zero historical record.
+    this.state.life.precisionBest = Math.max(R.stats.must('precision').min ?? 0, Math.min(raw, this.state.life.precisionBest))
+    return this.state.life.precisionBest
   }
   ascendGain(): Decimal {
     return R.prestige.get('ascend')?.gain(this.state, this.stats, this.crystallizationFactor()) ?? new Dec(0)
@@ -2397,7 +2391,6 @@ export class Game {
 
   tick(dt: number, onlineSeconds = dt): void {
     if (!(dt > 0)) return
-    advanceInfinity(this.state, dt)
     this.applyCurioFloors()
     // Select the interval's source before accruing any time, including the first
     // frame after enabling a schedule or importing a save.
@@ -2605,6 +2598,7 @@ export class Game {
   }
 
   enqueueGoal(goal: ProgressGoal): void {
+    if (goal.kind === 'research' && R.research.get(goal.id)?.disabled) return
     if (this.state.automation.queue.some(q => JSON.stringify(q) === JSON.stringify(goal))) return
     this.setAutomation({ queue: [...this.state.automation.queue, goal] })
   }
@@ -2625,17 +2619,12 @@ export class Game {
   simulate(seconds: number): Record<string, Decimal> {
     if (this.state.speedrun) return {}
     const before: Record<string, Decimal> = {}
-    const inkBefore = this.state.infinity?.ink
     for (const [k, v] of Object.entries(this.state.res)) before[k] = v
     this.tick(seconds, 0)
     const out: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) {
       const d = v.sub(before[k] ?? 0)
       if (d.gt(0)) out[k] = d
-    }
-    if (inkBefore && this.state.infinity) {
-      const ink = this.state.infinity.ink.sub(inkBefore)
-      if (ink.gt(0)) out.infinityInk = ink
     }
     return out
   }

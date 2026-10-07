@@ -18,7 +18,7 @@ import { useCurveScores } from '../stars/useCurveScores'
 import { usePrestigeDisplay } from '../stars/usePrestigeDisplay'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
-  const def = id === 'infinityInk' ? { color: '#e8c47a', glyph: '墨' } : R.resources.get(id)
+  const def = R.resources.get(id)
   return (
     <span className="res-glyph" style={{ width: size, height: size, fontSize: size * 0.6, color: def?.color, borderColor: def?.color }}>
       {def?.glyph}
@@ -66,7 +66,6 @@ function ResItem({ id, big }: { id: string; big?: boolean }) {
 const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] = [
   { view: 'blueprint', icon: 'blueprint', key: 'nav.blueprint', visible: () => true },
   { view: 'studio', icon: 'studio', key: 'nav.studio', visible: () => true },
-  { view: 'infinity', icon: 'sigil', key: 'nav.infinity', visible: () => !!game.state.infinity?.unlocked && !game.state.infinity.n0RitePending },
   { view: 'ley', icon: 'ley', key: 'nav.ley', visible: () => game.leyOpen() },
   { view: 'album', icon: 'album', key: 'nav.album', visible: () => game.state.ward >= 6 },
   { view: 'codex', icon: 'codex', key: 'nav.codex', visible: () => !!game.state.flags.altar || game.state.life.reforges > 0 },

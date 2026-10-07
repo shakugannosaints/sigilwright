@@ -13,6 +13,12 @@ import { RELEASE_112 } from '../src/ui/title/release112'
 import { RELEASE_113 } from '../src/ui/title/release113'
 
 describe('0.1.1.3 release announcement', () => {
+  it('does not advertise the withdrawn boundary and infinity content', () => {
+    const current = [JSON.stringify(RELEASE_113), readFileSync('docs/releases/0.1.1.3.md', 'utf8'),
+      readFileSync('CHANGELOG.md', 'utf8').split('## 0.1.1.2')[0]]
+    for (const text of current) expect(text).not.toMatch(/毕业后续|边界研究|无穷|ℵ/)
+  })
+
   it('uses four-part development versions throughout the release history', () => {
     for (const release of [RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
       expect(release.version).toMatch(/^0\.1\.\d+\.\d+$/)

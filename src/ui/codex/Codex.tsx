@@ -67,10 +67,10 @@ function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
 
 const levelsOf = (r: ResearchDef) => r.levels ?? 1
 /** Research entry that deepens a rule, if any. */
-const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && r.branch === 'deepen' && r.gateRule === rule)
+const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch === 'deepen' && r.gateRule === rule)
 
 function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
-  const definitions = R.research.all().filter(r => !r.visibleAfter || game.researchVisible(r.id))
+  const definitions = R.research.all().filter(r => !r.disabled && (!r.visibleAfter || game.researchVisible(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(definitions.filter(r => r.branch === branch && !r.retired).map(r => [r.id, r.col, r.row, r.requires]))
   const { all, cols, rows, positions, links } = useMemo(() => {
