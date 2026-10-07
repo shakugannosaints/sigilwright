@@ -123,3 +123,10 @@ export function resonate(n: number): void {
   const count = Math.min(6, Math.max(1, n))
   for (let i = 0; i < count; i++) voice({ hz: noteHz(i * 2), t: i * 0.045, dur: 1.4, gain: 0.03, fm: 0.9 })
 }
+
+/** Star chart's C-major keyboard, through the existing sound-effects volume. */
+export function playStarNote(hz: number): void {
+  if (!Number.isFinite(hz)) return
+  voice({ hz, dur: 1.1, gain: .075, fm: .6, wet: .6 })
+  voice({ hz: hz * 2, dur: .65, gain: .012, wet: .35 })
+}

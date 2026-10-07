@@ -91,6 +91,15 @@
 .st-star.ready .st-core { stroke: var(--gold-a4); }
 .st-star.afford .st-core { stroke: var(--gold); animation: star-ready 2.4s ease-in-out infinite; }
 .st-star.on .st-core { fill: var(--gold); stroke: var(--gold); }
+.st-star:focus-visible { outline: none; }
+.st-star:focus-visible .st-core { stroke: #fff4cc; stroke-width: 2; }
+.st-star:focus-visible .st-halo, .st-star.playing .st-halo { stroke: var(--gold); stroke-width: 2; }
+.st-star.playing .st-core { fill: #fff4cc; }
+.st-music-dust { pointer-events: none; }
+.st-music-particle { fill: var(--gold); opacity: 0; animation: star-music-scatter 7.5s ease-out both; }
+.st-music-dust.reduced .st-music-particle { animation: none; opacity: .65; }
+@keyframes star-music-scatter { 0% { opacity: 0; transform: translateY(-10px); } 12% { opacity: .9; } 55% { opacity: .55; } 100% { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .st-music-particle { animation: none; opacity: .65; } }
 .st-halo { fill: rgba(232, 196, 122, 0.12); stroke: none; }
 .st-star:hover .st-core { stroke: var(--gold); }
 .st-star.locked .st-core, .st-star.locked .st-glyph { opacity: 0.55; }

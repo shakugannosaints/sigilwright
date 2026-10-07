@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>星图音符彩蛋</title></head>
+<body><div id="root"></div><script>
+const starMusicStorage = new Map();
+window.starMusicTones = [];
+const starScheduledTones = new WeakMap();
+const nativeStarSet = AudioParam.prototype.setValueAtTime;
+AudioParam.prototype.setValueAtTime = function(value, when) { starScheduledTones.set(this, value); return nativeStarSet.call(this, value, when); };
+const nativeStarStart = OscillatorNode.prototype.start;
+OscillatorNode.prototype.start = function(when) { window.starMusicTones.push(starScheduledTones.get(this.frequency) ?? this.frequency.value); return nativeStarStart.call(this, when); };
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => starMusicStorage.get(key) ?? null,
+  setItem: (key, value) => starMusicStorage.set(key, value),
+  removeItem: key => starMusicStorage.delete(key),
+} });
+</script><script type="module" src="./star-music.tsx"></script></body></html>

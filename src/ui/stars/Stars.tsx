@@ -16,6 +16,8 @@ import { requestReforge } from '../shell/reforge'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
 import { useCurveScores } from './useCurveScores'
 import { logProgress } from './progress'
+import { starDegree, STAR_NOTES } from './melody'
+import { StarDust, useStarMusic } from './StarMusic'
 
 type Sky = StarSky
 const W = 1000, H = 600
@@ -245,6 +247,8 @@ export function Stars() {
   const pick = useUI(s => s.starSky)
   const work = skies.filter(k => k !== 'crown')
   const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'
+  const reduced = useUI(s => s.settings.reduceMotion)
+  const music = useStarMusic(sky, game, reduced)
   const all = R.stars.all().filter(x => (x.sky ?? 'I') === sky)
   const lit = new Set(s.stars)
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
@@ -260,6 +264,7 @@ export function Stars() {
       <div className="st-chart">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
           <SkyGrid sky={sky} />
+          <StarDust burst={music.burst} reduced={reduced} />
           {sky === 'I' && !showWard && (
             <g className="st-far">
               {FAR.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={1.6} />)}
@@ -272,6 +277,11 @@ export function Stars() {
           }))}
           {all.map(st => {
             const on = lit.has(st.id)
+            const degree = starDegree(st.x), note = STAR_NOTES[degree]
+            const activate = () => {
+              if (on) music.play(st.id, degree)
+              else { music.reset(); if (game.lightStar(st.id)) sfx('star') }
+            }
             const ready = game.starReady(st.id)
             const cost = game.starCost(st.id)
             const afford = ready && (s.res[cur]?.gte(cost) ?? false)
@@ -287,9 +297,10 @@ export function Stars() {
               <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey)}
                 extra={!on ? <div style={{ marginTop: 6 }}><div className="mono"><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div>
                   {conditions.map(text => <div key={text} className="dim">{text}</div>)}
-                </div> : undefined} />}>
-                <g data-search-title={t(st.nameKey)} data-search-text={t(st.descKey)} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}`}
-                  onClick={() => { if (game.lightStar(st.id)) sfx('star') }}>
+                </div> : <div className="mono">{t('stars.note', { note })}</div>} />}>
+                <g role="button" tabIndex={0} aria-label={on ? `${t(st.nameKey)} · ${note}` : t(st.nameKey)} aria-disabled={!on && !afford}
+                  data-note={on ? note : undefined} data-search-title={t(st.nameKey)} data-search-text={t(st.descKey)} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}${music.playing === st.id ? ' playing' : ''}`}
+                  onClick={activate} onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); activate() } }}>
                   <title>{[t(st.nameKey), ...conditions].join(' · ')}</title>
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
@@ -317,7 +328,7 @@ export function Stars() {
           {skies.length > 1 && (
             <div className="st-skies">
               {skies.map(k => (
-                <button key={k} className={`tab ${k === sky ? 'on' : ''}`} onClick={() => { useUI.setState({ starSky: k }); sfx('tap') }}>{t(`stars.sky.${k}.short`)}</button>
+                <button key={k} className={`tab ${k === sky ? 'on' : ''}`} onClick={() => { if (k !== sky) music.reset(); useUI.setState({ starSky: k }); sfx('tap') }}>{t(`stars.sky.${k}.short`)}</button>
               ))}
             </div>
           )}

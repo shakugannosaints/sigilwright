@@ -1560,6 +1560,7 @@
  "studio.delta.help": "在相同工坊属性下，与上次保存版本对比：生成阵按本阵每秒产出计算变化，增幅阵分别比较倍率与吞吐。品质 P 另列，用于进阶与图录。蓝图最终收入还取决于阵位、连接与上下游供需。保存后，蓝图中的实例同步为新版本。",
  "studio.delta.output": "本阵产出",
  "studio.delta.new": "新增",
+ "stars.note": "音符 {note}",
  "studio.delta.kind": "法阵类型",
  "studio.delta.elements": "各元素产出变化",
  "studio.delta.pending": "正在计算变化…",
