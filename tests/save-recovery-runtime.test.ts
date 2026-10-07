@@ -28,6 +28,34 @@ beforeEach(async()=>{
 })
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals()})
 describe('runtime save recovery and durable transitions',()=>{
+  it('never migrates local legacy bytes during module import and isolates an incompatible active slot',async()=>{
+    delete images[1]
+    const state=JSON.parse(serialize(newState()))
+    const raw=JSON.stringify({...state,schema:1,upgrades:{'u.echo':1e9}})
+    values.set('sigilwright.save.v1',raw)
+    vi.resetModules();runtime=await import('../src/ui/runtime')
+    expect(runtime.game.state.res.mana.eq(0)).toBe(true)
+    await runtime.initializeSaves()
+    expect(runtime.canPlaySave()).toBe(false)
+    expect(runtime.saveStatus().phase).toBe('blocked')
+    expect(runtime.saveNow()).toBe(false)
+    expect(values.get('sigilwright.save.v1')).toBe(raw)
+    expect(images[1]).toBeUndefined()
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:true})
+    expect(runtime.game.state.res.mana.eq(222)).toBe(true)
+    expect(values.get('sigilwright.save.v1')).toBe(raw)
+  })
+  it('isolates an incompatible inactive legacy slot while retaining playable active progress',async()=>{
+    delete images[2]
+    const state=JSON.parse(serialize(newState())),raw=JSON.stringify({...state,research:{obsolete:true}})
+    values.set('sigilwright.save.slot2.v1',raw)
+    await runtime.initializeSaves()
+    expect(runtime.canPlaySave()).toBe(true)
+    expect(runtime.game.state.res.mana.eq(77)).toBe(true)
+    expect(runtime.saveSlotInfos().map(s=>s.damaged)).toEqual([false,true,false])
+    expect(values.get('sigilwright.save.slot2.v1')).toBe(raw)
+    expect(images[2]).toBeUndefined()
+  })
   it('loads a healthy active slot even when an inactive journal is malformed',async()=>{
     values.set(journalKey(2),'{broken');await runtime.initializeSaves()
     expect(runtime.canPlaySave()).toBe(true);expect(runtime.game.state.res.mana.toNumber()).toBe(77)
@@ -71,6 +99,7 @@ describe('runtime save recovery and durable transitions',()=>{
     runtime.game.state.res.mana=new Decimal(888)
     const changing=runtime.switchSaveSlotPersisted(2)
     expect(runtime.activeSaveSlot()).toBe(1);expect(runtime.saveIsBusy()).toBe(true)
+    await vi.waitFor(()=>expect(gates).toHaveLength(1))
     gates.shift()!()
     expect(await changing).toEqual({ok:true});expect(runtime.activeSaveSlot()).toBe(2)
     expect(JSON.parse(images[1].root).res.mana).toBe('888');expect(runtime.game.state.res.mana.toNumber()).toBe(222)

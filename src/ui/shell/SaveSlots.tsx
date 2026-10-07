@@ -5,7 +5,7 @@ import { fmtDuration } from '../../core/math/format'
 import type { SaveSlotInfo } from '../../core/save/slots'
 import { activeSaveSlot, canCreateActiveSave, canPlaySave, deleteSaveSlotPersisted, exportSlotSave, game, renameSaveSlot, replaceSaveSlotPersisted, saveIsBusy, saveSlotInfos, switchSaveSlotPersisted } from '../runtime'
 import { Game } from '../../core/economy/game'
-import { importSave } from '../../core/save/save'
+import { readSaveCodeInBackground } from '../saveLoader'
 import { downloadText } from '../kit/download'
 import { downloadRawSave } from './SaveStatus'
 import { speedrunTime } from '../../core/economy/speedrun'
@@ -33,14 +33,14 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
   const manage = useUI(s => s.setModal)
   const toast = useUI(s => s.toast)
   return <section className={`save-slot ${active ? 'active' : ''}`} role="group" aria-label={label}>
-    <div className="save-slot-head"><strong>{title}</strong><span className="save-slot-badge">{t(info.unavailable?'save.unavailable':active ? 'settings.slots.current' : info.exists ? 'settings.slots.ready' : 'settings.slots.empty')}</span></div>
+    <div className="save-slot-head"><strong>{title}</strong><span className="save-slot-badge">{t(info.loading?'save.status.loading':info.unavailable?'save.unavailable':active ? 'settings.slots.current' : info.exists ? 'settings.slots.ready' : 'settings.slots.empty')}</span></div>
     <div className="save-slot-name">
       <input className="field" value={name} maxLength={24} placeholder={label} aria-label={t('settings.slots.name', { n: info.id })} onChange={e => { setName(e.target.value); setMessage('') }} />
       <button className="btn ghost sm" disabled={name.trim() === info.name} onClick={() => {
         setMessage(renameSaveSlot(info.id, name) ? 'settings.slots.renamed' : 'settings.slots.storage')
       }}>{t('settings.slots.rename')}</button>
     </div>
-    <p className={`save-slot-summary ${info.damaged ? 'warn' : 'dim'}`}><GlossaryText>{info.unavailable?t('save.unavailable.help'):info.damaged ? t('settings.slots.unreadable') : info.exists ? t('settings.slots.summary', { ward: progress.ward, n: progress.designs, time: fmtDuration(progress.playTime * 1000) }) : t('settings.slots.new')}</GlossaryText></p>
+    <p className={`save-slot-summary ${info.damaged ? 'warn' : 'dim'}`}><GlossaryText>{info.loading?t('save.status.loading'):info.unavailable?t('save.unavailable.help'):info.damaged ? t('settings.slots.unreadable') : info.exists ? t('settings.slots.summary', { ward: progress.ward, n: progress.designs, time: fmtDuration(progress.playTime * 1000) }) : t('settings.slots.new')}</GlossaryText></p>
     {info.damaged&&!info.unavailable&&<p className="save-slot-summary warn">{t('save.damaged.help')}</p>}
     {info.damage&&<details className="save-slot-cause"><summary>{t('save.damaged.cause')}</summary><code>{info.damage}</code></details>}
     {run && <p className="save-slot-speedrun mono"><GlossaryText>{t('speedrun.name')} · {speedrunTime(run.time)} · {t('speedrun.steps', { n: run.steps })}</GlossaryText></p>}
@@ -51,7 +51,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         const result = await switchSaveSlotPersisted(info.id, fresh ? speedrun ? 'speedrun' : 'normal' : undefined)
         if (!result.ok) setMessage(`settings.slots.${result.reason}`)
       }}><Icon name={fresh ? 'plus' : 'save'} size={14} />{t(fresh ? 'settings.slots.create' : active ? 'settings.slots.current' : 'settings.slots.switch')}</button>
-      {info.exists&&!info.damaged&&<button className="btn ghost sm" onClick={()=>{
+      {info.exists&&!info.damaged&&<button className="btn ghost sm" disabled={saveIsBusy()} onClick={()=>{
         try {downloadText(exportSlotSave(info.id),`sigilwright-save-${info.id}-${Date.now()}.txt`)} catch {setMessage('settings.slots.storage')}
       }}><Icon name="export" size={14}/>{t('settings.export.file')}</button>}
       {info.damaged&&<button className="btn ghost sm" disabled={backingUp} onClick={async()=>{
@@ -66,7 +66,8 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         try {
           const text=await file.text()
           if(!mounted.current)return
-          const next=new Game(importSave(text.trim()))
+          const next=new Game(await readSaveCodeInBackground(text.trim()))
+          if(!mounted.current)return
           manage({kind:'confirm',titleKey:'settings.import.confirm',bodyKey:'settings.import.confirm.body',params:{name:title},confirmKey:'settings.import.do',onConfirm:async()=>{
             const ok=await replaceSaveSlotPersisted(info.id,next)
             toast({tone:ok?'gold':'plain',titleKey:ok?'settings.import.done':'settings.slots.storage'})

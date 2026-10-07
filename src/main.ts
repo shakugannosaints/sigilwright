@@ -11,12 +11,11 @@ import { installDeviceWatch, useDevice } from './ui/kit/device'
 import { useUI } from './ui/store'
 import { installLongPress } from './ui/kit/touch'
 import { initializeSaves } from './ui/runtime'
-import { t } from './i18n'
 // Resolve the layout before the first paint so a phone never flashes the desktop shell.
 useDevice.getState().setPref(useUI.getState().settings.layout)
 installDeviceWatch()
 installLongPress()
 
 const host = document.getElementById('ui')!
-host.textContent=t('save.status.loading')
-void initializeSaves().then(()=>createRoot(host).render(createElement(App)))
+void initializeSaves()
+createRoot(host).render(createElement(App))

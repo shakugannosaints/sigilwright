@@ -23,7 +23,7 @@ export class BackgroundSaves {
   private exclusive = new Set<SaveSlotId>()
   private sequence = Date.now()*1024
   private disposed = false
-  constructor(private storage:Storage,private transport:SaveTransport,private onError:(error:unknown,slot?:SaveSlotId)=>void=()=>{},private onUpdate:(update:SaveUpdate)=>void=()=>{}) {}
+  constructor(private storage:Storage,private transport:SaveTransport,private onError:(error:unknown,slot?:SaveSlotId)=>void=()=>{},private onUpdate:(update:SaveUpdate)=>void=()=>{},private decodeSave:(raw:string)=>Promise<GameState>=async raw=>{saveHeader(raw);return deserialize(raw)}) {}
 
   async initialize(): Promise<void> {
     this.images=await this.transport.send() as Record<number,SaveImage>
@@ -37,7 +37,7 @@ export class BackgroundSaves {
           this.sequence=Math.max(this.sequence,patch.seq)
           if(patch.seq>(this.images[id]?.seq??0)) {
             const recovered=mergeSave(this.images[id],patch),raw=joinSave(recovered)
-            if(raw){saveHeader(raw);deserialize(raw)}
+            if(raw)await this.decodeSave(raw)
             // The journal itself is durable even if replay into the database is temporarily blocked.
             this.images[id]=recovered
             try {await this.transport.send(patch)} catch(error) {
@@ -47,17 +47,17 @@ export class BackgroundSaves {
           }
           if(!this.pending.has(id)) {
             const raw=this.images[id]?joinSave(this.images[id]):null
-            if(raw){saveHeader(raw);deserialize(raw)}
+            if(raw)await this.decodeSave(raw)
             this.clearRecovery(id,rawJournal)
           }
         }
         const image=this.images[id]
-        if(image) {const raw=joinSave(image);if(raw){saveHeader(raw);deserialize(raw)}}
+        if(image) {const raw=joinSave(image);if(raw)await this.decodeSave(raw)}
         const legacy=this.storage.getItem(saveSlotKey(id))
         if(legacy!==null) {
           if(image){this.clearLegacy(id);continue}
           let state:GameState
-          try {saveHeader(legacy);state=deserialize(legacy)} catch(error) {this.invalid.set(id,legacy);throw error}
+          try {state=await this.decodeSave(legacy)} catch(error) {this.invalid.set(id,legacy);throw error}
           const builder=new SavePartsBuilder(),patch={...builder.capture(state),slot:id,seq:this.next()}
           try {await this.transport.send(patch);this.clearLegacy(id)} catch(error) {this.pending.set(id,patch);this.onError(error,id)}
           // On migration failure, the untouched legacy bytes remain the durable recovery copy.

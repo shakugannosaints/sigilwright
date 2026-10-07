@@ -5,7 +5,8 @@ import { APP_VERSION, SPONSOR_URL } from '../about'
 import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import { fmt, fmtDuration } from '../../core/math/format'
-import { exportSave, importSave } from '../../core/save/save'
+import { exportSave } from '../../core/save/save'
+import { readSaveCodeInBackground } from '../saveLoader'
 import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
 import { t } from '../../i18n'
@@ -143,15 +144,21 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
   const downloadSave = () => {
     downloadText(makeExport(), `sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)
   }
-  const requestImport = (text: string) => {
+  const requestImport = async (text: string) => {
+    setReadingFile(true)
+    setImportErr(false)
+    const slot = activeSaveSlot()
     try {
-      const st = importSave(text.trim())
+      const st = await readSaveCodeInBackground(text.trim())
+      if (!mounted.current) return
+      if (activeSaveSlot() !== slot) { setImportErr('read'); return }
       setModal({ kind: 'confirm', titleKey: 'settings.import.confirm', bodyKey: 'settings.import.confirm.body', params: { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) }, confirmKey: 'settings.import.do', onConfirm: async () => {
         const ok = await replaceGamePersisted(new Game(st))
         if (ok) { game.recordAction('import'); saveNow() }
         toast({ tone: ok ? 'gold' : 'plain', titleKey: ok ? 'settings.import.done' : 'settings.slots.storage' })
       } })
-    } catch { setImportErr('invalid') }
+    } catch { if (mounted.current) setImportErr('invalid') }
+    finally { if (mounted.current) setReadingFile(false) }
   }
   const loadFile = async (file: File) => {
     setReadingFile(true)
@@ -160,7 +167,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
       const text = await file.text()
       if (!mounted.current) return
       setImportText(text)
-      requestImport(text)
+      await requestImport(text)
     } catch { if (mounted.current) setImportErr('read') }
     finally { if (mounted.current) setReadingFile(false) }
   }

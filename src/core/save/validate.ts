@@ -1,0 +1,77 @@
+import Decimal from 'break_eternity.js'
+import { R } from '../registry'
+import { SCHEMA } from '../economy/state'
+
+type Json = Record<string, unknown>
+const record = (v: unknown): v is Json => !!v && typeof v === 'object' && !Array.isArray(v)
+function bad(field: string): never { throw new Error(`incompatible save: ${field}`) }
+
+/** Reject incompatible data before migrations or geometry can start traversing it. */
+export function validateSaveData(value: unknown): asserts value is Json {
+  if (!record(value)) bad('root')
+  const version = Number(value.schema ?? 1)
+  if (!Number.isInteger(version) || version < 1 || version > SCHEMA) bad('schema')
+  // Pure storage readers may run before content registration; game loaders register content first.
+  const knownNodes = R.nodes.all().length > 0, knownShapes = R.primitives.all().length > 0
+  for (const key of ['res', 'life', 'run', 'prestige', 'upgrades', 'researchLv', 'flags', 'rules', 'designs', 'named', 'trials', 'automation', 'starCosts']) {
+    if (value[key] != null && !record(value[key])) bad(key)
+  }
+  for (const key of ['research', 'researchHistory', 'techniques', 'stars', 'starHistory', 'designOrder', 'seen']) {
+    if (value[key] != null && (!Array.isArray(value[key]) || value[key].some(id => typeof id !== 'string'))) bad(key)
+  }
+  for (const key of ['upgrades', 'researchLv', 'flags']) for (const [id, level] of Object.entries(value[key] as Json ?? {})) {
+    if (typeof level !== 'number' || !Number.isFinite(level) || (key !== 'flags' && level < 0)) bad(`${key}.${id}`)
+  }
+  for (const [id, amount] of Object.entries(value.res as Json ?? {})) {
+    if (typeof amount !== 'number' && typeof amount !== 'string' || !new Decimal(amount as string).isFinite()) bad(`res.${id}`)
+  }
+  const graph = (raw: unknown, field: string) => {
+    if (!record(raw) || !Array.isArray(raw.nodes) || !Array.isArray(raw.links)) bad(field)
+    const ids = new Set<string>()
+    for (const n of raw.nodes) {
+      if (!record(n) || typeof n.id !== 'string' || ids.has(n.id) || typeof n.type !== 'string' || knownNodes && !R.nodes.has(n.type) ||
+        !Number.isFinite(n.x) || !Number.isFinite(n.y) || n.cfg != null && (!record(n.cfg) || Object.values(n.cfg).some(v => typeof v !== 'number' || !Number.isFinite(v)))) bad(`${field}.nodes`)
+      ids.add(n.id)
+    }
+    for (const link of raw.links) if (!record(link) || typeof link.id !== 'string' || typeof link.from !== 'string' || typeof link.to !== 'string' ||
+      typeof link.fromPort !== 'string' || typeof link.toPort !== 'string') bad(`${field}.links`)
+  }
+  if (value.blueprint != null) graph(value.blueprint, 'blueprint')
+  const doc = (raw: unknown, field: string) => {
+    if (!record(raw) || !Array.isArray(raw.shapes) || !Number.isSafeInteger(raw.nextSeq) || (raw.nextSeq as number) < 1) bad(field)
+    for (const shape of raw.shapes) {
+      if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(shape.prim) ||
+        !Number.isSafeInteger(shape.seq) || (shape.seq as number) < 1 || !record(shape.p) || Object.values(shape.p).some(n => typeof n !== 'number' || !Number.isFinite(n))) bad(`${field}.shapes`)
+      if (shape.bind != null && (!record(shape.bind) || typeof shape.bind.source !== 'string' || typeof shape.bind.construct !== 'string' ||
+        !record(shape.bind.args) || Object.values(shape.bind.args).some(n => typeof n !== 'number' || !Number.isFinite(n)))) bad(`${field}.bindings`)
+    }
+  }
+  for (const [id, design] of Object.entries(value.designs as Json ?? {})) {
+    if (!record(design) || typeof design.name !== 'string') bad(`designs.${id}`)
+    doc(design.doc, `designs.${id}.doc`)
+  }
+  if (value.album != null) {
+    if (!Array.isArray(value.album)) bad('album')
+    for (const entry of value.album) {
+      if (!record(entry) || !Array.isArray(entry.named) || !Array.isArray(entry.sig) || !Number.isFinite(entry.P)) bad('album.entry')
+      if (entry.stage != null && (!Number.isInteger(entry.stage) || (entry.stage as number) < 1 || (entry.stage as number) > 3)) bad('album.stage')
+      doc(entry.doc, 'album.doc')
+    }
+  }
+  for (const key of ['life', 'run']) for (const [id, number] of Object.entries(value[key] as Json ?? {})) {
+    if (typeof number === 'number' && !Number.isFinite(number)) bad(`${key}.${id}`)
+  }
+}
+
+/** Worker-less recovery must not retry an expensive legacy refund on the UI thread. */
+export function validateSynchronousMigration(value: unknown): void {
+  validateSaveData(value)
+  const version = Number(value.schema ?? 1), upgrades = value.upgrades as Record<string, number> ?? {}
+  let iterations = 0
+  if (version <= 1) for (const id of ['u.dial', 'u.echo', 'u.harmony', 'u.anchor', 'u.starglow', 'u.vesica']) iterations += upgrades[id] ?? 0
+  if (version <= 3) iterations += upgrades['u.precision'] ?? 0
+  if (version <= 4 || !(value.flags as Json | undefined)?.['fix.seals']) for (const [id, level] of Object.entries(upgrades)) {
+    if (R.upgrades.get(id)?.currency === 'seal') iterations += level
+  }
+  if (iterations > 10_000) bad('legacy migration requires background loading')
+}

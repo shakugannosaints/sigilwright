@@ -19,6 +19,7 @@ export interface SaveSlotInfo {
   damaged: boolean
   damage?: string
   unavailable?: boolean
+  loading?: boolean
   ward: number
   playTime: number
   designs: number

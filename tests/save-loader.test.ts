@@ -1,0 +1,121 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import '../src/content'
+import Decimal from 'break_eternity.js'
+import { newState, SCHEMA } from '../src/core/economy/state'
+import { deserialize, exportSave, serialize } from '../src/core/save/save'
+import { createSaveLoader, readSaveCodeInBackground, readSaveSynchronously, SAVE_LOAD_TIMEOUT_MS } from '../src/ui/saveLoader'
+
+const rawSave = () => JSON.parse(serialize(newState()))
+class LoaderWorker {
+  static instances: LoaderWorker[] = []
+  onmessage: ((e: { data: unknown }) => void) | null = null
+  onerror: (() => void) | null = null
+  requests: { id: number; raw: string }[] = []
+  terminate = vi.fn()
+  constructor() { LoaderWorker.instances.push(this) }
+  postMessage(request: { id: number; raw: string }) { this.requests.push(request) }
+  finish(index: number, raw: string) { this.onmessage?.({ data: { id: this.requests[index].id, raw } }) }
+}
+beforeEach(() => { LoaderWorker.instances = []; vi.stubGlobal('Worker', LoaderWorker) })
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
+
+describe('legacy save compatibility', () => {
+  it.each([0, -1e99, 1.5, SCHEMA + 1])('rejects schema %s before any migration', schema => {
+    expect(() => deserialize(JSON.stringify({ ...rawSave(), schema }))).toThrow('schema')
+  })
+  it('rejects an overflowing negative schema rather than entering an endless version loop', () => {
+    expect(() => deserialize('{"schema":-1e309}')).toThrow('schema')
+  })
+  it('rejects malformed collections, geometry and non-finite upgrade levels', () => {
+    for (const change of [{ research: {} }, { upgrades: { 'u.echo': null } }, { res: { mana: 'NaN' } },
+      { designs: { d1: { name: '旧图', doc: { shapes: [null], nextSeq: 2 } } } }, { blueprint: { nodes: [null], links: [] } }]) {
+      expect(() => deserialize(JSON.stringify({ ...rawSave(), ...change }))).toThrow('incompatible save')
+    }
+    expect(() => deserialize(JSON.stringify(rawSave()).replace('"upgrades":{}', '"upgrades":{"u.echo":1e309}'))).toThrow('upgrades')
+  })
+  it('keeps ordinary old-schema refunds and very large finite resources unchanged', () => {
+    const old = { ...rawSave(), schema: 1, research: ['r.rotcopy'], upgrades: { 'u.echo': 3 }, res: { mana: '1e400', water: '123', fire: '10', insight: '0' } }
+    const state = readSaveSynchronously(JSON.stringify(old))
+    expect(state.schema).toBe(SCHEMA)
+    expect(state.res.mana.eq('1e400')).toBe(true)
+    expect(state.res.water.eq(123)).toBe(true)
+    expect(state.res.fire.eq(10 + 400 + 1400 + 4900)).toBe(true)
+    expect(state.res.insight.eq(150)).toBe(true)
+    expect(state.techniques).toContain('t.rotate')
+  })
+  it('bounds old album review loops and preserves completed entries without a stage', async () => {
+    const entry = { id: 'a1', did: 'd1', name: '旧图', doc: { shapes: [], nextSeq: 1 }, P: 1, sig: [], named: [], at: 0, slot: 0 }
+    for (const stage of [0, 1.5, 1e9]) {
+      expect(() => readSaveSynchronously(JSON.stringify({ ...rawSave(), schema: 7, album: [{ ...entry, stage }] }))).toThrow('album.stage')
+    }
+    expect(readSaveSynchronously(JSON.stringify({ ...rawSave(), schema: 7, album: [entry] })).flags['album.0.3']).toBe(1)
+    vi.stubGlobal('Worker', undefined)
+    const loader = createSaveLoader()
+    await expect(loader.read(JSON.stringify({ ...rawSave(), schema: 7, album: [{ ...entry, stage: 1e9 }] }))).rejects.toThrow('album.stage')
+    loader.dispose()
+  })
+  it('requires background loading for an expensive legacy refund when Workers are unavailable', async () => {
+    vi.stubGlobal('Worker', undefined)
+    const loader = createSaveLoader(), raw = JSON.stringify({ ...rawSave(), schema: 1, upgrades: { 'u.echo': 1e9 } })
+    await expect(loader.read(raw)).rejects.toThrow('requires background loading')
+    loader.dispose()
+  })
+})
+
+describe('bounded save loading worker', () => {
+  it('keeps the UI task free, times out a nonresponding job, then loads the next slot in a fresh worker', async () => {
+    vi.useFakeTimers()
+    const loader = createSaveLoader(), old = JSON.stringify({ ...rawSave(), schema: 1, upgrades: { 'u.echo': 1e9 } })
+    const pending = loader.read(old), failed = expect(pending).rejects.toThrow('超时')
+    expect(LoaderWorker.instances[0].requests[0].raw).toBe(old)
+    await vi.advanceTimersByTimeAsync(SAVE_LOAD_TIMEOUT_MS)
+    await failed
+    expect(LoaderWorker.instances[0].terminate).toHaveBeenCalledOnce()
+    const healthy = loader.read(serialize(newState()))
+    expect(LoaderWorker.instances).toHaveLength(2)
+    LoaderWorker.instances[1].finish(0, serialize(newState()))
+    expect((await healthy).schema).toBe(SCHEMA)
+    loader.dispose()
+  })
+  it('cancels only the pending read and ignores late responses without discarding other successful reads', async () => {
+    const loader = createSaveLoader(), raw = serialize(newState())
+    const pending = loader.read(raw), failed = expect(pending).rejects.toThrow('取消')
+    const stale = LoaderWorker.instances[0].onmessage!
+    loader.cancel(); await failed
+    expect(LoaderWorker.instances[0].terminate).toHaveBeenCalledOnce()
+    stale({ data: { id: 1, raw } })
+    const next = loader.read(raw)
+    LoaderWorker.instances[1].finish(0, raw)
+    expect((await next).schema).toBe(SCHEMA)
+    loader.dispose()
+  })
+  it('does not confuse the cached states of different slots', async () => {
+    const loader = createSaveLoader(), one = newState(), two = newState()
+    one.res.mana = new Decimal(111); two.res.mana = new Decimal(222)
+    const firstRaw = serialize(one), secondRaw = serialize(two)
+    const first = loader.read(firstRaw)
+    LoaderWorker.instances[0].finish(0, firstRaw)
+    expect((await first).res.mana.eq(111)).toBe(true)
+    const second = loader.read(secondRaw)
+    LoaderWorker.instances[0].finish(1, secondRaw)
+    expect((await second).res.mana.eq(222)).toBe(true)
+    expect((await loader.read(firstRaw)).res.mana.eq(111)).toBe(true)
+    expect((await loader.read(secondRaw)).res.mana.eq(222)).toBe(true)
+    expect(LoaderWorker.instances[0].requests).toHaveLength(2)
+    loader.dispose()
+  })
+  it('uses bounded compatibility after a CSP or module-load failure', async () => {
+    const loader = createSaveLoader(), raw = serialize(newState()), pending = loader.read(raw)
+    LoaderWorker.instances[0].onerror!()
+    expect((await pending).schema).toBe(SCHEMA)
+    await expect(loader.read(JSON.stringify({ ...rawSave(), schema: 1, upgrades: { 'u.echo': 1e9 } }))).rejects.toThrow('requires background loading')
+    loader.dispose()
+  })
+  it('keeps imported save codes on the same bounded path', async () => {
+    const pending = readSaveCodeInBackground(exportSave(newState()))
+    expect(LoaderWorker.instances[0].requests[0].raw).toMatch(/^SW1\./)
+    LoaderWorker.instances[0].finish(0, serialize(newState()))
+    expect((await pending).schema).toBe(SCHEMA)
+    await expect(readSaveCodeInBackground('bad code')).rejects.toThrow('prefix')
+  })
+})

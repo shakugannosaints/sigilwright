@@ -1,0 +1,250 @@
+{
+  "date": "2026-10-07",
+  "base": "18dc803",
+  "origin": "http://127.0.0.1:3208",
+  "checks": [
+    {
+      "case": "timeout",
+      "probe": {
+        "scenario": "active",
+        "heartbeats": 1112,
+        "clicks": 1,
+        "active": 1,
+        "status": "blocked",
+        "playable": false,
+        "mana": "0",
+        "rawRetained": true,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": true,
+            "loading": false
+          },
+          {
+            "id": 2,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "stable-pending-interaction",
+      "probe": {
+        "scenario": "active",
+        "heartbeats": 11,
+        "clicks": 1,
+        "active": 1,
+        "status": "loading",
+        "playable": false,
+        "mana": "0",
+        "rawRetained": true,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": false,
+            "loading": true
+          },
+          {
+            "id": 2,
+            "damaged": false,
+            "loading": true
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "stable-cancel",
+      "probe": {
+        "scenario": "active",
+        "heartbeats": 18,
+        "clicks": 1,
+        "active": 1,
+        "status": "blocked",
+        "playable": false,
+        "mana": "0",
+        "rawRetained": true,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": true,
+            "loading": false
+          },
+          {
+            "id": 2,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": false
+          }
+        ]
+      },
+      "cause": "Error: Error: 已取消本次读取，原始存档保留。"
+    },
+    {
+      "case": "stable-switch-after-cancel",
+      "probe": {
+        "scenario": "active",
+        "heartbeats": 33,
+        "clicks": 1,
+        "active": 2,
+        "status": "saved",
+        "playable": true,
+        "mana": "222",
+        "rawRetained": true,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": true,
+            "loading": false
+          },
+          {
+            "id": 2,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "verified-healthy",
+      "probe": {
+        "scenario": "healthy",
+        "heartbeats": 11,
+        "clicks": 0,
+        "active": 1,
+        "status": "saved",
+        "playable": true,
+        "mana": "0",
+        "rawRetained": false,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 2,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "verified-no-worker",
+      "probe": {
+        "scenario": "no-worker",
+        "heartbeats": 9,
+        "clicks": 0,
+        "active": 1,
+        "status": "blocked",
+        "playable": false,
+        "mana": "0",
+        "rawRetained": true,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": true,
+            "loading": false
+          },
+          {
+            "id": 2,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": false
+          }
+        ]
+      },
+      "cause": "Error: Error: incompatible save: legacy migration requires background loading"
+    },
+    {
+      "case": "verified-inactive-cancel",
+      "probe": {
+        "scenario": "inactive",
+        "heartbeats": 21,
+        "clicks": 0,
+        "active": 1,
+        "status": "saved",
+        "playable": true,
+        "mana": "222",
+        "rawRetained": true,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 2,
+            "damaged": true,
+            "loading": false
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "verified-invalid-structure",
+      "probe": {
+        "scenario": "invalid",
+        "heartbeats": 8,
+        "clicks": 0,
+        "active": 1,
+        "status": "blocked",
+        "playable": false,
+        "mana": "0",
+        "rawRetained": true,
+        "slots": [
+          {
+            "id": 1,
+            "damaged": true,
+            "loading": false
+          },
+          {
+            "id": 2,
+            "damaged": false,
+            "loading": false
+          },
+          {
+            "id": 3,
+            "damaged": false,
+            "loading": false
+          }
+        ]
+      },
+      "cause": "Error: Error: Error: incompatible save: research"
+    }
+  ]
+}

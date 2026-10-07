@@ -12,6 +12,7 @@ import { cleanSupplyPlans } from '../economy/supply'
 import type { SpeedrunState } from '../economy/speedrun'
 import { normalizeMergerInputs } from '../graph/routing'
 import { modValue } from '../stats/stats'
+import { validateSaveData } from './validate'
 
 type Json = Record<string, unknown>
 
@@ -286,7 +287,7 @@ const migrations: Record<number, (j: Json) => Json> = {
 
 export function deserialize(text: string): GameState {
   let j = JSON.parse(text) as Json
-  if (typeof j !== 'object' || j === null) throw new Error('bad save')
+  validateSaveData(j)
   let v = Number(j.schema ?? 1)
   while (v < SCHEMA) { j = migrations[v]?.(j) ?? j; v++ }
   // Keep the ordinary save intact while discarding the removed prototype.

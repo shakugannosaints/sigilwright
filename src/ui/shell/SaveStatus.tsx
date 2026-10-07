@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore } from 'react'
 import { t } from '../../i18n'
 import { exportSave } from '../../core/save/save'
 import type { SaveSlotId } from '../../core/save/slots'
-import { activeSaveSlot, canPlaySave, game, onSaveStatusChanged, rawSaveBackup, retrySave, saveStatus } from '../runtime'
+import { activeSaveSlot, cancelSaveLoading, canPlaySave, game, onSaveStatusChanged, rawSaveBackup, retrySave, saveStatus } from '../runtime'
 import { useUI } from '../store'
 import { downloadText } from '../kit/download'
 import './saveSlots.css'
@@ -25,6 +25,7 @@ export function SaveStatusBar() {
     {pending&&<span className="save-health-note">{t('save.status.pending')}</span>}
     {warn&&status.detail&&<details className="save-health-cause"><summary>{t('save.damaged.cause')}</summary><code>{status.detail}</code></details>}
     <span className="spacer" />
+    {status.phase==='loading'&&<button className="btn ghost sm" onClick={cancelSaveLoading}>{t('save.load.cancel')}</button>}
     {(warn||pending)&&canPlaySave()&&<button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button>}
     {warn&&<button className="btn ghost sm" disabled={busy} onClick={async()=>{setBusy(true);try {await retrySave()} finally {setBusy(false)}}}>{t('save.retry')}</button>}
     <button className="btn ghost sm" onClick={()=>manage({kind:'save-slots'})}>{t('settings.slots.title')}</button>
