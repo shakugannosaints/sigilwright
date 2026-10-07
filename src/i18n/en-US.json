@@ -2522,7 +2522,7 @@
  "ui.text.303c56ea2d": "Sub-sigil core",
  "ui.text.0f802534a2": "A core formed by referencing a sub-sigil. Its elements come from the referenced generator.",
  "ui.text.307d2a5875": "Sub-sigil",
- "ui.text.61bf3841bb": "Another generator design embedded in this sigil. Production uses unlocked transfer rules, squared radius and embedding efficiency; load passes through each layer with squared-radius scaling.",
+ "ui.text.61bf3841bb": "Another generator design embedded in this sigil. Production uses unlocked transfer rules, squared radius and embedding efficiency. Reference load is 1 + radius² × settled child load; parent Anchoring can reduce the entire reference load, with each nesting layer settled separately.",
  "ui.text.a99cf61d77": "A rule recognizing geometric structure and calculating output or multipliers. Qualifying cores receive its effect.",
  "ui.text.5bd4497ac1": "A shortcut drawing tool learned by manual construction, such as rotational copying.",
  "ui.text.92fe16fa7d": "A collection of generator artworks. The first seven slots are graduation projects; collected works improve production and seals.",

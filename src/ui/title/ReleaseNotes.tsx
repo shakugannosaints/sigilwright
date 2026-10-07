@@ -1,4 +1,5 @@
-import { localizeText, t, useLocale } from '../../i18n'
+import { t, useLocale } from '../../i18n'
+import { localizeReleaseText } from './releaseText'
 import { GlossaryText } from '../kit/Tip'
 import { useMemo, useState } from 'react'
 import { Icon } from '../kit/Icon'
@@ -10,14 +11,15 @@ import { RELEASE_110 } from './release110'
 import { RELEASE_111 } from './release111'
 import { RELEASE_112 } from './release112'
 import { RELEASE_113 } from './release113'
+import { RELEASE_114 } from './release114'
 import './releaseNotes.css'
 
 // Latest first. Add future announcements here and keep the historical copy.
-const releases = [RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
+const releases = [RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
 
 
 function localizeRelease<T>(value: T): T {
-  if (typeof value === 'string') return localizeText(value) as T
+  if (typeof value === 'string') return localizeReleaseText(value) as T
   if (Array.isArray(value)) return value.map(localizeRelease) as T
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localizeRelease(item)])) as T
   return value
