@@ -55,7 +55,7 @@ export function Title() {
   const setModal = useUI(s => s.setModal)
   const [speedrun, setSpeedrun] = useState(false)
   const fresh = canCreateActiveSave()
-  const saved = !fresh && hasSave() && (game.state.designOrder.length > 0 || !!game.state.studioDraft?.doc.shapes.length || game.state.life.playTime > 5)
+  const saved = !fresh && hasSave() && (game.state.designOrder.length > 0 || !!game.state.studioDraft?.doc.shapes.length || !!game.state.infinity?.unlocked || game.state.life.playTime > 5)
   const enter = async () => {
     if (fresh) {
       const result = await switchSaveSlotPersisted(activeSaveSlot(), speedrun ? 'speedrun' : 'normal')

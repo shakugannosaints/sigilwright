@@ -10,6 +10,7 @@ import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
 import type { SpeedrunState } from './speedrun'
+import type { InfinityState } from '../infinity/model'
 
 export interface DesignRevision {
   rev: number
@@ -47,6 +48,8 @@ export interface AlbumEntry {
 }
 
 export interface GameState {
+  /** Hidden experimental chapter; created only by its dedicated test code. */
+  infinity?: InfinityState
   schema: number
   economyVersion: number
   /** Learned chart capabilities and old album openings survive resets and migrations. */

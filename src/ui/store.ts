@@ -10,7 +10,7 @@ import type { ResetLayer } from '../core/economy/reset'
 import type { PerformanceSample } from '../core/performance'
 import { useDisplayActive } from './kit/DisplayActivity'
 
-export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
+export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars' | 'infinity'
 export type Modal = null | { kind: 'settings' } | { kind: 'save-slots' } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
 
 export interface Settings {

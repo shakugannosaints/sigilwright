@@ -81,7 +81,7 @@ export const hasSave = () => { try { return backgroundSaves ? backgroundSaves.ha
 /** A waiting, empty first slot may be initialized even if its idle title screen was autosaved. */
 export function canCreateActiveSave(): boolean {
   const s = game.state
-  return !loadBlocked && !s.flags.started && !s.speedrun && s.ward === 1 && !s.designOrder.length && !s.studioDraft?.doc.shapes.length &&
+  return !loadBlocked && !s.flags.started && !s.speedrun && !s.infinity?.unlocked && s.ward === 1 && !s.designOrder.length && !s.studioDraft?.doc.shapes.length &&
     !s.research.length && !s.techniques.length && !s.stars.length && !Object.keys(s.named).length && !Object.keys(s.upgrades).length &&
     !s.guide.done.length && !s.life.shapesPlaced && !s.life.reforges && !s.life.ascensions && !s.life.unities &&
     Object.values(s.res).every(v => v.eq(0)) && s.blueprint.nodes.length === 1 && s.blueprint.nodes[0].type === 'condenser' && !s.blueprint.links.length &&
@@ -385,7 +385,7 @@ let wiping = false
 /** Simulate a stretch of absent time, capped by the offline stat (hours). */
 function catchUp(elapsed: number): OfflineReport | null {
   if (game.state.speedrun) return null
-  if (!(elapsed > 0) || game.state.designOrder.length === 0) return null
+  if (!(elapsed > 0) || (game.state.designOrder.length === 0 && !game.state.infinity?.unlocked)) return null
   const cap = game.stats.get('offline.cap') * 3600
   const seconds = Math.min(elapsed, cap)
   const gains = game.simulate(seconds)

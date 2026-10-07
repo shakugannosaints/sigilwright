@@ -3,6 +3,7 @@ import { R } from '../../core/registry'
 import { deserialize, serialize } from '../../core/save/save'
 import { BAL } from '../economy/balance'
 import { fillTestAlbum } from './albumPresets'
+import { unlockInfinity } from '../../core/infinity/progression'
 
 function discoverAll(g: Game): void {
   for (const r of R.rules.all()) if (r.discovery === 'explore') g.state.rules[r.id] = 'mastered'
@@ -55,9 +56,10 @@ function unlockAll(g: Game): void {
 /** Exact standalone inputs only. No registration, completion, help text or public announcement. */
 export function executeTestCode(g: Game, input: string): boolean {
   const code = input.trim().toLowerCase()
-  if (!['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy'].includes(code)) return false
+  if (!['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy', 'thereisnospoon'].includes(code)) return false
   g.recordAction('test-tool', { tool: code })
-  if (code === 'fkxqsvivo50') g.simulate(50 * 60)
+  if (code === 'thereisnospoon') unlockInfinity(g)
+  else if (code === 'fkxqsvivo50') g.simulate(50 * 60)
   else {
     // Stage bulk changes so an invalid preset cannot leave a half-unlocked live save.
     const next = new Game(deserialize(serialize(g.state)))

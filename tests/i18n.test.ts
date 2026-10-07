@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
+import { INFINITY_RESEARCH } from '../src/core/infinity/progression'
 import zh from '../src/i18n/zh-CN.json'
 
 const dict = zh as Record<string, string>
@@ -21,6 +22,12 @@ function walk(dir: string, out: string[] = []): string[] {
 
 function requiredKeys(): Set<string> {
   const keys = new Set<string>()
+  for (const r of INFINITY_RESEARCH) {
+    keys.add(`infinity.study.${r.id}`)
+    keys.add(`infinity.desc.${r.id}`)
+    keys.add(`infinity.condition.${r.condition}`)
+    if (!['compensation', 'outlets'].includes(r.id)) keys.add(`infinity.hint.${r.id}`)
+  }
   const add = (k?: string) => { if (k) keys.add(k) }
   const groups = [R.primitives, R.constructs, R.rules, R.named, R.resources, R.stats, R.upgrades, R.research, R.stars, R.familiars, R.nodes, R.prestige, R.commands, R.techniques, R.trials, R.wardTiers] as const
   for (const g of groups) {
@@ -50,7 +57,7 @@ function requiredKeys(): Set<string> {
     const src = readFileSync(f, 'utf8')
     for (const m of src.matchAll(re)) {
       const k = m[1]
-      if (!NS.includes(k.split('.')[0])) continue
+      if (!NS.includes(k.split('.')[0]) && !k.startsWith('infinity.')) continue
       if (/\.(mp3|woff2|css|png|svg|ts|tsx)$/.test(k)) continue
       if (k.startsWith('rule.') && R.rules.get(k.slice(5))) continue
       keys.add(k)

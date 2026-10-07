@@ -22,6 +22,7 @@ import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '.
 import { ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
+import { advanceInfinity } from '../infinity/progression'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
 import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
@@ -2369,6 +2370,7 @@ export class Game {
 
   tick(dt: number, onlineSeconds = dt): void {
     if (!(dt > 0)) return
+    advanceInfinity(this.state, dt)
     this.applyCurioFloors()
     // Select the interval's source before accruing any time, including the first
     // frame after enabling a schedule or importing a save.
@@ -2597,11 +2599,16 @@ export class Game {
     if (this.state.speedrun) return {}
     const before: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) before[k] = v
+    const inkBefore = this.state.infinity?.ink
     this.tick(seconds, 0)
     const out: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) {
       const d = v.sub(before[k] ?? 0)
       if (d.gt(0)) out[k] = d
+    }
+    if (inkBefore && this.state.infinity) {
+      const ink = this.state.infinity.ink.sub(inkBefore)
+      if (ink.gt(0)) out.infinityInk = ink
     }
     return out
   }

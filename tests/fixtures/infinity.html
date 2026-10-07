@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>无穷章节验收</title></head><body><canvas id="game"></canvas><div id="ui"></div>
+<script>
+// Isolated test page: never initialize the persistent database or touch real saves.
+const storage = new Map();
+Object.defineProperty(window, 'localStorage', { value: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) } });
+</script><script type="module" src="./infinity.tsx"></script></body></html>
