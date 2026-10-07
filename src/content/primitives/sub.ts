@@ -34,7 +34,10 @@ export const subSigil = definePrimitive({
   },
   load: () => 1.0,
   loadIn(p, ctx) {
-    if (ctx.localSubLoad) return 1
+    if (ctx.localSubLoad) {
+      const load = ctx.subLoad?.(p.did) ?? ctx.sub?.(p.did)?.load ?? 0
+      return 1.0 + p.r ** 2 * load
+    }
     const info = ctx.sub?.(p.did)
     return 1.0 + (info ? (info.expandedLoad ?? info.load) * BAL.ch3.subLoad : 0)
   },

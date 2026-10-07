@@ -474,7 +474,7 @@ export const BAL = {
   ch3: {
     /** Ward tier III: first ascension, crown stars lit, and a strong generator. */
     ward: { ascensions: 1, crownStars: 3, designP: 10 },
-    /** Sub-sigil load = expanded child complexity × subLoad (+ its own ring). */
+    /** Fixed geometric quality load; production inherits settled child load by area instead. */
     subLoad: 0.75,
     /** Sub-core yield = compressed child quality × r² × final import efficiency: nesting converges instead of compounding. */
     subReference: 100,

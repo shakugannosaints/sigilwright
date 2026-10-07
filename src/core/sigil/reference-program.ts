@@ -12,7 +12,8 @@ export function resolvedContext<B extends ReferenceBody>(ctx: AnalyzeContext, ch
   return { ...ctx, sub: did => {
     const child = children.get(did)
     return child ? subInfoFromAnalysis(child.analysis) : null
-  }, subIdentity: did => children.get(did)?.identity ?? `missing:${did}`,
+  }, ...(ctx.localSubLoad ? { subLoad: (did: number) => children.get(did)?.analysis.load ?? 0 } : {}),
+  subIdentity: did => children.get(did)?.identity ?? `missing:${did}`,
   subSymmetry: did => children.get(did)?.analysis.features.geometry?.order ?? 1 }
 }
 

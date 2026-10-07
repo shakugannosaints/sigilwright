@@ -27,7 +27,7 @@ function setup() {
   return { g, id, saved }
 }
 
-it('compares the real recursive gain even when numeric quality falls, and agrees after saving', () => {
+it('reports recursive overload losses after adding references, and agrees after saving', () => {
   const { g, id, saved } = setup()
   const draft = addShape(saved, 'sub', { did: +id.slice(1), cx: 0, cy: 0, r: .89, rot: 0 }).doc
   const state = serialize(g.state), base = g.analysisFor(id)!, cur = g.analyzeDoc(draft, id)
@@ -36,7 +36,9 @@ it('compares the real recursive gain even when numeric quality falls, and agrees
   const actual = productionDelta(g, before, after)
   expect(designP(cur)).toBeLessThan(designP(base) / 1000)
   expect(designDelta(base, cur).pct).toBe('-99.99%')
-  expect(actual.output.b.div(actual.output.a).gt(200)).toBe(true)
+  expect(actual.output.b.gt(0)).toBe(true)
+  expect(actual.output.b.lt(actual.output.a)).toBe(true)
+  expect(detail.inspection!.nodes[0].load).toBeGreaterThan(detail.inspection!.nodes[0].capacity)
   const reported = Number(pctDelta(actual.output.a, actual.output.b).slice(0, -1))
   const percent = actual.output.b.sub(actual.output.a).div(actual.output.a).mul(100).toNumber()
   expect(Math.abs(reported - percent)).toBeLessThan(.5)
@@ -53,7 +55,7 @@ function withLoad(doc: ReturnType<typeof emptyDoc>, count: number) {
   return doc
 }
 
-it('shows nonzero quality on both sides of a recursive load change while production stays equal', () => {
+it('shows nonzero quality and real production loss on both sides of a recursive load change', () => {
   const { g, id, saved } = setup()
   const branched = addShape(addShape(saved, 'sub', { did: +id.slice(1), cx: 0, cy: 0, r: .89, rot: 0 }).doc,
     'sub', { did: +id.slice(1), cx: 0, cy: 0, r: .88, rot: 0 }).doc
@@ -68,8 +70,9 @@ it('shows nonzero quality on both sides of a recursive load change while product
   expect(fmtP(d.pb, 'scientific')).not.toBe('0.000')
   expect(d.pct).toBe('-33.4%')
   const actual = productionDelta(g, productionAnalysis(base, detail.baseline), productionAnalysis(cur, detail))
-  expect(actual.output.same).toBe(true)
-  expect(pctDelta(actual.output.a, actual.output.b)).toBe('±0%')
+  expect(actual.output.same).toBe(false)
+  expect(actual.output.b.lt(actual.output.a)).toBe(true)
+  expect(pctDelta(actual.output.a, actual.output.b)).toBe('-33.9%')
   expect(detail.inspection!.nodes[0].load).toBeGreaterThan(detail.baseline!.inspection!.nodes[0].load)
 })
 

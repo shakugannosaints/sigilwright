@@ -170,9 +170,11 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
   let load = f.points.length * pointLoad
   for (const s of f.active) {
     const discount = loadMuls.get(s.id) ?? 1
-    // A parent anchor supports the reference ring. It cannot discount the entire
-    // expanded child geometry a second time after the import discount.
-    load += s.prim === 'sub' ? Math.max(0, s.load - 1) + discount : physical(s, 'load') * discount
+    // Production anchors reduce the entire local reference cost, including the
+    // child's area-scaled settled load. Fixed quality keeps its original basis.
+    s.settledLoad = s.prim === 'sub' && !ctx.localSubLoad
+      ? Math.max(0, s.load - 1) + discount : physical(s, 'load') * discount
+    load += s.settledLoad
   }
   load = Math.round(load * 1000) / 1000
   const expandedLoad = f.points.length * pointLoad + f.active.reduce((sum, s) => {

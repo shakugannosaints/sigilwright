@@ -75,6 +75,7 @@ export class ReferenceEconomicSigils {
     const doc: SigilDoc = remaining === 0 ? { ...saved.doc, shapes: saved.doc.shapes.map(s => s.prim === 'sub'
       ? { ...s, prim: 'circle', p: { cx: s.p.cx, cy: s.p.cy, r: s.p.r }, bind: undefined } : s) } : saved.doc
     const context: AnalyzeContext = { ...this.ctx, localSubLoad: true, sub,
+      subLoad: did => child(did)?.analysis.load ?? 0,
       subIdentity: did => child(did)?.identity ?? `missing:${did}`,
       subSymmetry: did => child(did)?.analysis.features.geometry?.order ?? 1 }
     const a = analyze(doc, context, { namedFilter: () => false })

@@ -1,0 +1,88 @@
+{
+  "results": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "choice": "面积负载",
+      "rootLoad": "1.19 / 156",
+      "referenceLoad": "1.19",
+      "parentLoad": "1.19",
+      "area": "16%"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "choice": "半径减半",
+      "rootLoad": "1.05 / 156",
+      "referenceLoad": "1.05",
+      "parentLoad": "1.05",
+      "area": "4%"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "choice": "圆心锚定",
+      "rootLoad": "1.55 / 156",
+      "referenceLoad": "1.05",
+      "parentLoad": "1.05",
+      "area": "16%"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "locale": "en-US",
+      "overflow": 0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "choice": "面积负载",
+      "rootLoad": "1.19 / 156",
+      "referenceLoad": "1.19",
+      "parentLoad": "1.19",
+      "area": "16%"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "choice": "半径减半",
+      "rootLoad": "1.05 / 156",
+      "referenceLoad": "1.05",
+      "parentLoad": "1.05",
+      "area": "4%"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "choice": "圆心锚定",
+      "rootLoad": "1.55 / 156",
+      "referenceLoad": "1.05",
+      "parentLoad": "1.05",
+      "area": "16%"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "locale": "en-US",
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "failedResponses": []
+}

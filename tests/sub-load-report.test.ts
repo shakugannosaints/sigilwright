@@ -7,7 +7,7 @@ import { importDesignPackage } from '../src/core/save/designPackage'
 import { EconomicSigils } from '../src/core/sigil/economy'
 import { ReferenceGeometry } from '../src/core/sigil/reference-geometry'
 
-it('keeps trillion-scale recursive quality load out of local production settlement', () => {
+it('reports recursive area-inherited production load separately from raw quality complexity', () => {
   const bundle = importDesignPackage(readFileSync(new URL('./fixtures/recursive-overload-code.txt', import.meta.url), 'utf8'))
   const g = new Game(); g.state.ward = 6
   g.state.research = R.research.all().map(r => r.id)
@@ -21,11 +21,11 @@ it('keeps trillion-scale recursive quality load out of local production settleme
   expect(geometry.load).toBeGreaterThan(1e13)
   expect(geometry.eta).toBeLessThan(1e-20)
   expect(local.references).toMatchObject({ total: 20, effective: 19, merged: 1 })
-  // Complete coincident segment copies no longer pay a second outline cost.
-  expect(local.load).toBeCloseTo(385.04, 2)
+  expect(local.load).toBeGreaterThan(1e10)
+  expect(local.load).toBeLessThan(geometry.expandedLoad)
   expect(local.eta).toBeCloseTo((355 / local.load) ** 2, 12)
-  expect(local.eta).toBeGreaterThan(.7)
-  expect(detail.inspection.nodes.every(n => n.load < 1000 && n.eta > .1)).toBe(true)
+  expect(local.eta).toBeLessThan(1e-10)
+  expect(detail.inspection.nodes.every(n => Number.isFinite(n.load) && n.load >= 0 && n.eta >= 0 && n.eta <= 1)).toBe(true)
   expect(detail.economy.total.gt(0)).toBe(true)
   expect(detail.economy.total.eq(engine.evaluate('d1')!.economy.total)).toBe(true)
 }, 20000)

@@ -132,6 +132,8 @@ export interface FeatureShape {
   family: Family
   geom: ShapeGeom
   load: number
+  /** This active shape's contribution after local load reductions, before total rounding. */
+  settledLoad?: number
   weight: number
   active: boolean
   /** Why the shape is excluded from analysis, when inactive. */
@@ -217,7 +219,7 @@ export interface SubInfo {
   /** Child's uncapped geometric order; used by st.nest, independent of rule mastery. */
   sym: number
   geometry?: SymmetryGeometry
-  /** Undiscounted complexity, so nesting cannot repeatedly discount the same work. */
+  /** Unscaled, undiscounted complexity for geometric quality and fixed certification. */
   expandedLoad?: number
 }
 
@@ -240,8 +242,10 @@ export interface AnalyzeContext {
   tune(key: string, fallback: number): number
   /** Ring inscription limits; absent while the inscription is locked. */
   ins?: InscriptionContext
-  /** Economic passes charge reference rings locally; certification keeps its fixed legacy load. */
+  /** Economic passes inherit settled child load by area; certification keeps its fixed legacy load. */
   localSubLoad?: boolean
+  /** Settled production load, including children without transferable output. */
+  subLoad?(did: number): number
 }
 
 export interface RuleHit {

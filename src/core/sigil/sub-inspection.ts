@@ -14,6 +14,7 @@ export function nestSummary(a: SigilAnalysis, structure = true): NestSummary {
 export type ReferenceStop = 'depth' | 'unresolved' | 'no-output'
 export interface InspectionEdge {
   shapeId: string; did: number; target?: number; stop?: ReferenceStop; transferred: string
+  area: number; load: number
 }
 export interface InspectionLayer {
   design: string; remaining: number; load: number; capacity: number; eta: number; total: string
@@ -42,9 +43,13 @@ export function inspectSubarray(root: InspectableBody, limit: number, cyclesAllo
     const active = refs.filter(s => a.features.byId.get(s.id)?.active)
     const mergedIds = refs.filter(s => a.features.byId.get(s.id)?.reason === 'merged').map(s => s.id)
     const edges: InspectionEdge[] = active.map(s => {
-      const child = body.children.get(s.p.did), transfers = body.transfers.get(s.id)
+      const did = a.features.src.get(s.id)?.p.did ?? s.p.did
+      const child = body.children.get(did), transfers = body.transfers.get(s.id)
       const transferred = transfers ? [...transfers.values()].reduce((sum, v) => sum.add(v), new Decimal(0)).toString() : '0'
-      const edge: InspectionEdge = { shapeId: s.id, did: s.p.did, transferred }
+      const shape = a.features.byId.get(s.id)!
+      const area = Math.max(...(a.features.aliases?.get(s.id) ?? [s.id])
+        .map(id => (a.features.byId.get(id)!.geom.radius ?? 0) ** 2))
+      const edge: InspectionEdge = { shapeId: s.id, did, transferred, area, load: shape.settledLoad ?? shape.load }
       if (!body.step.remaining) edge.stop = 'depth'
       else if (!child) edge.stop = 'unresolved'
       else if (!transfers) edge.stop = 'no-output'

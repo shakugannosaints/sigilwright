@@ -24,11 +24,13 @@ function frame(child?: number): SigilDoc {
 describe('bounded Decimal sub-sigil programs', () => {
   it('sums every distinct parallel reference at every level', () => {
     const depth = 7, factor = 3 * .9 ** 2 * 3
-    const ctx = { ...context(), ruleState: (id: string) => ['core.tri', 'core.sub'].includes(id) ? 'mastered' as const : 'unknown' as const,
+    // Keep this vector-summing oracle below capacity; overload has separate coverage.
+    const ctx = { ...context(), capacity: 1e6, ruleState: (id: string) => ['core.tri', 'core.sub'].includes(id) ? 'mastered' as const : 'unknown' as const,
       tune: (id: string, fallback: number) => id === 'core.sub.eff' ? 3 : fallback }
     const base = analyze(frame(), ctx).total
     const result = new EconomicSigils({ d1: { doc: frame(1) } }, ctx, depth, true).evaluate('d1')!
     const expected = new Decimal(factor).pow(depth + 1).sub(1).div(factor - 1).mul(base)
+    expect(result.analysis.eta).toBe(1)
     expect(result.economy.total.div(expected).toNumber()).toBeCloseTo(1, 12)
   })
   it('agrees with normal production for a leaf, including its inscription', () => {

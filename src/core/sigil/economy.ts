@@ -59,6 +59,7 @@ export class EconomicSigils {
       return body ? subInfoFromAnalysis(body.analysis) : null
     }
     const context: AnalyzeContext = { ...this.ctx, localSubLoad: true, sub,
+      subLoad: did => child(did)?.analysis.load ?? 0,
       subIdentity: did => child(did)?.identity ?? `missing:${did}`,
       subSymmetry: did => child(did)?.analysis.features.geometry?.order ?? 1 }
     const a = analyze(doc, context, { namedFilter: () => false })

@@ -93,6 +93,13 @@ describe('startup settlement keeps game semantics', () => {
     next.state.rules['st.echo'] = 'mastered'; next.invalidate()
     expect(next.rememberProductionCache(row)).toBe(false)
   })
+  it('rejects production handoffs created before area-scaled sub-sigil load', () => {
+    const g = deployed(); g.productionShape('d2')
+    const row = g.productionCacheEntries()[0], next = new Game(deserialize(serialize(g.state)))
+    expect(row.key).toContain('sub-area-load:1|')
+    expect(next.rememberProductionCache({ ...row, key: row.key.replace('sub-area-load:1|', '') })).toBe(false)
+    expect(next.rememberProductionCache(row)).toBe(true)
+  })
   it('rejects a nested cache when another save reuses child revisions for different geometry', () => {
     const g=deployed();g.state.ward=3;g.state.research=['r.sub']
     const child=g.state.designs.d2

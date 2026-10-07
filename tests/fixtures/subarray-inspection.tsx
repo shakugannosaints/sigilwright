@@ -10,6 +10,7 @@ import { useStudio } from '../../src/ui/studio/studioStore'
 import { Studio } from '../../src/ui/studio/Studio'
 import { TipLayer } from '../../src/ui/kit/Tip'
 import { installDeviceWatch } from '../../src/ui/kit/device'
+import { setLocale } from '../../src/i18n'
 import reported from './recursive-display-code.txt?raw'
 import reportedLoad from './recursive-load-code.txt?raw'
 import reportedOverload from './recursive-overload-code.txt?raw'
@@ -53,6 +54,11 @@ for (let i = 0; i < 20; i++) parallel = addShape(parallel, 'sub', {
   did: Number(leaf.slice(1)), cx: (i % 5 - 2) * .32, cy: (Math.floor(i / 5) - 1.5) * .32, r: .12, rot: 0,
 }).doc
 const parallelId = game.createDesign('二十份共享子阵', parallel)
+const areaLeaf = game.createDesign('面积负载叶阵', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0 }).doc)
+const areaDoc = addShape(emptyDoc(), 'sub', { did: Number(areaLeaf.slice(1)), cx: 0, cy: 0, r: .4, rot: 0 }).doc
+const areaId = game.createDesign('面积负载', areaDoc)
+const smallerId = game.createDesign('半径减半', { ...areaDoc, shapes: areaDoc.shapes.map(s => ({ ...s, p: { ...s.p, r: .2 } })) })
+const anchoredId = game.createDesign('圆心锚定', addShape(areaDoc, 'segment', { x1: -.8, y1: 0, x2: .8, y2: 0 }).doc)
 let paged = emptyDoc()
 for (let i = 0; i < 13; i++) {
   const child = game.createDesign(`分页叶阵 ${i + 1}`, addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .4 + i * .01, rot: 0 }).doc)
@@ -80,6 +86,11 @@ function Probe() {
       <button className="btn sm" onClick={() => load(simpleId)}>九层自引用</button>
       <button className="btn sm" onClick={() => load(parallelId)}>二十份共享子阵</button>
       <button className="btn sm" onClick={() => load(pagedId)}>十三种子阵分页</button>
+      <button className="btn sm" onClick={() => load(areaId)}>面积负载</button>
+      <button className="btn sm" onClick={() => load(smallerId)}>半径减半</button>
+      <button className="btn sm" onClick={() => load(anchoredId)}>圆心锚定</button>
+      <button className="btn sm" onClick={() => setLocale('zh-CN')}>中文</button>
+      <button className="btn sm" onClick={() => setLocale('en-US')}>English</button>
     </div>
     <output data-testid="inspection-counts" style={{ fontSize: 10, overflowWrap: 'anywhere' }}>{text}</output>
   </header>
