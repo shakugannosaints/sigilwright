@@ -6,6 +6,7 @@ import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier, type StatDef } from '../stats/stats'
 import { analyze, recognizeNamed } from '../sigil/analyze'
 import { namedProgressReady } from '../sigil/named-visibility'
+import type { CurioReward, CurioGrantResult } from '../sigil/defs'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import { EconomicSigils, type ProductionShape } from '../sigil/economy'
@@ -33,12 +34,12 @@ import { advanceInfinity } from '../infinity/progression'
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
   ending: { at: number }
-  'ley:named': { id: string }
+  'ley:named': { id: string; reward?: CurioGrantResult }
   change: void
   tick: number
   'rule:mastered': { rule: string; via: 'explore' | 'research' }
   'technique:learned': { id: string }
-  'named:found': { id: string }
+  'named:found': { id: string; reward?: CurioGrantResult }
   'research:done': { id: string; level: number }
   'upgrade:bought': { id: string; level: number }
   'star:lit': { id: string }
@@ -1490,7 +1491,7 @@ export class Game {
   }
   leyNamedReady(id: string): boolean {
     const n = R.leyNamed.get(id)
-    return !!n && this.leyOpen() && this.state.ward >= (n.minor?.tier ?? 5)
+    return !!n && this.leyOpen()
   }
   /** Slot-using facilities are ley points; active generator sigils receive the multiplier. */
   leyPoints(): LeyPoint[] {
@@ -1518,8 +1519,8 @@ export class Game {
     for (const id of fresh) this.state.flags[`ley.${id}`] = 1
     for (const id of fresh) {
       const m = R.leyNamed.get(id)?.minor
-      if (m) this.grantCurio(m.reward)
-      this.bus.emit('ley:named', { id })
+      const reward = m ? this.grantCurio(m.reward) : undefined
+      this.bus.emit('ley:named', { id, ...(reward ? { reward } : {}) })
     }
     return a
   }
@@ -2276,7 +2277,7 @@ export class Game {
   /** Eligibility to record a new figure; previously earned discoveries stay earned. */
   namedReady(id: string): boolean {
     const n = R.named.get(id)
-    return !!n && namedProgressReady(n.progress, this.state.ward, r => this.hasResearch(r))
+    return !!n && namedProgressReady(n.progress, p => this.isUnlocked('prim', p))
   }
 
   /** Only hint consumers need this key; geometric caches remain progression-independent. */
@@ -2316,8 +2317,8 @@ export class Game {
       this.state.named[n.id] = Date.now()
       found.named.push(n.id)
       const m = R.named.get(n.id)?.minor
-      if (m) this.grantCurio(m.reward)
-      this.bus.emit('named:found', { id: n.id })
+      const reward = m ? this.grantCurio(m.reward) : undefined
+      this.bus.emit('named:found', { id: n.id, ...(reward ? { reward } : {}) })
       changed = true
     }
     if (changed) { this.recordAction('discovery', found); this.invalidate('stats') }
@@ -2345,25 +2346,45 @@ export class Game {
     if (changed) this.invalidate('stats')
     return changed
   }
-  /** Pays current rewards once; an unopened upgrade keeps only its earned floor. */
-  grantCurio(r: import('../sigil/defs').CurioReward): void {
+  /** Pays available instant rewards once; discovery stores the permanent rights.
+   * A skipped instant reward has no deferred claim, including after a reload. */
+  grantCurio(r: CurioReward): CurioGrantResult {
+    const result: CurioGrantResult = {}
     if (r.floor) {
       const u = R.upgrades.get(r.floor.up)
+      result.floor = { up: r.floor.up, lv: r.floor.lv, levels: 0 }
       // Discovery does not open the upgrade. Its earned floor is already
       // stored by the named figure and applies when the upgrade is visible.
       if (u?.visible(this.state)) {
         const cur = this.state.upgrades[u.id] ?? 0
         let lv = Math.max(cur + (r.floor.now ?? 0), r.floor.lv)
         if (u.max !== undefined) lv = Math.min(u.max, lv)
-        if (lv > cur) this.state.upgrades[u.id] = lv
-      }
+        if (lv > cur) { this.state.upgrades[u.id] = lv; result.floor.levels = lv - cur }
+        else if (r.floor.now) result.floor.skipped = 'maxed'
+      } else if (r.floor.now) result.floor.skipped = 'locked'
     }
-    if (r.burst) this.gain(r.burst.res, this.rate(r.burst.res).mul(60 * r.burst.min))
+    // The discovery (and any simultaneous rule or major figure) has already
+    // changed the state. Read production and prestige from that current state.
+    if (r.burst || r.cut) this.invalidate('stats')
+    if (r.burst) {
+      const { res, min } = r.burst
+      // Current burst rewards use these three economies. Registry presence or
+      // a prebuilt future drawing must not grant access to an unopened currency.
+      const open = res === 'mana' || res === 'insight' && this.isUnlocked('node', 'altar')
+        || res === 'aether' && this.state.ward >= 3 && this.hasResearch('r.pent')
+      const amount = open ? this.rate(res).mul(60 * min) : new Decimal(0)
+      result.burst = { res, amount: amount.toString(), ...(!amount.gt(0) ? { skipped: open ? 'zero' as const : 'locked' as const } : {}) }
+      if (amount.gt(0)) this.gain(res, amount)
+    }
     if (r.cut) {
       const { layer, frac } = r.cut
-      this.settlePrestige(layer, Math.max(0, Math.min(1, frac)))
+      const open = layer === 'reforge' ? this.canReforge() : layer === 'ascend' ? this.canAscend() : this.canUnify()
+      const amount = open ? this.settlePrestige(layer, Math.max(0, Math.min(1, frac))) : new Decimal(0)
+      result.cut = { layer, amount: amount.toString(), ...(!amount.gt(0) ? { skipped: open ? 'zero' as const : 'locked' as const } : {}) }
     }
+    if (r.startMana) result.startMana = r.startMana
     this.invalidate('stats')
+    return result
   }
   private gain(res: string, value: Decimal | number): void {
     const amount = new Decimal(value)

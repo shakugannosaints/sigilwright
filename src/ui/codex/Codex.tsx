@@ -380,10 +380,8 @@ function Trials() {
 function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   const [flipped, setFlipped] = useState<Set<string>>(() => new Set())
   const flip = (id: string) => setFlipped(old => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
-  const lockText = (progress: NamedProgress) => t('codex.named.dust.help', { progress: [
-    ...(game.state.ward < progress.tier ? [t('codex.named.require.chapter', { tier: ROMAN[progress.tier - 1] })] : []),
-    ...(progress.research ?? []).filter(id => !game.hasResearch(id)).map(id => t(R.research.must(id).nameKey)),
-  ].join('、') })
+  const lockText = (progress: NamedProgress) => t('codex.named.dust.help', { progress:
+    progress.primitives.filter(id => !game.isUnlocked('prim', id)).map(id => t(R.primitives.must(id).nameKey)).join('、') })
   const major = visibleNamed(game.state.named).filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
   const curios = [
     ...visibleNamed(game.state.named).filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: !!game.state.named[n.id], name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),
@@ -415,7 +413,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
         {shown.map(c => {
           const ley = c.key.startsWith('ley:')
           const dusty = !c.found && !(ley ? game.leyNamedReady(c.id) : game.namedReady(c.id)), back = c.found && flipped.has(c.key)
-          const lock = dusty ? lockText(ley ? { tier: c.tier, research: ['r.ley'] } : R.named.must(c.id).progress) : undefined
+          const lock = dusty ? ley ? t('codex.named.dust.help', { progress: t('rs.ley') }) : lockText(R.named.must(c.id).progress) : undefined
           return <Tip key={c.key} content={lock}><div className={`cx-curio panel ${c.found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
             <div className="cx-curio-fig">{c.found && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found && !back ? '◇' : '？'}</span>}</div>
             <div className="cx-curio-text">

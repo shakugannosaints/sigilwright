@@ -67,6 +67,31 @@ describe('catalogue progression locks with assembled geometry', () => {
     expect(event.mock.calls.filter(([e]) => e.id === n.id)).toHaveLength(1)
   })
 
+  it.each([
+    ['web', 1], ['cube', 1], ['seven', 1], ['eightfold', 1], ['lotus', 1],
+    ['pentcusp', 4], ['hexcusp', 4], ['mandala', 4],
+  ] as const)('discovers %s when its native tools first open in ward %s', (key, ward) => {
+    const g = atWard(ward), n = R.named.must(`named.c.${key}`), event = vi.fn()
+    g.bus.on('named:found', event)
+    expect(n.minor!.tier).toBeGreaterThan(ward)
+    expect(g.namedReady(n.id)).toBe(true)
+    if (ward > 1) expect(atWard(ward - 1).namedReady(n.id)).toBe(false)
+    for (let pass = 0; pass < 3; pass++) g.notice(g.analyzeDoc(n.sample!()))
+    expect(g.state.named[n.id]).toBeGreaterThan(0)
+    expect(event.mock.calls.filter(([e]) => e.id === n.id)).toHaveLength(1)
+  })
+
+  it('uses only tool availability even if an imported state has later tools in an earlier ward', () => {
+    const g = atWard(6), n = R.named.must('named.c.mandala')
+    g.state.ward = 1; g.invalidate()
+    expect(g.namedReady(n.id)).toBe(true)
+    const a = g.analyzeDoc(n.sample!())
+    expect(a.named.map(x => x.id)).toContain(n.id)
+    g.notice(a)
+    expect(g.state.named[n.id]).toBeGreaterThan(0)
+    expect(g.state.res.seal.eq(0)).toBe(true)
+  })
+
   for (const n of R.named.all()) for (const ward of [1, 2, 3, 4, 5, 6]) {
     it(`${n.id} · ward ${ward}`, () => {
       const g = atWard(ward), doc = assemble(n.sample!(), g)
@@ -82,7 +107,7 @@ describe('catalogue progression locks with assembled geometry', () => {
       for (let pass = 0; pass < 3; pass++) g.notice(g.analyzeDoc(doc))
       const a = g.analyzeDoc(doc)
       expect(a.named.map(x => x.id), n.id).toContain(n.id)
-      const ready = ward >= n.progress.tier
+      const ready = n.progress.primitives.every(id => g.isUnlocked('prim', id))
       expect(g.namedReady(n.id)).toBe(ready)
       expect(Boolean(g.state.named[n.id])).toBe(ready)
       expect(g.codexEntries().named.includes(`named:${n.id}`)).toBe(ready)
@@ -101,7 +126,8 @@ describe('catalogue progression locks with assembled geometry', () => {
     })
   }
 
-  for (const n of R.named.all()) for (const research of n.progress.research ?? []) {
+  for (const n of R.named.all()) for (const research of new Set(n.progress.primitives
+    .map(id => R.primitives.must(id).unlock).filter((id): id is string => Boolean(id)))) {
     it(`${n.id} requires ${research} even with a complete cached match`, () => {
       const g = atWard(6), a = g.analyzeDoc(n.sample!())
       expect(a.named.map(x => x.id)).toContain(n.id)
@@ -119,7 +145,7 @@ describe('catalogue progression locks with assembled geometry', () => {
     })
   }
 
-  it('keeps golden geometry independent while requiring both chapter and research', () => {
+  it('keeps golden geometry independent while requiring the native pentagon tool', () => {
     const g = atWard(1), n = R.named.must('named.golden'), doc = assemble(n.sample!(), g)!
     const a = g.analyzeDoc(doc), multiplier = g.stats.get('aether.mul')
     expect(a.named.map(x => x.id)).toContain(n.id)
@@ -129,31 +155,35 @@ describe('catalogue progression locks with assembled geometry', () => {
     expect(g.stats.get('aether.mul')).toBe(multiplier)
     expect(g.isUnlocked('prim', 'pent')).toBe(false)
     expect(g.state.rules['core.pent']).toBe('unknown')
-    g.state.research.push('r.pent'); g.invalidate()
+    g.state.ward = 3; g.invalidate()
     g.notice(a)
     expect(g.state.named[n.id]).toBeUndefined()
-    g.state.ward = 3; g.invalidate()
+    g.state.research.push('r.pent'); g.invalidate()
     g.notice(a)
     expect(g.state.named[n.id]).toBeGreaterThan(0)
     expect(g.stats.get('aether.mul')).toBe(multiplier * 2)
     expect(doc.shapes.every(s => s.prim === 'segment')).toBe(true)
   })
 
-  it('accepts a saved prebuilt figure after the chapter opens without redrawing or consuming a reward early', () => {
+  it('records a circle-only lotus immediately and never replays its skipped cut after a reload', () => {
     const g = atWard(1), n = R.named.must('named.c.lotus'), doc = n.sample!()
-    const id = g.createDesign('prebuilt', doc), reward = vi.spyOn(g, 'grantCurio')
+    const id = g.createDesign('prebuilt', doc), event = vi.fn()
+    g.bus.on('named:found', event)
     expect(g.isUnlocked('prim', 'circle')).toBe(true)
     g.notice(g.analyzeDoc(doc, id))
-    expect(g.state.named[n.id]).toBeUndefined()
-    expect(reward.mock.calls.some(([r]) => r === n.minor!.reward)).toBe(false)
+    expect(g.state.named[n.id]).toBeGreaterThan(0)
+    expect(event.mock.calls.find(([e]) => e.id === n.id)![0].reward.cut)
+      .toEqual({ layer: 'reforge', amount: '0', skipped: 'locked' })
     const loaded = new Game(deserialize(serialize(g.state)))
-    loaded.state.ward = 2; loaded.invalidate()
+    loaded.state.ward = 2; loaded.state.run.manaTotal = new Decimal('1e20'); loaded.invalidate()
+    expect(loaded.canReforge()).toBe(true)
     const later = vi.spyOn(loaded, 'grantCurio')
     loaded.notice(loaded.analyzeDoc(loaded.state.designs[id].doc, id))
-    expect(loaded.state.named[n.id]).toBeGreaterThan(0)
-    expect(later.mock.calls.filter(([r]) => r === n.minor!.reward)).toHaveLength(1)
+    expect(loaded.state.named[n.id]).toBe(g.state.named[n.id])
+    expect(later).not.toHaveBeenCalled()
+    expect(loaded.state.res.stardust.eq(0)).toBe(true)
     loaded.notice(loaded.analyzeDoc(doc, id))
-    expect(later.mock.calls.filter(([r]) => r === n.minor!.reward)).toHaveLength(1)
+    expect(later).not.toHaveBeenCalled()
     expect(loaded.state.designs[id].doc).toEqual(doc)
   })
 
@@ -202,7 +232,7 @@ describe('catalogue progression locks with assembled geometry', () => {
     expect(g.state.upgrades['f.fire']).toBe(BAL.curio.pent5.floor.lv)
   })
 
-  it('does not spend a future prestige reward before its chapter and research', () => {
+  it('waits for the native isosceles tool and skips unity cuts without an eligible curve design', () => {
     const g = atWard(1), ids = ['named.c.rhomb', 'named.c.hourglass', 'named.c.peak']
     const docs = ids.map(id => assemble(R.named.must(id).sample!(), g)!)
     g.state.run.manaTotal = new Decimal('1e200'); g.invalidate()
@@ -217,7 +247,7 @@ describe('catalogue progression locks with assembled geometry', () => {
     for (const doc of docs) g.notice(g.analyzeDoc(doc))
     for (const id of ids) expect(g.state.named[id]).toBeGreaterThan(0)
     expect(g.state.res.crown.gt(0)).toBe(true)
-    expect(g.state.res.seal.gt(0)).toBe(true)
+    expect(g.state.res.seal.eq(0)).toBe(true)
     expect(g.state.life.ascensions).toBe(0)
     expect(g.state.life.unities).toBe(0)
     const paid = serialize(g.state)

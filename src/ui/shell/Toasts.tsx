@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import { t } from '../../i18n'
-import { curioRewardText } from '../curio'
+import { curioGrantText, curioRewardText } from '../curio'
 import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -43,9 +43,9 @@ export function useGameToasts(): void {
           ui().toast({ tone: 'ley', titleKey: 'toast.technique', bodyKey: d?.descKey, params: { name: d?.nameKey ?? id }, ttl: 7000 })
           sfx('discover')
         }),
-        game.bus.on('named:found', ({ id }) => {
+        game.bus.on('named:found', ({ id, reward }) => {
           const n = R.named.get(id)
-          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: n.nameKey, r: curioRewardText(n.minor.reward) }, ttl: 8000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(n.id) } })
+          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: n.nameKey, r: reward ? curioGrantText(reward) : curioRewardText(n.minor.reward) }, ttl: 8000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(n.id) } })
           else ui().toast({ tone: 'gold', titleKey: 'toast.named', bodyKey: n?.bonusKey, params: { name: n?.nameKey ?? id }, ttl: 8000 })
           sfx('star')
         }),
@@ -54,9 +54,9 @@ export function useGameToasts(): void {
           sfx('discover')
         }),
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
-        game.bus.on('ley:named', ({ id }) => {
+        game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)
-          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: curioRewardText(n.minor.reward) }, ttl: 8000 })
+          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: reward ? curioGrantText(reward) : curioRewardText(n.minor.reward) }, ttl: 8000 })
           else ui().toast({ tone: 'gold', titleKey: 'toast.ley.named', bodyKey: 'toast.ley.named.body', params: { name: n ? t(n.nameKey) : String(id), m: n ? `×${n.bonus}` : '' }, ttl: 8000 })
           sfx('star')
         }),

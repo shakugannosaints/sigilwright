@@ -312,8 +312,11 @@ export function runSim(opts: SimOpts = {}) {
   const availSince = new Map<string, number>()
   const namedSamples: Builder[] = opts.expert ? R.named.all().filter(n => n.sample).map(n => {
     const doc = n.sample!()
-    return { id: `SAMPLE-${n.id}`, tier: n.minor?.tier ?? 1,
-      needs: [...new Set(doc.shapes.map(s => R.primitives.must(s.prim).unlock).filter((id): id is string => !!id))], build: () => doc }
+    // Catalogue groups do not delay discoveries. The sample must also be
+    // drawable with actual tools; its strokes never replace the declared gate.
+    const prims = [...n.progress.primitives, ...doc.shapes.map(s => s.prim)]
+    return { id: `SAMPLE-${n.id}`, tier: 1,
+      needs: [...new Set(prims.map(id => R.primitives.must(id).unlock).filter((id): id is string => !!id))], build: () => doc }
   }) : []
   const builders = [...BUILDERS, ...(opts.builders ?? []), ...namedSamples]
   for (const b of builders) docs.set(b.id, b.build())

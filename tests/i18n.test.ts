@@ -77,9 +77,9 @@ describe('i18n', () => {
     expect(missing).toEqual([])
   })
   it('states capabilities positively outside flavour text', () => {
-    // Action failures and legacy-import warnings need their actual cause.
+    // Action failures, discovery receipts and legacy-import warnings need their actual cause.
     const operational = new Set(['stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])
-    const bad = Object.entries(dict).filter(([k, v]) => !operational.has(k) && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
+    const bad = Object.entries(dict).filter(([k, v]) => !operational.has(k) && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
     expect(bad).toEqual([])
   })
   it('keeps placeholders balanced', () => {

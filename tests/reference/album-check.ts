@@ -14,7 +14,7 @@ export function referenceAlbumCheck(g: Game, did: string, requestedSlot?: number
   const named = a.named.filter(n => {
     if (g.state.named[n.id]) return true
     const p = R.named.must(n.id).progress
-    return g.state.ward >= p.tier && (p.research ?? []).every(id => g.hasResearch(id))
+    return p.primitives.every(id => g.isUnlocked('prim', id))
   })
   const P = designP(a)
   const sig = albumSignature(a)

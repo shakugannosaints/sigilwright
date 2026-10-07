@@ -1,9 +1,10 @@
 import { R } from '../core/registry'
-import type { CurioReward } from '../core/sigil/defs'
+import type { CurioReward, CurioGrantResult } from '../core/sigil/defs'
+import { fmt } from '../core/math/format'
 import { t } from '../i18n'
 
 /** Concrete wording of a curio reward, e.g. "墨质精炼发现时提升 1 级；每次重置后从 2 级开始". */
-export function curioRewardText(r: CurioReward & { startMana?: number }): string {
+export function curioRewardText(r: CurioReward): string {
   const parts: string[] = []
   if (r.floor) {
     const u = R.upgrades.get(r.floor.up)
@@ -16,6 +17,32 @@ export function curioRewardText(r: CurioReward & { startMana?: number }): string
   }
   if (r.cut) parts.push(t(`named.curio.r.cut.${r.cut.layer}`, { pct: `${Math.round(r.cut.frac * 100)}%` }))
   if (r.startMana) parts.push(t('named.curio.r.start', { v: r.startMana }))
+  return parts.join('；')
+}
+
+/** Actual discovery outcome; the atlas keeps the conditional reward description. */
+export function curioGrantText(r: CurioGrantResult): string {
+  const parts: string[] = []
+  const resource = (id: string) => { const d = R.resources.get(id); return d ? t(d.nameKey) : id }
+  let skipped = false
+  if (r.floor) {
+    const f = r.floor, u = R.upgrades.get(f.up), up = u ? t(u.nameKey) : f.up
+    if (f.levels > 0) parts.push(t('named.curio.receipt.levels', { up, n: f.levels }))
+    if (f.skipped) { parts.push(t(`named.curio.receipt.upgrade.${f.skipped}`, { up })); skipped = true }
+    parts.push(t('named.curio.receipt.floor', { up, lv: f.lv }))
+  }
+  if (r.burst) {
+    const b = r.burst, res = resource(b.res)
+    if (b.skipped) { parts.push(t(`named.curio.receipt.burst.${b.skipped}`, { res })); skipped = true }
+    else parts.push(t('named.curio.receipt.resource', { res, n: fmt(b.amount) }))
+  }
+  if (r.cut) {
+    const c = r.cut, p = R.prestige.get(c.layer), layer = p ? t(p.nameKey) : c.layer
+    if (c.skipped) { parts.push(t(`named.curio.receipt.cut.${c.skipped}`, { layer })); skipped = true }
+    else parts.push(t('named.curio.receipt.resource', { res: resource(p!.currency), n: fmt(c.amount) }))
+  }
+  if (r.startMana) parts.push(t('named.curio.receipt.start', { v: r.startMana }))
+  if (skipped) parts.push(t('named.curio.receipt.noReplay'))
   return parts.join('；')
 }
 

@@ -7,7 +7,7 @@ import { growthChains, petalHits, reuleauxOf } from '../rules/chapter4'
 
 defineNamedSigil({
   id: 'named.seed',
-  progress: { tier: 1 },
+  progress: { primitives: ['circle'] },
   nameKey: 'named.seed',
   descKey: 'named.seed.desc',
   flavorKey: 'flavor.named.seed',
@@ -32,7 +32,7 @@ defineNamedSigil({
 
 defineNamedSigil({
   id: 'named.hexagram',
-  progress: { tier: 1 },
+  progress: { primitives: ['tri', 'circle'] },
   nameKey: 'named.hexagram',
   descKey: 'named.hexagram.desc',
   flavorKey: 'flavor.named.hexagram',
@@ -65,7 +65,7 @@ defineNamedSigil({
   id: 'named.flower',
   // Circles are available from the start; the nineteen-circle construction
   // needs no later drawing tool or research.
-  progress: { tier: 1 },
+  progress: { primitives: ['circle'] },
   nameKey: 'named.flower',
   descKey: 'named.flower.desc',
   flavorKey: 'flavor.named.flower',
@@ -89,7 +89,7 @@ defineNamedSigil({
 // ── Chapter III ──
 defineNamedSigil({
   id: 'named.golden',
-  progress: { tier: 3, research: ['r.pent', 'r.star'] },
+  progress: { primitives: ['pent', 'star'] },
   nameKey: 'named.golden',
   descKey: 'named.golden.desc',
   flavorKey: 'flavor.named.golden',
@@ -117,7 +117,7 @@ defineNamedSigil({
 // ── Chapter IV ──────────────────────────────────────────────────
 defineNamedSigil({
   id: 'named.reuleaux',
-  progress: { tier: 4, research: ['r.arc'] },
+  progress: { primitives: ['tri', 'arc'] },
   nameKey: 'named.reuleaux',
   descKey: 'named.reuleaux.desc',
   flavorKey: 'flavor.named.reuleaux',
@@ -131,7 +131,7 @@ defineNamedSigil({
 })
 defineNamedSigil({
   id: 'named.trefoil',
-  progress: { tier: 4, research: ['r.rose'] },
+  progress: { primitives: ['rose', 'tri'] },
   nameKey: 'named.trefoil',
   descKey: 'named.trefoil.desc',
   flavorKey: 'flavor.named.trefoil',
@@ -145,7 +145,7 @@ defineNamedSigil({
 })
 defineNamedSigil({
   id: 'named.sequence',
-  progress: { tier: 4, research: ['r.spiral'] },
+  progress: { primitives: ['spiral', 'tri'] },
   nameKey: 'named.sequence',
   descKey: 'named.sequence.desc',
   flavorKey: 'flavor.named.sequence',

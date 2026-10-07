@@ -165,7 +165,7 @@ export function yantraOf(f: Features): string[] | null {
 
 defineNamedSigil({
   id: 'named.yantra',
-  progress: { tier: 6, research: ['r.itri'] },
+  progress: { primitives: ['itri'] },
   nameKey: 'named.yantra',
   descKey: 'named.yantra.desc',
   flavorKey: 'flavor.named.yantra',

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { runSim } from '../tools/simulator/sim'
+import { Game } from '../src/core/economy/game'
+import { serialize } from '../src/core/save/save'
 
 describe('simulator manual altar placement', () => {
   it('earns the unlock, places and connects an altar on the shared decision clock', () => {
@@ -26,5 +28,14 @@ describe('simulator manual altar placement', () => {
       const a = coarse.state.res[id], b = fine.state.res[id]
       expect(a.sub(b).abs().div(a.abs().max(1)).lte('1e-10'), id).toBe(true)
     }
+  })
+
+  it('explores tool-ready curios in ward I instead of waiting for their catalogue group', () => {
+    const g = new Game()
+    g.state.research.push('r.hex', 'r.segment', 'r.star', 'r.square'); g.invalidate()
+    const result = runSim({ start: serialize(g.state), expert: true, maxHours: 5 / 3600, dt: 5, decideEvery: 5 })
+    expect(result.game.state.ward).toBe(1)
+    for (const key of ['web', 'cube', 'seven', 'eightfold', 'lotus'])
+      expect(result.game.state.named[`named.c.${key}`], key).toBeGreaterThan(0)
   })
 })

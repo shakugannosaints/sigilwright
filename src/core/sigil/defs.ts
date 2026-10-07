@@ -117,20 +117,27 @@ export interface CurioReward {
   floor?: { up: string; lv: number; now?: number }
   burst?: { res: string; min: number }
   cut?: { layer: 'reforge' | 'ascend' | 'unity'; frac: number }
+  startMana?: number
+}
+/** A transient discovery receipt. Skipped instant rewards are never queued. */
+export interface CurioGrantResult {
+  floor?: { up: string; lv: number; levels: number; skipped?: 'locked' | 'maxed' }
+  burst?: { res: string; amount: string; skipped?: 'locked' | 'zero' }
+  cut?: { layer: 'reforge' | 'ascend' | 'unity'; amount: string; skipped?: 'locked' | 'zero' }
+  startMana?: number
 }
 export interface CurioInfo {
-  /** Catalogue chapter, also the minimum progression tier for new discoveries. */
+  /** Catalogue grouping only; discovery requires the declared drawing tools. */
   tier: number
   reward: CurioReward
 }
-/** Acceptance licence, independent of the strokes used to construct a figure. */
+/** Required native drawing tools, independent of the strokes used to construct a figure. */
 export interface NamedProgress {
-  tier: number
-  research?: readonly string[]
+  primitives: readonly string[]
 }
 export interface NamedSigilDef {
   id: string
-  /** Geometry can match earlier; recording and rewards require this progress. */
+  /** Geometry can match earlier; recording requires these native drawing tools. */
   progress: NamedProgress
   /** Secret discoveries have no card, count or near-miss hint before completion. */
   hidden?: boolean

@@ -5,6 +5,6 @@ import type { NamedProgress } from './defs'
 export const visibleNamed = (found: Record<string, number>) => R.named.all().filter(n => !n.hidden || Boolean(found[n.id]))
 
 /** Shared by discovery, atlas riddles and preview hints. Never inspect sample or source tools. */
-export function namedProgressReady(progress: NamedProgress, ward: number, hasResearch: (id: string) => boolean): boolean {
-  return ward >= progress.tier && (progress.research ?? []).every(hasResearch)
+export function namedProgressReady(progress: NamedProgress, isPrimitiveUnlocked: (id: string) => boolean): boolean {
+  return progress.primitives.every(isPrimitiveUnlocked)
 }
