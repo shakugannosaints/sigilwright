@@ -1,0 +1,531 @@
+{
+  "small": {
+    "scenario": "small",
+    "rawBytes": 2760,
+    "heartbeats": 178,
+    "maxHeartbeatGapMs": 251.6,
+    "clicks": [
+      17758.3
+    ],
+    "longtasks": [
+      {
+        "start": 346.2,
+        "ms": 85
+      }
+    ],
+    "calls": [],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-dUhMcbdx.js",
+        "sent": [
+          146.4,
+          492.2,
+          15306.3
+        ],
+        "received": [
+          432.2,
+          510.2,
+          15307.1
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-DBTnZQ7e.js",
+        "sent": [
+          432.6
+        ],
+        "received": [
+          490.8
+        ],
+        "terminated": 511.9
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 17954.4,
+    "status": "saved",
+    "playable": true,
+    "designs": 1,
+    "mana": "2.9221583999994993",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "denseRecent": {
+    "scenario": "dense-recent",
+    "rawBytes": 27746,
+    "heartbeats": 309,
+    "maxHeartbeatGapMs": 9586.5,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 202.2,
+        "ms": 4647
+      },
+      {
+        "start": 4864.4,
+        "ms": 9563
+      }
+    ],
+    "calls": [
+      {
+        "method": "geometryAnalysis",
+        "at": 204,
+        "ms": 3677
+      },
+      {
+        "method": "productionShape",
+        "at": 203.4,
+        "ms": 4594.8
+      },
+      {
+        "method": "checkUnlocks",
+        "at": 4800,
+        "ms": 47.7
+      },
+      {
+        "method": "tick",
+        "at": 202.3,
+        "ms": 4645.4,
+        "stack": "Error\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-46CotmHx.js:3:2958)\n    at http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:85399"
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 4877.8,
+        "ms": 872.5
+      },
+      {
+        "method": "productionShape",
+        "at": 4877.8,
+        "ms": 1768.2
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 6652.8,
+        "ms": 871.8
+      },
+      {
+        "method": "productionShape",
+        "at": 6652.7,
+        "ms": 1810.4
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 8470,
+        "ms": 887.9
+      },
+      {
+        "method": "productionShape",
+        "at": 8470,
+        "ms": 1874.2
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 10350.9,
+        "ms": 1097
+      },
+      {
+        "method": "productionShape",
+        "at": 10350.9,
+        "ms": 2311.7
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 12670.7,
+        "ms": 861.9
+      },
+      {
+        "method": "productionShape",
+        "at": 12670.7,
+        "ms": 1736.8
+      },
+      {
+        "method": "tick",
+        "at": 4864.4,
+        "ms": 9563.9,
+        "stack": "Error\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-46CotmHx.js:3:2958)\n    at http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:85399"
+      }
+    ],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-dUhMcbdx.js",
+        "sent": [
+          32,
+          171,
+          15101.9,
+          30101.8
+        ],
+        "received": [
+          118.8,
+          176.6,
+          15104.7,
+          30102.6
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-DBTnZQ7e.js",
+        "sent": [
+          119,
+          177.2
+        ],
+        "received": [
+          169.8,
+          178.6
+        ],
+        "terminated": 179.7
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/curve.worker-BR7Had3p.js",
+        "sent": [
+          193.5
+        ],
+        "received": [
+          14435.4,
+          14435.6
+        ],
+        "terminated": 14435.7
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 45013,
+    "status": "saved",
+    "playable": true,
+    "designs": 1,
+    "mana": "7.135698236924997e51",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "denseOffline": {
+    "scenario": "dense-offline",
+    "rawBytes": 27746,
+    "heartbeats": 490,
+    "maxHeartbeatGapMs": 14793.8,
+    "clicks": [
+      63497.3
+    ],
+    "longtasks": [
+      {
+        "start": 205.2,
+        "ms": 14726
+      }
+    ],
+    "calls": [
+      {
+        "method": "geometryAnalysis",
+        "at": 216.9,
+        "ms": 3829.3
+      },
+      {
+        "method": "productionShape",
+        "at": 216.6,
+        "ms": 4767.2
+      },
+      {
+        "method": "checkUnlocks",
+        "at": 4994.5,
+        "ms": 44.7
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 5039.7,
+        "ms": 918.5
+      },
+      {
+        "method": "productionShape",
+        "at": 5039.6,
+        "ms": 1966.3
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 7014.7,
+        "ms": 1135.9
+      },
+      {
+        "method": "productionShape",
+        "at": 7014.7,
+        "ms": 2081.9
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 9103.9,
+        "ms": 877.8
+      },
+      {
+        "method": "productionShape",
+        "at": 9103.9,
+        "ms": 1777
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 10886.1,
+        "ms": 914
+      },
+      {
+        "method": "productionShape",
+        "at": 10886.1,
+        "ms": 1829.2
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 12722.7,
+        "ms": 1015.7
+      },
+      {
+        "method": "productionShape",
+        "at": 12722.6,
+        "ms": 2137.3
+      },
+      {
+        "method": "tick",
+        "at": 215.7,
+        "ms": 14713.8,
+        "stack": "Error\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-46CotmHx.js:3:2958)\n    at e.simulate (http://127.0.0.1:3214/assets/indexed-Dw5Otefw.js:1:381600)\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-46CotmHx.js:3:2992)\n    at Kn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84670)\n    at qn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84853)\n    at http://127.0.0.1:3214/assets/main-CNRocfik.js:4268:3385"
+      },
+      {
+        "method": "simulate",
+        "at": 215.5,
+        "ms": 14714.1,
+        "stack": "Error\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-46CotmHx.js:3:2958)\n    at Kn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84670)\n    at qn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84853)\n    at http://127.0.0.1:3214/assets/main-CNRocfik.js:4268:3385"
+      }
+    ],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-dUhMcbdx.js",
+        "sent": [
+          77.2,
+          199.6,
+          14930,
+          15133.4,
+          30133.2,
+          45133,
+          60133.5
+        ],
+        "received": [
+          154.4,
+          203.6,
+          14938.2,
+          15134.3,
+          30137.4,
+          45133.9,
+          60134.4
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-DBTnZQ7e.js",
+        "sent": [
+          154.6,
+          204
+        ],
+        "received": [
+          198.6,
+          205.2
+        ],
+        "terminated": 206.5
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 63726.9,
+    "status": "saved",
+    "playable": true,
+    "designs": 1,
+    "mana": "8.481412043067715e55",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "historical": {
+    "scenario": "historical",
+    "rawBytes": 559593,
+    "heartbeats": 248,
+    "maxHeartbeatGapMs": 951.7,
+    "clicks": [],
+    "longtasks": [
+      {
+        "start": 164.5,
+        "ms": 73
+      },
+      {
+        "start": 363.4,
+        "ms": 919
+      }
+    ],
+    "calls": [
+      {
+        "method": "geometryAnalysis",
+        "at": 382.2,
+        "ms": 517.4
+      },
+      {
+        "method": "productionShape",
+        "at": 381.7,
+        "ms": 570.4
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 952.3,
+        "ms": 38.3
+      },
+      {
+        "method": "productionShape",
+        "at": 952.3,
+        "ms": 42
+      },
+      {
+        "method": "productionShape",
+        "at": 1066.9,
+        "ms": 31.2
+      },
+      {
+        "method": "analysisFor",
+        "at": 1098.1,
+        "ms": 31.2
+      },
+      {
+        "method": "productionShape",
+        "at": 1149.7,
+        "ms": 28.5
+      },
+      {
+        "method": "geometryAnalysis",
+        "at": 1178.3,
+        "ms": 67
+      },
+      {
+        "method": "productionShape",
+        "at": 1178.2,
+        "ms": 101.3
+      },
+      {
+        "method": "checkUnlocks",
+        "at": 1066.8,
+        "ms": 213.6
+      },
+      {
+        "method": "tick",
+        "at": 381.1,
+        "ms": 899.4,
+        "stack": "Error\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-chFQsCG7.js:3:3064)\n    at e.simulate (http://127.0.0.1:3214/assets/indexed-Dw5Otefw.js:1:381600)\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-chFQsCG7.js:3:3098)\n    at Kn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84670)\n    at qn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84853)\n    at http://127.0.0.1:3214/assets/main-CNRocfik.js:4268:3385"
+      },
+      {
+        "method": "simulate",
+        "at": 381.1,
+        "ms": 899.4,
+        "stack": "Error\n    at n.<computed> (http://127.0.0.1:3214/assets/audit-chFQsCG7.js:3:3064)\n    at Kn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84670)\n    at qn (http://127.0.0.1:3214/assets/runtime-BbIPDTcn.js:74:84853)\n    at http://127.0.0.1:3214/assets/main-CNRocfik.js:4268:3385"
+      }
+    ],
+    "workers": [
+      {
+        "url": "http://127.0.0.1:3214/assets/save.worker-dUhMcbdx.js",
+        "sent": [
+          94.9,
+          310.5,
+          1281.2,
+          15144.7
+        ],
+        "received": [
+          237.9,
+          345.6,
+          1290.7,
+          15145.5
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:3214/assets/saveLoad.worker-DBTnZQ7e.js",
+        "sent": [
+          238.2,
+          351.6
+        ],
+        "received": [
+          302,
+          363.5
+        ],
+        "terminated": 369.8
+      }
+    ],
+    "errors": [],
+    "elapsedMs": 25638.7,
+    "status": "saved",
+    "playable": true,
+    "designs": 109,
+    "mana": "3.1827932851192093e286",
+    "rawRetained": false,
+    "view": "app-root view-title"
+  },
+  "legacyBlocked": {
+    "scenario": "active",
+    "heartbeats": 637,
+    "clicks": 0,
+    "active": 1,
+    "status": "blocked",
+    "playable": false,
+    "mana": "0",
+    "rawRetained": true,
+    "slots": [
+      {
+        "id": 1,
+        "damaged": true,
+        "loading": false
+      },
+      {
+        "id": 2,
+        "damaged": false,
+        "loading": false
+      },
+      {
+        "id": 3,
+        "damaged": false,
+        "loading": false
+      }
+    ]
+  },
+  "legacyDuring": {
+    "scenario": "active",
+    "heartbeats": 80,
+    "clicks": 1,
+    "active": 1,
+    "status": "loading",
+    "playable": false,
+    "mana": "0",
+    "rawRetained": true,
+    "slots": [
+      {
+        "id": 1,
+        "damaged": false,
+        "loading": true
+      },
+      {
+        "id": 2,
+        "damaged": false,
+        "loading": true
+      },
+      {
+        "id": 3,
+        "damaged": false,
+        "loading": true
+      }
+    ]
+  },
+  "legacyAfter": {
+    "scenario": "active",
+    "heartbeats": 1007,
+    "clicks": 1,
+    "active": 1,
+    "status": "blocked",
+    "playable": false,
+    "mana": "0",
+    "rawRetained": true,
+    "slots": [
+      {
+        "id": 1,
+        "damaged": true,
+        "loading": false
+      },
+      {
+        "id": 2,
+        "damaged": false,
+        "loading": false
+      },
+      {
+        "id": 3,
+        "damaged": false,
+        "loading": false
+      }
+    ]
+  }
+}

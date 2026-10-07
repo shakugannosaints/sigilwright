@@ -1,0 +1,171 @@
+[
+  {
+    "case": "small-recent",
+    "bytes": 2760,
+    "offlineSeconds": 0,
+    "deserializeMs": 1.41,
+    "constructMs": 0.03,
+    "designs": 1,
+    "shapes": 1,
+    "primeMs": 0.24,
+    "joinMs": 0.15,
+    "firstTickMs": 13.15,
+    "warmTickMs": 0.13,
+    "calls": {
+      "checkUnlocks": {
+        "count": 2,
+        "totalMs": 0.25520000000005894,
+        "maxMs": 0.2418999999999869
+      }
+    },
+    "traces": []
+  },
+  {
+    "case": "small-offline-eight-hours",
+    "bytes": 2760,
+    "offlineSeconds": 28800,
+    "deserializeMs": 0.29,
+    "constructMs": 0.02,
+    "designs": 1,
+    "shapes": 1,
+    "primeMs": 0.08,
+    "joinMs": 0.04,
+    "offlineMs": 1.47,
+    "warmTickMs": 0.07,
+    "calls": {
+      "runFamiliars": {
+        "count": 1,
+        "totalMs": 0.13370000000008986,
+        "maxMs": 0.13370000000008986
+      },
+      "checkUnlocks": {
+        "count": 3,
+        "totalMs": 0.06770000000028631,
+        "maxMs": 0.04320000000006985
+      }
+    },
+    "traces": []
+  },
+  {
+    "case": "dense-recent",
+    "bytes": 27754,
+    "offlineSeconds": 0,
+    "deserializeMs": 0.58,
+    "constructMs": 0.02,
+    "designs": 1,
+    "shapes": 306,
+    "primeMs": 0.19,
+    "joinMs": 0.29,
+    "firstTickMs": 5812.3,
+    "warmTickMs": 1.6,
+    "calls": {
+      "curveQuality": {
+        "count": 1,
+        "totalMs": 0.10130000000026484,
+        "maxMs": 0.10130000000026484
+      },
+      "bestCurveP": {
+        "count": 1,
+        "totalMs": 0.30979999999999563,
+        "maxMs": 0.30979999999999563
+      },
+      "checkUnlocks": {
+        "count": 2,
+        "totalMs": 1.6997999999994136,
+        "maxMs": 1.662899999999354
+      }
+    },
+    "traces": []
+  },
+  {
+    "case": "dense-offline-eight-hours",
+    "bytes": 27754,
+    "offlineSeconds": 28800,
+    "deserializeMs": 0.88,
+    "constructMs": 0.03,
+    "designs": 1,
+    "shapes": 306,
+    "primeMs": 0.31,
+    "joinMs": 0.43,
+    "offlineMs": 15709.3,
+    "warmTickMs": 0.17,
+    "calls": {
+      "curveQuality": {
+        "count": 1,
+        "totalMs": 0.04700000000048021,
+        "maxMs": 0.04700000000048021
+      },
+      "bestCurveP": {
+        "count": 257,
+        "totalMs": 1.629399999987072,
+        "maxMs": 0.17259999999987485
+      },
+      "runFamiliars": {
+        "count": 44,
+        "totalMs": 71.38339999998607,
+        "maxMs": 10.11199999999917
+      },
+      "checkUnlocks": {
+        "count": 46,
+        "totalMs": 22.938900000002832,
+        "maxMs": 1.3951999999990221
+      }
+    },
+    "traces": []
+  },
+  {
+    "case": "historical-graduated-eight-hours",
+    "bytes": 561178,
+    "offlineSeconds": 28800,
+    "deserializeMs": 4.73,
+    "constructMs": 0.05,
+    "designs": 109,
+    "shapes": 5854,
+    "primeMs": 3.2,
+    "joinMs": 6.03,
+    "offlineMs": 1116.7,
+    "warmTickMs": 2.88,
+    "calls": {
+      "curveQuality": {
+        "count": 109,
+        "totalMs": 41.47339999999167,
+        "maxMs": 35.33009999999922
+      },
+      "bestCurveP": {
+        "count": 9,
+        "totalMs": 46.74349999999686,
+        "maxMs": 46.71419999999853
+      },
+      "analysisFor": {
+        "count": 1,
+        "totalMs": 43.87840000000142,
+        "maxMs": 43.87840000000142
+      },
+      "checkUnlocks": {
+        "count": 2,
+        "totalMs": 294.7489999999998,
+        "maxMs": 294.6944000000003
+      }
+    },
+    "traces": [
+      {
+        "method": "checkUnlocks",
+        "ms": 294.69,
+        "args": [],
+        "stack": "Error\n    at g.<computed> [as checkUnlocks] (file:///D:/games/sigilwright/tools/audits/save-startup-audit.mjs:62:143)\n    at Game.tick (D:/games/sigilwright/src/core/economy/game.ts:2891:9)\n    at Game.simulate (D:/games/sigilwright/src/core/economy/game.ts:3145:8)\n    at file:///D:/games/sigilwright/tools/audits/save-startup-audit.mjs:66:73\n    at timed (file:///D:/games/sigilwright/tools/audits/save-startup-audit.mjs:24:46)\n    at profile (file:///D:/games/sigilwright/tools/audits/save-startup-audit.mjs:66:5)\n    at file:///D:/games/sigilwright/tools/audits/save-startup-audit.mjs:79:3"
+      }
+    ]
+  },
+  {
+    "case": "malformed-cycloid-count",
+    "validator": "validateSaveData",
+    "accepted": true,
+    "attemptedGeometry": false
+  },
+  {
+    "case": "malformed-cycloid-count",
+    "validator": "validateSynchronousMigration",
+    "accepted": true,
+    "attemptedGeometry": false
+  }
+]

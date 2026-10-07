@@ -1,0 +1,11 @@
+{
+  "head": "10a494c378b4a8306168ab8118d62776aedcfc39",
+  "historicalPath": "docs/reviews/2026-10-05/subarray-extreme-v4/data/ordinary-final/ending-before-extra-design-search.txt.gz",
+  "historicalSHA256": "4688965a76d91868e0bb638e9941f95d2e2d1f07fa0be5d17f11442a4ff93612",
+  "files": {
+    "src/ui/runtime.ts": "3e5dbd90d99cbdeff20c4f960a96f2c682ed378f994c9f01a3b7329c8701d4e3",
+    "src/ui/saveLoader.ts": "62d208b4dbe8fdfb5836ecb239390c6dd50ad29d4f856a1be007ca67ed7d53cc",
+    "src/core/save/validate.ts": "c65e171a38f3d470b940680b19ea21a6580c50af5936a254c71247e55cd8d65a",
+    "src/core/economy/game.ts": "afe42bc3856106830c79f7335f14290bef57d5728adf623245b0a91fe3eb48df"
+  }
+}
