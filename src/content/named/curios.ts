@@ -7,7 +7,6 @@ import type { LeyModel } from '../../core/ley/ley'
 import type { CurioReward } from '../../core/sigil/defs'
 import { addShape } from '../../core/sigil/ops'
 import { emptyDoc, type Features, type FeatureShape, type Params, type SigilDoc } from '../../core/sigil/types'
-import { arcInfo } from '../primitives/curves'
 import { BAL } from '../economy/balance'
 
 // R7 — 拾遗 (curios): common, easily stumbled-upon figures. Each pays a constant-size reward once
@@ -19,7 +18,7 @@ const atol = (f: Features) => Math.max(0.01, f.tol * 1.5)
 const par = (f: Features, s: FeatureShape): Params => f.src.get(s.id)!.p
 const of = (f: Features, ...prims: string[]) => f.active.filter(s => prims.includes(s.prim))
 /** Drawn circles (the ward ring excluded). */
-const drawn = (f: Features) => f.circles.filter(c => c.id !== 'ward' && f.byId.get(c.id)?.prim === 'circle')
+const drawn = (f: Features) => f.circles.filter(c => c.id !== 'ward' && f.byId.get(c.id)?.prim !== 'sub')
 const noWard = (ids: string[]) => ids.filter(id => id !== 'ward')
 
 /** Distinct directions (mod TAU) within tolerance. */
@@ -375,7 +374,12 @@ curio('gemini', 3, ['r.sub'], f => {
 }, build(d => add(d, 'sub', { cx: -0.45, cy: 0, r: 0.3, rot: 0, did: 1 }), d => add(d, 'sub', { cx: 0.45, cy: 0, r: 0.3, rot: 0, did: 1 })))
 
 // ── Tier IV ──────────────────────────────────────────────────────
-const arcs = (f: Features) => of(f, 'arc').map(s => ({ id: s.id, ...arcInfo(par(f, s)) }))
+const arcs = (f: Features) => boundaryIndex(f).circular.flatMap(s => {
+  const starts = s.closed ? [s.start, s.start + P] : [s.start]
+  return starts.map(start => ({ ids: s.sourceIds, c: s.c, r: s.r, sweep: s.closed ? P : s.sweep,
+    bulge: { x: s.c.x + s.r * Math.cos(start + (s.closed ? P : s.sweep) / 2),
+      y: s.c.y + s.r * Math.sin(start + (s.closed ? P : s.sweep) / 2) } }))
+})
 curio('taiji', 4, ['r.arc'], f => {
   const as = arcs(f)
   for (const c of f.circles) {
@@ -384,7 +388,7 @@ curio('taiji', 4, ['r.arc'], f => {
       const a = half[i], b = half[j]
       if (!nearV(sub(a.c, c.c), sub(c.c, b.c), f.tol)) continue
       const ma = a.bulge, mb = b.bulge
-      if (nearV(sub(ma, c.c), sub(c.c, mb), f.tol * 2)) return noWard([c.id, a.id, b.id])
+      if (nearV(sub(ma, c.c), sub(c.c, mb), f.tol * 2)) return noWard([c.id, ...a.ids, ...b.ids])
     }
   }
   return null

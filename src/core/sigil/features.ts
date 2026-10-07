@@ -150,6 +150,12 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
     f.active = active.filter(s => !covered.has(s.id))
   }
   const settled = boundaryIndex(f)
+  // A reconstructed copy of the ward is still the ward, not another drawn
+  // ring for concentric counts or discoveries. Keep the direct-circle gate.
+  f.circles = [WARD, ...settled.outlines.filter(e => e.geom.family === 'circle'
+    && !(len(e.geom.center!) <= EPS && Math.abs(e.geom.radius! - 1) <= EPS)).map(e => ({
+    id: e.id, c: e.geom.center!, r: e.geom.radius!,
+  })), ...circles.filter(c => c.id !== 'ward' && R.primitives.get(byId.get(c.id)!.prim)?.nested)]
   // The same physical stroke has the same contacts, whether drawn as a whole
   // polygon, a reversed side or several touching segments. Include crossings
   // within one editing object and exclude artificial collinear seams.

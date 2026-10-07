@@ -121,7 +121,7 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
       if (rule.discovery === 'explore') unknown.push(rule.id)
       else pending.push(rule.id)
     }
-    const highlight = [...new Set(hits.flatMap(h => h.highlight))]
+    const highlight = boundaryHighlights(f, [...new Set(hits.flatMap(h => h.highlight))])
     // Per-core hits can share the same full junction array. It describes one
     // overlay, not core × junction copies to clone and scan on every hover.
     const pointArrays = new Set(hits.flatMap(h => h.points ? [h.points] : []))

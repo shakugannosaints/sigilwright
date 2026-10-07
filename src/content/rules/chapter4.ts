@@ -1,5 +1,7 @@
 import { defineRule } from '../../core/registry'
 import { coreGeometryKey, corePolygonFacts } from '../../core/geometry/facts'
+import { boundaryIndex } from '../../core/geometry/entities'
+import { coversCircularArc } from '../../core/geometry/circular'
 import { dist, dot, len, type V2 } from '../../core/math/vec'
 import type { Core, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 import { BAL } from '../economy/balance'
@@ -33,8 +35,8 @@ export interface Loop {
 
 /** Closed loops made of circular arcs joined end to end (every junction joins exactly two arcs). */
 export function arcLoops(f: Features): Loop[] {
-  const arcs = f.active.filter(s => s.geom.arc)
-  if (arcs.length < 2) return []
+  const circular = boundaryIndex(f).circular
+  const arcs = circular.filter(s => !s.closed)
   const tol = Math.max(f.tol, 1e-3) * 1.5
   const nodes: V2[] = []
   const nodeOf = (p: V2) => {
@@ -42,11 +44,11 @@ export function arcLoops(f: Features): Loop[] {
     if (i < 0) { nodes.push(p); i = nodes.length - 1 }
     return i
   }
-  const edges = arcs.map(s => ({ s, a: nodeOf(s.geom.arc!.p0), b: nodeOf(s.geom.arc!.p1) })).filter(e => e.a !== e.b)
+  const edges = arcs.map(s => ({ s, a: nodeOf(s.p0), b: nodeOf(s.p1) })).filter(e => e.a !== e.b)
   const inc = new Map<number, number[]>()
   edges.forEach((e, i) => { for (const n of [e.a, e.b]) inc.set(n, [...(inc.get(n) ?? []), i]) })
   const used = new Set<number>()
-  const loops: Loop[] = []
+  const loops: Loop[] = circular.filter(s => s.closed).map(s => ({ arcs: s.sourceIds, poly: s.path.slice(0, -1), seams: 1, smooth: 1 }))
   for (let start = 0; start < edges.length; start++) {
     if (used.has(start)) continue
     // Walk the component; it is a loop when every node on it has degree 2 and the walk returns.
@@ -63,14 +65,14 @@ export function arcLoops(f: Features): Loop[] {
       if ((inc.get(at)?.length ?? 0) !== 2) { ok = false; break }
       const e = edges[ei]
       const fwd = e.a === at
-      const A = e.s.geom.arc!
+      const A = e.s
       const out = fwd ? A.t0 : { x: -A.t1.x, y: -A.t1.y }
       const inn = fwd ? A.t1 : { x: -A.t0.x, y: -A.t0.y }
       if (prevOut) { seams++; if (dot(prevOut, out) >= SMOOTH_COS) smooth++ }
       else firstIn = out
       const path = fwd ? A.path : [...A.path].reverse()
       poly.push(...path.slice(0, -1))
-      ids.push(e.s.id)
+      ids.push(...e.s.sourceIds)
       walked.push(ei)
       prevOut = inn
       at = fwd ? e.b : e.a
@@ -84,7 +86,7 @@ export function arcLoops(f: Features): Loop[] {
       ei = next
     }
     for (const w of walked) used.add(w)
-    if (ok && at === first && ids.length >= 2) loops.push({ arcs: ids, poly, seams, smooth })
+    if (ok && at === first && walked.length >= 2) loops.push({ arcs: [...new Set(ids)], poly, seams, smooth })
   }
   return loops
 }
@@ -113,29 +115,23 @@ defineRule({
 
 /** Odd regular polygon cores wrapped by their Reuleaux arcs: arcs centred on each vertex through the two opposite vertices. */
 export function reuleauxOf(f: Features): { core: Core; arcs: string[] }[] {
-  const arcs = f.active.filter(s => s.geom.arc)
+  const arcs = boundaryIndex(f).circular
   if (arcs.length < 3) return []
   const out: { core: Core; arcs: string[] }[] = []
   const tol = Math.max(f.tol, 1e-3) * 1.5
   for (const k of f.cores) {
     const polygon = corePolygonFacts(k, f.tol), n = polygon?.regular?.n ?? 0
     if (n < 3 || n % 2 === 0 || arcs.length < n) continue
-    const vertices = polygon!.vertices, circle = polygon!.circum!
+    const vertices = polygon!.vertices
     const used: string[] = []
     for (let i = 0; i < n; i++) {
       const v = vertices[i]
       const p = vertices[(i + (n - 1) / 2) % n], q = vertices[(i + (n + 1) / 2) % n]
-      const hit = arcs.find(s => {
-        const A = s.geom.arc!
-        if (used.includes(s.id) || dist(A.c, v) > tol) return false
-        const ends = (dist(A.p0, p) <= tol && dist(A.p1, q) <= tol) || (dist(A.p0, q) <= tol && dist(A.p1, p) <= tol)
-        // The short arc: its midpoint lies beyond the opposite edge.
-        return ends && dist(A.path[Math.floor(A.path.length / 2)], circle.c) > circle.r * Math.cos(Math.PI / n) * 1.01
-      })
+      const hit = arcs.find(s => !used.includes(s.id) && coversCircularArc(s, v, p, q, tol))
       if (!hit) break
       used.push(hit.id)
     }
-    if (used.length === n) out.push({ core: k, arcs: used })
+    if (used.length === n) out.push({ core: k, arcs: [...new Set(used.flatMap(id => arcs.find(s => s.id === id)!.sourceIds))] })
   }
   return out
 }

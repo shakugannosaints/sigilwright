@@ -77,9 +77,10 @@ export function mirrorPair(f: Features): string[] | null {
 
 /** A centered figure with at least `minRings` further circles sharing its center (the ward excluded). */
 export function concentricSet(f: Features, minRings = 2): string[] | null {
-  for (const s of f.active) {
-    const c = s.geom.center
-    if (!c) continue
+  const bases = [...f.active.flatMap(s => s.geom.center ? [{ id: s.id, c: s.geom.center }] : []),
+    ...f.circles.filter(c => c.id !== 'ward')]
+  for (const s of bases) {
+    const c = s.c
     const rings = f.circles.filter(k => k.id !== 'ward' && k.id !== s.id && dist(k.c, c) <= f.tol)
     const radii: number[] = []
     for (const k of rings) if (!radii.some(r => Math.abs(r - k.r) <= f.tol)) radii.push(k.r)

@@ -3,6 +3,7 @@ import { closedStraightPaths, spanSources, straightSpans, type StraightSpan } fr
 import { INK_EPS, contour, sameContour } from './contour'
 import { polygonFacts, type PolygonFacts } from './facts'
 import { distToCurve } from './intersect'
+import { circularPaths, type CircularPath } from './circular'
 import { cross, dist, dot, len, modAngle, sub, TAU, type V2 } from '../math/vec'
 import type { Core, Curve, Features, ShapeGeom } from '../sigil/types'
 
@@ -23,6 +24,7 @@ export interface BoundaryIndex {
   polygonBuckets: Map<string, BoundaryEntity[]>
   strokes: (StraightSpan & { id: string; sourceIds: string[] })[]
   strokeIds: Map<string, string[]>
+  circular: CircularPath[]
 }
 type BoundarySource = Pick<Features, 'active' | 'tol' | 'aliases'> & Partial<Pick<Features, 'byId'>>
 const memo = new WeakMap<BoundarySource, { key: string; index: BoundaryIndex }>()
@@ -111,6 +113,16 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       const direct = p.ids.filter(id => sameContour(contour(sources.find(s => s.id === id)!.geom.curves), ink, INK_EPS))
       add(p.geom, [...new Set(p.ids.flatMap(id => f.aliases?.get(id) ?? [id]))], direct)
     }
+    const circular = circularPaths(f)
+    const ordinaryIds = new Set(sources.filter(s => !R.primitives.get(s.prim)?.nested).flatMap(s => f.aliases?.get(s.id) ?? [s.id]))
+    for (const p of circular) if (p.closed && p.sourceIds.some(id => ordinaryIds.has(id))) {
+      // A proven closed circular boundary supplies circle facts, not a new
+      // editing object or a production licence for an assembled polygon.
+      const direct = sources.filter(s => !R.primitives.get(s.prim)?.nested && s.geom.curves.some(c => c.t === 'circle'
+        && dist(c.c, p.c) + Math.abs(c.r - p.r) <= INK_EPS)).map(s => s.id)
+      add({ family: 'circle', curves: [{ t: 'circle', c: p.c, r: p.r }], vertices: [], anchorPoints: [], snaps: [],
+        center: p.c, radius: p.r, size: p.r, extent: len(p.c) + p.r }, p.sourceIds, direct)
+    }
     const owners = new Map<string, string[]>()
     for (const e of outlines) for (const id of e.sourceIds) owners.set(id, [...(owners.get(id) ?? []), e.id])
     const polygonBuckets = new Map<string, BoundaryEntity[]>()
@@ -125,9 +137,10 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       return { ...span, id, sourceIds: spanSources(span) }
     })
     const index: BoundaryIndex = { outlines, polygons: outlines.filter(e => e.polygon), stars: outlines.filter(e => e.geom.star),
-      byId: new Map(outlines.map(e => [e.id, e])), owners, polygonBuckets, strokes, strokeIds: new Map(strokes.map(s => [s.id, s.sourceIds])) }
+      byId: new Map(outlines.map(e => [e.id, e])), owners, polygonBuckets, strokes, strokeIds: new Map(strokes.map(s => [s.id, s.sourceIds])), circular }
     const bytes = key.length * 2 + outlines.reduce((n, e) => n + 200 + e.geom.curves.length * 64 + e.sourceIds.length * 40, 0)
       + strokes.reduce((n, s) => n + 160 + s.fragments.length * 96 + s.sourceIds.length * 40, 0)
+      + circular.reduce((n, s) => n + 200 + s.path.length * 32 + s.curves.length * 64 + s.sourceIds.length * 40, 0)
     entry = { index, bytes }
     if (bytes <= 8 * 1024 * 1024) {
       shared.set(key, entry); retained += bytes
