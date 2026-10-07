@@ -49,7 +49,7 @@ defineNamedSigil({
   },
 })
 
-// ── Chapter III ──
+// Nineteen-circle lattice (available with the initial circle tool).
 const lattice = (c0: { x: number; y: number }, r: number, a0: number) => {
   const pts: { x: number; y: number }[] = []
   for (let i = 0; i < 6; i++) {
@@ -63,7 +63,9 @@ const lattice = (c0: { x: number; y: number }, r: number, a0: number) => {
 }
 defineNamedSigil({
   id: 'named.flower',
-  progress: { tier: 3 },
+  // Circles are available from the start; the nineteen-circle construction
+  // needs no later drawing tool or research.
+  progress: { tier: 1 },
   nameKey: 'named.flower',
   descKey: 'named.flower.desc',
   flavorKey: 'flavor.named.flower',
@@ -84,6 +86,7 @@ defineNamedSigil({
     return null
   },
 })
+// ── Chapter III ──
 defineNamedSigil({
   id: 'named.golden',
   progress: { tier: 3, research: ['r.pent', 'r.star'] },

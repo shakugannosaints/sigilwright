@@ -51,6 +51,22 @@ function assemble(doc: SigilDoc, g: Game): SigilDoc | null {
 }
 
 describe('catalogue progression locks with assembled geometry', () => {
+  it('records the flower with initial circles, no research or prior seed discovery, and pays once', () => {
+    const g = new Game(newState()), n = R.named.must('named.flower')
+    const doc = n.sample!(), output = g.stats.getD('output.mul')
+    expect(g.state.research).toEqual([])
+    expect(g.state.named['named.seed']).toBeUndefined()
+    expect(doc.shapes.every(s => s.prim === 'circle' && g.isUnlocked('prim', s.prim))).toBe(true)
+    expect(g.namedReady(n.id)).toBe(true)
+    const event = vi.fn(); g.bus.on('named:found', event)
+    g.notice(g.analyzeDoc(doc))
+    expect(g.state.named[n.id]).toBeGreaterThan(0)
+    // The same construction also contains the seven-circle seed (×1.25).
+    expect(g.stats.getD('output.mul').eq(output.mul(1.5).mul(1.25))).toBe(true)
+    g.notice(g.analyzeDoc(doc))
+    expect(event.mock.calls.filter(([e]) => e.id === n.id)).toHaveLength(1)
+  })
+
   for (const n of R.named.all()) for (const ward of [1, 2, 3, 4, 5, 6]) {
     it(`${n.id} · ward ${ward}`, () => {
       const g = atWard(ward), doc = assemble(n.sample!(), g)
@@ -258,17 +274,17 @@ describe('catalogue progression locks with assembled geometry', () => {
     expect(accepted).toEqual(referenceAlbumCheck(g, id, 6, 3))
   })
 
-  it('gates live and background near-miss hints without invalidating geometry on research-only progress', () => {
+  it('offers flower hints from the first chapter and refreshes other hints on research changes', () => {
     const g = atWard(1), doc = R.named.must('named.flower').sample!()
     doc.shapes.at(-1)!.p.cx += .05
     const strict = g.analyzeDoc(doc)
     expect(strict.named.some(n => n.id === 'named.flower')).toBe(false)
     expect(findResonance(doc, g.ctx(), strict).some(n => n.id === 'named.flower')).toBe(true)
     const gated = () => findResonance(doc, g.ctx(), g.analyzeDoc(doc), { namedReady: id => g.namedReady(id), max: 10 })
-    expect(gated().some(n => n.id === 'named.flower')).toBe(false)
+    expect(gated().some(n => n.id === 'named.flower')).toBe(true)
     const engine = new PreviewEngine()
     const request = { id: 1, snapshot: analysisSnapshot(g), doc, namedFound: [], base: packPreview(1, strict) }
-    expect(engine.hints(request, engine.hintBase(request)).some(n => n.id === 'named.flower')).toBe(false)
+    expect(engine.hints(request, engine.hintBase(request)).some(n => n.id === 'named.flower')).toBe(true)
     g.state.ward = 3; g.invalidate()
     expect(gated().some(n => n.id === 'named.flower')).toBe(true)
     const next = { ...request, id: 2, snapshot: analysisSnapshot(g) }
