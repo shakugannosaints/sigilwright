@@ -1,0 +1,758 @@
+[
+  {
+    "radius": 0.015,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0013964405732303977,
+    "actualH": 0.004,
+    "snapError": 7.152448122690996e-18,
+    "centerError": 0.019418306399021916,
+    "reversed": 0,
+    "inactive": [
+      {
+        "id": "s1",
+        "reason": "precision"
+      },
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.015,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0013964405732303942,
+    "actualH": 0.004,
+    "snapError": 4.9065389333867974e-18,
+    "centerError": 0.03485220343222651,
+    "reversed": 5,
+    "inactive": [
+      {
+        "id": "s1",
+        "reason": "precision"
+      },
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.015,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0013964405732303947,
+    "actualH": 0.004,
+    "snapError": 7.152448122690996e-18,
+    "centerError": 0.019418306399021912,
+    "reversed": 0,
+    "inactive": [
+      {
+        "id": "s1",
+        "reason": "precision"
+      },
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.015,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0013964405732303947,
+    "actualH": 0.004,
+    "snapError": 5.485677294651096e-18,
+    "centerError": 0.03485220343222652,
+    "reversed": 5,
+    "inactive": [
+      {
+        "id": "s1",
+        "reason": "precision"
+      },
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.02,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0018619207643072004,
+    "actualH": 0.004,
+    "snapError": 1.7347266500372008e-17,
+    "centerError": 0.02090576474687264,
+    "reversed": 0,
+    "inactive": [
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.02,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0018619207643071865,
+    "actualH": 0.004,
+    "snapError": 1.0408340855860843e-17,
+    "centerError": 0.05145491502812527,
+    "reversed": 5,
+    "inactive": [
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.02,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0018619207643071902,
+    "actualH": 0.004,
+    "snapError": 1.0115089139279588e-17,
+    "centerError": 0.02090576474687264,
+    "reversed": 0,
+    "inactive": [
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.02,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0018619207643071902,
+    "actualH": 0.004,
+    "snapError": 6.992893892674703e-18,
+    "centerError": 0.051454915028125284,
+    "reversed": 5,
+    "inactive": [
+      {
+        "id": "s7",
+        "reason": "precision"
+      },
+      {
+        "id": "s8",
+        "reason": "precision"
+      },
+      {
+        "id": "s9",
+        "reason": "precision"
+      },
+      {
+        "id": "s10",
+        "reason": "precision"
+      },
+      {
+        "id": "s11",
+        "reason": "precision"
+      }
+    ],
+    "width": false
+  },
+  {
+    "radius": 0.03,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0027928811464607954,
+    "actualH": 0.004,
+    "snapError": 1.4304896245381992e-17,
+    "centerError": 0.017402715764839243,
+    "reversed": 0,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.03,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0027928811464607885,
+    "actualH": 0.004,
+    "snapError": 9.813077866773595e-18,
+    "centerError": 0.09113830389765765,
+    "reversed": 5,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.03,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0027928811464607893,
+    "actualH": 0.004,
+    "snapError": 1.4304896245381992e-17,
+    "centerError": 0.01740271576483923,
+    "reversed": 0,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.03,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0027928811464607893,
+    "actualH": 0.004,
+    "snapError": 1.0971354589302191e-17,
+    "centerError": 0.09113830389765766,
+    "reversed": 5,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.04,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.003723841528614401,
+    "actualH": 0.004,
+    "snapError": 3.4694533000744017e-17,
+    "centerError": 0.005262379212492667,
+    "reversed": 0,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.04,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.003723841528614373,
+    "actualH": 0.004,
+    "snapError": 2.0816681711721685e-17,
+    "centerError": 0.13945898033750317,
+    "reversed": 5,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.04,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0037238415286143804,
+    "actualH": 0.004,
+    "snapError": 2.0230178278559177e-17,
+    "centerError": 0.005262379212492663,
+    "reversed": 0,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.04,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0037238415286143804,
+    "actualH": 0.004,
+    "snapError": 1.3985787785349405e-17,
+    "centerError": 0.1394589803375032,
+    "reversed": 5,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.042,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.0039100336050451115,
+    "actualH": 0.004,
+    "snapError": 3.572014261108911e-17,
+    "centerError": 0.0017978373935857786,
+    "reversed": 0,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.042,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.003910033605045098,
+    "actualH": 0.004,
+    "snapError": 2.0230178278559177e-17,
+    "centerError": 0.15015959013390984,
+    "reversed": 5,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.042,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.003910033605045096,
+    "actualH": 0.004,
+    "snapError": 3.1031676915590914e-17,
+    "centerError": 0.001797837393585764,
+    "reversed": 0,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.042,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.00391003360504511,
+    "actualH": 0.004,
+    "snapError": 1.4821483875836085e-17,
+    "centerError": 0.15015959013390992,
+    "reversed": 5,
+    "inactive": [],
+    "width": false
+  },
+  {
+    "radius": 0.043,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.004003129643260467,
+    "actualH": 0.004003129643260467,
+    "snapError": 1.3877787807814457e-17,
+    "centerError": 3.6986647774873546e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.043,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.004003129643260467,
+    "actualH": -0.004003129643260467,
+    "snapError": 1.3877787807814457e-17,
+    "centerError": 3.484679081258635e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.043,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.004003129643260472,
+    "actualH": 0.004003129643260479,
+    "snapError": 1.4719616800160393e-17,
+    "centerError": 2.702607872794089e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.043,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.004003129643260486,
+    "actualH": -0.004003129643260479,
+    "snapError": 1.4719616800160393e-17,
+    "centerError": 2.702607872794089e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.05,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.004654801910767989,
+    "actualH": 0.004654801910767975,
+    "snapError": 2.964296775167217e-17,
+    "centerError": 2.081855411896753e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.05,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.004654801910767975,
+    "actualH": -0.004654801910767975,
+    "snapError": 1.5515838457795457e-17,
+    "centerError": 2.0816791911867254e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.05,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.004654801910767997,
+    "actualH": 0.00465480191076799,
+    "snapError": 3.273069708340169e-17,
+    "centerError": 3.5233254459091595e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.05,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.004654801910767997,
+    "actualH": -0.00465480191076799,
+    "snapError": 1.734723475976807e-17,
+    "centerError": 3.5233254459091595e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.1,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.009309603821535978,
+    "actualH": 0.00930960382153595,
+    "snapError": 5.928593550334434e-17,
+    "centerError": 4.163710823793506e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.1,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.00930960382153595,
+    "actualH": -0.00930960382153595,
+    "snapError": 3.1031676915590914e-17,
+    "centerError": 4.1633583823734507e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.1,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.009309603821535993,
+    "actualH": 0.00930960382153598,
+    "snapError": 6.546139416680338e-17,
+    "centerError": 7.046650891818319e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.1,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.009309603821535993,
+    "actualH": -0.00930960382153598,
+    "snapError": 3.469446951953614e-17,
+    "centerError": 7.046650891818319e-16,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.3,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.02792881146460796,
+    "actualH": 0.027928811464607906,
+    "snapError": 1.1775693440128314e-16,
+    "centerError": 1.393871632503454e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.3,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.02792881146460785,
+    "actualH": -0.027928811464607906,
+    "snapError": 5.721958498152797e-17,
+    "centerError": 1.732668346023215e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.3,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.027928811464607906,
+    "actualH": 0.027928811464607906,
+    "snapError": 1.1107649934270853e-16,
+    "centerError": 1.6167213306835814e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.3,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.027928811464607906,
+    "actualH": -0.027928811464607912,
+    "snapError": 1.1107649934270853e-16,
+    "centerError": 1.5084116392289053e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.6,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.05585762292921592,
+    "actualH": 0.05585762292921581,
+    "snapError": 2.355138688025663e-16,
+    "centerError": 2.787743265006908e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.6,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0558576229292157,
+    "actualH": -0.05585762292921581,
+    "snapError": 1.1443916996305594e-16,
+    "centerError": 3.46533669204643e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.6,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.05585762292921581,
+    "actualH": 0.05585762292921581,
+    "snapError": 2.2215299868541707e-16,
+    "centerError": 3.233442661367163e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.6,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.05585762292921581,
+    "actualH": -0.055857622929215825,
+    "snapError": 2.2215299868541707e-16,
+    "centerError": 3.0168232784578106e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.8,
+    "rotation": 1.5707963267948966,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.07447683057228782,
+    "actualH": 0.0744768305722876,
+    "snapError": 4.742874840267547e-16,
+    "centerError": 3.3309686590348046e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.8,
+    "rotation": 1.5707963267948966,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.0744768305722876,
+    "actualH": -0.0744768305722876,
+    "snapError": 2.482534153247273e-16,
+    "centerError": 3.3306867058987606e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.8,
+    "rotation": 0.23,
+    "clockwise": true,
+    "precision": 0.02,
+    "expectedH": 0.07447683057228795,
+    "actualH": 0.07447683057228784,
+    "snapError": 5.23691153334427e-16,
+    "centerError": 5.637320713454655e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  },
+  {
+    "radius": 0.8,
+    "rotation": 0.23,
+    "clockwise": false,
+    "precision": 0.02,
+    "expectedH": -0.07447683057228795,
+    "actualH": -0.07447683057228784,
+    "snapError": 2.7755575615628914e-16,
+    "centerError": 5.637320713454655e-15,
+    "reversed": 0,
+    "inactive": [],
+    "width": true
+  }
+]
