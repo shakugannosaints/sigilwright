@@ -381,6 +381,7 @@
  "studio.delta": "Since last save",
  "studio.delta.help": "Compare with the last saved version using identical workshop stats. Generators compare production per second; amplifiers compare multiplier and throughput separately. Quality P is listed separately for progression and portfolio checks. Final blueprint income also depends on placement, connections and supply. Saving updates deployed instances.",
  "studio.delta.output": "Sigil production",
+ "studio.delta.new": "New",
  "studio.delta.kind": "Sigil type",
  "studio.delta.elements": "Changes by element",
  "studio.delta.pending": "Calculating changes…",

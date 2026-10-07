@@ -44,7 +44,8 @@ function Probe() {
   }, [])
   const edit = () => {
     const { designId, doc, commit } = useStudio.getState()
-    commit(designId === recursive ? addShape(doc, 'sub', { did: +recursive.slice(1), cx: 0, cy: 0, r: .89, rot: 0 }).doc
+    const refs = doc.shapes.filter(s => s.prim === 'sub').length
+    commit(designId === recursive ? addShape(doc, 'sub', { did: +recursive.slice(1), cx: 0, cy: 0, r: .9 - refs * .01, rot: 0 }).doc
       : designId === inscribed ? { ...doc, ins: { text: 'ABC'.repeat(8) } }
         : addShape(doc, 'circle', { cx: .1, cy: .05, r: .6 }).doc)
   }
@@ -54,6 +55,12 @@ function Probe() {
       <button className="btn sm" onClick={() => load(inscribed)}>普通铭文</button>
       <button className="btn sm" onClick={() => load(amplifier)}>增幅阵图</button>
       <button className="btn sm" onClick={edit}>修改当前阵图</button>
+      <button className="btn sm" onClick={() => {
+        const s = useStudio.getState(), count = s.doc.shapes.filter(shape => shape.prim === 'segment').length
+        let doc = s.doc
+        for (let i = 0; i < 4; i++) doc = addShape(doc, 'segment', { x1: -.3, y1: -.35 + (count + i) * .025, x2: .3, y2: -.35 + (count + i) * .025 }).doc
+        s.commit(doc)
+      }}>增加本层负载</button>
       <button className="btn sm" onClick={() => {
         const s = useStudio.getState(); s.commit({ ...s.doc, shapes: s.doc.shapes.filter(shape => shape.prim !== 'sub') })
       }}>移除全部子阵</button>

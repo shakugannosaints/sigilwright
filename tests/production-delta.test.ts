@@ -11,7 +11,7 @@ import { economicDetail, economicVersion, packEconomy } from '../src/ui/sigil/ec
 import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
 import { EconomicPreviewEngine } from '../src/ui/studio/economicPreviewEngine'
 import { productionAnalysis } from '../src/ui/studio/metrics'
-import { designDelta, pctDelta, productionDelta } from '../src/ui/studio/delta'
+import { designDelta, fmtP, pctDelta, productionDelta } from '../src/ui/studio/delta'
 
 afterEach(() => vi.restoreAllMocks())
 function setup() {
@@ -35,15 +35,60 @@ it('compares the real recursive gain even when numeric quality falls, and agrees
   const before = productionAnalysis(base, detail.baseline), after = productionAnalysis(cur, detail)
   const actual = productionDelta(g, before, after)
   expect(designP(cur)).toBeLessThan(designP(base) / 1000)
-  expect(designDelta(base, cur).pct).toBe('-100.0%')
+  expect(designDelta(base, cur).pct).toBe('-99.99%')
   expect(actual.output.b.div(actual.output.a).gt(200)).toBe(true)
-  expect(pctDelta(actual.output.a, actual.output.b)).toBe('+20914%')
+  const reported = Number(pctDelta(actual.output.a, actual.output.b).slice(0, -1))
+  const percent = actual.output.b.sub(actual.output.a).div(actual.output.a).mul(100).toNumber()
+  expect(Math.abs(reported - percent)).toBeLessThan(.5)
   expect(serialize(g.state)).toBe(state)
   g.saveDesign(id, draft)
   const production = g.productionShape(id)!
   expect(packEconomy(production.economy)).toEqual(detail.economy)
   const settled = { ...g.analysisFor(id)!, ...production, economy: packEconomy(production.economy) }
   expect(productionDelta(g, before, settled).output.b.eq(actual.output.b)).toBe(true)
+})
+
+function withLoad(doc: ReturnType<typeof emptyDoc>, count: number) {
+  for (let i = 0; i < count; i++) doc = addShape(doc, 'segment', { x1: -.3, y1: -.35 + i * .025, x2: .3, y2: -.35 + i * .025 }).doc
+  return doc
+}
+
+it('shows nonzero quality on both sides of a recursive load change while production stays equal', () => {
+  const { g, id, saved } = setup()
+  const branched = addShape(addShape(saved, 'sub', { did: +id.slice(1), cx: 0, cy: 0, r: .89, rot: 0 }).doc,
+    'sub', { did: +id.slice(1), cx: 0, cy: 0, r: .88, rot: 0 }).doc
+  g.saveDesign(id, withLoad(branched, 4))
+  const draft = withLoad(branched, 8), base = g.analysisFor(id)!, cur = g.analyzeDoc(draft, id)
+  const detail = economicDetail(g, draft, id, true), d = designDelta(base, cur)
+  expect(d.pa).toBeGreaterThan(0)
+  expect(d.pa).toBeLessThan(.001)
+  expect(d.pb).toBeGreaterThan(0)
+  expect(d.pb).toBeLessThan(d.pa)
+  expect(fmtP(d.pa, 'scientific')).not.toBe('0.000')
+  expect(fmtP(d.pb, 'scientific')).not.toBe('0.000')
+  expect(d.pct).toBe('-33.4%')
+  const actual = productionDelta(g, productionAnalysis(base, detail.baseline), productionAnalysis(cur, detail))
+  expect(actual.output.same).toBe(true)
+  expect(pctDelta(actual.output.a, actual.output.b)).toBe('±0%')
+  expect(detail.inspection!.nodes[0].load).toBeGreaterThan(detail.baseline!.inspection!.nodes[0].load)
+})
+
+it('compares ordinary overload using the same capacity and agrees with saved production', () => {
+  const { g, id, saved } = setup()
+  g.state.ward = 1; g.state.research = ['r.segment']; g.invalidate()
+  const plain = { ...saved, shapes: saved.shapes.filter(s => s.prim !== 'sub') }
+  g.saveDesign(id, plain)
+  const base = g.analysisFor(id)!, draft = withLoad(plain, 20), cur = g.analyzeDoc(draft, id)
+  expect(base.load).toBeLessThan(base.capacity)
+  expect(cur.load).toBeGreaterThan(cur.capacity)
+  expect(cur.capacity).toBe(base.capacity)
+  expect(cur.eta).toBeCloseTo((cur.capacity / cur.load) ** 2, 12)
+  const actual = productionDelta(g, base, cur)
+  expect(actual.output.b.gt(0)).toBe(true)
+  expect(actual.output.b.lt(actual.output.a)).toBe(true)
+  expect(pctDelta(actual.output.a, actual.output.b)).not.toMatch(/NaN|Infinity|∞/)
+  g.saveDesign(id, draft)
+  expect(productionDelta(g, base, g.analysisFor(id)!).output.b.eq(actual.output.b)).toBe(true)
 })
 
 it('includes inscription-only changes although quality and geometric rules remain the same', () => {

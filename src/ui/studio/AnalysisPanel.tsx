@@ -45,10 +45,11 @@ function lineValue(l: AnalysisLine, kind: SigilAnalysis['kind']): string {
   return ''
 }
 
-function DeltaRow({ label, before, after, up, pct }: { label: string; before: string; after: string; up: boolean; pct?: string }) {
+function DeltaRow({ label, before, after, up, same = false, pct }: { label: string; before: string; after: string; up: boolean; same?: boolean; pct?: string }) {
+  const color = same ? '' : up ? 'gold' : 'warn'
   return <div className="an-delta-row"><span>{label}</span><span className="an-delta-values mono">
-    <span>{before} → <span className={up ? 'gold' : 'warn'}>{after}</span></span>
-    {pct && <span className={up ? 'gold' : 'warn'}>({pct})</span>}
+    <span>{before} → <span className={color}>{after}</span></span>
+    {pct && <span className={color}>({pct})</span>}
   </span></div>
 }
 
@@ -78,15 +79,15 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
         <span className="eyebrow">{t('studio.delta')}</span>
         <Help title={t('studio.delta')}>{t('studio.delta.help')}</Help>
         <span className="spacer" />
-        {generator && <span className={`mono ${actual.output.b.gte(actual.output.a) ? 'gold' : 'warn'}`}>{t('studio.delta.output')} {pctDelta(actual.output.a, actual.output.b, nf)}</span>}
+        {generator && <span className={`mono ${actual.output.same ? '' : actual.output.b.gte(actual.output.a) ? 'gold' : 'warn'}`}>{t('studio.delta.output')} {pctDelta(actual.output.a, actual.output.b, nf)}</span>}
       </div>
       {actual.kindChanged ? <DeltaRow label={t('studio.delta.kind')} before={t(`studio.kind.${before.kind}`)} after={t(`studio.kind.${production.kind}`)} up={true} />
-        : generator ? <DeltaRow label={t('studio.delta.output')} before={rate(actual.output.a)} after={rate(actual.output.b)} up={actual.output.b.gte(actual.output.a)} />
+        : generator ? <DeltaRow label={t('studio.delta.output')} before={rate(actual.output.a)} after={rate(actual.output.b)} up={actual.output.b.gte(actual.output.a)} same={actual.output.same} />
           : <>
-            <DeltaRow label={t('studio.amp.m')} before={fmtMul(actual.m.a, nf)} after={fmtMul(actual.m.b, nf)} up={actual.m.b.gte(actual.m.a)} pct={pctDelta(actual.m.a, actual.m.b, nf)} />
-            <DeltaRow label={t('studio.amp.T')} before={rate(actual.throughput.a)} after={rate(actual.throughput.b)} up={actual.throughput.b.gte(actual.throughput.a)} pct={pctDelta(actual.throughput.a, actual.throughput.b, nf)} />
+            <DeltaRow label={t('studio.amp.m')} before={fmtMul(actual.m.a, nf)} after={fmtMul(actual.m.b, nf)} up={actual.m.b.gte(actual.m.a)} same={actual.m.same} pct={pctDelta(actual.m.a, actual.m.b, nf)} />
+            <DeltaRow label={t('studio.amp.T')} before={rate(actual.throughput.a)} after={rate(actual.throughput.b)} up={actual.throughput.b.gte(actual.throughput.a)} same={actual.throughput.same} pct={pctDelta(actual.throughput.a, actual.throughput.b, nf)} />
           </>}
-      <DeltaRow label={t('studio.geometry.quality')} before={fmtP(d.pa, nf)} after={fmtP(d.pb, nf)} up={d.pb >= d.pa} pct={pctDelta(d.pa, d.pb, nf)} />
+      <DeltaRow label={t('studio.geometry.quality')} before={fmtP(d.pa, nf)} after={fmtP(d.pb, nf)} up={d.pb >= d.pa} same={d.qualitySame} pct={pctDelta(d.pa, d.pb, nf)} />
       {Math.abs(baseLoad - curLoad) > 1e-9 && <DeltaRow label={t('studio.sub.localLoad')} before={baseLoad.toFixed(2)} after={curLoad.toFixed(2)} up={curLoad <= baseLoad} />}
       {generator && changedElements.length > 1 && <details className="an-delta-elements">
         <summary className="dim">{t('studio.delta.elements')}</summary>
