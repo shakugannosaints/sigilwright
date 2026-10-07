@@ -63,13 +63,16 @@ const DOT = 'M6.7 6A0.7 0.7 0 1 1 5.3 6A0.7 0.7 0 1 1 6.7 6'
 const diamond = (x: number, y: number, s: number, rot: number) =>
   `translate(${x} ${y}) rotate(${rot}) scale(${s})`
 
-export const InscriptionRing = memo(function InscriptionRing({ spec, counted, detail = true, stroke = 1, rite, opacity = 1 }: {
+export const InscriptionRing = memo(function InscriptionRing({ spec, counted, detail = true, stroke = 1, pixelsPerUnit, rite, opacity = 1 }: {
   spec: InscriptionSpec
   /** Glyphs beyond this count are drawn faint (beyond the slots). Defaults to all. */
   counted?: number
   /** Draw glyph art (false: short ticks, for small thumbnails). */
   detail?: boolean
   stroke?: number
+  /** Portable exports convert pixel strokes into local units so enlargement
+   * scales glyphs and strokes together. Live rings retain screen-space strokes. */
+  pixelsPerUnit?: number
   /** Changing this key replays the inscription rite (glyphs light up in writing order). */
   rite?: number
   opacity?: number
@@ -80,6 +83,8 @@ export const InscriptionRing = memo(function InscriptionRing({ spec, counted, de
   const size = spec.size ?? 1
   const h = INS_BAND.h * size
   const s = h / 12
+  const effect = pixelsPerUnit === undefined ? 'non-scaling-stroke' : undefined
+  const thickness = (factor: number, localScale = 1) => stroke * factor / (pixelsPerUnit === undefined ? 1 : pixelsPerUnit * localScale)
   const off = spec.offset ?? 0
   const bands = new Set(places.map(p => p.band))
   let gi = 0
@@ -87,12 +92,12 @@ export const InscriptionRing = memo(function InscriptionRing({ spec, counted, de
   const limit = counted ?? Infinity
   return (
     <g transform="scale(1,-1)" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={opacity} className="ins-ring">
-      {bands.has('outer') && <circle r={INS_BAND.outer + off + h * 0.78} stroke={A.ink} strokeOpacity={0.32} strokeWidth={stroke * 0.8} vectorEffect="non-scaling-stroke" />}
-      {bands.has('inner') && <circle r={INS_BAND.inner + off - h * 0.78} stroke={A.ink} strokeOpacity={0.32} strokeWidth={stroke * 0.8} vectorEffect="non-scaling-stroke" />}
+      {bands.has('outer') && <circle r={INS_BAND.outer + off + h * 0.78} stroke={A.ink} strokeOpacity={0.32} strokeWidth={thickness(0.8)} vectorEffect={effect} />}
+      {bands.has('inner') && <circle r={INS_BAND.inner + off - h * 0.78} stroke={A.ink} strokeOpacity={0.32} strokeWidth={thickness(0.8)} vectorEffect={effect} />}
       {ornaments.map(a => {
         const r = INS_BAND.outer + off
         return <path key={a} d="M6 2.2L9.8 6L6 9.8L2.2 6Z" transform={`${diamond(r * Math.cos(rad(a)), r * Math.sin(rad(a)), s * 0.8, a)} translate(-6 -6)`}
-          stroke={A.ink} strokeOpacity={0.55} strokeWidth={stroke * 0.9} vectorEffect="non-scaling-stroke" />
+          stroke={A.ink} strokeOpacity={0.55} strokeWidth={thickness(0.9, s * 0.8)} vectorEffect={effect} />
       })}
       <g key={rite ?? 0}>
         {places.map((p, i) => {
@@ -104,13 +109,13 @@ export const InscriptionRing = memo(function InscriptionRing({ spec, counted, de
             if (!p.glyph) return null
             const r0 = Math.hypot(p.x, p.y)
             const k0 = (r0 - h * 0.35) / r0, k1 = (r0 + h * 0.35) / r0
-            return <line key={i} x1={p.x * k0} y1={p.y * k0} x2={p.x * k1} y2={p.y * k1} stroke={A.ink} strokeOpacity={op * 0.8} strokeWidth={stroke} vectorEffect="non-scaling-stroke" />
+            return <line key={i} x1={p.x * k0} y1={p.y * k0} x2={p.x * k1} y2={p.y * k1} stroke={A.ink} strokeOpacity={op * 0.8} strokeWidth={thickness(1)} vectorEffect={effect} />
           }
           const d = p.glyph ? R.glyphs.get(p.glyph)?.d : DOT
           if (!d) return null
           return (
             <path key={i} d={d} className={cls} style={style} transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${s}) translate(-6 -6)`}
-              stroke={A.ink} strokeOpacity={p.glyph ? op : op * 0.8} strokeWidth={stroke * 1.05} vectorEffect="non-scaling-stroke" />
+              stroke={A.ink} strokeOpacity={p.glyph ? op : op * 0.8} strokeWidth={thickness(1.05, s)} vectorEffect={effect} />
           )
         })}
       </g>

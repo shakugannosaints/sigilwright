@@ -158,6 +158,7 @@ export function Album() {
               <AlbumArtworkImage doc={opened.doc} version={drawingVersion} name={opened.name} />
             </button>
             <button className="btn sm ghost" onClick={() => setArtwork(opened.id)}>{t('album.snapshot.view')}</button>
+            <button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'share-album', albumId: opened.id })}><Icon name="share" size={14} />{t('album.share')}</button>
             <AlbumSnapshotButton key={opened.id} entry={opened} version={drawingVersion} />
             <div className="al-detail-name serif">{opened.name}</div>
             <div className="an-sub mono">P {fmt(opened.P)} · {t('album.at', { t: fmtDuration(opened.at * 1000) })}</div>

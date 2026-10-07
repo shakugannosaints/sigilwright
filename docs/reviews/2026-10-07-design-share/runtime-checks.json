@@ -1,0 +1,213 @@
+[
+  {
+    "case": "album PNG",
+    "result": {
+      "filename": "Sigilwright-十二光芒.png",
+      "type": "image/png",
+      "bytes": 463282,
+      "width": 2048,
+      "height": 2048
+    }
+  },
+  {
+    "case": "album SVG",
+    "result": {
+      "filename": "Sigilwright-十二光芒.svg",
+      "type": "image/svg+xml;charset=utf-8",
+      "bytes": 16137,
+      "width": 2048,
+      "height": 2048,
+      "xmlValid": true,
+      "images": 0,
+      "paths": 31,
+      "uses": 1,
+      "unresolvedCss": false,
+      "embeddedFonts": 0
+    }
+  },
+  {
+    "case": "album card SVG",
+    "result": {
+      "filename": "Sigilwright-十二光芒-卡片.svg",
+      "type": "image/svg+xml;charset=utf-8",
+      "bytes": 1072881,
+      "width": 1500,
+      "height": 2100,
+      "xmlValid": true,
+      "images": 0,
+      "paths": 36,
+      "uses": 1,
+      "unresolvedCss": false,
+      "embeddedFonts": 2
+    }
+  },
+  {
+    "case": "album-card-png",
+    "filename": "Sigilwright-十二光芒-卡片.png",
+    "type": "image/png",
+    "bytes": 2020116,
+    "width": 1500,
+    "height": 2100
+  },
+  {
+    "case": "album-code",
+    "filename": "Sigilwright-十二光芒.txt",
+    "type": "text/plain;charset=utf-8",
+    "bytes": 842,
+    "designs": 1,
+    "roots": 1,
+    "name": "十二光芒",
+    "rootShapes": 17,
+    "copied": true
+  },
+  {
+    "case": "edited-library-code",
+    "filename": "Sigilwright-十二光芒原稿.txt",
+    "type": "text/plain;charset=utf-8",
+    "bytes": 224,
+    "designs": 1,
+    "roots": 1,
+    "name": "十二光芒原稿",
+    "rootShapes": 1
+  },
+  {
+    "case": "album-after-original-edited",
+    "filename": "Sigilwright-十二光芒.txt",
+    "type": "text/plain;charset=utf-8",
+    "bytes": 842,
+    "designs": 1,
+    "roots": 1,
+    "name": "十二光芒",
+    "rootShapes": 17
+  },
+  {
+    "case": "album-after-original-deleted",
+    "filename": "Sigilwright-十二光芒.txt",
+    "type": "text/plain;charset=utf-8",
+    "bytes": 842,
+    "designs": 1,
+    "roots": 1,
+    "name": "十二光芒",
+    "rootShapes": 17
+  },
+  {
+    "case": "album-sharing-state-after-deletion",
+    "unchanged": true,
+    "writesUnchanged": true
+  },
+  {
+    "case": "nested-art-svg",
+    "filename": "Sigilwright-三重星环.svg",
+    "type": "image/svg+xml;charset=utf-8",
+    "bytes": 14943,
+    "width": 2048,
+    "height": 2048,
+    "xmlValid": true,
+    "images": 0,
+    "paths": 51,
+    "uses": 43,
+    "unresolvedCss": false,
+    "embeddedFonts": 0,
+    "largeViewTransition": true
+  },
+  {
+    "case": "nested-code",
+    "filename": "Sigilwright-三重星环.txt",
+    "type": "text/plain;charset=utf-8",
+    "bytes": 1417,
+    "designs": 4,
+    "roots": 1,
+    "name": "三重星环",
+    "rootShapes": 14
+  },
+  {
+    "case": "nested-art-png",
+    "filename": "Sigilwright-三重星环.png",
+    "type": "image/png",
+    "bytes": 5058553,
+    "width": 2048,
+    "height": 2048
+  },
+  {
+    "case": "image-clipboard",
+    "copied": true
+  },
+  {
+    "case": "nested-share-state",
+    "unchanged": true,
+    "writesUnchanged": true
+  },
+  {
+    "case": "mobile-paper-card-png",
+    "filename": "Sigilwright-十二光芒-卡片.png",
+    "type": "image/png",
+    "bytes": 2093357,
+    "width": 1500,
+    "height": 2100,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "case": "mobile-paper-card-svg",
+    "filename": "Sigilwright-十二光芒-卡片.svg",
+    "type": "image/svg+xml;charset=utf-8",
+    "bytes": 1072863,
+    "width": 1500,
+    "height": 2100,
+    "xmlValid": true,
+    "images": 0,
+    "paths": 36,
+    "uses": 1,
+    "unresolvedCss": false,
+    "embeddedFonts": 2
+  },
+  {
+    "case": "fallback-transparent-png",
+    "filename": "Sigilwright-十二光芒原稿.png",
+    "type": "image/png",
+    "bytes": 450965,
+    "width": 2048,
+    "height": 2048
+  },
+  {
+    "case": "fallback-frost-card-png",
+    "filename": "Sigilwright-霜夜星芒-卡片.png",
+    "type": "image/png",
+    "bytes": 2230811,
+    "width": 1500,
+    "height": 2100
+  },
+  {
+    "case": "fallback-state",
+    "unchanged": true,
+    "writesUnchanged": true
+  },
+  {
+    "case": "card-svg-scaling-inscription",
+    "filename": "Sigilwright-十二光芒-卡片.svg",
+    "type": "image/svg+xml;charset=utf-8",
+    "bytes": 1072393,
+    "width": 1500,
+    "height": 2100,
+    "xmlValid": true,
+    "images": 0,
+    "paths": 36,
+    "uses": 1,
+    "unresolvedCss": false,
+    "embeddedFonts": 2,
+    "nonScalingStrokes": 0
+  },
+  {
+    "case": "svg-final-visual-check",
+    "checked": true,
+    "inscriptionMatchesPng": true
+  },
+  {
+    "case": "final-share-state",
+    "unchanged": true,
+    "writesUnchanged": true
+  }
+]

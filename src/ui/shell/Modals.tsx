@@ -22,9 +22,10 @@ import { useCurveScores } from '../stars/useCurveScores'
 import { defaultResourceOrder, resourceOrder } from './resourceOrder'
 import { downloadText } from '../kit/download'
 import { importDesignInBackground, type ImportProgress } from '../studio/designImport'
+import { DesignShare } from '../share/DesignShare'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-function Shell({ title, children, onClose, wide, acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; acknowledgeOnly?: boolean }) {
+function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
   closeRef.current = onClose
@@ -52,7 +53,7 @@ function Shell({ title, children, onClose, wide, acknowledgeOnly = false }: { ti
   }
   return (
     <div className="modal-back" onPointerDown={e => { if (!acknowledgeOnly && e.target === e.currentTarget) onClose() }} onKeyDown={onKey}>
-      <div ref={box} tabIndex={-1} className={`modal panel ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
+      <div ref={box} tabIndex={-1} className={`modal panel ${wide ? 'wide' : ''} ${className}`} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
         <div className="modal-head">
           <span className="serif modal-title">{title}</span>
           <span className="spacer" />
@@ -527,7 +528,8 @@ export function Modals() {
   if (m.kind === 'save-slots') return <Shell title={t('settings.slots.title')} onClose={close} wide><SaveSlotsPanel /></Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
-  if (m.kind === 'share') return <ShareModal designId={m.designId} onClose={close} />
+  if (m.kind === 'share') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.designId} target={{ designId: m.designId }} /></Shell>
+  if (m.kind === 'share-album') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.albumId} target={{ albumId: m.albumId }} /></Shell>
   if (m.kind === 'share-folder') return <ShareModal folderId={m.folderId} onClose={close} />
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />

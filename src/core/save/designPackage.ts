@@ -1,5 +1,5 @@
 import { R } from '../registry'
-import type { Design, GameState } from '../economy/types'
+import type { Design } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { cleanInscription, importDesign, pack, unpack } from './save'
 
@@ -42,7 +42,7 @@ function collect(roots: string[], library: Record<string, Pick<Design, 'name' | 
   return order
 }
 
-export function buildDesignPackage(state: Pick<GameState, 'designs'>, roots: string[], name: string, kind: DesignPackage['kind']): DesignPackage {
+export function buildDesignPackage(state: { designs: Record<string, Pick<Design, 'name' | 'doc'>> }, roots: string[], name: string, kind: DesignPackage['kind']): DesignPackage {
   roots = [...new Set(roots)]
   const order = collect(roots, state.designs)
   const ids = new Map(order.map((id, i) => [id, i + 1]))

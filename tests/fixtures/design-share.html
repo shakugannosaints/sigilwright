@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>法阵分享与卡片验收</title></head>
+<body><div id="root"></div>
+<script>
+const storage = new Map(); let writes = 0;
+document.documentElement.dataset.memoryWrites = '0';
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => storage.get(key) ?? null,
+  setItem: (key, value) => { storage.set(key, value); document.documentElement.dataset.memoryWrites = String(++writes); },
+  removeItem: key => storage.delete(key),
+} });
+if (new URLSearchParams(location.search).has('fallback-bitmap')) Object.defineProperty(window, 'OffscreenCanvas', { value: undefined, configurable: true });
+</script><script type="module" src="./design-share.tsx"></script></body></html>
