@@ -27,7 +27,7 @@ import { t } from '../../i18n'
 import { game } from '../runtime'
 import { guideFact } from '../guide/facts'
 import { editingText } from './actions'
-import { combineSelection, selectionMode, type SelectionMode } from './selection'
+import { combineSelection, nearestHandle, selectionMode, type SelectionMode } from './selection'
 import { RotationControls } from './RotationControls'
 
 type Gesture =
@@ -346,15 +346,14 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       }
     }
     // Handles first
-    for (const h of mode === 'replace' ? handlesFor() : []) {
-      if (dist(w, h.p) <= px(HANDLE_PX * tk.current)) {
-        st.snapshot()
-        const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
-        const tangent = radialFor(h.shape.prim)
-        const radial = h.kind !== 'move' && geom.center && tangent !== undefined ? { center: geom.center, tangent } : undefined
-        const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p, radial, idx: buildSnapIndex(doc, new Set([h.shape.id]), geoms) }
-        g.current = ng; setGesture(ng); return
-      }
+    const h = mode === 'replace' ? nearestHandle(handlesFor(), w, px(HANDLE_PX * tk.current)) : undefined
+    if (h) {
+      st.snapshot()
+      const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
+      const tangent = radialFor(h.shape.prim)
+      const radial = h.kind !== 'move' && geom.center && tangent !== undefined ? { center: geom.center, tangent } : undefined
+      const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p, radial, idx: buildSnapIndex(doc, new Set([h.shape.id]), geoms) }
+      g.current = ng; setGesture(ng); return
     }
     let hit = hitShape(w)
     // Clicking the same spot again steps through overlapping shapes.

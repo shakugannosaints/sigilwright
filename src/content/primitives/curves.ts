@@ -1,5 +1,5 @@
 import { definePrimitive } from '../../core/registry'
-import { TAU, add, angleNear, angleOf, dist, len, lerp, modAngle, near, nearV, norm, polar, scale, sub, type V2 } from '../../core/math/vec'
+import { TAU, add, angleNear, angleOf, dist, len, lerp, modAngle, near, nearV, polar, scale, sub, type V2 } from '../../core/math/vec'
 import type { Curve, Params, ShapeGeom, Xf } from '../../core/sigil/types'
 import { center, centeredDrag, centeredHandles, transformCentered } from './shapes'
 
@@ -29,35 +29,47 @@ const flips = (xf: Xf): boolean => modAngle(xf.angle(0.3) - xf.angle(0)) > Math.
 
 // ---------------------------------------------------------------- arc
 
-/** Minimum sagitta: flatter arcs are drawn as segments instead. */
-const MIN_H = 0.004
+/** Only numerical degeneracy, relative to the chord; never a drawing-size limit. */
+const FLAT_RATIO = 1e-12
 
 /** Circle through the arc: chord p0 → p1 with signed sagitta h (positive bulges to the left of the chord). */
 export function arcInfo(p: Params) {
   const a = { x: p.x1, y: p.y1 }
   const b = { x: p.x2, y: p.y2 }
-  const L = Math.max(dist(a, b), 1e-6)
-  const h = Math.abs(p.h) < MIN_H ? (p.h < 0 ? -MIN_H : MIN_H) : p.h
-  const u = scale(sub(b, a), 1 / L)
+  const L = dist(a, b), h = p.h
+  const u = L > 0 ? scale(sub(b, a), 1 / L) : { x: 1, y: 0 }
   const n = { x: -u.y, y: u.x }
   const m = lerp(a, b, 0.5)
   const half = L / 2
-  const r = (half * half + h * h) / (2 * Math.abs(h))
-  const c = add(m, scale(n, h - Math.sign(h) * r))
   const bulge = add(m, scale(n, h))
-  const a0 = angleOf(sub(a, c))
-  const a1 = angleOf(sub(b, c))
-  const ab = angleOf(sub(bulge, c))
-  const ccwSweep = modAngle(a1 - a0)
-  const ccw = modAngle(ab - a0) < ccwSweep
-  const sweep = ccw ? ccwSweep : ccwSweep - TAU
+  if (L === 0 || Math.abs(h) <= L * FLAT_RATIO) {
+    return { a, b, c: m, r: half, h, bulge, sweep: 0, path: [a, b], t0: u, t1: u, mid: m, normal: n, flat: true }
+  }
+  const absH = Math.abs(h)
+  const radius = (half * half + h * h) / (2 * absH)
+  const r = radius > 0 && Number.isFinite(radius) ? radius : (half * (half / absH) + absH) / 2
+  const k = h - Math.sign(h) * r
+  const c = add(m, scale(n, k))
+  // Preserve ordinary arcs' existing sweep/load arithmetic. Nearly straight
+  // or full-circle arcs need the sagitta formula as their circle angles cancel.
+  const ccwSweep = modAngle(angleOf(sub(b, c)) - angleOf(sub(a, c)))
+  const sweep = absH < L * 1e-6 || L < absH * 1e-6
+    ? -4 * Math.atan2(h, half) : h < 0 ? ccwSweep : ccwSweep - TAU
   const steps = Math.max(8, Math.ceil(Math.abs(sweep) / (Math.PI / 36)))
   const path: V2[] = []
-  for (let i = 0; i <= steps; i++) path.push(add(c, polar(r, a0 + (sweep * i) / steps)))
+  // Work from the chord, avoiding cancellation between a far-away centre and
+  // a huge radius on shallow arcs. 1-cos(theta) = 2*sin(theta/2)^2.
+  for (let i = 0; i <= steps; i++) {
+    const theta = (sweep * i) / steps, sin = Math.sin(theta)
+    const x = -half * Math.cos(theta) + k * sin
+    const y = 2 * k * Math.sin(theta / 2) ** 2 - half * sin
+    path.push(add(m, add(scale(u, x), scale(n, y))))
+  }
   path[0] = a
   path[steps] = b
-  const tan = (ang: number): V2 => (ccw ? { x: -Math.sin(ang), y: Math.cos(ang) } : { x: Math.sin(ang), y: -Math.cos(ang) })
-  return { a, b, c, r, h, bulge, sweep, path, t0: tan(a0), t1: tan(a1), mid: m }
+  const travel = Math.sign(sweep)
+  const tangent = (x: number) => add(scale(u, travel * k / r), scale(n, travel * x / r))
+  return { a, b, c, r, h, bulge, sweep, path, t0: tangent(-half), t1: tangent(half), mid: m, normal: n, flat: false }
 }
 
 export const arc = definePrimitive({
@@ -81,9 +93,10 @@ export const arc = definePrimitive({
     const A = arcInfo(p)
     return {
       family: 'arc', curves: polyline(A.path), vertices: [A.a, A.b], anchorPoints: [A.a, A.b],
-      size: Math.min(A.r, dist(A.a, A.b)), extent: Math.max(...A.path.map(len)),
-      snaps: [{ p: A.a, kind: 'vertex' }, { p: A.b, kind: 'vertex' }, { p: A.bulge, kind: 'mid' }, { p: A.c, kind: 'center' }],
-      arc: { c: A.c, r: A.r, p0: A.a, p1: A.b, t0: A.t0, t1: A.t1, path: A.path },
+      size: A.flat ? dist(A.a, A.b) : Math.min(A.r, dist(A.a, A.b)), extent: Math.max(...A.path.map(len)),
+      snaps: [{ p: A.a, kind: 'vertex' }, { p: A.b, kind: 'vertex' }, { p: A.bulge, kind: 'mid' },
+        ...(!A.flat ? [{ p: A.c, kind: 'center' as const }] : [])],
+      arc: A.flat ? undefined : { c: A.c, r: A.r, p0: A.a, p1: A.b, t0: A.t0, t1: A.t1, path: A.path },
     }
   },
   load: p => 0.25 + 0.75 * Math.min(1, Math.abs(arcInfo(p).sweep) / TAU),
@@ -112,10 +125,8 @@ export const arc = definePrimitive({
     if (h === 'b') return { ...p, x2: to.x, y2: to.y }
     if (h === 'bulge') {
       const A = arcInfo(from.p)
-      const u = norm(sub(A.b, A.a))
-      const n = { x: -u.y, y: u.x }
-      const s = (to.x - A.mid.x) * n.x + (to.y - A.mid.y) * n.y
-      return { ...p, h: Math.abs(s) < MIN_H ? MIN_H : s }
+      const s = (to.x - A.mid.x) * A.normal.x + (to.y - A.mid.y) * A.normal.y
+      return { ...p, h: s }
     }
     const d = sub(to, from.at)
     return { ...p, x1: from.p.x1 + d.x, y1: from.p.y1 + d.y, x2: from.p.x2 + d.x, y2: from.p.y2 + d.y }
