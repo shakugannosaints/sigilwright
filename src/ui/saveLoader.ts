@@ -3,13 +3,16 @@ import { Game } from '../core/economy/game'
 import { deserialize, unpack } from '../core/save/save'
 import { saveHeader } from '../core/save/slots'
 import { validateSynchronousMigration } from '../core/save/validate'
+import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from '../core/save/limits'
+import type { SavePatch } from '../core/save/parts'
 import { t } from '../i18n'
 
 export const SAVE_LOAD_TIMEOUT_MS = 10_000
 
 /** The synchronous compatibility path is bounded even when Worker construction is denied. */
 export function readSaveSynchronously(raw: string): GameState {
-  if (raw.trim().startsWith('SW1.')) raw = unpack('SW1.', raw)
+  checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
+  if (raw.trim().startsWith('SW1.')) raw = unpack('SW1.', raw,SYNCHRONOUS_SAVE_LIMIT)
   validateSynchronousMigration(JSON.parse(raw))
   saveHeader(raw)
   return new Game(deserialize(raw)).state
@@ -18,7 +21,13 @@ export function readSaveSynchronously(raw: string): GameState {
 /** Owns migration workers independently from database writes; a stuck job is never retried on the UI thread. */
 export function createSaveLoader() {
   let worker: Worker | undefined, sequence = 0, stopped = false, unavailable = false
-  const jobs = new Map<number, { raw: string; resolve: (state: GameState) => void; reject: (error: unknown) => void; timer: ReturnType<typeof setTimeout> }>()
+  type Kind='save'|'journal'
+  const compatibilityRead=(raw:string,kind:Kind):GameState|SavePatch=>{
+    if(kind==='save')return readSaveSynchronously(raw)
+    checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
+    return JSON.parse(raw.startsWith('SWJ1.')?unpack('SWJ1.',raw,SYNCHRONOUS_SAVE_LIMIT):raw) as SavePatch
+  }
+  const jobs = new Map<number, { raw: string; kind:Kind; resolve: (state: GameState|SavePatch) => void; reject: (error: unknown) => void; timer: ReturnType<typeof setTimeout> }>()
   // Initialization checks the same image several times before clearing recovery bytes.
   const cache = new Map<string, string>()
   const fail = (error: Error, compatibility = false) => {
@@ -26,24 +35,27 @@ export function createSaveLoader() {
     for (const job of jobs.values()) {
       clearTimeout(job.timer)
       if (compatibility) {
-        try { job.resolve(readSaveSynchronously(job.raw)) } catch (cause) { job.reject(cause) }
+        try { job.resolve(compatibilityRead(job.raw,job.kind)) } catch (cause) { job.reject(cause) }
       } else job.reject(error)
     }
     jobs.clear()
   }
-  const read = async (raw: string): Promise<GameState> => {
+  const task = async (raw: string,kind:Kind): Promise<GameState|SavePatch> => {
+    checkSaveText(raw)
     if (stopped) throw new Error(t('save.load.cancelled'))
-    const cached = cache.get(raw)
+    const cached = kind==='save'?cache.get(raw):undefined
     if (cached !== undefined) return deserialize(cached)
-    if (typeof Worker === 'undefined' || unavailable) return readSaveSynchronously(raw)
+    if (typeof Worker === 'undefined' || unavailable) return compatibilityRead(raw,kind)
     if (!worker) {
       try { worker = new Worker(new URL('./saveLoad.worker.ts', import.meta.url), { type: 'module' }) }
-      catch { unavailable = true; return readSaveSynchronously(raw) }
-      worker.onmessage = ({ data }: MessageEvent<{ id: number; raw?: string; error?: string }>) => {
+      catch { unavailable = true; return compatibilityRead(raw,kind) }
+      worker.onmessage = ({ data }: MessageEvent<{ id: number; raw?: string; patch?:SavePatch; error?: string }>) => {
         const job = jobs.get(data.id)
         if (!job) return
         clearTimeout(job.timer); jobs.delete(data.id)
-        if (data.error || typeof data.raw !== 'string') { job.reject(new Error(data.error ?? 'bad save worker response')); return }
+        if(data.error) {job.reject(new Error(data.error));return}
+        if(job.kind==='journal') {if(data.patch&&typeof data.patch==='object')job.resolve(data.patch);else job.reject(new Error('bad journal worker response'));return}
+        if (typeof data.raw !== 'string') { job.reject(new Error('bad save worker response')); return }
         try {
           const state = deserialize(data.raw)
           cache.set(job.raw, data.raw)
@@ -52,15 +64,17 @@ export function createSaveLoader() {
         } catch (error) { job.reject(error) }
       }
       worker.onerror = () => { unavailable = true; fail(new Error('save loading worker failed'), true) }
+      worker.onmessageerror = () => fail(new Error('save loading worker failed'))
     }
-    return new Promise<GameState>((resolve, reject) => {
+    return new Promise<GameState|SavePatch>((resolve, reject) => {
       const id = ++sequence, timer = setTimeout(() => fail(new Error(t('save.load.timeout'))), SAVE_LOAD_TIMEOUT_MS)
-      jobs.set(id, { raw, resolve, reject, timer })
-      try { worker!.postMessage({ id, raw }) }
+      jobs.set(id, { raw, kind, resolve, reject, timer })
+      try { worker!.postMessage({ id, raw, kind }) }
       catch { unavailable = true; fail(new Error('save loading worker failed'), true) }
     })
   }
-  return { read, cancel() { fail(new Error(t('save.load.cancelled'))) }, dispose() { stopped = true; cache.clear(); fail(new Error(t('save.load.cancelled'))) } }
+  return { read:async(raw:string)=>await task(raw,'save') as GameState, journal:async(raw:string)=>await task(raw,'journal') as SavePatch,
+    cancel() { fail(new Error(t('save.load.cancelled'))) }, dispose() { stopped = true; cache.clear(); fail(new Error(t('save.load.cancelled'))) } }
 }
 
 /** Short sessions also protect later slot switches and recovery imports. */

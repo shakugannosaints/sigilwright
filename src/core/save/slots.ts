@@ -76,6 +76,7 @@ export class SaveSlots {
         const raw = this.read(id)
         if (raw === null) return info
         info.exists = true
+        if(raw.length>1_000_000)throw new Error('save metadata requires background loading')
         const j = saveHeader(raw)
         const life = j.life as { playTime?: number }
         info.ward = Math.max(1, Number(j.ward) || 1)

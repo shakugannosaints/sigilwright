@@ -5,7 +5,7 @@ import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
 import { useEffect } from 'react'
 import { useUI } from './store'
-import { applyOffline, initializeSaves, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
+import { initializeSaves, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
@@ -49,17 +49,12 @@ function useShellEffects() {
     const canvas = document.getElementById('game') as HTMLCanvasElement | null
     if (canvas && !bg) bg = createBackground(canvas)
     startLoop()
-    // Offline progress on boot.
-    let mounted = true
-    void initializeSaves().then(() => {
-      if (!mounted) return
-      const r = applyOffline()
-      if (r && Object.keys(r.gains).length) showReport(r)
-    })
+    // Initialization includes background settlement; it publishes the completed report once.
     const offR = onOfflineReport(showReport)
+    void initializeSaves()
     const offSave=onSaveFailure(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))
     const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null); useTipStore.getState().clear() })
-    return () => { mounted = false; offR(); offReplace(); offSave() }
+    return () => { offR(); offReplace(); offSave() }
   }, [])
 
   useEffect(() => {
@@ -121,7 +116,7 @@ export function App() {
         </DisplayActivity>
       </main>
       {mobile && view !== 'title' && <BottomNav />}
-      <Guide key={`guide-${gameNonce}`} />
+      {view !== 'title' && <Guide key={`guide-${gameNonce}`} />}
       <PinPill />
       <Toasts />
       <WardRite key={`ward-${gameNonce}`} />

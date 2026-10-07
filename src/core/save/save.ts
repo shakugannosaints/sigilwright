@@ -1,5 +1,6 @@
 import Decimal from 'break_eternity.js'
-import { strFromU8, strToU8, unzlibSync, zlibSync } from 'fflate'
+import { strFromU8, strToU8, zlibSync } from 'fflate'
+import { checkSaveText, decodeSaveBytes, SAVE_TEXT_LIMIT } from './limits'
 import { R } from '../registry'
 import { SCHEMA, ECONOMY_VERSION, initialRuleStates, newState } from '../economy/state'
 import type { GameState, StudioDraft } from '../economy/types'
@@ -13,7 +14,7 @@ import { cleanSupplyPlans } from '../economy/supply'
 import type { SpeedrunState } from '../economy/speedrun'
 import { normalizeMergerInputs } from '../graph/routing'
 import { modValue } from '../stats/stats'
-import { validateSaveData } from './validate'
+import { validateSaveData, validateShapeParameters } from './validate'
 
 type Json = Record<string, unknown>
 
@@ -287,6 +288,7 @@ const migrations: Record<number, (j: Json) => Json> = {
 }
 
 export function deserialize(text: string): GameState {
+  checkSaveText(text)
   let j = JSON.parse(text) as Json
   validateSaveData(j)
   let v = Number(j.schema ?? 1)
@@ -438,6 +440,8 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   if (typeof draft.name !== 'string' || !doc || !Array.isArray(doc.shapes) || !Number.isInteger(doc.nextSeq) || doc.nextSeq < 1) return undefined
   if (doc.shapes.some(s => !s || typeof s.id !== 'string' || typeof s.prim !== 'string' || !Number.isInteger(s.seq) || s.seq < 1 || !params(s.p) ||
     (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' || !params(s.bind.args))))) return undefined
+  try { for (const s of doc.shapes) { if (!R.primitives.has(s.prim)) return undefined; validateShapeParameters(s.prim, s.p, 'draft') } }
+  catch { return undefined }
   cleanShapeNames(doc)
   return {
     name: draft.name, doc: { ...doc, ins: cleanInscription(doc.ins) },
@@ -468,10 +472,11 @@ const b64decode = (s: string): Uint8Array => {
 }
 
 export const pack = (prefix: string, text: string) => `${prefix}${b64encode(zlibSync(strToU8(text), { level: 9 }))}`
-export const unpack = (prefix: string, code: string): string => {
+export const unpack = (prefix: string, code: string, limit = SAVE_TEXT_LIMIT): string => {
+  checkSaveText(code, limit)
   const c = code.trim()
   if (!c.startsWith(prefix)) throw new Error('prefix')
-  return strFromU8(unzlibSync(b64decode(c.slice(prefix.length))))
+  return strFromU8(decodeSaveBytes(b64decode(c.slice(prefix.length)), limit))
 }
 
 export const exportSave = (s: GameState) => pack('SW1.', serialize(s))

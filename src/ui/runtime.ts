@@ -14,6 +14,7 @@ import { BACKEND_KEY, journalKey } from '../core/save/parts'
 import { SAVE_SLOT_IDS } from '../core/save/slots'
 import { directSaveTransport, saveTransport } from './saveTransport'
 import { createSaveLoader, readSaveInBackground, readSaveSynchronously } from './saveLoader'
+import { adoptSimulation, emitSimulationEvents, createSaveSimulation, type SimulationReply } from './saveSimulation'
 
 const slots = new SaveSlots({
   getItem: key => localStorage.getItem(key),
@@ -27,7 +28,7 @@ let saveMaintenance = false
 let saveStorageBlocked = false
 let saveLoading = false
 export const saveIsBusy = () => saveTransition || saveMaintenance || saveLoading
-export interface SaveStatus { phase:'loading'|'saving'|'journal'|'saved'|'error'|'blocked'; lastSaved:number; detail?:string }
+export interface SaveStatus { phase:'loading'|'preparing'|'saving'|'journal'|'saved'|'error'|'blocked'; lastSaved:number; detail?:string }
 const statuses=new Map<SaveSlotId,SaveStatus>()
 const statusListeners=new Set<()=>void>()
 const emptyStatus:SaveStatus={phase:'saved',lastSaved:0}
@@ -37,7 +38,7 @@ function setSaveStatus(id:SaveSlotId,status:SaveStatus):void {statuses.set(id,st
 const pendingGames=new Map<SaveSlotId,Game>()
 function saveUpdated(update:SaveUpdate):void {
   const lastSaved=Math.max(statuses.get(update.slot)?.lastSaved??0,update.lastSaved??0)
-  setSaveStatus(update.slot,{phase:update.phase,lastSaved})
+  setSaveStatus(update.slot,{phase:update.slot===slots.active&&saveLoading?saveStatus().phase:update.phase,lastSaved})
   if(update.lastSaved && pendingGames.get(update.slot)===game && slots.active===update.slot)game.state.lastSeen=Math.max(game.state.lastSeen,update.lastSaved)
 }
 const saveFailures = new Set<() => void>()
@@ -61,7 +62,6 @@ if (problems.length) console.warn('[registry]', problems)
 
 // Importing the app must never migrate a legacy save before its recovery UI exists.
 export let game = new Game()
-if (typeof Worker !== 'undefined') curveScoresFor(game).watch()
 setDesignLookup(id => game.state.designs[id]?.doc, () => game.designsKey())
 export const activeSaveSlot = () => slots.active
 export const saveSlotName = (id = slots.active) => slots.name(id)
@@ -72,7 +72,7 @@ export const hasSave = () => { try { return backgroundSaves ? backgroundSaves.ha
 /** A waiting, empty first slot may be initialized even if its idle title screen was autosaved. */
 export function canCreateActiveSave(): boolean {
   const s = game.state
-  return !loadBlocked && !s.flags.started && !s.speedrun && s.ward === 1 && !s.designOrder.length && !s.studioDraft?.doc.shapes.length &&
+  return !loadBlocked && !saveLoading && !s.flags.started && !s.speedrun && s.ward === 1 && !s.designOrder.length && !s.studioDraft?.doc.shapes.length &&
     !s.research.length && !s.techniques.length && !s.stars.length && !Object.keys(s.named).length && !Object.keys(s.upgrades).length &&
     !s.guide.done.length && !s.life.shapesPlaced && !s.life.reforges && !s.life.ascensions && !s.life.unities &&
     Object.values(s.res).every(v => v.eq(0)) && s.blueprint.nodes.length === 1 && s.blueprint.nodes[0].type === 'condenser' && !s.blueprint.links.length &&
@@ -93,7 +93,9 @@ export function saveNow(): boolean {
   if(saveTransition)return false
   if (wiping || loadBlocked || saveStorageBlocked || saveLoading) return false
   try {
-    const now = Date.now()
+    // A worker snapshot only contains progress through its completed interval.
+    // Never timestamp a pending calculation as already settled (including beforeunload).
+    const now = titleActive && simulation ? Math.min(Date.now(), simulationAt || game.state.lastSeen) : Date.now()
     const state={...game.state,lastSeen:now}
     if(backgroundSaves) {
       pendingGames.set(slots.active,game)
@@ -110,11 +112,19 @@ export function saveNow(): boolean {
 /** Finish migration/recovery before adopting a save or simulating offline progress. */
 let saveInitialization:Promise<void>|undefined
 let loadingSession:ReturnType<typeof createSaveLoader>|undefined
-export function cancelSaveLoading():void { if(saveLoading)loadingSession?.cancel() }
+let loadingCancelled=false
+export function cancelSaveLoading():void {
+  if(!saveLoading&&!saveTransition&&!simulationWork)return
+  loadingCancelled=true
+  loadingSession?.dispose()
+  simulation?.dispose()
+}
+const checkLoadingCancelled=()=>{if(loadingCancelled)throw new Error('save loading cancelled')}
 export const initializeSaves = () => saveInitialization ??= initializeSavesOnce()
 async function initializeSavesOnce(): Promise<void> {
   if(backgroundSaves)return
   saveLoading=true
+  loadingCancelled=false
   const loader=createSaveLoader()
   loadingSession=loader
   setSaveStatus(slots.active,{phase:'loading',lastSaved:saveStatus().lastSaved})
@@ -124,30 +134,40 @@ async function initializeSavesOnce(): Promise<void> {
     try {
       if(protectedData()) {loadBlocked=true;saveStorageBlocked=true;throw new Error('save database unavailable')}
       const raw=slots.read()
-      installGame(raw===null?new Game():new Game(await loader.read(raw)))
+      const next=raw===null?new Game():new Game(await loader.read(raw))
+      checkLoadingCancelled()
+      const prepared=await prepareGame(next,true)
+      checkLoadingCancelled()
+      installGame(next,true)
+      deliverPreparedReport(prepared)
       setSaveStatus(slots.active,{phase:'saved',lastSaved:raw===null?0:game.state.lastSeen})
-    } catch(error) {loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})}
-    finally {saveLoading=false;loader.dispose();loadingSession=undefined;slotsChanged()}
+    } catch(error) {stopTitleSimulation();loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})}
+    finally {saveLoading=false;loader.dispose();loadingSession=undefined;slotsChanged();if(!loadBlocked&&preparedReport)saveNow()}
     return
   }
   let service:BackgroundSaves|undefined
   try {
     if(typeof Worker!=='undefined') {
-      service=new BackgroundSaves(storage,saveTransport(),saveFailed,saveUpdated,loader.read)
-      try {await service.initialize()} catch {service.dispose();service=undefined}
+      service=new BackgroundSaves(storage,saveTransport(),saveFailed,saveUpdated,loader.read,loader.journal)
+      try {await service.initialize()} catch {service.dispose();service=undefined;checkLoadingCancelled()}
     }
-    if(!service) {service=new BackgroundSaves(storage,directSaveTransport(),saveFailed,saveUpdated,loader.read);await service.initialize()}
+    if(!service) {service=new BackgroundSaves(storage,directSaveTransport(),saveFailed,saveUpdated,loader.read,loader.journal);await service.initialize()}
+    checkLoadingCancelled()
     backgroundSaves=service
     saveStorageBlocked=false
     try {
       const info=service.infos(id=>slots.name(id)).find(info=>info.id===slots.active)
       if(info?.damaged)throw new Error(info.damage??'unreadable save')
       const raw=service.read(slots.active)
-      if(raw!==null) installGame(new Game(await loader.read(raw)))
-      else installGame(new Game())
+      const next=raw!==null?new Game(await loader.read(raw)):new Game()
+      checkLoadingCancelled()
+      const prepared=await prepareGame(next,true)
+      checkLoadingCancelled()
+      installGame(next,true)
       service.prime(slots.active,game.state)
-      if(saveStatus().phase==='loading')setSaveStatus(slots.active,{phase:'saved',lastSaved:raw===null?0:game.state.lastSeen})
-    } catch(error) {loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})}
+      deliverPreparedReport(prepared)
+      if(['loading','preparing'].includes(saveStatus().phase))setSaveStatus(slots.active,{phase:'saved',lastSaved:raw===null?0:game.state.lastSeen})
+    } catch(error) {stopTitleSimulation();loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})}
   } catch(error) {
     service?.dispose()
     // A failed database read must never be interpreted as an empty database.
@@ -155,7 +175,7 @@ async function initializeSavesOnce(): Promise<void> {
     backgroundSaves=undefined
     saveFailed(error)
     setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})
-  } finally {saveLoading=false;loader.dispose();loadingSession=undefined;slotsChanged()}
+  } finally {saveLoading=false;loader.dispose();loadingSession=undefined;slotsChanged();if(!loadBlocked&&preparedReport)saveNow()}
 }
 export const flushSaves = async () => {if(backgroundSaves)await backgroundSaves.flush();else if(!saveNow())throw new Error('save failed')}
 
@@ -164,10 +184,6 @@ async function reconnectSaves():Promise<boolean> {
   if(backgroundSaves&&!loadBlocked)return true
   backgroundSaves?.dispose();backgroundSaves=undefined;saveInitialization=undefined
   await initializeSaves()
-  if(canPlaySave()) {
-    const report=applyOffline()
-    if(report&&Object.keys(report.gains).length)reportListeners.forEach(fn=>fn(report))
-  }
   return !!backgroundSaves
 }
 
@@ -209,10 +225,11 @@ export function exportSlotSave(id:SaveSlotId):string {
 const replaceListeners = new Set<Listener>()
 export const onGameReplaced = (fn: Listener) => { replaceListeners.add(fn); return () => replaceListeners.delete(fn) }
 
-function installGame(next: Game): void {
+function installGame(next: Game, prepared=false): void {
+  if(!prepared)stopTitleSimulation()
   curveScoresFor(game).dispose()
   game = next
-  if (typeof Worker !== 'undefined') curveScoresFor(game).watch()
+  if (!titleActive && typeof Worker !== 'undefined') curveScoresFor(game).watch()
   loadBlocked = false
   pendingGames.delete(slots.active)
   if(!statuses.has(slots.active))setSaveStatus(slots.active,{phase:'saved',lastSaved:next.state.lastSeen})
@@ -225,7 +242,7 @@ function installGame(next: Game): void {
 
 /** Import replaces only the active slot, after the new save has been written successfully. */
 export function replaceGame(next: Game): boolean {
-  if(saveIsBusy()||saveStorageBlocked)return false
+  if(saveIsBusy()||saveStorageBlocked||simulationWork)return false
   const now = Date.now()
   try {
     const state={...next.state,lastSeen:now}
@@ -242,15 +259,20 @@ export function replaceGame(next: Game): boolean {
 export async function replaceGamePersisted(next:Game):Promise<boolean> {
   if(saveIsBusy())return false
   if(saveStorageBlocked)await reconnectSaves()
-  if(!backgroundSaves)return replaceGame(next)
+  if(simulation&&!await settleTitleSimulation(false))return false
   if(saveTransition)return false
   saveTransition=true
   slotsChanged()
   try {
     const now=Date.now()
-    await backgroundSaves.replace(slots.active,{...next.state,lastSeen:now})
-    next.state.lastSeen=now;installGame(next);return true
-  } catch(error) {saveFailed(error);return false} finally {saveTransition=false;slotsChanged()}
+    next.state.lastSeen=now
+    loadingCancelled=false
+    const prepared=await prepareGame(next,false)
+    checkLoadingCancelled()
+    if(backgroundSaves)await backgroundSaves.replace(slots.active,next.state)
+    else {slots.write(serialize(next.state));setSaveStatus(slots.active,{phase:'saved',lastSaved:now})}
+    installGame(next,true);deliverPreparedReport(prepared);return true
+  } catch(error) {stopTitleSimulation();saveFailed(error);return false} finally {saveTransition=false;slotsChanged()}
 }
 
 /** File recovery can target a damaged inactive slot without replacing the healthy active game. */
@@ -271,7 +293,7 @@ export async function replaceSaveSlotPersisted(id:SaveSlotId,next:Game):Promise<
 export type SlotResult = { ok: true } | { ok: false; reason: 'storage' | 'unreadable' | 'occupied' }
 export const createSaveSlot = (id: SaveSlotId, mode: SaveMode): SlotResult => switchSaveSlot(id, mode)
 export function switchSaveSlot(id: SaveSlotId, newMode?: SaveMode): SlotResult {
-  if(saveIsBusy()||saveStorageBlocked)return {ok:false,reason:'storage'}
+  if(saveIsBusy()||saveStorageBlocked||simulationWork)return {ok:false,reason:'storage'}
   if (!isSaveSlotId(id)) return { ok: false, reason: 'unreadable' }
   if (id === slots.active && newMode === undefined) return loadBlocked ? { ok: false, reason: 'unreadable' } : { ok: true }
   let next: Game, raw: string | null
@@ -306,7 +328,11 @@ export function switchSaveSlot(id: SaveSlotId, newMode?: SaveMode): SlotResult {
 export async function switchSaveSlotPersisted(id:SaveSlotId,newMode?:SaveMode):Promise<SlotResult> {
   if(saveIsBusy())return {ok:false,reason:'storage'}
   if(saveStorageBlocked&&!await reconnectSaves())return {ok:false,reason:'storage'}
-  if(!backgroundSaves)return switchSaveSlot(id,newMode)
+  if(simulation) {
+    saveTransition=true;slotsChanged()
+    try {if(!await settleTitleSimulation(false))return {ok:false,reason:'unreadable'}}
+    finally {saveTransition=false;slotsChanged()}
+  }
   if(!isSaveSlotId(id))return {ok:false,reason:'unreadable'}
   if(id===slots.active&&newMode===undefined)return loadBlocked?{ok:false,reason:'unreadable'}:{ok:true}
   let raw:string|null,next:Game
@@ -322,16 +348,21 @@ export async function switchSaveSlotPersisted(id:SaveSlotId,newMode?:SaveMode):P
   if(!loadBlocked)saveNow()
   saveTransition=true;slotsChanged()
   try {
-    if(!loadBlocked)await backgroundSaves.flush(slots.active)
-    if(raw===null || newMode!==undefined)await backgroundSaves.replace(id,next.state)
+    if(!loadBlocked&&backgroundSaves)await backgroundSaves.flush(slots.active)
+    loadingCancelled=false
+    const prepared=await prepareGame(next,true)
+    checkLoadingCancelled()
+    if(raw===null || newMode!==undefined) {
+      if(backgroundSaves)await backgroundSaves.replace(id,next.state)
+      else {slots.write(serialize(next.state),id);setSaveStatus(id,{phase:'saved',lastSaved:next.state.lastSeen})}
+    }
     slots.select(id)
-    installGame(next)
-    if(raw!==null&&newMode===undefined)backgroundSaves.prime(id,next.state)
-  } catch(error){saveFailed(error);return {ok:false,reason:'storage'}}
+    installGame(next,true)
+    if(raw!==null&&newMode===undefined)backgroundSaves?.prime(id,next.state)
+    deliverPreparedReport(prepared)
+  } catch(error){stopTitleSimulation();saveFailed(error);return {ok:false,reason:'storage'}}
   finally {saveTransition=false;slotsChanged()}
-  const report=applyOffline()
-  if(!report)saveNow()
-  if(report&&Object.keys(report.gains).length)reportListeners.forEach(fn=>fn(report))
+  saveNow()
   return {ok:true}
 }
 
@@ -340,6 +371,7 @@ export async function deleteSaveSlotPersisted(id:SaveSlotId):Promise<boolean> {
   if(saveStorageBlocked&&!await reconnectSaves())return false
   if(!backgroundSaves)return deleteSaveSlot(id)
   const active=id===slots.active
+  if(active&&!await settleTitleSimulation(false))return false
   if(active)saveTransition=true;else saveMaintenance=true
   slotsChanged()
   try {
@@ -373,6 +405,7 @@ export function wipeSave(): boolean {
   return true
 }
 function finishWipe():void {
+  stopTitleSimulation()
   wiping = true
   if (saveId) window.clearInterval(saveId)
   window.removeEventListener('beforeunload', saveNow)
@@ -398,6 +431,7 @@ function catchUp(elapsed: number): OfflineReport | null {
 /** Offline progress since the last save. */
 export function applyOffline(): OfflineReport | null {
   if(loadBlocked || saveLoading || saveStorageBlocked)return null
+  if(simulation||preparedGame===game) {preparedGame=undefined;const report=preparedReport;preparedReport=null;return report}
   if (game.state.speedrun) { saveNow(); return null }
   const elapsed = (Date.now() - game.state.lastSeen) / 1000
   return elapsed > 60 ? catchUp(elapsed) : null
@@ -414,6 +448,117 @@ let clockHidden = false
 let speedrunPaused = true
 let loopId: number | undefined
 let saveId: number | undefined
+
+let titleActive=true
+let simulation:ReturnType<typeof createSaveSimulation>|undefined
+let simulationWork:Promise<boolean>|undefined
+let simulationAt=0
+let simulationPaused=false
+let simulationEpoch=0
+let simulationQueue:Promise<void>=Promise.resolve()
+let preparedReport:OfflineReport|null=null
+let preparedGame:Game|undefined
+function stopTitleSimulation():void {
+  simulationEpoch++;simulationQueue=Promise.resolve()
+  simulation?.dispose();simulation=undefined;simulationAt=0;simulationPaused=false
+  // Late jobs check their owner before adopting a snapshot.
+  simulationWork=undefined
+}
+function deliverPreparedReport(reply:SimulationReply,replay=true):void {
+  if(replay)emitSimulationEvents(game,reply)
+  if(!reply.report)return
+  preparedReport={...reply.report,gains:Object.fromEntries(Object.entries(reply.report.gains).map(([id,n])=>[id,new Decimal(n)]))}
+  if(Object.keys(preparedReport.gains).length)reportListeners.forEach(fn=>fn(preparedReport!))
+}
+async function prepareGame(next:Game,offline:boolean):Promise<SimulationReply> {
+  stopTitleSimulation()
+  preparedReport=null
+  setSaveStatus(slots.active,{phase:'preparing',lastSaved:saveStatus().lastSaved})
+  simulation=createSaveSimulation()
+  const owner=simulation
+  try {
+    const reply=await owner.send({kind:'prepare',raw:serialize(next.state),now:Date.now(),offline})
+    if(simulation!==owner)throw new Error('save loading cancelled')
+    const events=reply.events
+    reply.events=[]
+    adoptSimulation(next,reply)
+    reply.events=events
+    simulationAt=reply.at
+    preparedGame=next
+    // Initialization emits presentation events only after listeners bind to the installed Game.
+    if(!owner.background()||next.state.speedrun)stopTitleSimulation()
+    return reply
+  } catch(error) {if(simulation===owner)stopTitleSimulation();throw error}
+}
+function runTitleTick(dt:number,elapsed:number,absent?:number,queued=false):void {
+  if(simulationWork||simulationPaused&&!queued)return
+  const current=game,owner=simulation??(simulation=createSaveSimulation()),now=Date.now()
+  const first=!simulationAt
+  simulationWork=(async()=>{
+    try {
+      const reply=await owner.send(first?{kind:'prepare',raw:serialize(current.state),now,offline:false,dt,onlineSeconds:elapsed,absent}
+        :{kind:'tick',now,dt,onlineSeconds:elapsed,absent})
+      if(simulation!==owner||game!==current)return false
+      adoptSimulation(current,reply);simulationAt=reply.at
+      if(absent!==undefined&&absent>60&&reply.report)deliverPreparedReport(reply,false)
+      slotsChanged()
+      return true
+    } catch(error) {
+      if(simulation!==owner||game!==current)return false
+      stopTitleSimulation();loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'});slotsChanged()
+      return false
+    } finally {if(simulation===owner)simulationWork=undefined}
+  })()
+}
+/** Visibility intervals are ordered behind pending work, never dropped or applied to a different save. */
+function queueTitleInterval(dt:number,elapsed:number,absent?:number):void {
+  const current=game,epoch=simulationEpoch
+  simulationQueue=simulationQueue.then(async()=>{
+    if(simulationWork)await simulationWork
+    if(game!==current||epoch!==simulationEpoch||!titleActive||loadBlocked)return
+    runTitleTick(dt,elapsed,absent,true)
+    if(simulationWork)await simulationWork
+  })
+}
+/** Await the last interval before any active-save transition; it must not overwrite new player actions. */
+async function settleTitleSimulation(geometry:boolean):Promise<boolean> {
+  if(!simulation)return true
+  simulationPaused=true
+  const owner=simulation,current=game,previousStatus=saveStatus()
+  if(geometry) {
+    saveLoading=true;loadingCancelled=false
+    setSaveStatus(slots.active,{phase:'preparing',lastSaved:previousStatus.lastSaved});slotsChanged()
+  }
+  try {
+    await simulationQueue
+    if(simulationWork&&!await simulationWork)return false
+    if(simulation!==owner)return !loadBlocked
+    if(geometry) {
+      const reply=await owner.send({kind:'handoff',now:simulationAt})
+      if(simulation!==owner)throw new Error('save loading cancelled')
+      adoptSimulation(current,reply)
+    }
+    stopTitleSimulation();last=performance.now()
+    if(!loadBlocked)setSaveStatus(slots.active,{...previousStatus,lastSaved:Math.max(previousStatus.lastSaved,saveStatus().lastSaved)})
+    return !loadBlocked
+  } catch(error) {
+    loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'});stopTitleSimulation();return false
+  } finally {if(geometry)saveLoading=false;slotsChanged()}
+}
+export async function enterPreparedGame():Promise<boolean> {
+  if(!canPlaySave())return false
+  if(!await settleTitleSimulation(true))return false
+  // The view setter follows in the same microtask; no title interval can restart between them.
+  simulationPaused=true
+  return true
+}
+export const needsPreparedGame=()=>!!simulation||!!simulationWork
+export function setTitleActive(active:boolean):void {
+  if(active===titleActive)return
+  titleActive=active;last=performance.now();simulationPaused=false
+  if(active)curveScoresFor(game).dispose()
+  else {if(typeof Worker!=='undefined')curveScoresFor(game).watch()}
+}
 
 /** Title and management views pause speedrun time, production and automation together. */
 export function setSpeedrunPaused(paused: boolean): void {
@@ -437,6 +582,11 @@ export function startLoop(): void {
   loopId = window.setInterval(() => {
     const now = performance.now()
     if (loadBlocked || saveStorageBlocked || saveLoading || saveTransition || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
+    if(titleActive&&typeof Worker!=='undefined') {
+      if(simulationWork||simulationPaused)return
+      const elapsed=Math.max(0,(now-last)/1000)
+      last=now;runTitleTick(Math.min(5,elapsed),elapsed);return
+    }
     const elapsed = Math.max(0, (now - last) / 1000)
     const dt = Math.min(5, elapsed)
     last = now
@@ -452,7 +602,8 @@ function onVisibilityChange(): void {
   if (document.visibilityState === 'hidden') {
     if (!clockHidden && !(game.state.speedrun && speedrunPaused)) {
       const elapsed = Math.max(0, (performance.now() - last) / 1000)
-      game.tick(Math.min(5, elapsed), elapsed)
+      if(titleActive&&typeof Worker!=='undefined')queueTitleInterval(Math.min(5,elapsed),elapsed)
+      else game.tick(Math.min(5, elapsed), elapsed)
     }
     clockHidden = true
     hiddenAt = Date.now()
@@ -464,12 +615,18 @@ function onVisibilityChange(): void {
   if (!hiddenAt) return
   const elapsed = (Date.now() - hiddenAt) / 1000
   hiddenAt = 0
+  if(titleActive&&typeof Worker!=='undefined') {
+    // Do not discard an absent interval if the previous worker call is still finishing.
+    queueTitleInterval(0,0,elapsed)
+    return
+  }
   const r = catchUp(elapsed)
   if (game.state.speedrun) saveNow()
   if (r && elapsed > 60 && Object.keys(r.gains).length) reportListeners.forEach(fn => fn(r))
 }
 
 export function stopLoop(): void {
+  stopTitleSimulation()
   if (loopId !== undefined) window.clearInterval(loopId)
   if (saveId !== undefined) window.clearInterval(saveId)
   window.removeEventListener('beforeunload', saveNow)

@@ -59,6 +59,12 @@ export interface PreparedDesignImport {
   analyses: { source: number; analysis: SigilAnalysis }[]
   curves: CurveScoreResult[]
 }
+export interface ProductionCacheEntry {
+  id: string; key: string; doc: SigilDoc; references: Record<string, SigilDoc | undefined>; shape: ProductionShape
+}
+export interface GeometryCacheEntry {
+  id: string; key: string; doc: SigilDoc; references: Record<string, SigilDoc | undefined>; analysis: SigilAnalysis; recognized: boolean
+}
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 
@@ -396,6 +402,40 @@ export class Game {
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
   economicContextKey(): string { const t = this.subTransfer(); return `${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
+  private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
+    return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
+      const id=ref.slice(0,ref.indexOf(':'));return [id,this.state.designs[id]?.doc]
+    }))
+  }
+  private cacheBodyMatches(row:Pick<ProductionCacheEntry,'id'|'doc'|'references'>):boolean {
+    const d=this.state.designs[row.id]
+    if(!d||!sameDoc(d.doc,row.doc))return false
+    const refs=this.cacheReferences(d.doc),ids=Object.keys(refs)
+    return ids.length===Object.keys(row.references).length && ids.every(id=>
+      id in row.references && (refs[id]&&row.references[id]?sameDoc(refs[id]!,row.references[id]!):refs[id]===row.references[id]))
+  }
+  /** Scalar delivery caches can cross the startup worker boundary without solving again. */
+  productionCacheEntries(): ProductionCacheEntry[] {
+    return [...this.productionShapes].flatMap(([id, row]) => row.key === this.productionKey(id) && this.state.designs[id]
+      ? [{ id, key: row.key, doc: this.state.designs[id].doc, references:this.cacheReferences(this.state.designs[id].doc), shape: row.shape }] : [])
+  }
+  geometryCacheEntries(): GeometryCacheEntry[] {
+    return [...this.cache].flatMap(([id, row]) => row.key === this.savedAnalysisKey(id) && this.state.designs[id]
+      ? [{ id, key: row.key, doc: this.state.designs[id].doc, references:this.cacheReferences(this.state.designs[id].doc), analysis: row.a, recognized: row.recognized }] : [])
+  }
+  rememberProductionCache(row: ProductionCacheEntry): boolean {
+    if (row.key !== this.productionKey(row.id) || !this.cacheBodyMatches(row)) return false
+    this.keepProductionShape(row.id, row.key, row.shape)
+    return true
+  }
+  rememberGeometryCache(row: GeometryCacheEntry): boolean {
+    const d = this.state.designs[row.id]
+    if (!d || row.key !== this.savedAnalysisKey(row.id) || !this.cacheBodyMatches(row)) return false
+    row.analysis.features.ctx = this.analysisContext(d.doc, row.id)
+    this.keepAnalysis(row.id, row.key, row.analysis, row.recognized)
+    return true
+  }
   private economicEngine(): EconomicSigils {
     const key = this.economicContextKey(), cached = this.economicSigils
     if (!cached || cached.key !== key || cached.state !== this.state || cached.designs !== this.state.designs) {
@@ -422,7 +462,7 @@ export class Game {
     if (!d) return undefined
     const geometricKey = this.savedAnalysisKey(designId)!
     const active = this.hasResearch('r.sub')
-    const key = `${geometricKey}|${active}|${this.economicContextKey()}`, cached = this.productionShapes.get(designId)
+    const key = this.productionKey(designId), cached = this.productionShapes.get(designId)
     if (cached?.key === key) {
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
     }
@@ -436,13 +476,18 @@ export class Game {
       const result = this.economicEngine().evaluate(designId)
       if (result) { shape.kind = result.analysis.kind; shape.m = result.analysis.m; shape.T = result.analysis.T; shape.economy = result.economy }
     }
+    this.keepProductionShape(designId, key, shape)
+    return shape
+  }
+  private keepProductionShape(designId: string, key: string, shape: ProductionShape): void {
+    const previous = this.productionShapes.get(designId)
+    if (previous) { this.productionShapeBytes -= previous.bytes; this.productionShapes.delete(designId) }
     const bytes = key.length * 2 + 1024
     this.productionShapes.set(designId, { key, shape, bytes }); this.productionShapeBytes += bytes
     while (this.productionShapes.size > 1 && (this.productionShapes.size > 4096 || this.productionShapeBytes > 32 * 1024 * 1024)) {
       const oldest = this.productionShapes.keys().next().value!, row = this.productionShapes.get(oldest)!
       this.productionShapeBytes -= row.bytes; this.productionShapes.delete(oldest)
     }
-    return shape
   }
 
   // ── Unlocks ─────────────────────────────────────────────────

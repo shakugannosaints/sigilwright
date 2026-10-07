@@ -34,6 +34,11 @@ seed.state.blueprint.nodes.push({ id: 'n2', type: 'sigil', design: 'd2', x: 120,
 seed.state.blueprint.links.push({ id: 'l1', from: 'n2', fromPort: 'out', to: 'n1', toPort: 'in' })
 seed.state.lastSeen = Date.now() - (scenario === 'dense-offline' || scenario === 'small-offline' ? 8 * 3600_000 : 0)
 let raw = serialize(seed.state)
+if(scenario==='malformed') {
+  const state=JSON.parse(raw)
+  state.designs.d2.doc.shapes=[{id:'s1',seq:1,prim:'cycloid',p:{cx:0,cy:0,R:.5,rot:0,n:1e9}}]
+  raw=JSON.stringify(state)
+}
 if (scenario === 'historical') {
   const response = await fetch(historicalURL)
   const bytes = new Uint8Array(await response.arrayBuffer())
@@ -90,6 +95,9 @@ window.Worker = class extends NativeWorker {
   override terminate() { this.trace.terminated = at(); super.terminate() }
 }
 const runtime = await import('../../src/ui/runtime')
+// Keep the visible probe from intercepting actual game buttons during handoff checks.
+probe.style.pointerEvents='none'
+probe.querySelector('button')!.style.pointerEvents='auto'
 let last = performance.now()
 window.setInterval(() => {
   const now = performance.now()

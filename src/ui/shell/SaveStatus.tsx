@@ -26,7 +26,7 @@ export function SaveStatusBar() {
     {pending&&<span className="save-health-note">{t('save.status.pending')}</span>}
     {warn&&status.detail&&<details className="save-health-cause"><summary>{t('save.damaged.cause')}</summary><code>{status.detail}</code></details>}
     <span className="spacer" />
-    {status.phase==='loading'&&<button className="btn ghost sm" onClick={cancelSaveLoading}>{t('save.load.cancel')}</button>}
+    {(status.phase==='loading'||status.phase==='preparing')&&<button className="btn ghost sm" onClick={cancelSaveLoading}>{t('save.load.cancel')}</button>}
     {(warn||pending)&&canPlaySave()&&<button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button>}
     {warn&&<button className="btn ghost sm" disabled={busy} onClick={async()=>{setBusy(true);try {await retrySave()} finally {setBusy(false)}}}>{t('save.retry')}</button>}
     <button className="btn ghost sm" onClick={()=>manage({kind:'save-slots'})}>{t('settings.slots.title')}</button>

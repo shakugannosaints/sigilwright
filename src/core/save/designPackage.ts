@@ -3,6 +3,7 @@ import type { Design } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { cleanShapeName } from '../sigil/ops'
 import { cleanInscription, importDesign, pack, unpack } from './save'
+import { validateShapeParameters } from './validate'
 
 export interface DesignPackage {
   version: 1
@@ -83,6 +84,7 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
       shapeIds.add(s.id); seqs.add(s.seq)
       if (R.primitives.must(s.prim).params.some(param =>
         !(s.prim === 'spiral' && param.key === 'w' && s.p.w === undefined) && !Number.isFinite(s.p[param.key]))) return fail()
+      try { validateShapeParameters(s.prim, s.p, 'design') } catch { return fail() }
       if (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' ||
         !s.bind.args || Object.values(s.bind.args).some(x => typeof x !== 'number' || !Number.isFinite(x)))) return fail()
     }

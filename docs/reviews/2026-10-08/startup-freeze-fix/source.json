@@ -1,0 +1,57 @@
+{
+  "baseHead": "257999e9b6bc9d9d0d24a2ac313b71815f280790",
+  "version": "0.1.1.3",
+  "verifiedAt": "2026-10-08T00:27:40.4209841+08:00",
+  "historicalPath": "docs/reviews/2026-10-05/subarray-extreme-v4/data/ordinary-final/ending-before-extra-design-search.txt.gz",
+  "historicalSHA256": "4688965a76d91868e0bb638e9941f95d2e2d1f07fa0be5d17f11442a4ff93612",
+  "denseCodePath": "tests/fixtures/complex-player-code.txt",
+  "denseCodeSHA256": "c7e361fc188299a9aa4dd0965f30ee8c0f97833ff69209e990db637bdaf4859b",
+  "files": {
+    "src/core/save/limits.ts": "f4320910cc33aab087df39998cc694d0fa2aff9933351ac0da8378eb0e1ab5d6",
+    "src/ui/saveSimulation.ts": "4fdd5728355f32be33400537d095b0199778f10d5ac32ef3b54e7c6c9fc27838",
+    "src/ui/saveSimulationEngine.ts": "026df2551b187a190273814dee5c5e5d3cde6a821c3970b2244b13a9203ebb75",
+    "tests/save-limits.test.ts": "c5a831cf26720da064cdafb3bc51fa1734c55d9492f4fcd3345066a95c578472",
+    "tests/save-simulation.test.ts": "df7e4e2a44ff7cc8369ebcf541091fca30f595b3be3ddf7ba2b8239eb3e7b776",
+    "src/core/economy/game.ts": "1e66c31cd811931b9efee4f11b4312e941271e2df6e83f59a3c38b93db92a704",
+    "src/core/save/background.ts": "a0db7d904fea11012babd1d624a91c91a567a3d589cf9782bc865e3cc9c925bc",
+    "src/core/save/designPackage.ts": "11f5ef9ccadb89bd52420b26d4f3b4805a05ffee730780ff9db8a306559f24ea",
+    "src/core/save/indexed.ts": "b31d2d505fa7169d17e91d2e816b37fbd1dda1740e7aa65736dd3c10ee76ecf2",
+    "src/core/save/parts.ts": "3d81c2b9e318909cf21a9c9da14515c4a311403844324b161dfeec4b5fb1ac8a",
+    "src/core/save/save.ts": "95af2d12b83fb08a43c42b7272a8b8e47b100c0ff7c8fe931825a42b1cf69d84",
+    "src/core/save/slots.ts": "f1c130529931a7a15c1329cd4dd63162bc670b53dd1c3d769652a5ef0705a910",
+    "src/core/save/validate.ts": "176f788a876ecb8f69d82ade46f56a85698621c86075ac97ca9b2310c647efa8",
+    "src/i18n/en-US.json": "ba3330419d3c797f70d33213b3c644cb518a612139c012e37d4306e043ba9d7b",
+    "src/i18n/zh-CN.json": "6508bf22018f765c77c6335495b37e0bd3557d0cb6a947f9c9d0f607e1a91de4",
+    "src/ui/App.tsx": "9e7fcd3a6cbfcd26815f37b103bd89b7239136faac92b5aefc2edf4f637c8135",
+    "src/ui/runtime.ts": "628a8e2ece008b50fdad39a76e63bfe8723e9c974d9408f776cd88658f2cc34f",
+    "src/ui/saveLoad.worker.ts": "7c81bd8f2a9cb348e83bd1c07fe4bcda75c382e7178b3129dc8b4473392d709a",
+    "src/ui/saveLoader.ts": "99f25b7731aaa68e64803b4b3c590d20cc28bd74cd40b084c06e485bda051515",
+    "src/ui/shell/SaveStatus.tsx": "70cd6da5e2dc8b7aec892bab2e98913bfc3cce2caf2e288e959a054abcd0b22d",
+    "src/ui/store.ts": "623e1991f10d1ae3cb9afc07e9561976f2c27fc15e05a1daee9c7605fd0ff19e",
+    "src/ui/title/Title.tsx": "194f403cecc61582ab5a589132f17f07b7848a852e24e8197954823e647f07b7",
+    "tests/fixtures/save-startup-performance.ts": "0f60ff305283d3e649c198a6b111bded280258f79bcd33ef7c3a64c11b05ab1d",
+    "tests/save-loader.test.ts": "ed36469174fa93eaa27501a0dcc7b85ab09ca08d881a95525fdb524828ddf169",
+    "tests/save-recovery-runtime.test.ts": "f983319b7ecaed3ba1a901b6c378a5e9264168d40488ecf9ca579209dc28d7cb",
+    "tests/speedrun-runtime.test.ts": "1f627be0ae1d0b68a38f1c0ba58385a15caf72750faae526e16ab288abef513b"
+  },
+  "validation": {
+    "build": "pnpm run manus:build-source",
+    "fullSuiteRun": false,
+    "command": "pnpm exec vitest run tests/save-simulation.test.ts tests/save-limits.test.ts tests/save-loader.test.ts tests/background-saves.test.ts tests/save-background.test.ts tests/save-recovery-runtime.test.ts tests/save-slots.test.ts tests/speedrun-runtime.test.ts tests/studio-draft.test.ts tests/indexed-save.test.ts tests/save-transport.test.ts tests/save.test.ts tests/design-package.test.ts tests/saved-preview-reuse.test.ts",
+    "gzipMB": {
+      "fonts": 0.78,
+      "audio": 4.02,
+      "js": 1.99,
+      "initial": 2.8
+    },
+    "tests": 149,
+    "typecheck": "passed as part of source build",
+    "testFiles": 14
+  },
+  "browser": {
+    "worker": "saveLoad.worker-BGyGT7_s.js",
+    "origin": "http://127.0.0.1:3214",
+    "limitations": "The first readings precede the final local-only slot-switch, recovery-report and entry-guard changes; the worker algorithms and bundle are identical. final* readings use the final source build."
+  },
+  "historicalCompressedSHA256": "2f02113455387b1ebad89f7f94c0c34bcdaa68b3ceed03b8c632bff1c108f091"
+}

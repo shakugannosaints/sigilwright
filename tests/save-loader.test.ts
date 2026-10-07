@@ -10,10 +10,10 @@ class LoaderWorker {
   static instances: LoaderWorker[] = []
   onmessage: ((e: { data: unknown }) => void) | null = null
   onerror: (() => void) | null = null
-  requests: { id: number; raw: string }[] = []
+  requests: { id: number; raw: string; kind?:string }[] = []
   terminate = vi.fn()
   constructor() { LoaderWorker.instances.push(this) }
-  postMessage(request: { id: number; raw: string }) { this.requests.push(request) }
+  postMessage(request: { id: number; raw: string; kind?:string }) { this.requests.push(request) }
   finish(index: number, raw: string) { this.onmessage?.({ data: { id: this.requests[index].id, raw } }) }
 }
 beforeEach(() => { LoaderWorker.instances = []; vi.stubGlobal('Worker', LoaderWorker) })
@@ -43,6 +43,22 @@ describe('legacy save compatibility', () => {
     expect(state.res.insight.eq(150)).toBe(true)
     expect(state.techniques).toContain('t.rotate')
   })
+  it('rejects unbounded curve sampling, fractional counts and invalid automation phases before geometry runs', () => {
+    const base = rawSave(), shape = { id: 's1', seq: 1, prim: 'cycloid', p: { cx: 0, cy: 0, R: .5, rot: 0, n: 1e9 } }
+    for (const change of [{ n: 1e9 }, { n: -1 }, { n: 3.5 }]) {
+      const state = { ...base, designs: { d1: { name: '损坏', doc: { nextSeq: 2, shapes: [{ ...shape, p: { ...shape.p, ...change } }] } } } }
+      expect(() => deserialize(JSON.stringify(state))).toThrow('.n')
+    }
+    for (const automationPhase of [-1, .5, 1e9, '0.1']) expect(() => deserialize(JSON.stringify({ ...base, automationPhase }))).toThrow('automationPhase')
+  })
+  it('keeps legitimate large shapes and historic clockwise spirals, but discards an unsafe draft', () => {
+    const base = rawSave(), shape = { id: 's1', seq: 1, prim: 'spiral', p: { cx: 0, cy: 0, R: 10, rot: 0, q: 12 } }
+    const raw = JSON.stringify({ ...base, designs: { d1: { name: '旧螺线', doc: { nextSeq: 2, shapes: [shape] } } },
+      studioDraft: { name: '损坏草稿', doc: { nextSeq: 2, shapes: [{ ...shape, p: { ...shape.p, q: 1e9 } }] } } })
+    const state = readSaveSynchronously(raw)
+    expect(state.designs.d1.doc.shapes[0].p).toEqual(shape.p)
+    expect(state.studioDraft).toBeUndefined()
+  })
   it('bounds old album review loops and preserves completed entries without a stage', async () => {
     const entry = { id: 'a1', did: 'd1', name: '旧图', doc: { shapes: [], nextSeq: 1 }, P: 1, sig: [], named: [], at: 0, slot: 0 }
     for (const stage of [0, 1.5, 1e9]) {
@@ -63,6 +79,15 @@ describe('legacy save compatibility', () => {
 })
 
 describe('bounded save loading worker', () => {
+  it('decodes recovery journals in the same cancellable worker, independently of save-state cache entries', async () => {
+    const loader=createSaveLoader(), pending=loader.journal('SWJ1.compressed-test'), worker=LoaderWorker.instances[0]
+    expect(worker.requests[0].kind).toBe('journal')
+    const patch={slot:1,seq:1,root:'{}',records:{},designs:[],album:0,steps:0,draft:false}
+    worker.onmessage?.({data:{id:worker.requests[0].id,patch}})
+    expect(await pending).toEqual(patch)
+    const cancelled=loader.journal('SWJ1.other'), rejected=expect(cancelled).rejects.toThrow('取消')
+    loader.dispose();await rejected
+  })
   it('keeps the UI task free, times out a nonresponding job, then loads the next slot in a fresh worker', async () => {
     vi.useFakeTimers()
     const loader = createSaveLoader(), old = JSON.stringify({ ...rawSave(), schema: 1, upgrades: { 'u.echo': 1e9 } })

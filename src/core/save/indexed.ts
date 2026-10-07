@@ -1,4 +1,5 @@
-import { strFromU8, strToU8, unzlibSync, zlibSync } from 'fflate'
+import { strFromU8, strToU8, zlibSync } from 'fflate'
+import { decodeSaveBytes, SAVE_TEXT_LIMIT } from './limits'
 import { validSaveManifest, type SaveImage, type SavePatch } from './parts'
 
 export const SAVE_DATABASE = 'sigilwright.saves.v1'
@@ -26,10 +27,17 @@ export async function readSaveImages(db: IDBDatabase): Promise<Record<number,Sav
   const images: Record<number,SaveImage> = {}
   for(const head of heads) images[head.slot]={...head,records:{},...(!validSaveManifest(head)?{damage:'unreadable save manifest'}:{})}
   const designs=new Map(Object.entries(images).filter(([,image])=>validSaveManifest(image)).map(([id,image])=>[Number(id),new Set(image.designs.map(id=>`design:${id}`))]))
+  const sizes=new Map(Object.entries(images).map(([slot,image])=>[Number(slot),image.root?.length??0]))
   for(const r of records) {
     const image=images[r.key?.[0]],key=r.key?.[1]
     if(!image || image.deleted || !designs.has(r.key[0]) || !referenced(image,key,designs.get(r.key[0])!))continue
-    try {image.records[key]=strFromU8(unzlibSync(r.data))}
+    try {
+      const text=strFromU8(decodeSaveBytes(r.data))
+      const total=(sizes.get(r.key[0])??0)+text.length
+      if(total>SAVE_TEXT_LIMIT)throw new Error('save records exceed loading limit')
+      image.records[key]=text
+      sizes.set(r.key[0],total)
+    }
     catch {image.damage=`unreadable compressed save record ${key}`}
   }
   return images

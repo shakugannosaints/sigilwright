@@ -23,7 +23,7 @@ export class BackgroundSaves {
   private exclusive = new Set<SaveSlotId>()
   private sequence = Date.now()*1024
   private disposed = false
-  constructor(private storage:Storage,private transport:SaveTransport,private onError:(error:unknown,slot?:SaveSlotId)=>void=()=>{},private onUpdate:(update:SaveUpdate)=>void=()=>{},private decodeSave:(raw:string)=>Promise<GameState>=async raw=>{saveHeader(raw);return deserialize(raw)}) {}
+  constructor(private storage:Storage,private transport:SaveTransport,private onError:(error:unknown,slot?:SaveSlotId)=>void=()=>{},private onUpdate:(update:SaveUpdate)=>void=()=>{},private decodeSave:(raw:string)=>Promise<GameState>=async raw=>{saveHeader(raw);return deserialize(raw)},private decodeJournal:(raw:string)=>Promise<SavePatch>=async raw=>readJournal(raw)) {}
 
   async initialize(): Promise<void> {
     this.images=await this.transport.send() as Record<number,SaveImage>
@@ -32,7 +32,7 @@ export class BackgroundSaves {
       try {
         const rawJournal=this.storage.getItem(journalKey(id))
         if(rawJournal!==null) {
-          const patch=readJournal(rawJournal)
+          const patch=await this.decodeJournal(rawJournal)
           if(!validSaveManifest(patch) || patch.slot!==id || !patch.records || typeof patch.records!=='object' || Array.isArray(patch.records) || Object.values(patch.records).some(v=>typeof v!=='string'))throw new Error('unreadable save journal')
           this.sequence=Math.max(this.sequence,patch.seq)
           if(patch.seq>(this.images[id]?.seq??0)) {

@@ -28,6 +28,7 @@ describe('speedrun save creation and offline boundaries', () => {
       removeEventListener: windowEvents.removeEventListener.bind(windowEvents),
     })
     vi.stubGlobal('document', {
+      documentElement: { lang: 'zh-CN' },
       get hidden() { return hidden },
       get visibilityState() { return hidden ? 'hidden' : 'visible' },
       addEventListener: documentEvents.addEventListener.bind(documentEvents),

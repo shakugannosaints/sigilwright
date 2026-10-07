@@ -1,0 +1,157 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import '../src/content'
+import Decimal from 'break_eternity.js'
+import { Game } from '../src/core/economy/game'
+import { newState } from '../src/core/economy/state'
+import { deserialize, serialize } from '../src/core/save/save'
+import { SavePartsBuilder } from '../src/core/save/parts'
+import { adoptSimulation, createSaveSimulation, SaveSimulationEngine, SAVE_SIMULATION_TIMEOUT_MS, type SimulationReply, type SimulationRequest } from '../src/ui/saveSimulation'
+
+function deployed() {
+  const g = new Game(newState(1_000_000))
+  g.state.flags.started = 1
+  g.state.designs.d2 = { id: 'd2', name: '三角', rev: 1, created: 1, updated: 1, history: [],
+    doc: { shapes: [{ id: 's1', seq: 1, prim: 'tri', p: { cx: 0, cy: 0, R: .6, rot: 0 } }], nextSeq: 2 } }
+  g.state.designOrder = ['d2']; g.state.nextId = 3
+  g.state.blueprint.nodes.push({ id: 'n2', type: 'sigil', design: 'd2', x: 0, y: 0, cfg: { combined: 1 } })
+  g.state.blueprint.links.push({ id: 'l1', from: 'n2', fromPort: 'out', to: 'n1', toPort: 'in' })
+  return g
+}
+class SimulationWorker {
+  static instances: SimulationWorker[] = []
+  onmessage: ((event: { data: unknown }) => void) | null = null
+  onerror: (() => void) | null = null
+  onmessageerror: (() => void) | null = null
+  requests: SimulationRequest[] = []
+  terminate = vi.fn()
+  constructor() { SimulationWorker.instances.push(this) }
+  postMessage(request: SimulationRequest) { this.requests.push(request) }
+  finish(reply: SimulationReply) { this.onmessage?.({ data: reply }) }
+}
+beforeEach(() => { SimulationWorker.instances = []; vi.stubGlobal('Worker', SimulationWorker) })
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
+
+describe('startup settlement keeps game semantics', () => {
+  it('preserves exact offline gains, automatic purchases and unlocks, including the offline cap', () => {
+    const original = deployed(); original.state.stars = ['s.ink', 's.ring', 's.condense']; original.state.res.mana = new Decimal(1e8)
+    const raw = serialize(original.state), now = 1_000_000 + 24 * 3600_000
+    const expected = new Game(deserialize(raw)), seconds = Math.min(24 * 3600, expected.stats.get('offline.cap') * 3600)
+    const gains = expected.simulate(seconds)
+    expect(expected.state.upgrades['u.ink']).toBeGreaterThan(0)
+    expect(expected.state.upgrades['u.capacity']).toBeGreaterThan(0)
+    const engine = new SaveSimulationEngine(), reply = engine.compute({ id: 1, kind: 'prepare', raw, now, offline: true })
+    expect(reply.report).toEqual({ seconds, capped: true, gains: Object.fromEntries(Object.entries(gains).map(([id, n]) => [id, n.toString()])) })
+    expect(JSON.parse(reply.raw)).toEqual(JSON.parse(serialize(expected.state)))
+    const before = deserialize(reply.raw).life.playTime
+    const handoff = engine.compute({ id: 2, kind: 'handoff', now })
+    expect(deserialize(handoff.raw).life.playTime).toBe(before)
+  })
+  it('keeps normal title production and automation in the original tick order', () => {
+    const initial = deployed(); initial.state.res.mana = new Decimal(1e8)
+    initial.state.stars=['s.ink','s.ring','s.condense']
+    const raw = serialize(initial.state), expected = new Game(deserialize(raw)), engine = new SaveSimulationEngine()
+    engine.compute({ id: 1, kind: 'prepare', raw, now: 1_000_001 })
+    let reply: SimulationReply | undefined
+    for (const [i, dt] of [.1, .4, 2, 5, .1].entries()) {
+      expected.tick(dt, dt)
+      reply = engine.compute({ id: i + 2, kind: 'tick', now: 1_000_000 + i * 1000, dt, onlineSeconds: dt })
+      expect(JSON.parse(reply.raw)).toEqual(JSON.parse(serialize(expected.state)))
+    }
+    expect(deserialize(reply!.raw).life.playTime).toBeCloseTo(7.6)
+    expect(deserialize(reply!.raw).run.manaTotal.gt(0)).toBe(true)
+    expect(deserialize(reply!.raw).upgrades['u.ink']).toBeGreaterThan(0)
+  })
+  it('never credits absent time, title time or recorded actions to a speedrun', () => {
+    const g = deployed(); g.state.speedrun = newState(1_000_000, 'speedrun').speedrun
+    const raw = serialize(g.state), engine = new SaveSimulationEngine()
+    const prepared = engine.compute({ id: 1, kind: 'prepare', raw, now: 100_000_000, offline: true })
+    const tick = engine.compute({ id: 2, kind: 'tick', now: 100_000_100, dt: 5, onlineSeconds: 1000 })
+    expect(prepared.report).toBeUndefined(); expect(tick.report).toBeUndefined()
+    const expected = new Game(deserialize(raw)); void expected.produce
+    expect(JSON.parse(tick.raw)).toEqual(JSON.parse(serialize(expected.state)))
+  })
+  it('hands off warm production and geometry without repeating the cold solve', () => {
+    const g = deployed(), engine = new SaveSimulationEngine()
+    const first = engine.compute({ id: 1, kind: 'prepare', raw: serialize(g.state), now: 1_000_000 })
+    adoptSimulation(g, first)
+    const geometry = vi.spyOn(g as unknown as { geometryAnalysis: (...args: unknown[]) => unknown }, 'geometryAnalysis')
+    expect(g.rate('mana').gt(0)).toBe(true); expect(geometry).not.toHaveBeenCalled()
+    adoptSimulation(g, engine.compute({ id: 2, kind: 'handoff', now: 1_000_001 }))
+    g.analysisFor('d2'); expect(geometry).not.toHaveBeenCalled()
+    const before = g.productionShape('d2')!.quality
+    g.state.designs.d2 = { ...g.state.designs.d2, doc: { ...g.state.designs.d2.doc, shapes: [] }, rev: 2 }
+    g.invalidate()
+    expect(g.productionShape('d2')!.quality).not.toBe(before); expect(geometry).toHaveBeenCalled()
+  })
+  it('rejects cache entries for different documents or changed geometric contexts', () => {
+    const source = deployed(); void source.produce
+    const row = source.productionCacheEntries()[0], next = new Game(deserialize(serialize(source.state)))
+    expect(next.rememberProductionCache(row)).toBe(true)
+    next.state.designs.d2.doc.shapes[0].p.R = .8
+    expect(next.rememberProductionCache(row)).toBe(false)
+    next.state.designs.d2.doc.shapes[0].p.R = .6
+    next.state.rules['st.echo'] = 'mastered'; next.invalidate()
+    expect(next.rememberProductionCache(row)).toBe(false)
+  })
+  it('rejects a nested cache when another save reuses child revisions for different geometry', () => {
+    const g=deployed();g.state.ward=3;g.state.research=['r.sub']
+    const child=g.state.designs.d2
+    g.state.designs.d3={...child,id:'d3',doc:{shapes:[{id:'s1',seq:1,prim:'sub',p:{cx:0,cy:0,r:.5,rot:0,did:2}}],nextSeq:2}}
+    g.state.designOrder.push('d3');g.invalidate();g.productionShape('d3')
+    const row=g.productionCacheEntries().find(r=>r.id==='d3')!,next=new Game(deserialize(serialize(g.state)))
+    expect(next.rememberProductionCache(row)).toBe(true)
+    next.state.designs.d2.doc.shapes[0].p.R=.8
+    expect(next.rememberProductionCache(row)).toBe(false)
+  })
+  it('preserves immutable save records, edited guide preferences and confirmed timestamps while adopting progress', () => {
+    const g = deployed(), engine = new SaveSimulationEngine()
+    engine.compute({ id: 1, kind: 'prepare', raw: serialize(g.state), now: 1_000_000 })
+    const builder = new SavePartsBuilder(); builder.capture(g.state)
+    const design = g.state.designs.d2
+    g.state.guide.done = ['player-setting']; g.state.lastSeen = 1_000_001
+    adoptSimulation(g, engine.compute({ id: 2, kind: 'tick', now: 1_000_002, dt: .1 }))
+    expect(g.state.designs.d2).toBe(design); expect(g.state.guide.done).toEqual(['player-setting'])
+    expect(g.state.lastSeen).toBe(1_000_001)
+    expect(builder.capture(g.state).records).toEqual({})
+  })
+})
+
+describe('cancellable startup simulation', () => {
+  it('lets a delayed worker remain pending without running Game.tick on the UI thread', async () => {
+    const tick = vi.spyOn(Game.prototype, 'tick'), session = createSaveSimulation()
+    const raw = serialize(newState()), pending = session.send({ kind: 'prepare', now: 1, raw })
+    expect(tick).not.toHaveBeenCalled()
+    const worker = SimulationWorker.instances[0], request = worker.requests[0]
+    worker.finish({ id: request.id, raw, at: 1, production: [], events: [] })
+    expect((await pending).raw).toBe(raw); session.dispose()
+  })
+  it('times out, terminates the worker, and never retries its tick synchronously', async () => {
+    vi.useFakeTimers()
+    const session = createSaveSimulation(), tick = vi.spyOn(Game.prototype, 'tick')
+    const pending = session.send({ kind: 'prepare', now: 1, raw: serialize(newState()) })
+    const rejected = expect(pending).rejects.toThrow('超时')
+    await vi.advanceTimersByTimeAsync(SAVE_SIMULATION_TIMEOUT_MS); await rejected
+    expect(SimulationWorker.instances[0].terminate).toHaveBeenCalledOnce(); expect(tick).not.toHaveBeenCalled()
+  })
+  it('ignores late and mismatched replies after cancellation', async () => {
+    const raw = serialize(newState()), session = createSaveSimulation(), pending = session.send({ kind: 'prepare', now: 1, raw })
+    const worker = SimulationWorker.instances[0], stale = worker.onmessage!
+    worker.finish({ id: 999, raw, at: 1, production: [], events: [] })
+    const rejected = expect(pending).rejects.toThrow('取消'); session.dispose(); await rejected
+    stale({ data: { id: 1, raw, at: 1, production: [], events: [] } })
+    await expect(session.send({ kind: 'tick', now: 2, dt: 1 })).rejects.toThrow('取消')
+  })
+  it('requires background calculation for dense or long-offline saves when workers are denied', async () => {
+    vi.stubGlobal('Worker', undefined)
+    const g = deployed(), raw = serialize(g.state)
+    const recent = createSaveSimulation()
+    expect((await recent.send({ kind: 'prepare', now: 1_000_000, raw })).production).toHaveLength(1); recent.dispose()
+    const offline = createSaveSimulation()
+    await expect(offline.send({ kind: 'prepare', now: 10_000_000, raw, offline: true })).rejects.toThrow('requires background loading')
+    offline.dispose()
+    g.state.designs.d2.doc.shapes[0].prim = 'cycloid'; g.state.designs.d2.doc.shapes[0].p = { cx: 0, cy: 0, R: .5, rot: 0, n: 12 }
+    const dense = createSaveSimulation()
+    await expect(dense.send({ kind: 'prepare', now: 1_000_000, raw: serialize(g.state) })).rejects.toThrow('requires background loading')
+    dense.dispose()
+  })
+})

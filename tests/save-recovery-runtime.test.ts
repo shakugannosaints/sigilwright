@@ -28,6 +28,62 @@ beforeEach(async()=>{
 })
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals()})
 describe('runtime save recovery and durable transitions',()=>{
+  it('protects local-only slot switches from synchronous offline geometry when workers are unavailable',async()=>{
+    vi.stubGlobal('indexedDB',undefined);vi.stubGlobal('Worker',undefined)
+    const {Game}=await import('../src/core/economy/game')
+    const source=new Game();source.state.res.mana=new Decimal(77);source.state.flags.started=1
+    const target=new Game()
+    target.state.designs.d2={id:'d2',name:'离线法阵',rev:1,created:1,updated:1,history:[],
+      doc:{shapes:[{id:'s1',seq:1,prim:'tri',p:{cx:0,cy:0,R:.6,rot:0}}],nextSeq:2}}
+    target.state.designOrder=['d2'];target.state.nextId=3;target.state.lastSeen=Date.now()-3600_000
+    const raw=serialize(target.state)
+    values.set('sigilwright.save.v1',serialize(source.state));values.set('sigilwright.save.slot2.v1',raw)
+    await runtime.initializeSaves()
+    const current=runtime.game,tick=vi.spyOn(Game.prototype,'tick')
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:false,reason:'storage'})
+    expect(runtime.game).toBe(current);expect(runtime.activeSaveSlot()).toBe(1)
+    expect(runtime.game.state.res.mana.eq(77)).toBe(true);expect(tick).not.toHaveBeenCalled()
+    expect(values.get('sigilwright.save.slot2.v1')).toBe(raw)
+  })
+  it('keeps recovery controls available during geometry preparation and retains saved progress when cancelled',async()=>{
+    const {readSaveSynchronously}=await import('../src/ui/saveLoader')
+    const {SaveSimulationEngine}=await import('../src/ui/saveSimulation')
+    type Request=import('../src/ui/saveSimulation').SimulationRequest
+    const workers:ControlledWorker[]=[]
+    let hold=true
+    class ControlledWorker {
+      onmessage:((e:{data:unknown})=>void)|null=null
+      onerror:(()=>void)|null=null
+      onmessageerror:(()=>void)|null=null
+      terminate=vi.fn()
+      requests:Request[]=[]
+      engine=new SaveSimulationEngine()
+      constructor(readonly url:URL){workers.push(this)}
+      postMessage(request:Request&{kind?:string}) {
+        if(['prepare','tick','handoff'].includes(request.kind!)) {
+          this.requests.push(request)
+          if(!hold)queueMicrotask(()=>this.onmessage?.({data:this.engine.compute(request)}))
+        } else queueMicrotask(()=>this.onmessage?.({data:{id:request.id,raw:serialize(readSaveSynchronously(request.raw!))}}))
+      }
+    }
+    vi.stubGlobal('Worker',ControlledWorker)
+    const before=structuredClone(images),boot=runtime.initializeSaves()
+    await vi.waitFor(()=>expect(runtime.saveStatus().phase).toBe('preparing'))
+    expect(runtime.canPlaySave()).toBe(false);expect(runtime.saveIsBusy()).toBe(true)
+    expect(runtime.saveNow()).toBe(false)
+    const stalled=workers.find(w=>w.requests.length)!,late=stalled.onmessage!
+    runtime.cancelSaveLoading();await boot
+    expect(stalled.terminate).toHaveBeenCalledOnce()
+    expect(runtime.saveStatus().phase).toBe('blocked');expect(images).toEqual(before)
+    hold=false
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:true})
+    expect(runtime.game.state.res.mana.eq(222)).toBe(true)
+    late({data:stalled.engine.compute(stalled.requests[0])})
+    expect(runtime.activeSaveSlot()).toBe(2);expect(runtime.game.state.res.mana.eq(222)).toBe(true)
+    expect(images[1]).toEqual(before[1])
+    Object.assign(document,{removeEventListener:vi.fn()})
+    runtime.stopLoop()
+  })
   it('never migrates local legacy bytes during module import and isolates an incompatible active slot',async()=>{
     delete images[1]
     const state=JSON.parse(serialize(newState()))

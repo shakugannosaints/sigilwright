@@ -1,7 +1,7 @@
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer, useRef } from 'react'
-import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused } from './runtime'
+import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused, setTitleActive, enterPreparedGame, needsPreparedGame, canPlaySave } from './runtime'
 import { clearGuideFacts, guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
 import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
@@ -102,6 +102,11 @@ interface UIState {
 }
 
 let toastSeq = 1
+const withPreparedGame = (apply:()=>void):void => {
+  if(useUI.getState().view==='title'&&!canPlaySave())return
+  if(useUI.getState().view==='title'&&needsPreparedGame())void enterPreparedGame().then(ok=>{if(ok)apply()})
+  else apply()
+}
 
 export const useUI = create<UIState>((set, get) => ({
   view: 'title',
@@ -115,9 +120,9 @@ export const useUI = create<UIState>((set, get) => ({
   studioResume: true,
   libraryQuery: defaultLibraryQuery(),
   setLibraryQuery: p => set(s => ({ libraryQuery: { ...s.libraryQuery, ...p } })),
-  setView: v => set(s => ({ view: v, prevView: s.view === v ? s.prevView : s.view })),
-  openStudio: designId => { if (designId) guideFact('edit'); set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioResume: false, studioNonce: s.studioNonce + 1 })) },
-  resumeStudio: () => set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: game.state.studioDraft?.designId, studioResume: true, studioNonce: s.studioNonce + 1 })),
+  setView: v => {const apply=()=>set(s=>({view:v,prevView:s.view===v?s.prevView:s.view}));if(v==='title')apply();else withPreparedGame(apply)},
+  openStudio: designId => withPreparedGame(()=>{ if (designId) guideFact('edit'); set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: designId, studioResume: false, studioNonce: s.studioNonce + 1 })) }),
+  resumeStudio: () => withPreparedGame(()=>set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: game.state.studioDraft?.designId, studioResume: true, studioNonce: s.studioNonce + 1 }))),
   setModal: m => set({ modal: m }),
   setSettings: p => {
     const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale) }
@@ -133,7 +138,7 @@ export const useUI = create<UIState>((set, get) => ({
     if (ttl > 0) window.setTimeout(() => get().dismiss(id), ttl)
   },
   dismiss: id => set(s => ({ toasts: s.toasts.filter(x => x.id !== id) })),
-  focusCodex: id => set(s => ({ view: 'codex', prevView: s.view, codexFocus: id })),
+  focusCodex: id => withPreparedGame(()=>set(s => ({ view: 'codex', prevView: s.view, codexFocus: id }))),
 }))
 
 /** Re-render on every game `change` event (purchases, research, blueprint edits). */
@@ -175,6 +180,7 @@ export function useTicker(hz = 8): number {
 const syncSpeedrunPause = (s: UIState) => setSpeedrunPaused(s.view === 'title' || ['settings', 'speedrun', 'save-slots'].includes(s.modal?.kind ?? ''))
 syncSpeedrunPause(useUI.getState())
 useUI.subscribe((s, prev) => {
+  if(s.view!==prev.view)setTitleActive(s.view==='title')
   if (s.view !== prev.view || s.modal?.kind !== prev.modal?.kind) syncSpeedrunPause(s)
 })
 

@@ -1,5 +1,6 @@
 import type { GameState } from '../economy/types'
 import { serialize } from './save'
+import { checkSaveText, SAVE_TEXT_LIMIT } from './limits'
 
 export interface SaveParts { root: string; designs: string[]; album: number; steps: number; draft: boolean }
 export interface SaveImage extends SaveParts { records: Record<string, string>; seq: number; deleted?: boolean; damage?: string }
@@ -53,6 +54,9 @@ export function joinSave(image: SaveImage): string | null {
   if(image.damage)throw new Error(image.damage)
   if(!validSaveManifest(image))throw new Error('unreadable save manifest')
   if (image.deleted) return null
+  let size=image.root.length
+  checkSaveText(image.root)
+  for(const raw of Object.values(image.records)) {size+=raw.length;if(size>SAVE_TEXT_LIMIT)throw new Error('save records exceed loading limit')}
   // A corrupt count must fail before allocating an enormous array.
   const count=Object.keys(image.records).length
   if(image.designs.length>count || image.album>count || image.steps>count)throw new Error('missing save records')

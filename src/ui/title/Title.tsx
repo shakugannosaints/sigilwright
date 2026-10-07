@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { APP_VERSION } from '../about'
 import { fmtDuration, t, useLocale } from '../../i18n'
-import { activeSaveSlot, canCreateActiveSave, canPlaySave, switchSaveSlotPersisted, deleteSaveSlotPersisted, game, hasSave, saveSlotName } from '../runtime'
+import { activeSaveSlot, canCreateActiveSave, canPlaySave, enterPreparedGame, switchSaveSlotPersisted, deleteSaveSlotPersisted, game, hasSave, saveSlotName, saveStatus } from '../runtime'
 import { useSaveSlotsChange, useUI } from '../store'
 import { startMusic, playTrack } from '../audio/music'
 import { audioContext, sfx } from '../audio/sfx'
@@ -55,19 +55,27 @@ export function Title() {
   const resumeStudio = useUI(s => s.resumeStudio)
   const setModal = useUI(s => s.setModal)
   const [speedrun, setSpeedrun] = useState(false)
+  const [entering,setEntering]=useState(false)
+  const phase=saveStatus().phase
+  const waiting=phase==='loading'||phase==='preparing'
   const fresh = canCreateActiveSave()
   const saved = !fresh && hasSave() && (game.state.designOrder.length > 0 || !!game.state.studioDraft?.doc.shapes.length || game.state.life.playTime > 5)
   const enter = async () => {
+    if(entering||!canPlaySave())return
+    setEntering(true)
+    try {
     if (fresh) {
       const result = await switchSaveSlotPersisted(activeSaveSlot(), speedrun ? 'speedrun' : 'normal')
       if (!result.ok) { useUI.getState().toast({ tone: 'plain', titleKey: `settings.slots.${result.reason}` }); return }
     }
+    if(!await enterPreparedGame())return
     audioContext()
     startMusic()
     playTrack('workshop')
     sfx('open')
     if (saved && !(game.state.studioDraft && game.state.designOrder.length === 0)) setView('blueprint')
     else resumeStudio()
+    } finally {setEntering(false)}
   }
   return (
     <div className="view title-screen">
@@ -84,14 +92,14 @@ export function Title() {
         </div>
         <div className="ts-actions">
           {fresh && <label className="ts-speedrun"><input type="checkbox" checked={speedrun} onChange={e => setSpeedrun(e.target.checked)} />{t('speedrun.create')}</label>}
-          <button className="btn primary ts-go" autoFocus disabled={!canPlaySave()} onClick={enter}>
-            {t(saved ? 'title.continue' : 'title.start')}
+          <button className="btn primary ts-go" autoFocus disabled={entering||!canPlaySave()} onClick={enter}>
+            {t(waiting ? `save.status.${phase}` : entering ? 'save.status.preparing' : saved ? 'title.continue' : 'title.start')}
             <Icon name="chevronRight" size={14} />
           </button>
           {saved && <span className="ts-meta mono">{t('title.playTime', { t: fmtDuration(game.state.life.playTime * 1000) })}</span>}
           <SpeedrunBadge />
           <span className="ts-save-label">{t('title.currentSave', { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) })}</span>
-          {!canPlaySave() && <span className="ts-save-label warn">{t('settings.slots.unreadable')}</span>}
+          {!canPlaySave() && !waiting && <span className="ts-save-label warn">{t('settings.slots.unreadable')}</span>}
         </div>
       </div>
       <ReleaseNotes />

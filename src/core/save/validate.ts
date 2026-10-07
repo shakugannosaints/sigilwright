@@ -6,6 +6,20 @@ type Json = Record<string, unknown>
 const record = (v: unknown): v is Json => !!v && typeof v === 'object' && !Array.isArray(v)
 function bad(field: string): never { throw new Error(`incompatible save: ${field}`) }
 
+/** Validate loop-driving parameters without clamping coordinates or changing geometry. */
+export function validateShapeParameters(prim: string, params: Json, field: string): void {
+  const def = R.primitives.get(prim)
+  if (!def) return
+  for (const p of def.params) {
+    const n = params[p.key]
+    if (prim === 'spiral' && p.key === 'w' && n === undefined) continue // Historic clockwise spirals.
+    if (typeof n !== 'number' || !Number.isFinite(n)) bad(`${field}.${p.key}`)
+    if (p.kind !== 'int') continue
+    if (!Number.isSafeInteger(n) || p.min !== undefined && n < p.min || p.max !== undefined && n > p.max ||
+      p.options && !p.options.includes(n) && !(prim === 'star' && p.key === 'n' && n === 6)) bad(`${field}.${p.key}`)
+  }
+}
+
 /** Reject incompatible data before migrations or geometry can start traversing it. */
 export function validateSaveData(value: unknown): asserts value is Json {
   if (!record(value)) bad('root')
@@ -20,8 +34,11 @@ export function validateSaveData(value: unknown): asserts value is Json {
     if (value[key] != null && (!Array.isArray(value[key]) || value[key].some(id => typeof id !== 'string'))) bad(key)
   }
   for (const key of ['upgrades', 'researchLv', 'flags']) for (const [id, level] of Object.entries(value[key] as Json ?? {})) {
-    if (typeof level !== 'number' || !Number.isFinite(level) || (key !== 'flags' && level < 0)) bad(`${key}.${id}`)
+    if (typeof level !== 'number' || !Number.isFinite(level) || (key !== 'flags' && (!Number.isSafeInteger(level) || level < 0))) bad(`${key}.${id}`)
   }
+  for (const key of ['created', 'lastSeen']) if (value[key] != null && (typeof value[key] !== 'number' || !Number.isFinite(value[key]))) bad(key)
+  if (value.nextId != null && (!Number.isSafeInteger(value.nextId) || (value.nextId as number) < 1)) bad('nextId')
+  if (value.automationPhase != null && (typeof value.automationPhase !== 'number' || !Number.isFinite(value.automationPhase) || value.automationPhase < 0 || value.automationPhase >= .5)) bad('automationPhase')
   for (const [id, amount] of Object.entries(value.res as Json ?? {})) {
     if (typeof amount !== 'number' && typeof amount !== 'string' || !new Decimal(amount as string).isFinite()) bad(`res.${id}`)
   }
@@ -42,6 +59,7 @@ export function validateSaveData(value: unknown): asserts value is Json {
     for (const shape of raw.shapes) {
       if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(shape.prim) ||
         !Number.isSafeInteger(shape.seq) || (shape.seq as number) < 1 || !record(shape.p) || Object.values(shape.p).some(n => typeof n !== 'number' || !Number.isFinite(n))) bad(`${field}.shapes`)
+      validateShapeParameters(shape.prim, shape.p, `${field}.${shape.id}`)
       if (shape.bind != null && (!record(shape.bind) || typeof shape.bind.source !== 'string' || typeof shape.bind.construct !== 'string' ||
         !record(shape.bind.args) || Object.values(shape.bind.args).some(n => typeof n !== 'number' || !Number.isFinite(n)))) bad(`${field}.bindings`)
     }
@@ -49,6 +67,10 @@ export function validateSaveData(value: unknown): asserts value is Json {
   for (const [id, design] of Object.entries(value.designs as Json ?? {})) {
     if (!record(design) || typeof design.name !== 'string') bad(`designs.${id}`)
     doc(design.doc, `designs.${id}.doc`)
+    if (design.history != null) {
+      if (!Array.isArray(design.history)) bad(`designs.${id}.history`)
+      for (const rev of design.history) { if (!record(rev)) bad(`designs.${id}.history`); doc(rev.doc, `designs.${id}.history.doc`) }
+    }
   }
   if (value.album != null) {
     if (!Array.isArray(value.album)) bad('album')
@@ -61,6 +83,28 @@ export function validateSaveData(value: unknown): asserts value is Json {
   for (const key of ['life', 'run']) for (const [id, number] of Object.entries(value[key] as Json ?? {})) {
     if (typeof number === 'number' && !Number.isFinite(number)) bad(`${key}.${id}`)
   }
+  for (const [field, keys] of [['run', ['manaTotal', 'insightTotal']], ['life', ['manaTotal', 'stardustTotal', 'crownTotal', 'sealTotal']],
+    ['prestige', ['dustCycle', 'crownCycle', 'dustClaimed', 'crownClaimed', 'sealClaimed']]] as const) {
+    for (const key of keys) {
+      const n=(value[field] as Json | undefined)?.[key]
+      if(n!=null && (typeof n!=='number'&&typeof n!=='string' || !new Decimal(n as string).isFinite()))bad(`${field}.${key}`)
+    }
+  }
+}
+
+/** Without a worker, refuse large geometry / long settlement rather than freezing recovery controls. */
+export function validateSynchronousSimulation(raw: string, seconds: number): void {
+  if (raw.length > 1_000_000) bad('settlement requires background loading')
+  const state = JSON.parse(raw)
+  validateSynchronousMigration(state)
+  let weight = 0
+  for (const design of Object.values(state.designs ?? {}) as Json[]) {
+    for (const shape of (design.doc as { shapes: { prim: string }[] }).shapes) {
+      weight += ['rose', 'cycloid', 'spiral', 'sub'].includes(shape.prim) ? 96 : shape.prim === 'arc' ? 72 : 3
+      if (weight > 48) bad('settlement requires background loading')
+    }
+  }
+  if (weight && seconds > 60) bad('settlement requires background loading')
 }
 
 /** Worker-less recovery must not retry an expensive legacy refund on the UI thread. */
