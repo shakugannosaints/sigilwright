@@ -46,3 +46,19 @@ describe('database corruption isolation and original backups',()=>{
     expect(raw.records[0].encoding).toBe('base64-zlib')
   })
 })
+
+
+it('queries only the selected slot records while returning all slot manifests',async()=>{
+  const image={...new SavePartsBuilder().capture(newState()),seq:1},bound=vi.fn(()=>({slot:3}))
+  vi.stubGlobal('IDBKeyRange',{bound})
+  const db=reader([{...image,slot:1},{...image,slot:3}],[]),transaction=db.transaction.bind(db)
+  const getAll=vi.fn()
+  db.transaction=((...args:Parameters<IDBDatabase['transaction']>)=>{
+    const tx=transaction(...args),store=tx.objectStore.bind(tx)
+    tx.objectStore=(name:string)=>{const value=store(name),original=value.getAll.bind(value);if(name==='records')value.getAll=(query,count)=>{getAll(query);return original(query,count)};return value}
+    return tx
+  }) as IDBDatabase['transaction']
+  const images=await readSaveImages(db,3)
+  expect(bound).toHaveBeenCalledWith([3,''],[3,'\uffff'])
+  expect(getAll).toHaveBeenCalledWith({slot:3});expect(Object.keys(images)).toEqual(['1','3'])
+})

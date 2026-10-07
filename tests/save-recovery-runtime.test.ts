@@ -108,14 +108,18 @@ describe('runtime save recovery and durable transitions',()=>{
     await runtime.initializeSaves()
     expect(runtime.canPlaySave()).toBe(true)
     expect(runtime.game.state.res.mana.eq(77)).toBe(true)
-    expect(runtime.saveSlotInfos().map(s=>s.damaged)).toEqual([false,true,false])
+    expect(runtime.saveSlotInfos()[1]).toMatchObject({exists:true,deferred:true,damaged:false})
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:false,reason:'unreadable'})
+    expect(runtime.saveSlotInfos()[1]).toMatchObject({damaged:true,deferred:false})
     expect(values.get('sigilwright.save.slot2.v1')).toBe(raw)
     expect(images[2]).toBeUndefined()
   })
   it('loads a healthy active slot even when an inactive journal is malformed',async()=>{
     values.set(journalKey(2),'{broken');await runtime.initializeSaves()
     expect(runtime.canPlaySave()).toBe(true);expect(runtime.game.state.res.mana.toNumber()).toBe(77)
-    expect(runtime.saveSlotInfos().map(s=>s.damaged)).toEqual([false,true,false])
+    expect(runtime.saveSlotInfos()[1]).toMatchObject({exists:true,deferred:true,damaged:false})
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:false,reason:'unreadable'})
+    expect(runtime.saveSlotInfos()[1]).toMatchObject({damaged:true,deferred:false})
     await runtime.deleteSaveSlotPersisted(2)
     expect(values.has(journalKey(2))).toBe(false);expect(runtime.game.state.res.mana.toNumber()).toBe(77)
   })
@@ -206,4 +210,50 @@ describe('runtime save recovery and durable transitions',()=>{
     readFailed=false;expect(await runtime.retrySave()).toBe(true)
     expect(runtime.game.state.res.mana.toNumber()).toBe(77);expect(runtime.canPlaySave()).toBe(true)
   })
+})
+
+
+it('exports a deferred slot asynchronously without replacing the active game',async()=>{
+  await runtime.initializeSaves()
+  const current=runtime.game
+  expect(runtime.saveSlotInfos()[1].deferred).toBe(true)
+  const code=await runtime.exportSlotSavePersisted(2),state=importSave(code)
+  expect(state.res.mana.eq(222)).toBe(true)
+  expect(runtime.activeSaveSlot()).toBe(1);expect(runtime.game).toBe(current)
+  expect(runtime.saveSlotInfos()[1].deferred).toBe(false)
+  expect(runtime.canPlaySave()).toBe(true);expect(runtime.saveStatus().phase).toBe('saved')
+})
+
+
+it('cancels a deferred slot migration and restores the healthy active status',async()=>{
+  const {readSaveSynchronously}=await import('../src/ui/saveLoader')
+  const {SaveSimulationEngine}=await import('../src/ui/saveSimulation')
+  const workers:ControlledWorker[]=[]
+  class ControlledWorker {
+    onmessage:((e:{data:unknown})=>void)|null=null
+    onerror:(()=>void)|null=null
+    terminate=vi.fn()
+    engine=new SaveSimulationEngine()
+    held=false
+    constructor(){workers.push(this)}
+    postMessage(request:import('../src/ui/saveSimulation').SimulationRequest&{raw?:string}) {
+      if(['prepare','tick','handoff'].includes(request.kind))queueMicrotask(()=>this.onmessage?.({data:this.engine.compute(request)}))
+      else if(JSON.parse(request.raw!).schema===1)this.held=true
+      else queueMicrotask(()=>this.onmessage?.({data:{id:request.id,raw:serialize(readSaveSynchronously(request.raw!))}}))
+    }
+  }
+  vi.stubGlobal('Worker',ControlledWorker)
+  delete images[2]
+  const raw=JSON.stringify({...JSON.parse(serialize(newState())),schema:1,upgrades:{'u.echo':1e9}})
+  values.set('sigilwright.save.slot2.v1',raw)
+  await runtime.initializeSaves()
+  const pending=runtime.switchSaveSlotPersisted(2)
+  await vi.waitFor(()=>expect(workers.some(w=>w.held)).toBe(true))
+  expect(runtime.saveStatus().phase).toBe('loading')
+  runtime.cancelSaveLoading()
+  expect(await pending).toEqual({ok:false,reason:'unreadable'})
+  expect(workers.find(w=>w.held)!.terminate).toHaveBeenCalled()
+  expect(runtime.saveStatus().phase).toBe('saved');expect(runtime.canPlaySave()).toBe(true)
+  expect(values.get('sigilwright.save.slot2.v1')).toBe(raw)
+  expect(runtime.saveSlotInfos()[1]).toMatchObject({deferred:true,damaged:false})
 })

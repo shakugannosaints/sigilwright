@@ -8,7 +8,7 @@ class FakeWorker {
   onmessage:((e:MessageEvent)=>void)|null=null
   onerror:(()=>void)|null=null
   terminate=vi.fn()
-  requests:Array<{id:number;patch?:SavePatch}>=[]
+  requests:Array<{id:number;patch?:SavePatch;slot?:number}>=[]
   constructor(){workers.push(this)}
   postMessage(request:{id:number;patch?:SavePatch}){this.requests.push(request)}
 }
@@ -33,4 +33,13 @@ describe('save transport worker fallback',()=>{
     await expect(loading).rejects.toThrow('stopped')
     expect(indexed.open).not.toHaveBeenCalled()
   })
+})
+
+
+it('carries the selected slot through worker messages and database fallback',async()=>{
+  const transport=saveTransport(),loading=transport.send(undefined,3)
+  expect(workers[0].requests[0]).toMatchObject({slot:3})
+  workers[0].onerror!();await loading
+  expect(indexed.read).toHaveBeenCalledWith(expect.anything(),3)
+  transport.dispose()
 })

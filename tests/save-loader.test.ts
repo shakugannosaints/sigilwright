@@ -144,3 +144,32 @@ describe('bounded save loading worker', () => {
     await expect(readSaveCodeInBackground('bad code')).rejects.toThrow('prefix')
   })
 })
+
+
+it('isolates cached validated collections and preserves Decimal methods without re-parsing',async()=>{
+  const loader=createSaveLoader(),state=newState()
+  state.starCosts.test=new Decimal('1e400');state.res.mana=new Decimal(111)
+  state.guide.done=['original'];state.run.manaTotal=new Decimal(222)
+  const raw=serialize(state),pending=loader.read(raw)
+  LoaderWorker.instances[0].finish(0,raw)
+  const first=await pending
+  first.res.mana=new Decimal(999);first.starCosts.test=new Decimal(1);first.guide.done.push('changed')
+  const second=await loader.read(raw)
+  expect(second.res.mana.eq(111)).toBe(true);expect(second.starCosts.test.eq('1e400')).toBe(true)
+  expect(second.run.manaTotal.eq(222)).toBe(true);expect(second.guide.done).toEqual(['original'])
+  second.guide.done.push('again')
+  expect((await loader.read(raw)).guide.done).toEqual(['original'])
+  expect(LoaderWorker.instances[0].requests).toHaveLength(1)
+  loader.dispose()
+})
+
+
+it('copies validated snapshots on older browsers without structuredClone',async()=>{
+  vi.stubGlobal('structuredClone',undefined)
+  const loader=createSaveLoader(),raw=serialize(newState()),pending=loader.read(raw)
+  LoaderWorker.instances[0].finish(0,raw)
+  ;(await pending).guide.done.push('changed')
+  const state=await loader.read(raw)
+  expect(state.guide.done).toEqual([]);expect(state.res.mana.eq(0)).toBe(true)
+  loader.dispose()
+})

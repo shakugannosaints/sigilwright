@@ -20,9 +20,9 @@ export async function openSaveDatabase(): Promise<IDBDatabase> {
   return db
 }
 
-export async function readSaveImages(db: IDBDatabase): Promise<Record<number,SaveImage>> {
+export async function readSaveImages(db: IDBDatabase, slot?: number): Promise<Record<number,SaveImage>> {
   const tx=db.transaction(['slots','records'],'readonly'),done=finished(tx)
-  const [heads,records]=await Promise.all([request(tx.objectStore('slots').getAll()),request(tx.objectStore('records').getAll())])
+  const [heads,records]=await Promise.all([request(tx.objectStore('slots').getAll()),request(tx.objectStore('records').getAll(slot===undefined?undefined:IDBKeyRange.bound([slot,''],[slot,'\uffff'])))])
   await done
   const images: Record<number,SaveImage> = {}
   for(const head of heads) images[head.slot]={...head,records:{},...(!validSaveManifest(head)?{damage:'unreadable save manifest'}:{})}

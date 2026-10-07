@@ -1,6 +1,6 @@
 import type { GameState } from '../core/economy/types'
 import { Game } from '../core/economy/game'
-import { deserialize, unpack } from '../core/save/save'
+import { cloneSaveState, deserialize, unpack } from '../core/save/save'
 import { saveHeader } from '../core/save/slots'
 import { validateSynchronousMigration } from '../core/save/validate'
 import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from '../core/save/limits'
@@ -29,7 +29,7 @@ export function createSaveLoader() {
   }
   const jobs = new Map<number, { raw: string; kind:Kind; resolve: (state: GameState|SavePatch) => void; reject: (error: unknown) => void; timer: ReturnType<typeof setTimeout> }>()
   // Initialization checks the same image several times before clearing recovery bytes.
-  const cache = new Map<string, string>()
+  const cache = new Map<string, GameState>()
   const fail = (error: Error, compatibility = false) => {
     if (worker) { worker.onmessage = null; worker.onerror = null; worker.terminate(); worker = undefined }
     for (const job of jobs.values()) {
@@ -44,7 +44,7 @@ export function createSaveLoader() {
     checkSaveText(raw)
     if (stopped) throw new Error(t('save.load.cancelled'))
     const cached = kind==='save'?cache.get(raw):undefined
-    if (cached !== undefined) return deserialize(cached)
+    if (cached !== undefined) return cloneSaveState(cached)
     if (typeof Worker === 'undefined' || unavailable) return compatibilityRead(raw,kind)
     if (!worker) {
       try { worker = new Worker(new URL('./saveLoad.worker.ts', import.meta.url), { type: 'module' }) }
@@ -58,7 +58,7 @@ export function createSaveLoader() {
         if (typeof data.raw !== 'string') { job.reject(new Error('bad save worker response')); return }
         try {
           const state = deserialize(data.raw)
-          cache.set(job.raw, data.raw)
+          cache.set(job.raw, cloneSaveState(state))
           while (cache.size > 3) cache.delete(cache.keys().next().value!)
           job.resolve(state)
         } catch (error) { job.reject(error) }

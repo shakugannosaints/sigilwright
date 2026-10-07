@@ -55,6 +55,15 @@ export function serialize(s: GameState): string {
   return JSON.stringify(out)
 }
 
+/** Copy a validated snapshot without parsing, migrating or sharing mutable collections. */
+export function cloneSaveState(state:GameState):GameState {
+  const plainCopy=(value:unknown):unknown=>Array.isArray(value)?value.map(plainCopy):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([key,entry])=>[key,plainCopy(entry)])):value
+  const copy=typeof structuredClone==='function'?structuredClone(state):plainCopy(state) as GameState
+  for(const key of ['res','starCosts'] as const)copy[key]=Object.fromEntries(Object.entries(state[key]??{}).map(([id,value])=>[id,new Decimal(value)]))
+  for(const [group,key] of DEC_FIELDS)(copy[group] as unknown as Json)[key]=new Decimal((state[group] as unknown as Json)[key] as Decimal)
+  return copy
+}
+
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
   11: j => {

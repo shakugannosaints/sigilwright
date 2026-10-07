@@ -283,3 +283,62 @@ describe('background persistence and recovery',()=>{
     expect(done).toHaveBeenCalledOnce();expect(updates.mock.lastCall?.[0].phase).toBe('saved')
   })
 })
+
+
+describe('active-first loading and validated snapshots',()=>{
+  it('does not migrate inactive legacy saves, and only validates a recovered image once',async()=>{
+    const storage=memory(),db=transport(),state=newState(),decode=vi.fn(async(raw:string)=>deserialize(raw))
+    storage.values.set(saveSlotKey(2),'{expensive old save}')
+    storage.values.set(journalKey(1),JSON.stringify({...new SavePartsBuilder().capture(state),slot:1,seq:10}))
+    const saves=new BackgroundSaves(storage,db,()=>{},()=>{},decode)
+    await saves.initialize(1)
+    expect(decode).toHaveBeenCalledOnce()
+    expect(storage.values.get(saveSlotKey(2))).toBe('{expensive old save}')
+    expect(saves.infos(()=>'' )[1]).toMatchObject({exists:true,deferred:true,damaged:false})
+    expect(()=>saves.read(2)).toThrow('requires background')
+    const loaded=await saves.load(1)
+    expect(decode).toHaveBeenCalledOnce()
+    loaded!.flags.changed=1;loaded!.res.mana=new Decimal(999)
+    const again=await saves.load(1)
+    expect(again!.flags.changed).toBeUndefined();expect(again!.res.mana.eq(0)).toBe(true)
+    expect(decode).toHaveBeenCalledTimes(2)
+  })
+  it('loads each inactive slot on demand, preserving its journal until validation and commit',async()=>{
+    const storage=memory(),db=transport(),queries:Array<number|undefined>=[]
+    const image={...new SavePartsBuilder().capture(newState()),slot:2,seq:20}
+    storage.values.set(journalKey(2),JSON.stringify(image))
+    const wire:SaveTransport={send:async(patch,slot)=>{if(!patch)queries.push(slot);return db.send(patch)},dispose:()=>{}}
+    const decode=vi.fn(async(raw:string)=>deserialize(raw)),saves=new BackgroundSaves(storage,wire,()=>{},()=>{},decode)
+    await saves.initialize(3)
+    expect(queries).toEqual([3]);expect(storage.values.has(journalKey(2))).toBe(true)
+    const loaded=await saves.load(2)
+    expect(loaded).not.toBeNull();expect(queries).toEqual([3,2]);expect(decode).toHaveBeenCalledOnce()
+    expect(storage.values.has(journalKey(2))).toBe(false)
+    expect(saves.infos(()=>'' )[1].deferred).toBe(false)
+    await saves.removePersisted(2);expect(await saves.load(2)).toBeNull()
+    const replacement=newState();replacement.res.mana=new Decimal(12)
+    await saves.replace(2,replacement)
+    expect((await saves.load(2))!.res.mana.eq(12)).toBe(true)
+  })
+  it('invalidates assembled and validated content after incremental writes even when records are reused',async()=>{
+    const storage=memory(),db=transport(),saves=new BackgroundSaves(storage,db),g=new Game()
+    const id=g.createDesign('before',triangle())
+    db.images[1]={...new SavePartsBuilder().capture(g.state),seq:1}
+    await saves.initialize(1);saves.read(1)
+    g.renameDesign(id,'after');saves.write(1,g.state)
+    expect((await saves.load(1))!.designs[id].name).toBe('after')
+    await saves.flush()
+  })
+})
+
+
+it('allows retry after an inactive migration is cancelled without marking its bytes damaged',async()=>{
+  const storage=memory(),db=transport(),raw=serialize(newState())
+  storage.values.set(saveSlotKey(2),raw)
+  const saves=new BackgroundSaves(storage,db)
+  await saves.initialize(1)
+  await expect(saves.load(2,async()=>{throw new Error('save loading cancelled')})).rejects.toThrow('cancelled')
+  expect(storage.values.get(saveSlotKey(2))).toBe(raw)
+  expect(saves.infos(()=>'' )[1]).toMatchObject({deferred:true,damaged:false})
+  expect(await saves.load(2)).not.toBeNull()
+})

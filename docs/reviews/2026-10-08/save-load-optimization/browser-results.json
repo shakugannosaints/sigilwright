@@ -1,0 +1,122 @@
+{
+  "initial": {
+    "scenario": "inactive",
+    "heartbeats": 143,
+    "clicks": 0,
+    "active": 1,
+    "status": "saved",
+    "playable": true,
+    "mana": "222",
+    "rawRetained": true,
+    "slots": [
+      {
+        "id": 1,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "damaged": false,
+        "loading": false,
+        "deferred": true
+      },
+      {
+        "id": 3,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      }
+    ]
+  },
+  "afterTimeout": {
+    "scenario": "inactive",
+    "heartbeats": 439,
+    "clicks": 0,
+    "active": 1,
+    "status": "saved",
+    "playable": true,
+    "mana": "222",
+    "rawRetained": true,
+    "slots": [
+      {
+        "id": 1,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "damaged": true,
+        "loading": false,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      }
+    ]
+  },
+  "finalTimeout": {
+    "scenario": "inactive",
+    "heartbeats": 220,
+    "clicks": 0,
+    "active": 1,
+    "status": "loading",
+    "playable": false,
+    "mana": "222",
+    "rawRetained": true,
+    "slots": [
+      {
+        "id": 1,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "damaged": true,
+        "loading": false,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      }
+    ]
+  },
+  "cancelled": {
+    "scenario": "inactive",
+    "heartbeats": 97,
+    "clicks": 0,
+    "active": 1,
+    "status": "saved",
+    "playable": true,
+    "mana": "222",
+    "rawRetained": true,
+    "slots": [
+      {
+        "id": 1,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "damaged": false,
+        "loading": false,
+        "deferred": true
+      },
+      {
+        "id": 3,
+        "damaged": false,
+        "loading": false,
+        "deferred": false
+      }
+    ]
+  }
+}

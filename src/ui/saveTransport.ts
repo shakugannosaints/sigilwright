@@ -1,3 +1,4 @@
+import type { SaveSlotId } from '../core/save/slots'
 import type { SaveTransport } from '../core/save/background'
 import type { SaveImage, SavePatch } from '../core/save/parts'
 import { openSaveDatabase, readSaveImages, writeSavePatch } from '../core/save/indexed'
@@ -5,8 +6,8 @@ import { openSaveDatabase, readSaveImages, writeSavePatch } from '../core/save/i
 /** Compatibility when Workers are blocked: retain async transactions and incremental records. */
 export function directSaveTransport(): SaveTransport {
   let db:Promise<IDBDatabase>|undefined,tail:Promise<unknown>=Promise.resolve()
-  return {send(patch){
-    const job=tail.then(async()=>{db??=openSaveDatabase();const connection=await db;return patch?writeSavePatch(connection,patch):readSaveImages(connection)})
+  return {send(patch,slot){
+    const job=tail.then(async()=>{db??=openSaveDatabase();const connection=await db;return patch?writeSavePatch(connection,patch):readSaveImages(connection,slot)})
     tail=job.catch(()=>{void db?.then(connection=>connection.close(),()=>{});db=undefined})
     return job
   },dispose(){void db?.then(connection=>connection.close(),()=>{})}}
@@ -22,7 +23,7 @@ export function saveTransport(): SaveTransport {
     for(const job of jobs.values()){clearTimeout(job.timer);job.reject(new Error('save worker stopped'))}
     jobs.clear()
   }
-  const send=(patch?:SavePatch)=>new Promise<Record<number,SaveImage>|void>((resolve,reject)=>{
+  const send=(patch?:SavePatch,slot?:SaveSlotId)=>new Promise<Record<number,SaveImage>|void>((resolve,reject)=>{
     if(!worker) {
       worker=new Worker(new URL('./save.worker.ts',import.meta.url),{type:'module'})
       worker.onmessage=({data})=>{const job=jobs.get(data.id);if(!job)return;clearTimeout(job.timer);jobs.delete(data.id);if(data.error)job.reject(new Error(data.error));else job.resolve(data.result)}
@@ -30,16 +31,16 @@ export function saveTransport(): SaveTransport {
     }
     const id=++seq,timer=setTimeout(dispose,30000)
     jobs.set(id,{resolve,reject,timer})
-    try {worker.postMessage({id,patch})} catch(error){clearTimeout(timer);jobs.delete(id);reject(error)}
+    try {worker.postMessage({id,patch,slot})} catch(error){clearTimeout(timer);jobs.delete(id);reject(error)}
   })
-  return {async send(patch){
+  return {async send(patch,slot){
     if(stopped)throw new Error('save transport stopped')
-    if(fallback)return fallback.send(patch)
-    try {return await send(patch)} catch(error) {
+    if(fallback)return fallback.send(patch,slot)
+    try {return await send(patch,slot)} catch(error) {
       if(stopped)throw error
       // A worker/CSP failure must not strand otherwise usable database storage.
       fallback??=directSaveTransport();dispose()
-      return fallback.send(patch)
+      return fallback.send(patch,slot)
     }
   },dispose(){stopped=true;dispose();fallback?.dispose()}}
 }

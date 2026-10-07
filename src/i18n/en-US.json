@@ -114,6 +114,7 @@
  "settings.reset.do": "Delete & restart",
  "settings.sfx": "Sound effects",
  "settings.slots.title": "Save manager",
+ "save.status.deferred": "Not loaded",
  "save.status.loading": "Loading save…",
  "save.status.preparing": "Calculating sigils and offline gains…",
  "save.prepare.failed": "Background calculation failed. Original save retained. Back it up in the save manager or choose another slot.",

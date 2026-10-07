@@ -40,7 +40,7 @@ window.setInterval(() => {
   probe.querySelector('pre')!.textContent = JSON.stringify({ scenario, heartbeats, clicks, active: runtime.activeSaveSlot(),
     status: runtime.saveStatus().phase, playable: runtime.canPlaySave(), mana: runtime.game.state.res.mana.toString(),
     rawRetained: localStorage.getItem(saveSlotKey(affected)) === oldRaw,
-    slots: runtime.saveSlotInfos().map(info => ({ id: info.id, damaged: info.damaged, loading: !!info.loading })),
+    slots: runtime.saveSlotInfos().map(info => ({ id: info.id, damaged: info.damaged, loading: !!info.loading, deferred: !!info.deferred })),
   }, null, 2)
 }, 100)
 await import('../../src/main')

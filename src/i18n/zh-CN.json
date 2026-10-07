@@ -1168,6 +1168,7 @@
  "settings.reset.do": "删除并重新开始",
  "settings.sfx": "音效",
  "settings.slots.title": "存档管理",
+ "save.status.deferred": "待加载",
  "save.status.loading": "正在读取存档…",
  "save.status.preparing": "正在结算法阵与离线收益…",
  "save.prepare.failed": "后台结算失败，原始存档已保留。请在存档管理中备份或选择其他存档位。",
