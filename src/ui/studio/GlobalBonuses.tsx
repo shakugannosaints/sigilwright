@@ -57,6 +57,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
     <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.help')}</GlossaryText></p>
     {trial && <p className="an-bonus-note ley"><GlossaryText>{t('studio.bonuses.trial')}</GlossaryText></p>}
     {!trial && a.kind === 'generator' && a.total > 0 && <>
+      {game.hasResearch('r.boundary.recursion') && <p className="an-bonus-note">{t('studio.bonuses.unbounded', { n: game.economicSubDepth() })}</p>}
       <div className="eyebrow an-eyebrow">{t('studio.bonuses.effective')}</div>
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.effective.help')}</GlossaryText></p>
       <div className="an-bonus-sources">{ELEMENTS.filter(e => a.output[e] > 0).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(a.output[e]), nf)}</span></div>)}</div>

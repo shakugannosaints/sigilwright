@@ -27,6 +27,8 @@ import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky, ResearchDef } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
+import { discoverInfinity } from '../infinity/entry'
+import { advanceInfinity } from '../infinity/progression'
 
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
@@ -154,6 +156,7 @@ export class Game {
     for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => this.recordAction(type, { gain: e.gain.toString() }))
     this.bus.on('ward:advance', e => this.recordAction('ward', e))
     this.bus.on('ley:named', e => this.actionBatch(() => this.recordAction('discovery', { ley: [e.id] }), 'system'))
+    this.bus.on('design:saved', ({ id }) => discoverInfinity(this, id))
     this.bus.on('ending', () => {
       const run = this.state.speedrun
       if (run && run.finishedAt === undefined) { run.finishedAt = run.elapsed; this.recordAction('ending') }
@@ -210,6 +213,9 @@ export class Game {
   get stats(): StatSheet {
     if (!this._stats) {
       const defs = new Map<string, StatDef>(R.stats.all().map(d => [d.id, d]))
+      const precision = defs.get('precision')!
+      if (this.hasResearch('r.boundary.precision')) defs.set('precision', { ...precision, min: 0 })
+      else if (this.hasResearch('r.boundary.scale')) defs.set('precision', { ...precision, min: (precision.min ?? 0) / 10 })
       this._stats = new StatSheet(defs, this.modifiers())
     }
     return this._stats
@@ -760,6 +766,7 @@ export class Game {
     const r = R.research.get(id)
     if (!r || r.retired) return false
     if ((r.tier ?? 1) > this.state.ward) return false
+    if (r.visibleAfter && !this.state.flags[r.visibleAfter]) return false
     if (r.gateRule) return this.state.rules[r.gateRule] !== 'unknown'
     return true
   }
@@ -2369,6 +2376,7 @@ export class Game {
 
   tick(dt: number, onlineSeconds = dt): void {
     if (!(dt > 0)) return
+    advanceInfinity(this.state, dt)
     this.applyCurioFloors()
     // Select the interval's source before accruing any time, including the first
     // frame after enabling a schedule or importing a save.
@@ -2596,12 +2604,17 @@ export class Game {
   simulate(seconds: number): Record<string, Decimal> {
     if (this.state.speedrun) return {}
     const before: Record<string, Decimal> = {}
+    const inkBefore = this.state.infinity?.ink
     for (const [k, v] of Object.entries(this.state.res)) before[k] = v
     this.tick(seconds, 0)
     const out: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) {
       const d = v.sub(before[k] ?? 0)
       if (d.gt(0)) out[k] = d
+    }
+    if (inkBefore && this.state.infinity) {
+      const ink = this.state.infinity.ink.sub(inkBefore)
+      if (ink.gt(0)) out.infinityInk = ink
     }
     return out
   }

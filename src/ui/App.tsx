@@ -2,7 +2,7 @@ import { ContextMenuHost, useSuppressNativeMenu } from './kit/ContextMenu'
 import { PinPill } from './codex/PinPill'
 import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useUI } from './store'
 import { applyOffline, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
@@ -24,6 +24,9 @@ import * as runtime from './runtime'
 import { usePerformanceMonitor } from './performanceMonitor'
 import { DisplayActivity } from './kit/DisplayActivity'
 import { SaveStatusBar } from './shell/SaveStatus'
+import { InfinityTransition } from './infinity/InfinityTransition'
+
+const InfinityWorkshop = lazy(() => import('./infinity/InfinityWorkshop').then(m => ({ default: m.InfinityWorkshop })))
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -110,6 +113,7 @@ export function App() {
         {view === 'album' && <Album />}
         {view === 'codex' && <Codex />}
         {view === 'stars' && <Stars />}
+        {view === 'infinity' && <Suspense fallback={null}><InfinityWorkshop /></Suspense>}
         </DisplayActivity>
       </main>
       {mobile && view !== 'title' && <BottomNav />}
@@ -119,6 +123,7 @@ export function App() {
       <WardRite key={`ward-${gameNonce}`} />
       <ContextMenuHost key={`context-${gameNonce}`} />
       <Modals />
+      <InfinityTransition />
       <TipLayer />
     </div>
   )

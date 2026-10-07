@@ -1,6 +1,7 @@
 import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
+import { BOUNDARY_STUDIES } from '../../core/infinity/entry'
 import { cleanOverlaps, deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
 import { copySelection, cutSelection, hasClip, insertable, insertDesign, pasteClip, useClip } from './clipboard'
 import { emptyDoc } from '../../core/sigil/types'
@@ -306,6 +307,8 @@ export function Studio() {
   }, [])
 
   const dirty = isDirty(st)
+  // New boundary knowledge can change a saved loop's meaning without changing its strokes.
+  const canResaveBoundary = !game.state.infinity && !!game.state.flags.ending && BOUNDARY_STUDIES.every(id => game.hasResearch(id))
   const exists = !!(st.designId && game.state.designs[st.designId])
   const clean = () => {
     const s = useStudio.getState()
@@ -346,7 +349,7 @@ export function Studio() {
           <Tip content={t('studio.copyDesign')}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!st.doc.shapes.length} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
           {exists && <Tip content={t('bp.delete.title')}><button aria-label={t('bp.delete.title')} className="btn ghost icon danger" onClick={() => deleteStudioDesign(st.designId!)}><Icon name="trash" /></button></Tip>}
           <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
-            <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={() => saveCurrent()}>
+            <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty && !canResaveBoundary)} onClick={() => saveCurrent()}>
               <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
             </button>
           </Tip>

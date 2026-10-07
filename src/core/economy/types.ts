@@ -10,6 +10,7 @@ import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
 import type { SpeedrunState } from './speedrun'
+import type { InfinityState } from '../infinity/model'
 
 export interface DesignRevision {
   rev: number
@@ -58,6 +59,7 @@ export interface GameState {
   lastSeen: number
   /** Present only on saves created for a speedrun; survives every reset and import/export. */
   speedrun?: SpeedrunState
+  infinity?: InfinityState
   res: Record<string, Decimal>
   /** Produced lower currencies in this upper cycle, including spent amounts.
    * Claimed fields are advances against the current settlement, never wallets. */
@@ -185,7 +187,9 @@ export interface ResearchDef {
   /** Explicit minimum levels for multi-stage prerequisites. */
   requiresLevels?: Record<string, number>
   /** Codex section. */
-  branch: 'form' | 'system' | 'drafting' | 'deepen'
+  branch: 'form' | 'system' | 'drafting' | 'deepen' | 'boundary'
+  /** Keep later research out of the tree until this milestone is reached. */
+  visibleAfter?: string
   /** Shown once the player has discovered this rule. */
   gateRule?: string
   requiresFlag?: string

@@ -3,6 +3,7 @@ import Decimal from 'break_eternity.js'
 import { fmt, fmtPct } from '../../core/math/format'
 import type { InspectionEdge, InspectionLayer, SubInspection } from '../../core/sigil/sub-inspection'
 import { t } from '../../i18n'
+import { game } from '../runtime'
 
 type NumberFormat = NonNullable<Parameters<typeof fmt>[1]>
 interface Props {
@@ -79,7 +80,7 @@ export function SubarrayBreakdown(props: Props) {
       {t('studio.sub.title')}
       <span className="an-sub-overview">
         <span>{inspection.self && `${t('studio.sub.self')} · `}{t('studio.sub.depth', { n: inspection.used })}</span>
-        <span className="mono">{t('studio.sub.budget', { used: inspection.used, limit: inspection.limit })}</span>
+        <span className="mono">{t(game.hasResearch('r.boundary.recursion') ? 'studio.sub.unbounded' : 'studio.sub.budget', { n: inspection.limit, used: inspection.used, limit: inspection.limit })}</span>
       </span>
     </summary>
     {pending && <p className="an-sub-note dim">{t('studio.sub.updating')}</p>}

@@ -31,7 +31,7 @@ import { CALCULATION_TERMS, calculationText } from '../kit/calculations'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
-const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen']
+const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen', 'boundary']
 
 const CW = 188, CH = 86, GX = 64, GY = 22
 
@@ -70,7 +70,7 @@ const levelsOf = (r: ResearchDef) => r.levels ?? 1
 const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && r.branch === 'deepen' && r.gateRule === rule)
 
 function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
-  const definitions = R.research.all()
+  const definitions = R.research.all().filter(r => !r.visibleAfter || game.researchVisible(r.id))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(definitions.filter(r => r.branch === branch && !r.retired).map(r => [r.id, r.col, r.row, r.requires]))
   const { all, cols, rows, positions, links } = useMemo(() => {
