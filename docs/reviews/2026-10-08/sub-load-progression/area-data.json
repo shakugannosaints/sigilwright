@@ -1,0 +1,6368 @@
+{
+  "kind": "fixed-paid-state-sub-load-proposal",
+  "proposal": "area-scaled-local-inheritance",
+  "revision": "564ad6f9cc1bce0d5c9903bdc1d30334f7e944ff",
+  "scope": "Archived v11 paid states, re-evaluated on current source. Same designs, wallets, research, blueprint and investments. No purchases, resets or funding ticks. Ratios are frozen configurations, not completion times or a re-optimized strategy. No live save touched.",
+  "rows": [
+    {
+      "cohort": "ordinary",
+      "stage": "just-sub",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/just-sub.txt.gz",
+      "inputSHA256": "66668c2213be68e7e67b452079d9a5c78e0e830e4528b4865c9ea36e2dcf5fb2",
+      "ward": 3,
+      "capacity": 129,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0,
+        "coupling": "source"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "466015245172147.8"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "466015245172147.8"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 17.088,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 347.79999999999995,
+              "total": "6623.198296381594",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "466015245172147.8"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 36.861,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 347.79999999999995,
+              "total": "6623.198296381594",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "466015245172147.8"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 41.804,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 347.79999999999995,
+              "total": "6623.198296381594",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "466015245172147.8"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 54.162,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 347.79999999999995,
+              "total": "6623.198296381594",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "466015245172147.8"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 78.879,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 347.79999999999995,
+              "total": "6623.198296381594",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "111057924525826.69"
+          },
+          "ratio": {
+            "aether": "0.23831393001918097"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 264.25,
+              "capacity": 129,
+              "eta": 0.23831393001918105,
+              "expanded": 347.79999999999995,
+              "total": "1578.4004153070423",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d75",
+        "name": "样机 · 玄质内核",
+        "candidates": 2,
+        "output": "460.49183455543414",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "32400693075634.1"
+        },
+        "aetherRatio": "0.06952710970574613"
+      }
+    },
+    {
+      "cohort": "ordinary",
+      "stage": "chapter3-end",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/chapter3-end.txt.gz",
+      "inputSHA256": "0a495656e6563b5ea95e73afd702eb297fb1261c9fa3cc713c42e80287d45e00",
+      "ward": 3,
+      "capacity": 149,
+      "depth": 2,
+      "transfer": {
+        "reference": 300,
+        "power": 0.25,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.150788132384378e19"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e19"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 17.088,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e19"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 49.024,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e19"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 62.362,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e19"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 105.074,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.149453270462461e19"
+          },
+          "ratio": {
+            "aether": "0.4173057045286479"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 230.653,
+              "capacity": 149,
+              "eta": 0.4173057045286489,
+              "expanded": 4195.000000000001,
+              "total": "860626.4715249299",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.858838221451222e16"
+          },
+          "ratio": {
+            "aether": "0.0019140446021194463"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 2878.915,
+              "capacity": 149,
+              "eta": 0.0026786430958871572,
+              "expanded": 4195.000000000001,
+              "total": "3947.411776036036",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d79",
+        "name": "样机 · 玄质内核",
+        "candidates": 4,
+        "output": "2198.6363375196743",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "5.491193011836585e16"
+        },
+        "aetherRatio": "0.001066087921052701"
+      }
+    },
+    {
+      "cohort": "ordinary",
+      "stage": "ward4",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/ward4.txt.gz",
+      "inputSHA256": "f4913ffd858c0c5d03c25991af07d41df80ca45387248ac8b02e776bbb7c9e7d",
+      "ward": 4,
+      "capacity": 149,
+      "depth": 2,
+      "transfer": {
+        "reference": 300,
+        "power": 0.25,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.150788132384378e20"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e20"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 17.088,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e20"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 49.024,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e20"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 62.362,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.150788132384378e20"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 105.074,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "2062340.5388071947",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.149453270462461e20"
+          },
+          "ratio": {
+            "aether": "0.4173057045286479"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 230.653,
+              "capacity": 149,
+              "eta": 0.4173057045286489,
+              "expanded": 4195.000000000001,
+              "total": "860626.4715249299",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.858838221451222e17"
+          },
+          "ratio": {
+            "aether": "0.0019140446021194463"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 2878.915,
+              "capacity": 149,
+              "eta": 0.0026786430958871572,
+              "expanded": 4195.000000000001,
+              "total": "3947.411776036036",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d79",
+        "name": "样机 · 玄质内核",
+        "candidates": 4,
+        "output": "2198.6363375196743",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "5.491193011836585e17"
+        },
+        "aetherRatio": "0.001066087921052701"
+      }
+    },
+    {
+      "cohort": "ordinary",
+      "stage": "first-unity-funding",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/first-unity-funding.txt.gz",
+      "inputSHA256": "8ebc53c1e7a50afe7b41ffd46e08090c35ca96cf5bf16627fbad0be5c58d5c36",
+      "ward": 4,
+      "capacity": 161,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.442310586920012e24"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.442310586920012e24"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 17.088,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "304954175.72732323",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.442310586920012e24"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 49.024,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "304954175.72732323",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.442310586920012e24"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 62.362,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "304954175.72732323",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.442310586920012e24"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 105.074,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 4195.000000000001,
+              "total": "304954175.72732323",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.6516540301856786e24"
+          },
+          "ratio": {
+            "aether": "0.4872294566500181"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 230.653,
+              "capacity": 161,
+              "eta": 0.4872294566500206,
+              "expanded": 4195.000000000001,
+              "total": "148582657.34277862",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.640436661968032e21"
+          },
+          "ratio": {
+            "aether": "0.0017713867130512084"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 2878.915,
+              "capacity": 161,
+              "eta": 0.0031274765861218413,
+              "expanded": 4195.000000000001,
+              "total": "540191.7749728631",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d90",
+        "name": "样机 · 玄质内核",
+        "candidates": 6,
+        "output": "7635.318331032429",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "1.3626235380569989e20"
+        },
+        "aetherRatio": "0.00002503759232947699"
+      }
+    },
+    {
+      "cohort": "ordinary",
+      "stage": "ward5",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/ward5.txt.gz",
+      "inputSHA256": "5ebeefe143000323b0edf1ac659cc6ed5504bbe07bea585c6a616f83bc6bb308",
+      "ward": 5,
+      "capacity": 185,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5,
+        "coupling": "field"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "9.588590241482445e30"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.588590241482445e30"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d125",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 17.088,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 604358.2000000003,
+              "total": "312994074390.4587",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.588590241482445e30"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d125",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 68.693,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 604358.2000000003,
+              "total": "312994074390.4587",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.588590241482445e30"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d125",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 108.738,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 604358.2000000003,
+              "total": "312994074390.4587",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.115430119434451e30"
+          },
+          "ratio": {
+            "aether": "0.32491013183109907"
+          },
+          "details": [
+            {
+              "id": "d125",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 322.138,
+              "capacity": 185,
+              "eta": 0.3298067506425017,
+              "expanded": 604358.2000000003,
+              "total": "101694945972.55635",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.7314284498887984e28"
+          },
+          "ratio": {
+            "aether": "0.0028486236048256724"
+          },
+          "details": [
+            {
+              "id": "d125",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 1754.169,
+              "capacity": 185,
+              "eta": 0.01112245335750365,
+              "expanded": 604358.2000000003,
+              "total": "891602308.4792212",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.535997770830026e20"
+          },
+          "ratio": {
+            "aether": "4.730620098047633e-11"
+          },
+          "details": [
+            {
+              "id": "d125",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 337866.92,
+              "capacity": 185,
+              "eta": 2.9981413985715384e-7,
+              "expanded": 604358.2000000003,
+              "total": "14.806560588813143",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d112",
+        "name": "样机 · 玄质内核",
+        "candidates": 9,
+        "output": "10464.860232087427",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "3.2059155399438444e23"
+        },
+        "aetherRatio": "3.343469122368288e-8"
+      }
+    },
+    {
+      "cohort": "ordinary",
+      "stage": "ward6",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/ward6.txt.gz",
+      "inputSHA256": "d1c233c477714f9366bb326a0b2c4fb4882beb0eed9d78b6d26cfc9028d6ac5d",
+      "ward": 6,
+      "capacity": 281,
+      "depth": 6,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "6.031765828356288e46"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "6.031765828356288e46"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d151",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 17.088,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 87027859.00000003,
+              "total": "9.056828044426892e20",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "6.031765828356288e46"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d151",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 83.458,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 87027859.00000003,
+              "total": "9.056828044426892e20",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "6.031765828356288e46"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d151",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 163.132,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 87027859.00000003,
+              "total": "9.056828044426892e20",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.2233485259168324e45"
+          },
+          "ratio": {
+            "aether": "0.02028176425824884"
+          },
+          "details": [
+            {
+              "id": "d151",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 894.969,
+              "capacity": 281,
+              "eta": 0.09858177985484479,
+              "expanded": 87027859.00000003,
+              "total": "1.8368845132456006e19",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.879374837699804e38"
+          },
+          "ratio": {
+            "aether": "8.089463312320728e-9"
+          },
+          "details": [
+            {
+              "id": "d151",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 12922.389,
+              "capacity": 281,
+              "eta": 0.00047285394757727865,
+              "expanded": 87027859.00000003,
+              "total": "7326487819138.769",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "8.722670216901408e18"
+          },
+          "ratio": {
+            "aether": "1.4461221581074573e-28"
+          },
+          "details": [
+            {
+              "id": "d151",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 39628241.549,
+              "capacity": 281,
+              "eta": 5.028089931292276e-11,
+              "expanded": 87027859.00000003,
+              "total": "1.3097279717214377e-7",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d112",
+        "name": "样机 · 玄质内核",
+        "candidates": 11,
+        "output": "13199.359005263932",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "8.790654102475678e29"
+        },
+        "aetherRatio": "1.4573931337236965e-17"
+      }
+    },
+    {
+      "cohort": "ordinary",
+      "stage": "work6",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/work6.txt.gz",
+      "inputSHA256": "dfa542b01b6f77185bf52d2a52fdc3d1366cc80c8971753dbf9af172ee444367",
+      "ward": 6,
+      "capacity": 343,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.9995257682281515e68"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.9995257682281515e68"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d253",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 17.088,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 1804609724563.0002,
+              "total": "2.3131373781906217e31",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.9995257682281515e68"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d253",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 102.86,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 1804609724563.0002,
+              "total": "2.3131373781906217e31",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.9995257682281515e68"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d253",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 301.758,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 1804609724563.0002,
+              "total": "2.3131373781906217e31",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "8.603494390817099e59"
+          },
+          "ratio": {
+            "aether": "1.4340290754944087e-9"
+          },
+          "details": [
+            {
+              "id": "d253",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 6396.053,
+              "capacity": 343,
+              "eta": 0.0028758361093623366,
+              "expanded": 1804609724563.0002,
+              "total": "3.317106255938394e22",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.3082102639966748e40"
+          },
+          "ratio": {
+            "aether": "2.1805227855251474e-29"
+          },
+          "details": [
+            {
+              "id": "d253",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 694938.897,
+              "capacity": 343,
+              "eta": 2.436099366588221e-7,
+              "expanded": 1804609724563.0002,
+              "total": "504.3848759194828",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.8951803734196124e22"
+          },
+          "ratio": {
+            "aether": "4.825682037656537e-47"
+          },
+          "details": [
+            {
+              "id": "d253",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 545153302139.278,
+              "capacity": 343,
+              "eta": 3.958685004109881e-19,
+              "expanded": 1804609724563.0002,
+              "total": "1.1162465496567469e-15",
+              "refs": 12
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d154",
+        "name": "黄金同心和声",
+        "candidates": 17,
+        "output": "36080.87756478453",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "9.358205730933362e41"
+        },
+        "aetherRatio": "1.5598242415245323e-27"
+      }
+    },
+    {
+      "cohort": "skilled",
+      "stage": "just-sub",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/just-sub.txt.gz",
+      "inputSHA256": "eff014970d79f7fa66c4831ce939166499bd519d97b0084f8b7d9529fb1413f5",
+      "ward": 3,
+      "capacity": 129,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0,
+        "coupling": "source"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1159293422929623.2"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1159293422929623.2"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 31.128,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 855.4000000000003,
+              "total": "16476.34986902092",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1159293422929623.2"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 80.56,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 855.4000000000003,
+              "total": "16476.34986902092",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1159293422929623.2"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 92.919,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 855.4000000000003,
+              "total": "16476.34986902092",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1159293422929623.2"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 123.814,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 855.4000000000003,
+              "total": "16476.34986902092",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "560013026678086.3"
+          },
+          "ratio": {
+            "aether": "0.48306409369846204"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 185.604,
+              "capacity": 129,
+              "eta": 0.48306409369846187,
+              "expanded": 855.4000000000003,
+              "total": "7959.133016937365",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "45797091366815.91"
+          },
+          "ratio": {
+            "aether": "0.03950431397349184"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 649.034,
+              "capacity": 129,
+              "eta": 0.039504313973491835,
+              "expanded": 855.4000000000003,
+              "total": "650.8868983629037",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d75",
+        "name": "样机 · 玄质内核",
+        "candidates": 2,
+        "output": "460.49183455543414",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "32400693075634.1"
+        },
+        "aetherRatio": "0.02794865599578325"
+      }
+    },
+    {
+      "cohort": "skilled",
+      "stage": "chapter3-end",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/chapter3-end.txt.gz",
+      "inputSHA256": "82e2a4e45f38d8f670bc437e2daac49ea7f57d3125e9b3d04919d57990d47098",
+      "ward": 3,
+      "capacity": 149,
+      "depth": 2,
+      "transfer": {
+        "reference": 300,
+        "power": 0.25,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.667283381788067e20"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.667283381788067e20"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 31.128,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 25701.400000000016,
+              "total": "6675689.272331494",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "8.754816030109025e19"
+          },
+          "ratio": {
+            "aether": "0.5250946615157874"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 205.621,
+              "capacity": 149,
+              "eta": 0.5250946615157907,
+              "expanded": 25701.400000000016,
+              "total": "3505368.7988395006",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.63139589799399e19"
+          },
+          "ratio": {
+            "aether": "0.2777809668460247"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 282.706,
+              "capacity": 149,
+              "eta": 0.27778096684602616,
+              "expanded": 25701.400000000016,
+              "total": "1854379.4204318894",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.2982295675177107e19"
+          },
+          "ratio": {
+            "aether": "0.077864961751459"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 533.968,
+              "capacity": 149,
+              "eta": 0.07786496175145921,
+              "expanded": 25701.400000000016,
+              "total": "519802.2898547185",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.974732278514964e18"
+          },
+          "ratio": {
+            "aether": "0.011844011042664956"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 1287.435,
+              "capacity": 149,
+              "eta": 0.013394358344280793,
+              "expanded": 25701.400000000016,
+              "total": "79066.93745889427",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5021594830740314"
+          },
+          "ratio": {
+            "aether": "0.000030118424291825763"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 17603.724,
+              "capacity": 149,
+              "eta": 0.00007164129623410807,
+              "expanded": 25701.400000000016,
+              "total": "201.06124194446986",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d79",
+        "name": "样机 · 玄质内核",
+        "candidates": 4,
+        "output": "2198.6363375196743",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "5.491193011836585e16"
+        },
+        "aetherRatio": "0.00032934971174171916"
+      }
+    },
+    {
+      "cohort": "skilled",
+      "stage": "ward4",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/ward4.txt.gz",
+      "inputSHA256": "f585cb45b6eaa0d729a01ebf41b3996aec4669589a7d35c02d9505c31d1228d5",
+      "ward": 4,
+      "capacity": 149,
+      "depth": 2,
+      "transfer": {
+        "reference": 300,
+        "power": 0.25,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.667283381788067e21"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.667283381788067e21"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 31.128,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 25701.400000000016,
+              "total": "6675689.272331494",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "8.754816030109025e20"
+          },
+          "ratio": {
+            "aether": "0.5250946615157874"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 205.621,
+              "capacity": 149,
+              "eta": 0.5250946615157907,
+              "expanded": 25701.400000000016,
+              "total": "3505368.7988395006",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.63139589799399e20"
+          },
+          "ratio": {
+            "aether": "0.2777809668460247"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 282.706,
+              "capacity": 149,
+              "eta": 0.27778096684602616,
+              "expanded": 25701.400000000016,
+              "total": "1854379.4204318894",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.2982295675177107e20"
+          },
+          "ratio": {
+            "aether": "0.077864961751459"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 533.968,
+              "capacity": 149,
+              "eta": 0.07786496175145921,
+              "expanded": 25701.400000000016,
+              "total": "519802.2898547185",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.974732278514964e19"
+          },
+          "ratio": {
+            "aether": "0.011844011042664956"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 1287.435,
+              "capacity": 149,
+              "eta": 0.013394358344280793,
+              "expanded": 25701.400000000016,
+              "total": "79066.93745889427",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.021594830740312e16"
+          },
+          "ratio": {
+            "aether": "0.000030118424291825763"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 17603.724,
+              "capacity": 149,
+              "eta": 0.00007164129623410807,
+              "expanded": 25701.400000000016,
+              "total": "201.06124194446986",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d79",
+        "name": "样机 · 玄质内核",
+        "candidates": 4,
+        "output": "2198.6363375196743",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "5.491193011836585e17"
+        },
+        "aetherRatio": "0.00032934971174171916"
+      }
+    },
+    {
+      "cohort": "skilled",
+      "stage": "first-unity-funding",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/first-unity-funding.txt.gz",
+      "inputSHA256": "97dc4882fb4b3e05743c28131b88ae285abc298825d65e31c70bc82e3de0d247",
+      "ward": 4,
+      "capacity": 161,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "2.237649410752116e25"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.237649410752116e25"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 31.128,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 25701.400000000016,
+              "total": "1253843419.4892712",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.371857056670541e25"
+          },
+          "ratio": {
+            "aether": "0.6130795334061889"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 205.621,
+              "capacity": 161,
+              "eta": 0.6130795334061893,
+              "expanded": 25701.400000000016,
+              "total": "768705738.5849029",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "7.257277734959931e24"
+          },
+          "ratio": {
+            "aether": "0.3243259511560671"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 282.706,
+              "capacity": 161,
+              "eta": 0.32432595115606716,
+              "expanded": 25701.400000000016,
+              "total": "406653959.6266333",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.0342921967205942e24"
+          },
+          "ratio": {
+            "aether": "0.09091201628573396"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 533.968,
+              "capacity": 161,
+              "eta": 0.09091201628573368,
+              "expanded": 25701.400000000016,
+              "total": "113989433.37236862",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.0045576059824013e23"
+          },
+          "ratio": {
+            "aether": "0.013427293800115508"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 1287.435,
+              "capacity": 161,
+              "eta": 0.0156387172939103,
+              "expanded": 25701.400000000016,
+              "total": "16835723.972823847",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.7038557827369596e20"
+          },
+          "ratio": {
+            "aether": "0.00001655244009602033"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 17603.724,
+              "capacity": 161,
+              "eta": 0.00008364551325094881,
+              "expanded": 25701.400000000016,
+              "total": "20754.16809088548",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d90",
+        "name": "样机 · 玄质内核",
+        "candidates": 6,
+        "output": "7635.318331032429",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "1.3626235380569989e20"
+        },
+        "aetherRatio": "0.000006089530967225984"
+      }
+    },
+    {
+      "cohort": "skilled",
+      "stage": "ward5",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/ward5.txt.gz",
+      "inputSHA256": "1f9f981ba22ff9a29a66c5d9be67d48036e095953a9737a9c4e15702a8e6589c",
+      "ward": 5,
+      "capacity": 185,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5,
+        "coupling": "field"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.407727212111996e31"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.407727212111996e31"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 31.128,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 23132481.400000032,
+              "total": "1765208993902.528",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "6.0163167347041995e29"
+          },
+          "ratio": {
+            "aether": "0.01112540721586161"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 1063.233,
+              "capacity": 185,
+              "eta": 0.03027516799993743,
+              "expanded": 23132481.400000032,
+              "total": "19638668878.26694",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "7.221893977136807e28"
+          },
+          "ratio": {
+            "aether": "0.0013354767527773068"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 2187.798,
+              "capacity": 185,
+              "eta": 0.007150378226292046,
+              "expanded": 23132481.400000032,
+              "total": "2357395575.1502485",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.1112753674974343e27"
+          },
+          "ratio": {
+            "aether": "0.000020549767469935377"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 8964.684,
+              "capacity": 185,
+              "eta": 0.0004258665071485497,
+              "expanded": 23132481.400000032,
+              "total": "36274634.36053567",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.593179218882538e24"
+          },
+          "ratio": {
+            "aether": "6.644527502856818e-8"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 59226.92,
+              "capacity": 185,
+              "eta": 0.000009756749614277551,
+              "expanded": 23132481.400000032,
+              "total": "117289.79708275602",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "635885452199684.5"
+          },
+          "ratio": {
+            "aether": "1.1758830045558752e-17"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 12905382.81,
+              "capacity": 185,
+              "eta": 2.0549519615799355e-10,
+              "expanded": 23132481.400000032,
+              "total": "0.000020756792554191705",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d112",
+        "name": "样机 · 玄质内核",
+        "candidates": 9,
+        "output": "10464.860232087427",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "3.2059155399438444e23"
+        },
+        "aetherRatio": "5.928397299263491e-9"
+      }
+    },
+    {
+      "cohort": "skilled",
+      "stage": "ward6",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/ward6.txt.gz",
+      "inputSHA256": "c176dda19de8984af856ab6f0be42e0b8e76b43cdb79a648bff81028cb64157e",
+      "ward": 6,
+      "capacity": 281,
+      "depth": 6,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "3.5446088525528303e49"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.5446088525528303e49"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 31.128,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 20819234481.400032,
+              "total": "2.2103583587904647e23",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.8081241943428026e43"
+          },
+          "ratio": {
+            "aether": "0.0000010743425728342884"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 5086.769,
+              "capacity": 281,
+              "eta": 0.003051607038733661,
+              "expanded": 20819234481.400032,
+              "total": "2.374682086068723e17",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.845030080674872e40"
+          },
+          "ratio": {
+            "aether": "1.3668729843591845e-9"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 16153.183,
+              "capacity": 281,
+              "eta": 0.0003026191543536352,
+              "expanded": 20819234481.400032,
+              "total": "302127912638313.75",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.373154312373785e34"
+          },
+          "ratio": {
+            "aether": "9.516294893707203e-16"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 148018.818,
+              "capacity": 281,
+              "eta": 0.0000036039501579663097,
+              "expanded": 20819234481.400032,
+              "total": "210344219.63020492",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.066879903360422e26"
+          },
+          "ratio": {
+            "aether": "5.8310521395664106e-24"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 2713781.006,
+              "capacity": 281,
+              "eta": 1.0721684981046515e-8,
+              "expanded": 20819234481.400032,
+              "total": "1.2888714837233548",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "370160490700040.75"
+          },
+          "ratio": {
+            "aether": "1.0442915032315905e-35"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 9460364335.574,
+              "capacity": 281,
+              "eta": 8.822606619845283e-16,
+              "expanded": 20819234481.400032,
+              "total": "2.3082584531818062e-12",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d112",
+        "name": "样机 · 玄质内核",
+        "candidates": 11,
+        "output": "13199.359005263932",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "2.1166959010069535e30"
+        },
+        "aetherRatio": "5.971592322471652e-20"
+      }
+    },
+    {
+      "cohort": "skilled",
+      "stage": "work6",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/work6.txt.gz",
+      "inputSHA256": "72b79ea3f4d52a9017a26e75e96eaa7bc40430b839ff09134c94a5deb9873993",
+      "ward": 6,
+      "capacity": 343,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5.720427408339423e72"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.720427408339423e72"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 31.128,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 16863579931034508,
+              "total": "2.205530064981101e35",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.423541680643235e51"
+          },
+          "ratio": {
+            "aether": "4.236644410713295e-22"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 112524.251,
+              "capacity": 343,
+              "eta": 0.000009291717097354285,
+              "expanded": 16863579931034508,
+              "total": "93440466224629.98",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.5700901419607023e42"
+          },
+          "ratio": {
+            "aether": "6.240949997470662e-31"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 868985.89,
+              "capacity": 343,
+              "eta": 1.5579832729630605e-7,
+              "expanded": 16863579931034508,
+              "total": "137646.02853466428",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.335735978335508e30"
+          },
+          "ratio": {
+            "aether": "9.3275127843715e-43"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 40270363.838,
+              "capacity": 343,
+              "eta": 7.254661166247106e-11,
+              "expanded": 16863579931034508,
+              "total": "2.0572109877428667e-7",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.6663767228266426e26"
+          },
+          "ratio": {
+            "aether": "4.661149477990951e-47"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 5696519094.61,
+              "capacity": 343,
+              "eta": 3.625510148657972e-15,
+              "expanded": 16863579931034508,
+              "total": "1.0280305311080933e-11",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "334793620730587"
+          },
+          "ratio": {
+            "aether": "5.852598011164635e-59"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 5083721180644611,
+              "capacity": 343,
+              "eta": 4.552236254533356e-27,
+              "expanded": 16863579931034508,
+              "total": "1.2908080871873258e-23",
+              "refs": 30
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d166",
+        "name": "黄金同心和声",
+        "candidates": 17,
+        "output": "36080.87756478453",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "9.358205730933362e41"
+        },
+        "aetherRatio": "1.6359277135989296e-31"
+      }
+    },
+    {
+      "cohort": "dense",
+      "stage": "just-sub",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/just-sub.txt.gz",
+      "inputSHA256": "1934c516f5aa26a746333e5369dd8f40647c9438e51a6cc34924ec25d2ca9304",
+      "ward": 3,
+      "capacity": 129,
+      "depth": 1,
+      "transfer": {
+        "reference": 100,
+        "power": 0,
+        "coupling": "source"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "5550039203257515"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5550039203257515"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 120.048,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 4070.1999999999894,
+              "total": "78879.41559140912",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "723354349933429.9"
+          },
+          "ratio": {
+            "aether": "0.13033319647703887"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 357.324,
+              "capacity": 129,
+              "eta": 0.1303331964770391,
+              "expanded": 4070.1999999999894,
+              "total": "10280.606370269123",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "532043684162932.56"
+          },
+          "ratio": {
+            "aether": "0.09586304973317257"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 416.643,
+              "capacity": 129,
+              "eta": 0.0958630497331725,
+              "expanded": 4070.1999999999894,
+              "total": "7561.621339762837",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "289381537811568.44"
+          },
+          "ratio": {
+            "aether": "0.052140449321821034"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 564.94,
+              "capacity": 129,
+              "eta": 0.052140449321821276,
+              "expanded": 4070.1999999999894,
+              "total": "4112.808171178725",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "124431294873654.95"
+          },
+          "ratio": {
+            "aether": "0.02241989476409857"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 861.535,
+              "capacity": 129,
+              "eta": 0.02241989476409855,
+              "expanded": 4070.1999999999894,
+              "total": "1768.4681966129874",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9698063764587.098"
+          },
+          "ratio": {
+            "aether": "0.0017473865335752873"
+          },
+          "details": [
+            {
+              "id": "d76",
+              "name": "样机 · 玄质 1 层",
+              "kind": "generator",
+              "load": 3085.995,
+              "capacity": 129,
+              "eta": 0.0017473865335752858,
+              "expanded": 4070.1999999999894,
+              "total": "137.83282858071678",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 129,
+              "capacity": 129,
+              "eta": 1,
+              "expanded": 129,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d75",
+        "name": "样机 · 玄质内核",
+        "candidates": 2,
+        "output": "460.49183455543414",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "32400693075634.1"
+        },
+        "aetherRatio": "0.005837921479296396"
+      }
+    },
+    {
+      "cohort": "dense",
+      "stage": "chapter3-end",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/chapter3-end.txt.gz",
+      "inputSHA256": "e96bd7f5e80db6e2bdd99e36bbc286d03f6dd15b245cd178f5522681280e0f94",
+      "ward": 3,
+      "capacity": 149,
+      "depth": 2,
+      "transfer": {
+        "reference": 300,
+        "power": 0.25,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.227805161962478e21"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.227805161962478e21"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 120.048,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 586262.199999999,
+              "total": "49160483.68115993",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.1485197579319464e18"
+          },
+          "ratio": {
+            "aether": "0.0009354250930955489"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 3835.074,
+              "capacity": 149,
+              "eta": 0.0015094719259179361,
+              "expanded": 586262.199999999,
+              "total": "45985.95002407132",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.058347946865677e17"
+          },
+          "ratio": {
+            "aether": "0.0004119829516582748"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 5534.74,
+              "capacity": 149,
+              "eta": 0.000724733085677992,
+              "expanded": 586262.199999999,
+              "total": "20253.2811719128",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.0508119390739803e17"
+          },
+          "ratio": {
+            "aether": "0.00008558458390860662"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 11132.988,
+              "capacity": 149,
+              "eta": 0.00017912205162744048,
+              "expanded": 586262.199999999,
+              "total": "4207.379540597946",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.2863615963530897e16"
+          },
+          "ratio": {
+            "aether": "0.000010476919597707322"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 28111.32,
+              "capacity": 149,
+              "eta": 0.000028093772357901807,
+              "expanded": 586262.199999999,
+              "total": "515.0504349119194",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "27500646380360.543"
+          },
+          "ratio": {
+            "aether": "2.2398216942177154e-8"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 401175.958,
+              "capacity": 149,
+              "eta": 1.3794397614113803e-7,
+              "expanded": 586262.199999999,
+              "total": "1.1011071784729827",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d79",
+        "name": "样机 · 玄质内核",
+        "candidates": 4,
+        "output": "2198.6363375196743",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "5.491193011836585e16"
+        },
+        "aetherRatio": "0.000044723651455086475"
+      }
+    },
+    {
+      "cohort": "dense",
+      "stage": "ward4",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/ward4.txt.gz",
+      "inputSHA256": "2bd4d72a90edf187897f78660dd13a77c14d9c988dcae1fdb383204d843330c1",
+      "ward": 4,
+      "capacity": 149,
+      "depth": 2,
+      "transfer": {
+        "reference": 300,
+        "power": 0.25,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.227805161962478e22"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.227805161962478e22"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 120.048,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 586262.199999999,
+              "total": "49160483.68115993",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.1485197579319464e19"
+          },
+          "ratio": {
+            "aether": "0.0009354250930955489"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 3835.074,
+              "capacity": 149,
+              "eta": 0.0015094719259179361,
+              "expanded": 586262.199999999,
+              "total": "45985.95002407132",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.058347946865677e18"
+          },
+          "ratio": {
+            "aether": "0.0004119829516582748"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 5534.74,
+              "capacity": 149,
+              "eta": 0.000724733085677992,
+              "expanded": 586262.199999999,
+              "total": "20253.2811719128",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.0508119390739803e18"
+          },
+          "ratio": {
+            "aether": "0.00008558458390860662"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 11132.988,
+              "capacity": 149,
+              "eta": 0.00017912205162744048,
+              "expanded": 586262.199999999,
+              "total": "4207.379540597946",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.2863615963530897e17"
+          },
+          "ratio": {
+            "aether": "0.000010476919597707322"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 28111.32,
+              "capacity": 149,
+              "eta": 0.000028093772357901807,
+              "expanded": 586262.199999999,
+              "total": "515.0504349119194",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "275006463803605.4"
+          },
+          "ratio": {
+            "aether": "2.2398216942177154e-8"
+          },
+          "details": [
+            {
+              "id": "d86",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 401175.958,
+              "capacity": 149,
+              "eta": 1.3794397614113803e-7,
+              "expanded": 586262.199999999,
+              "total": "1.1011071784729827",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 149,
+              "capacity": 149,
+              "eta": 1,
+              "expanded": 149,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d79",
+        "name": "样机 · 玄质内核",
+        "candidates": 4,
+        "output": "2198.6363375196743",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "5.491193011836585e17"
+        },
+        "aetherRatio": "0.000044723651455086475"
+      }
+    },
+    {
+      "cohort": "dense",
+      "stage": "first-unity-funding",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/first-unity-funding.txt.gz",
+      "inputSHA256": "4a55748d80ba20dacffa129bd7d96dd928fcc85d9eb0a9fec5ff9d19b32feb66",
+      "ward": 4,
+      "capacity": 161,
+      "depth": 2,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5,
+        "coupling": "structure"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "4.876623486929406e26"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.876623486929406e26"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 120.048,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 586262.199999999,
+              "total": "13662824567.227545",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "3.733667724940965e23"
+          },
+          "ratio": {
+            "aether": "0.0007656255880627541"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 3835.074,
+              "capacity": 161,
+              "eta": 0.0017623990717408593,
+              "expanded": 586262.199999999,
+              "total": "10460608.093881844",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.5201317180151002e23"
+          },
+          "ratio": {
+            "aether": "0.0003117180815967115"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 5534.74,
+              "capacity": 161,
+              "eta": 0.0008461693758776287,
+              "expanded": 586262.199999999,
+              "total": "4258949.463288583",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.6921668728204433e22"
+          },
+          "ratio": {
+            "aether": "0.0000552055511366858"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 11132.988,
+              "capacity": 161,
+              "eta": 0.00020913574614814132,
+              "expanded": 586262.199999999,
+              "total": "754263.7603176492",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.6069462220091526e21"
+          },
+          "ratio": {
+            "aether": "0.000005345801719153495"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 28111.32,
+              "capacity": 161,
+              "eta": 0.000032801165410980255,
+              "expanded": 586262.199999999,
+              "total": "73038.75105997753",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.926760782762245e18"
+          },
+          "ratio": {
+            "aether": "3.951014032406757e-9"
+          },
+          "details": [
+            {
+              "id": "d98",
+              "name": "样机 · 玄质 2 层",
+              "kind": "generator",
+              "load": 401175.958,
+              "capacity": 161,
+              "eta": 1.6105787151724874e-7,
+              "expanded": 586262.199999999,
+              "total": "53.98201158742787",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 161,
+              "capacity": 161,
+              "eta": 1,
+              "expanded": 161,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d90",
+        "name": "样机 · 玄质内核",
+        "candidates": 6,
+        "output": "7635.318331032429",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "2.725247076113998e20"
+        },
+        "aetherRatio": "5.588389350579053e-7"
+      }
+    },
+    {
+      "cohort": "dense",
+      "stage": "ward5",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/ward5.txt.gz",
+      "inputSHA256": "30c7505f1618afe9db4a733d3abbcebf503c27baa73fc03b095251e256d360b3",
+      "ward": 5,
+      "capacity": 185,
+      "depth": 4,
+      "transfer": {
+        "reference": 100000,
+        "power": 0.5,
+        "coupling": "field"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "1.0654076442459388e33"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.0654076442459388e33"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 120.048,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 12156755222.19993,
+              "total": "34777404296267.086",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.2067881417098392e23"
+          },
+          "ratio": {
+            "aether": "1.1327008476309224e-10"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 415914.54,
+              "capacity": 185,
+              "eta": 1.978496336568897e-7,
+              "expanded": 12156755222.19993,
+              "total": "3939.239532478525",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.270142890434622e21"
+          },
+          "ratio": {
+            "aether": "4.946597594730663e-12"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 936475.727,
+              "capacity": 185,
+              "eta": 3.902567347328388e-8,
+              "expanded": 12156755222.19993,
+              "total": "172.02982444288966",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.108499925279728e19"
+          },
+          "ratio": {
+            "aether": "1.0404467541288278e-14"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 4233174.231,
+              "capacity": 185,
+              "eta": 1.9099023774142434e-9,
+              "expanded": 12156755222.19993,
+              "total": "0.36184037417077036",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2747885801980008.5"
+          },
+          "ratio": {
+            "aether": "2.5791872405091225e-18"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 29678332.617,
+              "capacity": 185,
+              "eta": 3.8856569983467076e-11,
+              "expanded": 12156755222.19993,
+              "total": "0.00008969743741895902",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "59767109.23126049"
+          },
+          "ratio": {
+            "aether": "5.609787911139117e-26"
+          },
+          "details": [
+            {
+              "id": "d127",
+              "name": "样机 · 玄质 4 层",
+              "kind": "generator",
+              "load": 6775717823.646,
+              "capacity": 185,
+              "eta": 7.454745714182418e-16,
+              "expanded": 12156755222.19993,
+              "total": "1.950938622019957e-12",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 185,
+              "capacity": 185,
+              "eta": 1,
+              "expanded": 185,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d112",
+        "name": "样机 · 玄质内核",
+        "candidates": 9,
+        "output": "13199.359005263932",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "4.043630704452573e23"
+        },
+        "aetherRatio": "3.795383603911087e-10"
+      }
+    },
+    {
+      "cohort": "dense",
+      "stage": "ward6",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/ward6.txt.gz",
+      "inputSHA256": "71398cb94120e6a5a33523c50a11770b43146be5a280f0644e0c4f097f857800",
+      "ward": 6,
+      "capacity": 281,
+      "depth": 6,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "4.3344518215474785e53"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.3344518215474785e53"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 120.048,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 252082476309780.66,
+              "total": "2.7028911265151527e27",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "5.365824325617576e21"
+          },
+          "ratio": {
+            "aether": "1.2379476221059666e-32"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 44959005.792,
+              "capacity": 281,
+              "eta": 3.906422764849762e-11,
+              "expanded": 252082476309780.66,
+              "total": "0.000033460376428807146",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.4954195286299616e18"
+          },
+          "ratio": {
+            "aether": "5.757174451045234e-36"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 158168699.562,
+              "capacity": 281,
+              "eta": 3.1562511371681772e-12,
+              "expanded": 252082476309780.66,
+              "total": "1.5561015737529735e-8",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.2802043500845532e16"
+          },
+          "ratio": {
+            "aether": "2.9535553809143678e-38"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 1608676551.223,
+              "capacity": 281,
+              "eta": 3.051231624833663e-14,
+              "expanded": 252082476309780.66,
+              "total": "7.983138630744366e-11",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "33754507715453.727"
+          },
+          "ratio": {
+            "aether": "7.787491730246659e-41"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 31328454898.735,
+              "capacity": 281,
+              "eta": 8.045160030407598e-17,
+              "expanded": 252082476309780.66,
+              "total": "2.1048742295493743e-13",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2529649.146171435"
+          },
+          "ratio": {
+            "aether": "5.836145492714905e-48"
+          },
+          "details": [
+            {
+              "id": "d161",
+              "name": "样机 · 玄质 6 层",
+              "kind": "generator",
+              "load": 114439174611121.16,
+              "capacity": 281,
+              "eta": 6.029248807978236e-24,
+              "expanded": 252082476309780.66,
+              "total": "1.5774465865310519e-20",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 281,
+              "capacity": 281,
+              "eta": 1,
+              "expanded": 281,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d112",
+        "name": "样机 · 玄质内核",
+        "candidates": 11,
+        "output": "13199.359005263932",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "2.1166959010069535e30"
+        },
+        "aetherRatio": "4.883422375314936e-24"
+      }
+    },
+    {
+      "cohort": "dense",
+      "stage": "work6",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/work6.txt.gz",
+      "inputSHA256": "34df8acbbf3ac4b91496db2be8ceb12b5a17ebe66c1ca4f94989838bdfd8b9f6",
+      "ward": 6,
+      "capacity": 343,
+      "depth": 10,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "baseline": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "aether": "9.283971978163294e78"
+      },
+      "cases": [
+        {
+          "mode": "settled-area",
+          "rho": 0,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "9.283971978163294e78"
+          },
+          "ratio": {
+            "aether": "1"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 120.048,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 1.083908506955595e+23,
+              "total": "1.431786673172768e42",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.08,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "7.8388691786477e21"
+          },
+          "ratio": {
+            "aether": "8.443443385099972e-58"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 525309894294.269,
+              "capacity": 343,
+              "eta": 4.2634097918498997e-19,
+              "expanded": 1.083908506955595e+23,
+              "total": "1.208920971447589e-15",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1.0625902195752823e20"
+          },
+          "ratio": {
+            "aether": "1.1445426828889378e-59"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 4511899133124.386,
+              "capacity": 343,
+              "eta": 5.779223308439198e-21,
+              "expanded": 1.083908506955595e+23,
+              "total": "1.6387409602379208e-17",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.15,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "4.008108028104473e16"
+          },
+          "ratio": {
+            "aether": "4.3172340863715695e-63"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 232312500867928.44,
+              "capacity": 343,
+              "eta": 2.1799326694374152e-24,
+              "expanded": 1.083908506955595e+23,
+              "total": "6.181358229834429e-21",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 0.25,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "1775043232302.0127"
+          },
+          "ratio": {
+            "aether": "1.9119437633774297e-67"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 34909033234121856,
+              "capacity": 343,
+              "eta": 9.654117864654759e-29,
+              "expanded": 1.083908506955595e+23,
+              "total": "2.7374956002597934e-25",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        },
+        {
+          "mode": "settled-area",
+          "rho": 1,
+          "produce": {
+            "fire": "0",
+            "earth": "0",
+            "water": "0",
+            "wind": "0",
+            "steam": "0",
+            "magma": "0",
+            "thunder": "0",
+            "dust": "0",
+            "aether": "2.0298199816753453"
+          },
+          "ratio": {
+            "aether": "2.186370215732707e-79"
+          },
+          "details": [
+            {
+              "id": "d283",
+              "name": "样机 · 玄质 10 层",
+              "kind": "generator",
+              "load": 3.2644763564826436e+22,
+              "capacity": 343,
+              "eta": 1.103979947672115e-40,
+              "expanded": 1.083908506955595e+23,
+              "total": "3.1304157375082156e-37",
+              "refs": 144
+            },
+            {
+              "id": "d71",
+              "name": "审计：满承载放大器",
+              "kind": "amplifier",
+              "load": 343,
+              "capacity": 343,
+              "eta": 1,
+              "expanded": 343,
+              "total": "0",
+              "refs": 0
+            }
+          ]
+        }
+      ],
+      "noSubAether": {
+        "design": "d166",
+        "name": "黄金同心和声",
+        "candidates": 17,
+        "output": "36080.87756478453",
+        "production": {
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "aether": "2.33955143273334e41"
+        },
+        "aetherRatio": "2.519989761102433e-38"
+      }
+    }
+  ],
+  "limited": [],
+  "grades": [],
+  "entryQuotes": [],
+  "sourceSHA256": {
+    "src/content/commands.ts": "acb0ec0077487638b88c8756cd32ccf17fcbdd73c32f2446bfb6397a511f8f72",
+    "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+    "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+    "src/content/economy/amplifier-progression.ts": "b9840a91b6ad567b2b40ac39221db2093819c47cb50bd50fa9a9cec4f692a121",
+    "src/content/economy/balance.ts": "07e4c68e00936400cabf433947392efda0e12dfdf8fe547d68a00c4923f8478c",
+    "src/content/economy/boundary-research.ts": "e9fdae4ce37bff3b374395c84d12e624d6864641afa04a92715821385dc64b48",
+    "src/content/economy/chapter2.ts": "6a90565e8b175258b595ad07999da47ffe2b126981160204616e4aac74a68fde",
+    "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+    "src/content/economy/chapter4.ts": "0c60de2b9cd2839daa775ee4cee25d5c137cfc583cc6b1dfc02c56dcf55d6480",
+    "src/content/economy/chapter5.ts": "9318e1618fe9e674c3ebc41085d5c3246ff0682b99fab4ee99632d7d312feac8",
+    "src/content/economy/chapter6.ts": "8bb38ba08a5e1dff567022c56744b2a3abce2bd45f09a2c762ee0d3ca7707188",
+    "src/content/economy/meta.ts": "c1341540bafe8e0520743b8e44dadd6e1dc6bed4810b069251d3c4d10a24f450",
+    "src/content/economy/nodes.ts": "cad8814d6d6b89b10daec2e0f8520f4dfd6f01ad95ac0a2547534783a56e8fdf",
+    "src/content/economy/pricing.ts": "424a8b190acd14ea08e161f0593edb380e2e799be5f774267ae9878b3bebc0bd",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/projects.ts": "698e2eec9bc05138659627d15cb7e18adf5c49e544d54843ae87c631eee4aeaa",
+    "src/content/economy/research.ts": "61aa3f0ac3c116e0df3bcddfe2d4e48aa552080c3f653e42c57336451792fab6",
+    "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+    "src/content/economy/sub-progression.ts": "351e6207cdfd1cd9c8a1726939d00ac6a09cfd1b0ca816da650d58984784bbc1",
+    "src/content/economy/subarray-samples.ts": "8f79b92bbb6d91d8067d1a63e45c720eba48cd2a489d86bd4ab4281e8bea4d16",
+    "src/content/economy/upgrades.ts": "df2339831748f2c844e734d25f65d65c85cda041440f505d2670005612de46f9",
+    "src/content/guide.ts": "6b1867cdeffc7a7ff33615f4bb2f6412f464ce16c212e3de5335dff2d4a7ab58",
+    "src/content/index.ts": "0cc6237806b6217f2a821016e4aa77f475980ca323235cd45d6d680b7941849a",
+    "src/content/inscription/index.ts": "ec598e7ffc2efb18f9738462112116e2ad5c9c737686d3478e1d822eed5cc50c",
+    "src/content/ley/index.ts": "8c5e5da92038079bc7a37eb0c0342db5b57c51929e51bfd00a6d11c45dfc332b",
+    "src/content/named/curios.ts": "b278fb3839134e07b3df6917a8014ad64e602d02ee3c6ab53e8a4edd84b4fd67",
+    "src/content/named/gauss.ts": "aa880602e551b71ec812f1d4dcf372a7f9054451ef0830ce2e8ae30d689ec578",
+    "src/content/named/index.ts": "c85e7a5e49f9fe8b30f67ee14af5b603f9a38dc650234ad219f0b2e59970933f",
+    "src/content/named/samples.ts": "afd0bf5ec562d07236d3acb302f0c1ee0111ed8701dee7f565a9e06bdfebe228",
+    "src/content/primitives/curves.ts": "171c550e248474394ef6e27ab284717dd3dddcfa94baeb6a326c7796c4bdef0c",
+    "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+    "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+    "src/content/primitives/shapes.ts": "b2d06d4f4d98c5d8f80e7e68ff5a09f4d6fbe5f047e7311ec023ab8be0130b31",
+    "src/content/primitives/sub.ts": "e7ad92664d1ff6c31ae933b66c186aed0f530d6b46da97339af6bef64a4854ac",
+    "src/content/rules/chapter2.ts": "59d5c4dcee2b45fe7d39f7a1fb1ab5a912bbe8343a5372192fd298b28f452fd9",
+    "src/content/rules/chapter3.ts": "9d312c0ba2b0732d2285373cf5952c2cfbebf18064e608731d9cf8b8846f83be",
+    "src/content/rules/chapter4.ts": "5acc61380047fd18c8708d3b63ee4e7403509854ce245c4be15d396aab8b7652",
+    "src/content/rules/chapter6.ts": "a7059df10209978c23ac53b540512b1a1d2c3d7cc58d3f7d16ebe54bd6c45ec2",
+    "src/content/rules/cores.ts": "eb8712f0494b1350fd1acab34e70468c8427c0f5914beb65bfcd5eb74e15af5e",
+    "src/content/rules/global.ts": "31df8859b1600811bb09ec4ad3392d0b0baff823f584bb7d2284f539e459bfab",
+    "src/content/rules/structure.ts": "bb4852e7f2ddfb51a1a8276566ea48d10a913845986c69a06231810ae6e77982",
+    "src/content/sigil.ts": "7f82b6a1f4c6f085a2bfb05e2291e26c05819737a26d0fe724a3daa6c4cb4d5a",
+    "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+    "src/content/testing/albumPresets.json": "3e69734b383526cf0c94ca00fb0760a1349e1a5423f3207743e7acfecb595c63",
+    "src/content/testing/albumPresets.ts": "5067d7299a67cf8abfab6c4d93ded47c6b83d6e012f889cbebdb5328aaf67b5e",
+    "src/content/testing/cheats.ts": "bf58b2dc11a0c6d6016e65655142b368b26747beede910305750da20c656ef71",
+    "src/content/testing/graduationPresets.ts": "27690a600e09ded85b9f883fbba7c4cca94062e3a939b8630186880d4dae55f0",
+    "src/content/testing/yantra.ts": "fe7195e4d51ce20f05ab1588b9f96f515dbe418cbb4e5bc88d2c9926d7fa09e6",
+    "src/core/commands/parse.ts": "6ddb53457b6d1dbcdfb7238de57b8b256c6fffddfa18b16d3fa5aa224e810286",
+    "src/core/commands/types.ts": "d15ba2e33c5f6e0821101d608b38f32b12610ac1cf634e6b6c31921a6cb710b2",
+    "src/core/economy/cost.ts": "7278434c5427d75813b1495fd0dfb564cc30f610754c7bcdfb63198f70a959da",
+    "src/core/economy/game.ts": "bac2a348e414e0ee6dd48df516c4c9d79c854fee9926a6b1e4896bf5d212b5f0",
+    "src/core/economy/goals.ts": "e5fb5afe180baf573b470e37fcdca60dcc12c7189f16576154170508675944c1",
+    "src/core/economy/pin.ts": "0dd3e928bcc8df4bfadf472b17f4753b87bac903a8c66fcd4452ab4c171530b2",
+    "src/core/economy/prestige-ledger.ts": "9678a2d28c24ea9a88615cf2b26741e9e3b0a8ad10ec2bf5a6a8ff6ec26b222e",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+    "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+    "src/core/economy/state.ts": "d073e0ee7aaee7ffeb5152304feb23f0e3e61758a9101a17a617bb4814b6dbf5",
+    "src/core/economy/supply.ts": "4e3a17ab072b9f1b99955ff4b9bfdb88fd83fe7387b3dcc7eef4fcc3bacd1d9e",
+    "src/core/economy/types.ts": "06e9e0defce51f8f7a9db03ebd28fa6b91d5f560fa70e37a5703bdeeaee7d988",
+    "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+    "src/core/geometry/circular.ts": "1f375d9be7760fee9229910e9c0e5a26338d4ad052f533a0c44d4da613f3a24e",
+    "src/core/geometry/contour.ts": "2053826c08b839738bf845189e7b08a8941fdfb0005a38d3ce40bfab381dbcae",
+    "src/core/geometry/entities.ts": "f77a825b1f7509af8724eb28063ab84d4ea5d2d095a636d2488d1ba155e98bdb",
+    "src/core/geometry/facts.ts": "45cdceac658a216ba530ad58a1787e4c9df5d4b3c9e4c85a5df47bb5fada685f",
+    "src/core/geometry/intersect.ts": "b69d4ff9d5656e756c0e65f51e361e8b888e3bd23a9d28780102964f3f2166c5",
+    "src/core/geometry/path.ts": "6aa4c2428f3d4d4ccf11aad887cf6e0e62a2ac0cfa9a88d670951ca52c9498f8",
+    "src/core/geometry/polygons.ts": "b0c9973a1f4b7ce13db9cad1264eb3c228c4ffa33c1548761181b3af38fb0e8c",
+    "src/core/geometry/straight.ts": "3cf567622d8b7a256f211b9a2d3121f0cf63f72969651f400f603e24649960c5",
+    "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/core/graph/types.ts": "31d861595ec74e7ced32e46337e8afc98955b3e02d907308a67f67c6699f4589",
+    "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+    "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+    "src/core/ley/ley.ts": "3f82b840e30e6ad1547e30c65b26b439d335191c0ef0e1e903ba03c8d8192749",
+    "src/core/ley/presets.ts": "8b511b566dc84c78734d5f33d828e6f1487c922f4328f9a47c9b84b267993ca6",
+    "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+    "src/core/math/format.ts": "ee165a3570082d6ace7fa8f9d9111db2892e35d3fad75401ecced5295549ce00",
+    "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+    "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+    "src/core/performance.ts": "bcfeb7d4847259d6ff82105a909c3f0a8d852f575efd70efdad46a4d869fc1d8",
+    "src/core/registry/index.ts": "97d2aa0f6c029fa0ececcfa148afeb0f094844be40d43e2831f5259936007d24",
+    "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+    "src/core/save/background.ts": "91800255950421f3892bd8b4f346bcff68e129a5b906bfbe18caf9236ac21f3a",
+    "src/core/save/designPackage.ts": "11f5ef9ccadb89bd52420b26d4f3b4805a05ffee730780ff9db8a306559f24ea",
+    "src/core/save/indexed.ts": "fee12b34be4778117bbb2fecdc799d294143591e2df3f25d4e5a3bd062a2dab7",
+    "src/core/save/limits.ts": "f4320910cc33aab087df39998cc694d0fa2aff9933351ac0da8378eb0e1ab5d6",
+    "src/core/save/parts.ts": "3d81c2b9e318909cf21a9c9da14515c4a311403844324b161dfeec4b5fb1ac8a",
+    "src/core/save/save.ts": "255c850769bdc6a62010aac56a828efb3e22ca48b727c955e15f64784f2f3126",
+    "src/core/save/slots.ts": "5120f1ea95b2d7f050ca5e537907bfcfa6fdcf7172eeae386e3faf55bcf8553a",
+    "src/core/save/validate.ts": "b6a132dc014e03731aa670955b788f1f29bbc6bf517a6d0a289b1ec5594a89db",
+    "src/core/sigil/analyze.ts": "d4d19bec864da736b763e7b38e30e39941a9d8b3612524ddd243c0a224ff0dbf",
+    "src/core/sigil/cache-weight.ts": "ea898b54cdd8caa2c03fbcca8fddf49f21b5f552c303e7956f0c4ff9b972c762",
+    "src/core/sigil/defs.ts": "878c5b698549e2685cdda51600348a85e7d3f9da7b4994d8e309870e4044b53c",
+    "src/core/sigil/economy.ts": "742cab898e7db6ecc925a53d16687cd660f4a6f7fcc2c64651eb9e122b4fe7c6",
+    "src/core/sigil/features.ts": "a8cb73ec1a4f6a1e312929ea981b3112695c759f389be616c92f4ba91e979823",
+    "src/core/sigil/inscription-settle.ts": "1046b95af8f6920c8555fc87db0a56b7348087f5b08a4464f0906aadcd611660",
+    "src/core/sigil/inscription.ts": "e5e9956647115fee9f70873f6695f5762a97dc21b4764ae5dc3dc16f837a5b6d",
+    "src/core/sigil/named-visibility.ts": "c566ff81342471759f540c02dc5f6422a2f5d1b9e9ef194ea1cbc0da6dd77d2e",
+    "src/core/sigil/ops.ts": "8fbc81358c2e6d131569a81ff2eeff0250bdcfd86990d6761c0d958f97afbac0",
+    "src/core/sigil/patterns.ts": "b16a44fe676cceeb271e1bb1d0476d701fba300411338e2f27a04387484f7213",
+    "src/core/sigil/reference-geometry.ts": "eed2ae2a5d30a975544dca21eb2b78378579fb7b2f5a5f5f095470653fd50564",
+    "src/core/sigil/reference-program.ts": "cab4841d4210e27f688cff2d6cb521041d8706de5c6cbc6ce0aa0b939dcd7664",
+    "src/core/sigil/resonance.ts": "783c5d116535a7e420a450479102f0e06706a86f9aa11e247f9cd2a2c6156655",
+    "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+    "src/core/sigil/sub-inspection.ts": "d88364587b12267cd873a05364f80377b84dbb7b18c412021096803c288b2418",
+    "src/core/sigil/symmetry-geometry.ts": "414ca23db6ae5103ebcd45afe7b6509c346d600f4d5ecf2a17c6ae6ded1bacb6",
+    "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+    "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+    "src/core/sigil/types.ts": "9b1014a8b7cfaaa372d3d9826eeb74e171d7972e95f8ff8418761e71319fb6d0",
+    "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+    "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+    "tools/simulator/fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+    "tools/simulator/geometry-cache.ts": "35fa08f107753b481dac21c773d42ff7a789b4b3aa89b567237e87a5c7f81d9f",
+    "tools/simulator/loader.mjs": "d319cd369481d4c03d5c5bf2cc90b229eba14dc2e727925e17d56e42c58a673b",
+    "tools/audits/sub-load-progression.mjs": "8ea2ac1b395757011d0dd6f3faa51d96b2b9c3daeea30296a6e7a95bf7db0920"
+  }
+}
