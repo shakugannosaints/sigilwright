@@ -31,14 +31,9 @@ function matches(from: InfinityModule, to: InfinityModule, p: InfinityPortal): P
   }
 }
 
-/** Finite graph certificate, independent of the renderer's expansion budget.
- * Strongly separated contractive portals preserve distinct infinite addresses.
- * A reachable recurrent component with two internal outgoing edges admits
- * repeated independent choices, including multi-module return cycles.
- */
-export function analyzeInfinity(program: InfinityProgram, studies: readonly string[]): InfinityAnalysis {
+/** Shared local geometry and contribution checks for finite experiments and domains. */
+export function inspectInfinityPortals(program: InfinityProgram, studies: readonly string[], floor: number): PortalResult[] {
   const modules = new Map(program.modules.map(m => [m.id, m])), portals: PortalResult[] = []
-  const floor = studies.includes('compensation') ? .22 : .3
   for (const m of program.modules) for (const p of m.portals) {
     const to = modules.get(p.target), gain = (p.scale / floor) ** 2
     let reason: PortalReason | undefined
@@ -52,6 +47,16 @@ export function analyzeInfinity(program: InfinityProgram, studies: readonly stri
     if (!reason && gain < 1 - 1e-8) reason = 'attenuation'
     portals.push({ module: m.id, portal: p, gain, reason, live: false })
   }
+  return portals
+}
+
+/** Finite graph certificate, independent of the renderer's expansion budget.
+ * Strongly separated contractive portals preserve distinct infinite addresses.
+ * A reachable recurrent component with two internal outgoing edges admits
+ * repeated independent choices, including multi-module return cycles.
+ */
+export function analyzeInfinity(program: InfinityProgram, studies: readonly string[]): InfinityAnalysis {
+  const portals = inspectInfinityPortals(program, studies, studies.includes('compensation') ? .22 : .3)
   const valid = portals.filter(p => !p.reason)
   const reachable = new Set<string>(), visit = (id: string) => {
     if (reachable.has(id)) return

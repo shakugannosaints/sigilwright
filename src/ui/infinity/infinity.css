@@ -96,8 +96,45 @@
 .inf-rite p { font-size: 14px; line-height: 2; color: var(--text-1); margin-bottom: 28px; }
 @keyframes inf-emerge { from { opacity: 0; transform: scale(.9); filter: blur(8px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
 .reduce-motion .inf-rite { animation: none; }
+.inf-threshold-header { margin-left: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 12px; color: var(--text-2); }
+.inf-threshold-header strong { color: var(--gold); font-size: 24px; }
+.inf-threshold-header small { flex-basis: 100%; text-align: right; }
+.inf-threshold-readout { border-block: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px 0 12px; gap: 12px; }
+.inf-threshold-readout > div { display: flex; flex-direction: column; gap: 8px; }
+.inf-threshold-readout span { color: var(--text-2); font-size: 11px; }
+.inf-threshold-readout strong { color: var(--gold); font-size: 17px; font-weight: 400; }
+.inf-threshold-readout p { grid-column: 1 / -1; margin: 0; color: var(--text-2); font-size: 12px; line-height: 1.8; }
+.inf-threshold-entry { border-top: 1px solid var(--gold-2); margin-top: 20px; padding-top: 20px; }
+.inf-threshold-entry h3 { color: var(--gold); font-size: 16px; font-weight: 500; }
+.inf-threshold-entry p { color: var(--text-2); font-size: 12px; line-height: 1.9; }
+.inf-threshold-checks { padding: 0; list-style: none; font-size: 12px; color: var(--text-2); line-height: 2; }
+.inf-threshold-checks .good, .inf-threshold-readout .good { color: var(--ok); }
+.inf-n0-dialog { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 28px; color: #dde5f3; background: radial-gradient(ellipse at 50% 38%, #182841, #080d1b 70%); overflow: auto; font-family: var(--f-sans); }
+.inf-n0-dialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.inf-n0-dialog::backdrop { background: #080d1b; }
+.inf-n0-stage { position: relative; width: min(42vh, 350px); aspect-ratio: 1; flex: none; }
+.inf-n0-array, .inf-n0-shell { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 1.5s ease, opacity 1.5s ease; }
+.inf-n0-array { transform: scale(.85); }
+.inf-n0-array .inf-canvas { width: 100%; height: 100%; }
+.inf-n0-shell { stroke: #e8c47a; fill: none; stroke-width: .5; opacity: .7; }
+.inf-n0-cardinal { position: absolute; inset: 0; display: grid; place-items: center; font: 100px var(--f-serif); color: #e8c47a; opacity: 0; transform: scale(.6); transition: opacity 1.4s, transform 1.4s; text-shadow: 0 0 60px #7ec9ff55; }
+.stage-1 .inf-n0-array { transform: scale(1); }
+.stage-1 .inf-n0-shell { transform: rotate(30deg) scale(1.12); }
+.stage-2 .inf-n0-shell, .stage-3 .inf-n0-shell { transform: rotate(50deg) scale(1.7); opacity: 0; }
+.stage-2 .inf-n0-array, .stage-3 .inf-n0-array { transform: scale(.58); opacity: .12; }
+.stage-2 .inf-n0-cardinal, .stage-3 .inf-n0-cardinal { opacity: 1; transform: scale(1); }
+.inf-n0-copy { text-align: center; max-width: 480px; position: relative; }
+.inf-n0-counter { color: #7ec9ff; font-size: 13px; margin-top: 16px; min-height: 20px; }
+.inf-n0-copy h2 { color: #e8c47a; font-size: clamp(24px, 4vw, 32px); letter-spacing: .13em; font-weight: 400; margin: 14px 0; }
+.inf-n0-copy p { font-size: 14px; line-height: 2; color: #a4b2cb; margin: 0 auto 24px; min-height: 56px; }
+.inf-n0-copy .btn:focus-visible { outline: 2px solid #7ec9ff; outline-offset: 4px; }
+.reduce-motion .inf-n0-dialog * { transition: none; }
+@media(prefers-reduced-motion: reduce) { .inf-n0-dialog * { transition: none; } }
 @media(max-width: 1000px) { .inf-layout { grid-template-columns: minmax(0,1fr) 300px; gap: 14px; } .inf-running { display: none; } }
 @media(max-width: 700px) {
+  .inf-threshold-header { margin-left: 0; } .inf-threshold-header small { text-align: left; }
+  .inf-threshold-readout { gap: 8px; } .inf-threshold-readout strong { font-size: 14px; }
+  .inf-n0-dialog { padding: 20px; } .inf-n0-stage { width: min(38vh, 270px); }
   .inf-mobile-nav { display: flex; gap: 8px; margin-bottom: 16px; }
   .inf-back-canvas { display: inline-flex; margin: 12px 16px 0; }
   .infinity-view { padding: 16px 12px 28px; } .inf-heading { gap: 10px; margin-bottom: 16px; } .inf-heading h1 { font-size: 26px; }

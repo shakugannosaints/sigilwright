@@ -1,0 +1,3130 @@
+{
+  "scope": "Live-rule continuation from paid ordinary/skilled/dense graduation snapshots. Existing drawings and investments retained; source allocation searched. Frozen investment, instant configuration, no player drawing time.",
+  "sourceSha256NormalizedLF": {
+    "tools/audits/infinity-threshold.mjs": "c2ec5815895d7879c7ebcbd94863c2c36a60443d04c0db6730a06be2f4a3611f",
+    "src/content/economy/balance.ts": "92cafe176c5c2b0f2722f65fe216a76802d377350a2221f9cfd2969d2af0c7ed",
+    "src/core/infinity/threshold.ts": "d08c311caa3ae825b8518a583cddb5d5b78ca12ae5ad18a51968f1051f0e4fa8",
+    "src/core/infinity/model.ts": "aa31a4ede766ef4f2df372778029c13c15264885d796ecaef327eaa8c10bc0c3",
+    "src/core/infinity/analysis.ts": "119fa7dd9b65205343bc6d227a26c5c7a80e53ca74030ae9c119bc5cdc7d0980",
+    "src/core/infinity/progression.ts": "84708e54e0d4dccf4d8ae0a888f9f2f1353d5f5f82f7ca0619a8fcf970e7fec8",
+    "src/core/economy/game.ts": "07109c248309a4e851dd2c6111085b55ce3e380690df6054d13e2a16c59936b1"
+  },
+  "prices": [
+    {
+      "id": "scale",
+      "cost": {
+        "insight": "6e206",
+        "aether": "3e69"
+      },
+      "requires": []
+    },
+    {
+      "id": "precision",
+      "cost": {
+        "insight": "1.4e207",
+        "aether": "7e69"
+      },
+      "requires": [
+        "scale"
+      ]
+    },
+    {
+      "id": "feedback",
+      "cost": {
+        "insight": "2e207",
+        "aether": "1e70"
+      },
+      "requires": [
+        "scale",
+        "precision"
+      ]
+    },
+    {
+      "id": "recursion",
+      "cost": {
+        "insight": "3e207",
+        "aether": "1.5e70"
+      },
+      "requires": [
+        "scale",
+        "precision",
+        "feedback"
+      ]
+    },
+    {
+      "id": "anchor",
+      "cost": {
+        "insight": "4e207",
+        "aether": "2e70"
+      },
+      "requires": [
+        "scale",
+        "precision",
+        "feedback",
+        "recursion"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "name": "ordinary",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/ordinary/work6.txt.gz",
+      "sha256": "dfa542b01b6f77185bf52d2a52fdc3d1366cc80c8971753dbf9af172ee444367",
+      "wallets": {
+        "insight": "2.7199337893080537e194",
+        "aether": "4.789645310866628e66"
+      },
+      "rates": {
+        "insight": "1.447372005711385e205",
+        "aether": "1.5322007319665234e68"
+      },
+      "plans": {
+        "insight": {
+          "generators": 10,
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 160,
+                "y": 0
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 320,
+                "y": 0
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 480,
+                "y": 0
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 640,
+                "y": 0
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 800,
+                "y": 0
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 960,
+                "y": 0
+              },
+              {
+                "id": "s7",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "s8",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1280,
+                "y": 0
+              },
+              {
+                "id": "s9",
+                "type": "sigil",
+                "design": "d242",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1440,
+                "y": 0
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1600,
+                "y": 0
+              },
+              {
+                "id": "a0",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1760,
+                "y": 0
+              },
+              {
+                "id": "a1",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1920,
+                "y": 0
+              },
+              {
+                "id": "a2",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2080,
+                "y": 0
+              },
+              {
+                "id": "a3",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2240,
+                "y": 0
+              },
+              {
+                "id": "a4",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2400,
+                "y": 0
+              },
+              {
+                "id": "a5",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2560,
+                "y": 0
+              },
+              {
+                "id": "a6",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2720,
+                "y": 0
+              },
+              {
+                "id": "a7",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2880,
+                "y": 0
+              },
+              {
+                "id": "a8",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3040,
+                "y": 0
+              },
+              {
+                "id": "a9",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3200,
+                "y": 0
+              },
+              {
+                "id": "sink",
+                "type": "altar",
+                "x": 3360,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "s7",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "s8",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "s9",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "a0",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "a0",
+                "fromPort": "out",
+                "to": "a1",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "a1",
+                "fromPort": "out",
+                "to": "a2",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "a2",
+                "fromPort": "out",
+                "to": "a3",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "a3",
+                "fromPort": "out",
+                "to": "a4",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "a4",
+                "fromPort": "out",
+                "to": "a5",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "a5",
+                "fromPort": "out",
+                "to": "a6",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "a6",
+                "fromPort": "out",
+                "to": "a7",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "a7",
+                "fromPort": "out",
+                "to": "a8",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "a8",
+                "fromPort": "out",
+                "to": "a9",
+                "toPort": "in"
+              },
+              {
+                "id": "l20",
+                "from": "a9",
+                "fromPort": "out",
+                "to": "sink",
+                "toPort": "in"
+              }
+            ]
+          },
+          "ley": {
+            "pos": {
+              "s0": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s1": {
+                "x": 0,
+                "y": 0
+              },
+              "s2": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s3": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s4": {
+                "x": 0,
+                "y": 0
+              },
+              "s5": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s6": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s7": {
+                "x": 0,
+                "y": 0
+              },
+              "s8": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s9": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a0": {
+                "x": 0,
+                "y": 0
+              },
+              "a1": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a2": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a3": {
+                "x": 0,
+                "y": 0
+              },
+              "a4": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a5": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a6": {
+                "x": 0,
+                "y": 0
+              },
+              "a7": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a8": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a9": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "lines": [
+              {
+                "id": "line",
+                "a": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "b": {
+                  "x": 0.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        "aether": {
+          "generators": 7,
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "d253",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "d253",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 160,
+                "y": 0
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "d253",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 320,
+                "y": 0
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "d253",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 480,
+                "y": 0
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "d253",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 640,
+                "y": 0
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "d253",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 800,
+                "y": 0
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "d253",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 960,
+                "y": 0
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "a0",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1280,
+                "y": 0
+              },
+              {
+                "id": "a1",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1440,
+                "y": 0
+              },
+              {
+                "id": "a2",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1600,
+                "y": 0
+              },
+              {
+                "id": "a3",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1760,
+                "y": 0
+              },
+              {
+                "id": "a4",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1920,
+                "y": 0
+              },
+              {
+                "id": "a5",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2080,
+                "y": 0
+              },
+              {
+                "id": "a6",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2240,
+                "y": 0
+              },
+              {
+                "id": "a7",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2400,
+                "y": 0
+              },
+              {
+                "id": "a8",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2560,
+                "y": 0
+              },
+              {
+                "id": "a9",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2720,
+                "y": 0
+              },
+              {
+                "id": "a10",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2880,
+                "y": 0
+              },
+              {
+                "id": "a11",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3040,
+                "y": 0
+              },
+              {
+                "id": "a12",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3200,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "a0",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "a0",
+                "fromPort": "out",
+                "to": "a1",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "a1",
+                "fromPort": "out",
+                "to": "a2",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "a2",
+                "fromPort": "out",
+                "to": "a3",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "a3",
+                "fromPort": "out",
+                "to": "a4",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "a4",
+                "fromPort": "out",
+                "to": "a5",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "a5",
+                "fromPort": "out",
+                "to": "a6",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "a6",
+                "fromPort": "out",
+                "to": "a7",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "a7",
+                "fromPort": "out",
+                "to": "a8",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "a8",
+                "fromPort": "out",
+                "to": "a9",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "a9",
+                "fromPort": "out",
+                "to": "a10",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "a10",
+                "fromPort": "out",
+                "to": "a11",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "a11",
+                "fromPort": "out",
+                "to": "a12",
+                "toPort": "in"
+              }
+            ]
+          },
+          "ley": {
+            "pos": {
+              "s0": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s1": {
+                "x": 0,
+                "y": 0
+              },
+              "s2": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s3": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s4": {
+                "x": 0,
+                "y": 0
+              },
+              "s5": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s6": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a0": {
+                "x": 0,
+                "y": 0
+              },
+              "a1": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a2": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a3": {
+                "x": 0,
+                "y": 0
+              },
+              "a4": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a5": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a6": {
+                "x": 0,
+                "y": 0
+              },
+              "a7": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a8": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a9": {
+                "x": 0,
+                "y": 0
+              },
+              "a10": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a11": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a12": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "lines": [
+              {
+                "id": "line",
+                "a": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "b": {
+                  "x": 0.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "purchases": [
+        {
+          "id": "scale",
+          "elapsed": 61.00486346991238,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 41.45544319995844,
+              "rate": "1.447372005711385e205"
+            },
+            {
+              "currency": "aether",
+              "seconds": 19.54942026995355,
+              "rate": "1.5322007319665234e68"
+            }
+          ]
+        },
+        {
+          "id": "precision",
+          "elapsed": 203.41781740786973,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 96.72703371872635,
+              "rate": "1.447372005711385e205"
+            },
+            {
+              "currency": "aether",
+              "seconds": 45.68592021922621,
+              "rate": "1.5322007319665234e68"
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "elapsed": 406.86489390945644,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 138.1814763659869,
+              "rate": "1.447372005711385e205"
+            },
+            {
+              "currency": "aether",
+              "seconds": 65.2656001355999,
+              "rate": "1.5322007319665234e68"
+            }
+          ]
+        },
+        {
+          "id": "recursion",
+          "elapsed": 712.0355087635617,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 207.27221461806448,
+              "rate": "1.447372005711385e205"
+            },
+            {
+              "currency": "aether",
+              "seconds": 97.89840023603425,
+              "rate": "1.5322007319665234e68"
+            }
+          ]
+        },
+        {
+          "id": "anchor",
+          "elapsed": 1118.9296615632993,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 276.36295259380233,
+              "rate": "1.447372005711385e205"
+            },
+            {
+              "currency": "aether",
+              "seconds": 130.53120020593516,
+              "rate": "1.5322007319665234e68"
+            }
+          ]
+        }
+      ],
+      "fundingSeconds": 1118.9296615632993,
+      "fundedWithoutGrants": true,
+      "certificate": true,
+      "entered": true,
+      "postTransition": {
+        "ink": "25",
+        "researchCount": 107,
+        "blueprint": {
+          "nodes": [
+            {
+              "id": "n1",
+              "type": "condenser",
+              "x": 520,
+              "y": 220
+            }
+          ],
+          "links": []
+        },
+        "allWalletsFinite": true,
+        "pendingRite": true
+      }
+    },
+    {
+      "name": "skilled",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/skilled/work6.txt.gz",
+      "sha256": "72b79ea3f4d52a9017a26e75e96eaa7bc40430b839ff09134c94a5deb9873993",
+      "wallets": {
+        "insight": "3.351908184279014e204",
+        "aether": "4.56686261977763e70"
+      },
+      "rates": {
+        "insight": "1.001731668566109e208",
+        "aether": "1.4610371985443482e72"
+      },
+      "plans": {
+        "insight": {
+          "generators": 10,
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 160,
+                "y": 0
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 320,
+                "y": 0
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 480,
+                "y": 0
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 640,
+                "y": 0
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 800,
+                "y": 0
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 960,
+                "y": 0
+              },
+              {
+                "id": "s7",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "s8",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1280,
+                "y": 0
+              },
+              {
+                "id": "s9",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1440,
+                "y": 0
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1600,
+                "y": 0
+              },
+              {
+                "id": "a0",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1760,
+                "y": 0
+              },
+              {
+                "id": "a1",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1920,
+                "y": 0
+              },
+              {
+                "id": "a2",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2080,
+                "y": 0
+              },
+              {
+                "id": "a3",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2240,
+                "y": 0
+              },
+              {
+                "id": "a4",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2400,
+                "y": 0
+              },
+              {
+                "id": "a5",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2560,
+                "y": 0
+              },
+              {
+                "id": "a6",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2720,
+                "y": 0
+              },
+              {
+                "id": "a7",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2880,
+                "y": 0
+              },
+              {
+                "id": "a8",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3040,
+                "y": 0
+              },
+              {
+                "id": "a9",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3200,
+                "y": 0
+              },
+              {
+                "id": "sink",
+                "type": "altar",
+                "x": 3360,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "s7",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "s8",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "s9",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "a0",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "a0",
+                "fromPort": "out",
+                "to": "a1",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "a1",
+                "fromPort": "out",
+                "to": "a2",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "a2",
+                "fromPort": "out",
+                "to": "a3",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "a3",
+                "fromPort": "out",
+                "to": "a4",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "a4",
+                "fromPort": "out",
+                "to": "a5",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "a5",
+                "fromPort": "out",
+                "to": "a6",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "a6",
+                "fromPort": "out",
+                "to": "a7",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "a7",
+                "fromPort": "out",
+                "to": "a8",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "a8",
+                "fromPort": "out",
+                "to": "a9",
+                "toPort": "in"
+              },
+              {
+                "id": "l20",
+                "from": "a9",
+                "fromPort": "out",
+                "to": "sink",
+                "toPort": "in"
+              }
+            ]
+          },
+          "ley": {
+            "pos": {
+              "s0": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s1": {
+                "x": 0,
+                "y": 0
+              },
+              "s2": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s3": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s4": {
+                "x": 0,
+                "y": 0
+              },
+              "s5": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s6": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s7": {
+                "x": 0,
+                "y": 0
+              },
+              "s8": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s9": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a0": {
+                "x": 0,
+                "y": 0
+              },
+              "a1": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a2": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a3": {
+                "x": 0,
+                "y": 0
+              },
+              "a4": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a5": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a6": {
+                "x": 0,
+                "y": 0
+              },
+              "a7": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a8": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a9": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "lines": [
+              {
+                "id": "line",
+                "a": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "b": {
+                  "x": 0.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        "aether": {
+          "generators": 7,
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 160,
+                "y": 0
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 320,
+                "y": 0
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 480,
+                "y": 0
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 640,
+                "y": 0
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 800,
+                "y": 0
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 960,
+                "y": 0
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "a0",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1280,
+                "y": 0
+              },
+              {
+                "id": "a1",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1440,
+                "y": 0
+              },
+              {
+                "id": "a2",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1600,
+                "y": 0
+              },
+              {
+                "id": "a3",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1760,
+                "y": 0
+              },
+              {
+                "id": "a4",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1920,
+                "y": 0
+              },
+              {
+                "id": "a5",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2080,
+                "y": 0
+              },
+              {
+                "id": "a6",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2240,
+                "y": 0
+              },
+              {
+                "id": "a7",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2400,
+                "y": 0
+              },
+              {
+                "id": "a8",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2560,
+                "y": 0
+              },
+              {
+                "id": "a9",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2720,
+                "y": 0
+              },
+              {
+                "id": "a10",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2880,
+                "y": 0
+              },
+              {
+                "id": "a11",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3040,
+                "y": 0
+              },
+              {
+                "id": "a12",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3200,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "a0",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "a0",
+                "fromPort": "out",
+                "to": "a1",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "a1",
+                "fromPort": "out",
+                "to": "a2",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "a2",
+                "fromPort": "out",
+                "to": "a3",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "a3",
+                "fromPort": "out",
+                "to": "a4",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "a4",
+                "fromPort": "out",
+                "to": "a5",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "a5",
+                "fromPort": "out",
+                "to": "a6",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "a6",
+                "fromPort": "out",
+                "to": "a7",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "a7",
+                "fromPort": "out",
+                "to": "a8",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "a8",
+                "fromPort": "out",
+                "to": "a9",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "a9",
+                "fromPort": "out",
+                "to": "a10",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "a10",
+                "fromPort": "out",
+                "to": "a11",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "a11",
+                "fromPort": "out",
+                "to": "a12",
+                "toPort": "in"
+              }
+            ]
+          },
+          "ley": {
+            "pos": {
+              "s0": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s1": {
+                "x": 0,
+                "y": 0
+              },
+              "s2": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s3": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s4": {
+                "x": 0,
+                "y": 0
+              },
+              "s5": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s6": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a0": {
+                "x": 0,
+                "y": 0
+              },
+              "a1": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a2": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a3": {
+                "x": 0,
+                "y": 0
+              },
+              "a4": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a5": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a6": {
+                "x": 0,
+                "y": 0
+              },
+              "a7": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a8": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a9": {
+                "x": 0,
+                "y": 0
+              },
+              "a10": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a11": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a12": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "lines": [
+              {
+                "id": "line",
+                "a": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "b": {
+                  "x": 0.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "purchases": [
+        {
+          "id": "scale",
+          "elapsed": 0.06056166870803281,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.060561668708772706,
+              "rate": "1.001731668566109e208"
+            }
+          ]
+        },
+        {
+          "id": "precision",
+          "elapsed": 0.2003196549903805,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.13975798628162378,
+              "rate": "1.001731668566109e208"
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "elapsed": 0.3999739205737569,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.1996542655841989,
+              "rate": "1.001731668566109e208"
+            }
+          ]
+        },
+        {
+          "id": "recursion",
+          "elapsed": 0.6994553190506849,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.29948139847613553,
+              "rate": "1.001731668566109e208"
+            }
+          ]
+        },
+        {
+          "id": "anchor",
+          "elapsed": 1.1061506647456554,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.3993085309687385,
+              "rate": "1.001731668566109e208"
+            },
+            {
+              "currency": "aether",
+              "seconds": 0.007386814726438241,
+              "rate": "1.4610371985443482e72"
+            }
+          ]
+        }
+      ],
+      "fundingSeconds": 1.1061506647456554,
+      "fundedWithoutGrants": true,
+      "certificate": true,
+      "entered": true,
+      "postTransition": {
+        "ink": "25",
+        "researchCount": 107,
+        "blueprint": {
+          "nodes": [
+            {
+              "id": "n1",
+              "type": "condenser",
+              "x": 520,
+              "y": 220
+            }
+          ],
+          "links": []
+        },
+        "allWalletsFinite": true,
+        "pendingRite": true
+      }
+    },
+    {
+      "name": "dense",
+      "input": "docs/reviews/2026-10-06/economy-v11-campaign/dense/work6.txt.gz",
+      "sha256": "34df8acbbf3ac4b91496db2be8ceb12b5a17ebe66c1ca4f94989838bdfd8b9f6",
+      "wallets": {
+        "insight": "1.387906350529186e205",
+        "aether": "7.4118206861281655e76"
+      },
+      "rates": {
+        "insight": "9.210985351185776e208",
+        "aether": "2.371290222470954e78"
+      },
+      "plans": {
+        "insight": {
+          "generators": 10,
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 160,
+                "y": 0
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 320,
+                "y": 0
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 480,
+                "y": 0
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 640,
+                "y": 0
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 800,
+                "y": 0
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 960,
+                "y": 0
+              },
+              {
+                "id": "s7",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "s8",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1280,
+                "y": 0
+              },
+              {
+                "id": "s9",
+                "type": "sigil",
+                "design": "d270",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1440,
+                "y": 0
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1600,
+                "y": 0
+              },
+              {
+                "id": "a0",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1760,
+                "y": 0
+              },
+              {
+                "id": "a1",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1920,
+                "y": 0
+              },
+              {
+                "id": "a2",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2080,
+                "y": 0
+              },
+              {
+                "id": "a3",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2240,
+                "y": 0
+              },
+              {
+                "id": "a4",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2400,
+                "y": 0
+              },
+              {
+                "id": "a5",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2560,
+                "y": 0
+              },
+              {
+                "id": "a6",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2720,
+                "y": 0
+              },
+              {
+                "id": "a7",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2880,
+                "y": 0
+              },
+              {
+                "id": "a8",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3040,
+                "y": 0
+              },
+              {
+                "id": "a9",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3200,
+                "y": 0
+              },
+              {
+                "id": "sink",
+                "type": "altar",
+                "x": 3360,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "s7",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "s8",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "s9",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "a0",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "a0",
+                "fromPort": "out",
+                "to": "a1",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "a1",
+                "fromPort": "out",
+                "to": "a2",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "a2",
+                "fromPort": "out",
+                "to": "a3",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "a3",
+                "fromPort": "out",
+                "to": "a4",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "a4",
+                "fromPort": "out",
+                "to": "a5",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "a5",
+                "fromPort": "out",
+                "to": "a6",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "a6",
+                "fromPort": "out",
+                "to": "a7",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "a7",
+                "fromPort": "out",
+                "to": "a8",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "a8",
+                "fromPort": "out",
+                "to": "a9",
+                "toPort": "in"
+              },
+              {
+                "id": "l20",
+                "from": "a9",
+                "fromPort": "out",
+                "to": "sink",
+                "toPort": "in"
+              }
+            ]
+          },
+          "ley": {
+            "pos": {
+              "s0": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s1": {
+                "x": 0,
+                "y": 0
+              },
+              "s2": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s3": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s4": {
+                "x": 0,
+                "y": 0
+              },
+              "s5": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s6": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s7": {
+                "x": 0,
+                "y": 0
+              },
+              "s8": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s9": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a0": {
+                "x": 0,
+                "y": 0
+              },
+              "a1": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a2": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a3": {
+                "x": 0,
+                "y": 0
+              },
+              "a4": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a5": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a6": {
+                "x": 0,
+                "y": 0
+              },
+              "a7": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a8": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a9": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "lines": [
+              {
+                "id": "line",
+                "a": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "b": {
+                  "x": 0.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        "aether": {
+          "generators": 7,
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 160,
+                "y": 0
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 320,
+                "y": 0
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 480,
+                "y": 0
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 640,
+                "y": 0
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 800,
+                "y": 0
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "d283",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 960,
+                "y": 0
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "a0",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1280,
+                "y": 0
+              },
+              {
+                "id": "a1",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1440,
+                "y": 0
+              },
+              {
+                "id": "a2",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1600,
+                "y": 0
+              },
+              {
+                "id": "a3",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1760,
+                "y": 0
+              },
+              {
+                "id": "a4",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 1920,
+                "y": 0
+              },
+              {
+                "id": "a5",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2080,
+                "y": 0
+              },
+              {
+                "id": "a6",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2240,
+                "y": 0
+              },
+              {
+                "id": "a7",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2400,
+                "y": 0
+              },
+              {
+                "id": "a8",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2560,
+                "y": 0
+              },
+              {
+                "id": "a9",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2720,
+                "y": 0
+              },
+              {
+                "id": "a10",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 2880,
+                "y": 0
+              },
+              {
+                "id": "a11",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3040,
+                "y": 0
+              },
+              {
+                "id": "a12",
+                "type": "sigil",
+                "design": "d71",
+                "cfg": {
+                  "combined": 1
+                },
+                "x": 3200,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "a0",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "a0",
+                "fromPort": "out",
+                "to": "a1",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "a1",
+                "fromPort": "out",
+                "to": "a2",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "a2",
+                "fromPort": "out",
+                "to": "a3",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "a3",
+                "fromPort": "out",
+                "to": "a4",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "a4",
+                "fromPort": "out",
+                "to": "a5",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "a5",
+                "fromPort": "out",
+                "to": "a6",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "a6",
+                "fromPort": "out",
+                "to": "a7",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "a7",
+                "fromPort": "out",
+                "to": "a8",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "a8",
+                "fromPort": "out",
+                "to": "a9",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "a9",
+                "fromPort": "out",
+                "to": "a10",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "a10",
+                "fromPort": "out",
+                "to": "a11",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "a11",
+                "fromPort": "out",
+                "to": "a12",
+                "toPort": "in"
+              }
+            ]
+          },
+          "ley": {
+            "pos": {
+              "s0": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s1": {
+                "x": 0,
+                "y": 0
+              },
+              "s2": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s3": {
+                "x": -0.6,
+                "y": 0
+              },
+              "s4": {
+                "x": 0,
+                "y": 0
+              },
+              "s5": {
+                "x": 0.6,
+                "y": 0
+              },
+              "s6": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a0": {
+                "x": 0,
+                "y": 0
+              },
+              "a1": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a2": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a3": {
+                "x": 0,
+                "y": 0
+              },
+              "a4": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a5": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a6": {
+                "x": 0,
+                "y": 0
+              },
+              "a7": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a8": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a9": {
+                "x": 0,
+                "y": 0
+              },
+              "a10": {
+                "x": 0.6,
+                "y": 0
+              },
+              "a11": {
+                "x": -0.6,
+                "y": 0
+              },
+              "a12": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "lines": [
+              {
+                "id": "line",
+                "a": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "b": {
+                  "x": 0.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "purchases": [
+        {
+          "id": "scale",
+          "elapsed": 0.00736328166885869,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.0073632816686704065,
+              "rate": "9.210985351185776e208"
+            }
+          ]
+        },
+        {
+          "id": "precision",
+          "elapsed": 0.022562524245586246,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.015199242576554695,
+              "rate": "9.210985351185776e208"
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "elapsed": 0.04427572787972167,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.021713203633989795,
+              "rate": "9.210985351185776e208"
+            }
+          ]
+        },
+        {
+          "id": "recursion",
+          "elapsed": 0.076845533341384,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.03256980546184261,
+              "rate": "9.210985351185776e208"
+            }
+          ]
+        },
+        {
+          "id": "anchor",
+          "elapsed": 0.12027194058782698,
+          "phases": [
+            {
+              "currency": "insight",
+              "seconds": 0.04342640724626657,
+              "rate": "9.210985351185776e208"
+            }
+          ]
+        }
+      ],
+      "fundingSeconds": 0.12027194058782698,
+      "fundedWithoutGrants": true,
+      "certificate": true,
+      "entered": true,
+      "postTransition": {
+        "ink": "25",
+        "researchCount": 107,
+        "blueprint": {
+          "nodes": [
+            {
+              "id": "n1",
+              "type": "condenser",
+              "x": 520,
+              "y": 220
+            }
+          ],
+          "links": []
+        },
+        "allWalletsFinite": true,
+        "pendingRite": true
+      }
+    }
+  ]
+}

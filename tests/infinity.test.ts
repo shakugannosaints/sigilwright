@@ -20,7 +20,12 @@ function bifurcation(): InfinityProgram {
   m.portals.push({ ...m.portals[0], id: 'p2', x: .4, rotation: 60, swap: true, color: 'red' })
   return p
 }
-const enabled = () => { const g = new Game(); executeTestCode(g, 'thereisnospoon'); return g }
+// Preserve coverage of the original N0 -> N1 route via an actual v1 migration.
+const enabled = () => {
+  const g = new Game(); executeTestCode(g, 'thereisnospoon')
+  g.state.infinity = readInfinity({ ...g.state.infinity, version: 1, ink: '25', totalInk: '25', active: seedProgram(), draft: seedProgram(), library: [seedProgram()] })
+  return g
+}
 
 describe('hidden infinity gate and persistence', () => {
   it('leaves new and legacy saves entirely finite; the code is standalone and absent from help', () => {
@@ -33,11 +38,13 @@ describe('hidden infinity gate and persistence', () => {
     expect(R.commands.all().some(c => c.verbs.includes('thereisnospoon'))).toBe(false)
     expect(INFINITY_RESEARCH.every(r => !R.research.has(r.id))).toBe(true)
   })
-  it('grants one viable seed without changing finite progress; repeat entry never refills or replaces it', () => {
+  it('opens one finite experiment without changing old progress; repeat entry never refills or replaces it', () => {
     const g = new Game(), old = serialize(g.state)
     expect(executeTestCode(g, ' THEREISNOSPOON ')).toBe(true)
     const s = g.state.infinity!
-    expect(analyzeInfinity(s.active, s.studies).sustained).toBe(true)
+    expect(analyzeInfinity(s.active, s.studies).sustained).toBe(false)
+    expect(s.reachedN0).toBeUndefined()
+    expect(s.ink.eq(0)).toBe(true)
     expect(s.studies).toEqual([])
     expect(s.library).toHaveLength(1)
     s.ink = new Decimal(3); s.draft.name = 'my edited seed'
@@ -54,10 +61,13 @@ describe('hidden infinity gate and persistence', () => {
     executeTestCode(g, 'whosyourdaddy')
     expect(g.state.infinity).toBeUndefined()
     executeTestCode(g, 'thereisnospoon')
-    g.state.infinity!.ink = new Decimal(7)
     const before = JSON.stringify(g.state.infinity)
     executeTestCode(g, 'whosyourdaddy')
     expect(JSON.stringify(g.state.infinity)).toBe(before)
+    const n0 = enabled(); n0.state.infinity!.ink = new Decimal(7)
+    const reached = JSON.stringify(n0.state.infinity)
+    executeTestCode(n0, 'whosyourdaddy')
+    expect(JSON.stringify(n0.state.infinity)).toBe(reached)
   })
   it('round trips draft, active array, ink, library and path through exports and background parts', () => {
     const g = enabled(), s = g.state.infinity!

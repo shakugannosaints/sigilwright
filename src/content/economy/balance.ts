@@ -3,6 +3,15 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  // Hidden graduation -> N0 continuation. Fixed prices checked against the
+  // paid v11 graduation checkpoints; income never changes a player's quote.
+  infinityThreshold: {
+    scale: { insight: '6e206', aether: '3e69' },
+    precision: { insight: '1.4e207', aether: '7e69' },
+    feedback: { insight: '2e207', aether: '1e70' },
+    recursion: { insight: '3e207', aether: '1.5e70' },
+    anchor: { insight: '4e207', aether: '2e70' },
+  },
   v11: {
     // Fixed repairs for prices left behind by the v8/v9 economy. These quotes
     // follow their actual method/workshop gates, not the player's live income.

@@ -6,13 +6,14 @@ import type { InfinityProgram, InkColor } from '../../core/infinity/model'
 export const INK_COLORS: Record<InkColor, string> = { gold: '#e8c47a', blue: '#7ec9ff', red: '#f18a94' }
 const point = (i: number, n: number, radius: number) => [Math.cos(i * Math.PI * 2 / n - Math.PI / 2) * radius, Math.sin(i * Math.PI * 2 / n - Math.PI / 2) * radius]
 
-export function InfinityCanvas({ program, analysis, moduleId, selected, depth, onSelect, onMove, onPaint, paint }: {
-  program: InfinityProgram; analysis: InfinityAnalysis; moduleId: string; selected?: string; depth: number
+export function InfinityCanvas({ program, analysis, moduleId, selected, depth, onSelect, onMove, onPaint, paint, minimumScale = 0, depthLimit, readOnly = false }: {
+  program: InfinityProgram; analysis: Pick<InfinityAnalysis, 'portals'>; moduleId: string; selected?: string; depth: number
+  minimumScale?: number; depthLimit?: number; readOnly?: boolean
   onSelect(id: string): void; onMove(id: string, x: number, y: number): void; onPaint(index: number): void; paint: InkColor
 }) {
   const svg = useRef<SVGSVGElement>(null), drag = useRef<{ id: string; x: number; y: number; px: number; py: number } | null>(null)
   let budget = 420
-  const render = (id: string, level: number, swap = false) => {
+  const render = (id: string, level: number, swap = false, scale = 1) => {
     const m = program.modules.find(x => x.id === id)
     if (!m || --budget < 0) return null
     const n = m.colors.length
@@ -24,7 +25,7 @@ export function InfinityCanvas({ program, analysis, moduleId, selected, depth, o
         return <g key={i} style={{ color: INK_COLORS[exchangeColor(color, swap)] }}>
           <path d={`M${x},${y}L${ax},${ay}L${bx},${by}Z`} className="inf-petal" />
           <circle cx={x} cy={y} r=".065" className="inf-petal" />
-          {level === 0 && <circle cx={x} cy={y} r=".1" className="inf-paint-target" role="button" tabIndex={0}
+          {level === 0 && !readOnly && <circle cx={x} cy={y} r=".1" className="inf-paint-target" role="button" tabIndex={0}
             aria-label={t('infinity.paintPetal', { n: i + 1, color: t(`infinity.color.${paint}`) })}
             onClick={() => onPaint(i)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPaint(i) } }} />}
         </g>
@@ -34,10 +35,10 @@ export function InfinityCanvas({ program, analysis, moduleId, selected, depth, o
         const tint = check?.live ? INK_COLORS[exchangeColor(p.color, swap)] : '#a88584'
         return <g key={p.id} transform={`translate(${p.x} ${p.y})`} style={{ color: tint }}>
           <circle r={p.scale} className={`inf-portal ${check?.live ? 'live' : 'dim'} ${level === 0 && selected === p.id ? 'selected' : ''}`} />
-          {level < depth && budget > 0 && <g opacity={check?.live ? .85 : .3} transform={`scale(${p.scale}) rotate(${p.rotation}) scale(${p.mirror ? -1 : 1} 1)`}>
-            {render(p.target, level + 1, swap !== p.swap)}
+          {level < Math.min(depth, depthLimit ?? depth) && scale * p.scale + 1e-15 >= minimumScale && budget > 0 && <g opacity={check?.live ? .85 : .3} transform={`scale(${p.scale}) rotate(${p.rotation}) scale(${p.mirror ? -1 : 1} 1)`}>
+            {render(p.target, level + 1, swap !== p.swap, scale * p.scale)}
           </g>}
-          {level === 0 && <>
+          {level === 0 && !readOnly && <>
             <text y={p.scale + .085} className="inf-portal-label" textAnchor="middle">{p.id} → {p.target}</text>
             <circle r={p.scale} className="inf-drag-target" role="button" tabIndex={0} aria-label={t('infinity.selectPortal', { id: p.id })}
               onPointerDown={e => {

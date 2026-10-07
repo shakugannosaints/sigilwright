@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
 import { INFINITY_RESEARCH } from '../src/core/infinity/progression'
+import { THRESHOLD_RESEARCH } from '../src/core/infinity/threshold'
 import zh from '../src/i18n/zh-CN.json'
 
 const dict = zh as Record<string, string>
@@ -22,6 +23,13 @@ function walk(dir: string, out: string[] = []): string[] {
 
 function requiredKeys(): Set<string> {
   const keys = new Set<string>()
+  for (const r of THRESHOLD_RESEARCH) {
+    keys.add(`infinity.threshold.study.${r.id}`)
+    keys.add(`infinity.threshold.desc.${r.id}`)
+  }
+  for (const stop of ['precision', 'depth', 'terminal', 'geometry', 'branch', 'endless']) keys.add(`infinity.threshold.stop.${stop}`)
+  for (const gate of ['foundation', 'cycle', 'retained']) keys.add(`infinity.threshold.check.${gate}`)
+  for (let i = 0; i < 4; i++) keys.add(`infinity.threshold.rite.title${i}`)
   for (const r of INFINITY_RESEARCH) {
     keys.add(`infinity.study.${r.id}`)
     keys.add(`infinity.desc.${r.id}`)

@@ -7,6 +7,9 @@ import { canResearchInfinity, deployInfinity, editInfinity, INFINITY_RESEARCH, r
 import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { InfinityCanvas, INK_COLORS } from './InfinityCanvas'
+import { analyzeThreshold, THRESHOLD_RESEARCH } from '../../core/infinity/threshold'
+import { ThresholdPanel, ThresholdReadout } from './ThresholdPanel'
+import { N0Rite } from './N0Rite'
 import './infinity.css'
 
 function NumberField({ label, value, min, max, step, onChange }: { label: string; value: number; min: number; max: number; step: number; onChange(n: number): void }) {
@@ -35,10 +38,13 @@ export function InfinityWorkshop() {
   }, [rite])
   const s = game.state.infinity
   if (!s?.unlocked) return null
+  const prelude = s.reachedN0 === undefined, threshold = prelude ? analyzeThreshold(game) : undefined
   const program = s.draft, module = program.modules.find(m => m.id === moduleId) ?? program.modules[0]
   const portal = module.portals.find(p => p.id === selected)
   const analysis = infinityAnalysis(program, s.studies), running = infinityAnalysis(s.active, s.studies)
-  const check = analysis.portals.find(e => e.module === module.id && e.portal.id === selected)
+  const displayPortals = threshold?.portals ?? analysis.portals
+  const check = displayPortals.find(e => e.module === module.id && e.portal.id === selected)
+  const reasonKey = (reason?: string) => prelude && reason === 'attenuation' ? 'infinity.threshold.loss' : reason ? `infinity.reason.${reason}` : prelude ? 'infinity.threshold.localValid' : 'infinity.reason.live'
   const dirty = JSON.stringify(program) !== JSON.stringify(s.active)
   const next = INFINITY_RESEARCH.find(r => !s.studies.includes(r.id) && !['compensation', 'outlets'].includes(r.id))
   function persist() { clearTimeout(pendingSave.current); pendingSave.current = setTimeout(() => { pendingSave.current = undefined; saveNow() }, 400) }
@@ -58,9 +64,11 @@ export function InfinityWorkshop() {
   const trace = traceInfinity(s.active, s.studies, s.path)
   return <section className="view infinity-view" aria-label={t('infinity.title')}>
     <header className="inf-heading">
-      <div><span className="inf-overline">{t('infinity.chapter')}</span><h1 className="serif">{t('infinity.title')} <small>{s.reachedN1 === undefined ? 'ℵ₀' : 'ℵ₁'}</small></h1></div>
-      <div className="inf-wallet"><span>{t('infinity.ink')}</span><strong className="mono">{fmt(s.ink, nf)}</strong><small className="mono">+{running.rate.toFixed(2)}/s</small></div>
-      <div className="inf-running"><span>{t('infinity.running', { name: s.active.name })}</span><small>{t('infinity.capacity', { supply: running.supply.toFixed(1), capacity: running.capacity })}</small></div>
+      <div><span className="inf-overline">{t(prelude ? 'infinity.threshold.chapter' : 'infinity.chapter')}</span><h1 id="inf-title" tabIndex={-1} className="serif">{t(prelude ? 'infinity.threshold.title' : 'infinity.title')} <small>{prelude ? '→ ℵ₀' : s.reachedN1 === undefined ? 'ℵ₀' : 'ℵ₁'}</small></h1></div>
+      {prelude ? <div className="inf-threshold-header"><span>{t('infinity.threshold.foundation')}</span><strong className="mono">{s.thresholdStudies.length} / 5</strong><small>{t('infinity.threshold.headerHint')}</small></div> : <>
+        <div className="inf-wallet"><span>{t('infinity.ink')}</span><strong className="mono">{fmt(s.ink, nf)}</strong><small className="mono">+{running.rate.toFixed(2)}/s</small></div>
+        <div className="inf-running"><span>{t('infinity.running', { name: s.active.name })}</span><small>{t('infinity.capacity', { supply: running.supply.toFixed(1), capacity: running.capacity })}</small></div>
+      </>}
     </header>
     <div className="inf-mobile-nav">{(['edit', 'research'] as const).map(target => <button key={target} className="btn sm" onClick={() => {
       setTab(target); panelRef.current?.scrollIntoView({ block: 'start' }); panelRef.current?.focus({ preventScroll: true })
@@ -76,7 +84,7 @@ export function InfinityWorkshop() {
         </div>
         <div className="inf-module-bar">
           <div className="inf-modules">{program.modules.map(m => <button key={m.id} className={`btn sm ${m.id === module.id ? 'on' : 'ghost'}`} onClick={() => { setModule(m.id); setSelected(m.portals[0]?.id ?? ''); setTab('edit') }}>{m.name}{program.root === m.id && ' ◉'}</button>)}</div>
-          <button className="btn ghost sm" disabled={program.modules.length >= 8 || !s.studies.includes('blue')} onClick={() => {
+          <button className="btn ghost sm" disabled={program.modules.length >= 8 || !prelude && !s.studies.includes('blue')} onClick={() => {
             const id = Array.from({ length: 8 }, (_, i) => String.fromCharCode(65 + i)).find(id => !program.modules.some(m => m.id === id))!
             const portalId = `p${s.nextId++}`
             update(p => { p.modules.push({ id, name: `${t('infinity.module')} ${id}`, colors: [...module.colors], portals: [{ id: portalId, target: id, x: -.4, y: 0, scale: .32, rotation: 0, mirror: false, swap: false, color: module.colors[0] }] }) })
@@ -84,26 +92,26 @@ export function InfinityWorkshop() {
           }}>{t('infinity.addModule')}</button>
         </div>
         <div className="inf-canvas-wrap" ref={canvasRef}>
-          <InfinityCanvas program={program} analysis={analysis} moduleId={module.id} selected={selected} depth={depth} paint={paint}
+          <InfinityCanvas program={program} analysis={{ portals: displayPortals }} moduleId={module.id} selected={selected} depth={depth} paint={paint} minimumScale={threshold?.precision} depthLimit={threshold?.depthLimit}
             onSelect={id => { setSelected(id); setTab('edit'); history.current = [...history.current.slice(-19), cloneProgram(program)] }}
             onMove={(id, x, y) => modifyPortal({ x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 }, id, false)}
             onPaint={i => update(p => { p.modules.find(m => m.id === module.id)!.colors[i] = paint })} />
-          <div className="inf-canvas-note"><span>{t(analysis.sustained ? 'infinity.sustained' : 'infinity.tuning')}</span><span>{t(analysis.fractal ? 'infinity.fractalReady' : analysis.branching ? 'infinity.branching' : 'infinity.single')}</span></div>
+          <div className="inf-canvas-note">{prelude ? <span>{t('infinity.threshold.preview')}</span> : <><span>{t(analysis.sustained ? 'infinity.sustained' : 'infinity.tuning')}</span><span>{t(analysis.fractal ? 'infinity.fractalReady' : analysis.branching ? 'infinity.branching' : 'infinity.single')}</span></>}</div>
         </div>
         <div className="inf-canvas-tools">
           <div className="inf-inks">{colors.map(c => <button key={c} className={`inf-swatch ${paint === c ? 'on' : ''}`} style={{ color: INK_COLORS[c] }} onClick={() => setPaint(c)} aria-pressed={paint === c}>{t(`infinity.color.${c}`)}</button>)}</div>
           <label>{t('infinity.previewDepth')} <select value={depth} onChange={e => setDepth(Number(e.target.value))}>{[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}</option>)}</select></label>
           <button className="btn ghost sm" disabled={!history.current.length} onClick={() => { const last = history.current.pop(); if (last && editInfinity(game, last)) persist() }}>{t('infinity.undo')}</button>
         </div>
-        <div className="inf-deploy-row"><span>{t(dirty ? 'infinity.draftChanged' : 'infinity.draftRunning')}</span>
+        {prelude ? <ThresholdReadout /> : <div className="inf-deploy-row"><span>{t(dirty ? 'infinity.draftChanged' : 'infinity.draftRunning')}</span>
           <button className="btn ghost sm" disabled={!dirty} onClick={() => update(p => Object.assign(p, cloneProgram(s.active)))}>{t('infinity.restore')}</button>
           <button className="btn primary" disabled={!analysis.sustained || !dirty} onClick={() => { if (deployInfinity(game)) { setNotice('infinity.deployed'); persist() } }}>{t('infinity.deploy')}</button>
-        </div>
-        <div className="inf-goal" role="status"><strong>{notice ? t(notice) : next ? t(`infinity.study.${next.id}`) : t('infinity.n1Title')}</strong><p>{next ? t(`infinity.hint.${next.id}`) : t('infinity.n1Body')}</p></div>
-        <details className="inf-diagnostics" open={!!check?.reason}><summary>{t('infinity.diagnostics', { n: analysis.portals.filter(e => e.reason).length })}</summary>
-          <p>{t('infinity.certificate')}</p>
-          {analysis.portals.map(e => <button className={`inf-diagnostic ${e.live ? 'good' : ''}`} key={e.portal.id} onClick={() => { setModule(e.module); setSelected(e.portal.id); setTab('edit') }}>
-            <span className="mono">{e.module} · {e.portal.id} → {e.portal.target}</span><span>{t(e.reason ? `infinity.reason.${e.reason}` : 'infinity.reason.live')}</span>
+        </div>}
+        <div className="inf-goal" role="status"><strong>{notice ? t(notice) : prelude ? t('infinity.threshold.goal') : next ? t(`infinity.study.${next.id}`) : t('infinity.n1Title')}</strong><p>{prelude ? t('infinity.threshold.hint') : next ? t(`infinity.hint.${next.id}`) : t('infinity.n1Body')}</p></div>
+        <details className="inf-diagnostics" open={!!check?.reason}><summary>{t('infinity.diagnostics', { n: displayPortals.filter(e => e.reason).length })}</summary>
+          <p>{t(prelude ? 'infinity.threshold.certificate' : 'infinity.certificate')}</p>
+          {displayPortals.map(e => <button className={`inf-diagnostic ${e.live || prelude && !e.reason ? 'good' : ''}`} key={e.portal.id} onClick={() => { setModule(e.module); setSelected(e.portal.id); setTab('edit') }}>
+            <span className="mono">{e.module} · {e.portal.id} → {e.portal.target}</span><span>{t(reasonKey(e.reason))}</span>
           </button>)}
         </details>
         {s.reachedN1 !== undefined && running.fractal && <section className="inf-paths">
@@ -117,17 +125,17 @@ export function InfinityWorkshop() {
       <aside className="inf-sidebar" ref={panelRef} tabIndex={-1} aria-label={t('infinity.panel')}>
         <div className="inf-side-tabs" role="tablist" aria-label={t('infinity.panel')}>
           <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} onClick={() => setTab('edit')}>{t('infinity.edit')}</button>
-          <button role="tab" aria-selected={tab === 'research'} className={tab === 'research' ? 'on' : ''} onClick={() => setTab('research')}>{t('infinity.research')} <small>{s.studies.length}/{INFINITY_RESEARCH.length}</small></button>
+          <button role="tab" aria-selected={tab === 'research'} className={tab === 'research' ? 'on' : ''} onClick={() => setTab('research')}>{t(prelude ? 'infinity.threshold.research' : 'infinity.research')} <small>{prelude ? s.thresholdStudies.length : s.studies.length}/{prelude ? THRESHOLD_RESEARCH.length : INFINITY_RESEARCH.length}</small></button>
         </div>
         <button className="btn ghost sm inf-back-canvas" onClick={() => canvasRef.current?.scrollIntoView({ block: 'start' })}>{t('infinity.backCanvas')}</button>
         {tab === 'edit' ? <div className="inf-inspector">
           <h2>{module.name}</h2>
-          <p>{t('infinity.paintHelp')}</p>
+          <p>{t(prelude ? 'infinity.threshold.editHelp' : 'infinity.paintHelp')}</p>
           <div className="inf-actions"><button className="btn sm" onClick={() => update(p => { p.modules.find(m => m.id === module.id)!.colors.fill(paint) })}>{t('infinity.fill', { color: t(`infinity.color.${paint}`) })}</button>
             <button className="btn sm" disabled={!s.studies.includes('return')} onClick={() => update(p => { const m = p.modules.find(m => m.id === module.id)!; m.colors = m.colors.map((_, i) => i % 2 ? 'red' : 'blue') })}>{t('infinity.alternate')}</button></div>
           <label className="inf-field">{t('infinity.sectors')}<select value={module.colors.length} onChange={e => update(p => { p.modules.find(m => m.id === module.id)!.colors = Array<InkColor>(Number(e.target.value)).fill(paint) })}>{[3, 4, 6, 8].map(n => <option key={n}>{n}</option>)}</select></label>
           <label className="inf-field">{t('infinity.root')}<select value={program.root} onChange={e => update(p => { p.root = e.target.value })}>{program.modules.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
-          <div className="inf-section-title"><h3>{t('infinity.portals')}</h3><button className="btn sm" disabled={module.portals.length >= 12} onClick={() => {
+          <div className="inf-section-title"><h3>{t('infinity.portals')}</h3><button className="btn sm" disabled={module.portals.length >= (prelude ? 1 : 12)} onClick={() => {
             const id = `p${s.nextId++}`
             update(p => p.modules.find(m => m.id === module.id)!.portals.push({ id, target: module.id, x: .4, y: 0, scale: .3, rotation: 0, mirror: false, swap: false, color: paint }))
             setSelected(id)
@@ -142,10 +150,10 @@ export function InfinityWorkshop() {
               <NumberField label={t('infinity.rotation')} value={portal.rotation} min={-360} max={360} step={360 / module.colors.length} onChange={rotation => modifyPortal({ rotation })} /></div>
             <label className="inf-toggle"><input type="checkbox" checked={portal.mirror} onChange={e => modifyPortal({ mirror: e.target.checked })} />{t('infinity.mirror')}</label>
             <label className="inf-toggle"><input type="checkbox" checked={portal.swap} disabled={!s.studies.includes('exchange')} onChange={e => modifyPortal({ swap: e.target.checked })} />{t('infinity.swap')}</label>
-            <div className={`inf-check ${check?.live ? 'good' : ''}`}><strong>{t(check?.reason ? `infinity.reason.${check.reason}` : 'infinity.reason.live')}</strong><p>{t('infinity.gain', { n: (check?.gain ?? 0).toFixed(2) })}</p></div>
+            <div className={`inf-check ${check?.live || prelude && !check?.reason ? 'good' : ''}`}><strong>{t(reasonKey(check?.reason))}</strong><p>{t('infinity.gain', { n: (check?.gain ?? 0).toFixed(2) })}</p></div>
             <button className="btn ghost sm" onClick={() => { update(p => { const m = p.modules.find(m => m.id === module.id)!; m.portals = m.portals.filter(e => e.id !== portal.id) }); setSelected('') }}>{t('infinity.removePortal')}</button>
           </> : <p>{t('infinity.selectHint')}</p>}
-        </div> : <div className="inf-studies">
+        </div> : prelude ? <ThresholdPanel persist={persist} /> : <div className="inf-studies">
           <p className="inf-study-intro">{t('infinity.researchHelp')}</p>
           {INFINITY_RESEARCH.map((r, i) => {
             const learned = s.studies.includes(r.id), prior = r.requires.every(id => s.studies.includes(id)), condition = researchCondition(game, r.id, analysis)
@@ -166,6 +174,7 @@ export function InfinityWorkshop() {
         </div>}
       </aside>
     </div>
+    {s.n0RitePending && <N0Rite />}
     {rite && <div className="inf-rite-backdrop"><div className="inf-rite" role="dialog" aria-modal="true" aria-labelledby="inf-rite-title">
       <div className="inf-rite-symbol">ℵ₁</div><h2 id="inf-rite-title" className="serif">{t('infinity.n1Title')}</h2><p>{t('infinity.n1Body')}</p>
       <button id="inf-rite-action" className="btn primary" autoFocus onClick={() => setRite(false)}>{t('infinity.enterN1')}</button>

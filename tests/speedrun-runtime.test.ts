@@ -8,6 +8,7 @@ import { saveSlotKey } from '../src/core/save/slots'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { executeTestCode } from '../src/content/testing/cheats'
+import { readInfinity, seedProgram } from '../src/core/infinity/model'
 
 describe('speedrun save creation and offline boundaries', () => {
   const values = new Map<string, string>()
@@ -84,6 +85,7 @@ describe('speedrun save creation and offline boundaries', () => {
   })
   it('preserves an infinity-only save and settles its offline time before any finite design exists', () => {
     executeTestCode(runtime.game, 'thereisnospoon')
+    runtime.game.state.infinity = readInfinity({ ...runtime.game.state.infinity, version: 1, ink: '25', totalInk: '25', active: seedProgram(), draft: seedProgram() })
     runtime.saveNow()
     runtime.replaceGame(new Game(deserialize(values.get(saveSlotKey(1))!)))
     expect(runtime.canCreateActiveSave()).toBe(false)

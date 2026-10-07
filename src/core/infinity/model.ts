@@ -20,8 +20,11 @@ export interface InfinityModule {
 }
 export interface InfinityProgram { name: string; root: string; modules: InfinityModule[] }
 export interface InfinityState {
-  version: 1
+  version: 2
   unlocked: true
+  thresholdStudies: ThresholdStudy[]
+  reachedN0?: number
+  n0RitePending?: boolean
   ink: Decimal
   totalInk: Decimal
   studies: string[]
@@ -36,6 +39,8 @@ export interface InfinityState {
 
 export const INFINITY_STUDIES = ['observe', 'blue', 'return', 'exchange', 'compensation', 'outlets', 'fractal'] as const
 export type InfinityStudy = typeof INFINITY_STUDIES[number]
+export const THRESHOLD_STUDIES = ['scale', 'precision', 'feedback', 'recursion', 'anchor'] as const
+export type ThresholdStudy = typeof THRESHOLD_STUDIES[number]
 export const cloneProgram = (p: InfinityProgram): InfinityProgram => JSON.parse(JSON.stringify(p))
 
 export function seedProgram(): InfinityProgram {
@@ -45,7 +50,11 @@ export function seedProgram(): InfinityProgram {
 
 export function newInfinity(): InfinityState {
   const active = seedProgram()
-  return { version: 1, unlocked: true, ink: new Decimal(25), totalInk: new Decimal(25), studies: [], active,
+  active.name = '有限回环实验'
+  active.modules[0].portals[0].target = 'B'
+  active.modules[0].portals[0].scale = .24
+  active.modules.push({ id: 'B', name: '母阵 B', colors: Array<InkColor>(6).fill('gold'), portals: [] })
+  return { version: 2, unlocked: true, thresholdStudies: [], ink: new Decimal(0), totalInk: new Decimal(0), studies: [], active,
     draft: cloneProgram(active), library: [cloneProgram(active)], nextId: 2, path: [] }
 }
 
@@ -79,7 +88,7 @@ export function readProgram(raw: unknown): InfinityProgram | undefined {
 }
 
 export function readInfinity(raw: unknown): InfinityState | undefined {
-  if (!record(raw) || raw.version !== 1 || raw.unlocked !== true) return
+  if (!record(raw) || ![1, 2].includes(raw.version as number) || raw.unlocked !== true) return
   const active = readProgram(raw.active), draft = readProgram(raw.draft)
   if (!active || !draft || !Array.isArray(raw.studies)) return
   const decimal = (v: unknown) => {
@@ -87,8 +96,18 @@ export function readInfinity(raw: unknown): InfinityState | undefined {
     catch { return new Decimal(0) }
   }
   const maxId = Math.max(1, ...[active, draft].flatMap(p => p.modules.flatMap(m => m.portals.map(e => Number(e.id.slice(1))))))
-  const studies = [...new Set(raw.studies.filter((s): s is InfinityStudy => INFINITY_STUDIES.includes(s as InfinityStudy)))]
-  return { version: 1, unlocked: true, ink: decimal(raw.ink), totalInk: decimal(raw.totalInk), studies, active, draft,
+  // The first prototype already granted N0. Grandfather those saves without a
+  // second payment, reset or ceremony. New saves need the ordered foundation.
+  const thresholdStudies: ThresholdStudy[] = []
+  for (const id of THRESHOLD_STUDIES) {
+    if (raw.version !== 1 && (!Array.isArray(raw.thresholdStudies) || !raw.thresholdStudies.includes(id))) break
+    thresholdStudies.push(id)
+  }
+  const reachedN0 = raw.version === 1 ? 0 : thresholdStudies.length === THRESHOLD_STUDIES.length && num(raw.reachedN0, 0, Number.MAX_SAFE_INTEGER) ? raw.reachedN0 : undefined
+  const studies = reachedN0 === undefined ? [] : [...new Set(raw.studies.filter((s): s is InfinityStudy => INFINITY_STUDIES.includes(s as InfinityStudy)))]
+  return { version: 2, unlocked: true, thresholdStudies, reachedN0,
+    n0RitePending: raw.version === 2 && reachedN0 !== undefined && raw.n0RitePending === true || undefined,
+    ink: reachedN0 === undefined ? new Decimal(0) : decimal(raw.ink), totalInk: reachedN0 === undefined ? new Decimal(0) : decimal(raw.totalInk), studies, active, draft,
     library: Array.isArray(raw.library) ? raw.library.slice(0, 24).map(readProgram).filter((p): p is InfinityProgram => !!p) : [],
     nextId: Math.max(maxId + 1, num(raw.nextId, 1, 1e9) ? Math.floor(raw.nextId) : 1),
     reachedN1: studies.includes('fractal') && num(raw.reachedN1, 0, Number.MAX_SAFE_INTEGER) ? raw.reachedN1 : undefined,

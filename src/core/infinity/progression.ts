@@ -31,7 +31,7 @@ export function unlockInfinity(g: Game): boolean {
 
 export function advanceInfinity(state: GameState, seconds: number): void {
   const s = state.infinity
-  if (!s?.unlocked || !Number.isFinite(seconds) || seconds <= 0) return
+  if (!s?.unlocked || s.reachedN0 === undefined || !Number.isFinite(seconds) || seconds <= 0) return
   const rate = infinityAnalysis(s.active, s.studies).rate
   if (!rate) return
   const gain = new Decimal(rate).mul(seconds)
@@ -40,7 +40,7 @@ export function advanceInfinity(state: GameState, seconds: number): void {
 
 export function researchCondition(g: Game, id: InfinityStudy, a?: InfinityAnalysis): boolean {
   const s = g.state.infinity, def = INFINITY_RESEARCH.find(r => r.id === id)
-  if (!s || !def) return false
+  if (!s || s.reachedN0 === undefined || !def) return false
   a ??= infinityAnalysis(s.draft, s.studies)
   if (def.condition === 'painted') {
     const colors = s.draft.modules.filter(m => a!.reachable.includes(m.id)).flatMap(m => m.colors)
@@ -73,7 +73,8 @@ export function researchInfinity(g: Game, id: InfinityStudy): boolean {
 /** Every edit replaces the program so evaluation is cached safely for online and offline ticks. */
 export function editInfinity(g: Game, program: InfinityProgram): boolean {
   const s = g.state.infinity, next = readProgram(program)
-  if (!s || !next || next.modules.some(m => m.colors.some(c => !availableColor(c, s.studies))
+  if (!s || !next || s.reachedN0 === undefined && next.modules.some(m => m.portals.length > 1)
+    || next.modules.some(m => m.colors.some(c => !availableColor(c, s.studies))
     || m.portals.some(p => !availableColor(p.color, s.studies) || p.swap && !s.studies.includes('exchange')))) return false
   s.draft = next
   g.bus.emit('change', undefined)
@@ -82,7 +83,7 @@ export function editInfinity(g: Game, program: InfinityProgram): boolean {
 
 export function deployInfinity(g: Game): boolean {
   const s = g.state.infinity
-  if (!s || !infinityAnalysis(s.draft, s.studies).sustained) return false
+  if (!s || s.reachedN0 === undefined || !infinityAnalysis(s.draft, s.studies).sustained) return false
   s.active = cloneProgram(s.draft); s.path = []
   g.bus.emit('change', undefined)
   return true
