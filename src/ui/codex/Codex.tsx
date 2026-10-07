@@ -10,7 +10,7 @@ import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
 import { modValue } from '../../core/stats/stats'
 import { Projects } from './Projects'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
@@ -50,6 +50,7 @@ function Cost({ cost }: { cost: Record<string, number | { toString(): string }> 
 
 /** Held / needed / missing, one row per resource. */
 function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const rows = costBalanceRows(game, cost)
   return (
@@ -72,6 +73,7 @@ const levelsOf = (r: ResearchDef) => r.levels ?? 1
 const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch === 'deepen' && r.gateRule === rule)
 
 function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
+  useLocale()
   const definitions = R.research.all().filter(r => !r.disabled && (!r.visibleAfter || game.researchVisible(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(definitions.filter(r => r.branch === branch && !r.retired).map(r => [r.id, r.col, r.row, r.requires]))
@@ -163,6 +165,7 @@ function unlockChips(r: ResearchDef) {
 }
 
 function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) => void }) {
+  useLocale()
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.research')}</div>
@@ -205,7 +208,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
         {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
         {!maxed && <CostTable cost={cost} />}
         {bulk && bulk.levels > 1 && <div className="cx-req dim">{t('codex.bulk.cost', { n: bulk.levels })} <Cost cost={bulk.cost} /></div>}
-        {!maxed && !ready && Object.keys(r.requiresLevels ?? {}).length > 0 && <div className="cx-req dim">阶段工程：{Object.entries(r.requiresLevels ?? {}).map(([id, level]) => `${t(R.research.must(id).nameKey)} ${level}级`).join('、')}</div>}
+        {!maxed && !ready && Object.keys(r.requiresLevels ?? {}).length > 0 && <div className="cx-req dim">{t('ui.text.dea0af501e')}{Object.entries(r.requiresLevels ?? {}).map(([id, level]) => t('ui.text.4b6aec69f0', { p0: t(R.research.must(id).nameKey), p1: level })).join('、')}</div>}
         {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
         {!maxed && r.requiresFlag && !game.state.flags[r.requiresFlag] && <div className="cx-req dim">{t(`research.flag.${r.requiresFlag}`)}</div>}
       </div>
@@ -215,7 +218,7 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
             <button className={`btn sm ${game.state.pin === id ? 'on' : ''}`} onClick={() => { togglePin(game, id); sfx('tap') }}>
               <Icon name="goal" size={13} />{t(game.state.pin === id ? 'codex.unpin' : 'codex.pin')}
             </button>
-            {game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'research', id })}>加入队列</button>}
+            {game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'research', id })}>{t('ui.text.14ecd45d83')}</button>}
             {bulk && bulk.levels > 1 && <button className="btn sm" onClick={() => { if (game.researchN(id, bulk.levels)) sfx('research') }}>{t('codex.bulk', { n: bulk.levels })}</button>}
             <button className="btn primary" disabled={!afford} onClick={() => { if (game.research(id)) sfx('research') }}>{t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research')}</button>
           </>
@@ -228,11 +231,12 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
 /** A small research grade has an immediate economic reward and a visible next
  * drawing allowance. Keep this within the chosen research, without popups. */
 function EngineeringRewards({ research, level }: { research: ResearchDef; level: number }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const mods = (n: number) => research.modsAt?.(n) ?? []
   const maximum = levelsOf(research)
-  const economy = [['aether.mul', '玄质获得'], ['seal.mul', '归一所得']] as const
-  const allowances = [['capacity', '绘图预算'], ['junctionCap', '交点预算']] as const
+  const economy = [['aether.mul', t('ui.text.8dab33f653')], ['seal.mul', t('ui.text.460701bebe')]] as const
+  const allowances = [['capacity', t('ui.text.e9d975526c')], ['junctionCap', t('ui.text.0f95aff1c3')]] as const
   return <div className="cx-req dim">
     {economy.filter(([stat]) => mods(maximum).some(m => m.stat === stat)).map(([stat, label]) => {
       const multiplier = (n: number) => mods(n).find(m => m.stat === stat && m.op === 'mul')
@@ -243,12 +247,13 @@ function EngineeringRewards({ research, level }: { research: ResearchDef; level:
       const amount = (n: number) => mods(n).filter(m => m.stat === stat && m.op === 'add').reduce((sum, m) => sum + Number(m.value), 0)
       const current = amount(level)
       const next = Array.from({ length: maximum - level }, (_, i) => level + i + 1).find(n => amount(n) > current)
-      return next === undefined ? null : <div key={stat}>下一档{label} +{amount(next) - current}：再研修 {next - level} 级</div>
+      return next === undefined ? null : <div key={stat}>{t('ui.text.972d25d089')}{label} +{amount(next) - current}{t('ui.text.51e173868c')}{next - level}{t('ui.text.27e4026a54')}</div>
     })}
   </div>
 }
 
 export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => void; picked?: string; fresh: Set<string> }) {
+  useLocale()
   const phases = ['core', 'structure', 'global', 'load', 'derive', 'inscription'] as const
   return (
     <div className="cx-rules">
@@ -284,6 +289,7 @@ export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => v
 }
 
 function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) => void }) {
+  useLocale()
   useTicker(4)
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.rules')}</div>
   const r = R.rules.must(id)
@@ -313,6 +319,7 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
 }
 
 function Techniques({ fresh }: { fresh: Set<string> }) {
+  useLocale()
   return (
     <div className="cx-techs">
       {[...R.techniques.all()].sort((a, b) => a.order - b.order).map(d => {
@@ -346,6 +353,7 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
 }
 
 function Trials() {
+  useLocale()
   const resumeStudio = useUI(s => s.resumeStudio)
   return (
     <div className="cx-techs">
@@ -375,6 +383,7 @@ function Trials() {
 }
 
 function NamedAtlas({ fresh }: { fresh: Set<string> }) {
+  useLocale()
   const [flipped, setFlipped] = useState<Set<string>>(() => new Set())
   const flip = (id: string) => setFlipped(old => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
   const lockText = (progress: NamedProgress) => t('codex.named.dust.help', { progress:
@@ -428,6 +437,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
 const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ']
 
 function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: string) => void; onlyReady: boolean; setOnlyReady: (v: boolean) => void }) {
+  useLocale()
   useTicker(2)
   const branches = BRANCHES.filter(b => R.research.all().some(r => r.branch === b && game.researchVisible(r.id)))
   const n = R.research.all().filter(r => game.researchVisible(r.id) && game.researchReady(r.id) && game.researchLevel(r.id) < levelsOf(r)).length
@@ -443,6 +453,7 @@ function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: string
 }
 
 export function Codex() {
+  const locale = useLocale()
   const gv = useGameChange()
   const focus = useUI(s => s.codexFocus)
   const [tab, setTab] = useState<Tab>('research')
@@ -456,7 +467,7 @@ export function Codex() {
   const showRule = (id: string) => { setTab('rules'); setPicked(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
     items: codexSearchItems(game, tab, showResearch, showRule),
-  }), [tab, gv])
+  }), [tab, gv, locale])
   usePageSearchSource(searchSource)
   useEffect(() => {
     if (!focus) return

@@ -3,7 +3,7 @@ import { MobileSheet } from '../kit/MobileSheet'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import Decimal from 'break_eternity.js'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
@@ -24,6 +24,7 @@ const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'st
 
 /** Stardust per minute now vs. the run's best: the classic prestige-timing cue. */
 function ReforgeTiming({ gain }: { gain: Decimal }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const rate = game.state.run.time > 0 ? gain.div(game.state.run.time / 60) : new Decimal(0)
   const peak = Decimal.max(rate, game.reforgePeak())
@@ -38,6 +39,7 @@ function ReforgeTiming({ gain }: { gain: Decimal }) {
 }
 
 function ReforgePanel({ pending }: { pending: boolean }) {
+  useLocale()
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
@@ -78,6 +80,7 @@ function ReforgePanel({ pending }: { pending: boolean }) {
 }
 
 function AscendPanel({ pending }: { pending: boolean }) {
+  useLocale()
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
@@ -118,6 +121,7 @@ function AscendPanel({ pending }: { pending: boolean }) {
 }
 
 function UnityPanel({ pending }: { pending: boolean }) {
+  useLocale()
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
@@ -158,6 +162,7 @@ function UnityPanel({ pending }: { pending: boolean }) {
 }
 
 function WardPanel() {
+  useLocale()
   useTicker(3)
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
@@ -230,6 +235,7 @@ function SkyGrid({ sky }: { sky: Sky }) {
 }
 
 export function Stars() {
+  useLocale()
   useGameChange()
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)

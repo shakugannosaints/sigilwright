@@ -19,9 +19,10 @@ os.makedirs(OUT, exist_ok=True)
 
 chars = set(chr(c) for c in range(0x20, 0x7F))
 chars |= set('·—–…“”‘’「」『』《》〈〉（）【】、。，：；！？～×÷±≈≤≥→←↑↓√∞πθ°′″²³ⁿ₁₂₃½¼¾％‰•∠△□○◇☆★✓')
-dict_ = json.load(open(os.path.join(ROOT, 'src/i18n/zh-CN.json'), encoding='utf8'))
-for v in dict_.values():
-    chars |= set(v)
+for catalog in ['zh-CN.json', 'en-US.json']:
+    dict_ = json.load(open(os.path.join(ROOT, 'src/i18n', catalog), encoding='utf8'))
+    for v in dict_.values():
+        chars |= set(v)
 for base, _, files in os.walk(os.path.join(ROOT, 'src')):
     for f in files:
         if f.endswith(('.ts', '.tsx')):

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { curioGrantText, curioRewardText } from '../curio'
 import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
@@ -86,6 +86,7 @@ export function useGameToasts(): void {
 }
 
 export function Toasts() {
+  useLocale()
   const toasts = useUI(s => s.toasts)
   const dismiss = useUI(s => s.dismiss)
   return (

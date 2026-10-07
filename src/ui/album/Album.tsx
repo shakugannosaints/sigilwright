@@ -2,11 +2,11 @@ import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
+import { fmt, fmtMul } from '../../core/math/format'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { albumCheck, albumMul, albumNextStage, albumSlot, albumSlotsOpen, albumThreshold, endingReached, enshrine, graduationCount, GRADUATION_TASKS, unenshrine } from '../../content/economy/chapter6'
 import { BAL } from '../../content/economy/balance'
-import { t } from '../../i18n'
+import { fmtDuration, t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
@@ -20,6 +20,7 @@ import './album.css'
 const ruleName = (id: string) => t(R.rules.get(id)?.nameKey ?? id)
 
 function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
+  useLocale()
   return (
     <div className="al-sig">
       {ids.map(id => (
@@ -32,6 +33,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
 }
 
 export function Album() {
+  useLocale()
   useGameChange()
   useTicker(2)
   const album = game.state.album
@@ -259,6 +261,7 @@ export function Album() {
 
 /** Level-3 feedback: the new work draws itself stroke by stroke, then its plate appears. */
 function AlbumRite({ e, n, onClose }: { e: import('../../core/economy/types').AlbumEntry; n: number; onClose: () => void }) {
+  useLocale()
   const reduce = useUI(s => s.settings.reduceMotion)
   const nf = useUI(s => s.settings.numberFormat)
   const version = game.designsKey()

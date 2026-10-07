@@ -1,3 +1,4 @@
+import { t, useLocale } from '../../i18n'
 import { useEffect, useRef } from 'react'
 import { game, onGameReplaced } from '../runtime'
 import { useTicker } from '../store'
@@ -6,6 +7,7 @@ import { RecentGrowth } from './recentGrowth'
 
 /** Quiet rolling investment summary; lower-layer rebuilding creates no toast stream. */
 export function GrowthSummary() {
+  useLocale()
   useTicker(4)
   const data = useRef<RecentGrowth | null>(null)
   useEffect(() => {
@@ -23,7 +25,6 @@ export function GrowthSummary() {
   }, [])
   const d = data.current?.totals(game.state.life.playTime)
   if (!d || !d.levels && !d.research) return null
-  return <div className="project-queue dim">近 5 分钟成长 · 新投资 {d.levels} 级 · 研究 {d.research} 级
-    <span> · 全局产出倍率 {fmtMul(game.stats.getD('output.mul'))}</span>
+  return <div className="project-queue dim">{t('ui.text.0d804453db')}{d.levels}{t('ui.text.dcf609a940')}{d.research}{t('ui.text.27e4026a54')}<span>{t('ui.text.58decee351')}{fmtMul(game.stats.getD('output.mul'))}</span>
   </div>
 }

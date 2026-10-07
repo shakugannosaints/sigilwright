@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DesignPackageError } from '../../core/save/designPackage'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { renderAlbumArtwork } from '../album/artwork'
 import { cachedBitmap, keepBitmap, type Bitmap } from '../sigil/bitmap'
 import { downloadBlob, downloadText } from '../kit/download'
@@ -24,6 +24,7 @@ export function DesignShare({ target }: { target: ShareTarget }) {
 }
 
 function ShareContents({ source }: { source: ShareSource }) {
+  useLocale()
   const [format, setFormat] = useState<Format>('png'), [style, setStyle] = useState(() => shareStyle(source.name))
   const [rendered, setRendered] = useState<{ key: string; bitmap: Bitmap }>(), [artError, setArtError] = useState<string>()
   const [code, setCode] = useState(''), [codeError, setCodeError] = useState('')
@@ -99,7 +100,7 @@ function ShareContents({ source }: { source: ShareSource }) {
       {codeError && <p className="warn" role="alert">{codeError}</p>}
       <div className="modal-acts">
         {codeError && <button className="btn" onClick={() => setRetry(n => n + 1)}>{t('analysis.retry')}</button>}
-        <button className="btn" disabled={!code} onClick={() => downloadText(code, `Sigilwright-${source.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 80) || '法阵'}.txt`)}><Icon name="export" size={14} />{t('share.export.file')}</button>
+        <button className="btn" disabled={!code} onClick={() => downloadText(code, `Sigilwright-${source.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 80) || t('node.sigil')}.txt`)}><Icon name="export" size={14} />{t('share.export.file')}</button>
         <button className="btn primary" disabled={!code} onClick={() => void copyCode()}><Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.copy')}</button>
       </div>
     </div> : <div className="share-media-layout">

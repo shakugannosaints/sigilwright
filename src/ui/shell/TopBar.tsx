@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { fmt, fmtRate } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI, type View } from '../store'
 import { Icon } from '../kit/Icon'
@@ -36,6 +36,7 @@ function resWidth(id: string, big: boolean, nf: ReturnType<typeof useUI.getState
 }
 
 function ResItem({ id, big }: { id: string; big?: boolean }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const amount = game.state.res[id] ?? new Decimal(0)
   const rate = game.rate(id)
@@ -75,6 +76,7 @@ const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] =
 
 /** View tabs: in the top bar on desktop, in the bottom bar on phones. */
 function NavTabs({ bottom = false }: { bottom?: boolean }) {
+  useLocale()
   const view = useUI(s => s.view)
   const setView = useUI(s => s.setView)
   const resumeStudio = useUI(s => s.resumeStudio)
@@ -103,6 +105,7 @@ export function BottomNav() {
 }
 
 export function TopBar() {
+  useLocale()
   useTicker(6)
   useGameChange()
   const setView = useUI(s => s.setView)

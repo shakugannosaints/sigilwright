@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Localization regression</title></head>
+<body><div id="root"></div>
+<script>
+  // Only fixture settings survive refresh; all game saves remain in memory.
+  const localizationSettingsKey = 'sigilwright.localization-fixture.settings';
+  const localizationMemory = new Map();
+  const localizationSettings = sessionStorage.getItem(localizationSettingsKey);
+  if (localizationSettings) localizationMemory.set('sigilwright.settings.v1', localizationSettings);
+  Object.defineProperty(window, 'localStorage', { value: {
+    getItem: key => localizationMemory.get(key) ?? null,
+    setItem: (key, value) => {
+      localizationMemory.set(key, value);
+      if (key === 'sigilwright.settings.v1') sessionStorage.setItem(localizationSettingsKey, value);
+    },
+    removeItem: key => localizationMemory.delete(key),
+  } });
+</script>
+<script type="module" src="./studio-inspection.tsx"></script></body></html>

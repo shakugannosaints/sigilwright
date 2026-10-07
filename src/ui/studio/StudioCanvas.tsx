@@ -23,7 +23,7 @@ import { useStudio } from './studioStore'
 import { REVEAL_STEP_MS, revealTargets } from './reveal'
 import { useUI } from '../store'
 import { sfx } from '../audio/sfx'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { guideFact } from '../guide/facts'
 import { editingText } from './actions'
@@ -65,6 +65,7 @@ const starVariantNow = (v: { n: number; k: number }) => {
 }
 
 export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick }: { analysis: SigilAnalysis; inscriptionAnalysis?: SigilAnalysis; fitTick: number }) {
+  const locale = useLocale()
   const st = useStudio()
   const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape } = st
   const showLabels = st.showLabels || st.labelsPinned
@@ -794,7 +795,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       </svg>
   ), [doc.shapes, analysis, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
-    st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey])
+    st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
 
   return (
     <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>

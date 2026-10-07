@@ -1,6 +1,7 @@
+import { getLocale, localizeText } from '../../i18n'
 /** Player-facing definitions. Keep these concrete; numbers and current bonuses belong in the live panels. */
 export interface GlossaryEntry { id: string; name: string; aliases: readonly string[]; body: string }
-const entry = (id: string, name: string, body: string, ...aliases: string[]): GlossaryEntry => ({ id, name, body, aliases: [name, ...aliases] })
+const entry = (id: string, name: string, body: string, ...aliases: string[]): GlossaryEntry => ({ id, get name() { return localizeText(name) }, get body() { return localizeText(body) }, get aliases() { return [...new Set([name, ...aliases].map(localizeText))] } })
 export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('sigil', '法阵', '由界环和图元组成的图形。阵律识别其中的结构，计算元素产出或增幅倍率。'),
   entry('design', '阵图', '保存的法阵设计。可以在蓝图中装入生成阵或增幅阵；生成阵图也可以引用为子阵。'),
@@ -128,27 +129,36 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
 ]
 
 export interface GlossaryPart { text: string; entry?: GlossaryEntry }
-const aliases = GLOSSARY.flatMap(e => e.aliases.map(text => ({ text, entry: e }))).sort((a, b) => b.text.length - a.text.length)
+let aliasLocale = getLocale()
+const buildAliases = () => GLOSSARY.flatMap(e => e.aliases.map(text => ({ text, lower: text.toLowerCase(), word: /^[A-Za-z](?:.*[A-Za-z])?$/.test(text), entry: e }))).sort((a, b) => b.text.length - a.text.length)
+let aliases = buildAliases()
 // Sidebar prose is rendered on the resource ticker. Reuse matches; cap dynamic-value strings in memory.
 const cache = new Map<string, GlossaryPart[]>()
 /** Left-to-right, longest match. Caller excludes definition titles to keep self references plain. */
 export function glossaryParts(text: string, excluded: readonly string[] = []): GlossaryPart[] {
-  const key = JSON.stringify([text, excluded])
+  const locale = getLocale()
+  if (locale !== aliasLocale) {
+    aliasLocale = locale
+    aliases = buildAliases()
+    cache.clear()
+  }
+  const key = JSON.stringify([locale, text, excluded])
   const cached = cache.get(key)
   if (cached) return cached
   const parts: GlossaryPart[] = []
+  const lower = text.toLowerCase()
   let plain = '', i = 0
   while (i < text.length) {
     const match = aliases.find(a => {
-      if (excluded.includes(a.entry.id) || !text.startsWith(a.text, i)) return false
+      if (excluded.includes(a.entry.id) || !lower.startsWith(a.lower, i)) return false
       const next = text[i + a.text.length] ?? ''
-      if (/^[A-Za-z]+$/.test(a.text)) return !/[A-Za-z0-9_]/.test(text[i - 1] ?? '') && !/[A-Za-z0-9_]/.test(next)
+      if (a.word) return !/[A-Za-z0-9_]/.test(text[i - 1] ?? '') && !/[A-Za-z0-9_]/.test(next)
       // Single-character resource names stay plain inside ordinary words such as 熔合、潮流、砂金.
       return a.text.length !== 1 || !/\p{Script=Han}/u.test(next) || /[与和的或]/.test(next)
     })
     if (match) {
       if (plain) { parts.push({ text: plain }); plain = '' }
-      parts.push({ text: match.text, entry: match.entry }); i += match.text.length
+      parts.push({ text: text.slice(i, i + match.text.length), entry: match.entry }); i += match.text.length
     } else { plain += text[i++]; }
   }
   if (plain) parts.push({ text: plain })

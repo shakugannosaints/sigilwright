@@ -132,8 +132,8 @@ describe('linked tooltip chain', () => {
 
 describe('mechanical wording', () => {
   it('distinguishes additive reset floors and ascension-only starting stardust', () => {
-    expect(t('named.curio.r.floor', { up: '墨质精炼', now: 1, lv: 2 })).toContain('每次重置后从 2 级开始')
-    expect(t('named.curio.r.floor0', { up: '墨质精炼', lv: 2 })).toContain('保留等级更高')
+    expect(t('named.curio.r.floor', { up: '墨质精炼', now: 1, lv: 2 })).toContain('每次重置后至少 2 级，保留更高等级')
+    expect(t('named.curio.r.floor0', { up: '墨质精炼', lv: 2 })).toContain('保留更高等级')
     expect(t('named.curio.r.start', { v: 50 })).toBe('重置后的初始魔力 +50')
     expect(t('star.c2.start.desc')).toContain('每次升阶后')
     expect(t('res.stardust.desc')).toContain('升阶或归一后重新积累')

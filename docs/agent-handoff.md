@@ -219,3 +219,11 @@
 - 阵核共享没有统一的跨规则占用器：辐条各端点独立判定，可共用线段；黄金生长与黄金数列共用 `growthChains`，通过 `geometry/path.ts` 按螺线真实采样路径投影，每个阵核每条螺线只取一个最近位置。采样从内向外排列，链按尺寸缩小方向严格向内推进；相邻投影点及实际阵核中心的距离都须大于现有接触容差，不能只按半径组链，也不能用多个近邻曲线段给同一个位置重复计数。以前缀／后缀 DP 为每个阵核取最长合法链，同位置同尺寸的候选可分别取最强奖励但不重复增加链长；不要求固定四分之一圈间距，不改变研究、精度及已获发现。回归见 `tests/golden-growth.test.ts`、`tests/path-projection.test.ts`。交融保留每核一次／每圆对一组，跨圆对按当前最高可用产出贪心配对，等产出按几何条件排序，已用阵核阻塞的候选才重算；不是最大总收益求解器。独室／花瓣容量、单个定宽证明中圆弧去重、流线分摊有独立语义，应保留。原玩家图识别 25 个八辐条；15 项正常回归及历史诊断见 [共享限制核查与修复](reviews/2026-10-06/core-sharing/README.md)。
 - 显示侧使用 `DisplayActivity` 暂停隐藏抽屉／遮挡页面的 `useTicker`、`useGameChange`，恢复时补一次版本刷新，组件状态仍保留；Studio 根协调器必须 `useGameChange(true)`，因为预览接受后还会执行 `notice` 发现与奖励。不要把这条订阅当作纯渲染移除。Guide 从已完成预览取早期几何事实，跨页有需求时才启独立 Worker，付款、模拟 tick 与发现入口均保持权威流程。
 - 图录的小型几何摘要与内容身份池不能缓存钱包／认可决定；必须区分 Game、state、图库修订和冻结作品快照。经济预览复用 Game/Worker 上下文但草稿仍走 self overlay，saved engine 同时检查 state/designs 身份。渲染 Worker 只复用不可变 PaintPlan 与 Path2D，不合并有透明度的重复绘制；地脉索引按已提交线数组失效并保持原同距顺序。验收和已存在的五项全量测试失败见 [性能修复](reviews/2026-10-06/render-solve-performance/implementation.md)。惰性对称候选 generator 在配对测试变慢，已撤回，不能仅凭减少数组分配重新引入。
+
+## 界面本地化
+
+`src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。
+
+两份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供静态术语、阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。资源印记和铭文字符保留原字形，英文说明解释其含义。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
+
+检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`；字体子集读取两份词库。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键，可验证刷新记忆而不接触玩家存档。

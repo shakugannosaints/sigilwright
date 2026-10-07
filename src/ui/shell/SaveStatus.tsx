@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { exportSave } from '../../core/save/save'
 import type { SaveSlotId } from '../../core/save/slots'
 import { activeSaveSlot, cancelSaveLoading, canPlaySave, game, onSaveStatusChanged, rawSaveBackup, retrySave, saveStatus } from '../runtime'
@@ -15,6 +15,7 @@ export async function downloadRawSave(id:SaveSlotId):Promise<boolean> {
 
 /** Kept outside gameplay views so startup and later write failures remain visible. */
 export function SaveStatusBar() {
+  useLocale()
   const status=useSyncExternalStore(onSaveStatusChanged,saveStatus)
   const [busy,setBusy]=useState(false)
   const manage=useUI(s=>s.setModal)

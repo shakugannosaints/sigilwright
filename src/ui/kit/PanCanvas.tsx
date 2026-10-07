@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { Icon } from './Icon'
 
 /**
@@ -24,6 +24,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
   pad?: number
   className?: string
 }) {
+  useLocale()
   const vp = useRef<HTMLDivElement>(null)
   const ct = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ vw: 0, vh: 0, cw: 0, ch: 0 })

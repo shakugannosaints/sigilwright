@@ -1,6 +1,34 @@
 import zh from './zh-CN.json'
+import en from './en-US.json'
+import { useSyncExternalStore } from 'react'
+import { fmtDuration as baseDuration } from '../core/math/format'
 
-const dict: Record<string, string> = zh as Record<string, string>
+export type Locale = 'zh-CN' | 'en-US'
+export const normalizeLocale = (value: unknown): Locale => value === 'en-US' ? 'en-US' : 'zh-CN'
+const dictionaries: Record<Locale, Record<string, string>> = { 'zh-CN': zh, 'en-US': en }
+let locale: Locale = 'zh-CN'
+try { locale = normalizeLocale(JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}').locale) } catch { /* Existing saves keep Chinese. */ }
+const listeners = new Set<() => void>()
+const subscribeLocale = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
+export const getLocale = () => locale
+/** Presentation only; keep the engine's duration rounding and timing unchanged. */
+export const fmtDuration = (ms: number): string => {
+  const value = baseDuration(ms)
+  return locale === 'en-US' ? value.replaceAll('小时', 'h').replaceAll('分', 'min').replaceAll('秒', 's') : value
+}
+export function setLocale(value: Locale): void {
+  const next = normalizeLocale(value)
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = next
+    document.title = dictionaries[next]['game.title']
+  }
+  if (next === locale) return
+  locale = next
+  for (const listener of listeners) listener()
+}
+export function useLocale(): Locale {
+  return useSyncExternalStore(subscribeLocale, getLocale, () => 'zh-CN')
+}
 const missing = new Set<string>()
 
 export type TParams = Record<string, string | number>
@@ -13,7 +41,8 @@ let variant: string | null = null
 export const setTextVariant = (v: string | null) => { variant = v }
 /** Translate a key. Parameter values that are themselves keys are translated too. */
 export function t(key: string, params?: TParams): string {
-  let s = (variant && dict[`${key}.${variant}`]) || dict[key]
+  const dict = dictionaries[locale]
+  let s = (variant && dict[`${key}.${variant}`]) || dict[key] || (variant && dictionaries['zh-CN'][`${key}.${variant}`]) || dictionaries['zh-CN'][key]
   if (s === undefined) {
     if (import.meta.env?.DEV && !missing.has(key)) { missing.add(key); console.warn(`[i18n] missing key ${key}`) }
     s = key
@@ -22,9 +51,24 @@ export function t(key: string, params?: TParams): string {
   return s.replace(/\{(\w+)\}/g, (_m, k: string) => {
     const v = params[k]
     if (v === undefined) return `{${k}}`
-    return typeof v === 'string' && dict[v] !== undefined ? dict[v] : String(v)
+    return typeof v === 'string' && hasKey(v) ? t(v) : String(v)
   })
 }
 
-export const hasKey = (key: string) => key in dict
-export const allKeys = () => Object.keys(dict)
+export const hasKey = (key: string) => key in dictionaries['zh-CN']
+export const allKeys = () => Object.keys(dictionaries['zh-CN'])
+
+/** Static definitions and historical prose; player-authored names are never passed here. */
+const sourceKeys = new Map(Object.entries(zh).map(([key, value]) => [value, key]))
+export const localizeText = (source: string): string => {
+  const key = sourceKeys.get(source)
+  if (key) return t(key)
+  // Generated stage-project metadata, never player-authored design labels.
+  const work = /^作品(\d+) · 毕业试制$/.exec(source)
+  if (work) return t('project.workPrototype', { n: work[1] })
+  const tuning = /^串联调谐 (\d+)$/.exec(source)
+  if (tuning) return t('project.circuitTuning', { n: tuning[1] })
+  const efficiency = /^后续串联保留的倍率指数提高至 (\d+)%，立即增强已有增幅链；三种重置均保留。$/.exec(source)
+  if (efficiency) return t('project.circuitTuning.desc', { n: efficiency[1] })
+  return source
+}

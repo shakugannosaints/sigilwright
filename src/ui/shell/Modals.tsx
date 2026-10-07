@@ -4,12 +4,12 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION } from '../about'
 import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
-import { fmt, fmtDuration } from '../../core/math/format'
+import { fmt } from '../../core/math/format'
 import { exportSave } from '../../core/save/save'
 import { readSaveCodeInBackground } from '../saveLoader'
 import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
-import { t } from '../../i18n'
+import { fmtDuration, t, type Locale , useLocale } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { useUI, useTicker, type Settings } from '../store'
 import { Icon } from '../kit/Icon'
@@ -27,6 +27,7 @@ import { DesignShare } from '../share/DesignShare'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
+  useLocale()
   const box = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
   closeRef.current = onClose
@@ -91,6 +92,7 @@ function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
 }
 
 function ResourceOrderSettings() {
+  useLocale()
   useTicker(1)
   const saved = useUI(s => s.settings.resourceOrder)
   const set = useUI(s => s.setSettings)
@@ -122,6 +124,7 @@ function ResourceOrderSettings() {
 }
 
 function SettingsModal({ onClose }: { onClose: () => void }) {
+  useLocale()
   const s = useUI(x => x.settings)
   const set = useUI(x => x.setSettings)
   const setModal = useUI(x => x.setModal)
@@ -183,6 +186,7 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
       {tab === 'speedrun' && <SpeedrunPanel />}
       {tab === 'general' && (
         <div className="set-sec">
+          <Row label={t('settings.language')}><Seg value={s.locale} options={[{ v: 'zh-CN' as Locale, label: '简体中文' }, { v: 'en-US' as Locale, label: 'English' }]} onChange={v => p({ locale: v })} /></Row>
           <div className="eyebrow">{t('settings.audio')}</div>
           <Row label={t('settings.music')}><Slider value={s.music} onChange={v => p({ music: v })} /></Row>
           <Row label={t('settings.sfx')}><Slider value={s.sfx} onChange={v => p({ sfx: v })} /></Row>
@@ -273,6 +277,7 @@ export let offlineReport: OfflineReport | null = null
 export const setOfflineReport = (r: OfflineReport | null) => { offlineReport = r }
 
 function OfflineModal({ onClose }: { onClose: () => void }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const r = offlineReport
   if (!r) return null
@@ -291,6 +296,7 @@ function OfflineModal({ onClose }: { onClose: () => void }) {
 }
 
 function ShareModal({ designId, folderId, onClose }: { designId?: string; folderId?: string; onClose: () => void }) {
+  const locale = useLocale()
   const result = useMemo(() => {
     const d = designId ? game.state.designs[designId] : undefined
     const folder = game.state.designFolders.find(f => f.id === folderId)
@@ -303,7 +309,7 @@ function ShareModal({ designId, folderId, onClose }: { designId?: string; folder
     } catch (e) {
       return { name, code: '', error: e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : t('share.import.bad') }
     }
-  }, [designId, folderId])
+  }, [designId, folderId, locale])
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
   return (
@@ -323,6 +329,7 @@ function ShareModal({ designId, folderId, onClose }: { designId?: string; folder
 }
 
 function ImportDesignModal({ onClose }: { onClose: () => void }) {
+  useLocale()
   const [text, setText] = useState('')
   const [bad, setBad] = useState(false)
   const [error, setError] = useState('')
@@ -395,6 +402,7 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
 }
 
 function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof useUI.getState>['modal']>, { kind: 'confirm' }>; onClose: () => void }) {
+  useLocale()
   useTicker(4)
   const [quiet, setQuiet] = useState(false)
   const setSettings = useUI(x => x.setSettings)
@@ -422,6 +430,7 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
 }
 
 function EndingModal({ onClose }: { onClose: () => void }) {
+  useLocale()
   const s = game.state
   return (
     <Shell title={t('ending.title')} onClose={onClose}>
@@ -461,6 +470,7 @@ const KEYS: Record<'studio' | 'blueprint', [string, string][]> = {
   ],
 }
 function KeysModal({ onClose }: { onClose: () => void }) {
+  useLocale()
   const view = useUI(s => s.view)
   const [tab, setTab] = useState<'studio' | 'blueprint'>(view === 'blueprint' ? 'blueprint' : 'studio')
   const label = (k: string) => (k.startsWith('keys.') ? t(k) : k)
@@ -482,6 +492,7 @@ function KeysModal({ onClose }: { onClose: () => void }) {
 }
 
 function PerformanceWarningModal() {
+  useLocale()
   const sample = useUI(s => s.performanceWarning)
   const [suppress, setSuppress] = useState(false)
   if (!sample) return null
@@ -505,6 +516,7 @@ function PerformanceWarningModal() {
 }
 
 export function Modals() {
+  useLocale()
   const m = useUI(s => s.modal)
   const performanceWarning = useUI(s => s.performanceWarning)
   const close = () => useUI.getState().setModal(null)

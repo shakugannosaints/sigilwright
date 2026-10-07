@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { R } from '../../core/registry'
 import type { GuideCtx, GuideStepDef, GuideTip } from '../../core/guide/types'
 import { fmt } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game, guideSaveKey } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { useStudio } from '../studio/studioStore'
@@ -96,6 +96,7 @@ function useAnchorRect(name: string | undefined): Rect | null {
 }
 
 function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; onAck: () => void; onHide: () => void }) {
+  useLocale()
   const rect = useAnchorRect(tip.anchor)
   const box = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 280, h: 72 })
@@ -170,6 +171,7 @@ function stageCard(stage: number, nf: Parameters<typeof fmt>[1]) {
 const fmtP = (p: number) => (p >= 100 ? p.toFixed(0) : p.toFixed(2))
 
 export function Guide() {
+  useLocale()
   useTicker(3)
   useGameChange()
   const [, bump] = useReducer((x: number) => x + 1, 0)

@@ -9,7 +9,7 @@ import type { GameState } from '../../core/economy/types'
 import { GoalQueue } from '../codex/Projects'
 import { GrowthSummary } from '../codex/GrowthSummary'
 import { fmt } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI, type BuyQty } from '../store'
 import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
@@ -26,6 +26,7 @@ import { fmtMul, tidyNums } from '../../core/math/format'
 export const DND_TYPE = 'application/x-sigil-design'
 
 export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
+  useLocale()
   useGameChange()
   const nf = useUI(s => s.settings.numberFormat)
   const openStudio = useUI(s => s.openStudio)
@@ -61,7 +62,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     <aside className="bp-library panel" aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}>
       <div className="panel-title">
         <span>{t('bp.library')}</span>
-        {summaries.error ? <button className="btn sm" onClick={summaries.retry}>重试列表分析</button> : summaries.pending && <span className="dim" style={{fontSize:11}}>更新中…</span>}
+        {summaries.error ? <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button> : summaries.pending && <span className="dim" style={{fontSize:11}}>{t('ui.text.711389be2e')}</span>}
         <span className="spacer" />
         <Tip content={<TipBody title={t('bp.slots')} body={t('bp.slots.help')} />}>
           <span className={`chip ${used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used}/{max}</span></span>
@@ -184,6 +185,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
 }
 
 function UpgradeRow({ id }: { id: string }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const u = R.upgrades.must(id)
   const L = game.state.upgrades[id] ?? 0
@@ -244,6 +246,7 @@ function UpgradeRow({ id }: { id: string }) {
 
 /** Both upgrade-row and standalone familiars share the same preference and pause controls. */
 function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
+  useLocale()
   const f = R.familiars.must(id)
   const on = game.familiarEnabled(id)
   const pause = game.familiarPauseReason(id)
@@ -260,6 +263,7 @@ function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
 }
 
 function FamiliarOption({ option, labelKey }: { option: 'clockProtectAscend' | 'scribeOnlyKnown'; labelKey: string }) {
+  useLocale()
   return (
     <Tip content={<TipBody title={t(labelKey)} body={t(`${labelKey}.help`)} />}>
       <label className="up-fam-option">
@@ -273,6 +277,7 @@ function FamiliarOption({ option, labelKey }: { option: 'clockProtectAscend' | '
 
 const QTYS: BuyQty[] = [1, 10, 100, 'milestone', 'target', 'max']
 function AutomationTargets() {
+  useLocale()
   const options = game.state.automation
   const upgradeLabel = (id: string) => {
     const u = R.upgrades.must(id)
@@ -293,7 +298,7 @@ function AutomationTargets() {
       </select></label>
       {options[key] === 'gain' && <input aria-label={t('auto.gain')} type="text" value={String(options[gainKey])} onChange={e => { const v = new Decimal(e.target.value); if (v.gte(1) && v.isFinite()) game.setAutomation({ [gainKey]: v.toString() }) }} />}
       {layer === 'unity' && options[key] !== 'gain' && game.familiarEnabled('fam.unity')
-        && <span className="dim">目标账单会包含便宜的永久冠冕投资；完整费用可在归一预览中查看。</span>}
+        && <span className="dim">{t('ui.text.aff1883a0f')}</span>}
     </div>
   }
   return <div className="up-auto-targets">
@@ -310,6 +315,7 @@ function AutomationTargets() {
 }
 
 function BuyBar({ ids }: { ids: string[] }) {
+  useLocale()
   const qty = useUI(s => s.settings.buyQty)
   const level = useUI(s => s.settings.buyLevel)
   const setSettings = useUI(s => s.setSettings)
@@ -321,7 +327,7 @@ function BuyBar({ ids }: { ids: string[] }) {
     <div className="up-buybar">
       <Tip content={<TipBody title={t('up.qty')} body={t('up.qty.help')} />}>
         <div className="seg">
-          {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? '下一档' : q === 'target' ? t('up.qty.target') : `×${q}`}</button>)}
+          {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? t('ui.text.972d25d089') : q === 'target' ? t('up.qty.target') : `×${q}`}</button>)}
         </div>
       </Tip>
       <span className="spacer" />
@@ -341,6 +347,7 @@ function BuyBar({ ids }: { ids: string[] }) {
 }
 
 export function Upgrades() {
+  useLocale()
   useTicker(4)
   useGameChange()
   type G = 'workshop' | 'element' | 'forge' | 'aether' | 'rewrite' | 'crown' | 'law'

@@ -3,7 +3,7 @@ import { R } from '../../core/registry'
 import { INSCRIPTION_MAX_CHARS, transliterate, type InscriptionLayout, type InscriptionSpec } from '../../core/sigil/inscription'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange } from '../store'
 import { useEditorState, useStudio } from './studioStore'
@@ -34,6 +34,7 @@ export const insUnlocked = () => game.stats.get('ins.slots') > 0
 
 /** The studio's «铭文» popover: write the ring inscription, see its glyphs and effects. */
 export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
+  useLocale()
   useGameChange()
   const [open, setOpen] = useState(false)
   const [palette, setPalette] = useState(false)

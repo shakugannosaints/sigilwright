@@ -14,6 +14,7 @@ import { Blueprint } from '../../src/ui/blueprint/Blueprint'
 import { Stars } from '../../src/ui/stars/Stars'
 import { LeyMap } from '../../src/ui/ley/LeyMap'
 import { Album } from '../../src/ui/album/Album'
+import { Title } from '../../src/ui/title/Title'
 import { useStudio } from '../../src/ui/studio/studioStore'
 import { PageSearch } from '../../src/ui/kit/PageSearch'
 import { BottomNav, TopBar } from '../../src/ui/shell/TopBar'
@@ -94,6 +95,7 @@ function Fixture() {
       <button className="btn sm" onClick={() => seed('many')}>载入45核</button>
       <button className="btn sm" onClick={() => seed('nested')}>载入子阵</button>
       <button className="btn sm" onClick={() => { seed('fresh'); useUI.getState().setView('codex') }}>初始研究</button>
+      <button className="btn sm" onClick={() => useUI.getState().setView('title')}>测试标题页</button>
       <button className="btn sm" onClick={() => {
         const st = useStudio.getState(), id = st.designId!
         game.saveDesign(id, st.doc)
@@ -102,7 +104,7 @@ function Fixture() {
       <details style={{ minWidth: 0, maxWidth: '100%' }}><summary>测试记录</summary><Probe /></details>
     </div>
     <div className="app-main" style={{ position: 'relative', minWidth: 0, minHeight: 0 }}>
-      {view === 'studio' ? <StableStudio /> : view === 'codex' ? <Codex /> : view === 'blueprint' ? <Blueprint /> : view === 'stars' ? <Stars /> : view === 'ley' ? <LeyMap /> : view === 'album' ? <Album /> : null}
+      {view === 'studio' ? <StableStudio /> : view === 'codex' ? <Codex /> : view === 'blueprint' ? <Blueprint /> : view === 'stars' ? <Stars /> : view === 'ley' ? <LeyMap /> : view === 'album' ? <Album /> : view === 'title' ? <Title /> : null}
     </div>
     {mobile && <BottomNav />}<Modals /><PageSearch /><TipLayer />
   </main>

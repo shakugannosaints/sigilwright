@@ -2,13 +2,14 @@ import { GlossaryText } from '../kit/Tip'
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { speedrunTime, type SpeedrunAction } from '../../core/economy/speedrun'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { APP_VERSION } from '../about'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import './speedrun.css'
 
 export function SpeedrunBadge() {
+  useLocale()
   useGameChange()
   useTicker(2)
   const open = useUI(s => s.setModal)
@@ -49,6 +50,7 @@ function actionText(action: SpeedrunAction): string {
 }
 
 export function SpeedrunPanel() {
+  useLocale()
   useGameChange()
   useTicker(2)
   const [page, setPage] = useState(0)

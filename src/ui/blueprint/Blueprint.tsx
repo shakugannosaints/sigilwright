@@ -10,7 +10,7 @@ import {
 import '@xyflow/react/dist/base.css'
 import { R } from '../../core/registry'
 import type { Blueprint as BP } from '../../core/graph/types'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { DEPLOY_FLAG, deployFx, edgeActions, edgeHover, edgeTypes, nodeActions, nodeTypes, type BPData } from './nodes'
@@ -61,6 +61,7 @@ function toEdges(selected: Set<string>): Edge[] {
 interface PaletteState { x: number; y: number; flow: { x: number; y: number }; from?: { node: string; port: string } }
 
 function Palette({ state, onClose }: { state: PaletteState; onClose: () => void }) {
+  const locale = useLocale()
   const summaries = summariesFor(game)
   const summaryRevision = useSyncExternalStore(summaries.subscribe, summaries.snapshot)
   const canAddSigil = game.canAddNode('sigil')
@@ -92,7 +93,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     }
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
-  }, [q, state.from, summaryRevision, canAddSigil])
+  }, [q, state.from, summaryRevision, canAddSigil, locale])
   const hasAltar = items.some(i => i.type === 'altar')
   useEffect(() => {
     if (hasAltar) guideFact('altar-palette')
@@ -140,6 +141,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
 }
 
 function Canvas() {
+  useLocale()
   useGameChange()
   const rf = useReactFlow()
   const openStudio = useUI(s => s.openStudio)
@@ -382,8 +384,8 @@ function Canvas() {
       </ReactFlow>
       {palette && <Palette state={palette} onClose={() => setPalette(null)} />}
       {sel.size > 0 && game.state.ward >= 3 && <div className="bp-batch panel">
-        <label>复制模块 <input aria-label="模块复制数量" type="number" min={1} value={copyCount} onChange={e => setCopyCount(Math.max(1, Math.floor(Number(e.target.value) || 1)))} /></label>
-        <button className="btn sm" onClick={() => dupNodes([...sel], copyCount)}>连线与配置一起复制</button>
+        <label>{t('ui.text.b6e1099fcc')}<input aria-label={t('ui.text.a542a2d2dc')} type="number" min={1} value={copyCount} onChange={e => setCopyCount(Math.max(1, Math.floor(Number(e.target.value) || 1)))} /></label>
+        <button className="btn sm" onClick={() => dupNodes([...sel], copyCount)}>{t('ui.text.e78844eb6f')}</button>
       </div>}
       {empty && (
         <div className="bp-empty">
@@ -399,6 +401,7 @@ function Canvas() {
 
 /** Desktop: the library rail on the left. Phone: the library and upgrades share one bottom drawer. */
 function LibraryDock({ onPlace }: { onPlace: (id: string) => void }) {
+  useLocale()
   const mobile = useDevice(d => d.mobile)
   if (!mobile) return <Library onPlace={onPlace} />
   return (

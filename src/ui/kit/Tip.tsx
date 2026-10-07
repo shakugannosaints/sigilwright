@@ -1,7 +1,7 @@
 import { createPortal } from 'react-dom'
 import { Children, Fragment, cloneElement, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { create } from 'zustand'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { Icon } from './Icon'
 import { glossaryParts, type GlossaryEntry } from './glossary'
 import { calculationText } from './calculations'
@@ -164,6 +164,7 @@ export function Tip({ content, children, delay = 320, label }: { content: ReactN
 }
 
 function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
+  useLocale()
   const owner = useId()
   const formula = calculationText(entry.id)
   const body = <TipBody title={entry.name} body={<GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText>} extra={formula && <p className="calculation-text"><GlossaryText exclude={[entry.id]}>{formula}</GlossaryText></p>} />
@@ -190,6 +191,7 @@ export function GlossaryText({ children, exclude = [] }: { children: ReactNode; 
 }
 
 function TipWindowView({ window: w, pinned, order }: { window: TipWindow; pinned: boolean; order: number }) {
+  useLocale()
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState({ left: w.x + (pinned ? 0 : 14), top: w.y + (pinned ? 0 : 18) })
   const [viewport, setViewport] = useState(0)

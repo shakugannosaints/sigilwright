@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n'
 import { ContextMenuHost, useSuppressNativeMenu } from './kit/ContextMenu'
 import { PinPill } from './codex/PinPill'
 import { LeyMap } from './ley/LeyMap'
@@ -94,6 +95,8 @@ function useShellEffects() {
 }
 
 export function App() {
+  const locale = useLocale()
+  useEffect(() => { useTipStore.getState().clear() }, [locale])
   usePerformanceMonitor()
   useSuppressNativeMenu()
   useShellEffects()

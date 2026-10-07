@@ -6,7 +6,7 @@ import { R } from '../../core/registry'
 import { fmtMul } from '../../core/math/format'
 import { chord, type LeyLine, type LeyState, type LeyVec } from '../../core/ley/ley'
 import { defaultLeyPos } from '../../core/economy/game'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { LEY_PRESET_LIMIT, restoreLey } from '../../core/ley/presets'
 import { useGameChange } from '../store'
@@ -50,6 +50,7 @@ const clampDisk = (p: LeyVec): LeyVec => {
 }
 
 export function LeyMap() {
+  useLocale()
   const change = useGameChange()
   const thumbPrefix = `ley${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const thumbId = (id: string) => `${thumbPrefix}-${id}`

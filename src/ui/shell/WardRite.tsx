@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { useUI } from '../store'
 
 /** Radius of ring `i` (0 = innermost) in the rite's 400×400 viewBox. */
@@ -11,6 +11,7 @@ const ringR = (i: number) => 46 + i * 24
  * Purely decorative (pointer-events: none); skipped under reduced motion.
  */
 export function WardRite() {
+  useLocale()
   const reduce = useUI(s => s.settings.reduceMotion)
   const [tier, setTier] = useState<{ n: number; key: number } | null>(null)
   useEffect(() => {

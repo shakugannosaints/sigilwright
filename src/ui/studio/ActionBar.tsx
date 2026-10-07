@@ -3,7 +3,7 @@ import { copySelection } from './clipboard'
 import { deleteShapes, duplicateShapes } from '../../core/sigil/ops'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useEditorState } from './studioStore'
 import { Icon } from '../kit/Icon'
@@ -17,6 +17,7 @@ import { useDocumentAnalysis } from './useDocumentAnalysis'
 import { actionKey, availableConstructs, CONSTRUCT_VARIANTS as VARIANTS, constructSelection as applyAll, EDIT_ACTIONS, runEditAction } from './actions'
 
 function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc; id?: string; before: SigilAnalysis }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat), a = useDocumentAnalysis(game, doc, id)
   if (!a) return <><div className="tip-title">{name}</div><div role="status">{t('analysis.updating')}</div></>
   const rate = designRate(a, game), baseRate = designRate(before, game)
@@ -29,6 +30,7 @@ function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc
 }
 
 export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
+  useLocale()
   const st = useEditorState()
   const [open, setOpen] = useState<string | null>(null)
   const dismiss = useDismiss(open !== null, () => { setOpen(null); st.set({ preview: undefined }) }, null)

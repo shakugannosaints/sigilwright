@@ -6,7 +6,7 @@ import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type ElementId } from '../../core/si
 import { type Flow } from '../../core/graph/types'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { useTicker, useUI } from '../store'
 import { SigilThumb } from '../sigil/render'
@@ -42,6 +42,7 @@ function Frame({ selected, inactive, kind, guide, children, onDoubleClick }: { s
 }
 
 export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) {
+  useLocale()
   const { nodeId } = data as BPData
   const { node, flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
@@ -127,6 +128,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
 })
 
 export const CondenserNode = memo(function CondenserNode({ data, selected }: NodeProps) {
+  useLocale()
   const { nodeId } = data as BPData
   const { flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
@@ -146,6 +148,7 @@ export const CondenserNode = memo(function CondenserNode({ data, selected }: Nod
 })
 
 export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) {
+  useLocale()
   const { nodeId } = data as BPData
   const { flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
@@ -167,6 +170,7 @@ export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) 
 })
 
 export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeProps) {
+  useLocale()
   const { nodeId } = data as BPData
   const { node, flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
@@ -203,6 +207,7 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
 })
 
 function RoutingControls({ nodeId, n, max }: { nodeId: string; n: number; max: number }) {
+  useLocale()
   const connected = game.state.blueprint.links.some(l => l.from === nodeId && l.fromPort === `o${n}`)
   return <div className="nodrag">
     <button className="btn sm ghost" disabled={n <= 2 || connected} title={connected ? t('bp.routing.disconnect') : undefined} onClick={() => game.setNodeCfg(nodeId, { n: n - 1 })}>−</button>
@@ -212,6 +217,7 @@ function RoutingControls({ nodeId, n, max }: { nodeId: string; n: number; max: n
 }
 
 export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps) {
+  useLocale()
   const { nodeId } = data as BPData
   const { node, flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
@@ -243,6 +249,7 @@ export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps
 })
 
 export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps) {
+  useLocale()
   const { nodeId } = data as BPData
   const { node, flow } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
@@ -299,6 +306,7 @@ export const edgeHover = {
 export const edgeActions = { cut: (_id: string) => {} }
 
 export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, selected }: EdgeProps) {
+  useLocale()
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const reduce = useUI(s => s.settings.reduceMotion)

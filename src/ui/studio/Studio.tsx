@@ -4,7 +4,7 @@ import { R } from '../../core/registry'
 import { cleanOverlaps, deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
 import { copySelection, cutSelection, hasClip, insertable, insertDesign, pasteClip, useClip } from './clipboard'
 import { emptyDoc } from '../../core/sigil/types'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { isDirty, nextDesignName, useEditorState, useStudio } from './studioStore'
@@ -107,6 +107,7 @@ export function copyStudioDesign(): void {
 }
 
 function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
+  useLocale()
   const [open, setOpen] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
@@ -139,6 +140,7 @@ function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
 
 /** Insert a saved design (or the clipboard) into the open one as ordinary, editable shapes. */
 function InsertMenu() {
+  useLocale()
   const [open, setOpen] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
@@ -172,6 +174,7 @@ function InsertMenu() {
 }
 
 export function Studio() {
+  useLocale()
   useLibrarySummaries(game)
   // Preview acceptance also drives discoveries/rewards, including behind a modal.
   useGameChange(true)

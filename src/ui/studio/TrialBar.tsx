@@ -2,7 +2,7 @@ import { R } from '../../core/registry'
 import { designP } from '../../core/economy/game'
 import type { SigilAnalysis } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
 import { useGameChange } from '../store'
@@ -16,6 +16,7 @@ type TrialResult = { a: SigilAnalysis; score: number; issues: { key: string; par
 const p2 = (x: number) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2))
 
 export function TrialBar({ id, res, pending = false }: { id: string; res?: TrialResult; pending?: boolean }) {
+  useLocale()
   useGameChange()
   const def = R.trials.get(id)
   if (!def) return null

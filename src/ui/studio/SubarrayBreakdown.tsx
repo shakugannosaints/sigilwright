@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtPct } from '../../core/math/format'
 import type { InspectionEdge, InspectionLayer, SubInspection } from '../../core/sigil/sub-inspection'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 
 type NumberFormat = NonNullable<Parameters<typeof fmt>[1]>
 interface Props {
@@ -21,6 +21,7 @@ function groups(edges: InspectionEdge[]) {
 function Layer({ layer, level, incoming, highlight, inspection, pending, nf, name, focus }: Props & {
   layer: InspectionLayer; level: number; incoming?: Decimal; highlight?: string[]
 }) {
+  useLocale()
   const [page, setPage] = useState(0), rows = useMemo(() => groups(layer.edges), [layer.edges])
   const pages = Math.ceil(rows.length / 12), current = Math.min(page, Math.max(0, pages - 1))
   const refs = layer.references, nest = layer.nest
@@ -60,6 +61,7 @@ function Layer({ layer, level, incoming, highlight, inspection, pending, nf, nam
   </div>
 }
 function Branch(props: Props & { layer: InspectionLayer; level: number; incoming: Decimal; count: number; highlight: string[] }) {
+  useLocale()
   const [open, setOpen] = useState(false)
   return <details className="an-sub-branch" onToggle={e => { if (e.target === e.currentTarget) setOpen(e.currentTarget.open) }}>
     <summary onPointerEnter={() => { if (!props.pending) props.focus(props.highlight) }} onPointerLeave={() => props.focus()}>
@@ -71,6 +73,7 @@ function Branch(props: Props & { layer: InspectionLayer; level: number; incoming
 }
 
 export function SubarrayBreakdown(props: Props) {
+  useLocale()
   const [open, setOpen] = useState(false)
   const { inspection, pending } = props
   return <details className="an-subarray an-bonus-section" data-testid="subarray-breakdown" aria-busy={pending}

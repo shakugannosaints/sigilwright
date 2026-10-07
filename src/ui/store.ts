@@ -9,11 +9,13 @@ import type { StarSky } from '../core/economy/types'
 import type { ResetLayer } from '../core/economy/reset'
 import type { PerformanceSample } from '../core/performance'
 import { useDisplayActive } from './kit/DisplayActivity'
+import { setLocale, normalizeLocale, type Locale } from '../i18n'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
 export type Modal = null | { kind: 'settings' } | { kind: 'save-slots' } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-album'; albumId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
 
 export interface Settings {
+  locale: Locale
   music: number
   sfx: number
   reduceMotion: boolean
@@ -56,12 +58,15 @@ const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [] }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [] }
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
-    if (raw) return { ...defaults, ...JSON.parse(raw) }
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale) }
+    }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
   return { ...defaults, reduceMotion: prefersReduced }
@@ -115,8 +120,9 @@ export const useUI = create<UIState>((set, get) => ({
   resumeStudio: () => set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: game.state.studioDraft?.designId, studioResume: true, studioNonce: s.studioNonce + 1 })),
   setModal: m => set({ modal: m }),
   setSettings: p => {
-    const settings = { ...get().settings, ...p }
+    const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale) }
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+    setLocale(settings.locale)
     set({ settings })
   },
   toast: t => {
@@ -172,6 +178,7 @@ useUI.subscribe((s, prev) => {
   if (s.view !== prev.view || s.modal?.kind !== prev.modal?.kind) syncSpeedrunPause(s)
 })
 
+setLocale(useUI.getState().settings.locale)
 setNumberFormat(useUI.getState().settings.numberFormat)
 useUI.subscribe(s => setNumberFormat(s.settings.numberFormat))
 export const numberFormat = () => useUI.getState().settings.numberFormat

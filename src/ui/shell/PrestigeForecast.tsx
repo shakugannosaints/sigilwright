@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { R } from '../../core/registry'
-import { fmt, fmtDuration, fmtMul } from '../../core/math/format'
+import { fmt, fmtMul } from '../../core/math/format'
 import type { ResetLayer } from '../../core/economy/reset'
-import { t } from '../../i18n'
+import { fmtDuration, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useUI } from '../store'
 import { Help } from '../kit/Tip'
@@ -12,6 +12,7 @@ import { previewInvestment } from './prestige-investment'
 
 /** Shared live explanation beside buttons and inside their confirmation. */
 export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
+  useLocale()
   const owner = game
   const nf = useUI(s => s.settings.numberFormat), estimate = useRecoveryEstimate(owner, layer)
   const previous = useRef<{ owner: typeof game; layer: ResetLayer; preview: NonNullable<typeof estimate.preview> } | undefined>(undefined)

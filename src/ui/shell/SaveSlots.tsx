@@ -1,7 +1,7 @@
 import { GlossaryText } from '../kit/Tip'
 import { useEffect, useRef, useState } from 'react'
-import { t } from '../../i18n'
-import { fmtDuration } from '../../core/math/format'
+import { fmtDuration, t, useLocale } from '../../i18n'
+
 import type { SaveSlotInfo } from '../../core/save/slots'
 import { activeSaveSlot, canCreateActiveSave, canPlaySave, deleteSaveSlotPersisted, exportSlotSave, game, renameSaveSlot, replaceSaveSlotPersisted, saveIsBusy, saveSlotInfos, switchSaveSlotPersisted } from '../runtime'
 import { Game } from '../../core/economy/game'
@@ -15,6 +15,7 @@ import './saveSlots.css'
 import './speedrun.css'
 
 function SlotCard({ info }: { info: SaveSlotInfo }) {
+  useLocale()
   const [name, setName] = useState(info.name)
   const [message, setMessage] = useState('')
   const [speedrun, setSpeedrun] = useState(false)
@@ -91,6 +92,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
 
 /** Shared by the title screen and the settings save tab. */
 export function SaveSlotsPanel() {
+  useLocale()
   useSaveSlotsChange()
   return <div className="save-slots">
     <p className="save-slots-help dim"><GlossaryText>{t('settings.slots.help')}</GlossaryText></p>

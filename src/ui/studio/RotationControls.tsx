@@ -1,9 +1,10 @@
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { runEditAction } from './actions'
 import { useEditorState } from './studioStore'
 
 /** The same confirmations are available to touch users and keyboard users. */
 export function RotationControls() {
+  useLocale()
   const s = useEditorState()
   return <div className="rotation-controls panel" data-rotation-phase={s.rotationPhase}>
     <div>{t(`studio.rotation.${s.rotationPhase}`)}</div>

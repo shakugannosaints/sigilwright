@@ -7,7 +7,7 @@ import { tryEvaluate } from '../../core/math/expr'
 import { renameShape, updateShape } from '../../core/sigil/ops'
 import { commandAt, runCommands, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { executeTestCode } from '../../content/testing/cheats'
 import { useEditorState, useStudio } from './studioStore'
@@ -90,6 +90,7 @@ function toolTip(p: Prim) {
 }
 
 export function Toolbar() {
+  useLocale()
   const st = useEditorState()
   const [pop, setPop] = useState<null | string>(null)
   const popDis = useDismiss(pop !== null, () => setPop(null), null)
@@ -230,6 +231,7 @@ export function Toolbar() {
 }
 
 function CurvePicker({ prim, inline, onPick }: { prim: string; inline?: boolean; onPick: () => void }) {
+  useLocale()
   const st = useEditorState()
   const spec = CURVE_VARIANTS[prim]
   const cur = st.curveVariant[prim] ?? {}
@@ -261,6 +263,7 @@ export function embeddable(selfId?: string): { id: string; did: number; name: st
 }
 
 function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void }) {
+  useLocale()
   const st = useEditorState()
   const list = embeddable(st.designId)
   const ref = useRef<HTMLDivElement>(null)
@@ -329,6 +332,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
 }
 
 function NumField({ spec, value, onCommit }: { spec: ParamSpec; value: number; onCommit: (v: number) => void }) {
+  useLocale()
   const shown = spec.kind === 'angle' ? deg(value) : value
   const fmtV = (x: number) => (spec.kind === 'int' ? String(Math.round(x)) : String(Number(x.toPrecision(12))))
   const [text, setText] = useState(fmtV(shown))
@@ -357,6 +361,7 @@ function NumField({ spec, value, onCommit }: { spec: ParamSpec; value: number; o
 }
 
 function ShapeNameField({ value, placeholder, onCommit }: { value: string; placeholder: string; onCommit: (name: string) => void }) {
+  useLocale()
   const [text, setText] = useState(value), edited = useRef(false)
   useEffect(() => { setText(value); edited.current = false }, [value])
   const commit = () => { if (edited.current) { edited.current = false; onCommit(text) } }
@@ -368,6 +373,7 @@ function ShapeNameField({ value, placeholder, onCommit }: { value: string; place
 }
 
 export function PropsPanel() {
+  useLocale()
   const st = useEditorState()
   if (st.selection.length !== 1) return null
   const s = st.doc.shapes.find(x => x.id === st.selection[0])
@@ -401,7 +407,7 @@ export function PropsPanel() {
               if (!embeddable(st.designId).some(d => d.did === replacement)) return
               st.commit({ ...st.doc, shapes: st.doc.shapes.map(shape => shape.prim === 'sub' && shape.p.did === s.p.did
                 ? { ...shape, p: { ...shape.p, did: replacement } } : shape) }, st.selection)
-            }}>同源引用全部换成工具栏所选子阵</button>}
+            }}>{t('ui.text.aa542a01de')}</button>}
           </label>
         ) : (
           <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />
@@ -420,6 +426,7 @@ export function PropsPanel() {
 }
 
 export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => void }) {
+  useLocale()
   const st = useEditorState()
   const [text, setText] = useState('')
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { availableConstructs, CONSTRUCT_VARIANTS, constructSelection } from './actions'
 import { useEditorState, useStudio } from './studioStore'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { useUI } from '../store'
 import { useDismiss } from '../kit/useDismiss'
 
 export function ConstructionMenu() {
+  useLocale()
   const st = useEditorState(), mode = st.commandMenu
   const modal = useUI(s => s.modal)
   const dismiss = useDismiss(!!mode, () => useStudio.getState().set({ commandMenu: undefined }))

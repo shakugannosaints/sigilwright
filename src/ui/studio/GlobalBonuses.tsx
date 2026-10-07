@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import { ELEMENTS, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { modValue, type StatResult } from '../../core/stats/stats'
-import { hasKey, t } from '../../i18n'
+import { hasKey, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { ruleDesc, ruleParams, statName } from '../kit/ruleText'
@@ -16,6 +16,7 @@ import Decimal from 'break_eternity.js'
 import type { EconomicPreview } from '../sigil/economicPreview'
 
 function Sources({ parts }: { parts: StatResult['parts'] }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   return parts.length ? <div className="an-bonus-sources">{parts.map((p, i) => (
     <div key={`${p.source}:${i}`}><span>{bonusSourceName(p.source)}</span><span className="mono">{
@@ -25,6 +26,7 @@ function Sources({ parts }: { parts: StatResult['parts'] }) {
 }
 
 export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysis & { economy?: EconomicPreview }; pending: boolean }) {
+  useLocale()
   useGameChange()
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
@@ -62,7 +64,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       <div className="an-bonus-sources">{ELEMENTS.filter(e => a.output[e] > 0).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(a.output[e]), nf)}</span></div>)}</div>
       {ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) && <div className="an-bonus-sources">
         <div><span>{t('studio.bonuses.resonance')}</span><span className="mono gold">{fmtMul(new Decimal(a.economy?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, game.stats.get('k') - 1)).add(1), nf)}</span></div>
-        <div><span>{a.economy ? '经济共鸣基数' : t('studio.bonuses.resonanceBase')}</span><span className="mono">{fmt(a.economy?.geometricFour ?? a.geometricFour, nf)}{a.economy ? '' : ' P'}</span></div>
+        <div><span>{a.economy ? t('ui.text.608a3ab2c0') : t('studio.bonuses.resonanceBase')}</span><span className="mono">{fmt(a.economy?.geometricFour ?? a.geometricFour, nf)}{a.economy ? '' : ' P'}</span></div>
       </div>}
     </>}
     <details className="an-bonus-section">
@@ -132,6 +134,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
 
 /** Saved instances can have different positions and slot eligibility from the editor draft. */
 export function InstanceBonuses() {
+  useLocale()
   const designId = useStudio(s => s.designId)
   const nf = useUI(s => s.settings.numberFormat)
   const nodes = game.state.blueprint.nodes.filter(n => n.type === 'sigil' && n.design === designId)

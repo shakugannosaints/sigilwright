@@ -1,8 +1,8 @@
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
-import { fmt, fmtDuration } from '../../core/math/format'
+import { fmt } from '../../core/math/format'
 import { pinInfo, togglePin } from '../../core/economy/pin'
-import { t } from '../../i18n'
+import { fmtDuration, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -14,6 +14,7 @@ import { sfx } from '../audio/sfx'
  * resource, the estimated wait at current rates, and a way to act on it.
  */
 export function PinPill() {
+  useLocale()
   useTicker(2)
   useGameChange()
   const view = useUI(s => s.view)

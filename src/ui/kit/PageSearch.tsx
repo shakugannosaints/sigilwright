@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { create } from 'zustand'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { useUI, type View } from '../store'
 import { Icon } from './Icon'
 import { openSheet } from './MobileSheet'
@@ -79,12 +79,14 @@ function pageItems(): SearchItem[] {
 }
 
 export function SearchButton() {
+  useLocale()
   return <button className="btn ghost icon" aria-label={t('search.open')} title={`${t('search.open')} · Ctrl+F`} onClick={openPageSearch}>
     <Icon name="search" />
   </button>
 }
 
 export function PageSearch() {
+  const locale = useLocale()
   const { open, focus, source } = useSearch()
   const view = useUI(s => s.view), gameNonce = useUI(s => s.gameNonce), modal = useUI(s => s.modal)
   const current = source?.view === view ? source : undefined
@@ -111,7 +113,7 @@ export function PageSearch() {
     restore.current = document.activeElement instanceof HTMLElement && !host.current?.contains(document.activeElement) ? document.activeElement : restore.current
     setFallback(view === 'studio' ? [] : pageItems())
     input.current?.focus(); input.current?.select()
-  }, [open, focus, scope, modal])
+  }, [open, focus, scope, modal, locale])
   useEffect(() => { setActive(0) }, [query, scope])
   useEffect(() => {
     lastHit?.removeAttribute('data-search-hit'); lastHit = undefined

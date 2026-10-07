@@ -1,7 +1,7 @@
 import { memo, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { AlbumEntry } from '../../core/economy/types'
 import type { SigilDoc } from '../../core/sigil/types'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { SIGIL_COLOR_TOKENS } from '../sigil/appearance'
 import { cachedBitmap, keepBitmap, type Bitmap } from '../sigil/bitmap'
@@ -17,6 +17,7 @@ const palette = () => {
 
 /** Resolution follows the actual square fitted inside the card, including DPR. */
 export const AlbumArtworkImage = memo(function AlbumArtworkImage({ doc, version, name }: { doc: SigilDoc; version: string; name: string }) {
+  useLocale()
   const host = useRef<HTMLDivElement>(null), active = useDisplayActive()
   const [pixels, setPixels] = useState(256)
   const art = useMemo(() => albumArtwork(doc, id => game.state.designs[id]?.doc), [doc, version])
@@ -59,6 +60,7 @@ export const AlbumArtworkImage = memo(function AlbumArtworkImage({ doc, version,
 })
 
 export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; version: string }) {
+  useLocale()
   const [busy, setBusy] = useState(false), [failed, setFailed] = useState(false)
   const current = useRef<AbortController | undefined>(undefined)
   useEffect(() => {
@@ -74,7 +76,7 @@ export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; ver
       const blob = await albumSnapshot(entry, art, colors, abort.signal)
       if (abort.signal.aborted) return
       const url = URL.createObjectURL(blob), link = document.createElement('a')
-      link.href = url; link.download = `Sigilwright-${entry.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 100) || '图录'}.png`
+      link.href = url; link.download = `Sigilwright-${entry.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 100) || t('nav.album.short')}.png`
       document.body.append(link); link.click(); link.remove()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
     } catch (error) {
@@ -91,6 +93,7 @@ export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; ver
 }
 
 export function AlbumArtworkDialog({ entry, version, onClose }: { entry: AlbumEntry; version: string; onClose: () => void }) {
+  useLocale()
   const dialog = useRef<HTMLDialogElement>(null), label = useId()
   useEffect(() => {
     const el = dialog.current!, back = document.activeElement as HTMLElement | null

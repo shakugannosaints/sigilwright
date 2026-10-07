@@ -7,7 +7,7 @@ import { designDelta, fmtP, pctDelta, productionDelta } from './delta'
 import { statName } from '../kit/ruleText'
 import { ELEMENTS, type AnalyzeContext, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
-import { t } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
 import { designRates, productionAnalysis, type ProductionAnalysis } from './metrics'
@@ -55,6 +55,7 @@ function DeltaRow({ label, before, after, up, pct }: { label: string; before: st
 function SinceSave({ a, production, detail, baseline, pending, changed }: {
   a: SigilAnalysis; production: ProductionAnalysis; detail?: EconomicDetail; baseline?: EconomicDetail; pending: boolean; changed: boolean
 }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const designId = useStudio(s => s.designId)
   const trial = useStudio(s => s.trial)
@@ -103,6 +104,7 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
 
 /** P → /s: logarithmic resonance, workshop output and element multipliers. */
 function RateBreakdown({ a, total }: { a: SigilAnalysis & { economy?: EconomicPreview }; total: Decimal }) {
+  useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   if (a.total <= 0 || !total.gt(0)) return null
   const k = game.stats.get('k')
@@ -119,12 +121,13 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis & { economy?: EconomicPr
   )
   return (
     <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} />}>
-      <div className="an-rate-bd mono">{a.economy ? `经济基数 ${fmt(a.economy.total, nf, true)}` : `P ${fmtP(a.total, nf)}`} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
+      <div className="an-rate-bd mono">{a.economy ? t('ui.text.33ca8a76bc', { p0: fmt(a.economy.total, nf, true) }) : `P ${fmtP(a.total, nf)}`} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
     </Tip>
   )
 }
 
 function Line({ l, kind, ctx, nest, quality = false }: { l: AnalysisLine; kind: SigilAnalysis['kind']; ctx?: AnalyzeContext; nest?: NestSummary; quality?: boolean }) {
+  useLocale()
   const set = useStudio(s => s.set)
   const val = lineValue(l, kind) + (l.active ? 'a' : '')
   const prev = useRef(val)
@@ -164,6 +167,7 @@ function Line({ l, kind, ctx, nest, quality = false }: { l: AnalysisLine; kind: 
 }
 
 function HintRow({ h }: { h: ResonanceHint }) {
+  useLocale()
   const set = useStudio(s => s.set)
   const title = t(h.kind === 'named' ? 'studio.resonance.named' : 'studio.resonance.rule')
   const dev = `${(h.deviation * 100).toFixed(h.deviation < 0.01 ? 2 : 1)}%`
@@ -179,6 +183,7 @@ function HintRow({ h }: { h: ResonanceHint }) {
 }
 
 function Resonance() {
+  useLocale()
   const hints = useStudio(s => s.hints)
   if (!hints.length) return null
   return (
@@ -193,6 +198,7 @@ function Resonance() {
 }
 
 function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters<typeof fmt>[1]> }) {
+  useLocale()
   const [open, setOpen] = useState(false), [page, setPage] = useState(0)
   const section = useRef<HTMLDetailsElement>(null), scrolled = useRef(0), selectionSeen = useRef('')
   const doc = useStudio(s => s.doc), selection = useStudio(s => s.selection), hoverShape = useStudio(s => s.hoverShape)
@@ -256,6 +262,7 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
 }
 
 export function AnalysisPanel({ analysis: geometry, pending: geometryPending = false }: { analysis: SigilAnalysis; pending?: boolean }) {
+  const locale = useLocale()
   const [tab, setTab] = useState<'sigil' | 'global'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
   const trial = useStudio(s => s.trial)
@@ -268,7 +275,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       if (shape.guide && !st.showGuides) st.setGuideVisibility(true)
       st.setTool('select'); st.select([id]); st.set({ fitSelection: st.fitSelection + 1, labelsPinned: true })
     }, id => { setTab('sigil'); openSheet('studio'); useStudio.getState().locateCore(id) }),
-  }), [doc.shapes, geometry, geometryPending])
+  }), [doc.shapes, geometry, geometryPending, locale])
   usePageSearchSource(searchSource)
   const epoch = useUI(s => s.studioNonce)
   const savedDoc = selfId ? game.state.designs[selfId]?.doc : undefined
@@ -309,7 +316,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   return (
     <MobileSheet id="studio" peek={peek}>
     <aside className="studio-analysis panel" data-guide="analysis" aria-busy={pending}>
-      {economic.error && <p className="warn" role="status">子阵产出计算失败，请修改阵图或重新打开编辑器。</p>}
+      {economic.error && <p className="warn" role="status">{t('ui.text.6a827db068')}</p>}
       <div className="an-tabs" role="tablist" aria-label={t('studio.analysis')} onKeyDown={e => {
         e.stopPropagation()
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return

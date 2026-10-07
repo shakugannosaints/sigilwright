@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { APP_VERSION } from '../about'
-import { t } from '../../i18n'
+import { fmtDuration, t, useLocale } from '../../i18n'
 import { activeSaveSlot, canCreateActiveSave, canPlaySave, switchSaveSlotPersisted, deleteSaveSlotPersisted, game, hasSave, saveSlotName } from '../runtime'
 import { useSaveSlotsChange, useUI } from '../store'
 import { startMusic, playTrack } from '../audio/music'
 import { audioContext, sfx } from '../audio/sfx'
 import { Icon } from '../kit/Icon'
-import { fmtDuration } from '../../core/math/format'
+
 import { ReleaseNotes } from './ReleaseNotes'
 import { SpeedrunBadge } from '../shell/Speedrun'
 
@@ -49,6 +49,7 @@ function Emblem() {
 }
 
 export function Title() {
+  useLocale()
   useSaveSlotsChange()
   const setView = useUI(s => s.setView)
   const resumeStudio = useUI(s => s.resumeStudio)
