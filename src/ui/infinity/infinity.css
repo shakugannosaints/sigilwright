@@ -30,7 +30,8 @@
 .inf-portal { stroke-width: 1.5; }
 .inf-portal.dim { stroke-dasharray: 4 4; }
 .inf-portal.selected { stroke-width: 2.8; filter: drop-shadow(0 0 3px currentColor); }
-.inf-drag-target, .inf-paint-target { fill: transparent; stroke: none; cursor: grab; touch-action: none; }
+/* Native focus outlines scale with the normalized SVG coordinates; use the non-scaling focus stroke below. */
+.inf-drag-target, .inf-paint-target { fill: transparent; stroke: none; outline: none; cursor: grab; touch-action: none; }
 .inf-paint-target { cursor: crosshair; }
 .inf-drag-target:focus-visible, .inf-paint-target:focus-visible { outline: none; stroke: var(--ley); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .inf-portal-label { fill: currentColor; font-size: .052px; font-family: var(--f-mono); pointer-events: none; }
