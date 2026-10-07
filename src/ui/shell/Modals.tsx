@@ -1,7 +1,7 @@
 import { GlossaryText } from '../kit/Tip'
 import { EDIT_ACTIONS } from '../studio/actions'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { APP_VERSION, SPONSOR_URL } from '../about'
+import { APP_VERSION } from '../about'
 import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import { fmt, fmtDuration } from '../../core/math/format'
@@ -262,12 +262,6 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           <Row label={t('about.dev')}><span className="serif">{t('about.dev.name')}</span></Row>
           <Row label={t('about.made')}><span>{t('about.made.who')}</span></Row>
           <Row label={t('about.tech')}><span className="mono dim">{t('about.tech.list')}</span></Row>
-          <div className="eyebrow">{t('about.support')}</div>
-          <p className="about-text"><GlossaryText>{t('about.support.body')}</GlossaryText></p>
-          <div className="set-foot">
-            <a className="btn primary" href={SPONSOR_URL} target="_blank" rel="noopener noreferrer"><Icon name="heart" size={14} />{t('about.sponsor')}</a>
-            <span className="mono faint about-url">ifdian.net/a/sigilwright</span>
-          </div>
           <p className="set-flavor serif">{t('flavor.about')}</p>
         </div>
       )}
