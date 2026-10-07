@@ -12,7 +12,6 @@ import { cleanSupplyPlans } from '../economy/supply'
 import type { SpeedrunState } from '../economy/speedrun'
 import { normalizeMergerInputs } from '../graph/routing'
 import { modValue } from '../stats/stats'
-import { readInfinity } from '../infinity/model'
 
 type Json = Record<string, unknown>
 
@@ -413,7 +412,6 @@ export function deserialize(text: string): GameState {
   s.supplyPlans = cleanSupplyPlans(j.supplyPlans)
   for (const plan of Object.values(s.supplyPlans)) normalizeMergerInputs(plan.blueprint)
   s.album = s.album ?? []
-  s.infinity = readInfinity(j.infinity)
   // Grandfather completed 0.1.0.2 portfolios. Their snapshots and bonus remain intact;
   // missing slots form a separate archive and never consume a new assignment slot.
   if (s.album.filter(e => e.slot === undefined).length >= 7 && s.album.some(e => e.slot === undefined && e.named.includes('named.yantra'))) s.flags.ending = 1

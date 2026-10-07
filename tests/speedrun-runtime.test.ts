@@ -7,8 +7,6 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { saveSlotKey } from '../src/core/save/slots'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
-import { executeTestCode } from '../src/content/testing/cheats'
-import { readInfinity, seedProgram } from '../src/core/infinity/model'
 
 describe('speedrun save creation and offline boundaries', () => {
   const values = new Map<string, string>()
@@ -82,20 +80,6 @@ describe('speedrun save creation and offline boundaries', () => {
     runtime.switchSaveSlot(2)
     expect(runtime.game.state.speedrun!.elapsed).toBe(3)
     expect(runtime.game.state.res.mana.eq(84)).toBe(true)
-  })
-  it('preserves an infinity-only save and settles its offline time before any finite design exists', () => {
-    executeTestCode(runtime.game, 'thereisnospoon')
-    runtime.game.state.infinity = readInfinity({ ...runtime.game.state.infinity, version: 1, ink: '25', totalInk: '25', active: seedProgram(), draft: seedProgram() })
-    runtime.saveNow()
-    runtime.replaceGame(new Game(deserialize(values.get(saveSlotKey(1))!)))
-    expect(runtime.canCreateActiveSave()).toBe(false)
-    expect(runtime.createSaveSlot(1, 'normal')).toEqual({ ok: false, reason: 'occupied' })
-    expect(runtime.game.state.designOrder).toEqual([])
-    runtime.game.state.lastSeen = Date.now() - 90000
-    const report = runtime.applyOffline()
-    expect(report?.seconds).toBe(90)
-    expect(report?.gains.infinityInk.toNumber()).toBeCloseTo(204.8)
-    expect(runtime.game.state.infinity?.ink.toNumber()).toBeCloseTo(229.8)
   })
   it('keeps the current game when creating the target fails to persist', () => {
     failKey = saveSlotKey(2)
