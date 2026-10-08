@@ -1,0 +1,38 @@
+Asset: until-sigil-becomes-pancake-bilingual.png
+Created: 2026-10-08
+Generation mode: built-in image_gen edit.
+Base image: until-sigil-becomes-pancake-v2.png
+Style reference: supplied original blue Chinese-English artwork.
+Chinese: 直到法阵变成一块大饼
+English: Till the Sigil Becomes a Pancake
+Final size: 1774 x 887 px; opaque PNG.
+Revision intent: add one smaller English line with varied handwritten proportions, curled capitals and terminals, warm golden ink and small matching stars.
+Validation: visually checked all Chinese characters and the six-word English sentence; checked that the approved Chinese shapes, composition and small sigil detail remain consistent.
+
+FINAL EDIT PROMPT
+
+Use case: text-localization / precise-object-edit.
+Asset type: finished bilingual Chinese-English hand-lettering artwork for Sigilwright.
+
+INPUT ROLES:
+Image 1 is the APPROVED EDIT TARGET: the dark indigo artwork with golden Chinese text "直到法阵变成一块大饼".
+Image 2 is ONLY THE ENGLISH LETTERING STYLE REFERENCE: the user's original blue-on-white artwork, especially its thin playful English line underneath the Chinese.
+
+REQUEST:
+Add ONE English line beneath the existing Chinese, in the open dark lower margin, in exactly the same decorative role and lively hand-lettering design spirit as the English in Image 2. Make the new English feel designed by the same hand as the golden Chinese: irregular letter proportions, buoyant varying baseline, distinctive little curls, tiny rounded terminals, and some long playful loops on the capital letters. Closely study the actual English lettering in the blue reference. Keep the English considerably thinner and smaller than the Chinese, while comfortably readable.
+
+ENGLISH TEXT — VERBATIM, CORRECT SPELLING, ONE LINE:
+"Till the Sigil Becomes a Pancake"
+Word order: Till / the / Sigil / Becomes / a / Pancake.
+No punctuation, no quotation marks, no second English line.
+Do not use the old English from the blue reference.
+
+COMPOSITION:
+Fit the full English line in the existing empty lower margin below "一块大饼", centered optically beneath the Chinese cluster, with a comfortable dark gap above and below. It may span about 75% of the artwork width. Aim for English lowercase body height around one sixth to one fifth of the second Chinese row's height, with taller capital flourishes. Use a freely bouncing baseline, friendly organic joins, and unequal character heights rather than a mechanically aligned typeset line. Curl the initial T, give S and B their own distinctive loop treatments, and end Pancake with a gentle playful curving terminal. Keep all six words legible and visually separated.
+A few tiny irregular stars and a pair of slightly larger, slender four-point sparkles at the line's ends can echo the source artwork, keeping decoration sparse. Small circles or dot clusters are welcome in the little spaces around ascenders. One tiny open geometric loop can decorate a letter counter, without changing the spelling.
+
+COLOR AND MEDIUM:
+English warm flat gold #e8c47a, matching the Chinese; very few little stars in cyan #6fe3ff. Clean 2D ink graphic, thin supple handwritten strokes, varied organic width and irregular lively character construction. Strong dark-ground contrast. No photorealism, metallic material, foil, embossing, lighting glow, standard cursive font, or uniform formal wedding calligraphy.
+
+CRITICAL INVARIANTS:
+Preserve EVERY EXISTING ELEMENT of Image 1 exactly: all ten Chinese glyphs and their unique shapes, positions, sizes, spacing, uneven tops, curls, stars, gold/cyan colors, the small dense circular sigil next to 饼, and the dark indigo background. The user has approved these Chinese letterforms. Do not redraw, simplify, standardize, resize, move or otherwise alter the Chinese. Keep the current image dimensions and landscape aspect ratio; the English should fit the existing lower negative space. Change only the blank lower margin to add the requested English and its small matching ornaments. Add no other text or watermark.
