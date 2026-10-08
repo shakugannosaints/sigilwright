@@ -303,6 +303,7 @@ export function Stars() {
                   onClick={activate} onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); activate() } }}>
                   <title>{[t(st.nameKey), ...conditions].join(' · ')}</title>
                   <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
+                  <circle cx={st.x} cy={st.y} r={17} className="st-focus-ring" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
                   <path d={`M${st.x},${st.y - 7} L${st.x + 1.6},${st.y - 1.6} L${st.x + 7},${st.y} L${st.x + 1.6},${st.y + 1.6} L${st.x},${st.y + 7} L${st.x - 1.6},${st.y + 1.6} L${st.x - 7},${st.y} L${st.x - 1.6},${st.y - 1.6}Z`} className="st-core" />
                   <text x={st.x} y={st.y + 24} className="st-label">{t(st.nameKey)}</text>

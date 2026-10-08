@@ -1,0 +1,129 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 1000,
+    "pointer": {
+      "outline": "none",
+      "active": true
+    },
+    "keyboardCircle": true,
+    "motion": {
+      "totalSparks": 72,
+      "visibleSparks": 72,
+      "visibleMeteors": 6,
+      "visibleWaves": 3,
+      "animated": 82,
+      "pointerEvents": "none",
+      "ariaHidden": "true"
+    },
+    "idle": {
+      "frames": 73,
+      "p95GapMs": 16.800000000000182,
+      "maxGapMs": 16.800000000000182
+    },
+    "active": {
+      "frames": 73,
+      "p95GapMs": 16.700000000000728,
+      "maxGapMs": 16.800000000000182
+    },
+    "stateUnchanged": true,
+    "errors": []
+  },
+  {
+    "name": "phone",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "pointer": {
+      "outline": "none",
+      "active": true
+    },
+    "keyboardCircle": true,
+    "motion": {
+      "totalSparks": 72,
+      "visibleSparks": 36,
+      "visibleMeteors": 2,
+      "visibleWaves": 0,
+      "animated": 38,
+      "pointerEvents": "none",
+      "ariaHidden": "true"
+    },
+    "idle": {
+      "frames": 72,
+      "p95GapMs": 16.799999999999727,
+      "maxGapMs": 16.799999999999955
+    },
+    "active": {
+      "frames": 72,
+      "p95GapMs": 16.800000000000182,
+      "maxGapMs": 16.800000000000182
+    },
+    "stateUnchanged": true,
+    "errors": []
+  },
+  {
+    "name": "reduced",
+    "width": 1440,
+    "height": 1000,
+    "reduced": true,
+    "pointer": {
+      "outline": "none",
+      "active": true
+    },
+    "keyboardCircle": true,
+    "motion": {
+      "totalSparks": 72,
+      "visibleSparks": 72,
+      "visibleMeteors": 0,
+      "visibleWaves": 0,
+      "animated": 0,
+      "pointerEvents": "none",
+      "ariaHidden": "true"
+    },
+    "idle": {
+      "frames": 73,
+      "p95GapMs": 16.799999999999955,
+      "maxGapMs": 16.800000000000182
+    },
+    "active": {
+      "frames": 72,
+      "p95GapMs": 16.800000000000182,
+      "maxGapMs": 16.800000000000182
+    },
+    "stateUnchanged": true,
+    "errors": []
+  },
+  {
+    "name": "system-reduced",
+    "width": 1440,
+    "height": 1000,
+    "systemReduced": true,
+    "pointer": {
+      "outline": "none",
+      "active": true
+    },
+    "keyboardCircle": true,
+    "motion": {
+      "totalSparks": 72,
+      "visibleSparks": 72,
+      "visibleMeteors": 0,
+      "visibleWaves": 0,
+      "animated": 0,
+      "pointerEvents": "none",
+      "ariaHidden": "true"
+    },
+    "idle": {
+      "frames": 72,
+      "p95GapMs": 16.799999999999727,
+      "maxGapMs": 16.800000000000182
+    },
+    "active": {
+      "frames": 73,
+      "p95GapMs": 16.800000000000182,
+      "maxGapMs": 16.800000000000182
+    },
+    "stateUnchanged": true,
+    "errors": []
+  }
+]
