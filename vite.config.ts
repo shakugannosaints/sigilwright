@@ -22,7 +22,12 @@ export default defineConfig(({ mode }) => {
     },
     // Worker-only Unicode escapes compress repeated solver strings more efficiently.
     worker: { rolldownOptions: { output: { minify: { codegen: { asciiOnly: true } } } } },
-    build: { minify: 'terser', terserOptions: { compress: { passes: 2 } }, rolldownOptions: { output: { minify: true } }, target: ['es2020', 'safari14', 'chrome87', 'firefox78'], assetsInlineLimit: 0, chunkSizeWarningLimit: 4600, sourcemap: false },
+    build: {
+      minify: 'oxc',
+      // A separate dependency chunk also keeps native compression within the existing gzip budget.
+      rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }] } } },
+      target: ['es2020', 'safari14', 'chrome87', 'firefox78'], assetsInlineLimit: 0, chunkSizeWarningLimit: 4600, sourcemap: false,
+    },
     test: { environment: 'node', include: ['tests/**/*.test.{ts,tsx,mjs}'] },
   }
 })

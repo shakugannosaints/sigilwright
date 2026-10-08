@@ -2,9 +2,9 @@
 
 发行版本统一使用 `0.1.x.x`，表示游戏仍在开发与调整阶段。原三段发行号统一前加 `0.`；已交付的历史压缩包及校验文件保留原文件名和内容，新源码包使用四段发行号。
 
-完整仓库包含游戏源码、资源、依赖锁文件、测试、开发工具与设计／审计文档；向已有部署同步时采用下述部署源码同步包。玩家更新公告见 [docs/releases/0.1.1.5.md](docs/releases/0.1.1.5.md)，完整历史见 CHANGELOG.md；首页最新公告位于 src/ui/title/release115.ts。ReleaseNotes.tsx 按最新版本优先登记，保留历史版本翻页。
+完整仓库包含游戏源码、资源、依赖锁文件、测试、开发工具与设计／审计文档。发布默认使用可独立构建的轻量部署包，已有资源时也可采用下述源码同步包；完整开发包另行用于复现与备份。玩家更新公告见 [docs/releases/0.1.1.5.md](docs/releases/0.1.1.5.md)，完整历史见 CHANGELOG.md；首页最新公告位于 src/ui/title/release115.ts。ReleaseNotes.tsx 按最新版本优先登记，保留历史版本翻页。
 
-完整源码包名为 `sigilwright-0.1.1.5-source-<提交号>.zip`，从已提交版本导出，包含仓库中的运行资源、测试及工具；解压后按锁文件安装依赖即可构建。已有部署可使用体积更小的源码同步包，复用未变化的资源。两种包都不包含 `.git`、`node_modules` 或 `dist`，均附 SHA-256 校验。
+默认部署包名为 `sigilwright-0.1.1.5-source-deploy-<提交号>.zip`，含全部游戏源码、构建脚本和运行资源，解压到空目录后即可按锁文件安装并构建；排除测试、开发工具和历史审查资料。完整开发包名仍为 `sigilwright-0.1.1.5-source-<提交号>.zip`，保留全部开发资料。已有部署也可使用体积更小的源码同步包，复用未变化的 `public` 与 `assets`。三种包都不包含 `.git`、`node_modules` 或 `dist`，均附 SHA-256 校验和 Git 文件清单。
 
 本版新增实际几何交集的阵核重叠减益：每对独立阵核双方各计一次，0～6 次免税，第 7 次起效率为 `0.9^(计数−6)`。面核仅内部区域相交计数，岚／面核检查有限组成线段进入内部，岚／岚任意交集均计数。共享几何与多元素通道去重，子阵圆盘参与母阵计数，内部逐层结算。实际产出、融合、子阵配送、普通阵图预览与缓存同步更新；品质 P、负载、发现及固定试炼保留原口径。密集构图可能大幅降产，分析面板可逐核查看次数、保留效率和对应重叠对象。数值对照与验证边界见完整仓库中的 docs/reviews/2026-10-08/core-overlap/README.md。
 
@@ -32,7 +32,7 @@
 
 统一分享在打开窗口时捕获母阵与依赖图，图录母阵来自收录根稿，引用子阵来自当时阵图库。图片、SVG 和代码使用同一份内容，分享不写游戏状态。五项边界研究保留定义但全部停用，普通购买和作弊码均无法解锁；源码已移除无穷入口及后续玩法。分享验收见完整仓库中的 docs/reviews/2026-10-07-design-share/README.md，研究停用与旧档兼容回归见 tests/boundary-disabled.test.ts。
 
-导出源码时使用 `git -c core.autocrlf=false archive` 从当前已提交版本生成，包名记录版本号与短提交号，并另附 SHA-256 校验文件。逐文件核验归档内容与该提交的 Git blob 一致，避免 Windows 换行转换改变交付内容。不包含 .git、node_modules 和 dist。
+通过 `pnpm source:package` 导出默认部署包，`--mode sync` 导出源码同步包，`--mode full` 导出完整开发包。脚本使用 `git -c core.autocrlf=false archive` 从已提交 HEAD 生成，包名记录版本号与短提交号，拒绝在存在未提交修改时打包，并附 SHA-256 校验文件及包含 Git blob 的文件清单。可逐文件核验归档内容与该提交一致，避免 Windows 换行转换改变交付内容。具体命令及部署端已有审查资料的处理见 [docs/deployment.md](docs/deployment.md)。
 
 分享构建脚本 scripts/manus-game-sharing/build.mjs 使用 https://sigilwright.manus.game 生成分享元数据；pnpm build 只生成本地产物，不执行部署。
 
@@ -40,9 +40,9 @@
 
 部署服务器已有资源与依赖时，使用 `sigilwright-0.1.1.5-source-sync-<提交号>.zip`。同步包根目录直接对应项目根目录，包含 `src` 中的源码、`scripts`、根目录构建配置及 `docs/releases` 公告，不包含历史审计数据、测试、开发工具、未变化的字体、音频、图片、依赖或构建产物。包内文件均来自注明的 Git 提交，并附 SHA-256 校验文件。
 
-本次需要同步两份已更新的运行资源：`src/ui/styles/fonts/NotoSansSC.subset.woff2` 和 `src/ui/styles/fonts/NotoSerifSC.subset.woff2`。它们修复中文缺字并覆盖新公告；保留服务器中的旧字体会漏掉这项修复，因此两份文件随同步包提供。其余资源继续复用。`src/content/testing` 中被游戏控制台引用的源码属于游戏功能，仍随源码提供；`tests`、截图、验证夹具和历史审计产物均不打包。
+同步包现在包含全部 `src` 资源与字体，含已更新的 `src/ui/styles/fonts/NotoSansSC.subset.woff2` 和 `src/ui/styles/fonts/NotoSerifSC.subset.woff2`。它们修复中文缺字并覆盖新公告；保留服务器中的旧字体会漏掉这项修复，因此应覆盖包内所有字体。`public` 与 `assets` 继续复用。`src/content/testing` 中被游戏控制台引用的源码属于游戏功能，仍随源码提供；`tests`、截图、验证夹具和历史审计产物均不打包。
 
-将文件覆盖到原项目根目录，更新包内的两份中文字体，保留服务器已有的 `public`、`assets`、其余字体、`node_modules` 和其他未包含的文件；不要删除原项目后把同步包当作独立项目使用。依赖配置有变化时由服务器按锁文件安装，然后重新构建。本包不包含完整运行资源，不能独立部署到空目录。
+将文件覆盖到原项目根目录，更新包内所有字体，保留服务器已有的 `public` 和 `assets`；不要删除原项目后把同步包当作独立项目使用。同步后按锁文件安装依赖再重新构建。本包不包含完整运行资源，不能独立部署到空目录。ZIP 覆盖不会移除部署仓库已有的历史审查资料，缩小检查点须按 docs/deployment.md 将这些部署端副本另行备份并移出当前跟踪树。
 
 ### 撤下功能的旧文件清理
 
@@ -66,7 +66,7 @@ src/ui/studio/savePreview.ts
 tests/save-background.test.ts
 ```
 
-后两项为本版工坊解算协调替代的旧文件。依赖锁文件已包含 Terser；同步后应按锁文件安装依赖再构建。
+后两项为本版工坊解算协调替代的旧文件。构建现使用 Vite 原生 Oxc，已移除 Terser 依赖；同步后应按冻结锁文件安装依赖再构建。
 
 ## 开发与构建
 

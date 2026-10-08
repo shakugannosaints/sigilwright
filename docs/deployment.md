@@ -1,0 +1,40 @@
+# 本地构建与部署源码
+
+部署使用已提交的游戏源码与完整运行资源，输出目录为 `dist`。源码同步与本地构建不会发布、push 或改变玩家存档。
+
+## 构建
+
+使用 Node.js 20.19+ 或 22.12+、pnpm 10.18.0：
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+`pnpm build` 依次执行 TypeScript 检查、Vite 生产构建、现有包体预算检查及分享元数据生成。使用 Vite 8 原生 Oxc 压缩，依赖库单独输出为 vendor chunk；Worker 继续使用原来的 ASCII 字面量配置。浏览器目标和包体上限不变，不需要 Terser。不要通过跳过类型检查或提高预算处理超时。
+
+## 源码包
+
+在工作区修改全部提交后执行：
+
+```powershell
+pnpm source:package
+```
+
+默认生成 `sigilwright-<版本>-source-deploy-<提交号>.zip`，可以解压到空目录、按锁文件安装并直接构建。包含全部 `src`、`public`、`assets`、`scripts`、构建配置及公告，含全部字体、音乐、分享图片和游戏内控制台使用的 `src/content/testing`；不包含 `.git`、`node_modules`、`dist`、测试、开发工具或历史审查数据。默认输出目录在 Windows 为 `F:/temp/codex/sigilwright-packages`，其他系统为临时目录下的 `sigilwright-packages`。
+
+每个包附 SHA-256 校验和文件清单，记录完整提交 SHA、Git blob、原始字节数及是否能独立构建。脚本从 Git 提交导出，拒绝在有未提交或未跟踪修改时打包，避免遗漏刚完成的修复。可指定输出目录或其他用途：
+
+```powershell
+pnpm source:package -- --out "F:/temp/codex/my-release"
+pnpm source:package -- --mode sync
+pnpm source:package -- --mode full
+```
+
+`sync` 包复用部署端已有的 `public` 和 `assets`，仍带上所有 `src` 资源及字体，不能独立部署到空目录。`full` 包保留全部测试、工具和审查输入，供本地开发、复现与备份使用，不作为生产同步的默认选择。部分回归测试确实读取 `docs/reviews` 中的存档，不能直接删掉本地资料或把轻量部署包当作完整测试仓库。
+
+## 向已有部署同步
+
+推荐使用默认的完整部署包，按附带的文件清单更新部署仓库。ZIP 覆盖不能自动删除旧文件；部署仓库已有的 `docs/reviews`、`docs/audits`、`docs/designs`、测试或开发工具，应先保留到独立开发备份，再从部署仓库当前跟踪树移除。它们不参与游戏生产构建，只有实际从部署端移除后才能减小后续检查点与浅克隆的内容。保留本地完整开发仓库；这项同步不需要改写 Git 历史或清理整个工作目录。
+
+先前撤下的旧运行源码仍按 [SOURCE_PACKAGE.md](../SOURCE_PACKAGE.md) 中的精确文件清单处理，不能只依赖覆盖。以平台 Dashboard 确认最终部署状态；本机通过构建与浏览器检查不能保证平台的克隆、安装和上传阶段必然在时限内完成。
