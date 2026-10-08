@@ -6,6 +6,8 @@
 
 使用 Node.js 20.19+ 或 22.12+、pnpm 10.18.0：
 
+Windows 上应在 NTFS 目录安装依赖及构建。本机 F 盘是 exFAT，可保存交付 ZIP，但不支持 pnpm 隔离依赖布局所需的链接；独立构建验证使用 D 盘临时目录。
+
 ```powershell
 pnpm install --frozen-lockfile
 pnpm build
