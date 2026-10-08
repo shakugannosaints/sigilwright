@@ -27,11 +27,10 @@ const setup = (cycles = true) => {
   return { g, leaf, left, right }
 }
 
-it('shares the saved-design engine across library rows without inserting full Game analyses', () => {
+it('shares the saved-design engine across library rows without changing saved state', () => {
   const { g, left, right } = setup(), cache = new LibrarySummaries()
   const expected = [left, right].map(id => packEconomy(g.economicForDoc(g.state.designs[id].doc, id)))
   const evaluate = vi.spyOn(EconomicSigils.prototype, 'evaluate')
-  const overlay = vi.spyOn(g, 'economicForDoc')
   const before = serialize(g.state)
   for (const [index, id] of [left, right].entries()) {
     const summary = computeSummary(g, { id, key: cache.key(g, id) })
@@ -39,7 +38,6 @@ it('shares the saved-design engine across library rows without inserting full Ga
   }
   expect(evaluate).toHaveBeenCalledTimes(2)
   expect(evaluate.mock.contexts[0]).toBe(evaluate.mock.contexts[1])
-  expect(overlay).not.toHaveBeenCalled()
   expect(serialize(g.state)).toBe(before)
 })
 
@@ -92,13 +90,18 @@ it.each([false, true])('preserves root-specific cycle semantics with cycles enab
 
 it('keeps unchanged saved clones cacheable, true drafts isolated and detached roots unchanged', () => {
   const { g, left } = setup(), saved = g.state.designs[left].doc
-  const expected = packEconomy(g.economicForDoc(saved, left)), overlay = vi.spyOn(g, 'economicForDoc')
+  const expected = packEconomy(g.economicForDoc(saved, left)), evaluate = vi.spyOn(EconomicSigils.prototype, 'evaluate')
   expect(economicPreview(g, structuredClone(saved), left)).toEqual(expected)
-  expect(overlay).not.toHaveBeenCalled()
+  expect(evaluate).toHaveBeenCalledExactlyOnceWith(left, undefined)
+  const cached = evaluate.mock.results[0].value, engine = evaluate.mock.contexts[0]
   const draft = structuredClone(saved); draft.shapes[0].p.R = .7
   const before = serialize(g.state)
   const preview = economicPreview(g, draft, left)
-  expect(overlay).toHaveBeenCalledOnce()
+  expect(evaluate).toHaveBeenLastCalledWith(left, draft)
+  expect(evaluate.mock.contexts[1]).toBe(engine)
+  expect(evaluate.mock.results[1].value).not.toBe(cached)
+  expect(savedEconomicPreview(g, left)).toEqual(expected)
+  expect(evaluate.mock.results[2].value).toBe(cached)
   expect(preview).toEqual(packEconomy(g.economicForDoc(draft, left)))
   expect(economicPreview(g, draft)).toEqual(packEconomy(g.economicForDoc(draft)))
   expect(serialize(g.state)).toBe(before)

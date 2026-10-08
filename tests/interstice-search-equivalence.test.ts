@@ -2,13 +2,14 @@ import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import '../src/content'
 import { defaultContext } from '../src/core/sigil/analyze'
-import { buildFeatures, junctionsUncached } from '../src/core/sigil/features'
+import { buildFeatures } from '../src/core/sigil/features'
 import { R } from '../src/core/registry'
 import { importDesign } from '../src/core/save/save'
 import type { Features, FeatureShape } from '../src/core/sigil/types'
 import { emptyDoc } from '../src/core/sigil/types'
 import { findIntersticesUncached } from '../src/content/rules/chapter2'
 import { referenceInterstices } from './fixtures/interstice-reference'
+import { referenceJunctions } from './fixtures/junction-reference'
 import { expectProvenInterstices, polygonIdentity } from './fixtures/proven-interstices'
 
 // Stroke order/direction is presentation. Compare complete geometry, stable
@@ -22,7 +23,7 @@ it('proves complete straight boundaries independently of the dense player global
   const { doc } = importDesign(readFileSync(new URL('./fixtures/complex-player-code.txt', import.meta.url), 'utf8'))
   const ctx = defaultContext({ precision: .08, wardTier: 6 })
   const f = buildFeatures(doc, ctx); f.ctx = ctx
-  const old = referenceInterstices({ ...f, points: junctionsUncached(f.active, f.tol) }, [3, 4, 6])
+  const old = referenceInterstices({ ...f, points: referenceJunctions(f.active, f.tol) }, [3, 4, 6])
   const current = findIntersticesUncached(f, [3, 4, 6])
   expectProvenInterstices(f, current)
   expect(findIntersticesUncached({ ...f, points: [] }, [3, 4, 6])).toEqual(current)

@@ -1,7 +1,7 @@
 import { R } from '../registry'
 import { contour, covered as curveCovered, sameContour, INK_EPS } from '../geometry/contour'
 import { EPS, dist, len, type V2 } from '../math/vec'
-import { PointClusters, distToCurve, intersect } from '../geometry/intersect'
+import { PointClusters, distToCurve, incidenceTolerance, intersect } from '../geometry/intersect'
 import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, Junction, ShapeDef, SigilDoc } from './types'
 import { sameSubGeometry, symmetryGeometry } from './symmetry-geometry'
 import { boundaryIndex, boundaryMembership } from '../geometry/entities'
@@ -168,11 +168,12 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   bodies.sort((a, b) => JSON.stringify(contour(a.geom.curves).bounds).localeCompare(JSON.stringify(contour(b.geom.curves).bounds)))
   points = cachePoints ? cachedJunctions(bodies, tol) : junctionsUncached(bodies, tol)
   const strokes = new Map(settled.strokes.map(s => [s.id, s]))
+  const contactTol = incidenceTolerance(tol)
   for (const j of points) {
     j.geometryIds = boundaryMembership(settled, j, tol)
     j.ids = [...new Set(j.ids.flatMap(id => {
       const stroke = strokes.get(id)
-      return stroke ? stroke.fragments.filter(c => distToCurve(j.p, { t: 'seg', a: c.a, b: c.b }) <= tol).map(c => c.id) : [id]
+      return stroke ? stroke.fragments.filter(c => distToCurve(j.p, { t: 'seg', a: c.a, b: c.b }) <= contactTol).map(c => c.id) : [id]
     }))]
   }
   f.points = points.filter(j => j.geometryIds!.length >= 2)
@@ -180,16 +181,17 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
 }
 
 export function junctionsUncached(active: ContactBody[], tol: number): Junction[] {
+  tol = incidenceTolerance(tol)
   // Junction points: intersections between curves of different shapes (the ward included).
   const bodies: { id: string; curves: Curve[] }[] = [{ id: WARD.id, curves: [WARD_CURVE] }, ...active.map(a => ({ id: a.id, curves: a.geom.curves }))]
-  const clusters = new PointClusters<string>(tol === EPS ? EPS * 2 : tol)
+  const clusters = new PointClusters<string>(tol)
   // Bounding boxes (x0, y0, x1, y1) prune pairs of sampled curves that cannot meet.
   type Box = [number, number, number, number]
   const box = (c: Curve): Box =>
     c.t === 'circle' ? [c.c.x - c.r, c.c.y - c.r, c.c.x + c.r, c.c.y + c.r]
       : c.t === 'seg' ? [Math.min(c.a.x, c.b.x), Math.min(c.a.y, c.b.y), Math.max(c.a.x, c.b.x), Math.max(c.a.y, c.b.y)]
         : [-Infinity, -Infinity, Infinity, Infinity]
-  const pad = Math.max(tol, EPS) * 2
+  const pad = tol * 2
   const meets = (p: Box, q: Box) => p[0] <= q[2] + pad && q[0] <= p[2] + pad && p[1] <= q[3] + pad && q[1] <= p[3] + pad
   const boxes = bodies.map(b => b.curves.map(box))
   const hull = boxes.map(bs => bs.reduce<Box>((u, v) => [Math.min(u[0], v[0]), Math.min(u[1], v[1]), Math.max(u[2], v[2]), Math.max(u[3], v[3])], [Infinity, Infinity, -Infinity, -Infinity]))
@@ -213,8 +215,11 @@ export function junctionsUncached(active: ContactBody[], tol: number): Junction[
       }
     }
   }
+  const curves = new Map(bodies.map(b => [b.id, b.curves]))
   return clusters.values()
-    .map(c => ({ p: c.p, ids: [...new Set(c.tags)] }))
+    // Recheck every owner at the final position. A centroid may move while
+    // collecting several intersections; old tags cannot grant new membership.
+    .map(c => ({ p: c.p, ids: [...new Set(c.tags)].filter(id => curves.get(id)!.some(curve => distToCurve(c.p, curve) <= tol)) }))
     .filter(c => c.ids.length >= 2)
 
 }

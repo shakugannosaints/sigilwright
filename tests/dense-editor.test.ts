@@ -9,6 +9,9 @@ import { findResonance, resonanceSteps } from '../src/core/sigil/resonance'
 import { modValue } from '../src/core/stats/stats'
 import { boundaryIndex, coreBoundary } from '../src/core/geometry/entities'
 import { covered } from '../src/core/geometry/contour'
+import { distToCurve } from '../src/core/geometry/intersect'
+import { concurrences } from '../src/content/rules/chapter6'
+import type { Curve, Junction } from '../src/core/sigil/types'
 
 describe('dense editor diagnostics', () => {
   it('merges repeated ink before scoring and shares each junction once in its highlight overlay', () => {
@@ -45,21 +48,35 @@ describe('dense editor diagnostics', () => {
     expect(b.junctions).toBe(a.junctions)
     const line = a.lines.find(l => l.rule === 'st.concur')!
     const index = boundaryIndex(a.features)
-    const triangles = new Set(index.polygons.filter(s => s.polygon!.axes.length > 0).map(s => s.id))
-    const participating = new Set(a.features.points.flatMap(j => {
-      const members = (j.geometryIds ?? j.ids).filter(id => triangles.has(id))
-      return members.length >= 3 ? members : []
-    }))
+    const proved = concurrences(a.features)
+    const participating = new Set(proved.per.keys())
     expect(line.count).toBe(a.cores.filter(c => participating.has(coreBoundary(a.features, c.core, index)?.id ?? '')).length)
     // A derived core can use its own complete triangle, but cannot inherit a
     // contributor's unrelated concurrence merely through its source IDs.
     for (const c of a.cores.filter(c => c.muls.some(m => m.rule === 'st.concur')))
       expect(participating.has(coreBoundary(a.features, c.core, index)?.id ?? '')).toBe(true)
-    expect(line.points.length).toBe(a.features.points.filter(j => (j.geometryIds ?? j.ids).filter(id => triangles.has(id)).length >= 3).length)
-    expect(line.points.length).toBeGreaterThan(5000)
+    expect(line.points).toEqual(proved.points)
+    // Outline membership alone is insufficient. Independently check that every
+    // highlighted point lies on three nonparallel edges of different triangles.
+    const junctions = new Map(a.features.points.map(j => [j.p, j]))
+    const triangles = new Map(index.polygons.filter(s => s.polygon!.axes.length > 0).map(s => [s.id, s]))
+    const witness = (j: Junction) => {
+      const edges = (j.geometryIds ?? j.ids).flatMap(id => (triangles.get(id)?.geom.curves ?? [])
+        .filter((c): c is Extract<Curve, { t: 'seg' }> => c.t === 'seg' && distToCurve(j.p, c) <= 1e-6)
+        .map(c => ({ id, c })))
+      const distinct = (a: typeof edges[number], b: typeof edges[number]) => {
+        const ax = a.c.b.x - a.c.a.x, ay = a.c.b.y - a.c.a.y
+        const bx = b.c.b.x - b.c.a.x, by = b.c.b.y - b.c.a.y
+        return a.id !== b.id && Math.abs(ax * by - ay * bx) > 1e-9 * Math.hypot(ax, ay) * Math.hypot(bx, by)
+      }
+      return edges.some((a, i) => edges.slice(i + 1).some((b, k) => distinct(a, b) &&
+        edges.slice(i + k + 2).some(c => distinct(a, c) && distinct(b, c))))
+    }
+    expect(line.points.every(p => witness(junctions.get(p)!))).toBe(true)
+    expect(line.points.length).toBeGreaterThan(3000)
     expect(new Set(line.points).size).toBe(line.points.length)
     expect(a.named.some(n => n.id === 'named.gauss')).toBe(false)
-  }, 15000)
+  }, 30000)
 
   it('recognizes hidden names normally but excludes them from every diagnostic pass', () => {
     const def = R.named.must('named.gauss'), doc = def.sample!(), ctx = defaultContext({ wardTier: 6 })

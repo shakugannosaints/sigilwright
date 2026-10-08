@@ -1,7 +1,13 @@
 import type { Curve } from '../sigil/types'
 import { add, closestOnCircle, closestOnRay, closestOnSegment, cross, dist, dot, len, scale, sub, type V2 } from '../math/vec'
+import { INK_EPS } from './contour'
 
 const T_EPS = 1e-9
+
+/** Shared incidence absorbs drawing roundoff only. A relation/hint tolerance
+ * cannot join separate crossings or make nearby parallel ink meet. The generic
+ * intersection API below still accepts explicit tolerances for other callers. */
+export const incidenceTolerance = (tol: number): number => Math.min(tol, INK_EPS)
 
 /** Whether a point parameter lies on the bounded part of a line curve. */
 function onPiece(c: Curve, t: number, tol: number): boolean {

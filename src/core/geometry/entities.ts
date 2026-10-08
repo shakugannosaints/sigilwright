@@ -2,7 +2,7 @@ import { R } from '../registry'
 import { closedStraightPaths, spanSources, straightSpans, type StraightSpan } from './straight'
 import { INK_EPS, contour, ContourIndex, sameContour } from './contour'
 import { polygonFacts, type PolygonFacts } from './facts'
-import { distToCurve } from './intersect'
+import { distToCurve, incidenceTolerance } from './intersect'
 import { circularPaths, type CircularPath } from './circular'
 import { cross, dist, dot, len, modAngle, sub, TAU, type V2 } from '../math/vec'
 import type { Core, Curve, Features, ShapeGeom } from '../sigil/types'
@@ -13,6 +13,8 @@ export interface BoundaryEntity {
   sourceIds: string[]
   directIds: string[]
   geom: ShapeGeom
+  /** Actual owned ink can differ from reconstructed analytic shape facts. */
+  contactCurves: readonly Curve[]
   polygon?: PolygonFacts
 }
 export interface BoundaryIndex {
@@ -78,16 +80,16 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
     const inkIndex = new ContourIndex()
     const sourceNames = new Set(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id]))
     let synthetic = 0
-    const add = (g: ShapeGeom, sourceIds: string[], directIds: string[]) => {
+    const add = (g: ShapeGeom, sourceIds: string[], directIds: string[], contactCurves: readonly Curve[] = g.curves) => {
       const polygon = polygonFacts(g, f.tol), star = polygon ? undefined : starGeometry(g, f.tol)
       if (!polygon && !star && g.family !== 'circle') return
       const geometry = star ?? g, ink = contour(geometry.curves)
       const old = outlines[inkIndex.find(ink)]
-      if (old) { old.sourceIds = [...new Set([...old.sourceIds, ...sourceIds])]; old.directIds = [...new Set([...old.directIds, ...directIds])]; return }
+      if (old) { old.sourceIds = [...new Set([...old.sourceIds, ...sourceIds])]; old.directIds = [...new Set([...old.directIds, ...directIds])]; old.contactCurves = [...new Set([...old.contactCurves, ...contactCurves])]; return }
       while (sourceNames.has(`boundary:${synthetic}`)) synthetic++
       const id = directIds[0] ?? `boundary:${synthetic++}`
       inkIndex.add(ink)
-      outlines.push({ id, sourceIds, directIds, geom: geometry, polygon })
+      outlines.push({ id, sourceIds, directIds, geom: geometry, contactCurves, polygon })
     }
     for (const s of sources) {
       if (R.primitives.get(s.prim)?.nested) continue
@@ -111,7 +113,7 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       const direct = sources.filter(s => !R.primitives.get(s.prim)?.nested && s.geom.curves.some(c => c.t === 'circle'
         && dist(c.c, p.c) + Math.abs(c.r - p.r) <= INK_EPS)).map(s => s.id)
       add({ family: 'circle', curves: [{ t: 'circle', c: p.c, r: p.r }], vertices: [], anchorPoints: [], snaps: [],
-        center: p.c, radius: p.r, size: p.r, extent: len(p.c) + p.r }, p.sourceIds, direct)
+        center: p.c, radius: p.r, size: p.r, extent: len(p.c) + p.r }, p.sourceIds, direct, p.curves)
     }
     const owners = new Map<string, string[]>()
     for (const e of outlines) for (const id of e.sourceIds) owners.set(id, [...(owners.get(id) ?? []), e.id])
@@ -128,7 +130,7 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
     })
     const index: BoundaryIndex = { outlines, polygons: outlines.filter(e => e.polygon), stars: outlines.filter(e => e.geom.star),
       byId: new Map(outlines.map(e => [e.id, e])), owners, polygonBuckets, strokes, strokeIds: new Map(strokes.map(s => [s.id, s.sourceIds])), circular }
-    const bytes = key.length * 2 + outlines.reduce((n, e) => n + 200 + e.geom.curves.length * 64 + e.sourceIds.length * 40, 0)
+    const bytes = key.length * 2 + outlines.reduce((n, e) => n + 200 + (e.geom.curves.length + e.contactCurves.length) * 64 + e.sourceIds.length * 40, 0)
       + strokes.reduce((n, s) => n + 160 + s.fragments.length * 96 + s.sourceIds.length * 40, 0)
       + circular.reduce((n, s) => n + 200 + s.path.length * 32 + s.curves.length * 64 + s.sourceIds.length * 40, 0)
     entry = { index, bytes }
@@ -158,11 +160,15 @@ export function boundaryHighlights(f: Features, ids: string[]): string[] {
 }
 /** Provenance is not membership: a source's other edges may lie elsewhere. */
 export function boundaryMembership(index: BoundaryIndex, p: { p: V2; ids: string[] }, tol: number): string[] {
+  tol = incidenceTolerance(tol)
   return [...new Set(p.ids.flatMap(id => {
     const sources = index.strokeIds.get(id) ?? [id]
-    const owners = [...new Set(sources.flatMap(source => index.owners.get(source) ?? []))]
-      .filter(owner => index.byId.get(owner)!.geom.curves.some(c => distToCurve(p.p, c) <= tol))
-    return owners?.length ? owners : [id]
+    const candidates = [...new Set(sources.flatMap(source => index.owners.get(source) ?? []))]
+    const owners = candidates
+      .filter(owner => index.byId.get(owner)!.contactCurves.some(c => distToCurve(p.p, c) <= tol))
+    // Keep a proved raw contact outside its reconstructed outlines. Its identity
+    // cannot masquerade as an outline that just rejected actual membership.
+    return owners.length ? owners : candidates.includes(id) ? [] : [id]
   }))]
 }
 export function coreBoundary(f: Features, core: Core, index = boundaryIndex(f)): BoundaryEntity | undefined {

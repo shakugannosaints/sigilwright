@@ -1,0 +1,161 @@
+{
+  "revision": "6a7a07185a042dcfdbe00a436f93c00b7b1f72a1",
+  "sourceHashes": {
+    "src/core/sigil/features.ts": "bc127d1cd3cd3bd81e429b37f4dc4228da510981317a17aeee2aec8d30ebaa3c",
+    "src/core/geometry/entities.ts": "a71c8487d5123f1917b1d741b9f12e44f7585df7ffeb2661de0cbd874301f4dc",
+    "src/core/geometry/intersect.ts": "149bb65a2baed80b6d0b405f4efba1f06a73ccf6010e3764ed0350e91d7c4610",
+    "src/core/geometry/straight.ts": "912094b86a20ca989596d089f800d1dace3867afc67d1c74f64660138b374c5f",
+    "src/core/economy/game.ts": "1ca73501dd4be571551bb19f68dd8d3b4deac49d9a8b33abf56e08ac6df8cdd2"
+  },
+  "inputHash": "ccbb6de2917e367259f7bac072732b2854245af66e68492140e4af1324d31bc1",
+  "context": {
+    "wardTier": 6,
+    "precision": 0.0001,
+    "capacity": 10000,
+    "symCap": 120,
+    "junctionCap": 1000,
+    "recursiveEdges": 9
+  },
+  "boundary": "Geometry and ten finite self-reference layers under this explicit context; not the missing player save or its workshop multipliers.",
+  "root": {
+    "shapes": 198,
+    "active": 194,
+    "crossings": 2496,
+    "concurrence": 0,
+    "load": 251.362,
+    "total": 121.90944194337979,
+    "named": [
+      "named.reuleaux",
+      "named.c.rings",
+      "named.c.deltoid"
+    ],
+    "bonuses": [
+      {
+        "rule": "st.circum",
+        "count": 6,
+        "points": 0
+      },
+      {
+        "rule": "st.incircle",
+        "count": 6,
+        "points": 0
+      },
+      {
+        "rule": "st.echo",
+        "count": 5,
+        "points": 0
+      },
+      {
+        "rule": "st.harmony",
+        "count": 4,
+        "points": 0
+      },
+      {
+        "rule": "st.stream",
+        "count": 7,
+        "points": 0
+      },
+      {
+        "rule": "st.width",
+        "count": 2,
+        "points": 0
+      },
+      {
+        "rule": "gl.junction",
+        "count": 3,
+        "value": 3,
+        "points": 3
+      },
+      {
+        "rule": "gl.lead",
+        "count": 101,
+        "points": 0
+      },
+      {
+        "rule": "gl.concord",
+        "count": 6,
+        "value": 6,
+        "points": 0
+      }
+    ]
+  },
+  "officialYantra": {
+    "concurrence": 21,
+    "accepted": true
+  },
+  "recursive": {
+    "total": "29930000570.13302",
+    "nodes": [
+      {
+        "remaining": 9,
+        "load": 335.15,
+        "total": "29930000570.13302",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 8,
+        "load": 335.149,
+        "total": "3767863832.7158065",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 7,
+        "load": 335.145,
+        "total": "474333339.1107518",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 6,
+        "load": 335.129,
+        "total": "59713416.388903484",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 5,
+        "load": 335.068,
+        "total": "7517245.546804664",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 4,
+        "load": 334.823,
+        "total": "946311.297691691",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 3,
+        "load": 333.841,
+        "total": "119101.63442380015",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 2,
+        "load": 329.913,
+        "total": "14964.87075185359",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 1,
+        "load": 314.203,
+        "total": "1855.176765415135",
+        "concurrence": 0,
+        "bindu": 0
+      },
+      {
+        "remaining": 0,
+        "load": 251.362,
+        "total": "204.80786246487796",
+        "concurrence": 0,
+        "bindu": 0
+      }
+    ]
+  }
+}

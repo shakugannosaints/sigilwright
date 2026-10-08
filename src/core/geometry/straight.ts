@@ -2,7 +2,7 @@ import { R } from '../registry'
 import { cross, dist, dot, len, sub, type V2 } from '../math/vec'
 import type { Curve, FeatureShape } from '../sigil/types'
 import { INK_EPS } from './contour'
-import { distToCurve } from './intersect'
+import { distToCurve, incidenceTolerance } from './intersect'
 
 export interface StraightSpan {
   a: V2
@@ -19,6 +19,7 @@ export interface StraightContact {
 /** Independent supporting lines at a point, with the outlines using each line.
  * Splits, reversed edges and shared ink cannot supply additional lines. */
 export function straightContacts(p: V2, outlines: readonly { id: string; geom: { curves: readonly Curve[] } }[], tol: number): StraightContact[] {
+  tol = incidenceTolerance(tol)
   const contacts: StraightContact[] = []
   for (const outline of outlines) for (const edge of outline.geom.curves) {
     if (edge.t !== 'seg' || dist(edge.a, edge.b) <= INK_EPS || distToCurve(p, edge) > tol) continue
