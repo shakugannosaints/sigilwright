@@ -283,7 +283,7 @@ describe('background preview contract', () => {
   })
 })
 
-it('keeps six-ring detection identical to its original exhaustive search', () => {
+it('retains six-ring acceptance while highlighting one witness per angular slot', () => {
   type Pt = { id: string; c: V2; r: number; did: number }
   const oldRing = (items: Pt[], tol: number) => {
     const at = Math.max(0.01, tol * 1.5)
@@ -316,6 +316,62 @@ it('keeps six-ring detection identical to its original exhaustive search', () =>
     const items = f.active.map(s => { const p = f.src.get(s.id)!.p; return { id: s.id, c: { x: p.cx, y: p.cy }, r: p.r, did: p.did } })
     let expected: string[] | null = null
     for (const a of items) { expected = oldRing(items.filter(b => b.did === a.did), f.tol); if (expected) break }
-    expect(R.named.must('named.c.six').detect(f)).toEqual(expected)
+    const hit = R.named.must('named.c.six').detect(f)
+    // The old search returned every member in the radial band, including
+    // duplicate directions. It remains an acceptance oracle for these clean
+    // six-slot rings, but no longer defines the selected highlight evidence.
+    expect(Boolean(hit)).toBe(Boolean(expected))
+    if (!hit) continue
+    expect(hit).toHaveLength(6)
+    expect(new Set(hit).size).toBe(6)
+    const selected = hit.map(id => items.find(b => b.id === id)!)
+    expect(selected.every(Boolean)).toBe(true)
+    expect(new Set(selected.map(b => b.did)).size).toBe(1)
+    const radii = selected.map(b => b.r), distances = selected.map(b => dist(b.c, { x: 0, y: 0 }))
+    expect(Math.max(...radii) - Math.min(...radii)).toBeLessThanOrEqual(2 * f.tol)
+    expect(Math.max(...distances) - Math.min(...distances)).toBeLessThanOrEqual(2 * f.tol)
+    // These fixtures have exact sixfold directions about the origin. Check
+    // every slot separately instead of sharing the production matcher.
+    for (let i = 0; i < 6; i++) expect(selected.filter(b =>
+      angleNear(angleOf(b.c), i * TAU / 6, TAU, Math.max(.01, f.tol * 1.5)),
+    )).toHaveLength(1)
   }
+})
+
+describe('six-sibling spatial evidence', () => {
+  const ring = (angles: number[], did: (i: number) => number = () => 1) => doc(angles.map((a, i) =>
+    shape(i + 1, 'sub', { cx: .12 + .5 * Math.cos(a), cy: -.07 + .5 * Math.sin(a), r: .1, did: did(i), rot: i * .017 }),
+  ))
+  const detect = (d: SigilDoc) => R.named.must('named.c.six').detect(buildFeatures(d, defaultContext({ precision: .01 }), .001))
+  const six = Array.from({ length: 6 }, (_, i) => i * TAU / 6)
+
+  it.each([6, 7, 8, 12])('accepts a complete translated %s-slot ring with extra members in either draw order', k => {
+    const d = ring([.137, ...Array.from({ length: k }, (_, i) => i * TAU / k)])
+    for (const shapes of [d.shapes, [...d.shapes].reverse()]) {
+      const hit = detect({ ...d, shapes })!
+      // Twelve positions contain a valid six-slot subset; recognition chooses
+      // the smallest complete order that satisfies this figure's minimum.
+      const order = k === 12 ? 6 : k
+      expect(hit).toHaveLength(order)
+      expect(new Set(hit).size).toBe(order)
+      expect(hit).not.toContain(d.shapes[0].id)
+      const angles = hit.map(id => {
+        const p = d.shapes.find(s => s.id === id)!.p
+        return angleOf({ x: p.cx - .12, y: p.cy + .07 })
+      })
+      for (let i = 0; i < order; i++) expect(angles.filter(a =>
+        angleNear(a, angles[0] + i * TAU / order, TAU, .01),
+      )).toHaveLength(1)
+    }
+  })
+
+  it('cannot substitute multiple references at one position for a missing angular slot', () => {
+    const d = ring([...six.slice(0, 5), six[0], six[0]])
+    expect(detect(d)).toBeNull()
+    expect(detect({ ...d, shapes: [...d.shapes].reverse() })).toBeNull()
+  })
+
+  it('cannot assemble one ring from different referenced designs', () => {
+    expect(detect(ring(six, i => i < 3 ? 1 : 2))).toBeNull()
+  })
 })
