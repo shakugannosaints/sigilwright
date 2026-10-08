@@ -110,9 +110,9 @@ export function setDesignLookup(fn: (id: string) => SigilDoc | undefined, versio
 }
 
 /** Shared nested geometry; cycles and depth retain the original drawing rules. */
-export function NestedContents({ shapes, stack = [], opacity = A.nestedOpacity, width = 1 }: { shapes: ShapeDef[]; stack?: string[]; opacity?: number; width?: number }) {
+export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1 }: { shapes: ShapeDef[]; opacity?: number; width?: number }) {
   const prefix = `nest${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  const plan = buildNestedDrawing(shapes, designLookup, stack)
+  const plan = buildNestedDrawing(shapes, designLookup)
   const ids = new Map(plan.definitions.map((d, i) => [d.key, `${prefix}-${i}`]))
   const use = (n: NestedUse) => <use key={n.id} href={`#${ids.get(n.ref)}`}
     transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)} ${f(n.r * (n.w ?? 1))})`} />
@@ -146,7 +146,7 @@ export const LegacyNestedBitmapContents = memo(function LegacyNestedBitmapConten
   shapes: ShapeDef[]; selfId?: string; ppu: number
 }) {
   const version = designVersion()
-  const plan = useMemo(() => buildNestedDrawing(shapes, designLookup, selfId ? [selfId] : []), [shapes, selfId, version])
+  const plan = useMemo(() => buildNestedDrawing(shapes, designLookup), [shapes, version])
   const css = typeof document === 'undefined' ? undefined : getComputedStyle(document.documentElement)
   const colors = new Map(SIGIL_COLOR_TOKENS.map(k => [k, css?.getPropertyValue(k).trim() ?? '']))
   // Position and rotation are live SVG transforms, not raster content. Ordinary
@@ -215,12 +215,12 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
   shapes: ShapeDef[]; selfId?: string; ppu: number; viewport?: Omit<PaintView, 'ppu' | 'dpr'>
 }) {
   const version = designVersion()
-  const plan = useMemo(() => buildNestedDrawing(shapes, designLookup, selfId ? [selfId] : []), [shapes, selfId, version])
+  const plan = useMemo(() => buildNestedDrawing(shapes, designLookup), [shapes, version])
   const packed = useMemo(() => packNestedPaint(plan), [plan])
   const [failed, setFailed] = useState(false)
   const fail = useCallback(() => setFailed(true), [])
   if (!plan.roots.length) return null
-  if (expandedPaths(packed) <= SMALL_VECTOR_PATHS) return <g data-nested-renderer="vector"><NestedContents shapes={shapes} stack={selfId ? [selfId] : []} /></g>
+  if (expandedPaths(packed) <= SMALL_VECTOR_PATHS) return <g data-nested-renderer="vector"><NestedContents shapes={shapes} /></g>
   if (!viewport || failed || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
     return <LegacyNestedBitmapContents shapes={shapes} selfId={selfId} ppu={ppu} />
   }

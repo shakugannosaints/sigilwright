@@ -225,18 +225,18 @@ describe('finite nested image composition', () => {
         ...leaf().shapes,
         ...Array.from({ length: 3 }, (_, j) => shape(j + 2, 'sub', { cx: j * 0.1, cy: 0, r: 0.3, did: 1 + Math.floor(rng() * 8), rot: rng() }, j === 2)),
       ])]))
-      const shapes = embed(['d1', 'd2', 'd3']).shapes, stack = k % 2 ? ['d8'] : []
+      const shapes = embed(['d1', 'd2', 'd3']).shapes
       const expected: unknown[] = []
       const walk = (shapes: ShapeDef[], ancestors: string[], path = '') => {
         for (const s of shapes) {
           const n = R.primitives.get(s.prim)?.nested?.(s.p), id = n ? `d${n.did}` : ''
           if (!n || !docs[id] || ancestors.includes(id) || ancestors.length > 3) continue
-          expected.push([`${path}/${s.id}`, id, ancestors.length - stack.length, n.c, n.r, n.rot])
+          expected.push([`${path}/${s.id}`, id, ancestors.length, n.c, n.r, n.rot])
           walk(docs[id].shapes.filter(s => !s.guide), [...ancestors, id], `${path}/${s.id}`)
         }
       }
-      walk(shapes, stack)
-      const plan = buildNestedDrawing(shapes, id => docs[id], stack), defs = new Map(plan.definitions.map(d => [d.key, d]))
+      walk(shapes, [])
+      const plan = buildNestedDrawing(shapes, id => docs[id]), defs = new Map(plan.definitions.map(d => [d.key, d]))
       const actual: unknown[] = []
       const expand = (uses: NestedUse[], path = '') => {
         for (const n of uses) {

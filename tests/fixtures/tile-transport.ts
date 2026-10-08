@@ -7,7 +7,7 @@ import type { PaintStats } from '../../src/ui/sigil/tile-plan'
 
 async function run() {
   const { g, id } = nestedPattern(2, true), doc = g.state.designs[id].doc
-  const plan = packNestedPaint(buildNestedDrawing(doc.shapes, key => g.state.designs[key]?.doc, [id]))
+  const plan = packNestedPaint(buildNestedDrawing(doc.shapes, key => g.state.designs[key]?.doc))
   const request = { plan, view: { width: 880, height: 620, ox: 440, oy: 310, ppu: 240, dpr: 1 }, ink: '#e8c47a', opacity: .55, stroke: 1 }
   const client = new NestedTileClient(), rows: { mode: string; totalMs: number; firstVisibleMs: number; stats: PaintStats }[] = []
   let png: Uint8ClampedArray | undefined, bitmap: Uint8ClampedArray | undefined

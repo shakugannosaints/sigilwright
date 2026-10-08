@@ -48,7 +48,7 @@ function Fixture() {
     const { g, id } = nestedPattern(2, query.has('rays'))
     const doc = g.state.designs[id].doc
     setDesignLookup(key => g.state.designs[key]?.doc)
-    const plan = buildNestedDrawing(doc.shapes, key => g.state.designs[key]?.doc, [id])
+    const plan = buildNestedDrawing(doc.shapes, key => g.state.designs[key]?.doc)
     const css = getComputedStyle(document.documentElement), colors = new Map(SIGIL_COLOR_TOKENS.map(k => [k, css.getPropertyValue(k).trim()]))
     const wrap = (children: React.ReactNode) => <svg width={size} height={size} viewBox={`${-extent} ${-extent} ${2 * extent} ${2 * extent}`}><g transform="scale(1,-1)" fill="none" strokeLinecap="round" strokeLinejoin="round">{children}</g></svg>
     // Repeated pixel comparisons must not switch GPU/CPU readback backends mid-run.
@@ -56,7 +56,7 @@ function Fixture() {
     const heap = () => (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null
     const before = heap()
     const t0 = performance.now()
-    await draw(contexts[0], svgImage(renderToStaticMarkup(wrap(<NestedContents shapes={doc.shapes} stack={[id]} />)), colors))
+    await draw(contexts[0], svgImage(renderToStaticMarkup(wrap(<NestedContents shapes={doc.shapes} />)), colors))
     const vectorMs = performance.now() - t0, t1 = performance.now()
     const layers = await nestedBitmaps(plan, colors, { ppu, opacity: .55, version: 'quality' })
     await draw(contexts[1], svgImage(renderToStaticMarkup(wrap(<BitmapContents layers={layers} />)), colors))

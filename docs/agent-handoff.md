@@ -110,7 +110,7 @@
 - 工坊主体与编辑控件使用 `useEditorState()`，以浅比较排除悬停、高亮、提示和发现覆盖层状态；需要高亮的画布与分析行直接订阅对应字段。避免恢复控件的 `useStudio()` 全状态订阅，否则悬停会联动整个工坊重新渲染。`tests/fixtures/analysis-hover.html` 可检查编辑订阅、解析请求和组件挂载计数。
 - 图元自定义名称是 `ShapeDef.name` 元数据，通过存档与 SWD1/SWDP1 分享保留；编辑比较与撤销必须包含名称，几何和经济预览的身份键则排除名称。`withoutShapeNames` 保留铭文，`geometryDoc` 额外移除外围铭文。阵核定位依照实际 `Core.edges/center/shapeIds`，由独立 SVG 覆盖层绘制，不改选择、图形参数或解算。回归入口为 `tests/fixtures/studio-inspection.html`。
 - 页面内搜索由 `kit/PageSearch.tsx` 捕获 Ctrl+F；工坊和典籍提供记忆化搜索源，研究／阵律沿用各自可见条件。其余页面通过公开的 `data-search-title/text` 提供条目；`sw:search-focus` 事件供 PanCanvas 和蓝图居中导航。搜索结果仅执行定位或详情选择，不能模拟购买、研究或放置按钮的点击。
-- 共享法阵绘图参数在 `sigil/appearance.ts`。调整参数须递增外观版本，避免复用旧缓存。工坊与缩略图各自沿用原有透明度；SVG、位图和 Worker 的墨色统一读取 `--gold`。绘图预算与维护入口见 [子阵绘图说明](design/nested-rendering.md)。
+- 共享法阵绘图参数在 `sigil/appearance.ts`。调整参数须递增外观版本，避免复用旧缓存。工坊与缩略图各自沿用原有透明度；SVG、位图和 Worker 的墨色统一读取 `--gold`。`buildNestedDrawing` 从首条引用边统一计数，不接受调用方预设祖先；编辑器 `selfId` 仅用于资源隔离，不能阻止自身子体绘制或消耗外部引用层数。循环引用仍在再次访问同一子体时截断，绘制预算独立于经济递归。绘图预算与维护入口见 [子阵绘图说明](design/nested-rendering.md)。
 - 暗色精密工坊皮肤已撤回，恢复原深蓝／金色外观；复杂子阵分块绘图及之后的功能修复保留。页面和夹具不再加载 `materials.css`，字体继续使用仓库已有子集。
 - 存档与设计分享码兼容性由核心保存模块控制。子阵 Worker 只负责绘图，不改变这些格式、节点坐标、端口或游戏规则。
 - 经济版本 3 / 存档 schema 6：章节、冕晶及律印购买实际经济成长；几何品质、固定试炼基准和真实方法贡献不读取这些乘区。`content/economy/balance.ts` 管理参数，`progression.ts` 注册持续成长、工程研究及自动重置。新档节奏必须由完整毕业模拟验收，不能从局部单元测试推断。

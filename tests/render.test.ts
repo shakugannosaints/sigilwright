@@ -7,7 +7,7 @@ import { Game } from '../src/core/economy/game'
 import { importSave, serialize } from '../src/core/save/save'
 import type { ShapeDef, SigilDoc } from '../src/core/sigil/types'
 import { buildNestedDrawing } from '../src/ui/sigil/nested'
-import { SigilThumb, setDesignLookup } from '../src/ui/sigil/render'
+import { NestedBitmapContents, SigilThumb, setDesignLookup } from '../src/ui/sigil/render'
 
 const circle = (id: string): ShapeDef => ({ id, seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: 0.8 } })
 const sub = (id: string, did: number, rot = 0): ShapeDef => ({ id, seq: 2, prim: 'sub', p: { cx: 0, cy: 0, r: 0.3, rot, did } })
@@ -16,6 +16,32 @@ const doc = (shapes: ShapeDef[]): SigilDoc => ({ shapes, nextSeq: shapes.length 
 afterEach(() => setDesignLookup(() => undefined))
 
 describe('nested drawing', () => {
+  it('shows a self-reference equally in thumbnails and named or unsaved editors', () => {
+    const self = doc([circle('body'), sub('self', 1)])
+    setDesignLookup(id => id === 'd1' ? self : undefined)
+    const thumbnail = renderToStaticMarkup(createElement(SigilThumb, { doc: self }))
+    for (const selfId of ['d1', undefined]) {
+      const editor = renderToStaticMarkup(createElement(NestedBitmapContents, { shapes: self.shapes, selfId, ppu: 100 }))
+      expect((editor.match(/<use /g) ?? []).length).toBe(1)
+      expect((editor.match(/<use /g) ?? []).length).toBe((thumbnail.match(/<use /g) ?? []).length)
+      expect(editor).toContain('scale(0.3 0.3)')
+      expect(editor).toContain('a0.8,0.8')
+    }
+  })
+
+  it('gives saved editors the same depth budget as thumbnails for external chains', () => {
+    const docs = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`d${i + 1}`, doc([
+      circle(`body${i}`), sub(`next${i}`, i + 2),
+    ])]))
+    setDesignLookup(id => docs[id])
+    const root = docs.d1
+    const thumbnail = renderToStaticMarkup(createElement(SigilThumb, { doc: root }))
+    const editor = renderToStaticMarkup(createElement(NestedBitmapContents, { shapes: root.shapes, selfId: 'd1', ppu: 100 }))
+    expect((editor.match(/<use /g) ?? []).length).toBe(4)
+    expect((editor.match(/<use /g) ?? []).length).toBe((thumbnail.match(/<use /g) ?? []).length)
+    expect((editor.match(/<path/g) ?? []).length).toBe(8)
+  })
+
   it('keeps repeated cyclic embeddings small while preserving every instance', () => {
     const docs: Record<string, SigilDoc> = {
       d1: doc([circle('a'), ...Array.from({ length: 12 }, (_, i) => sub(`a${i}`, 2, i * Math.PI / 6))]),

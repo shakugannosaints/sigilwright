@@ -22,9 +22,11 @@ export interface NestedDefinition {
 /**
  * Share equivalent documents at each drawing depth. Only ancestors reachable
  * within the remaining drawing depth affect a cycle cutoff and the cache key.
- * Instance transforms remain independent; the original cutoff / opacity stays.
+ * Instance transforms remain independent. Every surface starts at the first
+ * reference edge, so a root's identity cannot hide its self-reference or consume
+ * a drawing level. Repeated referenced documents still stop at the cycle cutoff.
  */
-export function buildNestedDrawing(shapes: ShapeDef[], lookup: (id: string) => SigilDoc | undefined, stack: string[] = []) {
+export function buildNestedDrawing(shapes: ShapeDef[], lookup: (id: string) => SigilDoc | undefined) {
   const definitions = new Map<string, NestedDefinition>()
   const docs = new Map<string, SigilDoc | undefined>()
   const edges = new Map<string, string[]>()
@@ -61,7 +63,7 @@ export function buildNestedDrawing(shapes: ShapeDef[], lookup: (id: string) => S
       const blocked = ancestors.filter(a => reaches(id, a, NEST_DRAW_DEPTH - ancestors.length)).sort()
       const key = [`depth${ancestors.length}`, ...blocked, id].join('/')
       if (!definitions.has(key)) {
-        const definition: NestedDefinition = { key, doc, depth: ancestors.length - stack.length, children: [] }
+        const definition: NestedDefinition = { key, doc, depth: ancestors.length, children: [] }
         definitions.set(key, definition)
         definition.children = visit(doc.shapes.filter(s => !s.guide), [...ancestors, id])
       }
@@ -69,6 +71,6 @@ export function buildNestedDrawing(shapes: ShapeDef[], lookup: (id: string) => S
     }
     return uses
   }
-  const roots = visit(shapes, stack)
+  const roots = visit(shapes, [])
   return { roots, definitions: [...definitions.values()] }
 }
