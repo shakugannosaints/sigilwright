@@ -1,0 +1,646 @@
+{
+  "date": "2026-10-08",
+  "baseline": "22ff195",
+  "current": "2fc53f0",
+  "browser": "Codex in-app browser; not measured on the player desktop",
+  "context": {
+    "precision": 0.096,
+    "capacity": 38,
+    "solvingEnabled": true
+  },
+  "caveats": [
+    "Limited samples with mixed cache warmth; not p95 or FPS.",
+    "rAF callbacks do not certify completed presentation.",
+    "CPU throttling is a stress comparison, not a specific device.",
+    "Whole recording elapsed time includes automation and is not deletion latency.",
+    "Production loop runs against in-memory localStorage; full App shell and physical persistence are outside coverage."
+  ],
+  "coreDeletion": [
+    {
+      "root": "s12",
+      "remainingShapes": 52,
+      "ms": 0.46
+    },
+    {
+      "root": "s20",
+      "remainingShapes": 52,
+      "ms": 0.11
+    },
+    {
+      "root": "s28",
+      "remainingShapes": 52,
+      "ms": 0.08
+    },
+    {
+      "root": "s36",
+      "remainingShapes": 52,
+      "ms": 0.15
+    },
+    {
+      "root": "s44",
+      "remainingShapes": 52,
+      "ms": 0.11
+    },
+    {
+      "root": "s52",
+      "remainingShapes": 52,
+      "ms": 0.12
+    },
+    {
+      "root": "s60",
+      "remainingShapes": 52,
+      "ms": 0.13
+    }
+  ],
+  "firstCoreAnalysis": [
+    {
+      "name": "saved",
+      "shapes": 60,
+      "active": 52,
+      "cores": 0,
+      "points": 201,
+      "lines": 4,
+      "hints": 0,
+      "ctxMs": 2.27800000000002,
+      "analyzeMs": 33.43280000000004,
+      "hintsMs": 8.8295999999998,
+      "snapMs": 0.35359999999991487,
+      "packMs": 0.5866000000000895,
+      "topRules": [
+        [
+          "ld.anchor",
+          2.0153000000000247
+        ],
+        [
+          "st.starglow",
+          0.22699999999986176
+        ],
+        [
+          "gl.junction",
+          0.16869999999994434
+        ],
+        [
+          "core.spokes",
+          0.14879999999993743
+        ],
+        [
+          "gl.rotation",
+          0.09669999999982792
+        ],
+        [
+          "gl.lead",
+          0.0884000000000924
+        ],
+        [
+          "core.tri",
+          0.08380000000011023
+        ],
+        [
+          "st.vesica",
+          0.07960000000002765
+        ]
+      ]
+    },
+    {
+      "name": "draft",
+      "shapes": 33,
+      "active": 33,
+      "cores": 0,
+      "points": 273,
+      "lines": 5,
+      "hints": 0,
+      "ctxMs": 0.05700000000001637,
+      "analyzeMs": 17.688499999999976,
+      "hintsMs": 5.443100000000186,
+      "snapMs": 0.06330000000002656,
+      "packMs": 0.4715000000001055,
+      "topRules": [
+        [
+          "ld.anchor",
+          0.5390999999999622
+        ],
+        [
+          "st.vesica",
+          0.1067000000000462
+        ],
+        [
+          "gl.junction",
+          0.09030000000007021
+        ],
+        [
+          "gl.mirror",
+          0.07940000000007785
+        ],
+        [
+          "st.starglow",
+          0.02119999999990796
+        ],
+        [
+          "core.spokes",
+          0.01939999999990505
+        ],
+        [
+          "core.tri",
+          0.01910000000020773
+        ],
+        [
+          "gl.rotation",
+          0.018999999999778083
+        ]
+      ]
+    }
+  ],
+  "baselineProductionWithoutProfiler": [
+    {
+      "rate": 6,
+      "draft": false,
+      "root": "s12",
+      "remainingShapes": 52,
+      "maxRafGapMs": 116.7,
+      "longtaskMs": [
+        108
+      ]
+    },
+    {
+      "rate": 6,
+      "draft": false,
+      "root": "s20",
+      "remainingShapes": 52,
+      "maxRafGapMs": 83.3,
+      "longtaskMs": [
+        93
+      ]
+    },
+    {
+      "rate": 6,
+      "draft": false,
+      "root": "s60",
+      "remainingShapes": 52,
+      "maxRafGapMs": 99.9,
+      "longtaskMs": [
+        88
+      ]
+    },
+    {
+      "rate": 6,
+      "draft": true,
+      "root": "s107",
+      "remainingShapes": 25,
+      "maxRafGapMs": 99.9,
+      "longtaskMs": [
+        86
+      ]
+    },
+    {
+      "rate": 6,
+      "draft": true,
+      "root": "s107",
+      "remainingShapes": 25,
+      "maxRafGapMs": 100,
+      "longtaskMs": [
+        82
+      ]
+    },
+    {
+      "rate": 1,
+      "draft": false,
+      "root": "s60",
+      "remainingShapes": 52,
+      "maxRafGapMs": 16.9,
+      "longtaskMs": []
+    }
+  ],
+  "baselineContinuousEditing": [
+    {
+      "rate": 1,
+      "draft": false,
+      "remainingShapes": 4,
+      "maxRafGapMs": 16.8,
+      "longtaskMs": [],
+      "deleteActions": [
+        {
+          "before": 60,
+          "after": 52,
+          "nextRafMs": 9.7
+        },
+        {
+          "before": 52,
+          "after": 44,
+          "nextRafMs": 13.5
+        },
+        {
+          "before": 44,
+          "after": 36,
+          "nextRafMs": 11.3
+        },
+        {
+          "before": 36,
+          "after": 28,
+          "nextRafMs": 11.9
+        },
+        {
+          "before": 28,
+          "after": 20,
+          "nextRafMs": 13.8
+        },
+        {
+          "before": 20,
+          "after": 12,
+          "nextRafMs": 9.8
+        },
+        {
+          "before": 12,
+          "after": 4,
+          "nextRafMs": 11.4
+        },
+        {
+          "before": 60,
+          "after": 52,
+          "nextRafMs": 9.2
+        },
+        {
+          "before": 52,
+          "after": 44,
+          "nextRafMs": 7.1
+        },
+        {
+          "before": 44,
+          "after": 36,
+          "nextRafMs": 6.2
+        },
+        {
+          "before": 36,
+          "after": 28,
+          "nextRafMs": 8.5
+        },
+        {
+          "before": 28,
+          "after": 20,
+          "nextRafMs": 15.1
+        },
+        {
+          "before": 20,
+          "after": 12,
+          "nextRafMs": 15.2
+        },
+        {
+          "before": 12,
+          "after": 4,
+          "nextRafMs": 17.2
+        }
+      ],
+      "methods": {
+        "analysisContext": {
+          "calls": 83,
+          "maxMs": 0.1,
+          "totalMs": 0.6
+        },
+        "tick": {
+          "calls": 73,
+          "maxMs": 0.4,
+          "totalMs": 15
+        },
+        "notice": {
+          "calls": 7,
+          "maxMs": 0,
+          "totalMs": 0
+        },
+        "analyzeDoc": {
+          "calls": 34,
+          "maxMs": 6.3,
+          "totalMs": 22.4
+        },
+        "curveQuality": {
+          "calls": 13,
+          "maxMs": 0,
+          "totalMs": 0
+        }
+      }
+    },
+    {
+      "rate": 6,
+      "draft": false,
+      "remainingShapes": 4,
+      "maxRafGapMs": 133.3,
+      "longtaskMs": [
+        76,
+        117,
+        76,
+        103,
+        53,
+        69,
+        51,
+        76,
+        55,
+        97,
+        52,
+        72,
+        82,
+        98,
+        84,
+        74,
+        78,
+        58,
+        74,
+        65,
+        52,
+        78,
+        54,
+        72,
+        62,
+        60,
+        70,
+        53,
+        99,
+        52,
+        71,
+        51,
+        67
+      ],
+      "deleteActions": [
+        {
+          "before": 60,
+          "after": 52,
+          "nextRafMs": 125.8
+        },
+        {
+          "before": 52,
+          "after": 44,
+          "nextRafMs": 105.7
+        },
+        {
+          "before": 44,
+          "after": 36,
+          "nextRafMs": 72.9
+        },
+        {
+          "before": 36,
+          "after": 28,
+          "nextRafMs": 79
+        },
+        {
+          "before": 28,
+          "after": 20,
+          "nextRafMs": 102.6
+        },
+        {
+          "before": 20,
+          "after": 12,
+          "nextRafMs": 76.8
+        },
+        {
+          "before": 12,
+          "after": 4,
+          "nextRafMs": 89.9
+        },
+        {
+          "before": 60,
+          "after": 52,
+          "nextRafMs": 84.3
+        },
+        {
+          "before": 52,
+          "after": 44,
+          "nextRafMs": 75.6
+        },
+        {
+          "before": 44,
+          "after": 36,
+          "nextRafMs": 64.5
+        },
+        {
+          "before": 36,
+          "after": 28,
+          "nextRafMs": 74.3
+        },
+        {
+          "before": 28,
+          "after": 20,
+          "nextRafMs": 104.4
+        },
+        {
+          "before": 20,
+          "after": 12,
+          "nextRafMs": 76
+        },
+        {
+          "before": 12,
+          "after": 4,
+          "nextRafMs": 73.5
+        }
+      ],
+      "methods": {
+        "analysisContext": {
+          "calls": 83,
+          "maxMs": 0.5,
+          "totalMs": 8
+        },
+        "tick": {
+          "calls": 79,
+          "maxMs": 3.8,
+          "totalMs": 122.4
+        },
+        "analyzeDoc": {
+          "calls": 35,
+          "maxMs": 8.5,
+          "totalMs": 70.8
+        },
+        "curveQuality": {
+          "calls": 14,
+          "maxMs": 0.2,
+          "totalMs": 0.3
+        },
+        "notice": {
+          "calls": 2,
+          "maxMs": 0.3,
+          "totalMs": 0.5
+        }
+      }
+    }
+  ],
+  "currentProduction": [
+    {
+      "rate": 1,
+      "draft": false,
+      "root": "actual-canvas-s49",
+      "via": "button",
+      "remainingShapes": 52,
+      "maxRafGapMs": 16.7,
+      "longtaskMs": [],
+      "deleteActions": [],
+      "methods": {
+        "analysisContext": {
+          "calls": 5,
+          "maxMs": 0.1,
+          "totalMs": 0.1
+        },
+        "tick": {
+          "calls": 7,
+          "maxMs": 0.3,
+          "totalMs": 1.7
+        },
+        "notice": {
+          "calls": 2,
+          "maxMs": 0.1,
+          "totalMs": 0.2
+        },
+        "analyzeDoc": {
+          "calls": 2,
+          "maxMs": 10.8,
+          "totalMs": 10.9
+        },
+        "curveQuality": {
+          "calls": 1,
+          "maxMs": 0,
+          "totalMs": 0
+        }
+      }
+    },
+    {
+      "rate": 1,
+      "draft": false,
+      "root": "s60",
+      "via": "keyboard",
+      "remainingShapes": 52,
+      "maxRafGapMs": 16.7,
+      "longtaskMs": [],
+      "deleteActions": [
+        {
+          "before": 60,
+          "after": 52,
+          "nextRafMs": 19.2
+        }
+      ],
+      "methods": {
+        "analysisContext": {
+          "calls": 5,
+          "maxMs": 0,
+          "totalMs": 0
+        },
+        "tick": {
+          "calls": 3,
+          "maxMs": 0.3,
+          "totalMs": 0.8
+        },
+        "analyzeDoc": {
+          "calls": 2,
+          "maxMs": 10,
+          "totalMs": 10.2
+        },
+        "curveQuality": {
+          "calls": 1,
+          "maxMs": 0,
+          "totalMs": 0
+        }
+      }
+    },
+    {
+      "rate": 1,
+      "draft": true,
+      "root": "s107",
+      "via": "keyboard",
+      "remainingShapes": 25,
+      "maxRafGapMs": 16.8,
+      "longtaskMs": [],
+      "deleteActions": [
+        {
+          "before": 33,
+          "after": 25,
+          "nextRafMs": 16.2
+        }
+      ],
+      "methods": {
+        "analysisContext": {
+          "calls": 4,
+          "maxMs": 0.1,
+          "totalMs": 0.1
+        },
+        "tick": {
+          "calls": 3,
+          "maxMs": 0.3,
+          "totalMs": 0.8
+        },
+        "analyzeDoc": {
+          "calls": 2,
+          "maxMs": 8,
+          "totalMs": 8.1
+        },
+        "curveQuality": {
+          "calls": 1,
+          "maxMs": 0,
+          "totalMs": 0
+        }
+      }
+    },
+    {
+      "rate": 6,
+      "draft": false,
+      "root": "s60",
+      "via": "keyboard",
+      "remainingShapes": 52,
+      "maxRafGapMs": 99.9,
+      "longtaskMs": [
+        98
+      ],
+      "deleteActions": [
+        {
+          "before": 60,
+          "after": 52,
+          "nextRafMs": 102.7
+        }
+      ],
+      "methods": {
+        "analysisContext": {
+          "calls": 5,
+          "maxMs": 0.2,
+          "totalMs": 0.6
+        },
+        "tick": {
+          "calls": 5,
+          "maxMs": 3.2,
+          "totalMs": 11.2
+        },
+        "analyzeDoc": {
+          "calls": 1,
+          "maxMs": 1.4,
+          "totalMs": 1.4
+        }
+      }
+    },
+    {
+      "rate": 6,
+      "draft": true,
+      "root": "s107",
+      "via": "keyboard",
+      "remainingShapes": 25,
+      "maxRafGapMs": 116.6,
+      "longtaskMs": [
+        104
+      ],
+      "deleteActions": [
+        {
+          "before": 33,
+          "after": 25,
+          "nextRafMs": 113.5
+        }
+      ],
+      "methods": {
+        "analysisContext": {
+          "calls": 4,
+          "maxMs": 0.2,
+          "totalMs": 0.4
+        },
+        "tick": {
+          "calls": 4,
+          "maxMs": 3,
+          "totalMs": 10.3
+        },
+        "analyzeDoc": {
+          "calls": 1,
+          "maxMs": 1.2,
+          "totalMs": 1.2
+        }
+      }
+    }
+  ]
+}
