@@ -70,6 +70,31 @@ describe('physical core overlap', () => {
     expect(result.cores.map(c => c.count)).toEqual([1,1])
     expect(overlapHighlights([a,alias,child,channel],['alias'])).toEqual(expect.arrayContaining(['a','segments','sub']))
   })
+  it('excludes interstice cores from both sides of counting and counterpart highlights', () => {
+    const active = Array.from({length:7},(_,i) => square(`c${i}`,0,0,1-i*.05))
+    const gaps = Array.from({length:8},(_,i): Core => ({ ...square(`gap${i}`,0,0,.5-i*.03),
+      kind:'derived', rule:'core.interstice' }))
+    const cores = [...active,...gaps], result = coreOverlap(cores)
+    expect(result.taxed).toBe(0)
+    expect(result.cores).toHaveLength(7)
+    expect(result.cores.every(c => c.count === 6 && c.efficiency === 1)).toBe(true)
+    expect(overlapHighlights(cores,['c0'])).toEqual(active.map(c => c.id))
+    expect(overlapHighlights(cores,gaps.map(c => c.id))).toEqual([])
+    expect(coreOverlap(gaps)).toEqual({cores:[],taxed:0})
+  })
+  it('filters exempt channels before contour grouping in either source order', () => {
+    const direct = {...square('direct'),geometryId:'one'}
+    const gap: Core = {...direct,id:'gap',kind:'derived',rule:'core.interstice',shapeIds:['gap-lines']}
+    const other = square('other',0,0,.1)
+    for (const cores of [[gap,direct,other],[direct,gap,other]]) {
+      expect(coreOverlap(cores).cores).toEqual([
+        {coreIds:['direct'],shapeIds:['direct'],elements:['earth'],count:1,efficiency:1},
+        {coreIds:['other'],shapeIds:['other'],elements:['earth'],count:1,efficiency:1},
+      ])
+      expect(overlapHighlights(cores,['gap'])).toEqual([])
+      expect(overlapHighlights(cores,['direct'])).toEqual(['direct','other'])
+    }
+  })
   it('starts tax at seven other cores, and counts distinct sizes equally', () => {
     const cores = Array.from({length:8},(_,i) => square(`c${i}`,0,0,1-i*.05))
     expect(coreOverlap(cores.slice(0,7)).taxed).toBe(0)

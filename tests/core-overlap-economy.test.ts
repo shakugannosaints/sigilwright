@@ -20,6 +20,19 @@ function triangles(n: number, spread = false): SigilDoc {
     R:spread?.05:.5,rot:i*.025}).doc
   return doc
 }
+function interstices(native: number): SigilDoc {
+  let doc=emptyDoc()
+  for(let i=0;i<native;i++) doc=addShape(doc,'tri',{cx:0,cy:0,R:.9-i*.06,rot:0}).doc
+  for(let i=0;i<8;i++) {
+    const points=Array.from({length:3},(_,j)=>({x:(.16-i*.01)*Math.cos(j*Math.PI*2/3),y:(.16-i*.01)*Math.sin(j*Math.PI*2/3)}))
+    for(let j=0;j<3;j++) {
+      const a=points[j],b=points[(j+1)%3]
+      doc=addShape(doc,'segment',{x1:a.x,y1:a.y,x2:b.x,y2:b.y}).doc
+    }
+  }
+  return doc
+}
+const gapCtx = {...ctx,ruleState:(id:string)=>['core.tri','core.sub','core.interstice'].includes(id)?'mastered' as const:'unknown' as const}
 function references(n: number, did: number): SigilDoc {
   let doc=emptyDoc()
   for(let i=0;i<n;i++) doc=addShape(doc,'sub',{did,cx:0,cy:0,r:.5,rot:i*.08}).doc
@@ -42,6 +55,31 @@ describe('overlap tax in actual production',()=>{
     }
     const dispersed=analyze(triangles(8,true),ctx)
     expect(settleEconomy(dispersed,ctx).economy.total.toNumber()).toBeCloseTo(dispersed.total,12)
+  })
+  it.each([7,8])('preserves interstice output alongside %s taxed or untaxed native cores',native=>{
+    const a=analyze(interstices(native),gapCtx), result=settleEconomy(a,gapCtx)
+    const gaps=a.cores.filter(c=>c.core.rule==='core.interstice')
+    const direct=a.cores.filter(c=>c.core.rule==='core.tri')
+    expect(gaps).toHaveLength(8)
+    expect(direct).toHaveLength(native)
+    expect(gaps.every(c=>c.value>0)).toBe(true)
+    expect(result.overlap.cores).toHaveLength(native)
+    expect(result.overlap.cores.every(c=>c.count===native-1)).toBe(true)
+    expect(result.overlap.taxed).toBe(native===8?8:0)
+    const gapOutput=gaps.reduce((sum,c)=>sum+c.value,0)
+    const directOutput=direct.reduce((sum,c)=>sum+c.value,0)
+    expect(result.economy.total.toNumber()).toBeCloseTo(gapOutput+directOutput*(native===8?.9:1),12)
+  })
+  it('settles exempt interstice output through every nested child before area transfer',()=>{
+    const engine=new EconomicSigils({d1:{doc:references(1,2)},d2:{doc:references(1,3)},d3:{doc:interstices(0)}},
+      gapCtx,4,false,{reference:100,power:1,coupling:'source'})
+    const leaf=engine.evaluate('d3')!, root=engine.inspect('d1')!
+    expect(leaf.analysis.cores).toHaveLength(8)
+    expect(leaf.economy.total.toNumber()).toBeCloseTo(leaf.analysis.total,12)
+    expect(leaf.economy.total.gt(0)).toBe(true)
+    expect(root.inspection.nodes).toHaveLength(3)
+    expect(root.inspection.nodes.map(n=>n.overlap!.cores.length)).toEqual([1,1,0])
+    expect(root.economy.total.div(leaf.economy.total.mul(.25**2)).toNumber()).toBeCloseTo(1,12)
   })
   it('applies the same tax with capacity overload and inscription, keeping quality immutable',()=>{
     const context={...ctx,capacity:3,ins:{slots:12,cap:1.3,a:.08,p:.7,capRatio:.25}}
@@ -99,8 +137,26 @@ describe('overlap tax in actual production',()=>{
     expect(summary.analysis.economy!.total).toBe(shape.economy!.total.toString())
     expect(summary.analysis.P).toBe(designP(a))
     const cache=g.productionCacheEntries().find(c=>c.id===id)!
-    expect(g.rememberProductionCache({...cache,key:cache.key.replace('core-overlap:1|','')})).toBe(false)
+    expect(cache.key).toContain('core-overlap:2|')
+    expect(g.rememberProductionCache({...cache,key:cache.key.replace('core-overlap:2|','core-overlap:1|')})).toBe(false)
+    expect(g.rememberProductionCache({...cache,key:cache.key.replace('core-overlap:2|','')})).toBe(false)
     expect(g.rememberProductionCache(cache)).toBe(true)
+  })
+  it('keeps Game, library and preview output consistent when interstices are exempt',()=>{
+    const g=game()
+    g.state.life.precisionBest=.001
+    g.state.rules['core.interstice']='mastered'; g.invalidate()
+    const doc=interstices(7),id=g.createDesign('exempt gaps',doc),a=g.analysisFor(id)!
+    expect(a.cores.filter(c=>c.core.rule==='core.interstice')).toHaveLength(8)
+    const shape=g.productionShape(id)!,detail=economicDetail(g,doc,id)
+    expect(shape.economy!.total.toNumber()).toBeCloseTo(a.total,12)
+    expect(detail.inspection!.nodes[0].overlap!.cores).toHaveLength(7)
+    expect(detail.inspection!.nodes[0].overlap!.taxed).toBe(0)
+    expect(savedEconomicPreview(g,id)!.total).toBe(shape.economy!.total.toString())
+    expect(solvedProduction(a,detail).economy!.total.eq(shape.economy!.total)).toBe(true)
+    const summary=computeSummary(g,{id,key:summariesFor(g).key(g,id)})
+    expect(summary.analysis.economy!.total).toBe(shape.economy!.total.toString())
+    expect(summary.analysis.P).toBe(designP(a))
   })
   it('does not solve cached ordinary geometry again just to settle overlap tax',()=>{
     const g=game(), id=g.createDesign('cached',triangles(8))

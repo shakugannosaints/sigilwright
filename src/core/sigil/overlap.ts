@@ -22,6 +22,10 @@ const efficiency = (n: number) => OVERLAP_RETAIN ** Math.max(0, n - OVERLAP_FREE
 function footprints(cores: readonly Core[]): Footprint[] {
   const groups = new Map<string, Footprint>()
   for (const core of cores) {
+    // Interstice cores keep their production but neither receive nor contribute
+    // overlap tax. Filter before grouping so shared contours stay independent
+    // of the order in which exempt and participating channels arrive.
+    if (core.rule === 'core.interstice') continue
     const key = core.kind === 'sub' ? `sub:${core.shapeIds[0]}` : core.geometryId ? `boundary:${core.geometryId}` : core.id
     const old = groups.get(key)
     if (old) {
