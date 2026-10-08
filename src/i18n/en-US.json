@@ -3329,5 +3329,14 @@
  "ui.text.d3d2cf740d": "Settings cleanup",
  "ui.text.b5d00dc6ee": "Removed the Afdian link from settings.",
  "ui.text.3714adfe46": "Drawing search",
- "ui.text.ff3dd18c9b": "Chinese & English"
+ "ui.text.ff3dd18c9b": "Chinese & English",
+ "studio.solve": "Solve",
+ "studio.solve.on": "Solve: on",
+ "studio.solve.off": "Solve: off",
+ "studio.solve.help": "Pause geometry, income and hint solving while drawing or saving. Turn on to solve. Unsolved cards use no slots; enable each card manually after solving.",
+ "studio.solve.paused": "Solving is paused. Keep drawing or save, then turn Solve on when finished.",
+ "studio.solve.dependencies": "An embedded design is unsolved. You can solve this drawing; blueprint cards become available after every referenced design has been solved.",
+ "studio.solve.unresolved": "Unsolved",
+ "studio.solve.saved": "Drawing saved. Blueprint cards stay off until you solve the drawing in the workshop and manually enable them.",
+ "studio.solve.open": "Open to solve"
 }

@@ -72,6 +72,7 @@ export function validateSaveData(value: unknown): asserts value is Json {
   }
   for (const [id, design] of Object.entries(value.designs as Json ?? {})) {
     if (!record(design) || typeof design.name !== 'string') bad(`designs.${id}`)
+    if (design.unresolved != null && typeof design.unresolved !== 'boolean') bad(`designs.${id}.unresolved`)
     doc(design.doc, `designs.${id}.doc`)
     if (design.history != null) {
       if (!Array.isArray(design.history)) bad(`designs.${id}.history`)

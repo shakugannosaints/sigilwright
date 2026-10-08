@@ -235,3 +235,5 @@
 两份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供静态术语、阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。资源印记和铭文字符保留原字形，英文说明解释其含义。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
 
 检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`；字体子集读取两份词库。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键，可验证刷新记忆而不接触玩家存档。
+
+- 工坊 `solveEnabled` 是持久草稿开关；关闭时停几何、经济、提示和图库 Worker，保存不启动补算。`Design.unresolved` 是持久使用门禁，`designReady` 按引用图检查子阵且有限访问循环；未解算不参与生产、阵位和进度作品评分。蓝图卡片用 `cfg.solveHeld` 保留强制关闭，几何与经济预览都匹配后 `completeDesignSolve` 接受精确保存文档并复用 Worker 标量结果，完成后仍需手动开卡片。引用图的使用门禁与手动解算分开，互相引用的未解算作品可逐个解算，全部完成后才可启用。构建使用 Terser 两轮压缩，再由 Rolldown 压缩降级后的输出；仅 Worker 使用 ASCII 字面量转义来降低 gzip 体积，浏览器目标与体积预算保持原值。旧存档缺字段沿用已解算与默认开启。

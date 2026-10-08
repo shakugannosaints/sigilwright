@@ -3329,5 +3329,14 @@
  "ui.text.d3d2cf740d": "设置页面整理",
  "ui.text.b5d00dc6ee": "移除设置页面中的爱发电链接。",
  "ui.text.3714adfe46": "绘图检索",
- "ui.text.ff3dd18c9b": "中英切换"
+ "ui.text.ff3dd18c9b": "中英切换",
+ "studio.solve": "解算",
+ "studio.solve.on": "解算：开",
+ "studio.solve.off": "解算：关",
+ "studio.solve.help": "关闭时暂停几何、收益和提示解算，可继续绘图与保存。开启时解算当前阵图。未解算作品不占蓝图槽位，完成后需手动启用卡片。",
+ "studio.solve.paused": "解算已暂停。可以继续绘图和保存；画完后打开顶部的“解算”开关。",
+ "studio.solve.dependencies": "引用的子阵尚未解算。当前阵图可手动解算；完成各子阵的解算后，蓝图卡片才可启用。",
+ "studio.solve.unresolved": "未解算",
+ "studio.solve.saved": "阵图已保存，蓝图卡片保持关闭。请在工坊开启解算，完成后再启用卡片。",
+ "studio.solve.open": "前往解算"
 }

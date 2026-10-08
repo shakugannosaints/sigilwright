@@ -22,7 +22,7 @@ export class LibrarySummaries {
   pending(g: Game): SummaryRequest[] {
     const context = g.geometryContextKey(), live = new Set(g.state.designOrder)
     for (const id of this.entries.keys()) if (!live.has(id)) this.entries.delete(id)
-    return g.state.designOrder.filter(id => g.state.designs[id]).flatMap(id => {
+    return g.state.designOrder.filter(id => g.designReady(id)).flatMap(id => {
       const key = this.key(g, id, context)
       return this.entries.get(id)?.key === key ? [] : [{ id, key }]
     })
@@ -30,10 +30,10 @@ export class LibrarySummaries {
   get(id: string): LibraryAnalysis | undefined { return this.entries.get(id)?.analysis }
   current(g: Game, id: string, context = g.geometryContextKey()): LibraryAnalysis | undefined {
     const entry = this.entries.get(id)
-    return g.state.designs[id] && entry?.key === this.key(g, id, context) ? entry.analysis : undefined
+    return g.designReady(id) && entry?.key === this.key(g, id, context) ? entry.analysis : undefined
   }
   accept(g: Game, result: SummaryResult): boolean {
-    if (!g.state.designs[result.id] || this.key(g, result.id) !== result.key) return false
+    if (!g.designReady(result.id) || this.key(g, result.id) !== result.key) return false
     g.rememberDesignQuality(result.id, g.savedAnalysisKey(result.id)!, result.analysis.kind, result.analysis.P)
     if (result.preview) {
       const doc = g.state.designs[result.id].doc
@@ -51,6 +51,7 @@ export class LibrarySummaries {
 }
 
 export function computeSummary(g: Game, request: SummaryRequest): SummaryResult {
+  if (!g.designReady(request.id)) throw new Error('Unsolved design')
   const doc = g.state.designs[request.id].doc, full = g.analyzeDoc(doc, request.id), analysis = libraryAnalysis(full)
   const economy = savedEconomicPreview(g, request.id)
   if (economy) { analysis.economy = economy; if (economy.total !== '0') analysis.kind = 'generator' }

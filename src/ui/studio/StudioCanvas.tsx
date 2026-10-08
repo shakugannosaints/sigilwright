@@ -64,7 +64,7 @@ const starVariantNow = (v: { n: number; k: number }) => {
   return c && !game.isUnlocked('prim', c.part) ? { n: 5, k: 2 } : v
 }
 
-export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick }: { analysis: SigilAnalysis; inscriptionAnalysis?: SigilAnalysis; fitTick: number }) {
+export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick, unscored = false }: { analysis: SigilAnalysis; inscriptionAnalysis?: SigilAnalysis; fitTick: number; unscored?: boolean }) {
   const locale = useLocale()
   const st = useStudio()
   const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape } = st
@@ -663,14 +663,14 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}
           {/* shapes */}
-          {workerPaint && <StudioPaint geoms={visibleGeoms} analysis={analysis} fade={rayFade} emphasis={highlight.set} selected={selectedIds} direct={directPaint} dim={highlight.set.size>0} view={{width:size.w,height:size.h,ox,oy,ppu:base,dpr:window.devicePixelRatio||1}} />}
+          {workerPaint && <StudioPaint unscored={unscored} geoms={visibleGeoms} analysis={analysis} fade={rayFade} emphasis={highlight.set} selected={selectedIds} direct={directPaint} dim={highlight.set.size>0} view={{width:size.w,height:size.h,ox,oy,ppu:base,dpr:window.devicePixelRatio||1}} />}
           {visibleGeoms.map(({ s, g: geom }) => {
             const fs = fsById.get(s.id)
             const sel = selectedIds.has(s.id)
             const hi = highlight.set.has(s.id)
             if (workerPaint && !directPaint.has(s.id)) return null
             const dimmed = highlight.set.size > 0 && !hi && !sel
-            const active = !!fs?.active
+            const active = unscored || !!fs?.active
             const color = sel ? 'var(--ley)' : s.guide ? A.selection : A.ink
             const op = s.guide ? A.guideOpacity : sel ? 1 : !active ? A.inactiveOpacity : dimmed ? 0.28 : hi ? 1 : A.activeOpacity
             return (
@@ -793,7 +793,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           })()}
         </g>
       </svg>
-  ), [doc.shapes, analysis, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
+  ), [doc.shapes, analysis, unscored, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
     st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
 

@@ -455,6 +455,7 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   return {
     name: draft.name, doc: { ...doc, ins: cleanInscription(doc.ins) },
     designId: typeof draft.designId === 'string' && Object.prototype.hasOwnProperty.call(designs, draft.designId) && designs[draft.designId] ? draft.designId : undefined,
+    solveEnabled: draft.solveEnabled !== false,
     trial: typeof draft.trial === 'string' && R.trials.has(draft.trial) ? draft.trial : undefined,
   }
 }

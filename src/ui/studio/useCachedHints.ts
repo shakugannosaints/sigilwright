@@ -13,7 +13,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
   const owner = game, context = owner.geometryContextKey()
   const progress = owner.namedProgressKey()
   const doc = useMemo(() => ({ shapes: source.shapes, nextSeq: source.nextSeq }), [source.shapes, source.nextSeq])
-  const dependencies = owner.referencedDesignKey(doc)
+  const dependencies = enabled ? owner.referencedDesignKey(doc) : ''
   const found = enabled ? Object.keys(owner.state.named).filter(id => owner.state.named[id] > 0).sort() : []
   const foundKey = JSON.stringify(found), key = enabled ? previewHintsKey(doc, context, dependencies, selfId, found, progress) : ''
   const cache = previewsFor(owner), cached = cache.getHints(key)

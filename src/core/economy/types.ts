@@ -23,6 +23,8 @@ export interface Design {
   name: string
   doc: SigilDoc
   rev: number
+  /** Explicitly saved without solving; only a completed manual editor solve releases it. */
+  unresolved?: boolean
   history: DesignRevision[]
   created: number
   updated: number
@@ -30,6 +32,7 @@ export interface Design {
 
 /** The current working canvas, separate from designs published to the library. */
 export interface StudioDraft {
+  solveEnabled?: boolean
   designId?: string
   name: string
   doc: SigilDoc
@@ -297,6 +300,8 @@ export interface WardTierDef {
 }
 
 export interface NodeEnv {
+  /** Unsolved cards expose staging ports but cannot participate in production. */
+  unresolved?: boolean
   stats: StatSheet
   /** Stable unlocked merger channels; connected legacy channels remain addressable. */
   routingElements?: ElementId[]

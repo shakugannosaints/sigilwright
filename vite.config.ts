@@ -20,7 +20,9 @@ export default defineConfig(({ mode }) => {
       host: env.HOST ?? '127.0.0.1', port, strictPort: true,
       allowedHosts: ['.manuspre.computer', '.manus.computer', '.manus-asia.computer', '.manuscomputer.ai', '.manusvm.computer', 'localhost', '127.0.0.1'],
     },
-    build: { target: ['es2020', 'safari14', 'chrome87', 'firefox78'], assetsInlineLimit: 0, chunkSizeWarningLimit: 4600, sourcemap: false },
+    // Worker-only Unicode escapes compress repeated solver strings more efficiently.
+    worker: { rolldownOptions: { output: { minify: { codegen: { asciiOnly: true } } } } },
+    build: { minify: 'terser', terserOptions: { compress: { passes: 2 } }, rolldownOptions: { output: { minify: true } }, target: ['es2020', 'safari14', 'chrome87', 'firefox78'], assetsInlineLimit: 0, chunkSizeWarningLimit: 4600, sourcemap: false },
     test: { environment: 'node', include: ['tests/**/*.test.{ts,tsx,mjs}'] },
   }
 })

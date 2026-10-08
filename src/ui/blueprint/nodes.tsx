@@ -53,7 +53,21 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   if (!node?.design) return null
   const d = game.state.designs[node.design]
   const a = game.analysisFor(node.design)
-  if (!d || !a) return null
+  if (!d) return null
+  if (!game.designReady(d.id)) return (
+    <Frame kind="sigil" selected={selected} inactive onDoubleClick={() => openStudio(d.id)}>
+      <div className="bpn-head"><span className="bpn-title serif">{d.name}</span><span className="bpn-kind">{t('studio.solve.unresolved')}</span>
+        <button className="bpn-toggle nodrag nopan" type="button" disabled role="switch" aria-checked={false} aria-label={t('bp.generator.switch', { name: d.name })} title={t('studio.solve.saved')}><Icon name="power" size={16} /></button>
+      </div>
+      <div className="bpn-body"><SigilThumb doc={d.doc} size={78} glow={false} />
+        <button className="btn sm ghost nodrag nopan" onClick={() => openStudio(d.id)}>{t('studio.solve.open')}</button>
+      </div>
+      <div className="bpn-inactive">{t('studio.solve.unresolved')}</div>
+      {flow?.ports.map(p => <Handle key={`${p.dir}:${p.id}`} id={p.id} type={p.dir === 'in' ? 'target' : 'source'} position={p.dir === 'in' ? Position.Left : Position.Right}
+        className={`bp-handle ${p.dir}`} style={{ top: p.dir === 'in' ? '50%' : `${20 + flow.ports.filter(q => q.dir === 'out').indexOf(p) * 10}%` }} />)}
+    </Frame>
+  )
+  if (!a) return null
   const active = flow?.active !== false
   const ports = flow?.ports ?? []
   const outs = ports.filter(p => p.dir === 'out')
@@ -71,7 +85,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
       <div className="bpn-head">
         <span className="bpn-title serif">{d.name}</span>
         <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(amp ? 'studio.kind.amplifier' : 'studio.kind.generator')}</span>
-        {!amp && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
+        {(!amp || node.cfg?.solveHeld === 1) && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
           aria-label={t('bp.generator.switch', { name: d.name })}
           title={t(full ? 'bp.generator.full' : enabled ? 'bp.generator.turnOff' : 'bp.generator.turnOn')}
           onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}

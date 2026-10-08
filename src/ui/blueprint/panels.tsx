@@ -51,7 +51,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const entries = scopeLibrary(game.state.designOrder.flatMap(id => {
     const design = game.state.designs[id]
     if (!design) return []
-    const analysis = summaries.cache.get(id)
+    const analysis = game.designReady(id) ? summaries.cache.get(id) : undefined
     const rates = analysis?.kind === 'generator' ? designRates(analysis, game) : undefined
     const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
     return [{ id, design, analysis, rate, rates }]
@@ -118,7 +118,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
       <div className="lib-list scroll">
         {rows.map(({ id, design: d, analysis: a, rate }, i) => {
           const n = game.instancesOf(id)
-          const canPlace = game.canAddNode('sigil') || summaries.cache.current(game, id)?.kind === 'generator'
+          const canPlace = game.canAddNode('sigil', id) || summaries.cache.current(game, id)?.kind === 'generator'
           return (
             <div key={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {
@@ -150,7 +150,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
                 ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); setRenaming(id) }}>{d.name}</span>}
                 <span className="lib-sub mono">
-                  {!a ? '…' : a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
+                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? '…' : a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
                 <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>

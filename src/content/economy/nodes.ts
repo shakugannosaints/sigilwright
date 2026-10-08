@@ -60,6 +60,7 @@ defineNodeType({
   usesSlot: true,
   unlock: null,
   ports(node, env): PortDef[] {
+    if (env.unresolved) return [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }, ...ELEMENTS.map(element => ({ id: element, dir: 'out' as const, element }))]
     const a = env.analysis
     if (!a) return []
     if (a.kind === 'amplifier') return [{ id: 'in', dir: 'in' }, ...(node.cfg?.separate === 1

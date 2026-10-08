@@ -5,7 +5,7 @@ import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
-import { useEditorState } from './studioStore'
+import { useEditorState, useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
 import { Tip } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
@@ -18,7 +18,8 @@ import { actionKey, availableConstructs, CONSTRUCT_VARIANTS as VARIANTS, constru
 
 function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc; id?: string; before: SigilAnalysis }) {
   useLocale()
-  const nf = useUI(s => s.settings.numberFormat), a = useDocumentAnalysis(game, doc, id)
+  const enabled = useStudio(s => s.solveEnabled)
+  const nf = useUI(s => s.settings.numberFormat), a = useDocumentAnalysis(game, doc, id, enabled)
   if (!a) return <><div className="tip-title">{name}</div><div role="status">{t('analysis.updating')}</div></>
   const rate = designRate(a, game), baseRate = designRate(before, game)
   return <>
@@ -43,6 +44,7 @@ export function ActionBar({ analysis }: { analysis: SigilAnalysis }) {
   const allGuide = shapes.every(s => s.guide)
 
   const deltaTip = (name: string, construct: string, opts: Params): ReactNode => {
+    if (!st.solveEnabled) return name
     const r = applyAll(doc, selection, construct, opts)
     return <ConstructDelta name={name} doc={r.doc} id={st.designId} before={analysis} />
   }

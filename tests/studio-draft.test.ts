@@ -36,6 +36,41 @@ beforeEach(() => {
 afterAll(() => { vi.unstubAllGlobals() })
 
 describe('editor design management and reforge shortcut', () => {
+  it('persists the solve switch and saves paused drawings without invoking analysis', () => {
+    canvas().set({ solveEnabled: false })
+    canvas().commit(triangle())
+    const analyze = vi.spyOn(runtime.game, 'analyzeDoc'), worker = vi.fn()
+    const toast = vi.spyOn(ui.useUI.getState(), 'toast').mockImplementation(() => {})
+    vi.stubGlobal('Worker', worker)
+    try {
+      actions.saveCurrent()
+      const id = canvas().designId!
+      expect(runtime.game.state.designs[id].unresolved).toBe(true)
+      expect(saved().studioDraft?.solveEnabled).toBe(false)
+      expect(analyze).not.toHaveBeenCalled()
+      expect(worker).not.toHaveBeenCalled()
+      canvas().load(id)
+      expect(canvas().solveEnabled).toBe(false)
+      canvas().set({ solveEnabled: true })
+      expect(saved().studioDraft?.solveEnabled).toBe(true)
+      expect(canvas().solveReady).toBe(false)
+    } finally { analyze.mockRestore(); toast.mockRestore(); vi.stubGlobal('Worker', undefined) }
+  })
+
+  it('saves a still-pending preview as unsolved without starting a second Worker', () => {
+    canvas().commit(triangle())
+    canvas().set({ solveEnabled: true, solveReady: false })
+    const analyze = vi.spyOn(runtime.game, 'analyzeDoc'), worker = vi.fn()
+    const toast = vi.spyOn(ui.useUI.getState(), 'toast').mockImplementation(() => {})
+    vi.stubGlobal('Worker', worker)
+    try {
+      actions.saveCurrent()
+      expect(runtime.game.state.designs[canvas().designId!].unresolved).toBe(true)
+      expect(analyze).not.toHaveBeenCalled()
+      expect(worker).not.toHaveBeenCalled()
+    } finally { analyze.mockRestore(); toast.mockRestore(); vi.stubGlobal('Worker', undefined) }
+  })
+
   it('saves and undoes primitive names while core inspection changes only UI state', () => {
     canvas().commit(triangle(), ['s1'])
     const doc = canvas().doc, before = serialize(runtime.game.state), history = canvas().undo
@@ -284,7 +319,7 @@ describe('quiet per-operation draft saves', () => {
     canvas().set({ name: canvas().name })
     canvas().commit(cloneDoc(canvas().doc))
     expect(write).not.toHaveBeenCalled()
-    expect(Object.keys(JSON.parse(storage.get(SAVE_KEY)!).studioDraft).sort()).toEqual(['doc', 'name'])
+    expect(Object.keys(JSON.parse(storage.get(SAVE_KEY)!).studioDraft).sort()).toEqual(['doc', 'name', 'solveEnabled'])
   })
 })
 

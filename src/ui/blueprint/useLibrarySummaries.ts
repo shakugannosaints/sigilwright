@@ -6,19 +6,25 @@ import { economicContext } from '../sigil/economicPreview'
 import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
 
 /** Requests depend on drawing semantics, never ordinary income / purchase notifications. */
-export function useLibrarySummaries(g: Game) {
+export function useLibrarySummaries(g: Game, enabled = true) {
   const cache = summariesFor(g), version = `${economicContext(g)}|${g.designsKey()}`
   const [, refresh] = useReducer(n => n + 1, 0)
   const [attempt, retry] = useReducer(n => n + 1, 0)
   const [error, setError] = useState(false)
   const channel = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: ReturnType<typeof setTimeout>; queued?: () => void }>({ busy: false, seq: 0 })
-  const pending = cache.pending(g)
+  const pending = enabled ? cache.pending(g) : []
   useEffect(() => () => {
     const work = channel.current
     work.seq++; clearTimeout(work.timer); work.worker?.terminate()
     work.worker = work.queued = undefined; work.busy = false
   }, [g])
   useEffect(() => {
+    if (!enabled) {
+      const work = channel.current
+      work.seq++; clearTimeout(work.timer); work.worker?.terminate()
+      work.worker = work.queued = undefined; work.busy = false
+      return
+    }
     const requests = cache.pending(g)
     if (!requests.length) { setError(false); return }
     let cancelled = false, timer: ReturnType<typeof setTimeout>
@@ -82,6 +88,6 @@ export function useLibrarySummaries(g: Game) {
       cancelled = true; clearTimeout(timer)
       if (work.queued === dispatch) work.queued = undefined
     }
-  }, [g, cache, version, attempt])
+  }, [g, cache, version, attempt, enabled])
   return { cache, pending: pending.length > 0, error, retry }
 }

@@ -114,12 +114,14 @@ export class Game {
     return d ? `${d.rev}|${this.geometryContextKey()}|${this.referencedDesignKey(d.doc)}` : undefined
   }
   peekAnalysis(id: string): SigilAnalysis | undefined {
+    if (!this.designReady(id)) return undefined
     const cached = this.cache.get(id)
     return cached?.recognized && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
   }
   /** A production result may only lack named recognition; callers can finish
    * that presentation in a worker without rebuilding the geometry. */
   peekGeometryAnalysis(id: string): SigilAnalysis | undefined {
+    if (!this.designReady(id)) return undefined
     const cached = this.cache.get(id)
     return cached && cached.key === this.savedAnalysisKey(id) ? cached.a : undefined
   }
@@ -151,6 +153,7 @@ export class Game {
   constructor(state?: GameState) {
     this.state = state ?? newState()
     normalizeMergerInputs(this.state.blueprint)
+    this.holdUnsolvedCards()
     this.state.starCosts ??= {}
     this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
     // Old saves may still track a finished or disabled target.
@@ -268,6 +271,16 @@ export class Game {
     this.bus.emit('change', undefined)
   }
 
+  /** Reference closure is already cached per library revision; no geometry is expanded. */
+  designReady(id: string): boolean {
+    const d = this.state.designs[id]
+    return !!d && !d.unresolved && !this.referencedDesignKey(d.doc).includes(':unsolved')
+  }
+  private holdUnsolvedCards(): void {
+    for (const n of this.state.blueprint.nodes) if (n.type === 'sigil' && n.design && !this.designReady(n.design))
+      n.cfg = { ...n.cfg, disabled: 1, solveHeld: 1 }
+  }
+
   /** Analysis uses the same finite reference policy as economic settlement. */
   analyzeDoc(doc: SigilDoc, selfId?: string): SigilAnalysis {
     const preview = this.draftAnalysis(doc, selfId)
@@ -297,7 +310,7 @@ export class Game {
   designsKey(): string {
     const { designs: library, designOrder: order } = this.state, cached = this.designKeyCache
     if (cached?.library === library && cached.order === order && cached.length === order.length) return cached.value
-    const value = order.map(id => `${id}:${library[id]?.rev ?? 0}`).join(',')
+    const value = order.map(id => `${id}:${library[id]?.rev ?? 0}${library[id]?.unresolved ? ":unsolved" : ""}`).join(',')
     this.designKeyCache = { library, order, length: order.length, value }
     return value
   }
@@ -368,6 +381,7 @@ export class Game {
   /** Resolves embedded designs at `depth` (1 = directly inside the analysed design). */
   subResolver(depth: number, stack: string[]): (did: number) => SubInfo | null {
     return did => {
+      if (!this.designReady(`d${did}`)) return null
       const body = this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - depth, stack)
       return body ? subInfoFromAnalysis(body.analysis) : null
     }
@@ -375,7 +389,7 @@ export class Game {
 
   analysisFor(designId: string): SigilAnalysis | undefined {
     const d = this.state.designs[designId]
-    if (!d) return undefined
+    if (!d || !this.designReady(designId)) return undefined
     this.ctx()
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     const hit = this.cache.get(designId)
@@ -444,7 +458,7 @@ export class Game {
     } else cached.engine.updateDocuments(this.state.designs)
     return this.economicSigils!.engine
   }
-  economicForDesign(id: string) { return this.economicEngine().evaluate(id)?.economy }
+  economicForDesign(id: string) { return this.designReady(id) ? this.economicEngine().evaluate(id)?.economy : undefined }
   /** Read-only draft evaluation, also used by background UI workers. A draft
    * replaces its own saved body so finite feedback sees the actual edited root. */
   economicForDoc(doc: SigilDoc, selfId = 'd-1') {
@@ -459,7 +473,7 @@ export class Game {
   }
   productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
-    if (!d) return undefined
+    if (!d || !this.designReady(designId)) return undefined
     const geometricKey = this.savedAnalysisKey(designId)!
     const active = this.hasResearch('r.sub')
     const key = this.productionKey(designId), cached = this.productionShapes.get(designId)
@@ -479,6 +493,8 @@ export class Game {
     this.keepProductionShape(designId, key, shape)
     return shape
   }
+  /** Caller has validated the saved body and both solver contexts. */
+  rememberSolvedProduction(id: string, shape: ProductionShape): void { this.keepProductionShape(id, this.productionKey(id), shape) }
   private keepProductionShape(designId: string, key: string, shape: ProductionShape): void {
     const previous = this.productionShapes.get(designId)
     if (previous) { this.productionShapeBytes -= previous.bytes; this.productionShapes.delete(designId) }
@@ -662,6 +678,7 @@ export class Game {
       || (e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
       || this.state.blueprint.links.some(l => l.from === node.id && l.fromPort === e))
     if (node.type === 'sigil' && node.design) {
+      if (!this.designReady(node.design)) { env.unresolved = true; return env }
       let a = this.productionShape(node.design)
       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
       // «地镜»: amplifiers on the ley map take the node's multiplier on their gain.
@@ -1604,7 +1621,7 @@ export class Game {
   pendingCurveScores(): CurveScoreRequest[] {
     const live = new Set(this.state.designOrder)
     for (const id of this.curveScores.keys()) if (!live.has(id)) this.curveScores.delete(id)
-    return this.state.designOrder.filter(id => this.state.designs[id] && this.documentAvailable(this.state.designs[id].doc)).flatMap(id => {
+    return this.state.designOrder.filter(id => this.designReady(id) && this.documentAvailable(this.state.designs[id].doc)).flatMap(id => {
       const key = this.curveScoreKey(id)
       return this.curveScores.get(id)?.key === key ? [] : [{ id, key }]
     })
@@ -1633,7 +1650,7 @@ export class Game {
     // Once those roots and the library revisions agree, their transitive closure
     // is identical for every placement, analysis and preview in this revision.
     const roots = [...new Set(doc.shapes.flatMap(shape => {
-      const nested = R.primitives.get(shape.prim)?.nested?.(shape.p)
+      const nested = !shape.guide && R.primitives.get(shape.prim)?.nested?.(shape.p)
       return nested ? [`d${nested.did}`] : []
     }))].sort()
     const rootKey = roots.join(',')
@@ -1643,13 +1660,13 @@ export class Game {
     const revisions: string[] = []
     const visit = (d: SigilDoc) => {
       for (const shape of d.shapes) {
-        const nested = R.primitives.get(shape.prim)?.nested?.(shape.p)
+        const nested = !shape.guide && R.primitives.get(shape.prim)?.nested?.(shape.p)
         if (!nested) continue
         const id = `d${nested.did}`
         if (seen.has(id)) continue
         seen.add(id)
         const child = this.state.designs[id]
-        revisions.push(`${id}:${child?.rev ?? 'missing'}`)
+        revisions.push(`${id}:${child?.rev ?? 'missing'}${child?.unresolved ? ':unsolved' : ''}`)
         if (child) visit(child.doc)
       }
     }
@@ -1699,6 +1716,7 @@ export class Game {
     if (key === this.curveKey) return this.curveP
     let best = 0
     for (const id of this.state.designOrder) {
+      if (!this.designReady(id)) continue
       const doc = this.state.designs[id].doc
       if (!this.documentAvailable(doc)) continue
       const revision = this.curveScoreKey(id)
@@ -1763,7 +1781,7 @@ export class Game {
   }
   designQuality(id: string): number {
     const d = this.state.designs[id]
-    if (!d) return 0
+    if (!d || !this.designReady(id)) return 0
     this.ctx()
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     let row = this.qualityScores.get(id)
@@ -1780,6 +1798,7 @@ export class Game {
     let best = 0
     for (const id of this.state.designOrder) {
       const d = this.state.designs[id]
+      if (!this.designReady(id)) continue
       if (filter && !filter(d.doc)) continue
       const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
       const cached = this.qualityScores.get(id)
@@ -1800,7 +1819,7 @@ export class Game {
     let best = 0
     for (const id of this.state.designOrder) {
       const d = this.state.designs[id]
-      if (!d.doc.shapes.some(s => s.prim === 'sub')) continue
+      if (!this.designReady(id) || !d.doc.shapes.some(s => s.prim === 'sub')) continue
       const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
       const cached = this.nestedScores.get(id)
       if (cached?.key === key) { best = Math.max(best, cached.p); continue }
@@ -1833,7 +1852,7 @@ export class Game {
       subIdentity: did => this.subIdentity(did), subSymmetry: did => this.subIdentityRotationOrder(did) }
     const resolve = (depth: number, stack: string[]): NonNullable<AnalyzeContext['sub']> => did => {
       const id = `d${did}`, d = this.state.designs[id]
-      if (!d || stack.includes(id) || depth > 3) return null
+      if (!d || !this.designReady(id) || stack.includes(id) || depth > 3) return null
       const refs = this.referencedDesignKey(d.doc)
       const key = JSON.stringify([base.capacity, depth, this.blockedSubAncestors(refs, stack), id, d.rev, refs])
       if (this.trialSubMemo.has(key)) {
@@ -2007,13 +2026,13 @@ export class Game {
     return { roots: bundle.roots.map(id => ids.get(id)!), folderId, count: docs.length }
   }
 
-  createDesign(name: string, doc: SigilDoc, prepared?: PreparedDesignImport): string {
+  createDesign(name: string, doc: SigilDoc, prepared?: PreparedDesignImport, unresolved = false): string {
     if (prepared && (!this.preparedImportCurrent(prepared) || prepared.analyses.length !== 1 || prepared.analyses[0].source !== 1))
       throw new Error('Stale prepared design import')
     const preview = this.draftAnalysis(doc)
     const id = this.uid('d')
     const now = Date.now()
-    this.state.designs[id] = { id, name, doc: clone(doc), rev: 1, history: [], created: now, updated: now }
+    this.state.designs[id] = { id, name, doc: clone(doc), rev: 1, history: [], created: now, updated: now, ...(unresolved ? { unresolved: true } : {}) }
     this.state.designOrder.push(id)
     this.state.life.designsSaved++
     this.recordAction('design-create', { id, name, revision: 1, doc: this.state.designs[id].doc })
@@ -2022,7 +2041,7 @@ export class Game {
       for (const row of prepared.curves) this.rememberCurveScore(row)
     }
     this.invalidate('flow')
-    if (!prepared && preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
+    if (!unresolved && !prepared && preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
       this.rememberAnalysis(id, doc, preview, this.ctx(), this.designsKey())
       if (preview.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id), q: preview.curveQuality.eligible ? preview.curveQuality.contribution : 0 })
     }
@@ -2030,7 +2049,7 @@ export class Game {
     return id
   }
 
-  saveDesign(id: string, doc: SigilDoc, name?: string): void {
+  saveDesign(id: string, doc: SigilDoc, name?: string, unresolved = false): void {
     const d = this.state.designs[id]
     if (!d) return
     const preview = this.draftAnalysis(doc, id)
@@ -2039,16 +2058,19 @@ export class Game {
     d.history.unshift({ rev: d.rev, doc: d.doc, at: d.updated })
     d.history = d.history.slice(0, 10)
     d.doc = clone(doc)
+    if (unresolved) d.unresolved = true
+    else delete d.unresolved
     d.rev++
     d.updated = Date.now()
     if (name) d.name = name
     this.state.life.designsSaved++
     if (changed) this.recordAction('design-save', { id, name: d.name, revision: d.rev, doc: d.doc })
     this.invalidate('flow')
-    if (preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
+    if (!unresolved && preview && !this.referencedDesignKey(doc).split(',').some(k => k.startsWith(`${id}:`))) {
       this.rememberAnalysis(id, doc, preview, this.ctx(), this.designsKey())
       if (preview.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id), q: preview.curveQuality.eligible ? preview.curveQuality.contribution : 0 })
     }
+    this.holdUnsolvedCards()
     this.pruneLinks()
     this.blueprintChanged()
     this.bus.emit('design:saved', { id, created: false })
@@ -2084,6 +2106,7 @@ export class Game {
 
   /** The switch belongs to the instance. Amplifiers keep their existing behavior. */
   generatorEnabled(node: BPNode): boolean {
+    if (node.type === 'sigil' && (node.cfg?.solveHeld === 1 || node.design && !this.designReady(node.design))) return false
     return node.cfg?.disabled !== 1 || !this.isGeneratorNode(node)
   }
 
@@ -2104,12 +2127,13 @@ export class Game {
     const t = R.nodes.get(type)
     if (!t || !this.isUnlocked('node', type)) return false
     return !t.usesSlot || this.slotsUsed() < this.slotsMax()
-      || type === 'sigil' && !!design && this.productionShape(design)?.kind === 'generator'
+      || type === 'sigil' && !!design && (!this.designReady(design) || this.productionShape(design)?.kind === 'generator')
   }
 
   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
     if (!this.canAddNode(type, design)) return null
     const id = this.uid('n')
+    if (type === 'sigil' && design && !this.designReady(design)) cfg = { ...cfg, disabled: 1, solveHeld: 1 }
     if (type === 'sigil' && design && this.productionShape(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
     if (type === 'sigil' && design && this.productionShape(design)?.kind === 'generator' && this.slotsUsed() >= this.slotsMax()) cfg = { ...cfg, disabled: 1 }
     if (type === 'merger') cfg = { separate: 1, ...cfg }
@@ -2178,10 +2202,10 @@ export class Game {
 
   setGeneratorEnabled(id: string, enabled: boolean): boolean {
     const n = this.state.blueprint.nodes.find(n => n.id === id)
-    if (!n || !this.isGeneratorNode(n)) return false
+    if (!n || (n.design && !this.designReady(n.design)) || !this.isGeneratorNode(n) && n.cfg?.solveHeld !== 1) return false
     if (this.generatorEnabled(n) === enabled) return true
     if (enabled && this.slotsUsed() >= this.slotsMax()) return false
-    n.cfg = { ...n.cfg, disabled: enabled ? 0 : 1 }
+    n.cfg = { ...n.cfg, disabled: enabled ? 0 : 1, ...(enabled && n.cfg?.solveHeld === 1 ? { solveHeld: 0 } : {}) }
     this.recordAction('node-config', { id, type: n.type, cfg: n.cfg })
     this.blueprintChanged()
     return true
@@ -2277,6 +2301,7 @@ export class Game {
   setBlueprint(bp: Blueprint): void {
     const changed = blueprintMeaning(this.state.blueprint) !== blueprintMeaning(bp)
     this.state.blueprint = clone(bp)
+    this.holdUnsolvedCards()
     normalizeMergerInputs(this.state.blueprint)
     if (changed) this.recordAction('blueprint', { blueprint: this.state.blueprint })
     this.blueprintChanged()
@@ -2693,4 +2718,22 @@ export function designP(a: SigilAnalysis): number {
 export function defaultLeyPos(i: number, n: number): { x: number; y: number } {
   const a = Math.PI / 2 - (2 * Math.PI * i) / Math.max(1, n)
   return { x: 0.72 * Math.cos(a), y: 0.72 * Math.sin(a) }
+}
+
+/** Release only the exact saved body, after the editor's geometry and economy jobs finish. */
+export function completeDesignSolve(g: Game, id: string, doc: SigilDoc, analysis: SigilAnalysis, context: string, version: string, production?: ProductionShape): boolean {
+  const d = g.state.designs[id]
+  if (!d?.unresolved || !sameDoc(d.doc, doc)
+    || context !== g.geometryContextKey() || version !== g.designsKey()) return false
+  delete d.unresolved
+  g.invalidate('flow')
+  g.rememberAnalysis(id, doc, analysis, g.ctx(), g.designsKey(), context)
+  if (production) g.rememberSolvedProduction(id, production)
+  g.bus.emit('design:saved', { id, created: false })
+  return true
+}
+
+/** Draft readiness excludes its own saved flag, permitting explicit self-recursion. */
+export function designDependenciesReady(g: Game, doc: SigilDoc, selfId?: string): boolean {
+  return g.referencedDesignKey(doc).split(',').every(ref => !ref.endsWith(':unsolved') || ref.startsWith(`${selfId}:`))
 }

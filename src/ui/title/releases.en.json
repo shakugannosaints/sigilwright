@@ -28,5 +28,7 @@
   "蓝图开关与几何识别": "Blueprint switches and geometry",
   "蓝图生成阵独立开关可释放阵位并保留连线。完善分段、反向和混合构图识别，保留笔画成本与阵核许可；三线共点、室利耶陀罗与明点按真实有效交汇计数。": "Generator switches free blueprint slots while retaining links. Segmented, reversed and mixed geometry recognition preserves stroke costs and core eligibility. Concurrence, Sri Yantra and Bindu count actual valid intersections.",
   "近期绘图与界面改进": "Recent drawing and interface changes",
-  "已有发现、购买权益与认证记录保留。反馈时请附章节、步骤与阵图分享码，欢迎在 QQ 群 609375590 反馈。": "Discoveries, purchased entitlements and certifications are retained. Include your chapter, steps and design share code when reporting issues to QQ group 609375590."
+  "已有发现、购买权益与认证记录保留。反馈时请附章节、步骤与阵图分享码，欢迎在 QQ 群 609375590 反馈。": "Discoveries, purchased entitlements and certifications are retained. Include your chapter, steps and design share code when reporting issues to QQ group 609375590.",
+  "绘图解算开关": "Drawing solve switch",
+  "工坊可暂停几何、收益和阵律提示计算，继续绘图并保存。未解算阵图可先放入蓝图，保持关闭且不占槽位；开启解算完成后，再手动启用卡片。": "Pause geometry, income and rule-hint solving in the workshop while drawing or saving. Unsolved drawings can be staged in the blueprint, off and without using slots. Turn solving on, then enable each card manually after it finishes."
 }

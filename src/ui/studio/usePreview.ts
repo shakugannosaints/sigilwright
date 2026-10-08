@@ -19,43 +19,45 @@ export function substantial(doc: SigilDoc): boolean {
 }
 
 /** One background job plus the latest desired document; mouse moves never build a job queue. */
-export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string) {
+export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string, enabled = true) {
   const previousDoc = useRef<SigilDoc>(undefined)
   const doc = useMemo(() => {
+    if (!enabled) return emptyDoc()
     const next = geometryDoc(sourceDoc)
     if (previousDoc.current && sameDoc(previousDoc.current, next)) return previousDoc.current
     previousDoc.current = next
     return next
-  }, [sourceDoc.shapes, sourceDoc.nextSeq])
+  }, [sourceDoc.shapes, sourceDoc.nextSeq, enabled])
   const contextKey = game.geometryContextKey(), version = game.designsKey()
   const namedProgress = game.namedProgressKey()
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.
-  const ctx = useMemo(() => trial ? game.ctx() : game.analysisContext(doc, selfId), [game, contextKey, version, doc, selfId, trial])
+  const ctx = useMemo(() => !enabled || trial ? game.ctx() : game.analysisContext(doc, selfId), [game, contextKey, version, doc, selfId, trial, enabled])
   const epoch = useUI(s => s.studioNonce)
   const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, namedProgress, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, namedProgress, version, epoch])
   const dependencies = game.referencedDesignKey(doc)
   const cacheKey = useMemo(() => previewKey(doc, contextKey, dependencies, selfId), [doc, contextKey, dependencies, selfId])
   // A completed job writes this cache without changing its semantic key. Read
   // it on render so a previously memoized miss cannot cause a redundant job.
-  const cachedGeometry = trial ? undefined : previewsFor(game).get(cacheKey) ?? savedPreview(game, doc, selfId)
+  const cachedGeometry = !enabled || trial ? undefined : previewsFor(game).get(cacheKey) ?? savedPreview(game, doc, selfId)
   const cached = useMemo(() => {
     if (!cachedGeometry) return
     const quality = cachedGeometry.curveQuality ?? game.peekCurveQuality(doc)
     return quality ? { ...cachedGeometry, curveQuality: quality } : undefined
   }, [cachedGeometry, game, doc])
-  const background = useMemo(() => substantial(doc), [doc, version])
+  const background = useMemo(() => enabled && substantial(doc), [doc, version, enabled])
   const latest = useRef(desired); latest.current = desired
   const [settled, setSettled] = useState<Settled>()
   const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired; hintsKey: string }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
   const synchronous = useMemo(() => {
+    if (!enabled) return undefined
     if (cached) return { analysis: cached, trial: undefined }
     if (background) return undefined
     const res = trial ? game.trialCheck(trial, doc) : undefined
     return { analysis: { ...(res?.a ?? game.analyzeDoc(doc, selfId)), curveQuality: game.curveQuality(doc) }, trial: res }
-  }, [background, desired, cached])
+  }, [background, desired, cached, enabled])
   const empty = useMemo(() => game.analyzeDoc(emptyDoc()), [ctx])
   const previous = useRef<{ desired: Desired; analysis: SigilAnalysis; trial?: Settled['trial']; game: typeof game } | undefined>(undefined)
-  const complete = synchronous?.analysis ?? (settled?.desired === desired ? settled.analysis : undefined) ?? cached
+  const complete = enabled ? synchronous?.analysis ?? (settled?.desired === desired ? settled.analysis : undefined) ?? cached : undefined
   const trialResult = synchronous?.trial ?? (settled?.desired === desired ? settled.trial : undefined)
   useLayoutEffect(() => {
     if (complete) {
@@ -121,7 +123,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
   }, [background])
 
   submit.current = () => {
-    if (cached) return
+    if (!enabled || cached) return
     const state = work.current, want = latest.current
     if (state.busy) return
     if (state.fallback) {
@@ -151,13 +153,13 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string)
     window.clearTimeout(state.timer)
     if (!cached) state.timer = window.setTimeout(() => submit.current(), 80)
     return () => window.clearTimeout(state.timer)
-  }, [background, desired, cached])
+  }, [background, desired, cached, enabled])
   const pending = background && !complete
-  const geometry = complete ?? retained?.analysis ?? empty
-  const analysis = useMemo(() => trial ? geometry : settleInscription(geometry, sourceDoc, ctx), [geometry, sourceDoc.ins, ctx, trial])
+  const geometry = enabled ? complete ?? retained?.analysis ?? empty : empty
+  const analysis = useMemo(() => !enabled || trial ? geometry : settleInscription(geometry, sourceDoc, ctx), [geometry, sourceDoc.ins, ctx, trial, enabled])
   useLayoutEffect(() => {
     if (complete && !trial && game.rememberDraftAnalysis(sourceDoc, selfId, analysis, contextKey, version)) draftPreviewSignal(game).publish()
   }, [complete, trial, sourceDoc, selfId, analysis, contextKey, version])
   return { analysis, geometry,
-    trial: trialResult ?? retained?.trial, background, pending, workerActive: background && !!work.current.worker, hints: !pending && settled?.desired === desired ? settled.hints : undefined }
+    trial: enabled ? trialResult ?? retained?.trial : undefined, background, pending, workerActive: background && !!work.current.worker, hints: !pending && settled?.desired === desired ? settled.hints : undefined }
 }

@@ -14,6 +14,9 @@ export interface Preview {
 }
 
 interface StudioState {
+  solveEnabled: boolean
+  /** True only when both geometric and economic previews match this document. */
+  solveReady: boolean
   designId?: string
   name: string
   doc: SigilDoc
@@ -108,7 +111,7 @@ const scheduleLiveSave = () => {
 }
 
 const draftChanged = (a: StudioState, b: StudioState) =>
-  a.doc !== b.doc || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
+  a.solveEnabled !== b.solveEnabled || a.doc !== b.doc || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
 
 function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): string[] {
   if (showGuides) return ids
@@ -119,6 +122,7 @@ function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): st
 export const nextDesignName = () => t('studio.defaultName', { n: game.state.designOrder.length + 1 })
 
 export const useStudio = create<StudioState>((set, get) => ({
+  solveEnabled: true, solveReady: false,
   name: '',
   doc: emptyDoc(),
   savedJson: JSON.stringify(emptyDoc()),
@@ -154,6 +158,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const doc = draft ? cloneDoc(draft.doc) : savedDoc
     studioLoaded = true
     set({
+      solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false,
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
       undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
@@ -227,7 +232,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     else s.setTool('select')
   },
   set(p) {
-    if (!studioLoaded && ('name' in p || 'doc' in p || 'trial' in p)) get().load(undefined, { resume: true })
+    if (!studioLoaded && ('name' in p || 'doc' in p || 'trial' in p || 'solveEnabled' in p)) get().load(undefined, { resume: true })
     const before = get()
     set(p)
     if (draftChanged(before, get())) saveDraftNow()
@@ -253,12 +258,15 @@ export function useEditorState() {
 // Mirror only persisted content, not selection, previews, tool state, or undo history.
 // Live gestures update this snapshot in memory; commits flush once at the end of the operation.
 const offDraft = useStudio.subscribe((s, prev) => {
+  if (s.doc !== prev.doc || s.solveEnabled !== prev.solveEnabled) {
+    useStudio.setState({ solveReady: false, ...(s.solveEnabled ? {} : { hints: [], reveal: undefined, focusRule: undefined, focusShapes: undefined, coreHover: undefined, coreTarget: undefined }) })
+  }
   // A new selection invalidates its pivot; commits with the same ids keep it.
   if (s.selection !== prev.selection && s.selection.join('|') !== prev.selection.join('|')) {
     useStudio.setState({ rotationCenter: undefined, rotationCandidate: undefined, rotationPhase: 'select' })
   }
   if (!studioLoaded || !draftChanged(s, prev)) return
-  game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial }
+  game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled }
 })
 if (game.state.studioDraft) useStudio.getState().load(undefined, { resume: true })
 const offReplace = onGameReplaced(() => useStudio.getState().load(undefined, { resume: true }))

@@ -11,7 +11,6 @@ import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
 import { designRates, productionAnalysis, type ProductionAnalysis } from './metrics'
-import { sameDoc, withoutShapeNames } from '../../core/sigil/ops'
 import { useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
@@ -23,7 +22,7 @@ import { GlobalBonuses } from './GlobalBonuses'
 import { designP } from '../../core/economy/game'
 import { useDocumentAnalysis } from './useDocumentAnalysis'
 import { amplifierCapacity } from '../../content/economy/nodes'
-import { useEconomicPreview } from './useEconomicPreview'
+import type { useEconomicPreview } from './useEconomicPreview'
 import type { EconomicDetail, EconomicPreview } from '../sigil/economicPreview'
 import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
 import { SubarrayBreakdown } from './SubarrayBreakdown'
@@ -262,7 +261,7 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
   </details>
 }
 
-export function AnalysisPanel({ analysis: geometry, pending: geometryPending = false }: { analysis: SigilAnalysis; pending?: boolean }) {
+export function AnalysisPanel({ analysis: geometry, pending: geometryPending = false, economic = { economy: undefined, inspection: undefined, baseline: undefined, pending: false, error: undefined }, compare = false }: { analysis: SigilAnalysis; pending?: boolean; economic?: ReturnType<typeof useEconomicPreview>; compare?: boolean }) {
   const locale = useLocale()
   const [tab, setTab] = useState<'sigil' | 'global'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
@@ -279,9 +278,6 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   }), [doc.shapes, geometry, geometryPending, locale])
   usePageSearchSource(searchSource)
   const epoch = useUI(s => s.studioNonce)
-  const savedDoc = selfId ? game.state.designs[selfId]?.doc : undefined
-  const compare = useMemo(() => !!savedDoc && !sameDoc(withoutShapeNames(savedDoc), withoutShapeNames(doc)), [savedDoc, doc])
-  const economic = useEconomicPreview(game, doc, selfId, !trial, compare)
   const previousEconomy = useRef<{ owner: typeof game; selfId?: string; epoch: number; economy: EconomicPreview; inspection?: SubInspection } | undefined>(undefined)
   useLayoutEffect(() => {
     if (economic.economy) previousEconomy.current = { owner: game, selfId, epoch, economy: economic.economy, inspection: economic.inspection }

@@ -1,16 +1,19 @@
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { cleanOverlaps, deleteShapes, duplicateShapes, moveShapes } from '../../core/sigil/ops'
+import { cleanOverlaps, deleteShapes, duplicateShapes, moveShapes, sameDoc, withoutShapeNames } from '../../core/sigil/ops'
 import { copySelection, cutSelection, hasClip, insertable, insertDesign, pasteClip, useClip } from './clipboard'
 import { emptyDoc } from '../../core/sigil/types'
 import { t, useLocale } from '../../i18n'
-import { game } from '../runtime'
+import { completeDesignSolve, designDependenciesReady } from '../../core/economy/game'
+import { game, saveNow } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { isDirty, nextDesignName, useEditorState, useStudio } from './studioStore'
-import { substantial, usePreview } from './usePreview'
+import { usePreview } from './usePreview'
+import { useEconomicPreview } from './useEconomicPreview'
+import { solvedProduction } from './metrics'
+import { MobileSheet } from '../kit/MobileSheet'
 import { useCachedHints } from './useCachedHints'
-import { prepareSave } from './savePreview'
 import { findResonance } from '../../core/sigil/resonance'
 import { StudioCanvas } from './StudioCanvas'
 import { ActionBar } from './ActionBar'
@@ -34,17 +37,23 @@ export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: strin
   const s = useStudio.getState()
   const ui = useUI.getState()
   if (!s.doc.shapes.length) return
-  const baseline = s.designId && opts.baseline && opts.baseline.key === game.savedAnalysisKey(s.designId) ? opts.baseline.analysis : undefined
-  const saved = s.designId ? game.state.designs[s.designId] : undefined
-  if (typeof Worker !== 'undefined' && (substantial(s.doc) && !game.draftAnalysis(s.doc, s.designId)
-    || saved && substantial(saved.doc) && !baseline && !game.peekAnalysis(saved.id))) {
-    prepareSave(s.doc, s.designId, base => saveCurrent({ ...opts, baseline: base })); return
+  // Off/pending drawings are published as inert bodies, never solved by the save path.
+  if (!s.solveEnabled || typeof Worker !== 'undefined' && (!s.solveReady || !game.draftAnalysis(s.doc, s.designId))) {
+    const name = s.name.trim() || nextDesignName()
+    const existing = s.designId && game.state.designs[s.designId]
+    if (existing) game.saveDesign(existing.id, s.doc, name, true)
+    const id = existing ? existing.id : game.createDesign(name, s.doc, undefined, true)
+    s.markSaved(id, name)
+    ui.toast({ tone: 'plain', titleKey: 'studio.saved', bodyKey: 'studio.solve.saved' })
+    sfx('save')
+    return
   }
+  const baseline = s.designId && opts.baseline && opts.baseline.key === game.savedAnalysisKey(s.designId) ? opts.baseline.analysis : undefined
   const name = s.name.trim() || t('studio.defaultName', { n: game.state.designOrder.length + 1 })
   if (s.designId && game.state.designs[s.designId]) {
-    const baseA = baseline ?? game.analysisFor(s.designId)
+    const baseA = baseline ?? game.peekAnalysis(s.designId) ?? (typeof Worker === 'undefined' ? game.analysisFor(s.designId) : undefined)
     const curA = game.analyzeDoc(s.doc, s.designId)
-    const before = baseA?.kind
+    const before = baseA?.kind ?? summariesFor(game).current(game, s.designId)?.kind
     const after = curA.kind
     if (!opts.confirmed && before && before !== after && ui.settings.promptKindChange) {
       const n = game.instancesOf(s.designId)
@@ -100,7 +109,7 @@ export function copyStudioDesign(): void {
   const s = useStudio.getState()
   if (!s.doc.shapes.length) return
   const name = t('studio.copyDesign.name', { name: s.name.trim() || nextDesignName() })
-  const id = game.createDesign(name, s.doc)
+  const id = game.createDesign(name, s.doc, undefined, !s.solveEnabled || !s.solveReady)
   s.markSaved(id, name)
   useUI.getState().openStudio(id)
   sfx('save')
@@ -175,7 +184,8 @@ function InsertMenu() {
 
 export function Studio() {
   useLocale()
-  useLibrarySummaries(game)
+  const solveEnabled = useStudio(s => s.solveEnabled)
+  useLibrarySummaries(game, solveEnabled)
   // Preview acceptance also drives discoveries/rewards, including behind a modal.
   useGameChange(true)
   useDiscoveryReveal()
@@ -203,15 +213,30 @@ export function Studio() {
     setFitTick(x => x + 1)
   }, [nonce, want, resume, setModal])
 
-  const result = usePreview(st.doc, st.designId, st.trial)
+  const dependenciesReady = designDependenciesReady(game, st.doc, st.designId)
+  const solving = solveEnabled
+  const result = usePreview(st.doc, st.designId, st.trial, solving)
   const { analysis, pending, background, hints: workerHints, trial: trialRes } = result
+  const savedDoc = st.designId ? game.state.designs[st.designId]?.doc : undefined
+  const savedReady = !!st.designId && game.designReady(st.designId)
+  const compare = useMemo(() => !!savedDoc && savedReady && !sameDoc(withoutShapeNames(savedDoc), withoutShapeNames(st.doc)), [savedDoc, savedReady, st.doc])
+  // The coordinator stays outside the mobile drawer. Panel visibility cannot certify completion.
+  const economic = useEconomicPreview(game, st.doc, st.designId, solving && !st.trial, compare, true)
+  const solveContext = game.geometryContextKey(), solveVersion = game.designsKey()
+  useEffect(() => {
+    const ready = solving && !pending && !economic.pending && !economic.error
+    const current = useStudio.getState()
+    if (current.doc !== st.doc || current.designId !== st.designId || current.solveEnabled !== solveEnabled) return
+    if (current.solveReady !== ready) useStudio.setState({ solveReady: ready })
+    if (ready && !st.trial && st.designId && completeDesignSolve(game, st.designId, st.doc, analysis, solveContext, solveVersion, solvedProduction(analysis, economic))) saveNow()
+  }, [solving, solveEnabled, pending, st.doc, st.designId, st.trial, analysis, economic.pending, economic.error, economic.economy, economic.inspection, solveContext, solveVersion])
   const namedProgress = game.namedProgressKey()
-  const cachedHints = useCachedHints(st.doc, st.designId, result.geometry, background && !pending && workerHints === undefined)
+  const cachedHints = useCachedHints(st.doc, st.designId, result.geometry, solving && background && !pending && workerHints === undefined)
 
   // Discovery + geometry voicing
   const prevSym = useRef(1)
   useEffect(() => {
-    if (pending) return
+    if (!solving || pending) return
     const id = window.setTimeout(() => {
       game.notice(analysis)
       const n = analysis.symmetry.n
@@ -219,10 +244,10 @@ export function Studio() {
       prevSym.current = n
     }, 260)
     return () => window.clearTimeout(id)
-  }, [analysis, settings.geometrySound, pending, namedProgress])
+  }, [analysis, settings.geometrySound, pending, namedProgress, solving])
   // Geometry hints do not need to be rebuilt while writing an inscription.
   useEffect(() => {
-    if (pending || background) return
+    if (!solving || pending || background) return
     const shapes = useStudio.getState().doc.shapes
     useStudio.setState({ hints: [] })
     const hid = window.setTimeout(() => {
@@ -232,9 +257,9 @@ export function Studio() {
       useStudio.setState({ hints })
     }, 520)
     return () => window.clearTimeout(hid)
-  }, [result.geometry, pending, background, namedProgress])
-  useEffect(() => { if (background && !pending && workerHints) useStudio.setState({ hints: workerHints }) }, [background, pending, workerHints])
-  useEffect(() => { if (background && !pending && cachedHints) useStudio.setState({ hints: cachedHints }) }, [background, pending, cachedHints])
+  }, [result.geometry, pending, background, namedProgress, solving])
+  useEffect(() => { if (solving && background && !pending && workerHints) useStudio.setState({ hints: workerHints }) }, [background, pending, workerHints, solving])
+  useEffect(() => { if (solving && background && !pending && cachedHints) useStudio.setState({ hints: cachedHints }) }, [background, pending, cachedHints, solving])
 
   const onAction = (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => {
     const s = useStudio.getState()
@@ -337,6 +362,12 @@ export function Studio() {
         )}
         <span className="spacer" />
         <div className="studio-controls">
+          <Tip content={t('studio.solve.help') + (dependenciesReady ? '' : '\n' + t('studio.solve.dependencies'))}>
+            <button type="button" className={`btn sm ${solveEnabled ? 'active' : 'ghost'}`} role="switch" aria-checked={solveEnabled}
+              aria-label={t('studio.solve')} onClick={() => st.set({ solveEnabled: !solveEnabled })}>
+              <Icon name="power" size={15} />{t(solveEnabled ? 'studio.solve.on' : 'studio.solve.off')}
+            </button>
+          </Tip>
           <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button data-guide="undo" className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
           <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
           <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
@@ -357,9 +388,9 @@ export function Studio() {
       </div>
       <div className="studio-body">
         <div className="studio-col">
-          {st.trial && <TrialBar id={st.trial} res={trialRes} pending={pending} />}
+          {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
           <div className="studio-stage">
-            <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} />
+            <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving} />
             <Toolbar />
             {st.tool !== 'rotate' && <ActionBar analysis={analysis} />}
             <ConstructionMenu />
@@ -367,7 +398,14 @@ export function Studio() {
             <CommandBar onAction={onAction} />
           </div>
         </div>
-        <AnalysisPanel analysis={analysis} pending={pending} />
+        {solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
+          <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('studio.analysis')}</span><span className="mono dim">{t(solveEnabled ? 'studio.solve.unresolved' : 'studio.solve.off')}</span></span>}>
+          <aside className="studio-analysis panel solve-paused" role="status">
+            <div className="panel-title">{t('studio.solve')}</div>
+            <p>{t('studio.solve.paused')}</p>
+          </aside>
+          </MobileSheet>
+        )}
       </div>
     </div>
   )
