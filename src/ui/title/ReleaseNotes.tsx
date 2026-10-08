@@ -12,10 +12,11 @@ import { RELEASE_111 } from './release111'
 import { RELEASE_112 } from './release112'
 import { RELEASE_113 } from './release113'
 import { RELEASE_114 } from './release114'
+import { RELEASE_115 } from './release115'
 import './releaseNotes.css'
 
 // Latest first. Add future announcements here and keep the historical copy.
-const releases = [RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
+const releases = [RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
 
 
 function localizeRelease<T>(value: T): T {
