@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-`pnpm build` 依次执行 TypeScript 检查、Vite 生产构建、现有包体预算检查及分享元数据生成。使用 Vite 8 原生 Oxc 压缩，依赖库单独输出为 vendor chunk；Worker 继续使用原来的 ASCII 字面量配置。浏览器目标和包体上限不变，不需要 Terser。不要通过跳过类型检查或提高预算处理超时。
+`pnpm build` 依次执行 TypeScript 检查、Vite 生产构建、现有包体预算检查及分享元数据生成。使用 Vite 8 原生 Oxc 压缩，依赖库单独输出为 vendor chunk；Worker 继续使用原来的 ASCII 字面量配置。公告数据与专用译文单独输出为 releases chunk，不递归纳入依赖；最新公告先于译文导入，以便 gzip 复用相邻文字。浏览器目标和包体上限不变，不需要 Terser。不要通过跳过类型检查或提高预算处理超时。
 
 ## 源码包
 
