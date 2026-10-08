@@ -40,6 +40,8 @@ interface StudioState {
   curveVariant: Record<string, Record<string, number>>
   /** Design number embedded by the sub-sigil tool. */
   subDid: number
+  /** Displayed member of a whole family; does not edit or reprice the diagram. */
+  familyPreview: number
   symN: number
   snap: boolean
   guideMode: boolean
@@ -136,6 +138,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   starVariant: { n: 5, k: 2 },
   curveVariant: { rose: { n: 6 }, cycloid: { n: 3 }, spiral: { q: 6, w: 1 } },
   subDid: 0,
+  familyPreview: 0,
   symN: 1,
   snap: true,
   guideMode: false,
@@ -159,7 +162,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const doc = draft ? cloneDoc(draft.doc) : savedDoc
     studioLoaded = true
     set({
-      solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false,
+      solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false, familyPreview: 0,
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
       undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, changeFocus: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,

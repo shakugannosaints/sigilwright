@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { hasInternalGeometry } from '../sigil/defs'
 import { angleOf, cross, dist, dot, len, modAngle, sub, TAU, type V2 } from '../math/vec'
 import type { ArcInfo, Curve, Features } from '../sigil/types'
 import { covered, INK_EPS } from './contour'
@@ -32,7 +33,7 @@ function circleThrough(a: V2, b: V2, c: V2): { c: V2; r: number } | undefined {
  * outer ring. Arc metadata is used only if its sampled contour is present. */
 export function circularPaths(f: Pick<Features, 'active' | 'aliases'>): CircularPath[] {
   const groups: Group[] = [], buckets = new Map<string, Group[]>()
-  const sources = f.active.filter(s => !R.primitives.get(s.prim)?.nested)
+  const sources = f.active.filter(s => !hasInternalGeometry(R.primitives.get(s.prim)))
   const group = (c: V2, r: number): Group => {
     const x = Math.floor(c.x / INK_EPS), y = Math.floor(c.y / INK_EPS)
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
@@ -142,7 +143,7 @@ export function circularPaths(f: Pick<Features, 'active' | 'aliases'>): Circular
 
   // A child body's outer ring remains real circle evidence, but references
   // keep their own identities: never fold their contents into ordinary ink.
-  for (const s of f.active.filter(s => R.primitives.get(s.prim)?.nested)) for (const c of s.geom.curves) if (c.t === 'circle')
+  for (const s of f.active.filter(s => hasInternalGeometry(R.primitives.get(s.prim)))) for (const c of s.geom.curves) if (c.t === 'circle')
     groups.push({ c: c.c, r: c.r, intervals: [{ lo: 0, hi: TAU, ids: f.aliases?.get(s.id) ?? [s.id], curves: [c] }] })
 
   const result: CircularPath[] = [], names = new Set(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id]))

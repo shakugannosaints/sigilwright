@@ -22,7 +22,9 @@
 
 - 十九圆花只需要初始圆工具，`named.flower.progress.primitives` 为 `['circle']`，无生命之种发现前置；不要再用第三章限制其发现、倍率或共鸣提示。首次认可照常获得全局 ×1.5，重复检测不重发。回归见 `tests/named-progress.test.ts` 的初始工具与前后台提示用例。
 
-- 五项 `r.boundary.*` 定义、费用与描述暂留在 `content/economy/boundary-research.ts`，统一 `disabled: true`。停用研究不出现在研究树、不允许正常或自动购买，也不由任何研究作弊码授予；旧档收据可以保留，但 `hasResearch`／`researchLevel`／修正项均不生效。`disabled` 与保留历史效果的 `retired` 不同，不能互换。已删除无穷突破、演出、工作面、原墨生产与 ℵ₀→ℵ₁ 玩法；保存普通回环不再重置钱包或产线。读写存档丢弃旧 `infinity` 字段，清理停用研究的追踪和自动队列目标，其他普通数据保留；无限精度留下的零精度历史记录按普通精度下限修正，不清除合法精度进度。毕业弹窗仅说明已毕业并可继续打磨作品。回归见 `tests/boundary-disabled.test.ts` 和内存界面 `tests/fixtures/boundary-disabled.html`；旧入口与流程验收仅作历史资料。当前停用验收与基线测试限制见 [无穷内容撤下](reviews/2026-10-07/infinity-withdrawal/README.md)。
+- 无穷 v1 已恢复五项 `r.boundary.*` 毕业后研究；保存有效的收缩引用回路才触发 ℵ₀，后台精确解算完成也必须补做保存判定。`sigil/boundary.ts` 检查完整可达引用图的强连通分量，每个回路成员只有一个有效递归出口，辅助线／界外引用不能接通回路。`economy/infinity.ts` 重开经济与研究，保留作品、探索收据、技法及原生绘图权限，并安装可生产的序列容器。原生权限放在 `tool.*`，新阶段与研究里程碑放在 `infinity.*` flags；旧原型的顶层 `infinity` 字段仍丢弃，不能作为新版状态恢复。
+
+- 新路线是几何输入 → 输出接续 → 有效极限 → 全部无限解，`r.infinity.*` 只在阵律典的无穷子页研究，继续使用原 Studio／阵图库／蓝图。`sigil/family.ts` 区分结构证明与有限生产投影；声明输入／输出存于数值参数，`sequence`／`limit` 的 `seed`、`anchor` 与 `advance.args.mapper` 指向本阵图元 seq，复制、删除、清理重合和分享必须保持这些依赖。完整族通过收缩、分离、范围与持续有效图形的保守证明取得 ℵ₁；预览数量不参与晋阶。`PrimitiveDef.symbolicGeometry` 声明轮廓仅是容器，共用 `hasInternalGeometry` 防止被普通圆合并或赋予整族对称奖励；内部普通几何继续正常判定。生产／负载用有限权重平均后按容器面积结算，三项新关系分别 ×1.25／×1.5／×2。几何上下文版本为 3，旧缓存必须失效。范围、试玩及验收见 [无穷设计](design/infinity-v1.md) 和 [实测记录](reviews/2026-10-09/infinity-v1/README.md)。历史撤下资料和旧 fixture 仅作历史对照。
 
 - 生成阵开关存于蓝图实例的 `cfg.disabled`：1 为关闭，缺省／0 为开启；只影响生成阵，增幅阵忽略这一设置，改回生成阵时恢复原设置。`Game.nodeUsesSlot` 统一实际阵位占用、活动节点、阵位图纳入与供给方案合法性；关闭节点仍保留实际端口与连线，流求解输出为零，不可作为地脉支点。`leyPoints` 在筛选之前解析旧档默认坐标，避免切换导致其他节点旋转，关闭节点已有坐标与地脉线保留。满阵位允许放入生成阵并自动关闭，扩容／删除其他节点不会自动开启；开启操作须有空位。复制完整模块先为增幅阵预留阵位，超额生成阵关闭，内部连线与独立配置继续复制；未配置开关的旧档保留原阵位优先顺序和待机行为。完整供给方案保存开关，源阵预设沿用当前节点开关，预测与在线／离线生产共用 Game 判据。阵图库的可添加状态只读轻量 Worker 摘要，禁止为了判断开关在 render 中逐项调用完整几何分析。回归见 `tests/generator-switch.test.ts` 和 `tests/fixtures/generator-switch.html`。
 

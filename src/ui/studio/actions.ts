@@ -102,7 +102,8 @@ export const CONSTRUCT_VARIANTS: Record<string, ConstructVariant[]> = {
 }
 export function availableConstructs(doc: SigilDoc, ids: string[]) {
   const shapes = doc.shapes.filter(s => ids.includes(s.id))
-  return R.constructs.all().filter(c => game.isUnlocked('construct', c.id) && shapes.some(s => c.accepts(s, R.primitives.must(s.prim).family)))
+  // Continuation needs a second geometric source, chosen in the input fields.
+  return R.constructs.all().filter(c => c.id !== 'advance' && game.isUnlocked('construct', c.id) && shapes.some(s => c.accepts(s, R.primitives.must(s.prim).family)))
 }
 export function constructSelection(doc: SigilDoc, ids: string[], construct: string, opts: Params) {
   let d = doc

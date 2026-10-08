@@ -56,7 +56,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     const transfers = new Map<string, Map<ElementId, Decimal>>()
     const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
     for (const c of a.cores) {
-      if (c.core.kind === 'sub' && context.localSubLoad) {
+      if (c.core.kind === 'sub' && !c.core.family && context.localSubLoad) {
         const info = child(c.core.sub!.did)
         if (!info) continue
         const structure = coupling === 'source' ? 1 : c.muls.reduce((v, m) => v * m.mul, 1)

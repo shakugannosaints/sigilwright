@@ -21,13 +21,15 @@ import { summariesFor } from '../blueprint/librarySummaries'
 import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 import { actionKey, editingText, runEditAction } from './actions'
 import { toolbarLayout } from './toolbarLayout'
+import { FamilyFields } from './FamilyControls'
+import { isFamilyShape } from '../../core/sigil/family'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
   { id: 'shape', members: ['circle', 'tri', 'square', 'pent', 'hex', 'itri', 'star'] },
   { id: 'line', members: ['segment', 'ray'] },
   { id: 'curve', members: ['arc', 'rose', 'cycloid', 'spiral'] },
-  { id: 'nest', members: ['sub'] },
+  { id: 'nest', members: ['sub', 'sequence', 'limit'] },
 ]
 /** Variant choices per curve tool: `key` is the param, `label` renders a chip. */
 const CURVE_VARIANTS: Record<string, { key: string; values: number[]; label: (v: number) => string }> = {
@@ -64,7 +66,7 @@ const hasVariants = (id: string) => id === 'star' || id === 'sub' || !!CURVE_VAR
 function VariantBadge({ id }: { id: string }) {
   const st = useEditorState()
   if (id === 'star') return <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>
-  if (id === 'sub') return st.subDid > 0 ? <span className="tool-badge mono">#{st.subDid}</span> : null
+  if (id === 'sub' || isFamilyShape({ prim: id })) return <span className="tool-badge mono">{id === 'sequence' ? 'Σ' : id === 'limit' ? 'lim' : st.subDid > 0 ? `#${st.subDid}` : ''}</span>
   const cv = CURVE_VARIANTS[id]
   if (!cv) return null
   return <span className="tool-badge mono">{cv.label(st.curveVariant[id]?.[cv.key] ?? 0)}{id === 'spiral' && (st.curveVariant.spiral?.w === -1 ? '↺' : '↻')}</span>
@@ -395,7 +397,7 @@ export function PropsPanel() {
           const current = useStudio.getState()
           if (current.savedDoc === st.savedDoc) current.commit(renameShape(current.doc, s.id, name), current.selection)
         }} />
-        {def.params.map(spec => (s.prim === 'sub' && spec.key === 'did' ? (
+        {def.params.filter(spec => !isFamilyShape(s) || !['did', 'seed', 'anchor', 'all'].includes(spec.key)).map(spec => (s.prim === 'sub' && spec.key === 'did' ? (
           <label key={spec.key} className="prop-field wide">
             <span className="prop-key mono">{t('param.did')}</span>
             <select className="field" value={s.p.did} onChange={e => st.commit(updateShape(st.doc, s.id, { ...s.p, did: Number(e.target.value) }), st.selection)}>
@@ -413,6 +415,7 @@ export function PropsPanel() {
           <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />
         )))}
       </div>
+      <FamilyFields key={s.id} shape={s} />
       <div className="props-row">
         <button className={`btn sm ${s.guide ? 'ley' : ''}`} onClick={() => runEditAction('guideSelection')}><Icon name="guide" size={14} />{t('studio.act.guide')} · {actionKey('guideSelection')}</button>
         {s.bind && (

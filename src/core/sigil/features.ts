@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { hasInternalGeometry } from './defs'
 import { contour, covered as curveCovered, sameContour, INK_EPS } from '../geometry/contour'
 import { EPS, dist, len, type V2 } from '../math/vec'
 import { PointClusters, distToCurve, incidenceTolerance, intersect } from '../geometry/intersect'
@@ -81,9 +82,9 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
       const dup = active.find(a => a.prim === s.prim && (s.prim === 'sub' && ctx.sub
         ? sameSubGeometry(sourceById.get(a.id)!.p, s.p, ctx, Math.max(EPS, tol))
         : def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol)) ||
-          !def.nested && sameContour(ink.get(a.id)!,physical,INK_EPS)) ||
-        !def.nested && !R.primitives.get(a.prim)?.nested && sameContour(ink.get(a.id)!, physical, INK_EPS))
-      if (dup || (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
+          !hasInternalGeometry(def) && sameContour(ink.get(a.id)!,physical,INK_EPS)) ||
+        !hasInternalGeometry(def) && !hasInternalGeometry(R.primitives.get(a.prim)) && sameContour(ink.get(a.id)!, physical, INK_EPS))
+      if (dup || (!hasInternalGeometry(def) && geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
         fs.active = false
         fs.reason = 'merged'
         if (dup) aliases.get(dup.id)!.push(s.id)
@@ -117,7 +118,7 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   for (const e of index.outlines) if (e.directIds.length) {
     const owner = e.directIds.find(id => byId.get(id)?.active)
     if (!owner) continue
-    const fragments = e.sourceIds.filter(id => id !== owner && byId.get(id)?.active && !completeSources.has(id) &&
+    const fragments = e.sourceIds.filter(id => id !== owner && byId.get(id)?.active && !hasInternalGeometry(R.primitives.get(byId.get(id)!.prim)) && !completeSources.has(id) &&
       byId.get(id)!.geom.curves.every(c => curveCovered(c, e.geom.curves, INK_EPS)))
     // Partial coincident ink may prove a different closed path. Fold only a
     // complete assembled copy, rather than every fragment touching its owner.
@@ -127,7 +128,7 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
       for (const outline of index.outlines) for (const p of outline.polygon?.vertices ?? outline.geom.vertices) {
         const key = cell(p), bucket = corners.get(key) ?? []; bucket.push(p); corners.set(key, bucket)
       }
-      for (const s of active) if (!s.geom.arc && !s.geom.curve && !R.primitives.get(s.prim)?.nested)
+      for (const s of active) if (!s.geom.arc && !s.geom.curve && !hasInternalGeometry(R.primitives.get(s.prim)))
         for (const c of s.geom.curves) if (c.t === 'seg') for (const p of [c.a, c.b]) {
           const key = cell(p), bucket = endpoints.get(key) ?? []; bucket.push({ p, id: s.id }); endpoints.set(key, bucket)
         }
@@ -155,13 +156,13 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   f.circles = [WARD, ...settled.outlines.filter(e => e.geom.family === 'circle'
     && !(len(e.geom.center!) <= EPS && Math.abs(e.geom.radius! - 1) <= EPS)).map(e => ({
     id: e.id, c: e.geom.center!, r: e.geom.radius!,
-  })), ...circles.filter(c => c.id !== 'ward' && R.primitives.get(byId.get(c.id)!.prim)?.nested)]
+  })), ...circles.filter(c => c.id !== 'ward' && hasInternalGeometry(R.primitives.get(byId.get(c.id)!.prim)))]
   // The same physical stroke has the same contacts, whether drawn as a whole
   // polygon, a reversed side or several touching segments. Include crossings
   // within one editing object and exclude artificial collinear seams.
   const bodies: ContactBody[] = settled.strokes.map(s => ({ id: s.id, geom: { curves: [{ t: 'seg', a: s.a, b: s.b }] } }))
   for (const s of f.active) {
-    const curves = s.geom.arc || s.geom.curve || R.primitives.get(s.prim)?.nested
+    const curves = s.geom.arc || s.geom.curve || hasInternalGeometry(R.primitives.get(s.prim))
       ? s.geom.curves : s.geom.curves.filter(c => c.t !== 'seg')
     if (curves.length) bodies.push({ id: s.id, geom: { curves } })
   }

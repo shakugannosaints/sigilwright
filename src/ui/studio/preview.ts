@@ -4,6 +4,7 @@ import { deserialize } from '../../core/save/save'
 import { resonanceSteps, type ResonanceHint } from '../../core/sigil/resonance'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { R } from '../../core/registry'
+import { isFamilyShape } from '../../core/sigil/family'
 import { recognizeNamed } from '../../core/sigil/analyze'
 import { boundaryIndex, boundaryMembership } from '../../core/geometry/entities'
 
@@ -14,6 +15,7 @@ export function requiresBackgroundPreview(doc: SigilDoc, nestedDoc: (id: string)
   const seen = new Set<string>(), pending = [doc]
   while (pending.length) {
     for (const s of pending.pop()!.shapes) {
+      if (isFamilyShape(s)) return true
       const def = R.primitives.get(s.prim), n = def?.nested?.(s.p)
       weight += ['rose', 'cycloid', 'spiral'].includes(s.prim) ? 64
         : n ? 1 : Math.max(1, def?.geom(s.p).curves.length ?? 1)

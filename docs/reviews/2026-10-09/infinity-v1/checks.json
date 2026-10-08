@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-09",
+  "relatedTests": { "filesPassed": 27, "testsPassed": 240, "testsSkipped": 1 },
+  "productionBuild": { "passed": true, "includesTypecheck": true, "gzipJavaScriptKiB": 1050.2, "budgetKiB": 2073.5 },
+  "fonts": { "chineseGlyphs": 1421, "sansMissing": 0, "serifMissing": 0 },
+  "browser": { "steps": 11, "desktop": [1440, 960], "mobile": [390, 844], "errors": 0, "passed": true, "resourceAccumulationSkipped": true },
+  "inheritedFailure": {
+    "file": "tests/design-import-preparation.test.ts",
+    "line": 54,
+    "case": "publishes exact analyses and curve eligibility before change listeners or tick read them (true)",
+    "expectedEligible": true,
+    "actualEligible": false,
+    "baselineCommit": "2a89277560815829c9a7697a69432b66e411f5e9",
+    "baselineReproduced": true,
+    "baselineTestsPassed": 11,
+    "baselineTestsFailed": 1
+  },
+  "balance": { "completeIdleDurationCalibrated": false }
+}

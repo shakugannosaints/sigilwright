@@ -1,5 +1,6 @@
 import type { InscriptionContext, InscriptionResult, InscriptionSpec } from './inscription'
 import type { V2 } from '../math/vec'
+import type { FamilyResult } from './family'
 
 /** Numeric parameters of a shape, in ward units (ward radius = 1) and radians. */
 export type Params = Record<string, number>
@@ -166,6 +167,8 @@ export interface Core {
   sides: number
   /** Embedded design number and its uncapped geometric order, inherited from SubInfo.sym. */
   sub?: { did: number; sym: number }
+  /** A whole parameterized sequence/domain, settled independently of ordinary references. */
+  family?: FamilyResult
 }
 
 export interface Features {
@@ -246,6 +249,10 @@ export interface AnalyzeContext {
   localSubLoad?: boolean
   /** Settled production load, including children without transferable output. */
   subLoad?(did: number): number
+  /** Whole-family construction. Its preview budget never decides its cardinality. */
+  family?(doc: SigilDoc, shape: ShapeDef): FamilyResult
+  /** Geometric inputs of the current instantiated template, in its own ward coordinates. */
+  inputs?: { x: number; y: number; r: number }[]
 }
 
 export interface RuleHit {
@@ -294,6 +301,7 @@ export interface CoreResult {
 }
 
 export interface SigilAnalysis {
+  families?: { shape: string; result: FamilyResult }[]
   /** Resolved geometry factors, shared with the preview worker and the editor breakdown. */
   factors?: { global: number; amp: number; ampK: number; ampBaseT: number; throughput: number }
   /** Editor-only fixed curve benchmark; populated by preview, including its worker. */

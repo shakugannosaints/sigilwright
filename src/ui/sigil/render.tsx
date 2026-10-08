@@ -5,10 +5,11 @@ import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { TiledNested } from './TiledNested'
 import { expandedPaths, SMALL_VECTOR_PATHS, type PaintDefinition, type PaintPath, type PaintPlan, type PaintView } from './tile-plan'
 import { R } from '../../core/registry'
+import { isFamilyShape } from '../../core/sigil/family'
 import { ELEMENTS, type Curve, type ShapeDef, type SigilDoc } from '../../core/sigil/types'
 import type { ThumbnailAnalysis } from './presentation'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
-import { buildNestedDrawing, type NestedUse } from './nested'
+import { buildNestedDrawing, captureNestedDocuments, type NestedUse } from './nested'
 import { bitmapIdentity, cachedBitmap, keepBitmap, nestedBitmaps, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
@@ -110,9 +111,9 @@ export function setDesignLookup(fn: (id: string) => SigilDoc | undefined, versio
 }
 
 /** Shared nested geometry; cycles and depth retain the original drawing rules. */
-export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1 }: { shapes: ShapeDef[]; opacity?: number; width?: number }) {
+export function NestedContents({ shapes, sourceShapes, opacity = A.nestedOpacity, width = 1, familyIndex, lookup = designLookup }: { shapes: ShapeDef[]; sourceShapes?: ShapeDef[]; opacity?: number; width?: number; familyIndex?: number; lookup?: (id: string) => SigilDoc | undefined }) {
   const prefix = `nest${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  const plan = buildNestedDrawing(shapes, designLookup)
+  const plan = buildNestedDrawing(shapes, lookup, familyIndex, sourceShapes)
   const ids = new Map(plan.definitions.map((d, i) => [d.key, `${prefix}-${i}`]))
   const use = (n: NestedUse) => <use key={n.id} href={`#${ids.get(n.ref)}`}
     transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)} ${f(n.r * (n.w ?? 1))})`} />
@@ -230,6 +231,7 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
 
 export interface SigilThumbProps {
   doc: SigilDoc
+  familyLookup?: (id: string) => SigilDoc | undefined
   /** Exact reachable drawing revisions, when the caller already tracks them. */
   drawingVersion?: string
   analysis?: ThumbnailAnalysis
@@ -249,7 +251,7 @@ export interface SigilThumbProps {
 }
 
 /** Vector renderer, also retained for tracing ceremonies and DOM-free exports. */
-export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame }: SigilThumbProps) {
+export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame, familyLookup = designLookup }: SigilThumbProps) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
     const m = new Map<string, { id: string; active: boolean }>()
@@ -289,7 +291,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
               style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
           )
         })}
-        {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} /> : nestedContent}
+        {nestedContent === undefined ? <NestedContents shapes={doc.shapes} lookup={familyLookup} opacity={A.nestedThumbOpacity} width={stroke} /> : nestedContent}
         {ins && <InscriptionRing spec={ins} counted={analysis?.ins?.counted} detail={size >= 120} stroke={stroke * 0.9} />}
       </g>
     </svg>
@@ -310,7 +312,7 @@ export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
 
 function CachedThumb(props: SigilThumbProps) {
   const { doc, analysis, size = 64, ward = true, glow = false, stroke = 1, inscription = true, className } = props
-  const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? props.drawingVersion ?? designVersion() : ''
+  const version = doc.shapes.some(s => isFamilyShape(s) || R.primitives.get(s.prim)?.nested) ? props.drawingVersion ?? designVersion() : ''
   const css = getComputedStyle(document.documentElement)
   const colors = new Map(THUMB_COLORS.map(k => [k, css.getPropertyValue(k).trim()]))
   const key = JSON.stringify(['thumb', A.version, bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, props.frame, [...colors.values()]])
@@ -324,8 +326,7 @@ function CachedThumb(props: SigilThumbProps) {
     const ready = cachedBitmap(key)
     if (ready) { setLoaded({ key, href: ready.href }); return }
     const abort = new AbortController()
-    const captured = new Map<string, SigilDoc>()
-    for (const d of buildNestedDrawing(doc.shapes, designLookup).definitions) captured.set(d.key.split('/').at(-1)!, d.doc)
+    const captured = captureNestedDocuments(doc.shapes, props.familyLookup ?? designLookup)
     const timer = window.setTimeout(() => {
       const ready = cachedBitmap(key)
       if (ready) { setLoaded({ key, href: ready.href }); return }

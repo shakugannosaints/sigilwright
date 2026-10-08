@@ -22,7 +22,7 @@ function discoverAll(g: Game): void {
 }
 
 function researchAll(g: Game): void {
-  const research = R.research.all().filter(r => !r.disabled)
+  const research = R.research.all().filter(r => !r.disabled && (r.branch !== 'infinity' || !!g.state.flags['infinity.rank']))
   g.state.research = [...new Set([...g.state.research, ...research.map(r => r.id)])]
   g.state.researchHistory = [...new Set([...g.state.researchHistory, ...g.state.research])]
   for (const r of research) {
@@ -48,7 +48,7 @@ function unlockAll(g: Game): void {
   for (const u of R.upgrades.all()) g.state.upgrades[u.id] = Math.max(g.state.upgrades[u.id] ?? 0, u.max ?? 1)
   researchAll(g)
   discoverAll(g)
-  for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
+  for (const r of R.rules.all()) if (!r.research || R.research.get(r.research)?.branch !== 'infinity' || g.state.flags['infinity.rank']) g.state.rules[r.id] = 'mastered'
   g.invalidate()
   fillTestAlbum(g)
 }

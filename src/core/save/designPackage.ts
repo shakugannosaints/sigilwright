@@ -1,6 +1,7 @@
 import { R } from '../registry'
 import type { Design } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
+import { isFamilyShape } from '../sigil/family'
 import { cleanShapeName } from '../sigil/ops'
 import { cleanInscription, importDesign, pack, unpack } from './save'
 import { validateShapeParameters } from './validate'
@@ -15,7 +16,7 @@ export interface DesignPackage {
 
 /** Only references participate in dependency collection; geometry is never flattened. */
 export function designDependencies(doc: SigilDoc): number[] {
-  return [...new Set(doc.shapes.filter(s => s.prim === 'sub').map(s => s.p.did))]
+  return [...new Set(doc.shapes.filter(s => s.prim === 'sub' || isFamilyShape(s)).map(s => s.p.did))]
 }
 
 export class DesignPackageError extends Error {
@@ -56,7 +57,7 @@ export function buildDesignPackage(state: { designs: Record<string, Pick<Design,
 
 export function remapDocument(doc: SigilDoc, map: (did: number) => number): SigilDoc {
   const result = structuredClone(doc)
-  for (const s of result.shapes) if (s.prim === 'sub') s.p.did = map(s.p.did)
+  for (const s of result.shapes) if (s.prim === 'sub' || isFamilyShape(s)) s.p.did = map(s.p.did)
   return result
 }
 

@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { hasInternalGeometry } from '../sigil/defs'
 import { closedStraightPaths, spanSources, straightSpans, type StraightSpan } from './straight'
 import { INK_EPS, contour, ContourIndex, sameContour } from './contour'
 import { polygonFacts, type PolygonFacts } from './facts'
@@ -92,7 +93,7 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       outlines.push({ id, sourceIds, directIds, geom: geometry, contactCurves, polygon })
     }
     for (const s of sources) {
-      if (R.primitives.get(s.prim)?.nested) continue
+      if (hasInternalGeometry(R.primitives.get(s.prim))) continue
       const ids = f.aliases?.get(s.id) ?? [s.id]
       add(s.geom, ids, ids.filter(id => id === s.id || !!f.byId?.get(id) &&
         sameContour(contour(f.byId.get(id)!.geom.curves), contour(s.geom.curves), INK_EPS)))
@@ -106,11 +107,11 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       add(p.geom, [...new Set(p.ids.flatMap(id => f.aliases?.get(id) ?? [id]))], direct)
     }
     const circular = circularPaths(f)
-    const ordinaryIds = new Set(sources.filter(s => !R.primitives.get(s.prim)?.nested).flatMap(s => f.aliases?.get(s.id) ?? [s.id]))
+    const ordinaryIds = new Set(sources.filter(s => !hasInternalGeometry(R.primitives.get(s.prim))).flatMap(s => f.aliases?.get(s.id) ?? [s.id]))
     for (const p of circular) if (p.closed && p.sourceIds.some(id => ordinaryIds.has(id))) {
       // A proven closed circular boundary supplies circle facts, not a new
       // editing object or a production licence for an assembled polygon.
-      const direct = sources.filter(s => !R.primitives.get(s.prim)?.nested && s.geom.curves.some(c => c.t === 'circle'
+      const direct = sources.filter(s => !hasInternalGeometry(R.primitives.get(s.prim)) && s.geom.curves.some(c => c.t === 'circle'
         && dist(c.c, p.c) + Math.abs(c.r - p.r) <= INK_EPS)).map(s => s.id)
       add({ family: 'circle', curves: [{ t: 'circle', c: p.c, r: p.r }], vertices: [], anchorPoints: [], snaps: [],
         center: p.c, radius: p.r, size: p.r, extent: len(p.c) + p.r }, p.sourceIds, direct, p.curves)

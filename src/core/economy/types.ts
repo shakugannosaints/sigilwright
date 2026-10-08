@@ -192,7 +192,7 @@ export interface ResearchDef {
   /** Explicit minimum levels for multi-stage prerequisites. */
   requiresLevels?: Record<string, number>
   /** Codex section. */
-  branch: 'form' | 'system' | 'drafting' | 'deepen' | 'boundary'
+  branch: 'form' | 'system' | 'drafting' | 'deepen' | 'boundary' | 'infinity'
   /** Keep later research out of the tree until this milestone is reached. */
   visibleAfter?: string
   /** Shown once the player has discovered this rule. */

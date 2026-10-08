@@ -233,3 +233,11 @@
 .about-text { margin: 0; font-size: .78125rem; line-height: 1.7; color: var(--text-1); }
 .about-url { align-self: center; font-size: .71875rem; }
 a.btn { text-decoration: none; }
+.infinity-rite { position: relative; display: grid; place-items: center; height: 220px; color: var(--brass); overflow: hidden; }
+.infinity-rite svg { width: 200px; height: 200px; stroke: currentColor; stroke-width: .009; }
+.infinity-rite span { position: absolute; font-size: 48px; text-shadow: 0 0 20px var(--brass); }
+.infinity-rite:not(.still) g { animation: infinity-unfold 1.4s ease-out both; }
+.infinity-rite:not(.still) span { animation: infinity-arrive 1.8s ease-out both; }
+@keyframes infinity-unfold { from { opacity: 0; } to { opacity: .75; } }
+@keyframes infinity-arrive { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { .infinity-rite g, .infinity-rite span { animation: none !important; } }

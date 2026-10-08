@@ -11,7 +11,7 @@ export function ruleKnown(g: Game, id: string): boolean {
 
 /** Match the public codex entries, including visible but unaffordable research. */
 export function codexSearchItems(g: Game, tab: string, showResearch: (id: string) => void, showRule: (id: string) => void): SearchItem[] {
-  if (tab === 'research') return R.research.all().filter(r => !r.disabled && !r.retired && g.researchVisible(r.id)).map(r => ({
+  if (tab === 'research' || tab === 'infinity') return R.research.all().filter(r => !r.disabled && !r.retired && g.researchVisible(r.id) && (r.branch === 'infinity') === (tab === 'infinity')).map(r => ({
     id: `research:${r.id}`, label: t(r.nameKey), detail: t(`codex.branch.${r.branch}`),
     text: [t(r.descKey),
       ...(r.unlocks.prims ?? []).map(id => t(R.primitives.must(id).nameKey)),

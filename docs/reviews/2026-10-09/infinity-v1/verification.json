@@ -1,0 +1,67 @@
+{
+  "steps": [
+    "01-graduation",
+    "02-prerequisites",
+    "03-countable-entry",
+    "04-starter-sequence",
+    "05-geometric-input",
+    "06-collapsed-limit",
+    "07-infinity-research",
+    "08-complete-family",
+    "09-uncountable-entry",
+    "10-other-solution",
+    "11-mobile"
+  ],
+  "afterSave": {
+    "rank": 1,
+    "research": [
+      "r.infinity.input"
+    ],
+    "flags": {
+      "infinity.rank": 1,
+      "infinity.response": 1,
+      "infinity.container": 12
+    },
+    "mana": "0.9686228569126423",
+    "rate": "4.8070613246284974",
+    "container": 12
+  },
+  "n0": {
+    "rank": 1,
+    "research": [
+      "r.infinity.input"
+    ],
+    "flags": {
+      "infinity.rank": 1,
+      "infinity.response": 1,
+      "infinity.container": 12
+    },
+    "mana": "3.516846065105372",
+    "rate": "4.8070613246284974",
+    "container": 12,
+    "projection": "M-0.3529411765,0a0.1764705882,0.1764705882 0 1,0 0.3529411765,0a0.1764705882,0.1764705882 0 1,0 -0.3529411765,0|M-0.1764705882,0.1764705882L-0.3292986007,-0.0882352941L-0.0236425758,-0.0882352941L-0.1764705882,0.1764705882|M0.55,0.1L0.4633974596,-0.05L0.6366025404,-0.05L0.55,0.1"
+  },
+  "completeProjection": "M-0.6175,0a0.18,0.18 0 1,0 0.36,0a0.18,0.18 0 1,0 -0.36,0|M-0.4375,0.18L-0.5933845727,-0.09L-0.2816154273,-0.09L-0.4375,0.18|M0.55,0.1L0.4633974596,-0.05L0.6366025404,-0.05L0.55,0.1|M-0.4735,0a0.036,0.036 0 1,0 0.072,0a0.036,0.036 0 1,0 -0.072,0|M0.2265,0a0.036,0.036 0 1,0 0.072,0a0.036,0.036 0 1,0 -0.072,0",
+  "n1": {
+    "rank": 2,
+    "research": [
+      "r.infinity.input",
+      "r.infinity.transfer",
+      "r.infinity.limit",
+      "r.infinity.solutions"
+    ],
+    "flags": {
+      "infinity.rank": 2,
+      "infinity.response": 1,
+      "infinity.container": 12,
+      "infinity.feedback": 1,
+      "infinity.limit": 1
+    },
+    "mana": "1e400",
+    "rate": "9.716712372648464",
+    "container": 12
+  },
+  "otherProjection": "M0.0825,0a0.18,0.18 0 1,0 0.36,0a0.18,0.18 0 1,0 -0.36,0|M0.2625,0.18L0.1066154273,-0.09L0.4183845727,-0.09L0.2625,0.18|M0.55,0.1L0.4633974596,-0.05L0.6366025404,-0.05L0.55,0.1|M-0.3335,0a0.036,0.036 0 1,0 0.072,0a0.036,0.036 0 1,0 -0.072,0|M0.3665,0a0.036,0.036 0 1,0 0.072,0a0.036,0.036 0 1,0 -0.072,0",
+  "errors": [],
+  "passed": true
+}

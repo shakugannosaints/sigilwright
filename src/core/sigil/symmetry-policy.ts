@@ -1,4 +1,6 @@
 import { geometryRotationOrder, symmetryGeometry } from './symmetry-geometry'
+import { R } from '../registry'
+import { hasInternalGeometry } from './defs'
 import type { Features, ShapeDef, SubInfo } from './types'
 
 type GlobalFeatures = Pick<Features, 'src' | 'ctx' | 'geometry'>
@@ -18,9 +20,9 @@ export function globalMirrorAxis(f: GlobalFeatures): number | undefined {
  * No reference can manufacture the symmetry required to reward itself.
  */
 export function nestFrameRotationOrder(f: FrameFeatures): number {
-  const frame = f.geometry?.shapes.filter(s => s.prim !== 'sub')
+  const frame = f.geometry?.shapes.filter(s => !hasInternalGeometry(R.primitives.get(s.prim)))
   return frame ? geometryRotationOrder({ shapes: frame, order: 1 })
-    : symmetryGeometry([...f.src.values()].filter(s => s.prim !== 'sub' && !s.guide)).order
+    : symmetryGeometry([...f.src.values()].filter(s => !hasInternalGeometry(R.primitives.get(s.prim)) && !s.guide)).order
 }
 
 /**

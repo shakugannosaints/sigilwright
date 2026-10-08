@@ -1,6 +1,7 @@
 import { analysisBytes } from './cache-weight'
 import { subInfoFromAnalysis } from './sub-contract'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc } from './types'
+import { isFamilyShape } from './family'
 
 export type ReferenceDocuments = Record<string, { doc: SigilDoc }>
 export interface ReferenceBody { analysis: SigilAnalysis; identity: string }
@@ -82,7 +83,7 @@ export class ReferenceProgram<B extends ReferenceBody> {
       const current = pending[i]
       if (ids.has(current)) continue
       ids.add(current)
-      for (const s of program.docs[current]?.doc.shapes ?? []) if (s.prim === 'sub') pending.push(`d${s.p.did}`)
+      for (const s of program.docs[current]?.doc.shapes ?? []) if (s.prim === 'sub' || isFamilyShape(s)) pending.push(`d${s.p.did}`)
     }
     const key = JSON.stringify([...ids].sort().map(child => [child, program.docs[child]?.doc ?? null]))
     const result = { key, ids }; program.references.set(id, result); return result

@@ -1,5 +1,6 @@
 import { R } from '../registry'
 import { measurePerformance } from '../performance'
+import { isFamilyShape } from './family'
 import { buildFeatures } from './features'
 import { canonicalSubDoc } from './sub-contract'
 import { symmetryGeometry } from './symmetry-geometry'
@@ -59,8 +60,19 @@ export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions
 }
 
 function analyzeMeasured(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions): SigilAnalysis {
+  const families = doc.shapes.filter(s => !s.guide && isFamilyShape(s)).flatMap(s => ctx.family ? [{ shape: s.id, result: ctx.family(doc, s) }] : [])
+  if (families.length) {
+    const byId = new Map(families.map(f => [f.shape, f.result]))
+    ctx = { ...ctx, family: (_doc, s) => byId.get(s.id)! }
+  }
   const f = buildFeatures(canonicalSubDoc(doc, ctx), ctx, opts.tol)
-  return withBoundaries(f, () => analyzeFeatures(doc, f, ctx, opts))
+  for (const family of families) {
+    const shape = f.active.find(s => s.id === family.shape)
+    if (shape && !family.result.problem) shape.load += (shape.geom.radius ?? 0) ** 2 * family.result.load
+  }
+  const result = withBoundaries(f, () => analyzeFeatures(doc, f, ctx, opts))
+  if (families.length) result.families = families
+  return result
 }
 function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: AnalyzeOptions): SigilAnalysis {
   f.ctx = ctx

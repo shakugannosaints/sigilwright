@@ -1,6 +1,6 @@
 import { defineCommand, R } from '../core/registry'
 import { rad } from '../core/math/vec'
-import { applyConstruct, clearGuides, deleteShapes, moveShapes, placeShape, setGuide, shapesFrame, transformShapes } from '../core/sigil/ops'
+import { applyConstruct, clearGuides, cloneDoc, deleteShapes, moveShapes, placeShape, resolveDoc, setGuide, shapesFrame, transformShapes } from '../core/sigil/ops'
 import { xfRotate, xfScale } from '../core/sigil/xf'
 import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
 import type { Params } from '../core/sigil/types'
@@ -63,6 +63,8 @@ for (const [prim, syntax] of [
   ['cycloid', 'cycloid r=0.5 n=3 rot=90'],
   ['spiral', 'spiral r=0.5 q=6 w=1 rot=0'],
   ['sub', 'sub did=1 r=0.5 x=0 y=0 rot=0'],
+  ['sequence', 'sequence did=1 r=0.85 seed=1 anchor=2'],
+  ['limit', 'limit did=1 r=0.85 seed=1 all=0'],
 ] as const) {
   primCommand(prim, [prim], syntax, (cmd, env) => {
     const def = R.primitives.must(prim)
@@ -111,6 +113,7 @@ function constructCommand(id: string, verbs: string[], syntax: string, opts: (cm
         const fam = s ? R.primitives.must(s.prim).family : undefined
         if (!s || !fam || !R.constructs.must(id).accepts(s, fam)) continue
         const r = applyConstruct(doc, sid, id, opts(cmd, env))
+        if (id === 'advance') for (const shape of r.doc.shapes) if (r.ids.includes(shape.id)) shape.p.familyOutput = 1
         doc = r.doc
         made.push(...r.ids)
       }
@@ -127,6 +130,24 @@ constructCommand('inscribe', ['inscribe', 'in'], 'inscribe #1 sides=3', (c, e) =
 constructCommand('rotate', ['rotate', 'rot'], 'rotate #1 n=6', (c, e) => ({ n: num(e, c.named.n ?? c.positional[0], 3) }))
 constructCommand('mirror', ['mirror', 'mi'], 'mirror #1 axis=90', (c, e) => ({ axis: rad(num(e, c.named.axis ?? c.positional[0], 90)) }))
 constructCommand('orbit', ['orbit'], 'orbit #1 n=6', (c, e) => ({ n: num(e, c.named.n ?? c.positional[0], 6) }))
+constructCommand('advance', ['advance'], 'advance #1 mapper=4', (c, e) => ({ mapper: num(e, c.named.mapper, 0) }))
+
+defineCommand({
+  id: 'cmd.input', verbs: ['input'], syntax: 'input #1 center=1 radius=0', descKey: 'cmd.input',
+  run(cmd, env) {
+    if (!env.unlocked('prim', 'sequence')) return { ok: false, message: { key: 'cmd.msg.research', params: { name: 'rs.infinity.input' } } }
+    const ids = targets(cmd, env), doc = cloneDoc(env.doc)
+    if (!ids.length) return { ok: false, message: { key: 'cmd.msg.pick' } }
+    for (const s of doc.shapes) if (ids.includes(s.id) && 'cx' in s.p && 'cy' in s.p && s.prim !== 'sub' && s.prim !== 'sequence' && s.prim !== 'limit') {
+      for (const [argument, key] of [['center', 'inputCenter'], ['radius', 'inputRadius']] as const) if (cmd.named[argument] !== undefined) {
+        const value = num(env, cmd.named[argument], 0)
+        if (![0, 1].includes(value)) throw new Error('input slot')
+        if (value) { s.p[key] = value; delete s.bind } else delete s.p[key]
+      }
+    }
+    return { ok: true, doc: resolveDoc(doc), select: ids }
+  },
+})
 
 defineCommand({
   id: 'cmd.delete', verbs: ['del', 'delete', 'rm'], syntax: 'del #1', descKey: 'cmd.delete',
