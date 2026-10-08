@@ -31,19 +31,26 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
     setPending(true)
     const timer = window.setTimeout(() => {
       try {
-        const layout = tileLayout(view), canvas = document.createElement('canvas')
-        canvas.width = Math.ceil(Math.max(1, view.width) * layout.ratio)
-        canvas.height = Math.ceil(Math.max(1, view.height) * layout.ratio)
-        canvas.style.width = `${canvas.width / layout.ratio}px`; canvas.style.height = `${canvas.height / layout.ratio}px`; canvas.style.display = 'block'
+        const layout = tileLayout(view), old = retained.current
+        // Style/geometry updates at the same camera replace tiles in place.
+        // Keep the visible frame owned and published even if this job aborts.
+        if (old?.canvas.width && JSON.stringify(old.view) === viewKey) {
+          next = old; published = true
+        } else {
+          const canvas = document.createElement('canvas')
+          canvas.width = Math.ceil(Math.max(1, view.width) * layout.ratio)
+          canvas.height = Math.ceil(Math.max(1, view.height) * layout.ratio)
+          canvas.style.width = `${canvas.width / layout.ratio}px`; canvas.style.height = `${canvas.height / layout.ratio}px`; canvas.style.display = 'block'
+          next = { view, ratio: layout.ratio, canvas, stats: { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0 } }
+        }
+        const canvas = next.canvas
         const ctx = canvas.getContext('2d')
         if (!ctx) throw new Error('Drawing canvas unavailable')
-        next = { view, ratio: layout.ratio, canvas, stats: { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0 } }
         building.current = next
         owned.current.add(next)
-        // Seed unpainted regions from the previous view. Each arriving tile
-        // clears its region, so translucent ink is never composited twice.
-        const old = retained.current
-        if (old && old.canvas.width && old.view.ppu > 0) {
+        // Only a changed camera needs a transformed copy of the old frame.
+        // Every arriving tile clears its region, including reused buffers.
+        if (!published && old && old.canvas.width && old.view.ppu > 0) {
           const scale = view.ppu / old.view.ppu, ratio = old.ratio
           ctx.setTransform(layout.ratio * scale / ratio, 0, 0, layout.ratio * scale / ratio,
             (view.ox - old.view.ox * scale) * layout.ratio, (view.oy - old.view.oy * scale) * layout.ratio)
@@ -66,7 +73,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
           if (!abort.signal.aborted && error?.name !== 'AbortError') { console.warn('[preview] direct drawing', error); onError() }
         })
       } catch (error) {
-        if (next) { release(next); owned.current.delete(next) }
+        if (!published && next) { release(next); owned.current.delete(next) }
         if (!abort.signal.aborted) { console.warn('[preview] canvas drawing', error); onError() }
       }
     }, 60)
@@ -78,11 +85,12 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
   useEffect(() => {
     // React may batch away a published intermediate frame. Reclaim it too,
     // while preserving the latest in-flight buffer awaiting its first tile.
+    // A reused frame settles without changing identity, so pending matters too.
     for (const previous of owned.current) if (previous !== frame && previous !== building.current) {
       release(previous); owned.current.delete(previous)
     }
     retained.current = frame
-  }, [frame])
+  }, [frame, pending])
   if (!frame) return <g data-nested-renderer={renderer} data-state="pending" />
   const v = frame.view
   return <g data-nested-renderer={renderer} data-state={pending ? 'refining' : 'ready'}

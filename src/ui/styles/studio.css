@@ -54,7 +54,6 @@
 .bezel-num { font-family: var(--f-mono); font-size: .5625rem; fill: var(--text-deco); }
 .ghost-breathe { animation: ghost 2.6s ease-in-out infinite; }
 @keyframes ghost { 50% { stroke-opacity: 0.18; } }
-.shape-hi { filter: drop-shadow(0 0 3px rgba(232, 196, 122, 0.45)); }
 .canvas-hint {
   position: absolute; left: 50%; top: 22px; transform: translateX(-50%);
   font-family: var(--f-serif); font-size: .8125rem; letter-spacing: 0.14em; color: var(--text-2); pointer-events: none;

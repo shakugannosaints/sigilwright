@@ -13,7 +13,7 @@ import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
 import '../../src/ui/styles/views.css'
 
-const counts = { commits: 0, mounts: 0, editorRenders: 0, contexts: 0, analyses: 0, curves: 0, jobs: 0, errors: 0, canvasReplaced: 0, panelReplaced: 0 }
+const counts = { commits: 0, mounts: 0, editorRenders: 0, contexts: 0, analyses: 0, curves: 0, jobs: 0, paintJobs: 0, paintCancels: 0, errors: 0, canvasReplaced: 0, panelReplaced: 0 }
 const analyze = game.analyzeDoc.bind(game), curve = game.curveQuality.bind(game)
 const context = game.ctx.bind(game)
 game.ctx = () => { counts.contexts++; return context() }
@@ -22,6 +22,9 @@ game.curveQuality = (...args) => { counts.curves++; return curve(...args) }
 const post = Worker.prototype.postMessage
 Worker.prototype.postMessage = function (message: unknown, options?: Transferable[] | StructuredSerializeOptions) {
   counts.jobs++
+  const kind = (message as { kind?: string })?.kind
+  if (kind === 'render') counts.paintJobs++
+  if (kind === 'cancel') counts.paintCancels++
   const send = post.bind(this)
   if (Array.isArray(options)) send(message, options)
   else send(message, options)

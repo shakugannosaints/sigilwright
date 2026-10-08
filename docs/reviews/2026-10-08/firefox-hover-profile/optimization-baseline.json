@@ -1,0 +1,305 @@
+{
+  "mode": "baseline",
+  "browserMode": "Edge headless with --disable-gpu for deterministic pixel comparison",
+  "repaint": {
+    "rows": [
+      {
+        "stage": "initial",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 2,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-1",
+        "allocations": 2,
+        "canvasCopies": 1,
+        "copiedPixels": 307200,
+        "bitmapTiles": 4,
+        "errors": 0,
+        "sameCanvas": false,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-2",
+        "allocations": 3,
+        "canvasCopies": 2,
+        "copiedPixels": 614400,
+        "bitmapTiles": 6,
+        "errors": 0,
+        "sameCanvas": false,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-3",
+        "allocations": 4,
+        "canvasCopies": 3,
+        "copiedPixels": 921600,
+        "bitmapTiles": 8,
+        "errors": 0,
+        "sameCanvas": false,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-4",
+        "allocations": 5,
+        "canvasCopies": 4,
+        "copiedPixels": 1228800,
+        "bitmapTiles": 10,
+        "errors": 0,
+        "sameCanvas": false,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-5",
+        "allocations": 6,
+        "canvasCopies": 5,
+        "copiedPixels": 1536000,
+        "bitmapTiles": 12,
+        "errors": 0,
+        "sameCanvas": false,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-6",
+        "allocations": 7,
+        "canvasCopies": 6,
+        "copiedPixels": 1843200,
+        "bitmapTiles": 14,
+        "errors": 0,
+        "sameCanvas": false,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "replace-partial-frame",
+        "cancelledPartialFrame": true,
+        "allocations": 9,
+        "canvasCopies": 8,
+        "copiedPixels": 2457600,
+        "bitmapTiles": 17,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "pan-and-zoom",
+        "allocations": 10,
+        "canvasCopies": 9,
+        "copiedPixels": 2764800,
+        "bitmapTiles": 19,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "resize-and-dpr",
+        "allocations": 11,
+        "canvasCopies": 10,
+        "copiedPixels": 3072000,
+        "bitmapTiles": 21,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 292500
+      }
+    ],
+    "beforeUnmount": {
+      "allocations": 11,
+      "canvasCopies": 10,
+      "copiedPixels": 3072000,
+      "bitmapTiles": 21,
+      "errors": 0
+    },
+    "buffers": [
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 650,
+        "height": 450
+      }
+    ],
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0",
+    "allBuffersReleased": true
+  },
+  "hover": {
+    "before": {
+      "commits": 15,
+      "mounts": 1,
+      "editorRenders": 4,
+      "contexts": 135,
+      "analyses": 3,
+      "curves": 1,
+      "jobs": 8,
+      "paintJobs": 2,
+      "paintCancels": 2,
+      "errors": 0,
+      "canvasReplaced": 0,
+      "panelReplaced": 0,
+      "pending": "false",
+      "origin": 1791469738657.8
+    },
+    "after": {
+      "commits": 63,
+      "mounts": 1,
+      "editorRenders": 4,
+      "contexts": 135,
+      "analyses": 3,
+      "curves": 1,
+      "jobs": 32,
+      "paintJobs": 14,
+      "paintCancels": 14,
+      "errors": 0,
+      "canvasReplaced": 0,
+      "panelReplaced": 0,
+      "pending": "false",
+      "origin": 1791469738657.8
+    },
+    "rows": [
+      {
+        "name": "三角阵核",
+        "tooltip": "固定三角阵核正三角形构成阵核，汲取炎 0.10/s。三点定一面，火由此生。",
+        "sameCanvas": false,
+        "highlights": [
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          }
+        ],
+        "pointRings": null
+      },
+      {
+        "name": "外接",
+        "tooltip": "固定外接一个圆恰好经过阵核的全部顶点：该阵核 ×5。界环同样计入。圆是最古老的约束。把阵核关进圆里，它便不再流失。",
+        "sameCanvas": false,
+        "highlights": [
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          },
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          }
+        ],
+        "pointRings": null
+      },
+      {
+        "name": "同心回响",
+        "tooltip": "固定同心回响与阵核同心且大于其外接圆的圆提供回响。第 1 个圆增加 0.4 × 0.42 的倍率，后续每个圆的增益为前一个的 0.6 倍；累加后总倍率趋近 ×1.42。一圈圈涟漪，把同一个声音传得更远，也更轻。",
+        "sameCanvas": false,
+        "highlights": [
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          }
+        ],
+        "pointRings": null
+      },
+      {
+        "name": "独室",
+        "tooltip": "固定独室一个圆容纳某个阵核的全部顶点，且圆内只有这一个阵核的中心：该阵核 ×1.6。独处的火，烧得最旺。",
+        "sameCanvas": false,
+        "highlights": [
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          },
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          }
+        ],
+        "pointRings": null
+      },
+      {
+        "name": "流线",
+        "tooltip": "固定流线首尾相接的圆弧围成闭合回路：回路内的阵核获得 +115%，每个平滑（相切）接缝的比例再提供至多 +150%，由回路内的阵核平分。水从不走直线，魔力也一样。",
+        "sameCanvas": false,
+        "highlights": [
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          },
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          }
+        ],
+        "pointRings": null
+      },
+      {
+        "name": "旋转对称",
+        "tooltip": "固定旋转对称整个法阵（含子法阵）具有 n 重旋转对称：本层普通阵核产出及放大增益 ×(1+23%×(n−1))，奖励阶数以对称阶上限为顶。转动它，它仍是它。这便是秩序。",
+        "sameCanvas": false,
+        "highlights": [
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          },
+          {
+            "filter": "drop-shadow(rgba(232, 196, 122, 0.45) 0px 0px 3px)",
+            "strokeWidth": "1.6",
+            "opacity": "1"
+          }
+        ],
+        "pointRings": null
+      }
+    ]
+  },
+  "errors": []
+}
