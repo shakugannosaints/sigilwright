@@ -61,7 +61,12 @@ const PHI = (1 + Math.sqrt(5)) / 2
 export const HARMONIC_RATIOS = [2, PHI, Math.SQRT2, Math.sqrt(3)]
 /** Added by the rewrite «三五和声» (tune.rw.harmony ≥ 1): the fifth and the major sixth. */
 export const EXTRA_RATIOS = [1.5, 5 / 3]
-const isHarmonic = (q: number, tol: number, extra = false) => (extra ? [...HARMONIC_RATIOS, ...EXTRA_RATIOS] : HARMONIC_RATIOS).some(h => Math.abs(q - h) <= Math.max(2e-3, tol * 4))
+// A closed ratio interval absorbs arithmetic roundoff without widening the geometric tolerance.
+const isHarmonic = (q: number, tol: number, extra = false) => {
+  const tolerance = Math.max(2e-3, tol * 4)
+  return (extra ? [...HARMONIC_RATIOS, ...EXTRA_RATIOS] : HARMONIC_RATIOS)
+    .some(h => Math.abs(q - h) <= tolerance + 4 * Number.EPSILON * (h + tolerance))
+}
 const ringCores = (f: Features) => [...f.cores, ...f.subCores].filter(k => k.kind !== 'spokes' && k.circumR > 0)
 const harmonyCache = new Map<string, number[][]>()
 let harmonyWeight = 0

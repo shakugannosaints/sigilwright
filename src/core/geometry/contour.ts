@@ -56,14 +56,38 @@ export function sameContour(a: Contour, b: Contour, tol: number): boolean {
   return a.curves.every(c=>covered(c,b.curves,tol)) && b.curves.every(c=>covered(c,a.curves,tol))
 }
 
+/** Bounds only narrow candidates; complete physical ink decides identity.
+ * Retain the earliest match, including unbounded and unsafe-coordinate contours. */
+export class ContourIndex {
+  private inks: Contour[] = []
+  private buckets = new Map<string, number[]>()
+  private cell(ink: Contour): [number, number] { return [Math.floor(ink.bounds[0] / INK_EPS), Math.floor(ink.bounds[1] / INK_EPS)] }
+  find(ink: Contour): number {
+    const [x, y] = this.cell(ink)
+    if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y))
+      return this.inks.findIndex(value => sameContour(value, ink, INK_EPS))
+    const candidates: number[] = []
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+      candidates.push(...(this.buckets.get(`${x + dx}:${y + dy}`) ?? []))
+    return candidates.sort((a, b) => a - b).find(i => sameContour(this.inks[i], ink, INK_EPS)) ?? -1
+  }
+  /** Store a contour after the caller has checked identity with find(). */
+  add(ink: Contour): void {
+    const i = this.inks.length, [x, y] = this.cell(ink)
+    this.inks.push(ink)
+    const key = `${x}:${y}`, bucket = this.buckets.get(key) ?? []
+    bucket.push(i); this.buckets.set(key, bucket)
+  }
+}
+
 /** A geometry-only view may merge repeated ink without altering source tools/cores.
  * Opaque/nested components (no contour) retain their own identity and boundaries. */
 export function distinctInk<T>(items: readonly T[], ink: (item: T) => Contour | undefined): T[] {
-  const known: Contour[] = [], result: T[] = []
+  const known = new ContourIndex(), result: T[] = []
   for (const item of items) {
     const value = ink(item)
-    if (value && known.some(previous => sameContour(previous, value, INK_EPS))) continue
-    if (value) known.push(value)
+    if (value && known.find(value) >= 0) continue
+    if (value) known.add(value)
     result.push(item)
   }
   return result

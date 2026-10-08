@@ -1,28 +1,26 @@
-import { contour, sameContour } from './contour'
+import { contour, ContourIndex, covered, INK_EPS } from './contour'
 import { polygonFacts } from './facts'
 import { spanSources, straightSpans } from './straight'
-import { distToCurve } from './intersect'
+import { distToCurve, intersect } from './intersect'
 import { TAU, dist, type V2 } from '../math/vec'
 import type { Curve, Features } from '../sigil/types'
 
 /** Pure boundary acquisition. Neither research nor core generation belongs here. */
-export type BoundaryInput = Pick<Features, 'active' | 'points' | 'tol'> & { precision?: number }
-interface Line { id: string; c: Curve }
+export type BoundaryInput = Pick<Features, 'active' | 'tol'> & { precision?: number }
+interface Line { id: string; c: Exclude<Curve, { t: 'circle' }> }
 export type ClosedPolygon = { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }
 const intersticeCache = new Map<string, { value: ClosedPolygon[]; weight: number }>()
 let intersticeWeight = 0
 
 /** Cache only exact geometric facts. Tuning and output settlement still run every time. */
 export function closedRegularPolygons(f: BoundaryInput, sides: number[]): ClosedPolygon[] {
-  const straight = f.active.filter(s => !s.geom.arc && !s.geom.curve)
-  if (straight.reduce((n, s) => n + s.geom.curves.filter(c => c.t !== 'circle').length, 0) < 3) return []
-  const ids = new Set(straight.filter(s => s.geom.curves.some(c => c.t !== 'circle')).map(s => s.id))
+  const lines = f.active.flatMap(s => s.geom.arc || s.geom.curve ? []
+    : s.geom.curves.flatMap(c => c.t === 'circle' ? [] : [[s.id, c]]))
+  if (lines.length < 3) return []
   // Read actual features, including hand-edited geometry, rather than source-document identity.
   const key = JSON.stringify([f.tol, f.precision, sides,
-    straight.flatMap(s => s.geom.curves.filter(c => c.t !== 'circle').map(c => [s.id, c])),
-    f.points.filter(p => p.ids.some(id => ids.has(id))).map(p => p.p),
-    straight.filter(s => ids.has(s.id)).map(s => s.geom.vertices),
-    f.active.flatMap(s => polygonFacts(s.geom, f.tol) ? [[s.geom.vertices, s.geom.curves]] : [])])
+    lines,
+    f.active.flatMap(s => polygonFacts(s.geom, f.tol) ? [s.geom.curves] : [])])
   let entry = intersticeCache.get(key)
   if (!entry) {
     const value = closedRegularPolygonsUncached(f, sides)
@@ -40,13 +38,14 @@ export function closedRegularPolygons(f: BoundaryInput, sides: number[]): Closed
   return entry.value.map(p => ({ ...p, center: { ...p.center }, vertices: p.vertices.map(v => ({ ...v })), lines: [...p.lines] }))
 }
 
-/** Every requested regular polygon whose vertices are junctions or shape vertices and whose edges lie on straight curves. */
+/** Acquire real straight-ink corners separately from approximate regularity and global contact clustering. */
 export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[]): ClosedPolygon[] {
   // Tessellation segments describe a smooth curve, not straight edges that can enclose a core.
   const straight = f.active.filter(s => !s.geom.arc && !s.geom.curve)
-  const lines: Line[] = straight.flatMap(s => s.geom.curves.flatMap(c => c.t === 'circle' ? [] : [{ id: s.id, c }]))
+  const lines: Line[] = straight.flatMap(s => s.geom.curves.flatMap(c => c.t === 'circle' ? [] : [{ id: s.id,
+    c: c.t === 'seg' && (c.a.x > c.b.x || c.a.x === c.b.x && c.a.y > c.b.y) ? { ...c, a: c.b, b: c.a } : c }]))
+    .sort((a, b) => JSON.stringify(a.c).localeCompare(JSON.stringify(b.c)))
   if (lines.length < 3) return []
-  const straightIds = new Set(lines.map(l => l.id))
   const tol = Math.max(f.tol * 2, 2e-3)
   const pts: V2[] = []
   // Reuse the spatial index for deduplication and polygon lookup. A dense drawing
@@ -58,13 +57,13 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
   let minX = 0, minY = 0, width = 0, height = 0
   const cell = (p: V2) => [Math.floor(p.x / tol), Math.floor(p.y / tol)]
   let indexed = Number.isFinite(tol)
-  const within = (px: number, py: number, i: number) => {
+  const within = (px: number, py: number, i: number, radius: number) => {
     const dx = px - pts[i].x, dy = py - pts[i].y
     // An axis outside the radius cannot match. Keep hypot at the boundary so
     // point ownership remains identical to the original tolerance predicate.
-    return Math.abs(dx) <= tol && Math.abs(dy) <= tol && Math.hypot(dx, dy) <= tol
+    return Math.abs(dx) <= radius && Math.abs(dy) <= radius && Math.hypot(dx, dy) <= radius
   }
-  const findXY = (px: number, py: number) => {
+  const findXY = (px: number, py: number, radius = tol) => {
     const x = Math.floor(px / tol), y = Math.floor(py / tol)
     if (indexed && Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
       if (grid) {
@@ -72,11 +71,11 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
         if (gx < 0 || gy < 0 || gx >= width || gy >= height) return -1
         const start = grid[gx * height + gy]
         if (start >= 0) for (let at = start + 1, end = at + gridPoints[start]; at < end; at++)
-          if (within(px, py, gridPoints[at])) return gridPoints[at]
+          if (within(px, py, gridPoints[at], radius)) return gridPoints[at]
         return -1
       }
       if(neighborhoods){
-        for(const i of neighborhoods.get(x)?.get(y)??[])if(within(px,py,i))return i
+        for(const i of neighborhoods.get(x)?.get(y)??[])if(within(px,py,i,radius))return i
         return -1
       }
       let first = -1
@@ -84,19 +83,19 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
         const column=buckets.get(x+dx)
         if(!column)continue
         for (let dy = -1; dy <= 1; dy++) for (const i of column.get(y+dy) ?? [])
-          if ((first < 0 || i < first) && within(px,py,i)) {
+          if ((first < 0 || i < first) && within(px,py,i,radius)) {
             if(i===0)return 0
             first = i
           }
       }
       return first
     }
-    for (let i = 0; i < pts.length; i++) if (within(px,py,i)) return i
+    for (let i = 0; i < pts.length; i++) if (within(px,py,i,radius)) return i
     return -1
   }
   const addPt = (p: V2) => {
     if (!cell(p).every(Number.isSafeInteger)) indexed = false
-    if (findXY(p.x,p.y) >= 0) return
+    if (findXY(p.x,p.y,INK_EPS) >= 0) return
     const i = pts.length
     pts.push(p)
     if (indexed) {
@@ -108,8 +107,16 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
       else column.set(y, [i])
     }
   }
-  for (const j of f.points) if (j.ids.some(id => straightIds.has(id))) addPt(j.p)
-  for (const s of straight) if (straightIds.has(s.id)) for (const v of s.geom.vertices) addPt(v)
+  // Other curves cannot move a corner or invent a straight boundary. Include
+  // intersections within one source too (a self-crossing star is real ink).
+  const corners: V2[] = lines.flatMap(({ c }) => c.t === 'seg' ? [c.a, c.b] : [c.o])
+  const boxes = lines.map(({ c }) => c.t === 'seg' ? contour([c]).bounds : [-Infinity, -Infinity, Infinity, Infinity])
+  for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
+    const a = boxes[i], b = boxes[j]
+    if (a[0] > b[2] + INK_EPS || b[0] > a[2] + INK_EPS || a[1] > b[3] + INK_EPS || b[1] > a[3] + INK_EPS) continue
+    corners.push(...intersect(lines[i].c, lines[j].c, INK_EPS))
+  }
+  for (const p of corners.sort((a, b) => a.x - b.x || a.y - b.y)) addPt(p)
   if (pts.length < 3) return []
   // Enumeration does not add more points. Reuse each cell's ordered neighbours
   // rather than rebuilding nine bucket lookups for every candidate vertex.
@@ -149,36 +156,26 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
   // Points on each straight curve → which point pairs share a line.
   const share = new Map<number, string[]>()
   const N = pts.length
-  for (const l of lines) {
+  const addLine = (c: Curve, owners: (a: V2, b: V2) => string[], bounds?: number[]) => {
     const on: number[] = []
-    const c = l.c
-    const bounds = c.t === 'seg' ? [Math.min(c.a.x, c.b.x) - tol - 1e-9, Math.min(c.a.y, c.b.y) - tol - 1e-9,
-      Math.max(c.a.x, c.b.x) + tol + 1e-9, Math.max(c.a.y, c.b.y) + tol + 1e-9] : undefined
     for (let i = 0; i < N; i++) {
       const p = pts[i]
-      if (bounds && (p.x < bounds[0] || p.y < bounds[1] || p.x > bounds[2] || p.y > bounds[3])) continue
-      if (distToCurve(p, c) <= tol) on.push(i)
+      if (bounds && (p.x < bounds[0] - INK_EPS || p.y < bounds[1] - INK_EPS || p.x > bounds[2] + INK_EPS || p.y > bounds[3] + INK_EPS)) continue
+      if (distToCurve(p, c) <= INK_EPS) on.push(i)
     }
     for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
       const k = on[a] * N + on[b]
-      if (!share.has(k)) share.set(k, [l.id])
+      if (!share.has(k)) share.set(k, owners(pts[on[a]], pts[on[b]]))
     }
   }
+  lines.forEach((l, i) => addLine(l.c, () => [l.id], boxes[i]))
   // Keep the original matching order; only supply pairs that require multiple
   // contiguous pieces. Gaps remain gaps under the strict ink identity tolerance.
-  for (const span of straightSpans(straight)) if (span.fragments.length > 1) {
-    const on: number[] = [], c: Curve = { t: 'seg', a: span.a, b: span.b }
-    for (let i = 0; i < N; i++) if (distToCurve(pts[i], c) <= tol) on.push(i)
-    for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
-      const key = on[a] * N + on[b]
-      if (!share.has(key)) share.set(key, spanSources(span, pts[on[a]], pts[on[b]]))
-    }
-  }
+  for (const span of straightSpans(straight)) if (span.fragments.length > 1)
+    addLine({ t: 'seg', a: span.a, b: span.b }, (a, b) => spanSources(span, a, b))
   const lineOf = (i: number, j: number) => share.get(Math.min(i, j) * N + Math.max(i, j))
-  const prims = f.active.flatMap(s => {
-    const polygon = polygonFacts(s.geom, f.tol)
-    return polygon ? [{ n: polygon.vertices.length, ink: contour(s.geom.curves) }] : []
-  })
+  const inkIndex = new ContourIndex()
+  for (const s of f.active) if (polygonFacts(s.geom, f.tol)) inkIndex.add(contour(s.geom.curves))
   const out: { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] = []
   const seen = new Set<string>()
   // The same turns are used for every edge. Evaluate trig once without
@@ -194,7 +191,8 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
       const error = Math.hypot(1 + c, s) * prev + before + tol
       sum += error; before = prev; prev = error
     }
-    return { c, s, radiusPad: sum / k + 1e-9, edgeToRadius: 1 / (2 * Math.sin(Math.PI / k)) }
+    // For k >= 3 the error bounds increase; the last covers any chosen corner.
+    return { c, s, radiusPad: sum / k + prev + 1e-9, edgeToRadius: 1 / (2 * Math.sin(Math.PI / k)) }
   }) }))
   // Candidate indices are scratch storage. Accepted vertices are copied below;
   // retaining the array avoids allocating it for every rejected edge/turn.
@@ -223,16 +221,25 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
         }
         if (!ok) continue
         const vertices = idx.map(q => pts[q])
-        const center = { x: vertices.reduce((a, v) => a + v.x, 0) / k, y: vertices.reduce((a, v) => a + v.y, 0) / k }
-        const r = dist(center, vertices[0])
+        const center = { x: 0, y: 0 }
+        for (const v of vertices) { center.x += v.x; center.y += v.y }
+        center.x /= k; center.y /= k
+        // Point indices follow geometric order, so approximate radius / precision
+        // cannot depend on the source stroke that first enumerated the contour.
+        const r = dist(center, pts[Math.min(...idx)])
         if (r < (f.precision ?? 0) - 1e-9) continue
         // Junction identity determines the complete boundary. Equal centers and
         // radii do not make differently oriented polygons the same interstice.
         const sig = `${k}:${[...idx].sort((a, b) => a - b).join(',')}`
         if (seen.has(sig)) continue
         seen.add(sig)
-        const boundary = contour(vertices.map((a, i) => ({ t: 'seg', a, b: vertices[(i + 1) % k] })))
-        if (prims.some(p => p.n === k && sameContour(p.ink, boundary, tol))) continue
+        const edges: Curve[] = vertices.map((a, i) => ({ t: 'seg', a, b: vertices[(i + 1) % k] }))
+        if (!polygonFacts({ vertices, curves: edges }, f.tol)) continue
+        const boundary = contour(edges)
+        const evidence = straight.filter(s => used.includes(s.id)).flatMap(s => s.geom.curves)
+        if (!boundary.curves.every(edge => covered(edge, evidence, INK_EPS))) continue
+        if (inkIndex.find(boundary) >= 0) continue
+        inkIndex.add(boundary)
         out.push({ sides: k, vertices, center, r, lines: [...new Set(used)] })
       }
     }

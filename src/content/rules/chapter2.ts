@@ -18,10 +18,10 @@ const DERIVED: Record<number, { element: ElementId; rule: string; base: number }
 }
 /** Compatibility entry point; settlement selects eligible sizes separately. */
 export function findInterstices(f: Features, sides: number[]) {
-  return closedRegularPolygons({ active: f.active, get points() { return f.points }, tol: f.tol, precision: f.ctx?.precision }, sides)
+  return closedRegularPolygons({ active: f.active, tol: f.tol, precision: f.ctx?.precision }, sides)
 }
 export function findIntersticesUncached(f: Features, sides: number[]) {
-  return closedRegularPolygonsUncached({ active: f.active, get points() { return f.points }, tol: f.tol, precision: f.ctx?.precision }, sides)
+  return closedRegularPolygonsUncached({ active: f.active, tol: f.tol, precision: f.ctx?.precision }, sides)
 }
 
 defineRule({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import '../src/content'
-import { contour, sameContour } from '../src/core/geometry/contour'
+import { contour, ContourIndex, sameContour } from '../src/core/geometry/contour'
 import { R } from '../src/core/registry'
 import { anchoredShapes, buildFeatures } from '../src/core/sigil/features'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
@@ -16,6 +16,33 @@ const eq2: Params = {ax:Math.sqrt(3)/4,ay:-.25,rot:5*Math.PI/6,h:.75,w:Math.sqrt
 const doc = (...items: [string,Params][]) => items.reduce((d,[id,p])=>addShape(d,id,p).doc,emptyDoc())
 
 describe('physical contour identity',()=>{
+  it('keeps complete identity and the first owner across bucket borders and unbounded ink',()=>{
+    const index=new ContourIndex()
+    index.add(contour([seg(0,0,1,0)]))
+    index.add(contour([seg(.0000005,0,1.0000005,0)]))
+    expect(index.find(contour([seg(.0000007,0,1.0000007,0)]))).toBe(0)
+    expect(index.find(contour([seg(.00001,0,1.00001,0)]))).toBe(-1)
+    expect(index.find(contour([seg(0,0,.4,0),seg(.6,0,1,0)]))).toBe(-1)
+    index.add(contour([{t:'ray',o:{x:0,y:0},d:{x:1,y:0}}]))
+    expect(index.find(contour([{t:'ray',o:{x:0,y:0},d:{x:2,y:0}}]))).toBe(2)
+    expect(index.find(contour([{t:'ray',o:{x:0,y:0},d:{x:-1,y:0}}]))).toBe(-1)
+    index.add(contour([seg(1e11,0,1e11+1,0)]))
+    expect(index.find(contour([seg(1e11+1,0,1e11,0)]))).toBe(3)
+  })
+
+  it('matches exhaustive complete-contour comparisons across coordinate ranges',()=>{
+    const index=new ContourIndex(), known:ReturnType<typeof contour>[]=[]
+    for(const x of [0,1e-6,1e4,9e9,-9e9,1e11]) for(const shift of [0,.0000005,.000002]) {
+      const ink=contour([seg(x+shift,0,x+1+shift,0)]), expected=known.findIndex(old=>sameContour(old,ink,1e-6))
+      expect(index.find(ink)).toBe(expected)
+      if(expected<0){index.add(ink);known.push(ink)}
+    }
+    const ray=contour([{t:'ray',o:{x:0,y:0},d:{x:1,y:0}}])
+    index.add(ray);known.push(ray)
+    for(const ink of [ray,contour([seg(0,0,1,0)]),contour([seg(1e11,0,1e11+1,0)])])
+      expect(index.find(ink)).toBe(known.findIndex(old=>sameContour(old,ink,1e-6)))
+  })
+
   it('ignores ordering, reversal, splitting and repeated ink',()=>{
     const a=[seg(0,0,1,0),seg(1,0,1,1)]
     const b=[seg(1,1,1,0),seg(.5,0,0,0),seg(1,0,.5,0),seg(1,0,.5,0)]

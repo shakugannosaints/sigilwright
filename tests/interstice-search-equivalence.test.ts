@@ -9,15 +9,23 @@ import type { Features, FeatureShape } from '../src/core/sigil/types'
 import { emptyDoc } from '../src/core/sigil/types'
 import { findIntersticesUncached } from '../src/content/rules/chapter2'
 import { referenceInterstices } from './fixtures/interstice-reference'
-import { referenceInterstices as boundaryReference } from './reference/interstice-boundaries'
+import { expectProvenInterstices, polygonIdentity } from './fixtures/proven-interstices'
 
-it('matches complete-boundary identity, vertices and ownership on the dense player geometry', () => {
+// Stroke order/direction is presentation. Compare complete geometry, stable
+// radius, precision and actual owners against the frozen straight-only oracle.
+const summary = (polygons: ReturnType<typeof findIntersticesUncached>) => polygons.map(p => ({
+  boundary: polygonIdentity([p])[0], radius: Math.round(p.r * 1e9), lines: [...p.lines].sort(),
+  center: [Math.round(p.center.x * 1e9), Math.round(p.center.y * 1e9)],
+})).sort((a, b) => a.boundary.localeCompare(b.boundary))
+
+it('proves complete straight boundaries independently of the dense player global junctions', () => {
   const { doc } = importDesign(readFileSync(new URL('./fixtures/complex-player-code.txt', import.meta.url), 'utf8'))
   const ctx = defaultContext({ precision: .08, wardTier: 6 })
   const f = buildFeatures(doc, ctx); f.ctx = ctx
   const old = referenceInterstices({ ...f, points: junctionsUncached(f.active, f.tol) }, [3, 4, 6])
   const current = findIntersticesUncached(f, [3, 4, 6])
-  expect(current).toEqual(boundaryReference(f, [3, 4, 6]))
+  expectProvenInterstices(f, current)
+  expect(findIntersticesUncached({ ...f, points: [] }, [3, 4, 6])).toEqual(current)
   // Keep the historical result as evidence of the deliberately changed identity.
   expect(old).toHaveLength(1916)
   expect(current).not.toHaveLength(old.length)
@@ -40,18 +48,18 @@ it('retains a near-regular triangle whose acquired vertices cross the minimum ra
   const f = triangles([0], .0799, .001)
   const old = referenceInterstices(f, [3])
   expect(old.length).toBeGreaterThan(0)
-  expect(findIntersticesUncached(f, [3])).toEqual(old)
+  expect(summary(findIntersticesUncached(f, [3]))).toEqual(summary(old))
 })
 
 it('falls back to sparse lookup for a widely separated finite domain', () => {
   const f = triangles([-1000, 1000], .4)
   const old = referenceInterstices(f, [3, 4, 6])
   expect(old).toHaveLength(2)
-  expect(findIntersticesUncached(f, [3, 4, 6])).toEqual(old)
+  expect(summary(findIntersticesUncached(f, [3, 4, 6]))).toEqual(summary(old))
 })
 
 it.each([0, .03, .08, .12])('preserves precision %s and tolerance acquisition boundaries', precision => {
   const f = triangles([-.3, .3], .2, .001999)
   f.ctx = { ...f.ctx!, precision }
-  expect(findIntersticesUncached(f, [3, 4, 6])).toEqual(referenceInterstices(f, [3, 4, 6]))
+  expect(summary(findIntersticesUncached(f, [3, 4, 6]))).toEqual(summary(referenceInterstices(f, [3, 4, 6])))
 })

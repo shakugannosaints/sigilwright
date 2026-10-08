@@ -1,6 +1,6 @@
 import { R } from '../registry'
 import { closedStraightPaths, spanSources, straightSpans, type StraightSpan } from './straight'
-import { INK_EPS, contour, sameContour } from './contour'
+import { INK_EPS, contour, ContourIndex, sameContour } from './contour'
 import { polygonFacts, type PolygonFacts } from './facts'
 import { distToCurve } from './intersect'
 import { circularPaths, type CircularPath } from './circular'
@@ -75,28 +75,18 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
   let entry = shared.get(key)
   if (!entry) {
     const outlines: BoundaryEntity[] = []
-    const inks: ReturnType<typeof contour>[] = [], inkBuckets = new Map<string, number[]>()
+    const inkIndex = new ContourIndex()
     const sourceNames = new Set(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id]))
     let synthetic = 0
     const add = (g: ShapeGeom, sourceIds: string[], directIds: string[]) => {
       const polygon = polygonFacts(g, f.tol), star = polygon ? undefined : starGeometry(g, f.tol)
       if (!polygon && !star && g.family !== 'circle') return
       const geometry = star ?? g, ink = contour(geometry.curves)
-      const x = Math.floor(ink.bounds[0] / INK_EPS), y = Math.floor(ink.bounds[1] / INK_EPS)
-      // Equality already requires matching bounds. The neighboring cells only
-      // narrow the search; use the full contour predicate in original order.
-      const candidates: number[] = []
-      if (Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
-        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
-          candidates.push(...(inkBuckets.get(`${x + dx}:${y + dy}`) ?? []))
-      } else candidates.push(...outlines.map((_, i) => i))
-      const old = candidates.sort((a, b) => a - b).map(i => ({ entity: outlines[i], ink: inks[i] }))
-        .find(previous => sameContour(previous.ink, ink, INK_EPS))?.entity
+      const old = outlines[inkIndex.find(ink)]
       if (old) { old.sourceIds = [...new Set([...old.sourceIds, ...sourceIds])]; old.directIds = [...new Set([...old.directIds, ...directIds])]; return }
       while (sourceNames.has(`boundary:${synthetic}`)) synthetic++
       const id = directIds[0] ?? `boundary:${synthetic++}`
-      const cell = `${x}:${y}`, bucket = inkBuckets.get(cell) ?? []
-      bucket.push(outlines.length); inkBuckets.set(cell, bucket); inks.push(ink)
+      inkIndex.add(ink)
       outlines.push({ id, sourceIds, directIds, geom: geometry, polygon })
     }
     for (const s of sources) {

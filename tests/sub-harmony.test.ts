@@ -9,6 +9,7 @@ import { emptyDoc, type SubInfo } from '../src/core/sigil/types'
 import { importDesignPackage } from '../src/core/save/designPackage'
 import { deserialize, serialize } from '../src/core/save/save'
 import { PreviewEngine, unpackPreview } from '../src/ui/studio/preview'
+import { EXTRA_RATIOS, HARMONIC_RATIOS } from '../src/content/rules/chapter3'
 
 const ctx = defaultContext({ wardTier: 3, precision: .03, capacity: 200 })
 const child: SubInfo = { output: { fire: 10, earth: 5, water: 2, wind: 0, steam: 0, magma: 0, thunder: 0, dust: 0, aether: 0 }, total: 17, load: 4, sym: 1 }
@@ -17,6 +18,24 @@ const hex = (doc = emptyDoc(), r = .5) => addShape(doc, 'hex', { cx: 0, cy: 0, R
 const harmony = (c: ReturnType<typeof analyze>['cores'][number]) => c.muls.find(m => m.rule === 'st.harmony')?.mul
 
 describe('sub-sigil harmony', () => {
+  it('accepts the reported closed boundary despite the stored inner radius roundoff', () => {
+    for (const r of [.998, .998 + 1e-12]) {
+      const a = analyze(embed(hex(emptyDoc(), .5000000000000001), 1, r), { ...ctx, sub: () => child })
+      for (const c of a.cores) expect(harmony(c)).toBeCloseTo(1.3)
+    }
+  })
+
+  it.each([...HARMONIC_RATIOS, ...EXTRA_RATIOS])('preserves both closed boundaries and rejects real misses for ratio %s', ratio => {
+    const extra = EXTRA_RATIOS.includes(ratio)
+    const context = { ...ctx, sub: () => child, tune: (key: string, base: number) => key === 'rw.harmony' && extra ? 1 : base }
+    for (const sign of [-1, 1]) {
+      const at = analyze(embed(hex(emptyDoc(), .4), 1, .4 * (ratio + sign * .004)), context)
+      expect(at.cores.every(c => harmony(c) !== undefined)).toBe(true)
+      const outside = analyze(embed(hex(emptyDoc(), .4), 1, .4 * (ratio + sign * (.004 + 1e-10))), context)
+      expect(outside.lines.some(l => l.rule === 'st.harmony')).toBe(false)
+    }
+  })
+
   it('rewards every imported element but counts a multi-element sub as one partner', () => {
     const a = analyze(embed(hex()), { ...ctx, sub: () => child })
     expect(a.cores.filter(c => c.core.kind === 'sub')).toHaveLength(3)

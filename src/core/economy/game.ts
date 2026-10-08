@@ -256,7 +256,8 @@ export class Game {
       if (slots > 0) {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
-      this._ctxKey = JSON.stringify([this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
+      // Persisted previews from before straight-corner / harmonic-boundary fixes must be recomputed.
+      this._ctxKey = JSON.stringify([1, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
