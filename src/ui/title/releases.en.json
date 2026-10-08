@@ -63,5 +63,11 @@
   "近期绘图与界面改进": "Recent drawing and interface changes",
   "已有发现、购买权益与认证记录保留。反馈时请附章节、步骤与阵图分享码，欢迎在 QQ 群 609375590 反馈。": "Discoveries, purchased entitlements and certifications are retained. Include your chapter, steps and design share code when reporting issues to QQ group 609375590.",
   "绘图解算开关": "Drawing solve switch",
-  "工坊可暂停几何、收益和阵律提示计算，继续绘图并保存。未解算阵图可先放入蓝图，保持关闭且不占槽位；开启解算完成后，再手动启用卡片。": "Pause geometry, income and rule-hint solving in the workshop while drawing or saving. Unsolved drawings can be staged in the blueprint, off and without using slots. Turn solving on, then enable each card manually after it finishes."
+  "工坊可暂停几何、收益和阵律提示计算，继续绘图并保存。未解算阵图可先放入蓝图，保持关闭且不占槽位；开启解算完成后，再手动启用卡片。": "Pause geometry, income and rule-hint solving in the workshop while drawing or saving. Unsolved drawings can be staged in the blueprint, off and without using slots. Turn solving on, then enable each card manually after it finishes.",
+  "悬停或点击条目可高亮当前命中，旧版相关结构以虚线叠显；手机再次点击可取消。子阵变化标明阵图与层数，高亮对应外层引用。查看明细不重新解算，关闭解算时等待更新。": "Hover or tap an entry to highlight current evidence and overlay saved evidence with dashed outlines. Tap again on mobile to clear it. Nested changes name the design and depth and highlight the containing references. Viewing details does not solve again; comparisons wait for an update while solving is off.",
+  "工坊可展开查看加成新增、消失、数量与倍率变化，悬停或点击高亮相关结构；删除的内容以旧版虚线叠显。": "Expand the workshop comparison to inspect added or lost bonuses and changes in counts or multipliers. Hover or tap to highlight evidence; deleted structures appear as dashed outlines from the saved drawing.",
+  "保存前后变化栏": "Changes since the last save",
+  "加成变化逐项对照": "Compare each bonus",
+  "高亮与嵌套层定位": "Highlight changes and locate nested layers",
+  "“相对上次保存”新增可展开的变化明细，比较加成种类、命中数量、倍率与参与结构。总产出不变时也能查看内部变化；交汇同时显示计入收益数和实际命中数。": "Changes since the last save now expands to compare bonus types, match counts, multipliers and participating structures, even when total output is unchanged. Junctions show both rewarded and actual match counts."
 }
