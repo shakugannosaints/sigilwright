@@ -9,7 +9,8 @@ import { namedProgressReady } from '../sigil/named-visibility'
 import type { CurioReward, CurioGrantResult } from '../sigil/defs'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
-import { EconomicSigils, type ProductionShape } from '../sigil/economy'
+import { EconomicSigils, settleEconomy, type ProductionShape } from '../sigil/economy'
+import { inspectSubarray } from '../sigil/sub-inspection'
 import { ReferenceGeometry } from '../sigil/reference-geometry'
 import { subInfoBytes } from '../sigil/cache-weight'
 import { remapDocument, validateDesignPackage, type DesignPackage } from '../save/designPackage'
@@ -415,7 +416,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `core-overlap:1|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -458,24 +459,27 @@ export class Game {
     } else cached.engine.updateDocuments(this.state.designs)
     return this.economicSigils!.engine
   }
-  economicForDesign(id: string) { return this.designReady(id) ? this.economicEngine().evaluate(id)?.economy : undefined }
+  economicForDesign(id: string) { return this.productionShape(id)?.economy }
   /** Read-only draft evaluation, also used by background UI workers. A draft
    * replaces its own saved body so finite feedback sees the actual edited root. */
   economicForDoc(doc: SigilDoc, selfId = 'd-1') {
-    if (!this.hasResearch('r.sub') || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return undefined
-    return this.economicEngine().evaluate(selfId, doc)?.economy
+    return this.inspectEconomicDoc(doc, selfId)?.economy
   }
   /** Read-only presentation summaries from the settled DAG; no new solve. */
   inspectEconomicDoc(doc: SigilDoc, selfId = 'd-1') {
-    if (!this.hasResearch('r.sub') || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return
     const saved = this.state.designs[selfId]
-    return this.economicEngine().inspect(selfId, saved && sameDoc(saved.doc, doc) ? undefined : doc)
+    if (this.hasResearch('r.sub') && doc.shapes.some(s => !s.guide && s.prim === 'sub'))
+      return this.economicEngine().inspect(selfId, saved && sameDoc(saved.doc, doc) ? undefined : doc)
+    const a = saved && sameDoc(saved.doc, doc) ? this.peekGeometryAnalysis(selfId) ?? this.geometryAnalysis(doc, selfId) : this.geometryAnalysis(doc, selfId)
+    const settled = settleEconomy(a, this.ctx())
+    return { economy: settled.economy, inspection: inspectSubarray({ analysis: a, ...settled,
+      step: { id: selfId, remaining: this.economicSubDepth(), source: doc }, children: new Map(), structure: true }, this.economicSubDepth(), false) }
   }
   productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
     if (!d || !this.designReady(designId)) return undefined
     const geometricKey = this.savedAnalysisKey(designId)!
-    const active = this.hasResearch('r.sub')
+    const active = this.hasResearch('r.sub') && d.doc.shapes.some(s => !s.guide && s.prim === 'sub')
     const key = this.productionKey(designId), cached = this.productionShapes.get(designId)
     if (cached?.key === key) {
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
@@ -489,7 +493,7 @@ export class Game {
     if (active) {
       const result = this.economicEngine().evaluate(designId)
       if (result) { shape.kind = result.analysis.kind; shape.m = result.analysis.m; shape.T = result.analysis.T; shape.economy = result.economy }
-    }
+    } else shape.economy = settleEconomy(a, this.ctx()).economy
     this.keepProductionShape(designId, key, shape)
     return shape
   }

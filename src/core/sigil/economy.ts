@@ -4,6 +4,7 @@ import { analyze } from './analyze'
 import { subInfoFromAnalysis, contentKey } from './sub-contract'
 import { ReferenceProgram, resolvedContext, type ReferenceDocuments, type ReferenceStep } from './reference-program'
 import { inspectSubarray, type SubInspection } from './sub-inspection'
+import { coreOverlap, OVERLAP_FREE, OVERLAP_RETAIN, type CoreOverlap } from './overlap'
 import { ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc, type SubInfo } from './types'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
@@ -18,6 +19,7 @@ export type ProductionShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometric
 }
 interface Body {
   analysis: SigilAnalysis; economy: SigilEconomy; identity: string; step: ReferenceStep
+  overlap: CoreOverlap
   children: Map<number, Body | undefined>; transfers: Map<string, Map<ElementId, Decimal>>; structure: boolean
 }
 const empty = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)])) as SigilEconomy['output']
@@ -33,6 +35,70 @@ export function transferSub(total: Decimal, { reference, power }: SubTransfer): 
   if (total.lte(q) || power >= 1) return total
   const ratio = total.div(q)
   return q.mul(power <= 0 ? ratio.ln().add(1) : ratio.pow(power).sub(1).div(power).add(1)).min(total)
+}
+
+/** Actual delivery from already-solved local geometry. Taxes apply before
+ * fusion, inscription and transport; quality/certification remain untouched. */
+export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
+  transfer: SubTransfer = { reference: 100, power: 1 }, outer = true,
+  child: (did: number) => Pick<Body, 'economy'> | undefined = () => undefined) {
+  const overlap = coreOverlap(a.cores.map(c => c.core))
+  const taxes = new Map(overlap.cores.flatMap(c => {
+    const tax = Decimal.pow(OVERLAP_RETAIN, Math.max(0, c.count - OVERLAP_FREE))
+    return c.coreIds.map(id => [id, tax] as const)
+  }))
+  const global = a.factors?.global ?? 1
+  const coupling = transfer.coupling ?? 'legacy'
+  const field = coupling === 'legacy' || outer && (coupling === 'field' || coupling === 'inscription')
+  const inscribed = coupling === 'legacy' || outer && coupling === 'inscription'
+  const settle = (capacity: number) => {
+    const output = empty(), imported = empty(), values = new Map<string, number>()
+    const transfers = new Map<string, Map<ElementId, Decimal>>()
+    const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
+    for (const c of a.cores) {
+      if (c.core.kind === 'sub' && context.localSubLoad) {
+        const info = child(c.core.sub!.did)
+        if (!info) continue
+        const structure = coupling === 'source' ? 1 : c.muls.reduce((v, m) => v * m.mul, 1)
+        const factor = c.core.circumR ** 2 * context.tune('core.sub.eff', 1) * structure * (field ? global : 1) * eta
+        const scale = info.economy.total.gt(0) ? transferSub(info.economy.total, transfer).div(info.economy.total) : new Decimal(0)
+        const value = info.economy.output[c.core.element].mul(scale).mul(factor).mul(taxes.get(c.core.id) ?? 1)
+        imported[c.core.element] = imported[c.core.element].add(value)
+        const id = c.core.shapeIds[0], channels = transfers.get(id) ?? new Map<ElementId, Decimal>()
+        channels.set(c.core.element, (channels.get(c.core.element) ?? new Decimal(0)).add(value)); transfers.set(id, channels)
+      } else {
+        // Retain the historic geometry-delivery fallback of saves whose sub
+        // licence is mastered while its economic research is unavailable.
+        const value = new Decimal(c.value * (c.core.kind === 'sub' ? 1 : global) * eta).mul(taxes.get(c.core.id) ?? 1)
+        values.set(c.core.id, value.toNumber())
+        output[c.core.element] = output[c.core.element].add(value)
+      }
+    }
+    // The current derive rules operate on local geometric cores only; child
+    // derived elements arrive through their full Decimal vector above.
+    for (const rule of R.rules.all()) if (rule.phase === 'derive' && (rule.tier ?? 1) <= (context.wardTier ?? 1)
+      && context.ruleState(rule.id) === 'mastered') {
+      for (const hit of rule.derive?.(a.features, context, values) ?? [])
+        for (const [e, value] of Object.entries(hit.produce ?? {})) output[e as ElementId] = output[e as ElementId].add(value ?? 0)
+    }
+    return { output, imported, transfers }
+  }
+  const raw = settle(context.capacity), delivered = a.ins ? settle(a.capacity) : raw
+  const output = { ...delivered.output }, imported = { ...delivered.imported }
+  if (a.ins) for (const house of a.ins.houses) {
+    const target = R.houses.get(house.house)?.target
+    if (house.applies && target?.kind === 'element') for (const e of target.elements) {
+      output[e] = output[e].mul(house.eff)
+      if (inscribed) {
+        imported[e] = imported[e].mul(house.eff)
+        for (const channels of delivered.transfers.values()) if (channels.has(e)) channels.set(e, channels.get(e)!.mul(house.eff))
+      }
+    }
+  }
+  for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
+  const economy: SigilEconomy = { output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
+    geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
+  return { economy, overlap, transfers: delivered.transfers }
 }
 
 /** A bounded reference program. Each path spends its own edge budget; memoized
@@ -63,59 +129,11 @@ export class EconomicSigils {
       subIdentity: did => child(did)?.identity ?? `missing:${did}`,
       subSymmetry: did => child(did)?.analysis.features.geometry?.order ?? 1 }
     const a = analyze(doc, context, { namedFilter: () => false })
-    const global = a.factors?.global ?? 1
-    const coupling = this.transfer.coupling ?? 'legacy'
-    const field = coupling === 'legacy' || outer && (coupling === 'field' || coupling === 'inscription')
-    const inscribed = coupling === 'legacy' || outer && coupling === 'inscription'
-    const settle = (capacity: number) => {
-      const output = empty(), imported = empty(), values = new Map<string, number>()
-      const transfers = new Map<string, Map<ElementId, Decimal>>()
-      const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
-      for (const c of a.cores) {
-        if (c.core.kind === 'sub') {
-          const info = child(c.core.sub!.did)
-          if (!info) continue
-          const structure = coupling === 'source' ? 1 : c.muls.reduce((v, m) => v * m.mul, 1)
-          const factor = c.core.circumR ** 2 * context.tune('core.sub.eff', 1) * structure * (field ? global : 1) * eta
-          const scale = info.economy.total.gt(0) ? transferSub(info.economy.total, this.transfer).div(info.economy.total) : new Decimal(0)
-          const value = info.economy.output[c.core.element].mul(scale).mul(factor)
-          imported[c.core.element] = imported[c.core.element].add(value)
-          const id = c.core.shapeIds[0], channels = transfers.get(id) ?? new Map<ElementId, Decimal>()
-          channels.set(c.core.element, (channels.get(c.core.element) ?? new Decimal(0)).add(value)); transfers.set(id, channels)
-        } else {
-          const value = c.value * global * eta
-          values.set(c.core.id, value)
-          output[c.core.element] = output[c.core.element].add(value)
-        }
-      }
-      // The current derive rules operate on local geometric cores only; child
-      // derived elements arrive through their full Decimal vector above.
-      for (const rule of R.rules.all()) if (rule.phase === 'derive' && (rule.tier ?? 1) <= (context.wardTier ?? 1)
-        && context.ruleState(rule.id) === 'mastered') {
-        for (const hit of rule.derive?.(a.features, context, values) ?? [])
-          for (const [e, value] of Object.entries(hit.produce ?? {})) output[e as ElementId] = output[e as ElementId].add(value ?? 0)
-      }
-      return { output, imported, transfers }
-    }
-    const raw = settle(context.capacity), delivered = a.ins ? settle(a.capacity) : raw
-    const output = { ...delivered.output }, imported = { ...delivered.imported }
-    if (a.ins) for (const house of a.ins.houses) {
-      const target = R.houses.get(house.house)?.target
-      if (house.applies && target?.kind === 'element') for (const e of target.elements) {
-        output[e] = output[e].mul(house.eff)
-        if (inscribed) {
-          imported[e] = imported[e].mul(house.eff)
-          for (const channels of delivered.transfers.values()) if (channels.has(e)) channels.set(e, channels.get(e)!.mul(house.eff))
-        }
-      }
-    }
-    for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
-    const economy: SigilEconomy = { output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
-      geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
+    const settled = settleEconomy(a, context, this.transfer, outer, child)
     const signature = contentKey(doc, did => child(did)?.identity ?? `missing:${did}`,
       did => child(did)?.analysis.features.geometry?.order ?? 1)
     const identity = this.program.intern(signature)
     a.features.ctx = resolvedContext(context, children)
-    return { analysis: a, economy, identity, step, children, transfers: delivered.transfers, structure: coupling !== 'source' }
+    return { analysis: a, ...settled, identity, step, children, structure: this.transfer.coupling !== 'source' }
   }
 }

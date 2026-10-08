@@ -5,7 +5,7 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { serialize } from '../src/core/save/save'
 import { EconomicPreviewClient, type EconomicPreviewDesired } from '../src/ui/studio/economicPreviewClient'
-import { economicPreview, economicVersion } from '../src/ui/sigil/economicPreview'
+import { economicDetail, economicPreview, economicVersion } from '../src/ui/sigil/economicPreview'
 import type { EconomicPreviewRequest } from '../src/ui/studio/economicPreviewEngine'
 import { DisplayActivity } from '../src/ui/kit/DisplayActivity'
 import { useEconomicPreview } from '../src/ui/studio/useEconomicPreview'
@@ -168,7 +168,8 @@ it('keeps the existing no-Worker fallback read-only and equivalent', () => {
   disposers.push(client.subscribe(vi.fn()))
   const before = serialize(g.state)
   client.request(want); vi.advanceTimersByTime(80)
-  expect(client.current(want.key)).toEqual({ key: want.key, economy: economicPreview(g, want.doc, want.id) })
+  expect(client.current(want.key)).toEqual({ key: want.key, ...economicDetail(g, want.doc, want.id) })
+  expect(client.current(want.key)?.economy).toEqual(economicPreview(g, want.doc, want.id))
   expect(serialize(g.state)).toBe(before)
 })
 

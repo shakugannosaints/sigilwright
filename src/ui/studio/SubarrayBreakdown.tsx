@@ -3,6 +3,7 @@ import Decimal from 'break_eternity.js'
 import { fmt, fmtPct } from '../../core/math/format'
 import type { InspectionEdge, InspectionLayer, SubInspection } from '../../core/sigil/sub-inspection'
 import { t, useLocale } from '../../i18n'
+import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
 
 type NumberFormat = NonNullable<Parameters<typeof fmt>[1]>
 interface Props {
@@ -50,6 +51,7 @@ function Layer({ layer, level, incoming, incomingLoad, incomingArea, highlight, 
       {!nest.applied && <span className="dim"> · {t('studio.sub.structureLocked')}</span>}
     </p>}
     {layer.remaining === 0 && <p className="an-sub-note gold">{t('studio.sub.boundary')}</p>}
+    {level > 0 && layer.overlap && <CoreOverlapBreakdown overlap={layer.overlap} pending={pending} focus={ids => focus(ids ? highlight : undefined)} />}
     {rows.slice(current * 12, (current + 1) * 12).map(([key, row]) => {
       if (row.target === undefined) return row.stop === 'depth' ? null : <p key={key} className="an-sub-note dim">{t(`studio.sub.stop.${row.stop}`)}</p>
       return <Branch key={key} inspection={inspection} pending={pending} nf={nf} name={name} focus={focus}

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "forty rotations",
+    "cores": 613,
+    "taxed": 613,
+    "min": 18,
+    "max": 322,
+    "retained": 1.0882009998478693e-8,
+    "overlapMs": 74.93529999999919,
+    "qualityUnchanged": true
+  },
+  {
+    "name": "harmony",
+    "cores": 8,
+    "taxed": 8,
+    "min": 7,
+    "max": 7,
+    "retained": 0.9,
+    "overlapMs": 0.06779999999980646,
+    "qualityUnchanged": true
+  },
+  {
+    "name": "Sri Yantra",
+    "cores": 9,
+    "taxed": 8,
+    "min": 6,
+    "max": 8,
+    "retained": 0.8490147428982379,
+    "overlapMs": 0.051199999999880674,
+    "qualityUnchanged": true
+  },
+  {
+    "name": "wind player",
+    "cores": 198,
+    "taxed": 190,
+    "min": 6,
+    "max": 177,
+    "retained": 0.000006564012727519956,
+    "overlapMs": 17.40769999999975,
+    "qualityUnchanged": true
+  }
+]

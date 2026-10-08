@@ -26,6 +26,7 @@ import type { useEconomicPreview } from './useEconomicPreview'
 import type { EconomicDetail, EconomicPreview } from '../sigil/economicPreview'
 import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
 import { SubarrayBreakdown } from './SubarrayBreakdown'
+import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { coreLabels, relatedCoreIndices, studioSearchItems } from './search'
 
@@ -377,7 +378,9 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       </div>
 
       <div className="an-lines scroll">
-        {!trial && inspection && <SubarrayBreakdown inspection={inspection} pending={pending} nf={nf}
+        {!trial && settlement?.overlap && <CoreOverlapBreakdown overlap={settlement.overlap} analysis={geometry} pending={pending}
+          focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
+        {!trial && inspection && (settlement?.references.total ?? 0) > 0 && <SubarrayBreakdown inspection={inspection} pending={pending} nf={nf}
           name={id => game.state.designs[id]?.name ?? useStudio.getState().name}
           focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!empty && <details className="an-geometry">

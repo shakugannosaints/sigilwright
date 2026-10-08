@@ -109,7 +109,7 @@ it('includes inscription-only changes although quality and geometric rules remai
 it('supports adding or removing the last reference without substituting the wrong baseline', () => {
   const { g, id, saved } = setup(), plain = { ...saved, shapes: saved.shapes.filter(s => s.prim !== 'sub') }
   const detail = economicDetail(g, plain, id, true)
-  expect(detail.economy).toBeUndefined()
+  expect(detail.economy).toEqual(packEconomy(g.economicForDoc(plain, id)))
   expect(detail.baseline?.economy).toBeDefined()
   const removed = productionDelta(g, productionAnalysis(g.analysisFor(id)!, detail.baseline), productionAnalysis(g.analyzeDoc(plain, id), detail))
   expect(removed.output.b.lt(removed.output.a)).toBe(true)
@@ -117,7 +117,7 @@ it('supports adding or removing the last reference without substituting the wron
   const added = economicDetail(g, saved, id, true)
   expect(added.economy).toBeDefined()
   expect(added.baseline).toBeDefined()
-  expect(added.baseline?.economy).toBeUndefined()
+  expect(added.baseline?.economy).toEqual(packEconomy(g.economicForDesign(id)))
 })
 
 it('returns current and saved nesting from one warm Worker snapshot, without changing the live library', () => {

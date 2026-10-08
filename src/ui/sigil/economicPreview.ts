@@ -24,8 +24,8 @@ export function economicVersion(g: Game, doc?: SigilDoc, baselineId?: string) {
 /** Saved roots share their bounded reference program; drafts need their own overlay. */
 export function savedEconomicPreview(g: Game, id: string): EconomicPreview | undefined {
   const doc = g.state.designs[id]?.doc
-  if (!doc || !g.hasResearch('r.sub') || !doc.shapes.some(s => !s.guide && s.prim === 'sub')) return
-  return packEconomy(g.economicForDesign(id))
+  if (!doc) return
+  return packEconomy(g.economicForDoc(doc, id))
 }
 
 export function economicPreview(g: Game, doc: SigilDoc, id?: string): EconomicPreview | undefined {
