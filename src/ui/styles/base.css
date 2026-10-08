@@ -8,6 +8,7 @@
 @font-face { font-family: 'SW Mono'; src: url('./fonts/JetBrainsMono.subset.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
 
 :root {
+  --font-scale: 1;
   --bg-0: #0b0e1a;
   --bg-1: #0f1324;
   --bg-2: #141a30;
@@ -34,8 +35,8 @@
   /* Decoration only: dial numbers, coordinates, attribution. */
   --text-deco: rgba(237, 231, 216, 0.28);
   /* Type scale floors (R6 · B5): functional text ≥ 12px; letter-spaced labels / key caps ≥ 11px. */
-  --fs-func: 12px;
-  --fs-micro: 11px;
+  --fs-func: .75rem;
+  --fs-micro: .6875rem;
 
   --line: rgba(232, 196, 122, 0.14);
   --line-2: rgba(232, 196, 122, 0.26);
@@ -72,15 +73,17 @@
   --t-fast: 120ms;
   --t-med: 220ms;
   --shadow: 0 18px 48px rgba(3, 5, 12, 0.55);
-  --topbar-h: 52px;
+  --topbar-h: calc(52px * var(--font-scale));
   --ui-scale: 1;
 }
 
 * { box-sizing: border-box; }
+/* Relative text sizes scale once, including popovers mounted outside the app. */
+html { font-size: calc(16px * var(--font-scale)); }
 html, body { margin: 0; height: 100%; background: var(--bg-0); color: var(--text-0); overflow: hidden; }
 body {
   font-family: var(--f-sans);
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -116,12 +119,12 @@ input, textarea, select { font: inherit; color: inherit; }
 }
 .panel-title {
   display: flex; align-items: center; gap: 8px;
-  font-family: var(--f-serif); font-size: 13px; letter-spacing: 0.12em; color: var(--text-1);
+  font-family: var(--f-serif); font-size: .8125rem; letter-spacing: 0.12em; color: var(--text-1);
   padding: 12px 14px 10px;
   border-bottom: 1px solid var(--line-soft);
 }
 .panel-title .spacer { flex: 1; }
-.eyebrow { font-family: var(--f-latin); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-a4); }
+.eyebrow { font-family: var(--f-latin); font-size: .6875rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-a4); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -139,7 +142,8 @@ input, textarea, select { font: inherit; color: inherit; }
 .btn.ley:hover { background: var(--ley-a1); }
 .btn.ghost { border-color: transparent; background: none; color: var(--text-1); }
 .btn.ghost:hover { color: var(--text-0); background: var(--gold-a1); }
-.btn.sm { height: 24px; padding: 0 8px; font-size: 12px; }
+.btn.sm { height: 24px; padding: 0 8px; font-size: .75rem; }
+.btn:not(.icon) { min-height: calc(1.5em + 6px); }
 .btn.icon { width: 30px; padding: 0; }
 .btn.sm.icon { width: 24px; }
 .btn[disabled], .btn.disabled { opacity: 0.38; pointer-events: none; }
@@ -147,8 +151,9 @@ input, textarea, select { font: inherit; color: inherit; }
 
 .chip {
   display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px;
-  border-radius: 20px; border: 1px solid var(--line-2); font-size: 11px; color: var(--text-1);
+  border-radius: 20px; border: 1px solid var(--line-2); font-size: .6875rem; color: var(--text-1);
 }
+.chip { min-height: calc(1.5em + 2px); }
 .chip.gold { color: var(--gold); border-color: var(--gold-a3); }
 .chip.ley { color: var(--ley); border-color: var(--ley-a3); }
 .chip.warn { color: var(--warn); border-color: rgba(233, 184, 114, 0.4); }
@@ -157,9 +162,10 @@ input, textarea, select { font: inherit; color: inherit; }
   height: 26px; padding: 0 8px; border-radius: var(--r-1);
   background: rgba(6, 8, 18, 0.5); border: 1px solid var(--line-soft);
   color: var(--text-0); outline: none; width: 100%;
-  font-family: var(--f-mono); font-size: 12px;
+  font-family: var(--f-mono); font-size: .75rem;
   transition: border-color var(--t-fast);
 }
+.field { min-height: calc(1.5em + 4px); }
 .field:focus { border-color: var(--ley-a3); }
 .field.bad { border-color: rgba(228, 139, 98, 0.6); }
 
@@ -169,7 +175,7 @@ input, textarea, select { font: inherit; color: inherit; }
 /* Help "?" and tooltip */
 .help {
   display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%;
-  border: 1px solid var(--line-2); color: var(--text-2); font-size: 10px; font-family: var(--f-latin); font-weight: 600;
+  border: 1px solid var(--line-2); color: var(--text-2); font-size: .625rem; font-family: var(--f-latin); font-weight: 600;
   cursor: help; flex: none; line-height: 1;
 }
 .help:hover { color: var(--gold); border-color: var(--gold-a4); }
@@ -179,17 +185,17 @@ input, textarea, select { font: inherit; color: inherit; }
   padding: 10px 12px; border-radius: var(--r-2);
   background: rgba(12, 15, 30, 0.96); border: 1px solid var(--line-2);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  font-size: 12px; line-height: 1.6; color: var(--text-1);
+  font-size: .75rem; line-height: 1.6; color: var(--text-1);
   animation: tip-in 140ms var(--ease);
 }
 .tip b, .tip strong { color: var(--text-0); font-weight: 600; }
-.tip .tip-title { font-family: var(--f-serif); color: var(--text-0); font-size: 13px; margin-bottom: 4px; }
+.tip .tip-title { font-family: var(--f-serif); color: var(--text-0); font-size: .8125rem; margin-bottom: 4px; }
 .tip .tip-flavor { margin-top: 6px; font-family: var(--f-serif); color: var(--text-2); }
 .tip-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; margin: -4px -6px 6px; }
 .tip-actions .btn { min-height: 28px; padding: 3px 6px; }
 .tip-content { min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .tip-pinned { border-color: var(--gold-a4); }
-.tip-pin-label { padding-left: 6px; color: var(--gold); font-size: 11px; }
+.tip-pin-label { padding-left: 6px; color: var(--gold); font-size: .6875rem; }
 .glossary-term { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--gold-a4); text-underline-offset: 3px; cursor: help; }
 .glossary-term:hover, .glossary-term:focus-visible { color: var(--gold); text-decoration-color: var(--gold); }
 .glossary-term:focus-visible { outline: 1px solid var(--gold-a4); outline-offset: 2px; border-radius: 2px; }

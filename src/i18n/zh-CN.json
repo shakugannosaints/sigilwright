@@ -1228,6 +1228,7 @@
  "settings.title": "设置",
  "settings.toTitle": "返回标题",
  "settings.uiScale": "界面缩放",
+ "settings.fontScale": "字体大小",
  "share.copied": "已复制",
  "share.copy": "复制",
  "share.export.file": "导出 TXT 文件",

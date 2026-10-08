@@ -1,23 +1,23 @@
 .modal.share-modal.wide { width: 840px; }
 .share-formats { display: flex; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
 .share-formats .btn { flex: 1; }
-.share-description { margin: 12px 0 16px; color: var(--text-2); font-size: 12px; line-height: 1.7; }
+.share-description { margin: 12px 0 16px; color: var(--text-2); font-size: .75rem; line-height: 1.7; }
 .share-media-layout { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 24px; align-items: start; }
 .share-preview { display: grid; place-items: center; min-width: 0; min-height: 240px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px;
   background-color: #182032; background-image: conic-gradient(#ffffff08 25%, transparent 0 50%, #ffffff08 0 75%, transparent 0); background-size: 20px 20px; }
 .share-preview > img, .share-preview > svg { display: block; width: 100%; height: auto; max-height: min(58vh, 560px); object-fit: contain; }
 .share-preview > svg { aspect-ratio: 5 / 7; }
-.share-paint-status { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; color: var(--text-2); font-size: 12px; }
+.share-paint-status { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; color: var(--text-2); font-size: .75rem; }
 .share-options { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .share-options fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
-.share-options legend { padding: 0; margin-bottom: 8px; font-size: 12px; color: var(--text-2); }
+.share-options legend { padding: 0; margin-bottom: 8px; font-size: .75rem; color: var(--text-2); }
 .share-layouts { display: flex; gap: 6px; margin-bottom: 16px; }
 .share-layouts .btn { flex: 1; }
-.share-options label { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 12px; color: var(--text-2); }
+.share-options label { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: .75rem; color: var(--text-2); }
 .share-options .field { min-height: 34px; height: auto; padding: 7px 9px; font-family: var(--f-sans); }
 .share-options textarea { resize: vertical; }
 .share-options .share-checkbox { flex-direction: row; align-items: center; }
-.share-output-size { color: var(--text-2); font-size: 12px; }
+.share-output-size { color: var(--text-2); font-size: .75rem; }
 .share-save-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .share-save-actions .btn { flex: 1 1 100%; }
 .share-code-body .field.code { height: 150px; }

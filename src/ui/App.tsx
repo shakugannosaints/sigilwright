@@ -71,6 +71,7 @@ function useShellEffects() {
     setMusicVolume(settings.music)
     setSfxVolume(settings.sfx)
     document.documentElement.style.setProperty('--ui-scale', String(settings.uiScale))
+    document.documentElement.style.setProperty('--font-scale', String(settings.fontScale))
     document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion)
     useDevice.getState().setPref(settings.layout)
   }, [settings])

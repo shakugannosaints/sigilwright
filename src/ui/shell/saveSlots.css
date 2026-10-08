@@ -1,27 +1,27 @@
 .save-slots { display: flex; flex-direction: column; gap: 12px; }
-.save-slots-help { margin: 0 0 2px; font-size: 12px; line-height: 1.8; }
+.save-slots-help { margin: 0 0 2px; font-size: .75rem; line-height: 1.8; }
 .save-slot { border: 1px solid var(--line); border-radius: 8px; padding: 15px 16px 10px; background: var(--gold-a1); }
 .save-slot.active { border-color: var(--gold-a3); }
 .save-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.save-slot-head strong { min-width: 0; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
-.save-slot-badge { flex-shrink: 0; color: var(--text-2); font-size: 11px; }
+.save-slot-head strong { min-width: 0; font-size: .875rem; font-weight: 500; overflow-wrap: anywhere; }
+.save-slot-badge { flex-shrink: 0; color: var(--text-2); font-size: .6875rem; }
 .save-slot.active .save-slot-badge { color: var(--gold); }
 .save-slot-name { display: flex; align-items: center; gap: 8px; }
-.save-slot-name .field { flex: 1; min-width: 0; font-size: 12px; padding: 7px 10px; }
+.save-slot-name .field { flex: 1; min-width: 0; font-size: .75rem; padding: 7px 10px; }
 .save-slot-name .btn { flex-shrink: 0; }
-.save-slot-summary { font-size: 12px; line-height: 1.7; margin: 10px 0 3px; }
-.save-slot-date { font-size: 11px; margin: 0 0 10px; }
+.save-slot-summary { font-size: .75rem; line-height: 1.7; margin: 10px 0 3px; }
+.save-slot-date { font-size: .6875rem; margin: 0 0 10px; }
 .save-slot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .save-slot-delete { margin-left: auto; }
-.save-slot-status { font-size: 11px; line-height: 1.5; color: var(--ley); margin: 0; }
+.save-slot-status { font-size: .6875rem; line-height: 1.5; color: var(--ley); margin: 0; }
 .save-slot-status:not(:empty) { margin-top: 8px; }
-.ts-save-label { font-size: 12px; max-width: 280px; overflow-wrap: anywhere; text-align: center; color: var(--text-2); }
-.save-health { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; flex-shrink: 0; padding: 4px 16px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; color: var(--text-2); z-index: 10; }
+.ts-save-label { font-size: .75rem; max-width: 280px; overflow-wrap: anywhere; text-align: center; color: var(--text-2); }
+.save-health { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; flex-shrink: 0; padding: 4px 16px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: .6875rem; color: var(--text-2); z-index: 10; }
 .save-health.warn { color: var(--gold); background: var(--gold-a1); }
 .save-health-note { color: var(--gold); }
 .save-health .btn { min-height: 28px; padding: 4px 8px; }
 .save-health-cause code { display: block; overflow-wrap: anywhere; max-width: 600px; }
-.save-slot-cause { font-size: 11px; margin: 6px 0 12px; line-height: 1.6; }
+.save-slot-cause { font-size: .6875rem; margin: 6px 0 12px; line-height: 1.6; }
 .save-slot-cause code { display: block; overflow-wrap: anywhere; margin-top: 4px; }
 .is-mobile .save-health { padding: 4px 8px; gap: 4px; }
 .is-mobile .save-health .btn { min-height: 44px; }

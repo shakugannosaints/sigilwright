@@ -20,6 +20,8 @@ export interface Settings {
   sfx: number
   reduceMotion: boolean
   uiScale: number
+  /** Text size, independent of panel zoom and canvas coordinates. */
+  fontScale: number
   numberFormat: NumberFormat
   geometrySound: boolean
   guide: boolean
@@ -54,18 +56,20 @@ export interface Toast {
 }
 
 const SETTINGS_KEY = 'sigilwright.settings.v1'
+export const FONT_SCALES: readonly number[] = [1, 1.15, 1.3, 1.5]
+const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT_SCALES.includes(v) ? v : 1
 /** At most this many notifications are on screen at once; the oldest yields. */
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [] }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [] }
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale) }
+      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), fontScale: normalizeFontScale(parsed.fontScale) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -125,7 +129,7 @@ export const useUI = create<UIState>((set, get) => ({
   resumeStudio: () => withPreparedGame(()=>set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: game.state.studioDraft?.designId, studioResume: true, studioNonce: s.studioNonce + 1 }))),
   setModal: m => set({ modal: m }),
   setSettings: p => {
-    const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale) }
+    const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale), fontScale: normalizeFontScale(p.fontScale ?? get().settings.fontScale) }
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
     setLocale(settings.locale)
     set({ settings })

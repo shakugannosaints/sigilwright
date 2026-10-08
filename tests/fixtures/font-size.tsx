@@ -1,0 +1,36 @@
+import { createRoot } from 'react-dom/client'
+import Decimal from 'break_eternity.js'
+import { App } from '../../src/ui/App'
+import { Game } from '../../src/core/economy/game'
+import { R } from '../../src/core/registry'
+import { emptyDoc } from '../../src/core/sigil/types'
+import { addShape } from '../../src/core/sigil/ops'
+import { initializeSaves, replaceGame } from '../../src/ui/runtime'
+import { useUI } from '../../src/ui/store'
+import '../../src/ui/styles/base.css'
+import '../../src/ui/styles/shell.css'
+import '../../src/ui/styles/studio.css'
+import '../../src/ui/styles/blueprint.css'
+import '../../src/ui/styles/views.css'
+import '../../src/ui/styles/mobile.css'
+
+await initializeSaves()
+const g = new Game()
+g.state.ward = 6
+g.state.upgrades['u.capacity'] = 30
+g.state.life.reforges = 1
+g.state.life.ascensions = 1
+g.state.stars = R.stars.all().map(s => s.id)
+g.state.research = R.research.all().filter(r => !r.disabled && !r.retired).map(r => r.id)
+g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+for (const id of Object.keys(g.state.res)) g.state.res[id] = new Decimal('1e20')
+g.invalidate()
+let doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: .2 }).doc
+doc = addShape(doc, 'circle', { cx: 0, cy: 0, r: .35 }).doc
+const id = g.createDesign('字体大小演示', doc)
+g.addNode('sigil', 50, 120, id)
+g.addNode('sigil', 400, 120, id)
+g.state.album = [{ id: 'a1', did: id, name: '字体大小演示', doc, P: 12345678, at: g.state.life.playTime, sig: [], named: [], slot: 0, stage: 3 }]
+replaceGame(g)
+useUI.setState(s => ({ view: 'codex', settings: { ...s.settings, guide: false, perf: 'saver', reduceMotion: true, performanceWarnings: false, music: 0, sfx: 0 } }))
+createRoot(document.getElementById('ui')!).render(<App />)

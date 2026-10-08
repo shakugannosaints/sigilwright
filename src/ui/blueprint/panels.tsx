@@ -62,7 +62,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     <aside className="bp-library panel" aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}>
       <div className="panel-title">
         <span>{t('bp.library')}</span>
-        {summaries.error ? <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button> : summaries.pending && <span className="dim" style={{fontSize:11}}>{t('ui.text.711389be2e')}</span>}
+        {summaries.error ? <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button> : summaries.pending && <span className="dim" style={{fontSize:'.6875rem'}}>{t('ui.text.711389be2e')}</span>}
         <span className="spacer" />
         <Tip content={<TipBody title={t('bp.slots')} body={t('bp.slots.help')} />}>
           <span className={`chip ${used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used}/{max}</span></span>

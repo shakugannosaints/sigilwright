@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>字体大小回归</title></head><body><div id="ui"></div>
+<script>
+// Test saves stay in memory. Only this fixture's display preference survives reload.
+const storage = new Map(), pref = 'sigilwright.font-size.fixture.settings';
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => key === 'sigilwright.settings.v1' ? sessionStorage.getItem(pref) : storage.get(key) ?? null,
+  setItem: (key, value) => key === 'sigilwright.settings.v1' ? sessionStorage.setItem(pref, value) : storage.set(key, value),
+  removeItem: key => key === 'sigilwright.settings.v1' ? sessionStorage.removeItem(pref) : storage.delete(key),
+} });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
+</script><script type="module" src="./font-size.tsx"></script></body></html>

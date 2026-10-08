@@ -11,7 +11,7 @@ import { buildDesignPackage, DesignPackageError, designDependencies, exportDesig
 import { Game } from '../../core/economy/game'
 import { fmtDuration, t, type Locale , useLocale } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
-import { useUI, useTicker, type Settings } from '../store'
+import { FONT_SCALES, useUI, useTicker, type Settings } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
@@ -200,6 +200,11 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
           </Row>
           <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
           <div className="eyebrow">{t('settings.display')}</div>
+          <Row label={t('settings.fontScale')}>
+            <select className="field set-font-size" aria-label={t('settings.fontScale')} value={s.fontScale} onChange={e => p({ fontScale: Number(e.target.value) })}>
+              {FONT_SCALES.map(v => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
+            </select>
+          </Row>
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
           <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>
           <Row label={t('settings.performanceWarnings')}><Toggle on={s.performanceWarnings} onChange={v => p({ performanceWarnings: v })} /></Row>

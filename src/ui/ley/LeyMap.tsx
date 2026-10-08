@@ -9,7 +9,7 @@ import { defaultLeyPos } from '../../core/economy/game'
 import { t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { LEY_PRESET_LIMIT, restoreLey } from '../../core/ley/presets'
-import { useGameChange } from '../store'
+import { useGameChange, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { LeyThumbDef } from './LeyThumb'
@@ -52,6 +52,7 @@ const clampDisk = (p: LeyVec): LeyVec => {
 export function LeyMap() {
   useLocale()
   const change = useGameChange()
+  const fontScale = useUI(s => s.settings.fontScale)
   const thumbPrefix = `ley${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const thumbId = (id: string) => `${thumbPrefix}-${id}`
   const [tool, setTool] = useState<Tool>('move')
@@ -260,7 +261,8 @@ export function LeyMap() {
   const labelAt = useMemo(() => placeLabels(
     shown.map(q => ({ id: q.id, x: q.x, y: -q.y })),
     shown.filter(q => q.gen && (an.mul[q.id] ?? 1) > 1.0001).map(q => q.id),
-  ), [shown, an])
+    fontScale,
+  ), [shown, an, fontScale])
   /** Lines through the hovered node stay lit; everything else steps back. */
   const hoverLines = useMemo(() => hoverNode ? new Set(an.model.lines.filter(l => l.members.includes(hoverNode)).map(l => l.id)) : null, [hoverNode, an])
   const hoverPeers = useMemo(() => {
@@ -353,7 +355,7 @@ export function LeyMap() {
                 <g className="ley-node-art" clipPath={`url(#${thumbPrefix}-art)`}>{design
                   ? <use className="ley-thumb" href={`#${thumbId(design.id)}`} transform={`translate(-0.044 -0.044) scale(${0.088 / 40})`} />
                   : <g className="ley-icon" transform={`translate(-0.03 -0.03) scale(${0.06 / 24})`}><Icon name={R.nodes.get(n?.type ?? '')?.icon ?? 'sigil'} size={24} /></g>}</g>
-                {q.gen && mul > 1.0001 && labelAt[q.id] && <text className="ley-mul" x={labelAt[q.id].dx} y={labelAt[q.id].dy + 0.012}>{fmtMul(mul)}</text>}
+                {q.gen && mul > 1.0001 && labelAt[q.id] && <text className="ley-mul" x={labelAt[q.id].dx} y={labelAt[q.id].dy + 0.012 * fontScale}>{fmtMul(mul)}</text>}
               </g>
             )
           })}

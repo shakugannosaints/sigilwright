@@ -35,7 +35,7 @@ type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
 const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen', 'boundary']
 
-const CW = 188, CH = 86, GX = 64, GY = 22
+const GX = 64, GY = 22
 
 function Cost({ cost }: { cost: Record<string, number | { toString(): string }> }) {
   const nf = useUI(s => s.settings.numberFormat)
@@ -74,6 +74,8 @@ const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && !
 
 function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
   useLocale()
+  const fontScale = useUI(s => s.settings.fontScale)
+  const CW = 188 * fontScale, CH = 86 * fontScale
   const definitions = R.research.all().filter(r => !r.disabled && (!r.visibleAfter || game.researchVisible(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(definitions.filter(r => r.branch === branch && !r.retired).map(r => [r.id, r.col, r.row, r.requires]))
@@ -86,7 +88,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
       return { key: `${q}-${r.id}`, prerequisite: q, d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}` }
     }))
     return { all, positions, links, cols: Math.max(...all.map(r => r.col)) + 1, rows: Math.max(...all.map(r => r.row)) + 1 }
-  }, [branch, layoutKey])
+  }, [branch, layoutKey, fontScale])
   if (!all.length) return null
   return (
     <section className="cx-branch" data-branch={branch}>
