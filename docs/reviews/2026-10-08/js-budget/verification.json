@@ -1,0 +1,205 @@
+{
+  "baselineCommit": "934f843",
+  "gzipJS": {
+    "before": 2120847,
+    "after": 1055374,
+    "saved": 1065473,
+    "reductionPercent": 50.238088839034596,
+    "budget": 2123243.52,
+    "remaining": 1067869.52
+  },
+  "heavyWorkers": {
+    "beforeCount": 8,
+    "afterCount": 1,
+    "beforeGzip": 1226489,
+    "afterGzip": 161010
+  },
+  "nativeChecks": [
+    {
+      "channel": "msedge",
+      "roles": [
+        {
+          "role": "analysis",
+          "replies": 4,
+          "buffers": 2,
+          "beforeMs": 376.80000000447035,
+          "afterMs": 142.10000000149012,
+          "devMs": 160.39999999850988,
+          "protocolMatch": true
+        },
+        {
+          "role": "economy",
+          "replies": 2,
+          "buffers": 0,
+          "beforeMs": 178.19999999552965,
+          "afterMs": 72,
+          "devMs": 146.70000000298023,
+          "protocolMatch": true
+        },
+        {
+          "role": "hints",
+          "replies": 3,
+          "buffers": 0,
+          "beforeMs": 121.5,
+          "afterMs": 57.899999998509884,
+          "devMs": 118.5,
+          "protocolMatch": true
+        },
+        {
+          "role": "import",
+          "replies": 7,
+          "buffers": 1,
+          "beforeMs": 132.5,
+          "afterMs": 63.600000001490116,
+          "devMs": 130.39999999850988,
+          "protocolMatch": true
+        },
+        {
+          "role": "curve",
+          "replies": 4,
+          "buffers": 0,
+          "beforeMs": 118.39999999850988,
+          "afterMs": 45.5,
+          "devMs": 126.60000000149012,
+          "protocolMatch": true
+        },
+        {
+          "role": "recovery",
+          "replies": 1,
+          "buffers": 0,
+          "beforeMs": 140.79999999701977,
+          "afterMs": 50.19999999552965,
+          "devMs": 144.89999999850988,
+          "protocolMatch": true
+        },
+        {
+          "role": "saveLoad",
+          "replies": 4,
+          "buffers": 1,
+          "beforeMs": 147.90000000596046,
+          "afterMs": 80.40000000596046,
+          "devMs": 173,
+          "protocolMatch": true
+        },
+        {
+          "role": "library",
+          "replies": 4,
+          "buffers": 3,
+          "beforeMs": 152.30000000447035,
+          "afterMs": 91.10000000149012,
+          "devMs": 175.69999999552965,
+          "protocolMatch": true
+        }
+      ],
+      "isolation": [
+        "analysis",
+        "economy",
+        "saveLoad"
+      ],
+      "rejectedUnknownRole": true,
+      "errors": []
+    },
+    {
+      "channel": "chrome",
+      "roles": [
+        {
+          "role": "analysis",
+          "replies": 4,
+          "buffers": 2,
+          "beforeMs": 97.10000000149012,
+          "afterMs": 86.10000000149012,
+          "devMs": 139.09999999403954,
+          "protocolMatch": true
+        },
+        {
+          "role": "economy",
+          "replies": 2,
+          "buffers": 0,
+          "beforeMs": 75.70000000298023,
+          "afterMs": 64.39999999850988,
+          "devMs": 139.10000000149012,
+          "protocolMatch": true
+        },
+        {
+          "role": "hints",
+          "replies": 3,
+          "buffers": 0,
+          "beforeMs": 84.89999999850988,
+          "afterMs": 72.20000000298023,
+          "devMs": 137.60000000149012,
+          "protocolMatch": true
+        },
+        {
+          "role": "import",
+          "replies": 7,
+          "buffers": 1,
+          "beforeMs": 83.70000000298023,
+          "afterMs": 81.39999999850988,
+          "devMs": 139.39999999850988,
+          "protocolMatch": true
+        },
+        {
+          "role": "curve",
+          "replies": 4,
+          "buffers": 0,
+          "beforeMs": 55.29999999701977,
+          "afterMs": 46.70000000298023,
+          "devMs": 102.89999999850988,
+          "protocolMatch": true
+        },
+        {
+          "role": "recovery",
+          "replies": 1,
+          "buffers": 0,
+          "beforeMs": 57.29999999701977,
+          "afterMs": 48.5,
+          "devMs": 114,
+          "protocolMatch": true
+        },
+        {
+          "role": "saveLoad",
+          "replies": 4,
+          "buffers": 1,
+          "beforeMs": 95.80000000447035,
+          "afterMs": 81.5,
+          "devMs": 152.40000000596046,
+          "protocolMatch": true
+        },
+        {
+          "role": "library",
+          "replies": 4,
+          "buffers": 3,
+          "beforeMs": 82.80000000447035,
+          "afterMs": 68.29999999701977,
+          "devMs": 166.79999999701977,
+          "protocolMatch": true
+        }
+      ],
+      "isolation": [
+        "analysis",
+        "economy",
+        "saveLoad"
+      ],
+      "rejectedUnknownRole": true,
+      "errors": []
+    }
+  ],
+  "unitTests": {
+    "passed": 112,
+    "failed": 2,
+    "inheritedFailures": [
+      {
+        "file": "tests/design-import-preparation.test.ts",
+        "line": 54,
+        "baselineReproduced": true
+      },
+      {
+        "file": "tests/library-summaries.test.ts",
+        "line": 99,
+        "baselineReproduced": true
+      }
+    ]
+  },
+  "fullSuiteRun": false,
+  "firefoxRun": false
+}

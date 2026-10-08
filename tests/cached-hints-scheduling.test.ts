@@ -14,7 +14,7 @@ it('runs only diagnostic passes and supersedes old hints before their next pass'
   jobs.base.mockReturnValue({})
   jobs.hints.mockImplementation(function* ({ id }) { yield; jobs.passes.push(id); yield; return [] })
   try {
-    await import('../src/ui/studio/hints.worker')
+    (await import('../src/ui/studio/hints.worker')).installHintsWorker()
     worker.onmessage!({ data: { id: 1 } }); vi.runOnlyPendingTimers()
     worker.onmessage!({ data: { id: 2 } }); vi.runAllTimers()
     expect(jobs.passes).toEqual([2]); expect(jobs.compute).not.toHaveBeenCalled()

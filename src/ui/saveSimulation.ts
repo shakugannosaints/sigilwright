@@ -59,7 +59,7 @@ export function createSaveSimulation() {
     if (request.raw !== undefined) raw = request.raw
     if (!worker && !engine) {
       if (typeof Worker !== 'undefined') {
-        try { worker = new Worker(new URL('./saveLoad.worker.ts', import.meta.url), { type: 'module' }) }
+        try { worker = new Worker(new URL('./compute.worker.ts', import.meta.url), { type: 'module', name: 'saveLoad' }) }
         catch { /* Only a small, bounded compatibility state can run without a worker. */ }
       }
       if (worker) {

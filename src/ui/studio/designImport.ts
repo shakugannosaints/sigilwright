@@ -25,7 +25,7 @@ export async function importDesignInBackground(g: Game, bundle: DesignImportSour
   try { for (;;) {
     if (signal.aborted || g.state !== owner) throw new DOMException('Import cancelled', 'AbortError')
     const result = await new Promise<{ prepared: PreparedDesignImport; summaries: SummaryResult[] }>((resolve, reject) => {
-      worker ??= new Worker(new URL('./import.worker.ts', import.meta.url), { type: 'module' })
+      worker ??= new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'import' })
       const active = worker
       const analyses: PreparedDesignImport['analyses'] = [], summaries: SummaryResult[] = []
       let timer: ReturnType<typeof setTimeout>

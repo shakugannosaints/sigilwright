@@ -79,7 +79,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
       state.timer = window.setTimeout(() => submit.current(), 80)
     }
     try {
-      const worker = new Worker(new URL('./analysis.worker.ts', import.meta.url), { type: 'module' })
+      const worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'analysis' })
       state.worker = worker
       worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
         if (data.type === 'performance') { reportPerformance('solve', data.ms); return }

@@ -22,7 +22,7 @@ const NativeWorker = window.Worker
 window.Worker = class TracedWorker extends NativeWorker {
   record: any
   constructor(url: string | URL, options?: WorkerOptions) {
-    const kind = String(url).match(/\/(analysis|economy|library|hints)\.worker\.ts/)?.[1]
+    const kind = ['analysis', 'economy', 'library', 'hints'].includes(options?.name ?? '') ? options!.name : undefined
     const observed = new URL('./sub-recompute-native.worker.ts', import.meta.url)
     if (kind) observed.searchParams.set('target', kind)
     super(kind ? observed : url, options)

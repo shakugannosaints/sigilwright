@@ -13,7 +13,7 @@ it('lets a new analysis supersede old diagnostic passes before their next full s
   jobs.compute.mockImplementation(({ id }) => ({ id, analysis: {}, points: { xy: new Float64Array(), offsets: new Uint32Array(), ids: new Uint32Array() } }))
   jobs.hintSteps.mockImplementation(function* ({ id }) { yield; jobs.passes.push(id); yield; return [] })
   try {
-    await import('../src/ui/studio/analysis.worker')
+    (await import('../src/ui/studio/analysis.worker')).installAnalysisWorker()
     worker.onmessage!({ data: { id: 1 } })
     vi.runOnlyPendingTimers()
     worker.onmessage!({ data: { id: 2 } })

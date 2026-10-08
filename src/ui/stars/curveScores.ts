@@ -32,7 +32,7 @@ export class CurveScores {
     const fail = () => { if (generation === this.generation) { this.error = true; finish() } }
     if (typeof Worker !== 'undefined') {
       try {
-        this.worker = new Worker(new URL('./curve.worker.ts', import.meta.url), { type: 'module' })
+        this.worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'curve' })
         this.worker.onmessage = ({ data }: MessageEvent<{ result?: CurveScoreResult; done?: boolean; error?: string }>) => {
           if (generation !== this.generation) return
           clearTimeout(this.timer)

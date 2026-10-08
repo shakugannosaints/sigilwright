@@ -19,10 +19,10 @@ const post = self.postMessage.bind(self)
 self.postMessage = ((message: any, options?: any) => post({ ...message,
   diagnostic: { bodySolves, callBodySolves, solveCalls } }, options)) as typeof self.postMessage
 const target = new URL(import.meta.url).searchParams.get('target')
-if (target === 'analysis') await import('../../src/ui/studio/analysis.worker')
-else if (target === 'economy') await import('../../src/ui/studio/economy.worker')
-else if (target === 'library') await import('../../src/ui/blueprint/library.worker')
-else if (target === 'hints') await import('../../src/ui/studio/hints.worker')
+if (target === 'analysis') (await import('../../src/ui/studio/analysis.worker')).installAnalysisWorker()
+else if (target === 'economy') (await import('../../src/ui/studio/economy.worker')).installEconomyWorker()
+else if (target === 'library') (await import('../../src/ui/blueprint/library.worker')).installLibraryWorker()
+else if (target === 'hints') (await import('../../src/ui/studio/hints.worker')).installHintsWorker()
 else throw new Error('Unknown diagnostic Worker')
 // The observer's dynamic import can yield before the product handler exists.
 // Replay only those startup messages, preserving the normal Worker order.

@@ -52,7 +52,7 @@ export function useLibrarySummaries(g: Game, enabled = true) {
       if (!current.length) { setError(false); refresh(); return }
       const seq = ++work.seq; work.busy = true
       try {
-        work.worker ??= new Worker(new URL('./library.worker.ts', import.meta.url), { type: 'module' })
+        work.worker ??= new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'library' })
         const worker = work.worker
         worker.onmessage = event => {
           if (work.worker !== worker || !work.busy || event.data.seq !== seq || seq !== work.seq) return

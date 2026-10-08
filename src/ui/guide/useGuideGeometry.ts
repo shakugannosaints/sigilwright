@@ -49,7 +49,7 @@ export function useGuideGeometry(doc: SigilDoc, selfId: string | undefined, tria
       const ready = !trial && owner.draftAnalysis(doc, selfId)
       if (ready) { accept(ready); return }
       try {
-        worker = new Worker(new URL('../studio/analysis.worker.ts', import.meta.url), { type: 'module' })
+        worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'analysis' })
         worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
           if (cancelled || data.id !== 1) return
           if (data.type === 'analysis') { accept(data.analysis); worker?.terminate(); worker = undefined }

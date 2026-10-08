@@ -69,7 +69,7 @@ export class RecoveryEstimates {
     }
     if (typeof Worker !== 'undefined') {
       try {
-        this.worker ??= new Worker(new URL('./recovery.worker.ts', import.meta.url), { type: 'module' })
+        this.worker ??= new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'recovery' })
         this.worker.onmessage = ({ data }) => {
           if (data.id !== id || this.seq !== id) return
           if (data.error || typeof data.seconds !== 'number' || Number.isNaN(data.seconds) || data.seconds < 0) fail()

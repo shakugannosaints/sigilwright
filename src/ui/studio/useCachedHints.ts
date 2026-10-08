@@ -33,7 +33,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
     }
     if (typeof Worker !== 'undefined') {
       try {
-        worker = new Worker(new URL('./hints.worker.ts', import.meta.url), { type: 'module' })
+        worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'hints' })
         const renew = () => { clearTimeout(timer); timer = setTimeout(() => worker?.terminate(), ANALYSIS_IDLE_TIMEOUT) }
         worker.onmessage = ({ data }: MessageEvent<HintsReply>) => {
           if (cancelled) return

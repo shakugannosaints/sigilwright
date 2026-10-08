@@ -16,7 +16,7 @@ it('tags batches and retains valid sub-bodies across actual library Worker snaps
   vi.stubGlobal('self', worker)
   const rule = vi.spyOn(R.rules.must('core.tri'), 'evaluate')
   try {
-    await import('../src/ui/blueprint/library.worker')
+    (await import('../src/ui/blueprint/library.worker')).installLibraryWorker()
     const run = (seq: number) => worker.onmessage!({ data: { seq, snapshot: serialize(g.state),
       requests: [{ id: parent, key: summariesFor(g).key(g, parent) }] } })
     run(1)

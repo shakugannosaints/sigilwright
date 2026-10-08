@@ -12,7 +12,7 @@ import type { DesignPackage } from '../src/core/save/designPackage'
 const scope = { onmessage: undefined as ((event: { data: ImportRequest }) => void) | undefined,
   postMessage: (data: ImportReply, options?: StructuredSerializeOptions) => { replies.push(structuredClone(data, options)) } }
 let replies: ImportReply[] = []
-beforeAll(async () => { vi.stubGlobal('self', scope); await import('../src/ui/studio/import.worker') })
+beforeAll(async () => { vi.stubGlobal('self', scope); (await import('../src/ui/studio/import.worker')).installImportWorker() })
 beforeEach(() => { replies = []; vi.stubGlobal('self', scope); vi.stubGlobal('Worker', ControlledWorker); ControlledWorker.instances = [] })
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks() })
 afterAll(() => vi.unstubAllGlobals())

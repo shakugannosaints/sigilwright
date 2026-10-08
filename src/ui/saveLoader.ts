@@ -47,7 +47,7 @@ export function createSaveLoader() {
     if (cached !== undefined) return cloneSaveState(cached)
     if (typeof Worker === 'undefined' || unavailable) return compatibilityRead(raw,kind)
     if (!worker) {
-      try { worker = new Worker(new URL('./saveLoad.worker.ts', import.meta.url), { type: 'module' }) }
+      try { worker = new Worker(new URL('./compute.worker.ts', import.meta.url), { type: 'module', name: 'saveLoad' }) }
       catch { unavailable = true; return compatibilityRead(raw,kind) }
       worker.onmessage = ({ data }: MessageEvent<{ id: number; raw?: string; patch?:SavePatch; error?: string }>) => {
         const job = jobs.get(data.id)

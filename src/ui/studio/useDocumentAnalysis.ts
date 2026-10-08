@@ -25,7 +25,7 @@ export function useDocumentAnalysis(g: Game, doc?: SigilDoc, id?: string, enable
     }
     if (typeof Worker !== 'undefined') {
       try {
-        worker = new Worker(new URL('./analysis.worker.ts', import.meta.url), { type: 'module' })
+        worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'analysis' })
         worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
           if (data.type === 'performance') reportPerformance('solve', data.ms)
           else if (data.type === 'analysis') complete(unpackPreview(data))

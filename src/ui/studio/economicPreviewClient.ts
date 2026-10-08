@@ -82,7 +82,7 @@ export class EconomicPreviewClient {
       return
     }
     try {
-      this.worker ??= new Worker(new URL('./economy.worker.ts', import.meta.url), { type: 'module' })
+      this.worker ??= new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'economy' })
       this.worker.onmessage = ({ data }: MessageEvent<EconomicPreviewReply>) => {
         if (data.seq !== seq || this.job?.seq !== seq) return
         if (typeof data.performanceMs === 'number') {
