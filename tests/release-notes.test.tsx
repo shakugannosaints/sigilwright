@@ -41,6 +41,7 @@ describe('0.1.1.5 release announcement', () => {
     expect(html).toContain(RELEASE_115.notice)
     expect(html.indexOf(RELEASE_115.notice)).toBeLessThan(html.indexOf('省流版'))
     expect(html.match(/role="note"/g)).toHaveLength(1)
+    expect(html).not.toContain('release-save-note')
     expect(html).toContain('aria-label="测试版本说明"')
     for (const label of ['提前发布说明', '重复研究说明', '旧存档与阵图备份提醒']) expect(html).not.toContain(`aria-label="${label}"`)
     expect(html.indexOf('省流版')).toBeLessThan(html.indexOf('阵核重叠与产出'))
@@ -58,7 +59,7 @@ describe('0.1.1.5 release announcement', () => {
       expect(text).toContain(release.notice)
       if ('researchNotice' in release) expect(text).toContain(release.researchNotice)
       if ('saveWarning' in release) expect(text).toContain(release.saveWarning)
-      expect(text).toContain(release.saveNote)
+      if ('saveNote' in release) expect(text).toContain(release.saveNote)
       for (const section of release.sections) {
         expect(text).toContain(`### ${section.title}`)
         for (const [title, body] of section.items) expect(text).toContain(`- **${title}：**${body}`)
@@ -70,7 +71,7 @@ describe('0.1.1.5 release announcement', () => {
     setLocale('en-US')
     try {
       const prose = [RELEASE_115.title, RELEASE_115.intro, RELEASE_115.noticeTitle, RELEASE_115.notice,
-        RELEASE_115.saveNote, ...RELEASE_115.tags, ...RELEASE_115.sections.flatMap(s => [s.title, ...s.items.flat()])]
+        ...RELEASE_115.tags, ...RELEASE_115.sections.flatMap(s => [s.title, ...s.items.flat()])]
       for (const value of prose) expect(localizeReleaseText(value), value).not.toMatch(/\p{Script=Han}/u)
       const html = renderToStaticMarkup(<ReleaseNotes />)
       expect(html).toContain(localizeReleaseText(RELEASE_114.notice))

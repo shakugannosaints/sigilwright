@@ -60,7 +60,7 @@ export function ReleaseNotes() {
         <h3><span className="release-index mono">{String(i + 1).padStart(2, '0')}</span><Icon name={section.icon} size={18} /><span className="serif">{section.title}</span></h3>
         <ul>{section.items.map(([title, body]) => <li key={title}><strong>{title}</strong><p><GlossaryText>{body}</GlossaryText></p></li>)}</ul>
       </section>)}
-      <p className="release-save-note"><GlossaryText><Icon name="save" size={16} /><span>{release.saveNote}</span></GlossaryText></p>
+      {'saveNote' in release && <p className="release-save-note"><GlossaryText><Icon name="save" size={16} /><span>{release.saveNote}</span></GlossaryText></p>}
     </div>
     <div className="release-play-tip"><Icon name="computer" size={17} /><span>{t('ui.text.2e7b914a46')}</span></div>
     <footer className="release-community">
