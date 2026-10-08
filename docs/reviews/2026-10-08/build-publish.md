@@ -31,4 +31,4 @@
 - 无头 Edge 实际运行生产产物，桌面 1440×1000 覆盖首页读档、进入蓝图、工坊、研究、星图完整主题与刷新恢复；移动 390×844 覆盖新游戏进入工坊。真实加载存档、恢复、图库和经济 Worker，星图出现 72 星芒；无页面、控制台或资源错误，生产页面没有开发调试入口。
 - Windows 验证时 F 盘为 exFAT，pnpm 链接布局安装失败，因此将构建目录移到 D 盘 NTFS。F 盘仅保存交付 ZIP 和验证结果，未修改系统配置。
 
-原始测量与脚本保存在 `F:/temp/codex/sigilwright-build-publish-20261008`；独立构建使用本次创建的 `D:/temp/codex/sigilwright-build-publish-20261008/isolated-source-5ded46d`，验证后清理。版本号保持 0.1.1.5，没有发布或 push。
+原始测量与脚本保存在 `F:/temp/codex/sigilwright-build-publish-20261008`；独立构建使用本次创建的 `D:/temp/codex/sigilwright-build-publish-20261008/isolated-source-5ded46d`。清理临时构建目录的命令被工具策略拒绝，副本暂时保留，不影响包和独立构建验证。版本号保持 0.1.1.5，没有发布或 push。
