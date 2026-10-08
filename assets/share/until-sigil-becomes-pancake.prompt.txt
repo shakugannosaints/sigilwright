@@ -1,0 +1,37 @@
+Asset: until-sigil-becomes-pancake.png
+Created: 2026-10-08
+Generation mode: built-in image_gen
+Final size: 1774 x 887 px; opaque PNG
+Headline: 直到法阵变成一块大饼
+Style: reference-inspired round, curled Chinese lettering; Sigilwright midnight indigo, gold ink, restrained cyan ornaments.
+Validation: visually checked all ten headline characters, two-line layout, color consistency and the progression from sparse geometric sigil to nearly solid dense disk.
+
+INITIAL GENERATION PROMPT
+
+Use case: ads-marketing.
+Asset type: a finished landscape Chinese decorative lettering illustration for the geometric magic-circle game Sigilwright / 法阵工学. Create ONE polished, typography-led graphic, wide approximately 2:1 composition, high resolution.
+
+Reference roles: the blue-on-white Chinese lettering image provided by the user is the STYLE reference: bold, very round, playful, organically hand-drawn character shapes, curled terminals, rhythmic irregular baselines, clever decorative integration of tiny stars and swirls, two large lines of Chinese. The dark game title screenshot and golden geometric emblem are PROJECT references for colors and geometric motifs. Create a new original image.
+
+Scene/backdrop: clean deep midnight indigo #0b0e1a with only an extremely subtle paper texture. Generous dark negative space around the lettering. Restrained arcane atmosphere, witty rather than solemn.
+
+Text (verbatim, simplified Chinese): "直到法阵变成一块大饼".
+Line 1 EXACTLY: "直到法阵变成".
+Line 2 EXACTLY: "一块大饼".
+These ten Chinese characters must be correct, unmistakably legible, complete and in this order. No punctuation. The second line is larger and emphatic. Custom draw ALL the characters with the charming thick rounded, curled calligraphic treatment of the user's reference, not a standard typeset font. Keep Chinese structural legibility. "直到" can slightly vary in size, and give "大饼" especially generous weight and charismatic rounded gestures. Typography occupies about 75% of the visual attention.
+
+Palette: warm matte gold #e8c47a and pale ivory gold #f3d9a0 for the lettering; very restrained cool cyan #6fe3ff accents on a few small sparkles only. Flat, clean illustrated ink, with slight warm shading, rather than glossy bevels or 3D metallic letters. The silhouettes need to be striking and clear even as a thumbnail.
+
+Design method: incorporate small geometric magic circles, curled arc strokes, tiny four-point stars, circular nodes, triangles and delicate orbit arcs into and around a handful of the letter terminals, maintaining the lively lettering rhythm of the reference. Add just a few ornaments, with asymmetry and intentional spacing, no enclosing border.
+
+Visual joke: the player keeps adding circles, triangles, polygons and spirals to optimize a magic sigil until at thumbnail size it looks like a solid pancake-shaped disk. Under the main lettering, include a small elegant decorative progression of THREE circular sigils connected by a curling fine gold flourish: first an airy simple circle-and-triangle sigil; second a considerably denser overlapping geometric sigil; third an almost completely filled golden round disk made of VERY MANY overlapping tiny arcs and polygons. At full resolution the last disk shows intricate closely packed geometric detail; at reduced scale it reads as a solid golden pancake. Keep the strip subordinate to the lettering and avoid a diagram-panel or UI appearance. The final dense disk may visually echo the curved last stroke of "饼", but must not replace any character or required stroke.
+
+Mood: charming alchemical hand-lettering, accomplished indie-game promotional illustration, controlled whimsy, faithful to the decorative logic of the user's reference and to the project's midnight-blue/gold visual identity.
+Constraints: exactly the requested Chinese headline, no extra explanatory captions or English translation, no watermark, no screenshot UI, no literal breakfast plate, no food photorealism, no hands or people, no large dramatic cosmic scenery, no excessive glow, no generic corporate typography, no cropped glyphs.
+
+FINAL LOCALIZED REFINEMENT PROMPT
+
+Use case: precise-object-edit.
+Edit this finished Sigilwright Chinese lettering illustration with ONLY one localized change: make the RIGHTMOST of the three small circular sigils along the bottom MUCH more densely packed, so its inner circular area is approximately 95% covered with warm gold ink and at thumbnail scale it reads as an almost solid gold pancake-shaped disk. Keep its circular outline, position, diameter, outer ring, ornamental perimeter and subtle warm color identical.
+Build the fill from hundreds of tightly interwoven overlapping gold circles, arcs, triangles and polygons, rather than food texture. The underlying near-solid gold circular surface may retain very fine darker engraved geometry visible at full resolution; remove the large dark gaps inside it. The visual progression from the airy left sigil, to the moderately dense middle sigil, to the nearly solid right sigil needs to be unmistakable.
+Invariants: preserve EVERY other part of the image exactly: the correct Chinese text "直到法阵变成一块大饼", all ten character shapes, two-line composition, their warm matte gold texture, sizes, spacing, curled strokes, dark indigo background, all stars and orbit flourishes, the left and middle bottom sigils, and the image dimensions. Do not change, redraw, add or remove any headline character. Do not add any extra text. Change ONLY the interior of the rightmost bottom sigil.
