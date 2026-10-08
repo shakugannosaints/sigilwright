@@ -67,7 +67,7 @@
 
 /* ── Tabs / gauges / controls ───────────────────────────── */
 .tab {
-  height: 28px; padding: 0 10px; color: var(--text-2); font-size: .8125rem; letter-spacing: 0.1em;
+  height: 28px; min-height: calc(1.5em + 6px); padding: 0 10px; color: var(--text-2); font-size: .8125rem; letter-spacing: 0.1em;
   border-bottom: 1px solid transparent; transition: color var(--t-fast), border-color var(--t-fast);
 }
 .tab:hover { color: var(--text-0); }
@@ -147,22 +147,24 @@
 
 /* ── Guide ─────────────────────────────────────────────────── */
 .guide-bar {
-  position: fixed; left: 50%; top: calc(var(--topbar-h) + 10px); transform: translateX(-50%); z-index: 720;
-  display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 6px 0 12px; max-width: min(620px, calc(100vw - 720px));
-  border-radius: 999px; overflow: hidden; animation: gb-in 320ms var(--ease); zoom: 1;
+  position: fixed; left: 50%; top: calc(var(--shell-header-bottom, var(--topbar-h)) + 10px); transform: translateX(-50%); z-index: 720;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, auto) auto; align-items: center; gap: 4px 10px;
+  width: max-content; min-height: 34px; padding: 6px 10px; max-width: min(620px, calc(100vw - 32px));
+  border-radius: 14px; overflow: hidden; animation: gb-in 320ms var(--ease); zoom: 1;
 }
-.guide-bar.min { gap: 6px; padding: 0 12px; cursor: pointer; color: var(--text-1); max-width: none; }
+.guide-bar.min { display: flex; gap: 6px; padding: 4px 12px; min-height: calc(1.5em + 10px); border-radius: 999px; cursor: pointer; color: var(--text-1); }
 .guide-bar.min:hover { color: var(--text-0); }
 .guide-bar .gb-mark { color: var(--ley); flex: none; }
-.gb-count { font-size: var(--fs-func); color: var(--text-2); flex: none; }
+.gb-count { grid-column: 2; font-size: var(--fs-func); color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
 .gb-stage { color: var(--ley); letter-spacing: 0.04em; }
-.gb-goal { font-size: .8125rem; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.gb-prog { font-size: .71875rem; color: var(--gold); flex: none; }
+.gb-goal { grid-column: 1 / -1; grid-row: 2; font-size: .8125rem; color: var(--text-0); min-width: 0; overflow-wrap: anywhere; line-height: 1.6; }
+.gb-prog { grid-column: 3; grid-row: 1; font-size: .71875rem; color: var(--gold); min-width: 0; overflow-wrap: anywhere; text-align: right; }
+.gb-actions { grid-column: 4; grid-row: 1; display: flex; gap: 2px; }
 .gb-btn { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }
 .gb-btn:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.06); }
 .gb-line { position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--gold); opacity: 0.55; transform-origin: left center; transition: transform 400ms var(--ease); }
 @keyframes gb-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
-.has-goal .toasts { top: calc(var(--topbar-h) + 54px); }
+.has-goal .toasts { top: calc(var(--guide-bar-bottom, calc(var(--topbar-h) + 44px)) / var(--ui-scale) + 10px); }
 .view-studio .toasts { top: auto; }
 
 .guide-halo {
@@ -214,7 +216,7 @@
 /* Context menu (app-wide) */
 .ctx-menu { position: fixed; z-index: 90; min-width: 196px; padding: 5px; display: flex; flex-direction: column; gap: 1px; animation: fade-in 90ms ease-out; }
 .ctx-title { padding: 6px 10px 5px; font-size: .75rem; color: var(--text-3); letter-spacing: 0.04em; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ctx-item { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font-size: .8125rem; text-align: left; cursor: pointer; }
+.ctx-item { display: flex; align-items: center; gap: 9px; height: 30px; min-height: calc(1.5em + 8px); padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font-size: .8125rem; text-align: left; cursor: pointer; }
 .ctx-item:hover:not(:disabled), .ctx-item:focus-visible { background: var(--glass-2); color: var(--gold); }
 .ctx-item:disabled { color: var(--text-3); cursor: default; }
 .ctx-item.danger:hover:not(:disabled) { color: var(--clash); }

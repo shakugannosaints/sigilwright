@@ -31,6 +31,17 @@ const id = g.createDesign('字体大小演示', doc)
 g.addNode('sigil', 50, 120, id)
 g.addNode('sigil', 400, 120, id)
 g.state.album = [{ id: 'a1', did: id, name: '字体大小演示', doc, P: 12345678, at: g.state.life.playTime, sig: [], named: [], slot: 0, stage: 3 }]
+const compact = new URLSearchParams(location.search).get('case') === 'compact'
+if (compact) {
+  g.state.life.reforges = 0
+  g.state.life.ascensions = 0
+  g.state.stars = []
+  g.state.run.manaTotal = new Decimal('4.65e7')
+  g.state.research = g.state.research.filter(id => id !== 'r.ray')
+  g.state.res.insight = new Decimal(0)
+  g.state.pin = 'r.ray'
+  g.invalidate()
+}
 replaceGame(g)
-useUI.setState(s => ({ view: 'codex', settings: { ...s.settings, guide: false, perf: 'saver', reduceMotion: true, performanceWarnings: false, music: 0, sfx: 0 } }))
+useUI.setState(s => ({ view: compact ? 'blueprint' : 'codex', settings: { ...s.settings, guide: compact, perf: 'saver', reduceMotion: true, performanceWarnings: false, music: 0, sfx: 0 } }))
 createRoot(document.getElementById('ui')!).render(<App />)

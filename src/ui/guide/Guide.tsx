@@ -210,6 +210,29 @@ export function Guide() {
   }, [step?.id])
 
   const active = enabled && view !== 'title' && !!step
+  const barRef = useRef<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    const bar = barRef.current
+    if (!active || !bar) return
+    const headers = [...document.querySelectorAll<HTMLElement>('.topbar, .save-health')]
+    const update = () => {
+      const headerBottom = Math.max(0, ...headers.map(header => header.getBoundingClientRect().bottom))
+      document.body.style.setProperty('--shell-header-bottom', `${headerBottom}px`)
+      const rect = bar.getBoundingClientRect()
+      // Use the settled layout position, independent of entrance transforms and
+      // the deferred layout after changing the header offset in this observer.
+      const top = headerBottom + (getComputedStyle(bar).position === 'fixed' ? 10 : 0)
+      document.body.style.setProperty('--guide-bar-bottom', `${top + rect.height}px`)
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(bar)
+    for (const header of headers) observer.observe(header)
+    return () => {
+      observer.disconnect()
+      for (const key of ['--shell-header-bottom', '--guide-bar-bottom']) document.body.style.removeProperty(key)
+    }
+  }, [active, min, step?.id])
   useEffect(() => {
     document.body.classList.toggle('has-goal', active)
     return () => document.body.classList.remove('has-goal')
@@ -229,20 +252,22 @@ export function Guide() {
   return (
     <>
       {min ? (
-        <button className="guide-bar min panel" onClick={() => setMinP(false)}>
+        <button ref={node => { barRef.current = node }} className="guide-bar min panel" onClick={() => setMinP(false)}>
           <Icon name="goal" size={14} /><span className="mono">{pos ? `${t(`guide.stage.${pos.stage}`).split(' ')[0]} ${pos.index}/${pos.total}` : `${index}/${total}`}</span>
         </button>
       ) : (
-        <div className="guide-bar panel" key={step.id}>
+        <div ref={node => { barRef.current = node }} className="guide-bar panel" key={step.id}>
           <Icon name="goal" size={15} className="gb-mark" />
           {pos ? <span className="gb-count"><span className="gb-stage">{t(`guide.stage.${pos.stage}`)}</span><span className="mono"> · {pos.index}/{pos.total}</span></span>
             : <span className="gb-count mono">{index}/{total}</span>}
           <span className="gb-goal"><GlossaryText>{t(step.goalKey, step.goalParams?.(ctx))}</GlossaryText></span>
           {prog && <span className="gb-prog mono">{fmt(Math.min(prog.cur, prog.max), nf)} / {fmt(prog.max, nf)}</span>}
-          {hidden.has(step.id) && tip && (
-            <button className="gb-btn" onClick={() => setHidden(h => { const n = new Set(h); n.delete(step.id); return n })} aria-label={t('guide.showTip')}><Icon name="eye" size={14} /></button>
-          )}
-          <button className="gb-btn" onClick={() => setMinP(true)} aria-label={t('guide.collapse')}><Icon name="chevronUp" size={14} /></button>
+          <span className="gb-actions">
+            {hidden.has(step.id) && tip && (
+              <button className="gb-btn" onClick={() => setHidden(h => { const n = new Set(h); n.delete(step.id); return n })} aria-label={t('guide.showTip')}><Icon name="eye" size={14} /></button>
+            )}
+            <button className="gb-btn" onClick={() => setMinP(true)} aria-label={t('guide.collapse')}><Icon name="chevronUp" size={14} /></button>
+          </span>
           {prog && <i className="gb-line" style={{ transform: `scaleX(${ratio})` }} />}
         </div>
       )}

@@ -350,23 +350,23 @@ html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
 
 .pin-pill {
   position: fixed; left: 50%; top: calc(var(--topbar-h) + 10px); transform: translateX(-50%); z-index: 715;
-  display: flex; align-items: center; height: 32px; border-radius: 999px; padding: 0 4px 0 0; overflow: hidden;
-  animation: gb-in 320ms var(--ease); max-width: min(620px, calc(100vw - 720px));
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 4px; min-height: 32px; border-radius: 16px; padding: 4px; overflow: hidden;
+  animation: gb-in 320ms var(--ease); max-width: min(620px, calc(100vw - 32px));
 }
-body.has-goal .pin-pill { top: calc(var(--topbar-h) + 52px); }
-.pin-main { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 10px 0 12px; min-width: 0; font-size: .78125rem; color: var(--text-1); }
+body.has-goal .pin-pill { top: calc(var(--guide-bar-bottom, calc(var(--topbar-h) + 44px)) / var(--ui-scale) + 8px); }
+.pin-main { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 6px; min-width: 0; font-size: .78125rem; color: var(--text-1); text-align: left; }
 .pin-main:hover { color: var(--text-0); }
 .pin-mark { color: var(--ley); flex: none; }
 .pin-label { color: var(--text-2); font-size: .75rem; flex: none; }
-.pin-name { color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.pin-res { display: inline-flex; align-items: center; gap: 4px; font-size: .75rem; flex: none; }
+.pin-name { color: var(--text-0); min-width: 0; overflow-wrap: anywhere; }
+.pin-res { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .75rem; min-width: 0; max-width: 100%; }
 .pin-state { font-size: .75rem; color: var(--text-1); flex: none; }
 .pin-state.gold, .pin-pill.afford .pin-mark { color: var(--gold); }
-.pin-act { display: inline-flex; align-items: center; gap: 2px; height: 24px; padding: 0 8px; border-radius: 999px; font-size: .75rem; color: var(--ley); flex: none; }
+.pin-act { grid-column: 1; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: calc(1.5em + 4px); padding: 2px 6px; border-radius: 999px; font-size: .75rem; color: var(--ley); min-width: 0; overflow-wrap: anywhere; }
 .pin-act:hover { background: rgba(255, 255, 255, 0.05); }
 .pin-act.idle { color: var(--text-1); }
 .pin-act.idle:hover { background: none; }
-.pin-x { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }
+.pin-x { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); }
 .pin-x:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.06); }
 
 /* R6-4 · enshrine rite (level 3) */
