@@ -1,0 +1,41 @@
+Asset: until-sigil-becomes-pancake-v2.png
+Created: 2026-10-08
+Generation mode: built-in image_gen; supplied original lettering reference used as the primary visual input.
+Headline: 直到法阵变成一块大饼
+Revision intent: rebuild individual glyphs with varied silhouettes, proportions, strokes, counters and component offsets; keep a tall 直 and a small low 一; integrate small stars into the lettering.
+Project palette: midnight indigo, warm gold, restrained cyan.
+Validation: visually checked all ten headline characters, the two-line reading order, individual glyph proportions and the small dense sigil detail beside 饼.
+
+SELECTED REDESIGN PROMPT
+
+Use case: style-transfer / text replacement.
+Edit the SINGLE attached blue-on-white Chinese artwork as the sole artistic source. Preserve its illustrator's inventive lettering language very closely. Produce a finished landscape 2:1 artwork for the magic-circle game 法阵工学, with the new Chinese wording below. This is an adaptation of this original hand-lettered composition, not a modernized font interpretation.
+
+新文字必须逐字准确：
+第一行「直到法阵变成」
+第二行「一块大饼」
+整张图共十个汉字，读序正确，不能漏字、错字、重复字。删除原图底部的英文行，不添加其他文字。
+
+关键：把原图里令人觉得灵动的构字方法真正保留下来。原图的「直」「到」「变」「成」「一」已经是我们需要的字，请紧密保留这些字的独特轮廓、笔画节奏、内部小留白、明显不对称的卷钩和有个性的比例。「大」也可参考原图第一行已有的大字，移至第二行。不要把这些字重新规范化成普通粗体字。原图「直」上半部夸张的蜷曲笔画、高挑斜竖，下半部小小的目和宽脚；「到」小左部与长长右竖的强烈对比；「变」「成」内部弯曲、分离又咬合的笔画；「一」轻巧低落的小卷尾——这些全都是重要设计语言。
+
+为「法」「阵」「块」「饼」画同样大胆但各有性格的新字：
+法的三点水不要三个均匀泪滴，改为三个不等长、不等大小、略微错落的软墨点；去的上部短促、下部柔软，中心留白偏心，尾部可形成一个小圆环。
+阵的阝小而窄、略摇摆，车宽而低，交叉笔画高低错开，车的中竖向上冒头；大小部件明显不同，不画一个整齐方正的阵。
+块的土旁要明显偏小，夬的身体胖瘦不均，窄顶、弹性宽脚，两个落脚一短一长；内部留白像手工挖出的古怪小窗口。
+饼的饣旁瘦长并略倾，并的主体宽、圆、偏低，顶部两个点一大一小，横笔和竖笔有长短、厚薄、角度上的明显区别。仍必须清楚是简体「饼」。
+
+整组十字要像原图一样有轻重、快慢、大小、疏密：一些笔画细长，一些敦实；一些直笔像短小木块，一些横笔像柔软弯曲的带子；少量笔画扭成蜗旋，其他笔画保留不规则的圆角折线。每个字都有自己的构造，不是十个统一的圆胖字各加一个螺旋。偏旁的位置可上下错开，字的重心可有左右倾斜。保持原图自然的参差天际线与舒展空隙，第一行的「直」尤其高挑。第二行「一」小、低、轻，「块」中等，「大」舒展，「饼」敦圆，各有不同尺寸。细节丰富，画面呼吸轻松。
+
+颜色适配项目：把纯白背景换成干净的深靛蓝 #0b0e1a；把蓝色主字换成平涂的暖金 #e8c47a。最多几颗小星星用明亮的青色 #6fe3ff。完全使用二维平涂，保留原图墨块轮廓之美，不要金属、金箔、纸纹、渐变、发光、立体或浮雕。简洁的平面色彩，轻快的艺术字画面。
+
+装饰沿用原图自由、俏皮的星形挖空与随笔卷线：形状和尺度各有变化，少量星星与笔画融为一体，星形可以替代合理的点画，也可成为胖笔画中的一处负形，但不能破坏汉字结构。装饰要在字与字的小空隙里自然生长。原图底部英文行的位置可以留空，以获得轻盈感。
+
+“大饼”的梗只需要一处很小的有趣细节：在「饼」的最后卷尾或旁边画一个暖金圆盘，它由非常密集的细几何弧线、三角形、多边形层叠组成。缩小看近乎实心金色圆饼，放大有精细线纹。它是字旁的小装饰，约等于一个小星芒的尺度。不要独立三枚法阵图解，不要绕整篇文字的长轨道，不要大背景法阵。
+
+优先保持原参考图实际的灵动轮廓和手工个性，直接移植它的构字逻辑到新文案；让文字自身有生命力。禁止标准印刷体、等大等粗等高的字、重复一样的尾巴、规整居中排版、奢华金字海报、英文副标题、额外文字或水印。
+
+FINAL LOCALIZED REFINEMENT PROMPT
+
+Use case: precise-object-edit.
+Make exactly ONE localized refinement to this Chinese lettering artwork: the small circular magic sigil immediately beside the lower-right curl of 饼 must read as an almost completely solid warm gold pancake-shaped disk at thumbnail size. Keep its diameter, location and outline, and replace only its interior with approximately 95% solid warm gold ink, retaining intricate very fine darker engraved overlapping arcs, circles and polygons visible when enlarged. Eliminate its large open dark triangular gaps. This is packed geometric ink, not literal food.
+Preserve EVERYTHING else pixel-faithfully: all ten exact Chinese characters "直到法阵变成一块大饼", their lively varied silhouettes, the tall first 直, the compact 到, the tiny low 一, all spacing, stars, colors, overall composition, navy background and image size. Do not redraw, standardize or alter any letter. Change only the interior of that one small circular disk.
