@@ -271,6 +271,8 @@ export interface RuleHit {
 }
 
 export interface AnalysisLine {
+  /** Resolved evidence retained for comparisons; never re-evaluate rules on hover. */
+  hits?: { highlight: string[]; mul?: number }[]
   rule: string
   phase: RulePhase
   state: RuleState

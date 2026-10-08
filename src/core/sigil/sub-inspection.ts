@@ -1,6 +1,6 @@
 import Decimal from 'break_eternity.js'
 import type { ReferenceStep } from './reference-program'
-import type { ElementId, SigilAnalysis } from './types'
+import type { AnalysisLine, ElementId, SigilAnalysis } from './types'
 import type { CoreOverlap } from './overlap'
 
 export interface NestSummary {
@@ -18,6 +18,7 @@ export interface InspectionEdge {
   area: number; load: number
 }
 export interface InspectionLayer {
+  lines?: AnalysisLine[]
   design: string; remaining: number; load: number; capacity: number; eta: number; total: string
   kind: SigilAnalysis['kind']; m: number; T: number
   nest: NestSummary
@@ -65,7 +66,7 @@ export function inspectSubarray(root: InspectableBody, limit: number, cyclesAllo
       return edge
     })
     used = Math.max(used, limit - body.step.remaining)
-    nodes.push({ design: body.step.id, remaining: body.step.remaining, load: a.load, capacity: a.capacity,
+    nodes.push({ lines: a.lines.filter(l => l.active && l.phase !== 'core' && l.rule !== 'ld.settle'), design: body.step.id, remaining: body.step.remaining, load: a.load, capacity: a.capacity,
       eta: a.eta, kind: a.kind, m: a.m, T: a.T, total: body.economy.total.toString(), nest: nestSummary(a, body.structure), overlap: body.overlap,
       references: { total: refs.length, effective: edges.filter(e => e.target !== undefined).length,
         merged: mergedIds.length, mergedIds, inactive: refs.length - active.length - mergedIds.length }, edges })

@@ -10,7 +10,9 @@ import { gzipSync } from 'node:zlib'
 const MB = 1024 * 1024
 // The exact core-overlap predicates add about 15 KiB across the independent
 // solver Workers. Keep that explicit allowance; the total transfer cap stays.
-const BUDGET = { js: 2.02 * MB, fonts: 2.2 * MB, transfer: 4.4 * MB, audio: 6.0 * MB }
+// The saved/draft change inspector and retained hit evidence add ~3 KiB in total,
+// including independent solver Workers. Keep its allowance explicit and bounded.
+const BUDGET = { js: 2.02 * MB + 4 * 1024, fonts: 2.2 * MB, transfer: 4.4 * MB, audio: 6.0 * MB }
 const walk = dir => readdirSync(dir).flatMap(name => {
   const p = join(dir, name)
   return statSync(p).isDirectory() ? walk(p) : [p]

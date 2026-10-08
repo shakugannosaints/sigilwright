@@ -49,6 +49,7 @@ interface StudioState {
   focusRule?: string
   /** Shapes highlighted from the resonance list. */
   focusShapes?: string[]
+  changeFocus?: { current: string[]; old: import('../../core/sigil/types').ShapeDef[]; points: V2[]; oldPoints: V2[] }
   /** Inspect one core without changing the document or geometric selection. */
   coreHover?: string
   coreTarget?: { id: string; nonce: number }
@@ -161,7 +162,7 @@ export const useStudio = create<StudioState>((set, get) => ({
       solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false,
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
-      undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
+      undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, changeFocus: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
       tool: d ? 'select' : 'tri', rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
     })
     if (!opts.resume) saveDraftNow()

@@ -191,9 +191,11 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       points = line?.points ?? []
     }
     focusShapes?.forEach(id => set.add(id))
+    st.changeFocus?.current.forEach(id => set.add(id))
+    if (st.changeFocus) points = st.changeFocus.points
     if (hoverShape) set.add(hoverShape)
     return { set, points }
-  }, [focusRule, focusShapes, hoverShape, analysis])
+  }, [focusRule, focusShapes, hoverShape, analysis, st.changeFocus])
 
   // A rule can expose thousands of shared vertices. Keep every visible location
   // exact, but draw the rings in one path instead of creating thousands of nodes.
@@ -209,6 +211,11 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     }
     return rings.join('')
   }, [highlight.points, ox, oy, base, size.w, size.h])
+  const oldChangePoints = useMemo(() => (st.changeFocus?.oldPoints ?? []).flatMap(p => {
+    const x = ox + p.x * base, y = oy - p.y * base
+    return x < -6 || y < -6 || x > size.w + 6 || y > size.h + 6 ? []
+      : [`M${x - 5},${y}a5,5 0 1,0 10,0a5,5 0 1,0 -10,0`]
+  }).join(''), [st.changeFocus, ox, oy, base, size.w, size.h])
 
   const geomById = useMemo(() => new Map(visibleGeoms.map(x => [x.s.id, x.g])), [visibleGeoms])
   const paintEmphasis = useMemo(()=>new Set([...selection,...highlight.set]),[selection,highlight])
@@ -691,6 +698,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             </g>
           )}
           <NestedBitmapContents shapes={doc.shapes} selfId={st.designId} ppu={base} viewport={{ width: size.w, height: size.h, ox, oy }} />
+          {st.changeFocus && <g data-change-old pointerEvents="none">
+            {st.changeFocus.old.map(s => {
+              const geom = R.primitives.get(s.prim)?.geom(s.p)
+              return geom && <FadedPath key={s.id} curves={geom.curves} fade={rayFade} viewport={pathViewport}
+                stroke="var(--warn)" strokeOpacity={0.7} strokeDasharray="4 5" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+            })}
+          </g>}
           {/* ghost preview from actions */}
           {ghostShapes.map(s => {
             const geom = R.primitives.get(s.prim)?.geom(s.p)
@@ -714,6 +728,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             return <circle key={`rp${reveal!.key}-${i}`} cx={q.x} cy={q.y} r={7} className="reveal-point" style={{ animationDelay: `${revealT.shapes.length * REVEAL_STEP_MS + i * 40}ms` }} />
           })}
           {highlightPointsPath && <path data-rule-points d={highlightPointsPath} fill="none" stroke="var(--ley)" strokeWidth={1} />}
+          {oldChangePoints && <path data-change-old-points d={oldChangePoints} fill="none" stroke="var(--warn)" strokeDasharray="2 3" strokeWidth={1} pointerEvents="none" />}
           {[0, 90, 180, 270].map(d => {
             const a = (d * Math.PI) / 180
             const q = toScreen({ x: 1.12 * Math.cos(a), y: 1.12 * Math.sin(a) })
@@ -794,7 +809,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         </g>
       </svg>
   ), [doc.shapes, analysis, unscored, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
-    focusRule, focusShapes, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
+    focusRule, focusShapes, st.changeFocus, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
     st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
 
   return (

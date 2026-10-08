@@ -16,5 +16,6 @@ export function analysisBytes(a: SigilAnalysis): number {
   return subInfoBytes({ ...a, sym: a.symmetry.n, geometry: a.features.geometry })
     + a.features.points.reduce((bytes, p) => bytes + 48 + p.ids.length * 24, 0)
     + a.features.shapes.reduce((bytes, s) => bytes + 160 + s.geom.curves.length * 96 + s.geom.vertices.length * 32, 0)
-    + a.cores.length * 512 + a.lines.reduce((bytes, l) => bytes + 128 + l.highlight.length * 24 + (l.points?.length ?? 0) * 16, 0)
+    + a.cores.length * 512 + a.lines.reduce((bytes, l) => bytes + 128 + l.highlight.length * 24 + (l.points?.length ?? 0) * 16
+      + (l.hits?.reduce((n, h) => n + 48 + h.highlight.length * 24, 0) ?? 0), 0)
 }

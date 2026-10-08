@@ -403,6 +403,7 @@ export function Studio() {
           <aside className="studio-analysis panel solve-paused" role="status">
             <div className="panel-title">{t('studio.solve')}</div>
             <p>{t('studio.solve.paused')}</p>
+            {compare && <p>{t('studio.delta')} · {t('studio.delta.pending')}</p>}
           </aside>
           </MobileSheet>
         )}

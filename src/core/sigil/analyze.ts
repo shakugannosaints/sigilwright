@@ -127,6 +127,9 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
     const pointArrays = new Set(hits.flatMap(h => h.points ? [h.points] : []))
     const points = [...new Set([...pointArrays].flat())]
     const line: AnalysisLine = { rule: rule.id, phase: rule.phase, state, active, highlight, points, count: hits.length }
+    if (rule.phase === 'structure' || rule.phase === 'load') line.hits = hits.map(h => ({
+      highlight: boundaryHighlights(f, h.highlight), mul: h.mul ?? h.loadMul?.mul,
+    }))
     if (rule.phase === 'core') {
       line.value = hits[0].newCore?.base
       if (active) for (const h of productionHits) if (h.newCore) candidates.push(h.newCore)

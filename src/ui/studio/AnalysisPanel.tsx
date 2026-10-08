@@ -27,6 +27,7 @@ import type { EconomicDetail, EconomicPreview } from '../sigil/economicPreview'
 import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
 import { SubarrayBreakdown } from './SubarrayBreakdown'
 import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
+import { RuleChanges } from './BonusChanges'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { coreLabels, relatedCoreIndices, studioSearchItems } from './search'
 
@@ -60,6 +61,7 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
   const nf = useUI(s => s.settings.numberFormat)
   const designId = useStudio(s => s.designId)
   const trial = useStudio(s => s.trial)
+  const currentDoc = useStudio(s => s.doc)
   const doc = designId ? game.state.designs[designId]?.doc : undefined
   const base = useDocumentAnalysis(game, doc, designId, !trial && changed)
   if (trial || !changed) return null
@@ -68,7 +70,6 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
   </div></div>
   const d = designDelta(base, a)
   const before = productionAnalysis(base, baseline), actual = productionDelta(game, before, production)
-  if (d.same && actual.same) return null
   const generator = !actual.kindChanged && production.kind === 'generator'
   const baseLoad = baseline?.inspection?.nodes[0].load ?? base.load, curLoad = detail?.inspection?.nodes[0].load ?? a.load
   const rate = (v: Decimal) => `${fmt(v, nf, true)}/s`
@@ -93,12 +94,7 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
         <summary className="dim">{t('studio.delta.elements')}</summary>
         {changedElements.map(e => <DeltaRow key={e.id} label={t(`res.${e.id}`)} before={rate(e.a)} after={rate(e.b)} up={e.b.gte(e.a)} pct={pctDelta(e.a, e.b, nf)} />)}
       </details>}
-      {(d.added.length > 0 || d.lost.length > 0) && (
-        <div className="an-delta-rules">
-          {d.added.map(l => <span key={`+${l.rule}`} className="chip gold">+{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}{lineValue(l, a.kind) && ` ${lineValue(l, a.kind)}`}</span>)}
-          {d.lost.map(l => <span key={`-${l.rule}`} className="chip warn">−{t(R.rules.get(l.rule)?.nameKey ?? l.rule)}</span>)}
-        </div>
-      )}
+      {doc && <RuleChanges before={base} after={a} saved={doc} doc={currentDoc} baseline={baseline?.inspection} inspection={detail?.inspection} />}
     </div>
   )
 }
