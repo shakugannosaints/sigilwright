@@ -1,0 +1,2138 @@
+{
+  "input": {
+    "filename": "Zen 2026-10-08 21.41 profile.json.gz",
+    "sha256": "302f85a694d5ec1b388158262e1690f0e792721600895e7b60fdbee042cdd1ee",
+    "compressedBytes": 3427857,
+    "jsonBytes": 22136821
+  },
+  "recording": {
+    "product": "Zen",
+    "gecko": "rv:157.0",
+    "platform": "Linux x86_64",
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+    "intervalMs": 1,
+    "durationMs": 25064.59,
+    "processedVersion": 75,
+    "activeTabID": 56,
+    "cpuDeltaUnit": "ns",
+    "threadFilters": [
+      "GeckoMain",
+      "Compositor",
+      "Renderer",
+      "DOM Worker"
+    ],
+    "activeWindowIDs": [
+      115964116993
+    ]
+  },
+  "mainThreadIndex": 4,
+  "threads": [
+    {
+      "threadIndex": 0,
+      "name": "GeckoMain",
+      "pid": "10971",
+      "tid": 10971,
+      "samples": 24897,
+      "cpuMs": 1064.15,
+      "idleSamples": 23844,
+      "idleSamplePercent": 95.77,
+      "maxSampleEventDelayMs": 51.92,
+      "categories": {
+        "JavaScript": 129,
+        "Other": 482,
+        "Idle": 23844,
+        "Graphics": 155,
+        "Layout": 126,
+        "Profiler": 19,
+        "DOM": 49,
+        "GC / CC": 87,
+        "Network": 6
+      },
+      "jsLeafSamples": [
+        {
+          "name": "handleEvent",
+          "sourceIndex": 19,
+          "line": 4304,
+          "column": 14,
+          "samples": 13
+        },
+        {
+          "name": "write",
+          "sourceIndex": 81,
+          "line": 167,
+          "column": 14,
+          "samples": 11
+        },
+        {
+          "name": "readInputStream",
+          "sourceIndex": 59,
+          "line": 435,
+          "column": 18,
+          "samples": 5
+        },
+        {
+          "name": "processNetworkUpdates",
+          "sourceIndex": 32,
+          "line": 677,
+          "column": 31,
+          "samples": 4
+        },
+        {
+          "name": "_deepFreeze",
+          "sourceIndex": 4,
+          "line": 195,
+          "column": 14,
+          "samples": 3
+        },
+        {
+          "name": "#collectBaseTabData",
+          "sourceIndex": 72,
+          "line": 169,
+          "column": 22,
+          "samples": 3
+        },
+        {
+          "name": "saveDevToolsSession",
+          "sourceIndex": 75,
+          "line": 476,
+          "column": 22,
+          "samples": 3
+        },
+        {
+          "name": "_save",
+          "sourceIndex": 80,
+          "line": 420,
+          "column": 14,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "threadIndex": 1,
+      "name": "Renderer",
+      "pid": "10971",
+      "tid": 11032,
+      "samples": 24897,
+      "cpuMs": 1710.52,
+      "idleSamples": 23069,
+      "idleSamplePercent": 92.66,
+      "maxSampleEventDelayMs": 0,
+      "categories": {
+        "Graphics": 1805,
+        "Idle": 23069,
+        "Profiler": 7,
+        "Other": 16
+      },
+      "jsLeafSamples": []
+    },
+    {
+      "threadIndex": 2,
+      "name": "CanvasRenderer",
+      "pid": "10971",
+      "tid": 11053,
+      "samples": 24897,
+      "cpuMs": 1169.53,
+      "idleSamples": 23726,
+      "idleSamplePercent": 95.3,
+      "maxSampleEventDelayMs": 0,
+      "categories": {
+        "Idle": 23726,
+        "Graphics": 841,
+        "Other": 330
+      },
+      "jsLeafSamples": []
+    },
+    {
+      "threadIndex": 3,
+      "name": "Compositor",
+      "pid": "10971",
+      "tid": 11052,
+      "samples": 24897,
+      "cpuMs": 206.65,
+      "idleSamples": 24795,
+      "idleSamplePercent": 99.59,
+      "maxSampleEventDelayMs": 0,
+      "categories": {
+        "Idle": 24795,
+        "Other": 94,
+        "Profiler": 8
+      },
+      "jsLeafSamples": []
+    },
+    {
+      "threadIndex": 4,
+      "name": "GeckoMain",
+      "pid": "29525",
+      "tid": 29525,
+      "samples": 25038,
+      "cpuMs": 2118.21,
+      "idleSamples": 22671,
+      "idleSamplePercent": 90.55,
+      "maxSampleEventDelayMs": 119.89,
+      "categories": {
+        "Idle": 22671,
+        "JavaScript": 742,
+        "Layout": 202,
+        "Profiler": 166,
+        "GC / CC": 50,
+        "Other": 197,
+        "Graphics": 643,
+        "DOM": 356,
+        "Network": 11
+      },
+      "jsLeafSamples": [
+        {
+          "name": "Qm",
+          "sourceIndex": 96,
+          "line": 11,
+          "column": 723322,
+          "samples": 297
+        },
+        {
+          "name": "np",
+          "sourceIndex": 97,
+          "line": 9,
+          "column": 72,
+          "samples": 29
+        },
+        {
+          "name": "c",
+          "sourceIndex": 96,
+          "line": 46,
+          "column": 2766,
+          "samples": 24
+        },
+        {
+          "name": "Nf",
+          "sourceIndex": 97,
+          "line": 8,
+          "column": 136600,
+          "samples": 21
+        },
+        {
+          "name": "Ye",
+          "sourceIndex": 96,
+          "line": 11,
+          "column": 202752,
+          "samples": 16
+        },
+        {
+          "name": "o",
+          "sourceIndex": 96,
+          "line": 46,
+          "column": 5593,
+          "samples": 16
+        },
+        {
+          "name": "op",
+          "sourceIndex": 97,
+          "line": 9,
+          "column": 8048,
+          "samples": 16
+        },
+        {
+          "name": "wu",
+          "sourceIndex": 97,
+          "line": 8,
+          "column": 109544,
+          "samples": 14
+        }
+      ]
+    },
+    {
+      "threadIndex": 5,
+      "name": "DOM Worker",
+      "pid": "29525",
+      "tid": 29938,
+      "samples": 2934,
+      "cpuMs": 108.06,
+      "idleSamples": 2824,
+      "idleSamplePercent": 96.25,
+      "maxSampleEventDelayMs": 0,
+      "categories": {
+        "Other": 9,
+        "Idle": 2824,
+        "JavaScript": 94,
+        "GC / CC": 6,
+        "DOM": 1
+      },
+      "jsLeafSamples": [
+        {
+          "name": "(root scope) https://<URL>",
+          "sourceIndex": 116,
+          "line": 1,
+          "column": 10,
+          "samples": 13
+        },
+        {
+          "name": "Ft",
+          "sourceIndex": 116,
+          "line": 1,
+          "column": 62511,
+          "samples": 5
+        },
+        {
+          "name": "C",
+          "sourceIndex": 116,
+          "line": 1,
+          "column": 79084,
+          "samples": 4
+        },
+        {
+          "name": "next",
+          "sourceIndex": 115,
+          "line": 392,
+          "column": 27,
+          "samples": 3
+        },
+        {
+          "name": "tt",
+          "sourceIndex": 116,
+          "line": 1,
+          "column": 46663,
+          "samples": 3
+        },
+        {
+          "name": "FlattenIntoArray",
+          "sourceIndex": 115,
+          "line": 654,
+          "column": 26,
+          "samples": 3
+        },
+        {
+          "name": "hl",
+          "sourceIndex": 116,
+          "line": 1,
+          "column": 292153,
+          "samples": 2
+        },
+        {
+          "name": "map",
+          "sourceIndex": 115,
+          "line": 163,
+          "column": 18,
+          "samples": 2
+        }
+      ]
+    },
+    {
+      "threadIndex": 6,
+      "name": "DOM Worker",
+      "pid": "29525",
+      "tid": 30355,
+      "samples": 8798,
+      "cpuMs": 112.73,
+      "idleSamples": 8685,
+      "idleSamplePercent": 98.72,
+      "maxSampleEventDelayMs": 0,
+      "categories": {
+        "Other": 4,
+        "Idle": 8685,
+        "JavaScript": 95,
+        "GC / CC": 12,
+        "Profiler": 1,
+        "DOM": 1
+      },
+      "jsLeafSamples": [
+        {
+          "name": "(root scope) https://<URL>",
+          "sourceIndex": 117,
+          "line": 1,
+          "column": 10,
+          "samples": 10
+        },
+        {
+          "name": "f",
+          "sourceIndex": 117,
+          "line": 1,
+          "column": 62887,
+          "samples": 4
+        },
+        {
+          "name": "value",
+          "sourceIndex": 117,
+          "line": 1,
+          "column": 166574,
+          "samples": 2
+        },
+        {
+          "name": "map",
+          "sourceIndex": 115,
+          "line": 163,
+          "column": 18,
+          "samples": 2
+        },
+        {
+          "name": "qc",
+          "sourceIndex": 117,
+          "line": 1,
+          "column": 285880,
+          "samples": 2
+        },
+        {
+          "name": "Lt",
+          "sourceIndex": 117,
+          "line": 1,
+          "column": 62513,
+          "samples": 2
+        },
+        {
+          "name": "$e",
+          "sourceIndex": 117,
+          "line": 1,
+          "column": 45601,
+          "samples": 2
+        },
+        {
+          "name": "Tt",
+          "sourceIndex": 117,
+          "line": 1,
+          "column": 54574,
+          "samples": 2
+        }
+      ]
+    },
+    {
+      "threadIndex": 7,
+      "name": "DOM Worker",
+      "pid": "29525",
+      "tid": 30359,
+      "samples": 10931,
+      "cpuMs": 108.25,
+      "idleSamples": 10816,
+      "idleSamplePercent": 98.95,
+      "maxSampleEventDelayMs": 0,
+      "categories": {
+        "JavaScript": 104,
+        "Other": 1,
+        "Idle": 10816,
+        "GC / CC": 10
+      },
+      "jsLeafSamples": [
+        {
+          "name": "(root scope) https://<URL>",
+          "sourceIndex": 118,
+          "line": 1,
+          "column": 10,
+          "samples": 26
+        },
+        {
+          "name": "register",
+          "sourceIndex": 118,
+          "line": 1,
+          "column": 832,
+          "samples": 2
+        },
+        {
+          "name": "filter",
+          "sourceIndex": 115,
+          "line": 183,
+          "column": 21,
+          "samples": 2
+        },
+        {
+          "name": "Kn",
+          "sourceIndex": 118,
+          "line": 1,
+          "column": 86586,
+          "samples": 2
+        },
+        {
+          "name": "ObjectOrReflectDefineProperty",
+          "sourceIndex": 115,
+          "line": 2670,
+          "column": 39,
+          "samples": 1
+        },
+        {
+          "name": "ps",
+          "sourceIndex": 118,
+          "line": 1,
+          "column": 249415,
+          "samples": 1
+        },
+        {
+          "name": "Ss",
+          "sourceIndex": 118,
+          "line": 1,
+          "column": 249850,
+          "samples": 1
+        },
+        {
+          "name": "value",
+          "sourceIndex": 118,
+          "line": 1,
+          "column": 166574,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "threadIndex": 8,
+      "name": "GeckoMain",
+      "pid": "11608",
+      "tid": 11608,
+      "samples": 25046,
+      "cpuMs": 208.85,
+      "idleSamples": 24837,
+      "idleSamplePercent": 99.17,
+      "maxSampleEventDelayMs": 142.78,
+      "categories": {
+        "Other": 153,
+        "Idle": 24837,
+        "JavaScript": 40,
+        "Profiler": 3,
+        "Layout": 2,
+        "DOM": 2,
+        "GC / CC": 9
+      },
+      "jsLeafSamples": [
+        {
+          "name": "q2",
+          "sourceIndex": 122,
+          "line": 17,
+          "column": 4414,
+          "samples": 2
+        },
+        {
+          "name": "43654/u/</e.prototype.videoInfoSchedule",
+          "sourceIndex": 119,
+          "line": 83,
+          "column": 3362,
+          "samples": 2
+        },
+        {
+          "name": "I",
+          "sourceIndex": 122,
+          "line": 17,
+          "column": 40460,
+          "samples": 2
+        },
+        {
+          "name": "hasOwnProperty",
+          "sourceIndex": 20,
+          "line": 2579,
+          "column": 31,
+          "samples": 2
+        },
+        {
+          "name": "isPaused",
+          "sourceIndex": 119,
+          "line": 70,
+          "column": 4713,
+          "samples": 1
+        },
+        {
+          "name": "isPlayingAtTopQuality",
+          "sourceIndex": 119,
+          "line": 43,
+          "column": 1470,
+          "samples": 1
+        },
+        {
+          "name": "e/</getItem/r/<",
+          "sourceIndex": 120,
+          "line": 3,
+          "column": 11541,
+          "samples": 1
+        },
+        {
+          "name": "e/t/</<",
+          "sourceIndex": 120,
+          "line": 3,
+          "column": 22888,
+          "samples": 1
+        }
+      ]
+    }
+  ],
+  "main": {
+    "longTasks": [
+      {
+        "name": "LongTask",
+        "type": "MainThreadLongTask",
+        "fromMs": 5182.23,
+        "toMs": 5266.03,
+        "ms": 83.8
+      },
+      {
+        "name": "LongTask",
+        "type": "MainThreadLongTask",
+        "fromMs": 5343.62,
+        "toMs": 5409.5,
+        "ms": 65.88
+      },
+      {
+        "name": "LongTask",
+        "type": "MainThreadLongTask",
+        "fromMs": 5534.54,
+        "toMs": 5610.89,
+        "ms": 76.36
+      },
+      {
+        "name": "LongTask",
+        "type": "MainThreadLongTask",
+        "fromMs": 5647.72,
+        "toMs": 5716.34,
+        "ms": 68.62
+      }
+    ],
+    "eventStats": {
+      "message": {
+        "count": 958,
+        "maxMs": 83.29,
+        "totalMs": 396.83
+      },
+      "": {
+        "count": 2,
+        "maxMs": 0,
+        "totalMs": 0.01
+      },
+      "pointerover": {
+        "count": 117,
+        "maxMs": 0.81,
+        "totalMs": 9.9
+      },
+      "mouseover": {
+        "count": 117,
+        "maxMs": 0.15,
+        "totalMs": 1.74
+      },
+      "pointerout": {
+        "count": 114,
+        "maxMs": 3.81,
+        "totalMs": 36.72
+      },
+      "pointermove": {
+        "count": 699,
+        "maxMs": 3.75,
+        "totalMs": 87.41
+      },
+      "mouseout": {
+        "count": 114,
+        "maxMs": 0.84,
+        "totalMs": 6.52
+      },
+      "mousemove": {
+        "count": 699,
+        "maxMs": 0.31,
+        "totalMs": 13.68
+      },
+      "MozAfterPaint": {
+        "count": 710,
+        "maxMs": 0.02,
+        "totalMs": 0.91
+      },
+      "activate": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "focus": {
+        "count": 6,
+        "maxMs": 0.03,
+        "totalMs": 0.04
+      },
+      "focusin": {
+        "count": 4,
+        "maxMs": 6.9,
+        "totalMs": 7.53
+      },
+      "pointerdown": {
+        "count": 3,
+        "maxMs": 0.54,
+        "totalMs": 0.77
+      },
+      "mousedown": {
+        "count": 3,
+        "maxMs": 2.44,
+        "totalMs": 3.37
+      },
+      "pointerup": {
+        "count": 3,
+        "maxMs": 0.1,
+        "totalMs": 0.22
+      },
+      "mouseup": {
+        "count": 3,
+        "maxMs": 0.25,
+        "totalMs": 0.6
+      },
+      "click": {
+        "count": 3,
+        "maxMs": 32.23,
+        "totalMs": 77.5
+      },
+      "animationcancel": {
+        "count": 8,
+        "maxMs": 0,
+        "totalMs": 0.01
+      },
+      "volumechange": {
+        "count": 15,
+        "maxMs": 0,
+        "totalMs": 0.01
+      },
+      "play": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "waiting": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "loadstart": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "MozLocalStorageChanged": {
+        "count": 16,
+        "maxMs": 0,
+        "totalMs": 0.02
+      },
+      "animationstart": {
+        "count": 21,
+        "maxMs": 0.2,
+        "totalMs": 0.68
+      },
+      "statechange": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "animationend": {
+        "count": 14,
+        "maxMs": 0.06,
+        "totalMs": 0.38
+      },
+      "ended": {
+        "count": 17,
+        "maxMs": 0.01,
+        "totalMs": 0.03
+      },
+      "transitionrun": {
+        "count": 53,
+        "maxMs": 0.04,
+        "totalMs": 0.64
+      },
+      "transitionstart": {
+        "count": 53,
+        "maxMs": 0.03,
+        "totalMs": 0.45
+      },
+      "transitionend": {
+        "count": 40,
+        "maxMs": 0.08,
+        "totalMs": 0.82
+      },
+      "UnselectedTabHover:Enable": {
+        "count": 1,
+        "maxMs": 0.22,
+        "totalMs": 0.22
+      },
+      "progress": {
+        "count": 4,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "addtrack": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "durationchange": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "loadedmetadata": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "loadeddata": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "canplay": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "playing": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "timeupdate": {
+        "count": 73,
+        "maxMs": 0.01,
+        "totalMs": 0.13
+      },
+      "canplaythrough": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "transitioncancel": {
+        "count": 13,
+        "maxMs": 0.02,
+        "totalMs": 0.12
+      },
+      "slotchange": {
+        "count": 14,
+        "maxMs": 0.01,
+        "totalMs": 0.01
+      },
+      "readystatechange": {
+        "count": 135,
+        "maxMs": 0,
+        "totalMs": 0.09
+      },
+      "DOMContentLoaded": {
+        "count": 40,
+        "maxMs": 0,
+        "totalMs": 0.06
+      },
+      "load": {
+        "count": 54,
+        "maxMs": 76.35,
+        "totalMs": 297.99
+      },
+      "SVGLoad": {
+        "count": 25,
+        "maxMs": 0,
+        "totalMs": 0.02
+      },
+      "suspend": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "MozSVGAsImageDocumentLoad": {
+        "count": 25,
+        "maxMs": 0.14,
+        "totalMs": 0.81
+      },
+      "MozScrolledAreaChanged": {
+        "count": 24,
+        "maxMs": 0,
+        "totalMs": 0.02
+      },
+      "error": {
+        "count": 15,
+        "maxMs": 0,
+        "totalMs": 0.01
+      },
+      "abort": {
+        "count": 15,
+        "maxMs": 6.56,
+        "totalMs": 6.56
+      },
+      "animationiteration": {
+        "count": 32,
+        "maxMs": 0.1,
+        "totalMs": 1.15
+      },
+      "loading": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "loadingdone": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "deactivate": {
+        "count": 1,
+        "maxMs": 0,
+        "totalMs": 0
+      },
+      "blur": {
+        "count": 3,
+        "maxMs": 0.61,
+        "totalMs": 0.62
+      },
+      "focusout": {
+        "count": 1,
+        "maxMs": 0.12,
+        "totalMs": 0.12
+      }
+    },
+    "canvasReadbacks": [
+      {
+        "name": "HTMLCanvasElement.toDataURL",
+        "samples": 288,
+        "syscallWaitSamples": 281,
+        "jsParents": [
+          {
+            "name": "Qm",
+            "sourceIndex": 96,
+            "line": 11,
+            "column": 723322,
+            "samples": 288
+          }
+        ],
+        "bins": [
+          {
+            "fromMs": 5300,
+            "samples": 11
+          },
+          {
+            "fromMs": 5400,
+            "samples": 71
+          },
+          {
+            "fromMs": 5500,
+            "samples": 96
+          },
+          {
+            "fromMs": 5600,
+            "samples": 89
+          },
+          {
+            "fromMs": 5700,
+            "samples": 16
+          },
+          {
+            "fromMs": 6100,
+            "samples": 5
+          }
+        ]
+      }
+    ],
+    "gc": {
+      "count": 50,
+      "totalMs": 52.88,
+      "maxMs": 7.24
+    },
+    "waitingForPaintCount": 320
+  },
+  "longestContentFrames": [
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 15828.07,
+      "toMs": 16523.35,
+      "ms": 695.28
+    },
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 15622.47,
+      "toMs": 16179.05,
+      "ms": 556.58
+    },
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 16185.64,
+      "toMs": 16721.79,
+      "ms": 536.15
+    },
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 20812.25,
+      "toMs": 21254.4,
+      "ms": 442.15
+    },
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 22451.35,
+      "toMs": 22795.06,
+      "ms": 343.71
+    },
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 22124.69,
+      "toMs": 22450.5,
+      "ms": 325.81
+    },
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 22492.98,
+      "toMs": 22795.06,
+      "ms": 302.08
+    },
+    {
+      "name": "CONTENT_FRAME_TIME",
+      "type": "CONTENT_FRAME_TIME",
+      "fromMs": 22160.09,
+      "toMs": 22450.5,
+      "ms": 290.41
+    }
+  ],
+  "longestContentBuilds": [
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 15828.07,
+      "toMs": 16507.57,
+      "ms": 679.5
+    },
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 15622.47,
+      "toMs": 16164.4,
+      "ms": 541.92
+    },
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 16185.64,
+      "toMs": 16714.52,
+      "ms": 528.88
+    },
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 20812.25,
+      "toMs": 21242.2,
+      "ms": 429.95
+    },
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 22451.35,
+      "toMs": 22776.8,
+      "ms": 325.45
+    },
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 22124.69,
+      "toMs": 22441.82,
+      "ms": 317.13
+    },
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 23710.48,
+      "toMs": 23961.07,
+      "ms": 250.59
+    },
+    {
+      "name": "CONTENT_FULL_PAINT_TIME",
+      "type": "CONTENT_FULL_PAINT_TIME",
+      "fromMs": 23719.87,
+      "toMs": 23961.34,
+      "ms": 241.47
+    }
+  ],
+  "windows": [
+    {
+      "label": "initial thumbnail work",
+      "fromMs": 5180,
+      "toMs": 6200,
+      "threads": [
+        {
+          "threadIndex": 0,
+          "name": "GeckoMain",
+          "pid": "10971",
+          "tid": 10971,
+          "samples": 1012,
+          "cpuMs": 40.81,
+          "idleSamples": 982,
+          "idleSamplePercent": 97.04,
+          "maxSampleEventDelayMs": 1.24,
+          "categories": {
+            "Idle": 982,
+            "JavaScript": 14,
+            "Other": 6,
+            "DOM": 6,
+            "Layout": 1,
+            "Graphics": 3
+          },
+          "jsLeafSamples": [
+            {
+              "name": "updateRequest/index<",
+              "sourceIndex": 55,
+              "line": 220,
+              "column": 36,
+              "samples": 2
+            },
+            {
+              "name": "combination",
+              "sourceIndex": 8,
+              "line": 532,
+              "column": 30,
+              "samples": 2
+            },
+            {
+              "name": "readInputStream",
+              "sourceIndex": 59,
+              "line": 435,
+              "column": 18,
+              "samples": 2
+            },
+            {
+              "name": "_ensureStarted/this._classifierObserver.observe",
+              "sourceIndex": 64,
+              "line": 85,
+              "column": 40,
+              "samples": 1
+            },
+            {
+              "name": "_setTimeoutOrIsInterval",
+              "sourceIndex": 44,
+              "line": 37,
+              "column": 33,
+              "samples": 1
+            },
+            {
+              "name": "getUrlDetails",
+              "sourceIndex": 32,
+              "line": 332,
+              "column": 23,
+              "samples": 1
+            },
+            {
+              "name": "exports.executeSoon",
+              "sourceIndex": 65,
+              "line": 105,
+              "column": 32,
+              "samples": 1
+            },
+            {
+              "name": "getReferrerPolicy",
+              "sourceIndex": 29,
+              "line": 342,
+              "column": 27,
+              "samples": 1
+            }
+          ]
+        },
+        {
+          "threadIndex": 1,
+          "name": "Renderer",
+          "pid": "10971",
+          "tid": 11032,
+          "samples": 1012,
+          "cpuMs": 112.89,
+          "idleSamples": 898,
+          "idleSamplePercent": 88.74,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Graphics": 114,
+            "Idle": 898
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 2,
+          "name": "CanvasRenderer",
+          "pid": "10971",
+          "tid": 11053,
+          "samples": 1012,
+          "cpuMs": 302.89,
+          "idleSamples": 669,
+          "idleSamplePercent": 66.11,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 669,
+            "Graphics": 22,
+            "Other": 321
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 3,
+          "name": "Compositor",
+          "pid": "10971",
+          "tid": 11052,
+          "samples": 1012,
+          "cpuMs": 7.96,
+          "idleSamples": 1008,
+          "idleSamplePercent": 99.6,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 1008,
+            "Other": 4
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 4,
+          "name": "GeckoMain",
+          "pid": "29525",
+          "tid": 29525,
+          "samples": 1017,
+          "cpuMs": 326.34,
+          "idleSamples": 401,
+          "idleSamplePercent": 39.43,
+          "maxSampleEventDelayMs": 119.89,
+          "categories": {
+            "Profiler": 18,
+            "Idle": 401,
+            "JavaScript": 144,
+            "DOM": 299,
+            "GC / CC": 4,
+            "Layout": 35,
+            "Other": 7,
+            "Graphics": 101,
+            "Network": 8
+          },
+          "jsLeafSamples": [
+            {
+              "name": "Qm",
+              "sourceIndex": 96,
+              "line": 11,
+              "column": 723322,
+              "samples": 297
+            },
+            {
+              "name": "Js",
+              "sourceIndex": 97,
+              "line": 72,
+              "column": 101487,
+              "samples": 10
+            },
+            {
+              "name": "np",
+              "sourceIndex": 97,
+              "line": 9,
+              "column": 72,
+              "samples": 5
+            },
+            {
+              "name": "V",
+              "sourceIndex": 96,
+              "line": 11,
+              "column": 243073,
+              "samples": 5
+            },
+            {
+              "name": "op",
+              "sourceIndex": 97,
+              "line": 9,
+              "column": 8048,
+              "samples": 5
+            },
+            {
+              "name": "handleDataChannel",
+              "sourceIndex": 29,
+              "line": 700,
+              "column": 27,
+              "samples": 4
+            },
+            {
+              "name": "Nf",
+              "sourceIndex": 97,
+              "line": 8,
+              "column": 136600,
+              "samples": 4
+            },
+            {
+              "name": "onDataChannelOpened",
+              "sourceIndex": 108,
+              "line": 159,
+              "column": 25,
+              "samples": 3
+            }
+          ]
+        },
+        {
+          "threadIndex": 5,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 29938,
+          "samples": 129,
+          "cpuMs": 14.86,
+          "idleSamples": 116,
+          "idleSamplePercent": 89.92,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "JavaScript": 2,
+            "DOM": 1,
+            "Idle": 116,
+            "Other": 6,
+            "GC / CC": 4
+          },
+          "jsLeafSamples": [
+            {
+              "name": "next",
+              "sourceIndex": 115,
+              "line": 392,
+              "column": 27,
+              "samples": 1
+            },
+            {
+              "name": "compute/s<",
+              "sourceIndex": 116,
+              "line": 1,
+              "column": 553900,
+              "samples": 1
+            },
+            {
+              "name": "yf.onmessage",
+              "sourceIndex": 116,
+              "line": 1,
+              "column": 554194,
+              "samples": 1
+            }
+          ]
+        },
+        {
+          "threadIndex": 6,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 30355,
+          "samples": 954,
+          "cpuMs": 98.31,
+          "idleSamples": 851,
+          "idleSamplePercent": 89.2,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Other": 2,
+            "Idle": 851,
+            "JavaScript": 95,
+            "GC / CC": 4,
+            "Profiler": 1,
+            "DOM": 1
+          },
+          "jsLeafSamples": [
+            {
+              "name": "(root scope) https://<URL>",
+              "sourceIndex": 117,
+              "line": 1,
+              "column": 10,
+              "samples": 10
+            },
+            {
+              "name": "f",
+              "sourceIndex": 117,
+              "line": 1,
+              "column": 62887,
+              "samples": 4
+            },
+            {
+              "name": "value",
+              "sourceIndex": 117,
+              "line": 1,
+              "column": 166574,
+              "samples": 2
+            },
+            {
+              "name": "map",
+              "sourceIndex": 115,
+              "line": 163,
+              "column": 18,
+              "samples": 2
+            },
+            {
+              "name": "qc",
+              "sourceIndex": 117,
+              "line": 1,
+              "column": 285880,
+              "samples": 2
+            },
+            {
+              "name": "Lt",
+              "sourceIndex": 117,
+              "line": 1,
+              "column": 62513,
+              "samples": 2
+            },
+            {
+              "name": "$e",
+              "sourceIndex": 117,
+              "line": 1,
+              "column": 45601,
+              "samples": 2
+            },
+            {
+              "name": "Tt",
+              "sourceIndex": 117,
+              "line": 1,
+              "column": 54574,
+              "samples": 2
+            }
+          ]
+        },
+        {
+          "threadIndex": 7,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 30359,
+          "samples": 0,
+          "cpuMs": 0,
+          "idleSamples": 0,
+          "idleSamplePercent": 0,
+          "maxSampleEventDelayMs": 0,
+          "categories": {},
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 8,
+          "name": "GeckoMain",
+          "pid": "11608",
+          "tid": 11608,
+          "samples": 1020,
+          "cpuMs": 0.75,
+          "idleSamples": 1020,
+          "idleSamplePercent": 100,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 1020
+          },
+          "jsLeafSamples": []
+        }
+      ],
+      "waitingForPaintCount": 0,
+      "refreshTickCount": 43,
+      "maxRefreshTickMs": 65.86
+    },
+    {
+      "label": "later hover period",
+      "fromMs": 14050,
+      "toMs": 25064.59,
+      "threads": [
+        {
+          "threadIndex": 0,
+          "name": "GeckoMain",
+          "pid": "10971",
+          "tid": 10971,
+          "samples": 10934,
+          "cpuMs": 532.05,
+          "idleSamples": 10416,
+          "idleSamplePercent": 95.26,
+          "maxSampleEventDelayMs": 24.4,
+          "categories": {
+            "Idle": 10416,
+            "JavaScript": 44,
+            "Other": 234,
+            "Network": 2,
+            "Layout": 88,
+            "Graphics": 102,
+            "DOM": 11,
+            "Profiler": 9,
+            "GC / CC": 28
+          },
+          "jsLeafSamples": [
+            {
+              "name": "handleEvent",
+              "sourceIndex": 19,
+              "line": 4304,
+              "column": 14,
+              "samples": 9
+            },
+            {
+              "name": "createElement",
+              "sourceIndex": 14,
+              "line": 1567,
+              "column": 23,
+              "samples": 3
+            },
+            {
+              "name": "(root scope) resource://devtools/shared/network-observer/NetworkObserver.sys.mjs",
+              "sourceIndex": 27,
+              "line": 538,
+              "column": 5,
+              "samples": 2
+            },
+            {
+              "name": "serializePrincipal",
+              "sourceIndex": 85,
+              "line": 241,
+              "column": 21,
+              "samples": 1
+            },
+            {
+              "name": "Substring",
+              "sourceIndex": 20,
+              "line": 4235,
+              "column": 19,
+              "samples": 1
+            },
+            {
+              "name": "Links_compareLinks",
+              "sourceIndex": 86,
+              "line": 1547,
+              "column": 44,
+              "samples": 1
+            },
+            {
+              "name": "Links_extractSite",
+              "sourceIndex": 86,
+              "line": 1979,
+              "column": 42,
+              "samples": 1
+            },
+            {
+              "name": "map",
+              "sourceIndex": 20,
+              "line": 163,
+              "column": 18,
+              "samples": 1
+            }
+          ]
+        },
+        {
+          "threadIndex": 1,
+          "name": "Renderer",
+          "pid": "10971",
+          "tid": 11032,
+          "samples": 10934,
+          "cpuMs": 698.98,
+          "idleSamples": 10178,
+          "idleSamplePercent": 93.09,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 10178,
+            "Graphics": 741,
+            "Other": 11,
+            "Profiler": 4
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 2,
+          "name": "CanvasRenderer",
+          "pid": "10971",
+          "tid": 11053,
+          "samples": 10934,
+          "cpuMs": 355.91,
+          "idleSamples": 10585,
+          "idleSamplePercent": 96.81,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Graphics": 344,
+            "Idle": 10585,
+            "Other": 5
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 3,
+          "name": "Compositor",
+          "pid": "10971",
+          "tid": 11052,
+          "samples": 10934,
+          "cpuMs": 107.82,
+          "idleSamples": 10876,
+          "idleSamplePercent": 99.47,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 10876,
+            "Other": 52,
+            "Profiler": 6
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 4,
+          "name": "GeckoMain",
+          "pid": "29525",
+          "tid": 29525,
+          "samples": 11003,
+          "cpuMs": 780.63,
+          "idleSamples": 10236,
+          "idleSamplePercent": 93.03,
+          "maxSampleEventDelayMs": 12.99,
+          "categories": {
+            "JavaScript": 291,
+            "Graphics": 189,
+            "Idle": 10236,
+            "Profiler": 75,
+            "Other": 98,
+            "Layout": 80,
+            "DOM": 21,
+            "Network": 2,
+            "GC / CC": 11
+          },
+          "jsLeafSamples": [
+            {
+              "name": "on/<",
+              "sourceIndex": 96,
+              "line": 11,
+              "column": 246407,
+              "samples": 13
+            },
+            {
+              "name": "wu",
+              "sourceIndex": 97,
+              "line": 8,
+              "column": 109544,
+              "samples": 12
+            },
+            {
+              "name": "np",
+              "sourceIndex": 97,
+              "line": 9,
+              "column": 72,
+              "samples": 11
+            },
+            {
+              "name": "Nf",
+              "sourceIndex": 97,
+              "line": 8,
+              "column": 136600,
+              "samples": 11
+            },
+            {
+              "name": "c",
+              "sourceIndex": 96,
+              "line": 46,
+              "column": 2766,
+              "samples": 10
+            },
+            {
+              "name": "op",
+              "sourceIndex": 97,
+              "line": 9,
+              "column": 8048,
+              "samples": 7
+            },
+            {
+              "name": "Si",
+              "sourceIndex": 97,
+              "line": 8,
+              "column": 28913,
+              "samples": 7
+            },
+            {
+              "name": "o",
+              "sourceIndex": 96,
+              "line": 46,
+              "column": 5593,
+              "samples": 7
+            }
+          ]
+        },
+        {
+          "threadIndex": 5,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 29938,
+          "samples": 0,
+          "cpuMs": 0,
+          "idleSamples": 0,
+          "idleSamplePercent": 0,
+          "maxSampleEventDelayMs": 0,
+          "categories": {},
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 6,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 30355,
+          "samples": 0,
+          "cpuMs": 0,
+          "idleSamples": 0,
+          "idleSamplePercent": 0,
+          "maxSampleEventDelayMs": 0,
+          "categories": {},
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 7,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 30359,
+          "samples": 10931,
+          "cpuMs": 108.25,
+          "idleSamples": 10816,
+          "idleSamplePercent": 98.95,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "JavaScript": 104,
+            "Other": 1,
+            "Idle": 10816,
+            "GC / CC": 10
+          },
+          "jsLeafSamples": [
+            {
+              "name": "(root scope) https://<URL>",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 10,
+              "samples": 26
+            },
+            {
+              "name": "register",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 832,
+              "samples": 2
+            },
+            {
+              "name": "filter",
+              "sourceIndex": 115,
+              "line": 183,
+              "column": 21,
+              "samples": 2
+            },
+            {
+              "name": "Kn",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 86586,
+              "samples": 2
+            },
+            {
+              "name": "ObjectOrReflectDefineProperty",
+              "sourceIndex": 115,
+              "line": 2670,
+              "column": 39,
+              "samples": 1
+            },
+            {
+              "name": "ps",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 249415,
+              "samples": 1
+            },
+            {
+              "name": "Ss",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 249850,
+              "samples": 1
+            },
+            {
+              "name": "value",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 166574,
+              "samples": 1
+            }
+          ]
+        },
+        {
+          "threadIndex": 8,
+          "name": "GeckoMain",
+          "pid": "11608",
+          "tid": 11608,
+          "samples": 11003,
+          "cpuMs": 38.53,
+          "idleSamples": 10966,
+          "idleSamplePercent": 99.66,
+          "maxSampleEventDelayMs": 7.55,
+          "categories": {
+            "Idle": 10966,
+            "Profiler": 1,
+            "JavaScript": 21,
+            "Other": 5,
+            "DOM": 1,
+            "GC / CC": 9
+          },
+          "jsLeafSamples": [
+            {
+              "name": "43654/u/</e.prototype.videoInfoSchedule",
+              "sourceIndex": 119,
+              "line": 83,
+              "column": 3362,
+              "samples": 1
+            },
+            {
+              "name": "I",
+              "sourceIndex": 122,
+              "line": 17,
+              "column": 40460,
+              "samples": 1
+            },
+            {
+              "name": "$e",
+              "sourceIndex": 122,
+              "line": 13,
+              "column": 9066,
+              "samples": 1
+            },
+            {
+              "name": "Km",
+              "sourceIndex": 122,
+              "line": 13,
+              "column": 2232,
+              "samples": 1
+            },
+            {
+              "name": "value",
+              "sourceIndex": 122,
+              "line": 30,
+              "column": 239961,
+              "samples": 1
+            },
+            {
+              "name": "get",
+              "sourceIndex": 119,
+              "line": 20,
+              "column": 2005,
+              "samples": 1
+            },
+            {
+              "name": "43654/u/</e.prototype.runNetworkActivity/n<",
+              "sourceIndex": 119,
+              "line": 90,
+              "column": 3703,
+              "samples": 1
+            },
+            {
+              "name": "n",
+              "sourceIndex": 119,
+              "line": 74,
+              "column": 2872,
+              "samples": 1
+            }
+          ]
+        }
+      ],
+      "waitingForPaintCount": 319,
+      "refreshTickCount": 510,
+      "maxRefreshTickMs": 10.29
+    },
+    {
+      "label": "longest content frame",
+      "fromMs": 15828.07,
+      "toMs": 16523.35,
+      "threads": [
+        {
+          "threadIndex": 0,
+          "name": "GeckoMain",
+          "pid": "10971",
+          "tid": 10971,
+          "samples": 690,
+          "cpuMs": 59.95,
+          "idleSamples": 627,
+          "idleSamplePercent": 90.87,
+          "maxSampleEventDelayMs": 8.01,
+          "categories": {
+            "Idle": 627,
+            "Graphics": 11,
+            "Other": 21,
+            "Layout": 10,
+            "JavaScript": 16,
+            "DOM": 4,
+            "Network": 1
+          },
+          "jsLeafSamples": [
+            {
+              "name": "(root scope) resource://devtools/shared/network-observer/NetworkObserver.sys.mjs",
+              "sourceIndex": 27,
+              "line": 538,
+              "column": 5,
+              "samples": 2
+            },
+            {
+              "name": "exports.executeSoon",
+              "sourceIndex": 65,
+              "line": 105,
+              "column": 32,
+              "samples": 1
+            },
+            {
+              "name": "_callProgressListeners",
+              "sourceIndex": 42,
+              "line": 10552,
+              "column": 25,
+              "samples": 1
+            },
+            {
+              "name": "notifyResources",
+              "sourceIndex": 62,
+              "line": 509,
+              "column": 18,
+              "samples": 1
+            },
+            {
+              "name": "handleEvent",
+              "sourceIndex": 19,
+              "line": 4304,
+              "column": 14,
+              "samples": 1
+            },
+            {
+              "name": "getBlockedReason",
+              "sourceIndex": 29,
+              "line": 614,
+              "column": 26,
+              "samples": 1
+            },
+            {
+              "name": "get",
+              "sourceIndex": 49,
+              "line": 99,
+              "column": 6,
+              "samples": 1
+            },
+            {
+              "name": "readInputStream",
+              "sourceIndex": 59,
+              "line": 435,
+              "column": 18,
+              "samples": 1
+            }
+          ]
+        },
+        {
+          "threadIndex": 1,
+          "name": "Renderer",
+          "pid": "10971",
+          "tid": 11032,
+          "samples": 690,
+          "cpuMs": 63.76,
+          "idleSamples": 616,
+          "idleSamplePercent": 89.28,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 616,
+            "Graphics": 73,
+            "Other": 1
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 2,
+          "name": "CanvasRenderer",
+          "pid": "10971",
+          "tid": 11053,
+          "samples": 690,
+          "cpuMs": 6.86,
+          "idleSamples": 683,
+          "idleSamplePercent": 98.99,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 683,
+            "Graphics": 7
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 3,
+          "name": "Compositor",
+          "pid": "10971",
+          "tid": 11052,
+          "samples": 690,
+          "cpuMs": 8.62,
+          "idleSamples": 684,
+          "idleSamplePercent": 99.13,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 684,
+            "Other": 5,
+            "Profiler": 1
+          },
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 4,
+          "name": "GeckoMain",
+          "pid": "29525",
+          "tid": 29525,
+          "samples": 695,
+          "cpuMs": 68.55,
+          "idleSamples": 624,
+          "idleSamplePercent": 89.78,
+          "maxSampleEventDelayMs": 11.25,
+          "categories": {
+            "Graphics": 7,
+            "Idle": 624,
+            "Profiler": 7,
+            "Other": 11,
+            "JavaScript": 35,
+            "Network": 1,
+            "Layout": 8,
+            "DOM": 2
+          },
+          "jsLeafSamples": [
+            {
+              "name": "on/<",
+              "sourceIndex": 96,
+              "line": 11,
+              "column": 246407,
+              "samples": 6
+            },
+            {
+              "name": "Qo",
+              "sourceIndex": 97,
+              "line": 8,
+              "column": 50309,
+              "samples": 2
+            },
+            {
+              "name": "Uo",
+              "sourceIndex": 97,
+              "line": 8,
+              "column": 48989,
+              "samples": 2
+            },
+            {
+              "name": "n",
+              "sourceIndex": 97,
+              "line": 9,
+              "column": 107204,
+              "samples": 1
+            },
+            {
+              "name": "Nf",
+              "sourceIndex": 97,
+              "line": 8,
+              "column": 136600,
+              "samples": 1
+            },
+            {
+              "name": "rate",
+              "sourceIndex": 96,
+              "line": 11,
+              "column": 490962,
+              "samples": 1
+            },
+            {
+              "name": "write",
+              "sourceIndex": 67,
+              "line": 51,
+              "column": 8,
+              "samples": 1
+            },
+            {
+              "name": "(root scope) https://<URL>",
+              "sourceIndex": 96,
+              "line": 11,
+              "column": 609771,
+              "samples": 1
+            }
+          ]
+        },
+        {
+          "threadIndex": 5,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 29938,
+          "samples": 0,
+          "cpuMs": 0,
+          "idleSamples": 0,
+          "idleSamplePercent": 0,
+          "maxSampleEventDelayMs": 0,
+          "categories": {},
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 6,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 30355,
+          "samples": 0,
+          "cpuMs": 0,
+          "idleSamples": 0,
+          "idleSamplePercent": 0,
+          "maxSampleEventDelayMs": 0,
+          "categories": {},
+          "jsLeafSamples": []
+        },
+        {
+          "threadIndex": 7,
+          "name": "DOM Worker",
+          "pid": "29525",
+          "tid": 30359,
+          "samples": 695,
+          "cpuMs": 102.14,
+          "idleSamples": 587,
+          "idleSamplePercent": 84.46,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 587,
+            "JavaScript": 103,
+            "GC / CC": 5
+          },
+          "jsLeafSamples": [
+            {
+              "name": "(root scope) https://<URL>",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 10,
+              "samples": 26
+            },
+            {
+              "name": "register",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 832,
+              "samples": 2
+            },
+            {
+              "name": "filter",
+              "sourceIndex": 115,
+              "line": 183,
+              "column": 21,
+              "samples": 2
+            },
+            {
+              "name": "Kn",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 86586,
+              "samples": 2
+            },
+            {
+              "name": "ObjectOrReflectDefineProperty",
+              "sourceIndex": 115,
+              "line": 2670,
+              "column": 39,
+              "samples": 1
+            },
+            {
+              "name": "ps",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 249415,
+              "samples": 1
+            },
+            {
+              "name": "Ss",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 249850,
+              "samples": 1
+            },
+            {
+              "name": "value",
+              "sourceIndex": 118,
+              "line": 1,
+              "column": 166574,
+              "samples": 1
+            }
+          ]
+        },
+        {
+          "threadIndex": 8,
+          "name": "GeckoMain",
+          "pid": "11608",
+          "tid": 11608,
+          "samples": 696,
+          "cpuMs": 0,
+          "idleSamples": 696,
+          "idleSamplePercent": 100,
+          "maxSampleEventDelayMs": 0,
+          "categories": {
+            "Idle": 696
+          },
+          "jsLeafSamples": []
+        }
+      ],
+      "waitingForPaintCount": 50,
+      "refreshTickCount": 1,
+      "maxRefreshTickMs": 10.16,
+      "refreshTicks": [
+        {
+          "name": "RefreshDriverTick",
+          "type": "TextStack",
+          "fromMs": 16179.19,
+          "toMs": 16189.35,
+          "innerWindowID": 115964116993,
+          "ms": 10.16
+        }
+      ]
+    }
+  ]
+}
