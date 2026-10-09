@@ -31,7 +31,7 @@
 .cx-node.done .cx-node-head { color: var(--gold); }
 .cx-node.locked .cx-node-head, .cx-node.locked .cx-cost { opacity: 0.5; }
 .cx-node.veiled { border-style: dashed; color: var(--text-3); background: #0e1226; }
-.cx-node.picked { box-shadow: 0 0 0 1px var(--gold-a3); }
+.cx-node.picked { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-a3); }
 .cx-check { color: var(--gold); }
 .cx-done-label { font-size: var(--fs-func); color: var(--gold-a4); letter-spacing: 0.1em; }
 .cx-veil { display: flex; flex-direction: column; gap: 4px; }

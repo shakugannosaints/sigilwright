@@ -98,6 +98,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
   useTicker(4); useGameChange()
   const [selected, setSelected] = useState<number>()
   const [expanded, setExpanded] = useState(false)
+  const viewResearch = (id: string) => { setExpanded(false); onPick(id) }
   const chapter = selected ?? game.state.ward
   const rows = R.projects.all().filter(p => p.chapter === chapter)
   const done = rows.filter(p => projectProgress(game, p).complete).length
@@ -112,7 +113,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
   const investmentName = next?.kind === 'research' ? t(R.research.get(next.id)?.nameKey ?? next.id)
     : next?.kind === 'upgrade' ? t(R.upgrades.get(next.id)?.nameKey ?? next.id) : undefined
   return <>
-    <details className="stage-projects" onToggle={e => {
+    <details className="stage-projects" open={expanded} onToggle={e => {
       const open = e.currentTarget.open
       setExpanded(open)
       if (open) guideFact('projects-open')
@@ -125,13 +126,15 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
     <div className="project-cards">
       {rows.map(p => {
         const status = projectProgress(game, p), next = p.goals.find(g => !goalComplete(game, g))
+        const researchGoals = p.goals.filter(g => g.kind === 'research' && R.research.has(g.id))
+        const research = researchGoals.find(g => !goalComplete(game, g)) ?? researchGoals[0]
         const cost = next?.kind === 'album' ? albumCommission(game, next.slot, next.stage) : next ? goalProgress(game, next).cost : {}
         return <article key={p.id} data-search-title={localizeText(p.title)} data-search-text={localizeText(p.description)} className={`project-card ${status.complete ? 'complete' : ''}`}>
           <div><strong>{localizeText(p.title)}</strong><span className="mono">{Math.round(status.fraction * 100)}%</span></div>
           <progress max={1} value={status.fraction} /><p className="dim">{localizeText(p.description)}</p>
           {next && <div className="project-cost">{Object.entries(cost).map(([id, n]) => <span key={id}>{t(R.resources.must(id).nameKey)} {fmt(game.state.res[id])}/{fmt(n)}</span>)}</div>}
           <div className="project-actions">
-            {p.goals.some(g => R.research.has(g.id)) && <button className="btn small" onClick={() => onPick(p.goals.find(g => R.research.has(g.id))!.id)}>{t('ui.text.d249df5abf')}</button>}
+            {research && <button className="btn small" onClick={() => viewResearch(research.id)}>{t('ui.text.d249df5abf')}</button>}
             {!status.complete && game.hasGrant('automation.queue') && <button className="btn small" onClick={() => p.goals.forEach(goal => { if (!goalComplete(game, goal)) game.enqueueGoal(goal) })}>{t('ui.text.14ecd45d83')}</button>}
             {!status.complete && !next && <span className="dim">{t('ui.text.7b713d775f')}</span>}
           </div>
@@ -146,7 +149,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
       {status && <span className="dim"> · {!status.ready ? t('ui.text.135a4ea311') : game.canAfford(status.cost) ? t('ui.text.4c63a4d1c6')
         : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join('、') })
           : Number.isFinite(status.seconds) ? t('ui.text.ea92a3d101', { p0: fmtDuration(status.seconds * 1000) }) : t('ui.text.02d23af216', { p0: fmt(status.eta.div(3600)) })}</span>}
-      {next?.kind === 'research' && <button className="btn small" onClick={() => onPick(next.id)}>{t('ui.text.468f8162a9')}</button>}
+      {next?.kind === 'research' && <button className="btn small" onClick={() => viewResearch(next.id)}>{t('ui.text.468f8162a9')}</button>}
       {next?.kind === 'album' && <span className="dim">{t('ui.text.700b8188ae')}</span>}
       {status?.ready && status.seconds > 3600 && <p className="dim">{t('ui.text.22ae6ec54d')}</p>}
     </div>}

@@ -5,7 +5,7 @@ import { openSheet } from '../kit/MobileSheet'
 import { isMobile } from '../kit/device'
 import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
@@ -472,7 +472,8 @@ export function Codex() {
   const passiveFocus = useUI(s => s.codexFocusPassive)
   const [tab, setTab] = useState<Tab>('research')
   const [picked, setPicked] = useState<string | undefined>()
-  const pickEntry = (id: string) => { setPicked(id); if (isMobile()) openSheet('codex') }
+  const pickEntry = (id: string, openDetails = true) => { setPicked(id); if (isMobile()) openSheet('codex', openDetails ? 'main' : null) }
+  const projectPanel = useRef<HTMLDivElement>(null)
   const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number; align?: 'center' | 'start'; fit?: boolean } | undefined>(() => {
     const first = researchTarget()
     return first ? { sel: `[data-guide="res-${first.id}"]`, nonce: 0, fit: true } : undefined
@@ -482,10 +483,14 @@ export function Codex() {
     const target = researchTarget(branch)
     setFocusOn(f => ({ sel: target ? `[data-guide="res-${target.id}"]` : `[data-branch="${branch ?? BRANCHES[0]}"]`, nonce: (f?.nonce ?? 0) + 1, align: target ? 'center' : 'start', fit: !!target }))
   }
-  const showResearch = (id: string, openDetails = true) => {
+  const showResearch = (id: string, mode: 'details' | 'locate' | 'passive' = 'details') => {
     setTab('research')
-    if (openDetails) pickEntry(id); else setPicked(undefined)
+    if (mode === 'passive') setPicked(undefined); else pickEntry(id, mode === 'details')
     setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1, fit: true }))
+  }
+  const showProjectResearch = (id: string) => {
+    projectPanel.current?.scrollTo({ top: 0 })
+    showResearch(id, 'locate')
   }
   const showRule = (id: string) => { setTab('rules'); pickEntry(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
@@ -501,7 +506,7 @@ export function Codex() {
         : deep && game.researchVisible(deep.id) ? deep.id : undefined
       if (rs) showResearch(rs)
       else showRule(focus)
-    } else if (R.research.get(focus)) showResearch(focus, !passiveFocus)
+    } else if (R.research.get(focus)) showResearch(focus, passiveFocus ? 'passive' : 'details')
     else if (R.techniques.get(focus)) { setTab('techniques'); setPicked(undefined) }
     useUI.setState({ codexFocus: undefined, codexFocusPassive: false })
   }, [focus, passiveFocus])
@@ -534,7 +539,7 @@ export function Codex() {
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'calculations' ? <div className="cx-body cx-scroll"><Calculations /></div> : tab === 'research' ? <div className="cx-research-workspace">
-          <div className="cx-projects"><Projects onPick={showResearch} /></div>
+          <div className="cx-projects" ref={projectPanel}><Projects onPick={showProjectResearch} /></div>
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} pad={12} minZoom={0.25}>
             <ResearchTree onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>

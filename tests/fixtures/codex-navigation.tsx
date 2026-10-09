@@ -24,6 +24,7 @@ if (late) {
   g.state.ward = 6
   g.state.life.reforges = 1
   g.state.research = R.research.all().filter(r => !r.disabled && !r.retired && (r.levels ?? 1) === 1).map(r => r.id)
+  if (params.has('pending')) g.state.research = g.state.research.filter(id => id !== params.get('pending'))
   for (const rule of R.rules.all()) g.state.rules[rule.id] = 'mastered'
 } else {
   const order = R.guide.must('g.projects').order
