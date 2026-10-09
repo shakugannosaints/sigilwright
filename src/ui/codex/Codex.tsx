@@ -24,7 +24,7 @@ import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 import { useStudio } from '../studio/studioStore'
 import { divisionLabel } from '../../content/drafting'
-import { curioRewardText, namedBonusText } from '../curio'
+import { curioRewardSummary, namedBonusText } from '../curio'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import type { NamedProgress } from '../../core/sigil/defs'
 import { costBalanceRows, togglePin } from '../../core/economy/pin'
@@ -385,6 +385,20 @@ function Trials() {
   )
 }
 
+function NamedPurchase({ id, ley = false }: { id: string; ley?: boolean }) {
+  useTicker(2)
+  const cost = game.namedPurchaseCost(id, ley)
+  if (!cost) return null
+  const ready = ley ? game.leyNamedReady(id) : game.namedReady(id)
+  return <div className="cx-named-purchase">
+    <Cost cost={cost} />
+    <Tip content={t(ready ? 'codex.named.purchase.help' : 'codex.named.purchase.tools')}>
+      <button className="btn sm" disabled={!game.canPurchaseNamed(id, ley)}
+        onClick={() => { if (game.purchaseNamed(id, ley)) sfx('research') }}>{t('codex.named.purchase')}</button>
+    </Tip>
+  </div>
+}
+
 function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   useLocale()
   const [flipped, setFlipped] = useState<Set<string>>(() => new Set())
@@ -399,7 +413,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   const shown = curios
   return (
     <div className="cx-atlas">
-      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span></div>
+      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span><Help title={t('codex.named.purchase')}>{t('codex.named.purchase.help')}</Help></div>
       <div className="cx-named">
       {major.map(n => {
         const found = !!game.state.named[n.id]
@@ -413,6 +427,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
             {found && !back ? <div className="cx-named-bonus mono"><GlossaryText>{namedBonusText(n.id)}</GlossaryText></div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
             <p className="cx-flavor serif">{dusty ? lock : t(found && !back ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
             {found && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(n.id)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
+            {!found && <NamedPurchase id={n.id} />}
           </div></Tip>
         )
       })}
@@ -427,9 +442,10 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
             <div className="cx-curio-fig">{c.found && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found && !back ? '◇' : '？'}</span>}</div>
             <div className="cx-curio-text">
               <div className="cx-curio-name serif">{dusty ? t('codex.named.dust', { name: t('codex.named.curio.unknown') }) : c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
-              {c.found && !back && <div className="cx-curio-reward"><GlossaryText>{curioRewardText(c.reward)}</GlossaryText></div>}
+              {c.found && !back && <div className="cx-curio-reward"><GlossaryText>{curioRewardSummary(c.reward)}</GlossaryText></div>}
               <p className="cx-curio-verse serif">{dusty ? lock : t(c.found && !back ? c.flavor : `${c.flavor}.riddle`)}</p>
               {c.found && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(c.key)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
+              {!c.found && <NamedPurchase id={c.id} ley={ley} />}
             </div>
           </div></Tip>
         })}

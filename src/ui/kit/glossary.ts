@@ -1,8 +1,14 @@
-import { getLocale, localizeText } from '../../i18n'
+import { getLocale, localizeText, t } from '../../i18n'
 /** Player-facing definitions. Keep these concrete; numbers and current bonuses belong in the live panels. */
 export interface GlossaryEntry { id: string; name: string; aliases: readonly string[]; body: string }
 const entry = (id: string, name: string, body: string, ...aliases: string[]): GlossaryEntry => ({ id, get name() { return localizeText(name) }, get body() { return localizeText(body) }, get aliases() { return [...new Set([name, ...aliases].map(localizeText))] } })
 export const GLOSSARY: readonly GlossaryEntry[] = [
+  ...['instant', 'floor', 'burst', 'cut'].map(id => ({
+    id: `curio.${id}`,
+    get name() { return t(`glossary.curio.${id}.name`) },
+    get aliases() { return [t(`glossary.curio.${id}.name`)] },
+    get body() { return t(`glossary.curio.${id}.body`) },
+  })),
   entry('sigil', '法阵', '由界环和图元组成的图形。阵律识别其中的结构，计算元素产出或增幅倍率。'),
   entry('design', '阵图', '保存的法阵设计。可以在蓝图中装入生成阵或增幅阵；生成阵图也可以引用为子阵。'),
   entry('blueprint', '蓝图', '安排运行节点和连线的工作区。连线把上游节点的元素送到下游节点。'),

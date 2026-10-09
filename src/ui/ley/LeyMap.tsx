@@ -14,7 +14,7 @@ import { useGameChange, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { LeyThumbDef } from './LeyThumb'
-import { curioRewardText } from '../curio'
+import { curioRewardSummary } from '../curio'
 import { sfx } from '../audio/sfx'
 import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
 
@@ -456,7 +456,7 @@ export function LeyMap() {
             {namedAll.filter(n => game.state.flags[`ley.${n.id}`]).map(n => {
               const now = an.named.includes(n.id)
               return (
-                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={n.minor ? curioRewardText(n.minor.reward) : t(`${n.nameKey}.desc`)} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
+                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={n.minor ? curioRewardSummary(n.minor.reward) : t(`${n.nameKey}.desc`)} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
                   <div data-search-title={t(n.nameKey)} className={`an-line named ${now ? 'active' : ''}`}>
                     <span className="an-ico"><Icon name={n.icon} size={14} /></span>
                     <span className="an-name">{t(n.nameKey)}</span>

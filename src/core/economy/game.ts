@@ -7,6 +7,7 @@ import { StatSheet, modValue, type Modifier } from '../stats/stats'
 import { analyze, recognizeNamed } from '../sigil/analyze'
 import { namedProgressReady } from '../sigil/named-visibility'
 import type { CurioReward, CurioGrantResult } from '../sigil/defs'
+import { BAL } from '../../content/economy/balance'
 import { sameDoc } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import { EconomicSigils, settleEconomy, type ProductionShape } from '../sigil/economy'
@@ -2354,6 +2355,42 @@ export class Game {
   namedReady(id: string): boolean {
     const n = R.named.get(id)
     return !!n && namedProgressReady(n.progress, p => this.isUnlocked('prim', p))
+  }
+
+  /** Fixed completion price; secret entries are never sold or revealed. */
+  namedPurchaseCost(id: string, ley = false): Record<string, Decimal> | undefined {
+    const n = ley ? R.leyNamed.get(id) : R.named.get(id)
+    if (!n || (!ley && R.named.get(id)?.hidden) || (ley && !n.minor)) return
+    // Catalogue groups are not discovery gates (e.g. Lotus is already possible
+    // in I). Quote from the chapter of the explicitly required native tools.
+    const tier = ley ? 5 : Math.max(1, ...R.named.must(id).progress.primitives.map(p => {
+      const unlock = R.primitives.must(p).unlock
+      return unlock ? R.research.must(unlock).tier ?? 1 : 1
+    }))
+    const quote = BAL.atlasPurchase.insight[tier - 1]
+    return quote ? { insight: new Decimal(n.minor ? quote.curio : quote.major) } : undefined
+  }
+
+  canPurchaseNamed(id: string, ley = false): boolean {
+    const cost = this.namedPurchaseCost(id, ley)
+    return !!cost && !(ley ? this.state.flags[`ley.${id}`] : this.state.named[id])
+      && (ley ? this.leyNamedReady(id) : this.namedReady(id)) && this.canAfford(cost)
+  }
+
+  /** Uses the same permanent discovery and one-time reward as drawing it. */
+  purchaseNamed(id: string, ley = false): boolean {
+    if (!this.canPurchaseNamed(id, ley)) return false
+    const cost = this.namedPurchaseCost(id, ley)!
+    this.pay(cost)
+    if (ley) this.state.flags[`ley.${id}`] = 1
+    else this.state.named[id] = Date.now()
+    this.invalidate('stats')
+    const minor = (ley ? R.leyNamed.must(id) : R.named.must(id)).minor
+    const reward = minor ? this.grantCurio(minor.reward) : undefined
+    if (ley) this.bus.emit('ley:named', { id, ...(reward ? { reward } : {}) })
+    else this.bus.emit('named:found', { id, ...(reward ? { reward } : {}) })
+    this.recordAction('discovery', { purchase: id, ley, cost: { insight: cost.insight.toString() } })
+    return true
   }
 
   /** Only hint consumers need this key; geometric caches remain progression-independent. */

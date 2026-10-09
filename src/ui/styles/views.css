@@ -407,6 +407,8 @@ body.has-goal .pin-pill { top: calc(var(--guide-bar-bottom, calc(var(--topbar-h)
 .cx-curio-veil { width: 56px; height: 56px; border-radius: 50%; border: 1px dashed var(--line-2); display: grid; place-items: center; color: var(--text-3); font-size: 1.125rem; }
 .cx-curio.found .cx-curio-veil { border-style: solid; border-color: var(--gold-a2); color: var(--gold); }
 .cx-curio-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cx-named-purchase { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
+.cx-curio .cx-named-purchase { justify-content: flex-start; }
 .cx-curio-name { font-size: .875rem; letter-spacing: 0.16em; color: var(--text-0); display: flex; align-items: center; gap: 8px; }
 .cx-curio-tier { font-size: .625rem; letter-spacing: 0; }
 .cx-curio-reward { font-size: .75rem; color: var(--gold); line-height: 1.5; }

@@ -3,6 +3,18 @@
  * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
  */
 export const BAL = {
+  // Optional atlas completion: insight quotes at the following chapter's
+  // middle (curio) / late (major) research scale. VI uses post-graduation quotes.
+  atlasPurchase: {
+    insight: [
+      { curio: '1e35', major: '1e55' },
+      { curio: '1e94', major: '1e105' },
+      { curio: '1e115', major: '1e122' },
+      { curio: '1e137', major: '1e145' },
+      { curio: '1e174', major: '1e203' },
+      { curio: '1e206', major: '1e207' },
+    ],
+  },
   boundaryResearch: {
     scale: { insight: '6e206', aether: '3e69' },
     precision: { insight: '1.4e207', aether: '7e69' },

@@ -20,6 +20,21 @@ export function curioRewardText(r: CurioReward): string {
   return parts.join('；')
 }
 
+/** Atlas summaries keep amounts visible; glossary terms explain settlement. */
+export function curioRewardSummary(r: CurioReward): string {
+  const parts: string[] = []
+  if (r.floor) {
+    const up = R.upgrades.get(r.floor.up)
+    const params = { up: up ? t(up.nameKey) : r.floor.up, now: r.floor.now ?? 0, lv: r.floor.lv }
+    if (r.floor.now) parts.push(t('named.curio.short.levels', params))
+    parts.push(t('named.curio.short.floor', params))
+  }
+  if (r.burst) parts.push(t('named.curio.short.burst', { res: t(R.resources.must(r.burst.res).nameKey), min: r.burst.min }))
+  if (r.cut) parts.push(t('named.curio.short.cut', { layer: t(R.prestige.must(r.cut.layer).nameKey), pct: `${Math.round(r.cut.frac * 100)}%` }))
+  if (r.startMana) parts.push(t('named.curio.r.start', { v: r.startMana }))
+  return parts.join('；')
+}
+
 /** Actual discovery outcome; the atlas keeps the conditional reward description. */
 export function curioGrantText(r: CurioGrantResult): string {
   const parts: string[] = []
@@ -50,5 +65,5 @@ export function curioGrantText(r: CurioGrantResult): string {
 export function namedBonusText(id: string): string {
   const d = R.named.get(id)
   if (!d) return ''
-  return d.minor ? curioRewardText(d.minor.reward) : t(d.bonusKey)
+  return d.minor ? curioRewardSummary(d.minor.reward) : t(d.bonusKey)
 }
