@@ -335,6 +335,16 @@ function Canvas() {
   }
   return (
     <div className={`bp-canvas${empty ? ' has-empty' : ''}`} ref={wrap} data-guide="blueprint-canvas"
+      onContextMenuCapture={e => {
+        const target = e.target as Element
+        // React Flow suppresses the pane's native menu when right-drag pans,
+        // and its replacement depends on the pan gesture's mouseup callback.
+        // Observe the native event before that suppression on every platform.
+        if (!target.closest('.react-flow__pane') || target.closest('.react-flow__node, .react-flow__edge, .react-flow__controls, .react-flow__nodesselection-rect')) return
+        e.preventDefault(); e.stopPropagation()
+        const x = e.clientX, y = e.clientY
+        onRightClick(() => openPaletteAt(x, y), e.nativeEvent)
+      }}
       onPointerDownCapture={e => { if (e.button === 2) { rbtn.current = { x: e.clientX, y: e.clientY, down: true, moved: false }; pendingCtx.current = null } }}
       onPointerUpCapture={e => {
         const r = rbtn.current
@@ -370,7 +380,6 @@ function Canvas() {
         onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y), e.nativeEvent) }}
         onNodeDragStart={() => setPalette(null)}
         onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
-        onPaneContextMenu={e => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => openPaletteAt(x, y), 'nativeEvent' in e ? e.nativeEvent : e) }}
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
         panOnDrag={mobile ? true : [1, 2]} selectionOnDrag={!mobile} panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
