@@ -1,4 +1,4 @@
-.ts-top { position: sticky; top: 0; z-index: 2; flex-shrink: 0; display: flex; justify-content: flex-end; padding: 8px 18px; background: var(--bg-0); }
+.ts-top { position: sticky; top: 0; z-index: 2; flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 8px 18px; background: var(--bg-0); }
 .ts-settings { min-width: 80px; min-height: 44px; }
 /* The title screen owns scrolling; announcements always use their natural height. */
 .title-screen { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; }
@@ -44,8 +44,7 @@
   .ts-layout { flex: none; display: flex; flex-direction: column; width: min(600px, 100%); padding: 32px 20px 16px; gap: 34px; }
   .ts-layout .ts-center { position: static; min-height: 0; flex: none; width: 100%; flex-direction: column; padding: 0; gap: 20px; }
   .ts-layout .emblem { width: 190px; height: 190px; }
-  .ts-layout .ts-name { font-size: 2.125rem; }
-  html:lang(en) .ts-layout .ts-name { font-size: min(2.125rem, calc(9vw * var(--font-scale))); }
+  .ts-layout .ts-word { --title-name-size: 2.125rem; }
   .ts-layout .ts-actions { flex-basis: auto; }
   .release-notes { width: 100%; }
   .ts-foot { flex-shrink: 0; flex-wrap: wrap; gap: 8px; }

@@ -12,6 +12,7 @@ import { requestReforge } from './reforge'
 import { useCurveScores } from '../stars/useCurveScores'
 import { usePrestigeDisplay } from '../stars/usePrestigeDisplay'
 import { SearchButton } from '../kit/PageSearch'
+import { LanguagePicker } from './LanguagePicker'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -92,6 +93,7 @@ export function TopBar() {
             </button>
           </Tip>
         )}
+        <LanguagePicker />
         <Tip content={t('settings.title')}>
           <button className="btn ghost icon" onClick={() => { sfx('tap'); setModal({ kind: 'settings' }) }}><Icon name="settings" /></button>
         </Tip>

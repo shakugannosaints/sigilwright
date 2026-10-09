@@ -41,6 +41,7 @@ const reuleaux = (r: number) => {
   return `M${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[1][0].toFixed(2)},${v[1][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[2][0].toFixed(2)},${v[2][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}Z`
 }
 const P: Record<string, string> = {
+  globe: circ(9) + 'M3 12h18M12 3C6 8 6 16 12 21C18 16 18 8 12 3Z',
   grip: 'M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01',
   computer: 'M3 4.5h18v12H3ZM12 16.5v4M7.5 20.5h9',
   arc: 'M4.5,16.5A9.2,9.2 0 0,1 19.5,16.5M4.5,16.5v.01M19.5,16.5v.01',

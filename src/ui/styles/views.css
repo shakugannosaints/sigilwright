@@ -193,11 +193,11 @@
 @keyframes em-spin { to { transform: rotate(360deg); } }
 .em-node { fill: var(--bg-0); stroke: var(--gold); stroke-width: 1; opacity: 0; animation: em-node 600ms var(--ease) forwards; }
 @keyframes em-node { to { opacity: 1; } }
-.ts-word { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; text-align: center; animation: ts-rise 1.4s var(--ease) 1.4s both; }
+.ts-word { container-type: inline-size; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; text-align: center; animation: ts-rise 1.4s var(--ease) 1.4s both; }
 @keyframes ts-rise { from { opacity: 0; transform: translateY(8px); } }
 .ts-eyebrow { font-size: .8125rem; letter-spacing: 0.62em; text-transform: uppercase; color: var(--gold-a4); margin-right: -0.62em; }
-.ts-name { margin: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 2.75rem; font-weight: 500; letter-spacing: 0.5em; margin-right: -0.5em; color: var(--text-0); }
-html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
+.ts-name { margin: 0; max-width: 100%; white-space: nowrap; font-size: min(var(--title-name-size, 2.75rem), 16cqi); font-weight: 500; letter-spacing: 0.5em; margin-right: -0.5em; color: var(--text-0); }
+html:lang(en) .ts-name { font-size: min(var(--title-name-size, 2.75rem), 8cqi); letter-spacing: 0.1em; margin-right: -0.1em; }
 .ts-tag { max-width: 100%; font-size: .84375rem; letter-spacing: 0.3em; color: var(--text-2); }
 .ts-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: ts-rise 1.2s var(--ease) 2.1s both; }
 .ts-go { height: 40px; padding: 0 30px; font-size: .875rem; letter-spacing: 0.3em; }

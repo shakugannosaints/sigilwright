@@ -9,7 +9,7 @@ import { exportSave } from '../../core/save/save'
 import { readSaveCodeInBackground } from '../saveLoader'
 import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
-import { fmtDuration, t, type Locale , useLocale } from '../../i18n'
+import { fmtDuration, t, useLocale } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { FONT_SCALES, useUI, useTicker, type Settings, type SettingsTab } from '../store'
 import { Icon } from '../kit/Icon'
@@ -154,7 +154,6 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
       {tab === 'speedrun' && <SpeedrunPanel />}
       {tab === 'general' && (
         <div className="set-sec">
-          <Row label={t('settings.language')}><Seg value={s.locale} options={[{ v: 'zh-CN' as Locale, label: '简体中文' }, { v: 'en-US' as Locale, label: 'English' }]} onChange={v => p({ locale: v })} /></Row>
           <div className="eyebrow">{t('settings.audio')}</div>
           <Row label={t('settings.music')}><Slider value={s.music} onChange={v => p({ music: v })} /></Row>
           <Row label={t('settings.sfx')}><Slider value={s.sfx} onChange={v => p({ sfx: v })} /></Row>

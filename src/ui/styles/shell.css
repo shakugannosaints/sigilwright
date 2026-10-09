@@ -45,6 +45,13 @@
 }
 .tb-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; }
 .tb-right > .btn.icon { flex: none; }
+.language-picker { position: relative; flex: none; }
+.language-toggle { min-width: 36px; min-height: 36px; }
+.ts-top .language-toggle { min-width: 44px; min-height: 44px; }
+.language-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 150px; padding: 6px; }
+.language-option { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 38px; padding: 8px 12px; border: 0; border-radius: 4px; background: transparent; color: var(--text-1); font: inherit; white-space: nowrap; cursor: pointer; text-align: left; }
+.language-option:hover, .language-option:focus-visible { background: var(--gold-a1); }
+.language-option.on { color: var(--gold); }
 .tb-right .speedrun-badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tb-nav { flex: none; }
 @media (max-width: 1439px) { .tb-tab-label { display: none; } .tb-tab { padding-left: 12px; padding-right: 12px; } .tb-tab.on::after { left: 8px; right: 8px; } }
