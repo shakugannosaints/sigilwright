@@ -59,8 +59,11 @@ function findAnchor(name: string): HTMLElement | null {
     const r = el.getBoundingClientRect()
     if (r.width > 0 && r.height > 0) return el
   }
-  // Phone: an anchor inside a lowered drawer (or its other tab) points at the drawer tab that reveals it.
+  // Hidden desktop targets point to their expand button; phone drawers to their tab.
   for (const el of all) {
+    const collapsed = el.closest('.side-panel-shell[data-collapsed=true]')
+    const toggle = collapsed?.querySelector<HTMLElement>('.side-panel-toggle')
+    if (toggle) return toggle
     const sheet = el.closest('.m-sheet')
     const page = el.closest('.m-sheet-page')
     if (!sheet || !page) continue
@@ -71,7 +74,7 @@ function findAnchor(name: string): HTMLElement | null {
   return null
 }
 
-type Rect = { l: number; t: number; w: number; h: number }
+type Rect = { l: number; t: number; w: number; h: number; panel?: string }
 
 function useAnchorRect(name: string | undefined): Rect | null {
   const [rect, setRect] = useState<Rect | null>(null)
@@ -82,10 +85,10 @@ function useAnchorRect(name: string | undefined): Rect | null {
     const loop = () => {
       const el = findAnchor(name)
       const r = el?.getBoundingClientRect()
-      const key = r ? `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)}` : ''
+      const key = r ? `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)},${el?.dataset.guidePanel ?? ''}` : ''
       if (key !== last) {
         last = key
-        setRect(r ? { l: r.left, t: r.top, w: r.width, h: r.height } : null)
+        setRect(r ? { l: r.left, t: r.top, w: r.width, h: r.height, panel: el?.dataset.guidePanel } : null)
       }
       raf = requestAnimationFrame(loop)
     }
@@ -109,9 +112,9 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
   const m = 8
   const vw = window.innerWidth
   const vh = window.innerHeight
-  // Anchors below the goal bar keep their bubble clear of it.
+  // Header and sidebar tips also stay below the goal, including wrapped resource rows.
   const reserved = document.querySelector('.guide-bar')?.getBoundingClientRect()
-  const minTop = reserved && rect.t > reserved.bottom ? reserved.bottom + 8 : m
+  const minTop = reserved ? reserved.bottom + 8 : m
   type Side = 'top' | 'bottom' | 'left' | 'right'
   const fits = (sd: Side) => sd === 'right' ? rect.l + rect.w + gap + size.w <= vw - m
     : sd === 'left' ? rect.l - gap - size.w >= m
@@ -139,7 +142,7 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
       <div ref={box} className={`guide-tip panel side-${side}`} style={{ left: x, top: y }} role="dialog">
         <i className="gt-arrow" style={arrow} />
         <button className="gt-close" onClick={onHide} aria-label={t('guide.hideTip')}><Icon name="close" size={11} /></button>
-        <div className="gt-text"><GlossaryText>{t(tip.key, tip.params)}</GlossaryText></div>
+        <div className="gt-text"><GlossaryText>{rect.panel ? t('guide.panel.expand', { name: rect.panel }) : t(tip.key, tip.params)}</GlossaryText></div>
         {ack && <div className="gt-foot"><button className="btn sm primary" onClick={onAck}>{t('guide.ack')}</button></div>}
       </div>
     </>,
@@ -214,10 +217,9 @@ export function Guide() {
   useLayoutEffect(() => {
     const bar = barRef.current
     if (!active || !bar) return
-    const headers = [...document.querySelectorAll<HTMLElement>('.topbar, .save-health')]
+    const headers = [...document.querySelectorAll<HTMLElement>('.topbar, .resource-bar, .save-health')]
     const update = () => {
       const headerBottom = Math.max(0, ...headers.map(header => header.getBoundingClientRect().bottom))
-      document.body.style.setProperty('--shell-header-bottom', `${headerBottom}px`)
       const rect = bar.getBoundingClientRect()
       // Use the settled layout position, independent of entrance transforms and
       // the deferred layout after changing the header offset in this observer.
@@ -230,7 +232,7 @@ export function Guide() {
     for (const header of headers) observer.observe(header)
     return () => {
       observer.disconnect()
-      for (const key of ['--shell-header-bottom', '--guide-bar-bottom']) document.body.style.removeProperty(key)
+      document.body.style.removeProperty('--guide-bar-bottom')
     }
   }, [active, min, step?.id])
   useEffect(() => {

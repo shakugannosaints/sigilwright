@@ -65,11 +65,13 @@
 /* ── Toolbar ────────────────────────────────────────────── */
 .studio-tools { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 5px; z-index: 5; }
 .studio-tools:has(.sub-pick) { z-index: 7; }
-.studio-tools.two-columns { display: grid; grid-template-columns: repeat(2, 36px); }
+.studio-tools.two-columns { display: grid; grid-template-columns: repeat(var(--tool-lanes, 2), 36px); }
 .studio-tools.two-columns > .tool-sep { grid-column: 1 / -1; }
 .studio-tools.two-columns .tool-pop { left: var(--tool-pop-left, 44px); }
-html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .rotation-controls { left: 110px; max-width: calc(100% - 138px); }
-html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .construction-menu { left: 110px; }
+html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .rotation-controls { left: calc(24px + var(--tool-rail-width, 86px)); max-width: calc(100% - var(--tool-rail-width, 86px) - 52px); }
+html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .construction-menu { left: calc(24px + var(--tool-rail-width, 86px)); }
+html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed=true]) .rotation-controls { left: 50px; max-width: calc(100% - 78px); }
+html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed=true]) .construction-menu { left: 50px; }
 .tool-wrap { position: relative; }
 .tool {
   position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-2);
@@ -83,6 +85,8 @@ html:not(.is-mobile) .studio-stage:has(.studio-tools.two-columns) .construction-
 .tool-sep { height: 1px; margin: 4px 6px; background: var(--line-soft); }
 .tool-pop { position: absolute; left: 44px; top: 0; display: flex; gap: 2px; padding: 4px; z-index: 6; }
 .tool-group-pop { flex-direction: column; align-items: flex-start; gap: 4px; }
+.studio-tools.two-columns .tool-pop:not(.sub-pick) { width: max-content; flex-wrap: wrap; overflow: auto; }
+.tool-group-pop > .tool-pop-row { flex-wrap: wrap; flex: none; max-width: 100%; }
 .tool-pop-row { display: flex; gap: 2px; }
 .tool-pop-row + .tool-pop-row, .tool-group-pop .sub-pick { border-top: 1px solid var(--line-soft); padding-top: 4px; }
 .tool-group-pop .sub-pick { flex-direction: column; align-items: stretch; min-width: 220px; max-height: 260px; overflow-y: auto; }

@@ -1,3 +1,4 @@
+import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useMemo, useRef, useState } from 'react'
@@ -33,6 +34,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
 }
 
 export function Album() {
+  const panelStyle = usePanelLayout('album')
   useLocale()
   useGameChange()
   useTicker(2)
@@ -91,7 +93,7 @@ export function Album() {
   const riteEntry = album.find(e => e.id === rite)
   const artworkEntry = album.find(e => e.id === artwork)
   return (
-    <div className="al-view">
+    <div className="al-view" data-panel-layout="album" style={panelStyle}>
       {riteEntry && <AlbumRite e={riteEntry} n={(riteEntry.slot ?? album.indexOf(riteEntry)) + 1} onClose={() => setRite(null)} />}
       {artworkEntry && <AlbumArtworkDialog key={artworkEntry.id} entry={artworkEntry} version={drawingVersion} onClose={() => setArtwork(null)} />}
       <div className="al-grid">
@@ -126,7 +128,7 @@ export function Album() {
           )
         })}
       </div>
-      <MobileSheet id="album" peek={<span className="m-peek"><span className="m-peek-title">{t('album.title')}</span></span>}><aside className="al-panel panel">
+      <SidePanel id="album.right" title={t('album.title')}><MobileSheet id="album" peek={<span className="m-peek"><span className="m-peek-title">{t('album.title')}</span></span>}><aside className="al-panel panel">
         <div className="panel-title">
           <Icon name="album" size={15} />
           <span>{t('album.title')}</span>
@@ -254,7 +256,7 @@ export function Album() {
           </button>)}
         </div>}
         </div>
-      </aside></MobileSheet>
+      </aside></MobileSheet></SidePanel>
     </div>
   )
 }

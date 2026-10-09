@@ -1,6 +1,6 @@
 import { useDevice } from '../kit/device'
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
@@ -98,12 +98,13 @@ export function Toolbar() {
   const popDis = useDismiss(pop !== null, () => setPop(null), null)
   const [stage, setStage] = useState({ w: 10000, h: 10000 })
   const scale = useUI(s => s.settings.uiScale)
+  const fontScale = useUI(s => s.settings.fontScale)
   // Desktop: a vertical rail along the left edge. Phone: one row along the bottom edge.
   const mobile = useDevice(d => d.mobile)
-  const avail = mobile ? (stage.w - 16) / scale : (stage.h - 28) / scale
+  const avail = mobile ? stage.w - 16 : (stage.h - 28) / scale
   const ref = popDis.ref
   useEffect(() => {
-    const stage = ref.current?.parentElement
+    const stage = ref.current?.closest<HTMLElement>('.studio-stage')
     if (!stage) return
     const ro = new ResizeObserver(() => setStage({ w: stage.clientWidth, h: stage.clientHeight }))
     ro.observe(stage)
@@ -114,16 +115,26 @@ export function Toolbar() {
   for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
   const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 4 + (symOn ? 1 : 0), avail, mobile)
-  // Flyouts from either column open beyond the complete rail.
+  // Flyouts open beyond the complete rail, then fit the current canvas bounds.
   useLayoutEffect(() => {
     const rail = ref.current
     if (!rail || mobile || lanes === 1) return
-    const zoom = Number(getComputedStyle(rail).zoom) || 1
+    const zoom = scale
+    const bounds = rail.closest<HTMLElement>('.studio-stage')!.getBoundingClientRect()
+    rail.closest<HTMLElement>('.studio-stage')?.style.setProperty('--tool-rail-width', `${rail.getBoundingClientRect().width / zoom}px`)
     for (const popup of rail.querySelectorAll<HTMLElement>('.tool-pop')) {
       const anchor = popup.parentElement!
       popup.style.setProperty('--tool-pop-left', `${(rail.getBoundingClientRect().right - anchor.getBoundingClientRect().left) / zoom + 8}px`)
+      if (popup.classList.contains('sub-pick')) continue
+      popup.style.maxWidth = `${Math.max(80, (bounds.width - 16) / zoom)}px`
+      popup.style.maxHeight = `${Math.max(60, (bounds.height - 16) / zoom)}px`
+      popup.style.translate = 'none'
+      const box = popup.getBoundingClientRect()
+      const x = Math.max(bounds.left + 8, Math.min(box.left, bounds.right - box.width - 8))
+      const y = Math.max(bounds.top + 8, Math.min(box.top, bounds.bottom - box.height - 8))
+      popup.style.translate = `${(x - box.left) / zoom}px ${(y - box.top) / zoom}px`
     }
-  }, [pop, lanes, mobile, scale])
+  }, [pop, lanes, mobile, scale, fontScale, stage.w, stage.h])
   const pick = (tool: string) => { st.setTool(tool); setPop(null); sfx('tap') }
   // Name + hotkey of the active tool, shown briefly beside its button after each change.
   const [now, setNow] = useState<{ top: number; n: number } | null>(null)
@@ -133,7 +144,7 @@ export function Toolbar() {
     const root = ref.current
     const btn = root?.querySelector<HTMLElement>('.tool.on[data-tool]:not([data-tool="guide"]):not([data-tool="guide-visibility"]):not([data-tool="snap"]):not([data-tool="symbrush"])')
     if (!root || !btn) return
-    const top = btn.getBoundingClientRect().top - root.getBoundingClientRect().top
+    const top = (btn.getBoundingClientRect().top - root.getBoundingClientRect().top) / (mobile ? 1 : scale)
     setNow({ top: top / scale, n: Date.now() })
     const id = setTimeout(() => setNow(null), 2000)
     return () => clearTimeout(id)
@@ -183,7 +194,7 @@ export function Toolbar() {
     )
   }
   return (
-    <div ref={ref} className={`studio-tools panel ${lanes === 2 ? 'two-columns' : ''}`} data-guide="toolbar" onPointerEnter={popDis.onPointerEnter} onPointerLeave={popDis.onPointerLeave}>
+    <div ref={ref} className={`studio-tools panel ${lanes > 1 ? 'two-columns' : ''}`} style={{ '--tool-lanes': lanes } as CSSProperties} data-guide="toolbar" onPointerEnter={popDis.onPointerEnter} onPointerLeave={popDis.onPointerLeave}>
       {now && !pop && (
         <div key={now.n} className="tool-now" style={{ top: now.top }}>
           {nowPrim ? toolTip(nowPrim) : st.tool === 'rotate' ? t('studio.tool.rotate') : <>{t('studio.tool.select')} <span className="kbd">V</span></>}
@@ -282,7 +293,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
       const bounds = stage.getBoundingClientRect()
       const railBounds = rail.getBoundingClientRect()
       // Rects use screen pixels; popup offsets and sizes use the rail's CSS zoom.
-      const zoom = Number(getComputedStyle(rail).zoom) || 1
+      const zoom = mobile ? 1 : scale
       const left = Math.max(bounds.left, viewport?.offsetLeft ?? 0) + 8
       const right = Math.min(bounds.right, (viewport?.offsetLeft ?? 0) + (viewport?.width ?? window.innerWidth)) - 8
       const top = Math.max(bounds.top, viewport?.offsetTop ?? 0) + 8

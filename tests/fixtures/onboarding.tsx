@@ -12,6 +12,8 @@ import { Blueprint } from '../../src/ui/blueprint/Blueprint'
 import { Guide } from '../../src/ui/guide/Guide'
 import { clearGuideFacts } from '../../src/ui/guide/facts'
 import { TopBar } from '../../src/ui/shell/TopBar'
+import { ResourceBar } from '../../src/ui/shell/ResourceBar'
+import { useShellBounds } from '../../src/ui/shell/useShellBounds'
 import { TipLayer } from '../../src/ui/kit/Tip'
 import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
@@ -20,6 +22,7 @@ import '../../src/ui/styles/blueprint.css'
 
 function Fixture() {
   const [nonce, setNonce] = useState(0), [probe, setProbe] = useState('')
+  useShellBounds(String(nonce))
   const seed = (altar: boolean) => {
     clearGuideFacts()
     const g = new Game()
@@ -44,6 +47,7 @@ function Fixture() {
   }, [])
   return <div className="view-blueprint" style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
     <TopBar />
+    <ResourceBar />
     <div style={{ padding: 8, position: 'fixed', bottom: 8, left: 8, zIndex: 1000 }}><button className="btn sm" onClick={() => seed(false)}>储存教程</button><button className="btn sm" onClick={() => seed(true)}>石台教程</button></div>
     <div key={nonce} style={{ display: 'flex', flex: 1, minHeight: 0 }}><Blueprint /><Guide /></div>
     <TipLayer /><pre hidden data-testid="tutorial-state">{probe}</pre>

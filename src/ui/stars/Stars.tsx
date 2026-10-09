@@ -1,3 +1,4 @@
+import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { usePrestigeDisplay } from './usePrestigeDisplay'
 import { MobileSheet } from '../kit/MobileSheet'
 import { R } from '../../core/registry'
@@ -174,7 +175,7 @@ function WardPanel() {
   const can = reqs.every(r => r.ok) && game.canAfford(w.cost)
   const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : typeof v === 'string' ? t(v) : String(v))
   return (
-    <MobileSheet id="ward" peek={<span className="m-peek"><span className="m-peek-title">{t('ward.eyebrow')}</span>{can && <span className="chip gold">{t('ward.ready')}</span>}</span>}><div className="ward-panel panel">
+    <SidePanel id="stars.right" title={t('ward.eyebrow')}><MobileSheet id="ward" peek={<span className="m-peek"><span className="m-peek-title">{t('ward.eyebrow')}</span>{can && <span className="chip gold">{t('ward.ready')}</span>}</span>}><div className="ward-panel panel">
       <div className="wp-head">
         <Icon name="ward" size={16} />
         <span className="eyebrow">{t('ward.eyebrow')}</span>
@@ -194,7 +195,7 @@ function WardPanel() {
         kind: 'confirm', titleKey: 'ward.confirm.title', bodyKey: 'ward.confirm.body', params: { name: t(w.nameKey) }, confirmKey: 'ward.confirm.go',
         onConfirm: () => { if (game.advanceWard()) sfx('star') },
       })}>{t('ward.do')}</button>
-    </div></MobileSheet>
+    </div></MobileSheet></SidePanel>
   )
 }
 
@@ -237,6 +238,7 @@ function SkyGrid({ sky }: { sky: Sky }) {
 }
 
 export function Stars() {
+  const panelStyle = usePanelLayout('stars')
   useLocale()
   useGameChange()
   useTicker(2)
@@ -260,7 +262,7 @@ export function Stars() {
   // The promotion entry follows the player to every sky (the view opens on the newest one).
   const showWard = !!game.nextWardTier() && (s.ward >= 2 || skyILit || s.life.reforges >= 2)
   return (
-    <div className="view stars">
+    <div className="view stars" data-panel-layout="stars" style={panelStyle}>
       <div className="st-chart">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
           <SkyGrid sky={sky} />

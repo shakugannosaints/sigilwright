@@ -16,3 +16,17 @@ export function resourceOrder(available: string[], saved: unknown): string[] {
   const active = new Set(available)
   return [...new Set([...preferred, ...available])].filter(id => active.has(id))
 }
+
+export function moveResource(order: string[], id: string, target: number): string[] {
+  const index = order.indexOf(id)
+  if (index < 0) return order
+  const next = order.filter(item => item !== id)
+  next.splice(Math.max(0, Math.min(order.length - 1, target)), 0, id)
+  return next
+}
+
+/** Retain currently unavailable preferences through prestige and later unlocks. */
+export function saveResourceOrder(visible: string[], saved: unknown): string[] {
+  const inactive = Array.isArray(saved) ? saved.filter((id): id is string => typeof id === 'string' && !visible.includes(id)) : []
+  return [...new Set([...visible, ...inactive])]
+}

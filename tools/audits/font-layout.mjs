@@ -28,18 +28,23 @@ async function inspect(label) {
       const a = rect(child), b = rect(parent)
       if (a.width && (a.left < b.left - epsilon || a.right > b.right + epsilon)) issues.push(label)
     }
-    const header = document.querySelector('.topbar'), strip = document.querySelector('.tb-res')
+    const header = document.querySelector('.topbar'), strip = document.querySelector('.resource-list')
     if (rect(header).right > innerWidth + epsilon) issues.push('header outside viewport')
-    for (const item of header.querySelectorAll(':scope > .tb-brand, :scope > .tb-nav, :scope > .tb-res, :scope > .tb-right')) inside(item, header, item.className)
-    for (const item of strip.children) inside(item, strip, 'resource outside strip')
+    for (const item of header.querySelectorAll(':scope > .tb-brand, :scope > .tb-nav, :scope > .tb-right')) inside(item, header, item.className)
+    if (getComputedStyle(strip).overflowX !== 'auto') for (const item of strip.children) inside(item, strip, 'resource outside strip')
     const siblings = elements => {
       for (let i = 1; i < elements.length; i++) {
         const a = rect(elements[i - 1]), b = rect(elements[i])
-        if (a.width && b.width && a.right > b.left + epsilon) issues.push('overlapping columns: ' + elements[i].parentElement.className)
+        if (a.width && b.width && a.top < b.bottom - epsilon && b.top < a.bottom - epsilon && a.right > b.left + epsilon) issues.push('overlapping columns: ' + elements[i].parentElement.className)
       }
     }
     siblings([...strip.children])
-    siblings([...header.querySelectorAll(':scope > .tb-brand, :scope > .tb-nav, :scope > .tb-res, :scope > .tb-right')])
+    siblings([...header.querySelectorAll(':scope > .tb-brand, :scope > .tb-nav, :scope > .tb-right')])
+    if (document.querySelector('.tb-more-pop')) issues.push('obsolete hidden-resource menu')
+    for (const panel of document.querySelectorAll('.side-panel-shell')) {
+      const r = rect(panel)
+      if (r.left < -epsilon || r.right > innerWidth + epsilon || r.top < -epsilon || r.bottom > innerHeight + epsilon) issues.push('sidebar outside viewport')
+    }
     for (const row of document.querySelectorAll('.cx-costs-row')) siblings([...row.children])
     for (const row of document.querySelectorAll('.bpn-out')) {
       siblings([...row.children].filter(e => !e.classList.contains('react-flow__handle')))
@@ -65,7 +70,7 @@ async function inspect(label) {
 }
 
 try {
-  for (const [width, height, zoom] of [[1920, 1080, 1], [1600, 900, 1], [1280, 720, 1], [1024, 640, 1.25], [900, 640, 1.5], [390, 844, 1], [320, 568, 1]]) {
+  for (const [width, height, zoom] of [[1920, 1080, 1], [1600, 900, 1], [1280, 720, 1], [1024, 640, 1.25], [900, 640, 1.5], [390, 844, 1], [390, 844, 1.5], [320, 568, 1]]) {
     await page.setViewportSize({ width, height })
     await page.goto(`${base}/tests/fixtures/font-size.html`)
     await page.waitForSelector('.topbar')
@@ -89,6 +94,9 @@ try {
       for (const view of ['blueprint', 'studio', 'codex', 'stars', 'ley', 'album']) {
         await page.evaluate(async view => {
           const { useUI } = await import('/src/ui/store.ts')
+          const { game } = await import('/src/ui/runtime.ts')
+          game.state.ward = view === 'stars' ? 5 : 6
+          game.invalidate()
           useUI.getState().setView(view)
           if (view === 'codex') useUI.getState().focusCodex('r.d.circum')
         }, view)
@@ -96,17 +104,6 @@ try {
         await inspect(`${width}/${zoom}/1.5/${locale}/${view}`)
         if ((width === 1600 || width === 390) && locale === 'zh-CN' && (view === 'blueprint' || view === 'album')) await page.screenshot({ path: resolve(output, `${view}-${width}.png`) })
       }
-    }
-    const more = page.locator('.tb-res .tb-more')
-    if (await more.count()) {
-      await more.click()
-      await page.waitForSelector('.tb-more-pop')
-      const outside = await page.locator('.tb-more-pop').evaluate(el => {
-        const r = el.getBoundingClientRect()
-        return r.left < -2 || r.right > innerWidth + 2 || r.bottom > innerHeight + 2
-      })
-      reports.push({ label: `${width}/resource-popup`, issues: outside ? ['popup outside viewport'] : [] })
-      await more.click()
     }
     await page.evaluate(async () => { const { useUI } = await import('/src/ui/store.ts'); useUI.getState().setModal({ kind: 'settings' }) })
     await page.waitForSelector('.modal')

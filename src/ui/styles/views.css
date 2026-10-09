@@ -351,7 +351,7 @@ html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
 .btn.sm.on { color: var(--ley); border-color: var(--ley); }
 
 .pin-pill {
-  position: fixed; left: 50%; top: calc(var(--topbar-h) + 10px); transform: translateX(-50%); z-index: 715;
+  position: fixed; left: 50%; top: calc(var(--shell-header-bottom, var(--topbar-h)) / var(--ui-scale) + 10px); transform: translateX(-50%); z-index: 715;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 4px; min-height: 32px; border-radius: 16px; padding: 4px; overflow: hidden;
   animation: gb-in 320ms var(--ease); max-width: min(620px, calc(100vw - 32px));
 }

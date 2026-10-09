@@ -1,0 +1,28 @@
+.side-panel-shell { position: relative; flex: none; min-height: 0; width: var(--dock-right-width); zoom: var(--ui-scale); }
+.side-panel-shell.side-left { width: var(--dock-left-width); }
+.side-panel-content { height: 100%; min-height: 0; }
+.side-panel-content > .panel { position: static; inset: auto; width: 100%; height: 100%; margin: 0; zoom: 1; }
+.side-panel-toggle { position: absolute; z-index: 15; top: 10px; width: 22px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--text-2); background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--r-2); }
+.side-right > .side-panel-toggle { left: -11px; }
+.side-left > .side-panel-toggle { right: -11px; }
+.side-panel-toggle:hover { color: var(--gold); border-color: var(--gold-a3); }
+.side-panel-shell[data-collapsed=true] > .side-panel-toggle { position: static; width: 26px; height: auto; min-height: 100px; flex-direction: column; gap: 8px; padding: 8px 4px; }
+.side-panel-toggle span { writing-mode: vertical-rl; font-size: .75rem; letter-spacing: .12em; }
+.side-panel-resize { position: absolute; z-index: 14; top: 46px; bottom: 0; width: 8px; touch-action: none; cursor: col-resize; border-radius: 4px; }
+.side-right > .side-panel-resize { left: -4px; }
+.side-left > .side-panel-resize { right: -4px; }
+.side-panel-resize:hover, .side-panel-resize:focus-visible { background: var(--ley-a2); }
+[data-panel='blueprint.left'] { position: absolute; left: 12px; top: 12px; bottom: 12px; z-index: 5; }
+[data-panel='blueprint.right'], [data-panel='studio.right'] { margin: 12px 12px 12px 0; }
+.view.blueprint .react-flow { left: calc((var(--dock-left-width) + 24px) * var(--ui-scale)); }
+.side-panel-shell[data-panel='studio.left'] { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: auto; z-index: 8; }
+[data-panel='studio.left'] .studio-tools { position: static; transform: none; margin: 0; width: max-content; height: auto; zoom: 1; }
+[data-panel='ley.right'], [data-panel='album.right'] { position: absolute; right: 14px; top: 14px; bottom: 14px; }
+.ley-view .ley-stage { padding-right: calc((var(--dock-right-width) + 44px) * var(--ui-scale)); }
+.al-view .al-grid { padding-right: calc((var(--dock-right-width) + 34px) * var(--ui-scale)); }
+[data-panel='stars.right'] { position: absolute; right: 32px; top: 28px; display: flex; flex-direction: column; max-height: calc((100dvh - var(--shell-header-bottom, 0px)) / var(--ui-scale) - 56px); }
+[data-panel='stars.right'] .side-panel-content { height: auto; overflow-y: auto; scrollbar-width: thin; }
+[data-panel='stars.right'] .ward-panel { height: auto; }
+.is-mobile .al-view .al-grid { padding-right: 12px; }
+.is-mobile .ley-view .ley-stage { padding-right: 8px; }
+.is-mobile .view.blueprint .react-flow { left: 0; }

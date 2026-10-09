@@ -26,4 +26,10 @@ describe('adaptive editor toolbar', () => {
     expect(r.lanes).toBe(2)
     expect(r.collapsed.size).toBe(0)
   })
+  it('adds desktop columns when a very short canvas cannot hold folded groups', () => {
+    const r = toolbarLayout(groups, 5, 180, false)
+    expect(r.lanes).toBeGreaterThan(2)
+    expect([...r.collapsed]).toEqual(['shape', 'curve', 'line'])
+    expect(toolbarLayout(groups, 5, 180, true).lanes).toBe(2)
+  })
 })

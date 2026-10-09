@@ -1,3 +1,4 @@
+import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { placeLabels } from './labels'
@@ -50,6 +51,7 @@ const clampDisk = (p: LeyVec): LeyVec => {
 }
 
 export function LeyMap() {
+  const panelStyle = usePanelLayout('ley')
   useLocale()
   const change = useGameChange()
   const fontScale = useUI(s => s.settings.fontScale)
@@ -289,7 +291,7 @@ export function LeyMap() {
   const unknown = namedAll.filter(n => !n.minor && !game.state.flags[`ley.${n.id}`]).length
 
   return (
-    <div className="ley-view">
+    <div className="ley-view" data-panel-layout="ley" style={panelStyle}>
       <div className="ley-tools panel">
         <Tip content={<TipBody title={t('ley.tool.move')} body={t('ley.tool.move.help')} />}>
           <button className={`tool ${tool === 'move' ? 'on' : ''}`} aria-label={t('ley.tool.move')} aria-pressed={tool === 'move'} onClick={() => setTool('move')}><Icon name="select" /></button>
@@ -373,7 +375,7 @@ export function LeyMap() {
         </svg>
       </div>
 
-      <MobileSheet id="ley" peek={<span className="m-peek"><span className="m-peek-title">{t('ley.title')}</span></span>}><aside className="ley-panel panel">
+      <SidePanel id="ley.right" title={t('ley.title')}><MobileSheet id="ley" peek={<span className="m-peek"><span className="m-peek-title">{t('ley.title')}</span></span>}><aside className="ley-panel panel">
         <div className="panel-title">
           <Icon name="ley" size={15} />
           <span>{t('ley.title')}</span>
@@ -487,7 +489,7 @@ export function LeyMap() {
             commit(next)
           }}>{t('ley.reset.pos')}</button>
         </div>
-      </aside></MobileSheet>
+      </aside></MobileSheet></SidePanel>
     </div>
   )
 }

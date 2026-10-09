@@ -1,3 +1,4 @@
+import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
@@ -183,6 +184,7 @@ function InsertMenu() {
 }
 
 export function Studio() {
+  const panelStyle = usePanelLayout('studio')
   useLocale()
   const solveEnabled = useStudio(s => s.solveEnabled)
   useLibrarySummaries(game, solveEnabled)
@@ -346,7 +348,7 @@ export function Studio() {
     useUI.getState().toast({ tone: n ? 'gold' : 'plain', titleKey: n ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n } })
   }
   return (
-    <div className="view studio">
+    <div className="view studio" data-panel-layout="studio" style={panelStyle}>
       <div className="studio-top">
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />
@@ -391,14 +393,14 @@ export function Studio() {
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
           <div className="studio-stage">
             <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving} />
-            <Toolbar />
+            <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar /></SidePanel>
             {st.tool !== 'rotate' && <ActionBar analysis={analysis} />}
             <ConstructionMenu />
             {st.tool !== 'rotate' && <PropsPanel />}
             <CommandBar onAction={onAction} />
           </div>
         </div>
-        {solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
+        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
           <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('studio.analysis')}</span><span className="mono dim">{t(solveEnabled ? 'studio.solve.unresolved' : 'studio.solve.off')}</span></span>}>
           <aside className="studio-analysis panel solve-paused" role="status">
             <div className="panel-title">{t('studio.solve')}</div>
@@ -406,7 +408,7 @@ export function Studio() {
             {compare && <p>{t('studio.delta')} · {t('studio.delta.pending')}</p>}
           </aside>
           </MobileSheet>
-        )}
+        )}</SidePanel>
       </div>
     </div>
   )

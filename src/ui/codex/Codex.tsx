@@ -1,3 +1,4 @@
+import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { openSheet } from '../kit/MobileSheet'
@@ -455,6 +456,7 @@ function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: string
 }
 
 export function Codex() {
+  const panelStyle = usePanelLayout('codex')
   const locale = useLocale()
   const gv = useGameChange()
   const focus = useUI(s => s.codexFocus)
@@ -500,7 +502,7 @@ export function Codex() {
   useEffect(() => setUnvisited(u => { if (!u.has(tab)) return u; const n = new Set(u); n.delete(tab); return n }), [tab])
   const side = tab === 'research' || tab === 'infinity' || tab === 'rules'
   return (
-    <div className="view codex">
+    <div className="view codex" data-panel-layout="codex" style={panelStyle}>
       <div className="cx-main">
         <div className="cx-tabs">
           {[...TABS, ...(game.state.flags['infinity.rank'] ? ['infinity' as Tab] : []), ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
@@ -522,9 +524,9 @@ export function Codex() {
         </PanCanvas>
       </div>
       {side && (
-        <MobileSheet id="codex" peek={<span className="m-peek"><span className="m-peek-title">{t('codex.detail')}</span></span>}><aside className="cx-side panel">
+        <SidePanel id="codex.right" title={t('codex.detail')}><MobileSheet id="codex" peek={<span className="m-peek"><span className="m-peek-title">{t('codex.detail')}</span></span>}><aside className="cx-side panel">
           {tab === 'research' || tab === 'infinity' ? <ResearchDetail id={picked} onRule={showRule} /> : <RuleDetail id={picked} onResearch={showResearch} />}
-        </aside></MobileSheet>
+        </aside></MobileSheet></SidePanel>
       )}
     </div>
   )

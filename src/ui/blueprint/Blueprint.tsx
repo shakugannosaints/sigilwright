@@ -1,3 +1,4 @@
+import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { noteMenuOpened } from '../kit/touch'
 import { isMobile, useDevice } from '../kit/device'
 import { MobileSheet } from '../kit/MobileSheet'
@@ -403,7 +404,7 @@ function Canvas() {
 function LibraryDock({ onPlace }: { onPlace: (id: string) => void }) {
   useLocale()
   const mobile = useDevice(d => d.mobile)
-  if (!mobile) return <Library onPlace={onPlace} />
+  if (!mobile) return <SidePanel id="blueprint.left" title={t('bp.library')}><Library onPlace={onPlace} /></SidePanel>
   return (
     <MobileSheet id="bp" tabs={[
       { id: 'library', label: t('bp.sheet.library'), content: <Library onPlace={onPlace} />, guide: 'sheet-library' },
@@ -422,8 +423,8 @@ function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px
   const lib = document.querySelector('.bp-library')?.getBoundingClientRect()
   const up = document.querySelector('.bp-upgrades')?.getBoundingClientRect()
   if (!flow) return 0.25
-  const left = lib ? Math.max(0, lib.right - flow.left) : 0
-  const right = up ? Math.max(0, flow.right - up.left) : 0
+  const left = lib?.width ? Math.max(0, lib.right - flow.left) : 0
+  const right = up?.width ? Math.max(0, flow.right - up.left) : 0
   const q = (n: number) => `${Math.round(n)}px` as const
   return { left: q(left + extra), right: q(right + extra), top: q(extra), bottom: q(extra + 24) }
 }
@@ -431,14 +432,15 @@ export const FIT_MIN_ZOOM = 0.65
 
 export function Blueprint() {
   const mobile = useDevice(d => d.mobile)
+  const panelStyle = usePanelLayout('blueprint')
   // Saves that already run a blueprint have had their first deploy.
   useEffect(() => { if (game.state.blueprint.links.length && !game.state.flags[DEPLOY_FLAG]) game.state.flags[DEPLOY_FLAG] = 1 }, [])
   return (
-    <div className="view blueprint">
+    <div className="view blueprint" data-panel-layout="blueprint" style={panelStyle}>
       <ReactFlowProvider>
         <Canvas />
       </ReactFlowProvider>
-      {!mobile && <Upgrades />}
+      {!mobile && <SidePanel id="blueprint.right" title={t('bp.sheet.upgrades')}><Upgrades /></SidePanel>}
     </div>
   )
 }

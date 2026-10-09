@@ -1127,9 +1127,11 @@ D.update({
 D.update({
  'settings.resourceOrder': '资源显示顺序',
  'settings.resourceOrder.reset': '恢复默认',
- 'settings.resourceOrder.help': '用箭头调整顺序，靠前的资源优先显示在顶部栏，其余按同一顺序收进 +N 列表。调整后自动保存，新出现的资源排在末尾。',
+ 'settings.resourceOrder.help': '在导航下方的资源栏拖动手柄调整顺序。调整后自动保存，新出现的资源排在末尾。',
  'settings.resourceOrder.up': '上移{name}',
  'settings.resourceOrder.down': '下移{name}',
 })
+# Resource bar and per-page panels
+D.update({'layout.tools': '绘图工具', 'layout.panel.expand': '展开{name}侧栏', 'layout.panel.collapse': '收起{name}侧栏', 'layout.panel.resize': '调整{name}侧栏宽度', 'layout.panel.resizeHelp': '拖动边缘调整宽度，双击恢复默认；也可用左右方向键调整，Home 恢复默认。', 'resource.bar': '资源栏', 'resource.order.drag': '拖动{name}调整顺序', 'resource.order.help': '拖动手柄调整资源顺序；也可用方向键移动，Home／End 移至首尾。自动保存。', 'resource.order.moved': '{name}已移到第{n}位', 'guide.panel.expand': '先展开{name}侧栏，继续教程操作。', 'settings.resourceOrder.help': '在导航下方的资源栏拖动手柄调整顺序。调整后自动保存，新出现的资源排在末尾。', 'guide.tip.storage': '未被使用的元素会被储存。导航下方的资源栏显示当前储量；未接入其他节点的元素输出会持续积存在这里，供之后使用。', 'guide.tip.storage.m': '未被使用的元素会被储存。顶部资源栏显示当前储量，可左右滑动查看；未接入其他节点的元素输出会持续积存在这里，供之后使用。'})
 json.dump(D, open('/home/ubuntu/sigilwright/src/i18n/zh-CN.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 print(len(D))

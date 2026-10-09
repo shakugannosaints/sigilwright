@@ -48,6 +48,13 @@ export function searchItems(items: SearchItem[], query: string): SearchItem[] {
 let lastHit: Element | undefined
 export function focusSearchElement(element: Element | null, revealSheet = true) {
   if (!element?.isConnected) return
+  const collapsed = element.closest('.side-panel-shell[data-collapsed=true]')
+  const toggle = collapsed?.querySelector<HTMLButtonElement>('.side-panel-toggle')
+  if (toggle) {
+    toggle.click()
+    requestAnimationFrame(() => focusSearchElement(element, revealSheet))
+    return
+  }
   const page = element.closest<HTMLElement>('.m-sheet-page'), sheet = page?.closest<HTMLElement>('[data-sheet]')
   if (revealSheet && page?.hidden && sheet?.dataset.sheet) {
     openSheet(sheet.dataset.sheet, page.dataset.sheetTab ?? 'main')
@@ -71,7 +78,7 @@ function pageItems(): SearchItem[] {
   const root = document.querySelector('.app-main') ?? document.querySelector('[data-page-search-root]')
   if (!root) return []
   return [...root.querySelectorAll<HTMLElement>('[data-search-title], .bp-node')].filter(el =>
-    !el.closest('[inert]') && (!el.closest('[hidden]') || el.closest('[hidden]')!.matches('.m-sheet-page')) &&
+    !el.closest('[inert]') && (!el.closest('[hidden]') || el.closest('[hidden]')!.matches('.m-sheet-page, .side-panel-content')) &&
     !!(el.dataset.searchTitle || el.querySelector('.bpn-title')?.textContent)).map((el, i) => ({
     id: `page:${el.dataset.searchId ?? i}`, label: el.dataset.searchTitle || el.querySelector('.bpn-title')!.textContent!, detail: el.dataset.searchKind,
     text: el.dataset.searchText ?? el.textContent ?? '', select: () => focusSearchElement(el),

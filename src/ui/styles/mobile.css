@@ -22,9 +22,7 @@
 
 .is-mobile .topbar { gap: 10px; padding: 0 6px 0 10px; }
 .is-mobile .tb-name { display: none; }
-.is-mobile .tb-res { justify-content: flex-start; gap: 12px; }
 .is-mobile .res-item.big .res-amt { font-size: .9375rem; }
-.is-mobile .tb-more-pop { position: fixed; top: calc(var(--topbar-h) + var(--safe-t) + 10px); left: 10px; right: 10px; max-width: none; max-height: calc(100dvh - var(--topbar-h) - 30px); overflow-y: auto; }
 .is-mobile .tb-reforge { padding: 0 8px; }
 
 .m-nav {
@@ -47,8 +45,10 @@
 .is-mobile .guide-bar { position: relative; order: 1; flex: none; left: auto; right: auto; width: auto; transform: none; max-width: none; top: auto; min-height: 36px; border-radius: 0; border-left: 0; border-right: 0; }
 .is-mobile .app-main { order: 2; }
 .is-mobile .m-nav { order: 3; }
-.is-mobile .pin-pill { left: 8px; right: 8px; transform: none; max-width: none; }
+.is-mobile .pin-pill { left: 8px; right: 8px; transform: none; max-width: none; top: calc(var(--shell-header-bottom, var(--topbar-h)) + 10px); }
 .is-mobile body.has-goal .pin-pill { top: calc(var(--guide-bar-bottom) + 8px); }
+.is-mobile .toasts { top: calc(var(--shell-header-bottom, var(--topbar-h)) + 8px); }
+.is-mobile body.has-goal .toasts { top: calc(var(--guide-bar-bottom, var(--shell-header-bottom)) + 10px); }
 .is-mobile .modal-back { align-items: end; padding: var(--safe-t) 0 0; }
 .is-mobile .modal, .is-mobile .modal.wide { width: 100%; max-width: 100%; max-height: calc(100vh - 24px - var(--safe-t)); max-height: calc(100dvh - 24px - var(--safe-t)); border-radius: 14px 14px 0 0; padding-bottom: var(--safe-b); }
 .is-mobile .modal-body { padding: 14px 14px 16px; }

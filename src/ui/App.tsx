@@ -7,6 +7,8 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { useUI } from './store'
 import { initializeSaves, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
+import { ResourceBar } from './shell/ResourceBar'
+import { useShellBounds } from './shell/useShellBounds'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
 import { WardRite } from './shell/WardRite'
@@ -105,9 +107,10 @@ export function App() {
   const mobile = useDevice(d => d.mobile)
   const modal = useUI(s => s.modal)
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
+  useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
     <div className={`app-root view-${view}`}>
-      {view !== 'title'&&!progress && <TopBar />}
+      {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
       <SaveStatusBar />
       <main className="app-main" key={`view-${gameNonce}`}>
         {progress?<div className="entry-placeholder"><span className="serif">{t('game.title')}</span><span>{t('save.entry.title')}</span></div>:<DisplayActivity active={!modal}>

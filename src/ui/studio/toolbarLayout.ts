@@ -5,7 +5,7 @@ export function toolbarLayout(groups: { id: string; count: number }[], after: nu
   const extent = (count: number, lanes: number) => padding + 18
     + (Math.ceil(2 / lanes) + Math.ceil(count / lanes) + Math.ceil(after / lanes)) * step
   let count = groups.reduce((n, g) => n + g.count, 0)
-  const lanes = extent(count, 1) <= available ? 1 : 2
+  let lanes = extent(count, 1) <= available ? 1 : 2
   const collapsed = new Set<string>()
   for (const g of [...groups].sort((a, b) => b.count - a.count)) {
     if (extent(count, lanes) <= available) break
@@ -13,5 +13,8 @@ export function toolbarLayout(groups: { id: string; count: number }[], after: nu
     collapsed.add(g.id)
     count -= g.count - 1
   }
+  // Very short desktop canvases need more columns even after every group folds.
+  // Keep every control reachable; phone rails retain their existing two-row layout.
+  while (!mobile && lanes < 5 && extent(count, lanes) > available) lanes++
   return { lanes, collapsed }
 }
