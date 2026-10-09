@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+const base = process.argv[2] ?? 'http://127.0.0.1:4208'
+const out = resolve(process.argv[3] ?? 'F:/temp/codex/performance-warning-phases-20261009')
+mkdirSync(out, { recursive: true })
+const browser = await chromium.launch({ channel: 'msedge', headless: true })
+const checks = [], errors = []
+const check = (name, ok) => { checks.push({ name, ok }); assert.ok(ok, name) }
+const setup = async page => {
+  page.on('pageerror', e => errors.push(e.message))
+  await page.goto(`${base}/tests/fixtures/performance-warning.html`)
+  await page.waitForSelector('.studio-canvas button')
+}
+const state = (page, loading) => page.evaluate(async loading => {
+  const { useUI } = await import('/src/ui/store.ts')
+  const { useStudio } = await import('/src/ui/studio/studioStore.ts')
+  useStudio.setState({ solveReady: !loading })
+  if (loading) useUI.setState(s => ({ studioNonce: s.studioNonce + 1 }))
+}, loading)
+const stall = page => page.getByRole('button', { name: '产生严重绘制帧停顿' }).click()
+try {
+  const page = await browser.newPage()
+  await setup(page)
+  await state(page, true)
+  await stall(page)
+  await page.waitForTimeout(200)
+  check('first preparation stall does not warn', await page.locator('[role=dialog]').count() === 0)
+  await state(page, false)
+  await page.waitForTimeout(2200)
+  await page.getByRole('button', { name: '模拟后台耗时' }).click()
+  await page.waitForTimeout(200)
+  check('30-second worker timing does not warn', await page.locator('[role=dialog]').count() === 0)
+  // It must still warn when an edit has a new solve pending after initial readiness.
+  await page.evaluate(async () => (await import('/src/ui/studio/studioStore.ts')).useStudio.setState({ solveReady: false }))
+  await stall(page)
+  await page.locator('[role=dialog]').waitFor()
+  check('foreground edit stall warns while next solve is pending', true)
+  check('measurement is a foreground frame interval', (await page.locator('[role=dialog]').innerText()).includes('前台帧间隔'))
+  await page.keyboard.press('Escape')
+  check('warning still requires acknowledgement', await page.locator('[role=dialog]').count() === 1)
+  await page.locator('[role=dialog] input[type=checkbox]').check()
+  await page.getByRole('button', { name: '我已了解，继续游戏' }).click()
+  await stall(page)
+  await page.waitForTimeout(100)
+  check('suppression disables future alerts', await page.locator('[role=dialog]').count() === 0)
+  await page.close()
+  const other = await browser.newPage()
+  await setup(other)
+  await other.evaluate(async () => (await import('/src/ui/store.ts')).useUI.setState({ view: 'title' }))
+  await stall(other)
+  await other.waitForTimeout(150)
+  check('title loading does not warn about drawing', await other.locator('[role=dialog]').count() === 0)
+  await other.evaluate(async () => (await import('/src/ui/store.ts')).useUI.setState({ view: 'studio' }))
+  await state(other, false)
+  await other.waitForTimeout(2200)
+  await other.getByRole('button', { name: '在设置中触发停顿' }).click()
+  await other.waitForTimeout(2000)
+  await other.keyboard.press('Escape')
+  await other.waitForTimeout(100)
+  check('settings stall does not queue a drawing warning', await other.locator('[role=dialog]').count() === 0)
+  await other.close()
+  // The real editor's delayed status remains visible with its analysis sidebar closed.
+  const editor = await browser.newPage()
+  await editor.goto(`${base}/tests/fixtures/font-size.html`)
+  await editor.waitForSelector('.cx-tabs')
+  await editor.evaluate(async () => {
+    const { useUI } = await import('/src/ui/store.ts')
+    useUI.getState().openStudio()
+  })
+  await editor.waitForSelector('.studio-canvas')
+  await editor.evaluate(async () => {
+    const { useStudio } = await import('/src/ui/studio/studioStore.ts')
+    const { useUI } = await import('/src/ui/store.ts')
+    const shapes = Array.from({ length: 2000 }, (_, i) => ({ id: `s${i+1}`, seq: i+1, prim: 'circle', p: { cx: .4 * Math.cos(i), cy: .4 * Math.sin(i), r: .5 } }))
+    useUI.getState().setSettings({ panels: { 'studio.right': { collapsed: true, width: 340 } } })
+    useStudio.getState().commit({ shapes, nextSeq: 2001 })
+  })
+  await editor.locator('.studio-work-status').waitFor()
+  await editor.waitForTimeout(1700)
+  check('slow background calculation has passive status', (await editor.locator('.studio-work-status').innerText()).includes('仍在计算'))
+  check('background status does not open a warning dialog', await editor.locator('[role=dialog]').count() === 0)
+  await editor.screenshot({ path: resolve(out, 'background-status.png') })
+  await editor.close()
+  check('no page errors', errors.length === 0)
+} finally {
+  writeFileSync(resolve(out, 'report.json'), JSON.stringify({ checks, errors }, null, 2))
+  await browser.close()
+}
+console.log(`${checks.length} checks passed`)

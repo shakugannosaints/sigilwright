@@ -1,3 +1,4 @@
+import { measureMainThread } from '../../core/performance'
 import { R } from '../../core/registry'
 import { TAU, add, angleOf, dist, dot, len, polar, scale, sub, type V2 } from '../../core/math/vec'
 import { closestOnCurve, distToCurve, intersect } from '../../core/geometry/intersect'
@@ -37,46 +38,48 @@ export interface SnapIndex {
 
 /** Build snap candidates from a document, excluding some shapes (e.g. the one being dragged). */
 export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), geometry?: { s: ShapeDef; g: ShapeGeom }[]): SnapIndex {
-  const centers: V2[] = [O]
-  const vertices: V2[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: 0, y: -1 }, { x: -1, y: 0 }]
-  const curves: Curve[] = [WARD]
-  const midpoints: V2[] = [], explicitIntersections: V2[] = []
-  const bodies: Curve[][] = [[WARD]]
-  const radii: number[] = [1]
-  const geoms = geometry ?? doc.shapes.flatMap(s => {
-    const g = R.primitives.get(s.prim)?.geom(s.p)
-    return g ? [{ s, g }] : []
-  })
-  for (const { s, g } of geoms) {
-    if (exclude.has(s.id)) continue
-    for (const sn of g.snaps) {
-      const points = sn.kind === 'center' ? centers : sn.kind === 'vertex' ? vertices : sn.kind === 'mid' ? midpoints : explicitIntersections
-      points.push(sn.p)
+  return measureMainThread('snap', () => {
+    const centers: V2[] = [O]
+    const vertices: V2[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: 0, y: -1 }, { x: -1, y: 0 }]
+    const curves: Curve[] = [WARD]
+    const midpoints: V2[] = [], explicitIntersections: V2[] = []
+    const bodies: Curve[][] = [[WARD]]
+    const radii: number[] = [1]
+    const geoms = geometry ?? doc.shapes.flatMap(s => {
+      const g = R.primitives.get(s.prim)?.geom(s.p)
+      return g ? [{ s, g }] : []
+    })
+    for (const { s, g } of geoms) {
+      if (exclude.has(s.id)) continue
+      for (const sn of g.snaps) {
+        const points = sn.kind === 'center' ? centers : sn.kind === 'vertex' ? vertices : sn.kind === 'mid' ? midpoints : explicitIntersections
+        points.push(sn.p)
+      }
+      curves.push(...g.curves)
+      bodies.push(g.curves)
+      for (const c of g.curves) if (c.t === 'circle') radii.push(c.r)
+      if (g.center && g.vertices.length > 2) radii.push(dist(g.center, g.vertices[0]))
     }
-    curves.push(...g.curves)
-    bodies.push(g.curves)
-    for (const c of g.curves) if (c.t === 'circle') radii.push(c.r)
-    if (g.center && g.vertices.length > 2) radii.push(dist(g.center, g.vertices[0]))
-  }
-  function* intersections(p?: V2, radius = Infinity): Iterable<V2> {
-    for (const q of explicitIntersections) if (!p || dist(p, q) <= radius) yield q
-    // An eligible intersection is on both nearby curves. Include the tolerance
-    // band too: approximate tangencies / segment endpoints must still acquire.
-    const near = p && Number.isFinite(radius) ? bodies.map(body => body.filter(c =>
-      distToCurve(p, c) <= radius + 1e-4 * (c.t === 'ray' ? Math.max(1, len(c.d)) : 1) + 1e-9)) : bodies
-    const occupied = near.flatMap((body, i) => body.length ? [i] : [])
-    for (let i = 0; i < occupied.length; i++) for (let j = i + 1; j < occupied.length; j++)
-      for (const a of near[occupied[i]]) for (const b of near[occupied[j]]) for (const q of intersect(a, b, 1e-4))
-        if (Math.hypot(q.x, q.y) < 1.6 && (!p || dist(p, q) <= radius)) yield q
-  }
-  radii.sort((a, b) => a - b)
-  const uniq = radii.filter((r, i) => i === 0 || r - radii[i - 1] > 1e-6)
-  return {
-    centers, vertices, midpoints, curves, radii: uniq, intersections,
-    // Compatibility for exports/tests which explicitly request every point.
-    // Interactive snapping never materialises or retains this quadratic list.
-    get points() { return [...intersections()] },
-  }
+    function* intersections(p?: V2, radius = Infinity): Iterable<V2> {
+      for (const q of explicitIntersections) if (!p || dist(p, q) <= radius) yield q
+      // An eligible intersection is on both nearby curves. Include the tolerance
+      // band too: approximate tangencies / segment endpoints must still acquire.
+      const near = p && Number.isFinite(radius) ? bodies.map(body => body.filter(c =>
+        distToCurve(p, c) <= radius + 1e-4 * (c.t === 'ray' ? Math.max(1, len(c.d)) : 1) + 1e-9)) : bodies
+      const occupied = near.flatMap((body, i) => body.length ? [i] : [])
+      for (let i = 0; i < occupied.length; i++) for (let j = i + 1; j < occupied.length; j++)
+        for (const a of near[occupied[i]]) for (const b of near[occupied[j]]) for (const q of intersect(a, b, 1e-4))
+          if (Math.hypot(q.x, q.y) < 1.6 && (!p || dist(p, q) <= radius)) yield q
+    }
+    radii.sort((a, b) => a - b)
+    const uniq = radii.filter((r, i) => i === 0 || r - radii[i - 1] > 1e-6)
+    return {
+      centers, vertices, midpoints, curves, radii: uniq, intersections,
+      // Compatibility for exports/tests which explicitly request every point.
+      // Interactive snapping never materialises or retains this quadratic list.
+      get points() { return [...intersections()] },
+    }
+  })
 }
 
 /** Sorted list of snap angles (radians, [0, 2π)) from unlocked division sets. */

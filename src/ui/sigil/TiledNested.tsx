@@ -20,6 +20,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
   const owned = useRef(new Set<Frame>())
   const [frame, setFrame] = useState<Frame>()
   const [pending, setPending] = useState(false)
+  const [failed, setFailed] = useState(false)
   const viewKey = JSON.stringify(view)
   useEffect(() => {
     try { client.current = new NestedTileClient() } catch { onError() }
@@ -29,6 +30,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
     const abort = new AbortController()
     let next: Frame | undefined, published = false
     setPending(true)
+    setFailed(false)
     const timer = window.setTimeout(() => {
       try {
         const layout = tileLayout(view), old = retained.current
@@ -57,7 +59,8 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
           ctx.drawImage(old.canvas, 0, 0)
         }
         ctx.resetTransform()
-        void client.current?.paint({ plan, view, ink, opacity: A.nestedOpacity, stroke: 1 }, (tile, bitmap) => {
+        if (!client.current) throw new Error('Drawing worker unavailable')
+        void client.current.paint({ plan, view, ink, opacity: A.nestedOpacity, stroke: 1 }, (tile, bitmap) => {
           if (abort.signal.aborted || !next) return
           const x = Math.round(tile.x * layout.ratio), y = Math.round(tile.y * layout.ratio)
           ctx.clearRect(x, y, tile.pixelsW, tile.pixelsH)
@@ -70,11 +73,11 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
           setPending(false)
         }).catch(error => {
           if (!published && next) { release(next); owned.current.delete(next) }
-          if (!abort.signal.aborted && error?.name !== 'AbortError') { console.warn('[preview] direct drawing', error); onError() }
+          if (!abort.signal.aborted && error?.name !== 'AbortError') { setPending(false); setFailed(true); console.warn('[preview] direct drawing', error); onError() }
         })
       } catch (error) {
         if (!published && next) { release(next); owned.current.delete(next) }
-        if (!abort.signal.aborted) { console.warn('[preview] canvas drawing', error); onError() }
+        if (!abort.signal.aborted) { setPending(false); setFailed(true); console.warn('[preview] canvas drawing', error); onError() }
       }
     }, 60)
     return () => {
@@ -91,7 +94,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
     }
     retained.current = frame
   }, [frame, pending])
-  if (!frame) return <g data-nested-renderer={renderer} data-state="pending" />
+  if (!frame) return <g data-nested-renderer={renderer} data-state={failed ? 'error' : 'pending'} />
   const v = frame.view
   return <g data-nested-renderer={renderer} data-state={pending ? 'refining' : 'ready'}
     data-paint-ms={frame.stats.ms.toFixed(2)} data-paint-paths={frame.stats.paths} data-pixels={frame.stats.pixels}

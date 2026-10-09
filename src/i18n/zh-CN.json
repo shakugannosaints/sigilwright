@@ -1170,9 +1170,9 @@
  "settings.promptKindChange": "法阵类型变更时提醒",
  "settings.performanceWarnings": "性能边界提醒",
  "performance.warning.title": "正在逼近性能边界",
- "performance.warning.body": "游戏已检测到明显卡顿，当前图形的渲染或解算可能正在逼近这台设备的性能边界。继续增加图形数量、交点或子阵层级，可能造成浏览器长时间无响应、标签页崩溃，甚至因存档过于复杂而无法再次进入游戏。",
+ "performance.warning.body": "绘图操作期间检测到明显的前台卡顿。首次加载和后台计算耗时不用于此判定；当前图形的复杂度可能已影响这台设备的操作流畅度。",
  "performance.warning.measurement": "本次检测：{source}耗时约 {ms} 毫秒。",
- "performance.warning.advice": "建议先导出存档备份，减少复杂图形或暂缓继续扩展。确认后仍可继续操作。",
+ "performance.warning.advice": "建议先导出存档备份。如果绘图、拖动或缩放持续卡顿，可减少复杂图形、交点或子阵层级。确认后仍可继续操作。",
  "performance.warning.suppress": "不再提示（可在设置中重新开启）",
  "performance.warning.confirm": "我已了解，继续游戏",
  "performance.source.solve": "图形解算",
@@ -3367,4 +3367,7 @@
  "resource.order.help": "拖动手柄调整资源顺序；也可用方向键移动，Home／End 移至首尾。自动保存。",
  "resource.order.moved": "{name}已移到第{n}位",
  "guide.panel.expand": "先展开{name}侧栏，继续教程操作。"
+,
+ "studio.work.preparing": "正在准备阵图…",
+ "studio.work.slow": "后台解算较慢，仍在计算，可继续操作。"
 }

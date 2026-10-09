@@ -93,6 +93,19 @@ function guideRunning(): boolean {
   return useUI.getState().settings.guide && R.guide.all().some(s => !game.state.guide.done.includes(s.id))
 }
 
+/** Waiting is normal; this status never blocks input or changes solve state. */
+function BackgroundWorkStatus({ pending }: { pending: boolean }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    setSlow(false)
+    if (!pending) return
+    const timer = window.setTimeout(() => setSlow(true), 1500)
+    return () => window.clearTimeout(timer)
+  }, [pending])
+  if (!pending) return null
+  return <div className="studio-work-status" role="status">{t(slow ? 'studio.work.slow' : 'studio.work.preparing')}</div>
+}
+
 export function deleteStudioDesign(id: string): void {
   const d = game.state.designs[id]
   if (!d) return
@@ -393,6 +406,7 @@ export function Studio() {
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
           <div className="studio-stage">
             <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving} />
+            <BackgroundWorkStatus key={nonce} pending={solving && (pending || economic.pending) && !economic.error} />
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar /></SidePanel>
             {st.tool !== 'rotate' && <ActionBar analysis={analysis} />}
             <ConstructionMenu />

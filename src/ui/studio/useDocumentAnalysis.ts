@@ -4,7 +4,7 @@ import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { sameDoc } from '../../core/sigil/ops'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { unpackPreview, type PreviewReply } from './preview'
-import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
+import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../../core/performance'
 
 /** Read-only geometry for baseline comparisons and hovered candidates; never replace the editor draft. */
 export function useDocumentAnalysis(g: Game, doc?: SigilDoc, id?: string, enabled = true): SigilAnalysis | undefined {
@@ -27,7 +27,7 @@ export function useDocumentAnalysis(g: Game, doc?: SigilDoc, id?: string, enable
       try {
         worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'analysis' })
         worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
-          if (data.type === 'performance') reportPerformance('solve', data.ms)
+          if (data.type === 'performance') reportBackgroundPerformance('solve', data.ms)
           else if (data.type === 'analysis') complete(unpackPreview(data))
         }
         timer = setTimeout(() => worker?.terminate(), ANALYSIS_IDLE_TIMEOUT)

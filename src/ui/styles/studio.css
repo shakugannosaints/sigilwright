@@ -360,3 +360,6 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .an-delta-change:hover, .an-delta-change:focus-visible, .an-delta-change[aria-pressed="true"] { border-color: var(--gold); background: rgba(212,175,105,.08); }
 .an-delta-change .mono { margin-left: auto; overflow-wrap: anywhere; }
 .an-delta-change[data-kind="added"] { color: var(--gold); } .an-delta-change[data-kind="lost"] { color: var(--warn); }
+
+/* Nonblocking preparation status, also visible with the analysis panel closed. */
+.studio-work-status { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 8; max-width: 65%; padding: 6px 10px; border-radius: var(--r-2); background: var(--bg-1); color: var(--text-2); font-size: var(--fs-func); pointer-events: none; }

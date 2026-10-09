@@ -1,5 +1,5 @@
 import type { PaintPlan, PaintRequest, PaintTile, TileRequest, TileResponse, PaintStats } from './tile-plan'
-import { reportPerformance } from '../../core/performance'
+import { reportBackgroundPerformance } from '../../core/performance'
 
 export interface PaintedTile { tile: PaintTile; blob: Blob }
 /** A client owns one Worker. New requests replace both active and queued work. */
@@ -41,7 +41,7 @@ export class NestedTileClient {
           } else if (consume) { cleanup(); reject(new Error('Unexpected drawing PNG')) }
           else tiles.push({ tile: data.tile, blob: data.blob })
         }
-        else if (data.kind === 'done') { reportPerformance('render', data.stats.ms); cleanup(); resolve({ tiles, stats: data.stats }) }
+        else if (data.kind === 'done') { reportBackgroundPerformance('render', data.stats.ms); cleanup(); resolve({ tiles, stats: data.stats }) }
         else { this.uploadedPlan = undefined; cleanup(); reject(new Error(data.message)) }
       }
       this.worker.onerror = e => {

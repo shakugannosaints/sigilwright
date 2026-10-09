@@ -7,7 +7,7 @@ import { packPreview, pointTransfers, requiresBackgroundPreview, unpackPreview, 
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { canCachePackedPreview, previewHintsKey, previewKey, previewsFor, rememberSavedPreview, savedPreview, samePreviewGeometry } from './previewCache'
-import { reportPerformance } from '../../core/performance'
+import { reportBackgroundPerformance } from '../../core/performance'
 import { draftPreviewSignal } from './draftPreviewSignal'
 import { geometryDoc, sameDoc } from '../../core/sigil/ops'
 
@@ -82,7 +82,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
       const worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'analysis' })
       state.worker = worker
       worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
-        if (data.type === 'performance') { reportPerformance('solve', data.ms); return }
+        if (data.type === 'performance') { reportBackgroundPerformance('solve', data.ms); return }
         if (data.type === 'error') { console.warn('[preview]', data.message); fallback(); return }
         if (data.type === 'hints') {
           if (data.id === state.seq) {

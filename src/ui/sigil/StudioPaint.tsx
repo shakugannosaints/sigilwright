@@ -1,3 +1,4 @@
+import { measureMainThread } from '../../core/performance'
 import { t, useLocale } from '../../i18n'
 import { useCallback, useMemo, useState } from 'react'
 import { TiledNested } from './TiledNested'
@@ -21,26 +22,30 @@ export function paintJunctions(points: SigilAnalysis['features']['points']): Pai
 }
 /** Editor documents preserve unchanged shape objects through shareDoc. */
 export function studioGeometries(shapes: ShapeDef[], cache: WeakMap<ShapeDef, ShapeGeom>) {
-  return shapes.flatMap(s => {
-    let g = cache.get(s)
-    if (!g) { g = R.primitives.get(s.prim)?.geom(s.p); if (g) cache.set(s, g) }
-    return g ? [{ s, g }] : []
+  return measureMainThread('geometry', () => {
+    return shapes.flatMap(s => {
+      let g = cache.get(s)
+      if (!g) { g = R.primitives.get(s.prim)?.geom(s.p); if (g) cache.set(s, g) }
+      return g ? [{ s, g }] : []
+    })
   })
 }
 
 export function studioPaintPlan(geoms: {s: ShapeDef; g: ShapeGeom}[], analysis: SigilAnalysis, fade: RayFade, colors: Record<string,string>, emphasis = new Set<string>(), dim = false, selected = new Set<string>(), direct = new Set<string>(), unscored = false): PaintPlan {
-  const active = new Set(analysis.features.shapes.filter(s=>s.active).map(s=>s.id))
-  const paths: PaintPath[] = []
-  for(const c of analysis.cores) if(c.core.kind==='polygon') paths.push({d:polyPath(c.core.vertices),fade:null,fill:colors[c.core.element],opacity:dim&&!c.core.shapeIds.some(id=>emphasis.has(id))?.02:.07})
-  let extent=1
-  for(const {s,g} of geoms) {
-    let d=cachedPaths.get(g); if(!d) { d=curvesPath(g.curves); cachedPaths.set(g,d) }
-    const f=rayFadeRange(g.curves,fade)
-    extent=Math.max(extent,g.extent,f?.to??0)
-    const sel=selected.has(s.id),hi=emphasis.has(s.id)
-    paths.push({d,fade:f,ink:sel?colors.ley:s.guide?colors.ley:colors.gold,opacity:direct.has(s.id)?0:s.guide?A.guideOpacity:sel?1:!unscored&&!active.has(s.id)?A.inactiveOpacity:hi?1:dim?.28:A.activeOpacity,width:hi||sel?A.selectedStroke:A.studioStroke,dash:s.guide?[3,5]:unscored||active.has(s.id)?undefined:[2,4]})
-  }
-  return {roots:[{id:'studio',ref:'studio',c:{x:0,y:0},r:1,rot:0}],definitions:[{key:'studio',depth:0,paths,extent,children:[]}],junctions:paintJunctions(analysis.features.points)}
+  return measureMainThread('paint', () => {
+    const active = new Set(analysis.features.shapes.filter(s=>s.active).map(s=>s.id))
+    const paths: PaintPath[] = []
+    for(const c of analysis.cores) if(c.core.kind==='polygon') paths.push({d:polyPath(c.core.vertices),fade:null,fill:colors[c.core.element],opacity:dim&&!c.core.shapeIds.some(id=>emphasis.has(id))?.02:.07})
+    let extent=1
+    for(const {s,g} of geoms) {
+      let d=cachedPaths.get(g); if(!d) { d=curvesPath(g.curves); cachedPaths.set(g,d) }
+      const f=rayFadeRange(g.curves,fade)
+      extent=Math.max(extent,g.extent,f?.to??0)
+      const sel=selected.has(s.id),hi=emphasis.has(s.id)
+      paths.push({d,fade:f,ink:sel?colors.ley:s.guide?colors.ley:colors.gold,opacity:direct.has(s.id)?0:s.guide?A.guideOpacity:sel?1:!unscored&&!active.has(s.id)?A.inactiveOpacity:hi?1:dim?.28:A.activeOpacity,width:hi||sel?A.selectedStroke:A.studioStroke,dash:s.guide?[3,5]:unscored||active.has(s.id)?undefined:[2,4]})
+    }
+    return {roots:[{id:'studio',ref:'studio',c:{x:0,y:0},r:1,rot:0}],definitions:[{key:'studio',depth:0,paths,extent,children:[]}],junctions:paintJunctions(analysis.features.points)}
+  })
 }
 
 /** The painter owns no Game state and never blocks production or input on a frame. */

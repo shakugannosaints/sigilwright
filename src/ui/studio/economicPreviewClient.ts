@@ -1,6 +1,6 @@
 import type { Game } from '../../core/economy/game'
 import type { SigilDoc } from '../../core/sigil/types'
-import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
+import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../../core/performance'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { economicDetail, economicVersion, type EconomicDetail } from '../sigil/economicPreview'
 import type { EconomicPreviewReply, EconomicPreviewRequest } from './economicPreviewEngine'
@@ -86,7 +86,7 @@ export class EconomicPreviewClient {
       this.worker.onmessage = ({ data }: MessageEvent<EconomicPreviewReply>) => {
         if (data.seq !== seq || this.job?.seq !== seq) return
         if (typeof data.performanceMs === 'number') {
-          reportPerformance('solve', data.performanceMs)
+          reportBackgroundPerformance('solve', data.performanceMs)
           clearTimeout(this.watchdog); this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         }
         else if (data.error) fail()

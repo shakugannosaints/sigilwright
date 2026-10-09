@@ -1,3 +1,4 @@
+import { measureMainThread } from '../../core/performance'
 import '../../content'
 import { Game } from '../../core/economy/game'
 import { deserialize } from '../../core/save/save'
@@ -87,21 +88,23 @@ export function pointTransfers(points: PackedPoints): Transferable[] {
 }
 
 export function unpackPreview(reply: PreviewResult): SigilAnalysis {
-  const { xy, offsets, ids, names, geometryOffsets, geometryIds } = reply.points
-  const points = Array.from({ length: offsets.length - 1 }, (_, i) => ({
-    p: { x: xy[2 * i], y: xy[2 * i + 1] }, ids: Array.from(ids.subarray(offsets[i], offsets[i + 1]), n => names[n]),
-  }))
-  const features = { ...reply.analysis.features, points }
-  if (geometryOffsets && geometryIds) {
-    for (const [i, p] of (points as SigilAnalysis['features']['points']).entries())
-      p.geometryIds = Array.from(geometryIds.subarray(geometryOffsets[i], geometryOffsets[i + 1]), n => names[n])
-  } else {
-    // Compatibility for previously packed replies. New workers transfer their
-    // settled membership; the receiving UI does no boundary analysis.
-    const index = boundaryIndex(features)
-    for (const p of points as SigilAnalysis['features']['points']) p.geometryIds = boundaryMembership(index, p, features.tol)
-  }
-  return { ...reply.analysis, features }
+  return measureMainThread('result', () => {
+    const { xy, offsets, ids, names, geometryOffsets, geometryIds } = reply.points
+    const points = Array.from({ length: offsets.length - 1 }, (_, i) => ({
+      p: { x: xy[2 * i], y: xy[2 * i + 1] }, ids: Array.from(ids.subarray(offsets[i], offsets[i + 1]), n => names[n]),
+    }))
+    const features = { ...reply.analysis.features, points }
+    if (geometryOffsets && geometryIds) {
+      for (const [i, p] of (points as SigilAnalysis['features']['points']).entries())
+        p.geometryIds = Array.from(geometryIds.subarray(geometryOffsets[i], geometryOffsets[i + 1]), n => names[n])
+    } else {
+      // Compatibility for previously packed replies. New workers transfer their
+      // settled membership; the receiving UI does no boundary analysis.
+      const index = boundaryIndex(features)
+      for (const p of points as SigilAnalysis['features']['points']) p.geometryIds = boundaryMembership(index, p, features.tol)
+    }
+    return { ...reply.analysis, features }
+  })
 }
 
 /** Reuse a context snapshot across editor changes; this Game has no tick or save writes. */

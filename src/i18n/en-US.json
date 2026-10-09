@@ -114,9 +114,9 @@
  "settings.promptKindChange": "Confirm sigil type changes",
  "settings.performanceWarnings": "Performance warnings",
  "performance.warning.title": "Approaching this device’s limits",
- "performance.warning.body": "Significant stuttering has been detected. Rendering or solving this design may be approaching your device’s limits. Adding shapes, intersections or nested sub-sigils may cause lengthy browser freezes, a crashed tab, or a save too complex to reopen.",
+ "performance.warning.body": "Significant foreground stalls were detected during drawing interactions. Initial loading and background calculation time are excluded from this check. The sigil may be too complex for smooth interaction on this device.",
  "performance.warning.measurement": "Detected: {source} took about {ms} ms.",
- "performance.warning.advice": "Export a backup, simplify complex geometry or pause further expansion. You can continue after acknowledging this message.",
+ "performance.warning.advice": "Export a save backup first. If drawing, dragging or zooming remains slow, consider reducing shapes, intersections or sub-sigil depth. You can continue after confirming.",
  "performance.warning.suppress": "Do not show again (can be enabled in Settings)",
  "performance.warning.confirm": "Understood — continue",
  "performance.source.solve": "Geometry solving",
@@ -3367,4 +3367,7 @@
  "resource.order.help": "Drag the handle to reorder resources. Arrow keys move; Home/End moves to either end. Saves automatically.",
  "resource.order.moved": "{name} moved to position {n}",
  "guide.panel.expand": "Expand the {name} panel to continue this step."
+,
+ "studio.work.preparing": "Preparing sigil…",
+ "studio.work.slow": "Background calculation is taking longer. It is still running; you can keep working."
 }

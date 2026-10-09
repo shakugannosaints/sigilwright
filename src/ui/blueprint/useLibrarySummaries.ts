@@ -3,7 +3,7 @@ import type { Game } from '../../core/economy/game'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { computeSummary, summariesFor, type SummaryResult } from './librarySummaries'
 import { economicContext } from '../sigil/economicPreview'
-import { ANALYSIS_IDLE_TIMEOUT, reportPerformance } from '../../core/performance'
+import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../../core/performance'
 
 /** Requests depend on drawing semantics, never ordinary income / purchase notifications. */
 export function useLibrarySummaries(g: Game, enabled = true) {
@@ -58,7 +58,7 @@ export function useLibrarySummaries(g: Game, enabled = true) {
           if (work.worker !== worker || !work.busy || event.data.seq !== seq || seq !== work.seq) return
           clearTimeout(work.timer)
           if (typeof event.data.performanceMs === 'number') {
-            reportPerformance('solve', event.data.performanceMs)
+            reportBackgroundPerformance('solve', event.data.performanceMs)
             work.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
           } else if (event.data.error) fail()
           else {
