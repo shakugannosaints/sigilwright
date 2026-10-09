@@ -10,8 +10,6 @@
 .cx-projects .stage-projects { margin: 6px 12px; padding: 6px 12px; }
 .cx-projects .stage-projects summary { font-size: .875rem; }
 @media (max-width: 600px) { .cx-project-caption { display: none; } }
-.cx-chapter-label { position: absolute; left: 0; font-size: .75rem; line-height: 1.5; color: var(--text-2); }
-.cx-chapter-label span { color: var(--gold-a4); }
 .cx-side { flex: none; width: 320px; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
 
 .cx-tree { position: relative; }

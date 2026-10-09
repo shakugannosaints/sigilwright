@@ -75,11 +75,10 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
   useLocale()
   const fontScale = useUI(s => s.settings.fontScale)
   const CW = 188 * fontScale, CH = 86 * fontScale
-  const tier = Math.max(game.state.ward, R.research.get(picked ?? '')?.tier ?? 1)
-  const all = R.research.all().filter(r => r.branch === branch && !r.disabled && !r.retired && (r.tier ?? 1) <= tier && (!r.visibleAfter || game.researchVisible(r.id)))
+  const all = R.research.all().filter(r => r.branch === branch && !r.disabled && !r.retired && (!r.visibleAfter || game.researchVisible(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
-  const layoutKey = JSON.stringify(all.map(r => [r.id, r.tier, r.col, r.row, r.requires]))
-  const { width, height, positions, links, groups } = useMemo(() => researchLayout(all, { w: CW, h: CH, scale: fontScale }), [branch, layoutKey, fontScale])
+  const layoutKey = JSON.stringify(all.map(r => [r.id, r.col, r.row, r.requires]))
+  const { width, height, positions, links } = useMemo(() => researchLayout(all, { w: CW, h: CH, scale: fontScale }), [branch, layoutKey, fontScale])
   if (!all.length) return null
   return (
     <section className="cx-branch" data-branch={branch}>
@@ -91,9 +90,6 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
         <svg className="cx-links" width={width} height={height}>
           {links.map(link => <path key={link.key} d={link.d} className={game.hasResearch(link.prerequisite) ? 'on' : ''} />)}
         </svg>
-        {groups.map(group => <div key={`${group.tier}:${group.engineering}`} className="cx-chapter-label" style={{ top: group.y }}>
-          {t('codex.chapter', { n: group.tier })}{group.engineering && <span> · {t('codex.research.engineering')}</span>}
-        </div>)}
         {all.map(r => {
           const p = positions.get(r.id)!
           const L = game.researchLevel(r.id)

@@ -23,7 +23,7 @@ describe('research tree layout', () => {
     }
   })
 
-  it('compacts sparse chapter grids without changing content coordinates or dependencies', () => {
+  it('closes empty lanes while preserving the original row and column order across tiers and research types', () => {
     const nodes = [
       { id: 'feature', col: 4, row: 3, tier: 1, requires: [] },
       { id: 'r.course.1.1', col: 8, row: 6, tier: 1, requires: ['feature'] },
@@ -33,15 +33,14 @@ describe('research tree layout', () => {
     const before = JSON.stringify(nodes)
     const layout = researchLayout(nodes, { w: 188, h: 86, scale: 1 })
     expect(JSON.stringify(nodes)).toBe(before)
-    expect(layout.positions.get('feature')).toEqual({ x: 0, y: 30 })
-    expect(layout.groups.map(({ tier, engineering }) => ({ tier, engineering }))).toEqual([
-      { tier: 1, engineering: false }, { tier: 1, engineering: true }, { tier: 2, engineering: false },
-    ])
-    expect(layout.positions.get('future')!.x).toBe(0)
+    expect(layout.positions.get('feature')).toEqual({ x: 0, y: 0 })
+    expect(layout.positions.get('future')).toEqual({ x: 472, y: 108 })
     const a = layout.positions.get('r.course.1.1')!, b = layout.positions.get('r.course.1.2')!
     expect(b.y - a.y).toBe(108)
-    const link = layout.links.find(l => l.key === 'r.course.1.1-r.course.1.2')!
-    expect(link.d).toBe(`M94,${a.y + 86} C94,${(a.y + 86 + b.y) / 2} 94,${(a.y + 86 + b.y) / 2} 94,${b.y}`)
+    expect(a.x).toBeGreaterThan(layout.positions.get('feature')!.x)
+    expect(a.y).toBeGreaterThan(layout.positions.get('future')!.y)
+    const retiered = nodes.map(r => ({ ...r, tier: 6 }))
+    expect(researchLayout(retiered, { w: 188, h: 86, scale: 1 }).positions).toEqual(layout.positions)
   })
 
   it.each([1, 1.5])('keeps all registered cards separate and within their branches at font scale %s', scale => {
@@ -59,7 +58,11 @@ describe('research tree layout', () => {
         expect(p.y).toBeGreaterThanOrEqual(0)
         expect(p.x + w).toBeLessThanOrEqual(layout.width)
         expect(p.y + h).toBeLessThanOrEqual(layout.height)
-        for (const [other, q] of points.slice(i + 1)) expect(p.x + w <= q.x || q.x + w <= p.x || p.y + h <= q.y || q.y + h <= p.y, `${id} overlaps ${other}`).toBe(true)
+        for (const [other, q] of points.slice(i + 1)) {
+          expect(p.x + w <= q.x || q.x + w <= p.x || p.y + h <= q.y || q.y + h <= p.y, `${id} overlaps ${other}`).toBe(true)
+          expect(Math.sign(p.x - q.x), `${id} and ${other} changed column order`).toBe(Math.sign(R.research.must(id).col - R.research.must(other).col))
+          expect(Math.sign(p.y - q.y), `${id} and ${other} changed row order`).toBe(Math.sign(R.research.must(id).row - R.research.must(other).row))
+        }
       }
     }
   })

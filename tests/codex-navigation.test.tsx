@@ -20,8 +20,9 @@ it('shows the first research at the start of the connected tree, even before it 
   const html = tree()
   expect(html).toContain('data-guide="res-r.square"')
   expect(html).toContain('cx-links')
-  expect(html).toMatch(/data-guide="res-r.square"[^>]*left:0;top:30px/)
+  expect(html).toMatch(/data-guide="res-r.square"[^>]*left:0;top:0/)
   expect(html).toContain('data-guide="res-r.hex"')
+  expect(html).not.toContain('cx-chapter-label')
 })
 
 it('highlights available research while retaining prerequisites and selected completed research', () => {
@@ -30,21 +31,27 @@ it('highlights available research while retaining prerequisites and selected com
   game.state.research.push('r.square')
   game.invalidate()
   expect(tree(undefined, true)).toMatch(/data-guide="res-r.square"[^>]*class="[^"]*muted/)
-  expect(tree('r.square', true)).toMatch(/data-guide="res-r.square"[^>]*class="cx-node done[^"\n]*picked  /)
+  const selected = tree('r.square', true).match(/data-guide="res-r.square"[^>]*>/)![0]
+  expect(selected).toContain('picked')
+  expect(selected).not.toContain('muted')
   expect(tree(undefined, true)).toContain('data-guide="res-r.hex"')
 })
 
-it('shows unlocked chapters together and includes an explicitly selected future chapter', () => {
+it('keeps future placeholders in the original tree and preserves positions as chapters unlock', () => {
   game.state = new Game().state
   game.state.flags.altar = 1
   game.invalidate()
-  expect(tree()).toContain('data-guide="res-r.splitter"')
-  expect(tree()).not.toContain('data-guide="res-r.sub"')
-  expect(tree('r.sub')).toContain('data-guide="res-r.sub"')
+  const before = tree()
+  expect(before).toContain('data-guide="res-r.splitter"')
+  expect(before).toMatch(/data-guide="res-r.sub"[^>]*class="cx-node veiled/)
+  const position = (html: string) => html.match(/data-guide="res-r.sub"[^>]*style="([^"]+)"/)![1]
+  expect(position(tree('r.sub'))).toBe(position(before))
   game.state.ward = 3
   game.invalidate()
-  expect(tree()).toContain('data-guide="res-r.sub"')
-  expect(tree()).toContain('data-guide="res-r.square"')
+  const after = tree()
+  expect(after).not.toMatch(/data-guide="res-r.sub"[^>]*class="cx-node veiled/)
+  expect(position(after)).toBe(position(before))
+  expect(after).toContain('data-guide="res-r.square"')
 })
 
 it('moves all live calculation topics to their own searchable page', () => {
