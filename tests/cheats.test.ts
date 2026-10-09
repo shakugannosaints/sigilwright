@@ -8,6 +8,7 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { runCommand, suggest } from '../src/core/commands/parse'
 import { executeTestCode } from '../src/content/testing/cheats'
 import * as albumPresets from '../src/content/testing/albumPresets'
+import * as productionPresets from '../src/content/testing/productionPresets'
 import { albumMethodShare, albumSignature, albumThreshold, endingReached, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 import { BAL } from '../src/content/economy/balance'
 
@@ -67,10 +68,19 @@ describe('hidden console test inputs', () => {
     expect(g.state.named).toEqual({})
     expect(JSON.stringify(g.state.blueprint)).toBe(blueprint)
     expect(Object.values(g.state.res).every(v => v.eq(0))).toBe(true)
+    expect(g.state.designOrder).toEqual([])
   })
   it('keeps the live save intact if preset validation fails', () => {
     const g = new Game(), before = serialize(g.state)
     const preset = vi.spyOn(albumPresets, 'fillTestAlbum').mockImplementationOnce(() => { throw new Error('invalid preset') })
+    try {
+      expect(run(g, 'whosyourdaddy').ok).toBe(false)
+      expect(serialize(g.state)).toBe(before)
+    } finally { preset.mockRestore() }
+  })
+  it('keeps the live save intact if production preset installation fails', () => {
+    const g = new Game(), before = serialize(g.state)
+    const preset = vi.spyOn(productionPresets, 'fillGraduationProduction').mockImplementationOnce(() => { throw new Error('invalid production') })
     try {
       expect(run(g, 'whosyourdaddy').ok).toBe(false)
       expect(serialize(g.state)).toBe(before)

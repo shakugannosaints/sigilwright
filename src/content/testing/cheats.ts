@@ -3,6 +3,7 @@ import { R } from '../../core/registry'
 import { deserialize, serialize } from '../../core/save/save'
 import { BAL } from '../economy/balance'
 import { fillTestAlbum } from './albumPresets'
+import { fillGraduationProduction } from './productionPresets'
 
 function discoverAll(g: Game): void {
   for (const r of R.rules.all()) if (r.discovery === 'explore') g.state.rules[r.id] = 'mastered'
@@ -51,6 +52,7 @@ function unlockAll(g: Game): void {
   for (const r of R.rules.all()) if (!r.research || R.research.get(r.research)?.branch !== 'infinity' || g.state.flags['infinity.rank']) g.state.rules[r.id] = 'mastered'
   g.invalidate()
   fillTestAlbum(g)
+  fillGraduationProduction(g)
 }
 
 /** Exact standalone inputs only. No registration, completion, help text or public announcement. */
