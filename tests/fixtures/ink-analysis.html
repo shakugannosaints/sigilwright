@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>墨水分析验收</title></head>
+<body><div id="fixture-controls"></div><div id="root"></div><script>
+const inkAnalysisStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => inkAnalysisStorage.get(key) ?? null,
+  setItem: (key, value) => inkAnalysisStorage.set(key, String(value)),
+  removeItem: key => inkAnalysisStorage.delete(key),
+} });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
+</script><script type="module" src="./ink-analysis.tsx"></script></body></html>

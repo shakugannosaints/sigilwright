@@ -1,4 +1,4 @@
-import type { SigilDoc } from '../sigil/types'
+import type { ElementId, SigilDoc } from '../sigil/types'
 
 export const INK_IDS = ['fire', 'earth', 'water', 'wind', 'steam', 'magma', 'thunder', 'dust'] as const
 export type InkId = typeof INK_IDS[number]
@@ -7,6 +7,11 @@ export type InkAmounts = Partial<Record<InkId, number>>
  * never historical spending; geometry transformations conserve that amount. */
 export interface InkBand { from: number; to: number; amounts: InkAmounts }
 export interface InkContext { coverage: number; power: number; similar: boolean; opposite: boolean }
+/** The multiplier actually used by production, reported per core and channel. */
+export interface CoreInkBonus {
+  coreId: string; index: number; element: ElementId; shapeIds: string[]
+  kind: 'color' | 'similar' | 'opposite'; multiplier: number
+}
 export interface InkWorld {
   version: 1
   enteredAt: number

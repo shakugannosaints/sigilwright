@@ -217,7 +217,8 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .an-sub-heading { padding: 8px; font-size: .75rem; color: var(--gold); overflow-wrap: anywhere; }
 .an-sub-reference { display: block; padding: 6px 8px; width: 100%; text-align: left; color: var(--text-2); font-size: var(--fs-func); line-height: 1.6; }
 .an-sub-reference:hover, .an-sub-reference:focus-visible { background: var(--gold-a1); color: var(--text-1); }
-.an-overlap-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.an-overlap-row, .an-ink-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.an-ink-core { display: grid; gap: 2px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .an-sub-branch { margin: 6px 0 0 6px; padding-left: 6px; border-left: 1px solid var(--line-soft); }
 .an-sub-branch > summary { padding: 7px 4px; color: var(--gold); cursor: pointer; font-size: var(--fs-func); overflow-wrap: anywhere; }
 .an-sub-branch > summary .dim { margin-left: 6px; }

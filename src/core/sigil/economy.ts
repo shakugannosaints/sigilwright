@@ -7,6 +7,7 @@ import { inspectSubarray, type SubInspection } from './sub-inspection'
 import { coreOverlap, OVERLAP_FREE, OVERLAP_RETAIN, type CoreOverlap } from './overlap'
 import { ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc, type SubInfo } from './types'
 import { coreInkMultiplier, pigmentSamples, subInkMultiplier } from '../ink/pigment'
+import type { CoreInkBonus } from '../ink/types'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
@@ -22,6 +23,7 @@ interface Body {
   doc: SigilDoc
   analysis: SigilAnalysis; economy: SigilEconomy; identity: string; step: ReferenceStep
   overlap: CoreOverlap
+  ink?: CoreInkBonus[]
   children: Map<number, Body | undefined>; transfers: Map<string, Map<ElementId, Decimal>>; structure: boolean
 }
 const empty = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)])) as SigilEconomy['output']
@@ -59,8 +61,9 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   const settle = (capacity: number) => {
     const output = empty(), imported = empty(), values = new Map<string, number>()
     const transfers = new Map<string, Map<ElementId, Decimal>>()
+    const ink: CoreInkBonus[] = []
     const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
-    for (const c of a.cores) {
+    for (const [index, c] of a.cores.entries()) {
       if (c.core.kind === 'sub' && context.localSubLoad) {
         const info = child(c.core.sub!.did)
         if (!info) continue
@@ -71,6 +74,8 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
         const factor = c.core.circumR ** 2 * context.tune('core.sub.eff', 1) * structure * (field ? global : 1) * eta * relation
         const scale = info.economy.total.gt(0) ? transferSub(info.economy.total, transfer).div(info.economy.total) : new Decimal(0)
         const value = info.economy.output[c.core.element].mul(scale).mul(factor).mul(taxes.get(c.core.id) ?? 1)
+        if (relation > 1 && value.gt(0)) ink.push({ coreId: c.core.id, index: index + 1, element: c.core.element,
+          shapeIds: c.core.shapeIds, kind: phase ? 'opposite' : 'similar', multiplier: relation })
         imported[c.core.element] = imported[c.core.element].add(value)
         const id = c.core.shapeIds[0], channels = transfers.get(id) ?? new Map<ElementId, Decimal>()
         channels.set(c.core.element, (channels.get(c.core.element) ?? new Decimal(0)).add(value)); transfers.set(id, channels)
@@ -79,6 +84,8 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
         // licence is mastered while its economic research is unavailable.
         const color = context.ink && c.core.kind !== 'sub' ? coreInkMultiplier(samples, c.core, context.ink.power) : 1
         const value = new Decimal(c.value * (c.core.kind === 'sub' ? 1 : global) * eta * color).mul(taxes.get(c.core.id) ?? 1)
+        if (color > 1 && value.gt(0)) ink.push({ coreId: c.core.id, index: index + 1, element: c.core.element,
+          shapeIds: c.core.shapeIds, kind: 'color', multiplier: color })
         values.set(c.core.id, value.toNumber())
         output[c.core.element] = output[c.core.element].add(value)
       }
@@ -90,7 +97,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
       for (const hit of rule.derive?.(a.features, context, values) ?? [])
         for (const [e, value] of Object.entries(hit.produce ?? {})) output[e as ElementId] = output[e as ElementId].add(value ?? 0)
     }
-    return { output, imported, transfers }
+    return { output, imported, transfers, ink }
   }
   const raw = settle(context.capacity), delivered = a.ins ? settle(a.capacity) : raw
   const output = { ...delivered.output }, imported = { ...delivered.imported }
@@ -107,7 +114,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
   const economy: SigilEconomy = { output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
     geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
-  return { economy, overlap, transfers: delivered.transfers }
+  return { economy, overlap, transfers: delivered.transfers, ...(delivered.ink.length ? { ink: delivered.ink } : {}) }
 }
 
 /** A bounded reference program. Each path spends its own edge budget; memoized

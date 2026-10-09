@@ -14,6 +14,7 @@ import { deserialize, exportDesign, exportSave, importDesign, importSave, serial
 import { buildDesignPackage, exportDesignPackage, importDesignPackage } from '../src/core/save/designPackage'
 import { SavePartsBuilder, joinSave } from '../src/core/save/parts'
 import { executeTestCode } from '../src/content/testing/cheats'
+import { EconomicPreviewEngine } from '../src/ui/studio/economicPreviewEngine'
 
 const tri = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0 }).doc
 function graduate(studies = true) {
@@ -231,9 +232,17 @@ describe('path coverage, flow and economic coloring', () => {
     const { g } = enter(); unlockInks(g)
     const plain = tri(), id = g.createDesign('产出比较', plain)
     const base = g.economicForDesign(id)!.output.fire, quality = g.productionShape(id)!.quality
+    expect(g.inspectEconomicDoc(plain, id)!.inspection.nodes[0].ink).toBeUndefined()
     const red = colored(plain), blue = colored(plain, { fire: 0, water: 2 })
     g.saveDesign(id, blue); const mismatched = g.economicForDesign(id)!.output.fire
+    const blueInk = g.inspectEconomicDoc(blue, id)!.inspection.nodes[0].ink!
+    expect(blueInk).toHaveLength(1)
+    expect(blueInk[0]).toMatchObject({ index: 1, element: 'fire', shapeIds: ['s1'], kind: 'color' })
+    expect(mismatched.div(base).toNumber()).toBeCloseTo(blueInk[0].multiplier, 12)
     g.saveDesign(id, red); const matched = g.economicForDesign(id)!.output.fire
+    const redInk = g.inspectEconomicDoc(red, id)!.inspection.nodes[0].ink!
+    expect(matched.div(base).toNumber()).toBeCloseTo(redInk[0].multiplier, 12)
+    expect(redInk[0].multiplier).toBeGreaterThan(blueInk[0].multiplier)
     expect(matched.gt(mismatched)).toBe(true)
     expect(mismatched.gt(base)).toBe(true)
     expect(g.productionShape(id)!.quality).toBe(quality)
@@ -249,14 +258,52 @@ describe('path coverage, flow and economic coloring', () => {
     const paint = { ...outer, shapes: outer.shapes.map(s => s.prim === 'circle' ? paintInterval(s, 0, 1, { fire: 4 }) : s) }
     g.saveDesign(id, paint)
     expect(g.economicForDesign(id)!.output.fire.eq(base)).toBe(true)
+    const before = g.inspectEconomicDoc(paint, id)!.inspection
+    expect(before.nodes[0].ink).toBeUndefined()
+    expect(before.nodes[1].ink![0]).toMatchObject({ kind: 'color', element: 'fire' })
     expect(g.research('r.ink.similar')).toBe(true)
     const same = g.economicForDesign(id)!.output.fire
+    const sameInk = g.inspectEconomicDoc(paint, id)!.inspection.nodes[0].ink!
+    expect(sameInk).toHaveLength(1)
+    expect(sameInk[0]).toMatchObject({ kind: 'similar', element: 'fire', shapeIds: ['s1'] })
+    expect(same.div(base).toNumber()).toBeCloseTo(sameInk[0].multiplier, 12)
     expect(same.gt(base)).toBe(true)
     expect(same.lt(base.mul(10))).toBe(true)
     expect(g.research('r.ink.opposite')).toBe(true)
     const contrast = { ...paint, shapes: paint.shapes.map(s => s.prim === 'sub' ? { ...s, p: { ...s.p, inkPhase: 1 } } : s) }
     g.saveDesign(id, contrast)
     expect(g.economicForDesign(id)!.output.fire.lt(same)).toBe(true)
+    // Exactly matching paint supplies no contrasting-color gain.
+    expect(g.inspectEconomicDoc(contrast, id)!.inspection.nodes[0].ink).toBeUndefined()
+    const contrasting = { ...contrast, shapes: contrast.shapes.map(s => s.prim === 'circle'
+      ? paintInterval(paintInterval(s, 0, 1), 0, 1, { water: 4 }) : s) }
+    g.saveDesign(id, contrasting)
+    const oppositeInk = g.inspectEconomicDoc(contrasting, id)!.inspection.nodes[0].ink!
+    expect(oppositeInk[0]).toMatchObject({ kind: 'opposite', element: 'fire', shapeIds: ['s1'] })
+    expect(g.economicForDesign(id)!.output.fire.div(base).toNumber()).toBeCloseTo(oppositeInk[0].multiplier, 12)
+  })
+  it('delivers current per-core ink bonuses through the worker for free drafts and changed references', () => {
+    const { g } = enter(); unlockInks(g)
+    const plain = tri(), child = g.createDesign('彩墨子阵', plain)
+    const parent = addShape(emptyDoc(), 'sub', { did: Number(child.slice(1)), cx: 0, cy: 0, r: .4, rot: 0 }).doc
+    const id = g.createDesign('引用', parent), engine = new EconomicPreviewEngine()
+    const before = serialize(g.state), red = colored(plain)
+    const draft = structuredClone(engine.evaluate({ seq: 1, snapshot: before, doc: red, id: child, inspect: true, compare: true }))
+    expect(draft.inspection!.nodes[0].ink).toEqual(g.inspectEconomicDoc(red, child)!.inspection.nodes[0].ink)
+    expect(draft.baseline!.inspection!.nodes[0].ink).toBeUndefined()
+    const blue = structuredClone(engine.evaluate({ seq: 2, doc: colored(plain, { water: 2 }), id: child, inspect: true }))
+    expect(blue.inspection!.nodes[0].ink![0].multiplier).toBeLessThan(draft.inspection!.nodes[0].ink![0].multiplier)
+    expect(serialize(g.state)).toBe(before)
+    g.saveDesign(child, red)
+    const referenced = structuredClone(engine.evaluate({ seq: 3, snapshot: serialize(g.state), doc: parent, id, inspect: true }))
+    expect(referenced.inspection).toEqual(g.inspectEconomicDoc(parent, id)!.inspection)
+    expect(referenced.inspection!.nodes[0].ink).toBeUndefined()
+    expect(referenced.inspection!.nodes[1].ink![0]).toMatchObject({ kind: 'color', element: 'fire' })
+    // Out-of-bounds paint and auxiliary paint contribute no production bonus.
+    const excluded = { ...plain, shapes: [plain.shapes[0],
+      { ...red.shapes[0], id: 's2', seq: 2, p: { ...red.shapes[0].p, cx: 10 } },
+      { ...red.shapes[0], id: 's3', seq: 3, guide: true }] }
+    expect(g.inspectEconomicDoc(excluded)!.inspection.nodes[0].ink).toBeUndefined()
   })
   it('consumes element stocks and raw ink, and premixes without losing half the ink to overlapping coverage', () => {
     const { g } = enter(); unlockInks(g)

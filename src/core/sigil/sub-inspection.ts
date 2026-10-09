@@ -2,6 +2,7 @@ import Decimal from 'break_eternity.js'
 import type { ReferenceStep } from './reference-program'
 import type { AnalysisLine, ElementId, SigilAnalysis } from './types'
 import type { CoreOverlap } from './overlap'
+import type { CoreInkBonus } from '../ink/types'
 
 export interface NestSummary {
   instances: number; channels: ElementId[]; channelHits: number; shapeIds: string[]; applied: boolean
@@ -23,6 +24,7 @@ export interface InspectionLayer {
   kind: SigilAnalysis['kind']; m: number; T: number
   nest: NestSummary
   overlap?: CoreOverlap
+  ink?: CoreInkBonus[]
   references: { total: number; effective: number; merged: number; mergedIds: string[]; inactive: number }
   edges: InspectionEdge[]
 }
@@ -36,6 +38,7 @@ export interface InspectableBody {
   transfers: Map<string, Map<ElementId, Decimal>>
   structure: boolean
   overlap?: CoreOverlap
+  ink?: CoreInkBonus[]
 }
 
 export function inspectSubarray(root: InspectableBody, limit: number, cyclesAllowed: boolean): SubInspection {
@@ -68,6 +71,7 @@ export function inspectSubarray(root: InspectableBody, limit: number, cyclesAllo
     used = Math.max(used, limit - body.step.remaining)
     nodes.push({ lines: a.lines.filter(l => l.active && l.phase !== 'core' && l.rule !== 'ld.settle'), design: body.step.id, remaining: body.step.remaining, load: a.load, capacity: a.capacity,
       eta: a.eta, kind: a.kind, m: a.m, T: a.T, total: body.economy.total.toString(), nest: nestSummary(a, body.structure), overlap: body.overlap,
+      ...(body.ink ? { ink: body.ink } : {}),
       references: { total: refs.length, effective: edges.filter(e => e.target !== undefined).length,
         merged: mergedIds.length, mergedIds, inactive: refs.length - active.length - mergedIds.length }, edges })
   }
