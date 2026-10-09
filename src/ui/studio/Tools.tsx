@@ -18,6 +18,7 @@ import { SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
 import { numberFormat, useUI } from '../store'
 import { summariesFor } from '../blueprint/librarySummaries'
+import { libraryAnalysis } from '../sigil/presentation'
 import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 import { actionKey, editingText, runEditAction } from './actions'
 import { toolbarLayout } from './toolbarLayout'
@@ -265,11 +266,20 @@ function CurvePicker({ prim, inline, onPick }: { prim: string; inline?: boolean;
   )
 }
 
+function subAnalysis(id: string, context = game.geometryContextKey()) {
+  const summary = summariesFor(game).current(game, id, context)
+  if (summary) return summary
+  // Saving adopts the solved draft immediately; the background library row may
+  // arrive later. Reuse only a current saved result, never solve from a picker.
+  const saved = game.peekAnalysis(id)
+  return saved ? libraryAnalysis(saved) : undefined
+}
+
 /** Saved generator designs that can be embedded in the design being edited. */
 export function embeddable(selfId?: string): { id: string; did: number; name: string }[] {
-  const cache = summariesFor(game), context = game.geometryContextKey()
+  const context = game.geometryContextKey()
   return game.state.designOrder
-    .filter(id => (id !== selfId || game.stats.get('sub.cycles') >= 1) && cache.current(game, id, context)?.kind === 'generator')
+    .filter(id => (id !== selfId || game.stats.get('sub.cycles') >= 1) && subAnalysis(id, context)?.kind === 'generator')
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 
@@ -328,7 +338,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
     <div ref={ref} className={inline ? 'tool-pop-row sub-pick' : 'tool-pop panel sub-pick'}>
       {list.length === 0 && <span className="sub-pick-empty dim">{t(summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
       {list.map(d => {
-        const a = summariesFor(game).get(d.id)
+        const a = subAnalysis(d.id)
         return (
           <button key={d.id} className={`sub-pick-row ${st.subDid === d.did ? 'on' : ''}`}
             onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
