@@ -10,6 +10,7 @@ import { fmtDuration, localizeText, t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker } from '../store'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
+import { guideFact } from '../guide/facts'
 
 const goalName = (goal: ProgressGoal) => goal.kind === 'research' ? t(R.research.get(goal.id)?.nameKey ?? goal.id)
   : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id)
@@ -123,8 +124,12 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
       {status?.ready && status.seconds > 3600 && <p className="dim">{t('ui.text.22ae6ec54d')}</p>}
     </div>}
     {game.hasResearch('r.sub') && <SubarrayWorkbench />}
-    <details className="stage-projects" onToggle={e => setExpanded(e.currentTarget.open)}>
-    <summary>{t('ui.text.5f986f2542')}{done}/{rows.length}{active && ` · ${localizeText(active.title)}`}</summary>
+    <details className="stage-projects" onToggle={e => {
+      const open = e.currentTarget.open
+      setExpanded(open)
+      if (open) guideFact('projects-open')
+    }}>
+    <summary data-guide="stage-projects">{t('ui.text.5f986f2542')}{done}/{rows.length}{active && ` · ${localizeText(active.title)}`}</summary>
     {expanded && <>
     <select className="field" aria-label={t('ui.text.bd71a456cf')} value={chapter} onChange={e => setSelected(Number(e.target.value))}>
       {Array.from({ length: game.state.ward }, (_, i) => <option value={i + 1} key={i}>{t('codex.chapter', { n: i + 1 })}</option>)}

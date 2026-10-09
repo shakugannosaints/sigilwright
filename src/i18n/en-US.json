@@ -2393,6 +2393,8 @@
  "guide.place": "Drag the design onto the blueprint",
  "guide.place.m": "Place the design in the blueprint",
  "guide.reforge": "Reforge for stardust",
+ "guide.projects": "Expand Stage Projects",
+ "guide.tip.projects": "This shows the research goals to complete in the current stage. Click to expand Stage Projects.",
  "guide.research": "Research Square Principles",
  "guide.showTip": "Show hint",
  "guide.stage.1": "I Draw energy",

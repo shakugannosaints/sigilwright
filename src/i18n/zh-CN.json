@@ -599,6 +599,8 @@
  "guide.place": "把阵图拖入蓝图",
  "guide.place.m": "把阵图放进蓝图",
  "guide.reforge": "重铸，换取星尘",
+ "guide.projects": "展开「阶段工程」",
+ "guide.tip.projects": "这里显示了本阶段需要完成的研究目标。点击展开「阶段工程」。",
  "guide.research": "研究「正方形」",
  "guide.save": "保存阵图",
  "guide.showTip": "显示提示",

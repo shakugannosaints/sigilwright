@@ -111,6 +111,12 @@ defineGuideStep({
 })
 
 defineGuideStep({
+  id: 'g.projects', order: next(), stage: 3, view: 'codex', goalKey: 'guide.projects',
+  done: c => c.fact('projects-open') || c.game.state.research.length > 0,
+  tip: () => ({ anchor: 'stage-projects', key: 'guide.tip.projects', placement: 'bottom' }),
+})
+
+defineGuideStep({
   id: 'g.research', order: next(), stage: 3, milestone: true, view: 'codex', goalKey: 'guide.research',
   done: c => c.game.state.research.length > 0,
   tip: () => ({ anchor: 'res-r.square', key: 'guide.tip.research', placement: 'right' }),
