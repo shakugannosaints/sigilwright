@@ -23,7 +23,7 @@ function discoverAll(g: Game): void {
 }
 
 function researchAll(g: Game): void {
-  const research = R.research.all().filter(r => !r.disabled)
+  const research = R.research.all().filter(r => !r.disabled && r.branch !== 'ink')
   g.state.research = [...new Set([...g.state.research, ...research.map(r => r.id)])]
   g.state.researchHistory = [...new Set([...g.state.researchHistory, ...g.state.research])]
   for (const r of research) {

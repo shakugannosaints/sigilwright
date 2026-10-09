@@ -7,7 +7,8 @@ import { Game } from '../src/core/economy/game'
 import { importSave, serialize } from '../src/core/save/save'
 import type { ShapeDef, SigilDoc } from '../src/core/sigil/types'
 import { buildNestedDrawing } from '../src/ui/sigil/nested'
-import { NestedBitmapContents, SigilThumb, setDesignLookup } from '../src/ui/sigil/render'
+import { NestedBitmapContents, SigilThumb, packNestedPaint, setDesignLookup } from '../src/ui/sigil/render'
+import { paintInterval, pigmentColor } from '../src/core/ink/pigment'
 
 const circle = (id: string): ShapeDef => ({ id, seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: 0.8 } })
 const sub = (id: string, did: number, rot = 0): ShapeDef => ({ id, seq: 2, prim: 'sub', p: { cx: 0, cy: 0, r: 0.3, rot, did } })
@@ -16,6 +17,16 @@ const doc = (shapes: ShapeDef[]): SigilDoc => ({ shapes, nextSeq: shapes.length 
 afterEach(() => setDesignLookup(() => undefined))
 
 describe('nested drawing', () => {
+  it('retains actual pigment colors in thumbnails, child definitions and worker paint paths', () => {
+    const painted = doc([paintInterval(circle('painted'), .1, .3, { fire: 2, water: 1 })])
+    const color = pigmentColor({ fire: 2, water: 1 })
+    setDesignLookup(id => id === 'd1' ? painted : undefined)
+    expect(renderToStaticMarkup(createElement(SigilThumb, { doc: painted }))).toContain(`stroke="${color}"`)
+    const parent = doc([sub('child', 1)])
+    expect(renderToStaticMarkup(createElement(SigilThumb, { doc: parent }))).toContain(`stroke="${color}"`)
+    const plan = packNestedPaint(buildNestedDrawing(parent.shapes, id => id === 'd1' ? painted : undefined))
+    expect(plan.definitions.flatMap(d => d.paths).some(p => p.ink === color && p.d.includes(' A'))).toBe(true)
+  })
   it('shows a self-reference equally in thumbnails and named or unsaved editors', () => {
     const self = doc([circle('body'), sub('self', 1)])
     setDesignLookup(id => id === 'd1' ? self : undefined)

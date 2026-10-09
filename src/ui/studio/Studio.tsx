@@ -30,20 +30,34 @@ import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
 import { InscriptionMenu } from './InscriptionMenu'
+import { InkControls } from './InkControls'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
-import type { SigilAnalysis } from '../../core/sigil/types'
+import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+
+function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): string | undefined {
+  try { return game.createDesign(name, doc, undefined, unresolved) }
+  catch (error) {
+    if (!(error instanceof Error) || error.message !== 'ink.insufficient') throw error
+    useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' })
+    return undefined
+  }
+}
 
 export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: string; analysis: SigilAnalysis } } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
-  if (!s.doc.shapes.length) return
+  if (!s.doc.shapes.length && !s.designId) return
+  const original = s.designId ? game.state.designs[s.designId]?.doc : undefined
+  const inkCost = game.inkEditBill(original ?? emptyDoc(), s.doc)
+  if (!game.canAfford(inkCost)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient', bodyKey: 'ink.preview.help' }); return }
   // Off/pending drawings are published as inert bodies, never solved by the save path.
   if (!s.solveEnabled || typeof Worker !== 'undefined' && (!s.solveReady || !game.draftAnalysis(s.doc, s.designId))) {
     const name = s.name.trim() || nextDesignName()
     const existing = s.designId && game.state.designs[s.designId]
-    if (existing) game.saveDesign(existing.id, s.doc, name, true)
-    const id = existing ? existing.id : game.createDesign(name, s.doc, undefined, true)
+    if (existing && !game.saveDesign(existing.id, s.doc, name, true)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
+    const id = existing ? existing.id : createStudioDesign(name, s.doc, true)
+    if (!id) return
     s.markSaved(id, name)
     ui.toast({ tone: 'plain', titleKey: 'studio.saved', bodyKey: 'studio.solve.saved' })
     sfx('save')
@@ -67,7 +81,7 @@ export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: strin
       return
     }
     const d = baseA ? designDelta(baseA, curA) : undefined
-    game.saveDesign(s.designId, s.doc, name)
+    if (!game.saveDesign(s.designId, s.doc, name)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
     s.markSaved(s.designId, name)
     const n = game.instancesOf(s.designId)
     const nf = ui.settings.numberFormat
@@ -78,7 +92,8 @@ export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: strin
       params: { n, a: moved ? fmtP(d!.pa, nf) : '', b: moved ? fmtP(d!.pb, nf) : '', d: moved ? d!.pct : '' },
     })
   } else {
-    const id = game.createDesign(name, s.doc)
+    const id = createStudioDesign(name, s.doc)
+    if (!id) return
     s.markSaved(id, name)
     ui.toast({
       // While the guide is running its goal bar already names the next step.
@@ -112,7 +127,7 @@ export function deleteStudioDesign(id: string): void {
   const current = useStudio.getState()
   useUI.getState().setModal({ kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: current.designId === id && isDirty(current) ? 'studio.delete.body' : 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
     onConfirm: () => {
-      game.deleteDesign(id)
+      if (!game.deleteDesign(id)) { useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
       if (useStudio.getState().designId === id) { useStudio.getState().load(undefined); useUI.getState().openStudio(undefined) }
       sfx('delete')
     },
@@ -123,7 +138,9 @@ export function copyStudioDesign(): void {
   const s = useStudio.getState()
   if (!s.doc.shapes.length) return
   const name = t('studio.copyDesign.name', { name: s.name.trim() || nextDesignName() })
-  const id = game.createDesign(name, s.doc, undefined, !s.solveEnabled || !s.solveReady)
+  if (!game.canAfford(game.inkEditBill(emptyDoc(), s.doc))) { useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
+  const id = createStudioDesign(name, s.doc, !s.solveEnabled || !s.solveReady)
+  if (!id) return
   s.markSaved(id, name)
   useUI.getState().openStudio(id)
   sfx('save')
@@ -366,6 +383,7 @@ export function Studio() {
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />
         <InscriptionMenu analysis={analysis} />
+        <InkControls />
         <span className="st-sep" />
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />

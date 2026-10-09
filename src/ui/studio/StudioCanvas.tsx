@@ -29,6 +29,9 @@ import { guideFact } from '../guide/facts'
 import { editingText } from './actions'
 import { combineSelection, nearestHandle, selectionMode, type SelectionMode } from './selection'
 import { RotationControls } from './RotationControls'
+import { flowInk } from '../../core/ink/flow'
+import { inkCoverage } from '../../core/ink/progression'
+import { InkOverlay } from '../sigil/inkDrawing'
 
 type Gesture =
   | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
@@ -356,6 +359,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       g.current = ng; setGesture(ng); return
     }
     if (e.button !== 0) return
+    if (tool === 'ink' && st.inkBrush && game.hasResearch('r.ink.foundation')) {
+      const brush = st.inkBrush
+      const result = flowInk(doc, w, { [brush.color]: brush.amount }, inkCoverage(game), brush.selectedOnly ? selection : undefined)
+      if (result.used > 0) st.commit(result.doc, selection)
+      else useUI.getState().toast({ tone: 'plain', titleKey: result.limited ? 'ink.flow.limit' : 'ink.flow.empty' })
+      return
+    }
     if (tool === 'rotate' && st.rotationPhase === 'center') {
       const sn = snapAt(w, { prev: cursor?.snap }); feel(sn)
       st.set({ rotationCandidate: sn.p }); return
@@ -715,6 +725,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           {gesture?.kind === 'draw' && gesture.moved && (
             <line x1={gesture.a.p.x} y1={gesture.a.p.y} x2={gesture.b.p.x} y2={gesture.b.p.y} stroke="var(--ley)" strokeOpacity={0.35} strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}
+          <InkOverlay doc={preview?.doc ?? doc} />
         </g>
 
         {/* screen-space overlays */}

@@ -10,6 +10,7 @@ import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
 import type { SpeedrunState } from './speedrun'
+import type { InkWorld } from '../ink/types'
 
 export interface DesignRevision {
   rev: number
@@ -50,6 +51,7 @@ export interface AlbumEntry {
 }
 
 export interface GameState {
+  inkWorld?: InkWorld
   schema: number
   economyVersion: number
   /** Learned chart capabilities and old album openings survive resets and migrations. */
@@ -192,7 +194,7 @@ export interface ResearchDef {
   /** Explicit minimum levels for multi-stage prerequisites. */
   requiresLevels?: Record<string, number>
   /** Codex section. */
-  branch: 'form' | 'system' | 'drafting' | 'deepen' | 'boundary'
+  branch: 'form' | 'system' | 'drafting' | 'deepen' | 'boundary' | 'ink'
   /** Keep later research out of the tree until this milestone is reached. */
   visibleAfter?: string
   /** Shown once the player has discovered this rule. */

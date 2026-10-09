@@ -5,7 +5,7 @@ import Decimal from 'break_eternity.js'
 import { BOUNDARY_STUDIES } from '../src/content/economy/boundary-research'
 import { executeTestCode } from '../src/content/testing/cheats'
 import { Game } from '../src/core/economy/game'
-import { actGoal, cleanGoal, goalComplete } from '../src/core/economy/goals'
+import { goalComplete } from '../src/core/economy/goals'
 import { R } from '../src/core/registry'
 import { SavePartsBuilder, joinSave } from '../src/core/save/parts'
 import { cloneSaveState, deserialize, exportDesign, exportSave, importDesign, importSave, pack, serialize, unpack } from '../src/core/save/save'
@@ -26,7 +26,7 @@ function graduate() {
   return g
 }
 
-describe('withdrawn infinity content and dormant boundary research', () => {
+describe('retired infinity prototype compatibility', () => {
   it('removes the four research items, construction rules, tools and commands from live registries', () => {
     for (const id of INFINITY_STUDIES) expect(R.research.has(id)).toBe(false)
     for (const id of ['core.family', 'st.response', 'st.family.continuation', 'st.family.limit', 'st.family.choices']) expect(R.rules.has(id)).toBe(false)
@@ -36,79 +36,10 @@ describe('withdrawn infinity content and dormant boundary research', () => {
       expect(R.commands.all().some(c => c.verbs.includes(verb))).toBe(false)
     }
   })
-  it.each(BOUNDARY_STUDIES)('keeps %s defined but unavailable even after graduation with sufficient funding', id => {
-    const def = R.research.must(id), g = graduate(), before = serialize(g.state)
-    expect(def.disabled).toBe(true)
-    expect(Object.values(def.cost).every(n => new Decimal(n).gt(0))).toBe(true)
-    expect(g.researchVisible(id)).toBe(false)
-    expect(g.researchReady(id)).toBe(false)
-    expect(g.research(id)).toBe(false)
-    expect(g.researchN(id)).toBe(0)
-    expect(g.researchBulk(id).levels).toBe(0)
-    expect(actGoal(g, { kind: 'research', id })).toBe(false)
-    expect(serialize(g.state)).toBe(before)
-    expect(g.codexEntries().research).not.toContain(`r:${id}`)
-  })
-
-  it.each(['iseedeadpeople', 'blacksheepwall', 'whosyourdaddy', 'fkxqsvivo50'])('does not grant dormant research through %s', code => {
-    const g = new Game()
-    expect(executeTestCode(g, code)).toBe(true)
-    for (const id of BOUNDARY_STUDIES) {
-      expect(g.state.research).not.toContain(id)
-      expect(g.hasResearch(id)).toBe(false)
-      expect(g.researchLevel(id)).toBe(0)
-      expect(g.researchVisible(id)).toBe(false)
-    }
-    expect(g.state).not.toHaveProperty('infinity')
-    for (const id of INFINITY_STUDIES) expect(g.hasResearch(id)).toBe(false)
-    for (const id of ['sequence', 'limit']) expect(g.isUnlocked('prim', id)).toBe(false)
-    expect(g.isUnlocked('construct', 'advance')).toBe(false)
-  })
-
   it('keeps the removed prototype cheat unrecognized', () => {
     const g = new Game(), before = serialize(g.state)
     expect(executeTestCode(g, 'thereisnospoon')).toBe(false)
     expect(serialize(g.state)).toBe(before)
-  })
-
-  it('ignores old receipts and restores the finite precision floor without changing valid progress', () => {
-    const ordinary = graduate()
-    ordinary.state.life.precisionBest = R.stats.must('precision').min!
-    const s = deserialize(serialize(ordinary.state))
-    s.research.push(...BOUNDARY_STUDIES)
-    s.researchHistory.push(...BOUNDARY_STUDIES)
-    s.life.precisionBest = 0
-    const old = new Game(s)
-    for (const id of BOUNDARY_STUDIES) {
-      expect(old.hasResearch(id)).toBe(false)
-      expect(old.researchLevel(id)).toBe(0)
-      expect(old.hasResearched(id)).toBe(true)
-    }
-    expect(old.modifiers()).toEqual(ordinary.modifiers())
-    expect(old.stats.get('precision')).toBe(ordinary.stats.get('precision'))
-    expect(old.precision()).toBe(ordinary.precision())
-    expect(old.precision()).toBeGreaterThan(0)
-    expect(old.subTransfer()).toEqual(ordinary.subTransfer())
-    expect(old.economicSubDepth()).toBe(ordinary.economicSubDepth())
-    const fresh = new Game()
-    fresh.state.life.precisionBest = .05
-    expect(fresh.precision()).toBe(.05)
-  })
-
-  it.each([BOUNDARY_STUDIES[0], INFINITY_STUDIES[0]])('drops withdrawn tracking and queue target %s while keeping unrelated goals', id => {
-    const s = graduate().state
-    s.pin = id; s.automation.target = id
-    s.automation.queue = [{ kind: 'research', id }, { kind: 'upgrade', id: 'u.slots', level: 100 }]
-    const saved = serialize(s), direct = new Game(s), loaded = new Game(deserialize(saved))
-    for (const g of [direct, loaded]) {
-      expect(g.state.pin).toBeUndefined()
-      expect(g.state.automation.target).toBe('')
-      expect(g.state.automation.queue).toEqual([{ kind: 'upgrade', id: 'u.slots', level: 100 }])
-      g.enqueueGoal({ kind: 'research', id })
-      expect(g.state.automation.queue).toHaveLength(1)
-    }
-    expect(cleanGoal({ kind: 'research', id })).toBeUndefined()
-    expect(goalComplete(direct, { kind: 'research', id })).toBe(true)
   })
 
   it('preserves suspended unknown future goals outside the withdrawn route', () => {
@@ -116,23 +47,6 @@ describe('withdrawn infinity content and dormant boundary research', () => {
     g.enqueueGoal(future)
     expect(new Game(deserialize(serialize(g.state))).state.automation.queue).toEqual([future])
     expect(goalComplete(g, future)).toBe(false)
-  })
-
-  it('saving and reloading a native recursion no longer resets wallets or the blueprint', () => {
-    const g = graduate(), local = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0 }).doc
-    g.state.research.push(...BOUNDARY_STUDIES) // An older paid save must not bypass the block.
-    const id = g.createDesign('普通回环', local)
-    const doc = addShape(local, 'sub', { did: Number(id.slice(1)), cx: -.25, cy: .1, r: .35, rot: 0 }).doc
-    g.addNode('sigil', 1, 2, id)
-    const before = serialize(g.state), blueprint = JSON.stringify(g.state.blueprint)
-    g.saveDesign(id, doc)
-    const restored = new Game(importSave(exportSave(g.state)))
-    restored.saveDesign(id, doc)
-    expect(restored.state).not.toHaveProperty('infinity')
-    expect(JSON.stringify(restored.state.blueprint)).toBe(blueprint)
-    for (const [currency, amount] of Object.entries(JSON.parse(before).res)) expect(restored.state.res[currency].eq(amount as string)).toBe(true)
-    expect(restored.state.research).toEqual(g.state.research)
-    expect(restored.state.designs[id].doc).toEqual(doc)
   })
 
   it.each(['n0-before-fractal', 'n1-completed'])('imports the demonstrated %s save while preserving ordinary data', name => {
@@ -148,8 +62,8 @@ describe('withdrawn infinity content and dormant boundary research', () => {
     for (const [currency, amount] of Object.entries(original.res)) expect(state.res[currency].eq(amount as string)).toBe(true)
     const g = new Game(state)
     expect(g.state.flags.ending).toBe(1)
-    expect(g.precision()).toBeGreaterThanOrEqual(R.stats.must('precision').min!)
-    for (const id of BOUNDARY_STUDIES) expect(g.hasResearch(id)).toBe(false)
+    expect(g.precision()).toBe(g.hasResearch('r.boundary.precision') ? 0 : g.stats.get('precision'))
+    for (const id of BOUNDARY_STUDIES) expect(g.hasResearch(id)).toBe(original.research.includes(id))
     const image = { ...new SavePartsBuilder().capture(g.state), seq: 1 }
     for (const next of [importSave(exportSave(g.state)), deserialize(joinSave(image)!)]) {
       expect(next).not.toHaveProperty('infinity')

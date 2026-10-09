@@ -14,6 +14,7 @@ export interface Preview {
 }
 
 interface StudioState {
+  inkBrush?: { color: import('../../core/ink/types').InkId; amount: number; selectedOnly: boolean }
   solveEnabled: boolean
   /** True only when both geometric and economic previews match this document. */
   solveReady: boolean
@@ -210,7 +211,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const s = get()
     set({ tool, preview: undefined, showLabels: false, rotationCandidate: undefined,
       ...(tool === 'rotate' ? { rotationPhase: s.selection.length ? 'turn' : 'select', rotationCenter: s.rotationCenter ?? shapesFrame(s.doc, s.selection, 1e-6)?.c }
-        : tool !== 'select' ? { selection: [] } : {}) })
+        : tool !== 'select' && tool !== 'ink' ? { selection: [] } : {}) })
   },
   confirmRotation() {
     const s = get()
@@ -242,7 +243,8 @@ export const useStudio = create<StudioState>((set, get) => ({
     set(s => {
       const before = (s.savedDoc ?? JSON.parse(s.savedJson) as SigilDoc).ins?.text ?? ''
       const now = s.doc.ins?.text ?? ''
-      return { designId, name, savedName: name, savedDoc: s.doc, savedJson: JSON.stringify(s.doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
+      const doc = game.state.designs[designId]?.doc ?? s.doc
+      return { designId, name, doc, savedName: name, savedDoc: doc, savedJson: JSON.stringify(doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
     })
     saveDraftNow()
   },

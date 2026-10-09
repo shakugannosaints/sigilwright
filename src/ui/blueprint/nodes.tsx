@@ -15,6 +15,7 @@ import { Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { routingCount, routingLimit } from '../../content/economy/nodes'
+import { InkDeviceNode } from './InkDeviceNode'
 
 export interface BPData extends Record<string, unknown> { nodeId: string }
 /** Canvas owns the edit history; node controls record before changing the graph. */
@@ -294,7 +295,7 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
   )
 })
 
-export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode, merger: MergerNode, fusion: FusionNode }
+export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode, merger: MergerNode, fusion: FusionNode, 'ink-source': InkDeviceNode, 'ink-dyer': InkDeviceNode, 'ink-mixer': InkDeviceNode }
 
 // ── Edge hover + cut ─────────────────────────────────────────────
 const useEdgeUI = create<{ hover?: string; first?: string }>(() => ({}))

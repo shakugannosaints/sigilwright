@@ -31,10 +31,14 @@ import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky, ResearchDef } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
+import { enterN0, validN0, inInkWorld, inkContext, inkUnlocked, runInkDevices } from '../ink/progression'
+import { INK_IDS } from '../ink/types'
+import { cleanInkDoc, inkBill, validInkBands } from '../ink/pigment'
 
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
   ending: { at: number }
+  'ink:entered': { id: string }
   'ley:named': { id: string; reward?: CurioGrantResult }
   change: void
   tick: number
@@ -156,6 +160,8 @@ export class Game {
   constructor(state?: GameState) {
     this.state = state ?? newState()
     retireInfinityState(this.state)
+    let source = false
+    this.state.blueprint.nodes = this.state.blueprint.nodes.filter(n => n.type !== 'ink-source' || inInkWorld(this) && !source && (source = true))
     normalizeMergerInputs(this.state.blueprint)
     this.holdUnsolvedCards()
     this.state.starCosts ??= {}
@@ -175,6 +181,10 @@ export class Game {
     this.bus.on('ending', () => {
       const run = this.state.speedrun
       if (run && run.finishedAt === undefined) { run.finishedAt = run.elapsed; this.recordAction('ending') }
+    })
+    this.bus.on('design:saved', ({ id }) => {
+      const design = this.state.designs[id]
+      if (design && !design.unresolved && validN0(this, id, design.doc)) enterN0(this, id)
     })
   }
 
@@ -246,11 +256,12 @@ export class Game {
         else if (m.op === 'add') tuneAdds.set(k, (tuneAdds.get(k) ?? 0) + modValue(m).toNumber())
       }
       this._ctx = {
-        capacity: st.get('capacity'),
+        capacity: Math.max(st.get('capacity'), this.state.inkWorld?.usage.capacity ?? 0),
         precision: this.precision(),
-        symCap: st.get('symCap'),
-        junctionCap: st.get('junctionCap'),
-        wardTier: this.state.ward,
+        symCap: Math.max(st.get('symCap'), this.state.inkWorld?.usage.symCap ?? 0),
+        junctionCap: Math.max(st.get('junctionCap'), this.state.inkWorld?.usage.junctionCap ?? 0),
+        wardTier: Math.max(this.state.ward, this.state.inkWorld?.usage.ward ?? 1),
+        ink: inkContext(this),
         ruleState: id => rules[id] ?? 'unknown',
         sub: this.subResolver(1, []),
         subIdentity: did => this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - 1)?.identity ?? `missing:${did}`,
@@ -262,7 +273,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Persisted previews from before straight-corner / harmonic-boundary fixes must be recomputed.
-      this._ctxKey = JSON.stringify([4, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([4, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -416,13 +427,13 @@ export class Game {
   private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
   private productionShapeBytes = 0
   private economicSigils?: { key: string; engine: EconomicSigils; state: GameState; designs: GameState['designs'] }
-  economicSubDepth(): number { return Math.max(this.state.flags['legacy.subDepth'] ?? 1, this.stats.get('sub.economicDepth')) }
+  economicSubDepth(): number { return Math.max(this.state.flags['legacy.subDepth'] ?? 1, this.stats.get('sub.economicDepth'), this.state.inkWorld?.usage.subDepth ?? 0) }
   subTransfer() {
     const modes = ['source', 'structure', 'field', 'inscription', 'legacy'] as const
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `ink:1|${JSON.stringify(inkContext(this))}|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -474,10 +485,10 @@ export class Game {
   /** Read-only presentation summaries from the settled DAG; no new solve. */
   inspectEconomicDoc(doc: SigilDoc, selfId = 'd-1') {
     const saved = this.state.designs[selfId]
-    if (this.hasResearch('r.sub') && doc.shapes.some(s => !s.guide && s.prim === 'sub'))
+    if ((this.hasResearch('r.sub') || this.state.flags['tool.prim.sub']) && doc.shapes.some(s => !s.guide && s.prim === 'sub'))
       return this.economicEngine().inspect(selfId, saved && sameDoc(saved.doc, doc) ? undefined : doc)
     const a = saved && sameDoc(saved.doc, doc) ? this.peekGeometryAnalysis(selfId) ?? this.geometryAnalysis(doc, selfId) : this.geometryAnalysis(doc, selfId)
-    const settled = settleEconomy(a, this.ctx())
+    const settled = settleEconomy(a, this.ctx(), undefined, true, undefined, doc)
     return { economy: settled.economy, inspection: inspectSubarray({ analysis: a, ...settled,
       step: { id: selfId, remaining: this.economicSubDepth(), source: doc }, children: new Map(), structure: true }, this.economicSubDepth(), false) }
   }
@@ -485,7 +496,7 @@ export class Game {
     const d = this.state.designs[designId]
     if (!d || !this.designReady(designId)) return undefined
     const geometricKey = this.savedAnalysisKey(designId)!
-    const active = this.hasResearch('r.sub') && d.doc.shapes.some(s => !s.guide && s.prim === 'sub')
+    const active = (this.hasResearch('r.sub') || !!this.state.flags['tool.prim.sub']) && d.doc.shapes.some(s => !s.guide && s.prim === 'sub')
     const key = this.productionKey(designId), cached = this.productionShapes.get(designId)
     if (cached?.key === key) {
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
@@ -499,7 +510,7 @@ export class Game {
     if (active) {
       const result = this.economicEngine().evaluate(designId)
       if (result) { shape.kind = result.analysis.kind; shape.m = result.analysis.m; shape.T = result.analysis.T; shape.economy = result.economy }
-    } else shape.economy = settleEconomy(a, this.ctx()).economy
+    } else shape.economy = settleEconomy(a, this.ctx(), undefined, true, undefined, d.doc).economy
     this.keepProductionShape(designId, key, shape)
     return shape
   }
@@ -652,6 +663,7 @@ export class Game {
   }
   /** Converts a node-level quantity of `res` (flow units) into the real per-second amount. */
   produceUnit(res: string): Decimal {
+    if (res.startsWith('ink.')) return new Decimal(1)
     if (res === 'aether') return this.flowUnit().aetherUnit
     if (res === 'insight.aether') return this.flowUnit().aetherUnit.mul(this.stats.getD('insight.mul'))
     const { unit } = this.flowUnit()
@@ -1513,6 +1525,8 @@ export class Game {
 
   /** Learned drawing precision is permanent across every reset layer. */
   precision(): number {
+    if (this.hasResearch('r.boundary.precision')) return 0
+    if (this.state.inkWorld) return Math.min(this.stats.get('precision'), this.state.inkWorld.usage.precision)
     const raw = this.stats.get('precision')
     // Withdrawn boundary studies could leave a zero historical record.
     this.state.life.precisionBest = Math.max(R.stats.must('precision').min ?? 0, Math.min(raw, this.state.life.precisionBest))
@@ -1998,10 +2012,13 @@ export class Game {
   /** Allocate every ID and rewrite every reference before publishing the imported graph. */
   importDesignBundle(raw: DesignPackage, prepared?: PreparedDesignImport): { roots: string[]; folderId?: string; count: number } {
     const bundle = validateDesignPackage(raw)
+    bundle.designs = bundle.designs.map(d => ({ ...d, doc: cleanInkDoc(d.doc) }))
     if (prepared && (!this.preparedImportCurrent(prepared)
       || prepared.analyses.length !== bundle.designs.length
       || bundle.designs.some(d => prepared.analyses.filter(row => row.source === d.id).length !== 1)))
       throw new Error('Stale prepared design import')
+    const painting: SigilDoc = { shapes: bundle.designs.flatMap(d => d.doc.shapes.map(s => ({ ...s, id: `${d.id}:${s.id}` }))), nextSeq: 1 }
+    if (!this.payInkEdit({ shapes: [], nextSeq: 1 }, painting)) throw new Error('ink.insufficient')
     let nextId = this.state.nextId
     const ids = new Map<number, string>()
     for (const d of bundle.designs) {
@@ -2042,6 +2059,9 @@ export class Game {
   createDesign(name: string, doc: SigilDoc, prepared?: PreparedDesignImport, unresolved = false): string {
     if (prepared && (!this.preparedImportCurrent(prepared) || prepared.analyses.length !== 1 || prepared.analyses[0].source !== 1))
       throw new Error('Stale prepared design import')
+    if (!doc.shapes.every(s => !s.ink || validInkBands(s.ink))) throw new Error('ink.invalid')
+    doc = cleanInkDoc(doc)
+    if (!this.payInkEdit({ shapes: [], nextSeq: 1 }, doc)) throw new Error('ink.insufficient')
     const preview = this.draftAnalysis(doc)
     const id = this.uid('d')
     const now = Date.now()
@@ -2062,9 +2082,11 @@ export class Game {
     return id
   }
 
-  saveDesign(id: string, doc: SigilDoc, name?: string, unresolved = false): void {
+  saveDesign(id: string, doc: SigilDoc, name?: string, unresolved = false): boolean {
+    if (!doc.shapes.every(s => !s.ink || validInkBands(s.ink))) return false
+    doc = cleanInkDoc(doc)
     const d = this.state.designs[id]
-    if (!d) return
+    if (!d || !this.payInkEdit(d.doc, doc)) return false
     const preview = this.draftAnalysis(doc, id)
     const changed = !sameDoc(d.doc, doc)
     this.dropAnalysis(id)
@@ -2087,6 +2109,16 @@ export class Game {
     this.pruneLinks()
     this.blueprintChanged()
     this.bus.emit('design:saved', { id, created: false })
+    return true
+  }
+
+  inkEditBill(before: SigilDoc, after: SigilDoc): Record<string, number> { return inkBill(before, after) }
+  private payInkEdit(before: SigilDoc, after: SigilDoc): boolean {
+    for (const shape of after.shapes) if (shape.ink && !validInkBands(shape.ink)) return false
+    const bill = inkBill(before, after)
+    if (INK_IDS.some(id => bill[`ink.${id}`] && !inkUnlocked(this, id))) return false
+    if (Object.keys(bill).length && (!inInkWorld(this) || !this.hasResearch('r.ink.foundation') || !this.payCost(bill))) return false
+    return true
   }
 
   renameDesign(id: string, name: string): void {
@@ -2094,8 +2126,8 @@ export class Game {
     if (d && name.trim()) { d.name = name.trim(); this.invalidate('flow') }
   }
 
-  deleteDesign(id: string): void {
-    if (!this.state.designs[id]) return
+  deleteDesign(id: string): boolean {
+    if (!this.state.designs[id] || !this.payInkEdit(this.state.designs[id].doc, { shapes: [], nextSeq: 1 })) return false
     this.actionBatch(() => {
       const name = this.state.designs[id].name
       this.dropAnalysis(id)
@@ -2106,6 +2138,7 @@ export class Game {
       this.invalidate('flow')
       this.recordAction('design-delete', { id, name })
     })
+    return true
   }
 
   instancesOf(id: string): number {
@@ -2137,6 +2170,7 @@ export class Game {
   }
 
   canAddNode(type: string, design?: string): boolean {
+    if (type === 'ink-source' && this.state.blueprint.nodes.some(n => n.type === type)) return false
     const t = R.nodes.get(type)
     if (!t || !this.isUnlocked('node', type)) return false
     return !t.usesSlot || this.slotsUsed() < this.slotsMax()
@@ -2164,7 +2198,7 @@ export class Game {
   /** Generators can be staged while off; the other slot users still need room. */
   canDuplicateNodes(ids: string[]): boolean {
     const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
-    return src.length > 0 && src.every(n => this.isUnlocked('node', n.type))
+    return src.length > 0 && src.every(n => n.type !== 'ink-source' && this.isUnlocked('node', n.type))
       && src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length <= Math.max(0, this.slotsMax() - this.slotsUsed())
   }
 
@@ -2172,7 +2206,7 @@ export class Game {
   duplicateNodes(ids: string[], copies = 1, offset = { x: 56, y: 56 }): string[] {
     if (!Number.isSafeInteger(copies) || copies < 1) return []
     const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
-    if (!src.length || src.some(n => !this.isUnlocked('node', n.type))) return []
+    if (!src.length || src.some(n => n.type === 'ink-source' || !this.isUnlocked('node', n.type))) return []
     const wires = this.state.blueprint.links.filter(l => ids.includes(l.from) && ids.includes(l.to))
     const fixedSlots = src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length
     const made: string[] = []
@@ -2335,6 +2369,8 @@ export class Game {
   }
 
   private blueprintChanged(): void {
+    let source = false
+    this.state.blueprint.nodes = this.state.blueprint.nodes.filter(n => n.type !== 'ink-source' || inInkWorld(this) && !source && (source = true))
     this._flow = undefined
     // Ley multipliers belong to node ids and their generator roles. A replacement
     // blueprint can keep identical coordinates while changing those identities.
@@ -2449,6 +2485,7 @@ export class Game {
   }
   /** Raises visible upgrades to their curio floors; returns true when a level changed. */
   applyCurioFloors(): boolean {
+    if (this.state.inkWorld) return false
     let changed = false
     for (const [id, lv] of Object.entries(this.curioFloors())) {
       const u = R.upgrades.get(id)
@@ -2526,6 +2563,7 @@ export class Game {
       const step = Math.min(left, wake)
       this.observeReforgePeak(step)
       for (const [res, rate] of Object.entries(this.produce)) if (rate.gt(0)) this.gain(res, rate.mul(step))
+      runInkDevices(this, step)
       this.state.run.time += step
       this.state.life.playTime += step
       this.state.automationPhase = (this.state.automationPhase + step) % 0.5
@@ -2658,6 +2696,7 @@ export class Game {
     const valid=(!plan.source || this.state.blueprint.nodes.some(n => n.id === plan.source!.node && n.type === 'sigil' && n.cfg?.combined === 1)
       && this.productionShape(plan.source.design)?.kind === 'generator')
       && this.slotsUsed(blueprint)<=this.slotsMax()
+      && blueprint.nodes.filter(n=>n.type==='ink-source').length<=1
       && blueprint.nodes.every(n=>R.nodes.has(n.type) && this.isUnlocked('node',n.type) && (n.type!=='sigil'
         || !!this.state.designs[n.design??''] && this.state.designs[n.design!].doc.shapes.every(s=>this.isUnlocked('prim',s.prim))))
     this.supplyValidity.set(plan,{stats,designs,valid});return valid

@@ -90,7 +90,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     }
     for (const nt of R.nodes.all()) {
       if (nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
-      out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled: true })
+      out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled: game.canAddNode(nt.id) })
     }
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
@@ -129,7 +129,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
       </div>
       <div className="pal-list scroll">
         {items.map((i, k) => (
-          <button key={i.key} data-guide={`add-${i.type}`} className={`pal-row ${k === idx ? 'on' : ''} ${i.enabled ? '' : 'off'}`} onPointerEnter={() => setIdx(k)} onClick={() => pick(i)}>
+          <button key={i.key} data-guide={`add-${i.type}`} aria-disabled={!i.enabled} className={`pal-row ${k === idx ? 'on' : ''} ${i.enabled ? '' : 'off'}`} onPointerEnter={() => setIdx(k)} onClick={() => pick(i)}>
             {i.design ? <SigilThumb doc={game.state.designs[i.design].doc} size={22} /> : <Icon name={i.icon ?? 'sigil'} size={16} />}
             <span>{i.label}</span>
             {i.design && <span className="pal-tag">{t('bp.palette.design')}</span>}

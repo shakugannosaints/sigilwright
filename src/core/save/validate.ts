@@ -1,4 +1,5 @@
 import Decimal from 'break_eternity.js'
+import { validInkBands } from '../ink/pigment'
 import { R } from '../registry'
 import { SCHEMA } from '../economy/state'
 import { finitePrimitive } from './retiredInfinity'
@@ -67,6 +68,7 @@ export function validateSaveData(value: unknown): asserts value is Json {
       if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(finitePrimitive(shape.prim)) ||
         !Number.isSafeInteger(shape.seq) || (shape.seq as number) < 1 || !record(shape.p) || Object.values(shape.p).some(n => typeof n !== 'number' || !Number.isFinite(n))) bad(`${field}.shapes`)
       validateShapeParameters(shape.prim, shape.p, `${field}.${shape.id}`)
+      if (shape.ink != null && !validInkBands(shape.ink)) bad(`${field}.${shape.id}.ink`)
       if (shape.bind != null && (!record(shape.bind) || typeof shape.bind.source !== 'string' || typeof shape.bind.construct !== 'string' ||
         !record(shape.bind.args) || Object.values(shape.bind.args).some(n => typeof n !== 'number' || !Number.isFinite(n)))) bad(`${field}.bindings`)
     }
@@ -79,6 +81,12 @@ export function validateSaveData(value: unknown): asserts value is Json {
       if (!Array.isArray(design.history)) bad(`designs.${id}.history`)
       for (const rev of design.history) { if (!record(rev)) bad(`designs.${id}.history`); doc(rev.doc, `designs.${id}.history.doc`) }
     }
+  }
+  if (value.inkWorld != null) {
+    const w = value.inkWorld
+    if (!record(w) || w.version !== 1 || typeof w.sourceId !== 'string' || typeof w.enteredAt !== 'number' || !Number.isFinite(w.enteredAt) || !record(w.usage)) bad('inkWorld')
+    for (const key of ['capacity', 'precision', 'symCap', 'junctionCap', 'ward', 'subDepth']) if (typeof w.usage[key] !== 'number' || !Number.isFinite(w.usage[key]) || (w.usage[key] as number) < 0) bad(`inkWorld.usage.${key}`)
+    doc(w.sourceDoc, 'inkWorld.sourceDoc')
   }
   if (value.album != null) {
     if (!Array.isArray(value.album)) bad('album')

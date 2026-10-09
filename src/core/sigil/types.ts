@@ -1,5 +1,6 @@
 import type { InscriptionContext, InscriptionResult, InscriptionSpec } from './inscription'
 import type { V2 } from '../math/vec'
+import type { InkBand, InkContext } from '../ink/types'
 
 /** Numeric parameters of a shape, in ward units (ward radius = 1) and radians. */
 export type Params = Record<string, number>
@@ -21,6 +22,8 @@ export interface ShapeDef {
   name?: string
   /** Guides participate in snapping only. */
   guide?: boolean
+  /** Durable pigment layer; excluded from geometric quality and discoveries. */
+  ink?: InkBand[]
   bind?: Binding
 }
 
@@ -224,6 +227,7 @@ export interface SubInfo {
 }
 
 export interface AnalyzeContext {
+  ink?: InkContext
   capacity: number
   /** Minimum shape size (fraction of ward radius). */
   precision: number

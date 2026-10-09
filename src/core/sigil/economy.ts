@@ -6,6 +6,7 @@ import { ReferenceProgram, resolvedContext, type ReferenceDocuments, type Refere
 import { inspectSubarray, type SubInspection } from './sub-inspection'
 import { coreOverlap, OVERLAP_FREE, OVERLAP_RETAIN, type CoreOverlap } from './overlap'
 import { ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc, type SubInfo } from './types'
+import { coreInkMultiplier, pigmentSamples, subInkMultiplier } from '../ink/pigment'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
@@ -18,6 +19,7 @@ export type ProductionShape = Pick<SigilAnalysis, 'kind' | 'output' | 'geometric
   economy?: SigilEconomy
 }
 interface Body {
+  doc: SigilDoc
   analysis: SigilAnalysis; economy: SigilEconomy; identity: string; step: ReferenceStep
   overlap: CoreOverlap
   children: Map<number, Body | undefined>; transfers: Map<string, Map<ElementId, Decimal>>; structure: boolean
@@ -41,7 +43,10 @@ export function transferSub(total: Decimal, { reference, power }: SubTransfer): 
  * fusion, inscription and transport; quality/certification remain untouched. */
 export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   transfer: SubTransfer = { reference: 100, power: 1 }, outer = true,
-  child: (did: number) => Pick<Body, 'economy'> | undefined = () => undefined) {
+  child: (did: number) => (Pick<Body, 'economy'> & { doc?: SigilDoc }) | undefined = () => undefined, paintDoc?: SigilDoc) {
+  const localIds = context.ink ? new Set(a.features.active.map(s => s.id)) : undefined
+  const doc: SigilDoc = { shapes: localIds ? (paintDoc?.shapes ?? [...a.features.src.values()]).filter(s => localIds.has(s.id)) : [], nextSeq: 1 }
+  const samples = context.ink ? pigmentSamples(doc) : []
   const overlap = coreOverlap(a.cores.map(c => c.core))
   const taxes = new Map(overlap.cores.flatMap(c => {
     const tax = Decimal.pow(OVERLAP_RETAIN, Math.max(0, c.count - OVERLAP_FREE))
@@ -60,7 +65,10 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
         const info = child(c.core.sub!.did)
         if (!info) continue
         const structure = coupling === 'source' ? 1 : c.muls.reduce((v, m) => v * m.mul, 1)
-        const factor = c.core.circumR ** 2 * context.tune('core.sub.eff', 1) * structure * (field ? global : 1) * eta
+        const shape = a.features.src.get(c.core.shapeIds[0]), phase = shape?.p.inkPhase ?? 0
+        const relation = context.ink && info.doc && (phase ? context.ink.opposite : context.ink.similar)
+          ? subInkMultiplier(doc, info.doc, c.core.center, c.core.circumR, phase, context.ink.power) : 1
+        const factor = c.core.circumR ** 2 * context.tune('core.sub.eff', 1) * structure * (field ? global : 1) * eta * relation
         const scale = info.economy.total.gt(0) ? transferSub(info.economy.total, transfer).div(info.economy.total) : new Decimal(0)
         const value = info.economy.output[c.core.element].mul(scale).mul(factor).mul(taxes.get(c.core.id) ?? 1)
         imported[c.core.element] = imported[c.core.element].add(value)
@@ -69,7 +77,8 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
       } else {
         // Retain the historic geometry-delivery fallback of saves whose sub
         // licence is mastered while its economic research is unavailable.
-        const value = new Decimal(c.value * (c.core.kind === 'sub' ? 1 : global) * eta).mul(taxes.get(c.core.id) ?? 1)
+        const color = context.ink && c.core.kind !== 'sub' ? coreInkMultiplier(samples, c.core, context.ink.power) : 1
+        const value = new Decimal(c.value * (c.core.kind === 'sub' ? 1 : global) * eta * color).mul(taxes.get(c.core.id) ?? 1)
         values.set(c.core.id, value.toNumber())
         output[c.core.element] = output[c.core.element].add(value)
       }
@@ -129,11 +138,11 @@ export class EconomicSigils {
       subIdentity: did => child(did)?.identity ?? `missing:${did}`,
       subSymmetry: did => child(did)?.analysis.features.geometry?.order ?? 1 }
     const a = analyze(doc, context, { namedFilter: () => false })
-    const settled = settleEconomy(a, context, this.transfer, outer, child)
+    const settled = settleEconomy(a, context, this.transfer, outer, child, doc)
     const signature = contentKey(doc, did => child(did)?.identity ?? `missing:${did}`,
       did => child(did)?.analysis.features.geometry?.order ?? 1)
     const identity = this.program.intern(signature)
     a.features.ctx = resolvedContext(context, children)
-    return { analysis: a, ...settled, identity, step, children, structure: this.transfer.coupling !== 'source' }
+    return { doc, analysis: a, ...settled, identity, step, children, structure: this.transfer.coupling !== 'source' }
   }
 }

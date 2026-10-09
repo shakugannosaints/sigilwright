@@ -3,7 +3,7 @@ import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
 import { curioGrantText, curioRewardSummary } from '../curio'
-import { game, onGameReplaced } from '../runtime'
+import { game, onGameReplaced, saveNow } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import { sfx } from '../audio/sfx'
@@ -54,6 +54,7 @@ export function useGameToasts(): void {
           sfx('discover')
         }),
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
+        game.bus.on('ink:entered', () => { saveNow(); sfx('star'); ui().setModal({ kind: 'ink-entry' }) }),
         game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)
           if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000 })

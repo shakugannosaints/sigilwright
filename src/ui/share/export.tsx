@@ -30,7 +30,8 @@ export function artworkSvg(art: AlbumArtwork, pixels: number, style: ShareStyle)
       const extent = Math.max(d.extent, fade?.to ?? 0) + .04
       const fadeDef = fade ? `<mask id="${mask}" maskUnits="userSpaceOnUse" x="${-extent}" y="${-extent}" width="${2 * extent}" height="${2 * extent}"><radialGradient id="${mask}-g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${fade.to}">${[[0, 1], [.25, .8], [.5, .45], [.75, .15], [1, 0]].map(([k, a]) => `<stop offset="${(fade.from + k * (fade.to - fade.from)) / fade.to}" stop-color="#fff" stop-opacity="${a}"/>`).join('')}</radialGradient><rect x="${-extent}" y="${-extent}" width="${2 * extent}" height="${2 * extent}" fill="url(#${mask}-g)"/></mask>` : ''
       const opacity = p.opacity ?? A.nestedThumbOpacity * A.nestedDepthOpacity ** d.depth
-      return `${fadeDef}<path d="${xml(p.d)}" stroke="${colors.get(p.ink ?? '--gold') || A.fallbackInk}" stroke-opacity="${opacity}" stroke-width="${width * (p.width ?? A.nestedStroke)}"${p.dash ? ` stroke-dasharray="${p.dash.join(' ')}"` : ''}${fade ? ` mask="url(#${mask})"` : ''}/>`
+      const color = colors.get(p.ink ?? '--gold') ?? (p.ink?.startsWith('rgb(') ? p.ink : A.fallbackInk)
+      return `${fadeDef}<path d="${xml(p.d)}" stroke="${xml(color)}" stroke-opacity="${opacity}" stroke-width="${width * (p.width ?? A.nestedStroke)}"${p.dash ? ` stroke-dasharray="${p.dash.join(' ')}"` : ''}${fade ? ` mask="url(#${mask})"` : ''}/>`
     }).join('')
     return `<g id="${ids.get(d.key)}">${paths}${d.children.map(use).join('')}</g>`
   }).join('')

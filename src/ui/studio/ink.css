@@ -1,0 +1,21 @@
+.ink-menu { position:relative }
+.ink-controls { position:fixed; left:12px; top:12px; z-index:45; width:310px; max-height:70vh; overflow:auto; padding:14px; font-size:.78rem; display:flex; flex-direction:column; gap:9px }
+.ink-head,.ink-actions,.ink-cost { display:flex; align-items:center; gap:8px }
+.ink-head { justify-content:space-between }
+.ink-controls p { margin:0; line-height:1.6 }
+.ink-controls label { display:flex; gap:8px; align-items:center; justify-content:space-between }
+.ink-controls .field { min-width:0; width:160px }
+.ink-controls input[type=range] { min-width:0; width:120px }
+.ink-bill,.ink-precision,.ink-sub { border-top:1px solid var(--line); padding-top:9px; display:flex; flex-direction:column; gap:8px }
+.ink-device-controls { display:flex; flex-direction:column; gap:8px; padding:10px; font-size:.75rem }
+.ink-device-controls .field { width:100%; min-width:0 }
+.ink-device-controls p { margin:0; max-width:210px; line-height:1.5 }
+.ink-entry-mark { margin:24px auto; font-size:4rem; color:var(--gold); text-align:center; animation:ink-entry-mark 2.4s ease-out }
+.ink-entry { position:relative; overflow:hidden }
+.ink-entry:before,.ink-entry:after { content:''; position:absolute; inset:15% -15%; pointer-events:none; border-top:1px solid var(--gold); transform:rotate(23deg); opacity:0; animation:ink-entry-crack 2.4s ease-out }
+.ink-entry:after { transform:rotate(-37deg); animation-delay:.1s }
+.ink-entry-reduced .ink-entry-mark,.ink-entry-reduced:before,.ink-entry-reduced:after { animation:none }
+@keyframes ink-entry-mark { 0% { opacity:0; transform:scale(.75) } 45% { opacity:1; filter:brightness(3); transform:scale(1.08) } 100% { opacity:1; filter:brightness(1); transform:scale(1) } }
+@keyframes ink-entry-crack { 30% { opacity:0 } 45% { opacity:.8 } 100% { opacity:0 } }
+@media(prefers-reduced-motion:reduce) { .ink-entry-mark,.ink-entry:before,.ink-entry:after { animation:none } }
+[data-reduce-motion="true"] .ink-entry-mark,[data-reduce-motion="true"] .ink-entry:before,[data-reduce-motion="true"] .ink-entry:after { animation:none }

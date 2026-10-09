@@ -138,7 +138,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                   'sep',
                   { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
                     kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
-                    onConfirm: () => { game.deleteDesign(id); sfx('delete') },
+                    onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
                   }) },
                 ], d.name)
               }}>
@@ -165,7 +165,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                 <Tip content={t('bp.delete')}>
                   <button className="btn sm icon ghost danger" onClick={() => setModal({
                     kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
-                    onConfirm: () => { game.deleteDesign(id); sfx('delete') },
+                    onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
                   })}><Icon name="trash" size={14} /></button>
                 </Tip>
               </div>

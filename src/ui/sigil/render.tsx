@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useId, useMemo, useState, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS } from './appearance'
+import { coloredPaths, InkOverlay } from './inkDrawing'
 import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { TiledNested } from './TiledNested'
 import { expandedPaths, SMALL_VECTOR_PATHS, type PaintDefinition, type PaintPath, type PaintPlan, type PaintView } from './tile-plan'
@@ -127,6 +128,7 @@ export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1 }:
               return g && <FadedPath key={s.id} curves={g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
                 strokeWidth={width * A.nestedStroke} vectorEffect="non-scaling-stroke" />
             })}
+            <InkOverlay doc={d.doc} stroke={width * A.nestedStroke} />
             {d.children.map(use)}
           </g>
         ))}
@@ -190,6 +192,7 @@ export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): Pa
         if (!g) continue
         const fade = rayFadeRange(g.curves, STUDIO_RAY_FADE)
         own.paths.push({ d: curvesPath(g.curves), fade })
+        own.paths.push(...coloredPaths(s))
         own.extent = Math.max(own.extent, g.extent, fade?.to ?? 0)
       }
       paintPaths.set(d.doc, own)
@@ -289,6 +292,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
               style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
           )
         })}
+        <InkOverlay doc={doc} stroke={stroke} />
         {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} /> : nestedContent}
         {ins && <InscriptionRing spec={ins} counted={analysis?.ins?.counted} detail={size >= 120} stroke={stroke * 0.9} />}
       </g>

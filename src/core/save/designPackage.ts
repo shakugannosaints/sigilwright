@@ -2,6 +2,7 @@ import { R } from '../registry'
 import type { Design } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { cleanShapeName } from '../sigil/ops'
+import { validInkBands } from '../ink/pigment'
 import { cleanInscription, importDesign, pack, unpack } from './save'
 import { validateShapeParameters } from './validate'
 import { finitePrimitive, retireInfinityDoc } from './retiredInfinity'
@@ -84,6 +85,7 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
         !s.p || typeof s.p !== 'object' || Object.values(s.p).some(x => typeof x !== 'number' || !Number.isFinite(x)) ||
         (s.name !== undefined && typeof s.name !== 'string')) return fail()
       shapeIds.add(s.id); seqs.add(s.seq)
+      if (s.ink && !validInkBands(s.ink)) return fail()
       if (R.primitives.must(finitePrimitive(s.prim)).params.some(param =>
         !(s.prim === 'spiral' && param.key === 'w' && s.p.w === undefined) && !Number.isFinite(s.p[param.key]))) return fail()
       try { validateShapeParameters(s.prim, s.p, 'design') } catch { return fail() }

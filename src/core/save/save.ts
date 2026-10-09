@@ -6,6 +6,7 @@ import { SCHEMA, ECONOMY_VERSION, initialRuleStates, newState } from '../economy
 import type { GameState, StudioDraft } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { cleanShapeName } from '../sigil/ops'
+import { validInkBands } from '../ink/pigment'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 import { cleanLeyPresets } from '../ley/presets'
 import { readSpeedrun } from '../economy/speedrun'
@@ -450,6 +451,7 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   const params = (p: unknown) => !!p && typeof p === 'object' && !Array.isArray(p) && Object.values(p).every(v => typeof v === 'number' && Number.isFinite(v))
   if (typeof draft.name !== 'string' || !doc || !Array.isArray(doc.shapes) || !Number.isInteger(doc.nextSeq) || doc.nextSeq < 1) return undefined
   if (doc.shapes.some(s => !s || typeof s.id !== 'string' || typeof s.prim !== 'string' || !Number.isInteger(s.seq) || s.seq < 1 || !params(s.p) ||
+    (s.ink && !validInkBands(s.ink)) ||
     (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' || !params(s.bind.args))))) return undefined
   try { for (const s of doc.shapes) { if (!R.primitives.has(s.prim)) return undefined; validateShapeParameters(s.prim, s.p, 'draft') } }
   catch { return undefined }
@@ -497,13 +499,14 @@ export const importSave = (code: string): GameState => deserialize(unpack('SW1.'
 const round = (x: number) => Math.round(x * 1e6) / 1e6
 
 export function exportDesign(name: string, doc: SigilDoc): string {
-  const slim = { n: name, s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
+  const slim = { n: name, s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}), ...(s.ink ? { k: s.ink } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
   return pack('SWD1.', JSON.stringify(slim))
 }
 
 export function importDesign(code: string): { name: string; doc: SigilDoc } {
-  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind'] }[]; w?: unknown }
-  const shapes = j.s.filter(x => R.primitives.has(finitePrimitive(x.p))).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(cleanShapeName(x.n) ? { name: cleanShapeName(x.n) } : {}), ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}) }))
+  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind']; k?: unknown }[]; w?: unknown }
+  if (j.s.some(x => x.k != null && !validInkBands(x.k))) throw new Error('Invalid pigment data')
+  const shapes = j.s.filter(x => R.primitives.has(finitePrimitive(x.p))).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(cleanShapeName(x.n) ? { name: cleanShapeName(x.n) } : {}), ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}), ...(x.k ? { ink: x.k as NonNullable<SigilDoc['shapes'][number]['ink']> } : {}) }))
   const nextSeq = shapes.reduce((a, s) => Math.max(a, s.seq), 0) + 1
   const ins = cleanInscription(j.w)
   const doc = { shapes, nextSeq, ...(ins ? { ins } : {}) }

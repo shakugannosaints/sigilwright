@@ -338,7 +338,7 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
       sfx('save')
       onClose()
     } catch (e) { if (mounted.current && !(e instanceof DOMException && e.name === 'AbortError')) {
-      setBad(true); setError(e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : t('share.import.failed'))
+      setBad(true); setError(e instanceof DesignPackageError ? t(`share.error.${e.reason}`, { name: e.designName }) : t(e instanceof Error && e.message === 'ink.insufficient' ? 'ink.insufficient' : 'share.import.failed'))
     } } finally { importJob.current = undefined; if (mounted.current) setProgress(undefined) }
   }
   const loadFile = async (file: File) => {
@@ -518,5 +518,10 @@ export function Modals() {
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
   if (m.kind === 'ending') return <EndingModal onClose={close} />
+  if (m.kind === 'ink-entry') return <Shell title={t('ink.entry.title')} onClose={close} className={`ink-entry ${useUI.getState().settings.reduceMotion ? 'ink-entry-reduced' : ''}`} acknowledgeOnly>
+    <div className="ink-entry-mark">ℵ₀</div>
+    <p>{t('ink.entry.body')}</p>
+    <div className="modal-acts"><button className="btn primary" onClick={() => { close(); useUI.getState().focusCodex('r.ink.foundation') }}>{t('ink.entry.continue')}</button></div>
+  </Shell>
   return null
 }

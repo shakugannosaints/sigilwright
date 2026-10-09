@@ -11,6 +11,7 @@ const sameParams = (a: Params, b: Params): boolean => a === b ||
 
 function sameShape(a: ShapeDef, b: ShapeDef): boolean {
   return a === b || (a.id === b.id && a.seq === b.seq && a.prim === b.prim && a.name === b.name && a.guide === b.guide && sameParams(a.p, b.p) &&
+    (a.ink === b.ink || JSON.stringify(a.ink) === JSON.stringify(b.ink)) &&
     (a.bind === b.bind || (!!a.bind && !!b.bind && a.bind.source === b.bind.source && a.bind.construct === b.bind.construct && sameParams(a.bind.args, b.bind.args))))
 }
 
@@ -51,7 +52,7 @@ export function withoutShapeNames(doc: SigilDoc): SigilDoc {
 
 /** The geometric preview also settles the outer inscription separately. */
 export function geometryDoc(doc: SigilDoc): SigilDoc {
-  return { nextSeq: doc.nextSeq, shapes: withoutShapeNames(doc).shapes }
+  return { nextSeq: doc.nextSeq, shapes: withoutShapeNames(doc).shapes.map(s => { if (!s.ink) return s; const { ink: _ink, ...shape } = s; return shape }) }
 }
 
 /**
