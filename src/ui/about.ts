@@ -1,2 +1,2 @@
 // Build / credits facts shown on the title screen and in Settings → About.
-export const APP_VERSION = 'v0.1.1.6'
+export const APP_VERSION = 'v0.1.1.7'
