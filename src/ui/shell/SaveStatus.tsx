@@ -29,6 +29,6 @@ export function SaveStatusBar() {
     {(status.phase==='loading'||status.phase==='preparing')&&<button className="btn ghost sm" onClick={cancelSaveLoading}>{t('save.load.cancel')}</button>}
     {(warn||pending)&&canPlaySave()&&<button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button>}
     {warn&&<button className="btn ghost sm" disabled={busy} onClick={async()=>{setBusy(true);try {await retrySave()} finally {setBusy(false)}}}>{t('save.retry')}</button>}
-    <button className="btn ghost sm" onClick={()=>manage({kind:'save-slots'})}>{t('settings.slots.title')}</button>
+    <button className="btn ghost sm" onClick={()=>manage({kind:'settings',tab:'save'})}>{t('settings.slots.title')}</button>
   </div>
 }

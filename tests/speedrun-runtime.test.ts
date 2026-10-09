@@ -181,7 +181,7 @@ describe('speedrun save creation and offline boundaries', () => {
     visibility(true)
     vi.advanceTimersByTime(3600000)
     visibility(false)
-    ui.useUI.getState().setModal({ kind: 'save-slots' })
+    ui.useUI.getState().setModal({ kind: 'settings', tab: 'save' })
     vi.advanceTimersByTime(5000)
     expect(runtime.game.state.speedrun!.elapsed).toBeCloseTo(1)
     ui.useUI.getState().setModal(null)

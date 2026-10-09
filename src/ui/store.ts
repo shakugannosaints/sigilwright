@@ -13,7 +13,8 @@ import { setLocale, normalizeLocale, type Locale } from '../i18n'
 import { normalizePanels, type PanelPreferences } from './kit/panelLayout'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
-export type Modal = null | { kind: 'settings' } | { kind: 'save-slots' } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-album'; albumId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
+export type SettingsTab = 'general' | 'save' | 'stats' | 'about' | 'speedrun'
+export type Modal = null | { kind: 'settings'; tab?: SettingsTab } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-album'; albumId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'keys' }
 
 export interface Settings {
   locale: Locale
@@ -184,7 +185,7 @@ export function useTicker(hz = 8): number {
   return n
 }
 
-const syncSpeedrunPause = (s: UIState) => setSpeedrunPaused(s.view === 'title' || ['settings', 'speedrun', 'save-slots'].includes(s.modal?.kind ?? ''))
+const syncSpeedrunPause = (s: UIState) => setSpeedrunPaused(s.view === 'title' || ['settings', 'speedrun'].includes(s.modal?.kind ?? ''))
 syncSpeedrunPause(useUI.getState())
 useUI.subscribe((s, prev) => {
   if(s.view!==prev.view)setTitleActive(s.view==='title')

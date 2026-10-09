@@ -11,7 +11,7 @@ import { buildDesignPackage, DesignPackageError, designDependencies, exportDesig
 import { Game } from '../../core/economy/game'
 import { fmtDuration, t, type Locale , useLocale } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
-import { FONT_SCALES, useUI, useTicker, type Settings } from '../store'
+import { FONT_SCALES, useUI, useTicker, type Settings, type SettingsTab } from '../store'
 import { Icon } from '../kit/Icon'
 import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
@@ -90,14 +90,15 @@ function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return <div className="set-row"><span className="set-label">{label}</span><span className="set-ctrl">{children}</span></div>
 }
 
-function SettingsModal({ onClose }: { onClose: () => void }) {
+function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => void; initialTab?: SettingsTab }) {
   useLocale()
   const s = useUI(x => x.settings)
   const set = useUI(x => x.setSettings)
   const setModal = useUI(x => x.setModal)
   const setView = useUI(x => x.setView)
   const toast = useUI(x => x.toast)
-  const [tab, setTab] = useState<'general' | 'save' | 'stats' | 'about' | 'speedrun'>('general')
+  const [tab, setTab] = useState<SettingsTab>(initialTab)
+  useEffect(() => { setTab(initialTab) }, [initialTab])
   const [exportText, setExportText] = useState('')
   const [importText, setImportText] = useState('')
   const [importErr, setImportErr] = useState<false | 'invalid' | 'read'>(false)
@@ -508,8 +509,7 @@ export function Modals() {
   // Preserve other dialogs and queue the warning until they are acknowledged.
   if (!m) return performanceWarning ? <PerformanceWarningModal /> : null
   if (m.kind === 'keys') return <KeysModal onClose={close} />
-  if (m.kind === 'settings') return <SettingsModal onClose={close} />
-  if (m.kind === 'save-slots') return <Shell title={t('settings.slots.title')} onClose={close} wide><SaveSlotsPanel /></Shell>
+  if (m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.tab} />
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.designId} target={{ designId: m.designId }} /></Shell>

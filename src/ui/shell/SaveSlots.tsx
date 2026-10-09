@@ -72,7 +72,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
           manage({kind:'confirm',titleKey:'settings.import.confirm',bodyKey:'settings.import.confirm.body',params:{name:title},confirmKey:'settings.import.do',onConfirm:async()=>{
             const ok=await replaceSaveSlotPersisted(info.id,next)
             toast({tone:ok?'gold':'plain',titleKey:ok?'settings.import.done':'settings.slots.storage'})
-            if(ok&&!active)manage({kind:'save-slots'})
+            if(ok&&!active)manage({kind:'settings',tab:'save'})
           }})
         } catch {if(mounted.current)setMessage('save.restore.invalid')}
         finally {if(mounted.current)setReading(false)}
@@ -82,7 +82,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         confirmKey: 'settings.slots.delete', danger: true, onConfirm: async () => {
           const ok = await deleteSaveSlotPersisted(info.id)
           if (!ok) toast({ tone: 'plain', titleKey: 'settings.slots.storage' })
-          else if (!active) manage({ kind: 'save-slots' })
+          else if (!active) manage({ kind: 'settings', tab: 'save' })
         },
       })}><Icon name="trash" size={14} />{t('settings.slots.delete')}</button>}
     </div>
@@ -90,7 +90,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
   </section>
 }
 
-/** Shared by the title screen and the settings save tab. */
+/** The single save management surface, inside the settings save tab. */
 export function SaveSlotsPanel() {
   useLocale()
   useSaveSlotsChange()

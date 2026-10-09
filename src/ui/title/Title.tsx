@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { APP_VERSION } from '../about'
 import { fmtDuration, t, useLocale } from '../../i18n'
-import { activeSaveSlot, canCreateActiveSave, canPlaySave, switchSaveSlotPersisted, deleteSaveSlotPersisted, game, hasSave, saveSlotName, saveStatus } from '../runtime'
+import { activeSaveSlot, canCreateActiveSave, canPlaySave, switchSaveSlotPersisted, game, hasSave, saveSlotName, saveStatus } from '../runtime'
 import { useSaveSlotsChange, useUI } from '../store'
 import { startMusic, playTrack } from '../audio/music'
 import { audioContext, sfx } from '../audio/sfx'
@@ -106,13 +106,6 @@ export function Title() {
       <div className="ts-foot">
         <span className="mono faint">{APP_VERSION} · {t('title.build')}</span>
         <span className="spacer" />
-        {saved && (
-          <button className="btn ghost sm" onClick={() => setModal({ kind: 'confirm', titleKey: 'settings.reset', bodyKey: 'settings.reset.body', confirmKey: 'settings.reset.do', danger: true, onConfirm: async () => {
-            if (!await deleteSaveSlotPersisted(activeSaveSlot())) useUI.getState().toast({ tone: 'plain', titleKey: 'settings.slots.storage' })
-          } })}>
-            <Icon name="trash" size={14} />{t('settings.reset')}
-          </button>
-        )}
       </div>
     </div>
   )
