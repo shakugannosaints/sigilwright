@@ -5,17 +5,16 @@
 .cx-tabs .tab, .cx-tabs .help { flex: none; white-space: nowrap; }
 .cx-body { flex: 1; min-height: 0; }
 .cx-scroll { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 16px; }
-.cx-scroll .stage-projects { margin: 10px 0 18px; }
-.cx-branches.cx-research-list { align-items: stretch; gap: 22px; }
-.cx-research-list .cx-branch { min-width: 0; }
-.cx-research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
-.cx-research-grid .cx-node { position: static; min-width: 0; min-height: 5.5rem; gap: 10px; }
-.cx-research-grid .cx-node-head { min-width: 0; flex-wrap: wrap; }
-.cx-research-grid .cx-node-head .serif { overflow-wrap: anywhere; }
-.cx-research-empty { padding: 16px 0; line-height: 1.8; }
+.cx-research-workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.cx-projects { flex: none; min-height: 0; max-height: 34%; overflow: auto; overscroll-behavior: contain; }
+.cx-projects .stage-projects { margin: 6px 12px; padding: 6px 12px; }
+.cx-projects .stage-projects summary { font-size: .875rem; }
+@media (max-width: 600px) { .cx-project-caption { display: none; } }
+.cx-chapter-label { position: absolute; left: 0; font-size: .75rem; line-height: 1.5; color: var(--text-2); }
+.cx-chapter-label span { color: var(--gold-a4); }
 .cx-side { flex: none; width: 320px; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
 
-.cx-tree { position: relative; margin: 0 auto; }
+.cx-tree { position: relative; }
 .cx-links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .cx-links path { fill: none; stroke: var(--line); stroke-width: 1; }
 .cx-links path.on { stroke: var(--gold-a3); }
@@ -198,7 +197,7 @@ html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
 .ts-foot { display: flex; align-items: center; padding: 14px 18px; animation: view-in 1s var(--ease) 2.4s both; }
 
 /* ── Codex · branches, levels, techniques ─────────────────── */
-.cx-branches { display: flex; flex-direction: column; gap: 34px; align-items: center; }
+.cx-branches { display: flex; flex-direction: column; gap: 34px; align-items: flex-start; }
 .cx-branch { display: flex; flex-direction: column; gap: 12px; }
 .cx-branch-head { display: flex; align-items: center; gap: 6px; }
 .cx-lv { font-size: var(--fs-func); color: var(--text-2); letter-spacing: 0.04em; }
@@ -342,7 +341,6 @@ html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
 .cx-jump { flex: none; white-space: nowrap; height: 26px; padding: 0 9px; border-radius: 999px; font-size: .75rem; color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; }
 .cx-jump:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.05); }
 .cx-jump.on { color: var(--gold); background: var(--gold-a1); }
-.cx-research-mode { border: 1px solid var(--line); }
 .cx-jump.filter { border: 1px solid var(--line); }
 .cx-jump.filter.on { color: var(--gold); border-color: var(--gold-a3); background: rgba(212, 175, 105, 0.07); }
 .cx-jump-n { font-size: .6875rem; color: var(--text-2); }

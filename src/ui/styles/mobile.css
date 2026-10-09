@@ -197,6 +197,12 @@
 .is-mobile .cx-tabs { overflow-x: auto; scrollbar-width: none; }
 .is-mobile .cx-tabs .tab { flex: none; }
 .is-mobile .cx-body { padding-bottom: var(--sheet-bar); }
+/* The tree's measured frame must exclude the resting detail drawer. */
+.is-mobile .cx-research-workspace { margin-bottom: calc(var(--sheet-bar) + 2px); }
+.is-mobile .cx-research-canvas { padding-bottom: 0; }
+.is-mobile .cx-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.is-mobile .cx-projects .stage-projects { margin: 0 6px; padding: 2px 4px; }
+.is-mobile .cx-projects .stage-projects summary { padding: 2px; }
 /* Long descriptions scroll inside the drawer; its actions stay above the navigation. */
 .is-mobile .cx-detail-layout { flex: 1; min-height: 0; padding: 0; gap: 0; overflow: hidden; }
 .is-mobile .cx-d-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 14px; }

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, afterEach, expect, it, vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
-import { ResearchEntries, RuleCards } from '../src/ui/codex/Codex'
+import { ResearchTree, RuleCards } from '../src/ui/codex/Codex'
 import { Calculations } from '../src/ui/codex/Calculations'
 import { CALCULATION_TERMS } from '../src/ui/kit/calculations'
 import { game } from '../src/ui/runtime'
@@ -11,38 +11,40 @@ vi.hoisted(() => vi.stubGlobal('localStorage', { getItem: () => null, setItem: (
 afterAll(() => vi.unstubAllGlobals())
 const previous = game.state
 afterEach(() => { game.state = previous; game.invalidate() })
-const list = (picked?: string) => renderToStaticMarkup(<ResearchEntries compact branch="all" onlyReady fresh={new Set()} onPick={() => undefined} picked={picked} />)
+const tree = (picked?: string, onlyReady = false) => renderToStaticMarkup(<ResearchTree onlyReady={onlyReady} fresh={new Set()} onPick={() => undefined} picked={picked} />)
 
-it('shows the first available research without fixed tree coordinates, even before it is affordable', () => {
+it('shows the first research at the start of the connected tree, even before it is affordable', () => {
   game.state = new Game().state
   game.state.flags.altar = 1
   game.invalidate()
-  const html = list()
+  const html = tree()
   expect(html).toContain('data-guide="res-r.square"')
-  expect(html).toContain('cx-research-grid')
-  expect(html).not.toContain('cx-links')
-  expect(html).not.toContain('left:')
-  expect(html).not.toContain('data-guide="res-r.hex"')
+  expect(html).toContain('cx-links')
+  expect(html).toMatch(/data-guide="res-r.square"[^>]*left:0;top:30px/)
+  expect(html).toContain('data-guide="res-r.hex"')
 })
 
-it('keeps a selected completed research visible under the available filter', () => {
+it('highlights available research while retaining prerequisites and selected completed research', () => {
   game.state = new Game().state
   game.state.flags.altar = 1
   game.state.research.push('r.square')
   game.invalidate()
-  expect(list()).not.toContain('data-guide="res-r.square"')
-  expect(list('r.square')).toContain('data-guide="res-r.square"')
+  expect(tree(undefined, true)).toMatch(/data-guide="res-r.square"[^>]*class="[^"]*muted/)
+  expect(tree('r.square', true)).toMatch(/data-guide="res-r.square"[^>]*class="cx-node done[^"\n]*picked  /)
+  expect(tree(undefined, true)).toContain('data-guide="res-r.hex"')
 })
 
-it('keeps prerequisites and completed research accessible in category lists and the full tree', () => {
+it('shows unlocked chapters together and includes an explicitly selected future chapter', () => {
   game.state = new Game().state
   game.state.flags.altar = 1
   game.invalidate()
-  const props = { onPick: () => undefined, fresh: new Set<string>(), branch: 'form' as const, onlyReady: false }
-  const html = renderToStaticMarkup(<ResearchEntries {...props} compact />)
-  expect(html).toContain('data-guide="res-r.hex"')
-  expect(html).not.toContain('data-guide="res-r.splitter"')
-  expect(renderToStaticMarkup(<ResearchEntries {...props} compact={false} />)).toContain('cx-links')
+  expect(tree()).toContain('data-guide="res-r.splitter"')
+  expect(tree()).not.toContain('data-guide="res-r.sub"')
+  expect(tree('r.sub')).toContain('data-guide="res-r.sub"')
+  game.state.ward = 3
+  game.invalidate()
+  expect(tree()).toContain('data-guide="res-r.sub"')
+  expect(tree()).toContain('data-guide="res-r.square"')
 })
 
 it('moves all live calculation topics to their own searchable page', () => {
@@ -57,7 +59,7 @@ it('browsing research and calculations leaves game progression untouched', () =>
   game.state.flags.altar = 1
   game.invalidate()
   const before = JSON.stringify(game.state)
-  list()
+  tree()
   renderToStaticMarkup(<Calculations />)
   expect(JSON.stringify(game.state)).toBe(before)
 })

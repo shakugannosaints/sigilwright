@@ -16,12 +16,13 @@ const MARGIN = 48
 const K_MIN = 0.5, K_MAX = 1.6
 const DRAG_PX = 4
 
-export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, className = '' }: {
+export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, minZoom = K_MIN, className = '' }: {
   children: ReactNode
   fill?: boolean
   resetKey?: unknown
-  focus?: { sel: string; nonce: number; align?: 'center' | 'start' }
+  focus?: { sel: string; nonce: number; align?: 'center' | 'start'; fit?: boolean }
   pad?: number
+  minZoom?: number
   className?: string
 }) {
   useLocale()
@@ -32,15 +33,16 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
   const [view, setView] = useState<View>({ x: pad, y: pad, k: 1 })
   const [moved, setMoved] = useState(false)
   const [grabbing, setGrabbing] = useState(false)
+  const focusTracking = useRef({ nonce: undefined as number | undefined, follow: true, zoom: 1 })
 
   const clamp = useCallback((v: View): View => {
     const { vw, vh, cw, ch } = sizeRef.current
-    const k = Math.min(K_MAX, Math.max(K_MIN, v.k))
+    const k = Math.min(K_MAX, Math.max(minZoom, v.k))
     const w = cw * k, h = ch * k
     const x = w + 2 * pad <= vw ? (vw - w) / 2 : Math.min(pad, Math.max(vw - w - pad, v.x))
     const y = h + 2 * pad <= vh ? pad : Math.min(pad, Math.max(vh - h - pad - MARGIN, v.y))
     return { x, y, k }
-  }, [pad])
+  }, [pad, minZoom])
 
   // Track frame and content sizes (layout sizes ignore the transform).
   const measureNow = () => {
@@ -65,20 +67,26 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
   // Centre a focused element.
   useEffect(() => {
     if (!focus || !ct.current) return
+    const requested = focusTracking.current.nonce !== focus.nonce
+    if (requested) focusTracking.current = { nonce: focus.nonce, follow: true, zoom: focusTracking.current.follow ? focusTracking.current.zoom : view.k }
+    // Keep an explicitly fitted target visible while headers/panels settle or resize.
+    // Manual camera movement ends tracking until the next navigation request.
+    if (!focusTracking.current.follow || !requested && !focus.fit) return
     const el = ct.current.querySelector<HTMLElement>(focus.sel)
     if (!el) return
     measureNow()
     const c = ct.current.getBoundingClientRect(), r = el.getBoundingClientRect()
     setView(v => {
       const { vw, vh } = sizeRef.current
+      const k = focus.fit ? Math.min(focusTracking.current.zoom, Math.max(minZoom, Math.min((vw - 2 * pad) * v.k / r.width, (vh - 2 * pad) * v.k / r.height))) : v.k
       if (focus.align === 'start') {
         const lx = (r.left - c.left) / v.k, ly = (r.top - c.top) / v.k
-        return clamp({ k: v.k, x: pad - lx * v.k, y: pad - ly * v.k })
+        return clamp({ k, x: pad - lx * k, y: pad - ly * k })
       }
       const cx = (r.left - c.left + r.width / 2) / v.k, cy = (r.top - c.top + r.height / 2) / v.k
-      return clamp({ k: v.k, x: vw / 2 - cx * v.k, y: vh / 2 - cy * v.k })
+      return clamp({ k, x: vw / 2 - cx * k, y: vh / 2 - cy * k })
     })
-  }, [focus?.nonce]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [focus?.nonce, size]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const frame = vp.current
@@ -86,6 +94,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
       const el = event.target as Element
       if (!ct.current?.contains(el)) return
       event.preventDefault(); event.stopPropagation()
+      focusTracking.current.follow = false
       measureNow()
       const c = ct.current.getBoundingClientRect(), r = el.getBoundingClientRect()
       setView(v => clamp({ k: v.k, x: sizeRef.current.vw / 2 - (r.left - c.left + r.width / 2), y: sizeRef.current.vh / 2 - (r.top - c.top + r.height / 2) }))
@@ -100,12 +109,13 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     if (!el) return
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
+      focusTracking.current.follow = false
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1
       if (e.ctrlKey || e.metaKey) {
         const rect = el.getBoundingClientRect()
         const px = e.clientX - rect.left, py = e.clientY - rect.top
         setView(v => {
-          const k = Math.min(K_MAX, Math.max(K_MIN, v.k * Math.exp(-e.deltaY * unit * 0.0015)))
+          const k = Math.min(K_MAX, Math.max(minZoom, v.k * Math.exp(-e.deltaY * unit * 0.0015)))
           return clamp({ k, x: px - ((px - v.x) * k) / v.k, y: py - ((py - v.y) * k) / v.k })
         })
       } else {
@@ -130,6 +140,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     pinch.current = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2 - rect.left, my: (a.y + b.y) / 2 - rect.top, v: clamp(view) }
     drag.current = null
     suppressClick.current = true
+    focusTracking.current.follow = false
     setGrabbing(true)
   }
   const onPointerDown = (e: React.PointerEvent) => {
@@ -153,7 +164,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
         const [a, b] = [...touches.current.values()]
         const rect = vp.current!.getBoundingClientRect()
         const mx = (a.x + b.x) / 2 - rect.left, my = (a.y + b.y) / 2 - rect.top
-        const k = Math.min(K_MAX, Math.max(K_MIN, p.v.k * (Math.hypot(a.x - b.x, a.y - b.y) / p.d)))
+        const k = Math.min(K_MAX, Math.max(minZoom, p.v.k * (Math.hypot(a.x - b.x, a.y - b.y) / p.d)))
         // Keep the content point under the starting midpoint under the current midpoint.
         const cx = (p.mx - p.v.x) / p.v.k, cy = (p.my - p.v.y) / p.v.k
         setView(clamp({ k, x: mx - cx * k, y: my - cy * k }))
@@ -167,6 +178,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     if (!d.live) {
       if (Math.hypot(dx, dy) < DRAG_PX) return
       d.live = true
+      focusTracking.current.follow = false
       vp.current?.setPointerCapture(e.pointerId)
       setGrabbing(true)
     }
@@ -191,7 +203,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
     if (suppressClick.current) { e.stopPropagation(); e.preventDefault(); suppressClick.current = false }
   }
 
-  const home = () => { setView(clamp({ x: pad, y: pad, k: 1 })); setMoved(false) }
+  const home = () => { focusTracking.current.follow = false; setView(clamp({ x: pad, y: pad, k: 1 })); setMoved(false) }
   const shown = clamp(view)
   return (
     <div ref={vp} className={`pan-canvas ${grabbing ? 'grabbing' : ''} ${className}`}
@@ -201,7 +213,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, c
         style={{ width: fill ? Math.max(0, size.vw - 2 * pad) : 'max-content', transform: `translate(${shown.x}px, ${shown.y}px) scale(${shown.k})` }}>
         {children}
       </div>
-      {moved && (
+      {(moved || shown.k !== 1) && (
         <button className="pan-home btn sm ghost" onClick={home} onPointerDown={e => e.stopPropagation()}>
           <Icon name="fit" size={13} />{shown.k !== 1 ? `${Math.round(shown.k * 100)}%` : t('canvas.home')}
         </button>

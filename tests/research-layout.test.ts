@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
 import { BAL } from '../src/content/economy/balance'
+import { researchLayout } from '../src/ui/codex/researchLayout'
 
 describe('research tree layout', () => {
   it('gives every research node a distinct position within its branch', () => {
@@ -19,6 +20,47 @@ describe('research tree layout', () => {
       const nodes = Array.from({ length: course.count }, (_, i) => R.research.must(`r.course.${course.chapter}.${i + 1}`))
       expect(Math.min(...nodes.map(r => r.col))).toBeGreaterThan(previousRight)
       previousRight = Math.max(...nodes.map(r => r.col))
+    }
+  })
+
+  it('compacts sparse chapter grids without changing content coordinates or dependencies', () => {
+    const nodes = [
+      { id: 'feature', col: 4, row: 3, tier: 1, requires: [] },
+      { id: 'r.course.1.1', col: 8, row: 6, tier: 1, requires: ['feature'] },
+      { id: 'r.course.1.2', col: 8, row: 7, tier: 1, requires: ['r.course.1.1'] },
+      { id: 'future', col: 14, row: 4, tier: 2, requires: ['r.course.1.2'] },
+    ]
+    const before = JSON.stringify(nodes)
+    const layout = researchLayout(nodes, { w: 188, h: 86, scale: 1 })
+    expect(JSON.stringify(nodes)).toBe(before)
+    expect(layout.positions.get('feature')).toEqual({ x: 0, y: 30 })
+    expect(layout.groups.map(({ tier, engineering }) => ({ tier, engineering }))).toEqual([
+      { tier: 1, engineering: false }, { tier: 1, engineering: true }, { tier: 2, engineering: false },
+    ])
+    expect(layout.positions.get('future')!.x).toBe(0)
+    const a = layout.positions.get('r.course.1.1')!, b = layout.positions.get('r.course.1.2')!
+    expect(b.y - a.y).toBe(108)
+    const link = layout.links.find(l => l.key === 'r.course.1.1-r.course.1.2')!
+    expect(link.d).toBe(`M94,${a.y + 86} C94,${(a.y + 86 + b.y) / 2} 94,${(a.y + 86 + b.y) / 2} 94,${b.y}`)
+  })
+
+  it.each([1, 1.5])('keeps all registered cards separate and within their branches at font scale %s', scale => {
+    const all = R.research.all().filter(r => !r.disabled && !r.retired)
+    for (const branch of new Set(all.map(r => r.branch))) {
+      const nodes = all.filter(r => r.branch === branch)
+      const w = 188 * scale, h = 86 * scale
+      const layout = researchLayout(nodes, { w, h, scale })
+      expect(layout.positions.size).toBe(nodes.length)
+      expect(layout.links.map(l => l.key).sort()).toEqual(nodes.flatMap(r => r.requires.filter(id => nodes.some(p => p.id === id)).map(id => `${id}-${r.id}`)).sort())
+      const points = [...layout.positions.entries()]
+      for (let i = 0; i < points.length; i++) {
+        const [id, p] = points[i]
+        expect(p.x).toBeGreaterThanOrEqual(0)
+        expect(p.y).toBeGreaterThanOrEqual(0)
+        expect(p.x + w).toBeLessThanOrEqual(layout.width)
+        expect(p.y + h).toBeLessThanOrEqual(layout.height)
+        for (const [other, q] of points.slice(i + 1)) expect(p.x + w <= q.x || q.x + w <= p.x || p.y + h <= q.y || q.y + h <= p.y, `${id} overlaps ${other}`).toBe(true)
+      }
     }
   })
 })

@@ -112,24 +112,12 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
   const investmentName = next?.kind === 'research' ? t(R.research.get(next.id)?.nameKey ?? next.id)
     : next?.kind === 'upgrade' ? t(R.upgrades.get(next.id)?.nameKey ?? next.id) : undefined
   return <>
-    {active && <div className="project-queue">
-      <strong>{prioritized ? t('ui.text.575bf963d9') : t('ui.text.0f0217a59d')} · {localizeText(active.title)}</strong>
-      <span className="dim"> · {Math.round(projectProgress(game, active).fraction * 100)}%</span>
-      {investmentName && investmentName !== localizeText(active.title) && <span className="dim">{t('ui.text.15e2b9d01a')}{investmentName}</span>}
-      {status && <span className="dim"> · {!status.ready ? t('ui.text.135a4ea311') : game.canAfford(status.cost) ? t('ui.text.4c63a4d1c6')
-        : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join('、') })
-          : Number.isFinite(status.seconds) ? t('ui.text.ea92a3d101', { p0: fmtDuration(status.seconds * 1000) }) : t('ui.text.02d23af216', { p0: fmt(status.eta.div(3600)) })}</span>}
-      {next?.kind === 'research' && <button className="btn small" onClick={() => onPick(next.id)}>{t('ui.text.468f8162a9')}</button>}
-      {next?.kind === 'album' && <span className="dim">{t('ui.text.700b8188ae')}</span>}
-      {status?.ready && status.seconds > 3600 && <p className="dim">{t('ui.text.22ae6ec54d')}</p>}
-    </div>}
-    {game.hasResearch('r.sub') && <SubarrayWorkbench />}
     <details className="stage-projects" onToggle={e => {
       const open = e.currentTarget.open
       setExpanded(open)
       if (open) guideFact('projects-open')
     }}>
-    <summary data-guide="stage-projects">{t('ui.text.5f986f2542')}{done}/{rows.length}{active && ` · ${localizeText(active.title)}`}</summary>
+    <summary data-guide="stage-projects">{t('ui.text.5f986f2542')}{done}/{rows.length}{active && <span className="cx-project-caption"> · {localizeText(active.title)}</span>}</summary>
     {expanded && <>
     <select className="field" aria-label={t('ui.text.bd71a456cf')} value={chapter} onChange={e => setSelected(Number(e.target.value))}>
       {Array.from({ length: game.state.ward }, (_, i) => <option value={i + 1} key={i}>{t('codex.chapter', { n: i + 1 })}</option>)}
@@ -151,6 +139,18 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
       })}
     </div><GoalQueue /></>}
     </details>
+    {active && <div className="project-queue">
+      <strong>{prioritized ? t('ui.text.575bf963d9') : t('ui.text.0f0217a59d')} · {localizeText(active.title)}</strong>
+      <span className="dim"> · {Math.round(projectProgress(game, active).fraction * 100)}%</span>
+      {investmentName && investmentName !== localizeText(active.title) && <span className="dim">{t('ui.text.15e2b9d01a')}{investmentName}</span>}
+      {status && <span className="dim"> · {!status.ready ? t('ui.text.135a4ea311') : game.canAfford(status.cost) ? t('ui.text.4c63a4d1c6')
+        : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join('、') })
+          : Number.isFinite(status.seconds) ? t('ui.text.ea92a3d101', { p0: fmtDuration(status.seconds * 1000) }) : t('ui.text.02d23af216', { p0: fmt(status.eta.div(3600)) })}</span>}
+      {next?.kind === 'research' && <button className="btn small" onClick={() => onPick(next.id)}>{t('ui.text.468f8162a9')}</button>}
+      {next?.kind === 'album' && <span className="dim">{t('ui.text.700b8188ae')}</span>}
+      {status?.ready && status.seconds > 3600 && <p className="dim">{t('ui.text.22ae6ec54d')}</p>}
+    </div>}
+    {game.hasResearch('r.sub') && <SubarrayWorkbench />}
   </>
 }
 
