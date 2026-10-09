@@ -97,6 +97,8 @@ interface UIState {
   /** Remount view-local selections and history when another game is loaded. */
   gameNonce: number
   codexFocus?: string
+  /** Tutorial navigation reveals the card without opening a phone drawer. */
+  codexFocusPassive?: boolean
   libraryQuery: LibraryQuery
   setLibraryQuery(p: Partial<LibraryQuery>): void
   setView(v: View): void
@@ -146,7 +148,7 @@ export const useUI = create<UIState>((set, get) => ({
     if (ttl > 0) window.setTimeout(() => get().dismiss(id), ttl)
   },
   dismiss: id => set(s => ({ toasts: s.toasts.filter(x => x.id !== id) })),
-  focusCodex: id => withPreparedGame(()=>set(s => ({ view: 'codex', prevView: s.view, codexFocus: id }))),
+  focusCodex: id => withPreparedGame(()=>set(s => ({ view: 'codex', prevView: s.view, codexFocus: id, codexFocusPassive: false }))),
 }))
 
 /** Re-render on every game `change` event (purchases, research, blueprint edits). */
@@ -202,6 +204,6 @@ onGameReplaced(() => {
   useUI.setState(s => ({
     view: 'title', prevView: 'blueprint', modal: null, toasts: [],
     studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1, starSky: undefined,
-    gameNonce: s.gameNonce + 1, codexFocus: undefined, libraryQuery: defaultLibraryQuery(),
+    gameNonce: s.gameNonce + 1, codexFocus: undefined, codexFocusPassive: false, libraryQuery: defaultLibraryQuery(),
   }))
 })

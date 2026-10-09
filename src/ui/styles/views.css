@@ -1,9 +1,18 @@
 /* ── Codex ──────────────────────────────────────────────── */
 .view.codex { display: flex; gap: 12px; padding: 12px; }
 .cx-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.cx-tabs { display: flex; flex: none; align-items: center; gap: 4px; height: 40px; padding: 0 6px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line-soft); }
+.cx-tabs { display: flex; flex: none; align-items: center; gap: 4px; min-height: 40px; padding: 4px 6px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line-soft); }
 .cx-tabs .tab, .cx-tabs .help { flex: none; white-space: nowrap; }
 .cx-body { flex: 1; min-height: 0; }
+.cx-scroll { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 16px; }
+.cx-scroll .stage-projects { margin: 10px 0 18px; }
+.cx-branches.cx-research-list { align-items: stretch; gap: 22px; }
+.cx-research-list .cx-branch { min-width: 0; }
+.cx-research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
+.cx-research-grid .cx-node { position: static; min-width: 0; min-height: 5.5rem; gap: 10px; }
+.cx-research-grid .cx-node-head { min-width: 0; flex-wrap: wrap; }
+.cx-research-grid .cx-node-head .serif { overflow-wrap: anywhere; }
+.cx-research-empty { padding: 16px 0; line-height: 1.8; }
 .cx-side { flex: none; width: 320px; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
 
 .cx-tree { position: relative; margin: 0 auto; }
@@ -329,9 +338,11 @@ html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
 .keys-k .kbd { white-space: nowrap; }
 
 /* ── Research tools, cost table, pinned target (R6 · B3) ─────── */
-.cx-tools { display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line-soft); flex: none; }
+.cx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; min-height: 36px; padding: 6px 10px; border-bottom: 1px solid var(--line-soft); flex: none; }
 .cx-jump { flex: none; white-space: nowrap; height: 26px; padding: 0 9px; border-radius: 999px; font-size: .75rem; color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; }
 .cx-jump:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.05); }
+.cx-jump.on { color: var(--gold); background: var(--gold-a1); }
+.cx-research-mode { border: 1px solid var(--line); }
 .cx-jump.filter { border: 1px solid var(--line); }
 .cx-jump.filter.on { color: var(--gold); border-color: var(--gold-a3); background: rgba(212, 175, 105, 0.07); }
 .cx-jump-n { font-size: .6875rem; color: var(--text-2); }
@@ -441,7 +452,11 @@ body.has-goal .pin-pill { top: calc(var(--guide-bar-bottom, calc(var(--topbar-h)
 .cx-named-card.dusty, .cx-curio.dusty { border-style: dashed; background: linear-gradient(125deg, rgba(146, 137, 113, .09), transparent 70%); }
 .dusty .cx-named-name, .dusty .cx-curio-name { color: var(--text-3); }
 .dusty .cx-named-veil, .dusty .cx-curio-veil { opacity: .45; }
-.cx-calculations { padding: 14px 18px; margin-bottom: 18px; }
-.cx-calculations summary { cursor: pointer; padding: 7px 0; color: var(--gold); }
-.cx-calculations > details { border-top: 1px solid var(--line-1); margin-top: 8px; }
+.cx-calculations-page { display: flex; flex-direction: column; gap: 16px; max-width: 960px; margin: 0 auto; }
+.cx-calculations-page h1 { margin: 0; font-size: 1.375rem; color: var(--gold); }
+.cx-calculations-page header p { font-size: .8125rem; line-height: 1.8; margin-bottom: 0; }
+.cx-calculations-index { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
+.cx-calculations-index .cx-jump { height: auto; min-height: 26px; white-space: normal; padding: 6px 10px; }
+.cx-calculation { padding: 18px 20px; scroll-margin-top: 12px; }
+.cx-calculation h2 { margin: 0; font-size: 1rem; color: var(--gold); }
 .calculation-text { line-height: 1.8; overflow-wrap: anywhere; }

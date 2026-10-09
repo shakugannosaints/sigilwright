@@ -54,6 +54,9 @@ function evaluate(ctx: GuideCtx): { step?: GuideStepDef; index: number; total: n
 }
 
 function findAnchor(name: string): HTMLElement | null {
+  // A chosen research on a phone is acted on in its detail drawer.
+  const action = name.startsWith('res-') && document.querySelector<HTMLElement>(`.m-sheet.open [data-research="${CSS.escape(name.slice(4))}"]`)
+  if (action && action.getBoundingClientRect().width > 0) return action
   const all = document.querySelectorAll<HTMLElement>(`[data-guide="${CSS.escape(name)}"]`)
   for (const el of all) {
     const r = el.getBoundingClientRect()
@@ -75,6 +78,27 @@ function findAnchor(name: string): HTMLElement | null {
 }
 
 type Rect = { l: number; t: number; w: number; h: number; panel?: string }
+type Side = 'top' | 'bottom' | 'left' | 'right'
+
+/** Keep the target actionable even when enlarged copy cannot fit beside it. */
+export function placeGuideTip(rect: Rect, size: { w: number; h: number }, viewport: { w: number; h: number; minTop: number }, pref: Side = 'bottom') {
+  const gap = 12, m = 8
+  const { w: vw, h: vh, minTop } = viewport
+  const topRoom = Math.max(0, rect.t - gap - minTop)
+  const bottomRoom = Math.max(0, vh - m - Math.max(minTop, rect.t + rect.h + gap))
+  const fits = (sd: Side) => sd === 'right' ? rect.l + rect.w + gap + size.w <= vw - m
+    : sd === 'left' ? rect.l - gap - size.w >= m
+      : (sd === 'top' ? topRoom : bottomRoom) >= size.h
+  const opposite: Record<Side, Side> = { right: 'left', left: 'right', top: 'bottom', bottom: 'top' }
+  const side: Side = ([pref, opposite[pref], 'top', 'bottom'] as Side[]).find(fits)
+    ?? (topRoom >= bottomRoom ? 'top' : 'bottom')
+  const maxHeight = side === 'top' ? topRoom : side === 'bottom' ? bottomRoom : Math.max(0, vh - m - minTop)
+  const height = Math.min(size.h, maxHeight)
+  const cx = rect.l + rect.w / 2, cy = rect.t + rect.h / 2
+  const x = Math.max(m, Math.min(side === 'right' ? rect.l + rect.w + gap : side === 'left' ? rect.l - gap - size.w : cx - size.w / 2, vw - size.w - m))
+  const y = Math.max(minTop, Math.min(side === 'bottom' ? rect.t + rect.h + gap : side === 'top' ? rect.t - gap - height : cy - height / 2, vh - height - m))
+  return { side, x, y, maxHeight, height }
+}
 
 function useAnchorRect(name: string | undefined): Rect | null {
   const [rect, setRect] = useState<Rect | null>(null)
@@ -105,33 +129,23 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
   const [size, setSize] = useState({ w: 280, h: 72 })
   useLayoutEffect(() => {
     const el = box.current
-    if (el && (el.offsetWidth !== size.w || el.offsetHeight !== size.h)) setSize({ w: el.offsetWidth, h: el.offsetHeight })
+    // Measure the full text, including when the bubble is capped and scrollable.
+    // Measuring the capped height would alternate between capped and full layouts.
+    const height = el ? el.scrollHeight + el.offsetHeight - el.clientHeight : 0
+    if (el && (el.offsetWidth !== size.w || height !== size.h)) setSize({ w: el.offsetWidth, h: height })
   })
   if (!rect) return null
-  const gap = 12
   const m = 8
   const vw = window.innerWidth
   const vh = window.innerHeight
   // Header and sidebar tips also stay below the goal, including wrapped resource rows.
   const reserved = document.querySelector('.guide-bar')?.getBoundingClientRect()
   const minTop = reserved ? reserved.bottom + 8 : m
-  type Side = 'top' | 'bottom' | 'left' | 'right'
-  const fits = (sd: Side) => sd === 'right' ? rect.l + rect.w + gap + size.w <= vw - m
-    : sd === 'left' ? rect.l - gap - size.w >= m
-      : sd === 'top' ? rect.t - gap - size.h >= minTop
-        : rect.t + rect.h + gap + size.h <= vh - m
-  const pref: Side = tip.placement ?? 'bottom'
-  const opposite: Record<Side, Side> = { right: 'left', left: 'right', top: 'bottom', bottom: 'top' }
-  // Preferred side, then its mirror, then above / below (narrow screens have no room beside a wide anchor).
-  const side: Side = ([pref, opposite[pref], 'top', 'bottom'] as Side[]).find(fits) ?? pref
+  const { side, x, y, maxHeight, height } = placeGuideTip(rect, size, { w: vw, h: vh, minTop }, tip.placement)
   const cx = rect.l + rect.w / 2
   const cy = rect.t + rect.h / 2
-  let x = side === 'right' ? rect.l + rect.w + gap : side === 'left' ? rect.l - gap - size.w : cx - size.w / 2
-  let y = side === 'bottom' ? rect.t + rect.h + gap : side === 'top' ? rect.t - gap - size.h : cy - size.h / 2
-  x = Math.max(m, Math.min(x, vw - size.w - m))
-  y = Math.max(minTop, Math.min(y, vh - size.h - m))
   const arrow = side === 'left' || side === 'right'
-    ? { top: Math.max(14, Math.min(cy - y, size.h - 14)) }
+    ? { top: Math.max(14, Math.min(cy - y, height - 14)) }
     : { left: Math.max(14, Math.min(cx - x, size.w - 14)) }
   const pad = 4
   const hTop = Math.max(3, rect.t - pad)
@@ -139,7 +153,7 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
   return createPortal(
     <>
       <div className="guide-halo" style={{ left: rect.l - pad, top: hTop, width: rect.w + pad * 2, height: hBottom - hTop }} />
-      <div ref={box} className={`guide-tip panel side-${side}`} style={{ left: x, top: y }} role="dialog">
+      <div ref={box} className={`guide-tip panel side-${side}`} style={{ left: x, top: y, maxHeight, overflowY: height < size.h ? 'auto' : undefined }} role="dialog">
         <i className="gt-arrow" style={arrow} />
         <button className="gt-close" onClick={onHide} aria-label={t('guide.hideTip')}><Icon name="close" size={11} /></button>
         <div className="gt-text"><GlossaryText>{rect.panel ? t('guide.panel.expand', { name: rect.panel }) : t(tip.key, tip.params)}</GlossaryText></div>
@@ -239,6 +253,13 @@ export function Guide() {
     document.body.classList.toggle('has-goal', active)
     return () => document.body.classList.remove('has-goal')
   }, [active])
+  // Reveal the requested research once on entry or step change, including when
+  // opening the stage plan has pushed its card below the scroll viewport.
+  useEffect(() => {
+    if (!active || view !== 'codex' || step?.view !== 'codex') return
+    const anchor = step.tip?.(ctx)?.anchor
+    if (anchor?.startsWith('res-')) useUI.setState({ codexFocus: anchor.slice(4), codexFocusPassive: true })
+  }, [active, view, step?.id])
   if (!active || !step) return null
 
   const setMinP = (v: boolean) => { setMin(v); localStorage.setItem(guideSaveKey(), v ? '1' : '0'); sfx('tap') }
