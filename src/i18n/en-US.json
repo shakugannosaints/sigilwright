@@ -605,7 +605,7 @@
  "studio.overlap.title": "Core overlap",
  "studio.overlap.summary": "{n} / {total} cores taxed",
  "studio.overlap.value": "{n} overlaps · {efficiency} retained",
- "studio.overlap.help": "Each physical core pair counts once. Interstice cores are exempt from overlap counts and penalties. Filled regions count positive-area overlap, including containment; edge and point contact do not count. A Spokes arm entering a filled region counts; any intersection between two Spokes cores counts. Counts 0–6 are free; at 7+, efficiency is 0.9^(count−6). Sub-sigil disks count locally, with interiors settled per layer. Only actual output changes; quality and trials stay fixed. Point to a core to highlight it and its counterparts; nested cores highlight their outer placement.",
+ "studio.overlap.help": "Each physical core pair counts once. Interstice cores are exempt from overlap counts and penalties. Filled regions count positive-area overlap, including containment; edge and point contact do not count. A Spokes arm entering a filled region counts; any intersection between two Spokes cores counts. Counts apply to each core’s overlaps, not the total number of cores. Counts 0–7 are free; at 8+, efficiency is 0.9^(count−7). Sub-sigil disks count locally, with interiors settled per layer. Only actual output changes; quality and trials stay fixed. Point to a core to highlight it and its counterparts; nested cores highlight their outer placement.",
  "studio.sub.title": "Sub-sigil expansion",
  "studio.sub.self": "Self-reference",
  "studio.sub.depth": "Root + {n} sub-sigil layers",

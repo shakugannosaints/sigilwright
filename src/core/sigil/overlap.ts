@@ -1,7 +1,7 @@
 import type { Core, ElementId } from './types'
 import type { V2 } from '../math/vec'
 
-export const OVERLAP_FREE = 6
+export const OVERLAP_FREE = 7
 export const OVERLAP_RETAIN = .9
 export interface OverlapCore {
   coreIds: string[]; shapeIds: string[]; elements: ElementId[]

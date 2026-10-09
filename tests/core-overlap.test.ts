@@ -95,19 +95,19 @@ describe('physical core overlap', () => {
       expect(overlapHighlights(cores,['direct'])).toEqual(['direct','other'])
     }
   })
-  it('starts tax at seven other cores, and counts distinct sizes equally', () => {
-    const cores = Array.from({length:8},(_,i) => square(`c${i}`,0,0,1-i*.05))
-    expect(coreOverlap(cores.slice(0,7)).taxed).toBe(0)
-    const eight = coreOverlap(cores)
-    expect(eight.taxed).toBe(8)
-    expect(eight.cores.every(c => c.count === 7 && c.efficiency === .9)).toBe(true)
-    expect(coreOverlap([...cores,square('ninth',0,0,.1)]).cores.every(c => c.count === 8 && c.efficiency === .81)).toBe(true)
-    expect(coreOverlap([...cores].reverse()).cores.map(c => c.count)).toEqual(eight.cores.map(c => c.count))
+  it('starts tax at eight other cores, and counts distinct sizes equally', () => {
+    const cores = Array.from({length:9},(_,i) => square(`c${i}`,0,0,1-i*.05))
+    expect(coreOverlap(cores.slice(0,8)).taxed).toBe(0)
+    const nine = coreOverlap(cores)
+    expect(nine.taxed).toBe(9)
+    expect(nine.cores.every(c => c.count === 8 && c.efficiency === .9)).toBe(true)
+    expect(coreOverlap([...cores,square('tenth',0,0,.1)]).cores.every(c => c.count === 9 && c.efficiency === .81)).toBe(true)
+    expect(coreOverlap([...cores].reverse()).cores.map(c => c.count)).toEqual(nine.cores.map(c => c.count))
   })
   it('taxes each core by its own neighbors, without propagating through a cluster', () => {
     const small = Array.from({length:8},(_,i) => disk(`c${i}`,(i%4-.5)*.3,(Math.floor(i/4)-.5)*.3,.05))
     const result = coreOverlap([square('outer',0,0,2),...small])
-    expect(result.cores[0]).toMatchObject({count:8,efficiency:.81})
+    expect(result.cores[0]).toMatchObject({count:8,efficiency:.9})
     expect(result.cores.slice(1).every(c => c.count === 1 && c.efficiency === 1)).toBe(true)
   })
   it('counts only licensed active cores, with auxiliary circles and guide shapes excluded', () => {
