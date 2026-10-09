@@ -1,0 +1,441 @@
+{
+  "name": "八方岚轮",
+  "conditions": {
+    "ward": 2,
+    "research": [
+      "r.square",
+      "r.hex",
+      "r.segment",
+      "r.ray"
+    ],
+    "upgrades": {
+      "u.capacity": 24
+    },
+    "capacity": 32,
+    "precision": 0.12,
+    "symCap": 6,
+    "junctionCap": 10,
+    "tuning": "base rules, no deepening",
+    "rules": "all chapter I-II mastered",
+    "inscription": false
+  },
+  "checked": 3504,
+  "params": [
+    8,
+    4,
+    0.5,
+    0.128,
+    24,
+    false,
+    0
+  ],
+  "wind": 30.950201276147286,
+  "output": {
+    "fire": 0,
+    "earth": 0,
+    "water": 0,
+    "wind": 30.950201276147286,
+    "steam": 0,
+    "magma": 0,
+    "thunder": 0,
+    "dust": 0,
+    "aether": 0
+  },
+  "load": 32.77,
+  "eta": 0.9535579117416966,
+  "shapes": 64,
+  "symmetry": {
+    "n": 8,
+    "mirror": true,
+    "axis": 0
+  },
+  "cores": [
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": -0.5,
+        "y": 6.123233995736766e-17
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    },
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": -0.35355339059327384,
+        "y": -0.35355339059327373
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    },
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": -0.35355339059327373,
+        "y": 0.3535533905932738
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    },
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": -9.184850993605148e-17,
+        "y": -0.5
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    },
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": 3.061616997868383e-17,
+        "y": 0.5
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    },
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": 0.3535533905932737,
+        "y": -0.35355339059327384
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    },
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": 0.35355339059327384,
+        "y": 0.3535533905932737
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    },
+    {
+      "kind": "spokes",
+      "element": "wind",
+      "center": {
+        "x": 0.5,
+        "y": -1.2246467991473532e-16
+      },
+      "base": 0.1,
+      "value": 0.75,
+      "muls": [
+        {
+          "rule": "st.circum",
+          "mul": 5
+        },
+        {
+          "rule": "st.chamber",
+          "mul": 1.5
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "core.spokes",
+      "count": 8
+    },
+    {
+      "id": "st.circum",
+      "mul": 5,
+      "count": 8
+    },
+    {
+      "id": "st.chamber",
+      "mul": 1.5,
+      "count": 8
+    },
+    {
+      "id": "gl.rotation",
+      "mul": 2
+    },
+    {
+      "id": "gl.mirror",
+      "mul": 1.2
+    },
+    {
+      "id": "gl.junction",
+      "mul": 1.15,
+      "count": 10
+    },
+    {
+      "id": "gl.lead",
+      "mul": 1.96,
+      "count": 24
+    },
+    {
+      "id": "ld.anchor",
+      "mul": 0.9,
+      "count": 64
+    }
+  ],
+  "leaders": [
+    {
+      "params": [
+        8,
+        4,
+        0.5,
+        0.128,
+        24,
+        false,
+        0
+      ],
+      "wind": 30.950201276147286,
+      "load": 32.77,
+      "eta": 0.9535579117416966,
+      "shapes": 64
+    },
+    {
+      "params": [
+        8,
+        4,
+        0.6,
+        0.128,
+        24,
+        false,
+        0
+      ],
+      "wind": 30.950201276147286,
+      "load": 32.77,
+      "eta": 0.9535579117416966,
+      "shapes": 64
+    },
+    {
+      "params": [
+        8,
+        4,
+        0.7,
+        0.128,
+        24,
+        false,
+        0
+      ],
+      "wind": 30.950201276147286,
+      "load": 32.77,
+      "eta": 0.9535579117416966,
+      "shapes": 64
+    },
+    {
+      "params": [
+        8,
+        4,
+        0.7,
+        0.16,
+        24,
+        false,
+        0
+      ],
+      "wind": 30.950201276147286,
+      "load": 32.77,
+      "eta": 0.9535579117416966,
+      "shapes": 64
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.5,
+        0.128,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.6,
+        0.128,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.7,
+        0.128,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.7,
+        0.16,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.5,
+        0.128,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.6,
+        0.128,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.7,
+        0.128,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    },
+    {
+      "params": [
+        12,
+        3,
+        0.7,
+        0.16,
+        12,
+        false,
+        0
+      ],
+      "wind": 30.285268927025243,
+      "load": 32.81,
+      "eta": 0.951234286868294,
+      "shapes": 60
+    }
+  ],
+  "verification": {
+    "importRoundTrip": true,
+    "allShapesActive": true,
+    "allPrimitivesUnlocked": true
+  },
+  "limitation": "Best in bounded radial and multiple-hub search; no global optimality proof; raw geometric output excludes economic multipliers and external amplifier chain."
+}
