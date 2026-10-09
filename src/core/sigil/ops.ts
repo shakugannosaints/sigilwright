@@ -89,13 +89,12 @@ export function resolveDoc(doc: SigilDoc): SigilDoc {
     if (s.bind) {
       const src = byId.get(s.bind.source)
       const con = R.constructs.get(s.bind.construct)
-      if (!src || !con || s.bind.construct === 'advance' && !doc.shapes.some(m => m.seq === s.bind!.args.mapper && m.prim === 'circle')) {
+      if (!src || !con) {
         delete s.bind
       } else {
-        const d = con.derive(src, s.bind.args, s.prim, doc)
+        const d = con.derive(src, s.bind.args, s.prim)
         s.prim = d.prim
-        const annotations = Object.fromEntries(['inputCenter', 'inputRadius', 'familyOutput'].filter(k => s.p[k] !== undefined).map(k => [k, s.p[k]]))
-        s.p = { ...normalize(d.prim, d.p), ...annotations }
+        s.p = normalize(d.prim, d.p)
       }
     }
     byId.set(s.id, s)
@@ -133,7 +132,7 @@ export function applyConstruct(doc: SigilDoc, sourceId: string, constructId: str
   for (const sp of con.spawn(src, opts)) {
     const seq = next.nextSeq++
     const id = shapeId(seq)
-    const d = con.derive(src, sp.args, sp.prim, next)
+    const d = con.derive(src, sp.args, sp.prim)
     next.shapes.push({ id, seq, prim: d.prim, p: normalize(d.prim, d.p), ...(src.guide ? { guide: true } : {}), ...(con.group && src.name ? { name: src.name } : {}), bind: { construct: con.id, source: src.id, args: sp.args } })
     ids.push(id)
   }
@@ -236,8 +235,6 @@ export function cleanOverlaps(doc: SigilDoc): { doc: SigilDoc; replacements: Map
   }
   const sameGeometry = (prim: string, a: Params, b: Params): boolean => {
     const def = R.primitives.get(prim)
-    if (['inputCenter', 'inputRadius', 'familyOutput'].some(k => (a[k] ?? 0) !== (b[k] ?? 0))) return false
-    if (prim === 'sequence' || prim === 'limit') return !!def?.same(a, b, tol)
     if (!def || !(def.same(a,b,tol) || !def.nested && sameContour(physical(prim,a),physical(prim,b),tol))) return false
     const na = def.nested?.(a), nb = def.nested?.(b)
     // A sub-sigil's analysis compares its ring; cleanup must also preserve the inner drawing's rotation.
@@ -248,24 +245,20 @@ export function cleanOverlaps(doc: SigilDoc): { doc: SigilDoc; replacements: Map
   for (const s of doc.shapes) {
     const key = `${s.prim}:${s.guide ? 'guide' : 'ink'}`
     const kept = buckets.get(key) ?? []
-    const match = kept.find(k => (!(s.bind?.construct === 'advance' || k.bind?.construct === 'advance') ||
-      JSON.stringify(s.bind) === JSON.stringify(k.bind)) && sameGeometry(s.prim, k.p, s.p))
+    const match = kept.find(k => sameGeometry(s.prim, k.p, s.p))
     if (match) replacements.set(s.id, match.id)
     else { kept.push(s); buckets.set(key, kept) }
   }
   if (!replacements.size) return { doc, replacements }
   const next = clone(doc)
   next.shapes = next.shapes.filter(s => !replacements.has(s.id))
-  const seqs = new Map(doc.shapes.map(s => [s.seq, doc.shapes.find(k => k.id === (replacements.get(s.id) ?? s.id))!.seq]))
   const byId = new Map<string, ShapeDef>()
   for (const s of next.shapes) {
-    if (s.prim === 'sequence' || s.prim === 'limit') for (const key of ['seed', 'anchor']) s.p[key] = seqs.get(s.p[key]) ?? s.p[key]
-    if (s.bind?.construct === 'advance') s.bind.args.mapper = seqs.get(s.bind.args.mapper) ?? s.bind.args.mapper
     const sourceId = s.bind && replacements.get(s.bind.source)
     if (s.bind && sourceId) {
       const src = byId.get(sourceId)
       const con = R.constructs.get(s.bind.construct)
-      const d = src && con ? con.derive(src, s.bind.args, s.prim, next) : null
+      const d = src && con ? con.derive(src, s.bind.args, s.prim) : null
       if (d && d.prim === s.prim && sameGeometry(s.prim, normalize(d.prim, d.p), s.p)) s.bind.source = sourceId
       else delete s.bind // Keep the surviving drawing in place when a replacement cannot reproduce it.
     }
@@ -322,7 +315,7 @@ function settle(next: SigilDoc, targets: Map<string, Params>): SigilDoc {
     if (targets.has(s.id) && s.bind) {
       const src = byId.get(s.bind.source)
       const con = R.constructs.get(s.bind.construct)
-      const d = src && con ? con.derive(src, s.bind.args, s.prim, next) : null
+      const d = src && con ? con.derive(src, s.bind.args, s.prim) : null
       const ok = !!d && d.prim === s.prim && R.primitives.must(s.prim).same(normalize(d.prim, d.p), s.p, 1e-6)
       if (!ok) delete s.bind
     }
@@ -339,7 +332,6 @@ function settle(next: SigilDoc, targets: Map<string, Params>): SigilDoc {
 export function insertShapes(doc: SigilDoc, shapes: readonly ShapeDef[], xf?: Xf): { doc: SigilDoc; ids: string[] } {
   const next = clone(doc)
   const map = new Map<string, string>()
-  const seqs = new Map<number, number>()
   const targets = new Map<string, Params>()
   for (const src of shapes) {
     const def = R.primitives.get(src.prim)
@@ -347,19 +339,10 @@ export function insertShapes(doc: SigilDoc, shapes: readonly ShapeDef[], xf?: Xf
     const seq = next.nextSeq++
     const id = shapeId(seq)
     map.set(src.id, id)
-    seqs.set(src.seq, seq)
     const p = xf ? def.transform(src.p, xf) : { ...src.p }
     const bind = src.bind && map.has(src.bind.source) ? { construct: src.bind.construct, source: map.get(src.bind.source)!, args: { ...src.bind.args } } : undefined
     next.shapes.push({ id, seq, prim: src.prim, p: normalize(src.prim, p), ...(src.name ? { name: src.name } : {}), ...(src.guide ? { guide: true } : {}), ...(bind ? { bind } : {}) })
     targets.set(id, p)
-  }
-  for (const s of next.shapes) if (targets.has(s.id)) {
-    if (s.prim === 'sequence' || s.prim === 'limit') for (const key of ['seed', 'anchor']) s.p[key] = seqs.get(s.p[key]) ?? 0
-    if (s.bind?.construct === 'advance') {
-      const mapper = seqs.get(s.bind.args.mapper)
-      if (mapper) s.bind.args.mapper = mapper
-      else delete s.bind
-    }
   }
   return { doc: settle(next, targets), ids: [...map.values()] }
 }

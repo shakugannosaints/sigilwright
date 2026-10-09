@@ -223,6 +223,6 @@ export async function thumbBitmap(props: SigilThumbProps, lookup: (id: string) =
   const vr = props.frame?.radius ?? (ward && inscription && doc.ins?.text ? INS_VIEW_R : 1.12)
   const layers = await nestedBitmaps(buildNestedDrawing(doc.shapes, lookup), colors, { ppu: size / (2 * vr), stroke, signal, version })
   check(signal)
-  const markup = renderToStaticMarkup(<SigilVector {...props} familyLookup={lookup} className={undefined} nestedContent={<BitmapContents layers={layers} />} />)
+  const markup = renderToStaticMarkup(<SigilVector {...props} className={undefined} nestedContent={<BitmapContents layers={layers} />} />)
   return raster(markup, size, colors, 1024, 128, signal)
 }

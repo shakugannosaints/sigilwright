@@ -9,9 +9,6 @@ import { xfRotate, xfScale } from '../../core/sigil/xf'
 import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Curve, Params, ShapeDef, ShapeGeom, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedBitmapContents, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
-import { FamilyContents } from '../sigil/FamilyContents'
-import { isFamilyShape } from '../../core/sigil/family'
-import { familyTemplates } from './FamilyControls'
 import { embeddable } from './Tools'
 import { StudioPaint, studioGeometries, paintJunctions } from '../sigil/StudioPaint'
 import { junctionPaths } from '../sigil/tile-plan'
@@ -71,7 +68,6 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const locale = useLocale()
   const st = useStudio()
   const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape } = st
-  const ordinaryNested = useMemo(() => doc.shapes.filter(s => !isFamilyShape(s)), [doc.shapes])
   const showLabels = st.showLabels || st.labelsPinned
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
@@ -300,7 +296,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const createFrom = (a: V2, b: V2 | null, shift = shiftGuide) => {
     if (tool === 'sub' && !subTarget(st.subDid, st.designId)) return
     const def = R.primitives.must(tool)
-    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : isFamilyShape({ prim: tool }) ? { did: familyTemplates(st.designId)[0]?.did ?? 0 } : st.curveVariant[tool] })
+    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
     const r = placeShape(doc, tool, p, { guide: st.guideMode || shift })
     let ids = [...r.ids]
     let next = r.doc
@@ -701,8 +697,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
               })}
             </g>
           )}
-          <NestedBitmapContents shapes={ordinaryNested} selfId={st.designId} ppu={base} viewport={{ width: size.w, height: size.h, ox, oy }} />
-          <FamilyContents doc={doc} index={st.familyPreview} stroke={1.2} />
+          <NestedBitmapContents shapes={doc.shapes} selfId={st.designId} ppu={base} viewport={{ width: size.w, height: size.h, ox, oy }} />
           {st.changeFocus && <g data-change-old pointerEvents="none">
             {st.changeFocus.old.map(s => {
               const geom = R.primitives.get(s.prim)?.geom(s.p)
@@ -815,7 +810,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       </svg>
   ), [doc.shapes, analysis, unscored, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, st.changeFocus, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
-    st.starVariant, st.curveVariant, st.subDid, st.familyPreview, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
+    st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
 
   return (
     <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: cursorStyle }}>

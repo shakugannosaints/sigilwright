@@ -26,7 +26,6 @@ import type { useEconomicPreview } from './useEconomicPreview'
 import type { EconomicDetail, EconomicPreview } from '../sigil/economicPreview'
 import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
 import { SubarrayBreakdown } from './SubarrayBreakdown'
-import { FamilyReport } from './FamilyControls'
 import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
 import { RuleChanges } from './BonusChanges'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
@@ -312,7 +311,6 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
     <MobileSheet id="studio" peek={peek}>
     <aside className="studio-analysis panel" data-guide="analysis" aria-busy={pending}>
       {economic.error && <p className="warn" role="status">{t('ui.text.6a827db068')}</p>}
-      <FamilyReport families={pending ? undefined : geometry.families} />
       <div className="an-tabs" role="tablist" aria-label={t('studio.analysis')} onKeyDown={e => {
         e.stopPropagation()
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return

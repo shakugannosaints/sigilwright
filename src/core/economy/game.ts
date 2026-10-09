@@ -24,9 +24,7 @@ import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '.
 import { ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
-import { infinityContainer, infinityRestart, infinityTemplate } from './infinity'
-import { proveCountable } from '../sigil/boundary'
-import { evaluateFamily, isFamilyShape, type FamilyPermissions, type FamilyResult } from '../sigil/family'
+import { isRetiredInfinityResearch, retireInfinityState } from '../save/retiredInfinity'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
 import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
@@ -36,7 +34,6 @@ import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type Speed
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
   ending: { at: number }
-  'infinity:entered': { rank: 1 | 2; design: string }
   'ley:named': { id: string; reward?: CurioGrantResult }
   change: void
   tick: number
@@ -87,8 +84,6 @@ export class Game {
   private cacheWeight = 0
   private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis }
   private automating = false
-  private familyResults = new Map<string, FamilyResult>()
-  private familyWorking = new Set<string>()
   private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number; missing?: string[] }>()
   private investmentForecasts = new Map<string, { flow: FlowSolution; rates: Record<string, Decimal> }>()
   private supplyForecasts = new Map<string, { stats: StatSheet; designs: string; rates: Record<string, Decimal> }>()
@@ -159,16 +154,19 @@ export class Game {
 
   constructor(state?: GameState) {
     this.state = state ?? newState()
+    retireInfinityState(this.state)
     normalizeMergerInputs(this.state.blueprint)
     this.holdUnsolvedCards()
     this.state.starCosts ??= {}
     this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
-    // Old saves may still track a finished or disabled target.
+    // Old saves may still track a finished, disabled or removed target.
     const pin = this.state.pin
     const def = pin ? R.research.get(pin) : undefined
-    if (pin && def && (def.disabled || this.researchLevel(pin) >= (def.levels ?? 1))) this.state.pin = undefined
-    if (R.research.get(this.state.automation.target)?.disabled) this.state.automation.target = ''
-    this.state.automation.queue = this.state.automation.queue.filter(goal => goal.kind !== 'research' || !R.research.get(goal.id)?.disabled)
+    if (pin && (isRetiredInfinityResearch(pin) || def && (def.disabled || this.researchLevel(pin) >= (def.levels ?? 1)))) this.state.pin = undefined
+    const target = R.research.get(this.state.automation.target)
+    if (target?.disabled || isRetiredInfinityResearch(this.state.automation.target)) this.state.automation.target = ''
+    this.state.automation.queue = this.state.automation.queue.filter(goal => goal.kind !== 'research' ||
+      !isRetiredInfinityResearch(goal.id) && !R.research.get(goal.id)?.disabled)
     this.restoreSeals()
     for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => this.recordAction(type, { gain: e.gain.toString() }))
     this.bus.on('ward:advance', e => this.recordAction('ward', e))
@@ -257,14 +255,13 @@ export class Game {
         subIdentity: did => this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - 1)?.identity ?? `missing:${did}`,
         subSymmetry: did => this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - 1)?.analysis.features.geometry?.order ?? 1,
         tune: (k, f) => (f + (tuneAdds.get(k) ?? 0)) * (tunes.get(k) ?? 1),
-        family: (doc, shape) => this.familyConstruction(doc, shape),
       }
       const slots = st.get('ins.slots')
       if (slots > 0) {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Persisted previews from before straight-corner / harmonic-boundary fixes must be recomputed.
-      this._ctxKey = JSON.stringify([3, this.state.flags['infinity.rank'] ?? 0, this.familyPermissions(), this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([4, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this.state.ward, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -273,7 +270,6 @@ export class Game {
   geometryContextKey(): string { this.ctx(); return this._ctxKey }
 
   invalidate(what: 'stats' | 'flow' = 'stats'): void {
-    this.familyResults.clear()
     this.designKeyCache = undefined
     if (what === 'stats') { this._stats = undefined; this._ctx = undefined }
     this._flow = undefined
@@ -576,7 +572,9 @@ export class Game {
   }
 
   isUnlocked(kind: 'prim' | 'construct' | 'node' | 'tool', id: string): boolean {
-    if (this.state.flags[`tool.${kind}.${id}`]) return true
+    // Native drawing permissions already earned in a withdrawn test save remain usable.
+    if (this.state.flags[`tool.${kind}.${id}`] && (kind === 'prim' ? R.primitives.has(id) :
+      kind === 'construct' ? R.constructs.has(id) : kind === 'tool' && R.research.all().some(r => !r.disabled && r.unlocks.tools?.includes(id)))) return true
     if (kind === 'prim') { const u = R.primitives.get(id)?.unlock; return u === null || (!!u && this.hasResearch(u)) }
     if (kind === 'construct') { const u = R.constructs.get(id)?.unlock; return u === null || (!!u && (this.hasResearch(u) || this.hasTechnique(u))) }
     if (kind === 'node') {
@@ -835,7 +833,6 @@ export class Game {
   researchVisible(id: string): boolean {
     const r = R.research.get(id)
     if (!r || r.retired || r.disabled) return false
-    if (r.branch === 'boundary' && this.state.flags['infinity.rank']) return false
     if ((r.tier ?? 1) > this.state.ward) return false
     if (r.visibleAfter && !this.state.flags[r.visibleAfter]) return false
     if (r.gateRule) return this.state.rules[r.gateRule] !== 'unknown'
@@ -1515,7 +1512,6 @@ export class Game {
 
   /** Learned drawing precision is permanent across every reset layer. */
   precision(): number {
-    if (this.state.flags['infinity.rank'] || this.hasResearch('r.boundary.precision')) return 0
     const raw = this.stats.get('precision')
     // Withdrawn boundary studies could leave a zero historical record.
     this.state.life.precisionBest = Math.max(R.stats.must('precision').min ?? 0, Math.min(raw, this.state.life.precisionBest))
@@ -1667,8 +1663,7 @@ export class Game {
     // is identical for every placement, analysis and preview in this revision.
     const roots = [...new Set(doc.shapes.flatMap(shape => {
       const nested = !shape.guide && R.primitives.get(shape.prim)?.nested?.(shape.p)
-      const did = !shape.guide && isFamilyShape(shape) ? shape.p.did : nested ? nested.did : undefined
-      return did === undefined ? [] : [`d${did}`]
+      return nested ? [`d${nested.did}`] : []
     }))].sort()
     const rootKey = roots.join(',')
     const hit = this.referenceKeys.get(rootKey)
@@ -1678,9 +1673,8 @@ export class Game {
     const visit = (d: SigilDoc) => {
       for (const shape of d.shapes) {
         const nested = !shape.guide && R.primitives.get(shape.prim)?.nested?.(shape.p)
-        const did = !shape.guide && isFamilyShape(shape) ? shape.p.did : nested ? nested.did : undefined
-        if (did === undefined) continue
-        const id = `d${did}`
+        if (!nested) continue
+        const id = `d${nested.did}`
         if (seen.has(id)) continue
         seen.add(id)
         const child = this.state.designs[id]
@@ -2064,7 +2058,6 @@ export class Game {
       if (preview.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id), q: preview.curveQuality.eligible ? preview.curveQuality.contribution : 0 })
     }
     this.bus.emit('design:saved', { id, created: true })
-    if (!unresolved) this.checkSavedInfinity(id)
     return id
   }
 
@@ -2093,85 +2086,6 @@ export class Game {
     this.pruneLinks()
     this.blueprintChanged()
     this.bus.emit('design:saved', { id, created: false })
-    if (!unresolved) this.checkSavedInfinity(id)
-  }
-
-  familyPermissions(): FamilyPermissions {
-    return { input: !!this.state.flags['infinity.rank'] && this.hasResearch('r.infinity.input'),
-      transfer: this.hasResearch('r.infinity.transfer'), limit: this.hasResearch('r.infinity.limit'), solutions: this.hasResearch('r.infinity.solutions') }
-  }
-
-  familyConstruction(doc: SigilDoc, shape: import('../sigil/types').ShapeDef): FamilyResult {
-    const key = JSON.stringify([this.geometryContextKey(), this.designsKey(), doc, shape.id])
-    const cached = this.familyResults.get(key)
-    if (cached) return cached
-    const owner = `d${shape.p.did}`
-    const permissions = this.familyPermissions()
-    const alreadyWorking = this.familyWorking.has(owner)
-    if (alreadyWorking || !this.designReady(owner)) permissions.input = false
-    if (!alreadyWorking) this.familyWorking.add(owner)
-    try {
-      const result = evaluateFamily(doc, shape, this.state.designs, permissions, (instance, input) => {
-        const context: AnalyzeContext = { ...this.analysisContext(instance, owner), family: undefined, inputs: [input] }
-        const a = analyze(instance, context, { namedFilter: () => false })
-        // Preserve ordinary overlap and inscription settlement in every paid projection.
-        const settled = settleEconomy(a, context).economy
-        a.output = Object.fromEntries(ELEMENTS.map(e => [e, settled.output[e].toNumber()])) as typeof a.output
-        a.total = settled.total.toNumber()
-        return a
-      })
-      if (this.familyResults.size >= 64) this.familyResults.clear()
-      this.familyResults.set(key, result)
-      return result
-    } finally { if (!alreadyWorking) this.familyWorking.delete(owner) }
-  }
-
-  /** Includes completion of an explicitly saved body that was waiting for the worker. */
-  checkSavedInfinity(id: string): void {
-    if (!this.state.designs[id] || this.state.designs[id].unresolved) return
-    if (!this.state.flags['infinity.rank']) {
-      if (['scale', 'precision', 'feedback', 'recursion', 'anchor'].every(x => this.hasResearch(`r.boundary.${x}`)) &&
-        proveCountable(id, this.state.designs, this.ctx()).valid) this.enterInfinity()
-      return
-    }
-    let changed = false
-    for (const design of Object.values(this.state.designs)) {
-      if (design.unresolved) continue
-      for (const s of design.doc.shapes) {
-        if (s.guide || !isFamilyShape(s) || design.id !== id && `d${s.p.did}` !== id) continue
-        if (Math.hypot(s.p.cx, s.p.cy) + s.p.r > 1 + 1e-9) continue
-        const result = this.familyConstruction(design.doc, s)
-        if (result.problem || !result.rank) continue
-        for (const [flag, earned] of [['response', result.response], ['feedback', result.feedback], ['limit', s.prim === 'limit']] as const)
-          if (earned && !this.state.flags[`infinity.${flag}`]) { this.state.flags[`infinity.${flag}`] = 1; changed = true }
-        if (result.rank === 2 && this.state.flags['infinity.rank'] < 2) {
-          this.state.flags['infinity.rank'] = 2; changed = true
-          this.bus.emit('infinity:entered', { rank: 2, design: design.id })
-        }
-      }
-    }
-    if (changed) this.invalidate()
-  }
-
-  /** Called only by a saved structural breakthrough; cheats can purchase its prerequisites. */
-  enterInfinity(): void {
-    if (this.state.flags['infinity.rank']) return
-    const tools: string[] = []
-    for (const p of R.primitives.all()) if (this.isUnlocked('prim', p.id)) tools.push(`prim.${p.id}`)
-    for (const c of R.constructs.all()) if (this.isUnlocked('construct', c.id)) tools.push(`construct.${c.id}`)
-    const snapSets = this.snapSets().map(s => s.id)
-    for (const r of R.research.all()) if (this.hasResearch(r.id)) for (const tool of r.unlocks.tools ?? []) tools.push(`tool.${tool}`)
-    this.state = infinityRestart(this.state, tools)
-    for (const id of snapSets) this.state.flags[`tool.snap.${id}`] = 1
-    this.invalidate()
-    const template = this.createDesign('联动子阵', infinityTemplate())
-    const container = this.createDesign('ℵ₀ 容器', infinityContainer(Number(template.slice(1))))
-    this.state.flags['infinity.container'] = Number(container.slice(1))
-    const node = this.addNode('sigil', 180, 220, container, { combined: 1 })
-    const condenser = this.state.blueprint.nodes.find(n => n.type === 'condenser')
-    if (node && condenser) this.connect(node, 'out', condenser.id, 'in')
-    this.bus.emit('infinity:entered', { rank: 1, design: container })
-    this.invalidate()
   }
 
   renameDesign(id: string, name: string): void {
@@ -2772,7 +2686,7 @@ export class Game {
   }
 
   enqueueGoal(goal: ProgressGoal): void {
-    if (goal.kind === 'research' && R.research.get(goal.id)?.disabled) return
+    if (goal.kind === 'research' && (isRetiredInfinityResearch(goal.id) || R.research.get(goal.id)?.disabled)) return
     if (this.state.automation.queue.some(q => JSON.stringify(q) === JSON.stringify(goal))) return
     this.setAutomation({ queue: [...this.state.automation.queue, goal] })
   }
@@ -2828,7 +2742,6 @@ export function completeDesignSolve(g: Game, id: string, doc: SigilDoc, analysis
   g.rememberAnalysis(id, doc, analysis, g.ctx(), g.designsKey(), context)
   if (production) g.rememberSolvedProduction(id, production)
   g.bus.emit('design:saved', { id, created: false })
-  g.checkSavedInfinity(id)
   return true
 }
 

@@ -16,7 +16,7 @@ import { designDelta, fmtP, pctDelta, productionDelta } from '../src/ui/studio/d
 afterEach(() => vi.restoreAllMocks())
 function setup() {
   const g = new Game()
-  g.state.ward = 6; g.state.research = R.research.all().filter(r => !['boundary', 'infinity'].includes(r.branch)).map(r => r.id)
+  g.state.ward = 6; g.state.research = R.research.all().map(r => r.id)
   g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
   g.state.flags['legacy.subDepth'] = 9; g.invalidate()
   const frame = addShape(addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .8, rot: 0 }).doc, 'circle', { cx: 0, cy: 0, r: .8 }).doc

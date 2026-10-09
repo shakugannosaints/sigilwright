@@ -1,5 +1,4 @@
 import { R } from '../registry'
-import { hasInternalGeometry } from './defs'
 import { contour, distinctInk, sameContour } from '../geometry/contour'
 import { EPS, TAU, angleOf, len, modAngle, sub } from '../math/vec'
 import { xfReflect, xfRotate } from './xf'
@@ -25,7 +24,7 @@ function mapsOntoItself(items: Item[], xf: Xf, same?: ShapeEquality): boolean {
       const o = items[i], target = R.primitives.must(o.prim)
       const parameterMatch = o.prim === it.prim && (same ? same(it.prim, o.p, t, EPS * 2) : def.same(o.p, t, EPS * 2))
       if (!parameterMatch) {
-        if (hasInternalGeometry(def) || hasInternalGeometry(target)) continue
+        if (def.nested || target.nested) continue
         let transformed = moved.get(index)
         if (!transformed) { transformed = contour(def.geom(t).curves); moved.set(index, transformed) }
         if (!sameContour(transformed, ink[i], EPS * 2)) continue
@@ -41,8 +40,7 @@ function mapsOntoItself(items: Item[], xf: Xf, same?: ShapeEquality): boolean {
 
 /** Largest n in [2, cap] such that rotating by 2π/n about the ward center maps the design onto itself; 1 if none. */
 export function rotationalOrder(shapes: ShapeDef[], cap: number, same?: ShapeEquality): number {
-  if (shapes.some(s => R.primitives.get(s.prim)?.symbolicGeometry)) return 1
-  const items = distinctInk(shapes, s => hasInternalGeometry(R.primitives.must(s.prim)) ? undefined : contour(R.primitives.must(s.prim).geom(s.p).curves))
+  const items = distinctInk(shapes, s => R.primitives.must(s.prim).nested ? undefined : contour(R.primitives.must(s.prim).geom(s.p).curves))
     .map(s => ({ prim: s.prim, p: s.p }))
   if (items.length === 0) return 1
   for (let n = Math.floor(cap); n >= 2; n--) if (mapsOntoItself(items, xfRotate(TAU / n), same)) return n
@@ -51,8 +49,7 @@ export function rotationalOrder(shapes: ShapeDef[], cap: number, same?: ShapeEqu
 
 /** Finds a mirror axis through the ward center; returns the axis angle or undefined. */
 export function mirrorAxis(shapes: ShapeDef[]): number | undefined {
-  if (shapes.some(s => R.primitives.get(s.prim)?.symbolicGeometry)) return undefined
-  const items = distinctInk(shapes, s => hasInternalGeometry(R.primitives.must(s.prim)) ? undefined : contour(R.primitives.must(s.prim).geom(s.p).curves))
+  const items = distinctInk(shapes, s => R.primitives.must(s.prim).nested ? undefined : contour(R.primitives.must(s.prim).geom(s.p).curves))
     .map(s => ({ prim: s.prim, p: s.p }))
   if (items.length === 0) return undefined
   const cands: number[] = []

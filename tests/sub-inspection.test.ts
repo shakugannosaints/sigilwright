@@ -18,8 +18,7 @@ const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .8, rot: 0
 const embed = (doc: SigilDoc, did: number, cx = 0, r = .3) => addShape(doc, 'sub', { did, cx, cy: 0, r, rot: 0 }).doc
 const setup = () => {
   const g = new Game(); g.state.ward = 6
-  // This fixture measures finite child settlement, before the optional infinity breakthrough.
-  g.state.research = R.research.all().filter(r => !['boundary', 'infinity'].includes(r.branch)).map(r => r.id)
+  g.state.research = R.research.all().map(r => r.id)
   g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
   g.invalidate(); return g
 }

@@ -1,10 +1,10 @@
 import { R } from '../registry'
 import type { Design } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
-import { isFamilyShape } from '../sigil/family'
 import { cleanShapeName } from '../sigil/ops'
 import { cleanInscription, importDesign, pack, unpack } from './save'
 import { validateShapeParameters } from './validate'
+import { finitePrimitive, retireInfinityDoc } from './retiredInfinity'
 
 export interface DesignPackage {
   version: 1
@@ -16,7 +16,7 @@ export interface DesignPackage {
 
 /** Only references participate in dependency collection; geometry is never flattened. */
 export function designDependencies(doc: SigilDoc): number[] {
-  return [...new Set(doc.shapes.filter(s => s.prim === 'sub' || isFamilyShape(s)).map(s => s.p.did))]
+  return [...new Set(doc.shapes.filter(s => finitePrimitive(s.prim) === 'sub').map(s => s.p.did))]
 }
 
 export class DesignPackageError extends Error {
@@ -57,7 +57,8 @@ export function buildDesignPackage(state: { designs: Record<string, Pick<Design,
 
 export function remapDocument(doc: SigilDoc, map: (did: number) => number): SigilDoc {
   const result = structuredClone(doc)
-  for (const s of result.shapes) if (s.prim === 'sub' || isFamilyShape(s)) s.p.did = map(s.p.did)
+  retireInfinityDoc(result)
+  for (const s of result.shapes) if (s.prim === 'sub') s.p.did = map(s.p.did)
   return result
 }
 
@@ -79,11 +80,11 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
     const seqs = new Set<number>(), shapeIds = new Set<string>()
     for (const s of d.doc.shapes) {
       if (++shapes > 100000 || !s || typeof s.id !== 'string' || !s.id || shapeIds.has(s.id) ||
-        !Number.isSafeInteger(s.seq) || s.seq < 1 || seqs.has(s.seq) || !R.primitives.has(s.prim) ||
+        !Number.isSafeInteger(s.seq) || s.seq < 1 || seqs.has(s.seq) || !R.primitives.has(finitePrimitive(s.prim)) ||
         !s.p || typeof s.p !== 'object' || Object.values(s.p).some(x => typeof x !== 'number' || !Number.isFinite(x)) ||
         (s.name !== undefined && typeof s.name !== 'string')) return fail()
       shapeIds.add(s.id); seqs.add(s.seq)
-      if (R.primitives.must(s.prim).params.some(param =>
+      if (R.primitives.must(finitePrimitive(s.prim)).params.some(param =>
         !(s.prim === 'spiral' && param.key === 'w' && s.p.w === undefined) && !Number.isFinite(s.p[param.key]))) return fail()
       try { validateShapeParameters(s.prim, s.p, 'design') } catch { return fail() }
       if (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' ||
@@ -92,6 +93,7 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
     if (d.doc.nextSeq < 1 || [...seqs].some(seq => seq >= d.doc.nextSeq) ||
       d.doc.shapes.some(s => s.bind && !shapeIds.has(s.bind.source))) return fail()
     const doc = structuredClone(d.doc), ins = cleanInscription(doc.ins)
+    retireInfinityDoc(doc)
     for (const shape of doc.shapes) {
       const name = cleanShapeName(shape.name)
       if (name) shape.name = name; else delete shape.name

@@ -54,7 +54,6 @@ export function useGameToasts(): void {
           sfx('discover')
         }),
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
-        game.bus.on('infinity:entered', ({ rank, design }) => { sfx('star'); ui().setModal({ kind: 'infinity', rank, design }) }),
         game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)
           if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: reward ? curioGrantText(reward) : curioRewardText(n.minor.reward) }, ttl: 8000 })

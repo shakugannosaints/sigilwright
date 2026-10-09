@@ -1,5 +1,4 @@
 import { R } from '../registry'
-import { hasInternalGeometry } from './defs'
 import { contour, distinctInk, sameContour, type Contour } from '../geometry/contour'
 import { type BoundaryIndex } from '../geometry/entities'
 import { straightSpans } from '../geometry/straight'
@@ -93,11 +92,10 @@ const geom = (s: SymmetryShape) => {
 }
 
 /** Match whole references, preserving component boundaries and using each child only once. */
-function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, mirror: boolean, tol: number, transformedInk: () => Contour): boolean {
+function itemMatches(a: SymmetryShape, b: SymmetryShape, p: Params, _mirror: boolean, tol: number, transformedInk: () => Contour): boolean {
   if (a.prim !== 'sub' && b.prim !== 'sub') {
     const def=R.primitives.must(a.prim)
-    if (mirror && (def.symbolicGeometry || R.primitives.must(b.prim).symbolicGeometry)) return false
-    return !a.outline && !b.outline && a.prim === b.prim && def.same(p,b.p,tol) || !hasInternalGeometry(def) && !hasInternalGeometry(R.primitives.must(b.prim)) && sameContour(transformedInk(),physical(b),tol)
+    return !a.outline && !b.outline && a.prim === b.prim && def.same(p,b.p,tol) || !def.nested && !R.primitives.must(b.prim).nested && sameContour(transformedInk(),physical(b),tol)
   }
   if (a.prim !== b.prim) return false
   if (!nearV({ x: p.cx, y: p.cy }, { x: b.p.cx, y: b.p.cy }, tol) || !near(p.r, b.p.r, tol)) return false
@@ -150,8 +148,6 @@ function preferredReferences(body: SymmetryGeometry, child: SymmetryGeometry, p:
 
 /** Bijective matching prevents one nearby target from satisfying several instances. */
 export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle: number, mirror = false, tol = TOL): boolean {
-  if ([...a.shapes, ...b.shapes].some(s => R.primitives.get(s.prim)?.symbolicGeometry)
-    && (mirror || !angleNear(angle, 0, TAU, tol))) return false
   if (a.opaque !== undefined || b.opaque !== undefined) {
     return !mirror && a.opaque === b.opaque && a.opaque !== undefined
       && (a.order === Infinity || angleNear(angle, 0, TAU / a.order, tol))
@@ -263,9 +259,8 @@ function divisors(n: number): number[] {
 function matchClass(s: SymmetryShape): string {
   let value = classes.get(s)
   if (value === undefined) {
-    const internal = hasInternalGeometry(R.primitives.must(s.prim))
-    const polygon = internal ? undefined : polygonFacts(geom(s))
-    value = internal ? s.prim : polygon ? `polygon:${polygon.vertices.length}`
+    const polygon = R.primitives.must(s.prim).nested ? undefined : polygonFacts(geom(s))
+    value = R.primitives.must(s.prim).nested ? s.prim : polygon ? `polygon:${polygon.vertices.length}`
       : [...new Set(geom(s).curves.map(c => c.t))].sort().join(',')
     classes.set(s, value)
   }
@@ -285,7 +280,6 @@ function radialExtent(s: SymmetryShape): number {
 }
 
 function continuous(s: SymmetryShape): boolean {
-  if (R.primitives.get(s.prim)?.symbolicGeometry) return false
   if (s.prim === 'sub') return !!geom(s).center && len(geom(s).center!) <= TOL && s.child?.order === Infinity
   const curves = geom(s).curves
   return curves.length > 0 && curves.every(c => c.t === 'circle' && len(c.c) <= TOL)
@@ -380,7 +374,7 @@ function transformOutline(g: ShapeGeom, xf: Xf): ShapeGeom {
  * Greedy polygon grouping is ambiguous when outlines share sides; compare the
  * union of ordinary strokes while keeping analytic curves and child DAGs intact. */
 function assembledComponents(shapes: ShapeDef[], items: SymmetryShape[], boundaries?: BoundaryIndex): SymmetryShape[] {
-  const ordinary = items.filter(s => !s.child && !hasInternalGeometry(R.primitives.must(s.prim)) && !geom(s).arc && !geom(s).curve &&
+  const ordinary = items.filter(s => !s.child && !R.primitives.must(s.prim).nested && !geom(s).arc && !geom(s).curve &&
     geom(s).curves.length > 0 && geom(s).curves.every(c => c.t === 'seg'))
   if (!ordinary.length) return items
   const spans = boundaries?.strokes ?? straightSpans(shapes.flatMap((s, i) => ordinary.includes(items[i])
@@ -402,8 +396,6 @@ function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'su
   }), order: 1 }
   body.shapes = assembledComponents(shapes, body.shapes, boundaries)
   if (body.shapes.length === 0) return body
-  // Finite preview paths cannot prove the symmetry of a complete construction family.
-  if (body.shapes.some(s => R.primitives.get(s.prim)?.symbolicGeometry)) return body
   const key = cached ? bodyKey(body) : ''
   const facts = cached ? symmetryFacts.get(key) : undefined
   if (facts) {
@@ -415,7 +407,7 @@ function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'su
   }
   const comparisonId = {}; comparisonIds.set(body, comparisonId)
   const original = body.shapes
-  body.shapes = distinctInk(original, s => hasInternalGeometry(R.primitives.must(s.prim)) ? undefined : physical(s))
+  body.shapes = distinctInk(original, s => R.primitives.must(s.prim).nested ? undefined : physical(s))
   body.order = geometryRotationOrder(body)
   body.axis = reflectionAngles(body, body)[0]
   if (body.axis !== undefined) body.axis /= 2

@@ -1,6 +1,5 @@
 import { cloneDoc, resolveDoc } from './ops'
 import { R } from '../registry'
-import { hasInput, isFamilyShape } from './family'
 import { identityRotationOrder } from './symmetry-policy'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from './types'
 
@@ -8,10 +7,6 @@ import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from './types'
  * caller supplies already bounded child identities for cyclic programs. */
 export function contentKey(doc: SigilDoc, identity: (did: number) => string, rotationOrder: (did: number) => number): string {
   const parts = resolveDoc(cloneDoc(doc)).shapes.filter(s => !s.guide).map(s => {
-    if (isFamilyShape(s)) {
-      const helpers = [s.p.seed, s.p.seed2, s.p.anchor].map(seq => doc.shapes.find(p => p.seq === seq)?.p ?? null)
-      return JSON.stringify([s.prim, { ...s.p, did: identity(s.p.did) }, helpers])
-    }
     if (!R.primitives.must(s.prim).nested) {
       const point = (p: { x: number; y: number }) => [Math.round(p.x * 1e9) / 1e9, Math.round(p.y * 1e9) / 1e9]
       const curves = R.primitives.must(s.prim).geom(s.p).curves.map(c => {
@@ -30,9 +25,7 @@ export function contentKey(doc: SigilDoc, identity: (did: number) => string, rot
     }
     return JSON.stringify([s.prim, Object.keys(p).sort().map(k => [k, p[k]])])
   }).sort()
-  const program = doc.shapes.filter(s => hasInput(s) || s.p.familyOutput === 1).map(s => [s.prim, s.p, s.bind,
-    s.bind?.construct === 'advance' ? doc.shapes.find(m => m.seq === s.bind!.args.mapper)?.p : undefined])
-  return JSON.stringify([...new Set(parts), ...(program.length ? [JSON.stringify(program)] : [])])
+  return JSON.stringify([...new Set(parts)])
 }
 
 /** Intern exact, normalized document contents bottom-up; IDs are aliases, not geometry. */

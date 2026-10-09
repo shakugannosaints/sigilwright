@@ -32,7 +32,7 @@ import { CALCULATION_TERMS, calculationText } from '../kit/calculations'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { codexSearchItems, ruleKnown } from './search'
 
-type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials' | 'infinity'
+type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
 const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen', 'boundary']
 
@@ -162,7 +162,7 @@ function unlockChips(r: ResearchDef) {
     ...(r.unlocks.rules ?? []).map(c => ({ icon: R.rules.get(c)?.icon ?? 'sigil', label: t(R.rules.get(c)?.nameKey ?? c) })),
     ...R.rules.all().filter(x => x.research === r.id && !(r.unlocks.rules ?? []).includes(x.id)).map(x => ({ icon: x.icon, label: t(x.nameKey) })),
     ...(r.unlocks.nodes ?? []).map(n => ({ icon: R.nodes.get(n)?.icon ?? 'sigil', label: t(R.nodes.get(n)?.nameKey ?? n) })),
-    ...(r.unlocks.tools ?? []).map(x => ({ icon: x.startsWith('family.') ? 'sub' : x, label: t(`tool.${x}`) })),
+    ...(r.unlocks.tools ?? []).map(x => ({ icon: x, label: t(`tool.${x}`) })),
     ...(r.branch === 'drafting' && divisionLabel(r.id) ? [{ icon: 'dial', label: t('codex.snapStep', { v: divisionLabel(r.id) }) }] : []),
   ]
 }
@@ -467,7 +467,7 @@ export function Codex() {
   const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number; align?: 'center' | 'start' } | undefined>()
   const [onlyReady, setOnlyReady] = useState(false)
   const jumpBranch = (b: string) => setFocusOn(f => ({ sel: `[data-branch="${b}"]`, nonce: (f?.nonce ?? 0) + 1, align: 'start' }))
-  const showResearch = (id: string) => { setTab(R.research.get(id)?.branch === 'infinity' ? 'infinity' : 'research'); setPicked(id); setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
+  const showResearch = (id: string) => { setTab('research'); setPicked(id); setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const showRule = (id: string) => { setTab('rules'); setPicked(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
     items: codexSearchItems(game, tab, showResearch, showRule),
@@ -500,12 +500,12 @@ export function Codex() {
     game.markSeen(keys)
   }, [gv])
   useEffect(() => setUnvisited(u => { if (!u.has(tab)) return u; const n = new Set(u); n.delete(tab); return n }), [tab])
-  const side = tab === 'research' || tab === 'infinity' || tab === 'rules'
+  const side = tab === 'research' || tab === 'rules'
   return (
     <div className="view codex" data-panel-layout="codex" style={panelStyle}>
       <div className="cx-main">
         <div className="cx-tabs">
-          {[...TABS, ...(game.state.flags['infinity.rank'] ? ['infinity' as Tab] : []), ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
+          {[...TABS, ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
             <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); sfx('tap') }}>
               {t(`codex.tab.${k}`)}{k !== tab && unvisited.has(k) && <i className="tb-dot" />}
             </button>
@@ -514,9 +514,8 @@ export function Codex() {
           <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpBranch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
-        <PanCanvas className="cx-body" fill={tab !== 'research' && tab !== 'infinity'} resetKey={tab} focus={focusOn}>
+        <PanCanvas className="cx-body" fill={tab !== 'research'} resetKey={tab} focus={focusOn}>
           {tab === 'research' && <><Projects onPick={setPicked} /><ResearchTree onPick={setPicked} picked={picked} fresh={fresh} onlyReady={onlyReady} /></>}
-          {tab === 'infinity' && <div className="cx-branches"><Branch branch="infinity" onPick={setPicked} picked={picked} fresh={fresh} onlyReady={false} /></div>}
           {tab === 'rules' && <RuleCards onPick={setPicked} picked={picked} fresh={fresh} />}
           {tab === 'techniques' && <Techniques fresh={fresh} />}
           {tab === 'named' && <NamedAtlas fresh={fresh} />}
@@ -525,7 +524,7 @@ export function Codex() {
       </div>
       {side && (
         <SidePanel id="codex.right" title={t('codex.detail')}><MobileSheet id="codex" peek={<span className="m-peek"><span className="m-peek-title">{t('codex.detail')}</span></span>}><aside className="cx-side panel">
-          {tab === 'research' || tab === 'infinity' ? <ResearchDetail id={picked} onRule={showRule} /> : <RuleDetail id={picked} onResearch={showResearch} />}
+          {tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} /> : <RuleDetail id={picked} onResearch={showResearch} />}
         </aside></MobileSheet></SidePanel>
       )}
     </div>

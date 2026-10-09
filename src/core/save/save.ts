@@ -15,6 +15,7 @@ import type { SpeedrunState } from '../economy/speedrun'
 import { normalizeMergerInputs } from '../graph/routing'
 import { modValue } from '../stats/stats'
 import { validateSaveData, validateShapeParameters } from './validate'
+import { finitePrimitive, isRetiredInfinityResearch, retireInfinityDoc, retireInfinityState } from './retiredInfinity'
 
 type Json = Record<string, unknown>
 
@@ -304,6 +305,7 @@ export function deserialize(text: string): GameState {
   while (v < SCHEMA) { j = migrations[v]?.(j) ?? j; v++ }
   // Keep the ordinary save intact while discarding the removed prototype.
   delete j.infinity
+  retireInfinityState(j as unknown as GameState)
   const base = newState()
   const s: GameState = { ...base, ...(j as unknown as GameState) }
   s.schema = SCHEMA
@@ -404,8 +406,8 @@ export function deserialize(text: string): GameState {
   s.automation.supplyMode = s.automation.supplyMode === 'weights' ? 'weights' : 'goal'
   s.automation.supplyWeights = Object.fromEntries(Object.entries(s.automation.supplyWeights ?? {}).filter(([id, weight]) => R.resources.has(id) && Number.isFinite(weight) && weight >= 0 && weight <= 100))
   for (const key of ['target', 'ascendTarget', 'unityTarget'] as const) if (typeof s.automation[key] !== 'string') s.automation[key] = ''
-  if (R.research.get(s.automation.target)?.disabled) s.automation.target = ''
-  if (s.pin && R.research.get(s.pin)?.disabled) s.pin = undefined
+  if (isRetiredInfinityResearch(s.automation.target) || R.research.get(s.automation.target)?.disabled) s.automation.target = ''
+  if (s.pin && (isRetiredInfinityResearch(s.pin) || R.research.get(s.pin)?.disabled)) s.pin = undefined
   for (const key of ['ascendGain', 'unityGain'] as const) {
     const n = new Decimal(s.automation[key]); s.automation[key] = n.isFinite() && n.gte(1) ? n.toString() : '1'
   }
@@ -501,10 +503,12 @@ export function exportDesign(name: string, doc: SigilDoc): string {
 
 export function importDesign(code: string): { name: string; doc: SigilDoc } {
   const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind'] }[]; w?: unknown }
-  const shapes = j.s.filter(x => R.primitives.has(x.p)).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(cleanShapeName(x.n) ? { name: cleanShapeName(x.n) } : {}), ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}) }))
+  const shapes = j.s.filter(x => R.primitives.has(finitePrimitive(x.p))).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(cleanShapeName(x.n) ? { name: cleanShapeName(x.n) } : {}), ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}) }))
   const nextSeq = shapes.reduce((a, s) => Math.max(a, s.seq), 0) + 1
   const ins = cleanInscription(j.w)
-  return { name: String(j.n ?? '').slice(0, 24), doc: { shapes, nextSeq, ...(ins ? { ins } : {}) } }
+  const doc = { shapes, nextSeq, ...(ins ? { ins } : {}) }
+  retireInfinityDoc(doc)
+  return { name: String(j.n ?? '').slice(0, 24), doc }
 }
 
 const LAYOUTS = ['mirror', 'ring', 'double', 'inner'] as const

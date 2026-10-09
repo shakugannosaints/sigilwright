@@ -1,9 +1,10 @@
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
 import zh from '../src/i18n/zh-CN.json'
+import { PANEL_DEFAULTS } from '../src/ui/kit/panelLayout'
 
 const dict = zh as Record<string, string>
 
@@ -52,6 +53,7 @@ function requiredKeys(): Set<string> {
       const k = m[1]
       if (!NS.includes(k.split('.')[0])) continue
       if (/\.(mp3|woff2|css|png|svg|ts|tsx)$/.test(k)) continue
+      if (k in PANEL_DEFAULTS) continue // Layout identities are not translation keys.
       if (k.startsWith('rule.') && R.rules.get(k.slice(5))) continue
       keys.add(k)
     }
@@ -66,14 +68,13 @@ describe('i18n', () => {
   const need = requiredKeys()
   it('covers every key used by content and UI', () => {
     const missing = [...need].filter(k => !(k in dict)).sort()
-    if (missing.length) writeFileSync('/tmp/i18n-missing.txt', missing.join('\n'))
     expect(missing).toEqual([])
   })
   it('states capabilities positively outside flavour text', () => {
     // Action failures, discovery receipts and legacy-import warnings need their actual cause.
     // ui.text preserves pre-existing UI literals and archived announcements verbatim.
     const operational = new Set(['studio.solve.help', 'studio.solve.dependencies', 'studio.solve.saved', 'studio.solve.unresolved', 'album.snapshot.failed', 'save.status.error', 'save.status.blocked', 'save.status.pending', 'save.backup.partial', 'save.damaged.cause', 'save.unavailable', 'save.unavailable.help', 'studio.delta.help', 'studio.sub.inactive', 'studio.sub.mergedHelp', 'studio.sub.structureLocked', 'studio.sub.stop.unresolved', 'studio.sub.stop.no-output', 'studio.sub.help', 'stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])
-    const bad = Object.entries(dict).filter(([k, v]) => !operational.has(k) && k !== 'save.prepare.failed' && !k.startsWith('family.problem.') && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
+    const bad = Object.entries(dict).filter(([k, v]) => !operational.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
     expect(bad).toEqual([])
   })
   it('keeps placeholders balanced', () => {

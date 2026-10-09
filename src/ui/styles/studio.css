@@ -360,10 +360,3 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .an-delta-change:hover, .an-delta-change:focus-visible, .an-delta-change[aria-pressed="true"] { border-color: var(--gold); background: rgba(212,175,105,.08); }
 .an-delta-change .mono { margin-left: auto; overflow-wrap: anywhere; }
 .an-delta-change[data-kind="added"] { color: var(--gold); } .an-delta-change[data-kind="lost"] { color: var(--warn); }
-.family-fields { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
-.family-fields p, .family-report p { margin: 4px 0; font-size: .85em; line-height: 1.6; }
-.family-fields .prop-field, .family-report .prop-field { display: grid; gap: 4px; min-width: 0; }
-.family-fields select, .family-report select { width: 100%; min-width: 0; }
-.family-check { display: flex; align-items: center; gap: 8px; }
-.family-reports { display: grid; gap: 8px; }
-.family-report { padding: 10px; border: 1px solid var(--line); border-radius: 5px; }

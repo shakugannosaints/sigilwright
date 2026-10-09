@@ -400,22 +400,6 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   )
 }
 
-function InfinityModal({ rank, design, onClose }: { rank: 1 | 2; design: string; onClose: () => void }) {
-  const reduceMotion = useUI(s => s.settings.reduceMotion)
-  return <Shell title={t(`infinity.enter.${rank}.title`)} onClose={onClose} acknowledgeOnly className="infinity-modal">
-    <div className={`infinity-rite ${reduceMotion ? 'still' : ''}`} aria-hidden>
-      <svg viewBox="-1.1 -1.1 2.2 2.2" fill="none"><circle r="1" />{Array.from({ length: 7 }, (_, i) =>
-        <g key={i} style={{ animationDelay: `${i * 100}ms` }} transform={`scale(${.78 ** i}) rotate(${i * 23})`}><circle r=".85" /><path d="M0 -.8L.693 .4H-.693Z" /></g>)}</svg>
-      <span className="serif">{rank === 1 ? 'ℵ₀' : 'ℵ₁'}</span>
-    </div>
-    <p>{t(`infinity.enter.${rank}.body`)}</p>
-    <div className="modal-acts">
-      <button className="btn" onClick={() => { onClose(); useUI.getState().focusCodex(rank === 1 ? 'r.infinity.input' : 'r.infinity.solutions') }}>{t('infinity.research')}</button>
-      <button className="btn primary" onClick={() => { onClose(); useUI.getState().openStudio(design) }}>{t('infinity.draw')}</button>
-    </div>
-  </Shell>
-}
-
 function EndingModal({ onClose }: { onClose: () => void }) {
   useLocale()
   const s = game.state
@@ -534,6 +518,5 @@ export function Modals() {
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
   if (m.kind === 'ending') return <EndingModal onClose={close} />
-  if (m.kind === 'infinity') return <InfinityModal rank={m.rank} design={m.design} onClose={close} />
   return null
 }

@@ -16,7 +16,7 @@ function load(r: number) {
   g.state.life.precisionBest = .001
   g.state.upgrades['u.capacity'] = 200
   g.state.rules = Object.fromEntries(R.rules.all().map(rule => [rule.id, 'mastered']))
-  g.state.research = R.research.all().filter(research => !research.disabled && !research.retired && !['boundary', 'infinity'].includes(research.branch)).map(research => research.id)
+  g.state.research = R.research.all().filter(research => !research.disabled && !research.retired).map(research => research.id)
   for (const research of R.research.all()) if (research.levels) g.state.researchLv[research.id] = research.levels
   for (let chapter = 0; chapter < 7; chapter++) g.state.flags[`album.${chapter}.3`] = 1
   g.state.stars = R.stars.all().map(star => star.id)
@@ -76,9 +76,10 @@ it('rejects old geometric and production caches while accepting current saved re
   const geometry = g.geometryCacheEntries().find(row => row.id === id)!
   const production = g.productionCacheEntries().find(row => row.id === id)!
   const context = g.geometryContextKey(), parts = JSON.parse(context)
-  expect(parts[0]).toBe(3)
-  for (const prior of [parts.slice(1), [2, ...parts.slice(1)]]) {
-    const old = JSON.stringify(prior)
+  expect(parts[0]).toBe(4)
+  const oldContexts = [JSON.stringify(parts.slice(1)), JSON.stringify([2, ...parts.slice(1)]),
+    JSON.stringify([3, 1, { input: true, transfer: true, limit: true, solutions: true }, ...parts.slice(1)])]
+  for (const old of oldContexts) {
     expect(g.rememberGeometryCache({ ...geometry, key: geometry.key.replace(context, old) })).toBe(false)
     expect(g.rememberProductionCache({ ...production, key: production.key.replaceAll(context, old) })).toBe(false)
   }

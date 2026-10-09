@@ -44,8 +44,6 @@ export interface PrimitiveDef {
   loadIn?(p: Params, ctx: AnalyzeContext): number
   /** Embedded design drawn inside the shape (sub-sigils): design number and placement. */
   nested?(p: Params): { did: number; c: V2; r: number; rot: number; w?: number }
-  /** The outline encloses a construction program, whose complete geometry is not yet proved for symmetry. */
-  symbolicGeometry?: boolean
   /** Structure weight used by amplifier arrays. */
   weight(p: Params): number
   transform(p: Params, xf: Xf): Params
@@ -55,10 +53,6 @@ export interface PrimitiveDef {
   /** Semitone offset used by geometry sonification. */
   tone: number
 }
-
-/** An enclosing outline cannot substitute for the geometry or identity of its contents. */
-export const hasInternalGeometry = (def: Pick<PrimitiveDef, 'nested' | 'symbolicGeometry'> | undefined): boolean =>
-  !!(def?.nested || def?.symbolicGeometry)
 
 export interface ConstructDef {
   id: string
@@ -70,7 +64,7 @@ export interface ConstructDef {
   accepts(src: ShapeDef, family: Family): boolean
   /** Bindings to create when the construct is applied (one per derived shape). */
   spawn(src: ShapeDef, opts: Params): { prim: string; args: Params }[]
-  derive(src: ShapeDef, args: Params, derivedPrim: string, doc?: SigilDoc): { prim: string; p: Params }
+  derive(src: ShapeDef, args: Params, derivedPrim: string): { prim: string; p: Params }
   /** Map an edit of the derived shape back onto its source (and/or args). */
   inverse?(src: ShapeDef, args: Params, derivedPrim: string, next: Params): { source?: Params; args?: Params } | null
 }

@@ -1,6 +1,7 @@
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { SCHEMA } from '../economy/state'
+import { finitePrimitive } from './retiredInfinity'
 
 type Json = Record<string, unknown>
 const record = (v: unknown): v is Json => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -8,7 +9,7 @@ function bad(field: string): never { throw new Error(`incompatible save: ${field
 
 /** Validate loop-driving parameters without clamping coordinates or changing geometry. */
 export function validateShapeParameters(prim: string, params: Json, field: string): void {
-  const def = R.primitives.get(prim)
+  const def = R.primitives.get(finitePrimitive(prim))
   if (!def) return
   for (const p of def.params) {
     const n = params[p.key]
@@ -63,7 +64,7 @@ export function validateSaveData(value: unknown): asserts value is Json {
   const doc = (raw: unknown, field: string) => {
     if (!record(raw) || !Array.isArray(raw.shapes) || !Number.isSafeInteger(raw.nextSeq) || (raw.nextSeq as number) < 1) bad(field)
     for (const shape of raw.shapes) {
-      if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(shape.prim) ||
+      if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(finitePrimitive(shape.prim)) ||
         !Number.isSafeInteger(shape.seq) || (shape.seq as number) < 1 || !record(shape.p) || Object.values(shape.p).some(n => typeof n !== 'number' || !Number.isFinite(n))) bad(`${field}.shapes`)
       validateShapeParameters(shape.prim, shape.p, `${field}.${shape.id}`)
       if (shape.bind != null && (!record(shape.bind) || typeof shape.bind.source !== 'string' || typeof shape.bind.construct !== 'string' ||
@@ -107,7 +108,8 @@ export function validateSynchronousSimulation(raw: string, seconds: number): voi
   let weight = 0
   for (const design of Object.values(state.designs ?? {}) as Json[]) {
     for (const shape of (design.doc as { shapes: { prim: string }[] }).shapes) {
-      weight += ['rose', 'cycloid', 'spiral', 'sub'].includes(shape.prim) ? 96 : shape.prim === 'arc' ? 72 : 3
+      const prim = finitePrimitive(shape.prim)
+      weight += ['rose', 'cycloid', 'spiral', 'sub'].includes(prim) ? 96 : prim === 'arc' ? 72 : 3
       if (weight > 48) bad('settlement requires background loading')
     }
   }

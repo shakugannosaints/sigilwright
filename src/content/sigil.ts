@@ -2,7 +2,6 @@
 import './primitives/shapes'
 import './primitives/lines'
 import './primitives/sub'
-import './primitives/family'
 import './primitives/curves'
 import './primitives/itri'
 import './constructs/index'
