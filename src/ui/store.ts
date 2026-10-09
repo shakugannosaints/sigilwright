@@ -66,7 +66,7 @@ const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'standard', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], panels: {} }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], panels: {} }
 
 function loadSettings(): Settings {
   try {

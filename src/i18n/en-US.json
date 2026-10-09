@@ -831,6 +831,8 @@
  "codex.named.unknown": "Hidden design",
  "codex.pin": "Set goal",
  "codex.requires": "Requires: {list}",
+ "codex.successors": "Leads to: {list}",
+ "codex.relation.none": "None",
  "codex.research": "Research",
  "codex.researched": "Researched",
  "codex.rule.hint.core": "A certain construction could become a new core.",

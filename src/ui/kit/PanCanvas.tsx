@@ -76,14 +76,19 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
     if (!el) return
     measureNow()
     const c = ct.current.getBoundingClientRect(), r = el.getBoundingClientRect()
+    // Normalize using the transform actually measured in the DOM. A queued
+    // resize clamp can change v.k before the updater runs; it is not the scale
+    // of these rectangles. This also accounts for an outer CSS zoom.
+    const scale = c.width / ct.current.offsetWidth
+    if (!(scale > 0) || !r.width || !r.height) return
+    const target = { x: (r.left - c.left) / scale, y: (r.top - c.top) / scale, w: r.width / scale, h: r.height / scale }
     setView(v => {
       const { vw, vh } = sizeRef.current
-      const k = focus.fit ? Math.min(focusTracking.current.zoom, Math.max(minZoom, Math.min((vw - 2 * pad) * v.k / r.width, (vh - 2 * pad) * v.k / r.height))) : v.k
+      const k = focus.fit ? Math.min(focusTracking.current.zoom, Math.max(minZoom, Math.min((vw - 2 * pad) / target.w, (vh - 2 * pad) / target.h))) : v.k
       if (focus.align === 'start') {
-        const lx = (r.left - c.left) / v.k, ly = (r.top - c.top) / v.k
-        return clamp({ k, x: pad - lx * k, y: pad - ly * k })
+        return clamp({ k, x: pad - target.x * k, y: pad - target.y * k })
       }
-      const cx = (r.left - c.left + r.width / 2) / v.k, cy = (r.top - c.top + r.height / 2) / v.k
+      const cx = target.x + target.w / 2, cy = target.y + target.h / 2
       return clamp({ k, x: vw / 2 - cx * k, y: vh / 2 - cy * k })
     })
   }, [focus?.nonce, size]) // eslint-disable-line react-hooks/exhaustive-deps

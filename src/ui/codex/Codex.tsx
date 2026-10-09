@@ -5,7 +5,7 @@ import { openSheet } from '../kit/MobileSheet'
 import { isMobile } from '../kit/device'
 import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
@@ -68,17 +68,20 @@ function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
 }
 
 const levelsOf = (r: ResearchDef) => r.levels ?? 1
+const successorsOf = (id?: string) => id ? R.research.all().filter(r => !r.retired && !r.disabled && r.requires.includes(id) && (!r.visibleAfter || game.researchVisible(r.id))) : []
 /** Research entry that deepens a rule, if any. */
 const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch === 'deepen' && r.gateRule === rule)
 
-function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
+function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, onFocus }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean; focused?: string; related: ReadonlySet<string>; onFocus: (id?: string) => void }) {
   useLocale()
+  const markerId = useId()
   const fontScale = useUI(s => s.settings.fontScale)
   const CW = 188 * fontScale, CH = 86 * fontScale
   const all = R.research.all().filter(r => r.branch === branch && !r.disabled && !r.retired && (!r.visibleAfter || game.researchVisible(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(all.map(r => [r.id, r.col, r.row, r.requires]))
   const { width, height, positions, links } = useMemo(() => researchLayout(all, { w: CW, h: CH, scale: fontScale }), [branch, layoutKey, fontScale])
+  const relatedLink = (link: (typeof links)[number]) => link.dependent === focused || link.prerequisite === focused
   if (!all.length) return null
   return (
     <section className="cx-branch" data-branch={branch}>
@@ -87,8 +90,17 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
         <Help title={t(`codex.branch.${branch}`)}>{t(`codex.branch.${branch}.help`)}</Help>
       </div>
       <div className="cx-tree" style={{ width, height }}>
-        <svg className="cx-links" width={width} height={height}>
-          {links.map(link => <path key={link.key} d={link.d} className={game.hasResearch(link.prerequisite) ? 'on' : ''} />)}
+        <svg className={`cx-links ${focused ? 'focusing' : ''}`} width={width} height={height} aria-hidden="true">
+          <defs>{(['normal', 'on', 'related'] as const).map(tone => <marker key={tone} id={`${markerId}-${tone}`} viewBox="0 0 7 7" refX={7} refY={3.5} markerWidth={7 * fontScale} markerHeight={7 * fontScale} markerUnits="userSpaceOnUse" orient="auto">
+            <path className="cx-link-arrow" d="M0,0 L7,3.5 L0,7 Z" style={{ fill: tone === 'related' ? 'var(--ley)' : tone === 'on' ? 'var(--gold-a3)' : 'var(--line-2)' }} />
+          </marker>)}</defs>
+          {[...links].sort((a, b) => Number(relatedLink(a)) - Number(relatedLink(b))).map(link => {
+            const tone = relatedLink(link) ? 'related' : game.hasResearch(link.prerequisite) ? 'on' : 'normal'
+            return <g key={link.key} className={`cx-link ${tone}`} data-prerequisite={link.prerequisite} data-dependent={link.dependent}>
+              <path className="cx-link-mask" d={link.d} />
+              <path className="cx-link-stroke" d={link.d} markerEnd={`url(#${markerId}-${tone})`} />
+            </g>
+          })}
         </svg>
         {all.map(r => {
           const p = positions.get(r.id)!
@@ -100,10 +112,12 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
           const cost = visible && !maxed ? game.researchCost(r.id) : {}
           const afford = ready && game.canAfford(cost)
           const cls = maxed ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
-          const muted = onlyReady && r.id !== picked && !(visible && ready && !maxed)
+          const connected = related.has(r.id)
+          const muted = onlyReady && r.id !== focused && r.id !== picked && !connected && !(visible && ready && !maxed)
           const pinned = game.state.pin === r.id
           return (
-            <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''} ${muted ? 'muted' : ''} ${pinned ? 'pinned' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
+            <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''} ${connected ? 'related' : ''} ${muted ? 'muted' : ''} ${pinned ? 'pinned' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
+              onMouseEnter={() => onFocus(r.id)} onMouseLeave={() => onFocus()} onFocus={() => onFocus(r.id)} onBlur={() => onFocus()}
               onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}
               onContextMenu={e => {
                 e.preventDefault()
@@ -141,7 +155,10 @@ function Branch({ branch, onPick, picked, fresh, onlyReady }: { branch: Research
 
 export function ResearchTree(props: { onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
   useTicker(4)
-  return <div className="cx-branches">{BRANCHES.map(b => <Branch key={b} branch={b} {...props} />)}</div>
+  const [hovered, setHovered] = useState<string>()
+  const focused = hovered ?? props.picked
+  const related = new Set([...(R.research.get(focused ?? '')?.requires ?? []), ...successorsOf(focused).map(r => r.id)])
+  return <div className="cx-branches">{BRANCHES.map(b => <Branch key={b} branch={b} {...props} focused={focused} related={related} onFocus={setHovered} />)}</div>
 }
 
 function unlockChips(r: ResearchDef) {
@@ -156,7 +173,7 @@ function unlockChips(r: ResearchDef) {
   ]
 }
 
-function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) => void }) {
+export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule: (rule: string) => void; onResearch: (id: string) => void }) {
   useLocale()
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
@@ -173,6 +190,10 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
   const bulk = (L > 0 || game.state.life.reforges > 0) && max > 1 && ready ? game.researchBulk(id) : undefined
   const rule = r.branch === 'deepen' && r.gateRule ? R.rules.get(r.gateRule) : undefined
   const eff = r.show?.(L)
+  const relations = [
+    { key: 'codex.requires', entries: r.requires.map(q => R.research.must(q)) },
+    { key: 'codex.successors', entries: successorsOf(id) },
+  ]
   return (
     <div className="cx-detail cx-detail-layout">
       <div className="cx-d-content">
@@ -200,8 +221,14 @@ function ResearchDetail({ id, onRule }: { id?: string; onRule: (rule: string) =>
         {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
         {!maxed && <CostTable cost={cost} />}
         {bulk && bulk.levels > 1 && <div className="cx-req dim">{t('codex.bulk.cost', { n: bulk.levels })} <Cost cost={bulk.cost} /></div>}
-        {!maxed && !ready && Object.keys(r.requiresLevels ?? {}).length > 0 && <div className="cx-req dim">{t('ui.text.dea0af501e')}{Object.entries(r.requiresLevels ?? {}).map(([id, level]) => t('ui.text.4b6aec69f0', { p0: t(R.research.must(id).nameKey), p1: level })).join('、')}</div>}
-        {!maxed && !ready && r.requires.length > 0 && <div className="cx-req dim">{t('codex.requires', { list: r.requires.map(q => t(R.research.must(q).nameKey)).join('、') })}</div>}
+        {relations.map(({ key, entries }) => <div key={key} className="cx-req cx-relations dim">
+          <span>{t(key, { list: '' })}</span>
+          {entries.length ? entries.map(q => {
+            const name = game.researchVisible(q.id) ? t(q.nameKey) : t(q.gateRule ? 'codex.veiled.rule' : 'codex.veiled')
+            const level = key === 'codex.requires' ? r.requiresLevels?.[q.id] : undefined
+            return <button key={q.id} className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button>
+          }) : <span>{t('codex.relation.none')}</span>}
+        </div>)}
         {!maxed && r.requiresFlag && !game.state.flags[r.requiresFlag] && <div className="cx-req dim">{t(`research.flag.${r.requiresFlag}`)}</div>}
       </div>
       <div className="cx-d-foot">
@@ -526,7 +553,7 @@ export function Codex() {
   useEffect(() => setUnvisited(u => { if (!u.has(tab)) return u; const n = new Set(u); n.delete(tab); return n }), [tab])
   const side = tab === 'research' || tab === 'rules'
   return (
-    <div className="view codex" data-panel-layout="codex" style={panelStyle}>
+    <div className={`view codex ${tab === 'research' ? 'cx-research-view' : ''}`} data-panel-layout="codex" style={panelStyle}>
       <div className="cx-main">
         <div className="cx-tabs">
           {[...TABS, 'calculations' as const, ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
@@ -552,7 +579,7 @@ export function Codex() {
       </div>
       {side && (
         <SidePanel id="codex.right" title={t('codex.detail')}><MobileSheet id="codex" peek={<span className="m-peek"><span className="m-peek-title">{t('codex.detail')}</span></span>}><aside className="cx-side panel">
-          {tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} /> : <RuleDetail id={picked} onResearch={showResearch} />}
+          {tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} onResearch={showResearch} /> : <RuleDetail id={picked} onResearch={showResearch} />}
         </aside></MobileSheet></SidePanel>
       )}
     </div>

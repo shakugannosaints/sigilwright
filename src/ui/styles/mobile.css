@@ -203,6 +203,18 @@
 .is-mobile .cx-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .is-mobile .cx-projects .stage-projects { margin: 0 6px; padding: 2px 4px; }
 .is-mobile .cx-projects .stage-projects summary { padding: 2px; }
+/* Short landscape screens share one control row; the closed detail toggle
+   belongs in that row instead of reserving another strip below the tree. */
+@media (max-height: 480px) {
+  .is-landscape .cx-research-view .cx-main {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6rem;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .is-landscape .cx-research-view .cx-research-workspace { grid-column: 1 / -1; margin-bottom: 0; }
+  .is-landscape .cx-research-view .m-sheet:not(.open) { top: 6px; bottom: auto; left: auto; right: 6px; width: 6rem; border-radius: 8px; }
+  .is-landscape .cx-research-view .m-sheet-bar { height: calc(24px * var(--font-scale) + 8px); padding: 4px; }
+  .is-landscape .cx-research-view .m-grip { display: none; }
+}
 /* Long descriptions scroll inside the drawer; its actions stay above the navigation. */
 .is-mobile .cx-detail-layout { flex: 1; min-height: 0; padding: 0; gap: 0; overflow: hidden; }
 .is-mobile .cx-d-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 14px; }

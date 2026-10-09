@@ -29,12 +29,15 @@ function overdrive(g: Game, L: number): Game {
 describe('number formatting at every magnitude', () => {
   it('formats plain, unit, scientific, huge-exponent and layered values', () => {
     expect(fmt(0)).toBe('0')
-    expect(fmt(1234)).toBe('1.23K')
+    expect(fmt(1234)).toBe('1.23e3')
+    expect(fmt(1234, 'standard')).toBe('1.23K')
+    expect(fmt(12345, 'chinese')).toBe('1.23万')
     expect(fmt(new Decimal('1.5e40'))).toBe('1.5e40')
     expect(fmt(new Decimal('2e308'))).toBe('2e308')
     expect(fmt(new Decimal('3.2e123456'))).toBe('3.2e123456')
     // Beyond a million digits the exponent itself is formatted.
-    expect(fmt(new Decimal('1e2500000'))).toBe('e2.5M')
+    expect(fmt(new Decimal('1e2500000'))).toBe('e2.5e6')
+    expect(fmt(new Decimal('1e2500000'), 'standard')).toBe('e2.5M')
     expect(fmt(new Decimal('1e2500000'), 'scientific')).toBe('e2.5e6')
     expect(fmt(new Decimal('ee1e20'))).toMatch(/^ee/)
     expect(fmt(Decimal.dInf)).toBe('∞')
@@ -45,7 +48,7 @@ describe('number formatting at every magnitude', () => {
     expect(fmtMul(new Decimal('1e500'))).toBe('×1e500')
     expect(mulText(2, 10)).toBe('×1020')
     expect(mulText(10, 400)).toBe('×1e400')
-    expect(tidyNums('×1.5e400 and 12345')).toBe('×1.5e400 and 12.3K')
+    expect(tidyNums('×1.5e400 and 12345')).toBe('×1.5e400 and 1.23e4')
   })
   it('keeps passive crown resonance finite beyond a native-sized logarithm', () => {
     const g = endgame(); g.state.prestige.crownCycle = new Decimal('ee1000'); g.invalidate()

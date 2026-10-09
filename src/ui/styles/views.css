@@ -14,8 +14,14 @@
 
 .cx-tree { position: relative; }
 .cx-links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.cx-links path { fill: none; stroke: var(--line); stroke-width: 1; }
-.cx-links path.on { stroke: var(--gold-a3); }
+.cx-links path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cx-link { transition: opacity var(--t-fast); }
+.cx-link-stroke { stroke: var(--line-2); stroke-width: 1.3; }
+.cx-link-mask { stroke: #10142a; stroke-width: 4; }
+.cx-link.on .cx-link-stroke { stroke: var(--gold-a3); }
+.cx-link.related .cx-link-stroke { stroke: var(--ley); stroke-width: 2; }
+.cx-links.focusing .cx-link:not(.related) { opacity: .18; }
+.cx-links .cx-link-arrow { stroke: none; }
 .cx-node {
   position: absolute; display: flex; flex-direction: column; justify-content: space-between; padding: 11px 12px 10px;
   text-align: left; border-radius: var(--r-3); border: 1px solid var(--line-soft); background: #10142a;
@@ -31,6 +37,7 @@
 .cx-node.done .cx-node-head { color: var(--gold); }
 .cx-node.locked .cx-node-head, .cx-node.locked .cx-cost { opacity: 0.5; }
 .cx-node.veiled { border-style: dashed; color: var(--text-3); background: #0e1226; }
+.cx-node.related { border-color: var(--ley); }
 .cx-node.picked { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-a3); }
 .cx-check { color: var(--gold); }
 .cx-done-label { font-size: var(--fs-func); color: var(--gold-a4); letter-spacing: 0.1em; }
@@ -53,6 +60,9 @@
 .cx-unlocks { display: flex; flex-wrap: wrap; gap: 6px; }
 .cx-d-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
 .cx-req { font-size: .71875rem; }
+.cx-relations { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.cx-research-ref { max-width: 100%; padding: 0; border: 0; background: none; color: var(--ley); font: inherit; line-height: 1.6; text-align: left; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.cx-research-ref:hover { color: var(--text-0); }
 
 .cx-rules { display: flex; flex-direction: column; gap: 26px; max-width: 980px; margin: 0 auto; }
 .cx-rule-group .eyebrow { margin-bottom: 10px; }

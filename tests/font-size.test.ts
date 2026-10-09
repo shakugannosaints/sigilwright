@@ -10,6 +10,23 @@ async function load(settings?: Record<string, unknown>) {
   return { useUI, FONT_SCALES, storage }
 }
 
+it('uses scientific notation for fresh or older settings without a notation preference', async () => {
+  for (const settings of [undefined, { music: .2 }]) {
+    const { useUI } = await load(settings)
+    const { fmt, numberFormatNow } = await import('../src/core/math/format')
+    expect(useUI.getState().settings.numberFormat).toBe('scientific')
+    expect(numberFormatNow()).toBe('scientific')
+    expect(fmt(12345)).toBe('1.23e4')
+  }
+})
+
+it.each(['standard', 'chinese'] as const)('preserves the saved %s notation choice', async numberFormat => {
+  const { useUI } = await load({ numberFormat })
+  const { numberFormatNow } = await import('../src/core/math/format')
+  expect(useUI.getState().settings.numberFormat).toBe(numberFormat)
+  expect(numberFormatNow()).toBe(numberFormat)
+})
+
 it('adds the standard text size to existing settings without changing panel zoom or other preferences', async () => {
   const { useUI } = await load({ uiScale: 1.25, music: .2, layout: 'mobile', locale: 'en-US' })
   expect(useUI.getState().settings).toMatchObject({ fontScale: 1, uiScale: 1.25, music: .2, layout: 'mobile', locale: 'en-US' })

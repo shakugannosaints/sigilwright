@@ -276,6 +276,8 @@
  "codex.named.unknown": "隐藏图谱",
  "codex.pin": "设为目标",
  "codex.requires": "前置：{list}",
+ "codex.successors": "后续：{list}",
+ "codex.relation.none": "无",
  "codex.research": "研究",
  "codex.researched": "已研究",
  "codex.rule.hint.core": "某种构形可以成为新的阵核。",

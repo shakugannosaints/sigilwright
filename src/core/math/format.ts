@@ -7,7 +7,7 @@ export const D = (x: DecimalSource): Decimal => new Decimal(x)
 export type NumberFormat = 'standard' | 'scientific' | 'chinese'
 
 /** Player's chosen notation; every formatter defaults to it so all displays agree. */
-let current: NumberFormat = 'standard'
+let current: NumberFormat = 'scientific'
 export function setNumberFormat(f: NumberFormat): void { current = f }
 export function numberFormatNow(): NumberFormat { return current }
 const EN_UNITS = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc']

@@ -2,7 +2,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, afterEach, expect, it, vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
-import { ResearchTree, RuleCards } from '../src/ui/codex/Codex'
+import { ResearchDetail, ResearchTree, RuleCards } from '../src/ui/codex/Codex'
+import { R } from '../src/core/registry'
+import { t } from '../src/i18n'
 import { Calculations } from '../src/ui/codex/Calculations'
 import { CALCULATION_TERMS } from '../src/ui/kit/calculations'
 import { game } from '../src/ui/runtime'
@@ -37,6 +39,65 @@ it('highlights available research while retaining prerequisites and selected com
   expect(tree(undefined, true)).toContain('data-guide="res-r.hex"')
 })
 
+it('shows arrows and highlights the selected card\'s direct prerequisites, including completed ones', () => {
+  game.state = new Game().state
+  game.state.flags.altar = 1
+  game.state.research.push('r.splitter', 'r.amplifier')
+  game.invalidate()
+  const html = tree('r.routing', true)
+  for (const id of ['r.splitter', 'r.amplifier']) {
+    const card = html.match(new RegExp(`data-guide="res-${id}"[^>]*>`))![0]
+    expect(card).toContain('related')
+    expect(card).not.toContain('muted')
+    expect(html).toContain(`class="cx-link related" data-prerequisite="${id}" data-dependent="r.routing"`)
+  }
+  expect(html.match(/class="cx-link related"/g)).toHaveLength(2)
+  expect(html).toContain('marker-end="url(')
+})
+
+it('also highlights direct successors without highlighting further descendants', () => {
+  game.state = new Game().state
+  game.state.flags.altar = 1
+  game.state.research.push('r.course.1.1', 'r.course.1.2', 'r.course.1.3')
+  game.invalidate()
+  const html = tree('r.course.1.2', true)
+  for (const id of ['r.course.1.1', 'r.course.1.3']) {
+    const card = html.match(new RegExp(`data-guide="res-${id}"[^>]*>`))![0]
+    expect(card).toContain('related')
+    expect(card).not.toContain('muted')
+  }
+  expect(html).toContain('class="cx-link related" data-prerequisite="r.course.1.1" data-dependent="r.course.1.2"')
+  expect(html).toContain('class="cx-link related" data-prerequisite="r.course.1.2" data-dependent="r.course.1.3"')
+  expect(html.match(/class="cx-link related"/g)).toHaveLength(2)
+  expect(html).not.toContain('class="cx-link related" data-prerequisite="r.course.1.3" data-dependent="r.course.1.4"')
+})
+
+it('lists navigable prerequisites and successors for completed research and preserves level requirements', () => {
+  game.state = new Game().state
+  game.state.flags.altar = 1
+  game.state.research.push('r.course.1.1', 'r.course.1.2', 'r.course.1.3')
+  game.invalidate()
+  const html = renderToStaticMarkup(<ResearchDetail id="r.course.1.2" onRule={() => undefined} onResearch={() => undefined} />)
+  expect(html).toContain('前置：')
+  expect(html).toContain('后续：')
+  expect(html).toMatch(/<button[^>]+data-research-ref="r.course.1.1"/)
+  expect(html).toMatch(/<button[^>]+data-research-ref="r.course.1.3"/)
+  expect(html).toContain(`${t(R.research.must('r.course.1.1').nameKey)} 1级`)
+  expect(html).not.toContain('data-research-ref="r.course.1.4"')
+})
+
+it('indicates an empty side and excludes disabled successors from the detail links', () => {
+  game.state = new Game().state
+  game.state.flags.altar = 1
+  game.state.ward = 6
+  game.invalidate()
+  const html = renderToStaticMarkup(<ResearchDetail id="r.sub.full" onRule={() => undefined} onResearch={() => undefined} />)
+  expect(html).toContain('后续：')
+  expect(html).not.toContain('data-research-ref="r.boundary.scale"')
+  const root = renderToStaticMarkup(<ResearchDetail id="r.splitter" onRule={() => undefined} onResearch={() => undefined} />)
+  expect(root).toContain('<span>前置：</span><span>无</span>')
+})
+
 it('keeps future placeholders in the original tree and preserves positions as chapters unlock', () => {
   game.state = new Game().state
   game.state.flags.altar = 1
@@ -67,6 +128,7 @@ it('browsing research and calculations leaves game progression untouched', () =>
   game.invalidate()
   const before = JSON.stringify(game.state)
   tree()
+  renderToStaticMarkup(<ResearchDetail id="r.splitter" onRule={() => undefined} onResearch={() => undefined} />)
   renderToStaticMarkup(<Calculations />)
   expect(JSON.stringify(game.state)).toBe(before)
 })
