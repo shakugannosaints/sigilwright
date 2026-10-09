@@ -45,7 +45,9 @@ defineRule({
   icon: 'ray', discovery: 'explore', hintKey: 'hint.rule.gl.lead',
   params: ctx => ({ v: ctx.tune('gl.lead.gen', BAL.rules.lead.base) * 100, throughput: ctx.tune('gl.lead.amp', 0.5) * 100 }),
   evaluate(f, ctx) {
-    const rays = f.active.filter(s => s.family === 'ray' && len(s.geom.vertices[0]) <= 1)
+    // Boundary origins remain on the ward after rotation/reflection, apart from
+    // floating-point roundoff. Do not use the much wider drawing tolerance here.
+    const rays = f.active.filter(s => s.family === 'ray' && len(s.geom.vertices[0]) <= 1 + 1e-9)
     if (rays.length === 0) return []
     const c = rays.length
     return [{ mul: 1 + ctx.tune('gl.lead.gen', BAL.rules.lead.base) * c, ampMul: 1, tMul: 1 + ctx.tune('gl.lead.amp', 0.5) * c, count: c, highlight: rays.map(r => r.id) }]

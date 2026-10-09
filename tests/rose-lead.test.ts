@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { rose, petalOf, ROSE_PETALS } from '../src/content/primitives/curves'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
-import { addShape } from '../src/core/sigil/ops'
+import { addShape, applyConstruct } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { findInterstices } from '../src/content/rules/chapter2'
 
@@ -74,6 +74,25 @@ describe('rose geometry agrees with petal rules', () => {
 
 describe('lead multipliers use the correct economic channel', () => {
   const ctx = defaultContext({ capacity: 400, precision: 0.01, tune: (k, fallback) => k === 'gl.lead.gen' ? 0.13 : fallback })
+  it.each([8, 16, 32, 60])('counts all %i rotation copies starting on the ward boundary', n => {
+    const source = addShape(emptyDoc(), 'ray', { x: 1, y: 0, a: 0 })
+    const doc = applyConstruct(source.doc, source.id, 'rotate', { n }).doc
+    expect(doc.shapes.some(s => Math.hypot(s.p.x, s.p.y) > 1)).toBe(true)
+    const amp = analyze(doc, ctx)
+    expect(amp.leads).toBe(n)
+    expect(amp.T).toBeCloseTo(2 * (1 + n * 0.5))
+    const gen = analyze(addShape(doc, 'tri', { cx: 0, cy: 0, R: 0.2, rot: 0 }).doc, ctx)
+    expect(gen.leads).toBe(n)
+    expect(gen.lines.find(l => l.rule === 'gl.lead')!.mul).toBeCloseTo(1 + n * 0.13)
+  })
+
+  it('excludes genuinely outside origins even when the ray remains active', () => {
+    const doc = addShape(emptyDoc(), 'ray', { x: 1.000001, y: 0, a: Math.PI }).doc
+    const a = analyze(doc, ctx)
+    expect(a.features.active).toHaveLength(1)
+    expect(a.leads).toBe(0)
+  })
+
   it.each([12, 24])('keeps production and throughput separate for %i leads', n => {
     let doc = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: 0.7 }).doc
     for (let i = 0; i < n; i++) doc = addShape(doc, 'ray', { x: 0, y: 0, a: 2 * Math.PI * i / n }).doc
