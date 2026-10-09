@@ -2416,7 +2416,7 @@
  "rs.boundary.feedback": "递归反馈",
  "rs.boundary.feedback.desc": "将子阵传递系数提高至原来的 11.11 倍，为跨层缩放补回贡献损耗。",
  "rs.boundary.recursion": "无限递归",
- "rs.boundary.recursion.desc": "将自引用推广为无穷递归：一张阵图只允许一个无穷自引用，且引用半径必须小于母阵。",
+ "rs.boundary.recursion.desc": "为保全施术者，无穷递归仅在理论推演中展开，真实法阵仍按当前引用深度结算产出。用于界锚定型的阵图本层须恰有一个自引用，且引用半径小于母阵。",
  "rs.boundary.anchor": "界锚定型",
  "rs.boundary.anchor.desc": "使有实际阵核贡献的递归闭环稳定存在。构造与保存仍在绘图工坊中完成。",
  "settings.language": "语言",

@@ -1828,7 +1828,7 @@
  "rs.boundary.feedback": "Recursive Feedback",
  "rs.boundary.feedback.desc": "Raise the sub-sigil transfer coefficient by 11.11 times to compensate for cross-layer scaling losses.",
  "rs.boundary.recursion": "Infinite Recursion",
- "rs.boundary.recursion.desc": "Describe self-reference without a finite expansion limit. A drawing may contain only one infinite self-reference, smaller than its parent.",
+ "rs.boundary.recursion.desc": "For the caster's safety, infinite recursion unfolds only in theory; actual sigils still produce resources at the current reference depth. A drawing used for Boundary Anchor must contain exactly one self-reference in its outer layer, with a radius smaller than its parent sigil's.",
  "rs.boundary.anchor": "Boundary Anchor",
  "rs.boundary.anchor.desc": "Stabilize a recursive loop with a contributing local core. Build and save it in the existing workshop.",
  "star.s3.sym.desc": "Symmetry order cap +6.",
