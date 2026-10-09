@@ -9,7 +9,7 @@
 .al-art-error { position: absolute; inset: auto 8px 8px; color: var(--text-2); font-size: .6875rem; }
 .al-thumb > .al-art { flex: 1; }
 .al-slot.work { gap: 4px; }
-.al-work-head { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-left: 20px; }
+.al-work-head { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 24px; margin-left: 20px; max-width: calc(100% - 20px); }
 .al-work-head .al-task-name { padding-top: 0; }
 .al-detail .al-art-open { width: 240px; height: 240px; flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .al-art-open:focus-visible { outline: 1px solid var(--ley); outline-offset: 4px; }

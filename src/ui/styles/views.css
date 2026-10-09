@@ -266,8 +266,10 @@ html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
 .an-note { font-size: var(--fs-func); margin-left: 6px; }
 
 /* ── Album (chapter VI) ─────────────────────────────────────── */
-.al-view { position: absolute; inset: 0; display: flex; }
-.al-grid { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 24px 344px 24px 36px; }
+.al-view { position: absolute; inset: 0; display: flex; container-type: inline-size; }
+.al-grid { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(11rem, 1fr); gap: 14px; padding: 24px calc(344px * var(--ui-scale)) 24px 36px; overflow-y: auto; }
+@container (max-width: 60rem) { .al-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 42rem) { .al-grid { grid-template-columns: minmax(0, 1fr); } }
 .al-slot { position: relative; min-height: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--glass); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; color: inherit; font: inherit; transition: border-color .2s, background .2s; }
 .al-slot.empty { border-style: dashed; opacity: .55; }
 .al-slot.empty { cursor: pointer; }
@@ -339,8 +341,8 @@ html:lang(en) .ts-name { letter-spacing: 0.1em; margin-right: -0.1em; }
 .cx-node.muted:hover { opacity: 0.6; }
 .cx-node.pinned { box-shadow: inset 0 0 0 1px var(--ley); }
 .cx-pin-mark { color: var(--ley); flex: none; }
-.cx-costs { margin-top: 14px; display: flex; flex-direction: column; gap: 2px; font-size: .75rem; }
-.cx-costs-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px 64px; align-items: center; gap: 6px; min-height: 26px; padding: 0 2px; border-bottom: 1px solid var(--line-soft); color: var(--text-1); }
+.cx-costs { margin-top: 14px; display: grid; grid-template-columns: minmax(max-content, 1fr) repeat(3, minmax(7ch, max-content)); gap: 2px 6px; font-size: .75rem; overflow-x: auto; flex: none; }
+.cx-costs-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 26px; padding: 0 2px; border-bottom: 1px solid var(--line-soft); color: var(--text-1); }
 .cx-costs-row > span:not(.cx-costs-res) { text-align: right; }
 .cx-costs-row.head { min-height: 20px; font-size: .6875rem; color: var(--text-2); letter-spacing: 0.08em; border-bottom: 1px solid var(--line); }
 .cx-costs-res { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans); white-space: nowrap; min-width: 0; }

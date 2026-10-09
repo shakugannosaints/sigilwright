@@ -36,7 +36,7 @@
 /* The canvas fit can scale cards to 65%; keep a 44px touch target at that scale. */
 .is-mobile .bpn-toggle::after { content: ''; position: absolute; inset: -12px; }
 .bpn-body { display: flex; align-items: center; gap: 12px; padding: 10px 14px 12px 12px; }
-.bpn-ports { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 90px; }
+.bpn-ports { flex: 1 0 90px; display: flex; flex-direction: column; gap: 6px; min-width: max-content; }
 .bpn-out { position: relative; display: flex; align-items: center; gap: 6px; font-size: .78125rem; justify-content: flex-end; }
 .bpn-out .bp-handle.out { right: -20px !important; }
 .bpn-out .dim { font-size: var(--fs-func); margin-left: -3px; }
@@ -50,7 +50,7 @@
 .bp-node.altar .bpn-big { color: var(--insight); }
 .bpn-note { padding: 0 14px 10px; margin-top: -6px; font-size: var(--fs-func); color: var(--text-2); }
 .bpn-split { display: flex; flex-direction: column; gap: 3px; padding: 8px 12px 10px; }
-.bpn-split-row { display: grid; grid-template-columns: 24px 14px 24px 1fr auto; align-items: center; gap: 4px; height: 30px; font-size: .75rem; }
+.bpn-split-row { display: grid; grid-template-columns: 24px 14px 24px 1fr auto; align-items: center; gap: 4px; min-height: max(30px, 1.7em); font-size: .75rem; }
 .bpn-merge-row { grid-template-columns: 24px 1fr; }
 .bpn-split-row .mono.dim { text-align: right; padding-right: 8px; }
 .bpn-split > .btn { align-self: flex-start; margin-top: 2px; }

@@ -24,7 +24,7 @@
 .is-mobile .tb-name { display: none; }
 .is-mobile .tb-res { justify-content: flex-start; gap: 12px; }
 .is-mobile .res-item.big .res-amt { font-size: .9375rem; }
-.is-mobile .tb-more-pop { right: auto; left: 0; }
+.is-mobile .tb-more-pop { position: fixed; top: calc(var(--topbar-h) + var(--safe-t) + 10px); left: 10px; right: 10px; max-width: none; max-height: calc(100dvh - var(--topbar-h) - 30px); overflow-y: auto; }
 .is-mobile .tb-reforge { padding: 0 8px; }
 
 .m-nav {
@@ -179,7 +179,7 @@
 .is-mobile .ley-tools-guide { top: 8px; left: 8px; width: calc(100% - 16px); max-height: 45%; overflow-y: auto; }
 
 /* ── Album: two columns, scrolls ── */
-.is-mobile .al-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 168px; gap: 10px; padding: 12px 12px calc(var(--sheet-bar) + 16px); overflow-y: auto; height: 100%; }
+.is-mobile .al-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); grid-template-rows: none; grid-auto-rows: minmax(11rem, auto); gap: 10px; padding: 12px 12px calc(var(--sheet-bar) + 16px); overflow-y: auto; height: 100%; }
 
 /* ── Star chart: chart above, prestige cards in a horizontal snap row ── */
 .is-mobile .st-header { left: 16px; top: 12px; }

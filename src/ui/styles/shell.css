@@ -10,10 +10,11 @@
 @keyframes view-in { from { opacity: 0; } }
 .spacer { flex: 1; }
 .panel, .topbar, .modal, .toasts { zoom: var(--ui-scale); }
-.palette, .panel .panel, .toasts .panel { zoom: 1; }
+.palette, .panel .panel, .toasts .panel, .topbar .panel { zoom: 1; }
 
 /* ── Top bar ────────────────────────────────────────────── */
 .topbar {
+  container-type: inline-size;
   position: relative; z-index: 20; height: var(--topbar-h); flex: none;
   display: flex; align-items: center; gap: 22px; padding: 0 14px 0 16px;
   background: linear-gradient(180deg, rgba(11, 14, 26, 0.92), rgba(11, 14, 26, 0.72));
@@ -34,7 +35,11 @@
 .tb-dot { position: absolute; top: 14px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--ley); box-shadow: 0 0 6px var(--ley-a3); }
 .tab .tb-dot { position: relative; top: -6px; right: -3px; display: inline-block; }
 .new-dot { display: inline-block; width: 5px; height: 5px; margin-left: 6px; border-radius: 50%; background: var(--ley); box-shadow: 0 0 6px var(--ley-a3); vertical-align: middle; flex: none; }
-.tb-res { flex: 1; display: flex; align-items: center; justify-content: center; gap: 18px; min-width: 0; }
+.tb-res { flex: 1; display: flex; align-items: center; justify-content: center; gap: 18px; min-width: 3.5em; }
+.tb-res-measure { position: absolute; visibility: hidden; pointer-events: none; width: 0; height: 0; overflow: hidden; left: 0; top: 0; }
+.tb-res-measure-items { display: flex; width: max-content; }
+.tb-res-measure .res-item { flex: none; }
+.res-nums { white-space: nowrap; }
 .res-item { display: flex; align-items: center; gap: 7px; cursor: default; }
 .res-nums { display: flex; flex-direction: column; line-height: 1.15; }
 .res-amt { font-size: .8125rem; color: var(--text-0); }
@@ -44,12 +49,14 @@
   display: inline-grid; place-items: center; flex: none; border-radius: 50%; border: 1px solid;
   font-family: var(--f-serif); line-height: 1; opacity: 0.92;
 }
-.tb-right { display: flex; align-items: center; gap: 6px; flex: none; }
+.tb-right { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; }
+.tb-right > .btn.icon { flex: none; }
+.tb-right .speedrun-badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tb-nav { flex: none; }
 .tb-more-wrap { position: relative; flex: none; }
 .tb-more { min-width: 40px; color: var(--text-1); }
 .tb-more.on { color: var(--gold); }
-.tb-more-pop { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; min-width: 150px; }
+.tb-more-pop { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; min-width: 150px; max-width: calc(100vw / var(--ui-scale) - 28px); max-height: calc(100dvh / var(--ui-scale) - var(--topbar-h) - 24px); overflow: auto; }
 .set-resource-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .set-resource-order > p { font-size: .75rem; margin: 6px 0 10px; }
 .set-resource-order ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 4px 16px; }
@@ -59,7 +66,12 @@
 .tb-res .res-item { flex: none; }
 @media (max-width: 1439px) { .tb-tab-label { display: none; } .tb-tab { padding-left: 12px; padding-right: 12px; } .tb-tab.on::after { left: 8px; right: 8px; } }
 @media (max-width: 1365px) { .tb-name { display: none; } }
-.tb-reforge { position: relative; }
+@container (max-width: 90rem) { .tb-nav .tb-tab-label { display: none; } .tb-nav .tb-tab { padding-left: 12px; padding-right: 12px; } }
+@container (max-width: 85rem) { .tb-name { display: none; } }
+@container (max-width: 50rem) { .tb-brand { display: none; } .tb-nav .tb-tab { padding-left: 6px; padding-right: 6px; } }
+.tb-reforge { position: relative; min-width: 0; }
+.tb-reforge .mono { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tb-reforge svg { flex: none; }
 .tb-reforge.rising { color: var(--ley); border-color: var(--ley-a3); background: var(--ley-a1); }
 /* Pulse on a pseudo-element's opacity: compositor-only, no per-frame repaint. */
 .tb-reforge::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 3px rgba(232, 196, 122, 0.08); opacity: 0; animation: soft-pulse 3.2s ease-in-out infinite; }

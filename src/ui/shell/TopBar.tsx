@@ -1,5 +1,5 @@
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { fmt, fmtRate } from '../../core/math/format'
@@ -27,21 +27,14 @@ export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   )
 }
 
-/** Approximate rendered width of a resource item (mono digits), used to fit the strip. */
-function resWidth(id: string, big: boolean, nf: ReturnType<typeof useUI.getState>['settings']['numberFormat']): number {
-  const amt = fmt(game.state.res[id] ?? 0, nf).length
-  const r = game.rate(id)
-  const rate = r.gt(0) ? fmt(r, nf, true).length + 3 : 0
-  return (big ? 22 : 16) + 7 + Math.max(amt * (big ? 9.8 : 8), rate * 6.2) + 4
-}
-
-function ResItem({ id, big }: { id: string; big?: boolean }) {
+function ResItem({ id, big, measuring = false }: { id: string; big?: boolean; measuring?: boolean }) {
   useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const amount = game.state.res[id] ?? new Decimal(0)
   const rate = game.rate(id)
   const [bump, setBump] = useState(0)
   useEffect(() => {
+    if (measuring) return
     let tm = 0
     const on = (e: Event) => {
       if (!(e as CustomEvent<string[]>).detail?.includes(id)) return
@@ -51,16 +44,20 @@ function ResItem({ id, big }: { id: string; big?: boolean }) {
     }
     window.addEventListener('sw:bump', on)
     return () => { window.removeEventListener('sw:bump', on); window.clearTimeout(tm) }
-  }, [id])
+  }, [id, measuring])
+  const item = (
+    <div className={`res-item ${big ? 'big' : ''}`} data-res={id}>
+      <ResGlyph id={id} size={big ? 22 : 16} />
+      <div className="res-nums">
+        <span key={Math.abs(bump)} className={`res-amt mono ${bump > 0 ? 'bump' : ''}`}>{fmt(amount, nf)}</span>
+        {rate.gt(0) && <span className="res-rate mono">+{fmt(rate, nf, true)}/s</span>}
+      </div>
+    </div>
+  )
+  if (measuring) return item
   return (
     <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={<>{calculationText(id) && <p className="calculation-text">{calculationText(id)}</p>}{rate.gt(0) && <div className="mono" style={{ marginTop: 6, color: 'var(--text-0)' }}>{fmtRate(rate, nf)}</div>}</>} />}>
-      <div className={`res-item ${big ? 'big' : ''}`} data-res={id}>
-        <ResGlyph id={id} size={big ? 22 : 16} />
-        <div className="res-nums">
-          <span key={Math.abs(bump)} className={`res-amt mono ${bump > 0 ? 'bump' : ''}`}>{fmt(amount, nf)}</span>
-          {rate.gt(0) && <span className="res-rate mono">+{fmt(rate, nf, true)}/s</span>}
-        </div>
-      </div>
+      {item}
     </Tip>
   )
 }
@@ -111,30 +108,41 @@ export function TopBar() {
   const setView = useUI(s => s.setView)
   const setModal = useUI(s => s.setModal)
   const mobile = useDevice(d => d.mobile)
-  const nf = useUI(s => s.settings.numberFormat)
   const savedOrder = useUI(s => s.settings.resourceOrder)
   const order = resourceOrder(defaultResourceOrder(game), savedOrder)
   const resRef = useRef<HTMLDivElement>(null)
-  const [resW, setResW] = useState(2000)
+  const measureRef = useRef<HTMLDivElement>(null)
+  const [fit, setFit] = useState(0)
   const [more, setMore] = useState(false)
   const moreDis = useDismiss(more, () => setMore(false))
+  // Use the same markup and fonts as the visible strip. This also handles font
+  // loading, number-format changes, rates wider than balances and panel zoom.
+  const measureFit = () => {
+    const el = resRef.current, rack = measureRef.current
+    if (!el || !rack) return
+    const items = Array.from(rack.children) as HTMLElement[]
+    const moreWidth = items.at(-1)!.offsetWidth + 1
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+    let used = 0, count = 0
+    for (let i = 0; i < items.length - 1; i++) {
+      const width = items[i].offsetWidth + 1 + (i ? gap : 0)
+      const reserve = i < items.length - 2 ? moreWidth + gap : 0
+      if (used + width + reserve > el.clientWidth) break
+      used += width
+      count++
+    }
+    setFit(count)
+  }
+  useLayoutEffect(measureFit)
   useEffect(() => {
-    const el = resRef.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setResW(el.clientWidth))
+    const el = resRef.current, rack = measureRef.current
+    if (!el || !rack) return
+    const ro = new ResizeObserver(measureFit)
     ro.observe(el)
+    ro.observe(rack)
     return () => ro.disconnect()
   }, [])
-  const GAP = mobile ? 12 : 18, MORE = 46
-  let used = 0
-  let fit = 0
-  for (let i = 0; i < order.length; i++) {
-    const w = resWidth(order[i], i === 0, nf) + (i ? GAP : 0)
-    const reserve = i < order.length - 1 ? MORE + GAP : 0
-    if (i > 0 && used + w + reserve > resW) break
-    used += w
-    fit = i + 1
-  }
+  const nf = useUI(s => s.settings.numberFormat)
   const visible = order.slice(0, fit)
   const hidden = order.slice(fit)
   const curves = useCurveScores(game)
@@ -145,6 +153,12 @@ export function TopBar() {
   const canReforge = reforge?.can ?? false, reforgePastPeak = reforge?.pastPeak ?? false
   return (
     <header className="topbar">
+      <div className="tb-res-measure" aria-hidden="true" inert>
+        <div className="tb-res-measure-items" ref={measureRef}>
+          {order.map((id, i) => <ResItem key={id} id={id} big={i === 0} measuring />)}
+          <button className="btn ghost sm tb-more mono" tabIndex={-1}>+{order.length}</button>
+        </div>
+      </div>
       <div className="tb-brand">
         <span className="tb-mark"><Icon name="sigil" size={20} /></span>
         <span className="tb-name serif">{t('game.title')}</span>
