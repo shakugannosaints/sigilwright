@@ -648,7 +648,7 @@
  "studio.geometry.quality.help": "Geometric quality P is used for progression and portfolio checks. Generators use total geometric element yield; amplifiers use (geometric multiplier − 1) × geometric throughput. Sub-sigil progression also requires local ordinary cores, active Attunement or Harmony on sub-sigils, and at least 10% output from sub-sigil cores. Unification evaluates curve contribution at a fixed benchmark; trials use their own benchmark. Inscription effects and workshop production bonuses are listed separately.",
  "studio.geometry.coreBreakdown": "Quality by core",
  "studio.geometry.coreIndex": "Core {n} · {element}",
- "studio.geometry.globalFactor": "Combined global laws",
+ "studio.geometry.globalFactor": "Global law output multiplier",
  "studio.geometry.coreBreakdown.help": "Lists this core’s structural multipliers, global laws and capacity efficiency. Inscription and Confluence output appear under their respective laws.",
  "studio.geometry.coreSub.help": "A nested core’s base already includes internal laws. Outer structural bonuses and capacity efficiency also apply.",
  "studio.geometry.ampBreakdown": "Amplification details",

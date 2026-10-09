@@ -2119,7 +2119,7 @@
  "studio.geometry.nextPage": "下一页",
  "studio.geometry.coreBreakdown": "各阵核的品质构成",
  "studio.geometry.coreIndex": "阵核 {n} · {element}",
- "studio.geometry.globalFactor": "全阵律合计",
+ "studio.geometry.globalFactor": "全局阵律产出倍率",
  "studio.geometry.coreBreakdown.help": "此处列出该阵核的结构倍率、全阵律与承载效率。铭文及交融产出列于对应阵律。",
  "studio.geometry.coreSub.help": "嵌套阵核的基础值已包含内部阵律；外层的结构加成与承载效率继续生效。",
  "studio.geometry.ampBreakdown": "增幅计算明细",
