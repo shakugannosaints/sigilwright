@@ -1,0 +1,618 @@
+{
+  "limitation": "Real native geometry, saved/imported and paid pigments, graduation feed, 60-second production, material consumption and reloads; granted inventories skip waiting. Bounded candidates, not global optimality or a full playthrough. Visual judgment is qualitative.",
+  "context": {
+    "capacity": 355,
+    "precision": 0,
+    "ink": {
+      "coverage": 0.1,
+      "power": 1,
+      "similar": true,
+      "opposite": true,
+      "geometry": true
+    }
+  },
+  "cases": [
+    {
+      "key": "show-single",
+      "name": "对照·同尺寸单环",
+      "recipe": "fire",
+      "role": "control",
+      "bill": {
+        "ink.fire": 220
+      },
+      "shapeCount": 1,
+      "length": 6.031857894892402,
+      "factor": 3.2211518273057553,
+      "area": 2.895291789548353,
+      "structure": 1,
+      "color": 2.2369109911845526,
+      "load": 1,
+      "eta": 1,
+      "regions": 1,
+      "relations": [],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 19.05425502503264,
+      "ratePerMinute": 19.05425502503264,
+      "producedIn60Seconds": 19.05425502503931,
+      "materialDelta": [
+        13.128769541479414
+      ]
+    },
+    {
+      "key": "show-rings",
+      "name": "三重环印",
+      "recipe": "fire",
+      "role": "scheme",
+      "bill": {
+        "ink.fire": 220
+      },
+      "shapeCount": 3,
+      "length": 11.875220230569418,
+      "factor": 9.814579947952415,
+      "area": 2.895291789548353,
+      "structure": 2.7624993454517606,
+      "color": 2.4672152522435473,
+      "load": 3,
+      "eta": 1,
+      "regions": 3,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 2,
+          "multiplier": 1.4613704413302633
+        },
+        {
+          "kind": "annulus",
+          "count": 2,
+          "multiplier": 1.5248976525118465
+        },
+        {
+          "kind": "shared",
+          "count": 2,
+          "multiplier": 1.5311339626106037
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 58.05671986851855,
+      "ratePerMinute": 58.05671986851855,
+      "producedIn60Seconds": 58.056719868516666,
+      "materialDelta": [
+        52.13123438497132
+      ]
+    },
+    {
+      "key": "show-quatrefoil",
+      "name": "四叶交叠",
+      "recipe": "fire",
+      "role": "scheme",
+      "bill": {
+        "ink.fire": 220
+      },
+      "shapeCount": 5,
+      "length": 20.10619298297468,
+      "factor": 16.46572592735405,
+      "area": 2.895291789548353,
+      "structure": 5.6527009769137395,
+      "color": 2.0228439361458834,
+      "load": 5.8,
+      "eta": 1,
+      "regions": 17,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 28,
+          "multiplier": 1.6384653561051512
+        },
+        {
+          "kind": "tangent",
+          "count": 4,
+          "multiplier": 1.2905943522248393
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.6875674588150615
+        },
+        {
+          "kind": "opposition",
+          "count": 6,
+          "multiplier": 2.275598437974745
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 97.40060630874302,
+      "ratePerMinute": 97.40060630874302,
+      "producedIn60Seconds": 97.40060630874359,
+      "materialDelta": [
+        91.47512082519825
+      ]
+    },
+    {
+      "key": "show-flower",
+      "name": "六瓣星莲",
+      "recipe": "fire",
+      "role": "scheme",
+      "bill": {
+        "ink.fire": 220
+      },
+      "shapeCount": 7,
+      "length": 24.127431579569613,
+      "factor": 18.344992243070823,
+      "area": 2.8952917895483523,
+      "structure": 6.760152404900574,
+      "color": 1.8845104641933492,
+      "load": 6.41,
+      "eta": 1,
+      "regions": 24,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 36,
+          "multiplier": 1.7403698724268444
+        },
+        {
+          "kind": "tangent",
+          "count": 9,
+          "multiplier": 1.4170805401713238
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.765101535675568
+        },
+        {
+          "kind": "opposition",
+          "count": 15,
+          "multiplier": 2.561505891130572
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 108.51713280590339,
+      "ratePerMinute": 108.51713280590339,
+      "producedIn60Seconds": 108.51713280590775,
+      "materialDelta": [
+        102.59164732234785
+      ]
+    },
+    {
+      "key": "show-star",
+      "name": "双环六芒",
+      "recipe": "fire",
+      "role": "scheme",
+      "bill": {
+        "ink.fire": 219.99999999999991
+      },
+      "shapeCount": 4,
+      "length": 19.043520453907988,
+      "factor": 9.19165701187241,
+      "area": 2.895291789548353,
+      "structure": 2.9081675418121113,
+      "color": 2.194885629992363,
+      "load": 4.7,
+      "eta": 1,
+      "regions": 9,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 3,
+          "multiplier": 1.7821880608025036
+        },
+        {
+          "kind": "annulus",
+          "count": 1,
+          "multiplier": 1.068890716399122
+        },
+        {
+          "kind": "shared",
+          "count": 13,
+          "multiplier": 1.4220586616771826
+        },
+        {
+          "kind": "opposition",
+          "count": 1,
+          "multiplier": 1.4265354481435608
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 54.37190986223632,
+      "ratePerMinute": 54.37190986223632,
+      "producedIn60Seconds": 54.37190986223868,
+      "materialDelta": [
+        48.44642437869334
+      ]
+    },
+    {
+      "key": "show-steam",
+      "name": "两仪汽墨",
+      "recipe": "steam",
+      "role": "scheme",
+      "bill": {
+        "ink.fire": 83.44016922942538,
+        "ink.water": 83.44016922942538,
+        "ink.steam": 53.11966154114925
+      },
+      "shapeCount": 3,
+      "length": 7.951857894892402,
+      "factor": 8.136531980720964,
+      "area": 2.895291789548353,
+      "structure": 1.5897038841464586,
+      "color": 3.554353416007419,
+      "load": 1.504,
+      "eta": 1,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.5897038841464584
+        }
+      ],
+      "feed": "3.096632853206741e276",
+      "capacityPerMinute": 48.29671181018123,
+      "ratePerMinute": 48.29671181018123,
+      "producedIn60Seconds": 48.29671181018057,
+      "materialDelta": [
+        24.14835590509756,
+        24.14835590509756
+      ]
+    },
+    {
+      "key": "show-steam-flat",
+      "name": "对照·两仪同色",
+      "recipe": "steam",
+      "role": "control",
+      "bill": {
+        "ink.steam": 220
+      },
+      "shapeCount": 3,
+      "length": 7.951857894892402,
+      "factor": 6.5222051311860785,
+      "area": 2.895291789548353,
+      "structure": 1.5897038841464586,
+      "color": 2.8491527032476824,
+      "load": 1.504,
+      "eta": 1,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.5897038841464584
+        }
+      ],
+      "feed": "3.096632853206741e276",
+      "capacityPerMinute": 38.71441325790347,
+      "ratePerMinute": 38.71441325790347,
+      "producedIn60Seconds": 38.71441325789783,
+      "materialDelta": [
+        19.357206628948916,
+        19.357206628948916
+      ]
+    },
+    {
+      "key": "show-flower-bare",
+      "name": "对照·星莲无墨",
+      "recipe": "fire",
+      "role": "control",
+      "bill": {},
+      "shapeCount": 7,
+      "length": 24.127431579569613,
+      "factor": 9.734619463056822,
+      "area": 2.8952917895483523,
+      "structure": 6.760152404900574,
+      "color": 1,
+      "load": 6.41,
+      "eta": 1,
+      "regions": 24,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 36,
+          "multiplier": 1.7403698724268444
+        },
+        {
+          "kind": "tangent",
+          "count": 9,
+          "multiplier": 1.4170805401713238
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.765101535675568
+        },
+        {
+          "kind": "opposition",
+          "count": 15,
+          "multiplier": 2.561505891130572
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 57.58372525267634,
+      "ratePerMinute": 57.58372525267634,
+      "producedIn60Seconds": 57.58372525268351,
+      "materialDelta": [
+        51.65823976912361
+      ]
+    },
+    {
+      "key": "show-flower-skew",
+      "name": "对照·星莲错位",
+      "recipe": "fire",
+      "role": "control",
+      "bill": {
+        "ink.fire": 219.99999999999994
+      },
+      "shapeCount": 7,
+      "length": 24.127431579569613,
+      "factor": 4.267191413960544,
+      "area": 2.895291789548353,
+      "structure": 1.5048460823387397,
+      "color": 1.96918967699375,
+      "load": 6.68,
+      "eta": 1,
+      "regions": 25,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 38,
+          "multiplier": 1.727893289244719
+        },
+        {
+          "kind": "tangent",
+          "count": 8,
+          "multiplier": 1.384617975276905
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 25.241950023275308,
+      "ratePerMinute": 25.241950023275308,
+      "producedIn60Seconds": 25.24195002327906,
+      "materialDelta": [
+        19.316464539719163
+      ]
+    },
+    {
+      "key": "show-collapse",
+      "name": "反例·密集大圆",
+      "recipe": "fire",
+      "role": "control",
+      "bill": {
+        "ink.fire": 220
+      },
+      "shapeCount": 17,
+      "length": 100.5309649148734,
+      "factor": 36.765190351739555,
+      "area": 2.895291789548353,
+      "structure": 25.24431948770475,
+      "color": 1.0113713780695532,
+      "load": 29.8,
+      "eta": 1,
+      "regions": 257,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 496,
+          "multiplier": 1.1771506438844932
+        },
+        {
+          "kind": "tangent",
+          "count": 16,
+          "multiplier": 2.1454038079865985
+        },
+        {
+          "kind": "rotation",
+          "count": 2,
+          "multiplier": 2.8427212492961385
+        },
+        {
+          "kind": "opposition",
+          "count": 120,
+          "multiplier": 4.251558942480218
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 217.47913496888992,
+      "ratePerMinute": 217.47913496888992,
+      "producedIn60Seconds": 217.4791349688894,
+      "materialDelta": [
+        211.55364948534407
+      ]
+    },
+    {
+      "key": "show-grid",
+      "name": "对照·圆点棋盘",
+      "recipe": "fire",
+      "role": "control",
+      "bill": {
+        "ink.fire": 219.9999999999998
+      },
+      "shapeCount": 46,
+      "length": 28.65132500073894,
+      "factor": 9.094246393708119,
+      "area": 2.895291789548353,
+      "structure": 3.627015562681737,
+      "color": 1.7412246447186517,
+      "load": 46,
+      "eta": 1,
+      "regions": 46,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 45,
+          "multiplier": 1.0702271327982824
+        },
+        {
+          "kind": "shared",
+          "count": 45,
+          "multiplier": 1.0307795001033553
+        },
+        {
+          "kind": "rotation",
+          "count": 83,
+          "multiplier": 1.896416284355456
+        },
+        {
+          "kind": "opposition",
+          "count": 258,
+          "multiplier": 2.2156999968087523
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 53.795691521668076,
+      "ratePerMinute": 53.795691521668076,
+      "producedIn60Seconds": 53.795691521663684,
+      "materialDelta": [
+        47.87020603811834
+      ]
+    },
+    {
+      "key": "show-bilateral",
+      "name": "双色花纹汽墨",
+      "recipe": "steam",
+      "role": "scheme",
+      "bill": {
+        "ink.fire": 100.829951333465,
+        "ink.water": 100.829951333465,
+        "ink.steam": 18.34009733306994
+      },
+      "shapeCount": 8,
+      "length": 23.031502632123413,
+      "factor": 7.669680507390586,
+      "area": 2.8952917895483536,
+      "structure": 3.7213112686227543,
+      "color": 1.4312608203270343,
+      "load": 6.622,
+      "eta": 1,
+      "regions": 24,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 6,
+          "multiplier": 1.6282742006152797
+        },
+        {
+          "kind": "shared",
+          "count": 37,
+          "multiplier": 1.6154074328403343
+        },
+        {
+          "kind": "tangent",
+          "count": 3,
+          "multiplier": 1.131794409022665
+        },
+        {
+          "kind": "opposition",
+          "count": 7,
+          "multiplier": 2.0420383628014793
+        }
+      ],
+      "feed": "3.096632853206741e276",
+      "capacityPerMinute": 45.52558141715623,
+      "ratePerMinute": 45.52558141715623,
+      "producedIn60Seconds": 45.52558141715417,
+      "materialDelta": [
+        22.76279070858436,
+        22.76279070858436
+      ]
+    },
+    {
+      "key": "show-bilateral-flat",
+      "name": "对照·花纹同色",
+      "recipe": "steam",
+      "role": "control",
+      "bill": {
+        "ink.steam": 219.99999999999994
+      },
+      "shapeCount": 8,
+      "length": 23.031502632123413,
+      "factor": 10.394493787633321,
+      "area": 2.8952917895483536,
+      "structure": 3.7213112686227543,
+      "color": 1.9397459504390662,
+      "load": 6.622,
+      "eta": 1,
+      "regions": 24,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 6,
+          "multiplier": 1.6282742006152797
+        },
+        {
+          "kind": "shared",
+          "count": 37,
+          "multiplier": 1.6154074328403343
+        },
+        {
+          "kind": "tangent",
+          "count": 3,
+          "multiplier": 1.131794409022665
+        },
+        {
+          "kind": "opposition",
+          "count": 7,
+          "multiplier": 2.0420383628014793
+        }
+      ],
+      "feed": "3.096632853206741e276",
+      "capacityPerMinute": 61.699489667533086,
+      "ratePerMinute": 61.699489667533086,
+      "producedIn60Seconds": 61.69948966753145,
+      "materialDelta": [
+        30.849744833773002,
+        30.849744833773002
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "amount": 0,
+      "factor": 9.734619463056822,
+      "structure": 6.760152404900574,
+      "color": 1,
+      "load": 6.41
+    },
+    {
+      "amount": 40,
+      "factor": 10.989471250492148,
+      "structure": 6.760152404900574,
+      "color": 1.1289060956309107,
+      "load": 6.41
+    },
+    {
+      "amount": 100,
+      "factor": 13.21503847233886,
+      "structure": 6.760152404900574,
+      "color": 1.3575300526631096,
+      "load": 6.41
+    },
+    {
+      "amount": 220,
+      "factor": 18.344992243070823,
+      "structure": 6.760152404900574,
+      "color": 1.8845104641933492,
+      "load": 6.41
+    },
+    {
+      "amount": 500,
+      "factor": 21.93264304601572,
+      "structure": 6.760152404900574,
+      "color": 2.2530560264066577,
+      "load": 6.41
+    }
+  ],
+  "constrained": {
+    "source": {
+      "feed": "1.5975237325457654e276",
+      "capacityPerMinute": 5.9254854835494815,
+      "ratePerMinute": 5.9254854835494815
+    },
+    "flower": {
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 108.51713280590339,
+      "ratePerMinute": 5.9254854835494815,
+      "limitedBy": "ink.raw"
+    }
+  },
+  "importedGeometryCount": 6
+}

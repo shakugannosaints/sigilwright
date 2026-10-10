@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "key": "show-single",
+      "name": "对照·同尺寸单环",
+      "factor": 3.2211518273057553,
+      "recipe": "fire",
+      "load": 1,
+      "eta": 1,
+      "regions": 1,
+      "shapeCount": 1,
+      "capacityPerMinute": 19.05425502537967,
+      "ratePerMinute": 19.05425502537967
+    },
+    {
+      "key": "show-rings",
+      "name": "三重环印",
+      "factor": 9.814579947952415,
+      "recipe": "fire",
+      "load": 3,
+      "eta": 1,
+      "regions": 3,
+      "shapeCount": 3,
+      "capacityPerMinute": 58.05671986957593,
+      "ratePerMinute": 58.05671986957593
+    },
+    {
+      "key": "show-quatrefoil",
+      "name": "四叶交叠",
+      "factor": 16.46572592735405,
+      "recipe": "fire",
+      "load": 5.8,
+      "eta": 1,
+      "regions": 17,
+      "shapeCount": 5,
+      "capacityPerMinute": 97.40060631051698,
+      "ratePerMinute": 97.40060631051698
+    },
+    {
+      "key": "show-flower",
+      "name": "六瓣星莲",
+      "factor": 18.344992243070823,
+      "recipe": "fire",
+      "load": 6.41,
+      "eta": 1,
+      "regions": 24,
+      "shapeCount": 7,
+      "capacityPerMinute": 108.51713280787978,
+      "ratePerMinute": 108.51713280787978
+    },
+    {
+      "key": "show-star",
+      "name": "双环六芒",
+      "factor": 9.19165701187241,
+      "recipe": "fire",
+      "load": 4.7,
+      "eta": 1,
+      "regions": 9,
+      "shapeCount": 4,
+      "capacityPerMinute": 54.37190986322659,
+      "ratePerMinute": 54.37190986322659
+    },
+    {
+      "key": "show-steam",
+      "name": "两仪汽墨",
+      "factor": 8.136531980720964,
+      "recipe": "steam",
+      "load": 1.504,
+      "eta": 1,
+      "regions": 2,
+      "shapeCount": 3,
+      "capacityPerMinute": 48.29671181105922,
+      "ratePerMinute": 48.29671181105922
+    },
+    {
+      "key": "show-steam-flat",
+      "name": "对照·两仪同色",
+      "factor": 6.5222051311860785,
+      "recipe": "steam",
+      "load": 1.504,
+      "eta": 1,
+      "regions": 2,
+      "shapeCount": 3,
+      "capacityPerMinute": 38.71441325860726,
+      "ratePerMinute": 38.71441325860726
+    },
+    {
+      "key": "show-flower-bare",
+      "name": "对照·星莲无墨",
+      "factor": 9.734619463056822,
+      "recipe": "fire",
+      "load": 6.41,
+      "eta": 1,
+      "regions": 24,
+      "shapeCount": 7,
+      "capacityPerMinute": 57.583725253725106,
+      "ratePerMinute": 57.583725253725106
+    },
+    {
+      "key": "show-flower-skew",
+      "name": "对照·星莲错位",
+      "factor": 4.267191413960544,
+      "recipe": "fire",
+      "load": 6.68,
+      "eta": 1,
+      "regions": 25,
+      "shapeCount": 7,
+      "capacityPerMinute": 25.241950023735036,
+      "ratePerMinute": 25.241950023735036
+    },
+    {
+      "key": "show-collapse",
+      "name": "反例·密集大圆",
+      "factor": 36.765190351739555,
+      "recipe": "fire",
+      "load": 29.8,
+      "eta": 1,
+      "regions": 257,
+      "shapeCount": 17,
+      "capacityPerMinute": 217.47913497285083,
+      "ratePerMinute": 217.47913497285083
+    },
+    {
+      "key": "show-grid",
+      "name": "对照·圆点棋盘",
+      "factor": 9.094246393708119,
+      "recipe": "fire",
+      "load": 46,
+      "eta": 1,
+      "regions": 46,
+      "shapeCount": 46,
+      "capacityPerMinute": 53.79569152264786,
+      "ratePerMinute": 53.79569152264786
+    },
+    {
+      "key": "show-bilateral",
+      "name": "双色花纹汽墨",
+      "factor": 7.669680507390586,
+      "recipe": "steam",
+      "load": 6.622,
+      "eta": 1,
+      "regions": 24,
+      "shapeCount": 8,
+      "capacityPerMinute": 45.525581417983844,
+      "ratePerMinute": 45.525581417983844
+    },
+    {
+      "key": "show-bilateral-flat",
+      "name": "对照·花纹同色",
+      "factor": 10.394493787633321,
+      "recipe": "steam",
+      "load": 6.622,
+      "eta": 1,
+      "regions": 24,
+      "shapeCount": 8,
+      "capacityPerMinute": 61.69948966865472,
+      "ratePerMinute": 61.69948966865472
+    },
+    {
+      "key": "actual source highlighting on dense-circle counterexample"
+    },
+    {
+      "key": "mobile horizontal controls reach counterexample; canvas retains height"
+    }
+  ],
+  "errors": []
+}
