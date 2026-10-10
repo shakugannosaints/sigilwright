@@ -19,9 +19,9 @@ import { useCurveScores } from './useCurveScores'
 import { logProgress } from './progress'
 import { starDegree, STAR_NOTES } from './melody'
 import { StarDust, useStarMusic } from './StarMusic'
+import { MAX_STAR_ZOOM, MIN_STAR_ZOOM, useStarCamera } from './useStarCamera'
 
 type Sky = StarSky
-const W = 1000, H = 600
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
 const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', V: 'stardust', crown: 'crown' }
 
@@ -251,6 +251,7 @@ export function Stars() {
   const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'
   const reduced = useUI(s => s.settings.reduceMotion)
   const music = useStarMusic(sky, game, reduced)
+  const camera = useStarCamera(sky)
   const all = R.stars.all().filter(x => (x.sky ?? 'I') === sky)
   const lit = new Set(s.stars)
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
@@ -264,7 +265,7 @@ export function Stars() {
   return (
     <div className="view stars" data-panel-layout="stars" style={panelStyle}>
       <div className="st-chart">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
+        <svg ref={camera.svg} viewBox={camera.viewBox} {...camera.events} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
           <SkyGrid sky={sky} />
           <StarDust burst={music.burst} reduced={reduced} />
           {sky === 'I' && !showWard && (
@@ -315,6 +316,11 @@ export function Stars() {
             )
           })}
         </svg>
+        <div className="st-camera panel" role="group" aria-label={t('stars.zoom')}>
+          <button type="button" className="btn ghost icon" aria-label={t('stars.zoom.out')} title={t('stars.zoom.out')} disabled={camera.camera.zoom <= MIN_STAR_ZOOM} onClick={() => camera.zoom(1 / 1.25)}>−</button>
+          <button type="button" className="btn ghost st-camera-reset mono" aria-label={t('stars.zoom.reset')} title={t('stars.zoom.help')} onClick={camera.reset}>{Math.round(camera.camera.zoom * 100)}%</button>
+          <button type="button" className="btn ghost icon" aria-label={t('stars.zoom.in')} title={t('stars.zoom.in')} disabled={camera.camera.zoom >= MAX_STAR_ZOOM} onClick={() => camera.zoom(1.25)}><Icon name="plus" size={16} /></button>
+        </div>
         {showWard ? <WardPanel /> : sky === 'I' && (
           <Tip content={<TipBody title={t('stars.far')} body={t(game.nextWardTier() ? 'stars.far.help' : 'stars.far.next')} />}>
             <div className="st-far-label"><span className="eyebrow">{t('stars.far')}</span></div>

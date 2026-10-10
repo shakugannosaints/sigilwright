@@ -94,7 +94,10 @@
 /* ── Star chart ─────────────────────────────────────────── */
 .view.stars { display: flex; flex-direction: column; }
 .st-chart { position: relative; flex: 1; min-height: 0; }
-.st-svg { position: absolute; inset: 24px 24px 0; width: calc(100% - 48px); height: calc(100% - 24px); overflow: visible; }
+.st-svg { position: absolute; inset: 24px 24px 0; width: calc(100% - 48px); height: calc(100% - 24px); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
+.st-svg:active { cursor: grabbing; }
+.st-camera { position: absolute; bottom: 12px; left: 36px; display: flex; align-items: center; gap: 2px; padding: 4px; }
+.st-camera-reset { min-width: 64px; }
 .st-grid circle, .st-grid line, .st-grid ellipse, .st-grid path { fill: none; stroke: rgba(237, 231, 216, 0.045); stroke-width: 1; }
 .st-far circle { fill: rgba(237, 231, 216, 0.28); }
 .st-far line { stroke: rgba(237, 231, 216, 0.08); stroke-width: 1; stroke-dasharray: 2 4; }

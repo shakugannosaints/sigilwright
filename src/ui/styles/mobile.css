@@ -186,10 +186,10 @@
 .is-mobile .st-skies { flex-wrap: wrap; }
 .is-mobile .st-panels { justify-content: flex-start; gap: 10px; padding: 0 12px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .is-mobile .st-panels > * { flex: none !important; width: calc(100vw - 40px) !important; max-width: 360px; scroll-snap-align: center; }
-.is-mobile .st-chart .st-svg { touch-action: pan-x pan-y; }
 .is-mobile .view.stars { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
-.is-mobile .st-chart { flex: none; min-height: 0; overflow-x: auto; touch-action: pan-x pan-y; }
-.is-mobile .st-chart .st-svg { position: relative; inset: auto; margin: 110px 12px 12px; width: max(640px, calc(100% - 24px)); height: auto; aspect-ratio: 1000 / 600; }
+.is-mobile .st-chart { flex: none; min-height: 0; }
+.is-mobile .st-chart .st-svg { position: relative; inset: auto; margin: 150px 12px 64px; width: calc(100% - 24px); height: clamp(320px, 55vh, 480px); }
+.is-mobile .st-camera { left: 12px; bottom: 12px; }
 .is-mobile .st-panels { flex: none; }
 
 /* ── Codex ── */
