@@ -8,6 +8,8 @@ import { ResearchDetail, ResearchTree, RuleCards } from '../src/ui/codex/Codex'
 import { codexSearchItems } from '../src/ui/codex/search'
 import { game } from '../src/ui/runtime'
 import { getLocale, setLocale, t } from '../src/i18n'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc } from '../src/core/sigil/types'
 
 vi.hoisted(() => vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => undefined, removeItem: () => undefined }))
 const previous = game.state
@@ -63,4 +65,27 @@ it('removes discovery pricing and badge after the first paid research', () => {
   const html = detail()
   expect(html).not.toContain('data-research-discovery=')
   expect(html).toContain(t('codex.researched'))
+})
+
+it.each(['zh-CN', 'en-US'] as const)('shows segment-built Flame Edge as discovered but locked in %s', locale => {
+  setLocale(locale)
+  game.state = new Game().state
+  game.state.research.push('r.segment')
+  game.invalidate()
+  let doc = emptyDoc()
+  const points = [{ x: 0, y: -.6 }, { x: -.4, y: .5 }, { x: .4, y: .5 }]
+  for (let i = 0; i < 3; i++) {
+    const a = points[i], b = points[(i + 1) % 3]
+    doc = addShape(doc, 'segment', { x1: a.x, y1: a.y, x2: b.x, y2: b.y }).doc
+  }
+  game.notice(game.analyzeDoc(doc))
+  const html = renderToStaticMarkup(<ResearchDetail id="r.itri" onRule={() => undefined} onResearch={() => undefined} />)
+  expect(html).toContain('data-research-discovery="r.itri"')
+  expect(html).toContain(t('codex.discovery.badge'))
+  expect(html).toMatch(/disabled=""[^>]*data-research="r.itri"|data-research="r.itri"[^>]*disabled=""/)
+  const cards = renderToStaticMarkup(<RuleCards fresh={new Set()} onPick={() => undefined} />)
+  const card = cards.match(/<button[^>]*data-rule="core.itri"[^>]*>[\s\S]*?<\/button>/)![0]
+  expect(card).toContain(t('rule.core.itri'))
+  expect(card).toContain('cx-rule aware')
+  expect(card).not.toContain('mastered')
 })

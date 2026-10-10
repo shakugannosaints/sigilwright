@@ -1,5 +1,5 @@
 import { polygonFacts } from '../../core/geometry/facts'
-import { directPolygons } from '../../core/geometry/entities'
+import { boundaryIndex, directPolygons } from '../../core/geometry/entities'
 import { spanArms, spanSources, straightSpans } from '../../core/geometry/straight'
 import { defineRule } from '../../core/registry'
 import { EPS, TAU, angleOf, dist, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
@@ -18,6 +18,7 @@ function polygonRule(id: string, prim: string, element: ElementId, base: number,
   return defineRule({
     id, phase: 'core', order, nameKey: `rule.${id}`, descKey: `rule.${id}.desc`, flavorKey: `flavor.rule.${id}`, icon: prim,
     discovery, research,
+    recognize: f => boundaryIndex(f).polygons.filter(e => e.polygon?.regular?.n === sides).map(e => ({ highlight: e.sourceIds })),
     evaluate(f, ctx): RuleHit[] {
       const b = base * ctx.tune(`${id}.base`, 1)
       return directPolygons(f, p => p.regular?.n === sides).map(s => ({ newCore: polygonCore(s, id, element, b), highlight: s.sourceIds, value: b }))

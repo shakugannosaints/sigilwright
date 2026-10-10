@@ -79,6 +79,7 @@ defineRule({
   id: 'core.itri', phase: 'core', order: 7, tier: TIER, nameKey: 'rule.core.itri', descKey: 'rule.core.itri.desc',
   flavorKey: 'flavor.rule.core.itri', icon: 'itri', discovery: 'research', research: 'r.itri',
   params: ctx => ({ v: ctx.tune('core.itri.v', C6().itriBase) }),
+  recognize: f => itris(f).map(e => ({ highlight: e.sourceIds })),
   evaluate(f, ctx): RuleHit[] {
     const v = ctx.tune('core.itri.v', C6().itriBase)
     return directPolygons(f, p => p.axes.length > 0).map(s => ({ newCore: polygonCore(s, 'core.itri', 'fire', v), highlight: s.sourceIds, value: v }))

@@ -7,10 +7,11 @@ import { applyReset } from '../src/core/economy/reset'
 import { serialize, deserialize } from '../src/core/save/save'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
+import { packPreview, unpackPreview } from '../src/ui/studio/preview'
 
-function handPolygon(n: number) {
+function handPolygon(n: number, scaleX = 1) {
   let doc = emptyDoc()
-  const vertices = Array.from({ length: n }, (_, i) => ({ x: .7 * Math.cos(i * 2 * Math.PI / n), y: .7 * Math.sin(i * 2 * Math.PI / n) }))
+  const vertices = Array.from({ length: n }, (_, i) => ({ x: scaleX * .7 * Math.cos(i * 2 * Math.PI / n), y: .7 * Math.sin(i * 2 * Math.PI / n) }))
   for (let i = 0; i < n; i++) {
     const from = vertices[i], to = vertices[(i + 1) % n]
     doc = addShape(doc, 'segment', { x1: from.x, y1: from.y, x2: to.x, y2: to.y }).doc
@@ -19,6 +20,51 @@ function handPolygon(n: number) {
 }
 
 describe('drawing discovery without progression bypass', () => {
+  it.each([
+    ['r.square', 'core.square', 4, 1],
+    ['r.hex', 'core.hex', 6, 1],
+    ['r.itri', 'core.itri', 3, 6],
+  ] as const)('remembers a segment-built outline for %s without granting its production', (research, rule, sides, tier) => {
+    const game = new Game(); game.state.research.push('r.segment'); game.invalidate()
+    const doc = handPolygon(sides, research === 'r.itri' ? .5 : 1)
+    const full = game.researchCost(research).insight
+    const analysis = game.analyzeDoc(doc)
+    expect(analysis.observations?.find(hit => hit.rule === rule)?.highlight.sort()).toEqual(doc.shapes.map(s => s.id).sort())
+    expect(analysis.cores.some(core => core.core.rule === rule)).toBe(false)
+    expect(analysis.total).toBe(0)
+    game.notice(unpackPreview(structuredClone(packPreview(1, analysis))))
+    expect(game.state.rules[rule]).toBe('aware')
+    expect(game.researchDiscount(research)).toBe(.5)
+    expect(game.researchCost(research).insight.eq(full.mul(.5))).toBe(true)
+    expect(game.hasResearch(research)).toBe(false)
+    const restored = new Game(deserialize(serialize(game.state)))
+    expect(restored.researchDiscount(research)).toBe(.5)
+    if (tier > 1) {
+      restored.state.res.insight = new Decimal('1e300')
+      expect(restored.research(research)).toBe(false)
+      expect(restored.analyzeDoc(doc).cores.some(core => core.core.rule === rule)).toBe(false)
+    }
+  })
+
+  it('rejects incomplete, scalene and guide-only triangles as Flame Edge evidence', () => {
+    const game = new Game(); game.state.research.push('r.segment'); game.invalidate()
+    const triangle = handPolygon(3, .5)
+    const incomplete = { ...triangle, shapes: triangle.shapes.slice(0, 2) }
+    const guides = { ...triangle, shapes: triangle.shapes.map(s => ({ ...s, guide: true })) }
+    let scalene = emptyDoc()
+    const points = [{ x: -.6, y: -.5 }, { x: .6, y: -.5 }, { x: -.2, y: .6 }]
+    for (let i = 0; i < 3; i++) {
+      const a = points[i], b = points[(i + 1) % 3]
+      scalene = addShape(scalene, 'segment', { x1: a.x, y1: a.y, x2: b.x, y2: b.y }).doc
+    }
+    for (const doc of [incomplete, guides, scalene]) {
+      const analysis = game.analyzeDoc(doc)
+      expect(analysis.observations?.some(hit => hit.rule === 'core.itri')).toBe(false)
+      game.notice(analysis)
+      expect(game.researchDiscovered('r.itri')).toBe(false)
+    }
+  })
+
   it('rewards an older save with a mastered rule but no formal purchase', () => {
     const game = new Game(); game.state.ward = 3
     game.state.research.push('r.square', 'r.hex', 'r.segment')
