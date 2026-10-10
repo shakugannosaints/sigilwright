@@ -15,6 +15,7 @@ node render.mjs --stills
 node render.mjs --render
 node verify.mjs
 node playback.mjs
+node playback.mjs --phone
 ```
 
 `SW_FILM_OUTPUT` 指定输出目录，默认 `D:/downloads/法阵工学/宣传片成片`；`SW_FILM_TEMP` 指定可清理的中间目录，默认 `F:/temp/codex/sigilwright-film-<pid>`。浏览器可用 `SW_FILM_BROWSER` 指定；`SW_FILM_WORKERS=1..4` 控制独立浏览器数量，默认3。准备阶段也可通过 `SW_FILM_RUNTIME` 复用已经安装的依赖目录，避免重复安装。
