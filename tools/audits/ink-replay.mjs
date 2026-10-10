@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 
 const output = resolve(process.argv[2] ?? 'docs/reviews/2026-10-10/ink-balance-v2/replay.json')
 const recovered = process.argv.includes('--recovered')
+const paintAmplifier = process.argv.includes('--paint-amplifier')
 const server = await createServer({ configFile: false, cacheDir: 'F:/temp/codex/sigilwright-ink-balance-v2/vite',
   server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' })
 const amounts = values => Object.fromEntries(Object.entries(values).map(([id, value]) => [id, value.toString()]))
@@ -59,8 +60,8 @@ try {
   g.state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, false]))
   const source = g.state.blueprint.nodes.find(n => n.type === 'ink-source'), original = g.state.designs[leaf].doc
   const ordinary = R.research.all().filter(r => !r.disabled && !r.retired && r.branch !== 'ink')
-  let seconds = 0, graphKey = '', inkTarget = 0, painted = 0, resetCount = 0
-  const receipts = [], checkpoints = [], paints = [], resets = [], credits = {}
+  let seconds = 0, graphKey = '', inkTarget = 0, painted = 0, resetCount = 0, amplifierPainted = false
+  const receipts = [], checkpoints = [], paints = [], amplifierPaints = [], resets = [], credits = {}
   const originalGain = g.gain.bind(g)
   g.gain = (id, amount) => { credits[id] = (credits[id] ?? new Decimal(0)).add(amount); originalGain(id, amount) }
   g.bus.on('research:done', ({ id, level }) => {
@@ -204,6 +205,26 @@ try {
           familyFireBefore: beforeOutput.toString(), familyFireAfter: afterOutput.toString(), familyMultiplier: afterOutput.div(beforeOutput).toString() })
         painted++
       }
+    } else if (paintAmplifier && !amplifierPainted && g.researchLevel('r.ink.power') >= 4) {
+      const beforeDoc = g.state.designs[amp].doc
+      const pathLength = s => shapePaths(s)[0]?.total ?? 0
+      const totalLength = beforeDoc.shapes.reduce((n, s) => n + pathLength(s), 0)
+      const fraction = Math.min(1, 100 * g.ctx().ink.coverage / totalLength)
+      const doc = { ...beforeDoc, shapes: beforeDoc.shapes.map(s => pathLength(s) > 0
+        ? paintInterval(s, 0, fraction, { fire: 100 * pathLength(s) / totalLength }) : s) }
+      const bill = inkBill(beforeDoc, doc)
+      request('ink.fire', bill['ink.fire'])
+      if (g.canAfford(bill)) {
+        const beforeRate = g.rate('mana'), beforeInk = g.state.res['ink.fire']
+        const before = g.productionShape(amp)
+        assert.equal(g.saveDesign(amp, doc), true)
+        assert.ok(g.state.res['ink.fire'].eq(beforeInk.sub(bill['ink.fire'])))
+        const after = g.productionShape(amp)
+        assert.equal(after.quality, before.quality); assert.equal(after.m, before.m); assert.equal(after.T, before.T)
+        amplifierPaints.push({ seconds, cost: bill, manaBefore: beforeRate.toString(), manaAfter: g.rate('mana').toString(),
+          gain: after.economy.amplifierInk.gain })
+        amplifierPainted = true
+      }
     } else if (inkTarget < targets.length) {
       const id = `r.ink.${targets[inkTarget][0]}`
       if (g.researchReady(id)) {
@@ -212,7 +233,7 @@ try {
         buyResearch(id)
       }
     }
-    if (inkTarget >= targets.length && painted === 3) { checkpoint('all ink studies paid'); break }
+    if (inkTarget >= targets.length && painted === 3 && (!paintAmplifier || amplifierPainted)) { checkpoint('all ink studies paid'); break }
     // Manual lower resets unlock recovery; later unity is limited to ten-minute
     // boundaries and pays only the actual ledger. No balances are injected.
     const crownNeeded = recovered && inkTarget < targets.length && targets[inkTarget][0] === 'opposite'
@@ -244,7 +265,8 @@ try {
   if (inkTarget >= targets.length) assert.equal(paidInkEquivalent, 2457)
   const result = { setup: recovered ? 'Constructed recovered-economy checkpoint: actual N0 reset and starter ink; ordinary investment levels, wallets and ledgers restored from the recorded fifth unity benchmark. No extra ink. Legal real streams, actual purchases/queues/edits, actual ascension for crowns; ordinary investments only rebuilt to recorded levels. This is separate from the beginning-to-end recovery replay.'
       : 'One whosyourdaddy before the actual N0 reset. No grants after N0. Existing drawings retained; legal graph rebuilt as tools/slots unlock. Greedy actual ordinary purchases, fixed-order ink research, finite ink queues, three paid leaf edits, manual resets and real time advancement.',
-    seconds, complete: inkTarget >= targets.length && painted === 3, paidInkEquivalent, receipts, checkpoints, paints, resets, credits: amounts(credits),
+    seconds, complete: inkTarget >= targets.length && painted === 3 && (!paintAmplifier || amplifierPainted), paidInkEquivalent,
+    receipts, checkpoints, paints, amplifierPaints, resets, credits: amounts(credits),
     missingOrdinary: ordinary.filter(r => !g.researchMaxed(r.id)).map(r => r.id),
     wardRequirements: g.wardRequirements(),
     target: targets[inkTarget], finalSaveHash: createHash('sha256').update(serialize(g.state)).digest('hex'),

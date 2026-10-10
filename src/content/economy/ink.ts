@@ -53,20 +53,22 @@ const study = (id: string, requires: string[], price: StudyPrice, col: number, r
 study('foundation', [], { first: { mana: 10000, insight: 500 } }, 0, 1)
 for (const [i, id] of BASIC_INKS.entries()) study(id, ['foundation'], { first: { mana: 2e5 * (i + 1), [id]: 5000 } }, 1, i)
 study('extraction', ['foundation'], {
-  first: { mana: '1e18', insight: '1e21' }, last: { mana: '1e301', insight: '1e304' }, ink: { base: 5 },
-  seals: { from: 8, first: '1e24', last: '1e140' },
+  first: { mana: '1e18', insight: '1e21' }, last: { mana: '3e301', insight: '3e304' }, ink: { base: 5 },
+  seals: { from: 8, first: '1e24', last: '1.25e140' },
 }, 2, 4, 16)
 study('efficiency', ['foundation'], {
-  first: { mana: '1e24', earth: '1e18', stardust: '1e10' }, last: { mana: '1e301', earth: '1e274', stardust: '1e402' }, ink: { base: 5 },
+  first: { mana: '1e24', earth: '1e18', stardust: '1e10' }, last: { mana: '3e301', earth: '4e274', stardust: '1.75e402' }, ink: { base: 5 },
 }, 2, 0, 12)
 study('power', [...BASIC_INKS], {
   first: { mana: '1e24', fire: '1e18', earth: '1e17', water: '1e17', wind: '1e16' },
-  last: { mana: '1e302', fire: '1e276', earth: '1e274', water: '1e274', wind: '1e274' }, ink: { base: 2, rotate: true },
+  last: { mana: '3e302', fire: '3e276', earth: '4e274', water: '4e274', wind: '3e274' }, ink: { base: 2, rotate: true },
 }, 2, 1, 16)
 study('production', [...BASIC_INKS], {
-  first: { mana: '1e30', insight: '1e33', stardust: '1e14' }, last: { mana: '1e301', insight: '1e304', stardust: '1e401' }, ink: { base: 5, rotate: true },
+  first: { mana: '1e30', insight: '1e33', stardust: '1e14' }, last: { mana: '3e301', insight: '3e304', stardust: '1.75e401' }, ink: { base: 5, rotate: true },
 }, 2, 3, 12)
 study('mixer', [...BASIC_INKS], { first: { mana: '1e80', steam: '1e65', magma: '1e65', thunder: '1e64', dust: '1e64',
   'ink.fire': 10, 'ink.earth': 10, 'ink.water': 10, 'ink.wind': 10 } }, 3, 2)
-study('similar', ['mixer'], { first: { mana: '1e230', aether: '1e75', stardust: '1e260', 'ink.steam': 20, 'ink.magma': 20 } }, 4, 1)
-study('opposite', ['similar'], { first: { mana: '1e300', aether: '1e104', crown: '1e195', 'ink.thunder': 40, 'ink.dust': 40 } }, 5, 1)
+// Eight-color, ten-stage reference at 300 pigment/full power: ordinary income
+// gains up to ×3.64, aether ×5.44. Reset currencies grow by roots of mana.
+study('similar', ['mixer'], { first: { mana: '1.5e230', aether: '2e75', stardust: '1.25e260', 'ink.steam': 20, 'ink.magma': 20 } }, 4, 1)
+study('opposite', ['similar'], { first: { mana: '3e300', aether: '6e104', crown: '1.32e195', 'ink.thunder': 40, 'ink.dust': 40 } }, 5, 1)

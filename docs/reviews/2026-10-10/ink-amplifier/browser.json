@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "case": "settled worker and contributing-shape highlight",
+      "text": "增幅阵色契 ?\n炎\n额外增幅 ×1.09\n×6.63\n磐\n额外增幅 ×1.06\n×6.49\n潮\n额外增幅 ×1\n×6.19\n岚\n额外增幅 ×1.01\n×6.22\n汽\n额外增幅 ×1.05\n×6.44\n熔\n额外增幅 ×1.08\n×6.6\n霆\n额外增幅 ×1\n×6.2\n砂\n额外增幅 ×1.03\n×6.36\n玄质\n额外增幅 ×1.01\n×6.24"
+    },
+    {
+      "case": "free draft, since-save per-element delta and paid save",
+      "before": {
+        "bill": {
+          "ink.water": 15
+        },
+        "water": "100"
+      },
+      "paid": {
+        "water": 85,
+        "bonus": {
+          "dose": {
+            "fire": 22.04286278044228,
+            "earth": 28.33929740957602,
+            "water": 1.9652669997043075,
+            "wind": 5.098672551057153,
+            "steam": 37.88817713034554,
+            "magma": 34.144472398422,
+            "thunder": 4.2034006872376946,
+            "dust": 18.50060229372538,
+            "aether": 4.676569239393039
+          },
+          "gain": {
+            "fire": 1.0784339020183085,
+            "earth": 1.0844731956481057,
+            "water": 1.027174176972147,
+            "wind": 1.0452017783229246,
+            "steam": 1.09151725686543,
+            "magma": 1.0889866837094382,
+            "thunder": 1.0412328097537924,
+            "dust": 1.0742611337987606,
+            "aether": 1.0434086760774537
+          },
+          "shapeIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      }
+    },
+    {
+      "case": "analysis en-US 150%",
+      "geometry": [
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        }
+      ]
+    },
+    {
+      "case": "analysis zh-CN 150%",
+      "geometry": [
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        },
+        {
+          "width": 266,
+          "content": 266
+        }
+      ]
+    },
+    {
+      "case": "blueprint incoming elemental multiplier",
+      "text": "炎墨增幅阵\n增幅阵\nm\n×6.18\n炎倍率\n×6.59\nT\n2/s\n串联深度\n1 / 1\n实际倍率\n×6.59\n串联效率\n40%\n炎\n1.24\n/s\n磐\n0\n/s\n潮\n0\n/s\n岚\n0\n/s\n汽\n0\n/s\n熔\n0\n/s\n霆\n0\n/s\n砂\n0\n/s\n玄\n0\n/s\n合并输出"
+    },
+    {
+      "case": "wiki zh-CN 150%",
+      "text": "02\n增幅阵色契\n元素额外增幅系数 Bₑ = 1 + 0.025 × 色力 × ln(1 + 元素有效剂量)；染色倍率 mₑ = 1 + (基础倍率 m − 1) × Bₑ\n\n元素有效剂量按保留墨量与当前实际颜色的匹配程度加权。只统计有效且提供结构权重、或参与已生效增幅规则的图元；辅助、越界、失效及合并排除的图元不计，同一份墨不因多条规则命中而重复计量。预混彩墨和同配比叠色得到相同色契。色力 = 1 + 0.15 × 色泽共鸣等级。\n\n例如基础倍率 ×3，额外增幅系数 ×1.5，则染色倍率为 ×4。染色不转换元素，也不改变几何品质 P、吞吐 T 或串联限制；各元素仍使用原有共享吞吐规则。单座染色阵被多次引用时，每次通过均按已有串联效率结算。工坊预览免费，正式保存支付彩墨，清洗支付原墨。"
+    },
+    {
+      "case": "wiki en-US 150%",
+      "text": "02\nAmplifier color affinity\nExtra-gain factor Bₑ = 1 + 0.025 × color power × ln(1 + effective element dose); colored multiplier mₑ = 1 + (base multiplier m − 1) × Bₑ\n\nEffective dose weights retained pigment by its actual color affinity. Only active primitives with structural weight or participation in an applied amplification rule count. Auxiliary, out-of-bounds, invalid and merged-out primitives do not count; multiple rule hits never count the same sample twice. Premixed ink and overlaid inks in the same proportions have identical affinity. Color power = 1 + 0.15 × Color resonance level.\n\nFor example, base ×3 and an extra-gain factor of ×1.5 yield a colored multiplier of ×4. Pigment does not convert elements or alter geometric quality P, throughput T or chain limits. Elements retain the existing shared-throughput rules. Repeated references apply the existing chain efficiency at each stage. Workshop previews are free; saving pays colored ink and cleaning pays raw ink."
+    },
+    {
+      "case": "unpainted amplifier has no colored breakdown"
+    }
+  ],
+  "errors": [],
+  "limitation": "Isolated memory-only fixture grants resources and ink. Real worker, preview, save payment and UI; not a pacing measurement."
+}

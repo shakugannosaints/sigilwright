@@ -28,7 +28,7 @@ import type { EconomicDetail, EconomicPreview } from '../sigil/economicPreview'
 import { nestSummary, type NestSummary, type SubInspection } from '../../core/sigil/sub-inspection'
 import { SubarrayBreakdown } from './SubarrayBreakdown'
 import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
-import { InkBreakdown } from './InkBreakdown'
+import { AmplifierInkBreakdown, InkBreakdown } from './InkBreakdown'
 import { RuleChanges } from './BonusChanges'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { coreLabels, relatedCoreIndices, studioSearchItems } from './search'
@@ -89,6 +89,8 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
           : <>
             <DeltaRow label={t('studio.amp.m')} before={fmtMul(actual.m.a, nf)} after={fmtMul(actual.m.b, nf)} up={actual.m.b.gte(actual.m.a)} same={actual.m.same} pct={pctDelta(actual.m.a, actual.m.b, nf)} />
             <DeltaRow label={t('studio.amp.T')} before={rate(actual.throughput.a)} after={rate(actual.throughput.b)} up={actual.throughput.b.gte(actual.throughput.a)} same={actual.throughput.same} pct={pctDelta(actual.throughput.a, actual.throughput.b, nf)} />
+            {actual.amplifierElements.filter(e => !e.same).map(e => <DeltaRow key={e.id} label={t('studio.ink.amp.element', { element: t(`res.${e.id}`) })}
+              before={fmtMul(e.a, nf)} after={fmtMul(e.b, nf)} up={e.b.gte(e.a)} pct={pctDelta(e.a, e.b, nf)} />)}
           </>}
       <DeltaRow label={t('studio.geometry.quality')} before={fmtQuality(d.pa, nf)} after={fmtQuality(d.pb, nf)} up={d.pb >= d.pa} same={d.qualitySame} pct={pctDelta(d.pa, d.pb, nf)} />
       {Math.abs(baseLoad - curLoad) > 1e-9 && <DeltaRow label={t('studio.sub.localLoad')} before={baseLoad.toFixed(2)} after={curLoad.toFixed(2)} up={curLoad <= baseLoad} />}
@@ -346,7 +348,8 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         ) : (
           <div className="an-amp">
             <Tip content={<TipBody title={t('studio.amp.m')} body={t('studio.amp.m.help')} />}>
-              <div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
+              <div><div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
+                {!trial && economy?.amplifierInk && <div className="an-sub dim">{t('studio.ink.amp.base')}</div>}</div>
             </Tip>
             <Tip content={<TipBody title={t('studio.amp.T')} body={t(!trial && game.stats.get('amp.follow') > 0 ? 'studio.amp.follow.help' : 'studio.amp.T.help', { p: game.stats.get('amp.follow') * 100 })} />}>
               <div className="an-sub mono">T {fmt(trial ? new Decimal(a.T) : amplifierCapacity({ stats: game.stats, analysis: a }), nf, true)}/s</div>
@@ -376,6 +379,8 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       </div>
 
       <div className="an-lines">
+        {!trial && economy?.amplifierInk && <AmplifierInkBreakdown bonus={economy.amplifierInk} m={a.m} pending={pending} nf={nf}
+          focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!trial && settlement?.ink && <InkBreakdown bonuses={settlement.ink} pending={pending} nf={nf}
           focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!trial && settlement?.overlap && <CoreOverlapBreakdown overlap={settlement.overlap} analysis={geometry} pending={pending}

@@ -5,7 +5,7 @@ import type { SigilAnalysis } from '../../core/sigil/types'
 import { ELEMENTS } from '../../core/sigil/types'
 import Decimal, { type DecimalSource } from 'break_eternity.js'
 import type { Game } from '../../core/economy/game'
-import { amplifierCapacity } from '../../content/economy/nodes'
+import { amplifierCapacity, amplifierElementMultiplier } from '../../content/economy/nodes'
 import { designRates, type ProductionAnalysis } from './metrics'
 import { t } from '../../i18n'
 
@@ -40,9 +40,10 @@ export function productionDelta(g: Game, base: ProductionAnalysis, cur: Producti
   const elements = ELEMENTS.map(id => ({ id, ...deltaPair(before[id], after[id]) }))
   const output = deltaPair(ELEMENTS.reduce((s, id) => s.add(before[id]), new Decimal(0)), ELEMENTS.reduce((s, id) => s.add(after[id]), new Decimal(0)))
   const m = deltaPair(base.m, cur.m), throughput = deltaPair(amplifierCapacity({ stats: g.stats, analysis: base }), amplifierCapacity({ stats: g.stats, analysis: cur }))
+  const amplifierElements = ELEMENTS.map(id => ({ id, ...deltaPair(amplifierElementMultiplier(base, id), amplifierElementMultiplier(cur, id)) }))
   const kindChanged = base.kind !== cur.kind
-  return { output, elements, m, throughput, kindChanged,
-    same: !kindChanged && (cur.kind === 'generator' ? elements.every(e => e.same) : m.same && throughput.same) }
+  return { output, elements, amplifierElements, m, throughput, kindChanged,
+    same: !kindChanged && (cur.kind === 'generator' ? elements.every(e => e.same) : amplifierElements.every(e => e.same) && throughput.same) }
 }
 /** Diff of the working design against its saved version: P, load and rule set. */
 export function designDelta(base: SigilAnalysis, cur: SigilAnalysis) {

@@ -384,7 +384,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "related": [
       "generator",
       "routing",
-      "efficiency"
+      "efficiency",
+      "ink-bonus"
     ]
   },
   {
@@ -979,6 +980,24 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         ]
       },
       {
+        "id": "amplifier",
+        "title": "wiki.ink-bonus.amplifier.title",
+        "blocks": [
+          {
+            "kind": "formula",
+            "key": "wiki.ink-bonus.amplifier.0"
+          },
+          {
+            "kind": "text",
+            "key": "wiki.ink-bonus.amplifier.1"
+          },
+          {
+            "kind": "text",
+            "key": "wiki.ink-bonus.amplifier.2"
+          }
+        ]
+      },
+      {
         "id": "coupling",
         "title": "wiki.ink-bonus.coupling.title",
         "blocks": [
@@ -995,6 +1014,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     ],
     "related": [
       "ink-paint",
+      "amplifier",
       "sub-transfer",
       "terms"
     ]

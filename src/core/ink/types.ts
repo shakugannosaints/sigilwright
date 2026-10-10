@@ -7,6 +7,12 @@ export type InkAmounts = Partial<Record<InkId, number>>
  * never historical spending; geometry transformations conserve that amount. */
 export interface InkBand { from: number; to: number; amounts: InkAmounts }
 export interface InkContext { coverage: number; power: number; similar: boolean; opposite: boolean }
+/** Multipliers of the extra amplifier gain, never of the input itself. */
+export interface AmplifierInkBonus {
+  gain: Record<ElementId, number>
+  dose: Record<ElementId, number>
+  shapeIds: string[]
+}
 /** The multiplier actually used by production, reported per core and channel. */
 export interface CoreInkBonus {
   coreId: string; index: number; element: ElementId; shapeIds: string[]

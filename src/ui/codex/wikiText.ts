@@ -3,6 +3,7 @@ import { t } from '../../i18n'
 import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../core/commands/script'
 import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
+import { AMPLIFIER_INK_GAIN } from '../../core/ink/pigment'
 import { calculationText } from '../kit/calculations'
 import { GLOSSARY } from '../kit/glossary'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
@@ -10,7 +11,7 @@ import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wik
 /** Only balance constants and reference text; browsing never asks Game to solve. */
 export function wikiText(key: string): string {
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
-    free: OVERLAP_FREE, retain: OVERLAP_RETAIN, feedReference: INK_FEED_REFERENCE })
+    free: OVERLAP_FREE, retain: OVERLAP_RETAIN, feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN })
 }
 export function wikiBlockText(block: WikiBlock): string {
   switch (block.kind) {

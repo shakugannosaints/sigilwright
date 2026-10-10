@@ -1,7 +1,26 @@
-import { INK_IDS, inkTotal, type InkAmounts, type InkBand, type InkId } from './types'
+import { INK_IDS, inkTotal, type InkAmounts, type InkBand, type InkId, type AmplifierInkBonus } from './types'
 import { shapePaths, pathPoint } from './paths'
 import { dist, TAU, type V2 } from '../math/vec'
 import type { Core, ShapeDef, SigilDoc, ElementId } from '../sigil/types'
+import { ELEMENTS, type SigilAnalysis } from '../sigil/types'
+
+// A shared colored design may serve many stages; logarithmic growth bounds its
+// marginal gain without removing the existing chain's attenuation or capacity.
+export const AMPLIFIER_INK_GAIN = .025
+export function amplifierInkBonus(doc: SigilDoc, a: SigilAnalysis, power: number): AmplifierInkBonus | undefined {
+  if (a.kind !== 'amplifier' || a.m <= 1 || power <= 0) return
+  const ruleShapes = new Set(a.lines.filter(l => l.active && l.phase === 'global' && (l.ampMul ?? l.mul ?? 1) > 1).flatMap(l => l.highlight))
+  const contributing = new Set(a.features.active.filter(s =>
+    s.weight > 0 || ruleShapes.has(s.id)).map(s => s.id))
+  const shapes = doc.shapes.filter(s => contributing.has(s.id) && !s.guide && s.prim !== 'sub' && s.ink?.length && shapePaths(s).length)
+  if (!shapes.length) return
+  // Each band is counted once per element, irrespective of how many rules it
+  // satisfies. Colors have affinities, not independent throughput budgets.
+  const bands = shapes.flatMap(s => s.ink!)
+  const dose = Object.fromEntries(ELEMENTS.map(e => [e, bands.reduce((n, b) => n + inkTotal(b.amounts) * colorAffinity(b.amounts, e), 0)])) as Record<ElementId, number>
+  return { dose, gain: Object.fromEntries(ELEMENTS.map(e => [e, 1 + AMPLIFIER_INK_GAIN * power * Math.log1p(dose[e])])) as Record<ElementId, number>,
+    shapeIds: shapes.map(s => s.id) }
+}
 
 const BASE: Record<string, number[]> = { fire: [228, 139, 98], earth: [188, 194, 126], water: [114, 169, 228], wind: [159, 217, 200] }
 const RECIPES: Record<string, string[]> = { steam: ['fire', 'water'], magma: ['fire', 'earth'], thunder: ['water', 'wind'], dust: ['earth', 'wind'] }

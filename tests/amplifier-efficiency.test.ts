@@ -122,7 +122,7 @@ describe('real circuit delivery and player formulas', () => {
       expect(R.research.must(`r.amp.eff.${node.grade}`).levels ?? 1).toBe(1)
       expect(R.projects.must(`project.amp.eff.${node.grade}`).chapter).toBe(node.tier)
     }
-    expect(calculationText('amplifier')).toContain('实际输出 = 输入 × G^w')
+    expect(calculationText('amplifier')).toContain('实际输出 = 输入 × Gₑ^w')
     expect(calculationText('amplifier')).toContain(`完整深度 D 为 ${BAL.v9.amplifier.fullDepth}`)
   })
 })

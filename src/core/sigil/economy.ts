@@ -6,11 +6,12 @@ import { ReferenceProgram, resolvedContext, type ReferenceDocuments, type Refere
 import { inspectSubarray, type SubInspection } from './sub-inspection'
 import { coreOverlap, OVERLAP_FREE, OVERLAP_RETAIN, type CoreOverlap } from './overlap'
 import { ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc, type SubInfo } from './types'
-import { coreInkMultiplier, pigmentSamples, subInkMultiplier } from '../ink/pigment'
-import type { CoreInkBonus } from '../ink/types'
+import { amplifierInkBonus, coreInkMultiplier, pigmentSamples, subInkMultiplier } from '../ink/pigment'
+import type { AmplifierInkBonus, CoreInkBonus } from '../ink/types'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
+  amplifierInk?: AmplifierInkBonus
   output: Record<ElementId, Decimal>
   geometricFour: Decimal
   total: Decimal
@@ -48,7 +49,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   child: (did: number) => (Pick<Body, 'economy'> & { doc?: SigilDoc }) | undefined = () => undefined, paintDoc?: SigilDoc) {
   const localIds = context.ink ? new Set(a.features.active.map(s => s.id)) : undefined
   const doc: SigilDoc = { shapes: localIds ? (paintDoc?.shapes ?? [...a.features.src.values()]).filter(s => localIds.has(s.id)) : [], nextSeq: 1 }
-  const samples = context.ink ? pigmentSamples(doc) : []
+  const samples = context.ink && a.kind === 'generator' ? pigmentSamples(doc) : []
   const overlap = coreOverlap(a.cores.map(c => c.core))
   const taxes = new Map(overlap.cores.flatMap(c => {
     const tax = Decimal.pow(OVERLAP_RETAIN, Math.max(0, c.count - OVERLAP_FREE))
@@ -112,7 +113,8 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     }
   }
   for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
-  const economy: SigilEconomy = { output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
+  const amplifierInk = context.ink ? amplifierInkBonus(doc, a, context.ink.power) : undefined
+  const economy: SigilEconomy = { ...(amplifierInk ? { amplifierInk } : {}), output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
     geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
   return { economy, overlap, transfers: delivered.transfers, ...(delivered.ink.length ? { ink: delivered.ink } : {}) }
 }

@@ -49,6 +49,17 @@ function parent(opposite: boolean): SigilDoc {
   return { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? paintInterval(s, 0, 1, opposite ? { water: 4 } : { fire: 4 }) : s) }
 }
 const same = g.createDesign('同相母阵', parent(false)), opposite = g.createDesign('反相母阵', parent(true)), plain = g.createDesign('无色阵', triangle())
+let ampDoc = emptyDoc()
+for (const r of [.3, .5, .7]) ampDoc = addShape(ampDoc, 'circle', { cx: 0, cy: 0, r }).doc
+const plainAmp = g.createDesign('无色增幅阵', ampDoc)
+const colorAmp = g.createDesign('炎墨增幅阵', { ...ampDoc, shapes: ampDoc.shapes.map(s => paintInterval(s, .1, .6, { fire: 10 })) })
+const ampQA = new URLSearchParams(location.search).has('amplifier')
+if (ampQA) {
+  delete g.state.flags['ink.entryPending']
+  g.state.research.push('r.amplifier'); g.state.upgrades['u.slots'] = 5; g.invalidate()
+  const source = g.addNode('sigil', 0, 0, plain), amp = g.addNode('sigil', 350, 0, colorAmp)
+  if (!source || !amp || !g.connect(source, 'fire', amp, 'in')) throw new Error('Amplifier fixture wiring failed')
+}
 const appearance = new URLSearchParams(location.search).has('appearance'), appearanceDesigns: Record<string, string> = {}
 const paletteQA = new URLSearchParams(location.search).has('palette')
 const mixerId = paletteQA ? g.addNode('ink-mixer', 0, 0) : null
@@ -80,7 +91,8 @@ if (appearance) {
 replaceGame(g)
 useUI.setState(s => ({ modal: null, settings: { ...s.settings, music: 0, sfx: 0, guide: false, geometrySound: false, perf: 'saver', promptKindChange: false } }))
 const load = (id: string) => { game.state.studioDraft = undefined; useUI.getState().openStudio(id); useStudio.setState({ solveEnabled: true }) }
-load(appearance ? appearanceDesigns.基础四色 : local)
+load(ampQA ? colorAmp : appearance ? appearanceDesigns.基础四色 : local)
+Object.assign(window, { inkAnalysisFixture: { ui: useUI, studio: useStudio, load, ids: { colorAmp, plainAmp }, get game() { return game } } })
 function Controls() {
   useLocale()
   const [report, setReport] = useState('')
@@ -101,7 +113,7 @@ function Controls() {
     update(); const timer = setInterval(update, 250); return () => clearInterval(timer)
   }, [])
   return <><div className="fixture-buttons">
-    {Object.entries({ 彩墨阵: local, 同相母阵: same, 反相母阵: opposite, 无色阵: plain }).map(([name, id]) =>
+    {Object.entries({ 彩墨阵: local, 同相母阵: same, 反相母阵: opposite, 无色阵: plain, 炎墨增幅阵: colorAmp, 无色增幅阵: plainAmp }).map(([name, id]) =>
       <button key={id} className="btn sm" onClick={() => load(id)}>{name}</button>)}
     {Object.entries(appearanceDesigns).map(([name, id]) => <button key={id} className="btn sm" onClick={() => { setExported(undefined); load(id) }}>{name}</button>)}
     {appearance && <button className="btn sm" onClick={() => void exportDrawing()}>生成PNG预览</button>}

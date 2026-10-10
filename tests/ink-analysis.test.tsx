@@ -2,7 +2,11 @@ import { afterEach, expect, it } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { CoreInkBonus } from '../src/core/ink/types'
-import { InkBreakdown } from '../src/ui/studio/InkBreakdown'
+import { AmplifierInkBreakdown, InkBreakdown } from '../src/ui/studio/InkBreakdown'
+import { ELEMENTS } from '../src/core/sigil/types'
+import type { AmplifierInkBonus } from '../src/core/ink/types'
+import { wikiEntryText } from '../src/ui/codex/wikiText'
+import { WIKI_ENTRIES } from '../src/ui/codex/wikiCatalog'
 import { setLocale } from '../src/i18n'
 
 afterEach(() => setLocale('zh-CN'))
@@ -30,4 +34,22 @@ it('hides an empty breakdown and suppresses stale multipliers while settlement i
   expect(html).toContain('aria-busy="true"')
   expect(html).toContain('disabled=""')
   expect(html).not.toContain('×2')
+})
+
+it('reports colored multipliers rather than multiplying the whole input and matches wiki terms in both locales', () => {
+  const bonus: AmplifierInkBonus = { gain: Object.fromEntries(ELEMENTS.map(e => [e, 1.5])) as AmplifierInkBonus['gain'],
+    dose: Object.fromEntries(ELEMENTS.map(e => [e, 10])) as AmplifierInkBonus['dose'], shapeIds: ['s1'] }
+  const render = (pending = false) => renderToStaticMarkup(createElement(AmplifierInkBreakdown, { bonus, m: 3, pending, nf: 'scientific', focus: () => undefined }))
+  expect(render()).toContain('增幅阵色契')
+  expect(render()).toContain('×4'); expect(render()).not.toContain('×4.5')
+  expect(render(true)).not.toContain('×4')
+  expect(render(true)).toContain('aria-busy="true"')
+  for (const locale of ['zh-CN', 'en-US'] as const) {
+    setLocale(locale)
+    const wiki = wikiEntryText(WIKI_ENTRIES.find(e => e.id === 'ink-bonus')!)
+    expect(wiki).toContain('0.025')
+    expect(wiki).toContain('mₑ')
+    expect(wiki).not.toContain('{amplifierInkGain}')
+  }
+  expect(render()).toContain('Amplifier color affinity')
 })

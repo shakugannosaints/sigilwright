@@ -103,6 +103,10 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
           {amp ? (
             <>
               <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(flow?.info.m ?? game.nodeEnv(node).analysis?.m ?? a.m)}</span></div>
+              {ELEMENTS.filter(e => new Decimal(flow?.info[`in.${e}`] ?? 0).gt(0) && Number(flow?.info[`m.${e}`] ?? 1) > Number(flow?.info.m ?? 1) * (1 + 1e-10)).map(e =>
+                <div key={e} className="bpn-stat" title={t('studio.ink.amp.help')} data-amplifier-element={e}>
+                  <span className="dim">{t('studio.ink.amp.element', { element: t(`res.${e}`) })}</span><span className="mono">{fmtMul(flow!.info[`m.${e}`], nf)}</span>
+                </div>)}
               <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
               <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
               <div className="bpn-stat" title={t('bp.amp.chain.help')}><span className="dim">{t('stat.amp.chain')}</span>

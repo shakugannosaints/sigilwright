@@ -5,6 +5,7 @@ import Decimal, { type DecimalSource } from 'break_eternity.js'
 import type { NodeEnv } from '../../core/economy/types'
 import { BAL } from './balance'
 import type { BPNode } from '../../core/graph/types'
+import type { AmplifierInkBonus } from '../../core/ink/types'
 
 export const routingLimit = (env: NodeEnv): number => env.stats.get('routing.ports') >= 6 ? 6 : 3
 export const routingCount = (node: BPNode, env: NodeEnv): number => Math.max(2, Math.min(routingLimit(env), Math.floor(Number.isFinite(node.cfg?.n) ? node.cfg!.n : 2)))
@@ -52,6 +53,11 @@ export function amplifierTerms(env: NodeEnv): { m: number; T: FlowAmount } {
   return { m: a.m, T: compact(amplifierCapacity(env).div(env.unit)) }
 }
 
+/** The geometric/ley multiplier is shared; pigment specializes its extra gain. */
+export function amplifierElementMultiplier(a: { m: number; economy?: { amplifierInk?: AmplifierInkBonus } }, element: ElementId): number {
+  return 1 + (a.m - 1) * (a.economy?.amplifierInk?.gain[element] ?? 1)
+}
+
 defineNodeType({
   id: 'sigil',
   nameKey: 'node.sigil',
@@ -92,12 +98,17 @@ defineNodeType({
     const result = amplifyFlow(inF, chainLimit, eligible => {
       const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, eligible[e]), 0)
       const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(eligible.aether) : eligible.aether)
-      const factor = raw.gt(0) ? compact(capacity.div(raw).min(1).mul(m - 1).add(1)) : 1
-      return follow > 0 ? Object.fromEntries(ELEMENTS.map(e => {
+      const fraction = raw.gt(0) ? capacity.div(raw).min(1) : new Decimal(0)
+      // Preserve the established fast path and rounding for unpainted circuits.
+      if (!a.economy?.amplifierInk && follow <= 0)
+        return scaleFlow(eligible, raw.gt(0) ? compact(fraction.mul(m - 1).add(1)) : 1)
+      return Object.fromEntries(ELEMENTS.map(e => {
         const unit = e === 'aether' ? env.aetherUnit ?? new Decimal(1) : env.unit
         const input = unit.mul(eligible[e])
-        return [e, compact(input.add(input.min(capacity.add(input.mul(follow))).mul(m - 1)).div(unit))]
-      })) as Flow : scaleFlow(eligible, factor)
+        const extra = amplifierElementMultiplier(a, e) - 1
+        const amplified = follow > 0 ? input.min(capacity.add(input.mul(follow))) : input.mul(fraction)
+        return [e, compact(input.add(amplified.mul(extra)).div(unit))]
+      })) as Flow
     }, { efficiency: chainEfficiency, fullDepth: chainFullDepth })
     const amplified = result.flow
     const outTot = unitTotal(amplified, env)
@@ -108,6 +119,10 @@ defineNodeType({
     const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(result.eligible.aether) : result.eligible.aether)
     const util = capacity.gt(0) ? raw.div(capacity).clamp(0, 1).toNumber() : 0
     return { out, produce: {}, info: { util, m, T, in: tot, total: outTot,
+      ...(a.economy?.amplifierInk ? {
+        ...Object.fromEntries(ELEMENTS.map(e => [`m.${e}`, amplifierElementMultiplier(a, e)])),
+        ...Object.fromEntries(ELEMENTS.map(e => [`in.${e}`, result.eligible[e]])),
+      } : {}),
       chainLimit, chainDepth: result.depth, chainEfficiency, chainFullDepth,
       effectiveM: new Decimal(tot).gt(0) ? compact(new Decimal(outTot).div(tot)) : 1,
       chainBlocked: unitTotal(result.blocked, env) } }

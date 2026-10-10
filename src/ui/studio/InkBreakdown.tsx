@@ -1,8 +1,31 @@
 import { useState } from 'react'
-import type { CoreInkBonus } from '../../core/ink/types'
+import type { AmplifierInkBonus, CoreInkBonus } from '../../core/ink/types'
 import { fmtMul, type NumberFormat } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
 import { Help } from '../kit/Tip'
+import { ELEMENTS } from '../../core/sigil/types'
+import { amplifierElementMultiplier } from '../../content/economy/nodes'
+
+export function AmplifierInkBreakdown({ bonus, m, pending, nf, focus }: {
+  bonus: AmplifierInkBonus; m: number; pending: boolean; nf: NumberFormat; focus: (ids?: string[]) => void
+}) {
+  useLocale()
+  const [open, setOpen] = useState(true)
+  return <details className="an-bonus-section" data-testid="amplifier-ink-breakdown" aria-busy={pending} open={open}
+    onToggle={e => { if (e.target === e.currentTarget) { setOpen(e.currentTarget.open); if (!e.currentTarget.open) focus() } }}>
+    <summary className="eyebrow an-eyebrow">{t('studio.ink.amp.title')}{' '}
+      <span onClickCapture={e => e.preventDefault()}><Help title={t('studio.ink.amp.title')}>{t('studio.ink.amp.help')}</Help></span>
+    </summary>
+    {open && <div className="an-bonus-sources">{ELEMENTS.map(element => <button key={element}
+      className="an-sub-reference an-ink-row" disabled={pending} data-ink-element={element}
+      onPointerEnter={() => !pending && focus(bonus.shapeIds)} onPointerLeave={() => focus()}
+      onFocus={() => !pending && focus(bonus.shapeIds)} onBlur={() => focus()} onClick={() => !pending && focus(bonus.shapeIds)}>
+      <span className="an-ink-core"><span>{t(`res.${element}`)}</span>
+        <span className="dim">{t('studio.ink.amp.gain')} {pending ? '…' : fmtMul(bonus.gain[element], nf)}</span></span>
+      <span className="mono gold">{pending ? '…' : fmtMul(amplifierElementMultiplier({ m, economy: { amplifierInk: bonus } }, element), nf)}</span>
+    </button>)}</div>}
+  </details>
+}
 
 export function InkBreakdown({ bonuses, pending, nf, focus }: {
   bonuses: CoreInkBonus[]; pending: boolean; nf: NumberFormat; focus: (ids?: string[]) => void
