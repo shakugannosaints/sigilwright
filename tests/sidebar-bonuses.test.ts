@@ -9,7 +9,7 @@ import { serialize } from '../src/core/save/save'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc, type SigilAnalysis } from '../src/core/sigil/types'
 import { PreviewEngine, unpackPreview } from '../src/ui/studio/preview'
-import { fmt, fmtMul, fmtPct } from '../src/core/math/format'
+import { fmt, fmtMul, fmtPct, fmtQuality } from '../src/core/math/format'
 import Decimal from 'break_eternity.js'
 import { amplifierCapacity } from '../src/content/economy/nodes'
 import { t } from '../src/i18n'
@@ -87,12 +87,12 @@ describe('editor contribution coverage', () => {
     expect(a.ins).toBeDefined()
     expect(a.total).toBeGreaterThan(designP(a))
     const html = local(a)
-    expect(html).toMatch(new RegExp(t('studio.geometry.quality') + '[\\s\\S]*?class="mono">' + designP(a).toFixed(3)))
+    expect(html).toMatch(new RegExp(t('studio.sub.qualityTitle') + '[\\s\\S]*?class="mono">P ' + fmtQuality(designP(a)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
     const amp = g.analyzeDoc(addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: 0.6 }).doc)
     expect(amp.total).toBe(0)
     expect(designP(amp)).toBeGreaterThan(0)
     expect(local(amp)).toContain(t('studio.geometry.ampBreakdown'))
-    expect(local(amp)).toMatch(new RegExp(t('studio.geometry.quality') + '[\\s\\S]*?class="mono">' + designP(amp).toFixed(3)))
+    expect(local(amp)).toMatch(new RegExp(t('studio.sub.qualityTitle') + '[\\s\\S]*?class="mono">P ' + fmtQuality(designP(amp)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
   })
   it('carries actual core and amplifier factors through the worker, matching settled outputs', () => {
     const state = newState(); state.ward = 4

@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { AlbumEntry } from '../../core/economy/types'
 import type { SigilDoc } from '../../core/sigil/types'
-import { fmt } from '../../core/math/format'
+import { fmtQuality } from '../../core/math/format'
 import { t } from '../../i18n'
 import { SIGIL_APPEARANCE as A } from '../sigil/appearance'
 import { bitmapIdentity, BitmapContents, nestedBitmaps, rasterSvg, svgImage, type Bitmap } from '../sigil/bitmap'
@@ -129,7 +129,7 @@ export async function albumSnapshot(entry: AlbumEntry, art: AlbumArtwork, colors
     ctx.textAlign = 'center'; ctx.fillStyle = colors.get(A.inkToken) || A.fallbackInk
     ctx.font = '44px "SW Serif", serif'; ctx.fillText(entry.name, 1024, 1908, 1720)
     ctx.globalAlpha = .75; ctx.font = '26px "SW Sans", sans-serif'
-    ctx.fillText(`${t('album.title')} · ${t(`album.stage.${entry.stage ?? 3}`)} · P ${fmt(entry.P)}`, 1024, 1956, 1720)
+    ctx.fillText(`${t('album.title')} · ${t(`album.stage.${entry.stage ?? 3}`)} · P ${fmtQuality(entry.P)}`, 1024, 1956, 1720)
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Snapshot encode failed')), 'image/png'))
     check(signal)
     return blob

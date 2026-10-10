@@ -3,10 +3,10 @@ import Decimal from 'break_eternity.js'
 import { MobileSheet, openSheet } from '../kit/MobileSheet'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { designDelta, fmtP, pctDelta, productionDelta } from './delta'
+import { designDelta, pctDelta, productionDelta } from './delta'
 import { statName } from '../kit/ruleText'
 import { ELEMENTS, type AnalyzeContext, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
-import { fmt, fmtMul, fmtPct } from '../../core/math/format'
+import { fmt, fmtMul, fmtPct, fmtQuality } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
@@ -36,7 +36,7 @@ const PHASES = ['core', 'structure', 'global', 'derive', 'load'] as const
 
 function lineValue(l: AnalysisLine, kind: SigilAnalysis['kind']): string {
   if (l.phase === 'core') return l.count && l.count > 1 ? `×${l.count}` : ''
-  if (l.phase === 'derive') return l.value !== undefined ? `+${fmt(l.value)} P` : ''
+  if (l.phase === 'derive') return l.value !== undefined ? `+P ${fmtQuality(l.value)}` : ''
   if (l.phase === 'load') return l.mul !== undefined ? fmtMul(l.mul) : ''
   if (l.phase === 'global' && kind === 'amplifier') {
     const mul = l.ampMul ?? l.mul
@@ -89,7 +89,7 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
             <DeltaRow label={t('studio.amp.m')} before={fmtMul(actual.m.a, nf)} after={fmtMul(actual.m.b, nf)} up={actual.m.b.gte(actual.m.a)} same={actual.m.same} pct={pctDelta(actual.m.a, actual.m.b, nf)} />
             <DeltaRow label={t('studio.amp.T')} before={rate(actual.throughput.a)} after={rate(actual.throughput.b)} up={actual.throughput.b.gte(actual.throughput.a)} same={actual.throughput.same} pct={pctDelta(actual.throughput.a, actual.throughput.b, nf)} />
           </>}
-      <DeltaRow label={t('studio.geometry.quality')} before={fmtP(d.pa, nf)} after={fmtP(d.pb, nf)} up={d.pb >= d.pa} same={d.qualitySame} pct={pctDelta(d.pa, d.pb, nf)} />
+      <DeltaRow label={t('studio.geometry.quality')} before={fmtQuality(d.pa, nf)} after={fmtQuality(d.pb, nf)} up={d.pb >= d.pa} same={d.qualitySame} pct={pctDelta(d.pa, d.pb, nf)} />
       {Math.abs(baseLoad - curLoad) > 1e-9 && <DeltaRow label={t('studio.sub.localLoad')} before={baseLoad.toFixed(2)} after={curLoad.toFixed(2)} up={curLoad <= baseLoad} />}
       {generator && changedElements.length > 1 && <details className="an-delta-elements">
         <summary className="dim">{t('studio.delta.elements')}</summary>
@@ -119,7 +119,7 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis & { economy?: EconomicPr
   )
   return (
     <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} />}>
-      <div className="an-rate-bd mono">{a.economy ? t('ui.text.33ca8a76bc', { p0: fmt(a.economy.total, nf, true) }) : `P ${fmtP(a.total, nf)}`} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
+      <div className="an-rate-bd mono">{a.economy ? t('ui.text.33ca8a76bc', { p0: fmt(a.economy.total, nf, true) }) : `P ${fmtQuality(a.total, nf)}`} <span className="dim">×</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
     </Tip>
   )
 }
@@ -244,7 +244,7 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
         onPointerEnter={() => set({ coreHover: c.core.id })} onPointerLeave={() => set({ coreHover: undefined })}
         onFocus={() => set({ coreHover: c.core.id })} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) set({ coreHover: undefined }) }}>
         <summary><span className="an-core-title"><span>{t('studio.geometry.coreIndex', { n: current * 40 + i + 1, element: `res.${c.core.element}` })}</span>
-          <span className="an-core-shapes dim">{coreLabels(c.core, byId)}</span></span><span className="mono">{fmtP(c.value * (c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1) * a.eta, nf)} P</span>
+          <span className="an-core-shapes dim">{coreLabels(c.core, byId)}</span></span><span className="mono">P {fmtQuality(c.value * (c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1) * a.eta, nf)}</span>
           <button className="btn ghost icon an-core-locate" aria-label={t('studio.geometry.locateCore', { n: current * 40 + i + 1 })}
             onClick={e => { e.preventDefault(); e.stopPropagation(); locate(c.core.id) }}><Icon name="search" size={14} /></button></summary>
         <div className="an-bonus-sources">
@@ -304,7 +304,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const peek = (
     <span className="m-peek">
       <span className="m-peek-title">{t('studio.analysis')}</span>
-      <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? `${fmt(total, nf, true)}${trial ? ' P' : '/s'}` : fmtMul(a.m)}</span>
+      <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? trial ? `P ${fmtQuality(total, nf)}` : `${fmt(total, nf, true)}/s` : fmtMul(a.m)}</span>
       <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t(trial ? 'studio.load' : 'studio.sub.localLoad')} {pending ? '…' : `${load.toFixed(1)}/${capacity.toFixed(0)}`}</span>
     </span>
   )
@@ -339,7 +339,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         {a.kind === 'generator' || empty ? (
           <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: fmt(a.economy?.total ?? a.total, nf), k: k.toFixed(2) })} />}>
             <div className="an-big">
-              <span className="mono">{empty ? '—' : pending ? '…' : fmt(total, nf, true)}</span><small>{trial ? 'P' : '/s'}</small>
+              <span className="mono">{empty ? '—' : pending ? '…' : trial ? `P ${fmtQuality(total, nf)}` : fmt(total, nf, true)}</span>{!trial && <small>/s</small>}
             </div>
           </Tip>
         ) : (
@@ -383,13 +383,13 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           name={id => game.state.designs[id]?.name ?? useStudio.getState().name}
           focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!empty && <details className="an-geometry">
-          <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><span className="spacer" /><span className="mono">P {pending ? '…' : fmtP(designP(geometry), nf)}</span></summary>
+          <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><span className="spacer" /><span className="mono">P {pending ? '…' : fmtQuality(designP(geometry), nf)}</span></summary>
           <p className="an-sub-note dim">{t(trial ? 'studio.bonuses.trial' : 'studio.sub.qualityHelp')}</p>
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
-            <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtP(a.curveQuality.contribution, nf)}</span></div>
+            <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtQuality(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : `${(a.curveQuality.share * 100).toFixed(2)}%`}</span></div>
             <p className={`an-bonus-note ${a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}><GlossaryText>
-              {t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { p: fmtP(game.stats.get('unity.designP'), nf) })}
+              {t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { p: fmtQuality(game.stats.get('unity.designP'), nf) })}
             </GlossaryText></p>
           </div>}
           <details>

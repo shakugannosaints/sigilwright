@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { R } from '../../core/registry'
 import { speedrunTime, type SpeedrunAction } from '../../core/economy/speedrun'
 import { listSeparator, t, useLocale } from '../../i18n'
+import { fmtQuality } from '../../core/math/format'
 import { APP_VERSION } from '../about'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
@@ -29,7 +30,7 @@ function actionText(action: SpeedrunAction): string {
     case 'upgrade': return `${title} · ${t(R.upgrades.get(id)?.nameKey ?? id)} Lv.${d.from} → ${d.to}`
     case 'research': return `${title} · ${t(R.research.get(id)?.nameKey ?? id)}${d.level ? ` Lv.${d.level}` : ''}`
     case 'star': return `${title} · ${t(R.stars.get(id)?.nameKey ?? id)}`
-    case 'trial': return `${title} · ${t(R.trials.get(id)?.nameKey ?? id)} · P ${Number(d.score ?? 0).toFixed(3)}`
+    case 'trial': return `${title} · ${t(R.trials.get(id)?.nameKey ?? id)} · P ${fmtQuality(Number(d.score ?? 0))}`
     case 'ward': return `${title} · ${t('speedrun.ward', { n: d.tier as number })}`
     case 'reforge': case 'ascend': case 'unity': return `${title} · +${d.gain}`
     case 'design-create': case 'design-save': case 'design-delete': return `${title} · ${name}`

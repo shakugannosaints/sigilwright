@@ -1,0 +1,117 @@
+import { readFileSync, readdirSync } from 'node:fs'
+import { afterEach, describe, expect, it } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import '../src/content'
+import zh from '../src/i18n/zh-CN.json'
+import en from '../src/i18n/en-US.json'
+import releaseCatalog from '../src/ui/title/releases.en.json'
+import { hasKey, setLocale, t } from '../src/i18n'
+import { R } from '../src/core/registry'
+import { fmtQuality, setNumberFormat } from '../src/core/math/format'
+import { GLOSSARY, glossaryParts } from '../src/ui/kit/glossary'
+import { calculationText } from '../src/ui/kit/calculations'
+import { Game } from '../src/core/economy/game'
+import { emptyDoc } from '../src/core/sigil/types'
+import { addShape } from '../src/core/sigil/ops'
+import * as runtime from '../src/ui/runtime'
+import { TrialBar } from '../src/ui/studio/TrialBar'
+import { SigilCard } from '../src/ui/share/presentation'
+import { captureShare } from '../src/ui/share/source'
+
+afterEach(() => { setLocale('zh-CN'); setNumberFormat('scientific') })
+
+describe('canonical player terminology', () => {
+  it.each(['zh-CN', 'en-US'] as const)('uses explicit glossary keys without ambiguous text lookup in %s', locale => {
+    setLocale(locale)
+    for (const entry of GLOSSARY) {
+      expect(hasKey(entry.nameKey), entry.id).toBe(true)
+      expect(hasKey(entry.bodyKey), entry.id).toBe(true)
+      expect(entry.name, entry.id).toBe(t(entry.nameKey))
+      expect(entry.body, entry.id).toBe(t(entry.bodyKey))
+    }
+    const names = Object.fromEntries(GLOSSARY.map(entry => [entry.id, entry.name]))
+    expect(names.design).toBe(locale === 'zh-CN' ? '阵图' : 'Design')
+    expect(names.rule).toBe(locale === 'zh-CN' ? '阵律' : 'Law')
+    expect(names.chart).toBe(locale === 'zh-CN' ? '星图' : 'Star Chart')
+    expect(names.workshop).toBe(locale === 'zh-CN' ? '工坊' : 'Workshop')
+    expect(names.slot).toBe(locale === 'zh-CN' ? '阵位' : 'Sigil slots')
+  })
+
+  it.each(['zh-CN', 'en-US'] as const)('keeps names identical across panels and menus in %s', locale => {
+    setLocale(locale)
+    for (const keys of [
+      ['bp.library', 'bp.sheet.library', 'studio.library'],
+      ['studio.kind.generator', 'trial.rule.generator', 'ley.nodes'],
+      ['studio.kind.amplifier', 'trial.rule.amplifier', 'tool.amplifier'],
+      ['bp.slots', 'stat.slots'],
+      ['nav.ley', 'ley.title'],
+      ['nav.album', 'album.title'],
+      ['studio.efficiency', 'calculation.efficiency'],
+      ['studio.geometry.quality', 'ui.text.cacec7b903'],
+    ]) expect(new Set(keys.map(key => t(key))).size, keys.join(', ')).toBe(1)
+    for (const sky of ['I', 'II', 'III', 'IV', 'V']) {
+      expect(t(`stars.sky.${sky}.short`)).toBe(`${locale === 'zh-CN' ? '星座' : 'Constellation'} ${sky}`)
+    }
+    expect(t('up.magma')).not.toBe(t('res.ink.magma'))
+    expect(t('rs.d.junction')).not.toBe(t('rs.d.ley.cross'))
+  })
+
+  it.each(['zh-CN', 'en-US'] as const)('maps throughput names and its symbol to one definition and formula in %s', locale => {
+    setLocale(locale)
+    const labels = locale === 'zh-CN' ? ['吞吐', '吞吐量', '吞吐上限', 'T'] : ['Throughput', 'Throughput limit', 'T']
+    for (const label of labels) {
+      expect(glossaryParts(label).filter(part => part.entry).map(part => part.entry!.id), label).toEqual(['throughput'])
+    }
+    expect(GLOSSARY.some(entry => entry.id === 'capacity')).toBe(false)
+    expect(calculationText('throughput')).toBe(calculationText('amplifier'))
+    expect(calculationText('throughput')).not.toMatch(/\{\w+\}/)
+  })
+
+  it('rejects retired synonyms in current Chinese prose, while retaining historical text and search aliases', () => {
+    const historical = new Set(Object.keys(releaseCatalog))
+    for (const file of readdirSync('src/ui/title').filter(file => /^release\d+\.ts$/.test(file))) {
+      const source = readFileSync(`src/ui/title/${file}`, 'utf8')
+      for (const match of source.matchAll(/'([^'\\]*(?:\\.[^'\\]*)*)'/g)) historical.add(match[1])
+    }
+    const liveDescriptions = new Set(R.research.all().filter(def => !def.retired).map(def => def.descKey))
+    const retiredDescriptions = new Set(R.research.all().filter(def => def.retired && !liveDescriptions.has(def.descKey)).map(def => def.descKey))
+    const searchOnly = new Set(['ui.text.215a69ea7e'])
+    const alternateNames = /绘图预算|图元预算|星天|法阵品质|阵效|父阵|子法阵|法力|洞见|衍生核/
+    const bad = Object.entries(zh).filter(([key, value]) => !historical.has(value) && !retiredDescriptions.has(key) && !searchOnly.has(key)
+      && !key.startsWith('flavor.') && !key.endsWith('.riddle') && alternateNames.test(value))
+    expect(bad).toEqual([])
+    expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort())
+  })
+})
+
+describe('shared quality formatting', () => {
+  it('keeps small scores precise and respects every selected notation for large scores', () => {
+    expect(fmtQuality(1.234, 'standard')).toBe('1.234')
+    expect(fmtQuality(100.1, 'standard')).toBe('100.1')
+    expect(fmtQuality(0.0001234, 'standard')).toBe('1.2e-4')
+    const expected = { standard: '12.3K', scientific: '1.23e4', chinese: '1.23万' }
+    for (const format of ['standard', 'scientific', 'chinese'] as const) {
+      setNumberFormat(format)
+      expect(fmtQuality(12345)).toBe(expected[format])
+    }
+  })
+
+  it('shows identical scores in a trial result and its saved artwork card', () => {
+    const original = runtime.game, game = new Game()
+    const doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0 }).doc
+    const did = game.createDesign('Term audit', doc), trial = R.trials.all()[0]
+    runtime.replaceGame(game)
+    try {
+      for (const score of [1.234, 100.1, 12345]) {
+        game.state.album = [{ id: 'term-audit', did, name: 'Term audit', doc, P: score, at: 0, sig: [], named: [], slot: 0, stage: 3 }]
+        const source = captureShare(game.state, { albumId: 'term-audit' })
+        const trialHtml = renderToStaticMarkup(createElement(TrialBar, { id: trial.id, res: { a: game.analyzeDoc(doc), score, issues: [] } }))
+        const cardHtml = renderToStaticMarkup(createElement(SigilCard, { source,
+          style: { layout: 'card', palette: 'night', transparent: false, title: '', author: '', caption: '' }, artwork: null }))
+        expect(trialHtml).toContain(`P ${fmtQuality(score)}`)
+        expect(cardHtml).toContain(`P ${fmtQuality(score)}`)
+      }
+    } finally { runtime.replaceGame(original) }
+  })
+})

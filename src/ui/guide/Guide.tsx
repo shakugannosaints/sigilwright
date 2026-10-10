@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } fro
 import { createPortal } from 'react-dom'
 import { R } from '../../core/registry'
 import type { GuideCtx, GuideStepDef, GuideTip } from '../../core/guide/types'
-import { fmt } from '../../core/math/format'
+import { fmt, fmtQuality } from '../../core/math/format'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { game, guideSaveKey } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
@@ -175,17 +175,16 @@ function stageCard(stage: number, nf: Parameters<typeof fmt>[1]) {
     const best = new Map<string, number>()
     for (const k of a?.cores ?? []) for (const m of k.muls) if (m.mul > 1) best.set(m.rule, Math.max(best.get(m.rule) ?? 1, m.mul))
     const rules = [...best].slice(0, 3).map(([r, m]) => `${t(R.rules.get(r)?.nameKey ?? r)} ${fmtMul(m, nf)}`)
-    params = { p: a ? fmtP(designP(a)) : '0', rules: rules.length ? ` · ${rules.join(listSeparator())}` : '' }
+    params = { p: a ? fmtQuality(designP(a)) : '0', rules: rules.length ? ` · ${rules.join(listSeparator())}` : '' }
   } else if (stage === 2) {
     params = { rate: fmtRate(game.rate('mana'), nf) }
   } else if (stage === 3) {
     const a0 = game.state.guide.snap?.p3, b0 = game.bestDesignP()
-    if (a0 !== undefined && b0 > a0) params = { a: fmtP(a0), b: fmtP(b0) }
+    if (a0 !== undefined && b0 > a0) params = { a: fmtQuality(a0), b: fmtQuality(b0) }
     else bodyKey = 'guide.stageDone.3.plain'
   }
   useUI.getState().toast({ tone: 'gold', titleKey: 'guide.stageDone', bodyKey, params: { stage: stageName, ...params }, ttl: 4000 })
 }
-const fmtP = (p: number) => (p >= 100 ? p.toFixed(0) : p.toFixed(2))
 
 export function Guide() {
   useLocale()

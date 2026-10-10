@@ -75,6 +75,14 @@ export function fmtRate(value: DecimalSource, format: NumberFormat = current): s
   return fmt(value, format, true)
 }
 
+/** Geometric quality P uses the same precision in the studio, trials and saved works. */
+export function fmtQuality(value: DecimalSource, format: NumberFormat = current): string {
+  const d = value instanceof Decimal ? value : new Decimal(value)
+  const p = d.toNumber()
+  if (!Number.isFinite(p) || p !== 0 && Math.abs(p) < .001) return fmt(d, format, true)
+  return p < 10 ? p.toFixed(3) : p < 1000 ? p.toFixed(1) : fmt(p, format, true)
+}
+
 /** Format a multiplier such as ×1.4. */
 export function fmtMul(v: DecimalSource, format: NumberFormat = current): string {
   const d = v instanceof Decimal ? v : new Decimal(v)

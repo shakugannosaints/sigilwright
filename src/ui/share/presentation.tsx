@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { fmt } from '../../core/math/format'
+import { fmtQuality } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
 import type { ShareSource } from './source'
 
@@ -41,7 +41,7 @@ export function SigilCard({ source, style, artwork }: { source: ShareSource; sty
   useLocale()
   const c = SHARE_PALETTES[style.palette], title = cardLines(style.title || source.name, 20, 2), caption = cardLines(style.caption, 30, 3)
   const meta = source.recognition
-    ? `${t('album.title')} · ${t(`album.stage.${source.recognition.stage ?? 3}`)} · P ${fmt(source.recognition.P)}`
+    ? `${t('album.title')} · ${t(`album.stage.${source.recognition.stage ?? 3}`)} · P ${fmtQuality(source.recognition.P)}`
     : t('share.card.collection')
   return <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2100" viewBox="0 0 750 1050" role="img" aria-label={style.title || source.name}>
     <defs>

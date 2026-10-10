@@ -1,6 +1,6 @@
 # 技术交接
 
-- 当前玩家术语、符号与中英文格式遵循 [术语规范](terminology.md)。阵图库、作品图录、阵位图与阵位分别对应保存集合、作品收录、位置界面和运行名额；界环晋阶与升阶重置须区分。静态浮窗／项目说明经 `localizeText` 按中文原文匹配字典，改原文时须同步字典；动态名称列表使用 `listSeparator()`，避免英文沿用中文顿号。术语审校回归见 `tests/localization.test.ts`、`tests/glossary.test.tsx`。
+- 当前玩家术语、符号与中英文格式遵循 [术语规范](terminology.md)。阵图库、作品图录、阵位图与阵位分别对应保存集合、作品收录、位置界面和运行名额；界环晋阶与升阶重置须区分。名词浮窗明确指定 `nameKey`、`bodyKey`，禁止按中文原文反查名称键；阶段工程仍经 `localizeText` 匹配字典，改原文时须同步字典。动态名称列表使用 `listSeparator()`，品质数值共用 `fmtQuality()`。术语审校回归见 `tests/terminology.test.ts`、`tests/localization.test.ts`、`tests/glossary.test.tsx`。
 
 - `whosyourdaddy` 在真实完成毕业图录后调用 `content/testing/productionPresets.ts`，赠送「毕业生产阵」的五种元素生成阵和同心增幅阵，有限引用依赖放入「毕业基础子阵」。十层有限嵌套用六个分离腔室、每处三种谐比半径及同调，经济负载必须读 `inspectEconomicDoc` 的逐层结算，不能读品质负载。资源供给方案通过一个隔离 Game 复用缓存、实测分配生成／增幅阵位及融合配比；已有玩家方案优先，仅补齐缺失方案或修复失效的赠送方案。只有仅含凝华器且无连线的初始蓝图自动部署全资源配置；已有布局与阵位图保留。重复输入复用标记 ID，不堆积图库或文件夹；删除赠送阵图后可重建。`blacksheepwall` 仍只开研究，两种作弊码仅授予当前正常内容。回归见 `tests/graduation-production.test.ts`、`tests/cheats.test.ts`。
 
@@ -260,7 +260,7 @@
 
 `src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。
 
-两份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供静态术语、阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。资源印记和铭文字符保留原字形，英文说明解释其含义。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
+两份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。名词浮窗使用固定翻译键，避免同一中文对应多个英文时误译。资源印记和铭文字符保留原字形，英文说明解释其含义。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
 
 检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`；字体子集读取两份词库。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键，可验证刷新记忆而不接触玩家存档。
 

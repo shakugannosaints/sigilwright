@@ -1,0 +1,302 @@
+[
+  {
+    "locale": "zh-CN",
+    "width": 1440,
+    "fontScale": 1,
+    "tabs": [
+      {
+        "text": "星座 I",
+        "x": 36,
+        "right": 93.921875,
+        "width": 57.921875,
+        "scroll": 58,
+        "client": 58
+      },
+      {
+        "text": "星座 II",
+        "x": 97.921875,
+        "right": 160.953125,
+        "width": 63.03125,
+        "scroll": 63,
+        "client": 63
+      },
+      {
+        "text": "星座 III",
+        "x": 164.953125,
+        "right": 233.09375,
+        "width": 68.140625,
+        "scroll": 68,
+        "client": 68
+      },
+      {
+        "text": "星座 IV",
+        "x": 237.09375,
+        "right": 303.796875,
+        "width": 66.703125,
+        "scroll": 67,
+        "client": 67
+      },
+      {
+        "text": "星座 V",
+        "x": 307.796875,
+        "right": 369.390625,
+        "width": 61.59375,
+        "scroll": 62,
+        "client": 62
+      },
+      {
+        "text": "冕环",
+        "x": 373.390625,
+        "right": 422,
+        "width": 48.609375,
+        "scroll": 49,
+        "client": 49
+      }
+    ],
+    "titleBounds": [
+      {
+        "x": 36,
+        "right": 171.203125
+      }
+    ],
+    "names": {
+      "design": "阵图",
+      "workshop": "工坊",
+      "slot": "阵位",
+      "rule": "阵律",
+      "chart": "星图"
+    },
+    "viewport": 1440,
+    "scroll": 1440,
+    "tooltip": [
+      "几何品质"
+    ],
+    "errors": []
+  },
+  {
+    "locale": "en-US",
+    "width": 1440,
+    "fontScale": 1,
+    "tabs": [
+      {
+        "text": "Constellation I",
+        "x": 36,
+        "right": 162.703125,
+        "width": 126.703125,
+        "scroll": 127,
+        "client": 127
+      },
+      {
+        "text": "Constellation II",
+        "x": 166.703125,
+        "right": 298.515625,
+        "width": 131.8125,
+        "scroll": 132,
+        "client": 132
+      },
+      {
+        "text": "Constellation III",
+        "x": 302.515625,
+        "right": 439.4375,
+        "width": 136.921875,
+        "scroll": 137,
+        "client": 137
+      },
+      {
+        "text": "Constellation IV",
+        "x": 443.4375,
+        "right": 578.921875,
+        "width": 135.484375,
+        "scroll": 135,
+        "client": 135
+      },
+      {
+        "text": "Constellation V",
+        "x": 582.921875,
+        "right": 713.296875,
+        "width": 130.375,
+        "scroll": 130,
+        "client": 130
+      },
+      {
+        "text": "Crown Ring",
+        "x": 717.296875,
+        "right": 819.609375,
+        "width": 102.3125,
+        "scroll": 102,
+        "client": 102
+      }
+    ],
+    "titleBounds": [
+      {
+        "x": 36,
+        "right": 421.421875
+      }
+    ],
+    "names": {
+      "design": "Design",
+      "workshop": "Workshop",
+      "slot": "Sigil slots",
+      "rule": "Law",
+      "chart": "Star Chart"
+    },
+    "viewport": 1440,
+    "scroll": 1440,
+    "tooltip": [
+      "Geometric quality"
+    ],
+    "errors": []
+  },
+  {
+    "locale": "zh-CN",
+    "width": 390,
+    "fontScale": 1.5,
+    "tabs": [
+      {
+        "text": "星座 I",
+        "x": 16,
+        "right": 92.890625,
+        "width": 76.890625,
+        "scroll": 77,
+        "client": 77
+      },
+      {
+        "text": "星座 II",
+        "x": 96.890625,
+        "right": 181.4375,
+        "width": 84.546875,
+        "scroll": 85,
+        "client": 85
+      },
+      {
+        "text": "星座 III",
+        "x": 185.4375,
+        "right": 277.65625,
+        "width": 92.21875,
+        "scroll": 92,
+        "client": 92
+      },
+      {
+        "text": "星座 IV",
+        "x": 281.65625,
+        "right": 371.703125,
+        "width": 90.046875,
+        "scroll": 90,
+        "client": 90
+      },
+      {
+        "text": "星座 V",
+        "x": 16,
+        "right": 98.390625,
+        "width": 82.390625,
+        "scroll": 82,
+        "client": 82
+      },
+      {
+        "text": "冕环",
+        "x": 102.390625,
+        "right": 165.296875,
+        "width": 62.90625,
+        "scroll": 63,
+        "client": 63
+      }
+    ],
+    "titleBounds": [
+      {
+        "x": 16,
+        "right": 163.84375
+      }
+    ],
+    "names": {
+      "design": "阵图",
+      "workshop": "工坊",
+      "slot": "阵位",
+      "rule": "阵律",
+      "chart": "星图"
+    },
+    "viewport": 390,
+    "scroll": 390,
+    "tooltip": [
+      "几何品质"
+    ],
+    "errors": []
+  },
+  {
+    "locale": "en-US",
+    "width": 390,
+    "fontScale": 1.5,
+    "tabs": [
+      {
+        "text": "Constellation I",
+        "x": 16,
+        "right": 196.0625,
+        "width": 180.0625,
+        "scroll": 180,
+        "client": 180
+      },
+      {
+        "text": "Constellation II",
+        "x": 16,
+        "right": 203.71875,
+        "width": 187.71875,
+        "scroll": 188,
+        "client": 188
+      },
+      {
+        "text": "Constellation III",
+        "x": 16,
+        "right": 211.390625,
+        "width": 195.390625,
+        "scroll": 195,
+        "client": 195
+      },
+      {
+        "text": "Constellation IV",
+        "x": 16,
+        "right": 209.21875,
+        "width": 193.21875,
+        "scroll": 193,
+        "client": 193
+      },
+      {
+        "text": "Constellation V",
+        "x": 16,
+        "right": 201.5625,
+        "width": 185.5625,
+        "scroll": 186,
+        "client": 186
+      },
+      {
+        "text": "Crown Ring",
+        "x": 205.5625,
+        "right": 349.015625,
+        "width": 143.453125,
+        "scroll": 143,
+        "client": 143
+      }
+    ],
+    "titleBounds": [
+      {
+        "x": 16,
+        "right": 114.03125
+      },
+      {
+        "x": 16,
+        "right": 281.90625
+      }
+    ],
+    "names": {
+      "design": "Design",
+      "workshop": "Workshop",
+      "slot": "Sigil slots",
+      "rule": "Law",
+      "chart": "Star Chart"
+    },
+    "viewport": 390,
+    "scroll": 390,
+    "tooltip": [
+      "Geometric quality"
+    ],
+    "errors": []
+  }
+]

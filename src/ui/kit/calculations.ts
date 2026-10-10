@@ -14,7 +14,7 @@ export function calculationText(id: string): string | undefined {
       return t('ui.text.27669f6c5f', { p0: BAL.v5.prestige.sealDiv, p1: 0.75 })
     case 'generator': case 'resonance': case 'k':
       return t('ui.text.fda33bfe43')
-    case 'amplifier': case 'capacity':
+    case 'amplifier': case 'capacity': case 'throughput':
       return t('ui.text.d80b2c2fa1', { p0: BAL.v9.amplifier.fullDepth, p1: BAL.v9.amplifier.efficiency * 100 })
     case 'condenser': case 'mana':
       return t('ui.text.b44ff60515', { p0: ELEMENTS.map(e => `${t(R.resources.get(e)?.nameKey ?? `res.${e}`)} ×${R.resources.get(e)?.condense ?? 1}`).join(listSeparator()) })

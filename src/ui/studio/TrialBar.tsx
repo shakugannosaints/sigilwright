@@ -1,7 +1,7 @@
 import { R } from '../../core/registry'
 import { designP } from '../../core/economy/game'
 import type { SigilAnalysis } from '../../core/sigil/types'
-import { fmtMul } from '../../core/math/format'
+import { fmtMul, fmtQuality } from '../../core/math/format'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
@@ -13,7 +13,6 @@ import { sfx } from '../audio/sfx'
 
 type TrialResult = { a: SigilAnalysis; score: number; issues: { key: string; params?: Record<string, number> }[] }
 
-const p2 = (x: number) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2))
 
 export function TrialBar({ id, res, pending = false }: { id: string; res?: TrialResult; pending?: boolean }) {
   useLocale()
@@ -57,11 +56,11 @@ export function TrialBar({ id, res, pending = false }: { id: string; res?: Trial
       <div className="tr-score">
         <div className="tr-col">
           <span className="eyebrow">{t('trial.score')}</span>
-          <span className={`mono tr-num ${issues.length ? 'dim' : better ? 'gold' : ''}`}>P {live === undefined ? '—' : p2(live)}</span>
+          <span className={`mono tr-num ${issues.length ? 'dim' : better ? 'gold' : ''}`}>P {live === undefined ? '—' : fmtQuality(live)}</span>
         </div>
         <div className="tr-col">
           <span className="eyebrow">{t('trial.record')}</span>
-          <span className="mono tr-num">{record > 0 ? `P ${p2(record)}` : '—'}</span>
+          <span className="mono tr-num">{record > 0 ? `P ${fmtQuality(record)}` : '—'}</span>
         </div>
         <div className="tr-col">
           <span className="eyebrow">{statName(def.reward.stat)}</span>

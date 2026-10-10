@@ -7,7 +7,7 @@ import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { fmt, fmtMul, tidyNums } from '../../core/math/format'
+import { fmt, fmtMul, fmtQuality, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
 import { modValue } from '../../core/stats/stats'
 import { Projects } from './Projects'
@@ -380,7 +380,7 @@ function Trials() {
               <Icon name={d.icon} size={20} />
               <span className="serif">{t(d.nameKey)}</span>
               <span className="spacer" />
-              <span className={`cx-rule-state ${rec > 0 ? 'mastered' : ''}`}>{rec > 0 ? `P ${rec >= 100 ? rec.toFixed(0) : rec.toFixed(2)}` : t('trial.none')}</span>
+              <span className={`cx-rule-state ${rec > 0 ? 'mastered' : ''}`}>{rec > 0 ? `P ${fmtQuality(rec)}` : t('trial.none')}</span>
             </div>
             <p className="cx-tech-body"><GlossaryText>{t(d.descKey)}</GlossaryText></p>
             <div className="cx-unlocks">

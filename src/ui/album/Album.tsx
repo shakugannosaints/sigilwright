@@ -3,7 +3,7 @@ import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { fmt, fmtMul } from '../../core/math/format'
+import { fmt, fmtMul, fmtQuality } from '../../core/math/format'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { albumCheck, albumMul, albumNextStage, albumSlot, albumSlotsOpen, albumThreshold, endingReached, enshrine, graduationCount, GRADUATION_TASKS, unenshrine } from '../../content/economy/chapter6'
 import { BAL } from '../../content/economy/balance'
@@ -123,7 +123,7 @@ export function Album() {
                 <span className="chip">{t(`album.stage.${e.stage ?? 3}`)}</span></div>
               <div className="al-thumb" aria-hidden><AlbumArtworkImage doc={e.doc} version={drawingVersion} name={e.name} /></div>
               <span className="al-name serif">{e.name}</span>
-              <span className="al-p mono">P {fmt(e.P)}</span>
+              <span className="al-p mono">P {fmtQuality(e.P)}</span>
             </button>
           )
         })}
@@ -165,7 +165,7 @@ export function Album() {
             <button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'share-album', albumId: opened.id })}><Icon name="share" size={14} />{t('album.share')}</button>
             <AlbumSnapshotButton key={opened.id} entry={opened} version={drawingVersion} />
             <div className="al-detail-name serif">{opened.name}</div>
-            <div className="an-sub mono">P {fmt(opened.P)} · {t('album.at', { t: fmtDuration(opened.at * 1000) })}</div>
+            <div className="an-sub mono">P {fmtQuality(opened.P)} · {t('album.at', { t: fmtDuration(opened.at * 1000) })}</div>
             <div className="al-label">{t('album.sig')}</div>
             <Sig ids={opened.sig} />
             {opened.named.length > 0 && (
@@ -212,7 +212,7 @@ export function Album() {
                     <span className="al-row-name">{d.name}</span>
                     {inAlbum && <Icon name="album" size={12} />}
                     <span className="spacer" />
-                    <span className="mono">P {fmt(P)}</span>
+                    <span className="mono">P {fmtQuality(P)}</span>
                   </button>
                 )
               })}
@@ -252,7 +252,7 @@ export function Album() {
           <div className="al-label">{t('album.legacy.title')}</div>
           <div className="an-sub"><GlossaryText>{t('album.legacy.help')}</GlossaryText></div>
           {legacy.map(e => <button key={e.id} data-search-title={e.name} className={`al-row ${open === e.id ? 'on' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
-            <span className="al-row-name">{e.name}</span><span className="spacer" /><span className="mono">P {fmt(e.P, nf)}</span>
+            <span className="al-row-name">{e.name}</span><span className="spacer" /><span className="mono">P {fmtQuality(e.P, nf)}</span>
           </button>)}
         </div>}
         </div>
@@ -278,7 +278,7 @@ function AlbumRite({ e, n, onClose }: { e: import('../../core/economy/types').Al
       </div>
       <div className="al-rite-plate" style={{ animationDelay: `${plateAt}ms` }}>
         <div className="al-rite-name serif">{e.name}</div>
-        <div className="al-rite-meta mono">{t('album.rite.meta', { p: fmt(e.P, nf), n, h: fmtDuration(e.at * 1000) })}</div>
+        <div className="al-rite-meta mono">{t('album.rite.meta', { p: fmtQuality(e.P, nf), n, h: fmtDuration(e.at * 1000) })}</div>
       </div>
       <button className="btn sm ghost al-rite-close" onClick={onClose}>{t('album.rite.close')}</button>
     </div>

@@ -9,11 +9,8 @@ import { amplifierCapacity } from '../../content/economy/nodes'
 import { designRates, type ProductionAnalysis } from './metrics'
 import { t } from '../../i18n'
 
-/** Quality P, compact: small values keep precision, large ones use the shared formatter. */
-export function fmtP(p: number, nf: NumberFormat): string {
-  if (!Number.isFinite(p) || p !== 0 && Math.abs(p) < .001) return fmt(p, nf, true)
-  return p < 10 ? p.toFixed(3) : p < 1000 ? p.toFixed(1) : fmt(p, nf, true)
-}
+// Keep the former studio export for consumers; formatting now belongs to the shared math module.
+export { fmtQuality as fmtP } from '../../core/math/format'
 /** Relative tolerance only removes arithmetic noise; small nonzero values still matter. */
 function deltaPair(before: DecimalSource, after: DecimalSource) {
   const a = new Decimal(before), b = new Decimal(after)
