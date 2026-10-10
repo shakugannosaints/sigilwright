@@ -1481,7 +1481,7 @@
  "node.merger.desc": "Accepts multiple links at one input and sums matching elements. Choose merged or separate element outputs; element ports unlock with progression. Unconnected outputs enter storage. Uses no sigil slot.",
  "research.flag.ability.subWorks2": "Unlocks after two graduation works.",
  "research.flag.album.5.3": "Unlocks after the first six graduation works.",
- "research.flag.ability.subSource": "Application: save a parent sigil containing a generator as a sub-sigil. The parent must produce elements and have at least one active Incircle or Harmony bonus. Add a prototype from the Sub-sigil Workbench to meet this requirement.",
+ "research.flag.ability.subSource": "Application: save a parent sigil containing a sub-sigil. The sub-sigil must be a generator, and the parent must produce elements and have at least one active Incircle or Harmony bonus. Add a prototype from the Sub-sigil Workbench to meet this requirement.",
  "research.flag.ability.subCurve": "Application: save a real curve artwork meeting unification geometric quality requirements.",
  "research.flag.ability.subThree": "Application: unify once and save a generator with a valid three-layer reference path.",
  "research.flag.ability.subLens": "Application: a Ley Lens amplifier must receive actual flow, and ley lines must improve generator production.",
