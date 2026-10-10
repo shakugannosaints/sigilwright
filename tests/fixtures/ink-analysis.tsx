@@ -34,7 +34,7 @@ const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0
 const loop = g.createDesign('回环', triangle())
 g.saveDesign(loop, addShape(triangle(), 'sub', { did: +loop.slice(1), cx: -.25, cy: .1, r: .35, rot: 0 }).doc)
 if (!g.state.inkWorld) throw new Error('Ink fixture did not enter ℵ₀')
-for (const id of Object.keys(g.state.res)) g.state.res[id] = new Decimal('1e50')
+for (const id of Object.keys(g.state.res)) g.state.res[id] = new Decimal('1e500')
 for (const id of ['foundation', 'fire', 'earth', 'water', 'wind', 'mixer', 'similar', 'opposite'])
   if (!g.research(`r.ink.${id}`)) throw new Error(`Ink fixture research failed: ${id}`)
 const red = { ...triangle(), shapes: triangle().shapes.map(s => paintInterval(s, .1, .3, { fire: 2 })) }

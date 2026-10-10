@@ -2,6 +2,9 @@ import { defineNodeType, defineResearch, defineResource, defineStat } from '../.
 import { inkColor } from '../../core/ink/pigment'
 import { INK_IDS } from '../../core/ink/types'
 import { INK_IDLE_RATE, solveInkDevice, solveInkSource } from '../../core/ink/production'
+import Decimal from 'break_eternity.js'
+import { curveCost } from '../../core/economy/cost'
+import type { DecimalSource } from '../../core/math/format'
 
 defineResource({ id: 'ink.raw', nameKey: 'res.ink.raw', glyph: '墨', color: '#D9D0E8', kind: 'currency', resetOn: 'never' })
 for (const id of INK_IDS) defineResource({ id: `ink.${id}`, nameKey: `res.ink.${id}`, glyph: '墨', color: inkColor(id), kind: 'currency', resetOn: 'never' })
@@ -15,23 +18,55 @@ for (const [id, research] of [['ink-dyer', 'r.ink.foundation'], ['ink-mixer', 'r
   id, nameKey: `node.${id}`, descKey: `node.${id}.desc`, icon: 'fusion', usesSlot: false, unlock: research,
   ports: () => [{ id: 'in', dir: 'in' }], solve: (_node, input) => solveInkDevice(input),
 })
-const study = (id: string, requires: string[], cost: Record<string, number | string>, col: number, row: number, levels = 1, growth = 1) => defineResearch({
-  id: `r.ink.${id}`, branch: 'ink', tier: 1, visibleAfter: 'ink.0', requiresFlag: 'ink.0', requires: requires.map(r => `r.ink.${r}`),
-  nameKey: `rs.ink.${id}`, descKey: `rs.ink.${id}.desc`, icon: id === 'mixer' ? 'fusion' : 'inscription', cost, col, row, levels, growth,
-  unlocks: id === 'foundation' ? { nodes: ['ink-dyer'], tools: ['pigment'] } : id === 'mixer' ? { nodes: ['ink-mixer'] } : {},
-  ...(id === 'extraction' ? { modsAt: (level: number) => [
-    { stat: 'ink.raw.feed', op: 'mul' as const, value: 1 + .25 * level, source: 'r.ink.extraction' },
-    { stat: 'ink.raw.diversity', op: 'add' as const, value: .025 * level, source: 'r.ink.extraction' },
-  ] } : id === 'production' ? { modsAt: (level: number) => [
-    { stat: 'ink.processing.mul', op: 'mul' as const, value: 1 + .25 * level, source: 'r.ink.production' },
-  ] } : {}),
-})
-study('foundation', [], { mana: 10000, insight: 500 }, 0, 1)
-for (const [i, id] of ['fire', 'earth', 'water', 'wind'].entries()) study(id, ['foundation'], { mana: 2e5 * (i + 1), [id]: 5000 }, 1, i)
-study('extraction', ['foundation'], { mana: '1e8', insight: '1e5', 'ink.raw': 2 }, 2, 4, 16, 2)
-study('efficiency', ['foundation'], { mana: '1e9', earth: '1e6', stardust: 100 }, 2, 0, 12, 20)
-study('power', ['fire', 'water'], { mana: '1e10', fire: '1e7', water: '1e7', 'ink.fire': 1 }, 2, 1, 16, 100)
-study('production', ['earth', 'wind'], { mana: '1e11', insight: '1e8', stardust: 1000 }, 2, 3, 12, 30)
-study('mixer', ['fire', 'earth', 'water', 'wind'], { mana: '1e12', steam: '1e5', magma: '1e5', thunder: '1e5', dust: '1e5' }, 3, 2)
-study('similar', ['mixer'], { mana: '1e16', aether: '1e9', stardust: '1e5', 'ink.steam': 2 }, 4, 1)
-study('opposite', ['similar'], { mana: '1e20', aether: '1e11', crown: 100, 'ink.thunder': 2 }, 5, 1)
+const BASIC_INKS = ['fire', 'earth', 'water', 'wind'] as const
+interface StudyPrice {
+  first: Record<string, DecimalSource>
+  last?: Record<string, DecimalSource>
+  ink?: { base: number; rotate?: boolean }
+  /** Seals appear only after the recovery route can reach unity. */
+  seals?: { from: number; first: string; last: string }
+}
+const study = (id: string, requires: string[], price: StudyPrice, col: number, row: number, levels = 1) => {
+  // Each normal currency spans its own fixed logarithmic price range. Ink has
+  // a separate integer budget; neither price ever reads the player's production.
+  const curves = Object.fromEntries(Object.entries(price.first).map(([currency, base]) => [currency,
+    { base, linear: price.last?.[currency] && levels > 1 ? new Decimal(price.last[currency]).div(base).log10().toNumber() / (levels - 1) : 0 }]))
+  const costAt = (level: number): Record<string, DecimalSource> => {
+    const cost: Record<string, DecimalSource> = Object.fromEntries(Object.entries(curves).map(([currency, curve]) => [currency, curveCost(curve, level)]))
+    if (price.ink) cost[price.ink.rotate ? `ink.${BASIC_INKS[level % BASIC_INKS.length]}` : 'ink.raw'] = Math.ceil(price.ink.base * 1.3 ** level)
+    if (price.seals && level >= price.seals.from) cost.seal = curveCost({ base: price.seals.first,
+      linear: new Decimal(price.seals.last).div(price.seals.first).log10().toNumber() / (levels - 1 - price.seals.from) }, level - price.seals.from)
+    return cost
+  }
+  defineResearch({
+    id: `r.ink.${id}`, branch: 'ink', tier: 1, visibleAfter: 'ink.0', requiresFlag: 'ink.0', requires: requires.map(r => `r.ink.${r}`),
+    nameKey: `rs.ink.${id}`, descKey: `rs.ink.${id}.desc`, icon: id === 'mixer' ? 'fusion' : 'inscription', cost: costAt(0), costCurves: curves, costAt, col, row, levels,
+    unlocks: id === 'foundation' ? { nodes: ['ink-dyer'], tools: ['pigment'] } : id === 'mixer' ? { nodes: ['ink-mixer'] } : {},
+    ...(id === 'extraction' ? { modsAt: (level: number) => [
+      { stat: 'ink.raw.feed', op: 'mul' as const, value: 1 + .25 * level, source: 'r.ink.extraction' },
+      { stat: 'ink.raw.diversity', op: 'add' as const, value: .01 * level, source: 'r.ink.extraction' },
+    ] } : id === 'production' ? { modsAt: (level: number) => [
+      { stat: 'ink.processing.mul', op: 'mul' as const, value: 1 + .25 * level, source: 'r.ink.production' },
+    ] } : {}),
+  })
+}
+study('foundation', [], { first: { mana: 10000, insight: 500 } }, 0, 1)
+for (const [i, id] of BASIC_INKS.entries()) study(id, ['foundation'], { first: { mana: 2e5 * (i + 1), [id]: 5000 } }, 1, i)
+study('extraction', ['foundation'], {
+  first: { mana: '1e18', insight: '1e21' }, last: { mana: '1e301', insight: '1e304' }, ink: { base: 5 },
+  seals: { from: 8, first: '1e24', last: '1e140' },
+}, 2, 4, 16)
+study('efficiency', ['foundation'], {
+  first: { mana: '1e24', earth: '1e18', stardust: '1e10' }, last: { mana: '1e301', earth: '1e274', stardust: '1e402' }, ink: { base: 5 },
+}, 2, 0, 12)
+study('power', [...BASIC_INKS], {
+  first: { mana: '1e24', fire: '1e18', earth: '1e17', water: '1e17', wind: '1e16' },
+  last: { mana: '1e302', fire: '1e276', earth: '1e274', water: '1e274', wind: '1e274' }, ink: { base: 2, rotate: true },
+}, 2, 1, 16)
+study('production', [...BASIC_INKS], {
+  first: { mana: '1e30', insight: '1e33', stardust: '1e14' }, last: { mana: '1e301', insight: '1e304', stardust: '1e401' }, ink: { base: 5, rotate: true },
+}, 2, 3, 12)
+study('mixer', [...BASIC_INKS], { first: { mana: '1e80', steam: '1e65', magma: '1e65', thunder: '1e64', dust: '1e64',
+  'ink.fire': 10, 'ink.earth': 10, 'ink.water': 10, 'ink.wind': 10 } }, 3, 2)
+study('similar', ['mixer'], { first: { mana: '1e230', aether: '1e75', stardust: '1e260', 'ink.steam': 20, 'ink.magma': 20 } }, 4, 1)
+study('opposite', ['similar'], { first: { mana: '1e300', aether: '1e104', crown: '1e195', 'ink.thunder': 40, 'ink.dust': 40 } }, 5, 1)

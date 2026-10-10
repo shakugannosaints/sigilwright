@@ -577,7 +577,9 @@ export class Game {
     const r = R.research.must(id)
     const f = Decimal.pow(r.growth ?? 1, level)
     const out: Record<string, Decimal> = {}
-    for (const [k, v] of Object.entries(r.cost)) out[k] = r.costCurves?.[k]
+    if (r.costAt) {
+      for (const [k, v] of Object.entries(r.costAt(level))) out[k] = new Decimal(v)
+    } else for (const [k, v] of Object.entries(r.cost)) out[k] = r.costCurves?.[k]
       ? curveCost(r.costCurves[k], level) : f.mul(v).floor()
     if (level === 0 && this.researchDiscount(id) < 1)
       for (const key of Object.keys(out)) out[key] = out[key].mul(.5)

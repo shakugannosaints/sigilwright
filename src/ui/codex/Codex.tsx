@@ -77,7 +77,9 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
   useLocale()
   const markerId = useId()
   const fontScale = useUI(s => s.settings.fontScale)
-  const CW = 188 * fontScale, CH = 86 * fontScale
+  // Ink studies have separate normal-currency and pigment bills. Leave room
+  // for all payment rows, including wrapped English names at large font sizes.
+  const CW = 188 * fontScale, CH = (branch === 'ink' ? 112 : 86) * fontScale
   const all = R.research.all().filter(r => r.branch === branch && !r.disabled && !r.retired && (!r.visibleAfter || game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(all.map(r => [r.id, r.col, r.row, r.requires]))

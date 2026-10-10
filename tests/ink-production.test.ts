@@ -8,6 +8,8 @@ import { ELEMENTS, emptyDoc } from '../src/core/sigil/types'
 import { deserialize, serialize } from '../src/core/save/save'
 import { queueInk } from '../src/core/ink/production'
 
+const REFERENCE_RATE = .013014830909554286
+
 // Deterministic real element streams exercise the full graph, wallet and clock.
 defineNodeType({ id: 'test-ink-feed', nameKey: 'node.sigil', descKey: 'node.sigil.desc', icon: 'sigil', usesSlot: false, unlock: null,
   ports: () => [{ id: 'out', dir: 'out' }], solve: (node, _input, env) => {
@@ -44,10 +46,10 @@ describe('element-fed ink production', () => {
     const { g, source } = setup()
     expect(g.rate('ink.raw').mul(60).toNumber()).toBeCloseTo(.01, 10)
     feed(g, source)
-    expect(g.rate('ink.raw').mul(60).toNumber()).toBeCloseTo(.11, 10)
+    expect(g.rate('ink.raw').mul(60).toNumber()).toBeCloseTo(REFERENCE_RATE, 10)
     expect(g.rate('fire').eq(0)).toBe(true)
     g.simulate(60)
-    expect(g.state.res['ink.raw'].toNumber()).toBeCloseTo(1.11, 9)
+    expect(g.state.res['ink.raw'].toNumber()).toBeCloseTo(1 + REFERENCE_RATE, 9)
     expect(g.state.res.fire.eq(0)).toBe(true)
   })
   it('requires matching connected elements even with enormous stocks, and returns wrong elements to storage', () => {
@@ -66,14 +68,17 @@ describe('element-fed ink production', () => {
     const first = g.rate('ink.fire')
     g.setNodeCfg(pump, { exponent: 19 })
     const next = g.rate('ink.fire')
-    expect(next.gt(first.mul(1.8))).toBe(true)
+    expect(next.gt(first.mul(1.5))).toBe(true)
     // Raising an unrelated global scale must not erase this real element input.
     g.state.upgrades['u.focus'] = 1000; g.invalidate()
     close(g.rate('ink.fire'), next)
     g.setNodeCfg(pump, { exponent: 400 })
     expect(g.rate('ink.fire').isFinite()).toBe(true)
-    expect(g.rate('ink.fire').mul(60).toNumber()).toBeLessThan(300)
+    expect(g.rate('ink.fire').mul(60).toNumber()).toBeCloseTo(11.1262, 8)
     expect(g.rate('ink.fire').gt(next)).toBe(true)
+    g.state.res['ink.raw'] = new Decimal(100)
+    g.setNodeCfg(pump, { exponent: 800 })
+    expect(g.rate('ink.fire').mul(60).toNumber()).toBeCloseTo(38.4062, 8)
   })
   it('queues batches without charging or producing instantly, completes exactly, and persists across reloads', () => {
     const { g } = setup(), id = dyer(g)
@@ -84,7 +89,7 @@ describe('element-fed ink production', () => {
     expect(g.state.res['ink.raw'].eq(before)).toBe(true)
     expect(g.state.res['ink.fire'].eq(0)).toBe(true)
     g.tick(30)
-    expect(g.state.res['ink.fire'].toNumber()).toBeCloseTo(.055, 10)
+    expect(g.state.res['ink.fire'].toNumber()).toBeCloseTo(REFERENCE_RATE / 2, 10)
     const restored = new Game(deserialize(serialize(g.state)))
     restored.simulate(600)
     expect(restored.state.res['ink.fire'].toNumber()).toBeCloseTo(.1, 10)
@@ -112,7 +117,7 @@ describe('element-fed ink production', () => {
     expect(g.state.res['ink.steam'].eq(0)).toBe(true)
     feed(g, mixer, 'steam')
     expect(queueInk(g, mixer, 2)).toBe(true)
-    g.simulate(2000)
+    g.simulate(10000)
     expect(g.state.res['ink.steam'].toNumber()).toBeCloseTo(2, 9)
     expect(g.state.res['ink.fire'].eq(0)).toBe(true)
     expect(g.state.res['ink.water'].eq(0)).toBe(true)
@@ -128,6 +133,36 @@ describe('element-fed ink production', () => {
     expect(g.state.res['ink.raw'].eq(0)).toBe(true)
     expect(g.state.res.fire.gt('5e19')).toBe(true)
   })
+  it('inverts the new pressure curve to consume only the flow used by a material-limited dyer', () => {
+    const { g, source } = setup(), id = dyer(g)
+    feed(g, source, 'water', 17); feed(g, id, 'fire', 18)
+    g.state.res['ink.raw'] = new Decimal(0)
+    expect(g.rate('ink.fire').mul(60).toNumber()).toBeCloseTo(.01041401251930148, 12)
+    // The source converts 1e17/s; the dyer must use exactly that same pressure,
+    // leaving the other 90% of its 1e18/s input in the ordinary wallet.
+    close(g.rate('fire'), new Decimal('9e17'))
+    g.simulate(60)
+    close(g.state.res.fire, new Decimal('5.4e19'))
+    expect(g.state.res['ink.raw'].eq(0)).toBe(true)
+    expect(g.state.res['ink.fire'].toNumber()).toBeCloseTo(.01041401251930148, 10)
+  })
+  it('matches the measured graduation scale and keeps research separate from natural output', () => {
+    const { g, source } = setup(), id = dyer(g)
+    feed(g, source, 'fire', Math.log10(1.5548453468687382) + 273)
+    feed(g, id, 'fire', Math.log10(1.5548453468687382) + 273)
+    g.state.res['ink.raw'] = new Decimal(100)
+    expect(g.productionFor().devices.get(source)!.rate.mul(60).toNumber()).toBeCloseTo(5.818056732738317, 10)
+    g.state.research.push('r.ink.extraction', 'r.ink.production')
+    g.state.researchLv['r.ink.extraction'] = 16; g.state.researchLv['r.ink.production'] = 12; g.invalidate()
+    expect(g.productionFor().devices.get(source)!.rate.mul(60).toNumber()).toBeCloseTo(29.050283663691584, 10)
+    expect(g.productionFor().devices.get(id)!.capacity.mul(60).toNumber()).toBeCloseTo(23.24222693095327, 10)
+  })
+  it('caps balanced-four synergy at the intended research coefficient for the same total supply', () => {
+    const { g, source } = setup()
+    g.state.research.push('r.ink.extraction'); g.state.researchLv['r.ink.extraction'] = 16; g.invalidate()
+    for (const id of ['fire', 'earth', 'water', 'wind']) feed(g, source, id, Math.log10(1.5548453468687382 / 4) + 273)
+    expect(g.rate('ink.raw').mul(60).toNumber()).toBeCloseTo(42.98961982226354, 9)
+  })
   it('shares scarce stocks fairly and does not block an independent mixer recipe', () => {
     const { g } = setup(), steam = dyer(g, 4), dust = dyer(g, 7)
     feed(g, steam, 'steam'); feed(g, dust, 'dust')
@@ -135,7 +170,7 @@ describe('element-fed ink production', () => {
     g.state.res['ink.earth'] = new Decimal(1); g.state.res['ink.wind'] = new Decimal(1)
     g.simulate(60)
     expect(g.state.res['ink.steam'].eq(0)).toBe(true)
-    expect(g.state.res['ink.dust'].toNumber()).toBeCloseTo(.11, 9)
+    expect(g.state.res['ink.dust'].toNumber()).toBeCloseTo(REFERENCE_RATE, 9)
     expect(g.state.res['ink.fire'].eq(1)).toBe(true)
   })
   it('matches online ticks and long offline intervals through depletion, queues and live premixing', () => {
@@ -171,8 +206,8 @@ describe('element-fed ink production', () => {
     g.state.res['ink.raw'] = new Decimal(10)
     expect(queueInk(g, first, .1)).toBe(true)
     const online = new Game(deserialize(serialize(g.state))), offline = new Game(deserialize(serialize(g.state)))
-    for (let i = 0; i < 360; i++) online.tick(.5)
-    offline.simulate(180)
+    for (let i = 0; i < 2400; i++) online.tick(.5)
+    offline.simulate(1200)
     expect(offline.state.blueprint.nodes.find(n => n.id === first)!.cfg!.queued).toBe(0)
     close(online.state.res['ink.fire'], offline.state.res['ink.fire'])
     close(online.state.res['ink.raw'], offline.state.res['ink.raw'])

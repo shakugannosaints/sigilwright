@@ -33,8 +33,10 @@ function prepareSupply() {
   game.saveDesign(loop, addShape(local, 'sub', { did: Number(loop.slice(1)), cx: 0, cy: 0, r: .3, rot: 0 }).doc)
   if (!game.state.res['ink.raw'].eq(1)) throw Error('Starter ink was not granted exactly once')
   game.state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, false]))
-  // Skip ordinary replay funding and Ward II gates; ink is never granted here.
-  for (const id of Object.keys(game.state.res)) if (!id.startsWith('ink.')) game.state.res[id] = new Decimal('1e40')
+  // Isolated device UI fixture, not a pacing run. Pay the new mixer ink bill
+  // from explicit fixture stock; it is exhausted before the starter-ink check.
+  for (const id of Object.keys(game.state.res)) if (!id.startsWith('ink.')) game.state.res[id] = new Decimal('1e500')
+  for (const id of ['fire', 'earth', 'water', 'wind']) game.state.res[`ink.${id}`] = new Decimal(10)
   game.state.ward = 2; game.invalidate()
   for (const id of ['r.square', 'r.hex', 'r.splitter', 'r.amplifier', 'r.fusion', 'r.ink.foundation', 'r.ink.fire', 'r.ink.earth', 'r.ink.water', 'r.ink.wind', 'r.ink.mixer'])
     if (!game.research(id)) throw Error(`Supply fixture study failed: ${id}`)

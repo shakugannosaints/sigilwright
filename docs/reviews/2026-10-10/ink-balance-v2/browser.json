@@ -1,0 +1,175 @@
+{
+  "checks": [
+    {
+      "case": "first fire bill",
+      "level": 0,
+      "bill": {
+        "mana": "1e24",
+        "fire": "1e18",
+        "earth": "1e17",
+        "water": "1e17",
+        "wind": "1e16",
+        "ink.fire": "2"
+      },
+      "inks": {
+        "fire": "2",
+        "earth": "0",
+        "water": "0",
+        "wind": "0"
+      },
+      "rows": [
+        "魔魔力1e5001e24",
+        "炎炎1e5001e18",
+        "磐磐1e5001e17",
+        "潮潮1e5001e17",
+        "岚岚1e5001e16",
+        "墨炎墨22"
+      ]
+    },
+    {
+      "case": "rotated earth bill with no stock",
+      "level": 1,
+      "bill": {
+        "mana": "3.4145488738335867e42",
+        "fire": "1.5848931924611238e35",
+        "earth": "1.3593563908785242e34",
+        "water": "1.3593563908785242e34",
+        "wind": "1.5848931924611238e33",
+        "ink.earth": "3"
+      },
+      "inks": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0"
+      },
+      "rows": [
+        "魔魔力1e5003.41e42",
+        "炎炎1e5001.58e35",
+        "磐磐1e5001.36e34",
+        "潮潮1e5001.36e34",
+        "岚岚1e5001.58e33",
+        "墨磐墨033"
+      ]
+    },
+    {
+      "case": "earth paid, water next",
+      "level": 2,
+      "bill": {
+        "mana": "1.1659144011798406e61",
+        "fire": "2.5118864315095717e52",
+        "earth": "1.847849797422287e51",
+        "water": "1.847849797422287e51",
+        "wind": "2.5118864315095717e50",
+        "ink.water": "4"
+      },
+      "inks": {
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0"
+      }
+    },
+    {
+      "case": "english and large font",
+      "rows": [
+        "魔Mana1e5001.17e61",
+        "炎Fire1e5002.51e52",
+        "磐Earth1e5001.85e51",
+        "潮Water1e5001.85e51",
+        "岚Wind1e5002.51e50",
+        "墨Water ink044"
+      ],
+      "geometry": [
+        {
+          "id": "res-r.ink.foundation",
+          "height": 168,
+          "bottom": 697.53125,
+          "right": -99
+        },
+        {
+          "id": "res-r.ink.fire",
+          "height": 168,
+          "bottom": 496.53125,
+          "right": 255
+        },
+        {
+          "id": "res-r.ink.earth",
+          "height": 168,
+          "bottom": 697.53125,
+          "right": 255
+        },
+        {
+          "id": "res-r.ink.water",
+          "height": 168,
+          "bottom": 898.53125,
+          "right": 255
+        },
+        {
+          "id": "res-r.ink.wind",
+          "height": 168,
+          "bottom": 1108.53125,
+          "right": 255
+        },
+        {
+          "id": "res-r.ink.extraction",
+          "height": 168,
+          "costBottom": 1298.53125,
+          "bottom": 1309.53125,
+          "costRight": 602,
+          "right": 615
+        },
+        {
+          "id": "res-r.ink.efficiency",
+          "height": 168,
+          "costBottom": 485.53125,
+          "bottom": 496.53125,
+          "costRight": 602,
+          "right": 615
+        },
+        {
+          "id": "res-r.ink.power",
+          "height": 168,
+          "costBottom": 687.90625,
+          "bottom": 697.53125,
+          "costRight": 602,
+          "right": 615
+        },
+        {
+          "id": "res-r.ink.production",
+          "height": 168,
+          "costBottom": 1097.53125,
+          "bottom": 1108.53125,
+          "costRight": 602,
+          "right": 615
+        },
+        {
+          "id": "res-r.ink.mixer",
+          "height": 168,
+          "costBottom": 887.53125,
+          "bottom": 898.53125,
+          "costRight": 956,
+          "right": 969
+        },
+        {
+          "id": "res-r.ink.similar",
+          "height": 168,
+          "costBottom": 686.53125,
+          "bottom": 697.53125,
+          "costRight": 1310,
+          "right": 1323
+        },
+        {
+          "id": "res-r.ink.opposite",
+          "height": 168,
+          "costBottom": 686.53125,
+          "bottom": 697.53125,
+          "costRight": 1664,
+          "right": 1677
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limitation": "Isolated UI fixture grants normal funds and mixer-entry ink. Purchase deductions and displayed rotation are real; this is not a pacing replay."
+}

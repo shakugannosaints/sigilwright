@@ -7,10 +7,12 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
-const output = resolve(process.argv[2] ?? 'docs/reviews/2026-10-10/ink-calibration/results.json')
+const output = resolve(process.argv[2] ?? 'docs/reviews/2026-10-10/ink-balance-v2/results.json')
 const referencePath = 'docs/reviews/2026-10-10/graduation-unity/results.json'
+const previousPath = 'docs/reviews/2026-10-10/ink-calibration/results.json'
+const previous = JSON.parse(readFileSync(previousPath, 'utf8'))
 const reference = JSON.parse(readFileSync(referencePath, 'utf8')), mature = reference.rows.at(-1)
-const server = await createServer({ configFile: false,
+const server = await createServer({ configFile: false, cacheDir: 'F:/temp/codex/sigilwright-ink-balance-v2/vite',
   server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' })
 const amounts = values => Object.fromEntries(Object.entries(values).map(([id, n]) => [id, n.toString()]))
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex')
@@ -134,14 +136,17 @@ try {
         multiplier: relationEngine.evaluate(root).economy.output.fire.div(baseline).toString() })
     }
   }
-  // A proposed curve, kept local to this audit; the game still uses its current
-  // compression. Natural ink is unchanged and the positive feed has no cap.
-  const proposedRate = feed => {
-    const pressure = new Decimal(feed).max(0).div('1e18').add(1).log10()
-    return pressure.mul(.01).add(pressure.pow(2).mul(.00005)).add(.01).toNumber()
-  }
   const rateSamples = ['1e17', '1e18', '1e30', '1e60', '1e100', '1e150', '1e200', '1e250', '1e273', '1e300'].map(feed =>
-    ({ feed, inkPerMinute: currentRate(feed), proposedInkPerMinute: proposedRate(feed) }))
+    ({ feed, inkPerMinute: currentRate(feed) }))
+  for (const row of paintCases.filter(x => x.element === 'fire')) {
+    const old = previous.paintCases.find(x => x.element === row.element && x.ink === row.ink)
+    assert.ok(Math.abs(row.leafDistributedMultiplier - (1 + (old.leafDistributedMultiplier - 1) / 10)) < 1e-6)
+  }
+  for (const row of relationCases.filter(x => x.parents === 10 && x.mode !== 'none'))
+    assert.ok(new Decimal(row.multiplier).gte(60) && new Decimal(row.multiplier).lt(65), 'Unupgraded family relations exceed the calibrated range')
+  const researchInkTotal = priceTotals.reduce((total, x) => total + Object.entries(x.total)
+    .filter(([id]) => id.startsWith('ink.')).reduce((n, [, value]) => n + new Decimal(value).toNumber(), 0), 0)
+  assert.equal(researchInkTotal, 2457)
   const researchInkTimes = priceTotals.filter(x => Object.keys(x.total).some(id => id.startsWith('ink.'))).map(x => ({ id: x.id,
     minutesAtUnupgradedFireStream: Object.fromEntries(Object.entries(x.total).filter(([id]) => id.startsWith('ink.')).map(([id, n]) =>
       [id, new Decimal(n).div(currentRate(mature.finalRates.fire)).toString()])) }))
@@ -164,36 +169,34 @@ try {
     currentCurve: { rateSamples, unupgradedFireStreamPerMinute: currentRate(mature.finalRates.fire),
       wholeLibraryMinutesAtUnupgradedFireStream: totals.all.ink / currentRate(mature.finalRates.fire) },
     research: priceTotals, researchInkTimes,
-    proposal: { formula: '0.01 + 0.01*x + 0.00005*x^2 per minute; x=log10(1+F/1e18); multiply only the feed term by research efficiency',
-      restoredFireStreamWithoutResearchPerMinute: proposedRate(mature.finalRates.fire),
-      amplifierFireStreamWithoutResearchPerMinute: proposedRate(amplifierStream.fire),
+    balance: { formula: '0.01 + 0.01*x + 0.00005*x^2 per minute; x=log10(1+F/1e18); multiply only the feed term by research efficiency',
+      restoredFireStreamWithoutResearchPerMinute: currentRate(mature.finalRates.fire),
+      amplifierFireStreamWithoutResearchPerMinute: currentRate(amplifierStream.fire),
       rootBudgetForFiveFamiliesAtBaseCoverage: (totals.leaf.ink + totals.chamber.ink + totals.root.ink),
       rootBudgetForFiveFamiliesAtMaxCoverage: (totals.leaf.ink + totals.chamber.ink + totals.root.ink) / 4,
-      researchInkBudgets: Object.fromEntries([['extraction', 16, 5], ['efficiency', 12, 5], ['power', 16, 2], ['production', 12, 5]]
-        .map(([id, levels, base]) => {
-          const costs = Array.from({ length: levels }, (_, level) => Math.ceil(base * 1.3 ** level))
-          return [id, { levels, first: costs[0], last: costs.at(-1), total: costs.reduce((n, x) => n + x, 0), costs }]
-        })),
-      colorStrength: .2, currentColorStrength: 2,
-      relationStrength: .2, currentRelationStrength: .8,
+      researchInkTotal,
+      colorStrength: .2, relationStrength: .2,
       maxResearchCapacityAtRestoredFireStreamPerMinute: {
-        singleColorProcessor: .01 + 4 * (proposedRate(mature.finalRates.fire) - .01),
-        rawSingleElement: .01 + 5 * (proposedRate(mature.finalRates.fire) - .01),
-        rawBalancedFourElementsAtSameTotalInput: .01 + 5 * (1 + .01 * 16 * 3) * (proposedRate(mature.finalRates.fire) - .01),
+        singleColorProcessor: .01 + 4 * (currentRate(mature.finalRates.fire) - .01),
+        rawSingleElement: .01 + 5 * (currentRate(mature.finalRates.fire) - .01),
+        rawBalancedFourElementsAtSameTotalInput: .01 + 5 * (1 + .01 * 16 * 3) * (currentRate(mature.finalRates.fire) - .01),
       },
-      firePreviewWithReducedStrength: paintCases.filter(x => x.element === 'fire').map(x => ({ ink: x.ink,
-        distributedMultiplier: 1 + (x.leafDistributedMultiplier - 1) / 10,
-        selectedPathMultiplier: 1 + (x.bestExistingLeafPath.ratio - 1) / 10 })) },
+      firePreviews: paintCases.filter(x => x.element === 'fire').map(x => ({ ink: x.ink,
+        distributedMultiplier: x.leafDistributedMultiplier,
+        selectedPathMultiplier: x.bestExistingLeafPath.ratio })) },
+    previousBalance: { path: previousPath, sha256: hash(previousPath), revision: previous.revision,
+      fireInkPerMinute: previous.currentCurve.unupgradedFireStreamPerMinute, relationCases: previous.relationCases },
     reset: { ordinaryResearchCount: g.state.research.length, manaRate: g.rate('mana').toString(),
       source: sourceNode.design, sourceStream: amounts(resetStream), rawGift: g.state.res['ink.raw'].toString(),
       hypotheticalFedRawPerMinute: currentRate(g.flowTotalD(g.flow.nodes.get(sourceNode.id).out.out)) },
     limitations: 'Document costs count unique editable originals, not every nested or blueprint instance. Paint previews use restored ordinary investment levels, no ink research bonuses, and no purchases or time advancement. Concentrated cases are finite existing-path candidates, not a global optimum; spread cases are one legal partial coat per path. Raw-stream speeds are separate formula capacities, not simultaneously attainable end-to-end ink throughput. No ordinary replay or player-save edits.' }
   mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, JSON.stringify(result, null, 2) + '\n')
   console.log(JSON.stringify({ output, measuredDocuments: measured.length,
-    generatorInk: result.proposal.rootBudgetForFiveFamiliesAtBaseCoverage,
-    generatorInkAtMaxCoverage: result.proposal.rootBudgetForFiveFamiliesAtMaxCoverage,
+    generatorInk: result.balance.rootBudgetForFiveFamiliesAtBaseCoverage,
+    generatorInkAtMaxCoverage: result.balance.rootBudgetForFiveFamiliesAtMaxCoverage,
     currentFireInkPerMinute: result.currentCurve.unupgradedFireStreamPerMinute,
-    proposedFireInkPerMinute: result.proposal.restoredFireStreamWithoutResearchPerMinute,
+    previousFireInkPerMinute: result.previousBalance.fireInkPerMinute,
+    researchInkTotal,
     resetResearch: result.reset.ordinaryResearchCount, rawGift: result.reset.rawGift,
     paintCases: paintCases.length, relationCases: relationCases.length }, null, 2))
 } finally { await server.close() }

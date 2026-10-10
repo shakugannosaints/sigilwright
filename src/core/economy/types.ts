@@ -196,6 +196,9 @@ export interface ResearchDef {
   icon: string
   cost: Record<string, DecimalSource>
   costCurves?: Record<string, CostCurve>
+  /** Fixed level-only bill, for courses whose payment currencies vary by grade.
+   * Already includes each currency's curve; never depends on player income. */
+  costAt?(level: number): Record<string, DecimalSource>
   requires: string[]
   /** Explicit minimum levels for multi-stage prerequisites. */
   requiresLevels?: Record<string, number>

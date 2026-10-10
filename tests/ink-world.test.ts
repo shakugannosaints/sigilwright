@@ -34,7 +34,7 @@ function enter() {
   return { g, id, doc }
 }
 function unlockInks(g: Game) {
-  for (const id of Object.keys(g.state.res)) g.state.res[id] = new Decimal('1e50')
+  for (const id of Object.keys(g.state.res)) g.state.res[id] = new Decimal('1e500')
   for (const id of ['foundation', 'fire', 'earth', 'water', 'wind', 'mixer']) expect(g.research(`r.ink.${id}`)).toBe(true)
 }
 function colored(doc: SigilDoc, amounts: InkAmounts = { fire: 2 }) {

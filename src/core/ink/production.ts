@@ -7,21 +7,21 @@ import { INK_IDS, inkResource, type InkId } from './types'
 
 /** Trial balance: 100 minutes per unfed raw ink. Feeding has no hard rate cap. */
 export const INK_IDLE_RATE = .01 / 60
-export const INK_FEED_RATE = .1 / 60
+export const INK_FEED_RATE = .01 / 60
 export const INK_FEED_REFERENCE = '1e18'
-const SOFT_KNEE = 8
 
-/** A cube root near the working range, with a C1 logarithmic tail for restored
- * graduation economies. Decimal preserves both tiny channels and huge inputs. */
+/** Logarithmic pressure with a gentle quadratic lift, calibrated against the
+ * recovered graduation economy. This dimensionless feed term has no hard cap. */
 export function compressedInkFeed(feed: Decimal): Decimal {
-  const root = feed.max(0).div(INK_FEED_REFERENCE).root(3)
-  return root.lte(SOFT_KNEE) ? root : root.div(SOFT_KNEE).ln().add(1).mul(SOFT_KNEE)
+  const x = feed.max(0).div(INK_FEED_REFERENCE).add(1).log10()
+  return x.add(x.pow(2).mul(.005))
 }
 function feedForRate(rate: Decimal, efficiency: number): Decimal {
   const boost = rate.sub(INK_IDLE_RATE).max(0).div(INK_FEED_RATE * efficiency)
-  const root = boost.lte(SOFT_KNEE) ? boost : boost.div(SOFT_KNEE).sub(1).exp().mul(SOFT_KNEE)
+  // Stable positive root of boost = x + .005*x², avoiding cancellation near 0.
+  const x = boost.mul(2).div(boost.mul(.02).add(1).sqrt().add(1))
   // At least one element unit per ink; the tiny base speed still needs material.
-  return root.pow(3).mul(INK_FEED_REFERENCE).max(rate)
+  return Decimal.pow(10, x).sub(1).mul(INK_FEED_REFERENCE).max(rate)
 }
 const realChannel = (flow: Flow | undefined, id: typeof ELEMENTS[number], env: Pick<NodeEnv, 'unit' | 'aetherUnit'>) =>
   new Decimal(flow?.[id] ?? 0).mul(id === 'aether' ? env.aetherUnit ?? 1 : env.unit)
@@ -156,7 +156,7 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
   for (const [id, rate] of allocate(mixed, available)) made.set(id, capOrder(groups.get(id)!, rate))
   for (const group of all) {
     const rate = made.get(group.id) ?? new Decimal(0)
-    const consumed = rate.gt(0) ? feedForRate(rate, efficiency).min(group.feed) : new Decimal(0)
+    const consumed = rate.gte(group.capacity) ? group.feed : rate.gt(0) ? feedForRate(rate, efficiency).min(group.feed) : new Decimal(0)
     result.rates[group.id] = (result.rates[group.id] ?? new Decimal(0)).sub(consumed).max(0)
     const res = inkResource(group.id)
     result.rates[res] = (result.rates[res] ?? new Decimal(0)).add(rate)

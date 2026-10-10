@@ -83,7 +83,10 @@ export function validateRegistry(): string[] {
     for (const id of r.unlocks.constructs ?? []) need(R.constructs, id, `research ${r.id}`)
     for (const id of r.unlocks.rules ?? []) need(R.rules, id, `research ${r.id}`)
     for (const id of r.unlocks.nodes ?? []) need(R.nodes, id, `research ${r.id}`)
-    for (const cur of Object.keys(r.cost)) need(R.resources, cur, `research ${r.id}`)
+    const currencies = new Set(Object.keys(r.cost))
+    if (r.costAt) for (let level = 0; level < (r.levels ?? 1); level++)
+      for (const cur of Object.keys(r.costAt(level))) currencies.add(cur)
+    for (const cur of currencies) need(R.resources, cur, `research ${r.id}`)
   }
   for (const u of R.upgrades.all()) need(R.resources, u.currency, `upgrade ${u.id}`)
   for (const s of R.stars.all()) for (const q of s.requires) need(R.stars, q, `star ${s.id}`)

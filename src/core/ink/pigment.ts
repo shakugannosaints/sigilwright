@@ -115,7 +115,7 @@ export function coreInkMultiplier(samples: ReturnType<typeof pigmentSamples>, co
     dosage += weighted
     if (weighted > 1e-5) sectors.add(Math.floor((((Math.atan2(sample.p.y - core.center.y, sample.p.x - core.center.x) / TAU) % 1 + 1) % 1) * 12))
   }
-  return 1 + power * 2 * Math.sqrt(dosage) * (1 + .075 * sectors.size)
+  return 1 + power * .2 * Math.sqrt(dosage) * (1 + .075 * sectors.size)
 }
 export function subInkMultiplier(doc: SigilDoc, child: SigilDoc, center: V2, radius: number, phase: number, power: number): number {
   const totals = pigmentTotals(child), childTotal = inkTotal(totals)
@@ -129,5 +129,5 @@ export function subInkMultiplier(doc: SigilDoc, child: SigilDoc, center: V2, rad
     dose += sample.amount * match / (1 + distance * distance)
   }
   // A finite per-boundary relation, bounded by the weaker side's investment.
-  return 1 + .8 * power * Math.log1p(Math.min(dose, childTotal))
+  return 1 + .2 * power * Math.log1p(Math.min(dose, childTotal))
 }

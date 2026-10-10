@@ -1,0 +1,1802 @@
+{
+  "revision": "f081626132137f4481ac699d67c69a24f111e6e5",
+  "reference": {
+    "path": "docs/reviews/2026-10-10/graduation-unity/results.json",
+    "sha256": "e1b862a77fd8fad43903bb950ed1a3e969adea8763103bef63d8c488352521c5",
+    "round": 5,
+    "productionMatches": true,
+    "rates": {
+      "mana": "3.96233600973601e298",
+      "aether": "1.8723812530798958e102",
+      "insight": "1.848415116168285e301",
+      "fire": "1.5548453468687382e273",
+      "earth": "5.02807620716628e271",
+      "water": "5.2729835728501255e271",
+      "wind": "2.4774586507038747e271",
+      "steam": "1.9535138694604979e272",
+      "magma": "1.8800416597553877e272",
+      "thunder": "1.1148563928168171e272",
+      "dust": "1.1148563928168171e272"
+    },
+    "amplifierOutput": {
+      "fire": "4.392961122837488e273",
+      "earth": "2.297828695256754e272",
+      "water": "2.3876280626741178e272",
+      "wind": "1.3626022578871428e272",
+      "steam": "0",
+      "magma": "0",
+      "thunder": "0",
+      "dust": "0",
+      "aether": "2.0596193783879038e102"
+    }
+  },
+  "sources": {
+    "src/content/testing/productionPresets.ts": "0014e7479f743ebacfde6116d8d3bbc542094968a44b54a10bf388de24520d55",
+    "src/core/ink/paths.ts": "8257cdbc9b14786d783cf3f7c22e3f74f626210f86a793e0e42c4b921a5261ff",
+    "src/core/ink/pigment.ts": "f65b5d403ecaf620f23ec5a16038914bf81ed563955c6440b6f1c888cc2cda8d",
+    "src/core/ink/production.ts": "5a80ca7d8531527f3d6eda1e59364ae9de5fa75ce7760c57ac3bf95985d50ac2",
+    "src/core/ink/progression.ts": "1133575cc0752477267d386edded0b1293a5c167f5f0e01ff93cd67f08ac4616",
+    "src/content/economy/ink.ts": "71e489696b0a69e8009f1bc15850eed79fa9cfa14eb8b09acc45e596a3aba074"
+  },
+  "documents": [
+    {
+      "id": "d12",
+      "element": "fire",
+      "depth": 0,
+      "role": "leaf",
+      "name": "炎·基础子阵",
+      "shapes": 34,
+      "paintableShapes": 34,
+      "localLength": 52.16945557460883,
+      "activeLocalLength": 52.16945557460883,
+      "references": 0,
+      "oneLayerInkAtBaseCoverage": 521.6945557460883,
+      "oneLayerInkAtMaxCoverage": 130.42363893652208
+    },
+    {
+      "id": "d13",
+      "element": "fire",
+      "depth": 1,
+      "role": "chamber",
+      "name": "炎·1级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d14",
+      "element": "fire",
+      "depth": 2,
+      "role": "chamber",
+      "name": "炎·2级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d15",
+      "element": "fire",
+      "depth": 3,
+      "role": "chamber",
+      "name": "炎·3级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d16",
+      "element": "fire",
+      "depth": 4,
+      "role": "chamber",
+      "name": "炎·4级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d17",
+      "element": "fire",
+      "depth": 5,
+      "role": "chamber",
+      "name": "炎·5级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d18",
+      "element": "fire",
+      "depth": 6,
+      "role": "chamber",
+      "name": "炎·6级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d19",
+      "element": "fire",
+      "depth": 7,
+      "role": "chamber",
+      "name": "炎·7级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d20",
+      "element": "fire",
+      "depth": 8,
+      "role": "chamber",
+      "name": "炎·8级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d21",
+      "element": "fire",
+      "depth": 9,
+      "role": "chamber",
+      "name": "炎·9级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d22",
+      "element": "fire",
+      "depth": 10,
+      "role": "root",
+      "name": "毕业·炎生成阵",
+      "shapes": 118,
+      "paintableShapes": 100,
+      "localLength": 107.68355838153539,
+      "activeLocalLength": 107.68355838153539,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 1076.8355838153539,
+      "oneLayerInkAtMaxCoverage": 269.20889595383846
+    },
+    {
+      "id": "d23",
+      "element": "earth",
+      "depth": 0,
+      "role": "leaf",
+      "name": "磐·基础子阵",
+      "shapes": 37,
+      "paintableShapes": 37,
+      "localLength": 58.26818177758949,
+      "activeLocalLength": 58.26818177758949,
+      "references": 0,
+      "oneLayerInkAtBaseCoverage": 582.6818177758948,
+      "oneLayerInkAtMaxCoverage": 145.6704544439737
+    },
+    {
+      "id": "d24",
+      "element": "earth",
+      "depth": 1,
+      "role": "chamber",
+      "name": "磐·1级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d25",
+      "element": "earth",
+      "depth": 2,
+      "role": "chamber",
+      "name": "磐·2级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d26",
+      "element": "earth",
+      "depth": 3,
+      "role": "chamber",
+      "name": "磐·3级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d27",
+      "element": "earth",
+      "depth": 4,
+      "role": "chamber",
+      "name": "磐·4级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d28",
+      "element": "earth",
+      "depth": 5,
+      "role": "chamber",
+      "name": "磐·5级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d29",
+      "element": "earth",
+      "depth": 6,
+      "role": "chamber",
+      "name": "磐·6级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d30",
+      "element": "earth",
+      "depth": 7,
+      "role": "chamber",
+      "name": "磐·7级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d31",
+      "element": "earth",
+      "depth": 8,
+      "role": "chamber",
+      "name": "磐·8级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d32",
+      "element": "earth",
+      "depth": 9,
+      "role": "chamber",
+      "name": "磐·9级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d33",
+      "element": "earth",
+      "depth": 10,
+      "role": "root",
+      "name": "毕业·磐生成阵",
+      "shapes": 118,
+      "paintableShapes": 100,
+      "localLength": 107.68355838153539,
+      "activeLocalLength": 107.68355838153539,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 1076.8355838153539,
+      "oneLayerInkAtMaxCoverage": 269.20889595383846
+    },
+    {
+      "id": "d34",
+      "element": "water",
+      "depth": 0,
+      "role": "leaf",
+      "name": "潮·基础子阵",
+      "shapes": 42,
+      "paintableShapes": 42,
+      "localLength": 61.960583285810664,
+      "activeLocalLength": 61.960583285810664,
+      "references": 0,
+      "oneLayerInkAtBaseCoverage": 619.6058328581066,
+      "oneLayerInkAtMaxCoverage": 154.90145821452666
+    },
+    {
+      "id": "d35",
+      "element": "water",
+      "depth": 1,
+      "role": "chamber",
+      "name": "潮·1级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d36",
+      "element": "water",
+      "depth": 2,
+      "role": "chamber",
+      "name": "潮·2级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d37",
+      "element": "water",
+      "depth": 3,
+      "role": "chamber",
+      "name": "潮·3级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d38",
+      "element": "water",
+      "depth": 4,
+      "role": "chamber",
+      "name": "潮·4级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d39",
+      "element": "water",
+      "depth": 5,
+      "role": "chamber",
+      "name": "潮·5级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d40",
+      "element": "water",
+      "depth": 6,
+      "role": "chamber",
+      "name": "潮·6级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d41",
+      "element": "water",
+      "depth": 7,
+      "role": "chamber",
+      "name": "潮·7级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d42",
+      "element": "water",
+      "depth": 8,
+      "role": "chamber",
+      "name": "潮·8级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d43",
+      "element": "water",
+      "depth": 9,
+      "role": "chamber",
+      "name": "潮·9级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d44",
+      "element": "water",
+      "depth": 10,
+      "role": "root",
+      "name": "毕业·潮生成阵",
+      "shapes": 118,
+      "paintableShapes": 100,
+      "localLength": 107.68355838153539,
+      "activeLocalLength": 107.68355838153539,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 1076.8355838153539,
+      "oneLayerInkAtMaxCoverage": 269.20889595383846
+    },
+    {
+      "id": "d45",
+      "element": "wind",
+      "depth": 0,
+      "role": "leaf",
+      "name": "岚·基础子阵",
+      "shapes": 40,
+      "paintableShapes": 40,
+      "localLength": 49.79214979217928,
+      "activeLocalLength": 49.79214979217928,
+      "references": 0,
+      "oneLayerInkAtBaseCoverage": 497.92149792179276,
+      "oneLayerInkAtMaxCoverage": 124.48037448044819
+    },
+    {
+      "id": "d46",
+      "element": "wind",
+      "depth": 1,
+      "role": "chamber",
+      "name": "岚·1级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d47",
+      "element": "wind",
+      "depth": 2,
+      "role": "chamber",
+      "name": "岚·2级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d48",
+      "element": "wind",
+      "depth": 3,
+      "role": "chamber",
+      "name": "岚·3级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d49",
+      "element": "wind",
+      "depth": 4,
+      "role": "chamber",
+      "name": "岚·4级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d50",
+      "element": "wind",
+      "depth": 5,
+      "role": "chamber",
+      "name": "岚·5级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d51",
+      "element": "wind",
+      "depth": 6,
+      "role": "chamber",
+      "name": "岚·6级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d52",
+      "element": "wind",
+      "depth": 7,
+      "role": "chamber",
+      "name": "岚·7级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d53",
+      "element": "wind",
+      "depth": 8,
+      "role": "chamber",
+      "name": "岚·8级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d54",
+      "element": "wind",
+      "depth": 9,
+      "role": "chamber",
+      "name": "岚·9级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d55",
+      "element": "wind",
+      "depth": 10,
+      "role": "root",
+      "name": "毕业·岚生成阵",
+      "shapes": 118,
+      "paintableShapes": 100,
+      "localLength": 107.68355838153539,
+      "activeLocalLength": 107.68355838153539,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 1076.8355838153539,
+      "oneLayerInkAtMaxCoverage": 269.20889595383846
+    },
+    {
+      "id": "d56",
+      "element": "aether",
+      "depth": 0,
+      "role": "leaf",
+      "name": "玄·基础子阵",
+      "shapes": 44,
+      "paintableShapes": 44,
+      "localLength": 82.1730284014109,
+      "activeLocalLength": 82.1730284014109,
+      "references": 0,
+      "oneLayerInkAtBaseCoverage": 821.730284014109,
+      "oneLayerInkAtMaxCoverage": 205.43257100352724
+    },
+    {
+      "id": "d57",
+      "element": "aether",
+      "depth": 1,
+      "role": "chamber",
+      "name": "玄·1级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d58",
+      "element": "aether",
+      "depth": 2,
+      "role": "chamber",
+      "name": "玄·2级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d59",
+      "element": "aether",
+      "depth": 3,
+      "role": "chamber",
+      "name": "玄·3级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d60",
+      "element": "aether",
+      "depth": 4,
+      "role": "chamber",
+      "name": "玄·4级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d61",
+      "element": "aether",
+      "depth": 5,
+      "role": "chamber",
+      "name": "玄·5级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d62",
+      "element": "aether",
+      "depth": 6,
+      "role": "chamber",
+      "name": "玄·6级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d63",
+      "element": "aether",
+      "depth": 7,
+      "role": "chamber",
+      "name": "玄·7级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d64",
+      "element": "aether",
+      "depth": 8,
+      "role": "chamber",
+      "name": "玄·8级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d65",
+      "element": "aether",
+      "depth": 9,
+      "role": "chamber",
+      "name": "玄·9级子阵",
+      "shapes": 28,
+      "paintableShapes": 10,
+      "localLength": 17.683558381535384,
+      "activeLocalLength": 17.683558381535384,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 176.83558381535383,
+      "oneLayerInkAtMaxCoverage": 44.20889595383846
+    },
+    {
+      "id": "d66",
+      "element": "aether",
+      "depth": 10,
+      "role": "root",
+      "name": "毕业·玄生成阵",
+      "shapes": 118,
+      "paintableShapes": 100,
+      "localLength": 107.68355838153539,
+      "activeLocalLength": 107.68355838153539,
+      "references": 18,
+      "oneLayerInkAtBaseCoverage": 1076.8355838153539,
+      "oneLayerInkAtMaxCoverage": 269.20889595383846
+    },
+    {
+      "id": "d67",
+      "role": "amplifier",
+      "name": "毕业·同心增幅阵",
+      "shapes": 179,
+      "paintableShapes": 179,
+      "localLength": 535.5450898156696,
+      "activeLocalLength": 535.5450898156696,
+      "references": 0,
+      "oneLayerInkAtBaseCoverage": 5355.450898156696,
+      "oneLayerInkAtMaxCoverage": 1338.862724539174
+    }
+  ],
+  "totals": {
+    "leaf": {
+      "documents": 5,
+      "length": 304.36339883159917,
+      "activeLength": 304.36339883159917,
+      "ink": 3043.6339883159917
+    },
+    "chamber": {
+      "documents": 45,
+      "length": 795.7601271690918,
+      "activeLength": 795.7601271690918,
+      "ink": 7957.601271690923
+    },
+    "root": {
+      "documents": 5,
+      "length": 538.4177919076769,
+      "activeLength": 538.4177919076769,
+      "ink": 5384.177919076769
+    },
+    "amplifier": {
+      "documents": 1,
+      "length": 535.5450898156696,
+      "activeLength": 535.5450898156696,
+      "ink": 5355.450898156696
+    },
+    "all": {
+      "documents": 56,
+      "length": 2174.0864077240394,
+      "ink": 21740.86407724036
+    }
+  },
+  "paintCases": [
+    {
+      "element": "fire",
+      "color": "fire",
+      "ink": 1,
+      "baselineOutput": "1.901298809537281e33",
+      "leafDistributedMultiplier": 1.3180132186982496,
+      "bestExistingLeafPath": {
+        "ratio": 1.2233393319143417,
+        "shapeId": "s10",
+        "prim": "circle",
+        "pathLength": 0.7382742735936015,
+        "overlayCount": 1,
+        "bill": {
+          "ink.fire": 1
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "fire",
+      "color": "fire",
+      "ink": 10,
+      "baselineOutput": "1.901298809537281e33",
+      "leafDistributedMultiplier": 2.008955308272486,
+      "bestExistingLeafPath": {
+        "ratio": 2.074550130205798,
+        "shapeId": "s10",
+        "prim": "circle",
+        "pathLength": 0.7382742735936015,
+        "overlayCount": 2,
+        "bill": {
+          "ink.fire": 10
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "fire",
+      "color": "fire",
+      "ink": 30,
+      "baselineOutput": "1.901298809537281e33",
+      "leafDistributedMultiplier": 2.759765464457175,
+      "bestExistingLeafPath": {
+        "ratio": 2.9716540452516074,
+        "shapeId": "s9",
+        "prim": "tri",
+        "pathLength": 1.2210958193360586,
+        "overlayCount": 3,
+        "bill": {
+          "ink.fire": 30
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "fire",
+      "color": "fire",
+      "ink": 100,
+      "baselineOutput": "1.901298809537281e33",
+      "leafDistributedMultiplier": 4.248256306579101,
+      "bestExistingLeafPath": {
+        "ratio": 4.599731320602111,
+        "shapeId": "s9",
+        "prim": "tri",
+        "pathLength": 1.2210958193360586,
+        "overlayCount": 9,
+        "bill": {
+          "ink.fire": 100
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "earth",
+      "color": "earth",
+      "ink": 1,
+      "baselineOutput": "4.5775286109352065e30",
+      "leafDistributedMultiplier": 1.3133014255325137,
+      "bestExistingLeafPath": {
+        "ratio": 1.2206784721698998,
+        "shapeId": "s13",
+        "prim": "circle",
+        "pathLength": 0.7382742735936011,
+        "overlayCount": 1,
+        "bill": {
+          "ink.earth": 1
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "earth",
+      "color": "earth",
+      "ink": 10,
+      "baselineOutput": "4.5775286109352065e30",
+      "leafDistributedMultiplier": 1.9927287214831626,
+      "bestExistingLeafPath": {
+        "ratio": 2.1398041337383957,
+        "shapeId": "s12",
+        "prim": "square",
+        "pathLength": 0.9399999999999995,
+        "overlayCount": 2,
+        "bill": {
+          "ink.earth": 10
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "earth",
+      "color": "earth",
+      "ink": 30,
+      "baselineOutput": "4.5775286109352065e30",
+      "leafDistributedMultiplier": 2.7255465558320577,
+      "bestExistingLeafPath": {
+        "ratio": 2.974198670311938,
+        "shapeId": "s12",
+        "prim": "square",
+        "pathLength": 0.9399999999999995,
+        "overlayCount": 4,
+        "bill": {
+          "ink.earth": 30
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "earth",
+      "color": "earth",
+      "ink": 100,
+      "baselineOutput": "4.5775286109352065e30",
+      "leafDistributedMultiplier": 4.134130465404896,
+      "bestExistingLeafPath": {
+        "ratio": 4.604377149088514,
+        "shapeId": "s12",
+        "prim": "square",
+        "pathLength": 0.9399999999999995,
+        "overlayCount": 11,
+        "bill": {
+          "ink.earth": 100
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "water",
+      "color": "water",
+      "ink": 1,
+      "baselineOutput": "4.52620173065176e30",
+      "leafDistributedMultiplier": 1.289846155511721,
+      "bestExistingLeafPath": {
+        "ratio": 1.2191744404512117,
+        "shapeId": "s18",
+        "prim": "circle",
+        "pathLength": 0.3281218993749342,
+        "overlayCount": 1,
+        "bill": {
+          "ink.water": 1
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "water",
+      "color": "water",
+      "ink": 10,
+      "baselineOutput": "4.52620173065176e30",
+      "leafDistributedMultiplier": 1.9164662929359622,
+      "bestExistingLeafPath": {
+        "ratio": 2.0623669659056754,
+        "shapeId": "s13",
+        "prim": "hex",
+        "pathLength": 0.6266666666666669,
+        "overlayCount": 2,
+        "bill": {
+          "ink.water": 10
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "water",
+      "color": "water",
+      "ink": 30,
+      "baselineOutput": "4.52620173065176e30",
+      "leafDistributedMultiplier": 2.5779507856083264,
+      "bestExistingLeafPath": {
+        "ratio": 2.8400735612314305,
+        "shapeId": "s13",
+        "prim": "hex",
+        "pathLength": 0.6266666666666669,
+        "overlayCount": 5,
+        "bill": {
+          "ink.water": 30
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "water",
+      "color": "water",
+      "ink": 100,
+      "baselineOutput": "4.52620173065176e30",
+      "leafDistributedMultiplier": 3.719355627300242,
+      "bestExistingLeafPath": {
+        "ratio": 4.359499323184412,
+        "shapeId": "s13",
+        "prim": "hex",
+        "pathLength": 0.6266666666666669,
+        "overlayCount": 16,
+        "bill": {
+          "ink.water": 100
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "wind",
+      "color": "wind",
+      "ink": 1,
+      "baselineOutput": "8.77249774890738e29",
+      "leafDistributedMultiplier": 1.367492236192799,
+      "bestExistingLeafPath": {
+        "ratio": 1.2264183423669495,
+        "shapeId": "s16",
+        "prim": "circle",
+        "pathLength": 1.4765485471872026,
+        "overlayCount": 1,
+        "bill": {
+          "ink.wind": 1
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "wind",
+      "color": "wind",
+      "ink": 10,
+      "baselineOutput": "8.77249774890738e29",
+      "leafDistributedMultiplier": 2.1620880597233434,
+      "bestExistingLeafPath": {
+        "ratio": 1.9961706656269396,
+        "shapeId": "s16",
+        "prim": "circle",
+        "pathLength": 1.4765485471872026,
+        "overlayCount": 1,
+        "bill": {
+          "ink.wind": 10
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "wind",
+      "color": "wind",
+      "ink": 30,
+      "baselineOutput": "8.77249774890738e29",
+      "leafDistributedMultiplier": 3.0124537841044496,
+      "bestExistingLeafPath": {
+        "ratio": 3.0489341194772392,
+        "shapeId": "s16",
+        "prim": "circle",
+        "pathLength": 1.4765485471872026,
+        "overlayCount": 3,
+        "bill": {
+          "ink.wind": 30
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "wind",
+      "color": "wind",
+      "ink": 100,
+      "baselineOutput": "8.77249774890738e29",
+      "leafDistributedMultiplier": 4.664919678727386,
+      "bestExistingLeafPath": {
+        "ratio": 4.740824786932225,
+        "shapeId": "s16",
+        "prim": "circle",
+        "pathLength": 1.4765485471872026,
+        "overlayCount": 7,
+        "bill": {
+          "ink.wind": 100
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "aether",
+      "color": "wind",
+      "ink": 1,
+      "baselineOutput": "5.566695242468611e31",
+      "leafDistributedMultiplier": 1.1638137942383602,
+      "bestExistingLeafPath": {
+        "ratio": 1.1573010936209494,
+        "shapeId": "s21",
+        "prim": "pent",
+        "pathLength": 0.4982052934782383,
+        "overlayCount": 1,
+        "bill": {
+          "ink.wind": 1
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "aether",
+      "color": "wind",
+      "ink": 10,
+      "baselineOutput": "5.566695242468611e31",
+      "leafDistributedMultiplier": 1.5201604524482775,
+      "bestExistingLeafPath": {
+        "ratio": 1.6696658635334058,
+        "shapeId": "s21",
+        "prim": "pent",
+        "pathLength": 0.4982052934782383,
+        "overlayCount": 3,
+        "bill": {
+          "ink.wind": 10
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "aether",
+      "color": "wind",
+      "ink": 30,
+      "baselineOutput": "5.566695242468611e31",
+      "leafDistributedMultiplier": 1.9086597882268235,
+      "bestExistingLeafPath": {
+        "ratio": 2.2426091757292044,
+        "shapeId": "s18",
+        "prim": "star",
+        "pathLength": 1.3043183917011445,
+        "overlayCount": 3,
+        "bill": {
+          "ink.wind": 30
+        }
+      },
+      "outerOnlyMultiplier": 1
+    },
+    {
+      "element": "aether",
+      "color": "wind",
+      "ink": 100,
+      "baselineOutput": "5.566695242468611e31",
+      "leafDistributedMultiplier": 2.6920773364578126,
+      "bestExistingLeafPath": {
+        "ratio": 3.268683585699282,
+        "shapeId": "s18",
+        "prim": "star",
+        "pathLength": 1.3043183917011445,
+        "overlayCount": 8,
+        "bill": {
+          "ink.wind": 100
+        }
+      },
+      "outerOnlyMultiplier": 1
+    }
+  ],
+  "amplifierPaint": {
+    "ink": 100,
+    "before": 1737.2461084440451,
+    "after": 1737.2461084440451
+  },
+  "relationCases": [
+    {
+      "mode": "none",
+      "parents": 0,
+      "ink": 20,
+      "multiplier": "2.4319448154855134"
+    },
+    {
+      "mode": "none",
+      "parents": 1,
+      "ink": 40,
+      "multiplier": "2.43194483406874"
+    },
+    {
+      "mode": "none",
+      "parents": 3,
+      "ink": 80,
+      "multiplier": "2.4319448341358636"
+    },
+    {
+      "mode": "none",
+      "parents": 10,
+      "ink": 220,
+      "multiplier": "2.4319448341358636"
+    },
+    {
+      "mode": "similar",
+      "parents": 0,
+      "ink": 20,
+      "multiplier": "2.4319448154855134"
+    },
+    {
+      "mode": "similar",
+      "parents": 1,
+      "ink": 40,
+      "multiplier": "3.3619271783100797"
+    },
+    {
+      "mode": "similar",
+      "parents": 3,
+      "ink": 80,
+      "multiplier": "6.424768329932055"
+    },
+    {
+      "mode": "similar",
+      "parents": 10,
+      "ink": 220,
+      "multiplier": "62.99060747409467"
+    },
+    {
+      "mode": "opposite",
+      "parents": 0,
+      "ink": 20,
+      "multiplier": "2.4319448154855134"
+    },
+    {
+      "mode": "opposite",
+      "parents": 1,
+      "ink": 40,
+      "multiplier": "3.361396718800279"
+    },
+    {
+      "mode": "opposite",
+      "parents": 3,
+      "ink": 80,
+      "multiplier": "6.421727694384663"
+    },
+    {
+      "mode": "opposite",
+      "parents": 10,
+      "ink": 220,
+      "multiplier": "62.8911921237081"
+    }
+  ],
+  "currentCurve": {
+    "rateSamples": [
+      {
+        "feed": "1e17",
+        "inkPerMinute": 0.01041401251930148
+      },
+      {
+        "feed": "1e18",
+        "inkPerMinute": 0.013014830909554284
+      },
+      {
+        "feed": "1e30",
+        "inkPerMinute": 0.13720000000000485
+      },
+      {
+        "feed": "1e60",
+        "inkPerMinute": 0.5182
+      },
+      {
+        "feed": "1e100",
+        "inkPerMinute": 1.1662
+      },
+      {
+        "feed": "1e150",
+        "inkPerMinute": 2.201200000000001
+      },
+      {
+        "feed": "1e200",
+        "inkPerMinute": 3.486199999999999
+      },
+      {
+        "feed": "1e250",
+        "inkPerMinute": 5.021200000000002
+      },
+      {
+        "feed": "1e273",
+        "inkPerMinute": 5.811249999999997
+      },
+      {
+        "feed": "1e300",
+        "inkPerMinute": 6.806199999999996
+      }
+    ],
+    "unupgradedFireStreamPerMinute": 5.818056732738316,
+    "wholeLibraryMinutesAtUnupgradedFireStream": 3736.791350779394
+  },
+  "research": [
+    {
+      "id": "r.ink.foundation",
+      "levels": 1,
+      "first": {
+        "mana": "10000",
+        "insight": "500"
+      },
+      "last": {
+        "mana": "10000",
+        "insight": "500"
+      },
+      "total": {
+        "mana": "10000",
+        "insight": "500"
+      }
+    },
+    {
+      "id": "r.ink.fire",
+      "levels": 1,
+      "first": {
+        "mana": "200000",
+        "fire": "5000"
+      },
+      "last": {
+        "mana": "200000",
+        "fire": "5000"
+      },
+      "total": {
+        "mana": "200000",
+        "fire": "5000"
+      }
+    },
+    {
+      "id": "r.ink.earth",
+      "levels": 1,
+      "first": {
+        "mana": "400000",
+        "earth": "5000"
+      },
+      "last": {
+        "mana": "400000",
+        "earth": "5000"
+      },
+      "total": {
+        "mana": "400000",
+        "earth": "5000"
+      }
+    },
+    {
+      "id": "r.ink.water",
+      "levels": 1,
+      "first": {
+        "mana": "600000",
+        "water": "5000"
+      },
+      "last": {
+        "mana": "600000",
+        "water": "5000"
+      },
+      "total": {
+        "mana": "600000",
+        "water": "5000"
+      }
+    },
+    {
+      "id": "r.ink.wind",
+      "levels": 1,
+      "first": {
+        "mana": "800000",
+        "wind": "5000"
+      },
+      "last": {
+        "mana": "800000",
+        "wind": "5000"
+      },
+      "total": {
+        "mana": "800000",
+        "wind": "5000"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "levels": 16,
+      "first": {
+        "mana": "1e18",
+        "insight": "1e21",
+        "ink.raw": "5"
+      },
+      "last": {
+        "mana": "1e301",
+        "insight": "1e304",
+        "ink.raw": "256",
+        "seal": "1e140"
+      },
+      "total": {
+        "mana": "1e301",
+        "insight": "1e304",
+        "ink.raw": "1099",
+        "seal": "1e140"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "levels": 12,
+      "first": {
+        "mana": "1e24",
+        "earth": "1e18",
+        "stardust": "10000000000",
+        "ink.raw": "5"
+      },
+      "last": {
+        "mana": "1e301",
+        "earth": "1e274",
+        "stardust": "9.99999999999869e401",
+        "ink.raw": "90"
+      },
+      "total": {
+        "mana": "1e301",
+        "earth": "1e274",
+        "stardust": "9.99999999999869e401",
+        "ink.raw": "377"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "levels": 16,
+      "first": {
+        "mana": "1e24",
+        "fire": "1e18",
+        "earth": "1e17",
+        "water": "1e17",
+        "wind": "1e16",
+        "ink.fire": "2"
+      },
+      "last": {
+        "mana": "1e302",
+        "fire": "1e276",
+        "earth": "1e274",
+        "water": "1e274",
+        "wind": "1e274",
+        "ink.wind": "103"
+      },
+      "total": {
+        "mana": "1e302",
+        "fire": "1e276",
+        "earth": "1e274",
+        "water": "1e274",
+        "wind": "1e274",
+        "ink.fire": "72",
+        "ink.earth": "94",
+        "ink.water": "121",
+        "ink.wind": "157"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "levels": 12,
+      "first": {
+        "mana": "1e30",
+        "insight": "1e33",
+        "stardust": "100000000000000",
+        "ink.fire": "5"
+      },
+      "last": {
+        "mana": "1e301",
+        "insight": "1e304",
+        "stardust": "1e401",
+        "ink.wind": "90"
+      },
+      "total": {
+        "mana": "1e301",
+        "insight": "1e304",
+        "stardust": "1e401",
+        "ink.fire": "61",
+        "ink.earth": "80",
+        "ink.water": "103",
+        "ink.wind": "133"
+      }
+    },
+    {
+      "id": "r.ink.mixer",
+      "levels": 1,
+      "first": {
+        "mana": "1e80",
+        "steam": "1e65",
+        "magma": "1e65",
+        "thunder": "1e64",
+        "dust": "1e64",
+        "ink.fire": "10",
+        "ink.earth": "10",
+        "ink.water": "10",
+        "ink.wind": "10"
+      },
+      "last": {
+        "mana": "1e80",
+        "steam": "1e65",
+        "magma": "1e65",
+        "thunder": "1e64",
+        "dust": "1e64",
+        "ink.fire": "10",
+        "ink.earth": "10",
+        "ink.water": "10",
+        "ink.wind": "10"
+      },
+      "total": {
+        "mana": "1e80",
+        "steam": "1e65",
+        "magma": "1e65",
+        "thunder": "1e64",
+        "dust": "1e64",
+        "ink.fire": "10",
+        "ink.earth": "10",
+        "ink.water": "10",
+        "ink.wind": "10"
+      }
+    },
+    {
+      "id": "r.ink.similar",
+      "levels": 1,
+      "first": {
+        "mana": "1e230",
+        "aether": "1e75",
+        "stardust": "1e260",
+        "ink.steam": "20",
+        "ink.magma": "20"
+      },
+      "last": {
+        "mana": "1e230",
+        "aether": "1e75",
+        "stardust": "1e260",
+        "ink.steam": "20",
+        "ink.magma": "20"
+      },
+      "total": {
+        "mana": "1e230",
+        "aether": "1e75",
+        "stardust": "1e260",
+        "ink.steam": "20",
+        "ink.magma": "20"
+      }
+    },
+    {
+      "id": "r.ink.opposite",
+      "levels": 1,
+      "first": {
+        "mana": "1e300",
+        "aether": "1e104",
+        "crown": "1e195",
+        "ink.thunder": "40",
+        "ink.dust": "40"
+      },
+      "last": {
+        "mana": "1e300",
+        "aether": "1e104",
+        "crown": "1e195",
+        "ink.thunder": "40",
+        "ink.dust": "40"
+      },
+      "total": {
+        "mana": "1e300",
+        "aether": "1e104",
+        "crown": "1e195",
+        "ink.thunder": "40",
+        "ink.dust": "40"
+      }
+    }
+  ],
+  "researchInkTimes": [
+    {
+      "id": "r.ink.extraction",
+      "minutesAtUnupgradedFireStream": {
+        "ink.raw": "188.89468605830297"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "minutesAtUnupgradedFireStream": {
+        "ink.raw": "64.79826810189283"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "minutesAtUnupgradedFireStream": {
+        "ink.fire": "12.375266056594917",
+        "ink.earth": "16.156597351665585",
+        "ink.water": "20.79732212288868",
+        "ink.wind": "26.98495515118614"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "minutesAtUnupgradedFireStream": {
+        "ink.fire": "10.484600409059583",
+        "ink.earth": "13.750295618438797",
+        "ink.water": "17.703505608739952",
+        "ink.wind": "22.8598664656545"
+      }
+    },
+    {
+      "id": "r.ink.mixer",
+      "minutesAtUnupgradedFireStream": {
+        "ink.fire": "1.7187869523048496",
+        "ink.earth": "1.7187869523048496",
+        "ink.water": "1.7187869523048496",
+        "ink.wind": "1.7187869523048496"
+      }
+    },
+    {
+      "id": "r.ink.similar",
+      "minutesAtUnupgradedFireStream": {
+        "ink.steam": "3.437573904609699",
+        "ink.magma": "3.437573904609699"
+      }
+    },
+    {
+      "id": "r.ink.opposite",
+      "minutesAtUnupgradedFireStream": {
+        "ink.thunder": "6.875147809219398",
+        "ink.dust": "6.875147809219398"
+      }
+    }
+  ],
+  "balance": {
+    "formula": "0.01 + 0.01*x + 0.00005*x^2 per minute; x=log10(1+F/1e18); multiply only the feed term by research efficiency",
+    "restoredFireStreamWithoutResearchPerMinute": 5.818056732738316,
+    "amplifierFireStreamWithoutResearchPerMinute": 5.83408854312514,
+    "rootBudgetForFiveFamiliesAtBaseCoverage": 16385.413179083684,
+    "rootBudgetForFiveFamiliesAtMaxCoverage": 4096.353294770921,
+    "researchInkTotal": 2457,
+    "colorStrength": 0.2,
+    "relationStrength": 0.2,
+    "maxResearchCapacityAtRestoredFireStreamPerMinute": {
+      "singleColorProcessor": 23.242226930953265,
+      "rawSingleElement": 29.05028366369158,
+      "rawBalancedFourElementsAtSameTotalInput": 42.989619822263535
+    },
+    "firePreviews": [
+      {
+        "ink": 1,
+        "distributedMultiplier": 1.3180132186982496,
+        "selectedPathMultiplier": 1.2233393319143417
+      },
+      {
+        "ink": 10,
+        "distributedMultiplier": 2.008955308272486,
+        "selectedPathMultiplier": 2.074550130205798
+      },
+      {
+        "ink": 30,
+        "distributedMultiplier": 2.759765464457175,
+        "selectedPathMultiplier": 2.9716540452516074
+      },
+      {
+        "ink": 100,
+        "distributedMultiplier": 4.248256306579101,
+        "selectedPathMultiplier": 4.599731320602111
+      }
+    ]
+  },
+  "previousBalance": {
+    "path": "docs/reviews/2026-10-10/ink-calibration/results.json",
+    "sha256": "2216bf55a6684296617bca99c4bce94aebf76654265ebfe3781b659b80645309",
+    "revision": "ba1812b3a9b5ca3993bee412d670b7205b809a39",
+    "fireInkPerMinute": 155.83993337966336,
+    "relationCases": [
+      {
+        "mode": "none",
+        "parents": 0,
+        "ink": 20,
+        "multiplier": "15.319448154855104"
+      },
+      {
+        "mode": "none",
+        "parents": 1,
+        "ink": 40,
+        "multiplier": "15.319448340687538"
+      },
+      {
+        "mode": "none",
+        "parents": 3,
+        "ink": 80,
+        "multiplier": "15.319448341358749"
+      },
+      {
+        "mode": "none",
+        "parents": 10,
+        "ink": 220,
+        "multiplier": "15.319448341358749"
+      },
+      {
+        "mode": "similar",
+        "parents": 0,
+        "ink": 20,
+        "multiplier": "15.319448154855104"
+      },
+      {
+        "mode": "similar",
+        "parents": 1,
+        "ink": 40,
+        "multiplier": "38.75224392120974"
+      },
+      {
+        "mode": "similar",
+        "parents": 3,
+        "ink": 80,
+        "multiplier": "247.9729562436743"
+      },
+      {
+        "mode": "similar",
+        "parents": 10,
+        "ink": 220,
+        "multiplier": "170171.75242960066"
+      },
+      {
+        "mode": "opposite",
+        "parents": 0,
+        "ink": 20,
+        "multiplier": "15.319448154855104"
+      },
+      {
+        "mode": "opposite",
+        "parents": 1,
+        "ink": 40,
+        "multiplier": "38.73887818772201"
+      },
+      {
+        "mode": "opposite",
+        "parents": 3,
+        "ink": 80,
+        "multiplier": "247.71646777650645"
+      },
+      {
+        "mode": "opposite",
+        "parents": 10,
+        "ink": 220,
+        "multiplier": "169586.25253381938"
+      }
+    ]
+  },
+  "reset": {
+    "ordinaryResearchCount": 0,
+    "manaRate": "1.2277381524173911e17",
+    "source": "d22",
+    "sourceStream": {
+      "fire": "7.953160384539128e16",
+      "earth": "0",
+      "water": "2.16211056981739e16",
+      "wind": "0",
+      "steam": "0",
+      "magma": "0",
+      "thunder": "0",
+      "dust": "0",
+      "aether": "0"
+    },
+    "rawGift": "1",
+    "hypotheticalFedRawPerMinute": 0.010418563078600153
+  },
+  "limitations": "Document costs count unique editable originals, not every nested or blueprint instance. Paint previews use restored ordinary investment levels, no ink research bonuses, and no purchases or time advancement. Concentrated cases are finite existing-path candidates, not a global optimum; spread cases are one legal partial coat per path. Raw-stream speeds are separate formula capacities, not simultaneously attainable end-to-end ink throughput. No ordinary replay or player-save edits."
+}
