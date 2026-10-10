@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>直到法阵变成一块大饼 · 镜头工程</title>
+  <link rel="stylesheet" href="film.css">
+</head>
+<body class="recording">
+  <main id="composition" data-composition-id="community-film" data-start="0" data-duration="75" data-width="1920" data-height="1080">
+    <canvas id="film" class="clip" width="1920" height="1080" data-start="0" data-duration="75" data-track-index="0" aria-label="法阵工学玩家投稿集锦"></canvas>
+  </main>
+  <audio id="score" class="clip" src="generated/master.wav" preload="auto" data-start="0" data-duration="75" data-track-index="1"></audio>
+  <nav id="controls" aria-label="预览控制">
+    <button id="play" type="button">播放</button>
+    <input id="scrub" type="range" min="0" max="74.9666667" step="0.0333333333" value="0" aria-label="预览时间">
+    <output id="clock">0:00 / 1:15</output>
+    <label>音量 <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="试听音量"></label>
+  </nav>
+  <script src="timeline.js"></script>
+  <script src="generated/artworks.js"></script>
+  <script src="generated/gsap.min.js"></script>
+  <script>window.__timelines = window.__timelines || {};</script>
+  <script src="film.js"></script>
+</body>
+</html>

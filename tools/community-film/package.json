@@ -1,0 +1,15 @@
+{
+  "name": "sigilwright-community-film",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prepare": "node prepare.mjs",
+    "audio": "node audio.mjs",
+    "preview": "node render.mjs --serve",
+    "stills": "node render.mjs --stills",
+    "render": "node render.mjs --render",
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}
