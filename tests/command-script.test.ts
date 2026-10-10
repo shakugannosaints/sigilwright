@@ -79,4 +79,84 @@ describe('console scripts', () => {
       expect(commandAt(prefix, prefix.length).text).toBe('')
     }
   })
+
+  it('draws an inclusive loop with numeric expressions and undoes the entire loop once', async () => {
+    const state = consoleState()
+    const result = await runCommands('circle r=0.9; for i=0..5 { circle r=0.1+i*0.05; move dx=i/10 }', state.getEnv, state.apply)
+    expect(result.completed).toBe(2)
+    expect(state.getEnv().doc.shapes).toHaveLength(7)
+    expect(state.getEnv().doc.shapes.slice(1).map(s => s.p.cx)).toEqual([0, .1, .2, .3, .4, .5])
+    expect(state.getEnv().doc.shapes[6].p.r).toBeCloseTo(.35)
+    await runCommands('undo', state.getEnv, state.apply)
+    expect(state.getEnv().doc.shapes).toHaveLength(1)
+    await runCommands('redo', state.getEnv, state.apply)
+    expect(state.getEnv().doc.shapes).toHaveLength(7)
+  })
+
+  it('supports descending and negative ranges without replacing function names', async () => {
+    const state = consoleState()
+    await runCommands('for n=1..-1 { circle x=n y=sin(n*90) r=1e-2 }', state.getEnv, state.apply)
+    expect(state.getEnv().doc.shapes.map(s => s.p.cx)).toEqual([1, 0, -1])
+    expect(state.getEnv().doc.shapes.map(s => s.p.cy)).toEqual([1, 0, -1])
+    expect(state.getEnv().doc.shapes[0].p.r).toBe(.01)
+  })
+
+  it('rejects nesting, malformed ranges, reserved variables and oversized loops before applying anything', async () => {
+    for (const source of ['for i=0..100 { circle }', 'for i=0..5 { for j=0..1 { circle } }', 'for i=0..1 { circle', 'for i=0.5..1 { circle }', 'for pi=0..1 { circle }']) {
+      const state = consoleState(), result = await runCommands(`circle; ${source}`, state.getEnv, state.apply)
+      expect(result.completed).toBe(0)
+      expect(result.last?.ok).toBe(false)
+      expect(state.getEnv().doc.shapes).toHaveLength(0)
+    }
+  })
+
+  it('keeps unlock gates and rolls back a loop failing after earlier iterations', async () => {
+    const state = consoleState(), source = 'for i=0..2 { circle r=1/(1-i) }'
+    const fail = await runCommands(source, state.getEnv, state.apply)
+    expect(fail.last?.ok).toBe(false)
+    expect(fail.last?.message?.params?.i).toBeDefined()
+    expect(state.getEnv().doc.shapes).toHaveLength(0)
+    expect(fail.remaining).toBe(source)
+    const locked = await runCommands('for i=0..2 { circle }', () => ({ ...state.getEnv(), unlocked: () => false }), state.apply)
+    expect(locked.last?.ok).toBe(false)
+    expect(state.getEnv().doc.shapes).toHaveLength(0)
+  })
+
+  it('prevents action and test-code side effects inside a loop', async () => {
+    for (const command of ['save', 'undo', 'clear', 'whosyourdaddy']) {
+      const state = consoleState(), cheat = vi.fn(() => true)
+      const result = await runCommands(`for i=0..2 { circle; ${command} }`, () => ({ ...state.getEnv(), runTestCode: cheat }), state.apply)
+      expect(result.last?.ok).toBe(false)
+      expect(state.getEnv().doc.shapes).toHaveLength(0)
+      expect(cheat).not.toHaveBeenCalled()
+    }
+  })
+
+  it('allows cancellation at a yield without applying the partially drawn loop', async () => {
+    const state = consoleState()
+    let cancelled = false
+    const result = await runCommands('circle; for i=0..99 { tri }; square', state.getEnv, state.apply,
+      async () => { cancelled = true }, { cancelled: () => cancelled })
+    expect(result.completed).toBe(1)
+    expect(result.last?.message?.key).toBe('cmd.msg.cancelled')
+    expect(state.getEnv().doc.shapes.map(s => s.prim)).toEqual(['circle'])
+    expect(result.remaining).toContain('for i=0..99')
+  })
+
+  it('does not overwrite edits made while a loop yields', async () => {
+    const state = consoleState()
+    const result = await runCommands('for i=0..20 { circle }', state.getEnv, state.apply,
+      async () => { await runCommands('tri', state.getEnv, state.apply) })
+    expect(result.last?.message?.key).toBe('cmd.msg.loopChanged')
+    expect(state.getEnv().doc.shapes.map(s => s.prim)).toEqual(['tri'])
+  })
+
+  it('limits expanded command counts and shapes created by compound primitives', async () => {
+    const state = consoleState()
+    const commands = await runCommands(`for i=0..99 { ${Array(11).fill('circle').join(';')} }`, state.getEnv, state.apply)
+    expect(commands.last?.message?.key).toBe('cmd.msg.loopLimit')
+    const shapes = await runCommands('for i=0..99 { circle;tri;square;hex;circle;tri }', state.getEnv, state.apply)
+    expect(shapes.last?.message?.key).toBe('cmd.msg.loopLimit')
+    expect(state.getEnv().doc.shapes).toHaveLength(0)
+  })
 })

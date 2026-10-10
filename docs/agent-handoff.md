@@ -1,5 +1,7 @@
 # 技术交接
 
+- 控制台 `for i=0..5 { circle r=0.1+i*0.05 }` 为单层、含两端整数循环，支持递减；`commands/script.ts` 在执行前解析结构并检查每循环 100 次／1000 命令预算。循环变量仅在数值参数中替换，保留安全表达式求值和既有解锁门禁。循环使用本地文档执行，成功后一次 `apply`／撤销；错误、取消、新增超过 512 图元或期间编辑器文档变化时整循环丢弃，保留输入。循环内仅允许绘图命令，不执行 save/undo/redo/clear/fit 或测试代码；普通批量语句仍按原来的逐句提交。执行每 16 命令让出事件循环；回归在 `tests/command-script.test.ts`。
+
 - 手绘探索奖励与正式研究分开：`SigilAnalysis.observations` 只使用当前有效几何和已生效阵核，不让未来阵律参与结算。`research-discovery.ts` 将证据关联到实际解锁该阵律的一次性研究；`Game.notice` 记录 `researchDiscoveries`、将未掌握阵律标为 `aware` 并发发现通知。首次正式研究的全部费用统一乘 0.5，不叠加、不下取整成免费；阶段、里程碑、前置研究与工具权限仍由原判据决定。已购买记录（含 `researchHistory`）排除重复优惠，深化与多级研究不适用。删除阵图、普通重置和 ℵ₀ 重入保留发现，旧档缺字段时为空；旧档已掌握阵律但尚未购买研究，可重新打开构图领取发现。已付费研究集合进入几何缓存键，避免旧观察在购买后残留。工坊、阵律典与通知使用同一发现状态；图谱拾遗的原生工具资格保持独立。回归见 `tests/research-discovery*.test.*`。
 
 - 当前玩家术语、符号与中英文格式遵循 [术语规范](terminology.md)。阵图库、作品图录、阵位图与阵位分别对应保存集合、作品收录、位置界面和运行名额；界环晋阶与升阶重置须区分。名词浮窗明确指定 `nameKey`、`bodyKey`，禁止按中文原文反查名称键；阶段工程仍经 `localizeText` 匹配字典，改原文时须同步字典。动态名称列表使用 `listSeparator()`，复合分句使用 `clauseSeparator()`；品质数值共用 `fmtQuality()`，负载／承载共用 `fmtLoad()`，占比共用 `fmtPct()`。术语审校回归见 `tests/terminology.test.ts`、`tests/localization.test.ts`、`tests/glossary.test.tsx`。

@@ -457,6 +457,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
   const [caret, setCaret] = useState(0)
   const [running, setRunning] = useState(false)
   const busy = useRef(false)
+  const cancelled = useRef(false)
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -476,7 +477,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
   const run = async () => {
     const src = text.trim()
     if (!src || busy.current) return
-    busy.current = true; setRunning(true)
+    busy.current = true; cancelled.current = false; setRunning(true)
     let changed = false
     try {
       const result = await runCommands(src, () => {
@@ -498,7 +499,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
         if (r.doc) { current.commit(r.doc, r.select ?? current.selection); changed = true }
         else if (r.select) current.select(r.select)
         if (r.action) onAction(r.action)
-      }, () => new Promise(resolve => window.setTimeout(resolve, 0)))
+      }, () => new Promise(resolve => window.setTimeout(resolve, 0)), { cancelled: () => cancelled.current })
       if (changed) sfx('place', { tone: 5 })
       const ok = result.completed === result.total
       const detail = result.last?.message ? t(result.last.message.key, result.last.message.params) : t('cmd.msg.failed')
@@ -539,6 +540,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
           else if (e.key === 'ArrowDown' && (singleLine || e.ctrlKey)) { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); const value = n >= 0 ? hist[n] : ''; setText(value); setCaret(value.length) }
         }} />
       <button className="btn sm" disabled={running || !text.trim()} onClick={() => void run()}>{t('studio.cmd.run')}</button>
+      {running && <button className="btn sm" onClick={() => { cancelled.current = true }}>{t('studio.cmd.cancel')}</button>}
       {msg && <span title={msg.text} className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span>}
       <Tip content={<TipBody title={t('studio.cmd.title')} body={t('studio.cmd.help')} />}><span className="help">?</span></Tip>
     </div>
