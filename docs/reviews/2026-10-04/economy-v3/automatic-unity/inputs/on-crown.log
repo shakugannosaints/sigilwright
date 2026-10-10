@@ -1,6 +1,0 @@
-automatic-on-crown chapter 5 72.575h wall=167.0s
-automatic-on-crown 72.6h w5 mana/s=7.069346006435849e192 law={"u.law.aether":32,"u.law.force":32,"u.law.crown":32,"u.crown.force":53,"u.crown.dust":52,"u.crown.yield":44} album=0 wall=167.1s
-automatic-on-crown 73.6h w5 mana/s=2.0431116664170004e302 law={"u.law.aether":41,"u.law.force":41,"u.law.crown":41,"u.crown.force":63,"u.crown.dust":62,"u.crown.yield":53} album=0 wall=281.0s
-automatic-on-crown 74.6h w5 mana/s=0 law={"u.law.aether":42,"u.law.force":42,"u.law.crown":42,"u.crown.force":63,"u.crown.dust":63,"u.crown.yield":54} album=0 wall=334.1s
-automatic-on-crown 75.6h w5 mana/s=2.121844615692877e303 law={"u.law.aether":42,"u.law.force":42,"u.law.crown":42,"u.crown.force":63,"u.crown.dust":63,"u.crown.yield":54} album=0 wall=411.0s
-DONE automatic-on-crown ending=false hours=76.567 chapters=3.99 wall=469.7s
