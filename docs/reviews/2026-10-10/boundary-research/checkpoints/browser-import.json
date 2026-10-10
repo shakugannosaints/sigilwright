@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "file": "docs/reviews/2026-10-10/boundary-research/checkpoints/funding-8.22min-mature-zero-wallet.txt",
+      "nativeFileImport": true,
+      "state": {
+        "boundaryResearchPurchased": [],
+        "ending": 1,
+        "inkWorld": false,
+        "allFamiliarsDisabled": true,
+        "designs": 64,
+        "nodes": 28,
+        "rates": {
+          "mana": "4.390974508344954e293",
+          "aether": "6.528589745963863e91",
+          "insight": "2.265102602827158e296",
+          "fire": "2.2094360514424807e268",
+          "earth": "4.383518953736192e265",
+          "water": "4.926938759421984e265",
+          "wind": "5.74174239172831e264",
+          "steam": "1.5642077637025902e266",
+          "magma": "1.4011818219968792e266",
+          "thunder": "2.58378407627791e265",
+          "dust": "2.58378407627791e265"
+        }
+      }
+    },
+    {
+      "file": "docs/reviews/2026-10-10/boundary-research/checkpoints/funding-25.07min-earned-retained-wallet.txt",
+      "nativeFileImport": true,
+      "state": {
+        "boundaryResearchPurchased": [],
+        "ending": 1,
+        "inkWorld": false,
+        "allFamiliarsDisabled": true,
+        "designs": 64,
+        "nodes": 28,
+        "rates": {
+          "mana": "1.4717372500812023e292",
+          "aether": "6.528589745963863e91",
+          "insight": "4.247193541306046e294",
+          "fire": "1.5371034047913312e267",
+          "earth": "3.646643747093146e264",
+          "water": "4.098713980475311e264",
+          "wind": "4.776548068160989e263",
+          "steam": "1.3012624151650667e265",
+          "magma": "1.1656413451504395e265",
+          "thunder": "2.149446630672587e264",
+          "dust": "2.149446630672587e264"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

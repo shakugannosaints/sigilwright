@@ -5,12 +5,14 @@ import { createServer } from 'vite'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
 const output = resolve(process.argv[2] ?? 'docs/reviews/2026-10-10/boundary-research/results.json')
 const referencePath = 'docs/reviews/2026-10-10/graduation-unity/results.json'
 const reference = JSON.parse(readFileSync(referencePath, 'utf8')), mature = reference.rows.at(-1)
+const checkpointDir = resolve(process.argv[3] ?? resolve(dirname(output), 'checkpoints'))
+const checkpoints = []
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const amounts = values => Object.fromEntries(Object.entries(values).map(([id, n]) => [id, n.toString()]))
 const server = await createServer({ configFile: false, cacheDir: 'F:/temp/codex/sigilwright-boundary-research/vite',
@@ -21,7 +23,7 @@ try {
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { executeTestCode } = await server.ssrLoadModule('/src/content/testing/cheats.ts')
   const { BOUNDARY_STUDIES } = await server.ssrLoadModule('/src/content/economy/boundary-research.ts')
-  const { cloneSaveState, deserialize, serialize } = await server.ssrLoadModule('/src/core/save/save.ts')
+  const { cloneSaveState, deserialize, serialize, exportSave, importSave } = await server.ssrLoadModule('/src/core/save/save.ts')
   const g = new Game(), Decimal = g.state.res.mana.constructor
   const maximum = values => values.reduce((a, n) => a.max(n), new Decimal(0))
   const removeBoundary = game => {
@@ -131,16 +133,44 @@ try {
     return { name, startWallet: beforeWallet, seconds: game.state.life.playTime - start,
       allPaid: true, exactDeductions: true, serializedPurchaseRightsPreserved: true, steps }
   }
-  const paymentProbes = [paymentProbe(g, 'recorded-investments-zero-wallet'),
-    paymentProbe(earnedCheckpoint, 'five-earned-pre-boundary-cycles-retained-wallet')]
+  const exportCheckpoint = (game, name, filename) => {
+    for (const familiar of R.familiars.all()) game.setFamiliarEnabled(familiar.id, false)
+    assert.ok(BOUNDARY_STUDIES.every(id => !game.hasResearch(id)))
+    assert.equal(game.state.inkWorld, undefined)
+    const before = amounts(game.produce), wallet = amounts(game.state.res)
+    game.state.lastSeen = Date.now()
+    mkdirSync(checkpointDir, { recursive: true })
+    const path = resolve(checkpointDir, filename)
+    writeFileSync(path, exportSave(game.state) + '\n')
+    // Replay the distributed SW1 file itself, including native deserialization
+    // and migration, rather than only checking the in-memory checkpoint.
+    const imported = new Game(importSave(readFileSync(path, 'utf8')))
+    assert.deepEqual(imported.state.upgrades, game.state.upgrades)
+    assert.equal(JSON.stringify(imported.state.blueprint), JSON.stringify(game.state.blueprint))
+    assert.equal(JSON.stringify(imported.state.designs), JSON.stringify(game.state.designs))
+    for (const [currency, value] of Object.entries(wallet)) assert.ok(imported.state.res[currency].eq(value))
+    for (const [currency, value] of Object.entries(before))
+      assert.ok(imported.produce[currency].div(value).sub(1).abs().lt(1e-9), `Imported rate changed: ${name}/${currency}`)
+    assert.ok(R.familiars.all().every(familiar => !imported.state.familiars[familiar.id]))
+    assert.ok(BOUNDARY_STUDIES.every(id => !imported.hasResearch(id)))
+    checkpoints.push({ name, file: relative(process.cwd(), path).replaceAll('\\', '/'), sha256: hash(path),
+      format: 'SW1', beforeRates: before, wallet, upgrades: imported.state.upgrades,
+      allFamiliarsDisabled: true, boundaryResearchPurchased: false, importPreservesWalletAndProduction: true })
+    return imported
+  }
+  const importedReference = exportCheckpoint(g, 'recorded-investments-zero-wallet', 'funding-8.22min-mature-zero-wallet.txt')
+  const importedEarned = exportCheckpoint(earnedCheckpoint, 'five-earned-pre-boundary-cycles-retained-wallet', 'funding-25.07min-earned-retained-wallet.txt')
+  const paymentProbes = [paymentProbe(importedReference, 'recorded-investments-zero-wallet'),
+    paymentProbe(importedEarned, 'five-earned-pre-boundary-cycles-retained-wallet')]
+  for (const [i, checkpoint] of checkpoints.entries()) checkpoint.paymentSeconds = paymentProbes[i].seconds
   // The final paid research still requires an actual saved recursive drawing.
   const local = { shapes: [{ id: 's1', prim: 'tri', p: { cx: 0, cy: 0, R: .6, rot: 0 } }], nextSeq: 2 }
-  const id = earnedCheckpoint.createDesign('界锚数值验证', local)
-  assert.equal(earnedCheckpoint.saveDesign(id, { shapes: [...local.shapes,
+  const id = importedEarned.createDesign('界锚数值验证', local)
+  assert.equal(importedEarned.saveDesign(id, { shapes: [...local.shapes,
     { id: 's2', prim: 'sub', p: { did: Number(id.slice(1)), cx: 0, cy: 0, r: .25, rot: 0 } }], nextSeq: 3 }), true)
-  assert.ok(earnedCheckpoint.state.inkWorld)
-  assert.equal(earnedCheckpoint.state.research.length, 0)
-  assert.ok(earnedCheckpoint.state.res['ink.raw'].eq(1))
+  assert.ok(importedEarned.state.inkWorld)
+  assert.equal(importedEarned.state.research.length, 0)
+  assert.ok(importedEarned.state.res['ink.raw'].eq(1))
   const result = { revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     sources: Object.fromEntries(['src/content/economy/balance.ts', 'src/content/economy/boundary-research.ts',
       'src/core/economy/game.ts'].map(path => [path, hash(path)])),
@@ -148,7 +178,7 @@ try {
       rates: amounts(referenceRates), beforeBoundaryRates },
     quotes: rows,
     withoutBoundary: { rounds: preBoundaryRounds, quotes: earnedQuotes },
-    paymentProbes, checks: { realSavedDrawingEnteredN0: true, economyResearchReset: true, starterRawInk: 1 },
+    checkpoints, paymentProbes, checks: { realSavedDrawingEnteredN0: true, economyResearchReset: true, starterRawInk: 1 },
     limitations: 'The reference restores recorded investment levels and lifetime seals; it is not earned here. The second branch uses one cheat only for initial ordinary research/drawings, removes every boundary study before time advancement, and earns five cycles with real production/unity/investment purchases. All ordinary research, drawings, layouts, and unlocked stars are preset. Quote ETAs start each currency at zero and include predecessor effects. Payment probes pause familiars/investment purchases/resets after their checkpoint; only the first probe clears its wallet. No player saves, maximum-income claim, or human timing measurement.' }
   mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, JSON.stringify(result, null, 2) + '\n')
   console.log(JSON.stringify({ output, beforeBoundaryRates, rows: rows.map(r => ({ id: r.id, cost: r.cost,
