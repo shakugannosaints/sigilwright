@@ -1,7 +1,7 @@
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { noteMenuOpened } from '../kit/touch'
 import { isMobile, useDevice } from '../kit/device'
-import { MobileSheet, openSheet } from '../kit/MobileSheet'
+import { MobileSheet } from '../kit/MobileSheet'
 import { openContextMenu, type MenuEntry } from '../kit/ContextMenu'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
@@ -21,7 +21,6 @@ import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 import { guideFact, clearGuideFact } from '../guide/facts'
 import { summariesFor } from './librarySummaries'
-import { panelPreference } from '../kit/panelLayout'
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 const GRID: [number, number] = [28, 28]
@@ -406,11 +405,6 @@ function Canvas() {
         </div>
       )}
       <LibraryDock onPlace={id => place(id)} />
-      {game.state.inkWorld && !game.state.flags['ink.entryPending'] && game.rate('mana').eq(0) &&
-        <div className="ink-restart panel"><p>{t('ink.restart.body')}</p><button className="btn sm" onClick={() => {
-          if (mobile) openSheet('bp', 'library')
-          else { const ui = useUI.getState(), pref = panelPreference(ui.settings.panels, 'blueprint.left'); ui.setSettings({ panels: { ...ui.settings.panels, 'blueprint.left': { ...pref, collapsed: false } } }) }
-        }}>{t('ink.restart.library')}</button></div>}
     </div>
   )
 }

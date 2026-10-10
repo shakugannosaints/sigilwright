@@ -18,7 +18,4 @@
 .ink-transition[data-phase="array"] .ink-transition-caption { opacity:.85 }
 .ink-transition[data-phase="return"] .ink-frozen,.ink-transition[data-phase="array"] .ink-frozen,.ink-transition[data-phase="color"] .ink-frozen { visibility:hidden }
 .ink-transition[data-reduced="true"] .ink-transition-caption { display:none }
-.ink-restart { position:absolute; left:50%; transform:translateX(-50%); top:12px; z-index:4; max-width:min(430px,calc(100% - 48px)); padding:12px 16px; font-size:.78rem; line-height:1.65; border-color:var(--gold-dim); box-shadow:0 5px 24px #0008 }
-.ink-restart p { margin:0 0 8px }
-.ink-restart .btn { font-size:inherit }
-@media(max-width:600px) { .ink-restart { top:6px; width:calc(100% - 38px) } .ink-transition-caption { top:73% } }
+@media(max-width:600px) { .ink-transition-caption { top:73% } }

@@ -3404,8 +3404,6 @@
  "ink.entry.retained": "经济与研究已重置，探索记录、绘图工具和阵图库保留。你获得了 1 点原墨；阵律典中的「无穷」研究已开放。",
  "ink.transition.skip": "跳过演出",
  "ink.transition.caption": "无尽回环",
- "ink.restart.body": "你的作品仍在阵图库中。放回一座普通生成阵，将输出连接凝华器，即可重新积累魔力与灵感，研究新的墨律。",
- "ink.restart.library": "打开阵图库",
  "node.ink-source": "ℵ₀ 容器",
  "node.ink-source.desc": "仅限一个的原墨装置。外观来自突破时的递归阵图，阵图承载效率不参与产出速度结算。",
  "node.ink-dyer": "染墨器",

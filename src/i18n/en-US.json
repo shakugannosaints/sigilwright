@@ -3404,8 +3404,6 @@
  "ink.entry.retained": "Your economy and research have reset. Discoveries, drawing tools, and saved designs remain. You received 1 raw ink; the Infinity research page is now open in the Codex.",
  "ink.transition.skip": "Skip sequence",
  "ink.transition.caption": "Endless recurrence",
- "ink.restart.body": "Your designs remain in the library. Place an ordinary generator and connect its output to the condenser to earn mana and insight again, and study the new ink laws.",
- "ink.restart.library": "Open design library",
  "node.ink-source": "ℵ₀ container",
  "node.ink-source.desc": "One unique raw-ink device. Its appearance comes from your recursive drawing; internal geometry does not determine production.",
  "node.ink-dyer": "Ink dyer",
