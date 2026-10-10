@@ -15,6 +15,8 @@ import { settleEconomy } from '../src/core/sigil/economy'
 import { queueInk } from '../src/core/ink/production'
 import { serialize, deserialize } from '../src/core/save/save'
 import { coat, processingExamples, route } from './fixtures/processingExamples'
+import { processingShowcase } from './fixtures/processingShowcase'
+import { processingRoutes } from './fixtures/processingRoutes'
 
 defineNodeType({ id: 'test-processing-feed', nameKey: 'node.sigil', descKey: 'node.sigil.desc', icon: 'sigil', usesSlot: false, unlock: null,
   ports: () => [{ id: 'out', dir: 'out' }], solve: (node, _input, env) => ({
@@ -43,6 +45,54 @@ const ctx = defaultContext({ capacity: 128, precision: .00001, symCap: 20, junct
   ink: { coverage: .1, power: 1, similar: true, opposite: true, geometry: true } })
 const inspect = (doc: SigilDoc) => regionGeometry(analyze(doc, ctx, { namedFilter: () => false }).features)
 describe('common region geometry, pigment and actual processing', () => {
+  it('opens distinct processing operations through research and preserves amplifier rewards', () => {
+    const g=setup(), doc=processingRoutes()['route-flower-center'].doc
+    const first=analyzeProcessing(doc,'fire',g.ctx())
+    expect(first.stage).toBe(1); expect(first.roles.harmony).toBe(0); expect(first.roles.coordination).toBe(0)
+    g.state.research.push('r.ink.domains'); g.invalidate()
+    const second=analyzeProcessing(doc,'fire',g.ctx())
+    expect(second.roles.harmony).toBeGreaterThan(0); expect(second.roles.coordination).toBe(0)
+    g.state.research.push('r.ink.coordination'); g.invalidate()
+    const third=analyzeProcessing(doc,'fire',g.ctx())
+    expect(third.yield).toBeGreaterThan(second.yield); expect(third.roles.coordination).toBeGreaterThan(0)
+    const amp=processingExamples().parallel
+    expect(analyze(amp,{...ctx,ink:{...ctx.ink!,processingStage:1}}).m).toBe(analyze(amp,{...ctx,ink:{...ctx.ink!,processingStage:3}}).m)
+    const restored=new Game(deserialize(serialize(g.state)))
+    expect(analyzeProcessing(doc,'fire',restored.ctx()).yield).toBeCloseTo(third.yield,10)
+  })
+  it('rewards proportions and cooperating bounded faces instead of repeated overlapping area', () => {
+    const docs=processingRoutes(), full=(key:string)=>analyzeProcessing(docs[key].doc,docs[key].recipe,ctx)
+    expect(full('route-ring-balanced').yield).toBeGreaterThan(full('route-ring-thin').yield)
+    expect(full('route-flower-center').yield).toBeGreaterThan(full('show-collapse').yield)
+    expect(full('route-star').yield).toBeGreaterThan(full('route-star-start').yield)
+    expect(full('route-star').relations.some(r=>r.kind==='rotation')).toBe(true)
+    const shows=processingShowcase(), regular=analyzeProcessing(shows['show-flower'].doc,'fire',ctx), skew=analyzeProcessing(shows['show-flower-skew'].doc,'fire',ctx)
+    expect(skew.yield).toBeGreaterThan(regular.yield*.65)
+    expect(skew.roles.harmony).toBeGreaterThan(0)
+    const noColor=analyzeProcessing(processingShowcase(0)['show-flower'].doc,'fire',ctx)
+    expect(regular.yield).toBeGreaterThan(noColor.yield)
+  })
+  it('retains each drawing material bill when different devices share scarce raw ink', () => {
+    const g=setup(); g.state.research.push('r.ink.domains','r.ink.coordination'); g.invalidate()
+    const a=device(g), b=device(g), docs=processingRoutes()
+    g.setInkProcessingDesign(a,g.createDesign('双环',docs['route-ring-balanced'].doc))
+    g.setInkProcessingDesign(b,g.createDesign('星印',docs['route-star'].doc))
+    g.state.res['ink.raw']=new Decimal(.03)
+    const p=g.productionFor(60), sa=p.devices.get(a)!, sb=p.devices.get(b)!
+    close(sa.rate.div(sa.processingYield!).add(sb.rate.div(sb.processingYield!)).mul(60),new Decimal(.03))
+    const output=g.state.res['ink.fire'], copy=new Game(deserialize(serialize(g.state)))
+    g.simulate(60); copy.state.blueprint.nodes.reverse(); copy.invalidate(); copy.simulate(60)
+    close(g.state.res['ink.fire'].sub(output),sa.rate.add(sb.rate).mul(60))
+    close(g.state.res['ink.fire'],copy.state.res['ink.fire']); expect(g.state.res['ink.raw'].eq(0)).toBe(true)
+  })
+  it('caps finite orders before distributing materials to another active device', () => {
+    const g=setup(), finite=device(g), auto=device(g)
+    queueInk(g,finite,.001); g.state.res['ink.raw']=new Decimal(.1)
+    const p=g.productionFor(60)
+    close(p.devices.get(finite)!.rate.div(p.devices.get(auto)!.rate),new Decimal(.001/60).div(p.devices.get(auto)!.capacity))
+    close(p.devices.get(auto)!.rate.add(p.devices.get(finite)!.rate).mul(60),new Decimal(.1))
+    g.simulate(60); expect(g.state.blueprint.nodes.find(n=>n.id===finite)!.cfg!.queued).toBe(0)
+  })
   it('uses exact bounded area and distinguishes full outlines from partitioned faces', () => {
     const docs = processingExamples(), ring = analyzeProcessing(docs.winding, 'fire', ctx), cut = analyzeProcessing(docs.shortcut, 'fire', ctx)
     expect(ring.area).toBeCloseTo(Math.PI * .88 ** 2, 10)
@@ -228,7 +278,8 @@ describe('common region geometry, pigment and actual processing', () => {
     const depleted = setup(), d = device(depleted), raw = new Decimal(.05)
     depleted.setInkProcessingDesign(d, depleted.createDesign('加工阵', processingExamples().parallel)); depleted.state.res['ink.raw'] = raw
     const output = depleted.state.res['ink.fire']; depleted.simulate(60)
-    close(depleted.state.res['ink.fire'].sub(output), raw); expect(depleted.state.res['ink.raw'].eq(0)).toBe(true)
+    const materialYield = analyzeProcessing(processingExamples().parallel, 'fire', depleted.ctx()).yield
+    close(depleted.state.res['ink.fire'].sub(output), raw.mul(materialYield)); expect(depleted.state.res['ink.raw'].eq(0)).toBe(true)
     expect(depleted.state.res.fire.gt('5e274')).toBe(true)
   })
 })

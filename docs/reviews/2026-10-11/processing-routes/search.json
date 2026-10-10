@@ -1,0 +1,1751 @@
+{
+  "context": {
+    "coverage": 0.1,
+    "power": 1,
+    "similar": true,
+    "opposite": true,
+    "geometry": true,
+    "processingStage": 3
+  },
+  "limitation": "Bounded parameter search; fixed 220 pigment and capacity 355. Not global optimality or a full playthrough.",
+  "results": [
+    {
+      "family": "rings",
+      "params": {
+        "inner": 0.4
+      },
+      "recipe": "fire",
+      "speed": 2.7522931956392607,
+      "yield": 1.4868515525397696,
+      "roles": {
+        "stability": 0.24708639316217756,
+        "harmony": 0.11721429183813445,
+        "coordination": 0
+      },
+      "load": 2,
+      "shapeCount": 2
+    },
+    {
+      "family": "rings",
+      "params": {
+        "inner": 0.55
+      },
+      "recipe": "fire",
+      "speed": 4.0499047487354485,
+      "yield": 2.3684871269431165,
+      "roles": {
+        "stability": 0.7157662968851963,
+        "harmony": 0.4217837935898695,
+        "coordination": 0
+      },
+      "load": 2,
+      "shapeCount": 2
+    },
+    {
+      "family": "rings",
+      "params": {
+        "inner": 0.64
+      },
+      "recipe": "fire",
+      "speed": 5.131916516564529,
+      "yield": 3.0281883270101932,
+      "roles": {
+        "stability": 1.0831576072724989,
+        "harmony": 0.7023319615912208,
+        "coordination": 0
+      },
+      "load": 2,
+      "shapeCount": 2
+    },
+    {
+      "family": "rings",
+      "params": {
+        "inner": 0.68
+      },
+      "recipe": "fire",
+      "speed": 5.578618934212399,
+      "yield": 3.2937490052579634,
+      "roles": {
+        "stability": 1.2283705063780668,
+        "harmony": 0.8263789256740824,
+        "coordination": 0
+      },
+      "load": 2,
+      "shapeCount": 2
+    },
+    {
+      "family": "rings",
+      "params": {
+        "inner": 0.75
+      },
+      "recipe": "fire",
+      "speed": 4.734929619948231,
+      "yield": 2.8139397554203716,
+      "roles": {
+        "stability": 0.9123375263582144,
+        "harmony": 0.6502959877252578,
+        "coordination": 0
+      },
+      "load": 2,
+      "shapeCount": 2
+    },
+    {
+      "family": "rings",
+      "params": {
+        "inner": 0.85
+      },
+      "recipe": "fire",
+      "speed": 3.159370045497628,
+      "yield": 1.790526628623906,
+      "roles": {
+        "stability": 0.35937253176739603,
+        "harmony": 0.2749244131873503,
+        "coordination": 0
+      },
+      "load": 2,
+      "shapeCount": 2
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.36,
+        "radius": 0.252
+      },
+      "recipe": "fire",
+      "speed": 2.62420425859384,
+      "yield": 1.6606479213718048,
+      "roles": {
+        "stability": 0.04304774069567302,
+        "harmony": 0.1546201882354751,
+        "coordination": 0.09323149307330658
+      },
+      "load": 4,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.36,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 3.3573985736982053,
+      "yield": 2.274372282102945,
+      "roles": {
+        "stability": 0.1414771990459652,
+        "harmony": 0.29742401574102245,
+        "coordination": 0.1711911239415459
+      },
+      "load": 4.1,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.44,
+        "radius": 0.308
+      },
+      "recipe": "fire",
+      "speed": 3.040291939441798,
+      "yield": 2.0128024137583007,
+      "roles": {
+        "stability": 0.06883567021547084,
+        "harmony": 0.2454093234429969,
+        "coordination": 0.14108676471752093
+      },
+      "load": 4,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.44,
+        "radius": 0.44
+      },
+      "recipe": "fire",
+      "speed": 4.155023394777054,
+      "yield": 2.962878944469315,
+      "roles": {
+        "stability": 0.2084931785216716,
+        "harmony": 0.45913689075746034,
+        "coordination": 0.2612143908964574
+      },
+      "load": 4.1,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.52,
+        "radius": 0.364
+      },
+      "recipe": "fire",
+      "speed": 3.572536258372252,
+      "yield": 2.464275752255423,
+      "roles": {
+        "stability": 0.09729637958042049,
+        "harmony": 0.36561047593709567,
+        "coordination": 0.1992428536224297
+      },
+      "load": 4,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.52,
+        "radius": 0.43899999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.506789791370549,
+      "yield": 3.2064676102676124,
+      "roles": {
+        "stability": 0.17846327186915226,
+        "harmony": 0.5230437203786211,
+        "coordination": 0.3019744709269345
+      },
+      "load": 4,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 3.4728620666556678,
+      "yield": 2.3835365110251727,
+      "roles": {
+        "stability": 0.07537540756607752,
+        "harmony": 0.3536276510791188,
+        "coordination": 0.19010552672405143
+      },
+      "load": 4,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 3,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 3.4728620666556678,
+      "yield": 2.3835365110251727,
+      "roles": {
+        "stability": 0.07537540756607752,
+        "harmony": 0.3536276510791188,
+        "coordination": 0.19010552672405143
+      },
+      "load": 4,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.36,
+        "radius": 0.252
+      },
+      "recipe": "fire",
+      "speed": 2.9832327612326677,
+      "yield": 1.974368048124851,
+      "roles": {
+        "stability": 0.05343348446292166,
+        "harmony": 0.22475622226211442,
+        "coordination": 0.14588180919073707
+      },
+      "load": 5,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.36,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 3.3194687159849767,
+      "yield": 2.324662275674505,
+      "roles": {
+        "stability": 0.1519902512821376,
+        "harmony": 0.3055517416895701,
+        "coordination": 0.18533471027987783
+      },
+      "load": 5.15,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.44,
+        "radius": 0.308
+      },
+      "recipe": "fire",
+      "speed": 3.610260522977227,
+      "yield": 2.50132586502306,
+      "roles": {
+        "stability": 0.08582719415219393,
+        "harmony": 0.35129962707672463,
+        "coordination": 0.22013050372924756
+      },
+      "load": 5,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.44,
+        "radius": 0.44
+      },
+      "recipe": "fire",
+      "speed": 4.060100244712881,
+      "yield": 3.002852210232504,
+      "roles": {
+        "stability": 0.20864466689766548,
+        "harmony": 0.45828104887331456,
+        "coordination": 0.2800147148152735
+      },
+      "load": 5.15,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.52,
+        "radius": 0.364
+      },
+      "recipe": "fire",
+      "speed": 4.37526949707614,
+      "yield": 3.128118564914172,
+      "roles": {
+        "stability": 0.1217001717634697,
+        "harmony": 0.49719787919003144,
+        "coordination": 0.3103768704823642
+      },
+      "load": 5,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.52,
+        "radius": 0.43899999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.755999521542958,
+      "yield": 3.4610239373730534,
+      "roles": {
+        "stability": 0.19057561241030013,
+        "harmony": 0.5507999373570021,
+        "coordination": 0.3652060416286649
+      },
+      "load": 5.4,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 4.239735858638685,
+      "yield": 3.0215533494142957,
+      "roles": {
+        "stability": 0.09429274829224613,
+        "harmony": 0.48515521512087406,
+        "coordination": 0.29622355476764334
+      },
+      "load": 5,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 4,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 4.239735858638685,
+      "yield": 3.0215533494142957,
+      "roles": {
+        "stability": 0.09429274829224613,
+        "harmony": 0.48515521512087406,
+        "coordination": 0.29622355476764334
+      },
+      "load": 5,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.36,
+        "radius": 0.252
+      },
+      "recipe": "fire",
+      "speed": 2.9051293011476664,
+      "yield": 1.9493402290699051,
+      "roles": {
+        "stability": 0.06408060295818438,
+        "harmony": 0.230315852604859,
+        "coordination": 0.14880088716544948
+      },
+      "load": 7.6,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.36,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 3.468971069506795,
+      "yield": 2.5259450245434927,
+      "roles": {
+        "stability": 0.1771606715669202,
+        "harmony": 0.34300103723576214,
+        "coordination": 0.223773369556487
+      },
+      "load": 6.95,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.44,
+        "radius": 0.308
+      },
+      "recipe": "fire",
+      "speed": 3.445084999114947,
+      "yield": 2.4587150493680117,
+      "roles": {
+        "stability": 0.09710837107378337,
+        "harmony": 0.3524913007361492,
+        "coordination": 0.22280911493050323
+      },
+      "load": 7.6,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.44,
+        "radius": 0.44
+      },
+      "recipe": "fire",
+      "speed": 4.2226932998250435,
+      "yield": 3.254525863098221,
+      "roles": {
+        "stability": 0.20207197493972373,
+        "harmony": 0.5157790347349296,
+        "coordination": 0.33525550147047456
+      },
+      "load": 6.95,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.52,
+        "radius": 0.364
+      },
+      "recipe": "fire",
+      "speed": 4.0979167806405945,
+      "yield": 3.0493099872241682,
+      "roles": {
+        "stability": 0.12752172358872166,
+        "harmony": 0.48788087328028784,
+        "coordination": 0.3120603678953749
+      },
+      "load": 7.6,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.52,
+        "radius": 0.43899999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.493808973705111,
+      "yield": 3.4925897990905868,
+      "roles": {
+        "stability": 0.16822874372188443,
+        "harmony": 0.6010126334789038,
+        "coordination": 0.37167342979144047
+      },
+      "load": 7.6,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 4.7518647333836785,
+      "yield": 3.4656613747741005,
+      "roles": {
+        "stability": 0.11462929806383308,
+        "harmony": 0.5792869939054318,
+        "coordination": 0.3883666606715002
+      },
+      "load": 7.6,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 6,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 4.7518647333836785,
+      "yield": 3.4656613747741005,
+      "roles": {
+        "stability": 0.11462929806383308,
+        "harmony": 0.5792869939054318,
+        "coordination": 0.3883666606715002
+      },
+      "load": 7.6,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.36,
+        "radius": 0.252
+      },
+      "recipe": "fire",
+      "speed": 2.9130220401699356,
+      "yield": 2.0113671051815656,
+      "roles": {
+        "stability": 0.07221299482037216,
+        "harmony": 0.2572384215561479,
+        "coordination": 0.15793862328507902
+      },
+      "load": 9.8,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.36,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 3.4870202576992257,
+      "yield": 2.613377571651817,
+      "roles": {
+        "stability": 0.1718712208788559,
+        "harmony": 0.372464431893947,
+        "coordination": 0.2434165206125255
+      },
+      "load": 10.15,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.44,
+        "radius": 0.308
+      },
+      "recipe": "fire",
+      "speed": 3.4455984483483935,
+      "yield": 2.543310988915105,
+      "roles": {
+        "stability": 0.10555449705217813,
+        "harmony": 0.3858980738674418,
+        "coordination": 0.2353372508194502
+      },
+      "load": 9.8,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.44,
+        "radius": 0.44
+      },
+      "recipe": "fire",
+      "speed": 4.259230535756259,
+      "yield": 3.3922586691435175,
+      "roles": {
+        "stability": 0.19286933432865236,
+        "harmony": 0.5585350526144747,
+        "coordination": 0.3632937197131694
+      },
+      "load": 10.15,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.52,
+        "radius": 0.364
+      },
+      "recipe": "fire",
+      "speed": 4.029866524893983,
+      "yield": 3.150365496059475,
+      "roles": {
+        "stability": 0.11891041461970708,
+        "harmony": 0.5356305649726429,
+        "coordination": 0.3256382111969091
+      },
+      "load": 9.8,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.52,
+        "radius": 0.43899999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.443705627632784,
+      "yield": 3.5880543698342673,
+      "roles": {
+        "stability": 0.16259860803348647,
+        "harmony": 0.6302362185052615,
+        "coordination": 0.4011577429699105
+      },
+      "load": 10.6,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 4.255793133625629,
+      "yield": 3.306729211633887,
+      "roles": {
+        "stability": 0.10153795596557802,
+        "harmony": 0.5738894806941308,
+        "coordination": 0.3580554379242531
+      },
+      "load": 9.8,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower",
+      "params": {
+        "n": 8,
+        "distance": 0.6,
+        "radius": 0.359
+      },
+      "recipe": "fire",
+      "speed": 4.255793133625629,
+      "yield": 3.306729211633887,
+      "roles": {
+        "stability": 0.10153795596557802,
+        "harmony": 0.5738894806941308,
+        "coordination": 0.3580554379242531
+      },
+      "load": 9.8,
+      "shapeCount": 9
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 2,
+        "radius": 0
+      },
+      "recipe": "steam",
+      "speed": 5.197847607383144,
+      "yield": 3.965877430123037,
+      "roles": {
+        "stability": 0,
+        "harmony": 2.5642199632671234,
+        "coordination": 0
+      },
+      "load": 1.72,
+      "shapeCount": 3
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 2,
+        "radius": 0.4
+      },
+      "recipe": "steam",
+      "speed": 3.030384987540595,
+      "yield": 2.391368969494676,
+      "roles": {
+        "stability": 0.19349473911951093,
+        "harmony": 1.0002504545001518,
+        "coordination": 0
+      },
+      "load": 2.72,
+      "shapeCount": 4
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 2,
+        "radius": 0.62
+      },
+      "recipe": "steam",
+      "speed": 3.5034881222735343,
+      "yield": 2.762955420698932,
+      "roles": {
+        "stability": 0.7019919393269779,
+        "harmony": 0.8991225349015636,
+        "coordination": 0
+      },
+      "load": 2.72,
+      "shapeCount": 4
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 2,
+        "radius": 0.76
+      },
+      "recipe": "steam",
+      "speed": 3.661452503120183,
+      "yield": 2.9000149687064725,
+      "roles": {
+        "stability": 0.5313726156141402,
+        "harmony": 1.155100973876782,
+        "coordination": 0
+      },
+      "load": 2.72,
+      "shapeCount": 4
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 4,
+        "radius": 0
+      },
+      "recipe": "steam",
+      "speed": 6.486029062681713,
+      "yield": 5.112191667806621,
+      "roles": {
+        "stability": 0,
+        "harmony": 1.4118645627196125,
+        "coordination": 0.5947529045280633
+      },
+      "load": 2.59,
+      "shapeCount": 5
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 4,
+        "radius": 0.4
+      },
+      "recipe": "steam",
+      "speed": 5.037018819154802,
+      "yield": 4.135239721690795,
+      "roles": {
+        "stability": 0.2097218894701496,
+        "harmony": 0.8381095590945221,
+        "coordination": 0.47105357801947045
+      },
+      "load": 3.69,
+      "shapeCount": 6
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 4,
+        "radius": 0.62
+      },
+      "recipe": "steam",
+      "speed": 5.932308616607043,
+      "yield": 4.952966794502224,
+      "roles": {
+        "stability": 0.789692066227251,
+        "harmony": 0.7258553991419164,
+        "coordination": 0.5653225233355279
+      },
+      "load": 3.69,
+      "shapeCount": 6
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 4,
+        "radius": 0.76
+      },
+      "recipe": "steam",
+      "speed": 5.696466461445171,
+      "yield": 4.762338327841195,
+      "roles": {
+        "stability": 0.6119620113965639,
+        "harmony": 0.8201330126057486,
+        "coordination": 0.5296056640047033
+      },
+      "load": 3.69,
+      "shapeCount": 6
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 6,
+        "radius": 0
+      },
+      "recipe": "steam",
+      "speed": 6.731125935690685,
+      "yield": 5.319296997620299,
+      "roles": {
+        "stability": 0,
+        "harmony": 1.4073883077375906,
+        "coordination": 0.6441248888355838
+      },
+      "load": 3.41,
+      "shapeCount": 7
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 6,
+        "radius": 0.4
+      },
+      "recipe": "steam",
+      "speed": 5.850796949774035,
+      "yield": 4.7596584191563425,
+      "roles": {
+        "stability": 0.2076727347673852,
+        "harmony": 0.9699412363428312,
+        "coordination": 0.5883385778806541
+      },
+      "load": 4.61,
+      "shapeCount": 8
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 6,
+        "radius": 0.62
+      },
+      "recipe": "steam",
+      "speed": 6.621200592668976,
+      "yield": 5.477703808584065,
+      "roles": {
+        "stability": 0.8060167734699384,
+        "harmony": 0.7896781865187021,
+        "coordination": 0.6782152586336343
+      },
+      "load": 4.61,
+      "shapeCount": 8
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 6,
+        "radius": 0.76
+      },
+      "recipe": "steam",
+      "speed": 6.1561465236401505,
+      "yield": 5.129461306691336,
+      "roles": {
+        "stability": 0.637152784478957,
+        "harmony": 0.8388866725606994,
+        "coordination": 0.6133236322641228
+      },
+      "load": 4.61,
+      "shapeCount": 8
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 8,
+        "radius": 0
+      },
+      "recipe": "steam",
+      "speed": 6.414525683282056,
+      "yield": 5.117399395066768,
+      "roles": {
+        "stability": 0,
+        "harmony": 1.3202110978267483,
+        "coordination": 0.6163677467987881
+      },
+      "load": 4.23,
+      "shapeCount": 9
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 8,
+        "radius": 0.4
+      },
+      "recipe": "steam",
+      "speed": 6.124183108285305,
+      "yield": 4.96721612092921,
+      "roles": {
+        "stability": 0.20168599802383,
+        "harmony": 1.0111727996877633,
+        "coordination": 0.6293635013500403
+      },
+      "load": 5.53,
+      "shapeCount": 10
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 8,
+        "radius": 0.62
+      },
+      "recipe": "steam",
+      "speed": 6.8350024406370515,
+      "yield": 5.634845575882036,
+      "roles": {
+        "stability": 0.7987909443729739,
+        "harmony": 0.8058215022891436,
+        "coordination": 0.7179449244635837
+      },
+      "load": 5.53,
+      "shapeCount": 10
+    },
+    {
+      "family": "wheel",
+      "params": {
+        "n": 8,
+        "radius": 0.76
+      },
+      "recipe": "steam",
+      "speed": 6.17078859061708,
+      "yield": 5.144472451315302,
+      "roles": {
+        "stability": 0.6422992376163135,
+        "harmony": 0.8042103387235116,
+        "coordination": 0.6296326366391198
+      },
+      "load": 5.53,
+      "shapeCount": 10
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.6,
+        "inner": 0
+      },
+      "recipe": "fire",
+      "speed": 2.448379206819753,
+      "yield": 1.5620616911128007,
+      "roles": {
+        "stability": 0.23853696715153866,
+        "harmony": 0.053921497696281614,
+        "coordination": 0.046321748289888665
+      },
+      "load": 3.7,
+      "shapeCount": 3
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.6,
+        "inner": 0.2
+      },
+      "recipe": "fire",
+      "speed": 2.391093548247011,
+      "yield": 1.5528457897782242,
+      "roles": {
+        "stability": 0.2239077084058933,
+        "harmony": 0.06767811569307748,
+        "coordination": 0.04489819670980979
+      },
+      "load": 4.7,
+      "shapeCount": 4
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.6,
+        "inner": 0.35
+      },
+      "recipe": "fire",
+      "speed": 2.339105018321657,
+      "yield": 1.5128194652639286,
+      "roles": {
+        "stability": 0.2571394688042587,
+        "harmony": 0.034890318862115806,
+        "coordination": 0.03721112931372178
+      },
+      "load": 5.3,
+      "shapeCount": 4
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.72,
+        "inner": 0
+      },
+      "recipe": "fire",
+      "speed": 2.8277694513550165,
+      "yield": 1.8914846126066607,
+      "roles": {
+        "stability": 0.4177936755659973,
+        "harmony": 0.07869204950274375,
+        "coordination": 0.0716238846984185
+      },
+      "load": 3.7,
+      "shapeCount": 3
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.72,
+        "inner": 0.2
+      },
+      "recipe": "fire",
+      "speed": 2.679019958299735,
+      "yield": 1.8293770498102353,
+      "roles": {
+        "stability": 0.371707638317798,
+        "harmony": 0.08435942786949002,
+        "coordination": 0.06740564026824068
+      },
+      "load": 4.7,
+      "shapeCount": 4
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.72,
+        "inner": 0.35
+      },
+      "recipe": "fire",
+      "speed": 2.77094956562825,
+      "yield": 1.8736110265781154,
+      "roles": {
+        "stability": 0.43417285737537625,
+        "harmony": 0.05573153438200361,
+        "coordination": 0.07312642227347681
+      },
+      "load": 4.7,
+      "shapeCount": 4
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.84,
+        "inner": 0
+      },
+      "recipe": "fire",
+      "speed": 3.2984648543768413,
+      "yield": 2.289475893062763,
+      "roles": {
+        "stability": 0.6344949653238675,
+        "harmony": 0.10892965412210834,
+        "coordination": 0.10265962460156985
+      },
+      "load": 3.7,
+      "shapeCount": 3
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.84,
+        "inner": 0.2
+      },
+      "recipe": "fire",
+      "speed": 3.0598926227886594,
+      "yield": 2.176038668919991,
+      "roles": {
+        "stability": 0.5580192684498217,
+        "harmony": 0.10510988582488617,
+        "coordination": 0.09580122957061098
+      },
+      "load": 4.7,
+      "shapeCount": 4
+    },
+    {
+      "family": "star",
+      "params": {
+        "R": 0.84,
+        "inner": 0.35
+      },
+      "recipe": "fire",
+      "speed": 3.17198679604477,
+      "yield": 2.263368882367345,
+      "roles": {
+        "stability": 0.609117870941064,
+        "harmony": 0.11941760219028077,
+        "coordination": 0.09973867805698675
+      },
+      "load": 4.7,
+      "shapeCount": 4
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.6,
+        "inner": 0
+      },
+      "recipe": "fire",
+      "speed": 4.583470903135508,
+      "yield": 3.122738673086766,
+      "roles": {
+        "stability": 0.503209992944437,
+        "harmony": 0.22399600040275625,
+        "coordination": 0.32629438062061983
+      },
+      "load": 7.22,
+      "shapeCount": 10
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.6,
+        "inner": 0.2
+      },
+      "recipe": "fire",
+      "speed": 4.426013804749959,
+      "yield": 3.069918162948905,
+      "roles": {
+        "stability": 0.4671695603814149,
+        "harmony": 0.23808336833883156,
+        "coordination": 0.3145320845712854
+      },
+      "load": 8.22,
+      "shapeCount": 11
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.6,
+        "inner": 0.35
+      },
+      "recipe": "fire",
+      "speed": 4.500988789454717,
+      "yield": 3.0988685774414986,
+      "roles": {
+        "stability": 0.5276291524917515,
+        "harmony": 0.20171156028771337,
+        "coordination": 0.32581877078887195
+      },
+      "load": 8.82,
+      "shapeCount": 11
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.72,
+        "inner": 0
+      },
+      "recipe": "fire",
+      "speed": 4.982648422562049,
+      "yield": 3.4204765345058696,
+      "roles": {
+        "stability": 0.7411353955894382,
+        "harmony": 0.20369613353287488,
+        "coordination": 0.3531797538425471
+      },
+      "load": 7.22,
+      "shapeCount": 10
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.72,
+        "inner": 0.2
+      },
+      "recipe": "fire",
+      "speed": 4.693676715320236,
+      "yield": 3.2930922457962635,
+      "roles": {
+        "stability": 0.6636806261277816,
+        "harmony": 0.2102087168306983,
+        "coordination": 0.33312846222509235
+      },
+      "load": 8.22,
+      "shapeCount": 11
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.72,
+        "inner": 0.35
+      },
+      "recipe": "fire",
+      "speed": 4.804343429777367,
+      "yield": 3.3341225592822163,
+      "roles": {
+        "stability": 0.7291314331244527,
+        "harmony": 0.18025945701689305,
+        "coordination": 0.3449517925404855
+      },
+      "load": 8.22,
+      "shapeCount": 11
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.84,
+        "inner": 0
+      },
+      "recipe": "fire",
+      "speed": 5.01249043710499,
+      "yield": 3.445465072012809,
+      "roles": {
+        "stability": 0.8488672848806359,
+        "harmony": 0.21710859684493222,
+        "coordination": 0.33689042244024764
+      },
+      "load": 7.22,
+      "shapeCount": 10
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.84,
+        "inner": 0.2
+      },
+      "recipe": "fire",
+      "speed": 4.659609476439485,
+      "yield": 3.293412096053056,
+      "roles": {
+        "stability": 0.7511518850704926,
+        "harmony": 0.21448488276482705,
+        "coordination": 0.31566556095454634
+      },
+      "load": 8.22,
+      "shapeCount": 11
+    },
+    {
+      "family": "star-closed",
+      "params": {
+        "R": 0.84,
+        "inner": 0.35
+      },
+      "recipe": "fire",
+      "speed": 4.698936664935629,
+      "yield": 3.32973411835665,
+      "roles": {
+        "stability": 0.7839909960343057,
+        "harmony": 0.22577228540132022,
+        "coordination": 0.31692904341093114
+      },
+      "load": 8.22,
+      "shapeCount": 11
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 3,
+        "distance": 0.44,
+        "radius": 0.52
+      },
+      "recipe": "fire",
+      "speed": 4.208781711230362,
+      "yield": 3.018008720997797,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.5629666195900821,
+        "coordination": 0.30244345923885907
+      },
+      "load": 4.45,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 3,
+        "distance": 0.52,
+        "radius": 0.43999999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.058696318432304,
+      "yield": 2.8574363854082394,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.52479420962662,
+        "coordination": 0.2663851705746551
+      },
+      "load": 4.15,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 3,
+        "distance": 0.6,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 3.296721545798674,
+      "yield": 2.2490773889752425,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.35600485227227646,
+        "coordination": 0.17737106158514465
+      },
+      "load": 4.15,
+      "shapeCount": 4
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 4,
+        "distance": 0.44,
+        "radius": 0.52
+      },
+      "recipe": "fire",
+      "speed": 4.429787650491581,
+      "yield": 3.267070901016802,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.6200490963023817,
+        "coordination": 0.3512448360135269
+      },
+      "load": 5.8,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 4,
+        "distance": 0.52,
+        "radius": 0.43999999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.636354172696469,
+      "yield": 3.3710705363562625,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.6372584377083319,
+        "coordination": 0.36985297209361495
+      },
+      "load": 5.6,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 4,
+        "distance": 0.6,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 4.002831067655947,
+      "yield": 2.8348931308189234,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.4875612696461057,
+        "coordination": 0.2765419116773916
+      },
+      "load": 5.2,
+      "shapeCount": 5
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 6,
+        "distance": 0.44,
+        "radius": 0.52
+      },
+      "recipe": "fire",
+      "speed": 4.5933358547633025,
+      "yield": 3.5307208232770204,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.6851544132936376,
+        "coordination": 0.4023525462024771
+      },
+      "load": 8.8,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 6,
+        "distance": 0.52,
+        "radius": 0.43999999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.212893776049969,
+      "yield": 3.259837563704473,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.6356319313526102,
+        "coordination": 0.3490782002148744
+      },
+      "load": 7.9,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 6,
+        "distance": 0.6,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 4.732287961875486,
+      "yield": 3.45036040652501,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.6450850769728979,
+        "coordination": 0.39730764888161807
+      },
+      "load": 7.9,
+      "shapeCount": 7
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 8,
+        "distance": 0.44,
+        "radius": 0.52
+      },
+      "recipe": "fire",
+      "speed": 4.505072036964554,
+      "yield": 3.6291152088846688,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.7286322437011187,
+        "coordination": 0.42199149685680515
+      },
+      "load": 12.2,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 8,
+        "distance": 0.52,
+        "radius": 0.43999999999999995
+      },
+      "recipe": "fire",
+      "speed": 4.113568998275507,
+      "yield": 3.311265116718022,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.6503273685523373,
+        "coordination": 0.36771260459582156
+      },
+      "load": 11,
+      "shapeCount": 9
+    },
+    {
+      "family": "flower-tangent",
+      "params": {
+        "n": 8,
+        "distance": 0.6,
+        "radius": 0.36
+      },
+      "recipe": "fire",
+      "speed": 4.132537072793641,
+      "yield": 3.204713798318678,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.6056465031404417,
+        "coordination": 0.3504827540580529
+      },
+      "load": 10.2,
+      "shapeCount": 9
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 4,
+        "center": 0
+      },
+      "recipe": "fire",
+      "speed": 4.060100244712881,
+      "yield": 3.002852210232504,
+      "roles": {
+        "stability": 0.20864466689766548,
+        "harmony": 0.45828104887331456,
+        "coordination": 0.2800147148152735
+      },
+      "load": 5.15,
+      "shapeCount": 5
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 4,
+        "center": 0
+      },
+      "recipe": "steam",
+      "speed": 3.027986747033081,
+      "yield": 2.669710566545754,
+      "roles": {
+        "stability": 0.19690441923371435,
+        "harmony": 0.5127379529876032,
+        "coordination": 0.22040596731096104
+      },
+      "load": 5.51,
+      "shapeCount": 6
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 4,
+        "center": 0.16
+      },
+      "recipe": "fire",
+      "speed": 4.308780364296449,
+      "yield": 3.16968761941174,
+      "roles": {
+        "stability": 0.21876046188051246,
+        "harmony": 0.48166215264141016,
+        "coordination": 0.31000805834117784
+      },
+      "load": 6.45,
+      "shapeCount": 6
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 4,
+        "center": 0.16
+      },
+      "recipe": "steam",
+      "speed": 3.1892171271799397,
+      "yield": 2.7820375097865884,
+      "roles": {
+        "stability": 0.20838994614652379,
+        "harmony": 0.5289146579316069,
+        "coordination": 0.23961258467235474
+      },
+      "load": 6.91,
+      "shapeCount": 7
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 4,
+        "center": 0.3
+      },
+      "recipe": "fire",
+      "speed": 4.387124243768445,
+      "yield": 3.2360219118565543,
+      "roles": {
+        "stability": 0.23277254892390112,
+        "harmony": 0.48946732340841104,
+        "coordination": 0.32046777096133316
+      },
+      "load": 6.45,
+      "shapeCount": 6
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 4,
+        "center": 0.3
+      },
+      "recipe": "steam",
+      "speed": 3.2663518619626952,
+      "yield": 2.841978450747727,
+      "roles": {
+        "stability": 0.2261459331017391,
+        "harmony": 0.5280990356330851,
+        "coordination": 0.25067168626597236
+      },
+      "load": 6.91,
+      "shapeCount": 7
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 4,
+        "center": 0.44
+      },
+      "recipe": "fire",
+      "speed": 4.244294987348466,
+      "yield": 3.169316484852082,
+      "roles": {
+        "stability": 0.28027224696248615,
+        "harmony": 0.4590416440082755,
+        "coordination": 0.3030849831217663
+      },
+      "load": 6.05,
+      "shapeCount": 6
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 4,
+        "center": 0.44
+      },
+      "recipe": "steam",
+      "speed": 3.270790831321036,
+      "yield": 2.869616817893382,
+      "roles": {
+        "stability": 0.2801915292359925,
+        "harmony": 0.5067539244616565,
+        "coordination": 0.2532769431646349
+      },
+      "load": 6.71,
+      "shapeCount": 7
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 6,
+        "center": 0
+      },
+      "recipe": "fire",
+      "speed": 4.2226932998250435,
+      "yield": 3.254525863098221,
+      "roles": {
+        "stability": 0.20207197493972373,
+        "harmony": 0.5157790347349296,
+        "coordination": 0.33525550147047456
+      },
+      "load": 6.95,
+      "shapeCount": 7
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 6,
+        "center": 0
+      },
+      "recipe": "steam",
+      "speed": 3.0779104631361838,
+      "yield": 2.7915178591898124,
+      "roles": {
+        "stability": 0.1950480137499945,
+        "harmony": 0.5264420740359705,
+        "coordination": 0.2542428847586889
+      },
+      "load": 7.51,
+      "shapeCount": 8
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 6,
+        "center": 0.16
+      },
+      "recipe": "fire",
+      "speed": 4.6019301560539,
+      "yield": 3.5117553758049964,
+      "roles": {
+        "stability": 0.213887712203122,
+        "harmony": 0.559758779958512,
+        "coordination": 0.3788410776299201
+      },
+      "load": 8.45,
+      "shapeCount": 8
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 6,
+        "center": 0.16
+      },
+      "recipe": "steam",
+      "speed": 3.3521847431264584,
+      "yield": 3.018769582092345,
+      "roles": {
+        "stability": 0.20782631100302942,
+        "harmony": 0.5664453368618045,
+        "coordination": 0.2949120092759122
+      },
+      "load": 9.11,
+      "shapeCount": 9
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 6,
+        "center": 0.3
+      },
+      "recipe": "fire",
+      "speed": 4.576852131639479,
+      "yield": 3.516918171632652,
+      "roles": {
+        "stability": 0.21775315602542358,
+        "harmony": 0.5642817989482521,
+        "coordination": 0.37908362796814976
+      },
+      "load": 8.45,
+      "shapeCount": 8
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 6,
+        "center": 0.3
+      },
+      "recipe": "steam",
+      "speed": 3.3494596222711515,
+      "yield": 3.021897167563302,
+      "roles": {
+        "stability": 0.21396394256518858,
+        "harmony": 0.5674607519251503,
+        "coordination": 0.29382031482973525
+      },
+      "load": 9.11,
+      "shapeCount": 9
+    },
+    {
+      "family": "central-flower",
+      "params": {
+        "n": 6,
+        "center": 0.44
+      },
+      "recipe": "fire",
+      "speed": 4.145964350852919,
+      "yield": 3.2588622503757363,
+      "roles": {
+        "stability": 0.23365047089734645,
+        "harmony": 0.5162986755070014,
+        "coordination": 0.3313609513304424
+      },
+      "load": 7.85,
+      "shapeCount": 8
+    },
+    {
+      "family": "bilateral",
+      "params": {
+        "n": 6,
+        "center": 0.44
+      },
+      "recipe": "steam",
+      "speed": 3.0547252157053424,
+      "yield": 2.794365125114665,
+      "roles": {
+        "stability": 0.23060262219243574,
+        "harmony": 0.5229944529813376,
+        "coordination": 0.24880367622706104
+      },
+      "load": 8.41,
+      "shapeCount": 9
+    }
+  ]
+}

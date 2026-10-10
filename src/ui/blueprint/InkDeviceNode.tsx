@@ -25,8 +25,8 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
   const configured = INK_IDS[node.cfg?.color ?? (mixer ? 4 : 0)]
   const color: InkId = available.includes(configured) ? configured : available[0] ?? 'fire'
   const n = Number(amount), valid = Number.isFinite(n) && n > 0 && n <= 1e9
-  const cost = dyeCost(color, valid ? n : 1)
   const status = game.productionFor().devices.get(node.id), queued = node.cfg?.queued ?? 0
+  const cost = dyeCost(color, valid ? n : 1, status?.processingYield)
   const limiter = status?.limitedBy
   const limitText = limiter === 'idle' ? t('ink.limit.idle') : limiter === 'locked' ? t('ink.limit.locked')
     : limiter === 'element' ? t('ink.limit.element', { name: t(`res.${color}`) })
@@ -51,6 +51,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
         {node.design && game.state.designs[node.design] && <>
           <SigilThumb doc={game.state.designs[node.design].doc} size={78} glow />
           <div className="ink-device-stat"><span>{t('processing.factor')}</span><span className="mono" data-device-processing-factor>{fmtMul(status?.processingFactor ?? 0, nf)}</span></div>
+          <div className="ink-device-stat"><span>{t('processing.yield')}</span><span className="mono" data-device-processing-yield>{fmtMul(status?.processingYield ?? 1, nf)}</span></div>
           <button className="btn sm ghost" onClick={() => { useUI.getState().openStudio(node.design); useStudio.getState().set({ processingRecipe: color }) }}>{t('processing.edit')}</button>
         </>}
       </div>}

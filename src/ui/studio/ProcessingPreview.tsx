@@ -8,6 +8,7 @@ import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { Help } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
+import { openWiki } from '../codex/wikiReference'
 import { useStudio } from './studioStore'
 import './ink.css'
 
@@ -37,29 +38,35 @@ export function ProcessingPanel() {
         </select></label>
         <div className="an-big mono" data-processing-factor>{fmtMul(a.factor, nf)}</div>
         <p className="dim">{t('processing.factor.help')}</p>
+        <div className="processing-stats mono"><div><span>{t('processing.yield')}</span><span data-processing-yield>{fmtMul(a.yield, nf)}</span></div></div>
+        <p className="dim">{t('processing.yield.help')}</p>
         {a.warning && <p className="warn" role="status">{t(`processing.warning.${a.warning}`)}</p>}
         <div className="processing-stats mono">
           <div><span>{t('processing.area')}</span><span>{a.area.toFixed(3)}</span></div>
           <div><span>{t('processing.regions')}</span><span>{a.geometry.regions.length}</span></div>
-          <div><span>{t('processing.structure')}</span><span>{fmtMul(a.structure, nf)}</span></div>
+          <div><span>{t('processing.stability')}</span><span>{fmtPct(a.roles.stability)}</span></div>
+          {a.stage >= 2 && <div><span>{t('processing.harmony')}</span><span>{fmtPct(a.roles.harmony)}</span></div>}
+          {a.stage >= 3 && <div><span>{t('processing.coordination')}</span><span>{fmtPct(a.roles.coordination)}</span></div>}
           <div><span>{t('processing.color')}</span><span>{fmtMul(a.color, nf)}</span></div>
           <div><span>{t('studio.load')}</span><span>{a.load.toFixed(2)} / {a.capacity.toFixed(0)}</span></div>
           <div><span>{t('studio.sub.qualityEfficiency')}</span><span>{fmtPct(a.eta)}</span></div>
         </div>
         <div className="processing-relations" data-processing-relations>{a.relations.map(r => <button key={r.kind} className="btn ghost sm"
-          onClick={() => focus(a.geometry.relations.filter(x => x.kind === r.kind).flatMap(x => x.edges))}>
-          <span>{t(`rule.st.region.${r.kind}`)}</span><span className="mono">{r.count}</span>
+          title={t(`processing.relation.${r.kind}`)} onClick={() => focus(r.edges)}>
+          <span>{t(r.kind === 'rotation' || r.kind === 'tangent' ? `processing.relation.${r.kind}.name` : `rule.st.region.${r.kind}`)}</span><span className="mono">{fmtPct(r.score)}</span>
         </button>)}</div>
         {before && <p className="mono">{t('studio.delta')} {fmtMul(before.factor, nf)} → {fmtMul(a.factor, nf)}</p>}
+        {before && <p className="mono">{t('processing.yield')} {fmtMul(before.yield, nf)} → {fmtMul(a.yield, nf)}</p>}
         <div className="processing-actions">
           <button className="btn sm ghost" onClick={() => focus(a.geometry.edges.flatMap((e, i) => e.left === undefined && e.right === undefined ? [i] : []))}>{t('processing.locate.idle')}</button>
           <button className="btn sm ghost" onClick={() => useStudio.getState().set({ focusShapes: undefined })}>{t('processing.locate.clear')}</button>
         </div>
         {a.ignoredReferences > 0 && <p className="dim">{t('processing.references')}</p>}
         <p>{t('processing.geometry.help')}</p><p>{t('processing.color.help')}</p>
+        <p className="gold">{t(`processing.stage.${a.stage}`)}</p>
         <p>{t(INK_IDS.indexOf(recipe) >= 4 ? 'processing.mixing.help' : 'processing.basic.help')}</p>
         <p className="dim">{t('processing.preview.help')}</p>
-        <button className="btn sm" onClick={() => useUI.getState().focusCodex('wiki:ink-processing')}>{t('processing.wiki')}</button>
+        <button className="btn sm" onClick={() => openWiki({ id: 'ink-processing' })}>{t('processing.wiki')}</button>
       </div>
     </aside>
   </MobileSheet>

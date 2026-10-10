@@ -11,6 +11,9 @@
 | 阵图库 | Design library | 保存阵图的集合，区别于作品图录 |
 | 生成阵 | Generator | 生成元素的法阵类型或运行节点 |
 | 增幅阵 | Amplifier | 增幅上游元素流的法阵类型或运行节点 |
+| 加工阵 | Processing sigil | 染墨器或混合器调用的阵图用途，在原工坊绘制 |
+| 加工速度 | Processing speed | 对元素供给加工能力的倍率 E |
+| 原料利用率 | Material yield | 成品相对于原料消耗的倍率 Y，区别于加工速度和元素产量 |
 | 子阵 | Sub-sigil | 被当前法阵引用的生成阵图 |
 | 母阵 | Parent sigil | 当前引用关系中的上层法阵 |
 | 阵核／子阵核 | Core / Sub-sigil core | 基础元素结构／由子阵引用形成的阵核 |

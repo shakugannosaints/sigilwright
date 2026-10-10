@@ -1,0 +1,440 @@
+{
+  "checks": [
+    {
+      "key": "route-ring-start",
+      "name": "环域① 单环",
+      "speed": 2.152460730922302,
+      "materialYield": 1.074214659471073,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 0,
+        "coordination": 0
+      },
+      "load": 1,
+      "recipe": "fire",
+      "capacityPerMinute": 12.732568316537046,
+      "ratePerMinute": 12.732568316537046,
+      "shapeCount": 1
+    },
+    {
+      "key": "route-ring-thin",
+      "name": "环域② 添加内环",
+      "speed": 3.159370045497628,
+      "materialYield": 1.790526628623906,
+      "stage": 3,
+      "roles": {
+        "stability": 0.35937253176739603,
+        "harmony": 0.2749244131873503,
+        "coordination": 0
+      },
+      "load": 2,
+      "recipe": "fire",
+      "capacityPerMinute": 18.688793883028282,
+      "ratePerMinute": 18.688793883028282,
+      "shapeCount": 2
+    },
+    {
+      "key": "route-ring-balanced",
+      "name": "环域③ 调整内外比例",
+      "speed": 5.578618934212399,
+      "materialYield": 3.2937490052579634,
+      "stage": 3,
+      "roles": {
+        "stability": 1.2283705063780668,
+        "harmony": 0.8263789256740824,
+        "coordination": 0
+      },
+      "load": 2,
+      "recipe": "fire",
+      "capacityPerMinute": 32.99950873498674,
+      "ratePerMinute": 32.99950873498674,
+      "shapeCount": 2
+    },
+    {
+      "key": "route-ring-layered",
+      "name": "对照·继续加环",
+      "speed": 5.223233491433481,
+      "materialYield": 3.111054575486112,
+      "stage": 3,
+      "roles": {
+        "stability": 1.2121489514385873,
+        "harmony": 0.6886259263718533,
+        "coordination": 0
+      },
+      "load": 3,
+      "recipe": "fire",
+      "capacityPerMinute": 30.897277849247683,
+      "ratePerMinute": 30.897277849247683,
+      "shapeCount": 3
+    },
+    {
+      "key": "route-dual-start",
+      "name": "调和① 两仪分区",
+      "speed": 5.197847607383144,
+      "materialYield": 3.965877430123037,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 2.5642199632671234,
+        "coordination": 0
+      },
+      "load": 1.504,
+      "recipe": "steam",
+      "capacityPerMinute": 30.853310541445605,
+      "ratePerMinute": 30.853310541445605,
+      "shapeCount": 3
+    },
+    {
+      "key": "route-dual-ring",
+      "name": "对照·过早加环",
+      "speed": 3.5034881222735343,
+      "materialYield": 2.762955420698932,
+      "stage": 3,
+      "roles": {
+        "stability": 0.7019919393269779,
+        "harmony": 0.8991225349015636,
+        "coordination": 0
+      },
+      "load": 2.384,
+      "recipe": "steam",
+      "capacityPerMinute": 20.795955399160217,
+      "ratePerMinute": 20.795955399160217,
+      "shapeCount": 4
+    },
+    {
+      "key": "route-dual-six",
+      "name": "调和② 六方墨印",
+      "speed": 6.731125935690685,
+      "materialYield": 5.319296997620299,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 1.407388307737591,
+        "coordination": 0.6441248888355838
+      },
+      "load": 3.002,
+      "recipe": "steam",
+      "capacityPerMinute": 39.95452242433066,
+      "ratePerMinute": 39.95452242433066,
+      "shapeCount": 7
+    },
+    {
+      "key": "route-dual-eight",
+      "name": "调和③ 八方环印",
+      "speed": 6.8350024406370515,
+      "materialYield": 5.634845575882036,
+      "stage": 3,
+      "roles": {
+        "stability": 0.7987909443729739,
+        "harmony": 0.8058215022891436,
+        "coordination": 0.7179449244635837
+      },
+      "load": 4.906,
+      "recipe": "steam",
+      "capacityPerMinute": 40.57111111779638,
+      "ratePerMinute": 40.57111111779638,
+      "shapeCount": 10
+    },
+    {
+      "key": "route-flower-start",
+      "name": "轮转① 三叶",
+      "speed": 3.954717570223086,
+      "materialYield": 2.7984520023731325,
+      "stage": 3,
+      "roles": {
+        "stability": 0.19233561321965295,
+        "harmony": 0.4269457560320718,
+        "coordination": 0.23692671959160258
+      },
+      "load": 3.98,
+      "recipe": "fire",
+      "capacityPerMinute": 23.393556459401196,
+      "ratePerMinute": 23.393556459401196,
+      "shapeCount": 4
+    },
+    {
+      "key": "route-flower-six",
+      "name": "轮转② 六瓣·调整间距",
+      "speed": 4.4938089737051135,
+      "materialYield": 3.4925897990905876,
+      "stage": 3,
+      "roles": {
+        "stability": 0.16822874372188446,
+        "harmony": 0.6010126334789039,
+        "coordination": 0.3716734297914405
+      },
+      "load": 7.6,
+      "recipe": "fire",
+      "capacityPerMinute": 26.582473230371328,
+      "ratePerMinute": 26.582473230371328,
+      "shapeCount": 7
+    },
+    {
+      "key": "route-flower-center",
+      "name": "轮转③ 中央环印",
+      "speed": 4.576852131639479,
+      "materialYield": 3.516918171632652,
+      "stage": 3,
+      "roles": {
+        "stability": 0.21775315602542353,
+        "harmony": 0.5642817989482521,
+        "coordination": 0.37908362796814976
+      },
+      "load": 7.49,
+      "recipe": "fire",
+      "capacityPerMinute": 27.073702950119667,
+      "ratePerMinute": 27.073702950119667,
+      "shapeCount": 8
+    },
+    {
+      "key": "route-flower-fast",
+      "name": "轮转·侧重加工速度",
+      "speed": 4.7518647333836785,
+      "materialYield": 3.4656613747741005,
+      "stage": 3,
+      "roles": {
+        "stability": 0.11462929806383308,
+        "harmony": 0.5792869939054318,
+        "coordination": 0.3883666606715002
+      },
+      "load": 7.6,
+      "recipe": "fire",
+      "capacityPerMinute": 28.10896453512805,
+      "ratePerMinute": 28.10896453512805,
+      "shapeCount": 7
+    },
+    {
+      "key": "route-star-start",
+      "name": "星印① 六芒",
+      "speed": 3.2984648543768413,
+      "materialYield": 2.289475893062763,
+      "stage": 3,
+      "roles": {
+        "stability": 0.6344949653238675,
+        "harmony": 0.10892965412210834,
+        "coordination": 0.10265962460156985
+      },
+      "load": 3.7,
+      "recipe": "fire",
+      "capacityPerMinute": 19.511588989618396,
+      "ratePerMinute": 19.511588989618396,
+      "shapeCount": 3
+    },
+    {
+      "key": "route-star",
+      "name": "星印② 围合外部空白",
+      "speed": 5.01249043710499,
+      "materialYield": 3.445465072012809,
+      "stage": 3,
+      "roles": {
+        "stability": 0.8488672848806359,
+        "harmony": 0.21710859684493222,
+        "coordination": 0.33689042244024764
+      },
+      "load": 6.644,
+      "recipe": "fire",
+      "capacityPerMinute": 29.650657969997468,
+      "ratePerMinute": 29.650657969997468,
+      "shapeCount": 10
+    },
+    {
+      "key": "route-bilateral",
+      "name": "对照·双色星莲",
+      "speed": 3.3494596222711515,
+      "materialYield": 3.021897167563302,
+      "stage": 3,
+      "roles": {
+        "stability": 0.21396394256518858,
+        "harmony": 0.5674607519251503,
+        "coordination": 0.29382031482973525
+      },
+      "load": 8.102,
+      "recipe": "steam",
+      "capacityPerMinute": 19.88167520055333,
+      "ratePerMinute": 19.88167520055333,
+      "shapeCount": 9
+    },
+    {
+      "key": "show-single",
+      "name": "对照·同尺寸单环",
+      "speed": 2.152460730922302,
+      "materialYield": 1.074214659471073,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 0,
+        "coordination": 0
+      },
+      "load": 1,
+      "recipe": "fire",
+      "capacityPerMinute": 12.732568316537046,
+      "ratePerMinute": 12.732568316537046,
+      "shapeCount": 1
+    },
+    {
+      "key": "show-collapse",
+      "name": "反例·密集大圆",
+      "speed": 1.429304754681071,
+      "materialYield": 1.020148404454905,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.012971204509678895,
+        "coordination": 0.0035754060537514037
+      },
+      "load": 29.8,
+      "recipe": "fire",
+      "capacityPerMinute": 8.45484434288845,
+      "ratePerMinute": 8.45484434288845,
+      "shapeCount": 17
+    },
+    {
+      "key": "show-grid",
+      "name": "对照·圆点棋盘",
+      "speed": 2.597873887059234,
+      "materialYield": 2.041606533356221,
+      "stage": 3,
+      "roles": {
+        "stability": 0.0033483490229600935,
+        "harmony": 0.2869027374759861,
+        "coordination": 0.15317287413718056
+      },
+      "load": 46,
+      "recipe": "fire",
+      "capacityPerMinute": 15.367345043528859,
+      "ratePerMinute": 15.367345043528859,
+      "shapeCount": 46
+    },
+    {
+      "key": "show-flower",
+      "name": "六瓣星莲",
+      "speed": 4.207983550183173,
+      "materialYield": 3.2796375294596616,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.63449440349678,
+        "coordination": 0.35839115298961555
+      },
+      "load": 6.41,
+      "recipe": "fire",
+      "capacityPerMinute": 24.891714519044292,
+      "ratePerMinute": 24.891714519044292,
+      "shapeCount": 7
+    },
+    {
+      "key": "show-flower-skew",
+      "name": "对照·星莲错位",
+      "speed": 3.022267321124374,
+      "materialYield": 2.204563973995263,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 0.3769438368342189,
+        "coordination": 0.17001670323875337
+      },
+      "load": 6.68,
+      "recipe": "fire",
+      "capacityPerMinute": 17.877782662527267,
+      "ratePerMinute": 17.877782662527267,
+      "shapeCount": 7
+    },
+    {
+      "key": "show-steam-flat",
+      "name": "对照·两仪同色",
+      "speed": 3.874744811118817,
+      "materialYield": 2.5327580015421614,
+      "stage": 3,
+      "roles": {
+        "stability": 0,
+        "harmony": 1.1292753329525123,
+        "coordination": 0
+      },
+      "load": 1.504,
+      "recipe": "steam",
+      "capacityPerMinute": 22.999655618316723,
+      "ratePerMinute": 22.999655618316723,
+      "shapeCount": 3
+    },
+    {
+      "key": "show-bilateral-flat",
+      "name": "对照·花纹同色",
+      "speed": 3.5252709353685696,
+      "materialYield": 2.6307875273033563,
+      "stage": 3,
+      "roles": {
+        "stability": 0.194105867011586,
+        "harmony": 0.4247015225804535,
+        "coordination": 0.21861928583763585
+      },
+      "load": 6.622,
+      "recipe": "steam",
+      "capacityPerMinute": 20.925253514005437,
+      "ratePerMinute": 20.925253514005437,
+      "shapeCount": 8
+    },
+    {
+      "key": "stage-1",
+      "name": "轮转③ 中央环印",
+      "speed": 2.0262450119966218,
+      "materialYield": 1.279468778102428,
+      "stage": 1,
+      "roles": {
+        "stability": 0.21775315602542353,
+        "harmony": 0,
+        "coordination": 0
+      },
+      "load": 7.49,
+      "recipe": "fire",
+      "capacityPerMinute": 11.985957592933527,
+      "ratePerMinute": 11.985957592933527,
+      "shapeCount": 8
+    },
+    {
+      "key": "stage-2",
+      "name": "轮转③ 中央环印",
+      "speed": 2.8434294634977317,
+      "materialYield": 2.0040213392018487,
+      "stage": 2,
+      "roles": {
+        "stability": 0.21775315602542353,
+        "harmony": 0.5642817989482521,
+        "coordination": 0
+      },
+      "load": 7.49,
+      "recipe": "fire",
+      "capacityPerMinute": 16.81989333283963,
+      "ratePerMinute": 16.81989333283963,
+      "shapeCount": 8
+    },
+    {
+      "key": "stage-3",
+      "name": "轮转③ 中央环印",
+      "speed": 4.576852131639479,
+      "materialYield": 3.516918171632652,
+      "stage": 3,
+      "roles": {
+        "stability": 0.21775315602542353,
+        "harmony": 0.5642817989482521,
+        "coordination": 0.37908362796814976
+      },
+      "load": 7.49,
+      "recipe": "fire",
+      "capacityPerMinute": 27.073702950119667,
+      "ratePerMinute": 27.073702950119667,
+      "shapeCount": 8
+    }
+  ],
+  "uiChecks": [
+    "zh-CN",
+    "en-US",
+    "150-percent-font",
+    "relation-highlight",
+    "wiki-link",
+    "visible-blueprint-device",
+    "mobile-canvas",
+    "mobile-analysis"
+  ],
+  "errors": []
+}

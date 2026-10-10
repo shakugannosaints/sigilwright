@@ -914,6 +914,10 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "title": "wiki.ink-processing.title",
     "intro": "wiki.ink-processing.intro",
     "sections": [
+      { "id": "progression", "title": "wiki.ink-processing.progression.title", "blocks": [
+        { "kind": "text", "key": "wiki.ink-processing.progression.0" },
+        { "kind": "text", "key": "wiki.ink-processing.progression.1" }
+      ] },
       {
         "id": "network",
         "title": "wiki.ink-processing.network.title",

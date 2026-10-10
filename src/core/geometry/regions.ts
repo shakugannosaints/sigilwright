@@ -26,6 +26,10 @@ export interface GeometryRelation {
   /** Matching points transform from side 0 to side 1; color never selects it. */
   mapping?: { center: V2; angle: number; scale?: number; target?: V2; mirror?: boolean }
   orbit?: number[][]
+  /** Missing members keep only proven local correspondences; native outline
+   * orbits still require their original complete rotational group. */
+  orbitSteps?: number[]
+  orbitPeriod?: number
   contact?: V2
   closed?: boolean
 }
@@ -52,7 +56,7 @@ function inside(p: V2, points: V2[]): boolean {
   return yes
 }
 export const inRegion = (p: V2, r: Region) => inside(p, r.outer) && !r.holes.some(h => inside(p, h))
-function outlineContains(e: BoundaryEntity, p: V2): boolean {
+export function outlineContains(e: BoundaryEntity, p: V2): boolean {
   const g = e.geom
   return g.family === 'circle' ? dist(g.center!, p) < g.radius! - INK_EPS
     : !g.star && inside(p, g.vertices) && g.curves.every(c => distToCurve(p, c) > INK_EPS)
@@ -72,6 +76,111 @@ function integral(e: RegionEdge): number {
 export function regionGeometry(f: Features): RegionGeometry {
   const hit = cache.get(f); if (hit) return hit
   const result = buildRegions(f); cache.set(f, result); return result
+}
+/** Processing coordinates the actual bounded faces. This is the same exact
+ * contour correspondence as whole outlines, applied to a different object.
+ * Original outline rules and their generator/amplifier rewards are unchanged. */
+const rotationCache = new WeakMap<RegionGeometry, { relations: GeometryRelation[]; limited: boolean }>()
+export function regionRotations(g: RegionGeometry): { relations: GeometryRelation[]; limited: boolean } {
+  const hit = rotationCache.get(g); if (hit) return hit
+  const empty = { relations: [] as GeometryRelation[], limited: false }
+  if (g.warning || !g.regions.length) return empty
+  const centers = [...new Map([{ x: 0, y: 0 }, ...g.outlines.map(o => o.geom.center!).filter(Boolean)].map(p => [key(p), p])).values()]
+  const transform = (p: V2, center: V2, angle: number) => {
+    const x = p.x - center.x, y = p.y - center.y
+    return { x: center.x + x * Math.cos(angle) - y * Math.sin(angle), y: center.y + x * Math.sin(angle) + y * Math.cos(angle) }
+  }
+  const normalized = (ranges: [number, number][], tol: number) => {
+    const pieces: [number, number][] = []
+    for (const [from, to] of ranges) {
+      if (to - from >= 1 - tol) return [[0, 1]] as [number, number][]
+      const a = ((from % 1) + 1) % 1, b = a + to - from
+      if (b <= 1) pieces.push([a,b]); else pieces.push([a,1],[0,b-1])
+    }
+    const merged: [number, number][] = []
+    for (let [a,b] of pieces.sort((a,b) => a[0]-b[0])) {
+      if (a < tol) a=0; if (1-b < tol) b=1
+      if (b-a <= tol) continue
+      const last = merged.at(-1)
+      if (last && a <= last[1] + tol) last[1] = Math.max(last[1], b); else merged.push([a,b])
+    }
+    return merged
+  }
+  const traces = g.regions.map(r => {
+    const curves: Curve[] = [], circles = new Map<string, { c: Extract<Curve,{t:'circle'}>; ranges: [number,number][] }>()
+    for (const id of r.edges) {
+      const e = g.edges[id]
+      if (e.left === e.right) continue // a slit does not change the region contour
+      if (e.curve.t === 'circle') {
+        const k = circleKey(e.curve), x = circles.get(k) ?? { c:e.curve, ranges:[] }
+        x.ranges.push([e.from,e.to]); circles.set(k,x)
+      } else curves.push({t:'seg',a:e.a,b:e.b})
+    }
+    return { lines: contour(curves), curves, circles:[...circles.values()].map(x => ({...x,ranges:normalized(x.ranges,INK_EPS/x.c.r)})) }
+  })
+  // Green's theorem gives an analytic centroid, including holes and arcs.
+  // It is only a candidate filter; exact contours still prove correspondence.
+  const centroids = g.regions.map(r => {
+    let x=0,y=0
+    for (const id of r.edges) {
+      const e=g.edges[id]; if (e.left===e.right) continue
+      const sign=e.left===r.id?1:-1, c=e.curve
+      if (c.t==='circle') {
+        const fx=(t:number)=>.5*c.r*(c.c.x**2*Math.sin(t)+2*c.c.x*c.r*(t/2+Math.sin(2*t)/4)+c.r**2*(Math.sin(t)-Math.sin(t)**3/3))
+        const fy=(t:number)=>.5*c.r*(-(c.c.y**2)*Math.cos(t)+2*c.c.y*c.r*(t/2-Math.sin(2*t)/4)+c.r**2*(-Math.cos(t)+Math.cos(t)**3/3))
+        x+=sign*(fx(e.to*TAU)-fx(e.from*TAU)); y+=sign*(fy(e.to*TAU)-fy(e.from*TAU))
+      } else {
+        const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y
+        x+=sign*.5*dy*(e.a.x**2+e.a.x*dx+dx**2/3)
+        y-=sign*.5*dx*(e.a.y**2+e.a.y*dy+dy**2/3)
+      }
+    }
+    return {x:x/Math.max(r.area,1e-20),y:y/Math.max(r.area,1e-20)}
+  })
+  let work = 0
+  const buckets = new Map<number, number[]>()
+  for (const r of g.regions) { const k=Math.floor(r.area/(INK_EPS*4)); buckets.set(k,[...(buckets.get(k)??[]),r.id]) }
+  const candidates = (r: Region) => {
+    const k=Math.floor(r.area/(INK_EPS*4))
+    return [k-1,k,k+1].flatMap(k=>buckets.get(k)??[])
+  }
+  const corresponds = (a: number, b: number, center: V2, angle: number) => {
+    const aa=g.regions[a], bb=g.regions[b]
+    if (Math.abs(aa.area-bb.area)>INK_EPS*4 || Math.abs(aa.perimeter-bb.perimeter)>INK_EPS*8) return false
+    if (dist(transform(centroids[a],center,angle),centroids[b])>INK_EPS*2+1e-12/Math.max(1e-20,Math.min(aa.area,bb.area))) return false
+    work += traces[a].curves.length + traces[a].circles.length + 1
+    if (work > REGION_LIMITS.intersections * 8) return false
+    const x=traces[a], y=traces[b]
+    if (x.circles.length!==y.circles.length) return false
+    if ((x.curves.length || y.curves.length) && !sameContour(contour(x.curves.map(c => c.t==='seg' ? {...c,a:transform(c.a,center,angle),b:transform(c.b,center,angle)} : c)),y.lines,INK_EPS*2)) return false
+    return x.circles.every(c => {
+      const p=transform(c.c.c,center,angle), other=y.circles.find(z=>dist(z.c.c,p)+Math.abs(z.c.r-c.c.r)<=INK_EPS*2)
+      if (!other) return false
+      const tol=INK_EPS*2/c.c.r, ranges=normalized(c.ranges.map(([a,b])=>[a+angle/TAU,b+angle/TAU]),tol)
+      return ranges.length===other.ranges.length && ranges.every((r,i)=>Math.abs(r[0]-other.ranges[i][0])<=tol && Math.abs(r[1]-other.ranges[i][1])<=tol)
+    })
+  }
+  const groups = new Map<string, GeometryRelation>()
+  for (const center of centers) for (const a of g.regions) for (let n=12;n>=3;n--) {
+    const orbit=[a.id], steps=[0]
+    for (let step=1;step<n;step++) {
+      const b=candidates(a).find(id=>!orbit.includes(id)&&corresponds(a.id,id,center,TAU*step/n))
+      if (b!==undefined) { orbit.push(b); steps.push(step) }
+    }
+    if (work > REGION_LIMITS.intersections * 8) { const limited={relations:[],limited:true}; rotationCache.set(g,limited); return limited }
+    if (orbit.length<3) continue
+    const k=orbit.slice().sort((a,b)=>a-b).join(':')
+    const strength=(1-1/n)*orbit.length/n
+    if ((groups.get(k)?.strength ?? 0) < strength) {
+      const edges=[...new Set(orbit.flatMap(id=>g.regions[id].edges))]
+      groups.set(k,{kind:'rotation',strength,area:orbit.reduce((s,id)=>s+g.regions[id].area,0),outlines:[],regions:orbit,edges,
+        sides:[g.regions[orbit[0]].edges,g.regions[orbit[1]].edges],orbit:orbit.map(id=>g.regions[id].edges),mapping:{center,angle:TAU/n},
+        ...(orbit.length<n?{orbitSteps:steps,orbitPeriod:n}:{})})
+    }
+  }
+  empty.relations=[...groups.values()].filter(r=>![...groups.values()].some(other=>other!==r&&other.strength>=r.strength
+    && other.regions.length>r.regions.length&&r.regions.every(id=>other.regions.includes(id))))
+  rotationCache.set(g,empty); return empty
 }
 function buildRegions(f: Features): RegionGeometry {
   const outlineKey = (o: BoundaryEntity) => `${o.geom.family}:${key(o.geom.center ?? { x: 0, y: 0 })}:${quant(o.geom.size)}:` +

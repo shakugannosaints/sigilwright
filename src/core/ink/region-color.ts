@@ -57,6 +57,11 @@ function phaseScore(g: RegionGeometry, r: GeometryRelation, opposite: boolean): 
 }
 function phaseScoreUncached(g: RegionGeometry, r: GeometryRelation, opposite: boolean): number {
   if (r.orbit?.length && r.mapping) {
+    if (r.orbitSteps && r.orbitPeriod) {
+      const steps=r.orbitSteps, period=r.orbitPeriod, orbit=r.orbit
+      return orbit.reduce((n,side,i)=>n+phaseScore(g,{...r,orbit:undefined,orbitSteps:undefined,
+        sides:[side,orbit[(i+1)%orbit.length]],mapping:{...r.mapping!,angle:r.mapping!.angle*((steps[(i+1)%steps.length]-steps[i]+period)%period)}},opposite),0)/orbit.length
+    }
     const orbit = r.orbit, n = orbit.length, gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a
     let best = 0
     for (let step = 1; step <= Math.floor(n / 2); step++) {
@@ -107,6 +112,21 @@ export function relevantRelations(g: RegionGeometry, core?: Core) {
     || r.regions.some(id => inRegion(core.center, g.regions[id]))) : g.relations
 }
 export interface RegionColorBonus { affinity: number; phase: number; harmony: number; multiplier: number; shapeIds: string[] }
+/** Raw local color evidence, shared by all uses. Economic callers decide how
+ * to allocate the corresponding region's contribution, never its RGB meaning. */
+export function relationColor(g: RegionGeometry, element: ElementId, ctx: InkContext, r: GeometryRelation) {
+  const opposite = r.kind === 'opposition'
+  const phase = (opposite ? ctx.opposite : ctx.similar) ? phaseScore(g, r, opposite) : 0
+  const ingredients = FUSIONS[element as keyof typeof FUSIONS]
+  let harmony = 0
+  if (ingredients && r.kind === 'shared') {
+    const a = samples(g, r.sides[0]), b = samples(g, r.sides[1])
+    const balance = Math.max(Math.min(affinity(a, ingredients[0]), affinity(b, ingredients[1])),
+      Math.min(affinity(a, ingredients[1]), affinity(b, ingredients[0])))
+    harmony = balance * affinity(samples(g, r.edges), element)
+  }
+  return { phase, harmony }
+}
 /** One geometric correspondence selects one phase mode. Affinity and phase
  * retain the spatial profile; they never compare whole-drawing average colors. */
 export function regionColorBonus(g: RegionGeometry, element: ElementId, ctx: InkContext,
@@ -116,16 +136,9 @@ export function regionColorBonus(g: RegionGeometry, element: ElementId, ctx: Ink
   if (!hasPaint) return { affinity: 0, phase: 0, harmony: 0, multiplier: 1, shapeIds: [] }
   const contract = affinity(samples(g, edges), element), mass = relations.reduce((n, r) => n + relationMass(r), 0)
   let phase = 0, harmony = 0
-  const ingredients = FUSIONS[element as keyof typeof FUSIONS]
   for (const r of relations) {
-    const weight = relationMass(r), opposite = r.kind === 'opposition'
-    if (opposite ? ctx.opposite : ctx.similar) phase += weight * phaseScore(g, r, opposite)
-    if (ingredients && r.kind === 'shared') {
-      const a = samples(g, r.sides[0]), b = samples(g, r.sides[1])
-      const balance = Math.max(Math.min(affinity(a, ingredients[0]), affinity(b, ingredients[1])),
-        Math.min(affinity(a, ingredients[1]), affinity(b, ingredients[0])))
-      harmony += weight * balance * affinity(samples(g, r.edges), element)
-    }
+    const weight = relationMass(r), local = relationColor(g, element, ctx, r)
+    phase += weight * local.phase; harmony += weight * local.harmony
   }
   phase /= 1 + mass; harmony /= 1 + mass
   return { affinity: contract, phase, harmony,

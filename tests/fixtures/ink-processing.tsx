@@ -11,6 +11,7 @@ import { fmtMul } from '../../src/core/math/format'
 import { t, useLocale } from '../../src/i18n'
 import { processingExamples } from './processingExamples'
 import { processingShowcase } from './processingShowcase'
+import { processingRoutes } from './processingRoutes'
 import { game, initializeSaves, replaceGame } from '../../src/ui/runtime'
 import { useUI } from '../../src/ui/store'
 import { useStudio } from '../../src/ui/studio/studioStore'
@@ -39,10 +40,10 @@ for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
 g.state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, false]))
 for (const id of Object.keys(g.state.res)) g.state.res[id] = new Decimal(id.startsWith('ink.') ? 10000 : '1e500')
 g.invalidate()
-for (const id of ['foundation', 'fire', 'earth', 'water', 'wind', 'mixer', 'processing', 'similar', 'opposite'])
+for (const id of ['foundation', 'fire', 'earth', 'water', 'wind', 'mixer', 'processing', 'domains', 'coordination', 'similar', 'opposite'])
   if (!g.research(`r.ink.${id}`)) throw new Error(`Fixture research failed: ${id}`)
-const query = new URLSearchParams(location.search), showcase = query.get('showcase') === '1'
-const schemes = processingShowcase(220)
+const query = new URLSearchParams(location.search), routeMode = query.get('routes') === '1', showcase = query.get('showcase') === '1' || routeMode
+const schemes = routeMode ? processingRoutes(220) : processingShowcase(220)
 const names: Record<string, string> = showcase ? Object.fromEntries(Object.entries(schemes).map(([id, s]) => [id, s.name])) : { direct: '单环', winding: '双环环域', parallel: '六瓣轮转', concentrated: '六瓣·偏置染色', shortcut: '双环·横切', mixer: '两仪调和', separate: '两仪·统一混色', unpainted: '无色单环', closed: '三圆闭切', generator: '生成阵·三重围合', amplifier: '增幅阵·六瓣轮转' }
 const examples = showcase ? Object.fromEntries(Object.entries(schemes).map(([id, s]) => [id, s.doc])) : processingExamples(220)
 if (!showcase) examples.amplifier = examples.parallel
@@ -56,7 +57,7 @@ const source = g.addNode('ink-source', 1950, 850)!
 for (const [from, port, to] of [[last.id, 'out', split], [split, 'o1', dyer], [split, 'o2', fusion], [fusion, 'out', mixer], [split, 'o3', source]])
   if (!g.connect(from, port, to, 'in')) throw new Error('Fixture feed failed')
 g.removeNodes(g.state.blueprint.nodes.filter(n => n.id.startsWith('gp-') && n.type !== 'sigil' && n.id !== 'gp-merge').map(n => n.id))
-g.setInkProcessingDesign(dyer, ids[showcase ? 'show-flower' : 'parallel']); g.setInkProcessingDesign(mixer, ids[showcase ? 'show-steam' : 'mixer'])
+g.setInkProcessingDesign(dyer, ids[routeMode ? 'route-flower-center' : showcase ? 'show-flower' : 'parallel']); g.setInkProcessingDesign(mixer, ids[routeMode ? 'route-dual-start' : showcase ? 'show-steam' : 'mixer'])
 replaceGame(g)
 useUI.setState(s => ({ modal: null, settings: { ...s.settings, music: 0, sfx: 0, guide: false, geometrySound: false, perf: 'saver', promptKindChange: false } }))
 const load = (name: string) => {
@@ -69,16 +70,24 @@ const load = (name: string) => {
   useUI.getState().openStudio(ids[name]); useStudio.getState().set({ solveEnabled: true, processingRecipe: ['generator', 'amplifier'].includes(name) ? undefined : recipe })
 }
 const initial = query.get('case')
-load(initial && ids[initial] ? initial : showcase ? 'show-flower' : 'parallel')
-Object.assign(window, { inkProcessingFixture: { ui: useUI, studio: useStudio, load, ids, dyer, mixer, get game() { return game } } })
+const setStage = (stage: number) => {
+  for (const [id, level] of [['r.ink.domains', 2], ['r.ink.coordination', 3]] as const) {
+    game.state.research = game.state.research.filter(r => r !== id)
+    if (stage >= level) game.state.research.push(id)
+  }
+  game.invalidate()
+}
+if (query.has('stage')) setStage(Number(query.get('stage')))
+load(initial && ids[initial] ? initial : routeMode ? 'route-flower-center' : showcase ? 'show-flower' : 'parallel')
+Object.assign(window, { inkProcessingFixture: { ui: useUI, studio: useStudio, load, setStage, ids, dyer, mixer, get game() { return game } } })
 function Controls() {
   useLocale()
-  const [report, setReport] = useState({ processing: true, factor: 0, rate: 0, capacity: 0, designId: '' })
+  const [report, setReport] = useState({ processing: true, factor: 0, yield: 1, rate: 0, capacity: 0, designId: '' })
   useEffect(() => {
     const update = () => {
       const s = useStudio.getState(), a = s.processingRecipe ? analyzeProcessing(s.doc, s.processingRecipe, game.ctx()) : undefined
       const status = game.productionFor().devices.get(s.processingRecipe === 'steam' ? mixer : dyer)
-      setReport({ processing: !!a, factor: a?.factor ?? 0, rate: status?.rate.mul(60).toNumber() ?? 0, capacity: status?.capacity.mul(60).toNumber() ?? 0, designId: s.designId ?? '' })
+      setReport({ processing: !!a, factor: a?.factor ?? 0, yield: a?.yield ?? 1, rate: status?.rate.mul(60).toNumber() ?? 0, capacity: status?.capacity.mul(60).toNumber() ?? 0, designId: s.designId ?? '' })
     }
     update(); const timer = setInterval(update, 250); return () => clearInterval(timer)
   }, [])

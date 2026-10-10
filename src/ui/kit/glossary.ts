@@ -28,6 +28,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('amplifier', 'studio.kind.amplifier', 'ui.text.689921f20c'),
   entry('processing', 'processing.design', 'processing.help'),
   entry('processingEfficiency', 'processing.factor', 'processing.factor.help'),
+  entry('processingYield', 'processing.yield', 'processing.yield.help'),
   ...['enclosure', 'annulus', 'shared', 'tangent', 'rotation', 'opposition'].map(kind =>
     entry(`region.${kind}`, `rule.st.region.${kind}`, `glossary.region.${kind}`)),
   entry('slot', 'stat.slots', 'ui.text.d308e0cf0d'),

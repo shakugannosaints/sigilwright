@@ -16,6 +16,10 @@ export function wikiText(key: string): string {
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
     regionGain: REGION_GAIN, processingDensity: REGION_COLOR.density,
+    processingSpeedStability: PROCESSING.speed.stability, processingSpeedHarmony: PROCESSING.speed.harmony,
+    processingSpeedCoordination: PROCESSING.speed.coordination, processingSpeedAffinity: PROCESSING.speed.affinity,
+    processingYieldStability: PROCESSING.yield.stability, processingYieldHarmony: PROCESSING.yield.harmony,
+    processingYieldCoordination: PROCESSING.yield.coordination, processingYieldAffinity: PROCESSING.yield.affinity,
     processingReference: PROCESSING.reference.toFixed(4), regionPaths: REGION_LIMITS.paths,
     regionEdges: REGION_LIMITS.edges, regionIntersections: REGION_LIMITS.intersections,
     colorAffinityGain: REGION_COLOR.affinity, colorPhaseGain: REGION_COLOR.phase, colorHarmonyGain: REGION_COLOR.harmony })

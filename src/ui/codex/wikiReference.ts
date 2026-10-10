@@ -8,6 +8,7 @@ const topics: Record<string, string> = {
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
   generator: 'generator', resonance: 'generator', k: 'generator', quality: 'generator', basefour: 'generator',
   amplifier: 'amplifier', multiplier: 'amplifier', throughput: 'amplifier',
+  processing: 'ink-processing', processingEfficiency: 'ink-processing', processingYield: 'ink-processing',
   condenser: 'condenser', mana: 'condenser', altar: 'altar', insight: 'altar',
   sub: 'sub', subcore: 'sub', embedded: 'sub', embedEfficiency: 'sub', embedDepth: 'sub-transfer',
   inscription: 'inscription', insring: 'inscription', insletter: 'inscription', insslot: 'inscription', inscap: 'inscription', inssystem: 'inscription',

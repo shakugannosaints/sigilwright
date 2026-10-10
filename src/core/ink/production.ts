@@ -48,9 +48,10 @@ export function inkRecipe(node: BPNode): InkId | undefined {
   const id = INK_IDS[node.cfg?.color ?? (node.type === 'ink-mixer' ? 4 : 0)]
   return id && (id in FUSIONS) === (node.type === 'ink-mixer') ? id : undefined
 }
-export function dyeCost(id: InkId, amount: number): Record<string, number> {
-  return id in FUSIONS ? Object.fromEntries(FUSIONS[id as keyof typeof FUSIONS].map(x => [inkResource(x), amount / 2]))
-    : { 'ink.raw': amount }
+export function dyeCost(id: InkId, amount: number, materialYield = 1): Record<string, number> {
+  const used = amount / (Number.isFinite(materialYield) ? Math.max(1, materialYield) : 1)
+  return id in FUSIONS ? Object.fromEntries(FUSIONS[id as keyof typeof FUSIONS].map(x => [inkResource(x), used / 2]))
+    : { 'ink.raw': used }
 }
 const unlocked = (g: Game, id: InkId) => g.hasResearch(`r.ink.${id in FUSIONS ? 'mixer' : id}`)
 export function queueInk(g: Game, nodeId: string, amount: number): boolean {
@@ -71,6 +72,7 @@ export interface InkDeviceProduction {
   limitedBy?: 'idle' | 'locked' | 'element' | string
   processing?: ProcessingAnalysis
   processingFactor?: number
+  processingYield?: number
 }
 export interface InkProduction {
   /** Net wallet rates, including material consumption. */
@@ -78,36 +80,37 @@ export interface InkProduction {
   devices: Map<string, InkDeviceProduction>
   orders: Map<string, Decimal>
 }
-interface Group { id: InkId; feed: Decimal; capacity: Decimal; request: Decimal; factor: number;
-  nodes: { node: BPNode; feed: Decimal; request: Decimal; factor: number }[] }
+interface Request { node: BPNode; id: InkId; feed: Decimal; request: Decimal; factor: number; yield: number }
+interface Group { id: InkId; feed: Decimal; capacity: Decimal; factor: Decimal; nodes: Request[] }
 
-/** Proportional allocation, continuing with unaffected recipes after a material
- * runs out. Splitting/reordering devices cannot change a recipe's total budget. */
-function allocate(groups: Group[], available: Record<string, Decimal>): Map<InkId, Decimal> {
-  const remaining = new Map(groups.map(x => [x.id, x.request])), made = new Map(groups.map(x => [x.id, new Decimal(0)]))
-  let active = groups.filter(x => x.request.gt(0))
+/** Recipes share material fairly by actual requested output. Every drawing's
+ * own material bill is retained; device counts never average material yields. */
+function allocate(nodes: Request[], available: Record<string, Decimal>): Map<string, Decimal> {
+  const remaining = new Map(nodes.map(x => [x.node.id, x.request])), made = new Map(nodes.map(x => [x.node.id, new Decimal(0)]))
+  let active = nodes.filter(x => x.request.gt(0))
   while (active.length) {
     const demand: Record<string, Decimal> = {}
-    for (const x of active) for (const [res, unit] of Object.entries(dyeCost(x.id, 1)))
-      demand[res] = (demand[res] ?? new Decimal(0)).add(remaining.get(x.id)!.mul(unit))
+    for (const x of active) for (const [res, unit] of Object.entries(dyeCost(x.id, 1, x.yield)))
+      demand[res] = (demand[res] ?? new Decimal(0)).add(remaining.get(x.node.id)!.mul(unit))
     let factor = new Decimal(1)
     for (const [res, need] of Object.entries(demand)) if (need.gt(0)) factor = factor.min((available[res] ?? new Decimal(0)).div(need).max(0))
     const exhausted = new Set(Object.entries(demand).filter(([res, need]) => need.gt(0)
       && (available[res] ?? new Decimal(0)).lte(need.mul(factor))).map(([res]) => res))
     for (const x of active) {
-      const amount = remaining.get(x.id)!.mul(factor)
-      made.set(x.id, made.get(x.id)!.add(amount)); remaining.set(x.id, remaining.get(x.id)!.sub(amount).max(0))
-      for (const [res, unit] of Object.entries(dyeCost(x.id, 1))) available[res] = (available[res] ?? new Decimal(0)).sub(amount.mul(unit)).max(0)
+      const amount = remaining.get(x.node.id)!.mul(factor)
+      made.set(x.node.id, made.get(x.node.id)!.add(amount)); remaining.set(x.node.id, remaining.get(x.node.id)!.sub(amount).max(0))
+      for (const [res, unit] of Object.entries(dyeCost(x.id, 1, x.yield)))
+        available[res] = (available[res] ?? new Decimal(0)).sub(amount.mul(unit)).max(0)
     }
     if (factor.gte(1)) break
-    active = active.filter(x => !Object.keys(dyeCost(x.id, 1)).some(res => exhausted.has(res)))
+    active = active.filter(x => !Object.keys(dyeCost(x.id, 1, x.yield)).some(res => exhausted.has(res)))
   }
   return made
 }
 
-/** Pure per-interval transaction. Stocks and that interval's source output are
- * shared fairly before settlement, so online, offline and finite orders use
- * the same rule. Never call g.produce here (that getter owns this plan). */
+/** Pure interval transaction shared by online ticks, offline events and orders.
+ * Compression aggregates the recipe's element supply before evaluating drawings.
+ * Materials are billed per device, with finite orders capped before allocation. */
 export function planInkProduction(g: Game, base: Record<string, Decimal>, seconds: number): InkProduction {
   const result: InkProduction = { rates: base, devices: new Map(), orders: new Map() }
   if (!g.state.inkWorld || !(seconds > 0)) return result
@@ -121,73 +124,62 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
     if (!['ink-dyer', 'ink-mixer'].includes(node.type)) continue
     const id = inkRecipe(node), feed = id ? realChannel(g.flow.nodes.get(node.id)?.input.in, id, units).max(0) : new Decimal(0)
     const status: InkDeviceProduction = { feed, capacity: new Decimal(0), rate: new Decimal(0) }
-    let factor = 1
+    let factor = 1, materialYield = 1
     if (id && node.design && g.hasResearch('r.ink.processing')) {
       const design = g.state.designs[node.design]
       if (design && g.designReady(design.id)) {
         status.processing = analyzeProcessing(design.doc, id, g.ctx())
-        factor = status.processing.factor
+        factor = status.processing.factor; materialYield = status.processing.yield
       } else { factor = 0; status.limitedBy = 'processing' }
     }
-    status.processingFactor = factor
+    status.processingFactor = factor; status.processingYield = materialYield
     result.devices.set(node.id, status)
     if (!id || !unlocked(g, id)) { status.limitedBy = 'locked'; continue }
     if (node.cfg?.auto !== 1 && !(node.cfg?.queued! > 0)) { status.limitedBy = 'idle'; continue }
     if (!feed.gt(0)) { status.limitedBy = 'element'; continue }
     let group = groups.get(id)
-    if (!group) { group = { id, feed: new Decimal(0), capacity: new Decimal(0), request: new Decimal(0), factor: 1, nodes: [] }; groups.set(id, group) }
-    group.feed = group.feed.add(feed); group.nodes.push({ node, feed, request: new Decimal(0), factor })
+    if (!group) { group = { id, feed: new Decimal(0), capacity: new Decimal(0), factor: new Decimal(1), nodes: [] }; groups.set(id, group) }
+    group.feed = group.feed.add(feed); group.nodes.push({ node, id, feed, request: new Decimal(0), factor, yield: materialYield })
   }
   if (!groups.size) return result
   result.rates = { ...base }
   for (const group of groups.values()) {
     const baseCapacity = compressedInkFeed(group.feed).mul(INK_FEED_RATE * efficiency).add(INK_IDLE_RATE)
-    group.factor = group.feed.gt(0) ? group.nodes.reduce((n, x) => n + x.feed.div(group.feed).toNumber() * x.factor, 0) : 1
-    group.capacity = baseCapacity.mul(group.factor).min(group.feed)
-    const scale = group.factor > 0 ? group.capacity.div(baseCapacity.mul(group.factor)) : new Decimal(0)
     for (const x of group.nodes) {
-      const capacity = baseCapacity.mul(x.feed.div(group.feed)).mul(x.factor).mul(scale)
-      x.request = capacity
-      group.request = group.request.add(x.request)
+      const capacity = baseCapacity.mul(x.feed.div(group.feed)).mul(x.factor).min(x.feed)
+      x.request = x.node.cfg?.auto === 1 ? capacity : capacity.min(new Decimal(x.node.cfg?.queued ?? 0).div(seconds))
+      group.capacity = group.capacity.add(capacity)
       result.devices.get(x.node.id)!.capacity = capacity
     }
+    group.factor = baseCapacity.gt(0) ? group.capacity.div(baseCapacity) : new Decimal(0)
   }
   const available: Record<string, Decimal> = {}
   for (const res of ['ink.raw', ...INK_IDS.map(inkResource)])
     available[res] = (g.state.res[res] ?? new Decimal(0)).div(seconds).add(base[res] ?? 0).max(0)
   const all = [...groups.values()], basics = all.filter(x => !(x.id in FUSIONS)), mixed = all.filter(x => x.id in FUSIONS)
-  const nodeRates = new Map<string, Decimal>()
-  const capOrder = (group: Group, rate: Decimal) => group.nodes.reduce((total, x) => {
-    const share = group.request.gt(0) ? rate.mul(x.request.div(group.request)) : new Decimal(0)
-    const actual = x.node.cfg?.auto === 1 ? share : share.min(new Decimal(x.node.cfg?.queued ?? 0).div(seconds))
-    nodeRates.set(x.node.id, actual)
-    return total.add(actual)
-  }, new Decimal(0))
-  const baselineAvailable = { ...available }, made = allocate(basics, available)
-  for (const group of basics) {
-    const rate = capOrder(group, made.get(group.id)!)
-    made.set(group.id, rate); available[inkResource(group.id)] = available[inkResource(group.id)].add(rate)
-  }
-  const mixerAvailable = { ...available }
-  for (const [id, rate] of allocate(mixed, available)) made.set(id, capOrder(groups.get(id)!, rate))
+  const baselineAvailable = { ...available }, basicRates = allocate(basics.flatMap(x => x.nodes), available)
+  for (const group of basics) for (const x of group.nodes)
+    available[inkResource(group.id)] = available[inkResource(group.id)].add(basicRates.get(x.node.id) ?? 0)
+  const mixerAvailable = { ...available }, mixedRates = allocate(mixed.flatMap(x => x.nodes), available)
   for (const group of all) {
-    const rate = made.get(group.id) ?? new Decimal(0)
+    const made = group.id in FUSIONS ? mixedRates : basicRates
+    const rate = group.nodes.reduce((n,x) => n.add(made.get(x.node.id) ?? 0), new Decimal(0))
     const consumed = !rate.gt(0) ? new Decimal(0) : rate.gte(group.capacity) ? group.feed
       : feedForRate(rate.div(group.factor), efficiency).max(rate).min(group.feed)
     result.rates[group.id] = (result.rates[group.id] ?? new Decimal(0)).sub(consumed).max(0)
     const res = inkResource(group.id)
     result.rates[res] = (result.rates[res] ?? new Decimal(0)).add(rate)
-    for (const [material, unit] of Object.entries(dyeCost(group.id, 1))) result.rates[material] = (result.rates[material] ?? new Decimal(0)).sub(rate.mul(unit))
     const stocks = group.id in FUSIONS ? mixerAvailable : baselineAvailable
-    const limiter = Object.entries(dyeCost(group.id, 1)).sort(([a, ca], [b, cb]) =>
-      (stocks[a] ?? new Decimal(0)).div(ca).cmp((stocks[b] ?? new Decimal(0)).div(cb)))[0][0]
     for (const x of group.nodes) {
-      const actual = nodeRates.get(x.node.id) ?? new Decimal(0)
+      const actual = made.get(x.node.id) ?? new Decimal(0), costs = dyeCost(group.id, 1, x.yield)
+      for (const [material, unit] of Object.entries(costs))
+        result.rates[material] = (result.rates[material] ?? new Decimal(0)).sub(actual.mul(unit))
+      const limiter = Object.entries(costs).sort(([a, ca], [b, cb]) =>
+        (stocks[a] ?? new Decimal(0)).div(ca).cmp((stocks[b] ?? new Decimal(0)).div(cb)))[0][0]
       const status = result.devices.get(x.node.id)!
       status.rate = actual
       if (x.factor === 0) status.limitedBy = 'processing'
-      const wanted = x.node.cfg?.auto === 1 ? x.request : x.request.min(new Decimal(x.node.cfg?.queued ?? 0).div(seconds))
-      if (actual.lt(wanted.mul(.999999))) status.limitedBy = limiter
+      else if (actual.lt(x.request.mul(.999999))) status.limitedBy = limiter
       if (x.node.cfg?.auto !== 1) result.orders.set(x.node.id, actual.mul(seconds))
     }
   }
