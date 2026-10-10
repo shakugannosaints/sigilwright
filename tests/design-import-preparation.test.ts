@@ -8,6 +8,7 @@ import { importDesignInBackground, type DesignImportSource, type ImportReply, ty
 import { unpackPreview } from '../src/ui/studio/preview'
 import { ANALYSIS_IDLE_TIMEOUT } from '../src/core/performance'
 import type { DesignPackage } from '../src/core/save/designPackage'
+import { curveSampleDocument } from '../src/content/economy/subarray-samples'
 
 const scope = { onmessage: undefined as ((event: { data: ImportRequest }) => void) | undefined,
   postMessage: (data: ImportReply, options?: StructuredSerializeOptions) => { replies.push(structuredClone(data, options)) } }
@@ -34,12 +35,8 @@ const setup = () => {
   g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered'])); g.invalidate(); g.ctx(); return g
 }
 const bundle = (curved = true): DesignPackage => ({ version: 1, kind: 'design', name: '导入测试', roots: [1], designs: [{ id: 1, name: '导入测试', doc: {
-  nextSeq: 5, ins: { text: 'ADEEF', layout: 'ring' }, shapes: [
-    { id: 's1', seq: 1, prim: 'tri', p: { cx: 0, cy: 0, R: .7, rot: Math.PI / 2 } },
-    { id: 's2', seq: 2, prim: 'circle', p: { cx: 0, cy: 0, r: .7 } },
-    { id: 's3', seq: 3, prim: 'arc', p: { x1: -.9, y1: 0, x2: .9, y2: 0, h: .9 } },
-    ...(curved ? [{ id: 's4', seq: 4, prim: 'arc', p: { x1: .9, y1: 0, x2: -.9, y2: 0, h: .9 } }] : []),
-  ],
+  ...curveSampleDocument(), ins: { text: 'ADEEF', layout: 'ring' },
+  shapes: curveSampleDocument().shapes.filter(s => curved || s.seq % 4 !== 0),
 } }] })
 const prepare = (g: Game, raw: DesignImportSource): PreparedDesignImport => {
   replies = []; scope.onmessage!({ data: { snapshot: analysisSnapshot(g), bundle: raw, curves: g.curveScoreSnapshot() } })

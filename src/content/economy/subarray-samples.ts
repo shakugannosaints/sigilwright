@@ -7,6 +7,18 @@ const circle = (d: SigilDoc, r: number) => put(d, 'circle', { cx: 0, cy: 0, r })
 const poly = (d: SigilDoc, prim: string, R: number, rot = Math.PI / 2) => put(d, prim, { cx: 0, cy: 0, R, rot })
 export type SubarraySample = 'fire' | 'aether' | 'curve' | 'cycle'
 
+/** Two independent streamline loops, with incircles that do not replace them. */
+export function curveSampleDocument(): SigilDoc {
+  let d = emptyDoc()
+  for (const cx of [-.4, .4]) {
+    d = put(d, 'tri', { cx, cy: 0, R: .25, rot: Math.PI / 2 })
+    d = put(d, 'circle', { cx, cy: 0, r: .125 })
+    d = put(d, 'arc', { x1: cx - .3, y1: 0, x2: cx + .3, y2: 0, h: .3 })
+    d = put(d, 'arc', { x1: cx + .3, y1: 0, x2: cx - .3, y2: 0, h: .3 })
+  }
+  return d
+}
+
 /** Public, editable examples also used as the ordinary calibration baseline.
  * These only create drawings: no resources, rules or production are granted. */
 export function createSubarraySample(g: Game, kind: SubarraySample, references = 12): string[] {
@@ -44,10 +56,9 @@ export function createSubarraySample(g: Game, kind: SubarraySample, references =
     return d
   }
   if (kind === 'curve') {
-    let d = circle(poly(emptyDoc(), 'tri', .7), .7)
-    d = put(d, 'arc', { x1: -.9, y1: 0, x2: .9, y2: 0, h: .9 })
-    d = put(d, 'arc', { x1: .9, y1: 0, x2: -.9, y2: 0, h: .9 })
-    return [save('样机 · 闭合流线', d)]
+    // Full circumcircles already supply streamline, so extra arcs around them
+    // contribute nothing. These loops provide real curve gains above the gate.
+    return [save('样机 · 闭合流线', curveSampleDocument())]
   }
   if (leaf.shapes.some(s => !g.isUnlocked('prim', s.prim))) return []
   const prefix = `样机 · ${aether ? '玄质' : kind === 'cycle' ? '回环' : '炎核'}`
