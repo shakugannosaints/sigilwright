@@ -30,7 +30,7 @@ import type { NamedProgress } from '../../core/sigil/defs'
 import { costBalanceRows, togglePin } from '../../core/economy/pin'
 import { Calculations } from './Calculations'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
-import { codexSearchItems, ruleKnown } from './search'
+import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout } from './researchLayout'
 
 type Tab = 'research' | 'ink' | 'rules' | 'techniques' | 'named' | 'calculations' | 'trials'
@@ -314,7 +314,7 @@ export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => v
                   <Icon name={known ? r.icon : 'sigil'} size={20} />
                   <span className="serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</span>
                   <span className={`cx-rule-state ${st}`}>
-                    {t(discoveredResearch && st === 'aware' ? 'codex.discovery.rule' : `codex.state.${st}`)}{deep && st === 'mastered' && L > 0 ? ` · ${t('codex.lv', { l: L })}` : ''}
+                    {t(discoveredResearch && st === 'aware' ? 'codex.discovery.rule' : ruleStateKey(game, r.id))}{deep && st === 'mastered' && L > 0 ? ` · ${t('codex.lv', { l: L })}` : ''}
                     {fresh.has(`rule:${r.id}`) && <i className="new-dot" />}
                   </span>
                 </button>
@@ -345,7 +345,7 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
         {known && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
       </div>
       <div className="cx-d-foot">
-        <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(st === 'aware' && research && game.researchDiscount(research.id) < 1 ? 'codex.discovery.rule' : `codex.state.${st}`)}</span>
+        <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(st === 'aware' && research && game.researchDiscount(research.id) < 1 ? 'codex.discovery.rule' : ruleStateKey(game, r.id))}</span>
         {st !== 'mastered' && research && (game.researchVisible(research.id) || game.researchDiscovered(research.id)) && <button className="cx-research-ref" onClick={() => onResearch(research.id)}>{t(game.researchDiscount(research.id) < 1 ? 'codex.discovery.research' : 'codex.via', { name: research.nameKey })}</button>}
         {st === 'mastered' && deep && (
           <button className="btn sm" onClick={() => onResearch(deep.id)}>

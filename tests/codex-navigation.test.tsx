@@ -4,7 +4,8 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { ResearchDetail, ResearchTree, RuleCards } from '../src/ui/codex/Codex'
 import { R } from '../src/core/registry'
-import { t } from '../src/i18n'
+import { getLocale, setLocale, t } from '../src/i18n'
+import { ruleStateKey } from '../src/ui/codex/search'
 import { Calculations } from '../src/ui/codex/Calculations'
 import { CALCULATION_TERMS } from '../src/ui/kit/calculations'
 import { game } from '../src/ui/runtime'
@@ -14,6 +15,29 @@ afterAll(() => vi.unstubAllGlobals())
 const previous = game.state
 afterEach(() => { game.state = previous; game.invalidate() })
 const tree = (picked?: string, onlyReady = false) => renderToStaticMarkup(<ResearchTree onlyReady={onlyReady} fresh={new Set()} onPick={() => undefined} picked={picked} />)
+
+it('distinguishes progression locks from undiscovered laws in both locales and updates noticed states', () => {
+  game.state = new Game().state
+  const locked = R.rules.all().find(r => r.discovery === 'research' && (game.state.rules[r.id] ?? 'unknown') === 'unknown')!
+  const undiscovered = R.rules.all().find(r => r.discovery === 'explore' && (game.state.rules[r.id] ?? 'unknown') === 'unknown')!
+  const locale = getLocale()
+  try {
+    for (const lang of ['zh-CN', 'en-US'] as const) {
+      setLocale(lang)
+      expect(t(ruleStateKey(game, locked.id))).toBe(lang === 'zh-CN' ? '未解锁' : 'Not unlocked')
+      expect(t(ruleStateKey(game, undiscovered.id))).toBe(lang === 'zh-CN' ? '未发现' : 'Undiscovered')
+      const html = renderToStaticMarkup(<RuleCards fresh={new Set()} onPick={() => undefined} />)
+      for (const rule of [locked, undiscovered]) {
+        const card = html.match(new RegExp(`data-rule="${rule.id}"[^>]*>[\\s\\S]*?</button>`))![0]
+        expect(card).toContain(t(ruleStateKey(game, rule.id)))
+      }
+    }
+    game.state.rules[undiscovered.id] = 'aware'
+    expect(ruleStateKey(game, undiscovered.id)).toBe('codex.state.aware')
+    game.state.rules[locked.id] = 'mastered'
+    expect(ruleStateKey(game, locked.id)).toBe('codex.state.mastered')
+  } finally { setLocale(locale) }
+})
 
 it('shows the first research at the start of the connected tree, even before it is affordable', () => {
   game.state = new Game().state

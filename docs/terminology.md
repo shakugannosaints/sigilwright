@@ -76,6 +76,8 @@
 
 ## 维护入口
 
+阵律状态按语义区分：「未解锁 / Not unlocked」表示进度或研究条件尚未满足；「未发现 / Undiscovered」表示尚未通过绘图发现阵律。未发现阵律的占位名称统一为「未发现的阵律 / Undiscovered law」，不再共用「未知」。内部 `unknown` 状态不随文案改名。
+
 图谱状态统一为「已发现 · 尚未解锁 / Discovered · Not unlocked」「可收录 / Ready to collect」「已收录 / Collected」。发现指几何证据成立，收录指原生工具齐备后正式取得权益；不把发现写成奖励已经生效。收录前的奖励摘要标注「收录奖励（尚未生效）」；免费操作统一用「免费收录 / Collect for free」。具名阵、拾遗与地脉条目共用这些状态，图录作品仍使用原有作品收录规则。
 
 名称和说明位于 `src/i18n/zh-CN.json`、`en-US.json`；名词浮窗位于 `src/ui/kit/glossary.ts`，名称与正文分别指定 `nameKey`、`bodyKey`；公式解释位于 `src/ui/kit/calculations.ts`。不能按相同中文反查浮窗名称，否则“阵图 / Artwork”等不同语义的同文键会互相覆盖。`localizeText` 仍用于阶段工程与历史公告；修改工程原文时须同步对应字典值。

@@ -72,7 +72,7 @@ describe('i18n', () => {
   })
   it('states capabilities positively outside flavour text', () => {
     // Reward glossary definitions must state skipped payouts and locked tools precisely.
-    const rewardDefinitions = new Set(['codex.named.purchase.tools', ...['instant', 'floor', 'burst', 'cut'].map(id => `glossary.curio.${id}.body`)])
+    const rewardDefinitions = new Set(['codex.state.locked', 'codex.named.purchase.tools', ...['instant', 'floor', 'burst', 'cut'].map(id => `glossary.curio.${id}.body`)])
     // Action failures, discovery receipts and legacy-import warnings need their actual cause.
     // ui.text preserves pre-existing UI literals and archived announcements verbatim.
     const operational = new Set(['named.collection.locked', 'named.collection.reward', 'research.discovery.status', 'studio.solve.help', 'studio.solve.dependencies', 'studio.solve.saved', 'studio.solve.unresolved', 'album.snapshot.failed', 'save.status.error', 'save.status.blocked', 'save.status.pending', 'save.backup.partial', 'save.damaged.cause', 'save.unavailable', 'save.unavailable.help', 'studio.delta.help', 'studio.sub.inactive', 'studio.sub.mergedHelp', 'studio.sub.structureLocked', 'studio.sub.stop.unresolved', 'studio.sub.stop.no-output', 'studio.sub.help', 'stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])

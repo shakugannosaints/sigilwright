@@ -9,6 +9,13 @@ export function ruleKnown(g: Game, id: string): boolean {
   return (g.state.rules[id] ?? 'unknown') !== 'unknown' || r.discovery !== 'explore'
 }
 
+/** Unknown is an internal state shared by progression locks and exploration. */
+export function ruleStateKey(g: Game, id: string): string {
+  const state = g.state.rules[id] ?? 'unknown'
+  if (state !== 'unknown') return `codex.state.${state}`
+  return ruleKnown(g, id) ? 'codex.state.locked' : 'codex.state.unknown'
+}
+
 /** Match the public codex entries, including visible but unaffordable research. */
 export function codexSearchItems(g: Game, tab: string, showResearch: (id: string) => void, showRule: (id: string) => void): SearchItem[] {
   if (tab === 'research' || tab === 'ink') return R.research.all().filter(r => !r.disabled && !r.retired && (r.branch === 'ink') === (tab === 'ink') && (g.researchVisible(r.id) || g.researchDiscovered(r.id))).map(r => ({
