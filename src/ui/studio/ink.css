@@ -26,12 +26,9 @@
 .ink-device-help summary { cursor:pointer; color:var(--gold); line-height:1.5 }
 .ink-device-help[open] p { padding-top:6px }
 .ink-device-controls p { margin:0; max-width:210px; line-height:1.5 }
-.ink-entry-mark { margin:24px auto; font-size:4rem; color:var(--gold); text-align:center; animation:ink-entry-mark 2.4s ease-out }
-.ink-entry { position:relative; overflow:hidden }
-.ink-entry:before,.ink-entry:after { content:''; position:absolute; inset:15% -15%; pointer-events:none; border-top:1px solid var(--gold); transform:rotate(23deg); opacity:0; animation:ink-entry-crack 2.4s ease-out }
-.ink-entry:after { transform:rotate(-37deg); animation-delay:.1s }
-.ink-entry-reduced .ink-entry-mark,.ink-entry-reduced:before,.ink-entry-reduced:after { animation:none }
-@keyframes ink-entry-mark { 0% { opacity:0; transform:scale(.75) } 45% { opacity:1; filter:brightness(3); transform:scale(1.08) } 100% { opacity:1; filter:brightness(1); transform:scale(1) } }
-@keyframes ink-entry-crack { 30% { opacity:0 } 45% { opacity:.8 } 100% { opacity:0 } }
-@media(prefers-reduced-motion:reduce) { .ink-entry-mark,.ink-entry:before,.ink-entry:after { animation:none } }
-[data-reduce-motion="true"] .ink-entry-mark,[data-reduce-motion="true"] .ink-entry:before,[data-reduce-motion="true"] .ink-entry:after { animation:none }
+.ink-entry-mark { margin:16px auto 20px; font-size:3.5rem; color:var(--gold); text-align:center }
+.ink-entry .modal-body { display:flex; flex-direction:column; padding:0; overflow:hidden }
+.ink-entry-copy { padding:16px 18px; min-height:0; overflow:auto; overscroll-behavior:contain }
+.ink-entry .modal-acts { flex:none; margin:0; padding:12px 18px 16px; border-top:1px solid var(--line) }
+.ink-entry p { line-height:1.85 }
+.ink-entry-note { padding-top:12px; border-top:1px solid var(--line); font-size:.8rem }

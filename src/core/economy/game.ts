@@ -40,7 +40,7 @@ import { cleanInkDoc, inkBill, validInkBands } from '../ink/pigment'
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
   ending: { at: number }
-  'ink:entered': { id: string }
+  'ink:entered': { id: string; resources: Record<string, string> }
   'ley:named': { id: string; reward?: CurioGrantResult }
   change: void
   tick: number

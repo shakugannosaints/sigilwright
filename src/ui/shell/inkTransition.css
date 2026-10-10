@@ -1,0 +1,22 @@
+.ink-transition { position:fixed; inset:0; z-index:1000; isolation:isolate; overflow:hidden; color:#e8d4a3; background:transparent; touch-action:none; user-select:none }
+.ink-transition canvas,.ink-frozen,.ink-shards,.ink-shard { position:absolute; inset:0; pointer-events:none }
+.ink-frozen,.ink-shards { overflow:hidden; background:#080b16 }
+.ink-shards { background:transparent }
+.ink-frozen>.app-root,.ink-shard>.app-root { width:100vw; height:100vh; height:100dvh }
+.ink-transition canvas { z-index:2 }
+.ink-shards { z-index:1 }
+.ink-shard { transform-origin:48% 49%; will-change:transform,opacity }
+.ink-overflow .res-amt { color:#ffedc0!important; text-shadow:0 0 14px #ffc46b; font-size:1.35em }
+.ink-transition-skip { position:absolute; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); z-index:5; display:flex; align-items:center; gap:14px; background:rgba(8,12,22,.78); border:1px solid #71613e; border-radius:5px; padding:10px 16px; color:#dfd0ad; font:inherit; font-size:13px; cursor:pointer }
+.ink-transition-skip:hover,.ink-transition-skip:focus-visible { background:#191d29; outline:2px solid #cfb779; outline-offset:3px }
+.ink-transition-skip kbd { font-size:11px; color:#a79d86; font-family:inherit }
+.ink-transition-caption { position:absolute; left:10%; right:10%; top:79%; z-index:3; text-align:center; pointer-events:none; opacity:0; transition:opacity .65s; text-shadow:0 0 20px #bb9459 }
+.ink-transition-caption span { display:block; font-size:clamp(26px,4vw,38px); letter-spacing:.08em }
+.ink-transition-caption small { display:block; margin-top:10px; font-size:clamp(12px,1.5vw,15px); letter-spacing:.32em; color:#d5c09b }
+.ink-transition[data-phase="array"] .ink-transition-caption { opacity:.85 }
+.ink-transition[data-phase="return"] .ink-frozen,.ink-transition[data-phase="array"] .ink-frozen,.ink-transition[data-phase="color"] .ink-frozen { visibility:hidden }
+.ink-transition[data-reduced="true"] .ink-transition-caption { display:none }
+.ink-restart { position:absolute; left:50%; transform:translateX(-50%); top:12px; z-index:4; max-width:min(430px,calc(100% - 48px)); padding:12px 16px; font-size:.78rem; line-height:1.65; border-color:var(--gold-dim); box-shadow:0 5px 24px #0008 }
+.ink-restart p { margin:0 0 8px }
+.ink-restart .btn { font-size:inherit }
+@media(max-width:600px) { .ink-restart { top:6px; width:calc(100% - 38px) } .ink-transition-caption { top:73% } }

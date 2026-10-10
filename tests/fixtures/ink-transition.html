@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>ℵ₀ 突破演出 · 隔离演示</title></head>
+<body><canvas id="game"></canvas><div id="root"></div><div id="demo-controls"></div><script>
+// This fixture owns only one sessionStorage key. Real player storage is never read.
+const demoKey = 'sigilwright.ink-transition-demo', demoValues = new Map(JSON.parse(sessionStorage.getItem(demoKey) || '[]'));
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => demoValues.get(key) ?? null,
+  setItem: (key, value) => { demoValues.set(key, String(value)); sessionStorage.setItem(demoKey, JSON.stringify([...demoValues])); },
+  removeItem: key => { demoValues.delete(key); sessionStorage.setItem(demoKey, JSON.stringify([...demoValues])); },
+} });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
+</script><script type="module" src="./ink-transition.tsx"></script></body></html>

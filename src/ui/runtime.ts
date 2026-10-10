@@ -436,7 +436,7 @@ let wiping = false
 
 /** Simulate a stretch of absent time, capped by the offline stat (hours). */
 function catchUp(elapsed: number): OfflineReport | null {
-  if (game.state.speedrun) return null
+  if (game.state.speedrun || game.state.flags['ink.entryPending']) return null
   if (!(elapsed > 0) || game.state.designOrder.length === 0) return null
   const cap = game.stats.get('offline.cap') * 3600
   const seconds = Math.min(elapsed, cap)
@@ -463,6 +463,12 @@ let last = performance.now()
 let hiddenAt = 0
 let clockHidden = false
 let speedrunPaused = true
+let cinematicPaused = false
+/** Presentation time is outside both the production and the speedrun clock. */
+export function setCinematicPaused(paused: boolean): void {
+  cinematicPaused = paused
+  last = performance.now(); hiddenAt = 0; clockHidden = document.hidden
+}
 let loopId: number | undefined
 let saveId: number | undefined
 
@@ -636,7 +642,7 @@ export function startLoop(): void {
   hiddenAt = clockHidden ? Date.now() : 0
   loopId = window.setInterval(() => {
     const now = performance.now()
-    if (awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
+    if (cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
     if(titleActive&&typeof Worker!=='undefined') {
       if(simulationWork||simulationPaused)return
       const elapsed=Math.max(0,(now-last)/1000)
@@ -653,7 +659,7 @@ export function startLoop(): void {
 }
 
 function onVisibilityChange(): void {
-  if(awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition){last=performance.now();hiddenAt=0;clockHidden=document.hidden;return}
+  if(cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition){last=performance.now();hiddenAt=0;clockHidden=document.hidden;return}
   if (document.visibilityState === 'hidden') {
     if (!clockHidden && !(game.state.speedrun && speedrunPaused)) {
       const elapsed = Math.max(0, (performance.now() - last) / 1000)

@@ -45,6 +45,7 @@ describe('speedrun save creation and offline boundaries', () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date', 'performance'] })
     vi.setSystemTime(1000000)
     runtime.replaceGame(new Game())
+    runtime.setCinematicPaused(false)
   })
   afterEach(() => { runtime.stopLoop(); vi.useRealTimers() })
   afterAll(() => { errors.mockRestore(); vi.unstubAllGlobals() })
@@ -55,6 +56,19 @@ describe('speedrun save creation and offline boundaries', () => {
     const node = runtime.game.addNode('sigil', 0, 0, did)!
     runtime.game.connect(node, 'fire', 'n1', 'in')
   }
+  it('excludes a cinematic and its hidden interval from ordinary production and time', () => {
+    deployed(); ui.useUI.getState().setView('blueprint'); runtime.startLoop()
+    vi.advanceTimersByTime(1000)
+    const mana = runtime.game.state.res.mana, playTime = runtime.game.state.life.playTime
+    runtime.setCinematicPaused(true)
+    vi.advanceTimersByTime(4000); visibility(true); vi.advanceTimersByTime(120000); visibility(false)
+    vi.advanceTimersByTime(4000)
+    expect(runtime.game.state.res.mana.eq(mana)).toBe(true)
+    expect(runtime.game.state.life.playTime).toBe(playTime)
+    runtime.setCinematicPaused(false); vi.advanceTimersByTime(1000)
+    expect(runtime.game.state.life.playTime - playTime).toBeCloseTo(1, 5)
+    expect(runtime.game.state.res.mana.gt(mana)).toBe(true)
+  })
   it('lets the waiting title choose its initial mode even after idle autosave', () => {
     runtime.game.tick(30)
     runtime.saveNow()

@@ -86,6 +86,7 @@ interface UIState {
   view: View
   prevView: View
   modal: Modal
+  inkTransition: boolean
   performanceWarning: PerformanceSample | null
   settings: Settings
   toasts: Toast[]
@@ -122,6 +123,7 @@ export const useUI = create<UIState>((set, get) => ({
   view: 'title',
   prevView: 'blueprint',
   modal: null,
+  inkTransition: false,
   performanceWarning: null,
   settings: loadSettings(),
   toasts: [],
@@ -202,7 +204,7 @@ export const numberFormat = () => useUI.getState().settings.numberFormat
 onGameReplaced(() => {
   clearGuideFacts()
   useUI.setState(s => ({
-    view: 'title', prevView: 'blueprint', modal: null, toasts: [],
+    view: 'title', prevView: 'blueprint', modal: null, inkTransition: false, toasts: [],
     studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1, starSky: undefined,
     gameNonce: s.gameNonce + 1, codexFocus: undefined, codexFocusPassive: false, libraryQuery: defaultLibraryQuery(),
   }))

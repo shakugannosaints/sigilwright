@@ -30,7 +30,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
   const limitText = limiter === 'idle' ? t('ink.limit.idle') : limiter === 'locked' ? t('ink.limit.locked')
     : limiter === 'element' ? t('ink.limit.element', { name: t(`res.${color}`) })
     : limiter ? t('ink.limit.material', { name: t(`res.${limiter}`) }) : t('ink.limit.running')
-  return <div className={`bp-node ink-device ${selected ? 'sel' : ''}`} data-guide={`node-${node.type}`}>
+  return <div className={`bp-node ink-device ${selected ? 'sel' : ''}`} data-guide={`node-${node.type}`} data-ink-source={source || undefined}>
     <div className="bpn-head"><span className="bpn-title serif">{t(`node.${node.type}`)}</span></div>
     <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     {source ? <div className="bpn-body ink-device-controls">

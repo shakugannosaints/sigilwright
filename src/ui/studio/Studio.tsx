@@ -83,6 +83,7 @@ export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: strin
     const d = baseA ? designDelta(baseA, curA) : undefined
     if (!game.saveDesign(s.designId, s.doc, name)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
     s.markSaved(s.designId, name)
+    if (useUI.getState().inkTransition) return
     const n = game.instancesOf(s.designId)
     const nf = ui.settings.numberFormat
     const moved = d && !d.same && Math.abs(d.pa - d.pb) > 1e-9

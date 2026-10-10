@@ -150,14 +150,19 @@ try {
   const researchInkTimes = priceTotals.filter(x => Object.keys(x.total).some(id => id.startsWith('ink.'))).map(x => ({ id: x.id,
     minutesAtUnupgradedFireStream: Object.fromEntries(Object.entries(x.total).filter(([id]) => id.startsWith('ink.')).map(([id, n]) =>
       [id, new Decimal(n).div(currentRate(mature.finalRates.fire)).toString()])) }))
-  // Observe the real N0 reset and retained source. No ordinary research is
-  // regranted here, and no ensuing replay duration is inferred from this state.
+  // Observe the real two-device N0 reset, then explicitly place and connect a
+  // retained source as the player can. No ordinary research is regranted.
+  const retainedSource = g.state.blueprint.nodes.find(n => n.type === 'sigil' && n.design && g.productionShape(n.design)?.kind === 'generator').design
   const initialDoc = { shapes: [{ id: 's1', prim: 'tri', p: { cx: 0, cy: 0, R: .4, rot: Math.PI / 2 } }], nextSeq: 2 }
   const self = g.createDesign('墨量核验·突破', initialDoc)
   assert.equal(g.saveDesign(self, { shapes: [...initialDoc.shapes,
     { id: 's2', prim: 'sub', p: { did: Number(self.slice(1)), cx: 0, cy: 0, r: .25, rot: 0 } }], nextSeq: 3 }), true)
   assert.ok(g.state.inkWorld)
-  const sourceNode = g.state.blueprint.nodes.find(n => n.type === 'sigil')
+  assert.deepEqual(g.state.blueprint.nodes.map(n => n.type), ['condenser', 'ink-source'])
+  assert.ok(g.rate('mana').eq(0))
+  const placedSource = g.addNode('sigil', 160, 160, retainedSource, { combined: 1 })
+  assert.ok(g.connect(placedSource, 'out', 'n1', 'in'))
+  const sourceNode = g.state.blueprint.nodes.find(n => n.id === placedSource)
   const resetStream = realFlow(g.flow.nodes.get(sourceNode.id).out.out)
   assert.ok(resetStream.fire.gt(0), 'Retained source must have real element output')
   const result = { revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
@@ -186,7 +191,8 @@ try {
         selectedPathMultiplier: x.bestExistingLeafPath.ratio })) },
     previousBalance: { path: previousPath, sha256: hash(previousPath), revision: previous.revision,
       fireInkPerMinute: previous.currentCurve.unupgradedFireStreamPerMinute, relationCases: previous.relationCases },
-    reset: { ordinaryResearchCount: g.state.research.length, manaRate: g.rate('mana').toString(),
+    reset: { initialNodes: ['condenser', 'ink-source'], initialManaRate: '0', sourcePlacedManually: true,
+      ordinaryResearchCount: g.state.research.length, manaRate: g.rate('mana').toString(),
       source: sourceNode.design, sourceStream: amounts(resetStream), rawGift: g.state.res['ink.raw'].toString(),
       hypotheticalFedRawPerMinute: currentRate(g.flowTotalD(g.flow.nodes.get(sourceNode.id).out.out)) },
     limitations: 'Document costs count unique editable originals, not every nested or blueprint instance. Paint previews use restored ordinary investment levels, no ink research bonuses, and no purchases or time advancement. Concentrated cases are finite existing-path candidates, not a global optimum; spread cases are one legal partial coat per path. Raw-stream speeds are separate formula capacities, not simultaneously attainable end-to-end ink throughput. No ordinary replay or player-save edits.' }

@@ -23,6 +23,7 @@ import { useCurveScores } from '../stars/useCurveScores'
 import { downloadText } from '../kit/download'
 import { importDesignInBackground, type ImportProgress } from '../studio/designImport'
 import { DesignShare } from '../share/DesignShare'
+import { acknowledgeInkArrival } from './InkTransition'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 export function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
@@ -517,10 +518,13 @@ export function Modals() {
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
   if (m.kind === 'ending') return <EndingModal onClose={close} />
-  if (m.kind === 'ink-entry') return <Shell title={t('ink.entry.title')} onClose={close} className={`ink-entry ${useUI.getState().settings.reduceMotion ? 'ink-entry-reduced' : ''}`} acknowledgeOnly>
-    <div className="ink-entry-mark">ℵ₀</div>
-    <p>{t('ink.entry.body')}</p>
-    <div className="modal-acts"><button className="btn primary" onClick={() => { close(); useUI.getState().focusCodex('r.ink.foundation') }}>{t('ink.entry.continue')}</button></div>
+  if (m.kind === 'ink-entry') return <Shell title={t('ink.entry.title')} onClose={acknowledgeInkArrival} className="ink-entry" acknowledgeOnly>
+    <div className="ink-entry-copy">
+      <div className="ink-entry-mark">ℵ₀</div>
+      {t('ink.entry.body').split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
+      <p className="dim ink-entry-note">{t('ink.entry.retained')}</p>
+    </div>
+    <div className="modal-acts"><button className="btn primary" onClick={acknowledgeInkArrival}>{t('ink.entry.continue')}</button></div>
   </Shell>
   return null
 }

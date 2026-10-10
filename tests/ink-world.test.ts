@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import Decimal from 'break_eternity.js'
 import { R } from '../src/core/registry'
@@ -79,9 +79,12 @@ describe('graduation to ℵ₀', () => {
   })
   it('resets investments and research but retains tools, exploration and usable diagrams', () => {
     const g = graduate(), local = tri(), id = g.createDesign('原作', local)
-    g.createDesign('有限生成阵', tri())
+    const finite = g.createDesign('有限生成阵', tri())
     g.state.upgrades['u.slots'] = 4; g.state.stars.push('s.1'); g.state.techniques.push('rotate')
     const before = g.productionShape(id)!, rights = g.ctx(), tools = g.isUnlocked('prim', 'hex')
+    const entered = vi.fn()
+    g.bus.on('ink:entered', entered)
+    const oldMana = g.state.res.mana.toString()
     g.saveDesign(id, addShape(local, 'sub', { did: Number(id.slice(1)), cx: 0, cy: 0, r: .35, rot: 0 }).doc)
     expect(g.state.inkWorld).toBeDefined()
     expect(g.state.flags.started).toBe(1)
@@ -96,11 +99,23 @@ describe('graduation to ℵ₀', () => {
     expect(g.ctx().wardTier).toBe(rights.wardTier)
     expect(g.productionShape(id)?.kind).toBe(before.kind)
     expect(g.researchVisible('r.ink.foundation')).toBe(true)
+    expect(g.state.blueprint.nodes.map(n => n.type)).toEqual(['condenser', 'ink-source'])
+    expect(g.state.blueprint.links).toEqual([])
+    expect(g.rate('mana').eq(0)).toBe(true)
+    expect(g.state.flags['ink.entryPending']).toBe(1)
+    expect(entered).toHaveBeenCalledWith(expect.objectContaining({ id, resources: expect.objectContaining({ mana: oldMana }) }))
+    const restored = new Game(importSave(exportSave(g.state)))
+    expect(restored.state.flags['ink.entryPending']).toBe(1)
+    expect(restored.state.res['ink.raw'].eq(1)).toBe(true)
+    const placed = g.addNode('sigil', 160, 160, finite, { combined: 1 })!
+    expect(g.connect(placed, 'out', 'n1', 'in')).toBeTruthy()
     expect(g.rate('mana').gt(0)).toBe(true)
     for (const link of g.state.blueprint.links) expect(g.flow.nodes.get(link.from)?.ports.some(p => p.id === link.fromPort && p.dir === 'out')).toBe(true)
     const studyCount = g.state.research.length
     g.saveDesign(id, g.state.designs[id].doc)
     expect(g.state.research).toHaveLength(studyCount)
+    expect(entered).toHaveBeenCalledTimes(1)
+    expect(g.state.res['ink.raw'].eq(1)).toBe(true)
   })
   it('keeps a unique replaceable source with one starter ink and very slow natural production', () => {
     const { g } = enter(), source = g.state.blueprint.nodes.find(n => n.type === 'ink-source')!

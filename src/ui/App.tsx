@@ -33,6 +33,7 @@ import { EntryProgress } from './shell/EntryProgress'
 import { getEntryProgress, onEntryProgress } from './runtime'
 import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
+import { InkTransition } from './shell/InkTransition'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -113,14 +114,15 @@ export function App() {
   const gameNonce = useUI(s => s.gameNonce)
   const mobile = useDevice(d => d.mobile)
   const modal = useUI(s => s.modal)
+  const inkTransition = useUI(s => s.inkTransition)
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
-    <div className={`app-root view-${view}`}>
+    <><div className={`app-root view-${view}`} inert={inkTransition} aria-hidden={inkTransition || undefined}>
       {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
       <SaveStatusBar />
       <main className="app-main" key={`view-${gameNonce}`}>
-        {progress?<div className="entry-placeholder"><span className="serif">{t('game.title')}</span><span>{t('save.entry.title')}</span></div>:<DisplayActivity active={!modal}>
+        {progress?<div className="entry-placeholder"><span className="serif">{t('game.title')}</span><span>{t('save.entry.title')}</span></div>:<DisplayActivity active={!modal && !inkTransition}>
         {view === 'title' && <Title />}
         {view === 'blueprint' && <Blueprint />}
         {view === 'studio' && <Studio />}
@@ -139,6 +141,6 @@ export function App() {
       {progress?<EntryProgress progress={progress}/>:<Modals />}
       {!progress&&<PageSearch />}
       <TipLayer />
-    </div>
+    </div><InkTransition /></>
   )
 }

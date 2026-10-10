@@ -41,18 +41,15 @@ export function enterN0(g: Game, id: string): void {
   for (const [key, value] of Object.entries(old.flags)) if (key.startsWith('ley.') || key.startsWith('album.')) fresh.flags[key] = value
   // Graduation is an exploration milestone; its economic purchases still reset.
   fresh.flags.started = 1; fresh.flags.ending = 1; fresh.flags['ink.0'] = 1; fresh.flags['fix.curioFloorsRetired'] = 1
+  // The economy settles once. Reloading an interrupted presentation only needs
+  // to acknowledge the arrival; it must never grant the starter ink again.
+  fresh.flags['ink.entryPending'] = 1
   fresh.res['ink.raw'] = fresh.res['ink.raw'].add(1)
   fresh.inkWorld = { version: 1, enteredAt: old.life.playTime, sourceId: id, sourceDoc: JSON.parse(JSON.stringify(old.designs[id].doc)),
     usage: { capacity: ctx.capacity, precision: .00001, symCap: ctx.symCap, junctionCap: ctx.junctionCap, ward: ctx.wardTier ?? 6, subDepth: g.economicSubDepth() } }
-  // Keep an ordinary first source for the replay, plus the unique raw-ink device.
-  const first = old.blueprint.nodes.find(n => n.type === 'sigil' && n.design && n.design !== id && g.productionShape(n.design)?.kind === 'generator')
-    ?? old.designOrder.map(design => ({ design })).find(n => n.design !== id && g.productionShape(n.design)?.kind === 'generator')
-  fresh.blueprint.nodes.push({ id: `n${fresh.nextId++}`, type: 'ink-source', x: 120, y: 390 })
-  if (first?.design) {
-    const node = `n${fresh.nextId++}`
-    fresh.blueprint.nodes.push({ id: node, type: 'sigil', design: first.design, cfg: { combined: 1 }, x: 160, y: 160 })
-    fresh.blueprint.links.push({ id: `l${fresh.nextId++}`, from: node, fromPort: 'out', to: 'n1', toPort: 'in' })
-  }
+  // The vision ends on two quiet devices. Retained ordinary drawings can be
+  // placed by the player afterwards to restart the ordinary economy.
+  fresh.blueprint.nodes.push({ id: `n${fresh.nextId++}`, type: 'ink-source', x: 140, y: 220 })
   g.state = fresh; g.invalidate(); g.bus.emit('blueprint:change', undefined)
-  g.bus.emit('ink:entered', { id })
+  g.bus.emit('ink:entered', { id, resources: Object.fromEntries(Object.entries(old.res).map(([key, value]) => [key, value.toString()])) })
 }

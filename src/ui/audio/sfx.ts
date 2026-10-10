@@ -130,3 +130,40 @@ export function playStarNote(hz: number): void {
   voice({ hz, dur: 1.1, gain: .075, fm: .6, wet: .6 })
   voice({ hz: hz * 2, dur: .65, gain: .012, wet: .35 })
 }
+
+/** Cancellable ritual tones, all routed through the player's effects volume. */
+export function infinitySound() {
+  const ac = volume > 0 ? audioContext() : undefined
+  const bus = ac?.createGain(), sources = new Set<AudioScheduledSourceNode>()
+  if (bus && master) bus.connect(master)
+  const tone = (from: number, to: number, duration: number, gain: number, delay = 0) => {
+    if (!ac || !bus) return
+    const at = ac.currentTime + delay, osc = ac.createOscillator(), envelope = ac.createGain()
+    osc.frequency.setValueAtTime(from, at); osc.frequency.exponentialRampToValueAtTime(to, at + duration)
+    envelope.gain.setValueAtTime(.0001, at)
+    envelope.gain.exponentialRampToValueAtTime(gain, at + .06)
+    envelope.gain.exponentialRampToValueAtTime(.0001, at + duration)
+    osc.connect(envelope).connect(bus); sources.add(osc)
+    osc.onended = () => { sources.delete(osc); osc.disconnect(); envelope.disconnect() }
+    osc.start(at); osc.stop(at + duration + .05)
+  }
+  return {
+    cue(stage: 'rise' | 'break' | 'gather' | 'settle') {
+      if (stage === 'rise') {
+        tone(55, 220, 3, .08)
+        for (let i = 0; i < 6; i++) tone(220 * 2 ** (i / 6), 440 * 2 ** (i / 6), .35, .025, i * .43)
+      } else if (stage === 'break') {
+        tone(110, 25, .7, .16); tone(1760, 180, .45, .055)
+      } else if (stage === 'gather') {
+        for (let i = 0; i < 4; i++) tone(noteHz(i * 2, -1), noteHz(i * 2), 3.6, .025, i * .15)
+      } else {
+        for (let i = 0; i < 4; i++) tone(noteHz(i * 2), noteHz(i * 2), 1.5, .035, i * .1)
+      }
+    },
+    mute(hidden: boolean) { if (bus && ac) bus.gain.setTargetAtTime(hidden ? 0 : 1, ac.currentTime, .04) },
+    stop() {
+      for (const source of sources) { source.onended = null; try { source.stop() } catch { /* already ended */ }; source.disconnect() }
+      sources.clear(); bus?.disconnect()
+    },
+  }
+}

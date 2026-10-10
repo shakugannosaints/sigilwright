@@ -1,0 +1,166 @@
+{
+  "results": [
+    {
+      "case": "full-native-save",
+      "initial": {
+        "view": "blueprint",
+        "transition": true,
+        "nodes": [
+          "condenser",
+          "ink-source"
+        ],
+        "research": 0,
+        "source": "d3",
+        "raw": "1",
+        "pending": 1,
+        "time": 0,
+        "wallet": {
+          "mana": "0",
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "insight": "0",
+          "stardust": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "crown": "0",
+          "aether": "0",
+          "seal": "0",
+          "ink.raw": "1",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      },
+      "arrived": {
+        "view": "blueprint",
+        "modal": "ink-entry",
+        "transition": false,
+        "nodes": [
+          "condenser",
+          "ink-source"
+        ],
+        "research": 0,
+        "source": "d3",
+        "raw": "1",
+        "pending": 1,
+        "time": 0,
+        "wallet": {
+          "mana": "0",
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "insight": "0",
+          "stardust": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "crown": "0",
+          "aether": "0",
+          "seal": "0",
+          "ink.raw": "1",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      },
+      "restoredManaRate": "1052.5753954564773"
+    },
+    {
+      "case": "button-skip",
+      "passed": true
+    },
+    {
+      "case": "escape-skip",
+      "passed": true
+    },
+    {
+      "case": "reload-during-sequence",
+      "state": {
+        "view": "blueprint",
+        "modal": "ink-entry",
+        "transition": false,
+        "nodes": [
+          "condenser",
+          "ink-source"
+        ],
+        "research": 0,
+        "source": "d3",
+        "raw": "1",
+        "pending": 1,
+        "time": 0,
+        "wallet": {
+          "mana": "0",
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "insight": "0",
+          "stardust": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "crown": "0",
+          "aether": "0",
+          "seal": "0",
+          "ink.raw": "1",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      }
+    },
+    {
+      "case": "reduced-motion",
+      "bounds": {
+        "x": 420,
+        "y": 140.78125,
+        "width": 440,
+        "height": 518.421875
+      },
+      "passed": true
+    },
+    {
+      "case": "phone",
+      "bounds": {
+        "x": 0,
+        "y": 285.578125,
+        "width": 390,
+        "height": 558.421875
+      },
+      "passed": true
+    },
+    {
+      "case": "english-large-font",
+      "bounds": {
+        "x": 280,
+        "y": 40,
+        "width": 440,
+        "height": 670
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

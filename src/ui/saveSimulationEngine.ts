@@ -39,13 +39,15 @@ export class SaveSimulationEngine {
     if (!g) throw new Error('Missing simulation context')
     this.events = []
     let report: SimulationReply['report']
-    const absent = request.absent ?? (request.offline ? (request.now - g.state.lastSeen) / 1000 : 0)
+    const arrivalPending = !!g.state.flags['ink.entryPending']
+    if (arrivalPending) g.state.lastSeen = request.now
+    const absent = arrivalPending ? 0 : request.absent ?? (request.offline ? (request.now - g.state.lastSeen) / 1000 : 0)
     if (request.kind!=='begin'&&request.kind!=='advance'&&!g.state.speedrun && absent > (request.absent !== undefined ? 0 : 60) && g.state.designOrder.length) {
       const cap = g.stats.get('offline.cap') * 3600, seconds = Math.min(absent, cap)
       const gains = g.simulate(seconds)
       report = { seconds, capped: absent > cap, gains: Object.fromEntries(Object.entries(gains).map(([k, n]) => [k, n.toString()])) }
     }
-    const queued=absent>60?absent:Math.max(0,request.waiting??0)
+    const queued=arrivalPending?0:absent>60?absent:Math.max(0,request.waiting??0)
     if(request.kind==='begin'&&!g.state.speedrun&&!g.state.offlineProgress&&g.state.designOrder.length&&queued>0) {
       const cap=g.stats.get('offline.cap')*3600,total=Math.min(queued,cap)
       g.state.offlineProgress={total,remaining:total,until:request.now,capped:queued>cap,started:false,before:Object.fromEntries(Object.entries(g.state.res).map(([id,n])=>[id,n.toString()]))}
@@ -65,7 +67,7 @@ export class SaveSimulationEngine {
         if(performance.now()-start>=100)break
       }
     }
-    if (request.kind !== 'handoff' && !g.state.speedrun && request.dt) g.tick(request.dt, request.onlineSeconds)
+    if (request.kind !== 'handoff' && !arrivalPending && !g.state.speedrun && request.dt) g.tick(request.dt, request.onlineSeconds)
     // Purchases at the end of a tick may invalidate its geometry. Finish that work here as well.
     void g.produce
     const production = g.productionCacheEntries().map(({ shape, ...row }): StoredProduction => ({ ...row, shape: { ...shape,
