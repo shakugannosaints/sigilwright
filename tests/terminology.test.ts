@@ -6,7 +6,7 @@ import '../src/content'
 import zh from '../src/i18n/zh-CN.json'
 import en from '../src/i18n/en-US.json'
 import releaseCatalog from '../src/ui/title/releases.en.json'
-import { hasKey, setLocale, t } from '../src/i18n'
+import { hasKey, localizeText, setLocale, t } from '../src/i18n'
 import { R } from '../src/core/registry'
 import { fmtLoad, fmtPct, fmtQuality, setNumberFormat } from '../src/core/math/format'
 import { curioGrantText, curioRewardSummary, curioRewardText } from '../src/ui/curio'
@@ -45,6 +45,7 @@ describe('canonical player terminology', () => {
       ['bp.library', 'bp.sheet.library', 'studio.library'],
       ['studio.kind.generator', 'trial.rule.generator', 'ley.nodes'],
       ['studio.kind.amplifier', 'trial.rule.amplifier', 'tool.amplifier'],
+      ['param.did', 'prim.sub'],
       ['bp.slots', 'stat.slots'],
       ['nav.ley', 'ley.title'],
       ['nav.album', 'album.title'],
@@ -69,6 +70,22 @@ describe('canonical player terminology', () => {
     expect(calculationText('throughput')).not.toMatch(/\{\w+\}/)
   })
 
+  it('uses canonical terms in research requirements and keeps live projects translated', () => {
+    expect(zh['research.flag.ability.subSource']).toContain('含有子阵的母阵')
+    expect(zh['research.flag.ability.subSource']).toContain('子阵须为生成阵')
+    expect(zh['research.flag.ability.subSource']).toContain('子阵工作台')
+    expect(zh['research.flag.ability.subThree']).toContain('连续三层子阵引用')
+    expect(zh['named.collection.ley']).toContain(zh['nav.ley'])
+    for (const locale of ['zh-CN', 'en-US'] as const) {
+      setLocale(locale)
+      for (const project of R.projects.all()) {
+        const text = localizeText(project.description)
+        if (locale === 'en-US') expect(text, project.id).not.toMatch(/\p{Script=Han}/u)
+        else expect(text, project.id).not.toMatch(/子源|局部预算|放大链/)
+      }
+    }
+  })
+
   it('rejects retired synonyms in current Chinese prose, while retaining historical text and search aliases', () => {
     const historical = new Set(Object.keys(releaseCatalog))
     for (const file of readdirSync('src/ui/title').filter(file => /^release\d+\.ts$/.test(file))) {
@@ -78,7 +95,7 @@ describe('canonical player terminology', () => {
     const liveDescriptions = new Set(R.research.all().filter(def => !def.retired).map(def => def.descKey))
     const retiredDescriptions = new Set(R.research.all().filter(def => def.retired && !liveDescriptions.has(def.descKey)).map(def => def.descKey))
     const searchOnly = new Set(['ui.text.215a69ea7e'])
-    const alternateNames = /绘图预算|图元预算|星天|法阵品质|阵效|父阵|子法阵|法力|洞见|衍生核/
+    const alternateNames = /绘图预算|图元预算|星天|法阵品质|阵效|父阵|子法阵|法力|洞见|衍生核|子源|地脉图(?!形)|局部预算|放大链/
     const bad = Object.entries(zh).filter(([key, value]) => !historical.has(value) && !retiredDescriptions.has(key) && !searchOnly.has(key)
       && !key.startsWith('flavor.') && !key.endsWith('.riddle') && alternateNames.test(value))
     expect(bad).toEqual([])
