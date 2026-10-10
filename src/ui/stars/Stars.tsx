@@ -14,6 +14,7 @@ import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
 import type { StarSky } from '../../core/economy/types'
 import { requestReforge } from '../shell/reforge'
+import { curveRequirementText } from '../kit/calculations'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
 import { useCurveScores } from './useCurveScores'
 import { logProgress } from './progress'
@@ -129,7 +130,8 @@ function UnityPanel({ pending }: { pending: boolean }) {
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
   const s = game.state
-  const U = BAL.ch4.unity
+  const curveNeed = game.stats.get('unity.designP')
+  const requirements = curveRequirementText(curveNeed, nf)
   const display = usePrestigeDisplay(game, pending, () => ({ crowns: game.prestigeInput('unity'), p: game.bestCurveP(), gain: game.unityGain(), can: game.canUnify() }))
   const crowns = display?.crowns ?? s.prestige.crownCycle
   const need = s.prestige.sealClaimed.add(1).pow(4 / 3).mul(BAL.v5.prestige.sealDiv)
@@ -140,15 +142,15 @@ function UnityPanel({ pending }: { pending: boolean }) {
         <Icon name="seal" size={18} />
         <span className="serif rf-title">{t('unity.name')}</span>
         <span className="spacer" />
-        <Help title={t('unity.name')}>{t('unity.help')}</Help>
+        <Help title={t('unity.name')}>{t('unity.help', { requirements })}</Help>
       </div>
       <div className="rf-body">
         <div className="rf-col">
           <span className="eyebrow">{t('ascend.need')}</span>
           <span className={`as-req ${crowns.gte(need) ? 'ok' : ''}`}><Icon name={crowns.gte(need) ? 'check' : 'ascend'} size={12} />{t('unity.req.ledger', { have: fmt(crowns, nf), n: fmt(need, nf) })}</span>
           {!crowns.gte(need) && <div className="gauge thin"><i style={{ width: `${crowns.div(need).clamp(0, 1).toNumber() * 100}%` }} /></div>}
-          <span className={`as-req ${p >= U.designP ? 'ok' : ''}`}><Icon name={p >= U.designP ? 'check' : 'rose'} size={12} />{t('unity.req.curve', { p: U.designP })}</span>
-          {p < U.designP && <div className="gauge thin"><i style={{ width: `${Math.min(1, p / U.designP) * 100}%` }} /></div>}
+          <span className={`as-req ${p >= curveNeed ? 'ok' : ''}`}><Icon name={p >= curveNeed ? 'check' : 'rose'} size={12} />{t('unity.req.curve', { requirements })}</span>
+          {p < curveNeed && <div className="gauge thin"><i style={{ width: `${Math.min(1, p / curveNeed) * 100}%` }} /></div>}
         </div>
         <div className="rf-col right">
           <span className="eyebrow">{t('unity.gain')}</span>

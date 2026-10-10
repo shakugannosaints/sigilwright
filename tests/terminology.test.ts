@@ -11,7 +11,8 @@ import { R } from '../src/core/registry'
 import { fmtLoad, fmtPct, fmtQuality, setNumberFormat } from '../src/core/math/format'
 import { curioGrantText, curioRewardSummary, curioRewardText } from '../src/ui/curio'
 import { GLOSSARY, glossaryParts } from '../src/ui/kit/glossary'
-import { calculationText } from '../src/ui/kit/calculations'
+import { calculationText, curveRequirementText, overlapHelpText } from '../src/ui/kit/calculations'
+import { OVERLAP_FREE, OVERLAP_RETAIN } from '../src/core/sigil/overlap'
 import { Game } from '../src/core/economy/game'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
@@ -23,6 +24,32 @@ import { captureShare } from '../src/ui/share/source'
 afterEach(() => { setLocale('zh-CN'); setNumberFormat('scientific') })
 
 describe('canonical player terminology', () => {
+  it.each(['zh-CN', 'en-US'] as const)('shares complete curve conditions across workshop, research and unification in %s', locale => {
+    setLocale(locale)
+    expect(t('studio.curve.contribution')).toBe(locale === 'zh-CN' ? '曲线贡献' : 'Curve contribution')
+    for (const p of [1, 2.5]) {
+      const requirements = curveRequirementText(p, 'scientific')
+      expect(requirements).toContain(fmtQuality(p, 'scientific'))
+      expect(requirements).toContain('20%')
+      for (const rule of ['stream', 'width', 'petal', 'lock', 'growth']) expect(requirements).toContain(t(`rule.st.${rule}`))
+      for (const key of ['studio.curve.need', 'unity.req.curve', 'unity.help', 'research.flag.ability.subCurve']) {
+        const text = t(key, { requirements })
+        expect(text).toContain(requirements)
+        expect(text).not.toMatch(/\{\w+\}/)
+      }
+    }
+    expect(glossaryParts(t('studio.curve.share')).some(part => part.entry?.id === 'curveContribution')).toBe(true)
+  })
+
+  it.each(['zh-CN', 'en-US'] as const)('reads core overlap limits from the actual rule in %s', locale => {
+    setLocale(locale)
+    const text = overlapHelpText()
+    expect(text).toContain(String(OVERLAP_FREE))
+    expect(text).toContain(String(OVERLAP_FREE + 1))
+    expect(text).toContain(String(OVERLAP_RETAIN))
+    expect(text).not.toMatch(/\{\w+\}/)
+  })
+
   it.each(['zh-CN', 'en-US'] as const)('uses explicit glossary keys without ambiguous text lookup in %s', locale => {
     setLocale(locale)
     for (const entry of GLOSSARY) {
@@ -95,7 +122,7 @@ describe('canonical player terminology', () => {
     const liveDescriptions = new Set(R.research.all().filter(def => !def.retired).map(def => def.descKey))
     const retiredDescriptions = new Set(R.research.all().filter(def => def.retired && !liveDescriptions.has(def.descKey)).map(def => def.descKey))
     const searchOnly = new Set(['ui.text.215a69ea7e'])
-    const alternateNames = /绘图预算|图元预算|星天|法阵品质|阵效|父阵|子法阵|法力|洞见|衍生核|子源|地脉图(?!形)|局部预算|放大链/
+    const alternateNames = /绘图预算|图元预算|星天|法阵品质|阵效|父阵|子法阵|法力|洞见|衍生核|子源|地脉图(?!形)|局部预算|放大链|曲线几何品质|曲线贡献几何品质|归一几何品质/
     const bad = Object.entries(zh).filter(([key, value]) => !historical.has(value) && !retiredDescriptions.has(key) && !searchOnly.has(key)
       && !key.startsWith('flavor.') && !key.endsWith('.riddle') && alternateNames.test(value))
     expect(bad).toEqual([])

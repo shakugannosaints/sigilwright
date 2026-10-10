@@ -8,6 +8,7 @@ import { designDelta, pctDelta, productionDelta } from './delta'
 import { statName } from '../kit/ruleText'
 import { ELEMENTS, type AnalyzeContext, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtLoad, fmtMul, fmtPct, fmtQuality } from '../../core/math/format'
+import { curveRequirementText } from '../kit/calculations'
 import { clauseSeparator, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
@@ -395,7 +396,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtQuality(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : fmtPct(a.curveQuality.share)}</span></div>
             <p className={`an-bonus-note ${a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}><GlossaryText>
-              {t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { p: fmtQuality(game.stats.get('unity.designP'), nf) })}
+              {t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { requirements: curveRequirementText(game.stats.get('unity.designP'), nf) })}
             </GlossaryText></p>
           </div>}
           <details>

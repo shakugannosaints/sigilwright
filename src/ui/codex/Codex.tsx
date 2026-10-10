@@ -13,6 +13,7 @@ import { modValue } from '../../core/stats/stats'
 import { Projects } from './Projects'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
+import { curveRequirementText } from '../kit/calculations'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -253,7 +254,8 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
             return <button key={q.id} className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button>
           }) : <span>{t('codex.relation.none')}</span>}
         </div>)}
-        {!maxed && r.requiresFlag && !game.state.flags[r.requiresFlag] && <div className="cx-req dim">{t(`research.flag.${r.requiresFlag}`)}</div>}
+        {!maxed && r.requiresFlag && !game.state.flags[r.requiresFlag] && <div className="cx-req dim">{t(`research.flag.${r.requiresFlag}`, r.requiresFlag === 'ability.subCurve'
+          ? { requirements: curveRequirementText(game.stats.get('unity.designP'), nf) } : undefined)}</div>}
       </div>
       <div className="cx-d-foot">
         {maxed ? <span className="chip gold"><Icon name="check" size={12} />{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span> : (

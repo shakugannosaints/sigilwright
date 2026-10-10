@@ -2,6 +2,17 @@ import { listSeparator, t } from '../../i18n'
 import { BAL } from '../../content/economy/balance'
 import { R } from '../../core/registry'
 import { ELEMENTS } from '../../core/sigil/types'
+import { fmtQuality } from '../../core/math/format'
+import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
+
+/** Shared wording for the same curve gate in research, workshop and unification. */
+export function curveRequirementText(p: number, nf?: Parameters<typeof fmtQuality>[1]): string {
+  return t('curve.requirements', { p: fmtQuality(p, nf) })
+}
+
+export function overlapHelpText(): string {
+  return t('studio.overlap.help', { free: OVERLAP_FREE, from: OVERLAP_FREE + 1, retain: OVERLAP_RETAIN })
+}
 
 /** Read balance constants at display time so descriptions follow economy tuning. */
 export function calculationText(id: string): string | undefined {

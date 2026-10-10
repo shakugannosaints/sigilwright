@@ -46,6 +46,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('named', 'codex.named.major', 'ui.text.728a60c03a'),
   entry('curio', 'codex.named.curio', 'ui.text.e06dc498a9'),
   entry('quality', 'studio.sub.qualityTitle', 'ui.text.aa9a897e76', 'ui.text.cacec7b903', 'studio.geometry.quality', 'ui.text.8ee46d4ef1', 'ui.text.215a69ea7e', 'P'),
+  entry('curveContribution', 'studio.curve.contribution', 'studio.curve.benchmark', 'studio.curve.share'),
   entry('resonance', 'ui.text.7c4a58ca1b', 'ui.text.0d24aed7f5'),
   entry('k', 'ui.text.eb343a170a', 'ui.text.638e3d0b3e', 'stat.k'),
   entry('basefour', 'ui.text.bea940cb87', 'ui.text.c12f9d45b9', 'ui.text.ea8b9bbc4f'),
