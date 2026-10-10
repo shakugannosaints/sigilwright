@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-import { output, filmName, dependency, browserPath, dirs, serve, closeServer } from './common.mjs';
+import { output, filmName, film, dependency, browserPath, dirs, serve, closeServer } from './common.mjs';
 
 await dirs();
 const phone = process.argv.includes('--phone');
@@ -26,14 +26,14 @@ try {
   await page.evaluate(async () => { await video.play(); });
   const review = path.join(output, '验收', phone ? '手机全片播放' : '成片播放'); await fs.mkdir(review, { recursive: true });
   const samples = [];
-  for (const t of [1, 6, 10.5, 15.5, 20.5, 25.5, 30.5, 35.5, 40.5, 44, 48.5, 50, 54.5, 57.5, 60.5, 63.5, 67, 70.5, 74]) {
+  let nextLog = 25;
+  const times = [...new Set([...film.scenes.flatMap(s => s.review), film.duration - 1])].filter(t => t > 0 && t <= film.duration - 1).sort((a, b) => a - b);
+  for (const t of times) {
     await page.waitForFunction(t => video.currentTime >= t, t, { timeout: 20000 });
-    if (!phone && t === 60.5) await page.setViewportSize({ width: 640, height: 360 });
-    if (!phone && t === 63.5) await page.setViewportSize({ width: 1920, height: 1080 });
     await page.screenshot({ path: path.join(review, `playback-${t.toFixed(1)}.png`) });
     const sample = await page.evaluate(() => ({ t: video.currentTime, state: video.readyState, error: video.error?.message || null }));
     samples.push(sample); assert.equal(sample.error, null);
-    if (t === 25.5 || t === 50 || t === 74) console.log(`Encoded playback reviewed through ${sample.t.toFixed(1)}s`);
+    if (t >= nextLog || t === times.at(-1)) { console.log(`Encoded playback reviewed through ${sample.t.toFixed(1)}s`); nextLog += 25; }
   }
   await page.waitForFunction(() => video.ended, null, { timeout: 10000 });
   const result = await page.evaluate(() => {
@@ -41,7 +41,7 @@ try {
     return { duration: video.duration, ended: video.ended, width: video.videoWidth, height: video.videoHeight,
       decodedFrames: q.totalVideoFrames, droppedFrames: q.droppedVideoFrames, error: video.error?.message || null };
   });
-  assert.equal(result.ended, true); assert.equal(result.error, null); assert.equal(result.duration, 75);
+  assert.equal(result.ended, true); assert.equal(result.error, null); assert.equal(result.duration, film.duration);
   await fs.writeFile(path.join(output, '验收', phone ? 'encoded-playback-phone.json' : 'encoded-playback.json'), JSON.stringify({ ...result, phone, samples, audioPlaybackMuted: true,
     audioValidation: 'Final AAC loudness/true-peak and master waveform correlation are measured separately.' }, null, 2));
   console.log(JSON.stringify(result));

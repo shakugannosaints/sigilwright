@@ -72,7 +72,6 @@
         break;
       }
       case 'spindle': art(s.id, 'full', { size: 1015, angle: lerp(-.105, 0, progress(t, 0, 3.9)) }); break;
-      case 'flower': art(s.id, 'full', { size: lerp(2410, 1015, progress(t, .65, 3.8)) }); break;
       case 'sun': {
         opts.size = 1015; art(s.id, 'body', opts);
         for (let i = 0; i < 12; i++) art(s.id, `ray${i}`, { ...opts, alpha: progress(t, .15 + i * .12, .65 + i * .12) });
@@ -137,7 +136,7 @@
       ctx.save(); ctx.globalAlpha = 1 - p; scene(previous, previous.end - previous.start - .001); ctx.restore();
       ctx.save(); ctx.globalAlpha = p; scene(s, local); ctx.restore();
     } else scene(s, local);
-    if (t > 74.2) { ctx.globalAlpha = progress(t, 74.2, 75); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    if (t > F.duration - .8) { ctx.globalAlpha = progress(t, F.duration - .8, F.duration); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     window.__filmTime = t;
     window.__filmScene = s.id;
   }
@@ -145,7 +144,8 @@
   window.renderCover = () => { render(3.5); };
   window.__filmAssets = images;
   const jobs = [load('title', 'generated/title.png')];
-  window.ARTWORKS.forEach(a => Object.entries(a.variants).forEach(([key, src]) => jobs.push(load(`${a.id}/${key}`, src))));
+  const usedArt = new Set(F.scenes.filter(s => s.file).map(s => s.id));
+  window.ARTWORKS.filter(a => usedArt.has(a.id)).forEach(a => Object.entries(a.variants).forEach(([key, src]) => jobs.push(load(`${a.id}/${key}`, src))));
   for (let i = 0; i < 120; i++) jobs.push(load(`badapple/${i}`, `generated/badapple/${String(i + 1).padStart(4, '0')}.png`));
   const initialize = async () => {
     await Promise.all(jobs);
@@ -158,10 +158,14 @@
   if (new URLSearchParams(location.search).has('preview')) document.body.classList.remove('recording');
   const audio = document.getElementById('score'), button = document.getElementById('play'), scrub = document.getElementById('scrub');
   audio.volume = .6;
-  const display = t => { scrub.value = t; document.getElementById('clock').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')} / 1:15`; };
+  scrub.max = F.duration - 1 / F.fps; scrub.step = 1 / F.fps;
+  document.querySelectorAll('[data-duration]').forEach(node => { node.dataset.duration = F.duration; });
+  const clockText = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const display = t => { scrub.value = t; document.getElementById('clock').textContent = `${clockText(t)} / ${clockText(F.duration)}`; };
+  display(0);
   button.addEventListener('click', async () => {
     if (!ready) return;
-    if (audio.paused) { if (audio.currentTime >= 74.95) audio.currentTime = 0; await audio.play(); button.textContent = '暂停'; }
+    if (audio.paused) { if (audio.currentTime >= F.duration - .05) audio.currentTime = 0; await audio.play(); button.textContent = '暂停'; }
     else { audio.pause(); button.textContent = '播放'; }
   });
   scrub.addEventListener('input', () => { audio.currentTime = Number(scrub.value); render(audio.currentTime); display(audio.currentTime); });

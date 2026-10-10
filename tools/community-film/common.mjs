@@ -1,15 +1,16 @@
 import fs from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
+import vm from 'node:vm';
 
 export const project = path.dirname(fileURLToPath(import.meta.url));
 export const repo = path.resolve(project, '../..');
 export const input = process.env.SW_FILM_INPUT || 'D:/downloads/法阵工学';
-export const output = path.resolve(process.env.SW_FILM_OUTPUT || path.join(input, '宣传片成片'));
+export const output = path.resolve(process.env.SW_FILM_OUTPUT || path.join(input, '宣传片成片', '70秒修订版'));
 export const generated = path.join(project, 'generated');
 export const scratch = path.resolve(process.env.SW_FILM_TEMP || `F:/temp/codex/sigilwright-film-${process.pid}`);
 // Process-local only: Playwright also creates its profiles from the parent Node temp directory.
@@ -19,6 +20,10 @@ export const browserPath = process.env.SW_FILM_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
 ].find(existsSync);
 export const filmName = '直到法阵变成一块大饼-玩家投稿集锦';
+// Rendering, audio and verification share the editable browser timeline.
+const timelineContext = { window: {} };
+vm.runInNewContext(readFileSync(path.join(project, 'timeline.js'), 'utf8'), timelineContext, { timeout: 1000 });
+export const film = JSON.parse(JSON.stringify(timelineContext.window.FILM));
 const require = createRequire(import.meta.url);
 export function dependency(name) {
   try { return require.resolve(name); } catch (error) {
@@ -54,7 +59,20 @@ export async function serve() {
       const file = path.resolve(project, '.' + (request === '/' ? '/index.html' : request));
       if (!file.startsWith(project + path.sep)) { res.writeHead(403); res.end(); return; }
       const data = await fs.readFile(file);
-      res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+      const headers = { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+      // WAV duration and scrubbing require a known response length and byte ranges.
+      if (req.headers.range) {
+        const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+        const start = range?.[1] ? Number(range[1]) : Math.max(0, data.length - Number(range?.[2]));
+        const end = range?.[1] && range?.[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+        if (!range || !(range[1] || range[2]) || !Number.isSafeInteger(start) || start >= data.length || end < start) {
+          res.writeHead(416, { ...headers, 'Content-Range': `bytes */${data.length}` }); res.end(); return;
+        }
+        const chunk = data.subarray(start, end + 1);
+        res.writeHead(206, { ...headers, 'Content-Length': chunk.length, 'Content-Range': `bytes ${start}-${end}/${data.length}` });
+        res.end(chunk); return;
+      }
+      res.writeHead(200, { ...headers, 'Content-Length': data.length });
       res.end(data);
     } catch { res.writeHead(404); res.end('Not found'); }
   });

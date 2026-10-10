@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { input, repo, generated, scratch, dirs, run } from './common.mjs';
+import { input, repo, generated, scratch, film, dirs, run } from './common.mjs';
 
 await dirs();
+const appleScene = film.scenes.find(s => s.id === 'badapple');
+const at = (id, offset) => film.scenes.find(s => s.id === id).start + offset;
 const audioSources = path.join(generated, 'audio');
 await fs.mkdir(audioSources, { recursive: true });
 const workshopSource = path.join(audioSources, 'workshop-source.mp3');
@@ -25,19 +27,19 @@ async function normalize(id, sourceArgs, target, destination) {
   console.log(`${id}: ${m.input_i} → ${measurements[id].after.output_i} LUFS`);
 }
 const bgm = path.join(scratch, 'workshop-normalized.wav'), bad = path.join(scratch, 'badapple-normalized.wav');
-await normalize('workshop', ['-i', workshopSource, '-t', '63.6'], -18, bgm);
+await normalize('workshop', ['-i', workshopSource, '-t', String(appleScene.start + .6)], -18, bgm);
 await normalize('badApple', ['-i', appleSource], -19, bad);
 
 // Quiet deterministic pencil sounds and small bell overtones, with no sharp impact transient.
-const rate = 48000, frames = rate * 75, samples = new Float32Array(frames * 2);
+const rate = 48000, frames = rate * film.duration, samples = new Float32Array(frames * 2);
 const cues = [
-  { at: 5.28, length: .75, hz: 523.25, gain: .007, noise: .002 },
-  { at: 6.20, length: .80, hz: 659.25, gain: .006, noise: .001 },
-  { at: 10.30, length: 1.1, hz: 783.99, gain: .006, noise: 0 },
-  { at: 17.05, length: 1.2, hz: 392.00, gain: .005, noise: .0015 },
-  { at: 31.50, length: 1.4, hz: 659.25, gain: .007, noise: .001 },
-  { at: 41.45, length: .40, hz: 261.63, gain: .008, noise: .001 },
-  { at: 52.40, length: 1.2, hz: 783.99, gain: .006, noise: 0 },
+  { at: at('simple', .28), length: .75, hz: 523.25, gain: .007, noise: .002 },
+  { at: at('simple', 1.20), length: .80, hz: 659.25, gain: .006, noise: .001 },
+  { at: at('nested', .30), length: 1.1, hz: 783.99, gain: .006, noise: 0 },
+  { at: at('hollow', 1.05), length: 1.2, hz: 392.00, gain: .005, noise: .0015 },
+  { at: at('sun', .50), length: 1.4, hz: 659.25, gain: .007, noise: .001 },
+  { at: at('sentries', .45), length: .40, hz: 261.63, gain: .008, noise: .001 },
+  { at: at('lucky', 3.40), length: 1.2, hz: 783.99, gain: .006, noise: 0 },
 ];
 let seed = 73417;
 for (const cue of cues) {
@@ -61,8 +63,8 @@ header.writeUInt16LE(4, 32); header.writeUInt16LE(16, 34); header.write('data', 
 const sfx = path.join(scratch, 'quiet-sfx.wav'); await fs.writeFile(sfx, Buffer.concat([header, pcm]));
 const mix = path.join(scratch, 'premaster.wav');
 await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', bgm, '-i', bad, '-i', sfx,
-  '-filter_complex', '[0:a]afade=t=in:st=0:d=0.45,afade=t=out:st=63:d=0.6[a];[1:a]afade=t=in:st=0:d=0.6,afade=t=out:st=11.2:d=0.8,adelay=63000|63000[b];[a][b][2:a]amix=inputs=3:duration=longest:normalize=0,atrim=duration=75[m]',
+  '-filter_complex', `[0:a]afade=t=in:st=0:d=0.45,afade=t=out:st=${appleScene.start}:d=0.6[a];[1:a]afade=t=in:st=0:d=0.6,afade=t=out:st=11.2:d=0.8,adelay=${appleScene.start * 1000}|${appleScene.start * 1000}[b];[a][b][2:a]amix=inputs=3:duration=longest:normalize=0,atrim=duration=${film.duration}[m]`,
   '-map', '[m]', '-ar', '48000', '-c:a', 'pcm_s24le', mix]);
 await normalize('master', ['-i', mix], -18, path.join(generated, 'master.wav'));
 await fs.writeFile(path.join(generated, 'audio-report.json'), JSON.stringify({ ...measurements, cues,
-  crossfade: { start: 63, end: 63.6 }, endFade: { start: 74.2, end: 75 }, voiceover: false }, null, 2));
+  crossfade: { start: appleScene.start, end: appleScene.start + .6 }, endFade: { start: film.duration - .8, end: film.duration }, voiceover: false }, null, 2));

@@ -4,10 +4,13 @@ import { pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { project, generated, output, scratch, browserPath, filmName, dependency, dirs, serve, closeServer, run } from './common.mjs';
+import { project, generated, output, scratch, browserPath, filmName, film, dependency, dirs, serve, closeServer, run } from './common.mjs';
 
 await dirs();
 await fs.mkdir(path.join(output, '验收'), { recursive: true });
+const totalFrames = Math.round(film.duration * film.fps);
+const avatarTime = film.scenes.find(s => s.id === 'lucky').review[1];
+const thanksTime = film.scenes.find(s => s.id === 'thanks').review[0];
 const { server, url } = await serve();
 if (process.argv.includes('--serve')) {
   console.log(`镜头工程预览：${url}?preview`);
@@ -41,9 +44,9 @@ if (process.argv.includes('--serve')) {
         await fs.writeFile(path.join(qa, `frame-${time.toFixed(3)}.png`), png);
         cells.push({ time, png: png.toString('base64') });
       }
-      await p.evaluate(() => renderFilm(54.3));
+      await p.evaluate(t => renderFilm(t), avatarTime);
       const a = await p.screenshot();
-      await p.evaluate(() => { renderFilm(70); renderFilm(2); renderFilm(54.3); });
+      await p.evaluate(t => { renderFilm(FILM.duration - 5); renderFilm(2); renderFilm(t); }, avatarTime);
       const b = await p.screenshot();
       assert.equal(crypto.createHash('sha256').update(a).digest('hex'), crypto.createHash('sha256').update(b).digest('hex'), 'Non-deterministic seek');
       const stats = await p.evaluate(() => ({ assets: __filmAssets.size, scenes: FILM.scenes.length,
@@ -62,10 +65,10 @@ if (process.argv.includes('--serve')) {
         return c.toDataURL('image/jpeg', .9).split(',')[1];
       }, cells);
       await fs.writeFile(path.join(qa, '关键帧总览.jpg'), Buffer.from(sheet, 'base64'));
-      await p.evaluate(() => { document.body.classList.remove('recording'); document.getElementById('controls').style.display = 'none'; document.getElementById('composition').style.width = '640px'; document.getElementById('composition').style.height = '360px'; document.body.style.minHeight = '0'; renderFilm(60.5); });
+      await p.evaluate(t => { document.body.classList.remove('recording'); document.getElementById('controls').style.display = 'none'; document.getElementById('composition').style.width = '640px'; document.getElementById('composition').style.height = '360px'; document.body.style.minHeight = '0'; renderFilm(t); }, thanksTime);
       await p.setViewportSize({ width: 640, height: 360 });
       await p.screenshot({ path: path.join(qa, '手机尺寸-致谢.png') });
-      await p.evaluate(() => renderFilm(54.3));
+      await p.evaluate(t => renderFilm(t), avatarTime);
       await p.screenshot({ path: path.join(qa, '手机尺寸-头像.png') });
       assert.deepEqual(errors, []);
       await fs.writeFile(path.join(qa, 'browser-check.json'), JSON.stringify({ ...stats, times, deterministicSeek: true, errors }, null, 2));
@@ -75,33 +78,33 @@ if (process.argv.includes('--serve')) {
       const pages = [];
       for (let i = 0; i < workers; i++) pages.push(await page());
       const dest = path.join(output, `${filmName}.mp4`);
-      const encoder = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'warning', '-y', '-f', 'image2pipe', '-framerate', '30', '-vcodec', 'png', '-i', 'pipe:0',
+      const encoder = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'warning', '-y', '-f', 'image2pipe', '-framerate', String(film.fps), '-vcodec', 'png', '-i', 'pipe:0',
         '-i', path.join(generated, 'master.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
-        '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', '75', '-movflags', '+faststart', dest],
+        '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', String(film.duration), '-movflags', '+faststart', dest],
       { windowsHide: true, stdio: ['pipe', 'ignore', 'pipe'], env: { ...process.env, TEMP: scratch, TMP: scratch } });
       let log = '', failure; encoder.stderr.on('data', d => { log += d; });
       encoder.on('error', e => { failure = e; }); encoder.stdin.on('error', e => { failure = e; });
       const completed = new Promise(resolve => encoder.on('close', resolve));
       const started = performance.now();
       try {
-        for (let frame = 0; frame < 2250; frame += workers) {
+        for (let frame = 0; frame < totalFrames; frame += workers) {
           if (failure) throw failure;
           const pngs = await Promise.all(pages.map(async (p, j) => {
-            if (frame + j >= 2250) return null;
-            await p.evaluate(t => { window.__timelines['community-film'].seek(t, false); }, (frame + j) / 30);
+            if (frame + j >= totalFrames) return null;
+            await p.evaluate(t => { window.__timelines['community-film'].seek(t, false); }, (frame + j) / film.fps);
             return p.screenshot({ type: 'png', animations: 'disabled' });
           }));
           assert.deepEqual(errors, []);
           for (const png of pngs) if (png) await new Promise((resolve, reject) => encoder.stdin.write(png, error => error ? reject(error) : resolve()));
-          if (frame % (workers * 30) === 0) console.log(`Render ${Math.min(2250, frame + workers)}/2250 (${((performance.now() - started) / 1000).toFixed(0)}s)`);
+          if (frame % (workers * film.fps) === 0) console.log(`Render ${Math.min(totalFrames, frame + workers)}/${totalFrames} (${((performance.now() - started) / 1000).toFixed(0)}s)`);
         }
         encoder.stdin.end(); assert.equal(await completed, 0, log);
         await fs.writeFile(path.join(output, '验收', 'render-report.json'), JSON.stringify({ renderer: 'HyperFrames-compatible paused GSAP / native SVG / deterministic Chromium / FFmpeg',
-          dimensions: [1920, 1080], fps: 30, frames: 2250, duration: 75, workers, seconds: (performance.now() - started) / 1000, errors }, null, 2));
+          dimensions: [film.width, film.height], fps: film.fps, frames: totalFrames, duration: film.duration, workers, seconds: (performance.now() - started) / 1000, errors }, null, 2));
         console.log(dest);
       } finally { if (encoder.exitCode === null) encoder.kill(); }
     } else if (process.argv.includes('--hyperframes-check')) {
-      const result = await run(process.execPath, [dependency('hyperframes/bin/hyperframes.mjs'), 'check', project, '--no-contrast', '--at', '3,8,14,19,25,29,35,40,48,54,60,69', '--timeout', '15000', '--json'],
+      const result = await run(process.execPath, [dependency('hyperframes/bin/hyperframes.mjs'), 'check', project, '--no-contrast', '--at', film.scenes.map(s => s.review[Math.floor(s.review.length / 2)]).join(','), '--timeout', '15000', '--json'],
         { timeout: 60000, allowFailure: true, env: { HYPERFRAMES_BROWSER_PATH: browserPath, HYPERFRAMES_TELEMETRY_DISABLED: '1', DO_NOT_TRACK: '1' } });
       await fs.mkdir(path.join(output, '验收'), { recursive: true });
       await fs.writeFile(path.join(output, '验收', 'hyperframes-check.log'), result.stdout + '\n' + result.stderr);

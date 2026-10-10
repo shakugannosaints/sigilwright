@@ -1,14 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
-import { repo, project, input, generated, dependency, browserPath, dirs, run } from './common.mjs';
+import { repo, project, input, generated, film, dependency, browserPath, dirs, run } from './common.mjs';
 
 await dirs();
-const sandbox = { window: {} };
-vm.runInNewContext(await fs.readFile(path.join(project, 'timeline.js'), 'utf8'), sandbox);
-const scenes = sandbox.window.FILM.scenes.filter(s => s.file);
+const scenes = film.scenes.filter(s => s.file);
 const submissions = await Promise.all(scenes.map(async s => ({ ...s, code: await fs.readFile(path.join(input, s.file), 'utf8') })));
 const { createServer } = await import(pathToFileURL(dependency('vite')).href);
 const playwright = await import(pathToFileURL(dependency('playwright')).href);
