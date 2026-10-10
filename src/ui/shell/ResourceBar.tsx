@@ -29,12 +29,12 @@ function ResourceValue({ id }: { id: string }) {
   }, [id])
   return <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={<>
     {calculationText(id) && <p className="calculation-text">{calculationText(id)}</p>}
-    {rate.gt(0) && <div className="mono">{fmtRate(rate, nf)}</div>}
+    {!rate.eq(0) && <div className="mono">{fmtRate(rate, nf)}</div>}
   </>} />}>
     <div className="resource-value">
       <div className="resource-label"><ResGlyph id={id} size={16} /><span>{t(`res.${id}`)}</span></div>
       <div className="res-nums"><span key={Math.abs(bump)} className={`res-amt mono ${bump > 0 ? 'bump' : ''}`}>{fmt(amount, nf)}</span>
-        <span className="res-rate mono">+{fmt(rate, nf, true)}/s</span></div>
+        <span className="res-rate mono">{rate.gte(0) ? '+' : ''}{fmt(rate, nf, true)}/s</span></div>
     </div>
   </Tip>
 }

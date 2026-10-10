@@ -11,9 +11,20 @@
 .ink-controls .ink-choice { width:190px; max-width:68%; flex:none }
 .ink-controls input[type=range] { min-width:0; width:120px }
 .ink-bill,.ink-precision,.ink-sub { border-top:1px solid var(--line); padding-top:9px; display:flex; flex-direction:column; gap:8px }
+.bp-node.ink-device { width:260px }
 .ink-device-controls { display:flex; flex-direction:column; gap:8px; padding:10px; font-size:.75rem }
 .ink-device-controls .field { width:100%; min-width:0 }
 .ink-device-controls .ink-choice>.field { width:0 }
+.ink-device-controls label { display:flex; align-items:center; gap:8px }
+.ink-device-controls label>.field,.ink-device-controls .ink-choice { flex:1; min-width:0 }
+.ink-device-controls .ink-device-recipe { flex-direction:column; align-items:stretch }
+.ink-device-recipe .ink-choice { flex:none }
+.ink-device-stat { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px }
+.ink-device-stat>span:first-child { display:flex; align-items:center; gap:4px }
+.ink-device-stat>span:last-child { max-width:100%; overflow-wrap:anywhere }
+.ink-device-limit { max-width:210px; line-height:1.5; overflow-wrap:anywhere }
+.ink-device-help summary { cursor:pointer; color:var(--gold); line-height:1.5 }
+.ink-device-help[open] p { padding-top:6px }
 .ink-device-controls p { margin:0; max-width:210px; line-height:1.5 }
 .ink-entry-mark { margin:24px auto; font-size:4rem; color:var(--gold); text-align:center; animation:ink-entry-mark 2.4s ease-out }
 .ink-entry { position:relative; overflow:hidden }

@@ -32,7 +32,8 @@ import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky, ResearchDef } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
-import { enterN0, validN0, inInkWorld, inkContext, inkUnlocked, runInkDevices } from '../ink/progression'
+import { enterN0, validN0, inInkWorld, inkContext, inkUnlocked } from '../ink/progression'
+import { planInkProduction, finishInkOrders, inkProductionWake, type InkProduction } from '../ink/production'
 import { INK_IDS } from '../ink/types'
 import { cleanInkDoc, inkBill, validInkBands } from '../ink/pigment'
 
@@ -703,7 +704,7 @@ export class Game {
     return this.flowUnit().unit.mul(x)
   }
   /** Production per second of every resource (exact). */
-  get produce(): Record<string, Decimal> {
+  productionFor(seconds = 1e-9): InkProduction {
     const flow = this.flow
     if (this._prod?.of !== flow) {
       const d: Record<string, Decimal> = {}
@@ -713,8 +714,10 @@ export class Game {
       }
       this._prod = { of: flow, d }
     }
-    return this._prod.d
+    return planInkProduction(this, this._prod.d, seconds)
   }
+
+  get produce(): Record<string, Decimal> { return this.productionFor().rates }
 
   nodeEnv(node: BPNode): NodeEnv {
     const u = this.flowUnit()
@@ -2277,6 +2280,8 @@ export class Game {
   setNodeCfg(id: string, cfg: Record<string, number>): void {
     const n = this.state.blueprint.nodes.find(n => n.id === id)
     if (!n) return
+    if (['ink-dyer', 'ink-mixer'].includes(n.type) && cfg.color !== undefined && cfg.color !== n.cfg?.color)
+      cfg = { ...cfg, queued: 0 }
     if (n.type === 'merger') {
       if (cfg.separate !== undefined) this.setMergerSeparate(id, cfg.separate === 1)
       return
@@ -2633,10 +2638,14 @@ export class Game {
     let left = dt
     while (left > 1e-9) {
       const wake = this.automationWake()
-      const step = Math.min(left, wake)
+      const step = Math.min(left, wake, inkProductionWake(this))
       this.observeReforgePeak(step)
-      for (const [res, rate] of Object.entries(this.produce)) if (rate.gt(0)) this.gain(res, rate.mul(step))
-      runInkDevices(this, step)
+      const production = this.productionFor(step)
+      for (const [res, rate] of Object.entries(production.rates)) {
+        if (rate.gt(0)) this.gain(res, rate.mul(step))
+        else if (res.startsWith('ink.') && rate.lt(0)) this.state.res[res] = this.state.res[res].add(rate.mul(step)).max(0)
+      }
+      finishInkOrders(this, production)
       this.state.run.time += step
       this.state.life.playTime += step
       this.state.automationPhase = (this.state.automationPhase + step) % 0.5

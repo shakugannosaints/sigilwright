@@ -1,0 +1,135 @@
+{
+  "checks": [
+    {
+      "case": "entry-and-live-streams",
+      "graduated": true,
+      "n0": true,
+      "boundary": [],
+      "studies": [
+        "r.ink.foundation",
+        "r.ink.fire",
+        "r.ink.earth",
+        "r.ink.water",
+        "r.ink.wind",
+        "r.ink.mixer"
+      ],
+      "raw": 1,
+      "fireInk": 0,
+      "waterInk": 0,
+      "nodes": [
+        "ink-source",
+        "sigil",
+        "sigil",
+        "splitter",
+        "splitter",
+        "ink-dyer",
+        "ink-dyer",
+        "fusion",
+        "ink-mixer"
+      ],
+      "devices": [
+        {
+          "id": "n11",
+          "feed": "2161436505644107.5",
+          "capacity": "0.022929473114050792",
+          "rate": "0.022929473114050792"
+        },
+        {
+          "id": "n22",
+          "feed": "1163850426116057.8",
+          "capacity": "0.020518788510137553",
+          "rate": "0.020518788510137553"
+        },
+        {
+          "id": "n23",
+          "feed": "997586079528049.8",
+          "capacity": "0.019991947115272322",
+          "rate": "0.01999194711527232"
+        },
+        {
+          "id": "n25",
+          "feed": "997586079528049.8",
+          "capacity": "0.019991947115272322",
+          "rate": "0.01999194711527232"
+        }
+      ],
+      "fireRate": "0.00017538024920835658",
+      "steamInk": "0",
+      "savedPigment": {},
+      "draftPigment": {},
+      "draftBill": {},
+      "rawRate": -0.00029302104185598474,
+      "tool": "tri",
+      "selection": []
+    },
+    {
+      "case": "drawing-optimization",
+      "before": {
+        "id": "n22",
+        "feed": "1163850426116057.8",
+        "capacity": "0.020518788510137553",
+        "rate": "0.020518788510137553"
+      },
+      "after": {
+        "id": "n22",
+        "feed": "1.4675577886122786e16",
+        "capacity": "0.03448302469036281",
+        "rate": "0.03448302469036281"
+      }
+    },
+    {
+      "case": "queued-batch",
+      "stock": 0,
+      "queued": {
+        "remaining": 0.1,
+        "ink": 0,
+        "raw": 1
+      },
+      "completed": {
+        "remaining": 0,
+        "ink": 0.1
+      }
+    },
+    {
+      "case": "save-round-trip",
+      "raw": "1.2006742796876262",
+      "links": 9
+    },
+    {
+      "case": "secondary-element-gate",
+      "message": "等待接入霆元素流"
+    },
+    {
+      "case": "mobile-en-150",
+      "width": 390,
+      "scroll": 390,
+      "card": {
+        "x": 126.41213989257812,
+        "y": 300.7388000488281,
+        "width": 155.81710815429688,
+        "height": 351.9368591308594,
+        "top": 300.7388000488281,
+        "right": 282.229248046875,
+        "bottom": 652.6756591796875,
+        "left": 126.41213989257812
+      },
+      "client": 258,
+      "scrollWidth": 258,
+      "select": {
+        "x": 146.18893432617188,
+        "y": 356.02386474609375,
+        "width": 129.44802856445312,
+        "height": 18.5782470703125,
+        "top": 356.02386474609375,
+        "right": 275.636962890625,
+        "bottom": 374.60211181640625,
+        "left": 146.18893432617188
+      },
+      "visibleTop": 260.140625,
+      "visibleBottom": 693,
+      "lang": "en-US",
+      "fontScale": "1.5"
+    }
+  ],
+  "errors": []
+}

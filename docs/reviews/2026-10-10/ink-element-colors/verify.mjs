@@ -59,7 +59,7 @@ try {
   const mixerId = await page.locator('.palette-checks').getAttribute('data-mixer-id')
   const mixer = page.locator(`.react-flow__node[data-id="${mixerId}"] .ink-device`)
   await mixer.waitFor({ state: 'visible', timeout: 30000 })
-  await mixer.locator('p').first().click()
+  await mixer.locator('.bpn-head').click()
   await page.keyboard.press('f')
   await page.waitForFunction(id => {
     const n = document.querySelector(`.react-flow__node[data-id="${id}"]`), flow = document.querySelector('.react-flow')

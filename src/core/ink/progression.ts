@@ -3,7 +3,7 @@ import { newState } from '../economy/state'
 import { R } from '../registry'
 import { analyze } from '../sigil/analyze'
 import type { SigilDoc } from '../sigil/types'
-import { INK_IDS, inkResource, type InkId } from './types'
+import type { InkId } from './types'
 import { FUSIONS } from '../sigil/types'
 
 export const N0_STUDIES = ['r.boundary.scale', 'r.boundary.precision', 'r.boundary.feedback', 'r.boundary.recursion', 'r.boundary.anchor']
@@ -11,36 +11,6 @@ export const inInkWorld = (g: Game) => g.state.inkWorld?.version === 1
 export const inkCoverage = (g: Game) => .1 * (1 + .25 * g.researchLevel('r.ink.efficiency'))
 export function inkContext(g: Game) { return inInkWorld(g) ? { coverage: inkCoverage(g), power: 1 + .15 * g.researchLevel('r.ink.power'), similar: g.hasResearch('r.ink.similar'), opposite: g.hasResearch('r.ink.opposite') } : undefined }
 export const inkUnlocked = (g: Game, id: InkId) => inInkWorld(g) && g.hasResearch(`r.ink.${id in FUSIONS ? 'mixer' : id}`)
-export function dyeCost(id: InkId, amount: number): Record<string, number> {
-  if (id in FUSIONS) return Object.fromEntries(FUSIONS[id as keyof typeof FUSIONS].map(x => [inkResource(x), amount / 2]))
-  return { 'ink.raw': amount, [id]: amount * 1000 }
-}
-export function makeInk(g: Game, id: InkId, amount: number): boolean {
-  if (!INK_IDS.includes(id) || !inkUnlocked(g, id) || !(amount > 0) || !Number.isFinite(amount) || amount > 1e9) return false
-  if (!g.payCost(dyeCost(id, amount))) return false
-  g.state.res[inkResource(id)] = g.state.res[inkResource(id)].add(amount)
-  g.invalidate('flow'); return true
-}
-export const inkProcessingRate = (g: Game) => .05 + .025 * g.researchLevel('r.ink.production')
-/** Inventory conversion is bounded by both input stocks and each device's rate.
- * Source output has already accrued in this original tick step, online/offline alike. */
-export function runInkDevices(g: Game, dt: number): void {
-  if (!inInkWorld(g)) return
-  const running = g.state.blueprint.nodes.filter(node => {
-    const id = INK_IDS[Math.floor(node.cfg?.color ?? 0)]
-    return ['ink-dyer', 'ink-mixer'].includes(node.type) && node.cfg?.auto === 1 && id
-      && inkUnlocked(g, id) && (id in FUSIONS) === (node.type === 'ink-mixer')
-  })
-  const counts = new Map<string, number>()
-  for (const node of running) counts.set(node.type, (counts.get(node.type) ?? 0) + 1)
-  // Extra free devices choose recipes, rather than bypassing processing research.
-  for (const node of running) {
-    const id = INK_IDS[Math.floor(node.cfg?.color ?? 0)]
-    let amount = dt * inkProcessingRate(g) / counts.get(node.type)!
-    for (const [res, unit] of Object.entries(dyeCost(id, 1))) amount = Math.min(amount, g.state.res[res]?.div(unit).toNumber() ?? 0)
-    if (amount > 1e-10) makeInk(g, id, amount)
-  }
-}
 export function validN0(g: Game, id: string, doc: SigilDoc): boolean {
   if (inInkWorld(g) || !g.state.flags.ending || !N0_STUDIES.every(r => g.hasResearch(r))) return false
   const self = doc.shapes.filter(s => !s.guide && s.prim === 'sub' && s.p.did === Number(id.slice(1)))
@@ -71,6 +41,7 @@ export function enterN0(g: Game, id: string): void {
   for (const [key, value] of Object.entries(old.flags)) if (key.startsWith('ley.') || key.startsWith('album.')) fresh.flags[key] = value
   // Graduation is an exploration milestone; its economic purchases still reset.
   fresh.flags.started = 1; fresh.flags.ending = 1; fresh.flags['ink.0'] = 1; fresh.flags['fix.curioFloorsRetired'] = 1
+  fresh.res['ink.raw'] = fresh.res['ink.raw'].add(1)
   fresh.inkWorld = { version: 1, enteredAt: old.life.playTime, sourceId: id, sourceDoc: JSON.parse(JSON.stringify(old.designs[id].doc)),
     usage: { capacity: ctx.capacity, precision: .00001, symCap: ctx.symCap, junctionCap: ctx.junctionCap, ward: ctx.wardTier ?? 6, subDepth: g.economicSubDepth() } }
   // Keep an ordinary first source for the replay, plus the unique raw-ink device.

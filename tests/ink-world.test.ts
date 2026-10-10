@@ -5,7 +5,7 @@ import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import { addShape, deleteShapes, moveShapes } from '../src/core/sigil/ops'
 import { emptyDoc, FUSED_ELEMENTS, FUSIONS, type SigilDoc } from '../src/core/sigil/types'
-import { N0_STUDIES, inkUnlocked, makeInk } from '../src/core/ink/progression'
+import { N0_STUDIES, inkUnlocked } from '../src/core/ink/progression'
 import { colorAffinity, coreInkMultiplier, inkBill, paintInterval, pigmentColor, pigmentRGB, pigmentSamples, pigmentTotals } from '../src/core/ink/pigment'
 import { inkTotal, type InkAmounts } from '../src/core/ink/types'
 import { flowInk } from '../src/core/ink/flow'
@@ -90,7 +90,7 @@ describe('graduation to ℵ₀', () => {
     expect(g.state.stars).toEqual([])
     expect(g.state.techniques).toContain('rotate')
     expect(g.state.res.mana.eq(0)).toBe(true)
-    expect(g.state.res['ink.raw'].eq(0)).toBe(true)
+    expect(g.state.res['ink.raw'].eq(1)).toBe(true)
     expect(g.isUnlocked('prim', 'hex')).toBe(tools)
     expect(g.ctx().capacity).toBeGreaterThanOrEqual(rights.capacity)
     expect(g.ctx().wardTier).toBe(rights.wardTier)
@@ -102,22 +102,24 @@ describe('graduation to ℵ₀', () => {
     g.saveDesign(id, g.state.designs[id].doc)
     expect(g.state.research).toHaveLength(studyCount)
   })
-  it('keeps a unique replaceable source at 1 ink/min, independent of ordinary production multipliers', () => {
+  it('keeps a unique replaceable source with one starter ink and very slow natural production', () => {
     const { g } = enter(), source = g.state.blueprint.nodes.find(n => n.type === 'ink-source')!
     expect(g.canDuplicateNodes([source.id])).toBe(false)
     expect(g.addNode('ink-source', 0, 0)).toBeNull()
     expect(g.duplicateNodes([source.id])).toEqual([])
     g.state.upgrades['u.focus'] = 100; g.invalidate()
-    expect(g.rate('ink.raw').toNumber()).toBeCloseTo(1 / 60, 10)
+    expect(g.rate('ink.raw').toNumber()).toBeCloseTo(.01 / 60, 10)
     g.simulate(60)
-    expect(g.state.res['ink.raw'].toNumber()).toBeCloseTo(1, 8)
+    expect(g.state.res['ink.raw'].toNumber()).toBeCloseTo(1.01, 8)
     const bp = structuredClone(g.state.blueprint)
     bp.nodes.push({ ...source, id: 'duplicate' }); g.setBlueprint(bp)
     expect(g.state.blueprint.nodes.filter(n => n.type === 'ink-source')).toHaveLength(1)
     g.removeNodes([source.id])
     expect(g.rate('ink.raw').eq(0)).toBe(true)
     expect(g.addNode('ink-source', 0, 0)).toBeDefined()
-    expect(g.rate('ink.raw').toNumber()).toBeCloseTo(1 / 60, 10)
+    expect(g.rate('ink.raw').toNumber()).toBeCloseTo(.01 / 60, 10)
+    expect(g.state.res['ink.raw'].toNumber()).toBeCloseTo(1.01, 8)
+    expect(new Game(importSave(exportSave(g.state))).state.res['ink.raw'].toNumber()).toBeCloseTo(1.01, 8)
   })
   it('keeps cheats as pre-ink unlocks, with no retired ℵ₁ tools or cheat', () => {
     const g = new Game()
@@ -315,37 +317,10 @@ describe('path coverage, flow and economic coloring', () => {
       { ...red.shapes[0], id: 's3', seq: 3, guide: true }] }
     expect(g.inspectEconomicDoc(excluded)!.inspection.nodes[0].ink).toBeUndefined()
   })
-  it('consumes element stocks and raw ink, and premixes without losing half the ink to overlapping coverage', () => {
+  it('premixes without losing half the ink to overlapping coverage', () => {
     const { g } = enter(); unlockInks(g)
-    g.state.res.fire = new Decimal(1000); g.state.res['ink.raw'] = new Decimal(2)
-    g.state.res['ink.fire'] = new Decimal(0); g.state.res['ink.water'] = new Decimal(1)
-    expect(makeInk(g, 'fire', 1)).toBe(true)
-    expect(g.state.res.fire.eq(0)).toBe(true)
-    expect(makeInk(g, 'fire', 1)).toBe(false)
-    expect(makeInk(g, 'steam', 2)).toBe(true)
-    expect(g.state.res['ink.fire'].eq(0)).toBe(true)
-    expect(g.state.res['ink.water'].eq(0)).toBe(true)
     const base = tri(), stacked = colored(colored(base, { fire: 1 }), { fire: 0, water: 1 }), premixed = colored(base, { fire: 0, steam: 2 })
     expect(pigmentRGB(stacked.shapes[0].ink![0].amounts)).toEqual(pigmentRGB(premixed.shapes[0].ink![0].amounts))
-    const dyer = g.addNode('ink-dyer', 0, 0)!
-    g.setNodeCfg(dyer, { color: 0, auto: 1 }); g.state.res.fire = new Decimal(1000)
-    g.simulate(60)
-    expect(g.state.res['ink.fire'].toNumber()).toBeCloseTo(1, 6)
     expect(inkUnlocked(g, 'steam')).toBe(true)
-  })
-  it('shares automatic capacity between same-kind devices rather than multiplying it by free copies', () => {
-    const { g } = enter(); unlockInks(g)
-    g.state.res['ink.fire'] = new Decimal(0); g.state.res['ink.water'] = new Decimal(0)
-    for (const color of [0, 2]) {
-      const id = g.addNode('ink-dyer', 0, 0)!
-      g.setNodeCfg(id, { color, auto: 1 })
-    }
-    g.simulate(60)
-    expect(g.state.res['ink.fire'].toNumber()).toBeCloseTo(1.5, 8)
-    expect(g.state.res['ink.water'].toNumber()).toBeCloseTo(1.5, 8)
-    expect(g.research('r.ink.production')).toBe(true)
-    g.simulate(60)
-    expect(g.state.res['ink.fire'].toNumber()).toBeCloseTo(3.75, 8)
-    expect(g.state.res['ink.water'].toNumber()).toBeCloseTo(3.75, 8)
   })
 })
