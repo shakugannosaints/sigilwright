@@ -42,6 +42,15 @@ function colored(doc: SigilDoc, amounts: InkAmounts = { fire: 2 }) {
 }
 
 describe('graduation to ℵ₀', () => {
+  it('executes the fifty-minute time code after a real ℵ₀ transition', () => {
+    const { g } = enter()
+    expect(g.state.inkWorld).toBeDefined()
+    const time = g.state.life.playTime
+    expect(executeTestCode(g, 'fkxqsvivo50')).toBe(true)
+    expect(g.state.life.playTime).toBeCloseTo(time + 3000, 8)
+    expect(g.state.res['ink.raw'].toNumber()).toBeCloseTo(1.5, 8)
+  })
+
   it('reveals the paid boundary route at graduation, without revealing the ink route early', () => {
     const g = graduate(false)
     for (const id of N0_STUDIES) {

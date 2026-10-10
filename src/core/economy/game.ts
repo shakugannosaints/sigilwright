@@ -1060,8 +1060,10 @@ export class Game {
       const missing = price.sub(this.state.res[id] ?? 0)
       if (missing.lte(0)) continue
       const rate = this.rate(id)
-      if (!rate.isFinite() || rate.lt(0)) throw new Error(`Invalid economic income: ${id}`)
-      if (rate.eq(0)) { missingIncome.push(id); continue }
+      if (!rate.isFinite()) throw new Error(`Invalid economic income: ${id}`)
+      // Ink recipes can consume stock faster than it is produced. A finite
+      // nonpositive net rate cannot fund a shortfall under the current flow.
+      if (rate.lte(0)) { missingIncome.push(id); continue }
       eta = eta.max(missing.div(rate))
     }
     return { eta: missingIncome.length ? new Decimal(Infinity) : eta, missing: missingIncome }

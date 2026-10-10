@@ -7,6 +7,8 @@ import { compact, zeroFlow } from '../src/core/graph/types'
 import { ELEMENTS, emptyDoc } from '../src/core/sigil/types'
 import { deserialize, serialize } from '../src/core/save/save'
 import { queueInk } from '../src/core/ink/production'
+import { executeTestCode } from '../src/content/testing/cheats'
+import { runCommand } from '../src/core/commands/parse'
 
 const REFERENCE_RATE = .013014830909554286
 
@@ -42,6 +44,28 @@ function dyer(g: Game, color = 0) {
 const close = (a: Decimal, b: Decimal) => expect(a.sub(b).abs().div(b.abs().max(1)).toNumber()).toBeLessThan(1e-9)
 
 describe('element-fed ink production', () => {
+  it('advances the time code with research automation while raw ink has a negative net rate', () => {
+    const { g } = setup(), id = dyer(g)
+    feed(g, id)
+    g.state.stars.push('s2.scribe')
+    g.state.familiars['fam.scribe'] = true
+    g.invalidate()
+    expect(g.rate('ink.raw').lt(0)).toBe(true)
+    expect(g.hasGrant('familiar.scribe')).toBe(true)
+    expect(g.affordability({ 'ink.raw': 2 }).missing).toEqual(['ink.raw'])
+    expect(g.timeToAfford({ 'ink.raw': 2 })).toBe(Infinity)
+    const result = runCommand('fkxqsvivo50', { doc: emptyDoc(), selection: [], num: Number,
+      unlocked: (kind, id) => g.isUnlocked(kind, id), runTestCode: input => executeTestCode(g, input) })
+    expect(result.ok).toBe(true)
+    expect(g.state.life.playTime).toBeCloseTo(3000, 8)
+    expect(g.state.res['ink.fire'].gt(0)).toBe(true)
+    expect(g.state.res['ink.raw'].gte(0)).toBe(true)
+    const restored = new Game(deserialize(serialize(g.state)))
+    expect(restored.state.inkWorld).toEqual(g.state.inkWorld)
+    expect(restored.state.res['ink.fire'].eq(g.state.res['ink.fire'])).toBe(true)
+    expect(() => restored.tick(.5)).not.toThrow()
+  })
+
   it('keeps natural production slow and makes actual incoming throughput accelerate the unique source', () => {
     const { g, source } = setup()
     expect(g.rate('ink.raw').mul(60).toNumber()).toBeCloseTo(.01, 10)
