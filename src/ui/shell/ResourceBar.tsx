@@ -6,7 +6,6 @@ import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import { Tip, TipBody, useTipStore } from '../kit/Tip'
-import { calculationText } from '../kit/calculations'
 import { ResGlyph } from './TopBar'
 import { defaultResourceOrder, moveResource, resourceOrder, saveResourceOrder } from './resourceOrder'
 import './resourceBar.css'
@@ -27,8 +26,7 @@ function ResourceValue({ id }: { id: string }) {
     window.addEventListener('sw:bump', on)
     return () => { window.removeEventListener('sw:bump', on); window.clearTimeout(timer) }
   }, [id])
-  return <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} extra={<>
-    {calculationText(id) && <p className="calculation-text">{calculationText(id)}</p>}
+  return <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} target={{ id: 'term-index', term: id }} extra={<>
     {!rate.eq(0) && <div className="mono">{fmtRate(rate, nf)}</div>}
   </>} />}>
     <div className="resource-value">

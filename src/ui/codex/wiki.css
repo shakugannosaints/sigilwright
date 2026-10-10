@@ -44,7 +44,7 @@
 .wiki-note > svg { flex: none; margin-top: 4px; color: var(--gold); }
 .wiki-note p { margin: 0; }
 .wiki-calculation { padding: 16px 20px; border: 1px solid var(--gold-a2); background: linear-gradient(120deg, var(--gold-a1), transparent); border-radius: 4px; }
-.wiki-calculation p { margin: 0; }
+.wiki-calculation p { margin: 0; white-space: pre-line; }
 .wiki-formula { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px 20px; border-left: 2px solid var(--ley-a3); background: var(--bg-0); color: var(--text-0); font-family: var(--f-mono); font-size: .75rem; line-height: 1.85; }
 .wiki-table-wrap { max-width: 100%; overflow-x: auto; scrollbar-width: thin; margin: 16px 0; }
 .wiki-table { width: 100%; border-collapse: collapse; font-size: .75rem; line-height: 1.8; }
@@ -68,6 +68,9 @@
 .wiki-related > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .wiki-related .btn { min-height: 34px; height: auto; white-space: normal; text-align: left; }
 .wiki-related > p { color: var(--text-2); font-size: .625rem; margin: 22px 0 0; }
+.wiki-definition { margin: 24px 0 32px; }
+.wiki-definition h3 { color: var(--gold); font-size: 1rem; font-weight: 500; scroll-margin-top: 20px; }
+.wiki-context { white-space: pre-line; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .wiki-library { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
   .wiki-masthead { padding: 12px 16px; gap: 12px; }

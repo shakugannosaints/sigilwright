@@ -1,0 +1,1794 @@
+{
+  "reports": [
+    {
+      "label": "calculations remains the final Codex tab",
+      "ok": true
+    },
+    {
+      "label": "38 articles in seven shelves",
+      "ok": true,
+      "detail": [
+        "term-index",
+        "orientation",
+        "terms",
+        "solve",
+        "geometry",
+        "phases",
+        "efficiency",
+        "overlap",
+        "generator",
+        "amplifier",
+        "routing",
+        "condenser",
+        "altar",
+        "blueprint",
+        "ley",
+        "sub",
+        "inscription",
+        "sub-transfer",
+        "pricing",
+        "stardust",
+        "crown",
+        "seal",
+        "trial",
+        "research",
+        "stars",
+        "automation",
+        "offline",
+        "album",
+        "ink-production",
+        "ink-paint",
+        "ink-bonus",
+        "console-start",
+        "console-expressions",
+        "console-transform",
+        "console-construct",
+        "console-loop",
+        "console-errors",
+        "console-reference"
+      ]
+    },
+    {
+      "label": "article term-index",
+      "ok": true
+    },
+    {
+      "label": "article orientation",
+      "ok": true
+    },
+    {
+      "label": "article terms",
+      "ok": true
+    },
+    {
+      "label": "article solve",
+      "ok": true
+    },
+    {
+      "label": "article geometry",
+      "ok": true
+    },
+    {
+      "label": "article phases",
+      "ok": true
+    },
+    {
+      "label": "article efficiency",
+      "ok": true
+    },
+    {
+      "label": "article overlap",
+      "ok": true
+    },
+    {
+      "label": "article generator",
+      "ok": true
+    },
+    {
+      "label": "article amplifier",
+      "ok": true
+    },
+    {
+      "label": "article routing",
+      "ok": true
+    },
+    {
+      "label": "article condenser",
+      "ok": true
+    },
+    {
+      "label": "article altar",
+      "ok": true
+    },
+    {
+      "label": "article blueprint",
+      "ok": true
+    },
+    {
+      "label": "article ley",
+      "ok": true
+    },
+    {
+      "label": "article sub",
+      "ok": true
+    },
+    {
+      "label": "article inscription",
+      "ok": true
+    },
+    {
+      "label": "article sub-transfer",
+      "ok": true
+    },
+    {
+      "label": "article pricing",
+      "ok": true
+    },
+    {
+      "label": "article stardust",
+      "ok": true
+    },
+    {
+      "label": "article crown",
+      "ok": true
+    },
+    {
+      "label": "article seal",
+      "ok": true
+    },
+    {
+      "label": "article trial",
+      "ok": true
+    },
+    {
+      "label": "article research",
+      "ok": true
+    },
+    {
+      "label": "article stars",
+      "ok": true
+    },
+    {
+      "label": "article automation",
+      "ok": true
+    },
+    {
+      "label": "article offline",
+      "ok": true
+    },
+    {
+      "label": "article album",
+      "ok": true
+    },
+    {
+      "label": "article ink-production",
+      "ok": true
+    },
+    {
+      "label": "article ink-paint",
+      "ok": true
+    },
+    {
+      "label": "article ink-bonus",
+      "ok": true
+    },
+    {
+      "label": "article console-start",
+      "ok": true
+    },
+    {
+      "label": "article console-expressions",
+      "ok": true
+    },
+    {
+      "label": "article console-transform",
+      "ok": true
+    },
+    {
+      "label": "article console-construct",
+      "ok": true
+    },
+    {
+      "label": "article console-loop",
+      "ok": true
+    },
+    {
+      "label": "article console-errors",
+      "ok": true
+    },
+    {
+      "label": "article console-reference",
+      "ok": true
+    },
+    {
+      "label": "term hover shows summary without a formula",
+      "ok": true
+    },
+    {
+      "label": "noun click locates its exact full definition",
+      "ok": true
+    },
+    {
+      "label": "keyboard activation also opens the term reference",
+      "ok": true
+    },
+    {
+      "label": "full-text search locates individual definitions",
+      "ok": true
+    },
+    {
+      "label": "question mark opens the complete explanation in the library",
+      "ok": true
+    },
+    {
+      "label": "context links to the corresponding calculation article",
+      "ok": true
+    },
+    {
+      "label": "settings question closes the modal and reveals the reference",
+      "ok": true
+    },
+    {
+      "label": "local search finds raw ink",
+      "ok": true
+    },
+    {
+      "label": "local search indexes body text",
+      "ok": true
+    },
+    {
+      "label": "local search indexes code examples",
+      "ok": true
+    },
+    {
+      "label": "empty search state",
+      "ok": true
+    },
+    {
+      "label": "Ctrl+F opens an unmounted article",
+      "ok": true
+    },
+    {
+      "label": "article contents scrolls reader",
+      "ok": true
+    },
+    {
+      "label": "tutorial code has real newlines",
+      "ok": true
+    },
+    {
+      "label": "copy preserves the complete code",
+      "ok": true,
+      "detail": {
+        "copied": "for i=0..5 {\r\n  circle r=0.1+i*0.05\r\n}",
+        "example": "for i=0..5 {\n  circle r=0.1+i*0.05\n}"
+      }
+    },
+    {
+      "label": "language switch retains article and translates it",
+      "ok": true
+    },
+    {
+      "label": "English article term-index",
+      "ok": true
+    },
+    {
+      "label": "English article orientation",
+      "ok": true
+    },
+    {
+      "label": "English article terms",
+      "ok": true
+    },
+    {
+      "label": "English article solve",
+      "ok": true
+    },
+    {
+      "label": "English article geometry",
+      "ok": true
+    },
+    {
+      "label": "English article phases",
+      "ok": true
+    },
+    {
+      "label": "English article efficiency",
+      "ok": true
+    },
+    {
+      "label": "English article overlap",
+      "ok": true
+    },
+    {
+      "label": "English article generator",
+      "ok": true
+    },
+    {
+      "label": "English article amplifier",
+      "ok": true
+    },
+    {
+      "label": "English article routing",
+      "ok": true
+    },
+    {
+      "label": "English article condenser",
+      "ok": true
+    },
+    {
+      "label": "English article altar",
+      "ok": true
+    },
+    {
+      "label": "English article blueprint",
+      "ok": true
+    },
+    {
+      "label": "English article ley",
+      "ok": true
+    },
+    {
+      "label": "English article sub",
+      "ok": true
+    },
+    {
+      "label": "English article inscription",
+      "ok": true
+    },
+    {
+      "label": "English article sub-transfer",
+      "ok": true
+    },
+    {
+      "label": "English article pricing",
+      "ok": true
+    },
+    {
+      "label": "English article stardust",
+      "ok": true
+    },
+    {
+      "label": "English article crown",
+      "ok": true
+    },
+    {
+      "label": "English article seal",
+      "ok": true
+    },
+    {
+      "label": "English article trial",
+      "ok": true
+    },
+    {
+      "label": "English article research",
+      "ok": true
+    },
+    {
+      "label": "English article stars",
+      "ok": true
+    },
+    {
+      "label": "English article automation",
+      "ok": true
+    },
+    {
+      "label": "English article offline",
+      "ok": true
+    },
+    {
+      "label": "English article album",
+      "ok": true
+    },
+    {
+      "label": "English article ink-production",
+      "ok": true
+    },
+    {
+      "label": "English article ink-paint",
+      "ok": true
+    },
+    {
+      "label": "English article ink-bonus",
+      "ok": true
+    },
+    {
+      "label": "English article console-start",
+      "ok": true
+    },
+    {
+      "label": "English article console-expressions",
+      "ok": true
+    },
+    {
+      "label": "English article console-transform",
+      "ok": true
+    },
+    {
+      "label": "English article console-construct",
+      "ok": true
+    },
+    {
+      "label": "English article console-loop",
+      "ok": true
+    },
+    {
+      "label": "English article console-errors",
+      "ok": true
+    },
+    {
+      "label": "English article console-reference",
+      "ok": true
+    },
+    {
+      "label": "command registry includes aliases and syntax",
+      "ok": true
+    },
+    {
+      "label": "font preference 1 is applied by App",
+      "ok": true,
+      "detail": 16
+    },
+    {
+      "label": "en-US 1 1440 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1 1440 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1 1440 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1 1440 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1 1440 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1 1024 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1 1024 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1 1024 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1 1024 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1 1024 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1 760 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1 760 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1 760 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1 760 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1 760 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1 390 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1 390 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1 390 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1 390 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1 390 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1 320 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 522,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1 320 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 522,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1 320 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 522,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1 320 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 522,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1 320 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 522,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "font preference 1.5 is applied by App",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "label": "en-US 1.5 1440 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1.5 1440 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1.5 1440 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1.5 1440 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1.5 1440 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "en-US 1.5 1024 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1.5 1024 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1.5 1024 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1.5 1024 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1.5 1024 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "en-US 1.5 760 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1.5 760 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1.5 760 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1.5 760 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1.5 760 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "en-US 1.5 390 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 401,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1.5 390 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 401,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1.5 390 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 401,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1.5 390 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 401,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US 1.5 390 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 401,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "en-US mobile catalog collapses after selection",
+      "ok": true
+    },
+    {
+      "label": "en-US mobile search opens results",
+      "ok": true
+    },
+    {
+      "label": "en-US mobile result returns to reading",
+      "ok": true
+    },
+    {
+      "label": "en-US mobile toggle closes search results",
+      "ok": true
+    },
+    {
+      "label": "en-US 1.5 320 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 340,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1.5 320 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 340,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1.5 320 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 340,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1.5 320 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 340,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "en-US 1.5 320 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 340,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "font preference 1 is applied by App",
+      "ok": true,
+      "detail": 16
+    },
+    {
+      "label": "zh-CN 1 1440 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1 1440 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1 1440 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1 1440 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1 1440 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 614,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1 1024 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1 1024 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1 1024 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1 1024 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1 1024 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 614,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1 760 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1 760 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1 760 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1 760 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1 760 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 565,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1 390 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1 390 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1 390 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1 390 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1 390 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 543,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1 320 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 543,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1 320 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 543,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1 320 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 543,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1 320 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 543,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1 320 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 543,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "font preference 1.5 is applied by App",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "label": "zh-CN 1.5 1440 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1440 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1440 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1440 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1440 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "left": 12,
+        "right": 1428,
+        "readerHeight": 514,
+        "readerWidth": 1156,
+        "readerScrollWidth": 1156
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1024 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1024 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1024 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1024 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1.5 1024 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "left": 12,
+        "right": 1012,
+        "readerHeight": 514,
+        "readerWidth": 740,
+        "readerScrollWidth": 740
+      }
+    },
+    {
+      "label": "zh-CN 1.5 760 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1.5 760 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1.5 760 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1.5 760 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1.5 760 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 760,
+        "document": 760,
+        "left": 12,
+        "right": 748,
+        "readerHeight": 462,
+        "readerWidth": 736,
+        "readerScrollWidth": 736
+      }
+    },
+    {
+      "label": "zh-CN 1.5 390 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 450,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1.5 390 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 450,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1.5 390 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 450,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1.5 390 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 450,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN 1.5 390 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "left": 6,
+        "right": 384,
+        "readerHeight": 450,
+        "readerWidth": 378,
+        "readerScrollWidth": 378
+      }
+    },
+    {
+      "label": "zh-CN mobile catalog collapses after selection",
+      "ok": true
+    },
+    {
+      "label": "zh-CN mobile search opens results",
+      "ok": true
+    },
+    {
+      "label": "zh-CN mobile result returns to reading",
+      "ok": true
+    },
+    {
+      "label": "zh-CN mobile toggle closes search results",
+      "ok": true
+    },
+    {
+      "label": "zh-CN 1.5 320 orientation",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 421,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1.5 320 terms",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 421,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1.5 320 console-loop",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 421,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1.5 320 console-reference",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 421,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "zh-CN 1.5 320 sub-transfer",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "left": 6,
+        "right": 314,
+        "readerHeight": 421,
+        "readerWidth": 308,
+        "readerScrollWidth": 308
+      }
+    },
+    {
+      "label": "touch activation locates the definition and closes the catalog",
+      "ok": true
+    },
+    {
+      "label": "touch question opens full help in the library",
+      "ok": true
+    },
+    {
+      "label": "no browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

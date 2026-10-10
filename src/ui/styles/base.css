@@ -192,6 +192,10 @@ input, textarea, select { font: inherit; color: inherit; }
 .tip b, .tip strong { color: var(--text-0); font-weight: 600; }
 .tip .tip-title { font-family: var(--f-serif); color: var(--text-0); font-size: .8125rem; margin-bottom: 4px; }
 .tip .tip-flavor { margin-top: 6px; font-family: var(--f-serif); color: var(--text-2); }
+.tip-reference-title { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tip-reference-title:hover { color: var(--gold); }
+.tip-reference-link { display: flex; gap: 4px; align-items: center; margin-top: 10px; padding: 0; border: 0; color: var(--gold); background: transparent; font: inherit; font-size: .6875rem; cursor: pointer; }
+.tip-facts:empty { display: none; }
 .tip-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; margin: -4px -6px 6px; }
 .tip-actions .btn { min-height: 28px; padding: 3px 6px; }
 .tip-content { min-height: 0; overflow: auto; overscroll-behavior: contain; }

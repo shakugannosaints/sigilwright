@@ -571,6 +571,11 @@ export function Codex() {
   usePageSearchSource(searchSource, tab !== 'calculations')
   useEffect(() => {
     if (!focus) return
+    if (focus.startsWith('wiki:')) {
+      setTab('calculations'); setPicked(undefined)
+      useUI.setState({ codexFocus: undefined, codexFocusPassive: false })
+      return
+    }
     const rule = R.rules.get(focus)
     if (rule) {
       const deep = deepeningOf(rule.id)
@@ -613,7 +618,7 @@ export function Codex() {
             </button>
           ))}
           <span className="spacer" />
-          <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
+          <Help title={t('codex.title')} article={tab === 'calculations' ? 'orientation' : undefined}>{t(`codex.help.${tab}`)}</Help>
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'calculations' ? <div className="cx-body cx-wiki-host"><Calculations /></div> : tab === 'research' || tab === 'ink' ? <div className="cx-research-workspace">

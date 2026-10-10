@@ -12,7 +12,7 @@ import { game, saveNow } from '../runtime'
 import { executeTestCode } from '../../content/testing/cheats'
 import { useEditorState, useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
-import { Tip, TipBody } from '../kit/Tip'
+import { Help, Tip, TipBody } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
 import { SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
@@ -409,7 +409,7 @@ export function PropsPanel() {
         <span className="serif">{s.name || t(def.nameKey)}</span>
         <span className="mono faint">#{s.seq}</span>
         <span className="spacer" />
-        <Tip content={<TipBody title={t('studio.props')} body={t('studio.props.help')} />}><span className="help">?</span></Tip>
+        <Help title={t('studio.props')}>{t('studio.props.help')}</Help>
       </div>
       <div className="props-grid">
         <ShapeNameField key={s.id} value={s.name ?? ''} placeholder={`${t(def.nameKey)} #${s.seq}`} onCommit={name => {
@@ -542,7 +542,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
       <button className="btn sm" disabled={running || !text.trim()} onClick={() => void run()}>{t('studio.cmd.run')}</button>
       {running && <button className="btn sm" onClick={() => { cancelled.current = true }}>{t('studio.cmd.cancel')}</button>}
       {msg && <span title={msg.text} className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span>}
-      <Tip content={<TipBody title={t('studio.cmd.title')} body={t('studio.cmd.help')} />}><span className="help">?</span></Tip>
+      <Help title={t('studio.cmd.title')} article="console-start">{t('studio.cmd.help')}</Help>
     </div>
   )
 }

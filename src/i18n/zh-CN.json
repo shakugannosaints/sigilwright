@@ -3540,7 +3540,7 @@
  "wiki.orientation.route.step.3": "研究开放新的图元、构造与阵律；星图和重置层提供进一步成长。",
  "wiki.orientation.reading.title": "查阅方式",
  "wiki.orientation.reading.0": "左侧目录按主题编排；搜索同时检索标题、正文、公式和命令。每篇条目提供本页目录及相关条目，公式符号在相邻说明中定义。",
- "wiki.orientation.reading.1": "数值公式与工坊提示共用当前版本的计算说明。几何品质、实际收益和流量采用各自的结算口径；比较阵图时先确认比较的是同一个指标。",
+ "wiki.orientation.reading.1": "数值公式读取当前版本的统一计算说明，悬停摘要与名词释义共用同一套定义。几何品质、实际收益和流量采用各自的结算口径；比较阵图时先确认比较的是同一个指标。",
  "wiki.terms.title": "术语与符号",
  "wiki.terms.intro": "这里统一阵图、阵核、蓝图与常用数值符号的含义。",
  "wiki.terms.objects.title": "对象与权限",
@@ -3791,7 +3791,7 @@
  "wiki.blueprint.flow.step.2": "出口已连接时向下游输送；未连接的元素出口进入对应元素储备。凝华器与灵感石台分别结算魔力和灵感。",
  "wiki.blueprint.flow.1": "蓝图连接遵守单出口线路与输入合流规则；连接时检查循环依赖。子阵中的回环属于阵图引用规则，与蓝图线路的结算方式分开。",
  "wiki.ley.title": "地脉线路与倍率",
- "wiki.ley.intro": "地脉图将占用阵位的设施映射为点，以共线关系和图形配置提供收益。",
+ "wiki.ley.intro": "阵位图将占用阵位的设施映射为点，以共线关系和图形配置提供收益。",
  "wiki.ley.geometry.title": "有效线路",
  "wiki.ley.geometry.0": "线路在当前容差内经过至少三个不同位置的点，并处于可用线路数以内时生效。重合设施共用一个几何点；经过相同成员集合的重复线路只计一次。",
  "wiki.ley.multiplier.title": "倍率与汇总",
@@ -3835,5 +3835,11 @@
  "wiki.ui.code": "绘图指令",
  "wiki.ui.command": "命令 / 别名",
  "wiki.ui.syntax": "语法与作用",
- "wiki.ui.tip": "目录中的条目介绍机制；实际权限以研究与工具开放状态为准。"
+ "wiki.ui.tip": "目录中的条目介绍机制；实际权限以研究与工具开放状态为准。",
+ "wiki.term-index.title": "名词释义索引",
+ "wiki.term-index.intro": "界面名词的完整定义与相关公式。点击名词可直接定位到对应释义。",
+ "wiki.term-index.definitions": "完整释义",
+ "wiki.ui.context": "界面说明",
+ "wiki.ui.contextIntro": "来自刚才点击位置的完整说明与数值快照；返回原界面可查看最新状态。",
+ "wiki.ui.read": "在知识库中查看详情"
 }

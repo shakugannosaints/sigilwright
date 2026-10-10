@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { t, useLocale } from '../../i18n'
 import { R } from '../../core/registry'
 import { GlossaryText } from '../kit/Tip'
@@ -7,6 +7,9 @@ import { usePageSearchSource } from '../kit/PageSearch'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from './wikiCatalog'
 import { searchWiki, wikiBlockText, wikiEntryText, wikiText } from './wikiText'
 import './wiki.css'
+import { GLOSSARY } from '../kit/glossary'
+import { calculationText } from '../kit/calculations'
+import { openWiki, useWikiReference } from './wikiReference'
 
 function CodeExample({ value }: { value: string }) {
   const [notice, setNotice] = useState<'copied' | 'copyError'>()
@@ -37,27 +40,49 @@ function Block({ block }: { block: WikiBlock }) {
         {command.verbs.length > 1 && <span className="wiki-alias mono">{command.verbs.slice(1).join(' / ')}</span>}</td>
         <td><code>{command.syntax}</code><p>{t(command.descKey)}</p></td></tr>)}</tbody>
     </table></div>
+    case 'glossary': return <div className="wiki-definitions">{GLOSSARY.map(entry => <section key={entry.id} className="wiki-definition">
+      <h3 className="serif" tabIndex={-1} id={`wiki-term-${entry.id}`}>{entry.name}</h3>
+      <p><GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText></p>
+      {calculationText(entry.id) && <div className="wiki-calculation"><p><GlossaryText exclude={[entry.id]}>{calculationText(entry.id)}</GlossaryText></p></div>}
+    </section>)}</div>
   }
 }
 
 /** A catalog, full-text index and one readable article; entries are presentation only. */
 export function Calculations() {
   const locale = useLocale()
+  const { target, detail, nonce } = useWikiReference()
   const [selected, setSelected] = useState('orientation')
   const [query, setQuery] = useState('')
   const [catalogOpen, setCatalogOpen] = useState(false)
   const catalogVisible = catalogOpen || !!query.trim()
   const reader = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null)
-  const entry = WIKI_ENTRIES.find(e => e.id === selected) ?? WIKI_ENTRIES[0]
+  const entry = selected === 'context' && detail
+    ? { id: 'context', group: 'start', title: 'wiki.ui.context', intro: 'wiki.ui.contextIntro', sections: [], related: detail.related ?? ['term-index', 'terms'] }
+    : WIKI_ENTRIES.find(e => e.id === selected) ?? WIKI_ENTRIES[0]
   const group = WIKI_GROUPS.find(g => g.id === entry.group)!
   const matches = useMemo(() => searchWiki(query), [query, locale])
   const navigate = useCallback((id: string) => {
     setSelected(id); setCatalogOpen(false)
     requestAnimationFrame(() => { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) })
   }, [])
+  useEffect(() => {
+    if (!target) return
+    setQuery(''); navigate(target.id)
+    let inner = 0
+    const frame = requestAnimationFrame(() => { inner = requestAnimationFrame(() => {
+      if (useWikiReference.getState().nonce !== nonce) return
+      const term = target.term && document.getElementById(`wiki-term-${target.term}`)
+      if (term) { term.scrollIntoView({ block: 'start' }); term.focus({ preventScroll: true }) }
+      useWikiReference.setState({ target: undefined })
+    }) })
+    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(inner) }
+  }, [target, nonce, navigate])
   const source = useMemo(() => ({ view: 'codex' as const, scope: 'codex.calculations', title: t('wiki.ui.title'),
-    items: WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
+    items: [...WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
       text: wikiEntryText(e), select: () => navigate(e.id) })),
+      ...GLOSSARY.map(term => ({ id: `wiki:term:${term.id}`, label: term.name, detail: t('wiki.term-index.title'),
+        text: `${term.body} ${calculationText(term.id) ?? ''}`, select: () => openWiki({ id: 'term-index', term: term.id }) }))],
   }), [locale, navigate])
   usePageSearchSource(source)
   return <div className="wiki-library">
@@ -76,6 +101,7 @@ export function Calculations() {
       }}>
         <Icon name="album" size={15} />{t('wiki.ui.catalog')}<Icon name={catalogVisible ? 'chevronUp' : 'chevronDown'} size={13} /></button>
       <nav id="wiki-catalog" className="wiki-catalog" aria-label={t('wiki.ui.catalog')}>
+        {detail && !query.trim() && <button type="button" className={`wiki-nav-entry ${entry.id === 'context' ? 'on' : ''}`} onClick={() => navigate('context')}>{t('wiki.ui.context')}</button>}
         {query.trim() ? <div className="wiki-search-results"><div className="wiki-nav-caption mono" role="status">{t('wiki.ui.count', { count: matches.length })}</div>
           {matches.length ? matches.map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`} aria-current={entry.id === e.id ? 'page' : undefined}
             onClick={() => { setQuery(''); navigate(e.id) }}>{wikiText(e.title)}<span>{wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title)}</span></button>)
@@ -90,12 +116,13 @@ export function Calculations() {
       <article className="wiki-article" id={`calculation-${entry.id}`}>
         <div className="wiki-breadcrumb"><button type="button" onClick={() => navigate('orientation')}>{t('wiki.ui.title')}</button><span>/</span><span>{wikiText(group.title)}</span></div>
         <header className="wiki-article-head"><div className="wiki-entry-mark mono"><Icon name={group.icon} size={14} />{t('wiki.ui.reference')}</div>
-          <h1 ref={heading} tabIndex={-1} className="serif">{wikiText(entry.title)}</h1><p><GlossaryText>{wikiText(entry.intro)}</GlossaryText></p></header>
-        <nav className="wiki-toc" aria-label={t('wiki.ui.contents')}><span>{t('wiki.ui.contents')}</span>
+          <h1 ref={heading} tabIndex={-1} className="serif">{entry.id === 'context' ? detail?.title : wikiText(entry.title)}</h1><p><GlossaryText>{wikiText(entry.intro)}</GlossaryText></p></header>
+        {entry.id === 'context' && <div className="wiki-section wiki-context">{detail?.content}</div>}
+        {entry.sections.length > 0 && <nav className="wiki-toc" aria-label={t('wiki.ui.contents')}><span>{t('wiki.ui.contents')}</span>
           {entry.sections.map(section => <a key={section.id} href={`#wiki-${entry.id}-${section.id}`} onClick={event => {
             event.preventDefault(); const target = document.getElementById(`wiki-${entry.id}-${section.id}`)
             target?.scrollIntoView({ block: 'start', behavior: 'auto' }); target?.focus({ preventScroll: true })
-          }}>{wikiText(section.title)}</a>)}</nav>
+          }}>{wikiText(section.title)}</a>)}</nav>}
         {entry.sections.map((section, index) => <section key={`${entry.id}:${section.id}`} className="wiki-section">
           <h2 className="serif" id={`wiki-${entry.id}-${section.id}`} tabIndex={-1}><span className="mono">{String(index + 1).padStart(2, '0')}</span>{wikiText(section.title)}</h2>
           {section.blocks.map((block, i) => <Block key={i} block={block} />)}</section>)}

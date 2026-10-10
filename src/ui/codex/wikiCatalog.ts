@@ -5,6 +5,7 @@ export type WikiBlock =
   | { kind: 'code'; value: string }
   | { kind: 'calculation'; id: string }
   | { kind: 'commands' }
+  | { kind: 'glossary' }
 export interface WikiSection { id: string; title: string; blocks: WikiBlock[] }
 export interface WikiEntry { id: string; group: string; title: string; intro: string; sections: WikiSection[]; related: string[] }
 export interface WikiGroup { id: string; title: string; icon: string }
@@ -48,6 +49,8 @@ export const WIKI_GROUPS: WikiGroup[] = [
 ]
 
 export const WIKI_ENTRIES: WikiEntry[] = [
+  { id: 'term-index', group: 'start', title: 'wiki.term-index.title', intro: 'wiki.term-index.intro',
+    sections: [{ id: 'definitions', title: 'wiki.term-index.definitions', blocks: [{ kind: 'glossary' }] }], related: ['terms', 'phases', 'console-reference'] },
   {
     "id": "orientation",
     "group": "start",

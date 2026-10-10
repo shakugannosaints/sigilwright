@@ -119,7 +119,7 @@ function RateBreakdown({ a, total }: { a: SigilAnalysis & { economy?: EconomicPr
     </div>
   )
   return (
-    <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} />}>
+    <Tip content={<TipBody title={t('studio.bd.title')} body={t('studio.bd.help')} extra={body} facts={null} />}>
       <div className="an-rate-bd mono">{a.economy ? t('ui.text.33ca8a76bc', { p0: fmt(a.economy.total, nf, true) }) : `P ${fmtQuality(a.total, nf)}`} <span className="dim">·</span> {t('studio.bd.mul')} {fmtMul(total.div(a.economy?.total ?? a.total), nf)}</div>
     </Tip>
   )

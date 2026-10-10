@@ -35,6 +35,12 @@ it('has stable unique entry IDs, complete translations and valid related links',
   }
   for (const g of WIKI_GROUPS) { expect(zh).toHaveProperty(g.title); expect(en).toHaveProperty(g.title) }
 })
+it('indexes every complete glossary definition and its shared calculation', () => {
+  const block: WikiBlock = { kind: 'glossary' }
+  const text = wikiBlockText(block)
+  expect(text).toContain('吞吐')
+  expect(text).toContain(calculationText('amplifier'))
+})
 it('retains every existing calculation and reads the same live text as tooltips', () => {
   const calculationBlocks = WIKI_ENTRIES.flatMap(e => e.sections.flatMap(s => s.blocks)).filter(b => b.kind === 'calculation')
   expect(calculationBlocks.map(b => b.id).sort()).toEqual([...CALCULATION_TERMS].sort())

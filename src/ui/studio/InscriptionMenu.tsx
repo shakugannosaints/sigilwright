@@ -9,7 +9,7 @@ import { useGameChange } from '../store'
 import { useEditorState, useStudio } from './studioStore'
 import { useDismiss } from '../kit/useDismiss'
 import { Icon } from '../kit/Icon'
-import { Tip, TipBody } from '../kit/Tip'
+import { Help, Tip, TipBody } from '../kit/Tip'
 
 const LAYOUTS: InscriptionLayout[] = ['mirror', 'ring', 'double', 'inner']
 const MODE_KEY = ['ins.mode.0', 'ins.mode.1', 'ins.mode.2']
@@ -86,7 +86,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
             <span className="eyebrow">{t('ins.title')}</span>
             <span className="spacer" />
             <Tip content={t('ins.slots.help', { n: slots })}><span className={`mono ${glyphs > slots ? 'warn' : 'dim'}`}>{t('ins.count', { n: Math.min(glyphs, slots), m: slots })}</span></Tip>
-            <Tip content={<TipBody title={t('ins.title')} body={t('ins.help.full')} />}><span className="help">?</span></Tip>
+            <Help title={t('ins.title')}>{t('ins.help.full')}</Help>
           </div>
           <input ref={input} aria-label={t('ins.title')} className="ins-input serif" value={spec.text} spellCheck={false} maxLength={INSCRIPTION_MAX_CHARS} placeholder={t('ins.placeholder')}
             onFocus={() => useStudio.getState().snapshot()} onChange={e => live({ text: e.target.value }, true)} onBlur={() => commit()}

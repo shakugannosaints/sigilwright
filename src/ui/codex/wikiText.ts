@@ -4,6 +4,7 @@ import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../c
 import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
 import { calculationText } from '../kit/calculations'
+import { GLOSSARY } from '../kit/glossary'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
 
 /** Only balance constants and reference text; browsing never asks Game to solve. */
@@ -19,6 +20,7 @@ export function wikiBlockText(block: WikiBlock): string {
     case 'steps': return block.items.map(wikiText).join(' ')
     case 'table': return [...block.headers, ...block.rows.flat()].map(wikiText).join(' ')
     case 'commands': return R.commands.all().map(c => `${c.verbs.join(' ')} ${c.syntax} ${t(c.descKey)}`).join(' ')
+    case 'glossary': return GLOSSARY.map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
   }
 }
 export function wikiEntryText(entry: WikiEntry): string {
