@@ -1,0 +1,155 @@
+{
+  "checks": [
+    {
+      "case": {
+        "name": "mobile-landscape",
+        "width": 844,
+        "height": 390,
+        "locale": "zh-CN",
+        "fontScale": 1.15,
+        "layout": "mobile"
+      },
+      "expanded": {
+        "panel": {
+          "top": 223.78125,
+          "bottom": 327.90625,
+          "height": 104.125
+        },
+        "tabs": {
+          "top": 223.78125,
+          "bottom": 269.46875,
+          "height": 45.6875
+        },
+        "page": {
+          "top": 269.46875,
+          "bottom": 327.90625,
+          "height": 58.4375
+        },
+        "pageOverflow": "auto",
+        "scrollTop": 385,
+        "clientHeight": 58,
+        "scrollHeight": 2082,
+        "linesHeight": 991,
+        "linesOverflow": "visible",
+        "changes": 13,
+        "lastChangeBottom": 833.328125
+      },
+      "wheel": {
+        "panel": {
+          "top": 223.78125,
+          "bottom": 327.90625,
+          "height": 104.125
+        },
+        "tabs": {
+          "top": 223.78125,
+          "bottom": 269.46875,
+          "height": 45.6875
+        },
+        "page": {
+          "top": 269.46875,
+          "bottom": 327.90625,
+          "height": 58.4375
+        },
+        "pageOverflow": "auto",
+        "scrollTop": 2023,
+        "clientHeight": 58,
+        "scrollHeight": 2082,
+        "linesHeight": 991,
+        "linesOverflow": "visible",
+        "changes": 13,
+        "lastChangeBottom": -804.671875
+      },
+      "lastVisible": {
+        "panel": {
+          "top": 223.78125,
+          "bottom": 327.90625,
+          "height": 104.125
+        },
+        "tabs": {
+          "top": 223.78125,
+          "bottom": 269.46875,
+          "height": 45.6875
+        },
+        "page": {
+          "top": 269.46875,
+          "bottom": 327.90625,
+          "height": 58.4375
+        },
+        "pageOverflow": "auto",
+        "scrollTop": 902,
+        "clientHeight": 58,
+        "scrollHeight": 2082,
+        "linesHeight": 991,
+        "linesOverflow": "visible",
+        "changes": 13,
+        "lastChangeBottom": 316.328125
+      },
+      "coreVisible": {
+        "start": {
+          "top": 269.484375,
+          "bottom": 292.9375,
+          "pageTop": 269.46875,
+          "pageBottom": 327.90625
+        },
+        "end": {
+          "top": 304.484375,
+          "bottom": 327.9375,
+          "pageTop": 269.46875,
+          "pageBottom": 327.90625
+        }
+      },
+      "bottom": {
+        "panel": {
+          "top": 223.78125,
+          "bottom": 327.90625,
+          "height": 104.125
+        },
+        "tabs": {
+          "top": 223.78125,
+          "bottom": 269.46875,
+          "height": 45.6875
+        },
+        "page": {
+          "top": 269.46875,
+          "bottom": 327.90625,
+          "height": 58.4375
+        },
+        "pageOverflow": "auto",
+        "scrollTop": 4984,
+        "clientHeight": 58,
+        "scrollHeight": 5152,
+        "linesHeight": 4061,
+        "linesOverflow": "visible",
+        "changes": 13,
+        "lastChangeBottom": -3765.671875
+      },
+      "collapsed": {
+        "panel": {
+          "top": 223.78125,
+          "bottom": 327.90625,
+          "height": 104.125
+        },
+        "tabs": {
+          "top": 223.78125,
+          "bottom": 269.46875,
+          "height": 45.6875
+        },
+        "page": {
+          "top": 269.46875,
+          "bottom": 327.90625,
+          "height": 58.4375
+        },
+        "pageOverflow": "auto",
+        "scrollTop": 0,
+        "clientHeight": 58,
+        "scrollHeight": 1488,
+        "linesHeight": 991,
+        "linesOverflow": "visible",
+        "changes": 13,
+        "lastChangeBottom": 1151.265625
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Real App, persisted settings, ordinary geometry and economic Workers. Pointer, wheel, expanded comparisons, nested core details and tab switching; Edge headless."
+}

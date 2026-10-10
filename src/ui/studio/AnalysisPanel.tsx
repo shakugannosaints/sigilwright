@@ -324,7 +324,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         <button id="studio-sigil-tab" role="tab" tabIndex={tab === 'sigil' ? 0 : -1} aria-selected={tab === 'sigil'} aria-controls="studio-sigil-panel" onClick={() => setTab('sigil')}>{t('studio.bonuses.tab.sigil')}</button>
         <button id="studio-global-tab" role="tab" tabIndex={tab === 'global' ? 0 : -1} aria-selected={tab === 'global'} aria-controls="studio-global-panel" onClick={() => setTab('global')}>{t('studio.bonuses.tab.global')}</button>
       </div>
-      {tab === 'global' ? <GlobalBonuses analysis={a} pending={pending} /> : <div className="an-sigil-page" role="tabpanel" id="studio-sigil-panel" aria-labelledby="studio-sigil-tab">
+      {tab === 'global' ? <GlobalBonuses analysis={a} pending={pending} /> : <div className="an-sigil-page scroll" role="tabpanel" id="studio-sigil-panel" aria-labelledby="studio-sigil-tab">
       <>
       <div className="panel-title">
         <span>{t('studio.analysis')}</span>
@@ -375,7 +375,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         <div className={`an-eta mono ${over ? 'warn' : ''}`}>{t(trial ? 'studio.efficiency' : 'studio.sub.localEfficiency')} {pending ? '…' : fmtPct(eta)}</div>
       </div>
 
-      <div className="an-lines scroll">
+      <div className="an-lines">
         {!trial && settlement?.ink && <InkBreakdown bonuses={settlement.ink} pending={pending} nf={nf}
           focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!trial && settlement?.overlap && <CoreOverlapBreakdown overlap={settlement.overlap} analysis={geometry} pending={pending}

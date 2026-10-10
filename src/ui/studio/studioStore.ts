@@ -253,7 +253,7 @@ export const useStudio = create<StudioState>((set, get) => ({
 /** Editor controls follow edits, not canvas hover, hint or discovery overlays. */
 export function useEditorState() {
   return useStudio(useShallow(s => {
-    const { focusRule, focusShapes, coreHover, coreTarget, hoverShape, hints, reveal, ...editor } = s
+    const { focusRule, focusShapes, changeFocus, coreHover, coreTarget, hoverShape, hints, reveal, ...editor } = s
     return editor
   }))
 }

@@ -103,6 +103,8 @@
 .is-mobile .studio-top .design-menu { position: static; }
 .is-mobile .dm-pop { left: 8px; top: 44px; width: min(320px, calc(100vw - 16px)); max-height: 60vh; }
 .is-mobile .studio-body { position: relative; }
+/* Landscape drawers use the whole editor height, including its toolbar area. */
+.is-landscape .studio-body { position: static; }
 .is-mobile .studio-stage { padding-bottom: 0; }
 .is-mobile .studio-tools {
   left: 50%; top: auto; bottom: calc(var(--sheet-bar) + 8px); transform: translateX(-50%); flex-direction: row; align-items: center;

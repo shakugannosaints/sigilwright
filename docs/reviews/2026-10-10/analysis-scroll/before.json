@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "case": {
+        "name": "before",
+        "width": 1024,
+        "height": 628,
+        "locale": "zh-CN",
+        "fontScale": 1.15
+      },
+      "expanded": {
+        "panel": {
+          "top": -49.78125,
+          "bottom": 358,
+          "height": 407.78125
+        },
+        "tabs": {
+          "top": -48.78125,
+          "bottom": -3.09375,
+          "height": 45.6875
+        },
+        "page": {
+          "top": -3.09375,
+          "bottom": 357,
+          "height": 360.09375
+        },
+        "pageOverflow": "visible",
+        "scrollTop": 0,
+        "clientHeight": 360,
+        "scrollHeight": 1243,
+        "linesHeight": 16,
+        "linesOverflow": "auto",
+        "changes": 13,
+        "lastChangeBottom": 1081.859375
+      },
+      "scrolled": {
+        "panel": {
+          "top": -49.78125,
+          "bottom": 358,
+          "height": 407.78125
+        },
+        "tabs": {
+          "top": -48.78125,
+          "bottom": -3.09375,
+          "height": 45.6875
+        },
+        "page": {
+          "top": -3.09375,
+          "bottom": 357,
+          "height": 360.09375
+        },
+        "pageOverflow": "visible",
+        "scrollTop": 0,
+        "clientHeight": 360,
+        "scrollHeight": 1243,
+        "linesHeight": 16,
+        "linesOverflow": "auto",
+        "changes": 13,
+        "lastChangeBottom": 1081.859375
+      },
+      "reproduced": true
+    }
+  ],
+  "errors": [],
+  "scope": "Real App, persisted settings, ordinary geometry and economic Workers. Pointer, wheel, expanded comparisons, nested core details and tab switching; Edge headless."
+}
