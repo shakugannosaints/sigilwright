@@ -8,6 +8,8 @@ const RECIPES: Record<string, string[]> = { steam: ['fire', 'water'], magma: ['f
 const blend = (colors: number[][], weights: number[]) => [0, 1, 2].map(i => Math.exp(colors.reduce((n, c, j) => n + Math.log(Math.max(1, c[i]) / 255) * weights[j], 0)) * 255)
 /** A bounded subtractive reflectance approximation, rather than screen addition. */
 export const inkRGB = (id: InkId): number[] => BASE[id] ?? blend(RECIPES[id].map(x => BASE[x]), [.5, .5])
+/** Element labels and ink stocks share the pigment's actual mixed color. */
+export const inkColor = (id: InkId) => `rgb(${inkRGB(id).map(Math.round).join(',')})`
 export function pigmentRGB(amounts: InkAmounts): number[] {
   const total = inkTotal(amounts)
   return total > 0 ? blend(INK_IDS.map(inkRGB), INK_IDS.map(id => (amounts[id] ?? 0) / total)) : [232, 196, 122]

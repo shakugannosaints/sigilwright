@@ -28,7 +28,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
       <div className="mono">{fmt(game.rate('ink.raw').mul(60), nf)}/min</div>
       <p className="dim">{t('ink.source.help')}</p>
     </div> : <div className="ink-device-controls nodrag nopan">
-      <label>{t('ink.recipe')}<select className="field" aria-label={t('ink.recipe')} value={color} onChange={e => { game.setNodeCfg(node.id, { color: INK_IDS.indexOf(e.target.value as InkId) }); saveNow() }}>{available.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></label>
+      <label>{t('ink.recipe')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" aria-label={t('ink.recipe')} value={color} onChange={e => { game.setNodeCfg(node.id, { color: INK_IDS.indexOf(e.target.value as InkId) }); saveNow() }}>{available.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {available.length === 0 && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
       <label>{t('ink.amount')}<input className="field mono" aria-label={t('ink.amount')} value={amount} inputMode="decimal" onChange={e => setAmount(e.target.value)} /></label>
       <div className="mono">{t('ink.stock', { n: fmt(game.state.res[inkResource(color)], nf) })}</div>

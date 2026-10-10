@@ -4,12 +4,14 @@ import Decimal from 'break_eternity.js'
 import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
 import { addShape } from '../../src/core/sigil/ops'
-import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
-import { paintInterval } from '../../src/core/ink/pigment'
+import { emptyDoc, FUSED_ELEMENTS, FUSIONS, type SigilDoc } from '../../src/core/sigil/types'
+import { colorAffinity, paintInterval, pigmentColor } from '../../src/core/ink/pigment'
 import { INK_IDS, type InkId } from '../../src/core/ink/types'
 import { albumArtwork, renderAlbumArtwork } from '../../src/ui/album/artwork'
 import { SIGIL_COLOR_TOKENS } from '../../src/ui/sigil/appearance'
 import { App } from '../../src/ui/App'
+import { ResGlyph } from '../../src/ui/shell/TopBar'
+import { t, useLocale } from '../../src/i18n'
 import { game, initializeSaves, replaceGame } from '../../src/ui/runtime'
 import { useUI } from '../../src/ui/store'
 import { useStudio } from '../../src/ui/studio/studioStore'
@@ -48,6 +50,8 @@ function parent(opposite: boolean): SigilDoc {
 }
 const same = g.createDesign('同相母阵', parent(false)), opposite = g.createDesign('反相母阵', parent(true)), plain = g.createDesign('无色阵', triangle())
 const appearance = new URLSearchParams(location.search).has('appearance'), appearanceDesigns: Record<string, string> = {}
+const paletteQA = new URLSearchParams(location.search).has('palette')
+const mixerId = paletteQA ? g.addNode('ink-mixer', 0, 0) : null
 if (appearance) {
   const palette = (inks: InkId[]) => {
     let doc = emptyDoc()
@@ -78,6 +82,7 @@ useUI.setState(s => ({ modal: null, settings: { ...s.settings, music: 0, sfx: 0,
 const load = (id: string) => { game.state.studioDraft = undefined; useUI.getState().openStudio(id); useStudio.setState({ solveEnabled: true }) }
 load(appearance ? appearanceDesigns.基础四色 : local)
 function Controls() {
+  useLocale()
   const [report, setReport] = useState('')
   const [exported, setExported] = useState<{ href: string; before?: string; after?: string }>()
   const exportDrawing = async () => {
@@ -100,9 +105,24 @@ function Controls() {
       <button key={id} className="btn sm" onClick={() => load(id)}>{name}</button>)}
     {Object.entries(appearanceDesigns).map(([name, id]) => <button key={id} className="btn sm" onClick={() => { setExported(undefined); load(id) }}>{name}</button>)}
     {appearance && <button className="btn sm" onClick={() => void exportDrawing()}>生成PNG预览</button>}
+    {paletteQA && <button className="btn sm" onClick={() => useUI.getState().setView('blueprint')}>混合器预览</button>}
     <button className="btn sm" onClick={() => useUI.getState().setSettings({ locale: useUI.getState().settings.locale === 'zh-CN' ? 'en-US' : 'zh-CN' })}>切换语言</button>
     <button className="btn sm" onClick={() => useUI.getState().setSettings({ fontScale: useUI.getState().settings.fontScale === 1 ? 1.5 : 1 })}>切换大字体</button>
   </div><output data-testid="ink-analysis-state">{report}</output>
+    {paletteQA && <div className="palette-checks" data-mixer-id={mixerId}>
+      {FUSED_ELEMENTS.map(id => {
+        const [a, b] = FUSIONS[id], mix = { [a]: 1, [b]: 1 }
+        return <div className="palette-check" key={id} data-element={id} data-palette={JSON.stringify({
+          element: R.resources.must(id).color, ink: R.resources.must(`ink.${id}`).color,
+          mixed: pigmentColor(mix), affinity: colorAffinity(mix, id),
+        })}>
+          <span className="palette-element"><ResGlyph id={id} size={16} />{t(`res.${id}`)}</span>
+          <span className="palette-inputs"><ResGlyph id={a} size={13} />＋<ResGlyph id={b} size={13} /></span>
+          <span className="palette-ink"><ResGlyph id={`ink.${id}`} size={16} />{t(`res.ink.${id}`)}</span>
+          <span className="palette-css" style={{ color: `var(--${id})` }}>━━</span>
+        </div>
+      })}
+    </div>}
     {exported && <div style={{ position: 'fixed', inset: '60px auto auto 10px', zIndex: 950, background: 'var(--bg-0)', padding: 10, maxWidth: 'calc(100vw - 20px)' }}>
       <button className="btn sm" onClick={() => setExported(undefined)}>关闭PNG预览</button>
       <output data-testid="ink-export-state">{JSON.stringify({ before: exported.before, after: exported.after })}</output>
@@ -115,4 +135,5 @@ controls.render(<Controls />); app.render(<App />)
 const style = document.createElement('style')
 style.textContent = 'body{height:100dvh;display:flex;flex-direction:column}#root{min-height:0;flex:1}.app-root{position:relative;inset:auto;height:100%}#fixture-controls{padding:4px 8px;flex-shrink:0;background:var(--ink)}.fixture-buttons{display:flex;gap:6px;overflow-x:auto}.fixture-buttons>.btn{flex:none;font-size:.625rem}[data-testid="ink-analysis-state"]{display:block;font:10px monospace;white-space:nowrap;overflow:hidden}'
 document.head.append(style)
+if (paletteQA) style.textContent += '.palette-checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px 0}.palette-check{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;font-size:.65rem;border:1px solid var(--line);padding:5px}.palette-check>span{display:flex;align-items:center;gap:3px;min-width:0}.palette-inputs{margin:auto}.palette-css{font-size:.7rem}@media(max-width:640px){.palette-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.palette-check{gap:3px}}'
 if (import.meta.hot) import.meta.hot.dispose(() => { controls.unmount(); app.unmount(); style.remove() })

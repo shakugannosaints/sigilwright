@@ -18,10 +18,13 @@ for (const [file, expected] of Object.entries(run.sourceSHA256)) {
   if (actual !== expected) throw Error(`Archived rule version differs from current source: ${file}`)
 }
 const server = await createServer({ configFile: false, server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
-const colors = { gold: '#e8c47a', ley: '#6fe3ff', fire: '#e48b62', earth: '#bcc27e', water: '#72a9e4', wind: '#9fd9c8', steam: '#d9b3c4', magma: '#e0a35a', thunder: '#a7b8f5', dust: '#c9bc9a', aether: '#cfc6f2' }
+const colors = { gold: '#e8c47a', ley: '#6fe3ff', aether: '#cfc6f2' }
 const labels = { 'just-sub': '第三章 · 子阵初学', 'chapter3-end': '第三章 · 章末', ward5: '第五章 · 入口', ward6: '第六章 · 入口', work6: '七件作品完成' }
 try {
   await server.ssrLoadModule('/src/content/index.ts')
+  const { inkColor } = await server.ssrLoadModule('/src/core/ink/pigment.ts')
+  const { INK_IDS } = await server.ssrLoadModule('/src/core/ink/types.ts')
+  for (const id of INK_IDS) colors[id] = inkColor(id)
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { deserialize, serialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { buildDesignPackage, exportDesignPackage, importDesignPackage } = await server.ssrLoadModule('/src/core/save/designPackage.ts')

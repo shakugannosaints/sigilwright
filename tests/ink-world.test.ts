@@ -4,9 +4,9 @@ import Decimal from 'break_eternity.js'
 import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import { addShape, deleteShapes, moveShapes } from '../src/core/sigil/ops'
-import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
+import { emptyDoc, FUSED_ELEMENTS, FUSIONS, type SigilDoc } from '../src/core/sigil/types'
 import { N0_STUDIES, inkUnlocked, makeInk } from '../src/core/ink/progression'
-import { coreInkMultiplier, inkBill, paintInterval, pigmentRGB, pigmentSamples, pigmentTotals } from '../src/core/ink/pigment'
+import { colorAffinity, coreInkMultiplier, inkBill, paintInterval, pigmentColor, pigmentRGB, pigmentSamples, pigmentTotals } from '../src/core/ink/pigment'
 import { inkTotal, type InkAmounts } from '../src/core/ink/types'
 import { flowInk } from '../src/core/ink/flow'
 import { shapePaths } from '../src/core/ink/paths'
@@ -198,6 +198,16 @@ describe('retained pigment and atomic payment', () => {
 })
 
 describe('path coverage, flow and economic coloring', () => {
+  it.each(FUSED_ELEMENTS)('matches %s element labels, premixed ink and equal-parts layered pigments', element => {
+    const [a, b] = FUSIONS[element], layered = { [a]: 1, [b]: 1 }, premixed = { [element]: 2 }
+    const color = R.resources.must(element).color
+    expect(R.resources.must(`ink.${element}`).color).toBe(color)
+    expect(pigmentColor(layered)).toBe(color)
+    expect(pigmentColor(premixed)).toBe(color)
+    expect(colorAffinity(layered, element)).toBeCloseTo(1, 12)
+    expect(colorAffinity(premixed, element)).toBeCloseTo(1, 12)
+    for (let i = 0; i < 3; i++) expect(pigmentRGB(layered)[i]).toBeCloseTo(pigmentRGB(premixed)[i], 12)
+  })
   it('measures circle arc length, conserves doses, stays in the connected component and respects selection', () => {
     const circle = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .4 }).doc
     const flow = flowInk(circle, { x: .4, y: 0 }, { water: 2 })

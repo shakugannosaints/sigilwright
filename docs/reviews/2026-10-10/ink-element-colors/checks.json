@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "case": "palette",
+      "rows": [
+        {
+          "id": "steam",
+          "element": "rgb(161,153,149)",
+          "ink": "rgb(161,153,149)",
+          "mixed": "rgb(161,153,149)",
+          "affinity": 1,
+          "css": "rgb(161, 153, 149)",
+          "elementGlyph": "rgb(161, 153, 149)",
+          "inkGlyph": "rgb(161, 153, 149)"
+        },
+        {
+          "id": "magma",
+          "element": "rgb(207,164,111)",
+          "ink": "rgb(207,164,111)",
+          "mixed": "rgb(207,164,111)",
+          "affinity": 1,
+          "css": "rgb(207, 164, 111)",
+          "elementGlyph": "rgb(207, 164, 111)",
+          "inkGlyph": "rgb(207, 164, 111)"
+        },
+        {
+          "id": "thunder",
+          "element": "rgb(135,192,214)",
+          "ink": "rgb(135,192,214)",
+          "mixed": "rgb(135,192,214)",
+          "affinity": 1,
+          "css": "rgb(135, 192, 214)",
+          "elementGlyph": "rgb(135, 192, 214)",
+          "inkGlyph": "rgb(135, 192, 214)"
+        },
+        {
+          "id": "dust",
+          "element": "rgb(173,205,159)",
+          "ink": "rgb(173,205,159)",
+          "mixed": "rgb(173,205,159)",
+          "affinity": 1,
+          "css": "rgb(173, 205, 159)",
+          "elementGlyph": "rgb(173, 205, 159)",
+          "inkGlyph": "rgb(173, 205, 159)"
+        }
+      ]
+    },
+    {
+      "case": "studio-selection",
+      "rows": [
+        {
+          "id": "steam",
+          "color": "rgb(161, 153, 149)"
+        },
+        {
+          "id": "magma",
+          "color": "rgb(207, 164, 111)"
+        },
+        {
+          "id": "thunder",
+          "color": "rgb(135, 192, 214)"
+        },
+        {
+          "id": "dust",
+          "color": "rgb(173, 205, 159)"
+        }
+      ]
+    },
+    {
+      "case": "mixer-selection",
+      "rows": [
+        {
+          "id": "steam",
+          "color": "rgb(161, 153, 149)"
+        },
+        {
+          "id": "magma",
+          "color": "rgb(207, 164, 111)"
+        },
+        {
+          "id": "thunder",
+          "color": "rgb(135, 192, 214)"
+        },
+        {
+          "id": "dust",
+          "color": "rgb(173, 205, 159)"
+        }
+      ]
+    },
+    {
+      "case": "production",
+      "before": "14.432342426818568",
+      "after": "14.432342426818568"
+    },
+    {
+      "case": "mobile-en-150",
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "en-US",
+      "fontScale": "1.5",
+      "popup": {
+        "left": 12,
+        "right": 378,
+        "top": 479.796875,
+        "bottom": 751
+      },
+      "color": "rgb(135, 192, 214)"
+    }
+  ],
+  "errors": []
+}

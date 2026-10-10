@@ -1,9 +1,9 @@
 import { defineNodeType, defineResearch, defineResource, defineStat } from '../../core/registry'
-import { inkRGB } from '../../core/ink/pigment'
+import { inkColor } from '../../core/ink/pigment'
 import { INK_IDS } from '../../core/ink/types'
 
 defineResource({ id: 'ink.raw', nameKey: 'res.ink.raw', glyph: '墨', color: '#D9D0E8', kind: 'currency', resetOn: 'never' })
-for (const id of INK_IDS) defineResource({ id: `ink.${id}`, nameKey: `res.ink.${id}`, glyph: '墨', color: `rgb(${inkRGB(id).map(Math.round).join(',')})`, kind: 'currency', resetOn: 'never' })
+for (const id of INK_IDS) defineResource({ id: `ink.${id}`, nameKey: `res.ink.${id}`, glyph: '墨', color: inkColor(id), kind: 'currency', resetOn: 'never' })
 defineStat({ id: 'ink.raw.rate', base: 1 / 60, nameKey: 'stat.ink.raw.rate' })
 defineNodeType({ id: 'ink-source', nameKey: 'node.ink-source', descKey: 'node.ink-source.desc', icon: 'sub', usesSlot: false, unlock: 'ink.0',
   ports: () => [], solve: (_node, _input, env) => ({ out: {}, produce: { 'ink.raw': env.stats.get('ink.raw.rate') }, info: {} }) })

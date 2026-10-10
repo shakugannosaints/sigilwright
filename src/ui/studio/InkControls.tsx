@@ -5,7 +5,7 @@ import { useStudio } from './studioStore'
 import { t, useLocale } from '../../i18n'
 import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
-import { INK_IDS, inkTotal, type InkId } from '../../core/ink/types'
+import { INK_IDS, inkResource, inkTotal, type InkId } from '../../core/ink/types'
 import { inkCoverage, inkUnlocked } from '../../core/ink/progression'
 import { paintInterval, pigmentTotals } from '../../core/ink/pigment'
 import { shapePaths } from '../../core/ink/paths'
@@ -68,7 +68,7 @@ export function InkControls() {
     {open && <section ref={panel} className="ink-controls panel" aria-label={t('ink.paint')}>
       <div className="ink-head"><strong className="serif">{t('ink.paint')}</strong><button className="btn ghost sm" onClick={() => setOpen(false)}>×</button></div>
       <p className="dim">{t('ink.paint.help', { length: inkCoverage(game).toFixed(3) })}</p>
-      <label>{t('ink.color')}<select className="field" value={color} onChange={e => setColor(e.target.value as InkId)}>{colors.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></label>
+      <label>{t('ink.color')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" value={color} onChange={e => setColor(e.target.value as InkId)}>{colors.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {!colors.length && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
       <label>{t('ink.amount')}<input className="field mono" aria-label={t('ink.amount')} inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} /></label>
       <div className="mono dim">{t('ink.have', { n: fmt(game.state.res[`ink.${color}`], nf), length: valid ? (n * inkCoverage(game)).toFixed(3) : '0' })}</div>

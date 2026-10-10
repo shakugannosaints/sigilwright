@@ -46,10 +46,11 @@
   --earth: #bcc27e;
   --water: #72a9e4;
   --wind: #9fd9c8;
-  --steam: #d9b3c4;
-  --magma: #e0a35a;
-  --thunder: #a7b8f5;
-  --dust: #c9bc9a;
+  /* Mixed pigment fallbacks; App binds these to inkColor before its first paint. */
+  --steam: #a19995;
+  --magma: #cfa46f;
+  --thunder: #87c0d6;
+  --dust: #adcd9f;
   --aether: #cfc6f2;
   --crown: #f3d9a0;
   --insight: #b9a9ee;

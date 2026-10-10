@@ -4,6 +4,7 @@ import {
   defineTrial, defineUpgrade, defineWardTier,
 } from '../../core/registry'
 import { Game } from '../../core/economy/game'
+import { inkColor } from '../../core/ink/pigment'
 import { applyReset, resetRateLog } from '../../core/economy/reset'
 import { crownGain, manaForCrowns } from '../../core/economy/prestige-ledger'
 import type { WardRequirement } from '../../core/economy/types'
@@ -19,15 +20,15 @@ import { FMT, deepen } from './research'
 const C2 = BAL.ch2
 
 // ── Fused elements ──────────────────────────────────────────────
-const FUSED_META: Record<FusedElementId, { glyph: string; color: string; condense: number }> = {
-  steam: { glyph: '汽', color: '#D9B3C4', condense: C2.condense.steam },
-  magma: { glyph: '熔', color: '#E0A35A', condense: C2.condense.magma },
-  thunder: { glyph: '霆', color: '#A7B8F5', condense: C2.condense.thunder },
-  dust: { glyph: '砂', color: '#C9BC9A', condense: C2.condense.dust },
+const FUSED_META: Record<FusedElementId, { glyph: string; condense: number }> = {
+  steam: { glyph: '汽', condense: C2.condense.steam },
+  magma: { glyph: '熔', condense: C2.condense.magma },
+  thunder: { glyph: '霆', condense: C2.condense.thunder },
+  dust: { glyph: '砂', condense: C2.condense.dust },
 }
 for (const e of FUSED_ELEMENTS) {
   const m = FUSED_META[e]
-  defineResource({ id: e, nameKey: `res.${e}`, glyph: m.glyph, color: m.color, kind: 'element', element: e, condense: m.condense, resetOn: 'reforge' })
+  defineResource({ id: e, nameKey: `res.${e}`, glyph: m.glyph, color: inkColor(e), kind: 'element', element: e, condense: m.condense, resetOn: 'reforge' })
   defineStat({ id: `${e}.mul`, base: 1 })
 }
 defineResource({ id: 'crown', nameKey: 'res.crown', glyph: '冕', color: '#F3D9A0', kind: 'prestige', resetOn: 'unity' })

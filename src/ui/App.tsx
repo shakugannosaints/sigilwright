@@ -3,7 +3,9 @@ import { ContextMenuHost, useSuppressNativeMenu } from './kit/ContextMenu'
 import { PinPill } from './codex/PinPill'
 import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
+import { inkColor } from '../core/ink/pigment'
+import { FUSED_ELEMENTS } from '../core/sigil/types'
 import { useUI } from './store'
 import { initializeSaves, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
@@ -49,6 +51,11 @@ const INTENSITY: Record<string, number> = { title: 0.9, blueprint: 0.42, studio:
 function useShellEffects() {
   const view = useUI(s => s.view)
   const settings = useUI(s => s.settings)
+
+  useLayoutEffect(() => {
+    // CSS fallbacks cover standalone drawings; the live UI uses the pigment model.
+    for (const id of FUSED_ELEMENTS) document.documentElement.style.setProperty(`--${id}`, inkColor(id))
+  }, [])
 
   useEffect(() => {
     const canvas = document.getElementById('game') as HTMLCanvasElement | null
