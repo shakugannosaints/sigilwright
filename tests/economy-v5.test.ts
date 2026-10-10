@@ -48,9 +48,12 @@ describe('smooth Decimal subarray transfer', () => {
     g.state.res.aether = g.researchCost('r.sub.structure').aether
     expect(g.research('r.sub.structure')).toBe(true)
     const before = g.productionShape(ids.at(-1)!)!.economy!.total
+    // Current geometry puts this source in the entry policy's linear range.
+    // Raising the transfer threshold must preserve it, rather than manufacture growth.
+    expect(g.productionShape(ids[0])!.economy!.total.lt(g.subTransfer().reference)).toBe(true)
     g.state.res.aether = g.researchCost('r.sub.bandwidth').aether
     expect(g.research('r.sub.bandwidth')).toBe(true)
-    expect(g.productionShape(ids.at(-1)!)!.economy!.total.gt(before)).toBe(true)
+    expect(g.productionShape(ids.at(-1)!)!.economy!.total.eq(before)).toBe(true)
     expect(g.researchReady('r.sub.full')).toBe(false)
     expect(g.subTransfer()).toEqual({ reference: 300, power: .25, coupling: 'structure' })
   })
