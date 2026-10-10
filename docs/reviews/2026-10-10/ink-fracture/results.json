@@ -1,0 +1,98 @@
+{
+  "results": [
+    {
+      "case": "desktop-full-sequence",
+      "alignedShards": 26,
+      "initial": {
+        "view": "blueprint",
+        "transition": true,
+        "nodes": [
+          "condenser",
+          "ink-source"
+        ],
+        "research": 0,
+        "source": "d3",
+        "raw": "1",
+        "pending": 1,
+        "time": 0,
+        "wallet": {
+          "mana": "0",
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "insight": "0",
+          "stardust": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "crown": "0",
+          "aether": "0",
+          "seal": "0",
+          "ink.raw": "1",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      },
+      "arrived": {
+        "view": "blueprint",
+        "modal": "ink-entry",
+        "transition": false,
+        "nodes": [
+          "condenser",
+          "ink-source"
+        ],
+        "research": 0,
+        "source": "d3",
+        "raw": "1",
+        "pending": 1,
+        "time": 0,
+        "wallet": {
+          "mana": "0",
+          "fire": "0",
+          "earth": "0",
+          "water": "0",
+          "wind": "0",
+          "insight": "0",
+          "stardust": "0",
+          "steam": "0",
+          "magma": "0",
+          "thunder": "0",
+          "dust": "0",
+          "crown": "0",
+          "aether": "0",
+          "seal": "0",
+          "ink.raw": "1",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      }
+    },
+    {
+      "case": "phone-resize-and-skip",
+      "widths": [
+        390,
+        512
+      ],
+      "passed": true
+    },
+    {
+      "case": "reduced-motion",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

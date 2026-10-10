@@ -1,11 +1,13 @@
 .ink-transition { position:fixed; inset:0; z-index:1000; isolation:isolate; overflow:hidden; color:#e8d4a3; background:transparent; touch-action:none; user-select:none }
-.ink-transition canvas,.ink-frozen,.ink-shards,.ink-shard { position:absolute; inset:0; pointer-events:none }
+.ink-transition>canvas,.ink-frozen,.ink-shards { position:absolute; inset:0; pointer-events:none }
 .ink-frozen,.ink-shards { overflow:hidden; background:#080b16 }
 .ink-shards { background:transparent }
-.ink-frozen>.app-root,.ink-shard>.app-root { width:100vw; height:100vh; height:100dvh }
-.ink-transition canvas { z-index:2 }
-.ink-shards { z-index:1 }
-.ink-shard { transform-origin:48% 49%; will-change:transform,opacity }
+.ink-frozen>.app-root,.ink-shard-content>.app-root { width:100vw; height:100vh; height:100dvh }
+.ink-transition>canvas { z-index:2 }
+.ink-shards { z-index:1; perspective:1000px }
+.ink-shard { position:absolute; pointer-events:none; will-change:transform,opacity }
+.ink-shard-content,.ink-glass-surface { position:absolute; pointer-events:none }
+.ink-glass-surface { inset:0; max-width:none; z-index:1 }
 .ink-overflow .res-amt { color:#ffedc0!important; text-shadow:0 0 14px #ffc46b; font-size:1.35em }
 .ink-transition-skip { position:absolute; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); z-index:5; display:flex; align-items:center; gap:14px; background:rgba(8,12,22,.78); border:1px solid #71613e; border-radius:5px; padding:10px 16px; color:#dfd0ad; font:inherit; font-size:13px; cursor:pointer }
 .ink-transition-skip:hover,.ink-transition-skip:focus-visible { background:#191d29; outline:2px solid #cfb779; outline-offset:3px }

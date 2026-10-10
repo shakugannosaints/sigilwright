@@ -64,9 +64,11 @@ export function drawInkVision(c: CanvasRenderingContext2D, seconds: number, w: n
     c.fillStyle = edge; c.fillRect(0, 0, w, h)
     return
   }
-  const landing = smooth((seconds - 11.2) / 2.45), dark = seconds < 4.8 ? smooth((seconds - 3.35) / 1.2) : 1 - landing
-  c.fillStyle = `rgba(2,3,8,${dark})`; c.fillRect(0, 0, w, h)
+  // The fracture owns the frozen pane. Keep its contrast until pieces fall away;
+  // the host already supplies black behind the gaps.
   if (seconds < 4.8) return
+  const landing = smooth((seconds - 11.2) / 2.45), dark = 1 - landing
+  c.fillStyle = `rgba(2,3,8,${dark})`; c.fillRect(0, 0, w, h)
   const cx = w / 2 + (target.x - w / 2) * landing, cy = h / 2 + (target.y - h / 2) * landing
   const initial = Math.min(w * .64, h * .63, 620), size = initial + (target.size - initial) * landing
   const appear = smooth((seconds - 4.85) / .9), color = smooth((seconds - 6.4) / 3.2)

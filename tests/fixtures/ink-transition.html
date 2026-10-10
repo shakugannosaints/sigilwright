@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>ℵ₀ 突破演出 · 隔离演示</title></head>
 <body><canvas id="game"></canvas><div id="root"></div><div id="demo-controls"></div><script>
-// This fixture owns only one sessionStorage key. Real player storage is never read.
-const demoKey = 'sigilwright.ink-transition-demo', demoValues = new Map(JSON.parse(sessionStorage.getItem(demoKey) || '[]'));
+// Demo session data and its preview marker never read real player storage.
+const demoKey = 'sigilwright.ink-transition-demo';
+// A new preview revision can replay in an existing sidebar tab without touching
+// the real save. Reloading that revision still exercises arrival recovery.
+const preview = new URLSearchParams(location.search).get('preview');
+if (preview && sessionStorage.getItem(demoKey + '.preview') !== preview) {
+  sessionStorage.removeItem(demoKey); sessionStorage.setItem(demoKey + '.preview', preview);
+}
+const demoValues = new Map(JSON.parse(sessionStorage.getItem(demoKey) || '[]'));
 Object.defineProperty(window, 'localStorage', { value: {
   getItem: key => demoValues.get(key) ?? null,
   setItem: (key, value) => { demoValues.set(key, String(value)); sessionStorage.setItem(demoKey, JSON.stringify([...demoValues])); },

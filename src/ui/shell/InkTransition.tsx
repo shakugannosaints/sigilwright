@@ -8,6 +8,7 @@ import { useTipStore } from '../kit/Tip'
 import { infinitySound } from '../audio/sfx'
 import { setMusicVolume } from '../audio/music'
 import { drawInkVision, INK_TRANSITION_SECONDS, inkTransitionPhase, smooth, visionDrawing } from './inkTransitionDrawing'
+import { inkGlassFracture } from './inkTransitionFracture'
 import './inkTransition.css'
 
 interface Transition {
@@ -90,6 +91,7 @@ export function InkTransition() {
     skip.current?.focus({ preventScroll: true })
     let raf = 0, elapsed = 0, last = performance.now(), fractured = false, previousPhase = '', counterAt = 0
     let width = innerWidth, height = innerHeight
+    let glass: ReturnType<typeof inkGlassFracture> | undefined
     const cells = Array.from(frame.querySelectorAll<HTMLElement>('.resource-cell')).map(cell => ({
       amount: cell.querySelector<HTMLElement>('.res-amt'), rate: cell.querySelector<HTMLElement>('.res-rate'),
       // Only exponent presentation is used; large numeric strings remain strings.
@@ -101,17 +103,17 @@ export function InkTransition() {
       screen.width = Math.round(width * dpr); screen.height = Math.round(height * dpr)
       screen.style.width = `${width}px`; screen.style.height = `${height}px`
       c.setTransform(dpr, 0, 0, dpr, 0, 0)
+      if (!transition.reduced && elapsed < 4.8) {
+        glass = inkGlassFracture(width, height)
+        if (fractured && transition.frame) glass.mount(shards, transition.frame)
+      }
     }
     resize()
     const fracture = () => {
       fractured = true
       if (!transition.frame) return
-      const center = [48, 49], boundary = [[0, 0], [34, 0], [71, 0], [100, 0], [100, 48], [100, 100], [67, 100], [32, 100], [0, 100], [0, 48]]
-      boundary.forEach((p, i) => {
-        const next = boundary[(i + 1) % boundary.length], piece = document.createElement('div')
-        piece.className = 'ink-shard'; piece.style.clipPath = `polygon(${center[0]}% ${center[1]}%,${p[0]}% ${p[1]}%,${next[0]}% ${next[1]}%)`
-        piece.append(transition.frame!.cloneNode(true)); shards.append(piece)
-      })
+      glass?.mount(shards, transition.frame)
+      frame.style.transform = 'none'
       frame.style.visibility = 'hidden'
     }
     const tick = (now: number) => {
@@ -143,34 +145,14 @@ export function InkTransition() {
           }
         } else {
           if (!fractured) fracture()
-          const p = smooth((elapsed - 3.35) / 1.45)
-          Array.from(shards.children).forEach((piece, i) => {
-            const a = i * Math.PI * 2 / 10 - Math.PI * .75
-            const node = piece as HTMLElement
-            node.style.transform = `translate(${Math.cos(a) * width * p * .32}px,${Math.sin(a) * height * p * .35 + height * p ** 2 * .25}px) rotate(${(i % 2 ? 1 : -1) * p * (12 + i * 3)}deg) scale(${1 - p * .28})`
-            node.style.opacity = String(1 - p)
-          })
-          if (elapsed >= 4.8 && shards.childElementCount) shards.replaceChildren()
+          glass?.update(elapsed)
         }
       } else frame.style.opacity = String(1 - smooth(elapsed / .65))
       const thumb = document.querySelector<HTMLElement>('.app-root [data-ink-source] .sigil-thumb, .app-root [data-ink-source] svg, .app-root [data-ink-source] img')?.getBoundingClientRect()
         ?? document.querySelector<HTMLElement>('.app-root [data-ink-source]')?.getBoundingClientRect()
       if (drawing || transition.reduced) drawInkVision(c, elapsed, width, height, drawing!,
         { x: thumb ? thumb.x + thumb.width / 2 : width / 2, y: thumb ? thumb.y + thumb.height / 2 : height / 2, size: thumb ? Math.min(thumb.width, thumb.height) : 96 }, transition.reduced)
-      if (!transition.reduced && elapsed >= 3.05 && elapsed < 4.25) {
-        const p = smooth((elapsed - 3.05) / .35)
-        c.save(); c.globalAlpha = (1 - smooth((elapsed - 3.7) / .55)) * p; c.strokeStyle = '#f4dfbb'; c.lineWidth = 1.25
-        for (let i = 0; i < 10; i++) {
-          const a = i * Math.PI * 2 / 10, radius = Math.hypot(width, height)
-          c.beginPath(); c.moveTo(width * .48, height * .49)
-          for (let k = 1; k <= 7; k++) {
-            const r = radius * k / 7, angle = a + Math.sin(k * 9 + i * 2) * .055
-            c.lineTo(width * .48 + r * Math.cos(angle), height * .49 + r * Math.sin(angle))
-          }
-          c.stroke()
-        }
-        c.restore()
-      }
+      glass?.draw(c, elapsed)
       raf = requestAnimationFrame(tick)
     }
     const key = (e: KeyboardEvent) => {
