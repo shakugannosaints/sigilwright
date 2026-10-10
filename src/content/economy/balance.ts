@@ -16,11 +16,14 @@ export const BAL = {
     ],
   },
   boundaryResearch: {
-    scale: { insight: '6e206', aether: '3e69' },
-    precision: { insight: '1.4e207', aether: '7e69' },
-    feedback: { insight: '2e207', aether: '1e70' },
-    recursion: { insight: '3e207', aether: '1.5e70' },
-    anchor: { insight: '4e207', aether: '2e70' },
+    // Fixed quotes calibrated against the developed graduation preset. The
+    // first three must be funded without Recursive Feedback's own income;
+    // only the last two use its much higher cross-layer production scale.
+    scale: { insight: '6e296', aether: '3e93' },
+    precision: { insight: '1.4e297', aether: '7e93' },
+    feedback: { insight: '2e297', aether: '1e94' },
+    recursion: { insight: '3e301', aether: '1.5e104' },
+    anchor: { insight: '4e301', aether: '2e104' },
   },
   v11: {
     // Fixed repairs for prices left behind by the v8/v9 economy. These quotes
