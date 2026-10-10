@@ -14,6 +14,8 @@ export interface Preview {
 }
 
 interface StudioState {
+  /** Transient apparatus preview; never changes a drawing's geometric kind. */
+  processingRecipe?: import('../../core/ink/types').InkId
   inkBrush?: { color: import('../../core/ink/types').InkId; amount: number; selectedOnly: boolean }
   solveEnabled: boolean
   /** True only when both geometric and economic previews match this document. */

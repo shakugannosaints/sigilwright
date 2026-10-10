@@ -86,7 +86,7 @@ export interface BPNode {
   type: string
   x: number
   y: number
-  /** Design instance (sigil nodes). */
+  /** Sigil instance, or the saved processing drawing used by an ink device. */
   design?: string
   /** Node-specific settings, e.g. splitter ratios.
    * Sigil cfg.disabled = 1 switches off generation; ignored for amplifiers.

@@ -1,0 +1,461 @@
+{
+  "limitation": "Static mature ordinary checkpoint; granted ink stocks and ordinary wallets remove funding waits. Real graduation sources, routing, fusion, paid research and drawings, 60-second settlements and reloads. Not a natural recovery run, an optimal diagram search or elapsed player pacing.",
+  "constants": {
+    "width": 0.04,
+    "portRadius": 0.025,
+    "coatingDensity": 8,
+    "reaction": 2.5,
+    "reference": 0.2,
+    "maxPaths": 480,
+    "maxEdges": 3200,
+    "maxIntersections": 2400,
+    "maxSamples": 16000
+  },
+  "builtIn": {
+    "feed": "1.464320374279258e273",
+    "capacityPerMinute": 5.817131453497381,
+    "ratePerMinute": 5.817131453497381
+  },
+  "cases": [
+    {
+      "name": "direct-20",
+      "recipe": "fire",
+      "dose": 20,
+      "bill": {
+        "ink.fire": 20
+      },
+      "factor": 2.9299103541362226,
+      "transport": 0.5882352941128032,
+      "completion": 0.9961695204145188,
+      "balance": 1,
+      "crowding": 8.234635195947249e-12,
+      "length": 1.7,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 17.04367367697347,
+      "ratePerMinute": 17.04367367697347,
+      "producedIn60Seconds": 17.04367367697705
+    },
+    {
+      "name": "winding-20",
+      "recipe": "fire",
+      "dose": 20,
+      "bill": {
+        "ink.fire": 20
+      },
+      "factor": 0.9756807829919123,
+      "transport": 0.19513937107740822,
+      "completion": 0.9999835272656254,
+      "balance": 1,
+      "crowding": 0.03677688500429721,
+      "length": 7.8279812466240895,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 5.675663371315205,
+      "ratePerMinute": 5.675663371315205,
+      "producedIn60Seconds": 5.675663371308474
+    },
+    {
+      "name": "parallel-20",
+      "recipe": "fire",
+      "dose": 20,
+      "bill": {
+        "ink.fire": 20
+      },
+      "factor": 4.7752470015919,
+      "transport": 1,
+      "completion": 0.95504940031838,
+      "balance": 1,
+      "crowding": 0.06126667673355779,
+      "length": 7.8245580640902315,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 27.778239531179302,
+      "ratePerMinute": 27.778239531179302,
+      "producedIn60Seconds": 27.77823953118059
+    },
+    {
+      "name": "concentrated-20",
+      "recipe": "fire",
+      "dose": 20,
+      "bill": {
+        "ink.fire": 20
+      },
+      "factor": 1.1378132086928907,
+      "transport": 1,
+      "completion": 0.22756264173857815,
+      "balance": 1,
+      "crowding": 0.06126667673355768,
+      "length": 7.8245580640902315,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 6.618809004492194,
+      "ratePerMinute": 6.618809004492194,
+      "producedIn60Seconds": 6.618809004488867
+    },
+    {
+      "name": "shortcut-20",
+      "recipe": "fire",
+      "dose": 20,
+      "bill": {
+        "ink.fire": 20
+      },
+      "factor": 3.7795448399418685,
+      "transport": 1,
+      "completion": 0.7559089679883737,
+      "balance": 1,
+      "crowding": 0.06020065872353231,
+      "length": 9.524558064090229,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 21.98610916832957,
+      "ratePerMinute": 21.98610916832957,
+      "producedIn60Seconds": 21.986109168326948
+    },
+    {
+      "name": "mixer-20",
+      "recipe": "steam",
+      "dose": 20,
+      "bill": {
+        "ink.fire": 5,
+        "ink.water": 5,
+        "ink.steam": 9.999999999999998
+      },
+      "factor": 2.9664446681354586,
+      "transport": 0.7335985152846138,
+      "completion": 0.8087379149028318,
+      "balance": 1,
+      "crowding": 0.08739880359299468,
+      "length": 4.8908387852064585,
+      "feed": "7.162884188021887e272",
+      "capacityPerMinute": 17.223494178204472,
+      "ratePerMinute": 17.223494178204472,
+      "producedIn60Seconds": 17.223494178208057
+    },
+    {
+      "name": "separate-20",
+      "recipe": "steam",
+      "dose": 20,
+      "bill": {
+        "ink.steam": 20
+      },
+      "factor": 0,
+      "transport": 1,
+      "completion": 0,
+      "balance": 1,
+      "crowding": 0.03755805935861922,
+      "length": 3.471310991541956,
+      "feed": "7.162884188021887e272",
+      "capacityPerMinute": 0,
+      "ratePerMinute": 0,
+      "limitedBy": "processing",
+      "producedIn60Seconds": 0
+    },
+    {
+      "name": "direct-50",
+      "recipe": "fire",
+      "dose": 50,
+      "bill": {
+        "ink.fire": 50
+      },
+      "factor": 2.938605084043026,
+      "transport": 0.5882352941128032,
+      "completion": 0.9991257285828563,
+      "balance": 1,
+      "crowding": 8.234635195947249e-12,
+      "length": 1.7,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 17.094252063793995,
+      "ratePerMinute": 17.094252063793995,
+      "producedIn60Seconds": 17.09425206379092
+    },
+    {
+      "name": "winding-50",
+      "recipe": "fire",
+      "dose": 50,
+      "bill": {
+        "ink.fire": 50
+      },
+      "factor": 0.9751283586893564,
+      "transport": 0.19502567173801283,
+      "completion": 0.9999999999992744,
+      "balance": 1,
+      "crowding": 0.03677688500429677,
+      "length": 7.827981246624089,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 5.6724498465291315,
+      "ratePerMinute": 5.6724498465291315,
+      "producedIn60Seconds": 5.672449846533709
+    },
+    {
+      "name": "parallel-50",
+      "recipe": "fire",
+      "dose": 50,
+      "bill": {
+        "ink.fire": 50
+      },
+      "factor": 4.997600629417886,
+      "transport": 1,
+      "completion": 0.9995201258835773,
+      "balance": 1,
+      "crowding": 0.06126667673355812,
+      "length": 7.8245580640902315,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 29.071699813405093,
+      "ratePerMinute": 29.071699813405093,
+      "producedIn60Seconds": 29.07169981340121
+    },
+    {
+      "name": "concentrated-50",
+      "recipe": "fire",
+      "dose": 50,
+      "bill": {
+        "ink.fire": 50
+      },
+      "factor": 1.1378154221090386,
+      "transport": 1,
+      "completion": 0.22756308442180773,
+      "balance": 1,
+      "crowding": 0.06126667673355768,
+      "length": 7.8245580640902315,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 6.618821880224887,
+      "ratePerMinute": 6.618821880224887,
+      "producedIn60Seconds": 6.618821880227188
+    },
+    {
+      "name": "shortcut-50",
+      "recipe": "fire",
+      "dose": 50,
+      "bill": {
+        "ink.fire": 50
+      },
+      "factor": 3.855842861403508,
+      "transport": 1,
+      "completion": 0.7711685722807017,
+      "balance": 1,
+      "crowding": 0.06020065872353275,
+      "length": 9.524558064090229,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 22.429944788813692,
+      "ratePerMinute": 22.429944788813692,
+      "producedIn60Seconds": 22.42994478881883
+    },
+    {
+      "name": "mixer-50",
+      "recipe": "steam",
+      "dose": 50,
+      "bill": {
+        "ink.fire": 12.5,
+        "ink.water": 12.5,
+        "ink.steam": 25.000000000000004
+      },
+      "factor": 3.6336849803205915,
+      "transport": 0.7336785605334796,
+      "completion": 0.9905386843193104,
+      "balance": 1,
+      "crowding": 0.08739880359299468,
+      "length": 4.8908387852064585,
+      "feed": "7.162884188021887e272",
+      "capacityPerMinute": 21.09756260625553,
+      "ratePerMinute": 21.09756260625553,
+      "producedIn60Seconds": 21.09756260625727
+    },
+    {
+      "name": "separate-50",
+      "recipe": "steam",
+      "dose": 50,
+      "bill": {
+        "ink.steam": 50.00000000000001
+      },
+      "factor": 0,
+      "transport": 1,
+      "completion": 0,
+      "balance": 1,
+      "crowding": 0.03755805935861889,
+      "length": 3.471310991541956,
+      "feed": "7.162884188021887e272",
+      "capacityPerMinute": 0,
+      "ratePerMinute": 0,
+      "limitedBy": "processing",
+      "producedIn60Seconds": 0
+    },
+    {
+      "name": "direct-100",
+      "recipe": "fire",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 100
+      },
+      "factor": 2.9390249086820566,
+      "transport": 0.5882352941128032,
+      "completion": 0.9992684689601279,
+      "balance": 1,
+      "crowding": 8.234635195947249e-12,
+      "length": 1.7,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 17.096694238906657,
+      "ratePerMinute": 17.096694238906657,
+      "producedIn60Seconds": 17.09669423890591
+    },
+    {
+      "name": "winding-100",
+      "recipe": "fire",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 100
+      },
+      "factor": 0.976216801174521,
+      "transport": 0.19524336023490427,
+      "completion": 0.9999999999999997,
+      "balance": 1,
+      "crowding": 0.03677688500429677,
+      "length": 7.827981246624089,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 5.678781459544906,
+      "ratePerMinute": 5.678781459544906,
+      "producedIn60Seconds": 5.6787814595445525
+    },
+    {
+      "name": "parallel-100",
+      "recipe": "fire",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 100
+      },
+      "factor": 4.999986765379341,
+      "transport": 1,
+      "completion": 0.9999973530758683,
+      "balance": 1,
+      "crowding": 0.06126667673355768,
+      "length": 7.8245580640902315,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 29.085580279958794,
+      "ratePerMinute": 29.085580279958794,
+      "producedIn60Seconds": 29.085580279963324
+    },
+    {
+      "name": "concentrated-100",
+      "recipe": "fire",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 100
+      },
+      "factor": 1.1378154240657425,
+      "transport": 1,
+      "completion": 0.22756308481314852,
+      "balance": 1,
+      "crowding": 0.06126667673355768,
+      "length": 7.8245580640902315,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 6.618821891607292,
+      "ratePerMinute": 6.618821891607292,
+      "producedIn60Seconds": 6.618821891606785
+    },
+    {
+      "name": "shortcut-100",
+      "recipe": "fire",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 100
+      },
+      "factor": 3.8611250435872146,
+      "transport": 0.9999999999999999,
+      "completion": 0.772225008717443,
+      "balance": 1,
+      "crowding": 0.06020065872353275,
+      "length": 9.52455806409023,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 22.460671936937633,
+      "ratePerMinute": 22.460671936937633,
+      "producedIn60Seconds": 22.460671936933068
+    },
+    {
+      "name": "mixer-100",
+      "recipe": "steam",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 25,
+        "ink.water": 25,
+        "ink.steam": 50.00000000000001
+      },
+      "factor": 3.6601408134905142,
+      "transport": 0.733876131104498,
+      "completion": 0.9974819069212486,
+      "balance": 1,
+      "crowding": 0.0873988035929949,
+      "length": 4.8908387852064585,
+      "feed": "7.162884188021887e272",
+      "capacityPerMinute": 21.251167995722685,
+      "ratePerMinute": 21.251167995722685,
+      "producedIn60Seconds": 21.251167995724245
+    },
+    {
+      "name": "separate-100",
+      "recipe": "steam",
+      "dose": 100,
+      "bill": {
+        "ink.steam": 100.00000000000001
+      },
+      "factor": 0,
+      "transport": 1,
+      "completion": 0,
+      "balance": 1,
+      "crowding": 0.03755805935861889,
+      "length": 3.471310991541956,
+      "feed": "7.162884188021887e272",
+      "capacityPerMinute": 0,
+      "ratePerMinute": 0,
+      "limitedBy": "processing",
+      "producedIn60Seconds": 0
+    },
+    {
+      "name": "graduation-amplifier-100",
+      "recipe": "fire",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 99.99999999999987
+      },
+      "factor": 0,
+      "transport": 0,
+      "completion": 0,
+      "balance": 0,
+      "crowding": 0,
+      "length": 0,
+      "warning": "limit",
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 0,
+      "ratePerMinute": 0,
+      "limitedBy": "processing",
+      "producedIn60Seconds": 0
+    },
+    {
+      "name": "graduation-fire.0-100",
+      "recipe": "fire",
+      "dose": 100,
+      "bill": {
+        "ink.fire": 99.99999999999991
+      },
+      "factor": 3.995917305621436,
+      "transport": 1,
+      "completion": 0.7991834611242873,
+      "balance": 1,
+      "crowding": 0.3039652540946999,
+      "length": 52.169455574608875,
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 23.244776244104962,
+      "ratePerMinute": 23.244776244104962,
+      "producedIn60Seconds": 23.24477624410065
+    }
+  ],
+  "constrained": {
+    "rawSourcePerMinute": 5.819121200255199,
+    "dyer": {
+      "feed": "1.464320374279258e273",
+      "capacityPerMinute": 29.085580279958794,
+      "ratePerMinute": 5.819121200255199,
+      "limitedBy": "ink.raw"
+    }
+  },
+  "inkResearchBudget": 2462,
+  "performance": {
+    "environment": "Node SSR; 30 fresh mixer docs, cache misses",
+    "meanMs": 2.5186233333333194,
+    "maxMs": 3.978399999999965
+  }
+}

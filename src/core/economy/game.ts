@@ -2157,7 +2157,8 @@ export class Game {
       this.curveScores.delete(id); this.qualityScores.delete(id); this.nestedScores.delete(id)
       delete this.state.designs[id]
       this.state.designOrder = this.state.designOrder.filter(x => x !== id)
-      this.removeNodes(this.state.blueprint.nodes.filter(n => n.design === id).map(n => n.id))
+      this.removeNodes(this.state.blueprint.nodes.filter(n => n.type === 'sigil' && n.design === id).map(n => n.id))
+      for (const node of this.state.blueprint.nodes) if (node.design === id) delete node.design
       this.invalidate('flow')
       this.recordAction('design-delete', { id, name })
     })
@@ -2299,6 +2300,19 @@ export class Game {
     this.state.blueprint.links = this.state.blueprint.links.filter(l => l.from !== id || ports.some(p => p.id === l.fromPort))
     this.recordAction('node-config', { id, type: n.type, cfg: n.cfg })
     this.blueprintChanged()
+  }
+
+  /** Processing is a role of a saved drawing, independent of its ordinary kind.
+   * Clearing restores the apparatus's original built-in processing. */
+  setInkProcessingDesign(nodeId: string, designId?: string): boolean {
+    const node = this.state.blueprint.nodes.find(n => n.id === nodeId)
+    if (!node || !['ink-dyer', 'ink-mixer'].includes(node.type) || !this.hasResearch('r.ink.processing')) return false
+    if (designId && (!this.state.designs[designId] || !this.designReady(designId))) return false
+    if (node.design === designId) return true
+    if (designId) node.design = designId; else delete node.design
+    this.recordAction('node-config', { id: nodeId, type: node.type, design: designId })
+    this.blueprintChanged()
+    return true
   }
 
   /** Convert a legacy combined wire to per-element wires without changing its destination. */

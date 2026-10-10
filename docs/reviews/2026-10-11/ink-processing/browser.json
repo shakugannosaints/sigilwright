@@ -1,0 +1,155 @@
+{
+  "checks": [
+    {
+      "case": "direct",
+      "name": "直通",
+      "factor": 2.9390249086820566,
+      "transport": 0.5882352941128032,
+      "completion": 0.9992684689601279,
+      "balance": 1,
+      "actualPerMinute": 17.096694239220852,
+      "capacityPerMinute": 17.096694239220852
+    },
+    {
+      "case": "winding",
+      "name": "盘绕",
+      "factor": 0.976216801174521,
+      "transport": 0.19524336023490427,
+      "completion": 0.9999999999999997,
+      "balance": 1,
+      "actualPerMinute": 5.678781459649266,
+      "capacityPerMinute": 5.678781459649266
+    },
+    {
+      "case": "parallel",
+      "name": "均衡并联",
+      "factor": 4.999986765379341,
+      "transport": 1,
+      "completion": 0.9999973530758683,
+      "balance": 1,
+      "actualPerMinute": 29.085580280493314,
+      "capacityPerMinute": 29.085580280493314
+    },
+    {
+      "case": "concentrated",
+      "name": "集中染色",
+      "factor": 1.1378154240657425,
+      "transport": 1,
+      "completion": 0.22756308481314852,
+      "balance": 1,
+      "actualPerMinute": 6.6188218917289285,
+      "capacityPerMinute": 6.6188218917289285
+    },
+    {
+      "case": "shortcut",
+      "name": "未染捷径",
+      "factor": 3.8611250435872146,
+      "transport": 0.9999999999999999,
+      "completion": 0.772225008717443,
+      "balance": 1,
+      "actualPerMinute": 22.4606719373504,
+      "capacityPerMinute": 22.4606719373504
+    },
+    {
+      "case": "mixer",
+      "name": "分区混合",
+      "factor": 3.6601408134905142,
+      "transport": 0.733876131104498,
+      "completion": 0.9974819069212486,
+      "balance": 1,
+      "actualPerMinute": 21.251167996113654,
+      "capacityPerMinute": 21.251167996113654
+    },
+    {
+      "case": "separate",
+      "name": "末端合流",
+      "factor": 0,
+      "transport": 1,
+      "completion": 0,
+      "balance": 1,
+      "actualPerMinute": 0,
+      "capacityPerMinute": 0
+    },
+    {
+      "case": "unpainted",
+      "name": "无色通道",
+      "factor": 0,
+      "transport": 0.5882352941128032,
+      "completion": 0,
+      "balance": 1,
+      "actualPerMinute": 0,
+      "capacityPerMinute": 0
+    },
+    {
+      "case": "working-path diagnostic highlight"
+    },
+    {
+      "case": "free draft, actual save payment and matching saved processing",
+      "before": {
+        "bill": {
+          "ink.water": 12
+        },
+        "water": 9964.930030529371
+      },
+      "preview": {
+        "water": 9964.930030529371,
+        "factor": 4.999975007380577
+      },
+      "paid": {
+        "water": 9952.930030529371,
+        "factor": 4.999975007380577
+      }
+    },
+    {
+      "case": "analysis zh-CN 150%",
+      "geometry": {
+        "width": 298,
+        "content": 298
+      }
+    },
+    {
+      "case": "analysis en-US 150%",
+      "geometry": {
+        "width": 298,
+        "content": 298
+      }
+    },
+    {
+      "case": "blueprint assignment and built-in fallback",
+      "blueprintWidths": {
+        "width": 258,
+        "content": 258
+      }
+    },
+    {
+      "case": "device double-click opens its processing recipe"
+    },
+    {
+      "case": "wiki zh-CN 150%",
+      "text": "02\n颜色与处理\n涂层充分程度 = 1 − exp(−单位长度保留墨量 / 8)\n有效处理能力 = 2.5 × 有效接触长度 × 涂层充分程度 × 实际颜色色契\n基础墨处理完成率 = 1 − exp(−有效处理能力 / 通过流量)\n\n处理能力随墨量逐渐饱和；同配比预混与叠色使用相同 RGB 色契。没有流量的路径不贡献加工能力。对工作分支合理分配颜料，可以减少一边处理过量、另一边缺少涂层的情况。色泽共鸣不直接乘到加工效率上，涂层不会在生产时持续消耗。"
+    },
+    {
+      "case": "wiki en-US 150%",
+      "text": "02\nColor and reaction\nCoating saturation = 1 − exp(−retained pigment per unit length / 8)\nReaction capacity = 2.5 × effective contact length × coating saturation × actual color affinity\nBasic ink completion = 1 − exp(−reaction capacity / flow)\n\nReaction capacity saturates as pigment increases. Premixing and layering the same proportions use identical RGB affinity. Paths without flow add no processing capacity. Allocating pigment among working branches avoids oversaturating one while leaving another untreated. Color resonance does not directly multiply processing efficiency. Coatings are not continuously consumed."
+    },
+    {
+      "case": "mobile en-US 150% analysis footer",
+      "mobile": {
+        "width": 388,
+        "content": 388,
+        "height": 126
+      }
+    },
+    {
+      "case": "actual pointer drawing snaps to fixed interfaces",
+      "path": {
+        "x1": -0.85,
+        "y1": 0,
+        "x2": 0.85,
+        "y2": 0
+      }
+    }
+  ],
+  "errors": [],
+  "limitation": "Memory-only fixture grants recorded mature ordinary investments and ink stocks, using real graduation drawings, routing and fusion. Drawings and research pay actual ink; this is functional and visual verification, not player pacing."
+}

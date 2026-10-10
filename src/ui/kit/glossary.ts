@@ -26,6 +26,8 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('workshop', 'up.title', 'ui.text.b455f6f21d'),
   entry('generator', 'studio.kind.generator', 'ui.text.bc49cae891'),
   entry('amplifier', 'studio.kind.amplifier', 'ui.text.689921f20c'),
+  entry('processing', 'processing.design', 'processing.help'),
+  entry('processingEfficiency', 'processing.factor', 'processing.factor.help'),
   entry('slot', 'stat.slots', 'ui.text.d308e0cf0d'),
   entry('node', 'ui.text.e840cd6f1e', 'ui.text.b228692c1f'),
   entry('condenser', 'node.condenser', 'ui.text.c11539a871'),

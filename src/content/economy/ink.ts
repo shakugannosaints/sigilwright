@@ -51,6 +51,7 @@ const study = (id: string, requires: string[], price: StudyPrice, col: number, r
   })
 }
 study('foundation', [], { first: { mana: 10000, insight: 500 } }, 0, 1)
+study('processing', ['fire'], { first: { mana: '1e40', insight: '1e43', 'ink.raw': 5 } }, 1, 5)
 for (const [i, id] of BASIC_INKS.entries()) study(id, ['foundation'], { first: { mana: 2e5 * (i + 1), [id]: 5000 } }, 1, i)
 study('extraction', ['foundation'], {
   first: { mana: '1e18', insight: '1e21' }, last: { mana: '3e301', insight: '3e304' }, ink: { base: 5 },

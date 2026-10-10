@@ -10,7 +10,9 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/base.css'
 import { R } from '../../core/registry'
-import type { Blueprint as BP } from '../../core/graph/types'
+import type { Blueprint as BP, BPNode } from '../../core/graph/types'
+import { inkRecipe } from '../../core/ink/production'
+import { useStudio } from '../studio/studioStore'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
@@ -147,6 +149,12 @@ function Canvas() {
   const rf = useReactFlow()
   const openStudio = useUI(s => s.openStudio)
   const resumeStudio = useUI(s => s.resumeStudio)
+  const editNode = (node: BPNode) => {
+    if (!node.design || !game.state.designs[node.design]) return
+    openStudio(node.design)
+    useStudio.getState().set({ processingRecipe: game.hasResearch('r.ink.processing') && ['ink-dyer', 'ink-mixer'].includes(node.type)
+      ? inkRecipe(node) : undefined })
+  }
   const snap = useUI(s => s.settings.blueprintSnap)
   const [sel, setSel] = useState<Set<string>>(new Set())
   const [nodes, setNodes] = useState<Node[]>(() => toNodes(new Set()))
@@ -289,7 +297,7 @@ function Canvas() {
     const title = many ? t('ctx.sel', { n: group.length }) : bn?.design ? game.state.designs[bn.design]?.name : t(R.nodes.get(bn?.type ?? '')?.nameKey ?? 'node.sigil')
     const items: MenuEntry[] = []
     items.push({ label: t('bp.snap'), icon: 'snap', hint: t(snap ? 'bp.snap.on' : 'bp.snap.off'), onSelect: toggleSnap }, 'sep')
-    if (!many && bn?.design) items.push({ label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(bn.design!) })
+    if (!many && bn?.design) items.push({ label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => editNode(bn) })
     items.push({ label: t('ctx.dup'), icon: 'duplicate', hint: 'Ctrl D', disabled: !game.canDuplicateNodes(group), onSelect: () => dupNodes(group) })
     items.push({ label: t('ctx.unlink'), icon: 'cut', disabled: !links.length, onSelect: () => { record(); game.disconnect(links.map(l => l.id)); sfx('delete') } })
     items.push('sep')
@@ -379,7 +387,7 @@ function Canvas() {
         onEdgeMouseEnter={(_, edge) => edgeHover.enter(edge.id)} onEdgeMouseLeave={(_, edge) => edgeHover.leave(edge.id)}
         onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y), e.nativeEvent) }}
         onNodeDragStart={() => setPalette(null)}
-        onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn?.design) openStudio(bn.design) }}
+        onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn) editNode(bn) }}
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
         panOnDrag={mobile ? true : [1, 2]} selectionOnDrag={!mobile} panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}

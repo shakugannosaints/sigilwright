@@ -7,7 +7,8 @@ import { inkUnlocked } from '../../core/ink/progression'
 import { dyeCost, queueInk } from '../../core/ink/production'
 import { t, useLocale } from '../../i18n'
 import { SigilThumb } from '../sigil/render'
-import { fmt } from '../../core/math/format'
+import { fmt, fmtMul } from '../../core/math/format'
+import { useStudio } from '../studio/studioStore'
 import { ResGlyph } from '../shell/TopBar'
 import '../studio/ink.css'
 
@@ -29,7 +30,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
   const limiter = status?.limitedBy
   const limitText = limiter === 'idle' ? t('ink.limit.idle') : limiter === 'locked' ? t('ink.limit.locked')
     : limiter === 'element' ? t('ink.limit.element', { name: t(`res.${color}`) })
-    : limiter ? t('ink.limit.material', { name: t(`res.${limiter}`) }) : t('ink.limit.running')
+    : limiter === 'processing' ? t('processing.limit') : limiter ? t('ink.limit.material', { name: t(`res.${limiter}`) }) : t('ink.limit.running')
   return <div className={`bp-node ink-device ${selected ? 'sel' : ''}`} data-guide={`node-${node.type}`} data-ink-source={source || undefined}>
     <div className="bpn-head"><span className="bpn-title serif">{t(`node.${node.type}`)}</span></div>
     <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
@@ -41,6 +42,18 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
     </div> : <div className="ink-device-controls nodrag nopan">
       <label className="ink-device-recipe">{t('ink.recipe')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" aria-label={t('ink.recipe')} value={color} onChange={e => { game.setNodeCfg(node.id, { color: INK_IDS.indexOf(e.target.value as InkId) }); saveNow() }}>{available.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {available.length === 0 && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
+      {game.hasResearch('r.ink.processing') && <div className="ink-processing-choice">
+        <label className="ink-device-recipe">{t('processing.design')}<select className="field" aria-label={t('processing.design')} value={node.design ?? ''}
+          onChange={e => { if (game.setInkProcessingDesign(node.id, e.target.value || undefined)) saveNow() }}>
+          <option value="">{t('processing.builtin')}</option>
+          {game.state.designOrder.map(id => <option key={id} value={id} disabled={!game.designReady(id)}>{game.state.designs[id].name}</option>)}
+        </select></label>
+        {node.design && game.state.designs[node.design] && <>
+          <SigilThumb doc={game.state.designs[node.design].doc} size={78} glow />
+          <div className="ink-device-stat"><span>{t('processing.factor')}</span><span className="mono" data-device-processing-factor>{fmtMul(status?.processingFactor ?? 0, nf)}</span></div>
+          <button className="btn sm ghost" onClick={() => { useUI.getState().openStudio(node.design); useStudio.getState().set({ processingRecipe: color }) }}>{t('processing.edit')}</button>
+        </>}
+      </div>}
       <div className="ink-device-stat"><span><ResGlyph id={color} size={13} /> {t('ink.feed')}</span><span className="mono">{fmt(status?.feed ?? 0, nf, true)}/s</span></div>
       <div className="ink-device-stat"><span>{t('ink.output')}</span><span className="mono">{fmt(status?.rate.mul(60) ?? 0, nf, true)}/min</span></div>
       <div className="mono dim">{t('ink.processing', { n: fmt(status?.capacity.mul(60) ?? 0, nf, true) })}</div>

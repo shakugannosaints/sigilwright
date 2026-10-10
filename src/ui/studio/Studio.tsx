@@ -31,6 +31,7 @@ import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
 import { InscriptionMenu } from './InscriptionMenu'
 import { InkControls } from './InkControls'
+import { ProcessingControls, ProcessingPanel } from './ProcessingPreview'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
@@ -385,6 +386,7 @@ export function Studio() {
         <InsertMenu />
         <InscriptionMenu analysis={analysis} />
         <InkControls />
+        <ProcessingControls />
         <span className="st-sep" />
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />
@@ -424,7 +426,7 @@ export function Studio() {
         <div className="studio-col">
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
           <div className="studio-stage">
-            <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving} />
+            <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || !!st.processingRecipe && game.hasResearch('r.ink.processing')} />
             <BackgroundWorkStatus key={nonce} pending={solving && (pending || economic.pending) && !economic.error} />
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar /></SidePanel>
             {st.tool !== 'rotate' && <ActionBar analysis={analysis} />}
@@ -433,7 +435,7 @@ export function Studio() {
             <CommandBar onAction={onAction} />
           </div>
         </div>
-        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
+        <SidePanel id="studio.right" title={t('studio.analysis')}>{st.processingRecipe && !st.trial && game.hasResearch('r.ink.processing') ? <ProcessingPanel /> : solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
           <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('studio.analysis')}</span><span className="mono dim">{t(solveEnabled ? 'studio.solve.unresolved' : 'studio.solve.off')}</span></span>}>
           <aside className="studio-analysis panel solve-paused" role="status">
             <div className="panel-title">{t('studio.solve')}</div>

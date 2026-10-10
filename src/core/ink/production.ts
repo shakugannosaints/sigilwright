@@ -4,6 +4,7 @@ import type { NodeEnv } from '../economy/types'
 import { compact, plus, type BPNode, type Flow, type NodeSolveResult } from '../graph/types'
 import { ELEMENTS, FUSIONS } from '../sigil/types'
 import { INK_IDS, inkResource, type InkId } from './types'
+import { analyzeProcessing, type ProcessingAnalysis } from './processing'
 
 /** Trial balance: 100 minutes per unfed raw ink. Feeding has no hard rate cap. */
 export const INK_IDLE_RATE = .01 / 60
@@ -68,6 +69,8 @@ export interface InkDeviceProduction {
   rate: Decimal
   /** Resource id, or a non-material state. */
   limitedBy?: 'idle' | 'locked' | 'element' | string
+  processing?: ProcessingAnalysis
+  processingFactor?: number
 }
 export interface InkProduction {
   /** Net wallet rates, including material consumption. */
@@ -75,7 +78,8 @@ export interface InkProduction {
   devices: Map<string, InkDeviceProduction>
   orders: Map<string, Decimal>
 }
-interface Group { id: InkId; feed: Decimal; capacity: Decimal; request: Decimal; nodes: { node: BPNode; feed: Decimal; request: Decimal }[] }
+interface Group { id: InkId; feed: Decimal; capacity: Decimal; request: Decimal; factor: number;
+  nodes: { node: BPNode; feed: Decimal; request: Decimal; factor: number }[] }
 
 /** Proportional allocation, continuing with unaffected recipes after a material
  * runs out. Splitting/reordering devices cannot change a recipe's total budget. */
@@ -117,20 +121,32 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
     if (!['ink-dyer', 'ink-mixer'].includes(node.type)) continue
     const id = inkRecipe(node), feed = id ? realChannel(g.flow.nodes.get(node.id)?.input.in, id, units).max(0) : new Decimal(0)
     const status: InkDeviceProduction = { feed, capacity: new Decimal(0), rate: new Decimal(0) }
+    let factor = 1
+    if (id && node.design && g.hasResearch('r.ink.processing')) {
+      const design = g.state.designs[node.design]
+      if (design && g.designReady(design.id)) {
+        status.processing = analyzeProcessing(design.doc, id)
+        factor = status.processing.factor
+      } else { factor = 0; status.limitedBy = 'processing' }
+    }
+    status.processingFactor = factor
     result.devices.set(node.id, status)
     if (!id || !unlocked(g, id)) { status.limitedBy = 'locked'; continue }
     if (node.cfg?.auto !== 1 && !(node.cfg?.queued! > 0)) { status.limitedBy = 'idle'; continue }
     if (!feed.gt(0)) { status.limitedBy = 'element'; continue }
     let group = groups.get(id)
-    if (!group) { group = { id, feed: new Decimal(0), capacity: new Decimal(0), request: new Decimal(0), nodes: [] }; groups.set(id, group) }
-    group.feed = group.feed.add(feed); group.nodes.push({ node, feed, request: new Decimal(0) })
+    if (!group) { group = { id, feed: new Decimal(0), capacity: new Decimal(0), request: new Decimal(0), factor: 1, nodes: [] }; groups.set(id, group) }
+    group.feed = group.feed.add(feed); group.nodes.push({ node, feed, request: new Decimal(0), factor })
   }
   if (!groups.size) return result
   result.rates = { ...base }
   for (const group of groups.values()) {
-    group.capacity = compressedInkFeed(group.feed).mul(INK_FEED_RATE * efficiency).add(INK_IDLE_RATE).min(group.feed)
+    const baseCapacity = compressedInkFeed(group.feed).mul(INK_FEED_RATE * efficiency).add(INK_IDLE_RATE)
+    group.factor = group.feed.gt(0) ? group.nodes.reduce((n, x) => n + x.feed.div(group.feed).toNumber() * x.factor, 0) : 1
+    group.capacity = baseCapacity.mul(group.factor).min(group.feed)
+    const scale = group.factor > 0 ? group.capacity.div(baseCapacity.mul(group.factor)) : new Decimal(0)
     for (const x of group.nodes) {
-      const capacity = group.capacity.mul(x.feed.div(group.feed))
+      const capacity = baseCapacity.mul(x.feed.div(group.feed)).mul(x.factor).mul(scale)
       x.request = capacity
       group.request = group.request.add(x.request)
       result.devices.get(x.node.id)!.capacity = capacity
@@ -156,7 +172,8 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
   for (const [id, rate] of allocate(mixed, available)) made.set(id, capOrder(groups.get(id)!, rate))
   for (const group of all) {
     const rate = made.get(group.id) ?? new Decimal(0)
-    const consumed = rate.gte(group.capacity) ? group.feed : rate.gt(0) ? feedForRate(rate, efficiency).min(group.feed) : new Decimal(0)
+    const consumed = !rate.gt(0) ? new Decimal(0) : rate.gte(group.capacity) ? group.feed
+      : feedForRate(rate.div(group.factor), efficiency).max(rate).min(group.feed)
     result.rates[group.id] = (result.rates[group.id] ?? new Decimal(0)).sub(consumed).max(0)
     const res = inkResource(group.id)
     result.rates[res] = (result.rates[res] ?? new Decimal(0)).add(rate)
@@ -168,6 +185,7 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
       const actual = nodeRates.get(x.node.id) ?? new Decimal(0)
       const status = result.devices.get(x.node.id)!
       status.rate = actual
+      if (x.factor === 0) status.limitedBy = 'processing'
       const wanted = x.node.cfg?.auto === 1 ? x.request : x.request.min(new Decimal(x.node.cfg?.queued ?? 0).div(seconds))
       if (actual.lt(wanted.mul(.999999))) status.limitedBy = limiter
       if (x.node.cfg?.auto !== 1) result.orders.set(x.node.id, actual.mul(seconds))

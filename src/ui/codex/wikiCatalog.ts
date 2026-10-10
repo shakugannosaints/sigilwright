@@ -890,6 +890,76 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     ]
   },
   {
+    "id": "ink-processing",
+    "group": "ink",
+    "title": "wiki.ink-processing.title",
+    "intro": "wiki.ink-processing.intro",
+    "sections": [
+      {
+        "id": "network",
+        "title": "wiki.ink-processing.network.title",
+        "blocks": [
+          {
+            "kind": "text",
+            "key": "wiki.ink-processing.network.0"
+          },
+          {
+            "kind": "note",
+            "key": "wiki.ink-processing.network.1"
+          }
+        ]
+      },
+      {
+        "id": "coating",
+        "title": "wiki.ink-processing.coating.title",
+        "blocks": [
+          {
+            "kind": "formula",
+            "key": "wiki.ink-processing.coating.0"
+          },
+          {
+            "kind": "text",
+            "key": "wiki.ink-processing.coating.1"
+          }
+        ]
+      },
+      {
+        "id": "mixing",
+        "title": "wiki.ink-processing.mixing.title",
+        "blocks": [
+          {
+            "kind": "text",
+            "key": "wiki.ink-processing.mixing.0"
+          }
+        ]
+      },
+      {
+        "id": "settlement",
+        "title": "wiki.ink-processing.settlement.title",
+        "blocks": [
+          {
+            "kind": "formula",
+            "key": "wiki.ink-processing.settlement.0"
+          },
+          {
+            "kind": "text",
+            "key": "wiki.ink-processing.settlement.1"
+          },
+          {
+            "kind": "note",
+            "key": "wiki.ink-processing.settlement.2"
+          }
+        ]
+      }
+    ],
+      "related": [
+        "ink-production",
+        "ink-paint",
+        "ink-bonus",
+        "research"
+      ]
+  },
+  {
     "id": "ink-production",
     "group": "ink",
     "title": "wiki.ink-production.title",
@@ -923,6 +993,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "related": [
       "ink-paint",
       "ink-bonus",
+      "ink-processing",
       "pricing"
     ]
   },
