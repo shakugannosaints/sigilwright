@@ -224,7 +224,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           <Row label={t('stats.shapes')}><span className="mono">{L.shapesPlaced}</span></Row>
           <Row label={t('stats.designs')}><span className="mono">{game.state.designOrder.length}</span></Row>
           <Row label={t('stats.rules')}><span className="mono">{R.rules.all().filter(r => r.id !== 'ld.settle' && game.state.rules[r.id] === 'mastered').length} / {R.rules.all().filter(r => r.id !== 'ld.settle').length}</span></Row>
-          <Row label={t('stats.named')}><span className="mono">{visibleNamed(game.state.named).filter(n => game.state.named[n.id]).length} / {visibleNamed(game.state.named).length}</span></Row>
+          <Row label={t('stats.named')}><span className="mono">{visibleNamed({ ...game.state.namedDiscoveries, ...game.state.named }).filter(n => game.namedCollected(n.id)).length} / {visibleNamed({ ...game.state.namedDiscoveries, ...game.state.named }).length}</span></Row>
           <p className="set-flavor serif">{t('flavor.stats')}</p>
         </div>
       )}

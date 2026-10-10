@@ -423,6 +423,7 @@ function Trials() {
 
 function NamedPurchase({ id, ley = false }: { id: string; ley?: boolean }) {
   useTicker(2)
+  if (game.namedDiscovered(id, ley)) return <NamedCollection id={id} ley={ley} />
   const cost = game.namedPurchaseCost(id, ley)
   if (!cost) return null
   const ready = ley ? game.leyNamedReady(id) : game.namedReady(id)
@@ -435,16 +436,28 @@ function NamedPurchase({ id, ley = false }: { id: string; ley?: boolean }) {
   </div>
 }
 
-function NamedAtlas({ fresh }: { fresh: Set<string> }) {
+function NamedCollection({ id, ley = false }: { id: string; ley?: boolean }) {
+  const ready = game.canCollectNamed(id, ley)
+  const missing = ley ? [] : game.namedMissingPrimitives(id)
+  return <div className="cx-named-collection" data-named-discovery={ley ? `ley:${id}` : id}>
+    <span className="cx-discovery-badge">{t(ready ? 'named.collection.ready' : 'named.collection.locked')}</span>
+    {!!missing.length && <span className="cx-req dim">{t('named.collection.missing', { list: missing.map(p => t(R.primitives.must(p).nameKey)).join(listSeparator()) })}</span>}
+    {ley && !ready && <span className="cx-req dim">{t('named.collection.ley')}</span>}
+    <button className="btn sm" data-collect-named={ley ? `ley:${id}` : id} disabled={!ready}
+      onClick={() => { if (game.collectNamed(id, ley)) sfx('research') }}>{t('named.collection.action')}</button>
+  </div>
+}
+
+export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   useLocale()
   const [flipped, setFlipped] = useState<Set<string>>(() => new Set())
   const flip = (id: string) => setFlipped(old => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
   const lockText = (progress: NamedProgress) => t('codex.named.dust.help', { progress:
     progress.primitives.filter(id => !game.isUnlocked('prim', id)).map(id => t(R.primitives.must(id).nameKey)).join(listSeparator()) })
-  const major = visibleNamed(game.state.named).filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
+  const major = visibleNamed({ ...game.state.namedDiscoveries, ...game.state.named }).filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
   const curios = [
-    ...visibleNamed(game.state.named).filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: !!game.state.named[n.id], name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),
-    ...R.leyNamed.all().filter(n => n.minor).map(n => ({ id: n.id, key: `ley:${n.id}`, tier: n.minor!.tier, found: !!game.state.flags[`ley.${n.id}`], name: n.nameKey, flavor: n.flavorKey!, reward: n.minor!.reward, doc: undefined })),
+    ...visibleNamed({ ...game.state.namedDiscoveries, ...game.state.named }).filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: game.namedCollected(n.id), name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),
+    ...R.leyNamed.all().map(n => ({ id: n.id, key: `ley:${n.id}`, tier: n.minor?.tier ?? 5, found: game.namedCollected(n.id, true), name: n.nameKey, flavor: n.flavorKey!, reward: n.minor?.reward, doc: undefined })),
   ].sort((a, b) => a.tier - b.tier)
   const shown = curios
   return (
@@ -452,17 +465,21 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
       <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span><Help title={t('codex.named.purchase')}>{t('codex.named.purchase.help')}</Help></div>
       <div className="cx-named">
       {major.map(n => {
-        const found = !!game.state.named[n.id]
-        const dusty = !found && !game.namedReady(n.id), back = found && flipped.has(n.id)
+        const found = game.namedCollected(n.id)
+        const discovered = found || game.namedDiscovered(n.id)
+        const dusty = !found && !game.namedReady(n.id), back = discovered && flipped.has(n.id)
         const lock = dusty ? lockText(n.progress) : undefined
-        const doc = found ? n.sample?.() : undefined
+        const doc = discovered ? n.sample?.() : undefined
         return (
-          <Tip key={n.id} content={lock}><div data-search-title={found ? t(n.nameKey) : undefined} className={`cx-named-card panel ${found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
-            <div className="cx-named-fig">{found && !back && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
-            <div className="cx-named-name serif">{dusty ? t('codex.named.dust', { name: t('codex.named.unknown') }) : found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
-            {found && !back ? <div className="cx-named-bonus mono"><GlossaryText>{namedBonusText(n.id)}</GlossaryText></div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
-            <p className="cx-flavor serif">{dusty ? lock : t(found && !back ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
-            {found && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(n.id)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
+          <Tip key={n.id} content={lock}><div data-atlas-entry={`named:${n.id}`} data-search-title={discovered ? t(n.nameKey) : undefined} className={`cx-named-card panel ${found ? 'found' : ''} ${dusty && !discovered ? 'dusty' : ''} ${discovered && !found ? 'discovered' : ''}`}>
+            <div className="cx-named-fig">{discovered && !back && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
+            <div className="cx-named-name serif">{discovered ? t(n.nameKey) : dusty ? t('codex.named.dust', { name: t('codex.named.unknown') }) : found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
+            {discovered && !back ? <div className={found ? 'cx-named-bonus mono' : 'cx-collection-preview'}>
+              {!found && <span>{t('named.collection.reward')} </span>}<GlossaryText>{namedBonusText(n.id)}</GlossaryText>
+            </div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
+            <p className="cx-flavor serif">{dusty && !discovered ? lock : t(discovered && !back ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
+            {found && <span className="cx-collection-state">{t('named.collection.collected')}</span>}
+            {discovered && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(n.id)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
             {!found && <NamedPurchase id={n.id} />}
           </div></Tip>
         )
@@ -472,15 +489,17 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
       <div className="cx-curios">
         {shown.map(c => {
           const ley = c.key.startsWith('ley:')
-          const dusty = !c.found && !(ley ? game.leyNamedReady(c.id) : game.namedReady(c.id)), back = c.found && flipped.has(c.key)
+          const discovered = c.found || game.namedDiscovered(c.id, ley)
+          const dusty = !c.found && !(ley ? game.leyNamedReady(c.id) : game.namedReady(c.id)), back = discovered && flipped.has(c.key)
           const lock = dusty ? ley ? t('codex.named.dust.help', { progress: t('rs.ley') }) : lockText(R.named.must(c.id).progress) : undefined
-          return <Tip key={c.key} content={lock}><div data-search-title={c.found ? t(c.name) : undefined} className={`cx-curio panel ${c.found ? 'found' : ''} ${dusty ? 'dusty' : ''}`}>
-            <div className="cx-curio-fig">{c.found && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{c.found && !back ? '◇' : '？'}</span>}</div>
+          return <Tip key={c.key} content={lock}><div data-atlas-entry={c.key} data-search-title={discovered ? t(c.name) : undefined} className={`cx-curio panel ${c.found ? 'found' : ''} ${dusty && !discovered ? 'dusty' : ''} ${discovered && !c.found ? 'discovered' : ''}`}>
+            <div className="cx-curio-fig">{discovered && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{discovered && !back ? <Icon name={ley ? R.leyNamed.must(c.id).icon : 'stars'} size={36} /> : '？'}</span>}</div>
             <div className="cx-curio-text">
-              <div className="cx-curio-name serif">{dusty ? t('codex.named.dust', { name: t('codex.named.curio.unknown') }) : c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
-              {c.found && !back && <div className="cx-curio-reward"><GlossaryText>{curioRewardSummary(c.reward)}</GlossaryText></div>}
-              <p className="cx-curio-verse serif">{dusty ? lock : t(c.found && !back ? c.flavor : `${c.flavor}.riddle`)}</p>
-              {c.found && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(c.key)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
+              <div className="cx-curio-name serif">{discovered ? t(c.name) : dusty ? t('codex.named.dust', { name: t('codex.named.curio.unknown') }) : c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
+              {discovered && !back && <div className={c.found ? 'cx-curio-reward' : 'cx-collection-preview'}>{!c.found && <span>{t('named.collection.reward')} </span>}<GlossaryText>{c.reward ? curioRewardSummary(c.reward) : t('toast.ley.named.body', { m: fmtMul(R.leyNamed.must(c.id).bonus) })}</GlossaryText></div>}
+              <p className="cx-curio-verse serif">{dusty && !discovered ? lock : t(discovered && !back ? c.flavor : `${c.flavor}.riddle`)}</p>
+              {c.found && <span className="cx-collection-state">{t('named.collection.collected')}</span>}
+              {discovered && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(c.key)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
               {!c.found && <NamedPurchase id={c.id} ley={ley} />}
             </div>
           </div></Tip>
@@ -545,7 +564,7 @@ export function Codex() {
   }
   const showRule = (id: string) => { setTab('rules'); pickEntry(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
-    items: codexSearchItems(game, tab, showResearch, showRule),
+    items: codexSearchItems(game, tab, id => tab === 'named' ? useUI.getState().focusCodex(id) : showResearch(id), showRule),
   }), [tab, gv, locale])
   usePageSearchSource(searchSource)
   useEffect(() => {
@@ -559,7 +578,11 @@ export function Codex() {
       if (rs) showResearch(rs)
       else showRule(focus)
     } else if (R.research.get(focus)) showResearch(focus, passiveFocus ? 'passive' : 'details')
-    else if (R.techniques.get(focus)) { setTab('techniques'); setPicked(undefined) }
+    else if (R.named.get(focus) || focus.startsWith('ley:') && R.leyNamed.get(focus.slice(4))) {
+      setTab('named'); setPicked(undefined)
+      const entry = focus.startsWith('ley:') ? focus : `named:${focus}`
+      setFocusOn(f => ({ sel: `[data-atlas-entry="${entry}"]`, nonce: (f?.nonce ?? 0) + 1, fit: true }))
+    } else if (R.techniques.get(focus)) { setTab('techniques'); setPicked(undefined) }
     useUI.setState({ codexFocus: undefined, codexFocusPassive: false })
   }, [focus, passiveFocus])
   // Opening the codex clears the navigation badge. Entries that were new during this

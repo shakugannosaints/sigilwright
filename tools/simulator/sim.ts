@@ -493,6 +493,9 @@ export function runSim(opts: SimOpts = {}) {
     }
   }
   const decide = () => {
+    // Simulate the player's explicit free collection after tools become available.
+    for (const id of g.namedDiscoveryIds()) g.collectNamed(id)
+    for (const id of g.namedDiscoveryIds(true)) g.collectNamed(id, true)
     nestSetup()
     // Pick the design maximising condensed mana (re-evaluated every 5 minutes; analysis is costly).
     let best = { id: '', v: new Decimal(-1) }
@@ -522,6 +525,7 @@ export function runSim(opts: SimOpts = {}) {
       const doc = docs.get(b.id)!
       const { a, r } = rateOf(doc)
       g.notice(a)
+      for (const n of a.named) g.collectNamed(n.id)
       if (opts.strategy && doc.shapes.some(s => s.prim === 'sub') && !nestedGallery.has(b.id))
         nestedGallery.set(b.id, keepAbilityDesign(g,abilityLibrary,`audit nesting ability ${b.id}`,doc))
       if (opts.expert && doc.shapes.some(s => ['arc', 'curve'].includes(R.primitives.get(s.prim)?.family ?? '')) && !curveGallery.has(b.id))

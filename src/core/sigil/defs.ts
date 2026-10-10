@@ -119,7 +119,7 @@ export interface CurioReward {
   cut?: { layer: 'reforge' | 'ascend' | 'unity'; frac: number }
   startMana?: number
 }
-/** A transient discovery receipt. Skipped instant rewards are never queued. */
+/** A transient collection receipt. Skipped instant rewards are never queued. */
 export interface CurioGrantResult {
   floor?: { up: string; lv: number; levels: number; skipped?: 'locked' | 'maxed' }
   burst?: { res: string; amount: string; skipped?: 'locked' | 'zero' }
@@ -127,7 +127,7 @@ export interface CurioGrantResult {
   startMana?: number
 }
 export interface CurioInfo {
-  /** Catalogue grouping only; discovery requires the declared drawing tools. */
+  /** Catalogue grouping only; formal collection requires the declared drawing tools. */
   tier: number
   reward: CurioReward
 }
@@ -137,9 +137,9 @@ export interface NamedProgress {
 }
 export interface NamedSigilDef {
   id: string
-  /** Geometry can match earlier; recording requires these native drawing tools. */
+  /** Recognition can be recorded earlier; formal collection requires these native tools. */
   progress: NamedProgress
-  /** Secret discoveries have no card, count or near-miss hint before completion. */
+  /** Secret entries have no card, count or near-miss hint before actual recognition. */
   hidden?: boolean
   /** Minor named figure: constant-size reward, listed apart, no near-miss hint. */
   minor?: CurioInfo

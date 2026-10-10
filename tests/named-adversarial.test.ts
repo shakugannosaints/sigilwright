@@ -108,10 +108,10 @@ describe('finite adversarial named witnesses', () => {
 describe('adversarial discovery, tool admission and rewards', () => {
   it('cannot turn a missing twelve-slot pattern into a permanent ink floor or an instant upgrade', () => {
     const g = toolComplete(), bad = attacks.find(a => a.key === 'missing-twelve')!
-    g.notice(g.analyzeDoc(bad.doc)); g.applyCurioFloors()
+    noticeAndCollect(g, g.analyzeDoc(bad.doc)); g.applyCurioFloors()
     expect(g.curioFloors()['u.ink']).toBeUndefined()
     expect(g.state.upgrades['u.ink'] ?? 0).toBe(0)
-    g.notice(g.analyzeDoc(R.named.must(bad.id).sample!()))
+    noticeAndCollect(g, g.analyzeDoc(R.named.must(bad.id).sample!()))
     expect(g.curioFloors()['u.ink']).toBe(2)
     expect(g.state.upgrades['u.ink']).toBe(2)
   })
@@ -122,10 +122,10 @@ describe('adversarial discovery, tool admission and rewards', () => {
     expect(g.canAscend()).toBe(true)
     const payout = g.ascendGain().mul(.2).floor()
     expect(payout.gt(0)).toBe(true)
-    g.notice(g.analyzeDoc(bad.doc))
+    noticeAndCollect(g, g.analyzeDoc(bad.doc))
     expect(g.state.res.crown.eq(0)).toBe(true)
     expect(g.state.prestige.crownClaimed.eq(0)).toBe(true)
-    g.notice(g.analyzeDoc(R.named.must(bad.id).sample!()))
+    noticeAndCollect(g, g.analyzeDoc(R.named.must(bad.id).sample!()))
     expect(g.state.res.crown.eq(payout)).toBe(true)
     expect(g.state.life.ascensions).toBe(0)
   })
@@ -136,17 +136,17 @@ describe('adversarial discovery, tool admission and rewards', () => {
     expect(g.namedReady(def.id)).toBe(true)
     const negative = g.analyzeDoc(attack.doc)
     // Pack/clone/unpack is the same geometry representation delivered by a worker.
-    for (const a of [negative, unpackPreview(structuredClone(packPreview(1, negative))), g.analyzeDoc(attack.doc)]) g.notice(a)
+    for (const a of [negative, unpackPreview(structuredClone(packPreview(1, negative))), g.analyzeDoc(attack.doc)]) noticeAndCollect(g, a)
     expect(g.state.named[def.id]).toBeUndefined()
     expect(event.mock.calls.some(([e]) => e.id === def.id)).toBe(false)
     if (def.minor) expect(grants.mock.calls.some(([reward]) => reward === def.minor!.reward)).toBe(false)
     const good = g.analyzeDoc(def.sample!())
-    for (let pass = 0; pass < 3; pass++) g.notice(good)
+    for (let pass = 0; pass < 3; pass++) noticeAndCollect(g, good)
     expect(g.state.named[def.id]).toBeGreaterThan(0)
     expect(event.mock.calls.filter(([e]) => e.id === def.id)).toHaveLength(1)
     if (def.minor) expect(grants.mock.calls.filter(([reward]) => reward === def.minor!.reward)).toHaveLength(1)
     const loaded = new Game(deserialize(serialize(g.state))), later = vi.spyOn(loaded, 'grantCurio')
-    loaded.notice(loaded.analyzeDoc(def.sample!()))
+    noticeAndCollect(loaded, loaded.analyzeDoc(def.sample!()))
     expect(loaded.state.named[def.id]).toBe(g.state.named[def.id])
     expect(later).not.toHaveBeenCalled()
   })
@@ -159,13 +159,19 @@ describe('adversarial discovery, tool admission and rewards', () => {
         expect(ready.named.map(n => n.id)).toContain(def.id)
         g.state.research = g.state.research.filter(r => r !== research); g.invalidate()
         expect(g.namedReady(def.id)).toBe(false)
-        g.notice(ready)
+        noticeAndCollect(g, ready)
         expect(g.state.named[def.id]).toBeUndefined()
         g.state.research.push(research); g.invalidate()
         const event = vi.fn(); g.bus.on('named:found', event)
-        g.notice(ready); g.notice(ready)
+        noticeAndCollect(g, ready); noticeAndCollect(g, ready)
         expect(g.state.named[def.id]).toBeGreaterThan(0)
         expect(event.mock.calls.filter(([e]) => e.id === def.id)).toHaveLength(1)
       })
   }
 })
+
+/** Preserve these reward/admission fixtures with an explicit player collection step. */
+function noticeAndCollect(g: Game, analysis: ReturnType<Game['analyzeDoc']>): void {
+  g.notice(analysis)
+  for (const entry of R.named.all()) if (g.canCollectNamed(entry.id)) g.collectNamed(entry.id)
+}

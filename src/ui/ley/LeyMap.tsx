@@ -288,7 +288,7 @@ export function LeyMap() {
   const handleLine = tool === 'move' && sel.length === 1 && drag?.kind !== 'move' ? shownLines.find(l => l.id === sel[0]) : undefined
   const seal = game.leySealFactor()
   const namedAll = R.leyNamed.all()
-  const unknown = namedAll.filter(n => !n.minor && !game.state.flags[`ley.${n.id}`]).length
+  const unknown = namedAll.filter(n => !n.minor && !game.namedDiscovered(n.id, true) && !game.namedCollected(n.id, true)).length
 
   return (
     <div className="ley-view" data-panel-layout="ley" style={panelStyle}>
@@ -453,16 +453,17 @@ export function LeyMap() {
           </div>
           <div className="an-group">
             <div className="an-eyebrow eyebrow">{t('ley.named')}</div>
-            {namedAll.filter(n => game.state.flags[`ley.${n.id}`]).map(n => {
-              const now = an.named.includes(n.id)
+            {namedAll.filter(n => game.namedCollected(n.id, true) || game.namedDiscovered(n.id, true) || an.named.includes(n.id)).map(n => {
+              const collected = game.namedCollected(n.id, true)
+              const now = collected && an.named.includes(n.id)
               return (
-                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={n.minor ? curioRewardSummary(n.minor.reward) : t(`${n.nameKey}.desc`)} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
-                  <div data-search-title={t(n.nameKey)} className={`an-line named ${now ? 'active' : ''}`}>
+                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={collected ? n.minor ? curioRewardSummary(n.minor.reward) : t(`${n.nameKey}.desc`) : `${t('named.collection.reward')} ${n.minor ? curioRewardSummary(n.minor.reward) : t('toast.ley.named.body', { m: fmtMul(n.bonus) })} ${t('named.collection.preview')}`} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
+                  <button data-observed-ley-named={n.id} data-search-title={t(n.nameKey)} className={`an-line named ${now ? 'active' : collected ? '' : 'pending'}`} onClick={() => useUI.getState().focusCodex(`ley:${n.id}`)}>
                     <span className="an-ico"><Icon name={n.icon} size={14} /></span>
                     <span className="an-name">{t(n.nameKey)}</span>
                     <span className="spacer" />
-                    <span className="an-val mono">{now && !n.minor ? fmtMul(n.bonus) : ''}</span>
-                  </div>
+                    <span className="an-val mono">{collected ? now && !n.minor ? fmtMul(n.bonus) : t('named.collection.collected') : t(game.canCollectNamed(n.id, true) ? 'named.collection.ready' : 'named.collection.locked')}</span>
+                  </button>
                 </Tip>
               )
             })}

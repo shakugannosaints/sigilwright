@@ -115,7 +115,11 @@ export interface GameState {
   /** Album (chapter VI): enshrined works, snapshots kept through every reset. */
   album: AlbumEntry[]
   stars: string[]
+  /** Formally collected figures; only these grant permanent bonuses and curio rights. */
   named: Record<string, number>
+  /** Geometric discoveries awaiting manual collection; collected entries remain discovered. */
+  namedDiscoveries: Record<string, number>
+  leyDiscoveries: Record<string, number>
   /** Saved on/off preferences, retained even while the granting stars are unlit. Missing means on. */
   familiars: Record<string, boolean>
   /** Automation preferences belong to the save and survive every prestige reset. */

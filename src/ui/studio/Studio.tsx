@@ -285,7 +285,7 @@ export function Studio() {
     const hid = window.setTimeout(() => {
       const doc = useStudio.getState().doc
       if (doc.shapes !== shapes) return
-      const hints = findResonance(doc, game.ctx(), result.geometry, { namedFound: nid => (game.state.named[nid] ?? 0) > 0, namedReady: id => game.namedReady(id) })
+      const hints = findResonance(doc, game.ctx(), result.geometry, { namedFound: nid => game.namedDiscovered(nid), namedReady: id => game.namedReady(id) })
       useStudio.setState({ hints })
     }, 520)
     return () => window.clearTimeout(hid)

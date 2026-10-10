@@ -51,6 +51,8 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     album: [],
     stars: [],
     named: {},
+    namedDiscoveries: {},
+    leyDiscoveries: {},
     familiars: {},
     automation: { clockProtectAscend: true, scribeOnlyKnown: false, target: '', ascendTarget: '', unityTarget: '', ascendGain: '1', unityGain: '1', queue: [], supply: false, supplyCurrency: '', supplyMode: 'goal', supplyWeights: {} },
     // Stage counts accompany paid fractions when balance divides an existing course.

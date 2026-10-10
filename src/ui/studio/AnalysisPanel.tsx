@@ -299,9 +299,8 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const inactive = a.features.shapes.filter(s => !s.active)
   const reasons = [...new Set(inactive.map(s => s.reason).filter(Boolean))] as string[]
   const empty = a.shapesTotal === 0
-  const named = a.named.filter(n => game.state.named[n.id] || game.namedReady(n.id))
+  const named = a.named.filter(n => !R.named.get(n.id)?.hidden || game.namedDiscovered(n.id) || game.namedCollected(n.id))
   const observations = (a.observations ?? []).filter(hit => game.state.rules[hit.rule] !== 'mastered' && !a.lines.some(line => line.rule === hit.rule))
-  const lockedNamed = a.named.some(n => !game.state.named[n.id] && !game.namedReady(n.id) && !R.named.get(n.id)?.hidden)
 
   const peek = (
     <span className="m-peek">
@@ -444,18 +443,23 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             {a.lines.filter(l => l.phase === 'inscription').map(l => <Line key={l.rule} l={l} kind={a.kind} ctx={ctx} />)}
           </div>
         )}
-        {(named.length > 0 || lockedNamed) && (
+        {named.length > 0 && (
           <div className="an-group">
             <div className="eyebrow an-eyebrow">{t('studio.phase.named')}</div>
             {named.map(n => {
               const def = R.named.get(n.id)!
+              const collected = game.namedCollected(n.id)
+              const ready = game.canCollectNamed(n.id)
               return (
-                <Tip key={n.id} content={<TipBody title={t(def.nameKey)} body={namedBonusText(def.id)} flavor={t(def.flavorKey)} />}>
-                  <div className="an-line active named"><span className="an-ico"><Icon name="stars" size={15} /></span><span className="an-name serif">{t(def.nameKey)}</span></div>
+                <Tip key={n.id} content={<TipBody title={t(def.nameKey)} body={collected ? namedBonusText(def.id) : `${t('named.collection.reward')} ${namedBonusText(def.id)}${clauseSeparator()}${t('named.collection.preview')}`} flavor={t(def.flavorKey)} />}>
+                  <button className={`an-line named ${collected ? 'active' : 'pending'}`} data-observed-named={n.id} onClick={() => useUI.getState().focusCodex(n.id)}>
+                    <span className="an-ico"><Icon name="stars" size={15} /></span><span className="an-name serif">{t(def.nameKey)}</span><span className="spacer" />
+                    <span className="dim">{t(collected ? 'named.collection.collected' : ready ? 'named.collection.ready' : 'named.collection.locked')}</span>
+                  </button>
                 </Tip>
               )
             })}
-            {lockedNamed && <Tip content={t('studio.named.locked.help')}><div className="an-line pending named"><span className="an-ico"><Icon name="stars" size={15} /></span><span className="an-name">{t('studio.named.locked')}</span></div></Tip>}
+
           </div>
         )}
         {!!observations.length && <div className="an-group">

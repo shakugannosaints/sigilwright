@@ -14,7 +14,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
   const progress = owner.namedProgressKey()
   const doc = useMemo(() => ({ shapes: source.shapes, nextSeq: source.nextSeq }), [source.shapes, source.nextSeq])
   const dependencies = enabled ? owner.referencedDesignKey(doc) : ''
-  const found = enabled ? Object.keys(owner.state.named).filter(id => owner.state.named[id] > 0).sort() : []
+  const found = enabled ? owner.namedDiscoveryIds().sort() : []
   const foundKey = JSON.stringify(found), key = enabled ? previewHintsKey(doc, context, dependencies, selfId, found, progress) : ''
   const cache = previewsFor(owner), cached = cache.getHints(key)
   const [settled, setSettled] = useState<{ owner: typeof game; key: string; hints: ResonanceHint[] }>()
@@ -27,7 +27,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
       if (cancelled || owner !== game || owner.state !== state || owner.geometryContextKey() !== context
         || owner.referencedDesignKey(doc) !== dependencies
         || owner.namedProgressKey() !== progress
-        || JSON.stringify(Object.keys(owner.state.named).filter(id => owner.state.named[id] > 0).sort()) !== foundKey) return
+        || JSON.stringify(owner.namedDiscoveryIds().sort()) !== foundKey) return
       cache.putHints(key, result); setSettled({ owner, key, hints: result })
       clearTimeout(timer); worker?.terminate()
     }

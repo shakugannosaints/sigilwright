@@ -476,3 +476,10 @@ body.has-goal .pin-pill { top: calc(var(--guide-bar-bottom, calc(var(--topbar-h)
 .cx-calculation { padding: 18px 20px; scroll-margin-top: 12px; }
 .cx-calculation h2 { margin: 0; font-size: 1rem; color: var(--gold); }
 .calculation-text { line-height: 1.8; overflow-wrap: anywhere; }
+
+.cx-named-card.discovered, .cx-curio.discovered { border-color: var(--ley-a3); border-style: dashed; }
+.cx-named-collection { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; }
+.cx-named-collection .cx-req { overflow-wrap: anywhere; }
+.cx-collection-state { color: var(--gold); font-size: var(--fs-func); }
+
+.cx-collection-preview { color: var(--text-2); font-size: .71875rem; line-height: 1.7; overflow-wrap: anywhere; }

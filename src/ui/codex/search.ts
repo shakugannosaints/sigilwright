@@ -22,6 +22,16 @@ export function codexSearchItems(g: Game, tab: string, showResearch: (id: string
       ...(r.unlocks.tools ?? []).map(id => t(`tool.${id}`)),
     ].join(' '), select: () => showResearch(r.id),
   }))
+  if (tab === 'named') return [
+    ...R.named.all().filter(n => g.namedDiscovered(n.id) || g.namedCollected(n.id)).map(n => ({
+      id: `named:${n.id}`, label: t(n.nameKey), detail: t(g.namedCollected(n.id) ? 'named.collection.collected' : g.canCollectNamed(n.id) ? 'named.collection.ready' : 'named.collection.locked'),
+      text: t(n.flavorKey), select: () => showResearch(n.id),
+    })),
+    ...R.leyNamed.all().filter(n => g.namedDiscovered(n.id, true) || g.namedCollected(n.id, true)).map(n => ({
+      id: `ley:${n.id}`, label: t(n.nameKey), detail: t(g.namedCollected(n.id, true) ? 'named.collection.collected' : g.canCollectNamed(n.id, true) ? 'named.collection.ready' : 'named.collection.locked'),
+      text: t(n.flavorKey ?? n.nameKey), select: () => showResearch(`ley:${n.id}`),
+    })),
+  ]
   if (tab === 'rules') return R.rules.all().filter(r => r.id !== 'ld.settle' && ruleKnown(g, r.id)).map(r => ({
     id: `rule:${r.id}`, label: t(r.nameKey), detail: t(`studio.phase.${r.phase}`), text: ruleDesc(r), select: () => showRule(r.id),
   }))

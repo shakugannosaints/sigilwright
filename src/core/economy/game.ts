@@ -46,6 +46,7 @@ export interface GameEvents extends Record<string, unknown> {
   'rule:mastered': { rule: string; via: 'explore' | 'research' }
   'technique:learned': { id: string }
   'named:found': { id: string; reward?: CurioGrantResult }
+  'named:discovered': { id: string; ley: boolean }
   'research:done': { id: string; level: number }
   'research:discovered': { research: string; rule: string }
   'upgrade:bought': { id: string; level: number }
@@ -641,7 +642,7 @@ export class Game {
       research: R.research.all().filter(r => this.researchReady(r.id) && this.researchLevel(r.id) === 0).map(r => `r:${r.id}`),
       rules: R.rules.all().filter(r => r.discovery === 'explore' && this.state.rules[r.id] === 'mastered').map(r => `rule:${r.id}`),
       techniques: this.state.techniques.map(id => `tech:${id}`),
-      named: Object.keys(this.state.named).map(id => `named:${id}`),
+      named: [...this.namedDiscoveryIds().map(id => `named:${id}`), ...this.namedDiscoveryIds(true).map(id => `ley:${id}`)],
     }
   }
 
@@ -1611,20 +1612,15 @@ export class Game {
   }
   leyCtx(): LeyCtx {
     const ctx = this.ctx()
-    return { tol: this.stats.get('ley.tol'), maxLines: Math.floor(this.stats.get('ley.lines')), tune: ctx.tune }
+    return { tol: this.stats.get('ley.tol'), maxLines: Math.floor(this.stats.get('ley.lines')), tune: ctx.tune,
+      namedActive: id => this.namedCollected(id, true) }
   }
   ley(): LeyAnalysis {
     if (this._ley) return this._ley
     const a = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
     this._ley = a
-    // Mark first, then reward: a curio reward reads the flow (which reads this analysis) and may invalidate the cache.
-    const fresh = a.named.filter(id => !this.state.flags[`ley.${id}`] && this.leyNamedReady(id))
-    for (const id of fresh) this.state.flags[`ley.${id}`] = 1
-    for (const id of fresh) {
-      const m = R.leyNamed.get(id)?.minor
-      const reward = m ? this.grantCurio(m.reward) : undefined
-      this.bus.emit('ley:named', { id, ...(reward ? { reward } : {}) })
-    }
+    const fresh = a.named.filter(id => this.rememberNamedDiscovery(id, true))
+    if (fresh.length) this.recordAction('discovery', { leyDiscovered: fresh })
     return a
   }
   setLey(ley: LeyState): void {
@@ -2407,10 +2403,59 @@ export class Game {
       .map(t => t.id)
   }
 
-  /** Eligibility to record a new figure; previously earned discoveries stay earned. */
+  /** Native tools required for formal collection; recognition has no tool gate. */
   namedReady(id: string): boolean {
     const n = R.named.get(id)
     return !!n && namedProgressReady(n.progress, p => this.isUnlocked('prim', p))
+  }
+
+  namedCollected(id: string, ley = false): boolean {
+    return ley ? !!this.state.flags[`ley.${id}`] : !!this.state.named[id]
+  }
+
+  namedDiscovered(id: string, ley = false): boolean {
+    return this.namedCollected(id, ley) || !!(ley ? this.state.leyDiscoveries : this.state.namedDiscoveries)?.[id]
+  }
+
+  namedDiscoveryIds(ley = false): string[] {
+    const definitions = ley ? R.leyNamed.all() : R.named.all()
+    return definitions.filter(n => this.namedDiscovered(n.id, ley)).map(n => n.id)
+  }
+
+  namedMissingPrimitives(id: string): string[] {
+    return R.named.get(id)?.progress.primitives.filter(p => !this.isUnlocked('prim', p)) ?? []
+  }
+
+  private rememberNamedDiscovery(id: string, ley = false, notify = true): boolean {
+    if (!(ley ? R.leyNamed.has(id) : R.named.has(id)) || this.namedDiscovered(id, ley)) return false
+    const discoveries = ley ? (this.state.leyDiscoveries ??= {}) : (this.state.namedDiscoveries ??= {})
+    discoveries[id] = Math.max(1, Date.now())
+    if (notify) this.bus.emit('named:discovered', { id, ley })
+    return true
+  }
+
+  canCollectNamed(id: string, ley = false): boolean {
+    return this.namedDiscovered(id, ley) && !this.namedCollected(id, ley)
+      && (ley ? this.leyNamedReady(id) : this.namedReady(id))
+  }
+
+  /** Mark collected before settlement, so rewards see the final state and cannot repeat. */
+  private finishNamedCollection(id: string, ley: boolean): void {
+    if (ley) this.state.flags[`ley.${id}`] = 1
+    else this.state.named[id] = Math.max(1, Date.now())
+    this.invalidate('stats')
+    const minor = (ley ? R.leyNamed.must(id) : R.named.must(id)).minor
+    const reward = minor ? this.grantCurio(minor.reward) : undefined
+    if (ley) this.bus.emit('ley:named', { id, ...(reward ? { reward } : {}) })
+    else this.bus.emit('named:found', { id, ...(reward ? { reward } : {}) })
+  }
+
+  /** Once recognized, a figure can be collected for free without redrawing it. */
+  collectNamed(id: string, ley = false): boolean {
+    if (!this.canCollectNamed(id, ley)) return false
+    this.finishNamedCollection(id, ley)
+    this.recordAction('discovery', { collected: [id], ley })
+    return true
   }
 
   /** Fixed completion price; secret entries are never sold or revealed. */
@@ -2429,34 +2474,29 @@ export class Game {
 
   canPurchaseNamed(id: string, ley = false): boolean {
     const cost = this.namedPurchaseCost(id, ley)
-    return !!cost && !(ley ? this.state.flags[`ley.${id}`] : this.state.named[id])
+    return !!cost && !this.namedDiscovered(id, ley)
       && (ley ? this.leyNamedReady(id) : this.namedReady(id)) && this.canAfford(cost)
   }
 
-  /** Uses the same permanent discovery and one-time reward as drawing it. */
+  /** Buying an unrecognized entry grants the same collection and one-time reward. */
   purchaseNamed(id: string, ley = false): boolean {
     if (!this.canPurchaseNamed(id, ley)) return false
     const cost = this.namedPurchaseCost(id, ley)!
     this.pay(cost)
-    if (ley) this.state.flags[`ley.${id}`] = 1
-    else this.state.named[id] = Date.now()
-    this.invalidate('stats')
-    const minor = (ley ? R.leyNamed.must(id) : R.named.must(id)).minor
-    const reward = minor ? this.grantCurio(minor.reward) : undefined
-    if (ley) this.bus.emit('ley:named', { id, ...(reward ? { reward } : {}) })
-    else this.bus.emit('named:found', { id, ...(reward ? { reward } : {}) })
+    this.rememberNamedDiscovery(id, ley, false)
+    this.finishNamedCollection(id, ley)
     this.recordAction('discovery', { purchase: id, ley, cost: { insight: cost.insight.toString() } })
     return true
   }
 
-  /** Only hint consumers need this key; geometric caches remain progression-independent. */
+  /** Tool eligibility and remembered evidence both affect hint visibility. */
   namedProgressKey(): string {
-    return R.named.all().filter(n => this.namedReady(n.id)).map(n => n.id).join(',')
+    return JSON.stringify([R.named.all().filter(n => this.namedReady(n.id)).map(n => n.id), this.namedDiscoveryIds()])
   }
 
   /**
    * Called with live studio analyses: explore rules present in the design are discovered
-   * (active at once), hand-made constructions teach techniques, named figures are recorded.
+   * (active at once), hand-made constructions teach techniques, named figures are recognized.
    */
   notice(a: SigilAnalysis): void {
     let changed = false
@@ -2499,12 +2539,8 @@ export class Game {
       if (!learned) break
     }
     for (const n of a.named) {
-      if (this.state.named[n.id] || !this.namedReady(n.id)) continue
-      this.state.named[n.id] = Date.now()
+      if (!this.rememberNamedDiscovery(n.id)) continue
       found.named.push(n.id)
-      const m = R.named.get(n.id)?.minor
-      const reward = m ? this.grantCurio(m.reward) : undefined
-      this.bus.emit('named:found', { id: n.id, ...(reward ? { reward } : {}) })
       changed = true
     }
     if (changed) { this.recordAction('discovery', found); this.invalidate('stats') }
@@ -2533,14 +2569,14 @@ export class Game {
     if (changed) this.invalidate('stats')
     return changed
   }
-  /** Pays available instant rewards once; discovery stores the permanent rights.
+  /** Pays available instant rewards once; collection stores the permanent rights.
    * A skipped instant reward has no deferred claim, including after a reload. */
   grantCurio(r: CurioReward): CurioGrantResult {
     const result: CurioGrantResult = {}
     if (r.floor) {
       const u = R.upgrades.get(r.floor.up)
       result.floor = { up: r.floor.up, lv: r.floor.lv, levels: 0 }
-      // Discovery does not open the upgrade. Its earned floor is already
+      // Collection does not open the upgrade. Its earned floor is already
       // stored by the named figure and applies when the upgrade is visible.
       if (u?.visible(this.state)) {
         const cur = this.state.upgrades[u.id] ?? 0
@@ -2550,7 +2586,7 @@ export class Game {
         else if (r.floor.now) result.floor.skipped = 'maxed'
       } else if (r.floor.now) result.floor.skipped = 'locked'
     }
-    // The discovery (and any simultaneous rule or major figure) has already
+    // The collection (and any simultaneous rule or major figure) has already
     // changed the state. Read production and prestige from that current state.
     if (r.burst || r.cut) this.invalidate('stats')
     if (r.burst) {

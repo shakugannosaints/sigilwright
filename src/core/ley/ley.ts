@@ -21,6 +21,8 @@ export interface LeyCtx {
   /** Lines beyond this count (in drawing order) stay dormant. */
   maxLines: number
   tune(key: string, fallback: number): number
+  /** Geometry remains recognized before its named configuration is formally collected. */
+  namedActive?(id: string): boolean
 }
 
 export interface LeyLineInfo {
@@ -150,7 +152,7 @@ export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, ru
   for (const n of [...named].sort((a, b) => a.order - b.order)) {
     if (!n.detect(model)) continue
     found.push(n.id)
-    namedBonus = Math.max(namedBonus, n.bonus)
+    if (!ctx.namedActive || ctx.namedActive(n.id)) namedBonus = Math.max(namedBonus, n.bonus)
   }
   for (const p of points) mul[p.id] *= namedBonus
   let logSum = 0

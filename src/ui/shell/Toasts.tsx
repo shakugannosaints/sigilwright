@@ -49,6 +49,12 @@ export function useGameToasts(): void {
           ui().toast({ tone: 'ley', titleKey: 'toast.technique', bodyKey: d?.descKey, params: { name: d?.nameKey ?? id }, ttl: 7000 })
           sfx('discover')
         }),
+        game.bus.on('named:discovered', ({ id, ley }) => {
+          const entry = ley ? R.leyNamed.get(id) : R.named.get(id)
+          ui().toast({ tone: 'ley', titleKey: 'named.discovery.toast', bodyKey: 'named.discovery.toast.body', params: { name: entry?.nameKey ?? id }, ttl: 8000,
+            action: { labelKey: 'toast.view', run: () => ui().focusCodex(ley ? `ley:${id}` : id) } })
+          sfx('discover')
+        }),
         game.bus.on('named:found', ({ id, reward }) => {
           const n = R.named.get(id)
           if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: n.nameKey, r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(n.id) } })

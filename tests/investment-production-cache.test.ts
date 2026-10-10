@@ -119,6 +119,7 @@ describe('investment forecasts reuse only matching production geometry', () => {
     for (const key of ['kind', 'output', 'm', 'T', 'load', 'cores', 'lines', 'unknown', 'pending', 'named', 'eta', 'capacity', 'geometricFour'] as const)
       expect(full[key]).toEqual(expected[key])
     g.notice(full)
-    expect(g.state.named['named.gauss']).toBeGreaterThan(0)
+    expect(g.namedDiscovered('named.gauss')).toBe(true)
+    expect(g.namedCollected('named.gauss')).toBe(false)
   })
 })

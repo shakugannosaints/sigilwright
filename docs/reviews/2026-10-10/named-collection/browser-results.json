@@ -1,0 +1,130 @@
+[
+  {
+    "locale": "zh",
+    "found": {
+      "shapes": 12,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "collectionEvents": 0,
+      "discovered": true,
+      "collected": false,
+      "canCollect": false,
+      "missing": [
+        "hex"
+      ],
+      "designs": 0,
+      "name": "named.c.twelve"
+    },
+    "ready": {
+      "shapes": 0,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "collectionEvents": 0,
+      "discovered": true,
+      "collected": false,
+      "canCollect": true,
+      "missing": [],
+      "designs": 0,
+      "name": "named.c.twelve"
+    },
+    "collected": {
+      "shapes": 0,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "collectionEvents": 1,
+      "discovered": true,
+      "collected": true,
+      "canCollect": false,
+      "missing": [],
+      "designs": 0,
+      "name": "named.c.twelve"
+    },
+    "overflow": {
+      "client": 320,
+      "scroll": 320
+    },
+    "targetBox": {
+      "x": 34,
+      "y": 385.703125,
+      "width": 322,
+      "height": 218.59375
+    },
+    "readyBox": {
+      "x": 34,
+      "y": 385.703125,
+      "width": 322,
+      "height": 193.34375
+    },
+    "collectedBox": {
+      "x": 34,
+      "y": 413.875,
+      "width": 322,
+      "height": 162.25
+    },
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "found": {
+      "shapes": 12,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "collectionEvents": 0,
+      "discovered": true,
+      "collected": false,
+      "canCollect": false,
+      "missing": [
+        "hex"
+      ],
+      "designs": 0,
+      "name": "named.c.twelve"
+    },
+    "ready": {
+      "shapes": 0,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "collectionEvents": 0,
+      "discovered": true,
+      "collected": false,
+      "canCollect": true,
+      "missing": [],
+      "designs": 0,
+      "name": "named.c.twelve"
+    },
+    "collected": {
+      "shapes": 0,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "collectionEvents": 1,
+      "discovered": true,
+      "collected": true,
+      "canCollect": false,
+      "missing": [],
+      "designs": 0,
+      "name": "named.c.twelve"
+    },
+    "overflow": {
+      "client": 320,
+      "scroll": 320
+    },
+    "targetBox": {
+      "x": 34,
+      "y": 355.53125,
+      "width": 322,
+      "height": 278.9375
+    },
+    "readyBox": {
+      "x": 34,
+      "y": 355.53125,
+      "width": 322,
+      "height": 253.6875
+    },
+    "collectedBox": {
+      "x": 34,
+      "y": 394.25,
+      "width": 322,
+      "height": 201.5
+    },
+    "errors": []
+  }
+]

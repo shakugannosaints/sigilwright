@@ -129,14 +129,14 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
     if (state.fallback) {
       const trial = want.trial ? game.trialCheck(want.trial, want.doc) : undefined
       const analysis = trial?.a ?? game.analyzeDoc(want.doc, want.selfId)
-      const hints = findResonance(want.doc, want.ctx, analysis, { namedFound: id => (game.state.named[id] ?? 0) > 0, namedReady: id => game.namedReady(id) })
+      const hints = findResonance(want.doc, want.ctx, analysis, { namedFound: id => game.namedDiscovered(id), namedReady: id => game.namedReady(id) })
       setSettled({ desired: want, analysis: { ...analysis, curveQuality: game.curveQuality(want.doc) }, trial, hints }); return
     }
     if (!state.worker) return
     // History is irrelevant to scoring and can dwarf the current geometry.
     const snapshot = state.sent?.owner === want.owner && state.sent.contextKey === want.contextKey && state.sent.namedProgress === want.namedProgress && state.sent.version === want.version ? undefined : analysisSnapshot(want.owner)
     const request: PreviewRequest = { id: state.seq, snapshot, doc: want.doc, selfId: want.selfId, trial: want.trial,
-      namedFound: Object.keys(game.state.named).filter(id => game.state.named[id] > 0) }
+      namedFound: game.namedDiscoveryIds() }
     const saved = want.selfId && game.state.designs[want.selfId]
     const seed = !want.trial && (cachedGeometry ?? (saved && samePreviewGeometry(saved.doc, want.doc)
       ? game.peekGeometryAnalysis(saved.id) : undefined))

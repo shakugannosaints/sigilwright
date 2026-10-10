@@ -63,13 +63,15 @@ describe('R7 curios', () => {
 describe('R7 curio rewards', () => {
   const trio = () => R.named.get('named.c.trio')!.sample!()
   const fresh = () => { const g = new Game(newState()); g.state.flags.altar = 1; g.invalidate('stats'); return g }
-  it('pays once on discovery and keeps the floor through a reforge', () => {
+  it('pays once on collection and keeps the floor through a reforge', () => {
     const g = fresh()
     g.notice(g.analyzeDoc(trio()))
+    g.collectNamed('named.c.trio')
     expect(g.state.named['named.c.trio']).toBeTruthy()
     expect(g.state.upgrades['u.aff.fire']).toBe(2)
     g.state.upgrades['u.aff.fire'] = 5
     g.notice(g.analyzeDoc(trio()))
+    g.collectNamed('named.c.trio')
     expect(g.state.upgrades['u.aff.fire']).toBe(5)
     g.state.run.manaTotal = new Decimal(1e12)
     g.invalidate('stats')
@@ -146,6 +148,8 @@ describe('ley curios in the economy', () => {
     g.setLey({ pos, lines: [{ id: 'a', a: A, b: B }, { id: 'b', a: B, b: C }, { id: 'c', a: A, b: C }] })
     const reward = vi.spyOn(g, 'grantCurio')
     expect(g.ley().named).toContain('c.ltrio')
+    expect(g.namedDiscovered('c.ltrio', true)).toBe(true)
+    expect(g.collectNamed('c.ltrio', true)).toBe(false)
     expect(g.state.flags['ley.c.ltrio']).toBeUndefined()
     expect(reward).not.toHaveBeenCalled()
     g.state.ward = 5; g.invalidate()
@@ -156,11 +160,16 @@ describe('ley curios in the economy', () => {
     const a = g.ley()
     expect(a).toBeDefined()
     expect(a.named).toContain('c.ltrio')
+    expect(g.canCollectNamed('c.ltrio', true)).toBe(true)
+    expect(g.collectNamed('c.ltrio', true)).toBe(true)
     expect(g.state.flags['ley.c.ltrio']).toBe(1)
+    expect(reward).toHaveBeenCalledTimes(1)
     expect(() => g.flow).not.toThrow()
     const after = g.state.res.mana
     g.invalidate('flow')
     g.ley()
+    expect(g.collectNamed('c.ltrio', true)).toBe(false)
+    expect(reward).toHaveBeenCalledTimes(1)
     expect(g.state.res.mana.eq(after)).toBe(true)
     expect(after.gte(before)).toBe(true)
     reward.mockRestore()

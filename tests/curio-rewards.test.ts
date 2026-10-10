@@ -27,7 +27,7 @@ describe('available instant rewards and dormant permanent rights', () => {
     const g = new Game(newState()), n = R.named.must(`named.c.${key}`), event = vi.fn()
     g.state.research.push(...tools); g.invalidate()
     g.bus.on('named:found', event)
-    for (let pass = 0; pass < 3; pass++) g.notice(g.analyzeDoc(n.sample!()))
+    for (let pass = 0; pass < 3; pass++) noticeAndCollect(g, g.analyzeDoc(n.sample!()))
     const floor = n.minor!.reward.floor!
     expect(g.state.named[n.id]).toBeGreaterThan(0)
     expect(g.state.upgrades[up] ?? 0).toBe(0)
@@ -43,7 +43,7 @@ describe('available instant rewards and dormant permanent rights', () => {
     loaded.invalidate(); loaded.applyCurioFloors()
     expect(loaded.state.upgrades[up]).toBe(floor.lv)
     loaded.state.upgrades[up] = 5
-    loaded.notice(loaded.analyzeDoc(n.sample!())); loaded.applyCurioFloors()
+    noticeAndCollect(loaded, loaded.analyzeDoc(n.sample!())); loaded.applyCurioFloors()
     expect(loaded.state.upgrades[up]).toBe(5)
     expect(reward).not.toHaveBeenCalled()
     loaded.state.run.manaTotal = new Decimal('1e20'); loaded.invalidate()
@@ -74,7 +74,7 @@ describe('available instant rewards and dormant permanent rights', () => {
 
   it('preserves starting mana without paying it into the current wallet', () => {
     const g = new Game(newState()), n = R.named.must('named.c.moon'), before = g.state.res.mana
-    g.notice(g.analyzeDoc(n.sample!()))
+    noticeAndCollect(g, g.analyzeDoc(n.sample!()))
     expect(g.state.named[n.id]).toBeGreaterThan(0)
     expect(g.state.res.mana.eq(before)).toBe(true)
     const loaded = new Game(deserialize(serialize(g.state)))
@@ -98,14 +98,14 @@ describe('available instant rewards and dormant permanent rights', () => {
     const g = new Game(newState()), n = R.named.must('named.c.eight'), event = vi.fn()
     g.state.research.push('r.square'); g.invalidate()
     g.bus.on('named:found', event)
-    g.notice(g.analyzeDoc(n.sample!()))
+    noticeAndCollect(g, g.analyzeDoc(n.sample!()))
     const receipt = event.mock.calls.find(([e]) => e.id === n.id)![0].reward
     expect(receipt.burst).toEqual({ res: 'mana', amount: '0', skipped: 'zero' })
     expect(curioGrantText(receipt)).toContain('当前没有魔力产出')
     const loaded = new Game(deserialize(serialize(g.state))), reward = vi.spyOn(loaded, 'grantCurio')
     addManaProduction(loaded)
     const mana = loaded.state.res.mana
-    loaded.notice(loaded.analyzeDoc(n.sample!()))
+    noticeAndCollect(loaded, loaded.analyzeDoc(n.sample!()))
     expect(reward).not.toHaveBeenCalled()
     expect(loaded.state.res.mana.eq(mana)).toBe(true)
   })
@@ -190,9 +190,15 @@ describe('available instant rewards and dormant permanent rights', () => {
       expect(text).not.toMatch(/\{\w+\}/)
       if ('burst' in reward || 'cut' in reward) {
         expect(text).toContain('否则跳过')
-        expect(text).toContain('即时奖励仅在首次发现时结算')
+        expect(text).toContain('即时奖励仅在首次收录时结算')
       }
       expect(curioGrantText(new Game(newState()).grantCurio(reward))).not.toMatch(/\{\w+\}/)
     }
   })
 })
+
+/** Preserve these reward/admission fixtures with an explicit player collection step. */
+function noticeAndCollect(g: Game, analysis: ReturnType<Game['analyzeDoc']>): void {
+  g.notice(analysis)
+  for (const entry of R.named.all()) if (g.canCollectNamed(entry.id)) g.collectNamed(entry.id)
+}

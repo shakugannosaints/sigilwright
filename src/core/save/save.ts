@@ -347,6 +347,18 @@ export function deserialize(text: string): GameState {
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
   s.researchDiscoveries = [...new Set((Array.isArray(s.researchDiscoveries) ? s.researchDiscoveries : [])
     .filter(id => typeof id === 'string' && discoverableResearch(id)))]
+  const validDiscoveryTime = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0
+  const cleanDiscoveries = (raw: unknown, known: (id: string) => boolean): Record<string, number> =>
+    Object.fromEntries(Object.entries(raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {})
+      .filter(([id, time]) => known(id) && validDiscoveryTime(time)))
+  s.namedDiscoveries = cleanDiscoveries(s.namedDiscoveries, id => R.named.has(id))
+  s.leyDiscoveries = cleanDiscoveries(s.leyDiscoveries, id => R.leyNamed.has(id))
+  const legacyDiscoveryTime = validDiscoveryTime(s.lastSeen) ? s.lastSeen : validDiscoveryTime(s.created) ? s.created : 1
+  // Formal collections from older saves remain discovered without reissuing their rewards.
+  for (const entry of R.named.all()) if (s.named[entry.id] && !s.namedDiscoveries[entry.id])
+    s.namedDiscoveries[entry.id] = validDiscoveryTime(s.named[entry.id]) ? s.named[entry.id] : legacyDiscoveryTime
+  for (const entry of R.leyNamed.all()) if (s.flags[`ley.${entry.id}`] && !s.leyDiscoveries[entry.id])
+    s.leyDiscoveries[entry.id] = legacyDiscoveryTime
   // Old saves can recover currently owned entries; history outlives the current research levels.
   s.researchHistory = [...new Set([
     ...(Array.isArray(s.researchHistory) ? s.researchHistory.filter(id => typeof id === 'string') : []),
