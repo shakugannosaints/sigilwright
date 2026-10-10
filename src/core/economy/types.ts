@@ -93,6 +93,8 @@ export interface GameState {
   research: string[]
   /** Entries researched at least once, retained through every reset. */
   researchHistory: string[]
+  /** One-off research unlocks discovered through geometric evidence, retained through resets. */
+  researchDiscoveries: string[]
   /** Levels of multi-level research (deepening); one-shot research lives in `research` only. */
   researchLv: Record<string, number>
   /** Learned drafting techniques (hand-made constructions that grant tools). */

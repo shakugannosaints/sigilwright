@@ -3473,5 +3473,19 @@
  "res.ink.thunder": "Thunder ink",
  "res.ink.thunder.desc": "Durable pigment for drawings. Layering mixes colors; cleaning consumes raw ink.",
  "res.ink.dust": "Sand ink",
- "res.ink.dust.desc": "Durable pigment for drawings. Layering mixes colors; cleaning consumes raw ink."
+ "res.ink.dust.desc": "Durable pigment for drawings. Layering mixes colors; cleaning consumes raw ink.",
+ "codex.discovery.badge": "Discovered · First research −50%",
+ "codex.discovery.help": "Exploration revealed this research and halved its first research cost. The costs below include the discount; stage and prerequisite requirements still apply.",
+ "codex.discovery.via": "Discovered law: {name}",
+ "codex.discovery.locked": "Research is still locked. Meet the following requirements:",
+ "codex.discovery.stage": "Required stage: {name}",
+ "codex.discovery.progress": "Complete the required progression milestone to unlock this research.",
+ "codex.discovery.requires": "Prerequisite research: {name}, level {level}",
+ "codex.discovery.rule": "Discovered",
+ "codex.discovery.research": "Research: {name} · First cost −50%",
+ "toast.research.discovered": "Law discovered: {rule}",
+ "toast.research.discovered.body": "Revealed {research}. Its first research cost is halved; stage and prerequisite requirements still apply.",
+ "research.discovery.title": "Drawing discoveries",
+ "research.discovery.status": "Discovered · Not unlocked",
+ "research.discovery.preview": "First research costs 50% less; its stage and prerequisites still apply."
 }

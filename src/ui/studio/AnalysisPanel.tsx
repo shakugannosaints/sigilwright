@@ -3,6 +3,7 @@ import Decimal from 'break_eternity.js'
 import { MobileSheet, openSheet } from '../kit/MobileSheet'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
+import { discoveryResearchForRule } from '../../core/economy/research-discovery'
 import { designDelta, pctDelta, productionDelta } from './delta'
 import { statName } from '../kit/ruleText'
 import { ELEMENTS, type AnalyzeContext, type AnalysisLine, type SigilAnalysis } from '../../core/sigil/types'
@@ -299,6 +300,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const reasons = [...new Set(inactive.map(s => s.reason).filter(Boolean))] as string[]
   const empty = a.shapesTotal === 0
   const named = a.named.filter(n => game.state.named[n.id] || game.namedReady(n.id))
+  const observations = (a.observations ?? []).filter(hit => game.state.rules[hit.rule] !== 'mastered' && !a.lines.some(line => line.rule === hit.rule))
   const lockedNamed = a.named.some(n => !game.state.named[n.id] && !game.namedReady(n.id) && !R.named.get(n.id)?.hidden)
 
   const peek = (
@@ -456,6 +458,26 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             {lockedNamed && <Tip content={t('studio.named.locked.help')}><div className="an-line pending named"><span className="an-ico"><Icon name="stars" size={15} /></span><span className="an-name">{t('studio.named.locked')}</span></div></Tip>}
           </div>
         )}
+        {!!observations.length && <div className="an-group">
+          <div className="eyebrow an-eyebrow">{t('research.discovery.title')}</div>
+          {observations.map(hit => {
+            const rule = R.rules.must(hit.rule)
+            const research = discoveryResearchForRule(hit.rule).find(r => !game.hasResearched(r.id))
+            if (!research) return null
+            return <Tip key={hit.rule} content={t('research.discovery.preview')}>
+              <button className="an-line pending" data-observed-rule={hit.rule}
+                onPointerEnter={() => useStudio.getState().set({ focusShapes: pending ? undefined : hit.highlight })}
+                onPointerLeave={() => useStudio.getState().set({ focusShapes: undefined })}
+                onFocus={() => useStudio.getState().set({ focusShapes: pending ? undefined : hit.highlight })}
+                onBlur={() => useStudio.getState().set({ focusShapes: undefined })}
+                onClick={() => useUI.getState().focusCodex(research.id)}>
+                <span className="an-ico"><Icon name={rule.icon} size={15} /></span>
+                <span className="an-name">{t(rule.nameKey)}</span><span className="spacer" />
+                <span className="dim">{t('research.discovery.status')}</span>
+              </button>
+            </Tip>
+          })}
+        </div>}
         <Resonance />
         {empty && <div className="an-empty serif">{t('flavor.studio.empty')}</div>}
       </div>

@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { discoveryResearchForRule } from '../economy/research-discovery'
 import { measurePerformance } from '../performance'
 import { buildFeatures } from './features'
 import { canonicalSubDoc } from './sub-contract'
@@ -266,10 +267,25 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
 
   const named = recognizeNamed(f, opts.namedFilter)
 
+  // Research observations use this layer's real, already settled geometry.
+  // Future rules supply evidence only: their cores and effects never enter the
+  // feature graph used by subsequent observations or by production settlement.
+  const observations: NonNullable<SigilAnalysis['observations']> = []
+  for (const rule of sortedRules()) {
+    const research = discoveryResearchForRule(rule.id)
+    if (!research.length || (ctx.researchPending
+      ? !research.some(r => ctx.researchPending!(r.id))
+      : ctx.ruleState(rule.id) === 'mastered')) continue
+    const recognized = rule.recognize?.(f, ctx)
+    const hits = recognized?.length ? recognized : rule.evaluate(f, ctx)
+    if (!hits.length) continue
+    observations.push({ rule: rule.id, highlight: boundaryHighlights(f, [...new Set(hits.flatMap(h => h.highlight))]) })
+  }
+
   return {
     kind, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,
     factors: { global: gMul, amp: S, ampK: ctx.tune('amp.k', 0.3), ampBaseT: ctx.tune('amp.T', 2), throughput: tMul },
-    cores, lines, unknown, pending, named, ins,
+    cores, lines, unknown, pending, named, ins, observations,
     shapesActive: f.active.length, shapesTotal: f.shapes.filter(s => s.reason !== 'guide').length, features: f,
   }
 }

@@ -19,6 +19,7 @@ import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/
 import Dec from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
 import { curveCost, sumCosts, affordableCount } from './cost'
+import { discoverableResearch, discoveryResearchForRule, researchDiscoveryRuleIds } from './research-discovery'
 import { actGoal, goalComplete, goalStatus, type ProgressGoal } from './goals'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '../graph/types'
@@ -46,6 +47,7 @@ export interface GameEvents extends Record<string, unknown> {
   'technique:learned': { id: string }
   'named:found': { id: string; reward?: CurioGrantResult }
   'research:done': { id: string; level: number }
+  'research:discovered': { research: string; rule: string }
   'upgrade:bought': { id: string; level: number }
   'star:lit': { id: string }
   reforge: { gain: Decimal }
@@ -246,6 +248,8 @@ export class Game {
       const st = this.stats
       const mods = st.modifiers()
       const rules = { ...this.state.rules }
+      const paidResearch = [...new Set([...this.state.research, ...this.state.researchHistory])].filter(id => discoverableResearch(id)).sort()
+      const paid = new Set(paidResearch)
       // Rule tuning: value = (base + Σadd) × Πmul, keyed by `tune.<key>`.
       const tunes = new Map<string, number>()
       const tuneAdds = new Map<string, number>()
@@ -263,6 +267,7 @@ export class Game {
         wardTier: Math.max(this.state.ward, this.state.inkWorld?.usage.ward ?? 1),
         ink: inkContext(this),
         ruleState: id => rules[id] ?? 'unknown',
+        researchPending: id => !paid.has(id),
         sub: this.subResolver(1, []),
         subIdentity: did => this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - 1)?.identity ?? `missing:${did}`,
         subSymmetry: did => this.geometryEngine().evaluate(`d${did}`, undefined, this.economicSubDepth() - 1)?.analysis.features.geometry?.order ?? 1,
@@ -273,7 +278,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Persisted previews from before straight-corner / harmonic-boundary fixes must be recomputed.
-      this._ctxKey = JSON.stringify([4, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([5, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -553,12 +558,27 @@ export class Game {
     return this.researchCostAt(id, this.researchLevel(id))
   }
 
+  /** A drawing is remembered independently of activation and paid research. */
+  researchDiscovered(id: string): boolean {
+    return !!discoverableResearch(id) && (this.state.researchDiscoveries ?? []).includes(id)
+  }
+
+  researchDiscount(id: string): number {
+    return this.researchDiscovered(id) && !this.hasResearched(id) ? .5 : 1
+  }
+
+  researchDiscoveryRules(id: string): string[] {
+    return this.researchDiscovered(id) ? researchDiscoveryRuleIds(id).filter(rule => (this.state.rules[rule] ?? 'unknown') !== 'unknown') : []
+  }
+
   private researchCostAt(id: string, level: number): Record<string, Decimal> {
     const r = R.research.must(id)
     const f = Decimal.pow(r.growth ?? 1, level)
     const out: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(r.cost)) out[k] = r.costCurves?.[k]
       ? curveCost(r.costCurves[k], level) : f.mul(v).floor()
+    if (level === 0 && this.researchDiscount(id) < 1)
+      for (const key of Object.keys(out)) out[key] = out[key].mul(.5)
     return out
   }
 
@@ -2440,10 +2460,27 @@ export class Game {
    */
   notice(a: SigilAnalysis): void {
     let changed = false
-    const found = { rules: [] as string[], techniques: [] as string[], named: [] as string[] }
+    const found = { rules: [] as string[], techniques: [] as string[], named: [] as string[], research: [] as string[] }
+    for (const observation of a.observations ?? []) {
+      const rule = R.rules.get(observation.rule)
+      if (!rule) continue
+      for (const research of discoveryResearchForRule(rule.id)) {
+        if (this.hasResearched(research.id)) continue
+        if ((this.state.rules[rule.id] ?? 'unknown') === 'unknown') {
+          this.state.rules[rule.id] = 'aware'
+          changed = true
+        }
+        if (this.researchDiscovered(research.id)) continue
+        this.state.researchDiscoveries ??= []
+        this.state.researchDiscoveries.push(research.id)
+        found.research.push(research.id)
+        this.bus.emit('research:discovered', { research: research.id, rule: rule.id })
+        changed = true
+      }
+    }
     for (const id of a.unknown) {
       const rule = R.rules.get(id)
-      if (!rule || rule.discovery !== 'explore' || this.state.rules[id] === 'mastered') continue
+      if (!rule || (rule.tier ?? 1) > this.state.ward || rule.discovery !== 'explore' || this.state.rules[id] === 'mastered') continue
       this.state.rules[id] = 'mastered'
       found.rules.push(id)
       this.bus.emit('rule:mastered', { rule: id, via: 'explore' })

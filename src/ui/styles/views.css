@@ -36,6 +36,13 @@
 .cx-node.done { border-color: var(--gold-a2); background: linear-gradient(180deg, rgba(232, 196, 122, 0.08), rgba(232, 196, 122, 0.02)), #10142a; }
 .cx-node.done .cx-node-head { color: var(--gold); }
 .cx-node.locked .cx-node-head, .cx-node.locked .cx-cost { opacity: 0.5; }
+.cx-node.discovered { border-style: dashed; border-color: var(--ley-a3); background: #101a2b; }
+.cx-node.discovered .cx-node-head { opacity: 1; color: var(--ley); }
+.cx-discovery-badge { color: var(--ley); font-size: .625rem; line-height: 1.4; overflow-wrap: anywhere; }
+.cx-discovery-info { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px dashed var(--ley-a3); border-radius: var(--r-3); }
+.cx-discovery-info .cx-discovery-badge { font-size: .75rem; }
+.cx-discovery-info p { margin: 0; font-size: .75rem; color: var(--text-2); line-height: 1.6; }
+.cx-discovery-lock { display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
 .cx-node.veiled { border-style: dashed; color: var(--text-3); background: #0e1226; }
 .cx-node.related { border-color: var(--ley); }
 .cx-node.picked { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-a3); }

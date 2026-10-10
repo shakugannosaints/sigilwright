@@ -118,7 +118,7 @@ export function fusionOf(a: ElementId, b: ElementId): FusedElementId | undefined
   return undefined
 }
 
-/** 'aware' survives only for loading older saves; discovery now masters a rule directly. */
+/** 'aware' records recognized geometry whose effects are not yet active. */
 export type RuleState = 'unknown' | 'aware' | 'mastered'
 export type RulePhase = 'core' | 'structure' | 'global' | 'load' | 'derive' | 'inscription'
 
@@ -236,6 +236,8 @@ export interface AnalyzeContext {
   /** Ward tier (chapter). Rules above the tier stay dormant. Defaults to 1. */
   wardTier?: number
   ruleState(id: string): RuleState
+  /** Whether the first formal purchase is still available for a drawing reward. */
+  researchPending?(id: string): boolean
   /** Resolves an embedded design (sub-sigil) at the next depth; null when unavailable. */
   sub?(did: number): SubInfo | null
   /** Content identity for equivalent saved references. */
@@ -324,6 +326,8 @@ export interface SigilAnalysis {
   unknown: string[]
   /** Rules satisfied while aware but not yet mastered. */
   pending: string[]
+  /** Geometry satisfying an unmastered one-time research rule, without effects or discovery grants. */
+  observations?: { rule: string; highlight: string[] }[]
   named: { id: string; highlight: string[] }[]
   /** Ring inscription result (present when the design carries an inscription and it is unlocked). */
   ins?: InscriptionResult

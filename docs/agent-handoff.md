@@ -1,5 +1,7 @@
 # 技术交接
 
+- 手绘探索奖励与正式研究分开：`SigilAnalysis.observations` 只使用当前有效几何和已生效阵核，不让未来阵律参与结算。`research-discovery.ts` 将证据关联到实际解锁该阵律的一次性研究；`Game.notice` 记录 `researchDiscoveries`、将未掌握阵律标为 `aware` 并发发现通知。首次正式研究的全部费用统一乘 0.5，不叠加、不下取整成免费；阶段、里程碑、前置研究与工具权限仍由原判据决定。已购买记录（含 `researchHistory`）排除重复优惠，深化与多级研究不适用。删除阵图、普通重置和 ℵ₀ 重入保留发现，旧档缺字段时为空；旧档已掌握阵律但尚未购买研究，可重新打开构图领取发现。已付费研究集合进入几何缓存键，避免旧观察在购买后残留。工坊、阵律典与通知使用同一发现状态；图谱拾遗的原生工具资格保持独立。回归见 `tests/research-discovery*.test.*`。
+
 - 当前玩家术语、符号与中英文格式遵循 [术语规范](terminology.md)。阵图库、作品图录、阵位图与阵位分别对应保存集合、作品收录、位置界面和运行名额；界环晋阶与升阶重置须区分。名词浮窗明确指定 `nameKey`、`bodyKey`，禁止按中文原文反查名称键；阶段工程仍经 `localizeText` 匹配字典，改原文时须同步字典。动态名称列表使用 `listSeparator()`，复合分句使用 `clauseSeparator()`；品质数值共用 `fmtQuality()`，负载／承载共用 `fmtLoad()`，占比共用 `fmtPct()`。术语审校回归见 `tests/terminology.test.ts`、`tests/localization.test.ts`、`tests/glossary.test.tsx`。
 
 - `whosyourdaddy` 在真实完成毕业图录后调用 `content/testing/productionPresets.ts`，赠送「毕业生产阵」的五种元素生成阵和同心增幅阵，有限引用依赖放入「毕业基础子阵」。十层有限嵌套用六个分离腔室、每处三种谐比半径及同调，经济负载必须读 `inspectEconomicDoc` 的逐层结算，不能读品质负载。资源供给方案通过一个隔离 Game 复用缓存、实测分配生成／增幅阵位及融合配比；已有玩家方案优先，仅补齐缺失方案或修复失效的赠送方案。只有仅含凝华器且无连线的初始蓝图自动部署全资源配置；已有布局与阵位图保留。重复输入复用标记 ID，不堆积图库或文件夹；删除赠送阵图后可重建。`blacksheepwall` 仍只开研究，两种作弊码仅授予当前正常内容。回归见 `tests/graduation-production.test.ts`、`tests/cheats.test.ts`。

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research discovery regression</title></head>
+<body><div id="root"></div><script>
+// Entire fixture is disposable: no browser disk storage or real player saves.
+for (const name of ['localStorage', 'sessionStorage']) {
+ const values = new Map(); Object.defineProperty(window, name, {value: {
+  getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)),
+  removeItem: key => values.delete(key), clear: () => values.clear(), key: i => [...values.keys()][i] ?? null,
+  get length() { return values.size; }
+ }});
+}
+Object.defineProperty(window, 'indexedDB', {value: undefined});
+Object.defineProperty(window, 'Worker', {value: undefined});
+</script><script type="module" src="./research-discovery.tsx"></script></body></html>

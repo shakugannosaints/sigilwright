@@ -38,6 +38,12 @@ export function useGameToasts(): void {
           batch.push(rule)
           if (!flushT) flushT = window.setTimeout(flush, 60)
         }),
+        game.bus.on('research:discovered', ({ research, rule }) => {
+          ui().toast({ tone: 'ley', titleKey: 'toast.research.discovered', bodyKey: 'toast.research.discovered.body',
+            params: { rule: R.rules.get(rule)?.nameKey ?? rule, research: R.research.get(research)?.nameKey ?? research }, ttl: 8000,
+            action: { labelKey: 'toast.view', run: () => ui().focusCodex(research) } })
+          sfx('discover')
+        }),
         game.bus.on('technique:learned', ({ id }) => {
           const d = R.techniques.get(id)
           ui().toast({ tone: 'ley', titleKey: 'toast.technique', bodyKey: d?.descKey, params: { name: d?.nameKey ?? id }, ttl: 7000 })

@@ -3473,5 +3473,19 @@
  "res.ink.thunder": "霆墨",
  "res.ink.thunder.desc": "用于法阵染色的持久颜料。叠加会混色，清洗需要原墨。",
  "res.ink.dust": "砂墨",
- "res.ink.dust.desc": "用于法阵染色的持久颜料。叠加会混色，清洗需要原墨。"
+ "res.ink.dust.desc": "用于法阵染色的持久颜料。叠加会混色，清洗需要原墨。",
+ "codex.discovery.badge": "已发现 · 首次研究 −50%",
+ "codex.discovery.help": "探索已揭示这项研究，首次研究费用减半。下表已计入折扣；仍须满足阶段与前置条件。",
+ "codex.discovery.via": "发现阵律：{name}",
+ "codex.discovery.locked": "研究解锁条件：",
+ "codex.discovery.stage": "阶段要求：{name}",
+ "codex.discovery.progress": "完成相应进程里程碑后开放。",
+ "codex.discovery.requires": "前置研究：{name} {level}级",
+ "codex.discovery.rule": "已发现",
+ "codex.discovery.research": "研究：{name} · 首次费用 −50%",
+ "toast.research.discovered": "发现阵律：{rule}",
+ "toast.research.discovered.body": "已揭示研究「{research}」，首次研究费用减半；阶段与前置要求仍然有效。",
+ "research.discovery.title": "探索发现",
+ "research.discovery.status": "已发现 · 尚未解锁",
+ "research.discovery.preview": "首次研究费用减半，原有阶段与前置条件仍须满足。"
 }

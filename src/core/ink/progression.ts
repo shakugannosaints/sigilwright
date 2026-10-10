@@ -58,6 +58,7 @@ export function enterN0(g: Game, id: string): void {
   fresh.designs = old.designs; fresh.designOrder = old.designOrder; fresh.designFolders = old.designFolders
   fresh.album = old.album; fresh.named = old.named; fresh.techniques = old.techniques; fresh.rules = { ...old.rules }; fresh.trials = old.trials
   fresh.researchHistory = [...new Set([...old.researchHistory, ...old.research])]
+  fresh.researchDiscoveries = [...(old.researchDiscoveries ?? [])]
   fresh.created = old.created; fresh.nextId = old.nextId; fresh.seen = old.seen.filter(k => !k.startsWith('r:')); fresh.guide = old.guide
   fresh.speedrun = old.speedrun
   const native = ['prim', 'construct', 'tool'] as const

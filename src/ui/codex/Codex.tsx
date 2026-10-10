@@ -68,8 +68,9 @@ function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
 }
 
 const levelsOf = (r: ResearchDef) => r.levels ?? 1
-const successorsOf = (id?: string) => id ? R.research.all().filter(r => !r.retired && !r.disabled && r.requires.includes(id) && (!r.visibleAfter || game.researchVisible(r.id))) : []
+const successorsOf = (id?: string) => id ? R.research.all().filter(r => !r.retired && !r.disabled && r.requires.includes(id) && (!r.visibleAfter || game.researchVisible(r.id) || game.researchDiscovered(r.id))) : []
 /** Research entry that deepens a rule, if any. */
+const unlockResearchOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch !== 'deepen' && ((r.unlocks.rules ?? []).includes(rule) || R.rules.get(rule)?.research === r.id))
 const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch === 'deepen' && r.gateRule === rule)
 
 function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, onFocus }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean; focused?: string; related: ReadonlySet<string>; onFocus: (id?: string) => void }) {
@@ -77,7 +78,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
   const markerId = useId()
   const fontScale = useUI(s => s.settings.fontScale)
   const CW = 188 * fontScale, CH = 86 * fontScale
-  const all = R.research.all().filter(r => r.branch === branch && !r.disabled && !r.retired && (!r.visibleAfter || game.researchVisible(r.id)))
+  const all = R.research.all().filter(r => r.branch === branch && !r.disabled && !r.retired && (!r.visibleAfter || game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(all.map(r => [r.id, r.col, r.row, r.requires]))
   const { width, height, positions, links } = useMemo(() => researchLayout(all, { w: CW, h: CH, scale: fontScale }), [branch, layoutKey, fontScale])
@@ -108,10 +109,13 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
           const max = levelsOf(r)
           const maxed = L >= max
           const visible = game.researchVisible(r.id)
+          const discovered = game.researchDiscovered(r.id)
+          const discounted = game.researchDiscount(r.id) < 1
+          const known = visible || discovered
           const ready = game.researchReady(r.id)
-          const cost = visible && !maxed ? game.researchCost(r.id) : {}
+          const cost = known && !maxed ? game.researchCost(r.id) : {}
           const afford = ready && game.canAfford(cost)
-          const cls = maxed ? 'done' : !visible ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'
+          const cls = maxed ? 'done' : !known ? 'veiled' : ready ? (afford ? 'ready afford' : 'ready') : discovered ? 'discovered locked' : 'locked'
           const connected = related.has(r.id)
           const muted = onlyReady && r.id !== focused && r.id !== picked && !connected && !(visible && ready && !maxed)
           const pinned = game.state.pin === r.id
@@ -121,7 +125,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
               onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}
               onContextMenu={e => {
                 e.preventDefault()
-                if (!visible) return
+                if (!known) return
                 onPick(r.id)
                 const max = r.levels ?? 1
                 if (maxed) return
@@ -130,7 +134,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
                   { label: t(pinned ? 'codex.unpin' : 'codex.pin'), icon: 'goal', onSelect: () => togglePin(game, r.id) },
                 ], t(r.nameKey))
               }}>
-              {visible ? (
+              {known ? (
                 <>
                   <div className="cx-node-head">
                     <Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>
@@ -139,7 +143,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
                     {pinned && <Icon name="goal" size={12} className="cx-pin-mark" />}
                     {L === 0 && fresh.has(`r:${r.id}`) && <i className="new-dot" />}
                   </div>
-                  {!maxed && <Cost cost={cost} />}
+                  {!maxed && (discounted ? <span className="cx-discovery-badge">{t('codex.discovery.badge')}</span> : <Cost cost={cost} />)}
                   {maxed && <span className="cx-done-label">{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span>}
                 </>
               ) : (
@@ -179,12 +183,15 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
   const nf = useUI(s => s.settings.numberFormat)
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.research')}</div>
   const r = R.research.must(id)
-  if (!game.researchVisible(id)) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim"><GlossaryText>{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</GlossaryText></p></div>
+  const discovered = game.researchDiscovered(id)
+  if (!game.researchVisible(id) && !discovered) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim"><GlossaryText>{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</GlossaryText></p></div>
   const L = game.researchLevel(id)
   const max = levelsOf(r)
   const maxed = L >= max
   const ready = game.researchReady(id)
   const cost = game.researchCost(id)
+  const discounted = game.researchDiscount(id) < 1
+  const discoveryRules = game.researchDiscoveryRules(id)
   const afford = ready && game.canAfford(cost)
   const unlocks = unlockChips(r)
   const bulk = (L > 0 || game.state.life.reforges > 0) && max > 1 && ready ? game.researchBulk(id) : undefined
@@ -200,6 +207,21 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
         <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
         <div className="cx-d-title serif">{t(r.nameKey)}</div>
         <p className="cx-d-desc"><GlossaryText>{t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined)}</GlossaryText></p>
+        {discounted && <div className="cx-discovery-info" data-research-discovery={id}>
+          <span className="cx-discovery-badge">{t('codex.discovery.badge')}</span>
+          <p>{t('codex.discovery.help')}</p>
+          {discoveryRules.map(ruleId => {
+            const found = R.rules.get(ruleId)
+            return found ? <button key={ruleId} className="cx-research-ref" onClick={() => onRule(ruleId)}>{t('codex.discovery.via', { name: found.nameKey })}</button> : null
+          })}
+        </div>}
+        {!maxed && !ready && <div className="cx-req cx-discovery-lock" data-research-lock={id}>
+          <div>{t('codex.discovery.locked')}</div>
+          {(r.tier ?? 1) > game.state.ward && <div>{t('codex.discovery.stage', { name: `ward.${r.tier}` })}</div>}
+          {r.visibleAfter && !game.state.flags[r.visibleAfter] && <div>{t('codex.discovery.progress')}</div>}
+          {r.requires.filter(q => !game.hasResearch(q) || game.researchLevel(q) < (r.requiresLevels?.[q] ?? 1)).map(q => <div key={q}>{t('codex.discovery.requires', { name: game.researchVisible(q) || game.researchDiscovered(q) ? R.research.must(q).nameKey : 'codex.veiled', level: r.requiresLevels?.[q] ?? 1 })}</div>)}
+          {r.gateRule && (game.state.rules[r.gateRule] ?? 'unknown') === 'unknown' && <div>{t('codex.veiled.rule.help')}</div>}
+        </div>}
         {rule && (
           <button className="cx-rule-ref" onClick={() => onRule(rule.id)}>
             <Icon name={rule.icon} size={14} /><span className="serif">{t(rule.nameKey)}</span><span className="dim">{ruleDesc(rule)}</span>
@@ -224,7 +246,7 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
         {relations.map(({ key, entries }) => <div key={key} className="cx-req cx-relations dim">
           <span>{t(key, { list: '' })}</span>
           {entries.length ? entries.map(q => {
-            const name = game.researchVisible(q.id) ? t(q.nameKey) : t(q.gateRule ? 'codex.veiled.rule' : 'codex.veiled')
+            const name = (game.researchVisible(q.id) || game.researchDiscovered(q.id)) ? t(q.nameKey) : t(q.gateRule ? 'codex.veiled.rule' : 'codex.veiled')
             const level = key === 'codex.requires' ? r.requiresLevels?.[q.id] : undefined
             return <button key={q.id} className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button>
           }) : <span>{t('codex.relation.none')}</span>}
@@ -285,12 +307,14 @@ export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => v
               const known = ruleKnown(game, r.id)
               const deep = deepeningOf(r.id)
               const L = deep ? game.researchLevel(deep.id) : 0
+              const unlockResearch = unlockResearchOf(r.id)
+              const discoveredResearch = unlockResearch && game.researchDiscount(unlockResearch.id) < 1
               return (
                 <button key={r.id} data-rule={r.id} className={`cx-rule ${st} ${picked === r.id ? 'picked' : ''}`} onClick={() => onPick(r.id)}>
                   <Icon name={known ? r.icon : 'sigil'} size={20} />
                   <span className="serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</span>
                   <span className={`cx-rule-state ${st}`}>
-                    {t(`codex.state.${st}`)}{deep && st === 'mastered' && L > 0 ? ` · ${t('codex.lv', { l: L })}` : ''}
+                    {t(discoveredResearch && st === 'aware' ? 'codex.discovery.rule' : `codex.state.${st}`)}{deep && st === 'mastered' && L > 0 ? ` · ${t('codex.lv', { l: L })}` : ''}
                     {fresh.has(`rule:${r.id}`) && <i className="new-dot" />}
                   </span>
                 </button>
@@ -310,7 +334,7 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
   const r = R.rules.must(id)
   const st = game.state.rules[r.id] ?? 'unknown'
   const known = ruleKnown(game, id)
-  const research = r.research ? R.research.get(r.research) : undefined
+  const research = unlockResearchOf(r.id)
   const deep = deepeningOf(r.id)
   return (
     <div className="cx-detail cx-detail-layout">
@@ -321,8 +345,8 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
         {known && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
       </div>
       <div className="cx-d-foot">
-        <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(`codex.state.${st}`)}</span>
-        {st !== 'mastered' && research && game.researchVisible(research.id) && <span className="dim">{t('codex.via', { name: research.nameKey })}</span>}
+        <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(st === 'aware' && research && game.researchDiscount(research.id) < 1 ? 'codex.discovery.rule' : `codex.state.${st}`)}</span>
+        {st !== 'mastered' && research && (game.researchVisible(research.id) || game.researchDiscovered(research.id)) && <button className="cx-research-ref" onClick={() => onResearch(research.id)}>{t(game.researchDiscount(research.id) < 1 ? 'codex.discovery.research' : 'codex.via', { name: research.nameKey })}</button>}
         {st === 'mastered' && deep && (
           <button className="btn sm" onClick={() => onResearch(deep.id)}>
             <Icon name="deepen" size={13} />{t('codex.toDeepen', { l: game.researchLevel(deep.id), max: levelsOf(deep) })}
@@ -469,7 +493,7 @@ const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ']
 
 /** Prefer an unfinished entry in the current chapter, while keeping the entire tree open. */
 function researchTarget(branch?: ResearchDef['branch']) {
-  const visible = R.research.all().filter(r => !r.disabled && !r.retired && (branch ? r.branch === branch : r.branch !== 'ink') && game.researchVisible(r.id))
+  const visible = R.research.all().filter(r => !r.disabled && !r.retired && (branch ? r.branch === branch : r.branch !== 'ink') && (game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   const ready = visible.filter(r => game.researchReady(r.id) && game.researchLevel(r.id) < levelsOf(r))
   return ready.find(r => (r.tier ?? 1) === game.state.ward) ?? ready[0] ?? visible.find(r => (r.tier ?? 1) === game.state.ward) ?? visible[0]
 }
@@ -477,7 +501,7 @@ function researchTarget(branch?: ResearchDef['branch']) {
 function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: ResearchDef['branch']) => void; onlyReady: boolean; setOnlyReady: (v: boolean) => void }) {
   useLocale()
   useTicker(2)
-  const visible = R.research.all().filter(r => !r.disabled && !r.retired && r.branch !== 'ink' && game.researchVisible(r.id))
+  const visible = R.research.all().filter(r => !r.disabled && !r.retired && r.branch !== 'ink' && (game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   const branches = BRANCHES.filter(b => visible.some(r => r.branch === b))
   const n = visible.filter(r => game.researchReady(r.id) && game.researchLevel(r.id) < levelsOf(r)).length
   return (
@@ -529,7 +553,8 @@ export function Codex() {
     const rule = R.rules.get(focus)
     if (rule) {
       const deep = deepeningOf(rule.id)
-      const rs = rule.research && game.researchVisible(rule.research) && !game.hasResearch(rule.research) ? rule.research
+      const unlock = unlockResearchOf(rule.id)
+      const rs = unlock && (game.researchVisible(unlock.id) || game.researchDiscovered(unlock.id)) && !game.hasResearch(unlock.id) ? unlock.id
         : deep && game.researchVisible(deep.id) ? deep.id : undefined
       if (rs) showResearch(rs)
       else showRule(focus)

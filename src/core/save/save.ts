@@ -2,6 +2,7 @@ import Decimal from 'break_eternity.js'
 import { strFromU8, strToU8, zlibSync } from 'fflate'
 import { checkSaveText, decodeSaveBytes, SAVE_TEXT_LIMIT } from './limits'
 import { R } from '../registry'
+import { discoverableResearch } from '../economy/research-discovery'
 import { SCHEMA, ECONOMY_VERSION, initialRuleStates, newState } from '../economy/state'
 import type { GameState, StudioDraft } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
@@ -344,6 +345,8 @@ export function deserialize(text: string): GameState {
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
+  s.researchDiscoveries = [...new Set((Array.isArray(s.researchDiscoveries) ? s.researchDiscoveries : [])
+    .filter(id => typeof id === 'string' && discoverableResearch(id)))]
   // Old saves can recover currently owned entries; history outlives the current research levels.
   s.researchHistory = [...new Set([
     ...(Array.isArray(s.researchHistory) ? s.researchHistory.filter(id => typeof id === 'string') : []),

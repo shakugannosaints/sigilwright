@@ -154,7 +154,8 @@ describe('catalogue progression locks with assembled geometry', () => {
     expect(g.state.named[n.id]).toBeUndefined()
     expect(g.stats.get('aether.mul')).toBe(multiplier)
     expect(g.isUnlocked('prim', 'pent')).toBe(false)
-    expect(g.state.rules['core.pent']).toBe('unknown')
+    expect(g.state.rules['core.pent']).toBe('aware')
+    expect(g.researchDiscount('r.pent')).toBe(.5)
     g.state.ward = 3; g.invalidate()
     g.notice(a)
     expect(g.state.named[n.id]).toBeUndefined()
@@ -296,11 +297,12 @@ describe('catalogue progression locks with assembled geometry', () => {
     expect(locked.reqs.find(r => r.key === 'album.req.named')!.ok).toBe(false)
     const analysis = vi.spyOn(g, 'analysisFor')
     g.state.research.push('r.itri'); g.invalidate()
-    expect(g.geometryContextKey()).toBe(key)
+    // Formal research now changes the drawing-discovery observations in the preview.
+    expect(g.geometryContextKey()).not.toBe(key)
     const accepted = albumCheck(g, id, 6, 3)!
     expect(accepted.named).toContain('named.yantra')
     expect(accepted.reqs.find(r => r.key === 'album.req.named')!.ok).toBe(true)
-    expect(analysis).not.toHaveBeenCalled()
+    expect(analysis).toHaveBeenCalled()
     expect(accepted).toEqual(referenceAlbumCheck(g, id, 6, 3))
   })
 

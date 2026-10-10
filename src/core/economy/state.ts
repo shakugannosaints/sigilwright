@@ -38,6 +38,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     upgrades: {},
     research: [],
     researchHistory: [],
+    researchDiscoveries: [],
     researchLv: {},
     techniques: [],
     rules: initialRuleStates(),

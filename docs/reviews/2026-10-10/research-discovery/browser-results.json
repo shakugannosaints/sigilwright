@@ -1,0 +1,110 @@
+[
+  {
+    "locale": "zh",
+    "before": {
+      "shapes": 0,
+      "ward": 1,
+      "discoveryEvents": 0,
+      "discovered": false,
+      "discount": 1,
+      "visible": false,
+      "ready": false,
+      "bought": false,
+      "cost": "4.999999999999999e76",
+      "aether": 0,
+      "rule": "unknown"
+    },
+    "found": {
+      "shapes": 5,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "discovered": true,
+      "discount": 0.5,
+      "visible": false,
+      "ready": false,
+      "bought": false,
+      "cost": "2.499999999999999e76",
+      "aether": 0,
+      "rule": "aware"
+    },
+    "paid": {
+      "shapes": 5,
+      "ward": 3,
+      "discoveryEvents": 1,
+      "discovered": true,
+      "discount": 1,
+      "visible": true,
+      "ready": false,
+      "bought": true,
+      "cost": "4.999999999999999e76",
+      "aether": 0,
+      "rule": "mastered"
+    },
+    "dimensions": {
+      "client": 388,
+      "scroll": 388,
+      "bottom": 696
+    },
+    "purchase": {
+      "x": 304,
+      "y": 707,
+      "width": 65,
+      "height": 44
+    },
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "before": {
+      "shapes": 0,
+      "ward": 1,
+      "discoveryEvents": 0,
+      "discovered": false,
+      "discount": 1,
+      "visible": false,
+      "ready": false,
+      "bought": false,
+      "cost": "4.999999999999999e76",
+      "aether": 0,
+      "rule": "unknown"
+    },
+    "found": {
+      "shapes": 5,
+      "ward": 1,
+      "discoveryEvents": 1,
+      "discovered": true,
+      "discount": 0.5,
+      "visible": false,
+      "ready": false,
+      "bought": false,
+      "cost": "2.499999999999999e76",
+      "aether": 0,
+      "rule": "aware"
+    },
+    "paid": {
+      "shapes": 5,
+      "ward": 3,
+      "discoveryEvents": 1,
+      "discovered": true,
+      "discount": 1,
+      "visible": true,
+      "ready": false,
+      "bought": true,
+      "cost": "4.999999999999999e76",
+      "aether": 0,
+      "rule": "mastered"
+    },
+    "dimensions": {
+      "client": 388,
+      "scroll": 388,
+      "bottom": 696
+    },
+    "purchase": {
+      "x": 260.46875,
+      "y": 707,
+      "width": 108.53125,
+      "height": 44
+    },
+    "errors": []
+  }
+]
