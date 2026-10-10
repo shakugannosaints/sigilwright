@@ -2361,7 +2361,7 @@
  "rs.sub.follow4.desc": "完成前六项毕业作品后，研究将随流承载系数提高至 0.0018，为最终作品提供更强的串联放大。",
  "research.flag.ability.subWorks2": "完成两项毕业作品后开放。",
  "research.flag.album.5.3": "完成前六项毕业作品后开放。",
- "research.flag.ability.subSource": "应用要求：保存有有效子源，并有内切或和声贡献的生成阵。工作台提供样机。",
+ "research.flag.ability.subSource": "应用要求：保存一张嵌入生成阵的母阵。母阵须有实际产出，并至少有一处生效的“内切”或“和声”加成。可在“子阵工作台”添加样机完成此条件。",
  "research.flag.ability.subCurve": "应用要求：保存达到归一几何品质要求的真实曲线作品。",
  "research.flag.ability.subThree": "应用要求：完成一次归一，并保存含有效三层引用路径的生成阵。",
  "research.flag.ability.subLens": "应用要求：让地镜中的增幅阵实际接收流量，且地脉提升生成阵产出。",
