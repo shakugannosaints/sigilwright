@@ -44,7 +44,7 @@ export function studioPaintPlan(geoms: {s: ShapeDef; g: ShapeGeom}[], analysis: 
       extent=Math.max(extent,g.extent,f?.to??0)
       const sel=selected.has(s.id),hi=emphasis.has(s.id)
       paths.push({d,fade:f,ink:sel?colors.ley:s.guide?colors.ley:colors.gold,opacity:direct.has(s.id)?0:s.guide?A.guideOpacity:sel?1:!unscored&&!active.has(s.id)?A.inactiveOpacity:hi?1:dim?.28:A.activeOpacity,width:hi||sel?A.selectedStroke:A.studioStroke,dash:s.guide?[3,5]:unscored||active.has(s.id)?undefined:[2,4]})
-      paths.push(...coloredPaths(s))
+      paths.push(...coloredPaths(s, { opacity: direct.has(s.id) ? 0 : sel || hi ? 1 : !unscored && !active.has(s.id) ? A.inactiveOpacity : dim ? .28 : 1 }))
     }
     return {roots:[{id:'studio',ref:'studio',c:{x:0,y:0},r:1,rot:0}],definitions:[{key:'studio',depth:0,paths,extent,children:[]}],junctions:paintJunctions(analysis.features.points)}
   })

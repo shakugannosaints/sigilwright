@@ -71,8 +71,12 @@ async function render({ request: job, scene }: Job) {
   const junctions = plan.junctions ? junctionPaths(plan.junctions, job.view).map(d => new Path2D(d)) : undefined
   const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0, compiledPaths, deliveryMs: 0, yieldMs: 0, firstTileMs: 0 }
   // Canvas supersampling occurs once, directly from the original paths. The
-  // two-pixel gutter prevents neighbouring tile edges becoming visible seams.
-  const ss = 2, gutter = 2 * ss
+  // Include the whole stroke halo at every DPR and export stroke width.
+  let maxWidth = job.stroke * A.nestedStroke
+  for (const d of plan.definitions) for (const path of d.paths) if (!path.fill)
+    maxWidth = Math.max(maxWidth, path.relativeStyle ? (path.width ?? 1) * job.stroke * A.nestedStroke : path.width ?? maxWidth)
+  const padding = Math.max(3, maxWidth / 2 + 1)
+  const ss = 2, gutter = Math.ceil(padding * layout.ratio * ss)
   const canvas = new OffscreenCanvas(1, 1), out = new OffscreenCanvas(1, 1)
   const ctx = canvas.getContext('2d')!, output = out.getContext('2d')!
   ctx.strokeStyle = job.ink
@@ -109,13 +113,15 @@ async function render({ request: job, scene }: Job) {
         const n = f.uses[f.i++], d = defs.get(n.ref)
         if (!d) continue
         const t = compose(f.t, n)
-        if (!intersectsTile(t, d.extent, job.view, tile)) { stats.culled++; continue }
+        if (!intersectsTile(t, d.extent, job.view, tile, padding)) { stats.culled++; continue }
         paint(d, t, tile)
         for (const path of d.paths) {
           const ink = path.ink ?? job.ink
           ctx.strokeStyle = ink
-          ctx.globalAlpha = path.opacity ?? job.opacity * A.nestedDepthOpacity ** d.depth
-          ctx.lineWidth = (path.width ?? job.stroke * A.nestedStroke) / (job.view.ppu * (path.scalingStroke ? 1 : Math.hypot(t.a, t.b)))
+          const opacity = job.opacity * A.nestedDepthOpacity ** d.depth
+          ctx.globalAlpha = path.relativeStyle ? (path.opacity ?? 1) * opacity : path.opacity ?? opacity
+          const width = path.relativeStyle ? (path.width ?? 1) * job.stroke * A.nestedStroke : path.width ?? job.stroke * A.nestedStroke
+          ctx.lineWidth = width / (job.view.ppu * (path.scalingStroke ? 1 : Math.hypot(t.a, t.b)))
           ctx.setLineDash((path.dash ?? []).map(x => x / (job.view.ppu * Math.hypot(t.a, t.b))))
           if (path.fade) {
             const g = ctx.createRadialGradient(0, 0, path.fade.from, 0, 0, path.fade.to)

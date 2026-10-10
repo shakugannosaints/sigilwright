@@ -189,7 +189,7 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
           <g transform="scale(1,-1)" fill="none" strokeLinecap="round" strokeLinejoin="round">
             {paths.map(p => <FadedPath key={p.id} curves={p.g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
               strokeWidth={stroke * A.nestedStroke / (scalingStroke ? options.ppu : 1)} vectorEffect={scalingStroke ? undefined : 'non-scaling-stroke'} />)}
-            <InkOverlay doc={d.doc} stroke={stroke * A.nestedStroke / (scalingStroke ? options.ppu : 1)} scaling={scalingStroke} />
+            <InkOverlay doc={d.doc} stroke={stroke * A.nestedStroke / (scalingStroke ? options.ppu : 1)} opacity={opacity * A.nestedDepthOpacity ** d.depth} scaling={scalingStroke} />
             <BitmapContents layers={children.map(({ n, b }) => ({ n, bitmap: b }))} />
           </g>
         </svg>,

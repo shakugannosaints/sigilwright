@@ -9,6 +9,7 @@ import { junctionPaths } from '../src/ui/sigil/tile-plan'
 import { cloneDoc, shareDoc } from '../src/core/sigil/ops'
 import { curvesPath,STUDIO_RAY_FADE } from '../src/ui/sigil/render'
 import { ELEMENTS, type ShapeDef, type ShapeGeom } from '../src/core/sigil/types'
+import { paintInterval } from '../src/core/ink/pigment'
 
 describe('isolated ordinary studio painting',()=>{
   const input=importDesign(readFileSync(new URL('./fixtures/center-zoom-code.txt',import.meta.url),'utf8'))
@@ -50,6 +51,16 @@ describe('isolated ordinary studio painting',()=>{
     const guide=[{...geoms[0],s:{...geoms[0].s,guide:true}}]
     const p=studioPaintPlan(guide,analysis,STUDIO_RAY_FADE,colors).definitions[0].paths.at(-1)!
     expect(p.dash).toEqual([3,5]);expect(p.opacity).toBe(.4);expect(p.ink).toBe(colors.ley)
+  })
+  it('gives colored direct selections to the SVG overlay once and dims unfocused paint in the worker',()=>{
+    const base=geoms.find(x=>x.s.prim==='circle'&&analysis.features.byId.get(x.s.id)?.active)!
+    const s=paintInterval(base.s,.1,.3,{fire:2}), painted=[{s,g:base.g}]
+    const full=studioPaintPlan(painted,analysis,STUDIO_RAY_FADE,colors).definitions[0].paths.filter(p=>p.ink?.startsWith('rgb('))
+    expect(full.length).toBeGreaterThan(0)
+    const direct=studioPaintPlan(painted,analysis,STUDIO_RAY_FADE,colors,new Set(),false,new Set([s.id]),new Set([s.id]))
+    expect(direct.definitions[0].paths.some(p=>p.ink?.startsWith('rgb('))).toBe(false)
+    const dim=studioPaintPlan(painted,analysis,STUDIO_RAY_FADE,colors,new Set(),true).definitions[0].paths.filter(p=>p.ink?.startsWith('rgb('))
+    expect(dim.map(p=>p.opacity)).toEqual(full.map(p=>p.opacity!*.28))
   })
   it('keeps exact feature points and only packs marker coordinates once', () => {
     const points = [{ p: { x: .125, y: -.25 }, ids: ['a', 'b'] }, { p: { x: -.25, y: .5 }, ids: ['a', 'b', 'c'] }]

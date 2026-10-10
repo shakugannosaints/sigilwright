@@ -10,6 +10,7 @@ import { buildNestedDrawing } from '../sigil/nested'
 import { curvesPath, packNestedPaint, rayFadeRange, shapeGeom, SigilVector, STUDIO_RAY_FADE } from '../sigil/render'
 import { NestedTileClient } from '../sigil/tile-client'
 import type { PaintPath, PaintPlan } from '../sigil/tile-plan'
+import { coloredPaths } from '../sigil/inkDrawing'
 
 export const ALBUM_EXPORT_PIXELS = 2048
 const ART_VERSION = 'album-art-2'
@@ -28,6 +29,7 @@ export function albumArtwork(doc: SigilDoc, lookup: (id: string) => SigilDoc | u
     extent = Math.max(extent, g.extent, fade?.to ?? 0)
     paths.push({ d: curvesPath(g.curves), fade, ink: s.guide ? '--ley' : A.inkToken,
       opacity: s.guide ? A.thumbGuideOpacity : A.thumbActiveOpacity, width: 1, ...(s.guide ? { dash: [.04, .04] } : {}) })
+    paths.push(...coloredPaths(s))
   }
   const defs = new Map(packed.definitions.map(d => [d.key, d]))
   for (const n of packed.roots) extent = Math.max(extent, Math.hypot(n.c.x, n.c.y) + Math.abs(n.r) * (defs.get(n.ref)?.extent ?? 0))
@@ -64,7 +66,7 @@ export function renderAlbumArtwork(art: AlbumArtwork, pixels: number, colors: Ma
     // otherwise merge thousands of tiny nested details into a solid gold patch.
     const plan: PaintPlan = { ...art.plan, definitions: art.plan.definitions.map((d, i) => i ? { ...d,
       paths: d.paths.map(p => ({ ...p, scalingStroke: true })) } : { ...d,
-      paths: d.paths.map(p => ({ ...p, ink: colors.get(p.ink!) || ink, width: p.width! * stroke,
+      paths: d.paths.map(p => ({ ...p, ink: colors.get(p.ink!) || p.ink || ink, width: p.width! * stroke,
         ...(p.dash ? { dash: p.dash.map(x => x * ppu) } : {}) })) }) }
     let canvas: HTMLCanvasElement | undefined
     try {

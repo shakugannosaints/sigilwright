@@ -725,7 +725,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           {gesture?.kind === 'draw' && gesture.moved && (
             <line x1={gesture.a.p.x} y1={gesture.a.p.y} x2={gesture.b.p.x} y2={gesture.b.p.y} stroke="var(--ley)" strokeOpacity={0.35} strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}
-          <InkOverlay doc={preview?.doc ?? doc} />
+          <InkOverlay doc={preview?.doc ?? doc} shapeOpacity={s => preview?.ids.includes(s.id) ? 1 : workerPaint && !directPaint.has(s.id) ? 0 :
+            selectedIds.has(s.id) || highlight.set.has(s.id) ? 1 : !unscored && !fsById.get(s.id)?.active ? A.inactiveOpacity : highlight.set.size ? .28 : 1} />
         </g>
 
         {/* screen-space overlays */}

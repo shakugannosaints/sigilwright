@@ -128,7 +128,7 @@ export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1 }:
               return g && <FadedPath key={s.id} curves={g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
                 strokeWidth={width * A.nestedStroke} vectorEffect="non-scaling-stroke" />
             })}
-            <InkOverlay doc={d.doc} stroke={width * A.nestedStroke} />
+            <InkOverlay doc={d.doc} stroke={width * A.nestedStroke} opacity={opacity * A.nestedDepthOpacity ** d.depth} />
             {d.children.map(use)}
           </g>
         ))}
@@ -192,7 +192,7 @@ export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): Pa
         if (!g) continue
         const fade = rayFadeRange(g.curves, STUDIO_RAY_FADE)
         own.paths.push({ d: curvesPath(g.curves), fade })
-        own.paths.push(...coloredPaths(s))
+        own.paths.push(...coloredPaths(s, { relativeStyle: true }))
         own.extent = Math.max(own.extent, g.extent, fade?.to ?? 0)
       }
       paintPaths.set(d.doc, own)
@@ -292,7 +292,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
               style={glow && active ? { filter: 'drop-shadow(0 0 1.5px rgba(232,196,122,0.55))' } : undefined} />
           )
         })}
-        <InkOverlay doc={doc} stroke={stroke} />
+        <InkOverlay doc={doc} stroke={stroke} shapeOpacity={s => !analysis || byId.get(s.id)?.active ? 1 : A.thumbInactiveOpacity} />
         {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} /> : nestedContent}
         {ins && <InscriptionRing spec={ins} counted={analysis?.ins?.counted} detail={size >= 120} stroke={stroke * 0.9} />}
       </g>

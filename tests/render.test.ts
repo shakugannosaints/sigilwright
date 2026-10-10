@@ -9,6 +9,7 @@ import type { ShapeDef, SigilDoc } from '../src/core/sigil/types'
 import { buildNestedDrawing } from '../src/ui/sigil/nested'
 import { NestedBitmapContents, SigilThumb, packNestedPaint, setDesignLookup } from '../src/ui/sigil/render'
 import { paintInterval, pigmentColor } from '../src/core/ink/pigment'
+import { coloredPaths, InkOverlay } from '../src/ui/sigil/inkDrawing'
 
 const circle = (id: string): ShapeDef => ({ id, seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: 0.8 } })
 const sub = (id: string, did: number, rot = 0): ShapeDef => ({ id, seq: 2, prim: 'sub', p: { cx: 0, cy: 0, r: 0.3, rot, did } })
@@ -19,6 +20,7 @@ afterEach(() => setDesignLookup(() => undefined))
 describe('nested drawing', () => {
   it('retains actual pigment colors in thumbnails, child definitions and worker paint paths', () => {
     const painted = doc([paintInterval(circle('painted'), .1, .3, { fire: 2, water: 1 })])
+    const serialized = JSON.stringify(painted)
     const color = pigmentColor({ fire: 2, water: 1 })
     setDesignLookup(id => id === 'd1' ? painted : undefined)
     expect(renderToStaticMarkup(createElement(SigilThumb, { doc: painted }))).toContain(`stroke="${color}"`)
@@ -26,6 +28,19 @@ describe('nested drawing', () => {
     expect(renderToStaticMarkup(createElement(SigilThumb, { doc: parent }))).toContain(`stroke="${color}"`)
     const plan = packNestedPaint(buildNestedDrawing(parent.shapes, id => id === 'd1' ? painted : undefined))
     expect(plan.definitions.flatMap(d => d.paths).some(p => p.ink === color && p.d.includes(' A'))).toBe(true)
+    const layers = coloredPaths(painted.shapes[0])
+    const svg = renderToStaticMarkup(createElement(InkOverlay, { doc: painted }))
+    for (const path of layers) expect(svg).toContain(`stroke="${path.ink}" stroke-opacity="${path.opacity}" stroke-width="${path.width}"`)
+    const nestedInk = plan.definitions[0].paths.filter(p => p.ink)
+    expect(nestedInk).toEqual(layers.map(p => ({ ...p, relativeStyle: true })))
+    expect(JSON.stringify(painted)).toBe(serialized)
+  })
+  it('does not paint references, guides, or zero-opacity overlays as colored surfaces', () => {
+    const painted = paintInterval(circle('painted'), .1, .3, { fire: 2 })
+    expect(coloredPaths({ ...painted, guide: true })).toEqual([])
+    expect(coloredPaths({ ...sub('child', 1), ink: painted.ink })).toEqual([])
+    const hidden = renderToStaticMarkup(createElement(InkOverlay, { doc: doc([painted]), shapeOpacity: () => 0 }))
+    expect(hidden).not.toContain('<path')
   })
   it('shows a self-reference equally in thumbnails and named or unsaved editors', () => {
     const self = doc([circle('body'), sub('self', 1)])

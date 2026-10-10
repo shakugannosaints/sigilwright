@@ -1,7 +1,7 @@
 /** One paint contract for the studio, vector export, worker and cached images.
  * Bump version when a stroke, opacity or colour changes. */
 export const SIGIL_APPEARANCE = Object.freeze({
-  version: 'classic-3',
+  version: 'classic-4',
   inkToken: '--gold',
   ink: 'var(--gold)',
   brass: 'var(--gold)',
@@ -24,6 +24,16 @@ export const SIGIL_APPEARANCE = Object.freeze({
   wardStroke: 1.6,
   thumbWardStroke: 1.2,
   gridOpacity: .045,
+  pigment: Object.freeze({
+    minLightness: .7,
+    saturationScale: 1.1,
+    width: 1.25,
+    coreWidth: .4,
+    coreOpacity: .58,
+    coreWhite: .35,
+    // Bounded screen-space layers approximate a soft halo without blur filters.
+    halo: [[5.2, .018], [3.8, .035], [2.7, .055]] as const,
+  }),
 })
 
 export const SIGIL_COLOR_TOKENS = ['--gold', '--ley', '--fire', '--earth', '--water', '--wind', '--steam', '--magma', '--thunder', '--dust', '--aether']

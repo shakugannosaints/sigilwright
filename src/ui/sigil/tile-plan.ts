@@ -1,6 +1,10 @@
 import type { NestedUse } from './nested'
 
-export interface PaintPath { d: string; fade: { from: number; to: number } | null; ink?: string; opacity?: number; width?: number; dash?: number[]; fill?: string; scalingStroke?: boolean }
+export interface PaintPath {
+  d: string; fade: { from: number; to: number } | null; ink?: string; opacity?: number; width?: number; dash?: number[]; fill?: string; scalingStroke?: boolean
+  /** Pigment layers inherit their host's stroke width and depth opacity. */
+  relativeStyle?: boolean
+}
 export interface PaintDefinition { key: string; depth: number; paths: PaintPath[]; extent: number; children: NestedUse[] }
 export interface PaintJunctions { xy: Float64Array; strong: Uint8Array }
 export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[]; junctions?: PaintJunctions }
@@ -78,9 +82,9 @@ export function tileLayout(view: PaintView) {
 }
 
 /** Conservative disk bound includes children and stroke padding; no LOD culling. */
-export function intersectsTile(t: Transform, extent: number, view: PaintView, tile: PaintTile): boolean {
+export function intersectsTile(t: Transform, extent: number, view: PaintView, tile: PaintTile, padding = 3): boolean {
   const x = view.ox + view.ppu * t.x, y = view.oy - view.ppu * t.y
-  const r = view.ppu * Math.hypot(t.a, t.b) * extent + 3
+  const r = view.ppu * Math.hypot(t.a, t.b) * extent + padding
   return x + r >= tile.x && x - r <= tile.x + tile.width && y + r >= tile.y && y - r <= tile.y + tile.height
 }
 

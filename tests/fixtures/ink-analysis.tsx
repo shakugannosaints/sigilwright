@@ -6,6 +6,9 @@ import { R } from '../../src/core/registry'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import { paintInterval } from '../../src/core/ink/pigment'
+import { INK_IDS, type InkId } from '../../src/core/ink/types'
+import { albumArtwork, renderAlbumArtwork } from '../../src/ui/album/artwork'
+import { SIGIL_COLOR_TOKENS } from '../../src/ui/sigil/appearance'
 import { App } from '../../src/ui/App'
 import { game, initializeSaves, replaceGame } from '../../src/ui/runtime'
 import { useUI } from '../../src/ui/store'
@@ -44,12 +47,46 @@ function parent(opposite: boolean): SigilDoc {
   return { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? paintInterval(s, 0, 1, opposite ? { water: 4 } : { fire: 4 }) : s) }
 }
 const same = g.createDesign('同相母阵', parent(false)), opposite = g.createDesign('反相母阵', parent(true)), plain = g.createDesign('无色阵', triangle())
+const appearance = new URLSearchParams(location.search).has('appearance'), appearanceDesigns: Record<string, string> = {}
+if (appearance) {
+  const palette = (inks: InkId[]) => {
+    let doc = emptyDoc()
+    for (const [i, id] of inks.entries()) {
+      const cx = i % 2 ? .4 : -.4, cy = i < 2 ? .4 : -.4
+      doc = addShape(doc, 'circle', { cx, cy, r: .28 }).doc
+      doc = addShape(doc, 'tri', { cx, cy, R: .22, rot: Math.PI / 2 }).doc
+      doc = { ...doc, shapes: doc.shapes.map((s, j) => j >= i * 2 ? paintInterval(s, .1, .8, { [id]: 2 }) : s) }
+    }
+    return doc
+  }
+  appearanceDesigns.基础四色 = g.createDesign('基础四色', palette(['fire', 'earth', 'water', 'wind']))
+  appearanceDesigns.混合四色 = g.createDesign('混合四色', palette(['steam', 'magma', 'thunder', 'dust']))
+  let dense = emptyDoc()
+  for (let i = 0; i < 24; i++) dense = addShape(dense, 'circle', { cx: 0, cy: 0, r: .18 + i * .023 }).doc
+  dense = { ...dense, shapes: dense.shapes.map((s, i) => paintInterval(s, .08, .9, { [INK_IDS[i % INK_IDS.length]]: 2 })) }
+  const denseId = g.createDesign('密集彩墨', dense)
+  appearanceDesigns.密集彩墨 = denseId
+  let nested = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .9 }).doc
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6
+    nested = addShape(nested, 'sub', { did: +denseId.slice(1), cx: .56 * Math.cos(a), cy: .56 * Math.sin(a), r: .13, rot: a }).doc
+  }
+  appearanceDesigns.密集子阵 = g.createDesign('密集彩墨子阵', nested)
+}
 replaceGame(g)
 useUI.setState(s => ({ modal: null, settings: { ...s.settings, music: 0, sfx: 0, guide: false, geometrySound: false, perf: 'saver', promptKindChange: false } }))
 const load = (id: string) => { game.state.studioDraft = undefined; useUI.getState().openStudio(id); useStudio.setState({ solveEnabled: true }) }
-load(local)
+load(appearance ? appearanceDesigns.基础四色 : local)
 function Controls() {
   const [report, setReport] = useState('')
+  const [exported, setExported] = useState<{ href: string; before?: string; after?: string }>()
+  const exportDrawing = async () => {
+    const st = useStudio.getState(), art = albumArtwork(st.doc, id => game.state.designs[id]?.doc)
+    const css = getComputedStyle(document.documentElement), colors = new Map(SIGIL_COLOR_TOKENS.map(k => [k, css.getPropertyValue(k).trim()]))
+    const before = game.economicForDoc(st.doc, st.designId)?.total.toString()
+    const bitmap = await renderAlbumArtwork(art, 768, colors)
+    setExported({ href: bitmap.href, before, after: game.economicForDoc(st.doc, st.designId)?.total.toString() })
+  }
   useEffect(() => {
     const update = () => {
       const st = useStudio.getState(), detail = game.inspectEconomicDoc(st.doc, st.designId)
@@ -61,9 +98,17 @@ function Controls() {
   return <><div className="fixture-buttons">
     {Object.entries({ 彩墨阵: local, 同相母阵: same, 反相母阵: opposite, 无色阵: plain }).map(([name, id]) =>
       <button key={id} className="btn sm" onClick={() => load(id)}>{name}</button>)}
+    {Object.entries(appearanceDesigns).map(([name, id]) => <button key={id} className="btn sm" onClick={() => { setExported(undefined); load(id) }}>{name}</button>)}
+    {appearance && <button className="btn sm" onClick={() => void exportDrawing()}>生成PNG预览</button>}
     <button className="btn sm" onClick={() => useUI.getState().setSettings({ locale: useUI.getState().settings.locale === 'zh-CN' ? 'en-US' : 'zh-CN' })}>切换语言</button>
     <button className="btn sm" onClick={() => useUI.getState().setSettings({ fontScale: useUI.getState().settings.fontScale === 1 ? 1.5 : 1 })}>切换大字体</button>
-  </div><output data-testid="ink-analysis-state">{report}</output></>
+  </div><output data-testid="ink-analysis-state">{report}</output>
+    {exported && <div style={{ position: 'fixed', inset: '60px auto auto 10px', zIndex: 950, background: 'var(--bg-0)', padding: 10, maxWidth: 'calc(100vw - 20px)' }}>
+      <button className="btn sm" onClick={() => setExported(undefined)}>关闭PNG预览</button>
+      <output data-testid="ink-export-state">{JSON.stringify({ before: exported.before, after: exported.after })}</output>
+      <img data-testid="ink-export-image" alt="实际PNG彩墨绘制" src={exported.href} style={{ display: 'block', width: 'min(512px, calc(100vw - 40px))', height: 'auto' }} />
+    </div>}
+  </>
 }
 const controls = createRoot(document.getElementById('fixture-controls')!), app = createRoot(document.getElementById('root')!)
 controls.render(<Controls />); app.render(<App />)
