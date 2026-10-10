@@ -1,0 +1,34 @@
+[
+  {
+    "locale": "zh-CN",
+    "width": 390,
+    "noticeVisible": true,
+    "history": true,
+    "noOverflow": true,
+    "noRuntimeErrors": true
+  },
+  {
+    "locale": "zh-CN",
+    "width": 1440,
+    "noticeVisible": true,
+    "history": true,
+    "noOverflow": true,
+    "noRuntimeErrors": true
+  },
+  {
+    "locale": "en-US",
+    "width": 390,
+    "noticeVisible": true,
+    "history": true,
+    "noOverflow": true,
+    "noRuntimeErrors": true
+  },
+  {
+    "locale": "en-US",
+    "width": 1440,
+    "noticeVisible": true,
+    "history": true,
+    "noOverflow": true,
+    "noRuntimeErrors": true
+  }
+]
