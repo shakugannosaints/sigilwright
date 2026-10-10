@@ -10,6 +10,7 @@ import { contour, sameContour } from '../src/core/geometry/contour'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
 import { detectCurioUncached } from '../src/content/named/curios'
+import { processingExamples } from './fixtures/processingExamples'
 
 const CTX = defaultContext({ wardTier: 6, capacity: 10000, precision: .0001, symCap: 60, junctionCap: 1000 })
 type Variant = 'edges' | 'split' | 'uneven' | 'mixed' | 'reordered'
@@ -207,6 +208,11 @@ describe('every registered geometric relation · equal licensed cores', () => {
     for (const [, d] of specimens) {
       const ctx = { ...game.analysisContext(d), ...CTX }, a = analyze(d, ctx)
       for (const [id, hits] of predicates(licensedView(a.features, a.features), ctx)) if (hits.length) covered.add(id)
+    }
+    const inkCtx = { ...CTX, ink: { coverage: .1, power: 1, similar: true, opposite: true, geometry: true } }
+    for (const d of Object.values(processingExamples())) {
+      const a = analyze(d, inkCtx)
+      for (const [id, hits] of predicates(a.features, inkCtx)) if (hits.length) covered.add(id)
     }
     expect(R.rules.all().filter(r => ['structure', 'global', 'derive'].includes(r.phase) && !covered.has(r.id)).map(r => r.id)).toEqual([])
   })

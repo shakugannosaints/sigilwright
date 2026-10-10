@@ -43,12 +43,12 @@ export function InkBreakdown({ bonuses, pending, nf, focus }: {
       <div className="an-bonus-sources">
         {bonuses.slice(current * 20, (current + 1) * 20).map(bonus => {
           const highlight = () => { if (!pending) focus(bonus.shapeIds) }
-          return <button key={bonus.coreId} className="an-sub-reference an-ink-row" disabled={pending}
+          return <button key={`${bonus.coreId}:${bonus.kind}`} className="an-sub-reference an-ink-row" disabled={pending}
             data-ink-core={bonus.coreId} data-ink-kind={bonus.kind} data-ink-multiplier={bonus.multiplier}
             onPointerEnter={highlight} onPointerLeave={() => focus()} onFocus={highlight} onBlur={() => focus()} onClick={highlight}>
             <span className="an-ink-core">
-              <span>{t('studio.geometry.coreIndex', { n: bonus.index, element: t(`res.${bonus.element}`) })}</span>
-              <span className="dim">{t(bonus.kind === 'color' ? 'studio.ink.color' : `ink.sub.${bonus.kind}`)}</span>
+              <span>{bonus.index ? t('studio.geometry.coreIndex', { n: bonus.index, element: t(`res.${bonus.element}`) }) : t(`res.${bonus.element}`)}</span>
+              <span className="dim">{t(bonus.kind === 'color' ? 'studio.ink.color' : bonus.kind === 'geometry' || bonus.kind === 'harmonization' ? `studio.ink.${bonus.kind}` : `ink.sub.${bonus.kind}`)}</span>
             </span>
             <span className="mono gold">{pending ? '…' : fmtMul(bonus.multiplier, nf)}</span>
           </button>

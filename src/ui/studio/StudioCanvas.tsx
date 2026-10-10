@@ -33,7 +33,6 @@ import { flowInk } from '../../core/ink/flow'
 import { inkCoverage } from '../../core/ink/progression'
 import { InkOverlay } from '../sigil/inkDrawing'
 import { ProcessingOverlay } from './ProcessingPreview'
-import { processingPorts } from '../../core/ink/processing'
 
 type Gesture =
   | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
@@ -179,14 +178,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const selectedIds = useMemo(() => new Set(selection), [selection])
   const coreIndex = st.coreHover || st.coreTarget ? analysis.cores.findIndex(c => c.core.id === (st.coreHover ?? st.coreTarget?.id)) : -1
   const shownCore = analysis.cores[coreIndex]?.core
-  const processingRecipe = !st.trial && game.hasResearch('r.ink.processing') ? st.processingRecipe : undefined
-  // Fixed interfaces are ordinary snap targets, including during handle/move
-  // gestures. Mutate only the newly built index, preserving its lazy getter.
-  const withProcessingPorts = (index: SnapIndex) => {
-    if (processingRecipe) index.vertices.push(...processingPorts(processingRecipe).map(port => port.p))
-    return index
-  }
-  const snapIdx = useMemo(() => st.snap ? withProcessingPorts(buildSnapIndex(doc, undefined, geoms)) : undefined, [doc.shapes, geoms, st.snap, processingRecipe])
+  const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc.shapes, geoms, st.snap])
   const junctionDots = useMemo(() => {
     if (workerPaint) return ['', '']
     return junctionPaths(paintJunctions(analysis.features.points), { width: size.w, height: size.h, ox, oy, ppu: base, dpr: 1 })
@@ -409,7 +401,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       const geom = R.primitives.must(h.shape.prim).geom(h.shape.p)
       const tangent = radialFor(h.shape.prim)
       const radial = h.kind !== 'move' && geom.center && tangent !== undefined ? { center: geom.center, tangent } : undefined
-      const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p, radial, idx: withProcessingPorts(buildSnapIndex(doc, new Set([h.shape.id]), geoms)) }
+      const ng: Gesture = { kind: 'handle', id: h.shape.id, handle: h.id, base: doc, from: { p: { ...h.shape.p }, at: h.p }, origin: geom.center ?? h.p, radial, idx: buildSnapIndex(doc, new Set([h.shape.id]), geoms) }
       g.current = ng; setGesture(ng); return
     }
     let hit = hitShape(w)
@@ -440,7 +432,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         const geom = sh && R.primitives.get(sh.prim)?.geom(sh.p)
         if (geom) for (const sn of geom.snaps) if (keys.length < 64) keys.push(sn.p)
       }
-      const ng: Gesture = { kind: 'move', start: w, ids: sel, base: doc, moved: false, idx: withProcessingPorts(buildSnapIndex(doc, new Set(sel), geoms)), keys }
+      const ng: Gesture = { kind: 'move', start: w, ids: sel, base: doc, moved: false, idx: buildSnapIndex(doc, new Set(sel), geoms), keys }
       g.current = ng; setGesture(ng); return
     }
     const ng: Gesture = { kind: 'marquee', a: w, b: w, mode, selection }

@@ -1,0 +1,445 @@
+{
+  "limitation": "Recorded mature ordinary checkpoint; granted wallets and ink stocks. Native graduation drawings, routing, paid research, paid pigments, 60-second production and reloads. Not a complete playthrough, an optimization proof or player elapsed time.",
+  "constants": {
+    "reference": 2.0106192982974678
+  },
+  "builtIn": {
+    "feed": "8.327382737893432e275",
+    "capacityPerMinute": 5.915354521171407,
+    "ratePerMinute": 5.915354521171407
+  },
+  "cases": [
+    {
+      "name": "direct",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 220.00000000000003
+      },
+      "area": 2.1124069002737764,
+      "factor": 2.35759224160274,
+      "structure": 1,
+      "color": 2.2439902359098065,
+      "eta": 1,
+      "load": 1,
+      "regions": 1,
+      "relations": [],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 13.945993925443398,
+      "ratePerMinute": 13.945993925443398,
+      "producedIn60Seconds": 13.945993925444782,
+      "elapsedMs": 12923.1748
+    },
+    {
+      "name": "winding",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 220.00000000000006
+      },
+      "area": 2.432849350939936,
+      "factor": 6.801233531549159,
+      "structure": 2.3554478547443605,
+      "color": 2.3863207784385985,
+      "eta": 1,
+      "load": 2,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 1,
+          "multiplier": 1.325142912777136
+        },
+        {
+          "kind": "annulus",
+          "count": 1,
+          "multiplier": 1.380933335229226
+        },
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.43637556720225
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 40.23170752039189,
+      "ratePerMinute": 40.23170752039189,
+      "producedIn60Seconds": 40.231707520390046,
+      "elapsedMs": 9083.2572
+    },
+    {
+      "name": "parallel",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 219.99999999999997
+      },
+      "area": 2.601552876437708,
+      "factor": 10.36757131812131,
+      "structure": 3.832555180241767,
+      "color": 2.090671526262897,
+      "eta": 1,
+      "load": 8.9,
+      "regions": 20,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 7,
+          "multiplier": 1.3699778709362946
+        },
+        {
+          "kind": "shared",
+          "count": 36,
+          "multiplier": 1.2398836973811478
+        },
+        {
+          "kind": "tangent",
+          "count": 6,
+          "multiplier": 1.1294719172108676
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.4013379705478548
+        },
+        {
+          "kind": "opposition",
+          "count": 15,
+          "multiplier": 2.063462206883989
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 61.32785987021589,
+      "ratePerMinute": 61.32785987021589,
+      "producedIn60Seconds": 61.32785987021634,
+      "elapsedMs": 11700.061899999993
+    },
+    {
+      "name": "concentrated",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 220
+      },
+      "area": 2.601552876437708,
+      "factor": 6.164125491831511,
+      "structure": 3.832555180241767,
+      "color": 1.2430260911307316,
+      "eta": 1,
+      "load": 8.9,
+      "regions": 20,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 7,
+          "multiplier": 1.3699778709362946
+        },
+        {
+          "kind": "shared",
+          "count": 36,
+          "multiplier": 1.2398836973811478
+        },
+        {
+          "kind": "tangent",
+          "count": 6,
+          "multiplier": 1.1294719172108676
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.4013379705478548
+        },
+        {
+          "kind": "opposition",
+          "count": 15,
+          "multiplier": 2.063462206883989
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 36.46298759717345,
+      "ratePerMinute": 36.46298759717345,
+      "producedIn60Seconds": 36.462987597173196,
+      "elapsedMs": 10751.539799999999
+    },
+    {
+      "name": "shortcut",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 220.00000000000003
+      },
+      "area": 2.432849350939936,
+      "factor": 5.434278141178414,
+      "structure": 1.8223400533117546,
+      "color": 2.464490066763223,
+      "eta": 1,
+      "load": 2.072,
+      "regions": 4,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 1,
+          "multiplier": 1.325142912777136
+        },
+        {
+          "kind": "shared",
+          "count": 4,
+          "multiplier": 1.6004490253737411
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 32.14568177172268,
+      "ratePerMinute": 32.14568177172268,
+      "producedIn60Seconds": 32.14568177172623,
+      "elapsedMs": 9208.048599999995
+    },
+    {
+      "name": "mixer",
+      "recipe": "steam",
+      "actualRecipe": "steam",
+      "bill": {
+        "ink.fire": 110,
+        "ink.water": 110,
+        "ink.steam": 44
+      },
+      "area": 2.323521926595011,
+      "factor": 6.037073674695144,
+      "structure": 1.5161700292048819,
+      "color": 3.445574462281929,
+      "eta": 1,
+      "load": 1.192,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.5161700292048819
+        }
+      ],
+      "feed": "3.096632853206741e276",
+      "capacityPerMinute": 35.83477679857255,
+      "ratePerMinute": 35.83477679857255,
+      "producedIn60Seconds": 35.83477679856878,
+      "elapsedMs": 8845.375
+    },
+    {
+      "name": "separate",
+      "recipe": "steam",
+      "actualRecipe": "steam",
+      "bill": {
+        "ink.steam": 264
+      },
+      "area": 2.323521926595011,
+      "factor": 4.995719417348006,
+      "structure": 1.5161700292048819,
+      "color": 2.8512362400496074,
+      "eta": 1,
+      "load": 1.192,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.5161700292048819
+        }
+      ],
+      "feed": "3.096632853206741e276",
+      "capacityPerMinute": 29.65352088037931,
+      "ratePerMinute": 29.65352088037931,
+      "producedIn60Seconds": 29.65352088038344,
+      "elapsedMs": 8718.150099999999
+    },
+    {
+      "name": "unpainted",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {},
+      "area": 2.1124069002737764,
+      "factor": 1.0506249999999997,
+      "structure": 1,
+      "color": 1,
+      "eta": 1,
+      "load": 1,
+      "regions": 1,
+      "relations": [],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 6.214819343805707,
+      "ratePerMinute": 6.214819343805707,
+      "producedIn60Seconds": 6.214819343804265,
+      "elapsedMs": 8525.164100000009
+    },
+    {
+      "name": "closed",
+      "recipe": "wind",
+      "actualRecipe": "wind",
+      "bill": {
+        "ink.wind": 220
+      },
+      "area": 1.2423498044240193,
+      "factor": 3.050253675529029,
+      "structure": 2.0895287487630263,
+      "color": 2.3625094757187672,
+      "eta": 1,
+      "load": 3.15,
+      "regions": 4,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 3,
+          "multiplier": 1.0204736308169768
+        },
+        {
+          "kind": "tangent",
+          "count": 4,
+          "multiplier": 1.1107174121177354
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.2978500840248277
+        },
+        {
+          "kind": "opposition",
+          "count": 3,
+          "multiplier": 1.6181574251798474
+        }
+      ],
+      "feed": "7.658765435095476e274",
+      "capacityPerMinute": 17.930352358647916,
+      "ratePerMinute": 17.930352358647916,
+      "producedIn60Seconds": 17.930352358642267,
+      "elapsedMs": 8343.339300000007
+    },
+    {
+      "name": "generator",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 219.99999999999997
+      },
+      "area": 2.5446900494077327,
+      "factor": 4.004333688026186,
+      "structure": 1.4110208088816891,
+      "color": 2.2422900894225446,
+      "eta": 1,
+      "load": 4.6,
+      "regions": 4,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 3,
+          "multiplier": 1.0417170164392529
+        },
+        {
+          "kind": "shared",
+          "count": 3,
+          "multiplier": 1.062213211662318
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.0752347118165209
+        },
+        {
+          "kind": "opposition",
+          "count": 3,
+          "multiplier": 1.1984271673319529
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 23.687053385744676,
+      "ratePerMinute": 23.687053385744676,
+      "producedIn60Seconds": 23.68705338574364,
+      "elapsedMs": 8223.6354
+    },
+    {
+      "name": "graduation-amplifier",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 219.99999999999994
+      },
+      "area": 3.017185584507628,
+      "factor": 2.7973062560625697,
+      "structure": 1.778567390149819,
+      "color": 1.0480874336338273,
+      "eta": 1,
+      "load": 352.97,
+      "regions": 4470,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 148,
+          "multiplier": 3.553263811886801
+        },
+        {
+          "kind": "shared",
+          "count": 8910,
+          "multiplier": 1.9681276625300435
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 16.547058208900783,
+      "ratePerMinute": 16.547058208900783,
+      "producedIn60Seconds": 16.547058208903763,
+      "elapsedMs": 11803.556899999996
+    },
+    {
+      "name": "graduation-fire.0",
+      "recipe": "fire",
+      "actualRecipe": "fire",
+      "bill": {
+        "ink.fire": 220.00000000000014
+      },
+      "area": 2.775911268711941,
+      "factor": 6.916508253233776,
+      "structure": 3.851966712229611,
+      "color": 1.3005547538763127,
+      "eta": 1,
+      "load": 28.646,
+      "regions": 240,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 13,
+          "multiplier": 1.5225104263953055
+        },
+        {
+          "kind": "shared",
+          "count": 402,
+          "multiplier": 1.720469912469072
+        },
+        {
+          "kind": "rotation",
+          "count": 2,
+          "multiplier": 1.513644867905866
+        },
+        {
+          "kind": "opposition",
+          "count": 33,
+          "multiplier": 2.346433114321746
+        }
+      ],
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 40.913598366485765,
+      "ratePerMinute": 40.913598366485765,
+      "producedIn60Seconds": 40.91359836648917,
+      "elapsedMs": 9381.797300000006
+    }
+  ],
+  "constrained": {
+    "rawSourcePerMinute": 5.9254854835494815,
+    "dyer": {
+      "feed": "8.327382737893432e275",
+      "capacityPerMinute": 61.32785987021589,
+      "ratePerMinute": 5.925485483549493,
+      "limitedBy": "ink.raw"
+    }
+  },
+  "inkResearchBudget": 2462,
+  "performance": {
+    "warmBlueprintMs": 4.723599999999351,
+    "freshMeanMs": 79.33335499999957,
+    "freshMaxMs": 91.40009999999893
+  }
+}

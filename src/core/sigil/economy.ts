@@ -8,6 +8,8 @@ import { coreOverlap, OVERLAP_FREE, OVERLAP_RETAIN, type CoreOverlap } from './o
 import { ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc, type SubInfo } from './types'
 import { amplifierInkBonus, coreInkMultiplier, pigmentSamples, subInkMultiplier } from '../ink/pigment'
 import type { AmplifierInkBonus, CoreInkBonus } from '../ink/types'
+import { regionGeometry } from '../geometry/regions'
+import { regionColorBonus, relevantRelations, REGION_COLOR } from '../ink/region-color'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
@@ -47,9 +49,10 @@ export function transferSub(total: Decimal, { reference, power }: SubTransfer): 
 export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   transfer: SubTransfer = { reference: 100, power: 1 }, outer = true,
   child: (did: number) => (Pick<Body, 'economy'> & { doc?: SigilDoc }) | undefined = () => undefined, paintDoc?: SigilDoc) {
-  const localIds = context.ink ? new Set(a.features.active.map(s => s.id)) : undefined
-  const doc: SigilDoc = { shapes: localIds ? (paintDoc?.shapes ?? [...a.features.src.values()]).filter(s => localIds.has(s.id)) : [], nextSeq: 1 }
+  const localIds = context.ink ? new Set(a.features.active.flatMap(s => a.features.aliases?.get(s.id) ?? [s.id])) : undefined
+  const doc: SigilDoc = { shapes: localIds ? (paintDoc?.shapes ?? [...(a.features.paint ?? a.features.src).values()]).filter(s => localIds.has(s.id)) : [], nextSeq: 1 }
   const samples = context.ink && a.kind === 'generator' ? pigmentSamples(doc) : []
+  const geometry = context.ink?.geometry && doc.shapes.some(s => s.ink?.length) ? regionGeometry(a.features) : undefined
   const overlap = coreOverlap(a.cores.map(c => c.core))
   const taxes = new Map(overlap.cores.flatMap(c => {
     const tax = Decimal.pow(OVERLAP_RETAIN, Math.max(0, c.count - OVERLAP_FREE))
@@ -84,9 +87,14 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
         // Retain the historic geometry-delivery fallback of saves whose sub
         // licence is mastered while its economic research is unavailable.
         const color = context.ink && c.core.kind !== 'sub' ? coreInkMultiplier(samples, c.core, context.ink.power) : 1
-        const value = new Decimal(c.value * (c.core.kind === 'sub' ? 1 : global) * eta * color).mul(taxes.get(c.core.id) ?? 1)
+        const related = geometry && c.core.kind !== 'sub' ? relevantRelations(geometry, c.core) : []
+        const topology = geometry && context.ink && related.length ? regionColorBonus(geometry, c.core.element, context.ink,
+          [...new Set(related.flatMap(r => r.edges))], related) : undefined
+        const value = new Decimal(c.value * (c.core.kind === 'sub' ? 1 : global) * eta * color * (topology?.multiplier ?? 1)).mul(taxes.get(c.core.id) ?? 1)
         if (color > 1 && value.gt(0)) ink.push({ coreId: c.core.id, index: index + 1, element: c.core.element,
           shapeIds: c.core.shapeIds, kind: 'color', multiplier: color })
+        if (topology && topology.multiplier > 1 && value.gt(0)) ink.push({ coreId: c.core.id, index: index + 1, element: c.core.element,
+          shapeIds: topology.shapeIds, kind: 'geometry', multiplier: topology.multiplier })
         values.set(c.core.id, value.toNumber())
         output[c.core.element] = output[c.core.element].add(value)
       }
@@ -96,7 +104,15 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     for (const rule of R.rules.all()) if (rule.phase === 'derive' && (rule.tier ?? 1) <= (context.wardTier ?? 1)
       && context.ruleState(rule.id) === 'mastered') {
       for (const hit of rule.derive?.(a.features, context, values) ?? [])
-        for (const [e, value] of Object.entries(hit.produce ?? {})) output[e as ElementId] = output[e as ElementId].add(value ?? 0)
+        for (const [e, value] of Object.entries(hit.produce ?? {})) {
+          const matching = geometry?.relations.filter(r => r.kind === 'shared' && r.edges.some(i => geometry.edges[i].shapeIds.some(id => hit.highlight.includes(id)))) ?? []
+          const harmony = geometry && context.ink && matching.length
+            ? regionColorBonus(geometry, e as ElementId, context.ink, [...new Set(matching.flatMap(r => r.edges))], matching).harmony : 0
+          const mul = 1 + REGION_COLOR.harmony * (context.ink?.power ?? 0) * harmony
+          output[e as ElementId] = output[e as ElementId].add((value ?? 0) * mul)
+          if (mul > 1) ink.push({ coreId: `derive:${rule.id}:${e}`, index: 0, element: e as ElementId,
+            shapeIds: hit.highlight, kind: 'harmonization', multiplier: mul })
+        }
     }
     return { output, imported, transfers, ink }
   }
@@ -113,7 +129,16 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     }
   }
   for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
-  const amplifierInk = context.ink ? amplifierInkBonus(doc, a, context.ink.power) : undefined
+  let amplifierInk = context.ink ? amplifierInkBonus(doc, a, context.ink.power) : undefined
+  if (geometry && context.ink && a.kind === 'amplifier' && geometry.relations.length && a.m > 1) {
+    const gains = ELEMENTS.map(e => regionColorBonus(geometry, e, context.ink!))
+    if (gains.some(g => g.multiplier > 1)) {
+      amplifierInk ??= { gain: Object.fromEntries(ELEMENTS.map(e => [e, 1])) as AmplifierInkBonus['gain'],
+        dose: Object.fromEntries(ELEMENTS.map(e => [e, 0])) as AmplifierInkBonus['dose'], shapeIds: [] }
+      ELEMENTS.forEach((e, i) => { amplifierInk!.gain[e] *= gains[i].multiplier })
+      amplifierInk.shapeIds = [...new Set([...amplifierInk.shapeIds, ...gains.flatMap(g => g.shapeIds)])]
+    }
+  }
   const economy: SigilEconomy = { ...(amplifierInk ? { amplifierInk } : {}), output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
     geometricFour: ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
   return { economy, overlap, transfers: delivered.transfers, ...(delivered.ink.length ? { ink: delivered.ink } : {}) }

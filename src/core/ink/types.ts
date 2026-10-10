@@ -6,7 +6,7 @@ export type InkAmounts = Partial<Record<InkId, number>>
 /** Fractions of this shape's own ordered path. Amounts are retained pigment,
  * never historical spending; geometry transformations conserve that amount. */
 export interface InkBand { from: number; to: number; amounts: InkAmounts }
-export interface InkContext { coverage: number; power: number; similar: boolean; opposite: boolean }
+export interface InkContext { coverage: number; power: number; similar: boolean; opposite: boolean; geometry?: boolean }
 /** Multipliers of the extra amplifier gain, never of the input itself. */
 export interface AmplifierInkBonus {
   gain: Record<ElementId, number>
@@ -16,7 +16,7 @@ export interface AmplifierInkBonus {
 /** The multiplier actually used by production, reported per core and channel. */
 export interface CoreInkBonus {
   coreId: string; index: number; element: ElementId; shapeIds: string[]
-  kind: 'color' | 'similar' | 'opposite'; multiplier: number
+  kind: 'color' | 'similar' | 'opposite' | 'geometry' | 'harmonization'; multiplier: number
 }
 export interface InkWorld {
   version: 1

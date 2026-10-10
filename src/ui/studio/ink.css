@@ -35,11 +35,14 @@
 .processing-panel { display:flex; flex-direction:column; height:100%; min-height:0 }
 .processing-body { flex:1; min-height:0; padding:14px; display:flex; flex-direction:column; gap:12px; font-size:.8rem; overflow-wrap:anywhere }
 .processing-body p { margin:0; line-height:1.65 }
+.processing-body>.an-big { font-size:2rem; line-height:1.2; color:var(--gold) }
 .processing-recipe { display:flex; flex-direction:column; gap:6px }
 .processing-recipe .field { width:100%; min-width:0 }
 .processing-stats { display:flex; flex-direction:column; gap:8px }
 .processing-stats>div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px }
 .processing-actions { display:flex; flex-wrap:wrap; gap:6px }
+.processing-relations { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.processing-relations>.btn { display:flex; justify-content:space-between; gap:8px; min-width:0; white-space:normal }
 .ink-processing-choice { display:flex; flex-direction:column; gap:6px; padding-top:8px; border-top:1px solid var(--line) }
 /* The drawer already names this page. Scroll it as one document so a short
    phone sheet cannot leave only a recipe selector in the reading area. */

@@ -136,6 +136,11 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
       if (active) for (const h of productionHits) if (h.newCore) candidates.push(h.newCore)
     } else if (rule.phase === 'structure') {
       line.mul = Math.max(...hits.map(h => h.mul ?? 1))
+      const amp = hits.reduce((n, h) => n * (h.ampMul ?? 1), 1)
+      if (amp > 1) {
+        line.ampMul = amp
+        if (active) globalMuls.push({ rule: rule.id, mul: 1, amp })
+      }
       if (active) for (const h of hits) if (h.core && h.mul) {
         const arr = coreMuls.get(h.core) ?? []
         arr.push({ rule: rule.id, mul: h.mul })

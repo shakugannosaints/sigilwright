@@ -1,5 +1,6 @@
 // Registers every piece of game content. Import once at startup (UI, simulator, tests).
 import './sigil'
+import './sigil-regions'
 import './economy/resources'
 import './economy/upgrades'
 import './economy/research'

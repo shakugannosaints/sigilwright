@@ -41,7 +41,8 @@ const study = (id: string, requires: string[], price: StudyPrice, col: number, r
   defineResearch({
     id: `r.ink.${id}`, branch: 'ink', tier: 1, visibleAfter: 'ink.0', requiresFlag: 'ink.0', requires: requires.map(r => `r.ink.${r}`),
     nameKey: `rs.ink.${id}`, descKey: `rs.ink.${id}.desc`, icon: id === 'mixer' ? 'fusion' : 'inscription', cost: costAt(0), costCurves: curves, costAt, col, row, levels,
-    unlocks: id === 'foundation' ? { nodes: ['ink-dyer'], tools: ['pigment'] } : id === 'mixer' ? { nodes: ['ink-mixer'] } : {},
+    unlocks: id === 'foundation' ? { nodes: ['ink-dyer'], tools: ['pigment'] } : id === 'mixer' ? { nodes: ['ink-mixer'] }
+      : id === 'processing' ? { rules: ['enclosure', 'annulus', 'shared', 'tangent', 'rotation', 'opposition'].map(k => `st.region.${k}`) } : {},
     ...(id === 'extraction' ? { modsAt: (level: number) => [
       { stat: 'ink.raw.feed', op: 'mul' as const, value: 1 + .25 * level, source: 'r.ink.extraction' },
       { stat: 'ink.raw.diversity', op: 'add' as const, value: .01 * level, source: 'r.ink.extraction' },

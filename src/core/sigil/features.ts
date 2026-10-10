@@ -58,7 +58,7 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
   }
   const f = entry.f
   return { ...f, shapes: [...f.shapes], active: [...f.active], circles: [...f.circles], points: [...f.points],
-    src: new Map(f.src), byId: new Map(f.byId), aliases: new Map(f.aliases), cores: [], subCores: [], applied: new Set() }
+    src: new Map(f.src), paint: new Map(f.paint), byId: new Map(f.byId), aliases: new Map(f.aliases), cores: [], subCores: [], applied: new Set() }
 }
 
 export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS, cachePoints = false): Features {
@@ -100,7 +100,7 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   for (const s of shapes) byId.set(s.id, s)
   const src = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
-  const f: Features = { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, aliases, tol, applied: new Set() }
+  const f: Features = { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, paint: sourceById, aliases, tol, applied: new Set() }
   const index = boundaryIndex(f)
   // A complete assembled copy of an existing outline remains editable evidence.
   // It cannot supply duplicate cores or independent junction members. Preserve

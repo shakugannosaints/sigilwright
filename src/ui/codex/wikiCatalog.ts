@@ -49,6 +49,11 @@ export const WIKI_GROUPS: WikiGroup[] = [
 ]
 
 export const WIKI_ENTRIES: WikiEntry[] = [
+  { id: 'region-rules', group: 'geometry', title: 'wiki.region-rules.title', intro: 'wiki.region-rules.intro',
+    sections: [...['enclosure', 'annulus', 'shared', 'tangent', 'rotation', 'opposition']
+      .map(kind => ({ id: kind, title: `rule.st.region.${kind}`, blocks: [{ kind: 'text' as const, key: `rule.st.region.${kind}.desc` }] })),
+      { id: 'color', title: 'wiki.region-rules.color', blocks: [{ kind: 'text', key: 'wiki.ink-processing.coating.1' }, { kind: 'text', key: 'wiki.ink-processing.mixing.0' }] }],
+    related: ['ink-processing', 'ink-bonus', 'amplifier', 'phases'] },
   { id: 'term-index', group: 'start', title: 'wiki.term-index.title', intro: 'wiki.term-index.intro',
     sections: [{ id: 'definitions', title: 'wiki.term-index.definitions', blocks: [{ kind: 'glossary' }] }], related: ['terms', 'phases', 'console-reference'] },
   {
@@ -253,6 +258,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     ],
     "related": [
       "phases",
+      "region-rules",
       "console-construct",
       "solve"
     ]
@@ -317,6 +323,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "related": [
       "geometry",
       "generator",
+      "region-rules",
       "overlap",
       "inscription"
     ]
@@ -346,10 +353,16 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.generator.practice.0"
           }
         ]
+      },
+      {
+        "id": "regions",
+        "title": "wiki.region-rules.title",
+        "blocks": [{ "kind": "text", "key": "wiki.ink-processing.mixing.0" }]
       }
     ],
     "related": [
       "terms",
+      "region-rules",
       "efficiency",
       "routing"
     ]
@@ -379,10 +392,16 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.amplifier.practice.0"
           }
         ]
+      },
+      {
+        "id": "regions",
+        "title": "wiki.region-rules.title",
+        "blocks": [{ "kind": "text", "key": "wiki.ink-processing.mixing.0" }]
       }
     ],
     "related": [
       "generator",
+      "region-rules",
       "routing",
       "efficiency",
       "ink-bonus"
@@ -953,6 +972,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
       }
     ],
       "related": [
+        "region-rules",
         "ink-production",
         "ink-paint",
         "ink-bonus",
@@ -1081,10 +1101,16 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.ink-bonus.coupling.1"
           }
         ]
+      },
+      {
+        "id": "regions",
+        "title": "wiki.region-rules.title",
+        "blocks": [{ "kind": "formula", "key": "wiki.ink-processing.coating.0" }, { "kind": "text", "key": "wiki.ink-processing.mixing.0" }]
       }
     ],
     "related": [
       "ink-paint",
+      "region-rules",
       "amplifier",
       "sub-transfer",
       "terms"

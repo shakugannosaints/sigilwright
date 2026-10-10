@@ -164,6 +164,10 @@ export class Game {
   constructor(state?: GameState) {
     this.state = state ?? newState()
     retireInfinityState(this.state)
+    // Existing processing-study saves acquire its replacement rules without
+    // buying the same research twice. Outside the ink world the rules are inert.
+    if (this.hasResearch('r.ink.processing')) for (const rule of R.rules.all())
+      if (rule.research === 'r.ink.processing') this.state.rules[rule.id] = 'mastered'
     let source = false
     this.state.blueprint.nodes = this.state.blueprint.nodes.filter(n => n.type !== 'ink-source' || inInkWorld(this) && !source && (source = true))
     normalizeMergerInputs(this.state.blueprint)
@@ -280,7 +284,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Persisted previews from before dense rotational-symmetry fixes must be recomputed.
-      this._ctxKey = JSON.stringify([6, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([7, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -440,7 +444,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `ink:3|${JSON.stringify(inkContext(this))}|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `ink:4|${JSON.stringify(inkContext(this))}|regions:1|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{

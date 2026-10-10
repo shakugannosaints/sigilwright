@@ -38,10 +38,12 @@ for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
 g.state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, false]))
 for (const id of Object.keys(g.state.res)) g.state.res[id] = new Decimal(id.startsWith('ink.') ? 10000 : '1e500')
 g.invalidate()
-for (const id of ['foundation', 'fire', 'earth', 'water', 'wind', 'mixer', 'processing'])
+for (const id of ['foundation', 'fire', 'earth', 'water', 'wind', 'mixer', 'processing', 'similar', 'opposite'])
   if (!g.research(`r.ink.${id}`)) throw new Error(`Fixture research failed: ${id}`)
-const names: Record<string, string> = { direct: '直通', winding: '盘绕', parallel: '均衡并联', concentrated: '集中染色', shortcut: '未染捷径', mixer: '分区混合', separate: '末端合流', unpainted: '无色通道' }
-const ids = Object.fromEntries(Object.entries(processingExamples()).map(([name, doc]) => [name, g.createDesign(names[name], doc)]))
+const names: Record<string, string> = { direct: '单环', winding: '双环环域', parallel: '六瓣轮转', concentrated: '六瓣·偏置染色', shortcut: '双环·横切', mixer: '两仪调和', separate: '两仪·统一混色', unpainted: '无色单环', closed: '三圆闭切', generator: '生成阵·三重围合', amplifier: '增幅阵·六瓣轮转' }
+const examples = processingExamples(220)
+examples.amplifier = examples.parallel
+const ids = Object.fromEntries(Object.entries(examples).map(([name, doc]) => [name, g.createDesign(names[name], doc)]))
 const dyer = g.addNode('ink-dyer', 2320, 0)!, mixer = g.addNode('ink-mixer', 2700, 0)!
 const split = g.addNode('splitter', 1950, 100)!, fusion = g.addNode('fusion', 1950, 520)!
 const last = g.state.blueprint.nodes.filter(n => n.id.startsWith('gp-amp-')).at(-1)!
@@ -57,26 +59,26 @@ useUI.setState(s => ({ modal: null, settings: { ...s.settings, music: 0, sfx: 0,
 const load = (name: string) => {
   game.state.studioDraft = undefined
   const secondary = ['mixer', 'separate'].includes(name)
-  game.setNodeCfg(dyer, { auto: secondary ? 0 : 1 }); game.setNodeCfg(mixer, { auto: secondary ? 1 : 0 })
+  game.setNodeCfg(dyer, { auto: secondary ? 0 : 1, color: name === 'closed' ? 3 : 0 }); game.setNodeCfg(mixer, { auto: secondary ? 1 : 0 })
   game.setInkProcessingDesign(secondary ? mixer : dyer, ids[name])
-  useUI.getState().openStudio(ids[name]); useStudio.getState().set({ solveEnabled: true, processingRecipe: secondary ? 'steam' : 'fire' })
+  useUI.getState().openStudio(ids[name]); useStudio.getState().set({ solveEnabled: true, processingRecipe: ['generator', 'amplifier'].includes(name) ? undefined : secondary ? 'steam' : name === 'closed' ? 'wind' : 'fire' })
 }
 load('parallel')
 Object.assign(window, { inkProcessingFixture: { ui: useUI, studio: useStudio, load, ids, dyer, mixer, get game() { return game } } })
 function Controls() {
   useLocale()
-  const [report, setReport] = useState({ factor: 0, rate: 0, capacity: 0 })
+  const [report, setReport] = useState({ processing: true, factor: 0, rate: 0, capacity: 0 })
   useEffect(() => {
     const update = () => {
-      const s = useStudio.getState(), a = s.processingRecipe ? analyzeProcessing(s.doc, s.processingRecipe) : undefined
+      const s = useStudio.getState(), a = s.processingRecipe ? analyzeProcessing(s.doc, s.processingRecipe, game.ctx()) : undefined
       const status = game.productionFor().devices.get(s.processingRecipe === 'steam' ? mixer : dyer)
-      setReport({ factor: a?.factor ?? 0, rate: status?.rate.mul(60).toNumber() ?? 0, capacity: status?.capacity.mul(60).toNumber() ?? 0 })
+      setReport({ processing: !!a, factor: a?.factor ?? 0, rate: status?.rate.mul(60).toNumber() ?? 0, capacity: status?.capacity.mul(60).toNumber() ?? 0 })
     }
     update(); const timer = setInterval(update, 250); return () => clearInterval(timer)
   }, [])
   return <><div className="fixture-buttons">{Object.entries(names).map(([id, name]) => <button className="btn sm" key={id} data-case={id} onClick={() => load(id)}>{name}</button>)}
     <button className="btn sm" onClick={() => useUI.getState().setView('blueprint')}>实际生产</button>
-  </div><output data-testid="processing-state">{t('processing.factor')} {fmtMul(report.factor)} · {t('ink.output')} {report.rate.toFixed(2)}/min · {t('ink.processing', { n: report.capacity.toFixed(2) })}</output></>
+  </div><output data-testid="processing-state">{report.processing ? <>{t('processing.factor')} {fmtMul(report.factor)} · {t('ink.output')} {report.rate.toFixed(2)}/min · {t('ink.processing', { n: report.capacity.toFixed(2) })}</> : t('processing.nativePreview')}</output></>
 }
 const controls = createRoot(document.getElementById('fixture-controls')!), app = createRoot(document.getElementById('root')!)
 controls.render(<Controls />); app.render(<App />)

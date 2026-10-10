@@ -314,6 +314,8 @@ function rotationCandidates(body: SymmetryGeometry): number[] | undefined {
 }
 
 /** Candidate reflection transforms that map source components to target components. */
+/** All proved axes, shared by local correspondence rules as well as the HUD. */
+export function geometryReflectionAxes(g: SymmetryGeometry): number[] { return reflectionAngles(g, g).map(angle => angle / 2) }
 function reflectionAngles(a: SymmetryGeometry, b: SymmetryGeometry): number[] {
   if (a.opaque !== undefined || b.opaque !== undefined) return []
   let targets = reflections.get(a)

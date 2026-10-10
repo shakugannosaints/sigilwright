@@ -40,7 +40,7 @@ function lineValue(l: AnalysisLine, kind: SigilAnalysis['kind']): string {
   if (l.phase === 'core') return l.count && l.count > 1 ? `×${l.count}` : ''
   if (l.phase === 'derive') return l.value !== undefined ? `+P ${fmtQuality(l.value)}` : ''
   if (l.phase === 'load') return l.mul !== undefined ? fmtMul(l.mul) : ''
-  if (l.phase === 'global' && kind === 'amplifier') {
+  if (kind === 'amplifier' && (l.phase === 'global' || l.ampMul !== undefined)) {
     const mul = l.ampMul ?? l.mul
     const throughput = l.tMul !== undefined ? t('studio.line.throughput', { mul: fmtMul(l.tMul) }) : ''
     return throughput ? `${mul !== undefined && mul !== 1 ? `${fmtMul(mul)} · ` : ''}${throughput}` : mul !== undefined ? fmtMul(mul) : ''

@@ -125,7 +125,7 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
     if (id && node.design && g.hasResearch('r.ink.processing')) {
       const design = g.state.designs[node.design]
       if (design && g.designReady(design.id)) {
-        status.processing = analyzeProcessing(design.doc, id)
+        status.processing = analyzeProcessing(design.doc, id, g.ctx())
         factor = status.processing.factor
       } else { factor = 0; status.limitedBy = 'processing' }
     }

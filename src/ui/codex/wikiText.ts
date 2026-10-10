@@ -5,6 +5,8 @@ import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
 import { AMPLIFIER_INK_GAIN } from '../../core/ink/pigment'
 import { PROCESSING } from '../../core/ink/processing'
+import { REGION_GAIN, REGION_LIMITS } from '../../core/geometry/regions'
+import { REGION_COLOR } from '../../core/ink/region-color'
 import { calculationText } from '../kit/calculations'
 import { GLOSSARY } from '../kit/glossary'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
@@ -13,8 +15,10 @@ import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wik
 export function wikiText(key: string): string {
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
-    processingWidth: PROCESSING.width, processingDensity: PROCESSING.coatingDensity,
-    processingReaction: PROCESSING.reaction, processingReference: PROCESSING.reference })
+    regionGain: REGION_GAIN, processingDensity: REGION_COLOR.density,
+    processingReference: PROCESSING.reference.toFixed(4), regionPaths: REGION_LIMITS.paths,
+    regionEdges: REGION_LIMITS.edges, regionIntersections: REGION_LIMITS.intersections,
+    colorAffinityGain: REGION_COLOR.affinity, colorPhaseGain: REGION_COLOR.phase, colorHarmonyGain: REGION_COLOR.harmony })
 }
 export function wikiBlockText(block: WikiBlock): string {
   switch (block.kind) {

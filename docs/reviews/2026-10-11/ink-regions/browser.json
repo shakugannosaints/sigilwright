@@ -1,0 +1,254 @@
+{
+  "checks": [
+    {
+      "case": "direct",
+      "name": "单环",
+      "factor": 2.35759224160274,
+      "area": 2.1124069002737764,
+      "regions": 1,
+      "relations": [],
+      "capacityPerMinute": 13.945993925697396,
+      "actualPerMinute": 13.945993925697396
+    },
+    {
+      "case": "winding",
+      "name": "双环环域",
+      "factor": 6.801233531549159,
+      "area": 2.432849350939936,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 1,
+          "multiplier": 1.325142912777136
+        },
+        {
+          "kind": "annulus",
+          "count": 1,
+          "multiplier": 1.380933335229226
+        },
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.43637556720225
+        }
+      ],
+      "capacityPerMinute": 40.231707521124626,
+      "actualPerMinute": 40.231707521124626
+    },
+    {
+      "case": "parallel",
+      "name": "六瓣轮转",
+      "factor": 10.36757131812131,
+      "area": 2.601552876437708,
+      "regions": 20,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 7,
+          "multiplier": 1.3699778709362946
+        },
+        {
+          "kind": "shared",
+          "count": 36,
+          "multiplier": 1.2398836973811478
+        },
+        {
+          "kind": "tangent",
+          "count": 6,
+          "multiplier": 1.1294719172108676
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.4013379705478548
+        },
+        {
+          "kind": "opposition",
+          "count": 15,
+          "multiplier": 2.063462206883989
+        }
+      ],
+      "capacityPerMinute": 61.32785987133285,
+      "actualPerMinute": 61.32785987133285
+    },
+    {
+      "case": "concentrated",
+      "name": "六瓣·偏置染色",
+      "factor": 6.164125491831511,
+      "area": 2.601552876437708,
+      "regions": 20,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 7,
+          "multiplier": 1.3699778709362946
+        },
+        {
+          "kind": "shared",
+          "count": 36,
+          "multiplier": 1.2398836973811478
+        },
+        {
+          "kind": "tangent",
+          "count": 6,
+          "multiplier": 1.1294719172108676
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.4013379705478548
+        },
+        {
+          "kind": "opposition",
+          "count": 15,
+          "multiplier": 2.063462206883989
+        }
+      ],
+      "capacityPerMinute": 36.46298759783755,
+      "actualPerMinute": 36.46298759783755
+    },
+    {
+      "case": "shortcut",
+      "name": "双环·横切",
+      "factor": 5.434278141178414,
+      "area": 2.432849350939936,
+      "regions": 4,
+      "relations": [
+        {
+          "kind": "enclosure",
+          "count": 1,
+          "multiplier": 1.325142912777136
+        },
+        {
+          "kind": "shared",
+          "count": 4,
+          "multiplier": 1.6004490253737411
+        }
+      ],
+      "capacityPerMinute": 32.145681772308144,
+      "actualPerMinute": 32.145681772308144
+    },
+    {
+      "case": "mixer",
+      "name": "两仪调和",
+      "factor": 6.037073674695144,
+      "area": 2.323521926595011,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.5161700292048819
+        }
+      ],
+      "capacityPerMinute": 35.83477679922398,
+      "actualPerMinute": 35.83477679922398
+    },
+    {
+      "case": "separate",
+      "name": "两仪·统一混色",
+      "factor": 4.995719417348006,
+      "area": 2.323521926595011,
+      "regions": 2,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 1,
+          "multiplier": 1.5161700292048819
+        }
+      ],
+      "capacityPerMinute": 29.653520880918386,
+      "actualPerMinute": 29.653520880918386
+    },
+    {
+      "case": "unpainted",
+      "name": "无色单环",
+      "factor": 1.0506249999999997,
+      "area": 2.1124069002737764,
+      "regions": 1,
+      "relations": [],
+      "capacityPerMinute": 6.214819343918896,
+      "actualPerMinute": 6.214819343918896
+    },
+    {
+      "case": "closed",
+      "name": "三圆闭切",
+      "factor": 3.050253675529029,
+      "area": 1.2423498044240193,
+      "regions": 4,
+      "relations": [
+        {
+          "kind": "shared",
+          "count": 3,
+          "multiplier": 1.0204736308169768
+        },
+        {
+          "kind": "tangent",
+          "count": 4,
+          "multiplier": 1.1107174121177354
+        },
+        {
+          "kind": "rotation",
+          "count": 1,
+          "multiplier": 1.2978500840248277
+        },
+        {
+          "kind": "opposition",
+          "count": 3,
+          "multiplier": 1.6181574251798474
+        }
+      ],
+      "capacityPerMinute": 17.930352358975586,
+      "actualPerMinute": 17.930352358975586
+    },
+    {
+      "case": "geometric relation highlights actual source strokes"
+    },
+    {
+      "case": "draft preview is free; save pays retained pigment",
+      "bill": {
+        "ink.water": 8
+      }
+    },
+    {
+      "case": "generator native analysis shares geometry rules",
+      "text": "法阵分析\n全局加成\n解析\n?\n生成阵\n炎\n5.55e226\n/s\n炎 5.55e226/s\n经济基数 39.6 · 工坊倍率 ×1.4e225\n本层负载\n?\n4.60 / 355.00\n本层承载效率 100%\n墨水加成 6 项加成 ?\n阵核 1 · 炎\n彩墨增幅\n×3.79\n阵核 1 · 炎\n几何配色\n×2.23\n阵核 2 · 炎\n彩墨增幅\n×3.79\n阵核 2 · 炎\n几何配色\n×2.23\n阵核 3 · 炎\n彩墨增幅\n×3.79\n阵核 3 · 炎\n几何配色\n×2.23\n阵核重叠0 / 3 个阵核受到重叠减益\n几何品质\nP 4.682\n阵核几何品质\n三角阵核\n几何基础产出 0.10\n×3\n结构\n流线\n3 处\n×3.25\n围合\n3 处\n×1.01\n共界\n3 处\n×1.06\n轮转对应\n3 处\n×1.08\n对置\n3 处\n×1.14\n全局\n旋转对称\n3 重\n×1.76\n镜像对称\n×1.2\n协律\n5 处\n×1.72\n4/4\n0%\n3/30"
+    },
+    {
+      "case": "amplifier native analysis shares geometry rules",
+      "text": "法阵分析\n全局加成\n解析\n?\n增幅阵\n×47.3\n基础增幅倍率；染色倍率见下方\nT 3.19e266/s\n本层负载\n?\n8.90 / 355.00\n本层承载效率 100%\n增幅阵色契 ?\n炎\n额外增幅 ×2.36\n×111\n磐\n额外增幅 ×1.56\n×73.4\n潮\n额外增幅 ×1.12\n×52.8\n岚\n额外增幅 ×1.15\n×54.4\n汽\n额外增幅 ×1.44\n×67.6\n熔\n额外增幅 ×2.12\n×99.1\n霆\n额外增幅 ×1.13\n×53.5\n砂\n额外增幅 ×1.29\n×60.7\n玄质\n额外增幅 ×1.17\n×55.1\n几何品质\nP 92.7\n结构\n围合\n×1.37\n共界\n×1.24\n相切与闭切\n×1.13\n轮转对应\n×1.4\n对置\n×2.06\n全局\n旋转对称\n6 重\n×2.9\n镜像对称\n×1.2\n协律\n5 处\n×1\n8/8\n0%\n6/30"
+    },
+    {
+      "case": "analysis zh-CN 150%",
+      "size": {
+        "width": 298,
+        "content": 298
+      }
+    },
+    {
+      "case": "wiki zh-CN 150%",
+      "text": "02\n共通配色\n涂层充分程度 q = 1 − exp(−单位长度保留墨量 / 8)\n色契 C = 按边界长度平均(q × 实际 RGB 色契)\n配色倍率 = 1 + 色泽共鸣强度 × (1.25C + 0.5F + 3H)\n\n同相配色比较几何对应位置的颜色相似度 S；对置使用反相配色 1−S。一条关系只选一种相位，同相、反相分别需要对应研究。环域沿内外同角度比较，轮转与对置沿实际变换比较，相切只比较接点附近的有限边界；共界比较两侧各自的其他边界，公共线自身仍只有一个颜色。比较包含两个方向，两边涂层取较弱值；关系按强度×面积加权后除以 1+总权重，得到 F。轮转组比较所有成员，也可以保留较低阶配色：n 重几何中的 k 重配色按 (1−1/k)/(1−1/n) 折算，取有效配色中的最高值。颜色不改变几何对称阶数，全图平均颜色不能代替局部分布。"
+    },
+    {
+      "case": "analysis en-US 150%",
+      "size": {
+        "width": 298,
+        "content": 298
+      }
+    },
+    {
+      "case": "wiki en-US 150%",
+      "text": "02\nShared color rules\nCoating q = 1 − exp(−retained pigment per unit length / 8)\nAffinity C = boundary-length average(q × actual RGB affinity)\nColor multiplier = pigment power × (1.25C + 0.5F + 3H) + 1\n\nIn-phase coloring uses similarity S at corresponding positions; opposition uses out-of-phase coloring 1−S. Each relation chooses one phase, requiring its respective research. Annuli compare matching angles; rotation and opposition use their actual transforms; tangency uses finite neighborhoods. Shared boundaries compare each side’s other strokes; the common stroke has one color. Comparisons average both directions and use the weaker coating. Relation weights are strength × area, normalized by 1 + total weight to give F. Rotation checks every member and also accepts lower-order color patterns: order k within order-n geometry receives (1−1/k)/(1−1/n), selecting the best valid pattern. Color does not change geometric symmetry; whole-drawing average color cannot replace local distribution."
+    },
+    {
+      "case": "mobile en-US 150% scroll reaches footer",
+      "mobile": {
+        "width": 388,
+        "content": 388,
+        "height": 126
+      }
+    }
+  ],
+  "errors": []
+}

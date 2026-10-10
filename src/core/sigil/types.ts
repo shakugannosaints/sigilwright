@@ -172,6 +172,8 @@ export interface Core {
 }
 
 export interface Features {
+  /** Original paid layers, including aliases folded into one physical stroke. */
+  paint?: Map<string, ShapeDef>
   ward: CircleF
   shapes: FeatureShape[]
   active: FeatureShape[]
