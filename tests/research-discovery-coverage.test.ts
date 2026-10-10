@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest'
+import '../src/content'
+import { R } from '../src/core/registry'
+import { Game } from '../src/core/economy/game'
+import { discoverableResearch, researchDiscoveryRuleIds } from '../src/core/economy/research-discovery'
+import { analyze, defaultContext } from '../src/core/sigil/analyze'
+import { addShape } from '../src/core/sigil/ops'
+import { subInfoFromAnalysis } from '../src/core/sigil/sub-contract'
+import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
+import { packPreview, unpackPreview } from '../src/ui/studio/preview'
+import { deserialize, serialize } from '../src/core/save/save'
+import { PHI } from '../src/content/primitives/curves'
+
+const put = (doc: SigilDoc, prim: string, p: Record<string, number>) => addShape(doc, prim, p).doc
+const polygon = (prim: string, R = .4) => put(emptyDoc(), prim, { cx: 0, cy: 0, R, rot: Math.PI / 2 })
+const baseline = defaultContext({ wardTier: 1, precision: .01, capacity: 400,
+  ruleState: id => id === 'core.tri' ? 'mastered' : 'unknown' })
+const child = subInfoFromAnalysis(analyze(polygon('tri'), baseline))
+
+function width() {
+  let doc = polygon('tri', .45)
+  const vertices = R.primitives.must('tri').geom(doc.shapes[0].p).vertices
+  const sag = .45 * Math.sqrt(3) * (1 - Math.cos(Math.PI / 6))
+  for (let i = 0; i < 3; i++) {
+    const v = vertices[i], a = vertices[(i + 1) % 3], b = vertices[(i + 2) % 3]
+    const dx = b.x - a.x, dy = b.y - a.y
+    const mx = (a.x + b.x) / 2 - v.x, my = (a.y + b.y) / 2 - v.y
+    doc = put(doc, 'arc', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, h: -dy * mx + dx * my > 0 ? sag : -sag })
+  }
+  return doc
+}
+function growth() {
+  let doc = put(emptyDoc(), 'spiral', { cx: 0, cy: 0, R: .8, rot: 0, q: 8, w: 1 })
+  for (let j = 0; j < 5; j++) {
+    const angle = 4 * Math.PI - j * Math.PI / 2, radius = .8 * PHI ** -j
+    doc = put(doc, 'tri', { cx: radius * Math.cos(angle), cy: radius * Math.sin(angle), R: .1 * PHI ** -j, rot: Math.PI / 2 })
+  }
+  return doc
+}
+function spokes() {
+  let doc = emptyDoc()
+  for (let i = 0; i < 3; i++) doc = put(doc, 'segment', { x1: 0, y1: 0,
+    x2: .6 * Math.cos(i * 2 * Math.PI / 3), y2: .6 * Math.sin(i * 2 * Math.PI / 3) })
+  return doc
+}
+const samples: Record<string, () => SigilDoc> = {
+  'core.square': () => polygon('square'),
+  'core.hex': () => polygon('hex'),
+  'core.spokes': spokes,
+  'core.pent': () => polygon('pent'),
+  'core.sub': () => put(emptyDoc(), 'sub', { did: 7, cx: 0, cy: 0, r: .5, rot: 0 }),
+  'core.itri': () => put(emptyDoc(), 'itri', { ax: 0, ay: -.6, rot: Math.PI / 2, h: 1.1, w: .4 }),
+  'st.stream': () => put(polygon('tri', .2), 'circle', { cx: 0, cy: 0, r: .5 }),
+  'st.width': width,
+  'st.petal': () => put(put(emptyDoc(), 'rose', { cx: 0, cy: 0, R: .9, rot: 0, n: 4 }), 'tri', { cx: .5, cy: 0, R: .06, rot: Math.PI / 2 }),
+  'st.lock': () => put(polygon('tri', .6), 'cycloid', { cx: 0, cy: 0, R: .6, rot: Math.PI / 2, n: 3 }),
+  'st.growth': growth,
+}
+
+describe('complete current one-off research discovery coverage', () => {
+  const research = R.research.all().filter(r => discoverableResearch(r.id))
+  const pairs = research.flatMap(r => researchDiscoveryRuleIds(r.id).map(rule => [r.id, rule] as const))
+  it('covers every current eligible rule rather than only the early polygon cases', () => {
+    expect([...new Set(pairs.map(([, rule]) => rule))].sort()).toEqual(Object.keys(samples).sort())
+  })
+  it.each(pairs)('recognizes %s through %s with no premature effect or repeated discovery', (id, rule) => {
+    const g = new Game(), doc = samples[rule]()
+    const context = { ...baseline, researchPending: (research: string) => !g.hasResearched(research), sub: (did: number) => did === 7 ? child : null }
+    const before = g.researchCost(id), result = analyze(doc, context)
+    expect(result.observations?.some(hit => hit.rule === rule)).toBe(true)
+    expect(result.features.applied.has(rule)).toBe(false)
+    expect(result.lines.some(line => line.rule === rule && line.active)).toBe(false)
+    const preview = unpackPreview(structuredClone(packPreview(1, result)))
+    g.notice(preview); g.notice(preview)
+    expect(g.state.researchDiscoveries.filter(item => item === id)).toHaveLength(1)
+    expect(g.hasResearch(id)).toBe(false)
+    expect(g.researchDiscount(id)).toBe(.5)
+    for (const [currency, amount] of Object.entries(before)) expect(g.researchCost(id)[currency].eq(amount.mul(.5))).toBe(true)
+    expect(new Game(deserialize(serialize(g.state))).researchDiscount(id)).toBe(.5)
+    const guides = { ...doc, shapes: doc.shapes.map(s => ({ ...s, guide: true })) }
+    expect(analyze(guides, context).observations?.some(hit => hit.rule === rule)).toBe(false)
+  })
+
+  it('uses a real saved generator for sub-sigil discovery and rejects missing references', () => {
+    const g = new Game(), id = g.createDesign('child', polygon('tri'))
+    const doc = put(emptyDoc(), 'sub', { did: Number(id.slice(1)), cx: 0, cy: 0, r: .5, rot: 0 })
+    const result = g.analyzeDoc(doc)
+    expect(result.observations?.some(hit => hit.rule === 'core.sub')).toBe(true)
+    expect(result.total).toBe(0)
+    g.notice(result)
+    expect(g.researchDiscount('r.sub')).toBe(.5)
+    expect(g.hasResearch('r.sub')).toBe(false)
+    const missing = put(emptyDoc(), 'sub', { did: 999, cx: 0, cy: 0, r: .5, rot: 0 })
+    expect(g.analyzeDoc(missing).observations?.some(hit => hit.rule === 'core.sub')).toBe(false)
+  })
+
+  it.each(['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'])('does not treat a bare curve as evidence for %s', rule => {
+    const doc = samples[rule]()
+    const bare = { ...doc, shapes: doc.shapes.filter(s => s.prim !== 'tri') }
+    expect(analyze(bare, baseline).observations?.some(hit => hit.rule === rule)).toBe(false)
+  })
+})
