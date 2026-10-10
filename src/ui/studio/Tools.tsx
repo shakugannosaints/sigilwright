@@ -22,6 +22,7 @@ import { libraryAnalysis } from '../sigil/presentation'
 import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 import { actionKey, editingText, runEditAction } from './actions'
 import { toolbarLayout } from './toolbarLayout'
+import { designRate } from './metrics'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
@@ -283,6 +284,12 @@ export function embeddable(selfId?: string): { id: string; did: number; name: st
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 
+/** A picker reads completed delivery only; never run a solver while rendering it. */
+export function subarrayRate(id: string) {
+  const a = subAnalysis(id)
+  return a?.economy ? designRate(a, game) : undefined
+}
+
 function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void }) {
   useLocale()
   const st = useEditorState()
@@ -339,12 +346,13 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
       {list.length === 0 && <span className="sub-pick-empty dim">{t(summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
       {list.map(d => {
         const a = subAnalysis(d.id)
+        const rate = subarrayRate(d.id)
         return (
           <button key={d.id} className={`sub-pick-row ${st.subDid === d.did ? 'on' : ''}`}
             onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
             <SigilThumb doc={game.state.designs[d.id].doc} analysis={a} size={30} />
             <span className="sub-pick-name">{d.name}</span>
-            <span className="mono dim">{fmtRate(a ? Object.values(a.output).reduce((n, v) => n + v, 0) : 0, numberFormat())}</span>
+            <span className="mono dim">{rate ? fmtRate(rate, numberFormat()) : '…'}</span>
           </button>
         )
       })}

@@ -28,7 +28,7 @@ export function designRates(a: Pick<SigilAnalysis, 'kind' | 'output' | 'geometri
   const r = generatorRates({ stats: g.stats, k: g.stats.get('k'), analysis: a, ...u })
   return Object.fromEntries(ELEMENTS.map(e => [e, (e === 'aether' ? u.aetherUnit : u.unit).mul(r[e])])) as Record<ElementId, Decimal>
 }
-export function designRate(a: SigilAnalysis, g: Game): Decimal {
+export function designRate(a: Parameters<typeof designRates>[0], g: Game): Decimal {
   const r = designRates(a, g)
   return ELEMENTS.reduce((s, e) => s.add(r[e]), new Decimal(0))
 }

@@ -8,6 +8,7 @@ import { replaceGame } from '../../src/ui/runtime'
 import { useEditorState, useStudio } from '../../src/ui/studio/studioStore'
 import { Toolbar } from '../../src/ui/studio/Tools'
 import { ActionBar } from '../../src/ui/studio/ActionBar'
+import { useEconomicPreview } from '../../src/ui/studio/useEconomicPreview'
 import { TipLayer } from '../../src/ui/kit/Tip'
 import { useUI } from '../../src/ui/store'
 import '../../src/ui/styles/base.css'
@@ -24,6 +25,7 @@ useUI.setState(s => ({ settings: { ...s.settings, geometrySound: false, guide: f
 
 function Fixture() {
   const st = useEditorState()
+  const economic = useEconomicPreview(game, st.doc, st.designId)
   return <main style={{ padding: 24 }}>
     <h1 style={{ fontSize: 20 }}>工具栏菜单跨空隙回归</h1>
     <p>点击图标展开菜单，慢慢移过间隙，再选择选项。点击画布外部或按 Esc 关闭菜单。</p>
@@ -34,7 +36,7 @@ function Fixture() {
       st.set({ doc: circle, tool: 'select', selection: [circle.shapes[0].id] })
     }}>测试圆形构造菜单</button>
     <div className="studio-stage" style={{ position: 'relative', height: 430, width: 900, border: '1px solid var(--line)' }}>
-      <Toolbar /><ActionBar analysis={game.analyzeDoc(st.doc)} />
+      <Toolbar /><ActionBar analysis={game.analyzeDoc(st.doc)} economic={economic} />
       <div style={{ position: 'absolute', left: 400, top: 190, pointerEvents: 'none', color: 'var(--text-2)' }}>画布空白区域</div>
     </div><TipLayer />
   </main>

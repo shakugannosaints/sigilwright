@@ -4,11 +4,13 @@ import { Game } from '../src/core/economy/game'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { computeSummary, summariesFor } from '../src/ui/blueprint/librarySummaries'
+import { R } from '../src/core/registry'
 
 vi.hoisted(() => vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => undefined, removeItem: () => undefined }))
 let game: typeof import('../src/ui/runtime')['game']
 let embeddable: typeof import('../src/ui/studio/Tools')['embeddable']
-beforeAll(async () => { ({ game } = await import('../src/ui/runtime')); ({ embeddable } = await import('../src/ui/studio/Tools')) })
+let subarrayRate: typeof import('../src/ui/studio/Tools')['subarrayRate']
+beforeAll(async () => { ({ game } = await import('../src/ui/runtime')); ({ embeddable, subarrayRate } = await import('../src/ui/studio/Tools')) })
 const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0 }).doc
 const ring = () => addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .5 }).doc
 const warmSave = (name: string, doc = triangle(), id?: string) => {
@@ -27,8 +29,34 @@ it('offers a just-saved solved generator before background library summaries arr
   expect(summariesFor(game).current(game, id)).toBeUndefined()
   const solve = vi.spyOn(game, 'analyzeDoc'), production = vi.spyOn(game, 'productionShape')
   expect(embeddable()).toContainEqual({ id, did: Number(id.slice(1)), name: '新子阵' })
+  expect(subarrayRate(id)).toBeUndefined()
   expect(solve).not.toHaveBeenCalled(); expect(production).not.toHaveBeenCalled()
   solve.mockRestore(); production.mockRestore()
+})
+
+it.each(['recursive', 'overlap'])('matches blueprint delivery for %s geometry without solving from the picker', mode => {
+  game.state.ward = 6
+  game.state.research = R.research.all().map(r => r.id).filter(id => id !== 'r.ley')
+  game.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+  game.state.flags['legacy.subDepth'] = 10; game.invalidate()
+  let doc = triangle()
+  if (mode === 'overlap') for (let i = 1; i < 10; i++) doc = addShape(doc, 'tri', { cx: 0, cy: 0, R: .6 - i * .02, rot: i * .025 }).doc
+  const id = warmSave(mode, doc)
+  if (mode === 'recursive') {
+    doc = addShape(doc, 'sub', { did: Number(id.slice(1)), cx: 0, cy: 0, r: .4, rot: 0 }).doc
+    warmSave(mode, doc, id)
+  }
+  const cache = summariesFor(game), summary = computeSummary(game, { id, key: cache.key(game, id) })
+  expect(cache.accept(game, summary)).toBe(true)
+  expect(Number(summary.analysis.economy!.total)).not.toBeCloseTo(Object.values(summary.analysis.output).reduce((n, v) => n + v, 0), 6)
+  const node = { id: 'picker-rate', type: 'sigil', design: id, x: 0, y: 0 }
+  const solved = R.nodes.must('sigil').solve(node, {}, game.nodeEnv(node))
+  const expected = Object.values(solved.out).reduce((n, f) => n.add(game.flowTotalD(f)), game.flowTotalD(undefined))
+  const solve = vi.spyOn(game, 'analyzeDoc'), production = vi.spyOn(game, 'productionShape')
+  expect(subarrayRate(id)!.div(expected).toNumber()).toBeCloseTo(1, 12)
+  expect(solve).not.toHaveBeenCalled(); expect(production).not.toHaveBeenCalled()
+  game.state.upgrades['u.capacity'] = (game.state.upgrades['u.capacity'] ?? 0) + 1; game.invalidate()
+  expect(subarrayRate(id)).toBeUndefined()
 })
 it('uses the saved revision when editing changes between generator and amplifier', () => {
   const id = warmSave('源阵'), cache = summariesFor(game)

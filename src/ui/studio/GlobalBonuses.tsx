@@ -40,6 +40,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const tier = ctx.wardTier ?? game.state.ward
   const gates = gatedBonusRules(a, tier)
   const rates = designRates(a, game)
+  const output = a.economy?.output ?? a.output
   const futureStars = R.stars.all().filter(s => !game.state.stars.includes(s.id) && s.mods?.some(m => stats.includes(m.stat) || conditions.includes(m.stat) || m.stat.startsWith('tune.')))
   const isRelevant = (id: string) => ['condense.mul', 'insight.mul', 'stardust.mul', 'crown.mul', 'seal.mul'].includes(id)
     ? a.kind === 'generator' && a.total > 0
@@ -58,11 +59,11 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
     <div className="an-bonuses-status dim" role="status">{pending ? t('studio.analyzing') : ''}</div>
     <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.help')}</GlossaryText></p>
     {trial && <p className="an-bonus-note ley"><GlossaryText>{t('studio.bonuses.trial')}</GlossaryText></p>}
-    {!trial && a.kind === 'generator' && a.total > 0 && <>
+    {!trial && a.kind === 'generator' && ELEMENTS.some(e => new Decimal(output[e]).gt(0)) && <>
       <div className="eyebrow an-eyebrow">{t('studio.bonuses.effective')}</div>
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.effective.help')}</GlossaryText></p>
-      <div className="an-bonus-sources">{ELEMENTS.filter(e => a.output[e] > 0).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(a.output[e]), nf)}</span></div>)}</div>
-      {ELEMENTS.some(e => e !== 'aether' && a.output[e] > 0) && <div className="an-bonus-sources">
+      <div className="an-bonus-sources">{ELEMENTS.filter(e => new Decimal(output[e]).gt(0)).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(output[e]), nf)}</span></div>)}</div>
+      {ELEMENTS.some(e => e !== 'aether' && new Decimal(output[e]).gt(0)) && <div className="an-bonus-sources">
         <div><span>{t('studio.bonuses.resonance')}</span><span className="mono gold">{fmtMul(new Decimal(a.economy?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, game.stats.get('k') - 1)).add(1), nf)}</span></div>
         <div><span>{a.economy ? t('ui.text.608a3ab2c0') : t('studio.bonuses.resonanceBase')}</span><span className="mono">{fmt(a.economy?.geometricFour ?? a.geometricFour, nf)}{a.economy ? '' : ' P'}</span></div>
       </div>}

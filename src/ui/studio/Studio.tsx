@@ -429,7 +429,7 @@ export function Studio() {
             <StudioCanvas analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || !!st.processingRecipe && game.hasResearch('r.ink.processing')} />
             <BackgroundWorkStatus key={nonce} pending={solving && (pending || economic.pending) && !economic.error} />
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar /></SidePanel>
-            {st.tool !== 'rotate' && <ActionBar analysis={analysis} />}
+            {st.tool !== 'rotate' && <ActionBar analysis={analysis} economic={economic} />}
             <ConstructionMenu />
             {st.tool !== 'rotate' && <PropsPanel />}
             <CommandBar onAction={onAction} />
