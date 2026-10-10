@@ -170,7 +170,7 @@ function SubarrayWorkbench() {
   ]
   return <details className="project-queue" onToggle={e => setOpen(e.currentTarget.open)}><summary>{t('ui.text.871cfa7817')}{depth}{t('ui.text.d9ed326b27')}{policy.power === 1 ? t('rs.sub.full') : t('ui.text.f8a2d3c9b5', { p0: fmt(policy.reference), p1: policy.power })}</summary>
     {open && <>
-    <p className="dim">{t('ui.text.e4ceb1b401')}{depth}{t('ui.text.afaff784c9')}</p>
+    <p className="dim">{t('projects.sub.layers', { n: depth })}</p>
     <p className="dim">{t('ui.text.0b5e5288ad')}{coupling}。{policy.coupling !== 'legacy' && t('ui.text.84ddddaddf')}</p>
     {examples.filter(([, , ready]) => ready).map(([kind, label]) => <button className="btn small" key={kind} onClick={() => {
       const ids = createSubarraySample(game, kind)
