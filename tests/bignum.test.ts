@@ -46,7 +46,7 @@ describe('number formatting at every magnitude', () => {
   })
   it('multiplier helpers stay exact past 1e308', () => {
     expect(fmtMul(new Decimal('1e500'))).toBe('×1e500')
-    expect(mulText(2, 10)).toBe('×1020')
+    expect(mulText(2, 10)).toBe('×1024')
     expect(mulText(10, 400)).toBe('×1e400')
     expect(tidyNums('×1.5e400 and 12345')).toBe('×1.5e400 and 1.23e4')
   })

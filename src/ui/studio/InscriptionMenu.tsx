@@ -110,7 +110,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
                 return (
                   <Tip key={h.house} content={t(h.applies ? `ins.fx.${hd.target.kind}` : `ins.fx.need.${hd.target.kind}`, { house: t(`ins.house.${h.house}`), cap: fmtMul(cap) })}>
                     <span className={`chip ins-chip ${h.applies ? '' : 'faint'}`} style={{ ['--hc' as string]: hd.color }}>
-                      {hd.mark} {hd.target.kind === 'capacity' ? `+${Math.round((ins.capacityMul - 1) * 100)}%` : fmtMul(h.applies ? h.eff : h.mul)}
+                      {hd.mark} {fmtMul(hd.target.kind === 'capacity' ? ins.capacityMul : h.applies ? h.eff : h.mul)}
                       {h.applies && h.mul > h.eff + 1e-9 && <span className="dim"> · {t('ins.capped')}</span>}
                     </span>
                   </Tip>

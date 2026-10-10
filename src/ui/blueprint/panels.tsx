@@ -224,7 +224,7 @@ function UpgradeRow({ id }: { id: string }) {
         <div className="up-main">
           <span className="up-ico"><Icon name={u.icon} size={16} /></span>
           <div className="up-text">
-            <span className="up-name">{t(u.nameKey)} <span className="up-lv mono">{L > 0 ? `Lv ${L}` : ''}</span></span>
+            <span className="up-name">{t(u.nameKey)} <span className="up-lv mono">{L > 0 ? t('codex.lv', { l: L }) : ''}</span></span>
             <span className="up-eff mono">{maxed ? tidyNums(show.cur, nf) : <>{tidyNums(show.cur, nf)} <span className="dim">→</span> {tidyNums(after, nf)}</>}</span>
             {locked && u.lockedKey && <span className="dim">{t(u.lockedKey)}</span>}
           </div>

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { R } from '../../core/registry'
-import { fmt } from '../../core/math/format'
+import { fmt, fmtMul, fmtQuality } from '../../core/math/format'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { curioGrantText, curioRewardSummary } from '../curio'
 import { game, onGameReplaced, saveNow } from '../runtime'
@@ -58,12 +58,12 @@ export function useGameToasts(): void {
         game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)
           if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000 })
-          else ui().toast({ tone: 'gold', titleKey: 'toast.ley.named', bodyKey: 'toast.ley.named.body', params: { name: n ? t(n.nameKey) : String(id), m: n ? `×${n.bonus}` : '' }, ttl: 8000 })
+          else ui().toast({ tone: 'gold', titleKey: 'toast.ley.named', bodyKey: 'toast.ley.named.body', params: { name: n ? t(n.nameKey) : String(id), m: n ? fmtMul(n.bonus) : '' }, ttl: 8000 })
           sfx('star')
         }),
         game.bus.on('trial:record', ({ id, score }) => {
           const d = R.trials.get(id)
-          ui().toast({ tone: 'gold', titleKey: 'toast.trial', params: { name: d ? t(d.nameKey) : id, p: score >= 100 ? score.toFixed(0) : score.toFixed(2) } })
+          ui().toast({ tone: 'gold', titleKey: 'toast.trial', params: { name: d ? t(d.nameKey) : id, p: fmtQuality(score) } })
         }),
         game.bus.on('ward:advance', ({ tier }) => {
           ui().toast({ tone: 'gold', titleKey: 'toast.ward', bodyKey: `toast.ward.body.${tier}`, params: { name: t(`ward.${tier}`) }, ttl: 9000, action: { labelKey: 'toast.view', run: () => ui().setView('stars') } })

@@ -3,7 +3,7 @@ import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { fmt, fmtMul, fmtQuality } from '../../core/math/format'
+import { fmt, fmtMul, fmtPct, fmtQuality } from '../../core/math/format'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { albumCheck, albumMul, albumNextStage, albumSlot, albumSlotsOpen, albumThreshold, endingReached, enshrine, graduationCount, GRADUATION_TASKS, unenshrine } from '../../content/economy/chapter6'
 import { BAL } from '../../content/economy/balance'
@@ -171,7 +171,7 @@ export function Album() {
             {opened.named.length > 0 && (
               <div className="al-sig">{opened.named.map(n => <span key={n} className="chip gold"><Icon name="star" size={12} />{t(R.named.get(n)?.nameKey ?? n)}</span>)}</div>
             )}
-            {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {Math.round(opened.methodShare * 100)}%</div>}
+            {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {fmtPct(opened.methodShare)}</div>}
             {savedCheck && <>
               {Object.entries(savedCheck.cost).map(([currency, amount]) => <div key={currency} className="an-sub">{t('album.commission.cost', { currency: t(R.resources.must(currency).nameKey), n: fmt(amount, nf) })}</div>)}
               <button className="btn primary" disabled={!savedCheck.ok} onClick={() => doEnshrine(opened.did, opened.slot!)}>
@@ -227,7 +227,7 @@ export function Album() {
                 <div className="al-label">{t('album.candidate')}</div>
                 <div className="an-sub">{game.state.designs[pick!]?.name}</div>
                 <Sig ids={check.sig} />
-                {task && <div className="an-sub al-method-value mono">{t('album.method.share')} {Math.round(check.methodShare * 100)}% / {Math.round(BAL.ch6.album.stageShares[check.stage - 1] * 100)}%</div>}
+                {task && <div className="an-sub al-method-value mono">{t('album.method.share')} {fmtPct(check.methodShare)} / {fmtPct(BAL.ch6.album.stageShares[check.stage - 1])}</div>}
                 {check.clash.map(c => <div key={c.id} className="an-sub clash">{t('album.clash', { name: c.name })}</div>)}
                 <ul className="al-reqs">
                   {check.reqs.map(r => (

@@ -65,9 +65,7 @@ export function fmt(value: DecimalSource, format: NumberFormat = current, fine =
 
 /** Multiplier text for a levelled upgrade: `×base^L`, exact at any level. */
 export function mulText(base: number, L: number, format: NumberFormat = current): string {
-  const x = base ** L
-  if (Number.isFinite(x) && x < 1e4) return `×${Number(x.toPrecision(3))}`
-  return `×${fmt(Decimal.pow(base, L), format)}`
+  return fmtMul(Decimal.pow(base, L), format)
 }
 
 /** Format a per-second rate. */
@@ -83,6 +81,11 @@ export function fmtQuality(value: DecimalSource, format: NumberFormat = current)
   return p < 10 ? p.toFixed(3) : p < 1000 ? p.toFixed(1) : fmt(p, format, true)
 }
 
+/** Load and its capacity have the same precision in full panels and compact previews. */
+export function fmtLoad(load: number, capacity: number): string {
+  return `${load.toFixed(2)} / ${capacity.toFixed(2)}`
+}
+
 /** Format a multiplier such as ×1.4. */
 export function fmtMul(v: DecimalSource, format: NumberFormat = current): string {
   const d = v instanceof Decimal ? v : new Decimal(v)
@@ -94,7 +97,7 @@ export function fmtMul(v: DecimalSource, format: NumberFormat = current): string
   return `×${trimFixed(x, 2)}`
 }
 
-export function fmtPct(x: number, digits = 0): string {
+export function fmtPct(x: number, digits = 2): string {
   return `${trimFixed(x * 100, digits)}%`
 }
 

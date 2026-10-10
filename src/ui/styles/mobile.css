@@ -84,6 +84,9 @@
 .m-peek-title { color: var(--text-1); letter-spacing: 0.14em; }
 .m-peek .mono { font-size: .8125rem; white-space: nowrap; }
 .m-peek-sub { margin-left: auto; color: var(--text-2); }
+.m-sheet[data-sheet="studio"] .m-peek { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; }
+.m-sheet[data-sheet="studio"] .m-peek > .mono { justify-self: end; }
+.m-sheet[data-sheet="studio"] .m-peek-sub { grid-column: 1 / -1; margin-left: 0; }
 
 /* ── Studio ── */
 .is-mobile .studio-top { height: auto; min-height: 80px; flex-wrap: wrap; align-content: center; gap: 4px; padding: 4px 6px; }

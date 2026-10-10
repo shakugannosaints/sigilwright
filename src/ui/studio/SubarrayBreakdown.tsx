@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import Decimal from 'break_eternity.js'
-import { fmt, fmtPct } from '../../core/math/format'
+import { fmt, fmtLoad, fmtPct } from '../../core/math/format'
 import type { InspectionEdge, InspectionLayer, SubInspection } from '../../core/sigil/sub-inspection'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
@@ -30,7 +30,7 @@ function Layer({ layer, level, incoming, incomingLoad, incomingArea, highlight, 
   return <div className="an-sub-layer" data-layer={level}>
     {!level && <div className="an-sub-heading">{t('studio.sub.root')} · {name(layer.design)}</div>}
     <div className="an-bonus-sources">
-      <div><span>{t('studio.sub.localLoad')}</span><span className={`mono ${layer.load > layer.capacity ? 'warn' : ''}`}>{layer.load.toFixed(2)} / {layer.capacity.toFixed(0)}</span></div>
+      <div><span>{t('studio.sub.localLoad')}</span><span className={`mono ${layer.load > layer.capacity ? 'warn' : ''}`}>{fmtLoad(layer.load, layer.capacity)}</span></div>
       {layer.edges.length > 0 && <div><span>{t('studio.sub.referenceLoad')}</span><span className="mono">{rows.reduce((sum, [, row]) => sum + row.load, 0).toFixed(2)}</span></div>}
       <div><span>{t('studio.sub.localEfficiency')}</span><span className="mono">{fmtPct(layer.eta)}</span></div>
       <div><span>{t('studio.sub.base')}</span><span className="mono">{fmt(layer.total, nf, true)}</span></div>

@@ -210,7 +210,7 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
             <span className="mono">{x}</span>
             <button className="btn sm icon ghost" onClick={() => setW(i, x + 1)}>+</button>
             <span className="mono dim">{fmtPct(x / sw)}</span>
-            <span className="mono">{fmt(game.flowTotalD(flow?.out[`o${i + 1}`]), nf, true)}</span>
+            <span className="mono">{fmt(game.flowTotalD(flow?.out[`o${i + 1}`]), nf, true)}/s</span>
           </div>
         ))}
         <RoutingControls nodeId={node.id} n={n} max={routingLimit(env)} />

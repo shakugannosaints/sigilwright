@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { copySelection } from './clipboard'
 import { deleteShapes, duplicateShapes } from '../../core/sigil/ops'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
-import { fmtMul } from '../../core/math/format'
+import { fmtLoad, fmtMul } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useEditorState, useStudio } from './studioStore'
@@ -26,7 +26,7 @@ function ConstructDelta({ name, doc, id, before }: { name: string; doc: SigilDoc
     <div className="tip-title">{name}</div>
     {a.kind === 'amplifier' ? <div className="mono">{fmtMul(before.m)} → {fmtMul(a.m)}</div>
       : <div className="mono" style={{ color: rate.gt(baseRate.mul(1 + 1e-9)) ? 'var(--ok)' : rate.lt(baseRate.mul(1 - 1e-9)) ? 'var(--warn)' : undefined }}>{fmt(baseRate, nf, true)} → {fmt(rate, nf, true)} /s</div>}
-    <div className="dim mono">{t('studio.load')} {a.load.toFixed(2)} / {a.capacity.toFixed(0)}</div>
+    <div className="dim mono">{t('studio.load')} {fmtLoad(a.load, a.capacity)}</div>
   </>
 }
 

@@ -8,7 +8,8 @@ import en from '../src/i18n/en-US.json'
 import releaseCatalog from '../src/ui/title/releases.en.json'
 import { hasKey, setLocale, t } from '../src/i18n'
 import { R } from '../src/core/registry'
-import { fmtQuality, setNumberFormat } from '../src/core/math/format'
+import { fmtLoad, fmtPct, fmtQuality, setNumberFormat } from '../src/core/math/format'
+import { curioGrantText, curioRewardSummary, curioRewardText } from '../src/ui/curio'
 import { GLOSSARY, glossaryParts } from '../src/ui/kit/glossary'
 import { calculationText } from '../src/ui/kit/calculations'
 import { Game } from '../src/core/economy/game'
@@ -86,6 +87,24 @@ describe('canonical player terminology', () => {
 })
 
 describe('shared quality formatting', () => {
+  it('preserves fractional capacity and meaningful percentage precision', () => {
+    expect(fmtLoad(8.3, 8.4)).toBe('8.30 / 8.40')
+    expect(fmtPct(.1496)).toBe('14.96%')
+    expect(fmtPct(.15)).toBe('15%')
+    expect(fmtPct(.035)).toBe('3.5%')
+  })
+
+  it.each(['zh-CN', 'en-US'] as const)('uses localized separators for compound rewards in %s', locale => {
+    setLocale(locale)
+    const reward = { floor: { up: 'u.ink', now: 1, lv: 2 }, burst: { res: 'mana', min: 3 } }
+    const receipt = { floor: { up: 'u.ink', levels: 1, lv: 2 }, burst: { res: 'mana', amount: '12' } }
+    for (const text of [curioRewardText(reward), curioRewardSummary(reward), curioGrantText(receipt)]) {
+      expect(text).toContain(locale === 'zh-CN' ? '；' : '; ')
+      if (locale === 'en-US') expect(text).not.toContain('；')
+      expect(text).not.toMatch(/[。.][；;]/)
+    }
+  })
+
   it('keeps small scores precise and respects every selected notation for large scores', () => {
     expect(fmtQuality(1.234, 'standard')).toBe('1.234')
     expect(fmtQuality(100.1, 'standard')).toBe('100.1')

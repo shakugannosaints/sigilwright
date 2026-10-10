@@ -1,7 +1,7 @@
 import { R } from '../core/registry'
 import type { CurioReward, CurioGrantResult } from '../core/sigil/defs'
-import { fmt } from '../core/math/format'
-import { t } from '../i18n'
+import { fmt, fmtPct } from '../core/math/format'
+import { clauseSeparator, t } from '../i18n'
 
 /** Concrete wording of a curio reward, e.g. "墨质精炼发现时提升 1 级；每次重置后从 2 级开始". */
 export function curioRewardText(r: CurioReward): string {
@@ -15,9 +15,9 @@ export function curioRewardText(r: CurioReward): string {
     const d = R.resources.get(r.burst.res)
     parts.push(t('named.curio.r.burst', { res: d ? t(d.nameKey) : r.burst.res, min: r.burst.min }))
   }
-  if (r.cut) parts.push(t(`named.curio.r.cut.${r.cut.layer}`, { pct: `${Math.round(r.cut.frac * 100)}%` }))
+  if (r.cut) parts.push(t(`named.curio.r.cut.${r.cut.layer}`, { pct: fmtPct(r.cut.frac) }))
   if (r.startMana) parts.push(t('named.curio.r.start', { v: r.startMana }))
-  return parts.join('；')
+  return parts.map((part, i) => i < parts.length - 1 ? part.replace(/[。.]+$/, '') : part).join(clauseSeparator())
 }
 
 /** Atlas summaries keep amounts visible; glossary terms explain settlement. */
@@ -30,9 +30,9 @@ export function curioRewardSummary(r: CurioReward): string {
     parts.push(t('named.curio.short.floor', params))
   }
   if (r.burst) parts.push(t('named.curio.short.burst', { res: t(R.resources.must(r.burst.res).nameKey), min: r.burst.min }))
-  if (r.cut) parts.push(t('named.curio.short.cut', { layer: t(R.prestige.must(r.cut.layer).nameKey), pct: `${Math.round(r.cut.frac * 100)}%` }))
+  if (r.cut) parts.push(t('named.curio.short.cut', { layer: t(R.prestige.must(r.cut.layer).nameKey), pct: fmtPct(r.cut.frac) }))
   if (r.startMana) parts.push(t('named.curio.r.start', { v: r.startMana }))
-  return parts.join('；')
+  return parts.join(clauseSeparator())
 }
 
 /** Actual discovery outcome; the atlas keeps the conditional reward description. */
@@ -58,7 +58,7 @@ export function curioGrantText(r: CurioGrantResult): string {
   }
   if (r.startMana) parts.push(t('named.curio.receipt.start', { v: r.startMana }))
   if (skipped) parts.push(t('named.curio.receipt.noReplay'))
-  return parts.join('；')
+  return parts.join(clauseSeparator())
 }
 
 /** Reward line of a named figure: the curio's concrete reward or the major figure's bonus text. */

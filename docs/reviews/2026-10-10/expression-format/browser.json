@@ -1,0 +1,86 @@
+[
+  {
+    "locale": "zh-CN",
+    "width": 1440,
+    "load": "2.35 / 229.00",
+    "peekBounds": [],
+    "toast": [
+      "试炼纪录 · 轻阵 P 1.234"
+    ],
+    "errors": []
+  },
+  {
+    "locale": "zh-CN",
+    "width": 390,
+    "peek": "本层负载 2.35 / 229.00",
+    "load": "2.35 / 229.00",
+    "peekBounds": [
+      {
+        "x": 19,
+        "right": 63.46875
+      },
+      {
+        "x": 267.453125,
+        "right": 371
+      },
+      {
+        "x": 132.671875,
+        "right": 209.90625
+      },
+      {
+        "x": 209.90625,
+        "right": 221.421875
+      },
+      {
+        "x": 221.421875,
+        "right": 371
+      }
+    ],
+    "toast": [
+      "试炼纪录 · 轻阵 P 1.234"
+    ],
+    "errors": []
+  },
+  {
+    "locale": "en-US",
+    "width": 1440,
+    "load": "2.35 / 229.00",
+    "peekBounds": [],
+    "toast": [
+      "Trial record · Light Sigil P 1.234"
+    ],
+    "errors": []
+  },
+  {
+    "locale": "en-US",
+    "width": 390,
+    "peek": "Local load 2.35 / 229.00",
+    "load": "2.35 / 229.00",
+    "peekBounds": [
+      {
+        "x": 19,
+        "right": 114.890625
+      },
+      {
+        "x": 267.453125,
+        "right": 371
+      },
+      {
+        "x": 94.84375,
+        "right": 209.90625
+      },
+      {
+        "x": 209.90625,
+        "right": 221.421875
+      },
+      {
+        "x": 221.421875,
+        "right": 371
+      }
+    ],
+    "toast": [
+      "Trial record · Light Sigil P 1.234"
+    ],
+    "errors": []
+  }
+]

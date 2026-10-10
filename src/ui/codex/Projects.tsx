@@ -66,7 +66,7 @@ function GoalQueueContents() {
       {notice && <p className="dim" role="status">{notice}</p>}
       <button className="btn small" onClick={()=>game.saveSupplyPlan(currency,t('ui.text.c434e2f48f', { p0: t(R.resources.must(currency).nameKey) }))}>{t('ui.text.c28b650e2a')}</button>
       {Object.entries(game.state.supplyPlans).map(([id,p])=><div className="project-queue-row" key={id}>
-        <span>{p.name}{p.source ? t('ui.text.7fe6541e0f') : t('ui.text.3d065efd08')}</span><span className="mono dim">{fmt(game.supplyPlanValid(p)?game.supplyRates(p)[id]??0:0)}{t('ui.text.a3ab7f188d')}</span>
+        <span>{p.name}{p.source ? t('ui.text.7fe6541e0f') : t('ui.text.3d065efd08')}</span><span className="mono dim">{fmt(game.supplyPlanValid(p)?game.supplyRates(p)[id]??0:0, undefined, true)}{t('ui.text.a3ab7f188d')}</span>
         {game.state.automation.supplyMode === 'weights' && <input className="field" type="number" min={0} max={100} step={1} aria-label={t('ui.text.7632972bdc', { p0: p.name })} value={game.state.automation.supplyWeights[id] ?? 0}
           onChange={e => game.setAutomation({ supplyWeights: { ...game.state.automation.supplyWeights, [id]: Math.max(0, Math.min(100, Number(e.target.value) || 0)) } })} />}
         <button className="btn small" disabled={!game.supplyPlanValid(p)} onClick={()=>{game.setAutomation({supply:false});game.applySupplyPlan(p)}}>{t('ui.text.da4738cea0')}</button>
@@ -81,7 +81,7 @@ function GoalQueueContents() {
       const showsLevel = goal.kind === 'upgrade' || goal.kind === 'research' && researchMax > 1
       const currentLevel = goal.kind === 'research' ? game.researchLevel(goal.id) : game.state.upgrades[goal.id] ?? 0
       const targetLevel = goal.kind === 'research' ? Math.min(goal.level ?? researchMax, researchMax) : goal.kind === 'upgrade' ? goal.level ?? 1 : 0
-      const levelText = showsLevel ? ` · Lv ${currentLevel} → ${targetLevel}` : ''
+      const levelText = showsLevel ? ` · ${t('codex.lv', { l: currentLevel })} → ${t('codex.lv', { l: targetLevel })}` : ''
       return <div className="project-queue-row" key={`${goal.kind}-${goal.id}-${i}`}>
         <span>{name}{levelText}</span><span className="dim mono">{showsLevel && !status.complete && status.ready ? t('ui.text.95da88e7d3') : ''}{status.complete ? t('ui.text.e99b48a29b') : !status.ready ? t('ui.text.135a4ea311')
           : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join(listSeparator()) })

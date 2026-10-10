@@ -35,7 +35,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
       {Object.entries(cost).map(([res, value]) => <div key={res} className={`ink-cost mono ${game.state.res[res]?.gte(value) ? '' : 'warn'}`}><ResGlyph id={res} size={13} />{fmt(value, nf)}</div>)}
       <button className="btn sm" disabled={!valid || !inkUnlocked(game, color) || !game.canAfford(cost)} onClick={() => { if (makeInk(game, color, n)) saveNow() }}>{t('ink.make')}</button>
       <label><input type="checkbox" disabled={!available.length} checked={node.cfg?.auto === 1} onChange={e => { game.setNodeCfg(node.id, { auto: e.target.checked ? 1 : 0, color: INK_IDS.indexOf(color) }); saveNow() }} />{t('ink.auto')}</label>
-      <div className="mono dim">{t('ink.processing', { n: fmt(inkProcessingRate(game), nf) })}</div>
+      <div className="mono dim">{t('ink.processing', { n: fmt(inkProcessingRate(game), nf, true) })}</div>
       <p className="dim">{t(mixer ? 'ink.mixer.help' : 'ink.dyer.help')}</p>
     </div>}
   </div>

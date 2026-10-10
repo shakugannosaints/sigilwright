@@ -13,6 +13,8 @@ const subscribeLocale = (listener: () => void) => { listeners.add(listener); ret
 export const getLocale = () => locale
 /** Separator for player-facing lists of translated names. */
 export const listSeparator = (): string => locale === 'en-US' ? ', ' : '、'
+/** Separate complete reward or condition clauses, rather than names within a list. */
+export const clauseSeparator = (): string => locale === 'en-US' ? '; ' : '；'
 /** Presentation only; keep the engine's duration rounding and timing unchanged. */
 export const fmtDuration = (ms: number): string => {
   const value = baseDuration(ms)
