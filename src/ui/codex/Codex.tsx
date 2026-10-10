@@ -568,7 +568,7 @@ export function Codex() {
   const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
     items: codexSearchItems(game, tab, id => tab === 'named' ? useUI.getState().focusCodex(id) : showResearch(id), showRule),
   }), [tab, gv, locale])
-  usePageSearchSource(searchSource)
+  usePageSearchSource(searchSource, tab !== 'calculations')
   useEffect(() => {
     if (!focus) return
     const rule = R.rules.get(focus)
@@ -616,7 +616,7 @@ export function Codex() {
           <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
-        {tab === 'calculations' ? <div className="cx-body cx-scroll"><Calculations /></div> : tab === 'research' || tab === 'ink' ? <div className="cx-research-workspace">
+        {tab === 'calculations' ? <div className="cx-body cx-wiki-host"><Calculations /></div> : tab === 'research' || tab === 'ink' ? <div className="cx-research-workspace">
           {tab === 'research' && <div className="cx-projects" ref={projectPanel}><Projects onPick={showProjectResearch} /></div>}
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} pad={12} minZoom={0.25}>
             <ResearchTree onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} inkOnly={tab === 'ink'} />

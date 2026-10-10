@@ -1,0 +1,76 @@
+import { afterEach, expect, it } from 'vitest'
+import '../src/content'
+import zh from '../src/i18n/zh-CN.json'
+import en from '../src/i18n/en-US.json'
+import { setLocale, getLocale } from '../src/i18n'
+import { R } from '../src/core/registry'
+import { runCommands } from '../src/core/commands/parse'
+import { tryEvaluate } from '../src/core/math/expr'
+import { emptyDoc } from '../src/core/sigil/types'
+import { CALCULATION_TERMS, calculationText } from '../src/ui/kit/calculations'
+import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from '../src/ui/codex/wikiCatalog'
+import { searchWiki, wikiBlockText, wikiEntryText, wikiText } from '../src/ui/codex/wikiText'
+
+const locale = getLocale()
+afterEach(() => setLocale(locale))
+const keys = (block: WikiBlock): string[] => {
+  switch (block.kind) {
+    case 'text': case 'note': case 'formula': return [block.key]
+    case 'steps': return block.items
+    case 'table': return [...block.headers, ...block.rows.flat()]
+    default: return []
+  }
+}
+it('has stable unique entry IDs, complete translations and valid related links', () => {
+  const wikiKeys = (dict: Record<string, string>) => Object.keys(dict).filter(key => key.startsWith('wiki.')).sort()
+  expect(wikiKeys(en)).toEqual(wikiKeys(zh))
+  const ids = new Set(WIKI_ENTRIES.map(e => e.id))
+  expect(ids.size).toBe(WIKI_ENTRIES.length)
+  for (const e of WIKI_ENTRIES) {
+    expect(WIKI_GROUPS.some(g => g.id === e.group)).toBe(true)
+    expect(new Set(e.sections.map(s => s.id)).size).toBe(e.sections.length)
+    for (const id of e.related) expect(ids.has(id), `${e.id} -> ${id}`).toBe(true)
+    const entryKeys = [e.title, e.intro, ...e.sections.flatMap(s => [s.title, ...s.blocks.flatMap(keys)])]
+    for (const key of entryKeys) { expect(zh).toHaveProperty(key); expect(en).toHaveProperty(key) }
+  }
+  for (const g of WIKI_GROUPS) { expect(zh).toHaveProperty(g.title); expect(en).toHaveProperty(g.title) }
+})
+it('retains every existing calculation and reads the same live text as tooltips', () => {
+  const calculationBlocks = WIKI_ENTRIES.flatMap(e => e.sections.flatMap(s => s.blocks)).filter(b => b.kind === 'calculation')
+  expect(calculationBlocks.map(b => b.id).sort()).toEqual([...CALCULATION_TERMS].sort())
+  for (const lang of ['zh-CN', 'en-US'] as const) {
+    setLocale(lang)
+    for (const b of calculationBlocks) expect(wikiBlockText(b)).toBe(calculationText(b.id))
+    for (const e of WIKI_ENTRIES) expect(wikiEntryText(e)).not.toMatch(/\{\w+\}/)
+  }
+})
+it('searches unread articles by prose, formulas and command aliases in both languages', () => {
+  setLocale('zh-CN')
+  expect(searchWiki('原墨').map(e => e.id)).toContain('ink-production')
+  expect(searchWiki('512').map(e => e.id)).toContain('console-loop')
+  expect(searchWiki('sqrt').map(e => e.id)).toContain('console-expressions')
+  expect(searchWiki('rm').map(e => e.id)).toContain('console-reference')
+  expect(searchWiki('完全无匹配的检索文字')).toEqual([])
+  setLocale('en-US')
+  expect(searchWiki('COUNTED LOOPS')[0]?.id).toBe('console-loop')
+  expect(searchWiki('retention').map(e => e.id)).toContain('overlap')
+})
+it('documents all registered commands without exposing testing codes', () => {
+  const block: WikiBlock = { kind: 'commands' }, text = wikiBlockText(block)
+  for (const c of R.commands.all()) { expect(text).toContain(c.syntax); expect(text).toContain(c.verbs[0]) }
+  expect(text).not.toMatch(/whosyourdaddy|thereisnospoon/)
+})
+it('ships executable drawing examples, with the saved-design example explicitly requiring a source', async () => {
+  for (const entry of WIKI_ENTRIES) for (const block of entry.sections.flatMap(s => s.blocks)) {
+    if (block.kind !== 'code' || block.value.startsWith('sub ')) continue
+    let doc = emptyDoc(), selection: string[] = []
+    // #1 examples are explained as transforms on an existing selected drawing.
+    if (block.value.includes('#1')) {
+      await runCommands('circle', () => ({ doc, selection, unlocked: () => true, num: tryEvaluate }), r => { if (r.doc) doc = r.doc; selection = r.select ?? selection })
+    }
+    const result = await runCommands(block.value, () => ({ doc, selection, unlocked: () => true, num: tryEvaluate }), r => { if (r.doc) doc = r.doc; selection = r.select ?? selection })
+    expect(result.last?.ok, `${entry.id}: ${block.value}`).toBe(true)
+  }
+  setLocale('zh-CN')
+  expect(wikiText('wiki.console-construct.sub.1')).toContain('did=1')
+})

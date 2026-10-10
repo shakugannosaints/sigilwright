@@ -62,7 +62,7 @@ function requiredKeys(): Set<string> {
 }
 
 // Negative constructions are reserved for flavour text (韵笔).
-const NEGATIVE = /不能|无法|不会|不可|不得|没有|未解锁|不足|禁止|无效|不再|不支持|失败|错误|别|勿|非法|不允许|尚未|未能/
+const NEGATIVE = /不能|无法|不会|不可|不得|没有|未解锁|不足|禁止|无效|不再|不支持|失败|错误|(?<!分|识)别(?!名)|勿|非法|不允许|尚未|未能/
 
 describe('i18n', () => {
   const need = requiredKeys()
@@ -71,14 +71,19 @@ describe('i18n', () => {
     expect(missing).toEqual([])
   })
   it('states capabilities positively outside flavour text', () => {
+    const narrative = new Set(['ink.entry.body']) // The ink introduction is narrative flavour.
     // Reward glossary definitions must state skipped payouts and locked tools precisely.
     const rewardDefinitions = new Set(['codex.state.locked', 'codex.named.purchase.tools', ...['instant', 'floor', 'burst', 'cut'].map(id => `glossary.curio.${id}.body`)])
     // Action failures, discovery receipts and legacy-import warnings need their actual cause.
     // ui.text preserves pre-existing UI literals and archived announcements verbatim.
     const operational = new Set(['named.collection.locked', 'named.collection.reward', 'research.discovery.status', 'studio.solve.help', 'studio.solve.dependencies', 'studio.solve.saved', 'studio.solve.unresolved', 'album.snapshot.failed', 'save.status.error', 'save.status.blocked', 'save.status.pending', 'save.backup.partial', 'save.damaged.cause', 'save.unavailable', 'save.unavailable.help', 'studio.delta.help', 'studio.sub.inactive', 'studio.sub.mergedHelp', 'studio.sub.structureLocked', 'studio.sub.stop.unresolved', 'studio.sub.stop.no-output', 'studio.sub.help', 'stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])
     operational.add('cmd.msg.loopFailed')
-    const bad = Object.entries(dict).filter(([k, v]) => !operational.has(k) && !rewardDefinitions.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
+    const bad = Object.entries(dict).filter(([k, v]) => !narrative.has(k) && !operational.has(k) && !rewardDefinitions.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
     expect(bad).toEqual([])
+  })
+  it('distinguishes negative instructions from identification and aliases', () => {
+    for (const text of ['几何识别', '分别计算', '命令 / 别名']) expect(NEGATIVE.test(text)).toBe(false)
+    for (const text of ['别重复执行', '请别重复执行']) expect(NEGATIVE.test(text)).toBe(true)
   })
   it('keeps placeholders balanced', () => {
     const bad = Object.entries(dict).filter(([, v]) => (v.match(/\{/g)?.length ?? 0) !== (v.match(/\}/g)?.length ?? 0))

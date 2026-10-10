@@ -1,22 +1,109 @@
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { t, useLocale } from '../../i18n'
-import { CALCULATION_TERMS, calculationText } from '../kit/calculations'
+import { R } from '../../core/registry'
 import { GlossaryText } from '../kit/Tip'
+import { Icon } from '../kit/Icon'
+import { usePageSearchSource } from '../kit/PageSearch'
+import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from './wikiCatalog'
+import { searchWiki, wikiBlockText, wikiEntryText, wikiText } from './wikiText'
+import './wiki.css'
 
-/** Reference explanations share the live calculation text used by tooltips. */
+function CodeExample({ value }: { value: string }) {
+  const [notice, setNotice] = useState<'copied' | 'copyError'>()
+  return <div className="wiki-code">
+    <div className="wiki-code-bar"><span className="mono">{t('wiki.ui.code')}</span>
+      <button type="button" className="btn ghost sm" onClick={async () => {
+        try { await navigator.clipboard.writeText(value); setNotice('copied') } catch { setNotice('copyError') }
+      }}>{t('wiki.ui.copy')}</button></div>
+    <pre tabIndex={0}><code>{value}</code></pre>
+    {notice && <span className="wiki-copy-status" role="status">{t(`wiki.ui.${notice}`)}</span>}
+  </div>
+}
+function Block({ block }: { block: WikiBlock }) {
+  switch (block.kind) {
+    case 'text': return <p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p>
+    case 'note': return <aside className="wiki-note"><Icon name="codex" size={15} /><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></aside>
+    case 'formula': return <pre className="wiki-formula" tabIndex={0}>{wikiBlockText(block)}</pre>
+    case 'calculation': return <div className="wiki-calculation"><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></div>
+    case 'code': return <CodeExample value={block.value} />
+    case 'steps': return <ol className="wiki-steps">{block.items.map(key => <li key={key}><GlossaryText>{wikiText(key)}</GlossaryText></li>)}</ol>
+    case 'table': return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table">
+      <thead><tr>{block.headers.map(key => <th key={key} scope="col">{wikiText(key)}</th>)}</tr></thead>
+      <tbody>{block.rows.map((row, i) => <tr key={i}>{row.map((key, j) => <td key={key}>{j === 0 ? <strong>{wikiText(key)}</strong> : <GlossaryText>{wikiText(key)}</GlossaryText>}</td>)}</tr>)}</tbody>
+    </table></div>
+    case 'commands': return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table wiki-commands">
+      <thead><tr><th scope="col">{t('wiki.ui.command')}</th><th scope="col">{t('wiki.ui.syntax')}</th></tr></thead>
+      <tbody>{R.commands.all().map(command => <tr key={command.id}><td><code>{command.verbs[0]}</code>
+        {command.verbs.length > 1 && <span className="wiki-alias mono">{command.verbs.slice(1).join(' / ')}</span>}</td>
+        <td><code>{command.syntax}</code><p>{t(command.descKey)}</p></td></tr>)}</tbody>
+    </table></div>
+  }
+}
+
+/** A catalog, full-text index and one readable article; entries are presentation only. */
 export function Calculations() {
-  useLocale()
-  return <div className="cx-calculations-page">
-    <header>
-      <h1 className="serif">{t('codex.calculations')}</h1>
-      <p className="dim">{t('codex.help.calculations')}</p>
+  const locale = useLocale()
+  const [selected, setSelected] = useState('orientation')
+  const [query, setQuery] = useState('')
+  const [catalogOpen, setCatalogOpen] = useState(false)
+  const catalogVisible = catalogOpen || !!query.trim()
+  const reader = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null)
+  const entry = WIKI_ENTRIES.find(e => e.id === selected) ?? WIKI_ENTRIES[0]
+  const group = WIKI_GROUPS.find(g => g.id === entry.group)!
+  const matches = useMemo(() => searchWiki(query), [query, locale])
+  const navigate = useCallback((id: string) => {
+    setSelected(id); setCatalogOpen(false)
+    requestAnimationFrame(() => { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) })
+  }, [])
+  const source = useMemo(() => ({ view: 'codex' as const, scope: 'codex.calculations', title: t('wiki.ui.title'),
+    items: WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
+      text: wikiEntryText(e), select: () => navigate(e.id) })),
+  }), [locale, navigate])
+  usePageSearchSource(source)
+  return <div className="wiki-library">
+    <header className="wiki-masthead">
+      <span className="wiki-seal" aria-hidden="true"><Icon name="codex" size={30} /></span>
+      <div><div className="eyebrow">{t('wiki.ui.mark')}</div><h1 className="serif">{t('wiki.ui.title')}</h1><p>{t('wiki.ui.subtitle')}</p></div>
+      <span className="wiki-volume mono">{t('wiki.ui.count', { count: WIKI_ENTRIES.length })}</span>
     </header>
-    <nav className="cx-calculations-index" aria-label={t('codex.calculations')}>
-      {CALCULATION_TERMS.map(id => <a key={id} className="cx-jump" href={`#calculation-${id}`}>{t(`calculation.${id}`)}</a>)}
-    </nav>
-    {CALCULATION_TERMS.map(id => <article key={id} id={`calculation-${id}`} className="cx-calculation panel" tabIndex={-1}
-      data-search-title={t(`calculation.${id}`)} data-search-text={calculationText(id)}>
-      <h2 className="serif">{t(`calculation.${id}`)}</h2>
-      <p className="calculation-text"><GlossaryText>{calculationText(id)}</GlossaryText></p>
-    </article>)}
+    <aside className="wiki-sidebar" data-open={catalogVisible}>
+      <div className="wiki-search"><Icon name="search" size={15} /><input type="search" value={query} maxLength={160}
+        aria-label={t('wiki.ui.search')} placeholder={t('wiki.ui.search')} onChange={e => setQuery(e.target.value)} />
+        {query && <button type="button" className="btn ghost icon" aria-label={t('wiki.ui.clear')} onClick={() => setQuery('')}><Icon name="close" size={13} /></button>}</div>
+      <button type="button" className="wiki-catalog-toggle" aria-expanded={catalogVisible} aria-controls="wiki-catalog" onClick={() => {
+        if (query.trim()) setQuery('')
+        setCatalogOpen(!catalogVisible)
+      }}>
+        <Icon name="album" size={15} />{t('wiki.ui.catalog')}<Icon name={catalogVisible ? 'chevronUp' : 'chevronDown'} size={13} /></button>
+      <nav id="wiki-catalog" className="wiki-catalog" aria-label={t('wiki.ui.catalog')}>
+        {query.trim() ? <div className="wiki-search-results"><div className="wiki-nav-caption mono" role="status">{t('wiki.ui.count', { count: matches.length })}</div>
+          {matches.length ? matches.map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`} aria-current={entry.id === e.id ? 'page' : undefined}
+            onClick={() => { setQuery(''); navigate(e.id) }}>{wikiText(e.title)}<span>{wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title)}</span></button>)
+            : <p className="wiki-empty">{t('wiki.ui.empty')}</p>}</div>
+          : WIKI_GROUPS.map((g, index) => <section key={g.id} className="wiki-nav-group"><h2><span className="mono">{String(index + 1).padStart(2, '0')}</span><Icon name={g.icon} size={13} />{wikiText(g.title)}</h2>
+            {WIKI_ENTRIES.filter(e => e.group === g.id).map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`}
+              data-wiki-entry={e.id} aria-current={entry.id === e.id ? 'page' : undefined} onClick={() => navigate(e.id)}>{wikiText(e.title)}</button>)}
+          </section>)}
+      </nav>
+    </aside>
+    <div className="wiki-reader" ref={reader}>
+      <article className="wiki-article" id={`calculation-${entry.id}`}>
+        <div className="wiki-breadcrumb"><button type="button" onClick={() => navigate('orientation')}>{t('wiki.ui.title')}</button><span>/</span><span>{wikiText(group.title)}</span></div>
+        <header className="wiki-article-head"><div className="wiki-entry-mark mono"><Icon name={group.icon} size={14} />{t('wiki.ui.reference')}</div>
+          <h1 ref={heading} tabIndex={-1} className="serif">{wikiText(entry.title)}</h1><p><GlossaryText>{wikiText(entry.intro)}</GlossaryText></p></header>
+        <nav className="wiki-toc" aria-label={t('wiki.ui.contents')}><span>{t('wiki.ui.contents')}</span>
+          {entry.sections.map(section => <a key={section.id} href={`#wiki-${entry.id}-${section.id}`} onClick={event => {
+            event.preventDefault(); const target = document.getElementById(`wiki-${entry.id}-${section.id}`)
+            target?.scrollIntoView({ block: 'start', behavior: 'auto' }); target?.focus({ preventScroll: true })
+          }}>{wikiText(section.title)}</a>)}</nav>
+        {entry.sections.map((section, index) => <section key={`${entry.id}:${section.id}`} className="wiki-section">
+          <h2 className="serif" id={`wiki-${entry.id}-${section.id}`} tabIndex={-1}><span className="mono">{String(index + 1).padStart(2, '0')}</span>{wikiText(section.title)}</h2>
+          {section.blocks.map((block, i) => <Block key={i} block={block} />)}</section>)}
+        <footer className="wiki-related"><h2 className="eyebrow">{t('wiki.ui.related')}</h2><div>{entry.related.map(id => {
+          const related = WIKI_ENTRIES.find(e => e.id === id)!
+          return <button type="button" key={id} className="btn ghost sm" onClick={() => navigate(id)}>{wikiText(related.title)}<Icon name="chevronRight" size={12} /></button>
+        })}</div><p>{t('wiki.ui.tip')}</p></footer>
+      </article>
+    </div>
   </div>
 }

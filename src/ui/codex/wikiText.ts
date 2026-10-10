@@ -1,0 +1,38 @@
+import { R } from '../../core/registry'
+import { t } from '../../i18n'
+import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../core/commands/script'
+import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
+import { INK_FEED_REFERENCE } from '../../core/ink/production'
+import { calculationText } from '../kit/calculations'
+import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
+
+/** Only balance constants and reference text; browsing never asks Game to solve. */
+export function wikiText(key: string): string {
+  return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
+    free: OVERLAP_FREE, retain: OVERLAP_RETAIN, feedReference: INK_FEED_REFERENCE })
+}
+export function wikiBlockText(block: WikiBlock): string {
+  switch (block.kind) {
+    case 'text': case 'note': case 'formula': return wikiText(block.key)
+    case 'code': return block.value
+    case 'calculation': return calculationText(block.id) ?? ''
+    case 'steps': return block.items.map(wikiText).join(' ')
+    case 'table': return [...block.headers, ...block.rows.flat()].map(wikiText).join(' ')
+    case 'commands': return R.commands.all().map(c => `${c.verbs.join(' ')} ${c.syntax} ${t(c.descKey)}`).join(' ')
+  }
+}
+export function wikiEntryText(entry: WikiEntry): string {
+  return [wikiText(entry.title), wikiText(entry.intro),
+    ...entry.sections.flatMap(section => [wikiText(section.title), ...section.blocks.map(wikiBlockText)])].join(' ')
+}
+const normal = (s: string) => s.normalize('NFKC').toLocaleLowerCase()
+export function searchWiki(query: string): WikiEntry[] {
+  const words = normal(query).trim().split(/\s+/).filter(Boolean)
+  if (!words.length) return WIKI_ENTRIES
+  const matches = WIKI_ENTRIES.filter(entry => {
+    const group = WIKI_GROUPS.find(g => g.id === entry.group)!
+    const text = normal(`${wikiText(group.title)} ${wikiEntryText(entry)}`)
+    return words.every(word => text.includes(word))
+  })
+  return matches.sort((a, b) => Number(words.every(w => normal(wikiText(b.title)).includes(w))) - Number(words.every(w => normal(wikiText(a.title)).includes(w))))
+}

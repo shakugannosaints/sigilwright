@@ -24,11 +24,12 @@ const useSearch = create<{ open: boolean; focus: number; source?: SearchSource }
 export const openPageSearch = () => useSearch.setState(s => ({ open: true, focus: s.focus + 1 }))
 
 /** Sources contain presentation data and navigation only; searching never solves or buys. */
-export function usePageSearchSource(source: SearchSource) {
+export function usePageSearchSource(source: SearchSource, enabled = true) {
   useEffect(() => {
+    if (!enabled) return
     useSearch.setState({ source })
     return () => { if (useSearch.getState().source === source) useSearch.setState({ source: undefined }) }
-  }, [source])
+  }, [source, enabled])
 }
 
 const normal = (s: string) => s.normalize('NFKC').toLocaleLowerCase()

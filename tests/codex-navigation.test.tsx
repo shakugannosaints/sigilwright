@@ -141,8 +141,9 @@ it('keeps future placeholders in the original tree and preserves positions as ch
 
 it('moves all live calculation topics to their own searchable page', () => {
   const html = renderToStaticMarkup(<Calculations />)
-  for (const id of CALCULATION_TERMS) expect(html).toContain(`id="calculation-${id}"`)
-  expect(html.match(/data-search-title=/g)).toHaveLength(CALCULATION_TERMS.length)
+  for (const id of CALCULATION_TERMS) expect(html).toContain(`data-wiki-entry="${id}"`)
+  expect(html).toContain('id="calculation-orientation"')
+  expect(html).toContain('wiki-reader')
   expect(renderToStaticMarkup(<RuleCards fresh={new Set()} onPick={() => undefined} />)).not.toContain('计算方法')
 })
 
