@@ -11,6 +11,8 @@ try { locale = normalizeLocale(JSON.parse(localStorage.getItem('sigilwright.sett
 const listeners = new Set<() => void>()
 const subscribeLocale = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
 export const getLocale = () => locale
+/** Separator for player-facing lists of translated names. */
+export const listSeparator = (): string => locale === 'en-US' ? ', ' : '、'
 /** Presentation only; keep the engine's duration rounding and timing unchanged. */
 export const fmtDuration = (ms: number): string => {
   const value = baseDuration(ms)

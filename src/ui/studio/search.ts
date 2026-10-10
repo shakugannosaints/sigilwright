@@ -1,13 +1,13 @@
 import { R } from '../../core/registry'
 import type { Core, ShapeDef, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
-import { t } from '../../i18n'
+import { listSeparator, t } from '../../i18n'
 import type { SearchItem } from '../kit/PageSearch'
 
 export const shapeLabel = (shape: ShapeDef): string => `${shape.name || t(R.primitives.must(shape.prim).nameKey)} #${shape.seq}`
 export function coreLabels(core: Core, byId: Map<string, ShapeDef>): string {
   const ids = core.sourceShapeId ? [core.sourceShapeId] : core.shapeIds
   const names = ids.map(id => byId.get(id)).filter((s): s is ShapeDef => !!s).map(shapeLabel)
-  return names.slice(0, 3).join('、') + (names.length > 3 ? t('search.moreShapes', { n: names.length }) : '')
+  return names.slice(0, 3).join(listSeparator()) + (names.length > 3 ? t('search.moreShapes', { n: names.length }) : '')
 }
 export function relatedCoreIndices(analysis: SigilAnalysis, ids: readonly string[]): number[] {
   if (!ids.length) return []

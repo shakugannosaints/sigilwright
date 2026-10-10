@@ -2,7 +2,7 @@ import { R } from '../../core/registry'
 import { designP } from '../../core/economy/game'
 import type { SigilAnalysis } from '../../core/sigil/types'
 import { fmtMul } from '../../core/math/format'
-import { t, useLocale } from '../../i18n'
+import { listSeparator, t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
 import { useGameChange } from '../store'
@@ -28,7 +28,7 @@ export function TrialBar({ id, res, pending = false }: { id: string; res?: Trial
   const rewardNext = better ? game.trialReward(id, res!.score) : rewardNow
   const rules: string[] = []
   rules.push(t('trial.rule.capacity', { n: def.capacity ?? 30 }))
-  if (def.prims) rules.push(t('trial.rule.prims', { list: def.prims.map(p => t(R.primitives.get(p)?.nameKey ?? p)).join('、') }))
+  if (def.prims) rules.push(t('trial.rule.prims', { list: def.prims.map(p => t(R.primitives.get(p)?.nameKey ?? p)).join(listSeparator()) }))
   if (def.maxShapes !== undefined) rules.push(t('trial.rule.shapes', { n: def.maxShapes }))
   if (def.cores !== undefined) rules.push(t('trial.rule.cores', { n: def.cores }))
   rules.push(t(def.kind === 'generator' ? 'trial.rule.generator' : 'trial.rule.amplifier'))

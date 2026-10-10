@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul } from '../../core/math/format'
 import type { ResetLayer } from '../../core/economy/reset'
-import { fmtDuration, t, useLocale } from '../../i18n'
+import { listSeparator, fmtDuration, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useUI } from '../store'
 import { Help } from '../kit/Tip'
@@ -32,7 +32,7 @@ export function PrestigeForecast({ layer }: { layer: ResetLayer }) {
   const effect = p.multiplier.eq(1) && next ? ` · ${t(R.stats.get(next.stat)?.nameKey ?? next.stat)}` : ''
   const recovery = estimate.error ? t('prestige.recovery.error') : estimate.pending ? t('prestige.recovery.calculating')
     : estimate.seconds !== undefined && Number.isFinite(estimate.seconds) ? t('prestige.recovery', { t: fmtDuration(estimate.seconds * 1000) })
-      : estimate.missing.length ? t('prestige.recovery.supply', { resources: estimate.missing.map(id => t(R.resources.get(id)?.nameKey ?? id)).join('、') })
+      : estimate.missing.length ? t('prestige.recovery.supply', { resources: estimate.missing.map(id => t(R.resources.get(id)?.nameKey ?? id)).join(listSeparator()) })
         : game.rate('mana').lte(0) ? t('prestige.recovery.noMana') : t('prestige.recovery.pending')
   return <div className="rf-forecast dim">
     {p.rebuilding ? <div>{t('prestige.rebuild', { cost: fmt(p.targetCost, nf) })}</div> : investment.targetVisible && <div>{t('prestige.target', { name: p.targets.map(id => t(R.upgrades.get(id)?.nameKey ?? id)).join(' + '), cost: fmt(p.targetCost, nf), m: fmtMul(multiplier) })}{effect}</div>}

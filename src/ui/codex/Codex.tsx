@@ -11,7 +11,7 @@ import { fmt, fmtMul, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
 import { modValue } from '../../core/stats/stats'
 import { Projects } from './Projects'
-import { t, useLocale } from '../../i18n'
+import { listSeparator, t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
@@ -358,7 +358,7 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
               {grants.map((g, i) => <span key={i} className={`chip ${learned ? 'gold' : ''}`}><Icon name={g.icon} size={12} />{g.label}</span>)}
             </div>
             {!learned && !open && d.requires?.length && (
-              <div className="cx-req dim">{t('codex.requires', { list: d.requires.map(q => t(R.techniques.must(q).nameKey)).join('、') })}</div>
+              <div className="cx-req dim">{t('codex.requires', { list: d.requires.map(q => t(R.techniques.must(q).nameKey)).join(listSeparator()) })}</div>
             )}
           </div>
         )
@@ -416,7 +416,7 @@ function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   const [flipped, setFlipped] = useState<Set<string>>(() => new Set())
   const flip = (id: string) => setFlipped(old => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
   const lockText = (progress: NamedProgress) => t('codex.named.dust.help', { progress:
-    progress.primitives.filter(id => !game.isUnlocked('prim', id)).map(id => t(R.primitives.must(id).nameKey)).join('、') })
+    progress.primitives.filter(id => !game.isUnlocked('prim', id)).map(id => t(R.primitives.must(id).nameKey)).join(listSeparator()) })
   const major = visibleNamed(game.state.named).filter(n => !n.minor).sort((x, y) => x.difficulty - y.difficulty)
   const curios = [
     ...visibleNamed(game.state.named).filter(n => n.minor).map(n => ({ id: n.id, key: `named:${n.id}`, tier: n.minor!.tier, found: !!game.state.named[n.id], name: n.nameKey, flavor: n.flavorKey, reward: n.minor!.reward, doc: n.sample })),

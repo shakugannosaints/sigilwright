@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import { ELEMENTS, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { modValue, type StatResult } from '../../core/stats/stats'
-import { hasKey, t, useLocale } from '../../i18n'
+import { listSeparator, hasKey, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { ruleDesc, ruleParams, statName } from '../kit/ruleText'
@@ -126,7 +126,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.star.cost', { cost: fmt(star.cost, nf), currency: `res.${game.starCurrency(star.id)}` })}</GlossaryText></p>
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.star.sky', { sky: `stars.sky.${star.sky ?? 'I'}` })}</GlossaryText></p>
       {(star.tier ?? 1) > 1 && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.require', { name: `ward.${star.tier}` })}</GlossaryText></p>}
-      {star.requires.length > 0 && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.star.requires', { names: star.requires.map(id => t(R.stars.must(id).nameKey)).join('、') })}</GlossaryText></p>}
+      {star.requires.length > 0 && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.star.requires', { names: star.requires.map(id => t(R.stars.must(id).nameKey)).join(listSeparator()) })}</GlossaryText></p>}
     </details>) : <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.future.done')}</GlossaryText></p>}
     </details>
   </div>

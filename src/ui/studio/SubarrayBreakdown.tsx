@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtPct } from '../../core/math/format'
 import type { InspectionEdge, InspectionLayer, SubInspection } from '../../core/sigil/sub-inspection'
-import { t, useLocale } from '../../i18n'
+import { listSeparator, t, useLocale } from '../../i18n'
 import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
 import { InkBreakdown } from './InkBreakdown'
 
@@ -48,7 +48,7 @@ function Layer({ layer, level, incoming, incomingLoad, incomingArea, highlight, 
     {!level && refs.merged > 0 && <p className="an-sub-note dim">{t('studio.sub.mergedHelp')}</p>}
     {nest.instances > 0 && <p className="an-sub-note">
       {t('studio.sub.nest', { instances: nest.instances, channels: nest.channelHits })}
-      <span className="dim"> · {nest.channels.map(e => t(`res.${e}`)).join('、')}</span>
+      <span className="dim"> · {nest.channels.map(e => t(`res.${e}`)).join(listSeparator())}</span>
       {!nest.applied && <span className="dim"> · {t('studio.sub.structureLocked')}</span>}
     </p>}
     {layer.remaining === 0 && <p className="an-sub-note gold">{t('studio.sub.boundary')}</p>}

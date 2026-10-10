@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { R } from '../../core/registry'
 import type { GuideCtx, GuideStepDef, GuideTip } from '../../core/guide/types'
 import { fmt } from '../../core/math/format'
-import { t, useLocale } from '../../i18n'
+import { listSeparator, t, useLocale } from '../../i18n'
 import { game, guideSaveKey } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { useStudio } from '../studio/studioStore'
@@ -175,7 +175,7 @@ function stageCard(stage: number, nf: Parameters<typeof fmt>[1]) {
     const best = new Map<string, number>()
     for (const k of a?.cores ?? []) for (const m of k.muls) if (m.mul > 1) best.set(m.rule, Math.max(best.get(m.rule) ?? 1, m.mul))
     const rules = [...best].slice(0, 3).map(([r, m]) => `${t(R.rules.get(r)?.nameKey ?? r)} ${fmtMul(m, nf)}`)
-    params = { p: a ? fmtP(designP(a)) : '0', rules: rules.length ? ` · ${rules.join('、')}` : '' }
+    params = { p: a ? fmtP(designP(a)) : '0', rules: rules.length ? ` · ${rules.join(listSeparator())}` : '' }
   } else if (stage === 2) {
     params = { rate: fmtRate(game.rate('mana'), nf) }
   } else if (stage === 3) {

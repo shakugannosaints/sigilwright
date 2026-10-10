@@ -1,4 +1,4 @@
-import { t } from '../../i18n'
+import { listSeparator, t } from '../../i18n'
 import { BAL } from '../../content/economy/balance'
 import { R } from '../../core/registry'
 import { ELEMENTS } from '../../core/sigil/types'
@@ -7,17 +7,17 @@ import { ELEMENTS } from '../../core/sigil/types'
 export function calculationText(id: string): string | undefined {
   switch (id) {
     case 'stardust': case 'reforge':
-      return t('ui.text.f76ccda1ac', { p0: BAL.reforge.div, p1: BAL.reforge.firstThreshold, p2: BAL.reforge.threshold })
+      return t('ui.text.f76ccda1ac', { p0: BAL.v5.prestige.dustDiv, p1: BAL.v5.prestige.firstDustThreshold, p2: BAL.v5.prestige.dustThreshold })
     case 'crown': case 'ascend':
-      return t('ui.text.3f569e338c', { p0: BAL.ch2.ascend.threshold, p1: BAL.ch2.ascend.pow, p2: BAL.ch2.ascend.threshold })
+      return t('ui.text.3f569e338c', { p0: BAL.v5.prestige.crownDiv, p1: 0.5 })
     case 'seal': case 'unity':
-      return t('ui.text.27669f6c5f', { p0: BAL.ch4.unity.crown, p1: BAL.ch4.unity.pow })
+      return t('ui.text.27669f6c5f', { p0: BAL.v5.prestige.sealDiv, p1: 0.75 })
     case 'generator': case 'resonance': case 'k':
       return t('ui.text.fda33bfe43')
     case 'amplifier': case 'capacity':
       return t('ui.text.d80b2c2fa1', { p0: BAL.v9.amplifier.fullDepth, p1: BAL.v9.amplifier.efficiency * 100 })
     case 'condenser': case 'mana':
-      return t('ui.text.b44ff60515', { p0: ELEMENTS.map(e => `${R.resources.get(e)?.glyph ?? e} ${R.resources.get(e)?.condense ?? 1}`).join('、') })
+      return t('ui.text.b44ff60515', { p0: ELEMENTS.map(e => `${t(R.resources.get(e)?.nameKey ?? `res.${e}`)} ×${R.resources.get(e)?.condense ?? 1}`).join(listSeparator()) })
     case 'altar': case 'insight':
       return t('ui.text.7337747250', { p0: BAL.altar.ratio, p1: BAL.altar.perKind })
     case 'sub': case 'embedEfficiency':

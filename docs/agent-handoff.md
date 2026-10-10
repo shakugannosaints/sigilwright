@@ -1,5 +1,7 @@
 # 技术交接
 
+- 当前玩家术语、符号与中英文格式遵循 [术语规范](terminology.md)。阵图库、作品图录、阵位图与阵位分别对应保存集合、作品收录、位置界面和运行名额；界环晋阶与升阶重置须区分。静态浮窗／项目说明经 `localizeText` 按中文原文匹配字典，改原文时须同步字典；动态名称列表使用 `listSeparator()`，避免英文沿用中文顿号。术语审校回归见 `tests/localization.test.ts`、`tests/glossary.test.tsx`。
+
 - `whosyourdaddy` 在真实完成毕业图录后调用 `content/testing/productionPresets.ts`，赠送「毕业生产阵」的五种元素生成阵和同心增幅阵，有限引用依赖放入「毕业基础子阵」。十层有限嵌套用六个分离腔室、每处三种谐比半径及同调，经济负载必须读 `inspectEconomicDoc` 的逐层结算，不能读品质负载。资源供给方案通过一个隔离 Game 复用缓存、实测分配生成／增幅阵位及融合配比；已有玩家方案优先，仅补齐缺失方案或修复失效的赠送方案。只有仅含凝华器且无连线的初始蓝图自动部署全资源配置；已有布局与阵位图保留。重复输入复用标记 ID，不堆积图库或文件夹；删除赠送阵图后可重建。`blacksheepwall` 仍只开研究，两种作弊码仅授予当前正常内容。回归见 `tests/graduation-production.test.ts`、`tests/cheats.test.ts`。
 
 - 真实交点、点聚合、轮廓成员与三线共点的接触证明共用 `incidenceTolerance = min(关系容差, INK_EPS)`；成员在最终聚合位置重新验距，拒绝轮廓成员时不得回退为该轮廓的 ID。`BoundaryEntity.contactCurves` 保存轮廓实际拥有的墨线，不能用重建的理想圆周替代采样笔画的接触证明；伸出闭合边界的笔画仍保留已证明的原始接触身份。宽松关系／提示容差不能让相邻平行边或不同交点变成共点；通用 `intersect`／`PointClusters` 的显式容差 API 仍保留。交汇、三线共点、明点及室利耶陀罗共用修正后的证据，交点负载仍逐个计费，不改加成／容量／递归公式。几何上下文语义修订升至 `2`，同时淘汰旧经济／预览暖缓存。回归、原玩家码和基线证据见 [交点归属修复](reviews/2026-10-08/junction-incidence/README.md)；历史间隙搜索 oracle 使用独立冻结的 `tests/fixtures/junction-reference.ts`，不能再次把当前交点作为历史输入。

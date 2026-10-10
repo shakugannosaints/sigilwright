@@ -6,7 +6,7 @@ import { projectProgress } from '../../content/economy/projects'
 import { albumCommission } from '../../content/economy/chapter6'
 import { createSubarraySample, subarrayReferences, type SubarraySample } from '../../content/economy/subarray-samples'
 import { fmt } from '../../core/math/format'
-import { fmtDuration, localizeText, t, useLocale } from '../../i18n'
+import { listSeparator, fmtDuration, localizeText, t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker } from '../store'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
@@ -84,7 +84,7 @@ function GoalQueueContents() {
       const levelText = showsLevel ? ` · Lv ${currentLevel} → ${targetLevel}` : ''
       return <div className="project-queue-row" key={`${goal.kind}-${goal.id}-${i}`}>
         <span>{name}{levelText}</span><span className="dim mono">{showsLevel && !status.complete && status.ready ? t('ui.text.95da88e7d3') : ''}{status.complete ? t('ui.text.e99b48a29b') : !status.ready ? t('ui.text.135a4ea311')
-          : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join('、') })
+          : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join(listSeparator()) })
           : Number.isFinite(status.seconds) ? fmtDuration(status.seconds * 1000) : t('ui.text.68214ac0af', { p0: fmt(status.eta.div(3600)) })}</span>
         {i > 0 && <button className="btn small" aria-label={t('ui.text.f726c584cb', { p0: name })} onClick={() => move(i)}>↑</button>}
         <button className="btn small" aria-label={t('ui.text.40a0d2d411', { p0: name })} onClick={() => game.setAutomation({ queue: queue.filter((_, j) => j !== i) })}>×</button>
@@ -147,7 +147,7 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
       <span className="dim"> · {Math.round(projectProgress(game, active).fraction * 100)}%</span>
       {investmentName && investmentName !== localizeText(active.title) && <span className="dim">{t('ui.text.15e2b9d01a')}{investmentName}</span>}
       {status && <span className="dim"> · {!status.ready ? t('ui.text.135a4ea311') : game.canAfford(status.cost) ? t('ui.text.4c63a4d1c6')
-        : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join('、') })
+        : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join(listSeparator()) })
           : Number.isFinite(status.seconds) ? t('ui.text.ea92a3d101', { p0: fmtDuration(status.seconds * 1000) }) : t('ui.text.02d23af216', { p0: fmt(status.eta.div(3600)) })}</span>}
       {next?.kind === 'research' && <button className="btn small" onClick={() => viewResearch(next.id)}>{t('ui.text.468f8162a9')}</button>}
       {next?.kind === 'album' && <span className="dim">{t('ui.text.700b8188ae')}</span>}
@@ -183,7 +183,7 @@ function SubarrayWorkbench() {
       <option value="">{t('ui.text.d3732cc48b')}</option>{game.state.designOrder.map(id => <option key={id} value={id}>{game.state.designs[id].name}</option>)}
     </select></label>
     {root && subarrayReferences(game, root).map(r => <div key={`${r.id}:${r.depth}`} className="dim">{r.depth}{t('ui.text.d9ed326b27')}{game.state.designs[r.id]?.name ?? t('ui.text.25727249ba')}{r.repeats ? t('ui.text.fa1dd2f485') : ''}{r.depth === depth ? t('ui.text.7a93ecb1c1') : ''}</div>)}
-    {root && <p className="dim">{t('ui.text.8c4e03ce56')}{game.state.designOrder.filter(id => game.state.designs[id].doc.shapes.some(s => !s.guide && s.prim === 'sub' && `d${s.p.did}` === root)).map(id => game.state.designs[id].name).join('、') || t('ui.text.5dbd015496')}</p>}
+    {root && <p className="dim">{t('ui.text.8c4e03ce56')}{game.state.designOrder.filter(id => game.state.designs[id].doc.shapes.some(s => !s.guide && s.prim === 'sub' && `d${s.p.did}` === root)).map(id => game.state.designs[id].name).join(listSeparator()) || t('ui.text.5dbd015496')}</p>}
     </>}
   </details>
 }

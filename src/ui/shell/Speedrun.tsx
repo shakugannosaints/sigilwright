@@ -2,7 +2,7 @@ import { GlossaryText } from '../kit/Tip'
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { speedrunTime, type SpeedrunAction } from '../../core/economy/speedrun'
-import { t, useLocale } from '../../i18n'
+import { listSeparator, t, useLocale } from '../../i18n'
 import { APP_VERSION } from '../about'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
@@ -42,7 +42,7 @@ function actionText(action: SpeedrunAction): string {
         const def = k === 'rules' ? R.rules.get(x) : k === 'techniques' ? R.techniques.get(x) : k === 'named' ? R.named.get(x) : R.leyNamed.get(x)
         return t(def?.nameKey ?? x)
       }))
-      return `${title} · ${names.join('、')}`
+      return `${title} · ${names.join(listSeparator())}`
     }
     case 'pin': return `${title} · ${t(d.enabled ? 'speedrun.enabled' : 'speedrun.disabled')}`
     default: return title

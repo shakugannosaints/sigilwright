@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import zh from '../src/i18n/zh-CN.json'
 import en from '../src/i18n/en-US.json'
-import { fmtDuration, getLocale, localizeText, normalizeLocale, setLocale, setTextVariant, t } from '../src/i18n'
+import { fmtDuration, getLocale, localizeText, normalizeLocale, setLocale, setTextVariant, t, listSeparator } from '../src/i18n'
 import { GLOSSARY, glossaryParts } from '../src/ui/kit/glossary'
 import { R } from '../src/core/registry'
 import { game } from '../src/ui/runtime'
@@ -12,6 +12,24 @@ import { useStudio } from '../src/ui/studio/studioStore'
 afterEach(() => { setLocale('zh-CN'); setTextVariant(null); vi.unstubAllGlobals() })
 
 describe('English localization', () => {
+  it('formats dynamic lists in the selected language', () => {
+    for (const locale of ['zh-CN', 'en-US'] as const) {
+      setLocale(locale)
+      expect([].join(listSeparator())).toBe('')
+      expect(['A'].join(listSeparator())).toBe('A')
+      expect(['A', 'B', 'C'].join(listSeparator())).toBe(locale === 'zh-CN' ? 'A、B、C' : 'A, B, C')
+    }
+  })
+  it('keeps resource and geometry concepts distinct in tooltip matching', () => {
+    for (const locale of ['zh-CN', 'en-US'] as const) {
+      setLocale(locale)
+      const aliases = GLOSSARY.flatMap(e => e.aliases.map(a => a.toLowerCase()))
+      expect(new Set(aliases).size, locale).toBe(aliases.length)
+      const resources = ['res.dust', 'res.stardust', 'res.ink.dust'].map(key => t(key))
+      expect(new Set(resources).size).toBe(3)
+      expect(glossaryParts(resources.join('; ')).filter(p => p.entry).map(p => p.entry!.id)).toEqual(['dust', 'stardust', 'ink.dust'])
+    }
+  })
   it('translates the complete catalogue with identical parameter contracts', () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort())
     const english = en as Record<string, string>
@@ -46,6 +64,10 @@ describe('English localization', () => {
   })
   it('updates glossary definitions and matches English phrases at word boundaries', () => {
     setLocale('en-US')
+    for (const entry of GLOSSARY) {
+      expect(entry.name, entry.id).not.toMatch(/\p{Script=Han}/u)
+      expect(entry.body, entry.id).not.toMatch(/\p{Script=Han}/u)
+    }
     for (const def of [...R.rules.all(), ...R.resources.all()]) {
       expect(GLOSSARY.some(e => e.aliases.some(a => a.toLowerCase() === t(def.nameKey).toLowerCase())), def.id).toBe(true)
     }

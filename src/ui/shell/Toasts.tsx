@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
-import { t, useLocale } from '../../i18n'
+import { listSeparator, t, useLocale } from '../../i18n'
 import { curioGrantText, curioRewardSummary } from '../curio'
 import { game, onGameReplaced, saveNow } from '../runtime'
 import { useUI } from '../store'
@@ -26,7 +26,7 @@ export function useGameToasts(): void {
           const r = R.rules.get(ids[0])
           ui().toast({ tone: 'gold', titleKey: 'toast.discovered', bodyKey: r?.descKey, params: { name: r?.nameKey ?? ids[0], ...(r ? ruleParams(r) : {}) }, ttl: 7000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(ids[0]) } })
         } else {
-          const names = ids.map(id => t(R.rules.get(id)?.nameKey ?? id)).join('、')
+          const names = ids.map(id => t(R.rules.get(id)?.nameKey ?? id)).join(listSeparator())
           ui().toast({ tone: 'gold', titleKey: 'toast.discovered', bodyKey: 'toast.discovered.multi', params: { name: names, n: ids.length }, ttl: 8000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(ids[0]) } })
         }
         sfx('discover')

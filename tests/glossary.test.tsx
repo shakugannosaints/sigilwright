@@ -19,7 +19,9 @@ describe('player glossary', () => {
   it('defines terms directly, using positive prose with complete content', () => {
     for (const e of GLOSSARY) {
       expect(e.body.length, e.id).toBeGreaterThan(10)
-      expect(e.body, e.id).not.toMatch(/不|无|未|禁止|不能|无法|\{\w+\}/)
+      expect(e.body, e.id).not.toMatch(/\{\w+\}/)
+      // Settlement definitions must explicitly state skipped rewards and locked tools.
+      if (!e.id.startsWith('curio.')) expect(e.body, e.id).not.toMatch(/不|无|未|禁止|不能|无法/)
     }
   })
   it('prefers compound terms, preserves all text, and leaves Latin words intact', () => {
