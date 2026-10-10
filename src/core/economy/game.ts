@@ -279,8 +279,8 @@ export class Game {
       if (slots > 0) {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
-      // Persisted previews from before straight-corner / harmonic-boundary fixes must be recomputed.
-      this._ctxKey = JSON.stringify([5, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
+      // Persisted previews from before dense rotational-symmetry fixes must be recomputed.
+      this._ctxKey = JSON.stringify([6, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }

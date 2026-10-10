@@ -1,11 +1,23 @@
 import { expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
-import { geometryMatches } from '../src/core/sigil/symmetry-geometry'
+import { geometryMatches, geometryRotationOrder } from '../src/core/sigil/symmetry-geometry'
 import { xfReflect, xfRotate } from '../src/core/sigil/xf'
 import type { SymmetryGeometry, SymmetryShape } from '../src/core/sigil/types'
 
 const body = (shapes: SymmetryShape[]): SymmetryGeometry => ({ shapes, order: 1 })
+
+it('rejects a near sixty-first turn of a dense sixty-fold ray pattern', () => {
+  const rays: SymmetryShape[] = []
+  for (let sector = 0; sector < 60; sector++) for (const radius of [.995, 1]) for (const offset of [-.006, 0, .006]) {
+    const angle = sector * Math.PI * 2 / 60 + offset
+    rays.push({ prim: 'ray', p: { x: radius * Math.cos(angle), y: radius * Math.sin(angle), a: angle } })
+  }
+  const pattern = body(rays)
+  expect(geometryMatches(pattern, pattern, Math.PI * 2 / 60)).toBe(true)
+  expect(geometryRotationOrder(pattern)).toBe(60)
+  expect(geometryRotationOrder(body([...rays].reverse()))).toBe(60)
+})
 const circles = (): SymmetryShape[] => Array.from({ length: 48 }, (_, i) => ({ prim: 'circle',
   p: { cx: (i % 8 - 3.5) * .13, cy: (Math.floor(i / 8) - 2.5) * .11, r: .01 + i * .0001 } }))
 

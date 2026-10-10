@@ -299,9 +299,15 @@ function rotationCandidates(body: SymmetryGeometry): number[] | undefined {
       : s.outline ? polygonFacts(g)?.regular?.n ?? g.star?.n ?? (g.family === 'segment' ? 2 : 1)
         : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, polygonFacts(g)?.vertices.length ?? g.sides ?? g.curve?.n ?? 1))
     const candidates = new Set<number>()
-    // After L turns an instance returns to itself: n must divide L × ownOrder.
-    for (let l = 1; l <= count; l++) for (const n of divisors(l * own)) if (n >= 2) candidates.add(n)
-    if (!best || candidates.size < best.size) best = candidates
+    // An off-centre component cannot stabilize under a nontrivial turn. Its
+    // invariant group consists of full n-member orbits, so n divides count.
+    // Centred components can have shorter orbits through their own symmetry.
+    if (off) {
+      for (const n of divisors(count)) if (n >= 2) candidates.add(n)
+    } else {
+      for (let l = 1; l <= count; l++) for (const n of divisors(l * own)) if (n >= 2) candidates.add(n)
+    }
+    best = best ? new Set([...best].filter(n => candidates.has(n))) : candidates
     if (best.size === 0) break
   }
   return best ? [...best].sort((a, b) => b - a) : undefined
