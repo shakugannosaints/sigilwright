@@ -1,0 +1,31 @@
+{
+  "kind": "Equal 25 ink per original drawing native projection, with explicit diagnostic wallet. Not a funded run.",
+  "rows": [
+    {
+      "mode": "uniform",
+      "bill": {
+        "ink.fire": 275,
+        "ink.earth": 275,
+        "ink.water": 275.00000000000006,
+        "ink.wind": 275.00000000000006,
+        "ink.dust": 275.00000000000006
+      },
+      "mana": "1.3801748681287804e304",
+      "fire": "1.1389349497320318e279",
+      "aether": "2.601169618642105e111"
+    },
+    {
+      "mode": "focused",
+      "bill": {
+        "ink.fire": 275,
+        "ink.earth": 275,
+        "ink.water": 275,
+        "ink.wind": 275,
+        "ink.dust": 275
+      },
+      "mana": "2.8215963629119356e304",
+      "fire": "2.7248131957069157e279",
+      "aether": "7.02176176004544e111"
+    }
+  ]
+}

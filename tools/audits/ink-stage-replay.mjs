@@ -7,6 +7,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import {sourceBalancingGraph,balanceSource} from './ink-extreme-policy.mjs'
+import {focusedFamilyDoc} from './ink-extreme-family.mjs'
 
 const output = resolve(process.argv[2] ?? 'F:/temp/codex/ink-stage-balance/replay.json')
 const recovered = process.argv.includes('--recovered')
@@ -15,6 +17,12 @@ const baselineRevision = 'e415bbf'
 const baselineInk = baselinePrices ? execFileSync('git', ['show', baselineRevision+':src/content/economy/ink.ts'], {encoding:'utf8'}) : undefined
 const paintAmplifier = true
 const simple = process.argv.includes('--simple')
+const extremeIndex=process.argv.indexOf('--extreme')
+const extreme=extremeIndex>=0
+const reinvest=process.argv.includes('--reinvest')
+const extremeInput=extreme?JSON.parse(readFileSync(process.argv[extremeIndex+1],'utf8')):undefined
+const executedSources=['src/content/economy/ink.ts','src/core/ink/production.ts','src/core/ink/pigment.ts','src/core/ink/processing.ts','src/core/ink/processing-spatial.ts','src/core/ink/progression.ts','src/core/economy/game.ts','src/content/testing/productionPresets.ts','tools/audits/ink-stage-replay.mjs','tools/audits/ink-extreme-policy.mjs','tools/audits/ink-extreme-family.mjs','tests/fixtures/processingSpatial.json']
+const executedHashes=Object.fromEntries(executedSources.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))
 const draws = JSON.parse(readFileSync('tests/fixtures/processingSpatial.json', 'utf8'))
 const methods = JSON.parse(readFileSync('docs/reviews/2026-10-11/processing-methods/results.json', 'utf8')).rows
 const server = await createServer({ configFile: false, cacheDir: 'F:/temp/codex/ink-stage-replay/'+(baselinePrices?'baseline':'current')+'/vite',
@@ -30,7 +38,9 @@ try {
   const { queueInk, dyeCost } = await server.ssrLoadModule('/src/core/ink/production.ts')
   const { paintInterval, inkBill } = await server.ssrLoadModule('/src/core/ink/pigment.ts')
   const { shapePaths } = await server.ssrLoadModule('/src/core/ink/paths.ts')
+  const { addShape } = await server.ssrLoadModule('/src/core/sigil/ops.ts')
   const { FUSIONS, emptyDoc } = await server.ssrLoadModule('/src/core/sigil/types.ts')
+  const { compressedInkFeed, INK_FEED_RATE, INK_IDLE_RATE } = await server.ssrLoadModule('/src/core/ink/production.ts')
   const { serialize, deserialize, exportSave } = await server.ssrLoadModule('/src/core/save/save.ts')
   const g = new Game(), Decimal = g.state.res.mana.constructor
   assert.equal(executeTestCode(g, 'whosyourdaddy'), true)
@@ -76,7 +86,10 @@ try {
   g.bus.on('research:done', ({ id, level }) => {
     if (id.startsWith('r.ink.')) console.log(JSON.stringify({ seconds, id, level }))
   })
-  const targets = [['processing', 1], ['extraction', 2], ['contour', 1], ['domains', 1], ['rooms', 1], ['efficiency', 2], ['power', 2], ['production', 2],
+  const targets = extreme ? [['processing',1],['extraction',4],['contour',1],['domains',1],['rooms',1],['efficiency',2],['power',4],['production',4],['mixer',1],['coordination',1],['closed',1],
+    ['extraction',8],['efficiency',4],['power',8],['production',6],['envelope',1],['junctions',1],['weaving',1],['similar',1],
+    ['extraction',12],['power',12],['production',9],['hierarchy',1],['correspondence',1],['opposite',1],['arrays',1],['holeCorrespondence',1],['multicentre',1],
+    ['efficiency',12],['extraction',16],['production',12],['power',16]] : [['processing', 1], ['extraction', 2], ['contour', 1], ['domains', 1], ['rooms', 1], ['efficiency', 2], ['power', 2], ['production', 2],
     ['extraction', 4], ['efficiency', 4], ['power', 4], ['production', 4], ['mixer', 1], ['coordination', 1], ['closed', 1],
     ['extraction', 8], ['efficiency', 8], ['power', 8], ['production', 6], ['envelope', 1], ['junctions', 1], ['weaving', 1],
     // New colouring and geometry need not wait for every repeated study to be
@@ -89,12 +102,12 @@ try {
   function paintFamilies(){
     // Reinvest in the retained generator family while intermediate research
     // is still being funded, rather than wait for a late colour unlock.
-    if(familyPainted||g.researchLevel('r.ink.power')<8)return
+    if(familyPainted||g.researchLevel('r.ink.power')<(extreme?4:8))return
     const edits=[],bill={}
     for(const [index,ids]of families.entries())for(const id of ids){
       const before=g.state.designs[id].doc,color=[...basics,'dust'][index]
       const lengths=before.shapes.map(s=>shapePaths(s)[0]?.total??0),length=lengths.reduce((a,b)=>a+b,0),fraction=Math.min(1,25*g.ctx().ink.coverage/length)
-      const after={...before,shapes:before.shapes.map((s,i)=>lengths[i]>0?paintInterval(s,0,fraction,{[color]:25*lengths[i]/length}):s)}
+      const after=extreme?focusedFamilyDoc(before,25,color,addShape,shapePaths,paintInterval,g.ctx().ink.coverage):{...before,shapes:before.shapes.map((s,i)=>lengths[i]>0?paintInterval(s,0,fraction,{[color]:25*lengths[i]/length}):s)}
       const cost=g.inkEditBill(before,after);for(const [res,n]of Object.entries(cost))bill[res]=(bill[res]??0)+n
       edits.push({id,after,cost})
     }
@@ -111,6 +124,7 @@ try {
   }
   function construction() {
     if (!g.hasResearch('r.ink.processing')) return
+    if(extreme)return extremeConstruction()
     const ctx=g.ctx(), stage=ctx.ink.processingStage
     const spec = methods.find(r=>r.id==='lens-base')
     const available = simple ? draws.filter(r=>r.id==='circle-start') : [spec, ...draws.filter(r=>['circle-start','circle-roles','旋叶编织-rich','多心镶嵌-scarce','phase-0','phase-0.5'].includes(r.id))]
@@ -159,6 +173,78 @@ try {
       constructions.push({seconds,color,did,template:best.r.id,amount,E:best.E,Y:best.Y,bill})
     }
   }
+  function extremeConstruction(){
+    const ctx=g.ctx(),contextKey=g.geometryContextKey()+JSON.stringify(ctx.ink)
+    const pending=inkTarget<targets.length&&g.researchReady('r.ink.'+targets[inkTarget][0])?g.researchCost('r.ink.'+targets[inkTarget][0]):{}
+    const mixedOrders=Math.max(1,Object.keys(pending).filter(id=>mixed.includes(id.slice(4))&&id.startsWith('ink.')).length)
+    let choices=decisions.get(contextKey+':'+mixedOrders);if(!choices){choices=new Map();decisions.set(contextKey+':'+mixedOrders,choices)}
+    for(const color of [...basics,...mixed]){
+      const node=g.state.blueprint.nodes.find(n=>n.id==='audit-ink-'+color)
+      if(!node||!g.hasResearch('r.ink.'+(mixed.includes(color)?'mixer':color)))continue
+      const secondary=mixed.includes(color),amount=ctx.ink.processingStage<3?0:ctx.ink.processingStage<5?80:400
+      const key=(secondary?'secondary':'basic')+':'+amount
+      let best=choices.get(key)
+      if(!best){
+        const modes=secondary?['uniform',...(ctx.ink.opposite&&ctx.ink.processingStage>=6?['alternating','opposed-layers','geometric-opposed']:[])]:['basic']
+        const rawCapacity=g.productionFor().devices.get(source.id)?.capacity.mul(60).toNumber()??1
+        const feed=g.productionFor().devices.get(node.id)?.feed??new Decimal(0)
+        const baseCapacity=compressedInkFeed(feed).mul(INK_FEED_RATE*g.stats.get('ink.processing.mul')).add(INK_IDLE_RATE).mul(60).toNumber()
+        for(const candidate of extremeInput.candidates)for(const dose of amount===400?[0,160,400]:amount?[0,amount]:[0])for(const mode of dose?modes:['basic']){
+          const pkey=candidate.id+':'+dose+':'+mode+':'+ctx.ink.coverage
+          let doc=candidates.get(pkey)
+          if(!doc){
+            const clean=candidate.doc,lengths=clean.shapes.map(s=>shapePaths(s)[0]?.total??0),L=lengths.reduce((a,b)=>a+b,0),fraction=Math.min(1,dose*ctx.ink.coverage/L)
+            const outlineColors=new Map()
+            if(mode==='geometric-opposed'){
+              const foundation=analyzeProcessing(clean,'fire',ctx).foundation,contours=foundation.outlineData,cycles=[...foundation.evidence.cycles].sort((a,b)=>b.extent-a.extent),parent=cycles[0]
+              if(parent){
+                for(const owner of parent.ids)for(const id of contours[owner].sources)outlineColors.set(id,contours[owner].circle?'fire':'water')
+                for(const child of cycles.slice(1))for(const owner of child.ids){
+                  const theta=Math.atan2(contours[owner].center.y-child.center.y,contours[owner].center.x-child.center.x)
+                  const target=parent.ids.toSorted((a,b)=>Math.abs(Math.atan2(Math.sin(theta-Math.atan2(contours[a].center.y-parent.center.y,contours[a].center.x-parent.center.x)),Math.cos(theta-Math.atan2(contours[a].center.y-parent.center.y,contours[a].center.x-parent.center.x))))-Math.abs(Math.atan2(Math.sin(theta-Math.atan2(contours[b].center.y-parent.center.y,contours[b].center.x-parent.center.x)),Math.cos(theta-Math.atan2(contours[b].center.y-parent.center.y,contours[b].center.x-parent.center.x)))))[0]
+                  for(const id of contours[owner].sources)outlineColors.set(id,contours[target].circle?'water':'fire')
+                }
+              }
+            }
+            doc=dose?{...clean,shapes:clean.shapes.map((s,i)=>{
+              const p=candidate.params,paint=mode==='basic'?'fire':mode==='uniform'||i>=p.n+p.m?'steam':(i+(mode==='opposed-layers'&&i>=p.n?1:0))%2?'water':'fire'
+              const actual=mode==='geometric-opposed'?(outlineColors.get(s.id)??'steam'):paint
+              return lengths[i]>0?{...s,ink:[{from:0,to:fraction,amounts:{[actual]:dose*lengths[i]/L}}]}:s
+            })}:clean
+            candidates.set(pkey,doc)
+          }
+          const a=analyzeProcessing(doc,secondary?'steam':'fire',ctx)
+          if(a.warning||a.eta<.999999)continue
+          // Actual single-order resource ceiling. Y compounds across the two
+          // real processing steps; speed cannot be silently ignored.
+          let material=rawCapacity*a.yield
+          if(secondary){
+            const yields=FUSIONS[color].map(e=>{const d=g.state.blueprint.nodes.find(n=>n.id==='audit-ink-'+e)?.design;return d?analyzeProcessing(g.state.designs[d].doc,e,ctx).yield:1})
+            material=rawCapacity/mixedOrders*2*a.yield/(1/yields[0]+1/yields[1])
+          }
+          const score=Math.min(baseCapacity*a.factor,material)
+          if(!best||score>best.score)best={candidate,doc,E:a.factor,Y:a.yield,score,dose,mode,pkey}
+        }
+        choices.set(key,best)
+      }
+      if(!best)continue
+      const designKey=best.pkey+(best.dose?':'+color:':shared')
+      if(constructionIds.has(designKey)){g.setInkProcessingDesign(node.id,constructionIds.get(designKey));continue}
+      const map=secondary?{fire:FUSIONS[color][0],water:FUSIONS[color][1],steam:color}:{fire:color,water:color,steam:color}
+      const doc={...best.doc,shapes:best.doc.shapes.map(s=>({...s,ink:s.ink?.map(b=>({...b,amounts:Object.fromEntries(Object.entries(b.amounts).map(([id,n])=>[map[id]??id,n]))}))}))}
+      const bodyKey='body:'+createHash('sha256').update(JSON.stringify(doc)).digest('hex')
+      if(constructionIds.has(bodyKey)){const did=constructionIds.get(bodyKey);constructionIds.set(designKey,did);g.setInkProcessingDesign(node.id,did);continue}
+      const bill=g.inkEditBill(emptyDoc(),doc)
+      for(const [res,n]of Object.entries(bill))request(res,n+1e-6)
+      if(!g.canAfford(bill))continue
+      const before={...g.state.res},did=g.createDesign('极限校验·'+best.candidate.id+'·'+color,doc)
+      for(const [res,n]of Object.entries(bill))assert.ok(before[res].sub(g.state.res[res]).sub(n).abs().lt(1e-6))
+      assert.ok(g.setInkProcessingDesign(node.id,did));constructionIds.set(designKey,did)
+      constructionIds.set(bodyKey,did)
+      const actual=analyzeProcessing(doc,color,ctx)
+      constructions.push({seconds,color,did,template:best.candidate.id,params:best.candidate.params,amount:best.dose,mode:best.mode,E:actual.factor,Y:actual.yield,bill})
+    }
+  }
   function rebuild() {
     const slots = Math.min(20, g.slotsMax()), merge = g.isUnlocked('node', 'merger'), split = g.isUnlocked('node', 'splitter')
     // Deep inherited drawings can be inefficient before bandwidth/economic
@@ -174,7 +260,10 @@ try {
     const node = (id, type, design, cfg) => {
       assert.ok(g.isUnlocked('node', type), `Unavailable node: ${type}`)
       const old = oldNodes.find(n => n.id === id)
-      bp.nodes.push({ id, type, x: 0, y: 0, ...(design ? { design } : {}), ...(cfg ? { cfg } : old?.cfg ? { cfg: { ...old.cfg } } : {}) })
+      // Rebuilding wiring after a lower reset must keep the paid processing
+      // drawing until a replacement has actually been funded and installed.
+      const held = design ?? (['ink-dyer','ink-mixer'].includes(type) ? old?.design : undefined)
+      bp.nodes.push({ id, type, x: 0, y: 0, ...(held ? { design: held } : {}), ...(cfg ? { cfg } : old?.cfg ? { cfg: { ...old.cfg } } : {}) })
       return id
     }
     const wire = (from, to, port = 'out') => bp.links.push({ id: `audit-link-${bp.links.length}`, from, to, fromPort: port, toPort: 'in' })
@@ -183,7 +272,7 @@ try {
     if (!merge) last = node('audit-gen-0', 'sigil', selected[0], { combined: 1 })
     else {
       last = node('audit-merge', 'merger')
-      const n = Math.min(slots, 10)
+      const n = Math.min(slots, extreme?6:10)
       for (let i = 0; i < n; i++) wire(node(`audit-gen-${i}`, 'sigil', selected[i % selected.length], { combined: 1 }), last)
       if (g.hasResearch('r.amplifier')) for (let i = 0; i < Math.min(16, slots - n); i++) {
         const next = node(`audit-amp-${i}`, 'sigil', amp); wire(last, next); last = next
@@ -213,12 +302,14 @@ try {
       }
       distribute(last, 'out', ends)
     }
+    if(extreme&&merge&&split)sourceBalancingGraph(bp,source.id,basics,mixed)
     g.setBlueprint(bp)
     const sigils = bp.nodes.filter(n => n.type === 'sigil')
     // Recreate an ordinary straight ley, using only an unlocked map tool.
     if (g.state.flags['ability.ley']) g.setLey({ pos: Object.fromEntries(sigils.map((n, i) => [n.id,
       { x: -.92 + 1.84 * i / Math.max(1, sigils.length - 1), y: 0 }])), lines: [{ id: 'audit-line', a: { x: -.98, y: 0 }, b: { x: .98, y: 0 } }] })
     assert.ok(g.slotsUsed() <= g.slotsMax())
+    if(extreme)balanceSource(g)
     for (const link of bp.links) assert.ok(g.flow.nodes.get(link.from)?.ports.some(p => p.id === link.fromPort && p.dir === 'out'))
   }
   function buyResearch(id) {
@@ -264,8 +355,13 @@ try {
       for (const r of ordinary) if (g.researchReady(r.id)) changed = buyResearch(r.id) || changed
       for (const star of R.stars.all()) if (g.starReady(star.id)) changed = g.lightStar(star.id) || changed
       for (const u of R.upgrades.all()) if (g.upgradeReady(u.id)) {
-        const room = recovered ? Math.max(0, (restoredOrdinary.upgrades[u.id] ?? 0) - (g.state.upgrades[u.id] ?? 0)) : Infinity
-        changed = !!g.buyUpgradeN(u.id, Math.min(room, g.upgradeBulk(u.id, 'max').k)) || changed
+        const room = recovered&&!reinvest ? Math.max(0, (restoredOrdinary.upgrades[u.id] ?? 0) - (g.state.upgrades[u.id] ?? 0)) : Infinity
+        let count=Math.min(room,g.upgradeBulk(u.id,'max').k)
+        if(reinvest&&count>0){
+          const budget=g.state.res[u.currency].mul(.2)
+          while(count>0&&g.upgradeBulk(u.id,count).cost.gt(budget))count--
+        }
+        changed = !!g.buyUpgradeN(u.id,count) || changed
       }
       if (g.canAdvanceWard()) changed = g.advanceWard() || changed
       for (const id of ['foundation', ...basics]) if (g.researchReady(`r.ink.${id}`)) changed = buyResearch(`r.ink.${id}`) || changed
@@ -274,6 +370,7 @@ try {
     }
     construction()
     paintFamilies()
+    if(extreme)balanceSource(g)
     while (inkTarget < targets.length && g.researchLevel(`r.ink.${targets[inkTarget][0]}`) >= targets[inkTarget][1]) {
       checkpoint(`completed ${targets[inkTarget].join(':')}`); inkTarget++
     }
@@ -368,19 +465,17 @@ try {
   const paidInkEquivalent = receipts.reduce((n, row) => n + Object.entries(row.cost).filter(([id]) => id.startsWith('ink.'))
     .reduce((sum, [, cost]) => sum + new Decimal(cost).toNumber(), 0), 0)
   if (inkTarget >= targets.length) assert.equal(paidInkEquivalent, R.research.all().filter(r=>r.branch==='ink').reduce((n,r)=>n+Array.from({length:r.levels??1},(_,i)=>Object.entries(g.researchCostAt(r.id,i)).filter(([id])=>id.startsWith('ink.')).reduce((s,[,v])=>s+v.toNumber(),0)).reduce((a,b)=>a+b,0),0))
-  const result = { setup: recovered ? 'Constructed recovered-economy checkpoint: actual N0 reset and starter ink; ordinary investment levels, wallets and ledgers restored from the recorded fifth unity benchmark. No extra ink. Legal real streams, actual purchases/queues/edits, actual ascension for crowns; ordinary investments only rebuilt to recorded levels. This is separate from the beginning-to-end recovery replay.'
+  const result = { setup: recovered ? 'Constructed recovered-economy checkpoint: actual N0 reset and starter ink; ordinary investment levels, wallets and ledgers restored from the recorded fifth unity benchmark. No extra ink. Legal real streams, actual purchases/queues/edits and actual resets. '+(reinvest?'Continue buying ordinary investments with real earned resources beyond the initial checkpoint.':'Ordinary investments only rebuilt to recorded levels.')+' This is separate from the beginning-to-end recovery replay.'
       : 'One whosyourdaddy before the actual N0 reset. No grants after N0. Existing drawings retained; legal graph rebuilt as tools/slots unlock. Greedy actual ordinary purchases, fixed-order ink research, finite ink queues, three paid leaf edits, manual resets and real time advancement.',
     seconds, complete: inkTarget >= targets.length && painted === 3 && familyPainted && (!paintAmplifier || amplifierPainted), paidInkEquivalent,
     priceVersion:baselinePrices?baselineRevision:'working tree',
-    cohort: simple?'unpainted six-petal processing':'staged matched-color construction candidates', constructions,
+    cohort: extreme?'native refined geometry, material-saving phase and balanced real feeds':simple?'unpainted six-petal processing':'staged matched-color construction candidates', constructions,
+    strategy:{extreme,reinvest,extremeInput:extreme?process.argv[extremeIndex+1]:undefined,inputHash:extreme?createHash('sha256').update(JSON.stringify(extremeInput)).digest('hex'):undefined,targets},
     familyPaints,receipts, checkpoints, paints, amplifierPaints, resets, credits: amounts(credits),
     missingOrdinary: ordinary.filter(r => !g.researchMaxed(r.id)).map(r => r.id),
     wardRequirements: g.wardRequirements(),
     target: targets[inkTarget], finalSaveHash: createHash('sha256').update(serialize(g.state)).digest('hex'),
-    sourceHashes: Object.fromEntries(['src/content/economy/ink.ts', 'src/core/ink/production.ts', 'src/core/ink/pigment.ts', 'src/core/ink/processing.ts',
-      'src/core/ink/processing-spatial.ts', 'src/core/ink/progression.ts', 'src/core/economy/game.ts', 'src/content/testing/productionPresets.ts',
-      'tools/audits/ink-stage-replay.mjs', 'tests/fixtures/processingSpatial.json'].map(path =>
-      [path, createHash('sha256').update(readFileSync(path)).digest('hex')])),
+    sourceHashes: executedHashes,
     limitations: 'A deterministic greedy economy policy, not normal human pacing or a lower bound. The retained cheat preset is unusually efficient. No browser interaction time, full geometric optimization, final library coverage or long-term cleaning budget is measured.' }
   mkdirSync(dirname(output), { recursive: true }); writeFileSync(output.replace(/\.json$/, '-save.txt'), exportSave(g.state)); writeFileSync(output, JSON.stringify(result, null, 2) + '\n')
   console.log(JSON.stringify({ output, complete: result.complete, seconds, target: result.target, paidInkResearchLevels: receipts.length, paints }))

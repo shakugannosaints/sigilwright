@@ -1,0 +1,1753 @@
+{
+  "kind": "Current native method-library controls, no funding claim.",
+  "rows": [
+    {
+      "id": "lens-base",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.3980536464671776,
+      "Y": 2.954394233445652,
+      "load": 3.1,
+      "eta": 1
+    },
+    {
+      "id": "lens-base",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.469339368599197,
+      "Y": 3.1452370380135934,
+      "load": 3.1,
+      "eta": 1
+    },
+    {
+      "id": "lens-near",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.7784999122045546,
+      "Y": 3.3079307904740722,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "lens-near",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 9.912397607011231,
+      "Y": 3.6314918437381323,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "lens-incircle",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 4.611833745193897,
+      "Y": 3.692670445615005,
+      "load": 4.2,
+      "eta": 1
+    },
+    {
+      "id": "lens-incircle",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 12.596711346683172,
+      "Y": 4.176333675646015,
+      "load": 4.2,
+      "eta": 1
+    },
+    {
+      "id": "lens-inner-loose",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.2335416428816224,
+      "Y": 3.1919170137380792,
+      "load": 10.8,
+      "eta": 1
+    },
+    {
+      "id": "lens-inner-loose",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.297078710260967,
+      "Y": 3.475052804132105,
+      "load": 10.8,
+      "eta": 1
+    },
+    {
+      "id": "lens-relay",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 4.009248184128799,
+      "Y": 3.6878244715606936,
+      "load": 11,
+      "eta": 1
+    },
+    {
+      "id": "lens-relay",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 10.837548490652065,
+      "Y": 4.170618201034049,
+      "load": 11,
+      "eta": 1
+    },
+    {
+      "id": "circum-loose",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 5.991597586487834,
+      "Y": 5.5421902470673885,
+      "load": 7.6,
+      "eta": 1
+    },
+    {
+      "id": "circum-loose",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 14.584640075737004,
+      "Y": 7.4851725360002925,
+      "load": 7.6,
+      "eta": 1
+    },
+    {
+      "id": "circum-tight",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 10.214428045191564,
+      "Y": 6.375127680274895,
+      "load": 7.9,
+      "eta": 1
+    },
+    {
+      "id": "circum-tight",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 25.55709248826567,
+      "Y": 7.232158912561502,
+      "load": 7.9,
+      "eta": 1
+    },
+    {
+      "id": "partition-dangling",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 10.214428045191564,
+      "Y": 6.375127680274895,
+      "load": 9.685,
+      "eta": 1
+    },
+    {
+      "id": "partition-dangling",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 25.55654777431876,
+      "Y": 7.232135261106144,
+      "load": 9.685,
+      "eta": 1
+    },
+    {
+      "id": "partition-full",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 13.312961589828092,
+      "Y": 6.676519381550243,
+      "load": 9.555,
+      "eta": 1
+    },
+    {
+      "id": "partition-full",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 34.60657859254477,
+      "Y": 7.634747012398944,
+      "load": 9.555,
+      "eta": 1
+    },
+    {
+      "id": "partition-core",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 0,
+      "Y": 1,
+      "load": 8.582,
+      "warning": "kind",
+      "eta": 1
+    },
+    {
+      "id": "partition-core",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 0,
+      "Y": 1,
+      "load": 8.582,
+      "warning": "kind",
+      "eta": 1
+    },
+    {
+      "id": "tangent-open",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.7286925777547433,
+      "Y": 3.6556941726071224,
+      "load": 6.1,
+      "eta": 1
+    },
+    {
+      "id": "tangent-open",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 9.828510545229612,
+      "Y": 4.097584256507127,
+      "load": 6.1,
+      "eta": 1
+    },
+    {
+      "id": "tangent-closed",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.6312144316151853,
+      "Y": 3.3433792484105442,
+      "load": 6.25,
+      "eta": 1
+    },
+    {
+      "id": "tangent-closed",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 9.479255385763537,
+      "Y": 3.6759512815115345,
+      "load": 6.25,
+      "eta": 1
+    },
+    {
+      "id": "annulus-tiny",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.4865537193368343,
+      "Y": 3.20356864722246,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "annulus-tiny",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.846274605296173,
+      "Y": 3.477014553315032,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "annulus-balanced",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.652472938607823,
+      "Y": 3.343246204283229,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "annulus-balanced",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 9.522311031584785,
+      "Y": 3.672632767073527,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "annulus-off",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.6023546273582623,
+      "Y": 3.281518857879692,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "annulus-off",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 9.355916986956528,
+      "Y": 3.591761593010653,
+      "load": 4.1,
+      "eta": 1
+    },
+    {
+      "id": "smooth-base",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 2.2863159745587307,
+      "Y": 5.004167641354863,
+      "load": 6.321,
+      "eta": 1
+    },
+    {
+      "id": "smooth-base",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 5.041392692802562,
+      "Y": 6.5939568163358135,
+      "load": 6.321,
+      "eta": 1
+    },
+    {
+      "id": "smooth-round",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 11.912065199818706,
+      "Y": 7.0649428970997725,
+      "load": 7.189,
+      "eta": 1
+    },
+    {
+      "id": "smooth-round",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 34.65734436138875,
+      "Y": 9.423700893753878,
+      "load": 7.189,
+      "eta": 1
+    },
+    {
+      "id": "smooth-insets",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 10.971277083504306,
+      "Y": 6.6445915906927,
+      "load": 14.5,
+      "eta": 1
+    },
+    {
+      "id": "smooth-insets",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 27.805855362879022,
+      "Y": 7.599706767073436,
+      "load": 14.5,
+      "eta": 1
+    },
+    {
+      "id": "spiral-radial",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 2.301342250584187,
+      "Y": 2.599643002067077,
+      "load": 7.789,
+      "eta": 1
+    },
+    {
+      "id": "spiral-radial",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 4.977697534713609,
+      "Y": 3.116576733957223,
+      "load": 7.789,
+      "eta": 1
+    },
+    {
+      "id": "spiral-counter",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 11.912065199818706,
+      "Y": 7.064942897099772,
+      "load": 7.189,
+      "eta": 1
+    },
+    {
+      "id": "spiral-counter",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 34.657344361388766,
+      "Y": 9.423700893753878,
+      "load": 7.189,
+      "eta": 1
+    },
+    {
+      "id": "point-uneven",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 2.540236464536773,
+      "Y": 3.5300780618937275,
+      "load": 3.98,
+      "eta": 1
+    },
+    {
+      "id": "point-uneven",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 6.012537788818676,
+      "Y": 4.332940139527303,
+      "load": 3.98,
+      "eta": 1
+    },
+    {
+      "id": "point-equal",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 1.9318435821609443,
+      "Y": 3.511304043058136,
+      "load": 3.98,
+      "eta": 1
+    },
+    {
+      "id": "point-equal",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 4.1047305719451295,
+      "Y": 4.44738692352772,
+      "load": 3.98,
+      "eta": 1
+    },
+    {
+      "id": "holes-scattered",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.1640305439905405,
+      "Y": 3.1152982797631066,
+      "load": 6.2,
+      "eta": 1
+    },
+    {
+      "id": "holes-scattered",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.004671952344525,
+      "Y": 3.363994053584938,
+      "load": 6.2,
+      "eta": 1
+    },
+    {
+      "id": "holes-four",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.490998352722576,
+      "Y": 3.46758162082495,
+      "load": 6.1,
+      "eta": 1
+    },
+    {
+      "id": "holes-four",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 9.054313135761948,
+      "Y": 3.836962758382433,
+      "load": 6.1,
+      "eta": 1
+    },
+    {
+      "id": "holes-six",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.458116033345979,
+      "Y": 3.4666643511634994,
+      "load": 8.1,
+      "eta": 1
+    },
+    {
+      "id": "holes-six",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.972799536132548,
+      "Y": 3.836460170352059,
+      "load": 8.1,
+      "eta": 1
+    },
+    {
+      "id": "axis-tilted",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 0.17342181253670877,
+      "Y": 1.897501767445704,
+      "load": 3.449,
+      "eta": 1
+    },
+    {
+      "id": "axis-tilted",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 0.26013266530083534,
+      "Y": 2.346252374270637,
+      "load": 3.449,
+      "eta": 1
+    },
+    {
+      "id": "axis-aligned",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 0.7355146385554963,
+      "Y": 2.5039068180291935,
+      "load": 3.549,
+      "eta": 1
+    },
+    {
+      "id": "axis-aligned",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 1.4448652768433259,
+      "Y": 3.021992904855737,
+      "load": 3.549,
+      "eta": 1
+    },
+    {
+      "id": "scaled-no-guide",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 0.9123944097475971,
+      "Y": 3.1009875762767796,
+      "load": 4.2,
+      "eta": 1
+    },
+    {
+      "id": "scaled-no-guide",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 2.186442929655953,
+      "Y": 3.4863354134700586,
+      "load": 4.2,
+      "eta": 1
+    },
+    {
+      "id": "scaled-guided",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 1.9816183623629047,
+      "Y": 4.869870630410686,
+      "load": 4.02,
+      "eta": 1
+    },
+    {
+      "id": "scaled-guided",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 5.594400026724012,
+      "Y": 5.84181895641079,
+      "load": 4.02,
+      "eta": 1
+    },
+    {
+      "id": "combo-flower",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 5.991597586487834,
+      "Y": 5.5421902470673885,
+      "load": 7.6,
+      "eta": 1
+    },
+    {
+      "id": "combo-flower",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 14.584640075737004,
+      "Y": 7.4851725360002925,
+      "load": 7.6,
+      "eta": 1
+    },
+    {
+      "id": "combo-frame",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 10.214428045191564,
+      "Y": 6.375127680274895,
+      "load": 7.9,
+      "eta": 1
+    },
+    {
+      "id": "combo-frame",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 25.55709248826567,
+      "Y": 7.232158912561502,
+      "load": 7.9,
+      "eta": 1
+    },
+    {
+      "id": "combo-insets",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 10.971277083504306,
+      "Y": 6.6445915906927,
+      "load": 14.5,
+      "eta": 1
+    },
+    {
+      "id": "combo-insets",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 27.805855362879022,
+      "Y": 7.599706767073436,
+      "load": 14.5,
+      "eta": 1
+    },
+    {
+      "id": "combo-rooms",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 14.069810628140834,
+      "Y": 6.885968647513582,
+      "load": 16.155,
+      "eta": 1
+    },
+    {
+      "id": "combo-rooms",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 36.81125374264794,
+      "Y": 7.909110533873871,
+      "load": 16.155,
+      "eta": 1
+    },
+    {
+      "id": "combo-palette",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 14.069810628140834,
+      "Y": 6.885968647513582,
+      "load": 16.155,
+      "eta": 1
+    },
+    {
+      "id": "combo-palette",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 36.81125374264794,
+      "Y": 7.909110533873871,
+      "load": 16.155,
+      "eta": 1
+    },
+    {
+      "id": "leaf-frame",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 18.312002479509186,
+      "Y": 7.87062733246302,
+      "load": 7.489,
+      "eta": 1
+    },
+    {
+      "id": "leaf-frame",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 50.57613170748249,
+      "Y": 8.97356150633999,
+      "load": 7.489,
+      "eta": 1
+    },
+    {
+      "id": "leaf-rooms",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 20.898780114122843,
+      "Y": 8.056171232384418,
+      "load": 10.344,
+      "eta": 1
+    },
+    {
+      "id": "leaf-rooms",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 58.49959860594752,
+      "Y": 9.219239470915465,
+      "load": 10.344,
+      "eta": 1
+    },
+    {
+      "id": "axes-three",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 2.870367989164387,
+      "Y": 2.8591328000706278,
+      "load": 12.248,
+      "eta": 1
+    },
+    {
+      "id": "axes-three",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 6.706829209618877,
+      "Y": 3.3533019860738182,
+      "load": 12.248,
+      "eta": 1
+    },
+    {
+      "id": "necklace-six",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 2.8445963015808595,
+      "Y": 4.869870630369558,
+      "load": 20.44,
+      "eta": 1
+    },
+    {
+      "id": "necklace-six",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.02245791557756,
+      "Y": 5.840662783038713,
+      "load": 20.44,
+      "eta": 1
+    },
+    {
+      "id": "eight-insets",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 26.50737415430326,
+      "Y": 7.930140247039078,
+      "load": 21.6,
+      "eta": 1
+    },
+    {
+      "id": "eight-insets",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 76.22614263037661,
+      "Y": 8.609003053641539,
+      "load": 21.6,
+      "eta": 1
+    },
+    {
+      "id": "eight-rooms",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 32.3476622201159,
+      "Y": 8.140483890364623,
+      "load": 25.063,
+      "eta": 1
+    },
+    {
+      "id": "eight-rooms",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 94.79100144972018,
+      "Y": 8.87723618496084,
+      "load": 25.063,
+      "eta": 1
+    },
+    {
+      "id": "old-double-eight",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 28.56322575523899,
+      "Y": 15.789146468894895,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "old-double-eight",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 91.12773572508782,
+      "Y": 18.12478318459375,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "new-relay",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 4.009248184128799,
+      "Y": 3.6878244715606936,
+      "load": 11,
+      "eta": 1
+    },
+    {
+      "id": "new-relay",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 10.837548490652065,
+      "Y": 4.170618201034049,
+      "load": 11,
+      "eta": 1
+    },
+    {
+      "id": "new-multi",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.458116033345979,
+      "Y": 3.4666643511634994,
+      "load": 8.1,
+      "eta": 1
+    },
+    {
+      "id": "new-multi",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.972799536132548,
+      "Y": 3.836460170352059,
+      "load": 8.1,
+      "eta": 1
+    },
+    {
+      "id": "new-axis",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 0.7355146385554963,
+      "Y": 2.5039068180291935,
+      "load": 3.549,
+      "eta": 1
+    },
+    {
+      "id": "new-axis",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 1.4448652768433259,
+      "Y": 3.021992904855737,
+      "load": 3.549,
+      "eta": 1
+    },
+    {
+      "id": "new-composite",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 14.069810628140834,
+      "Y": 6.885968647513582,
+      "load": 16.155,
+      "eta": 1
+    },
+    {
+      "id": "new-composite",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 36.81125374264794,
+      "Y": 7.909110533873871,
+      "load": 16.155,
+      "eta": 1
+    },
+    {
+      "id": "new-cluster",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 10.401059576265652,
+      "Y": 13.955616581448488,
+      "load": 43.6,
+      "eta": 1
+    },
+    {
+      "id": "new-cluster",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 34.50212938953294,
+      "Y": 15.85995121225001,
+      "load": 43.6,
+      "eta": 1
+    },
+    {
+      "id": "search-47",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 32.3476622201159,
+      "Y": 8.140483890364623,
+      "load": 25.063,
+      "eta": 1
+    },
+    {
+      "id": "search-47",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 94.79100144972018,
+      "Y": 8.87723618496084,
+      "load": 25.063,
+      "eta": 1
+    },
+    {
+      "id": "search-105",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 40.68313651039201,
+      "Y": 9.106543400059012,
+      "load": 13.739,
+      "eta": 1
+    },
+    {
+      "id": "search-105",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 122.77378952742671,
+      "Y": 10.231660564683084,
+      "load": 13.739,
+      "eta": 1
+    },
+    {
+      "id": "search-107",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 43.631160763693714,
+      "Y": 9.008311773203406,
+      "load": 14.139,
+      "eta": 1
+    },
+    {
+      "id": "search-107",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 132.2585217159196,
+      "Y": 10.042637665497933,
+      "load": 14.139,
+      "eta": 1
+    },
+    {
+      "id": "search-134",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 5.596368287199345,
+      "Y": 3.684083143502246,
+      "load": 13.109,
+      "eta": 1
+    },
+    {
+      "id": "search-134",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 14.953844636557964,
+      "Y": 4.335377873578816,
+      "load": 13.109,
+      "eta": 1
+    },
+    {
+      "id": "search-143",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 0,
+      "E": 3.1011418518915104,
+      "Y": 4.4620635645611895,
+      "load": 20.44,
+      "eta": 1
+    },
+    {
+      "id": "search-143",
+      "path": "docs/reviews/2026-10-11/processing-methods/results.json",
+      "amount": 400,
+      "E": 8.73711370676406,
+      "Y": 5.273937675736548,
+      "load": 20.44,
+      "eta": 1
+    },
+    {
+      "id": "eight-base",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 15.06551764924576,
+      "Y": 6.739024131416083,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "eight-base",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 42.3966054068117,
+      "Y": 9.091897308432188,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "eight-full",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 18.120607210295336,
+      "Y": 8.858524077921848,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-full",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 53.088056437508826,
+      "Y": 11.175724025842914,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-clear",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.10843128459829,
+      "Y": 13.627456711192451,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-clear",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 78.47982381325173,
+      "Y": 15.955091317639749,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-balanced",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.56322575523899,
+      "Y": 15.789146468894895,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-balanced",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.12773572508782,
+      "Y": 18.12478318459375,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-middle",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.563225755238996,
+      "Y": 15.789146468894893,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-middle",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.12773572508783,
+      "Y": 18.124783184593753,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-stagger",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.56322575523898,
+      "Y": 15.789146468894893,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "eight-stagger",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.12773572508779,
+      "Y": 18.12478318459375,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mixed-small",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 19.65495805529967,
+      "Y": 5.968963975261668,
+      "load": 9.655,
+      "eta": 1
+    },
+    {
+      "id": "mixed-small",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 75.50789266629153,
+      "Y": 7.784244594715281,
+      "load": 9.655,
+      "eta": 1
+    },
+    {
+      "id": "mixed-circle",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.08390402230603,
+      "Y": 5.235527718290316,
+      "load": 10.055,
+      "eta": 1
+    },
+    {
+      "id": "mixed-circle",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 94.9935971079648,
+      "Y": 6.865177339243613,
+      "load": 10.055,
+      "eta": 1
+    },
+    {
+      "id": "mixed-bulge",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 34.64869079674884,
+      "Y": 5.994678403840022,
+      "load": 10.477,
+      "eta": 1
+    },
+    {
+      "id": "mixed-bulge",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 129.11910279837053,
+      "Y": 7.930919354734859,
+      "load": 10.477,
+      "eta": 1
+    },
+    {
+      "id": "mixed-extended",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 71.31884418084626,
+      "Y": 7.583578336025507,
+      "load": 10.326,
+      "eta": 1
+    },
+    {
+      "id": "mixed-extended",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 303.4656038268378,
+      "Y": 10.169754280137498,
+      "load": 10.326,
+      "eta": 1
+    },
+    {
+      "id": "mixed-interior",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 94.34030199008086,
+      "Y": 14.164466589293392,
+      "load": 19.926,
+      "eta": 1
+    },
+    {
+      "id": "mixed-interior",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 397.8765903196442,
+      "Y": 16.748131152535525,
+      "load": 19.926,
+      "eta": 1
+    },
+    {
+      "id": "mixed-balanced",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 102.47009001324152,
+      "Y": 16.279527766090187,
+      "load": 19.926,
+      "eta": 1
+    },
+    {
+      "id": "mixed-balanced",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 431.09131687843023,
+      "Y": 18.860974798451235,
+      "load": 19.926,
+      "eta": 1
+    },
+    {
+      "id": "woven-start",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 0.8773800045748715,
+      "Y": 3.4066912781741787,
+      "load": 13.495,
+      "eta": 1
+    },
+    {
+      "id": "woven-start",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 1.5511040558418885,
+      "Y": 4.487367448814363,
+      "load": 13.495,
+      "eta": 1
+    },
+    {
+      "id": "woven-phase",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 19.24846838841017,
+      "Y": 5.120691455265604,
+      "load": 14.095,
+      "eta": 1
+    },
+    {
+      "id": "woven-phase",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 72.64325140707759,
+      "Y": 6.519344863732077,
+      "load": 14.095,
+      "eta": 1
+    },
+    {
+      "id": "woven-bulge",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 32.53130399856873,
+      "Y": 6.293426870099522,
+      "load": 14.947,
+      "eta": 1
+    },
+    {
+      "id": "woven-bulge",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 121.39144064857962,
+      "Y": 8.126624673731108,
+      "load": 14.947,
+      "eta": 1
+    },
+    {
+      "id": "woven-full",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 40.32730163510338,
+      "Y": 6.739277605948987,
+      "load": 16.187,
+      "eta": 1
+    },
+    {
+      "id": "woven-full",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 152.01704719731453,
+      "Y": 8.76096876995642,
+      "load": 16.187,
+      "eta": 1
+    },
+    {
+      "id": "woven-inner",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 58.46486686326969,
+      "Y": 15.699384873429139,
+      "load": 25.787,
+      "eta": 1
+    },
+    {
+      "id": "woven-inner",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 217.4604579600591,
+      "Y": 17.7048527425016,
+      "load": 25.787,
+      "eta": 1
+    },
+    {
+      "id": "colors-flat",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 15.06551764924576,
+      "Y": 6.739024131416083,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-flat",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 42.3966054068117,
+      "Y": 9.091897308432188,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-block",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 15.06551764924576,
+      "Y": 6.739024131416083,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-block",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 42.3966054068117,
+      "Y": 9.091897308432188,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-pairs",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 15.06551764924576,
+      "Y": 6.739024131416083,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-pairs",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 42.3966054068117,
+      "Y": 9.091897308432188,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-alternate",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 15.06551764924576,
+      "Y": 6.739024131416083,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-alternate",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 42.3966054068117,
+      "Y": 9.091897308432188,
+      "load": 10.6,
+      "eta": 1
+    },
+    {
+      "id": "colors-leaf",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.167478241284343,
+      "Y": 7.977905230197367,
+      "load": 10.053,
+      "eta": 1
+    },
+    {
+      "id": "colors-leaf",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 80.70029102274191,
+      "Y": 10.711250061095605,
+      "load": 10.053,
+      "eta": 1
+    },
+    {
+      "id": "cluster-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 8.750052650663367,
+      "Y": 6.739024131416195,
+      "load": 29.8,
+      "eta": 1
+    },
+    {
+      "id": "cluster-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 22.156292278119423,
+      "Y": 7.312388262118374,
+      "load": 29.8,
+      "eta": 1
+    },
+    {
+      "id": "cluster-4",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 23.910282615574022,
+      "Y": 14.438152480260628,
+      "load": 46,
+      "eta": 1
+    },
+    {
+      "id": "cluster-4",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 84.18920969389552,
+      "Y": 16.751218243531678,
+      "load": 46,
+      "eta": 1
+    },
+    {
+      "id": "cluster-6",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 27.81233889437732,
+      "Y": 17.616945027558494,
+      "load": 52.6,
+      "eta": 1
+    },
+    {
+      "id": "cluster-6",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 98.06895452536347,
+      "Y": 19.921701159274544,
+      "load": 52.6,
+      "eta": 1
+    },
+    {
+      "id": "cluster-8",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.583971075686375,
+      "Y": 18.1996300743841,
+      "load": 56.32,
+      "eta": 1
+    },
+    {
+      "id": "cluster-8",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 100.70470528195645,
+      "Y": 20.49826073250245,
+      "load": 56.32,
+      "eta": 1
+    },
+    {
+      "id": "cluster-small",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 2.603321449784141,
+      "Y": 6.7390241314162,
+      "load": 24.52,
+      "eta": 1
+    },
+    {
+      "id": "cluster-small",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 6.566863490752928,
+      "Y": 7.1810639857953875,
+      "load": 24.52,
+      "eta": 1
+    },
+    {
+      "id": "deep-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 11.694016189726891,
+      "Y": 12.55457507421031,
+      "load": 23,
+      "eta": 1
+    },
+    {
+      "id": "deep-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 33.97801531915279,
+      "Y": 14.359142154146701,
+      "load": 23,
+      "eta": 1
+    },
+    {
+      "id": "deep-1",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 21.035122309336927,
+      "Y": 14.312970381563934,
+      "load": 23,
+      "eta": 1
+    },
+    {
+      "id": "deep-1",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 65.12587120523881,
+      "Y": 16.479373528907747,
+      "load": 23,
+      "eta": 1
+    },
+    {
+      "id": "deep-2",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.516762449631123,
+      "Y": 14.547438911693616,
+      "load": 24.2,
+      "eta": 1
+    },
+    {
+      "id": "deep-2",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 80.0283412382525,
+      "Y": 16.790887388064245,
+      "load": 24.2,
+      "eta": 1
+    },
+    {
+      "id": "deep-four",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.520730161604895,
+      "Y": 14.54575212840107,
+      "load": 28.6,
+      "eta": 1
+    },
+    {
+      "id": "deep-four",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 80.0084679314648,
+      "Y": 16.78831736795038,
+      "load": 28.6,
+      "eta": 1
+    },
+    {
+      "id": "deep-eight",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.551896550050124,
+      "Y": 14.549879006823977,
+      "load": 32.04,
+      "eta": 1
+    },
+    {
+      "id": "deep-eight",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 80.07195749423532,
+      "Y": 16.78896051178338,
+      "load": 32.04,
+      "eta": 1
+    },
+    {
+      "id": "four-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 21.73849470889934,
+      "Y": 11.591361624657894,
+      "load": 15,
+      "eta": 1
+    },
+    {
+      "id": "four-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 66.47732079533546,
+      "Y": 13.941248215388805,
+      "load": 15,
+      "eta": 1
+    },
+    {
+      "id": "four-stagger",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 21.73849470889934,
+      "Y": 11.591361624657894,
+      "load": 15,
+      "eta": 1
+    },
+    {
+      "id": "four-stagger",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 66.47732079533546,
+      "Y": 13.941248215388805,
+      "load": 15,
+      "eta": 1
+    },
+    {
+      "id": "five-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.25647759938168,
+      "Y": 13.831425358236316,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "five-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 79.18349332755871,
+      "Y": 16.175708709831174,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "five-turn",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.256477599381686,
+      "Y": 13.831425358236324,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "five-turn",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 79.18349332755875,
+      "Y": 16.175708709831177,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "six-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 26.853708205181185,
+      "Y": 14.780773970488733,
+      "load": 17.2,
+      "eta": 1
+    },
+    {
+      "id": "six-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 84.93889709303843,
+      "Y": 17.12000177928976,
+      "load": 17.2,
+      "eta": 1
+    },
+    {
+      "id": "six-turn",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 26.853708205181178,
+      "Y": 14.780773970488728,
+      "load": 17.2,
+      "eta": 1
+    },
+    {
+      "id": "six-turn",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 84.93889709303839,
+      "Y": 17.120001779289755,
+      "load": 17.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-gray",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.56322575523899,
+      "Y": 15.789146468894895,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-gray",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.12773572508782,
+      "Y": 18.12478318459375,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.56322575523899,
+      "Y": 15.789146468894895,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-align",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.12773572508782,
+      "Y": 18.12478318459375,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.563225755238975,
+      "Y": 15.78914646889489,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.1277357250878,
+      "Y": 18.12478318459375,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-1",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.56322575523899,
+      "Y": 15.789146468894895,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-1",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.12773572508782,
+      "Y": 18.124783184593753,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-2",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 28.563225766408852,
+      "Y": 15.789146475452183,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "mapped-2",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 91.12773576564344,
+      "Y": 18.12478319115042,
+      "load": 20.2,
+      "eta": 1
+    },
+    {
+      "id": "odd-gray",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.760534288305614,
+      "Y": 14.155574877088181,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "odd-gray",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 81.03172843573361,
+      "Y": 16.5009067659979,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "odd-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.760534288305614,
+      "Y": 14.155574877088187,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "odd-0",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 81.0317284357336,
+      "Y": 16.500906765997897,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "odd-1",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 0,
+      "E": 25.760534288305614,
+      "Y": 14.155574877088181,
+      "load": 16.1,
+      "eta": 1
+    },
+    {
+      "id": "odd-1",
+      "path": "docs/reviews/2026-10-11/processing-combinations/results.json",
+      "amount": 400,
+      "E": 81.03172843573361,
+      "Y": 16.5009067659979,
+      "load": 16.1,
+      "eta": 1
+    }
+  ]
+}

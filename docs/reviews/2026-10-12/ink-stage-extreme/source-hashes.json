@@ -1,0 +1,22 @@
+{
+  "executed": {
+    "src/content/economy/ink.ts": "8fcd3c642f711c877bb3a2cec2a35ee62560457aca65b775c7fa6d5f5c582f9d",
+    "src/core/ink/production.ts": "5b71f8a8a91695a4633d08f567566066eaeb201fdda89ac297f67987698c5ecf",
+    "src/core/ink/pigment.ts": "26baf8b9b6ddec6ae9f1096d0ce32832552350ebdf60c995e61977cba2b93a6d",
+    "src/core/ink/processing.ts": "f3b379f2408de511234894efd50eeebf94f01da2fb321a4c9cd21f661b1f01ec",
+    "src/core/ink/processing-spatial.ts": "0f9f36633cf887d85d83a3187fc88979636f8a7bd8f4dae26ec277c82493387c",
+    "src/core/ink/progression.ts": "48fd59cf2740c4451ca5f5a1a7b927995774746d08411285c0c7f354df7f7910",
+    "src/core/economy/game.ts": "25c42afd38ef0ac301a992ddd64120d92beac9ebb615de7b485d23d39feee684",
+    "src/content/testing/productionPresets.ts": "0014e7479f743ebacfde6116d8d3bbc542094968a44b54a10bf388de24520d55",
+    "tools/audits/ink-stage-replay.mjs": "3a26eebd9494c77ab832761772b9ff48078f670a06f8f68dd68222b30fd6c31f",
+    "tools/audits/ink-extreme-policy.mjs": "1231f52454e46e6e1405fdb074e004270ce8fd9468ecbbd04cad4a09d3d8d296",
+    "tools/audits/ink-extreme-family.mjs": "eb3bc161d58ef4d040017a91b7f3131d14244ca77aea7d85a87bbf14b5205180",
+    "tests/fixtures/processingSpatial.json": "f55693a9642da4967db97cb1a189cbdcb30067b65dcecf7ee504aa453bc9a61d"
+  },
+  "candidateInputHash": "84bd431624a77de4e92e0269f0cfb76b548af889690e95d0d30ee77ee86c2a12",
+  "verifierHash": "8ee0794881aec024cd8d7dcc651b863aa33f46b9ccd171161d1499e70774d7d7",
+  "baselineSeconds": 20700,
+  "baselinePriceHash": "8fcd3c642f711c877bb3a2cec2a35ee62560457aca65b775c7fa6d5f5c582f9d",
+  "currentPriceHash": "8fcd3c642f711c877bb3a2cec2a35ee62560457aca65b775c7fa6d5f5c582f9d",
+  "priceUnchanged": true
+}
