@@ -1,0 +1,168 @@
+{
+  "browser": "Installed Edge, headless",
+  "checks": [
+    {
+      "width": 1280,
+      "route": "交织",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "调和",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "环列",
+      "designs": 5,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "包络",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "复合",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "界映",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "综合色",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "分支",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "route": "反例",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "交织",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "调和",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "环列",
+      "designs": 5,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "包络",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "复合",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "界映",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "综合色",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "分支",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "route": "反例",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "交织",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "调和",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "环列",
+      "designs": 5,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "包络",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "复合",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "界映",
+      "designs": 3,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "综合色",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "分支",
+      "designs": 2,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "反例",
+      "designs": 3,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

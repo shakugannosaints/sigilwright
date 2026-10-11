@@ -1,0 +1,97 @@
+<div id="processing-route-experiment">
+  <h3>加工阵的逐步构筑</h3>
+  <div class="viz-controls">
+    <label class="form-label">研究与构筑阶段
+      <select class="form-select" data-route></select>
+    </label>
+  </div>
+  <div class="viz-row">
+    <button type="button" class="btn" data-prev>上一稿</button>
+    <span class="tabular-nums" data-index></span>
+    <button type="button" class="btn" data-next>下一稿</button>
+  </div>
+  <figure>
+    <svg data-drawing role="img"></svg>
+    <figcaption data-name></figcaption>
+  </figure>
+  <div class="viz-row tabular-nums" aria-live="polite">
+    <span data-speed></span><span data-yield></span><span class="text-small" data-budget></span>
+  </div>
+  <div class="text-small" data-detail></div>
+  <div class="text-small text-muted">E、Y 为提案模型值；当前游戏仍按原有阵律结算。</div>
+</div>
+<style>
+  #processing-route-experiment figure { margin: 0.5rem 0; }
+  #processing-route-experiment [data-drawing] { display: block; width: 100%; }
+  #processing-route-experiment [data-name] { color: var(--foreground); }
+  #processing-route-experiment [data-detail] { margin: 0.5rem 0; }
+  #processing-route-experiment .ghost { fill: none; stroke: var(--foreground); opacity: 0.17; stroke-width: 1.2; }
+  #processing-route-experiment .paint { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+  #processing-route-experiment .ward { fill: none; stroke: var(--border); stroke-width: 1; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('processing-route-experiment');
+  const data = /*MODEL_DATA*/null;
+  if (!data) return;
+  const select = root.querySelector('[data-route]');
+  const routes = [...new Set(data.map(row => row.route))];
+  const saved = window.openai?.widgetState;
+  let route = routes.includes(saved?.modelContent?.route) ? saved.modelContent.route : routes[0];
+  let index = Number.isInteger(saved?.privateContent?.index) ? saved.privateContent.index : 0;
+  select.innerHTML = routes.map(name => '<option>' + name + '</option>').join('');
+  const svg = root.querySelector('[data-drawing]');
+  function render() {
+    const rows = data.filter(row => row.route === route);
+    index = Math.max(0, Math.min(index, rows.length - 1));
+    const row = rows[index];
+    select.value = route;
+    root.querySelector('[data-prev]').disabled = index === 0;
+    root.querySelector('[data-next]').disabled = index === rows.length - 1;
+    root.querySelector('[data-index]').textContent = (index + 1) + ' / ' + rows.length;
+    root.querySelector('[data-name]').textContent = row.name;
+    root.querySelector('[data-speed]').textContent = '加工速度 E ' + row.E.toFixed(3);
+    root.querySelector('[data-yield]').textContent = '原料利用率 Y ' + row.Y.toFixed(3);
+    root.querySelector('[data-budget]').textContent = '总墨量 ' + row.budget;
+    root.querySelector('[data-detail]').textContent = row.note;
+    const width = root.getBoundingClientRect().width;
+    const height = Math.min(width, 420);
+    const scale = (Math.min(width, height) - 20) / 2.08;
+    const x = value => width / 2 + value * scale;
+    const y = value => height / 2 + value * scale;
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('height', height);
+    svg.setAttribute('aria-label', row.name + '，加工速度 ' + row.E.toFixed(3) + '，原料利用率 ' + row.Y.toFixed(3));
+    let paths = '<title>' + row.name + '</title><circle class="ward" cx="' + x(0) + '" cy="' + y(0) + '" r="' + scale + '"/>';
+    row.circles.forEach((circle, i) => {
+      const radius = circle.r * scale;
+      paths += '<circle class="ghost" cx="' + x(circle.x) + '" cy="' + y(circle.y) + '" r="' + radius + '"/>';
+      row.colors[i].forEach(band => {
+        const lo = band.from * Math.PI * 2, hi = band.to * Math.PI * 2;
+        const color = 'color-mix(in srgb, rgb(' + band.rgb.map(Math.round).join(',') + ') 82%, var(--foreground))';
+        if (band.to - band.from > 1 - 1e-8) {
+          paths += '<circle class="paint" stroke="' + color + '" cx="' + x(circle.x) + '" cy="' + y(circle.y) + '" r="' + radius + '"/>';
+        } else {
+          paths += '<path class="paint" stroke="' + color + '" d="M ' + x(circle.x + circle.r * Math.cos(lo)) + ' ' + y(circle.y + circle.r * Math.sin(lo)) + ' A ' + radius + ' ' + radius + ' 0 ' + (hi - lo > Math.PI ? 1 : 0) + ' 1 ' + x(circle.x + circle.r * Math.cos(hi)) + ' ' + y(circle.y + circle.r * Math.sin(hi)) + '"/>';
+        }
+      });
+    });
+    svg.innerHTML = paths;
+  }
+  function persist() {
+    window.openai?.setWidgetState?.({ modelContent: { route, name: data.filter(row => row.route === route)[index].name }, privateContent: { index } }).catch(() => {});
+  }
+  select.addEventListener('change', () => { route = select.value; index = 0; render(); persist(); });
+  root.querySelector('[data-prev]').addEventListener('click', () => { index--; render(); persist(); });
+  root.querySelector('[data-next]').addEventListener('click', () => { index++; render(); persist(); });
+  window.addEventListener('openai:set_globals', event => {
+    const state = event.detail?.globals?.widgetState;
+    if (!routes.includes(state?.modelContent?.route)) return;
+    route = state.modelContent.route;
+    index = Number.isInteger(state?.privateContent?.index) ? state.privateContent.index : 0;
+    render();
+  });
+  new ResizeObserver(render).observe(root);
+  render();
+})();
+</script>

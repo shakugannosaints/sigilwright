@@ -1,0 +1,329 @@
+{
+  "checks": [
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "交织",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "调和",
+      "count": 2
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "环列",
+      "count": 5
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "包络",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "复合",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "界映",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "综合色",
+      "count": 2
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "分支",
+      "count": 2
+    },
+    {
+      "width": 780,
+      "colorScheme": "light",
+      "route": "反例",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "交织",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "调和",
+      "count": 2
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "环列",
+      "count": 5
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "包络",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "复合",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "界映",
+      "count": 3
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "综合色",
+      "count": 2
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "分支",
+      "count": 2
+    },
+    {
+      "width": 780,
+      "colorScheme": "dark",
+      "route": "反例",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "交织",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "调和",
+      "count": 2
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "环列",
+      "count": 5
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "包络",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "复合",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "界映",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "综合色",
+      "count": 2
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "分支",
+      "count": 2
+    },
+    {
+      "width": 360,
+      "colorScheme": "light",
+      "route": "反例",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "交织",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "调和",
+      "count": 2
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "环列",
+      "count": 5
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "包络",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "复合",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "界映",
+      "count": 3
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "综合色",
+      "count": 2
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "分支",
+      "count": 2
+    },
+    {
+      "width": 360,
+      "colorScheme": "dark",
+      "route": "反例",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "交织",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "调和",
+      "count": 2
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "环列",
+      "count": 5
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "包络",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "复合",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "界映",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "综合色",
+      "count": 2
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "分支",
+      "count": 2
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "route": "反例",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "交织",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "调和",
+      "count": 2
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "环列",
+      "count": 5
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "包络",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "复合",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "界映",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "综合色",
+      "count": 2
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "分支",
+      "count": 2
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "route": "反例",
+      "count": 3
+    }
+  ],
+  "errors": []
+}
