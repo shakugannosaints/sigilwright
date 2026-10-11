@@ -11,6 +11,10 @@
 .resource-bar.sorting, .resource-bar.sorting .resource-grip { cursor: grabbing; user-select: none; }
 .resource-bar.sorting .resource-value { pointer-events: none; }
 .resource-reset { flex: none; }
+.resource-toggle { flex: none; margin-left: auto; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 26px; min-height: 26px; padding: 2px 6px; border: 1px solid var(--line-soft); border-radius: var(--r-2); color: var(--ley); font-size: .75rem; }
+.resource-toggle:hover, .resource-toggle:focus-visible { border-color: var(--ley); background: var(--ley-a1); }
+.resource-bar[data-collapsed=true] { padding-top: 2px; padding-bottom: 2px; }
+.resource-bar .resource-list[hidden] { display: none; }
 /* Large text in a narrow window must leave room to play. Every resource remains
    directly accessible in two rows, with horizontal scrolling instead of a menu. */
 @container resource-strip (max-width: 65rem) {
@@ -20,3 +24,5 @@
 .is-mobile .resource-bar { zoom: 1; padding: 4px 6px; gap: 4px; }
 .is-mobile .resource-list { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: thin; }
 .is-mobile .resource-grip { width: 24px; min-height: 40px; }
+.is-mobile .resource-toggle { min-width: 40px; min-height: 40px; }
+.is-mobile .resource-bar[data-collapsed=true] { padding-top: 2px; padding-bottom: 2px; }

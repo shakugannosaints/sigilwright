@@ -3395,6 +3395,8 @@
  "layout.panel.resize": "Resize {name} panel",
  "layout.panel.resizeHelp": "Drag to resize; double-click to reset. Arrow keys resize, Home resets.",
  "resource.bar": "Resources",
+ "resource.bar.expand": "Expand resources",
+ "resource.bar.collapse": "Collapse resources",
  "resource.order.drag": "Drag {name} to reorder",
  "resource.order.help": "Drag the handle to reorder resources. Arrow keys move; Home/End moves to either end. Saves automatically.",
  "resource.order.moved": "{name} moved to position {n}",

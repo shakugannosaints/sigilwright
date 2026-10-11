@@ -43,6 +43,8 @@ export interface Settings {
   blueprintSnap: boolean
   /** Player's resource-strip priority; an empty list uses the automatic order. */
   resourceOrder: string[]
+  /** Keep the resource strip folded across pages and reloads. */
+  resourceBarCollapsed: boolean
   /** Independent widths and collapsed state for each desktop page. */
   panels: PanelPreferences
 }
@@ -66,14 +68,14 @@ const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], panels: {} }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {} }
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), fontScale: normalizeFontScale(parsed.fontScale), panels: normalizePanels(parsed.panels) }
+      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), fontScale: normalizeFontScale(parsed.fontScale), resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches

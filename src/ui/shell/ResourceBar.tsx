@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtRate } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
@@ -37,12 +37,14 @@ function ResourceValue({ id }: { id: string }) {
   </Tip>
 }
 
-/** All available resources stay visible; only display preferences change when sorted. */
+/** Folding and sorting change only display preferences, never resource production. */
 export function ResourceBar() {
   useLocale()
   useTicker(6)
   useGameChange()
   const saved = useUI(s => s.settings.resourceOrder)
+  const collapsed = useUI(s => s.settings.resourceBarCollapsed)
+  const listId = useId()
   const available = resourceOrder(defaultResourceOrder(game), saved)
   const bar = useRef<HTMLElement>(null)
   const drag = useRef<{ id: string; pointer: number; order: string[]; x: number; y: number; moved: boolean } | null>(null)
@@ -63,7 +65,7 @@ export function ResourceBar() {
     if (!cancel && state.moved) write(state.order, state.id)
     setPreview(null); setActive(null)
   }
-  return <section ref={bar} className={`resource-bar ${active ? 'sorting' : ''}`} aria-label={t('resource.bar')} data-guide="stored-elements"
+  return <section ref={bar} className={`resource-bar ${active ? 'sorting' : ''}`} aria-label={t('resource.bar')} data-guide="stored-elements" data-collapsed={collapsed}
     onKeyDown={e => { if (e.key === 'Escape' && drag.current) { e.preventDefault(); e.stopPropagation(); finish(true) } }}
     onPointerMove={e => {
       const state = drag.current
@@ -81,8 +83,8 @@ export function ResourceBar() {
       state.order = moveResource(state.order, state.id, state.order.indexOf(hit.dataset.resource!))
       setPreview(state.order)
     }} onPointerUp={() => finish()} onPointerCancel={() => finish(true)} onLostPointerCapture={() => finish(true)}>
-    <ol className="resource-list">
-      {order.map(id => <li key={id} className={`resource-cell ${active === id ? 'dragging' : ''}`} data-resource={id} data-res={id}>
+    <ol id={listId} className="resource-list" hidden={collapsed}>
+      {!collapsed && order.map(id => <li key={id} className={`resource-cell ${active === id ? 'dragging' : ''}`} data-resource={id} data-res={id}>
         <button type="button" className="resource-grip" aria-label={t('resource.order.drag', { name: t(`res.${id}`) })}
           title={t('resource.order.help')} aria-pressed={active === id}
           onPointerDown={e => {
@@ -104,8 +106,18 @@ export function ResourceBar() {
         <ResourceValue id={id} />
       </li>)}
     </ol>
-    <button type="button" className="resource-reset btn ghost icon sm" disabled={!Array.isArray(saved) || !saved.length} title={t('settings.resourceOrder.reset')}
-      aria-label={t('settings.resourceOrder.reset')} onClick={() => useUI.getState().setSettings({ resourceOrder: [] })}><Icon name="undo" size={14} /></button>
+    {!collapsed && <button type="button" className="resource-reset btn ghost icon sm" disabled={!Array.isArray(saved) || !saved.length} title={t('settings.resourceOrder.reset')}
+      aria-label={t('settings.resourceOrder.reset')} onClick={() => useUI.getState().setSettings({ resourceOrder: [] })}><Icon name="undo" size={14} /></button>}
+    <button type="button" className="resource-toggle" aria-expanded={!collapsed} aria-controls={listId}
+      aria-label={t(collapsed ? 'resource.bar.expand' : 'resource.bar.collapse')} title={t(collapsed ? 'resource.bar.expand' : 'resource.bar.collapse')}
+      onKeyDown={e => e.stopPropagation()} onClick={() => {
+        finish(true)
+        useTipStore.getState().clear()
+        useUI.getState().setSettings({ resourceBarCollapsed: !collapsed })
+      }}>
+      <Icon name={collapsed ? 'chevronDown' : 'chevronUp'} size={14} />
+      {collapsed && <span>{t('resource.bar')}</span>}
+    </button>
     <span className="sr-only" role="status">{announcement}</span>
   </section>
 }

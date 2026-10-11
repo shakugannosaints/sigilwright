@@ -3395,6 +3395,8 @@
  "layout.panel.resize": "调整{name}侧栏宽度",
  "layout.panel.resizeHelp": "拖动边缘调整宽度，双击恢复默认；也可用左右方向键调整，Home 恢复默认。",
  "resource.bar": "资源栏",
+ "resource.bar.expand": "展开资源栏",
+ "resource.bar.collapse": "收起资源栏",
  "resource.order.drag": "拖动{name}调整顺序",
  "resource.order.help": "拖动手柄调整资源顺序；也可用方向键移动，Home / End 移至首尾。自动保存。",
  "resource.order.moved": "{name}已移到第{n}位",
