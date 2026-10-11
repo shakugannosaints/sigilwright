@@ -32,7 +32,7 @@ function setup(){
  g.state.inkWorld={version:1,enteredAt:0,sourceId:'d0',sourceDoc:emptyDoc(),usage:{capacity:355,precision:.00001,symCap:20,junctionCap:20,ward:6,subDepth:10}}
  g.state.research=R.research.all().filter(r=>!r.disabled).map(r=>r.id)
  g.state.familiars=Object.fromEntries(R.familiars.all().map(f=>[f.id,false]))
- for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?10000:'1e500')
+ for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?100000:'1e500')
  for(const r of R.rules.all())g.state.rules[r.id]='mastered'
  g.invalidate();return g
 }

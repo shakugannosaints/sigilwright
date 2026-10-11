@@ -27,7 +27,7 @@ function setup(){
   g.state.research=R.research.all().filter(r=>!r.disabled).map(r=>r.id)
   g.state.researchLv=Object.fromEntries(R.research.all().filter(r=>!r.disabled).map(r=>[r.id,r.levels??1]))
   g.state.familiars=Object.fromEntries(R.familiars.all().map(f=>[f.id,false]))
-  for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?10000:'1e500')
+  for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?100000:'1e500')
   for(const rule of R.rules.all())g.state.rules[rule.id]='mastered'
   g.invalidate();return g
 }

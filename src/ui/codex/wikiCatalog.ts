@@ -1073,6 +1073,14 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.ink-production.devices.0"
           }
         ]
+      },
+      {
+        "id": "budget",
+        "title": "wiki.ink-production.budget.title",
+        "blocks": [
+          { "kind": "formula", "key": "wiki.ink-production.budget.0" },
+          { "kind": "text", "key": "wiki.ink-production.budget.1" }
+        ]
       }
     ],
     "related": [

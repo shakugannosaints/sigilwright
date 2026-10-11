@@ -22,7 +22,7 @@ const examples=examplesData as unknown as {id:string;name:string;route:string;do
 // everything in memory; opening it cannot change a player's saves.
 await initializeSaves()
 const g=new Game(importSave(seed)),purchases=[]
-for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?10000:'1e500')
+for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?100000:'1e500')
 for(const id of ['rooms','weaving','holeCorrespondence','multicentre']){
   const bill=Object.fromEntries(Object.entries(g.researchCost('r.ink.'+id)).map(([k,v])=>[k,v.toString()]))
   if(!g.research('r.ink.'+id))throw Error('Spatial study failed: '+id)

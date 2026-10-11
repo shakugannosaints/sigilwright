@@ -1,0 +1,15 @@
+{
+  "src/content/economy/ink.ts": "8fcd3c642f711c877bb3a2cec2a35ee62560457aca65b775c7fa6d5f5c582f9d",
+  "src/core/ink/production.ts": "5b71f8a8a91695a4633d08f567566066eaeb201fdda89ac297f67987698c5ecf",
+  "src/core/ink/pigment.ts": "26baf8b9b6ddec6ae9f1096d0ce32832552350ebdf60c995e61977cba2b93a6d",
+  "src/core/ink/processing.ts": "f3b379f2408de511234894efd50eeebf94f01da2fb321a4c9cd21f661b1f01ec",
+  "src/core/ink/processing-spatial.ts": "0f9f36633cf887d85d83a3187fc88979636f8a7bd8f4dae26ec277c82493387c",
+  "src/core/ink/progression.ts": "48fd59cf2740c4451ca5f5a1a7b927995774746d08411285c0c7f354df7f7910",
+  "src/core/economy/game.ts": "25c42afd38ef0ac301a992ddd64120d92beac9ebb615de7b485d23d39feee684",
+  "src/content/testing/productionPresets.ts": "0014e7479f743ebacfde6116d8d3bbc542094968a44b54a10bf388de24520d55",
+  "tools/audits/ink-stage-balance.mjs": "03b8e9958ad20f3fc478b7215efdc256bb56df4509bcb246b8164cfcfc27d732",
+  "tools/audits/ink-stage-replay.mjs": "4792a46a4bedd010dbb81c268c04ee2bd837a8c38f4830461aeb39d5d21eeb79",
+  "tools/audits/verify-ink-stage-balance.mjs": "9c2104ee5152499562defe9aeedbd6d273d2f7edbeb7cfded69b70a23f1803dd",
+  "tests/fixtures/processingSpatial.json": "f55693a9642da4967db97cb1a189cbdcb30067b65dcecf7ee504aa453bc9a61d",
+  "docs/reviews/2026-10-10/graduation-unity/results.json": "e1b862a77fd8fad43903bb950ed1a3e969adea8763103bef63d8c488352521c5"
+}

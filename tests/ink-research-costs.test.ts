@@ -22,8 +22,8 @@ function cost(g: Game, id: string, level: number) {
   return g.researchCost(id)
 }
 describe('fixed ink research bills', () => {
-  it('keeps the complete research budget at 3364 ink, with integer independent ink prices', () => {
-    const g = available(), totals: Record<string, number> = {}
+  it('uses independent raw, basic and secondary budgets with integer fixed bills', () => {
+    const g = available(), totals: Record<string, number> = {}, materials = { raw: 0, basic: 0, secondary: 0 }
     for (const study of R.research.all().filter(r => r.branch === 'ink')) {
       let ink = 0
       for (let level = 0; level < (study.levels ?? 1); level++) {
@@ -31,18 +31,16 @@ describe('fixed ink research bills', () => {
         for (const [currency, amount] of Object.entries(bill)) if (currency.startsWith('ink.')) {
           expect(Number.isInteger(amount.toNumber())).toBe(true)
           ink += amount.toNumber()
+          materials[currency === 'ink.raw' ? 'raw' : BASICS.includes(currency.slice(4)) ? 'basic' : 'secondary'] += amount.toNumber()
         }
       }
       totals[study.id] = ink
     }
-    expect(totals).toMatchObject({ 'r.ink.extraction': 1099, 'r.ink.efficiency': 377, 'r.ink.power': 444,
-      'r.ink.production': 377, 'r.ink.mixer': 40, 'r.ink.similar': 40, 'r.ink.opposite': 80, 'r.ink.processing': 5 })
-    expect(totals['r.ink.domains']).toBe(20); expect(totals['r.ink.coordination']).toBe(30)
-    expect(totals).toMatchObject({'r.ink.contour':16,'r.ink.closed':30,'r.ink.junctions':60,'r.ink.envelope':35,'r.ink.hierarchy':80,'r.ink.arrays':100,'r.ink.correspondence':120})
-    expect(totals).toMatchObject({'r.ink.rooms':31,'r.ink.weaving':70,'r.ink.holeCorrespondence':95,'r.ink.multicentre':215})
-    expect(Object.values(totals).reduce((n, x) => n + x, 0)).toBe(3364)
+    expect(totals).toMatchObject({ 'r.ink.extraction': 1099, 'r.ink.efficiency': 377, 'r.ink.power': 1755,
+      'r.ink.production': 2234, 'r.ink.mixer': 400, 'r.ink.similar': 10000, 'r.ink.opposite': 32000, 'r.ink.processing': 5 })
+    expect(materials).toEqual({ raw: 1909, basic: 6249, secondary: 177600 })
     expect(cost(g, 'r.ink.extraction', 15)['ink.raw'].eq(256)).toBe(true)
-    expect(cost(g, 'r.ink.power', 15)['ink.wind'].eq(103)).toBe(true)
+    expect(cost(g, 'r.ink.power', 15)['ink.wind'].eq(410)).toBe(true)
     expect(validateRegistry()).toEqual([])
   })
   it('rotates actual payments and displayed balances, and stops bulk purchases at the missing color', () => {
@@ -53,12 +51,12 @@ describe('fixed ink research bills', () => {
     expect(Object.keys(first).filter(k => k.startsWith('ink.'))).toEqual(['ink.fire'])
     expect(g.researchBulk('r.ink.power').levels).toBe(1)
     expect(g.research('r.ink.power')).toBe(true)
-    expect(g.state.res['ink.fire'].eq(998)).toBe(true)
+    expect(g.state.res['ink.fire'].eq(992)).toBe(true)
     expect(g.research('r.ink.power')).toBe(false)
     expect(costBalanceRows(g, g.researchCost('r.ink.power')).filter(r => r.res.startsWith('ink.')).map(r => [r.res, r.need.toNumber()]))
-      .toEqual([['ink.earth', 3]])
-    g.state.res['ink.earth'] = new Decimal(3)
-    g.state.res['ink.water'] = new Decimal(4)
+      .toEqual([['ink.earth', 11]])
+    g.state.res['ink.earth'] = new Decimal(11)
+    g.state.res['ink.water'] = new Decimal(14)
     expect(g.researchBulk('r.ink.power')).toMatchObject({ levels: 2 })
     expect(g.researchN('r.ink.power', 2)).toBe(2)
     expect(g.state.res['ink.earth'].eq(0) && g.state.res['ink.water'].eq(0)).toBe(true)
@@ -71,8 +69,8 @@ describe('fixed ink research bills', () => {
     const restored = new Game(deserialize(serialize(g.state)))
     expect(restored.researchLevel('r.ink.extraction')).toBe(15)
     const bill = restored.researchCost('r.ink.extraction')
-    expect(bill.mana.div('3e301').sub(1).abs().lt(1e-10)).toBe(true)
-    expect(bill.seal.div('1.25e140').sub(1).abs().lt(1e-10)).toBe(true)
+    expect(bill.mana.div('3e306').sub(1).abs().lt(1e-10)).toBe(true)
+    expect(bill.seal.div('1.25e141').sub(1).abs().lt(1e-10)).toBe(true)
     expect(bill['ink.raw'].eq(256)).toBe(true)
     restored.state.upgrades['u.focus'] = 10000; restored.invalidate()
     expect(restored.researchCost('r.ink.extraction')).toEqual(bill)

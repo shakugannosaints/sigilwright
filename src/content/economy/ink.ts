@@ -53,39 +53,40 @@ const study = (id: string, requires: string[], price: StudyPrice, col: number, r
 }
 study('foundation', [], { first: { mana: 10000, insight: 500 } }, 0, 1)
 study('processing', ['fire'], { first: { mana: '1e40', insight: '1e43', 'ink.raw': 5 } }, 1, 5)
-study('domains', ['processing', 'water'], { first: { mana: '1e65', insight: '1e68', 'ink.raw': 10, 'ink.fire': 5, 'ink.water': 5 } }, 2, 5)
-study('coordination', ['domains', 'mixer'], { first: { mana: '1e100', insight: '1e103', 'ink.raw': 20, 'ink.steam': 5, 'ink.magma': 5 } }, 3, 5)
-study('contour', ['processing', 'water'], { first: { mana:'1e55', insight:'1e58', 'ink.raw':8, 'ink.fire':4, 'ink.water':4 } }, 2, 6)
-study('closed', ['contour', 'coordination'], { first: { mana:'1e110', insight:'1e113', 'ink.raw':20, 'ink.earth':10 } }, 4, 6)
-study('junctions', ['closed'], { first: { mana:'1e145', insight:'1e148', 'ink.raw':30, 'ink.water':15, 'ink.wind':15 } }, 5, 6)
-study('envelope', ['coordination', 'closed'], { first: { mana:'1e130', insight:'1e133', 'ink.raw':25, 'ink.steam':10 } }, 4, 5)
-study('hierarchy', ['envelope', 'junctions'], { first: { mana:'1e180', insight:'1e183', 'ink.raw':40, 'ink.steam':20, 'ink.magma':20 } }, 5, 5)
-study('arrays', ['hierarchy'], { first: { mana:'1e210', insight:'1e213', 'ink.raw':50, 'ink.thunder':25, 'ink.dust':25 } }, 6, 6)
-study('correspondence', ['hierarchy', 'similar'], { first: { mana:'1e245', insight:'1e248', 'ink.raw':60, 'ink.steam':30, 'ink.magma':30 } }, 6, 5)
+study('domains', ['processing', 'water'], { first: { mana: '1e65', insight: '1e68', 'ink.raw': 10, 'ink.fire': 30, 'ink.water': 30 } }, 2, 5)
+study('coordination', ['domains', 'mixer'], { first: { mana: '1e100', insight: '1e103', 'ink.raw': 20, 'ink.steam': 300, 'ink.magma': 300 } }, 3, 5)
+study('contour', ['processing', 'water'], { first: { mana:'1e55', insight:'1e58', 'ink.raw':8, 'ink.fire':20, 'ink.water':20 } }, 2, 6)
+study('closed', ['contour', 'coordination'], { first: { mana:'1e110', insight:'1e113', 'ink.raw':20, 'ink.earth':200 } }, 4, 6)
+study('junctions', ['closed'], { first: { mana:'1e145', insight:'1e148', 'ink.raw':30, 'ink.water':400, 'ink.wind':400 } }, 5, 6)
+study('envelope', ['coordination', 'closed'], { first: { mana:'1e130', insight:'1e133', 'ink.raw':25, 'ink.steam':1000 } }, 4, 5)
+study('hierarchy', ['envelope', 'junctions'], { first: { mana:'1e180', insight:'1e183', 'ink.raw':40, 'ink.steam':4000, 'ink.magma':4000 } }, 5, 5)
+study('arrays', ['hierarchy'], { first: { mana:'1e210', insight:'1e213', 'ink.raw':50, 'ink.thunder':6000, 'ink.dust':6000 } }, 6, 6)
+study('correspondence', ['hierarchy', 'similar'], { first: { mana:'1e245', insight:'1e248', 'ink.raw':60, 'ink.steam':12000, 'ink.magma':12000 } }, 6, 5)
 // Spatial construction consumes the same real pigment economy. Each step
 // builds on proved geometry; phase research remains a separate investment.
-study('rooms', ['domains', 'contour'], { first: { mana:'1e80', insight:'1e83', 'ink.raw':15, 'ink.fire':8, 'ink.water':8 } }, 3, 7)
-study('weaving', ['rooms', 'coordination', 'closed'], { first: { mana:'1e140', insight:'1e143', 'ink.raw':30, 'ink.wind':20, 'ink.steam':20 } }, 4, 7)
-study('holeCorrespondence', ['weaving', 'hierarchy'], { first: { mana:'1e210', insight:'1e213', 'ink.raw':45, 'ink.steam':25, 'ink.magma':25 } }, 5, 7)
-study('multicentre', ['holeCorrespondence', 'arrays'], { first: { mana:'1e275', insight:'1e278', 'ink.raw':75, 'ink.steam':35, 'ink.magma':35, 'ink.thunder':35, 'ink.dust':35 } }, 6, 7)
+study('rooms', ['domains', 'contour'], { first: { mana:'1e80', insight:'1e83', 'ink.raw':15, 'ink.fire':80, 'ink.water':80 } }, 3, 7)
+study('weaving', ['rooms', 'coordination', 'closed'], { first: { mana:'1e140', insight:'1e143', 'ink.raw':30, 'ink.wind':600, 'ink.steam':2000 } }, 4, 7)
+study('holeCorrespondence', ['weaving', 'hierarchy'], { first: { mana:'1e210', insight:'1e213', 'ink.raw':45, 'ink.steam':8000, 'ink.magma':8000 } }, 5, 7)
+study('multicentre', ['holeCorrespondence', 'arrays'], { first: { mana:'1e275', insight:'1e278', 'ink.raw':75, 'ink.steam':18000, 'ink.magma':18000, 'ink.thunder':18000, 'ink.dust':18000 } }, 6, 7)
 for (const [i, id] of BASIC_INKS.entries()) study(id, ['foundation'], { first: { mana: 2e5 * (i + 1), [id]: 5000 } }, 1, i)
 study('extraction', ['foundation'], {
-  first: { mana: '1e18', insight: '1e21' }, last: { mana: '3e301', insight: '3e304' }, ink: { base: 5 },
-  seals: { from: 8, first: '1e24', last: '1.25e140' },
+  first: { mana: '1e18', insight: '1e21' }, last: { mana: '3e306', insight: '3e309' }, ink: { base: 5 },
+  seals: { from: 8, first: '1e24', last: '1.25e141' },
 }, 2, 4, 16)
 study('efficiency', ['foundation'], {
-  first: { mana: '1e24', earth: '1e18', stardust: '1e10' }, last: { mana: '3e301', earth: '4e274', stardust: '1.75e402' }, ink: { base: 5 },
+  first: { mana: '1e24', earth: '1e18', stardust: '1e10' }, last: { mana: '3e306', earth: '4e280', stardust: '1.75e404' }, ink: { base: 5 },
 }, 2, 0, 12)
 study('power', [...BASIC_INKS], {
   first: { mana: '1e24', fire: '1e18', earth: '1e17', water: '1e17', wind: '1e16' },
-  last: { mana: '3e302', fire: '3e276', earth: '4e274', water: '4e274', wind: '3e274' }, ink: { base: 2, rotate: true },
+  last: { mana: '3e307', fire: '3e281', earth: '4e280', water: '4e279', wind: '3e279' }, ink: { base: 8, rotate: true },
 }, 2, 1, 16)
 study('production', [...BASIC_INKS], {
-  first: { mana: '1e30', insight: '1e33', stardust: '1e14' }, last: { mana: '3e301', insight: '3e304', stardust: '1.75e401' }, ink: { base: 5, rotate: true },
+  first: { mana: '1e30', insight: '1e33', stardust: '1e14' }, last: { mana: '3e306', insight: '3e309', stardust: '1.75e403' }, ink: { base: 30, rotate: true },
 }, 2, 3, 12)
 study('mixer', [...BASIC_INKS], { first: { mana: '1e80', steam: '1e65', magma: '1e65', thunder: '1e64', dust: '1e64',
-  'ink.fire': 10, 'ink.earth': 10, 'ink.water': 10, 'ink.wind': 10 } }, 3, 2)
-// Eight-color, ten-stage reference at 300 pigment/full power: ordinary income
-// gains up to ×3.64, aether ×5.44. Reset currencies grow by roots of mana.
-study('similar', ['mixer'], { first: { mana: '1.5e230', aether: '2e75', stardust: '1.25e260', 'ink.steam': 20, 'ink.magma': 20 } }, 4, 1)
-study('opposite', ['similar'], { first: { mana: '3e300', aether: '6e104', crown: '1.32e195', 'ink.thunder': 40, 'ink.dust': 40 } }, 5, 1)
+  'ink.fire': 100, 'ink.earth': 100, 'ink.water': 100, 'ink.wind': 100 } }, 3, 2)
+// Phase research precedes the remaining large secondary-ink bills: players can
+// use the material-saving branch to fund hole/compound construction, rather
+// than opening it only after most of its useful payments are already complete.
+study('similar', ['mixer'], { first: { mana: '1.5e302', aether: '2e108', stardust: '1.25e403', 'ink.steam': 5000, 'ink.magma': 5000 } }, 4, 1)
+study('opposite', ['similar'], { first: { mana: '3e303', aether: '6e109', crown: '1.32e196', 'ink.thunder': 16000, 'ink.dust': 16000 } }, 5, 1)

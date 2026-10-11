@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "name": "optimized",
+      "validExport": true,
+      "researchLevels": 78,
+      "uniqueContainer": true,
+      "unchangedWallet": true,
+      "nonnegativeWallet": true,
+      "restoredRates": true,
+      "mana": "1.734946501693936e304",
+      "hash": "75c0cbfeb9388802c504ce707e0bbd7356551c2bc53e5082fe66b53ff7536241"
+    },
+    {
+      "name": "simple",
+      "validExport": true,
+      "researchLevels": 78,
+      "uniqueContainer": true,
+      "unchangedWallet": true,
+      "nonnegativeWallet": true,
+      "restoredRates": true,
+      "mana": "1.734946501693936e304",
+      "hash": "e76175afeb0ce27a800084283ada051cb3ac88d002eae332b0a4920ecd421ad3"
+    }
+  ],
+  "limitation": "Native import and current production verified; no advances or funds added. Save normalization adds missing known-discovery timestamps; semantic research, stocks and income unchanged."
+}

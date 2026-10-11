@@ -1,0 +1,416 @@
+{
+  "checks": [
+    {
+      "case": "actual rotating payment 1",
+      "before": {
+        "bill": {
+          "mana": "1e24",
+          "fire": "1e18",
+          "earth": "1e17",
+          "water": "1e17",
+          "wind": "1e16",
+          "ink.fire": "8"
+        },
+        "rows": [
+          "魔魔力1e5001e24",
+          "炎炎1e5001e18",
+          "磐磐1e5001e17",
+          "潮潮1e5001e17",
+          "岚岚1e5001e16",
+          "墨炎墨88"
+        ]
+      },
+      "after": {
+        "held": "0",
+        "bill": {
+          "mana": "7.915434333081309e42",
+          "fire": "3.6740191613625215e35",
+          "earth": "3.7451624992088606e34",
+          "water": "3.212210515127838e34",
+          "wind": "3.6740191613625215e33",
+          "ink.earth": "11"
+        }
+      }
+    },
+    {
+      "case": "actual rotating payment 2",
+      "before": {
+        "bill": {
+          "mana": "7.915434333081309e42",
+          "fire": "3.6740191613625215e35",
+          "earth": "3.7451624992088606e34",
+          "water": "3.212210515127838e34",
+          "wind": "3.6740191613625215e33",
+          "ink.earth": "11"
+        },
+        "rows": [
+          "魔魔力1e5007.92e42",
+          "炎炎1e5003.67e35",
+          "磐磐1e5003.75e34",
+          "潮潮1e5003.21e34",
+          "岚岚1e5003.67e33",
+          "墨磐墨1111"
+        ]
+      },
+      "after": {
+        "held": "0",
+        "bill": {
+          "mana": "6.265410068132233e61",
+          "fire": "1.3498416798059185e53",
+          "earth": "1.4026242145480357e52",
+          "water": "1.0318296393498019e52",
+          "wind": "1.3498416798059185e51",
+          "ink.water": "14"
+        }
+      }
+    },
+    {
+      "case": "actual rotating payment 3",
+      "before": {
+        "bill": {
+          "mana": "6.265410068132233e61",
+          "fire": "1.3498416798059185e53",
+          "earth": "1.4026242145480357e52",
+          "water": "1.0318296393498019e52",
+          "wind": "1.3498416798059185e51",
+          "ink.water": "14"
+        },
+        "rows": [
+          "魔魔力1e5006.27e61",
+          "炎炎1e5001.35e53",
+          "磐磐1e5001.4e52",
+          "潮潮1e5001.03e52",
+          "岚岚1e5001.35e51",
+          "墨潮墨1414"
+        ]
+      },
+      "after": {
+        "held": "0",
+        "bill": {
+          "mana": "4.959344196412637e80",
+          "fire": "4.9593441964127996e70",
+          "earth": "5.2530556088076725e69",
+          "water": "3.314454017340052e69",
+          "wind": "4.9593441964127996e68",
+          "ink.wind": "18"
+        }
+      }
+    },
+    {
+      "case": "large-font research zh-CN",
+      "rows": [
+        "魔魔力1e5001e275",
+        "灵灵感1e5001e278",
+        "墨原墨9.98e475",
+        "墨汽墨7.06e41.8e4",
+        "墨熔墨7.4e41.8e4",
+        "墨霆墨8.2e41.8e4",
+        "墨砂墨8.2e41.8e4"
+      ],
+      "geometry": [
+        {
+          "id": "res-r.ink.foundation",
+          "bottom": -187.71875,
+          "right": -1109
+        },
+        {
+          "id": "res-r.ink.processing",
+          "bottom": 625.28125,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.domains",
+          "bottom": 625.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.coordination",
+          "bottom": 625.28125,
+          "right": -14
+        },
+        {
+          "id": "res-r.ink.contour",
+          "bottom": 826.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.closed",
+          "bottom": 826.28125,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.junctions",
+          "bottom": 826.28125,
+          "right": 694
+        },
+        {
+          "id": "res-r.ink.envelope",
+          "bottom": 625.28125,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.hierarchy",
+          "bottom": 625.28125,
+          "right": 694
+        },
+        {
+          "id": "res-r.ink.arrays",
+          "bottom": 826.28125,
+          "right": 1048
+        },
+        {
+          "id": "res-r.ink.correspondence",
+          "bottom": 625.28125,
+          "right": 1048
+        },
+        {
+          "id": "res-r.ink.rooms",
+          "bottom": 1027.28125,
+          "right": -14
+        },
+        {
+          "id": "res-r.ink.weaving",
+          "bottom": 1027.28125,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.holeCorrespondence",
+          "bottom": 1027.28125,
+          "right": 694
+        },
+        {
+          "id": "res-r.ink.multicentre",
+          "bottom": 1027.28125,
+          "costBottom": 1016.28125,
+          "right": 1048,
+          "costRight": 1035
+        },
+        {
+          "id": "res-r.ink.fire",
+          "bottom": -388.71875,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.earth",
+          "bottom": -187.71875,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.water",
+          "bottom": 13.28125,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.wind",
+          "bottom": 223.28125,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.extraction",
+          "bottom": 424.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.efficiency",
+          "bottom": -388.71875,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.power",
+          "bottom": -187.71875,
+          "costBottom": -198.71875,
+          "right": -368,
+          "costRight": -381
+        },
+        {
+          "id": "res-r.ink.production",
+          "bottom": 223.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.mixer",
+          "bottom": 13.28125,
+          "right": -14
+        },
+        {
+          "id": "res-r.ink.similar",
+          "bottom": -187.71875,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.opposite",
+          "bottom": -187.71875,
+          "right": 694
+        }
+      ]
+    },
+    {
+      "case": "native production budget WIKI zh-CN",
+      "body": "大书库\n/\n彩墨机制\n机制参考\n原墨、染墨与混墨\n\nℵ₀ 容器产出原墨，染墨器将原墨炼制为基础彩墨，混合器再用两种基础彩墨炼制二级彩墨。ℵ₀ 容器可接入任意元素流；染墨器需要对应基础元素，混合器需要对应熔合元素。加工阵可提高染墨器与混合器的加工速度和原料利用率。\n\n本页目录\n原墨供应\n生产配方\n墨水用量与原料利用率\n01\n原墨供应\n\nℵ₀ 容器是产出原墨的装置，原墨可用于制作彩墨和清洗已染色路径。只能同时放置一座，自然产出为每分钟 0.01 点；接入元素流可以加速。输入元素被消耗，供给收益逐渐递减。删除后可重新放置，突破时赠送的原墨仅领取一次。\n\nx = log₁₀(1 + 投入元素流量 / 1e18)\n供料提升 = x + 0.005x²\n\n原墨供给包含自然产出与元素供给提升。完成「原墨收集」后，均衡的多元素输入还可通过协同系数提高收集效率；在 ℵ₀ 容器详情中查看实际输入、产出速度与库存。\n\n02\n生产配方\n\n染墨器将原墨炼制为基础彩墨，需要对应基础元素连线供给。装置自带加工每点基础彩墨消耗 1 点原墨，调用加工阵后每点消耗 1 / Y 点原墨，Y 为原料利用率。同配方装置共享元素供给压缩，批量与自动生产使用同一规则；未使用的元素入库。\n\n混合器将两种基础彩墨炼制为二级彩墨，需要对应熔合元素连线供给。装置自带加工每点二级彩墨消耗两种基础彩墨各 0.5 点，调用加工阵后每种消耗 0.5 / Y 点，Y 为原料利用率。同配方装置共享元素供给压缩，批量与自动生产使用同一规则；未使用的元素入库。预混覆盖长度为同配比画布叠墨的两倍。\n\n染墨器消耗原墨与配方所需的基础元素，混合器消耗两种基础彩墨与对应熔合元素。生产队列与自动生产遵循当前供给和库存，装置详情分别显示元素输入、制墨能力与实际产出速度。完成「加工阵研习」后，可调用阵图工坊中已保存并解算的加工阵；详见加工阵条目。\n\n03\n墨水用量与原料利用率\n从原墨制作每点二级彩墨的原墨需求 = (1 / Y₁ + 1 / Y₂) / (2 × Y混)\n\nY₁、Y₂分别为两种基础彩墨的染墨器原料利用率，Y混为混合器原料利用率。此式不计清洗、在制品与剩余库存。各色墨水账单分别支付；提高两道加工的原料利用率，都能减少所需原墨。库存充足时，加工速度决定制墨能力；材料紧张时，须同时考虑原料利用率。\n\n相关条目\n涂墨、混色与材料守恒\n色契与同相配色、反相配色\n加工阵：交织与炼域\n逐级费用与批量购买\n\n目录中的条目介绍机制；实际权限以研究与工具开放状态为准。"
+    },
+    {
+      "case": "mobile WIKI zh-CN",
+      "width": 378,
+      "content": 378
+    },
+    {
+      "case": "large-font research en-US",
+      "rows": [
+        "魔Mana1e5001e275",
+        "灵Insight1e5001e278",
+        "墨Raw ink9.98e475",
+        "墨Steam ink7.06e41.8e4",
+        "墨Magma ink7.4e41.8e4",
+        "墨Thunder ink8.2e41.8e4",
+        "墨Sand ink8.2e41.8e4"
+      ],
+      "geometry": [
+        {
+          "id": "res-r.ink.foundation",
+          "bottom": -187.71875,
+          "right": -1109
+        },
+        {
+          "id": "res-r.ink.processing",
+          "bottom": 625.28125,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.domains",
+          "bottom": 625.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.coordination",
+          "bottom": 625.28125,
+          "right": -14
+        },
+        {
+          "id": "res-r.ink.contour",
+          "bottom": 826.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.closed",
+          "bottom": 826.28125,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.junctions",
+          "bottom": 826.28125,
+          "right": 694
+        },
+        {
+          "id": "res-r.ink.envelope",
+          "bottom": 625.28125,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.hierarchy",
+          "bottom": 625.28125,
+          "right": 694
+        },
+        {
+          "id": "res-r.ink.arrays",
+          "bottom": 826.28125,
+          "right": 1048
+        },
+        {
+          "id": "res-r.ink.correspondence",
+          "bottom": 625.28125,
+          "right": 1048
+        },
+        {
+          "id": "res-r.ink.rooms",
+          "bottom": 1027.28125,
+          "right": -14
+        },
+        {
+          "id": "res-r.ink.weaving",
+          "bottom": 1027.28125,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.holeCorrespondence",
+          "bottom": 1027.28125,
+          "right": 694
+        },
+        {
+          "id": "res-r.ink.multicentre",
+          "bottom": 1027.28125,
+          "costBottom": 1017.65625,
+          "right": 1048,
+          "costRight": 1035
+        },
+        {
+          "id": "res-r.ink.fire",
+          "bottom": -388.71875,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.earth",
+          "bottom": -187.71875,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.water",
+          "bottom": 13.28125,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.wind",
+          "bottom": 223.28125,
+          "right": -755
+        },
+        {
+          "id": "res-r.ink.extraction",
+          "bottom": 424.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.efficiency",
+          "bottom": -388.71875,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.power",
+          "bottom": -187.71875,
+          "costBottom": -197.34375,
+          "right": -368,
+          "costRight": -381
+        },
+        {
+          "id": "res-r.ink.production",
+          "bottom": 223.28125,
+          "right": -368
+        },
+        {
+          "id": "res-r.ink.mixer",
+          "bottom": 13.28125,
+          "right": -14
+        },
+        {
+          "id": "res-r.ink.similar",
+          "bottom": -187.71875,
+          "right": 340
+        },
+        {
+          "id": "res-r.ink.opposite",
+          "bottom": -187.71875,
+          "right": 694
+        }
+      ]
+    },
+    {
+      "case": "native production budget WIKI en-US",
+      "body": "Grand Library\n/\nPigment systems\nSystem reference\nRaw ink, dyeing & mixing\n\nThe ℵ₀ container produces raw ink; the Ink dyer turns it into basic colored ink, and the Ink mixer combines two basic colored inks into secondary colored ink. The ℵ₀ container accepts any element flow; Ink dyers need the matching basic element, and Ink mixers need the matching fusion element. Processing sigils improve processing speed and material yield in both devices.\n\nOn this page\nRaw-ink supply\nProduction recipes\nInk budgets and material yield\n01\nRaw-ink supply\n\nThe ℵ₀ container produces raw ink for making colored ink and washing painted paths. Only one can be placed at a time. Its natural output is 0.01 ink/min; supplied element flows are consumed to accelerate it with diminishing returns. A deleted container can be placed again; the breakthrough raw ink gift is granted once.\n\nx = log₁₀(1 + element feed / 1e18)\nFeed boost = x + 0.005x²\n\nRaw ink supply combines natural output with the element-feed boost. Raw ink collection research also rewards balanced inputs of multiple elements through its synergy coefficient. Inspect the ℵ₀ container for actual input, output rate and stock.\n\n02\nProduction recipes\n\nAn Ink dyer turns raw ink into basic colored ink using a wired supply of the matching basic element. Built-in processing uses 1 raw ink per basic colored ink; an assigned processing sigil uses 1 / Y, where Y is material yield. Same-recipe devices share element-feed compression; queued and automatic production use the same rule. Unused elements enter storage.\n\nAn Ink mixer turns two basic colored inks into secondary colored ink using a wired supply of the matching fusion element. Built-in processing uses 0.5 of each basic ingredient ink per output; an assigned processing sigil uses 0.5 / Y of each, where Y is material yield. Same-recipe devices share element-feed compression; queued and automatic production use the same rule. Unused elements enter storage. Premixed ink covers twice the path length of canvas overlays with the same proportions.\n\nAn Ink dyer consumes raw ink and the matching basic element; an Ink mixer consumes two basic colored inks and the matching fusion element. Queued and automatic production follow current supplies and stocks. Device details distinguish element input, ink-making capacity and actual output rate. After Processing Studies, assign a saved, solved processing sigil from Sigil Studio; see the processing sigil article.\n\n03\nInk budgets and material yield\nRaw ink needed per secondary colored ink = (1 / Y₁ + 1 / Y₂) / (2 × Ymix)\n\nY₁ and Y₂ are the material yields of the two ingredient dyers; Ymix is the mixer material yield. This excludes washing, unfinished batches and leftover stocks. Each ink bill is paid in its own color; better material yield at either step reduces the raw ink needed. With ample stocks, processing speed determines ink-making capacity; when materials are scarce, material yield also matters.\n\nRELATED ENTRIES\nPainting, color & material conservation\nColor affinity, In-phase Coloring and Out-of-phase Coloring\nProcessing sigils: interweaving and work domains\nLevel costs & bulk purchases\n\nEntries explain mechanics; research and tools determine actual permissions."
+    },
+    {
+      "case": "mobile WIKI en-US",
+      "width": 378,
+      "content": 378
+    }
+  ],
+  "errors": [],
+  "limitation": "In-memory App fixture supplies funds. Verifies displayed current bills, real purchase deductions, two locales and mobile WIKI; not production pacing."
+}
