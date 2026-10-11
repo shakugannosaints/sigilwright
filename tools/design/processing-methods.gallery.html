@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加工阵 · 多阵律构筑试验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1220;color:#e7decc;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1250px;margin:auto;padding:25px 22px}h1{font-size:25px;font-weight:500;margin:0}h2{font-size:20px;font-weight:500}p{color:#b5ad9b}nav,.controls,.metrics,.laws{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0;align-items:center}button,select{font:inherit;color:inherit;background:#161b2b;border:1px solid #514b3d;border-radius:5px;padding:7px 12px}button{cursor:pointer}button[aria-pressed=true]{color:#f2ce83;border-color:#a28751;background:#2b2a28}.controls label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}.drawing{display:block;width:100%;aspect-ratio:1}.drawing path{fill:none;stroke-width:.005;stroke-linecap:round;stroke-linejoin:round}.drawing .ghost{stroke:#b7a878;opacity:.18;stroke-width:.003}.drawing .ward{fill:none;stroke:#767b91;opacity:.25;stroke-width:.003}.drawing .highlight{stroke:#ffe3a0;stroke-width:.009;opacity:.9}.has-highlight .paint{opacity:.3}.label,.rate{color:#e6c788}.metrics{margin:5px 0;font-variant-numeric:tabular-nums}.note,.evidence,.receipt{color:#b5ad9b;font-size:14px}.laws{gap:5px;margin:6px 0}.laws button{font-size:13px;padding:3px 7px}.table{width:100%;border-collapse:collapse;font-size:14px}.table td,.table th{text-align:left;padding:7px 5px;border-bottom:1px solid #343747}a{color:#e6c788}footer{margin-top:25px}details{margin-top:16px}article details{margin-top:5px}summary{cursor:pointer}.receipt pre{white-space:pre-wrap;overflow-wrap:anywhere}.controls select{max-width:100%}@media(max-width:650px){main{padding:18px 14px}.grid{grid-template-columns:1fr}.optional{display:none}}
+</style>
+<main>
+  <h1>加工阵 · 多阵律构筑试验</h1>
+  <p>12 条独立阵律 · 原生几何与真实墨迹 · 每稿 400 点总墨量。提案研究与 E、Y 尚未接入正式游戏；类型仍按实际阵核与交织判断。</p>
+  <nav id="routes" aria-label="构筑路线"></nav>
+  <div class="controls">
+    <label for="stage">研究阶段<select id="stage"><option value="0">已有六类方法</option><option value="1">局部几何</option><option value="2">闭合与环域</option><option value="3">共点与多孔</option><option value="4" selected>承接与列阵</option></select></label>
+    <label for="method">查看阵律<select id="method"><option value="">全部</option></select></label>
+    <label><input type="checkbox" id="off">禁用所选阵律</label>
+    <label for="feed">有效供料 F/C₀<select id="feed"><option value="0.5" selected>0.5</option><option value="2">2</option><option value="4">4</option><option value="10">10</option></select></label>
+  </div>
+  <h2 id="route-name"></h2><div class="grid" id="drawings" aria-live="polite"></div>
+  <details><summary>阵律与绘制动作</summary><table class="table"><thead><tr><th>阵律</th><th>绘制动作</th><th>阶段</th></tr></thead><tbody id="method-table"></tbody></table></details>
+  <footer><a href="designs-geometry.txt">几何分享码</a> · <a href="designs-painted.txt">染色分享码</a> · <a href="results.json">几何证据与账单</a> · <a href="search.json">有界搜索</a></footer>
+</main>
+<script>
+const data=/*MODEL_DATA*/null,rows=data.rows,methods=data.methods;
+window.__methodResults=data;
+const routes=[...new Set(rows.map(r=>r.route))],requested=new URLSearchParams(location.search).get('route');
+let current=routes.includes(requested)?requested:'复合花印';
+const names={'ink.raw':'原墨','ink.fire':'炎墨','ink.water':'潮墨','ink.steam':'汽墨'};
+function values(r,stage,off){
+  if(r.kind!=='processing')return {E:0,Y:1};
+  let E=0,input=0;
+  for(const f of r.work){let speed=0,yieldGain=0;for(const [i,s]of f.s){const m=methods[i];if(m.stage<=stage&&m.id!==off){speed+=s*m.speed;yieldGain+=s*m.yield}}const e=f.e*(1+speed),y=f.y+yieldGain;E+=e;input+=e/y}
+  return {E,Y:E?E/input:1};
+}
+function picture(r,method){const i=methods.findIndex(m=>m.id===method),highlight=i<0?[]:r.highlights[i].paths;return '<svg class="drawing '+(highlight.length?'has-highlight':'')+'" role="img" viewBox="-1.04 -1.04 2.08 2.08" aria-label="'+r.name+'"><title>'+r.name+'</title><circle class="ward" r="1"/>'+r.drawing.paths.map(p=>'<path class="'+(p.rgb?'paint':'ghost')+'" '+(p.rgb?'stroke="rgb('+p.rgb.join(',')+')" ':'')+'d="'+p.d+'"/>').join('')+highlight.map(p=>'<path class="highlight" d="'+p.d+'"/>').join('')+'</svg>'}
+function render(){
+  if(!document.getElementById('method').value)document.getElementById('off').checked=false;
+  const stage=+document.getElementById('stage').value,method=document.getElementById('method').value,off=document.getElementById('off').checked?method:'',feed=+document.getElementById('feed').value;
+  document.getElementById('route-name').textContent=current;
+  document.getElementById('off').disabled=!method;
+  document.getElementById('routes').innerHTML=routes.map(r=>'<button type="button" data-route="'+r+'" aria-pressed="'+(r===current)+'">'+r+'</button>').join('');
+  document.getElementById('drawings').innerHTML=rows.filter(r=>r.route===current).map(r=>{
+    const v=values(r,stage,off),bill=Object.entries(r.bill).map(([k,v])=>(names[k]??k)+' '+v.toFixed(3)).join('，')||'0';
+    const laws=r.kind==='processing'?r.ledger.filter(m=>m.score>.005&&m.stage<=stage).map(m=>'<button type="button" data-method="'+m.id+'" aria-pressed="'+(m.id===method)+'">'+m.name+' '+(m.id===off?'已禁用':'+'+m.deltaE.toFixed(2)+' E')+'</button>').join(''):'';
+    const selected=r.ledger.find(x=>x.id===method),summary=!selected?'':r.kind!=='processing'?'当前类型不结算加工阵律。':selected.stage>stage?'所选阵律尚未研习。':'所选阵律覆盖贡献 '+(selected.score*100).toFixed(1)+'%；'+(method===off?'启用时':'独立')+'加工速度贡献 '+selected.deltaE.toFixed(3);
+    return '<article data-id="'+r.id+'">'+picture(r,method)+'<div class="label">'+r.name+'</div><div class="metrics"><span>加工速度 E '+v.E.toFixed(3)+'</span><span>原料利用率 Y '+v.Y.toFixed(3)+'</span></div><div class="rate">持续产量 '+Math.min(v.E,feed*v.Y).toFixed(3)+' C₀</div><div class="laws">'+laws+'</div><div class="evidence">'+(r.kind==='generator'?'存在阵核：生成阵；加工收益为 0。':(r.recipe==='steam'?'汽墨':'炎墨')+'配方；物理长度 '+r.length.toFixed(3)+'；本层负载 '+r.load.toFixed(2))+'</div><div class="evidence selected">'+summary+'</div><div class="note">'+r.note+'</div><details class="receipt"><summary>'+(r.prior?'本次编辑账单':'本稿染色账单')+'</summary><pre>'+bill+'</pre></details></article>'
+  }).join('');
+  document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{current=b.dataset.route;render()});
+  document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>{document.getElementById('method').value=b.dataset.method;render()});
+}
+document.getElementById('method').innerHTML+=methods.map(m=>'<option value="'+m.id+'">'+m.name+'</option>').join('');
+document.getElementById('method-table').innerHTML=methods.map(m=>'<tr><td>'+m.name+'</td><td>'+m.action+'</td><td>'+m.stage+'</td></tr>').join('');
+for(const id of ['stage','method','off','feed'])document.getElementById(id).addEventListener('change',render);render();
+</script>
+</html>

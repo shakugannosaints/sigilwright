@@ -185,7 +185,9 @@ export function evaluateCurved(doc:SigilDoc,stage=6,recipe:InkId='fire',correspo
     const clearance=Math.min(...face.outerEdges.map(k=>distance(center,closestOnCurve(center,g.edges[k].curve))))
     let enclosure=0
     if(stage>=4)for(let i=0;i<os.length;i++){
-      if(active.has(i)||!ids.every(j=>os[j].points.every(p=>contains(os[i],p))))continue
+      if(active.has(i)||!ids.every(j=>os[i].circle
+        ?(os[j].circle?distance(os[i].center,os[j].center)+os[j].radius:Math.max(...os[j].points.map(p=>distance(os[i].center,p))))<os[i].radius-INK_EPS
+        :os[j].points.every(p=>contains(os[i],p))))continue
       const off=distance(os[i].center,center)
       enclosure=Math.max(enclosure,Math.sqrt(clamp(work/os[i].area))/(1+8*(off/os[i].radius)**2)*color(outlineEdges[i],recipe))
     }

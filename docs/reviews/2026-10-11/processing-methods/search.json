@@ -1,0 +1,2660 @@
+{
+  "pareto": [
+    {
+      "id": "search-105",
+      "family": "leaf",
+      "E": 37.50820080899017,
+      "Y": 8.448512707667721
+    },
+    {
+      "id": "search-107",
+      "family": "leaf",
+      "E": 39.04997814332426,
+      "Y": 8.197799707056246
+    },
+    {
+      "id": "old-double-eight",
+      "E": 22.99795012757908,
+      "Y": 12.869583279746545
+    }
+  ],
+  "rows": [
+    {
+      "id": "search-0",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.56,
+        "form": "plain"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 5.2,
+      "length": 14.539935230075837,
+      "methods": []
+    },
+    {
+      "id": "search-1",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.56,
+        "form": "insets"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 5.2,
+      "length": 14.539935230075837,
+      "methods": []
+    },
+    {
+      "id": "search-2",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.56,
+        "form": "cut"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 6.523,
+      "length": 18.403446895929545,
+      "methods": []
+    },
+    {
+      "id": "search-3",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.56,
+        "form": "compound"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 6.523,
+      "length": 18.403446895929545,
+      "methods": []
+    },
+    {
+      "id": "search-4",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.67,
+        "form": "plain"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 5.2,
+      "length": 15.548061845460865,
+      "methods": []
+    },
+    {
+      "id": "search-5",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.67,
+        "form": "insets"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 5.2,
+      "length": 15.548061845460865,
+      "methods": []
+    },
+    {
+      "id": "search-6",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.67,
+        "form": "cut"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 6.523,
+      "length": 19.41157351131457,
+      "methods": []
+    },
+    {
+      "id": "search-7",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.67,
+        "form": "compound"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 6.523,
+      "length": 19.41157351131457,
+      "methods": []
+    },
+    {
+      "id": "search-8",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.76,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 3.283950026556626,
+      "Y": 4.768513518815666,
+      "load": 5.6,
+      "length": 16.27916193223802,
+      "methods": [
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-9",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.76,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 3.3014952481471167,
+      "Y": 4.786961749554136,
+      "load": 10,
+      "length": 16.996709660722594,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-10",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.76,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 4.79156707574754,
+      "Y": 5.2446484511160305,
+      "load": 6.923,
+      "length": 20.142673598091726,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-11",
+      "family": "circle",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.76,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 4.800071355650434,
+      "Y": 5.253821380795722,
+      "load": 11.323,
+      "length": 20.8602213265763,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-12",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.56,
+        "form": "plain"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 6.25,
+      "length": 16.682662527139644,
+      "methods": []
+    },
+    {
+      "id": "search-13",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.56,
+        "form": "insets"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 6.25,
+      "length": 16.682662527139644,
+      "methods": []
+    },
+    {
+      "id": "search-14",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.56,
+        "form": "cut"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 7.916,
+      "length": 21.51205210945678,
+      "methods": []
+    },
+    {
+      "id": "search-15",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.56,
+        "form": "compound"
+      },
+      "kind": "amplifier",
+      "E": 0,
+      "Y": 1,
+      "load": 7.916,
+      "length": 21.51205210945678,
+      "methods": []
+    },
+    {
+      "id": "search-16",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.67,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 5.134680145487821,
+      "Y": 5.375757310021491,
+      "load": 6.75,
+      "length": 17.94282079637093,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-17",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.67,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 5.2136664014817775,
+      "Y": 5.437204982067978,
+      "load": 12.25,
+      "length": 19.412108131963567,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-18",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.67,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 7.371227432612357,
+      "Y": 5.837032042019232,
+      "load": 8.416,
+      "length": 22.772210378688065,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-19",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.67,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 7.421458336255922,
+      "Y": 5.872455707712684,
+      "load": 13.916,
+      "length": 24.2414977142807,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-20",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.76,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 10.201863061626778,
+      "Y": 6.136606843720025,
+      "load": 6.75,
+      "length": 18.856695904842375,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-21",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.76,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 10.75508584867122,
+      "Y": 6.381170911586046,
+      "load": 12.25,
+      "length": 21.777020660103155,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-22",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.76,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 13.781070081430538,
+      "Y": 6.517371038092313,
+      "load": 8.416,
+      "length": 23.68608548715951,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-23",
+      "family": "circle",
+      "parameters": {
+        "n": 5,
+        "ratio": 0.76,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 14.234132619954833,
+      "Y": 6.685304266620852,
+      "load": 13.916,
+      "length": 26.60641024242029,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-24",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.56,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 4.415313357329943,
+      "Y": 5.204548905920714,
+      "load": 7.9,
+      "length": 18.82538982420345,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-25",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.56,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 4.463978617235771,
+      "Y": 5.248539384129196,
+      "load": 14.5,
+      "length": 20.2028573723159,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-26",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.56,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 6.32307862823687,
+      "Y": 5.6539938489938635,
+      "load": 9.909,
+      "length": 24.620657322984012,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-27",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.56,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 6.34896101634922,
+      "Y": 5.677705175161281,
+      "load": 16.509,
+      "length": 25.99812487109646,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-28",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.67,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 11.550357945262295,
+      "Y": 6.256877747405536,
+      "load": 7.9,
+      "length": 20.337579747280994,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-29",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.67,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 12.32837279471854,
+      "Y": 6.570503182223226,
+      "load": 14.5,
+      "length": 23.983332180009754,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-30",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.67,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 15.129468690858992,
+      "Y": 6.591934796131503,
+      "load": 9.909,
+      "length": 26.132847246061555,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-31",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.67,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 15.778698649872274,
+      "Y": 6.814809192850296,
+      "load": 16.509,
+      "length": 29.778599678790314,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-32",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.76,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 16.21867873448471,
+      "Y": 6.50914599518772,
+      "load": 7.9,
+      "length": 21.434229877446725,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-33",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.76,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 18.428258311963674,
+      "Y": 7.152016332775156,
+      "load": 14.5,
+      "length": 26.72495750542408,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-34",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.76,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 18.476503985860223,
+      "Y": 6.651565422671875,
+      "load": 10.509,
+      "length": 27.229497376227286,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-35",
+      "family": "circle",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.76,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 20.28088404571622,
+      "Y": 7.188391929887657,
+      "load": 17.109,
+      "length": 32.52022500420464,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-36",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.56,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 14.122690797144728,
+      "Y": 6.429351505708586,
+      "load": 10.2,
+      "length": 23.110844418331062,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-37",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.56,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 15.674501709292077,
+      "Y": 6.954015742538522,
+      "load": 19,
+      "length": 28.538573699659402,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-38",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.56,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 17.18089889274015,
+      "Y": 6.661403185751914,
+      "load": 12.895,
+      "length": 30.837867750038477,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-39",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.56,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 18.550199780466787,
+      "Y": 7.066833829674922,
+      "load": 21.695,
+      "length": 36.265597031366816,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-40",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.67,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 19.374183090768394,
+      "Y": 6.5379583208282375,
+      "load": 10.2,
+      "length": 25.127097649101117,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-41",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.67,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 23.933281810328154,
+      "Y": 7.632893031378575,
+      "load": 19,
+      "length": 33.34266686806778,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-42",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.67,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 22.115588780631203,
+      "Y": 6.683897391864402,
+      "load": 13.695,
+      "length": 32.85412098080853,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-43",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.67,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 22.52802029315893,
+      "Y": 7.221619048134292,
+      "load": 23.295,
+      "length": 41.069690199775195,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-44",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.76,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 23.221361885977593,
+      "Y": 6.500707572917562,
+      "load": 11,
+      "length": 26.589297822655432,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-45",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.76,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 23.081758639894836,
+      "Y": 6.861378120632719,
+      "load": 21.6,
+      "length": 32.425510138010786,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-46",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.76,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 28.37250728601121,
+      "Y": 6.749951825533101,
+      "load": 14.495,
+      "length": 34.316321154362846,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-47",
+      "family": "circle",
+      "parameters": {
+        "n": 8,
+        "ratio": 0.76,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 27.672145487621066,
+      "Y": 7.069325009297226,
+      "load": 25.495,
+      "length": 40.1525334697182,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-48",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.56,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 19.0020155793064,
+      "Y": 6.497176565871905,
+      "load": 12.5,
+      "length": 27.396299012458677,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-49",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.56,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 23.975905509057064,
+      "Y": 7.702242816930968,
+      "load": 23.5,
+      "length": 36.99965860624294,
+      "methods": [
+        "incircle",
+        "circum",
+        "smooth"
+      ]
+    },
+    {
+      "id": "search-50",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.56,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 21.74131670373801,
+      "Y": 6.647960107264975,
+      "load": 16.882,
+      "length": 37.055078177092945,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-51",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.56,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 21.686357926056882,
+      "Y": 7.211417077349899,
+      "load": 28.882,
+      "length": 46.65843777087721,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-52",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.67,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 21.889510123846705,
+      "Y": 6.3611857341878135,
+      "load": 13.5,
+      "length": 29.916615550921243,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-53",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.67,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 21.60167047235291,
+      "Y": 6.765374171494361,
+      "load": 26.8,
+      "length": 37.83715127343188,
+      "methods": [
+        "incircle",
+        "circum"
+      ]
+    },
+    {
+      "id": "search-54",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.67,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 25.8796147052344,
+      "Y": 6.570071412343705,
+      "load": 17.882,
+      "length": 39.57539471555551,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-55",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.67,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 24.543427630627477,
+      "Y": 6.911604024933253,
+      "load": 31.682,
+      "length": 47.49593043806615,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-56",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.76,
+        "form": "plain"
+      },
+      "kind": "processing",
+      "E": 19.12633688265624,
+      "Y": 6.126766520534346,
+      "load": 13.5,
+      "length": 31.74436576786414,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-57",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.76,
+        "form": "insets"
+      },
+      "kind": "processing",
+      "E": 17.89088936332761,
+      "Y": 6.519852392861157,
+      "load": 26.8,
+      "length": 42.31221695776829,
+      "methods": [
+        "incircle",
+        "circum"
+      ]
+    },
+    {
+      "id": "search-58",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.76,
+        "form": "cut"
+      },
+      "kind": "processing",
+      "E": 20.861748485892228,
+      "Y": 6.242188059288131,
+      "load": 18.882,
+      "length": 41.40314493249841,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-59",
+      "family": "circle",
+      "parameters": {
+        "n": 10,
+        "ratio": 0.76,
+        "form": "compound"
+      },
+      "kind": "processing",
+      "E": 18.93492458030062,
+      "Y": 6.569852802226734,
+      "load": 33.682,
+      "length": 51.97099612240256,
+      "methods": [
+        "incircle",
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-60",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 1.8334537964633828,
+      "Y": 4.793066443863101,
+      "load": 6.114,
+      "length": 16.753940544278834,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-61",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 2.2789000979191902,
+      "Y": 5.035756159383778,
+      "load": 8.78,
+      "length": 21.583330126595968,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-62",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 2.707480033744781,
+      "Y": 5.374698711149644,
+      "load": 6.114,
+      "length": 17.24405815439154,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-63",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 3.269436121227442,
+      "Y": 5.595102886036033,
+      "load": 8.78,
+      "length": 22.073447736708673,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-64",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 3.9667035497185155,
+      "Y": 5.764181094556101,
+      "load": 6.114,
+      "length": 17.99604972496491,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-65",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 5.338029184317834,
+      "Y": 6.1637230349515475,
+      "load": 8.28,
+      "length": 22.825439307282043,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-66",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 7.053433833024828,
+      "Y": 6.454263087109904,
+      "load": 6.671,
+      "length": 17.799997852541495,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-67",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 8.415557376735359,
+      "Y": 6.686754419738201,
+      "load": 9.337,
+      "length": 22.62938743485863,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-68",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 8.778281736775893,
+      "Y": 6.6941157987553295,
+      "load": 6.671,
+      "length": 18.337653262592234,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-69",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 10.284879171216726,
+      "Y": 6.912969578727244,
+      "load": 9.337,
+      "length": 23.167042844909368,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-70",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 10.61642963467661,
+      "Y": 6.739693717600974,
+      "load": 6.921,
+      "length": 19.058635479366764,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-71",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 13.794594655181863,
+      "Y": 7.144267274922952,
+      "load": 9.087,
+      "length": 23.888025061683898,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-72",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 11.678759351234477,
+      "Y": 6.324666611721135,
+      "load": 7.399,
+      "length": 19.068264519503415,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-73",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 14.174839866371125,
+      "Y": 6.54097902911265,
+      "load": 10.065,
+      "length": 23.89765410182055,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-74",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 12.666894215046584,
+      "Y": 6.35030635717965,
+      "load": 7.399,
+      "length": 19.422554931440928,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-75",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 15.142119019834237,
+      "Y": 6.550191984507725,
+      "load": 10.065,
+      "length": 24.251944513758062,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-76",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 13.533640226474642,
+      "Y": 6.360205072086963,
+      "load": 7.399,
+      "length": 19.717260254248785,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-77",
+      "family": "leaf",
+      "parameters": {
+        "n": 5,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 17.523976562880087,
+      "Y": 6.68839087188672,
+      "load": 9.565,
+      "length": 24.54664983656592,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-78",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 4.59170280156725,
+      "Y": 6.038888223840343,
+      "load": 7.137,
+      "length": 18.910923444770475,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-79",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 5.56283002187056,
+      "Y": 6.27643542490951,
+      "load": 10.346,
+      "length": 24.706190943551036,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-80",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 6.776710389195221,
+      "Y": 6.592848255789976,
+      "load": 7.137,
+      "length": 19.499064576905724,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-81",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 7.777719421548888,
+      "Y": 6.767136071338551,
+      "load": 10.346,
+      "length": 25.294332075686285,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-82",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 9.668477476587274,
+      "Y": 6.905579782000837,
+      "load": 7.137,
+      "length": 20.401454461593765,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-83",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 10.69008120123182,
+      "Y": 7.025810704017384,
+      "load": 10.346,
+      "length": 26.196721960374326,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-84",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 13.825657007695826,
+      "Y": 7.301990923591222,
+      "load": 7.805,
+      "length": 20.166192214685672,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-85",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 15.961916756122463,
+      "Y": 7.503485117954368,
+      "load": 11.014,
+      "length": 25.961459713466233,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-86",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 16.99015016762656,
+      "Y": 7.571353148894182,
+      "load": 7.805,
+      "length": 20.81137870674656,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-87",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 19.087406949873127,
+      "Y": 7.740579696150919,
+      "load": 11.014,
+      "length": 26.60664620552712,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-88",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 19.840473888904985,
+      "Y": 7.542541857031087,
+      "load": 8.105,
+      "length": 21.676557366875997,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-89",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 21.788812581347294,
+      "Y": 7.671699167689912,
+      "load": 11.314,
+      "length": 27.471824865656558,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-90",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 16.645769681684627,
+      "Y": 6.546769371496388,
+      "load": 8.679,
+      "length": 21.68811221503998,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-91",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 19.95558942228949,
+      "Y": 6.7511702267191405,
+      "load": 11.888,
+      "length": 27.48337971382054,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-92",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 17.940314901945435,
+      "Y": 6.566159640826716,
+      "load": 8.679,
+      "length": 22.113260709364994,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-93",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 21.300070741417883,
+      "Y": 6.7605882317909485,
+      "load": 11.888,
+      "length": 27.908528208145555,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-94",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 19.023017020186025,
+      "Y": 6.57748391346067,
+      "load": 8.679,
+      "length": 22.466907096734417,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-95",
+      "family": "leaf",
+      "parameters": {
+        "n": 6,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 22.12144281042153,
+      "Y": 6.746334274013973,
+      "load": 11.888,
+      "length": 28.262174595514978,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-96",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 12.376298331900653,
+      "Y": 7.249796242354254,
+      "load": 9.182,
+      "length": 23.224889245753765,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-97",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 14.433643442441054,
+      "Y": 7.465334226859928,
+      "load": 13.478,
+      "length": 30.95191257746118,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-98",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 15.768423505739246,
+      "Y": 7.586375970354965,
+      "load": 9.182,
+      "length": 24.009077421934094,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-99",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 17.966570580521278,
+      "Y": 7.785527131788315,
+      "load": 13.478,
+      "length": 31.73610075364151,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-100",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 19.407862715240856,
+      "Y": 7.648716459758243,
+      "load": 9.182,
+      "length": 25.212263934851485,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-101",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 21.974468845036974,
+      "Y": 7.844884242410347,
+      "load": 13.478,
+      "length": 32.9392872665589,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-102",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 26.33116016614993,
+      "Y": 7.840336974468965,
+      "load": 10.873,
+      "length": 24.89858093897403,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-103",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 32.55080852000475,
+      "Y": 8.202676422878723,
+      "load": 15.168,
+      "length": 32.62560427068144,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-104",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 31.264641963828723,
+      "Y": 8.12093885478236,
+      "load": 10.873,
+      "length": 25.75882959505521,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-105",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 37.50820080899017,
+      "Y": 8.448512707667721,
+      "load": 15.168,
+      "length": 33.485852926762625,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-106",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 33.20174111712787,
+      "Y": 7.915377789869969,
+      "load": 11.273,
+      "length": 26.912401141894463,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-107",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 39.04997814332426,
+      "Y": 8.197799707056246,
+      "load": 15.568,
+      "length": 34.63942447360188,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-108",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 22.247554282291834,
+      "Y": 6.517859904336586,
+      "load": 12.039,
+      "length": 26.927807606113106,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-109",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 27.94458448005595,
+      "Y": 6.806759823215179,
+      "load": 16.335,
+      "length": 34.65483093782052,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-110",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 22.70597734942713,
+      "Y": 6.47119668428948,
+      "load": 12.039,
+      "length": 27.494672265213126,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-111",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 28.00806429492786,
+      "Y": 6.735844555346135,
+      "load": 16.335,
+      "length": 35.22169559692054,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-112",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 22.916658175624033,
+      "Y": 6.424226749677236,
+      "load": 12.039,
+      "length": 27.966200781705687,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-113",
+      "family": "leaf",
+      "parameters": {
+        "n": 8,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 27.59825180567581,
+      "Y": 6.656142537361407,
+      "load": 16.335,
+      "length": 35.6932241134131,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-114",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 20.31528576869423,
+      "Y": 7.606578544581707,
+      "load": 12.228,
+      "length": 27.538855046737048,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-115",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.22,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 24.154620255697754,
+      "Y": 7.884451660805436,
+      "load": 18.61,
+      "length": 37.197634211371316,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-116",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 24.651583148407564,
+      "Y": 7.938425158198056,
+      "load": 12.228,
+      "length": 28.519090266962465,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-117",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.22,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 27.870805062388865,
+      "Y": 8.142047092567836,
+      "load": 18.61,
+      "length": 38.17786943159673,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-118",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 25.95663426286415,
+      "Y": 7.765090992571733,
+      "load": 12.228,
+      "length": 30.023073408109205,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-119",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.22,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 29.588318930510884,
+      "Y": 7.98775559208406,
+      "load": 17.61,
+      "length": 39.68185257274347,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-120",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 28.957359770455877,
+      "Y": 7.798514977281959,
+      "load": 13.341,
+      "length": 29.630969663262384,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-121",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.3,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 32.95413030847852,
+      "Y": 8.02343770360262,
+      "load": 19.723,
+      "length": 39.28974882789665,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-122",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 31.278781170231493,
+      "Y": 7.963024761664738,
+      "load": 13.341,
+      "length": 30.706280483363862,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-123",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.3,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 34.11380799685652,
+      "Y": 8.117693463300027,
+      "load": 19.723,
+      "length": 40.36505964799813,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-124",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 30.786178738805443,
+      "Y": 7.7271948722914034,
+      "load": 13.841,
+      "length": 32.14824491691293,
+      "methods": [
+        "circum",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-125",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.3,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 33.1536541341383,
+      "Y": 7.858633193636483,
+      "load": 19.223,
+      "length": 41.8070240815472,
+      "methods": [
+        "circum",
+        "partition",
+        "spiral"
+      ]
+    },
+    {
+      "id": "search-126",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 21.01072048253381,
+      "Y": 6.229356528500085,
+      "load": 15.799,
+      "length": 32.16750299718623,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-127",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.38,
+        "degree": 30,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 23.705675048601112,
+      "Y": 6.390173445517018,
+      "load": 23.181,
+      "length": 41.8262821618205,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-128",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 20.766746280289073,
+      "Y": 6.146311281356902,
+      "load": 15.799,
+      "length": 32.87608382106126,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-129",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.38,
+        "degree": 45,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 22.484796496528418,
+      "Y": 6.255907903527831,
+      "load": 23.181,
+      "length": 42.534862985695526,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-130",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": false
+      },
+      "kind": "processing",
+      "E": 15.791666715483071,
+      "Y": 5.778091830167277,
+      "load": 14.799,
+      "length": 33.46549446667696,
+      "methods": [
+        "circum"
+      ]
+    },
+    {
+      "id": "search-131",
+      "family": "leaf",
+      "parameters": {
+        "n": 10,
+        "bulge": 0.38,
+        "degree": 60,
+        "cut": true
+      },
+      "kind": "processing",
+      "E": 16.80707736330503,
+      "Y": 5.865443580657529,
+      "load": 21.181,
+      "length": 43.124273631311226,
+      "methods": [
+        "circum",
+        "partition"
+      ]
+    },
+    {
+      "id": "search-132",
+      "family": "axes",
+      "parameters": {
+        "bulge": 0.12
+      },
+      "kind": "processing",
+      "E": 2.665136258951323,
+      "Y": 2.788740904251102,
+      "load": 13.109,
+      "length": 25.4002143814502,
+      "methods": [
+        "coaxial"
+      ]
+    },
+    {
+      "id": "search-133",
+      "family": "axes",
+      "parameters": {
+        "bulge": 0.2
+      },
+      "kind": "processing",
+      "E": 4.296210753910556,
+      "Y": 2.6491751878450347,
+      "load": 13.75,
+      "length": 26.93401181237119,
+      "methods": [
+        "coaxial"
+      ]
+    },
+    {
+      "id": "search-134",
+      "family": "axes",
+      "parameters": {
+        "bulge": 0.28
+      },
+      "kind": "processing",
+      "E": 5.847127864504005,
+      "Y": 3.1423324170717235,
+      "load": 14.234,
+      "length": 29.11166862690927,
+      "methods": [
+        "coaxial"
+      ]
+    },
+    {
+      "id": "search-135",
+      "family": "scaled",
+      "parameters": {
+        "n": 3,
+        "ratio": 0.65
+      },
+      "kind": "processing",
+      "E": 0.910955729479902,
+      "Y": 2.554268272286259,
+      "load": 11.5,
+      "length": 14.884752917395264,
+      "methods": [
+        "partition"
+      ]
+    },
+    {
+      "id": "search-136",
+      "family": "scaled",
+      "parameters": {
+        "n": 3,
+        "ratio": 0.76
+      },
+      "kind": "processing",
+      "E": 1.4878807414676876,
+      "Y": 4.467319258323447,
+      "load": 11.8,
+      "length": 15.715778616356555,
+      "methods": [
+        "partition",
+        "scaled"
+      ]
+    },
+    {
+      "id": "search-137",
+      "family": "scaled",
+      "parameters": {
+        "n": 3,
+        "ratio": 0.85
+      },
+      "kind": "processing",
+      "E": 1.5535203000230453,
+      "Y": 3.826822418062556,
+      "load": 11.8,
+      "length": 16.452134469566694,
+      "methods": [
+        "partition",
+        "scaled"
+      ]
+    },
+    {
+      "id": "search-138",
+      "family": "scaled",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.65
+      },
+      "kind": "processing",
+      "E": 1.2003850103787248,
+      "Y": 2.542104325224187,
+      "load": 15,
+      "length": 17.793830022848354,
+      "methods": [
+        "partition"
+      ]
+    },
+    {
+      "id": "search-139",
+      "family": "scaled",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.76
+      },
+      "kind": "processing",
+      "E": 1.9551887691699688,
+      "Y": 4.438676635087387,
+      "load": 15.4,
+      "length": 18.901864288130074,
+      "methods": [
+        "partition",
+        "scaled"
+      ]
+    },
+    {
+      "id": "search-140",
+      "family": "scaled",
+      "parameters": {
+        "n": 4,
+        "ratio": 0.85
+      },
+      "kind": "processing",
+      "E": 2.0386686894922135,
+      "Y": 3.7999155896508037,
+      "load": 15.4,
+      "length": 19.883672092410258,
+      "methods": [
+        "partition",
+        "scaled"
+      ]
+    },
+    {
+      "id": "search-141",
+      "family": "scaled",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.65
+      },
+      "kind": "processing",
+      "E": 1.7505602304861585,
+      "Y": 2.5133625546459752,
+      "load": 22,
+      "length": 23.611984233754534,
+      "methods": [
+        "partition"
+      ]
+    },
+    {
+      "id": "search-142",
+      "family": "scaled",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.76
+      },
+      "kind": "processing",
+      "E": 2.835606302059216,
+      "Y": 4.373242654483399,
+      "load": 22.6,
+      "length": 25.27403563167712,
+      "methods": [
+        "partition",
+        "scaled"
+      ]
+    },
+    {
+      "id": "search-143",
+      "family": "scaled",
+      "parameters": {
+        "n": 6,
+        "ratio": 0.85
+      },
+      "kind": "processing",
+      "E": 2.9502520943936403,
+      "Y": 3.7401594445805113,
+      "load": 22.6,
+      "length": 26.746747338097396,
+      "methods": [
+        "partition",
+        "scaled"
+      ]
+    }
+  ]
+}

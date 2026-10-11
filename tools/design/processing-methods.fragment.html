@@ -1,0 +1,67 @@
+<div id="processing-method-library">
+  <h3>加工阵 · 逐步加笔</h3>
+  <div class="viz-controls">
+    <label class="form-label">构筑方向<select class="form-select" data-route></select></label>
+    <label class="form-label">查看阵律<select class="form-select" data-method><option value="">全部</option></select></label>
+  </div>
+  <div class="viz-row">
+    <button class="btn" type="button" data-prev>上一稿</button><span class="tabular-nums" data-index></span><button class="btn" type="button" data-next>下一稿</button>
+    <label class="form-check"><input type="checkbox" class="form-check-input" data-off><span class="form-check-label">禁用所选阵律</span></label>
+  </div>
+  <figure><svg data-drawing role="img"></svg><figcaption data-name></figcaption></figure>
+  <div class="viz-row tabular-nums" aria-live="polite"><span data-speed></span><span data-yield></span></div>
+  <div class="viz-row text-small" data-laws></div>
+</div>
+<style>
+#processing-method-library figure{margin:.5rem 0}
+#processing-method-library [data-drawing]{display:block;width:100%}
+#processing-method-library .ghost{fill:none;stroke:var(--foreground);opacity:.16;stroke-width:1.1;vector-effect:non-scaling-stroke}
+#processing-method-library .paint{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#processing-method-library .ward{fill:none;stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
+#processing-method-library .highlight{fill:none;stroke:var(--viz-series-1);stroke-width:2;vector-effect:non-scaling-stroke}
+#processing-method-library .has-highlight .paint{opacity:.3}
+</style>
+<script>
+(() => {
+  const root=document.getElementById('processing-method-library'),data=/*MODEL_DATA*/null;
+  if(!data)return;
+  const rows=data.rows,methods=data.methods,routes=[...new Set(rows.map(r=>r.route))],select=root.querySelector('[data-route]'),methodSelect=root.querySelector('[data-method]'),svg=root.querySelector('[data-drawing]'),offInput=root.querySelector('[data-off]');
+  let route='复合花印',index=0,method='',off=false;
+  select.innerHTML=routes.map(r=>'<option>'+r+'</option>').join('');
+  methodSelect.innerHTML+=methods.map(m=>'<option value="'+m.id+'">'+m.name+'</option>').join('');
+  function restore(saved){
+    const model=saved?.modelContent,privateState=saved?.privateContent;
+    if(routes.includes(model?.route))route=model.route;
+    if(methods.some(m=>m.id===model?.method)||model?.method==='')method=model.method;
+    if(typeof model?.off==='boolean')off=model.off;
+    if(Number.isInteger(privateState?.index))index=privateState.index;
+  }
+  function values(r){
+    if(r.kind!=='processing')return {E:0,Y:1};
+    let E=0,input=0;
+    for(const f of r.work){let speed=0,yieldGain=0;for(const [i,s]of f.s){const m=methods[i];if(!off||m.id!==method){speed+=s*m.speed;yieldGain+=s*m.yield}}const e=f.e*(1+speed),y=f.y+yieldGain;E+=e;input+=e/y}
+    return {E,Y:E?E/input:1};
+  }
+  function render(){
+    if(!method)off=false;
+    const group=rows.filter(r=>r.route===route);index=Math.max(0,Math.min(index,group.length-1));const row=group[index],v=values(row);
+    select.value=route;methodSelect.value=method;offInput.checked=off;offInput.disabled=!method;
+    root.querySelector('[data-prev]').disabled=index===0;root.querySelector('[data-next]').disabled=index===group.length-1;
+    root.querySelector('[data-index]').textContent=(index+1)+' / '+group.length;root.querySelector('[data-name]').textContent=row.name;
+    root.querySelector('[data-speed]').textContent='加工速度 E '+v.E.toFixed(3);root.querySelector('[data-yield]').textContent='原料利用率 Y '+v.Y.toFixed(3);
+    root.querySelector('[data-laws]').textContent=row.kind==='generator'?'存在阵核：生成阵':row.ledger.filter(m=>m.score>.005&&(!off||m.id!==method)).map(m=>m.name).join(' · ');
+    const box=svg.parentElement.getBoundingClientRect(),width=Math.max(240,box.width),height=Math.min(440,width);
+    svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('height',height);svg.setAttribute('aria-label',row.name);
+    const mi=methods.findIndex(m=>m.id===method),hs=mi<0?[]:row.highlights[mi].paths;svg.classList.toggle('has-highlight',hs.length>0);
+    const scale=(height-14)/2.08;
+    svg.innerHTML='<title>'+row.name+'</title><g transform="translate('+width/2+' '+height/2+') scale('+scale+')"><circle class="ward" r="1"/>'+row.drawing.paths.map(p=>'<path class="'+(p.rgb?'paint':'ghost')+'" '+(p.rgb?'stroke="rgb('+p.rgb.join(',')+')" ':'')+'d="'+p.d+'"/>').join('')+hs.map(p=>'<path class="highlight" d="'+p.d+'"/>').join('')+'</g>';
+  }
+  function persist(){window.openai?.setWidgetState({modelContent:{route,method,off},privateContent:{index}})?.catch(()=>{})}
+  select.addEventListener('change',()=>{route=select.value;index=0;render();persist()});
+  methodSelect.addEventListener('change',()=>{method=methodSelect.value;render();persist()});
+  offInput.addEventListener('change',()=>{off=offInput.checked;render();persist()});
+  for(const [name,step]of [['prev',-1],['next',1]])root.querySelector('[data-'+name+']').addEventListener('click',()=>{index+=step;render();persist()});
+  window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState){restore(e.detail.globals.widgetState);render()}});
+  restore(window.openai?.widgetState);new ResizeObserver(render).observe(svg.parentElement);render();
+})()
+</script>

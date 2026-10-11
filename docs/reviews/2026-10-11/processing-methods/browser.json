@@ -1,0 +1,6152 @@
+{
+  "browser": "Installed Edge, headless",
+  "states": [
+    {
+      "width": 1280,
+      "route": "内切与承接",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "内切与承接",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "内切与承接",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "内切与承接",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "外接与分域",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "外接与分域",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "外接与分域",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "外接与分域",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "闭切与环域",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "闭切与环域",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "闭切与环域",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "闭切与环域",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "平滑与旋纹",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "平滑与旋纹",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "平滑与旋纹",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "平滑与旋纹",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "共点与多孔",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "共点与多孔",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "共点与多孔",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "共点与多孔",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "轴列与缩比",
+      "count": 4,
+      "expected": 4,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "轴列与缩比",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "轴列与缩比",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "轴列与缩比",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "复合花印",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "复合花印",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "复合花印",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "复合花印",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "复杂组合",
+      "count": 6,
+      "expected": 6,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "复杂组合",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "复杂组合",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "复杂组合",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "横向比较",
+      "count": 6,
+      "expected": 6,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "横向比较",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "横向比较",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "横向比较",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "优化候选",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "优化候选",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "优化候选",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 1280,
+      "route": "优化候选",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "内切与承接",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "内切与承接",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "内切与承接",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "内切与承接",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "外接与分域",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "外接与分域",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "外接与分域",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "外接与分域",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "闭切与环域",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "闭切与环域",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "闭切与环域",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "闭切与环域",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "平滑与旋纹",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "平滑与旋纹",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "平滑与旋纹",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "平滑与旋纹",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "共点与多孔",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "共点与多孔",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "共点与多孔",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "共点与多孔",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "轴列与缩比",
+      "count": 4,
+      "expected": 4,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "轴列与缩比",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "轴列与缩比",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "轴列与缩比",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "复合花印",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "复合花印",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "复合花印",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "复合花印",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "复杂组合",
+      "count": 6,
+      "expected": 6,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "复杂组合",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "复杂组合",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "复杂组合",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "横向比较",
+      "count": 6,
+      "expected": 6,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "横向比较",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "横向比较",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "横向比较",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "优化候选",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "优化候选",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "优化候选",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 360,
+      "route": "优化候选",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "内切与承接",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "内切与承接",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "内切与承接",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "内切与承接",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "外接与分域",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "外接与分域",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "外接与分域",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "外接与分域",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "闭切与环域",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "闭切与环域",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "闭切与环域",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "闭切与环域",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "平滑与旋纹",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "平滑与旋纹",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "平滑与旋纹",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "平滑与旋纹",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "共点与多孔",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "共点与多孔",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "共点与多孔",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "共点与多孔",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "轴列与缩比",
+      "count": 4,
+      "expected": 4,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "轴列与缩比",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "轴列与缩比",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "轴列与缩比",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "复合花印",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "复合花印",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "复合花印",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "复合花印",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "复杂组合",
+      "count": 6,
+      "expected": 6,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "复杂组合",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "复杂组合",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "复杂组合",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "横向比较",
+      "count": 6,
+      "expected": 6,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "横向比较",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "横向比较",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "横向比较",
+      "method": "spiral",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "优化候选",
+      "count": 5,
+      "expected": 5,
+      "overflow": false,
+      "correct": true,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "优化候选",
+      "method": "incircle",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "优化候选",
+      "method": "partition",
+      "off": true
+    },
+    {
+      "width": 320,
+      "route": "优化候选",
+      "method": "spiral",
+      "off": true
+    }
+  ],
+  "numeric": [
+    {
+      "id": "lens-base",
+      "method": "incircle"
+    },
+    {
+      "id": "lens-base",
+      "method": "circum"
+    },
+    {
+      "id": "lens-base",
+      "method": "partition"
+    },
+    {
+      "id": "lens-base",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "lens-base",
+      "method": "annulus"
+    },
+    {
+      "id": "lens-base",
+      "method": "smooth"
+    },
+    {
+      "id": "lens-base",
+      "method": "equiangular"
+    },
+    {
+      "id": "lens-base",
+      "method": "multi-hole"
+    },
+    {
+      "id": "lens-base",
+      "method": "relay"
+    },
+    {
+      "id": "lens-base",
+      "method": "coaxial"
+    },
+    {
+      "id": "lens-base",
+      "method": "scaled"
+    },
+    {
+      "id": "lens-base",
+      "method": "spiral"
+    },
+    {
+      "id": "lens-near",
+      "method": "incircle"
+    },
+    {
+      "id": "lens-near",
+      "method": "circum"
+    },
+    {
+      "id": "lens-near",
+      "method": "partition"
+    },
+    {
+      "id": "lens-near",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "lens-near",
+      "method": "annulus"
+    },
+    {
+      "id": "lens-near",
+      "method": "smooth"
+    },
+    {
+      "id": "lens-near",
+      "method": "equiangular"
+    },
+    {
+      "id": "lens-near",
+      "method": "multi-hole"
+    },
+    {
+      "id": "lens-near",
+      "method": "relay"
+    },
+    {
+      "id": "lens-near",
+      "method": "coaxial"
+    },
+    {
+      "id": "lens-near",
+      "method": "scaled"
+    },
+    {
+      "id": "lens-near",
+      "method": "spiral"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "incircle"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "circum"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "partition"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "annulus"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "smooth"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "equiangular"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "multi-hole"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "relay"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "coaxial"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "scaled"
+    },
+    {
+      "id": "lens-incircle",
+      "method": "spiral"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "incircle"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "circum"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "partition"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "annulus"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "smooth"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "equiangular"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "multi-hole"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "relay"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "coaxial"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "scaled"
+    },
+    {
+      "id": "lens-inner-loose",
+      "method": "spiral"
+    },
+    {
+      "id": "lens-relay",
+      "method": "incircle"
+    },
+    {
+      "id": "lens-relay",
+      "method": "circum"
+    },
+    {
+      "id": "lens-relay",
+      "method": "partition"
+    },
+    {
+      "id": "lens-relay",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "lens-relay",
+      "method": "annulus"
+    },
+    {
+      "id": "lens-relay",
+      "method": "smooth"
+    },
+    {
+      "id": "lens-relay",
+      "method": "equiangular"
+    },
+    {
+      "id": "lens-relay",
+      "method": "multi-hole"
+    },
+    {
+      "id": "lens-relay",
+      "method": "relay"
+    },
+    {
+      "id": "lens-relay",
+      "method": "coaxial"
+    },
+    {
+      "id": "lens-relay",
+      "method": "scaled"
+    },
+    {
+      "id": "lens-relay",
+      "method": "spiral"
+    },
+    {
+      "id": "circum-loose",
+      "method": "incircle"
+    },
+    {
+      "id": "circum-loose",
+      "method": "circum"
+    },
+    {
+      "id": "circum-loose",
+      "method": "partition"
+    },
+    {
+      "id": "circum-loose",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "circum-loose",
+      "method": "annulus"
+    },
+    {
+      "id": "circum-loose",
+      "method": "smooth"
+    },
+    {
+      "id": "circum-loose",
+      "method": "equiangular"
+    },
+    {
+      "id": "circum-loose",
+      "method": "multi-hole"
+    },
+    {
+      "id": "circum-loose",
+      "method": "relay"
+    },
+    {
+      "id": "circum-loose",
+      "method": "coaxial"
+    },
+    {
+      "id": "circum-loose",
+      "method": "scaled"
+    },
+    {
+      "id": "circum-loose",
+      "method": "spiral"
+    },
+    {
+      "id": "circum-tight",
+      "method": "incircle"
+    },
+    {
+      "id": "circum-tight",
+      "method": "circum"
+    },
+    {
+      "id": "circum-tight",
+      "method": "partition"
+    },
+    {
+      "id": "circum-tight",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "circum-tight",
+      "method": "annulus"
+    },
+    {
+      "id": "circum-tight",
+      "method": "smooth"
+    },
+    {
+      "id": "circum-tight",
+      "method": "equiangular"
+    },
+    {
+      "id": "circum-tight",
+      "method": "multi-hole"
+    },
+    {
+      "id": "circum-tight",
+      "method": "relay"
+    },
+    {
+      "id": "circum-tight",
+      "method": "coaxial"
+    },
+    {
+      "id": "circum-tight",
+      "method": "scaled"
+    },
+    {
+      "id": "circum-tight",
+      "method": "spiral"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "incircle"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "circum"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "partition"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "annulus"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "smooth"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "equiangular"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "multi-hole"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "relay"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "coaxial"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "scaled"
+    },
+    {
+      "id": "partition-dangling",
+      "method": "spiral"
+    },
+    {
+      "id": "partition-full",
+      "method": "incircle"
+    },
+    {
+      "id": "partition-full",
+      "method": "circum"
+    },
+    {
+      "id": "partition-full",
+      "method": "partition"
+    },
+    {
+      "id": "partition-full",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "partition-full",
+      "method": "annulus"
+    },
+    {
+      "id": "partition-full",
+      "method": "smooth"
+    },
+    {
+      "id": "partition-full",
+      "method": "equiangular"
+    },
+    {
+      "id": "partition-full",
+      "method": "multi-hole"
+    },
+    {
+      "id": "partition-full",
+      "method": "relay"
+    },
+    {
+      "id": "partition-full",
+      "method": "coaxial"
+    },
+    {
+      "id": "partition-full",
+      "method": "scaled"
+    },
+    {
+      "id": "partition-full",
+      "method": "spiral"
+    },
+    {
+      "id": "partition-core",
+      "method": "incircle"
+    },
+    {
+      "id": "partition-core",
+      "method": "circum"
+    },
+    {
+      "id": "partition-core",
+      "method": "partition"
+    },
+    {
+      "id": "partition-core",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "partition-core",
+      "method": "annulus"
+    },
+    {
+      "id": "partition-core",
+      "method": "smooth"
+    },
+    {
+      "id": "partition-core",
+      "method": "equiangular"
+    },
+    {
+      "id": "partition-core",
+      "method": "multi-hole"
+    },
+    {
+      "id": "partition-core",
+      "method": "relay"
+    },
+    {
+      "id": "partition-core",
+      "method": "coaxial"
+    },
+    {
+      "id": "partition-core",
+      "method": "scaled"
+    },
+    {
+      "id": "partition-core",
+      "method": "spiral"
+    },
+    {
+      "id": "tangent-open",
+      "method": "incircle"
+    },
+    {
+      "id": "tangent-open",
+      "method": "circum"
+    },
+    {
+      "id": "tangent-open",
+      "method": "partition"
+    },
+    {
+      "id": "tangent-open",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "tangent-open",
+      "method": "annulus"
+    },
+    {
+      "id": "tangent-open",
+      "method": "smooth"
+    },
+    {
+      "id": "tangent-open",
+      "method": "equiangular"
+    },
+    {
+      "id": "tangent-open",
+      "method": "multi-hole"
+    },
+    {
+      "id": "tangent-open",
+      "method": "relay"
+    },
+    {
+      "id": "tangent-open",
+      "method": "coaxial"
+    },
+    {
+      "id": "tangent-open",
+      "method": "scaled"
+    },
+    {
+      "id": "tangent-open",
+      "method": "spiral"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "incircle"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "circum"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "partition"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "annulus"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "smooth"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "equiangular"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "multi-hole"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "relay"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "coaxial"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "scaled"
+    },
+    {
+      "id": "tangent-closed",
+      "method": "spiral"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "incircle"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "circum"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "partition"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "annulus"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "smooth"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "equiangular"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "multi-hole"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "relay"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "coaxial"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "scaled"
+    },
+    {
+      "id": "annulus-tiny",
+      "method": "spiral"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "incircle"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "circum"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "partition"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "annulus"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "smooth"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "equiangular"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "multi-hole"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "relay"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "coaxial"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "scaled"
+    },
+    {
+      "id": "annulus-balanced",
+      "method": "spiral"
+    },
+    {
+      "id": "annulus-off",
+      "method": "incircle"
+    },
+    {
+      "id": "annulus-off",
+      "method": "circum"
+    },
+    {
+      "id": "annulus-off",
+      "method": "partition"
+    },
+    {
+      "id": "annulus-off",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "annulus-off",
+      "method": "annulus"
+    },
+    {
+      "id": "annulus-off",
+      "method": "smooth"
+    },
+    {
+      "id": "annulus-off",
+      "method": "equiangular"
+    },
+    {
+      "id": "annulus-off",
+      "method": "multi-hole"
+    },
+    {
+      "id": "annulus-off",
+      "method": "relay"
+    },
+    {
+      "id": "annulus-off",
+      "method": "coaxial"
+    },
+    {
+      "id": "annulus-off",
+      "method": "scaled"
+    },
+    {
+      "id": "annulus-off",
+      "method": "spiral"
+    },
+    {
+      "id": "smooth-base",
+      "method": "incircle"
+    },
+    {
+      "id": "smooth-base",
+      "method": "circum"
+    },
+    {
+      "id": "smooth-base",
+      "method": "partition"
+    },
+    {
+      "id": "smooth-base",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "smooth-base",
+      "method": "annulus"
+    },
+    {
+      "id": "smooth-base",
+      "method": "smooth"
+    },
+    {
+      "id": "smooth-base",
+      "method": "equiangular"
+    },
+    {
+      "id": "smooth-base",
+      "method": "multi-hole"
+    },
+    {
+      "id": "smooth-base",
+      "method": "relay"
+    },
+    {
+      "id": "smooth-base",
+      "method": "coaxial"
+    },
+    {
+      "id": "smooth-base",
+      "method": "scaled"
+    },
+    {
+      "id": "smooth-base",
+      "method": "spiral"
+    },
+    {
+      "id": "smooth-round",
+      "method": "incircle"
+    },
+    {
+      "id": "smooth-round",
+      "method": "circum"
+    },
+    {
+      "id": "smooth-round",
+      "method": "partition"
+    },
+    {
+      "id": "smooth-round",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "smooth-round",
+      "method": "annulus"
+    },
+    {
+      "id": "smooth-round",
+      "method": "smooth"
+    },
+    {
+      "id": "smooth-round",
+      "method": "equiangular"
+    },
+    {
+      "id": "smooth-round",
+      "method": "multi-hole"
+    },
+    {
+      "id": "smooth-round",
+      "method": "relay"
+    },
+    {
+      "id": "smooth-round",
+      "method": "coaxial"
+    },
+    {
+      "id": "smooth-round",
+      "method": "scaled"
+    },
+    {
+      "id": "smooth-round",
+      "method": "spiral"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "incircle"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "circum"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "partition"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "annulus"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "smooth"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "equiangular"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "multi-hole"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "relay"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "coaxial"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "scaled"
+    },
+    {
+      "id": "smooth-insets",
+      "method": "spiral"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "incircle"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "circum"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "partition"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "annulus"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "smooth"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "equiangular"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "multi-hole"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "relay"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "coaxial"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "scaled"
+    },
+    {
+      "id": "spiral-radial",
+      "method": "spiral"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "incircle"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "circum"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "partition"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "annulus"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "smooth"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "equiangular"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "multi-hole"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "relay"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "coaxial"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "scaled"
+    },
+    {
+      "id": "spiral-counter",
+      "method": "spiral"
+    },
+    {
+      "id": "point-uneven",
+      "method": "incircle"
+    },
+    {
+      "id": "point-uneven",
+      "method": "circum"
+    },
+    {
+      "id": "point-uneven",
+      "method": "partition"
+    },
+    {
+      "id": "point-uneven",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "point-uneven",
+      "method": "annulus"
+    },
+    {
+      "id": "point-uneven",
+      "method": "smooth"
+    },
+    {
+      "id": "point-uneven",
+      "method": "equiangular"
+    },
+    {
+      "id": "point-uneven",
+      "method": "multi-hole"
+    },
+    {
+      "id": "point-uneven",
+      "method": "relay"
+    },
+    {
+      "id": "point-uneven",
+      "method": "coaxial"
+    },
+    {
+      "id": "point-uneven",
+      "method": "scaled"
+    },
+    {
+      "id": "point-uneven",
+      "method": "spiral"
+    },
+    {
+      "id": "point-equal",
+      "method": "incircle"
+    },
+    {
+      "id": "point-equal",
+      "method": "circum"
+    },
+    {
+      "id": "point-equal",
+      "method": "partition"
+    },
+    {
+      "id": "point-equal",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "point-equal",
+      "method": "annulus"
+    },
+    {
+      "id": "point-equal",
+      "method": "smooth"
+    },
+    {
+      "id": "point-equal",
+      "method": "equiangular"
+    },
+    {
+      "id": "point-equal",
+      "method": "multi-hole"
+    },
+    {
+      "id": "point-equal",
+      "method": "relay"
+    },
+    {
+      "id": "point-equal",
+      "method": "coaxial"
+    },
+    {
+      "id": "point-equal",
+      "method": "scaled"
+    },
+    {
+      "id": "point-equal",
+      "method": "spiral"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "incircle"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "circum"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "partition"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "annulus"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "smooth"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "equiangular"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "multi-hole"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "relay"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "coaxial"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "scaled"
+    },
+    {
+      "id": "holes-scattered",
+      "method": "spiral"
+    },
+    {
+      "id": "holes-four",
+      "method": "incircle"
+    },
+    {
+      "id": "holes-four",
+      "method": "circum"
+    },
+    {
+      "id": "holes-four",
+      "method": "partition"
+    },
+    {
+      "id": "holes-four",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "holes-four",
+      "method": "annulus"
+    },
+    {
+      "id": "holes-four",
+      "method": "smooth"
+    },
+    {
+      "id": "holes-four",
+      "method": "equiangular"
+    },
+    {
+      "id": "holes-four",
+      "method": "multi-hole"
+    },
+    {
+      "id": "holes-four",
+      "method": "relay"
+    },
+    {
+      "id": "holes-four",
+      "method": "coaxial"
+    },
+    {
+      "id": "holes-four",
+      "method": "scaled"
+    },
+    {
+      "id": "holes-four",
+      "method": "spiral"
+    },
+    {
+      "id": "holes-six",
+      "method": "incircle"
+    },
+    {
+      "id": "holes-six",
+      "method": "circum"
+    },
+    {
+      "id": "holes-six",
+      "method": "partition"
+    },
+    {
+      "id": "holes-six",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "holes-six",
+      "method": "annulus"
+    },
+    {
+      "id": "holes-six",
+      "method": "smooth"
+    },
+    {
+      "id": "holes-six",
+      "method": "equiangular"
+    },
+    {
+      "id": "holes-six",
+      "method": "multi-hole"
+    },
+    {
+      "id": "holes-six",
+      "method": "relay"
+    },
+    {
+      "id": "holes-six",
+      "method": "coaxial"
+    },
+    {
+      "id": "holes-six",
+      "method": "scaled"
+    },
+    {
+      "id": "holes-six",
+      "method": "spiral"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "incircle"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "circum"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "partition"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "annulus"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "smooth"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "equiangular"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "multi-hole"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "relay"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "coaxial"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "scaled"
+    },
+    {
+      "id": "axis-tilted",
+      "method": "spiral"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "incircle"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "circum"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "partition"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "annulus"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "smooth"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "equiangular"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "multi-hole"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "relay"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "coaxial"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "scaled"
+    },
+    {
+      "id": "axis-aligned",
+      "method": "spiral"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "incircle"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "circum"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "partition"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "annulus"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "smooth"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "equiangular"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "multi-hole"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "relay"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "coaxial"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "scaled"
+    },
+    {
+      "id": "scaled-no-guide",
+      "method": "spiral"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "incircle"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "circum"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "partition"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "annulus"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "smooth"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "equiangular"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "multi-hole"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "relay"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "coaxial"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "scaled"
+    },
+    {
+      "id": "scaled-guided",
+      "method": "spiral"
+    },
+    {
+      "id": "combo-flower",
+      "method": "incircle"
+    },
+    {
+      "id": "combo-flower",
+      "method": "circum"
+    },
+    {
+      "id": "combo-flower",
+      "method": "partition"
+    },
+    {
+      "id": "combo-flower",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "combo-flower",
+      "method": "annulus"
+    },
+    {
+      "id": "combo-flower",
+      "method": "smooth"
+    },
+    {
+      "id": "combo-flower",
+      "method": "equiangular"
+    },
+    {
+      "id": "combo-flower",
+      "method": "multi-hole"
+    },
+    {
+      "id": "combo-flower",
+      "method": "relay"
+    },
+    {
+      "id": "combo-flower",
+      "method": "coaxial"
+    },
+    {
+      "id": "combo-flower",
+      "method": "scaled"
+    },
+    {
+      "id": "combo-flower",
+      "method": "spiral"
+    },
+    {
+      "id": "combo-frame",
+      "method": "incircle"
+    },
+    {
+      "id": "combo-frame",
+      "method": "circum"
+    },
+    {
+      "id": "combo-frame",
+      "method": "partition"
+    },
+    {
+      "id": "combo-frame",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "combo-frame",
+      "method": "annulus"
+    },
+    {
+      "id": "combo-frame",
+      "method": "smooth"
+    },
+    {
+      "id": "combo-frame",
+      "method": "equiangular"
+    },
+    {
+      "id": "combo-frame",
+      "method": "multi-hole"
+    },
+    {
+      "id": "combo-frame",
+      "method": "relay"
+    },
+    {
+      "id": "combo-frame",
+      "method": "coaxial"
+    },
+    {
+      "id": "combo-frame",
+      "method": "scaled"
+    },
+    {
+      "id": "combo-frame",
+      "method": "spiral"
+    },
+    {
+      "id": "combo-insets",
+      "method": "incircle"
+    },
+    {
+      "id": "combo-insets",
+      "method": "circum"
+    },
+    {
+      "id": "combo-insets",
+      "method": "partition"
+    },
+    {
+      "id": "combo-insets",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "combo-insets",
+      "method": "annulus"
+    },
+    {
+      "id": "combo-insets",
+      "method": "smooth"
+    },
+    {
+      "id": "combo-insets",
+      "method": "equiangular"
+    },
+    {
+      "id": "combo-insets",
+      "method": "multi-hole"
+    },
+    {
+      "id": "combo-insets",
+      "method": "relay"
+    },
+    {
+      "id": "combo-insets",
+      "method": "coaxial"
+    },
+    {
+      "id": "combo-insets",
+      "method": "scaled"
+    },
+    {
+      "id": "combo-insets",
+      "method": "spiral"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "incircle"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "circum"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "partition"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "annulus"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "smooth"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "equiangular"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "multi-hole"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "relay"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "coaxial"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "scaled"
+    },
+    {
+      "id": "combo-rooms",
+      "method": "spiral"
+    },
+    {
+      "id": "combo-palette",
+      "method": "incircle"
+    },
+    {
+      "id": "combo-palette",
+      "method": "circum"
+    },
+    {
+      "id": "combo-palette",
+      "method": "partition"
+    },
+    {
+      "id": "combo-palette",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "combo-palette",
+      "method": "annulus"
+    },
+    {
+      "id": "combo-palette",
+      "method": "smooth"
+    },
+    {
+      "id": "combo-palette",
+      "method": "equiangular"
+    },
+    {
+      "id": "combo-palette",
+      "method": "multi-hole"
+    },
+    {
+      "id": "combo-palette",
+      "method": "relay"
+    },
+    {
+      "id": "combo-palette",
+      "method": "coaxial"
+    },
+    {
+      "id": "combo-palette",
+      "method": "scaled"
+    },
+    {
+      "id": "combo-palette",
+      "method": "spiral"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "incircle"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "circum"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "partition"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "annulus"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "smooth"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "equiangular"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "multi-hole"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "relay"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "coaxial"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "scaled"
+    },
+    {
+      "id": "leaf-frame",
+      "method": "spiral"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "incircle"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "circum"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "partition"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "annulus"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "smooth"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "equiangular"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "multi-hole"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "relay"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "coaxial"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "scaled"
+    },
+    {
+      "id": "leaf-rooms",
+      "method": "spiral"
+    },
+    {
+      "id": "axes-three",
+      "method": "incircle"
+    },
+    {
+      "id": "axes-three",
+      "method": "circum"
+    },
+    {
+      "id": "axes-three",
+      "method": "partition"
+    },
+    {
+      "id": "axes-three",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "axes-three",
+      "method": "annulus"
+    },
+    {
+      "id": "axes-three",
+      "method": "smooth"
+    },
+    {
+      "id": "axes-three",
+      "method": "equiangular"
+    },
+    {
+      "id": "axes-three",
+      "method": "multi-hole"
+    },
+    {
+      "id": "axes-three",
+      "method": "relay"
+    },
+    {
+      "id": "axes-three",
+      "method": "coaxial"
+    },
+    {
+      "id": "axes-three",
+      "method": "scaled"
+    },
+    {
+      "id": "axes-three",
+      "method": "spiral"
+    },
+    {
+      "id": "necklace-six",
+      "method": "incircle"
+    },
+    {
+      "id": "necklace-six",
+      "method": "circum"
+    },
+    {
+      "id": "necklace-six",
+      "method": "partition"
+    },
+    {
+      "id": "necklace-six",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "necklace-six",
+      "method": "annulus"
+    },
+    {
+      "id": "necklace-six",
+      "method": "smooth"
+    },
+    {
+      "id": "necklace-six",
+      "method": "equiangular"
+    },
+    {
+      "id": "necklace-six",
+      "method": "multi-hole"
+    },
+    {
+      "id": "necklace-six",
+      "method": "relay"
+    },
+    {
+      "id": "necklace-six",
+      "method": "coaxial"
+    },
+    {
+      "id": "necklace-six",
+      "method": "scaled"
+    },
+    {
+      "id": "necklace-six",
+      "method": "spiral"
+    },
+    {
+      "id": "eight-insets",
+      "method": "incircle"
+    },
+    {
+      "id": "eight-insets",
+      "method": "circum"
+    },
+    {
+      "id": "eight-insets",
+      "method": "partition"
+    },
+    {
+      "id": "eight-insets",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "eight-insets",
+      "method": "annulus"
+    },
+    {
+      "id": "eight-insets",
+      "method": "smooth"
+    },
+    {
+      "id": "eight-insets",
+      "method": "equiangular"
+    },
+    {
+      "id": "eight-insets",
+      "method": "multi-hole"
+    },
+    {
+      "id": "eight-insets",
+      "method": "relay"
+    },
+    {
+      "id": "eight-insets",
+      "method": "coaxial"
+    },
+    {
+      "id": "eight-insets",
+      "method": "scaled"
+    },
+    {
+      "id": "eight-insets",
+      "method": "spiral"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "incircle"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "circum"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "partition"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "annulus"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "smooth"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "equiangular"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "multi-hole"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "relay"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "coaxial"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "scaled"
+    },
+    {
+      "id": "eight-rooms",
+      "method": "spiral"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "incircle"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "circum"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "partition"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "annulus"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "smooth"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "equiangular"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "multi-hole"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "relay"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "coaxial"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "scaled"
+    },
+    {
+      "id": "old-double-eight",
+      "method": "spiral"
+    },
+    {
+      "id": "new-relay",
+      "method": "incircle"
+    },
+    {
+      "id": "new-relay",
+      "method": "circum"
+    },
+    {
+      "id": "new-relay",
+      "method": "partition"
+    },
+    {
+      "id": "new-relay",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "new-relay",
+      "method": "annulus"
+    },
+    {
+      "id": "new-relay",
+      "method": "smooth"
+    },
+    {
+      "id": "new-relay",
+      "method": "equiangular"
+    },
+    {
+      "id": "new-relay",
+      "method": "multi-hole"
+    },
+    {
+      "id": "new-relay",
+      "method": "relay"
+    },
+    {
+      "id": "new-relay",
+      "method": "coaxial"
+    },
+    {
+      "id": "new-relay",
+      "method": "scaled"
+    },
+    {
+      "id": "new-relay",
+      "method": "spiral"
+    },
+    {
+      "id": "new-multi",
+      "method": "incircle"
+    },
+    {
+      "id": "new-multi",
+      "method": "circum"
+    },
+    {
+      "id": "new-multi",
+      "method": "partition"
+    },
+    {
+      "id": "new-multi",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "new-multi",
+      "method": "annulus"
+    },
+    {
+      "id": "new-multi",
+      "method": "smooth"
+    },
+    {
+      "id": "new-multi",
+      "method": "equiangular"
+    },
+    {
+      "id": "new-multi",
+      "method": "multi-hole"
+    },
+    {
+      "id": "new-multi",
+      "method": "relay"
+    },
+    {
+      "id": "new-multi",
+      "method": "coaxial"
+    },
+    {
+      "id": "new-multi",
+      "method": "scaled"
+    },
+    {
+      "id": "new-multi",
+      "method": "spiral"
+    },
+    {
+      "id": "new-axis",
+      "method": "incircle"
+    },
+    {
+      "id": "new-axis",
+      "method": "circum"
+    },
+    {
+      "id": "new-axis",
+      "method": "partition"
+    },
+    {
+      "id": "new-axis",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "new-axis",
+      "method": "annulus"
+    },
+    {
+      "id": "new-axis",
+      "method": "smooth"
+    },
+    {
+      "id": "new-axis",
+      "method": "equiangular"
+    },
+    {
+      "id": "new-axis",
+      "method": "multi-hole"
+    },
+    {
+      "id": "new-axis",
+      "method": "relay"
+    },
+    {
+      "id": "new-axis",
+      "method": "coaxial"
+    },
+    {
+      "id": "new-axis",
+      "method": "scaled"
+    },
+    {
+      "id": "new-axis",
+      "method": "spiral"
+    },
+    {
+      "id": "new-composite",
+      "method": "incircle"
+    },
+    {
+      "id": "new-composite",
+      "method": "circum"
+    },
+    {
+      "id": "new-composite",
+      "method": "partition"
+    },
+    {
+      "id": "new-composite",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "new-composite",
+      "method": "annulus"
+    },
+    {
+      "id": "new-composite",
+      "method": "smooth"
+    },
+    {
+      "id": "new-composite",
+      "method": "equiangular"
+    },
+    {
+      "id": "new-composite",
+      "method": "multi-hole"
+    },
+    {
+      "id": "new-composite",
+      "method": "relay"
+    },
+    {
+      "id": "new-composite",
+      "method": "coaxial"
+    },
+    {
+      "id": "new-composite",
+      "method": "scaled"
+    },
+    {
+      "id": "new-composite",
+      "method": "spiral"
+    },
+    {
+      "id": "new-cluster",
+      "method": "incircle"
+    },
+    {
+      "id": "new-cluster",
+      "method": "circum"
+    },
+    {
+      "id": "new-cluster",
+      "method": "partition"
+    },
+    {
+      "id": "new-cluster",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "new-cluster",
+      "method": "annulus"
+    },
+    {
+      "id": "new-cluster",
+      "method": "smooth"
+    },
+    {
+      "id": "new-cluster",
+      "method": "equiangular"
+    },
+    {
+      "id": "new-cluster",
+      "method": "multi-hole"
+    },
+    {
+      "id": "new-cluster",
+      "method": "relay"
+    },
+    {
+      "id": "new-cluster",
+      "method": "coaxial"
+    },
+    {
+      "id": "new-cluster",
+      "method": "scaled"
+    },
+    {
+      "id": "new-cluster",
+      "method": "spiral"
+    },
+    {
+      "id": "search-47",
+      "method": "incircle"
+    },
+    {
+      "id": "search-47",
+      "method": "circum"
+    },
+    {
+      "id": "search-47",
+      "method": "partition"
+    },
+    {
+      "id": "search-47",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "search-47",
+      "method": "annulus"
+    },
+    {
+      "id": "search-47",
+      "method": "smooth"
+    },
+    {
+      "id": "search-47",
+      "method": "equiangular"
+    },
+    {
+      "id": "search-47",
+      "method": "multi-hole"
+    },
+    {
+      "id": "search-47",
+      "method": "relay"
+    },
+    {
+      "id": "search-47",
+      "method": "coaxial"
+    },
+    {
+      "id": "search-47",
+      "method": "scaled"
+    },
+    {
+      "id": "search-47",
+      "method": "spiral"
+    },
+    {
+      "id": "search-105",
+      "method": "incircle"
+    },
+    {
+      "id": "search-105",
+      "method": "circum"
+    },
+    {
+      "id": "search-105",
+      "method": "partition"
+    },
+    {
+      "id": "search-105",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "search-105",
+      "method": "annulus"
+    },
+    {
+      "id": "search-105",
+      "method": "smooth"
+    },
+    {
+      "id": "search-105",
+      "method": "equiangular"
+    },
+    {
+      "id": "search-105",
+      "method": "multi-hole"
+    },
+    {
+      "id": "search-105",
+      "method": "relay"
+    },
+    {
+      "id": "search-105",
+      "method": "coaxial"
+    },
+    {
+      "id": "search-105",
+      "method": "scaled"
+    },
+    {
+      "id": "search-105",
+      "method": "spiral"
+    },
+    {
+      "id": "search-107",
+      "method": "incircle"
+    },
+    {
+      "id": "search-107",
+      "method": "circum"
+    },
+    {
+      "id": "search-107",
+      "method": "partition"
+    },
+    {
+      "id": "search-107",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "search-107",
+      "method": "annulus"
+    },
+    {
+      "id": "search-107",
+      "method": "smooth"
+    },
+    {
+      "id": "search-107",
+      "method": "equiangular"
+    },
+    {
+      "id": "search-107",
+      "method": "multi-hole"
+    },
+    {
+      "id": "search-107",
+      "method": "relay"
+    },
+    {
+      "id": "search-107",
+      "method": "coaxial"
+    },
+    {
+      "id": "search-107",
+      "method": "scaled"
+    },
+    {
+      "id": "search-107",
+      "method": "spiral"
+    },
+    {
+      "id": "search-134",
+      "method": "incircle"
+    },
+    {
+      "id": "search-134",
+      "method": "circum"
+    },
+    {
+      "id": "search-134",
+      "method": "partition"
+    },
+    {
+      "id": "search-134",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "search-134",
+      "method": "annulus"
+    },
+    {
+      "id": "search-134",
+      "method": "smooth"
+    },
+    {
+      "id": "search-134",
+      "method": "equiangular"
+    },
+    {
+      "id": "search-134",
+      "method": "multi-hole"
+    },
+    {
+      "id": "search-134",
+      "method": "relay"
+    },
+    {
+      "id": "search-134",
+      "method": "coaxial"
+    },
+    {
+      "id": "search-134",
+      "method": "scaled"
+    },
+    {
+      "id": "search-134",
+      "method": "spiral"
+    },
+    {
+      "id": "search-143",
+      "method": "incircle"
+    },
+    {
+      "id": "search-143",
+      "method": "circum"
+    },
+    {
+      "id": "search-143",
+      "method": "partition"
+    },
+    {
+      "id": "search-143",
+      "method": "closed-tangent"
+    },
+    {
+      "id": "search-143",
+      "method": "annulus"
+    },
+    {
+      "id": "search-143",
+      "method": "smooth"
+    },
+    {
+      "id": "search-143",
+      "method": "equiangular"
+    },
+    {
+      "id": "search-143",
+      "method": "multi-hole"
+    },
+    {
+      "id": "search-143",
+      "method": "relay"
+    },
+    {
+      "id": "search-143",
+      "method": "coaxial"
+    },
+    {
+      "id": "search-143",
+      "method": "scaled"
+    },
+    {
+      "id": "search-143",
+      "method": "spiral"
+    },
+    {
+      "id": "lens-relay",
+      "stage": 0
+    },
+    {
+      "id": "lens-relay",
+      "stage": 1
+    },
+    {
+      "id": "lens-relay",
+      "stage": 2
+    },
+    {
+      "id": "lens-relay",
+      "stage": 3
+    },
+    {
+      "id": "lens-relay",
+      "stage": 4
+    },
+    {
+      "id": "combo-rooms",
+      "stage": 0
+    },
+    {
+      "id": "combo-rooms",
+      "stage": 1
+    },
+    {
+      "id": "combo-rooms",
+      "stage": 2
+    },
+    {
+      "id": "combo-rooms",
+      "stage": 3
+    },
+    {
+      "id": "combo-rooms",
+      "stage": 4
+    },
+    {
+      "id": "scaled-guided",
+      "stage": 0
+    },
+    {
+      "id": "scaled-guided",
+      "stage": 1
+    },
+    {
+      "id": "scaled-guided",
+      "stage": 2
+    },
+    {
+      "id": "scaled-guided",
+      "stage": 3
+    },
+    {
+      "id": "scaled-guided",
+      "stage": 4
+    },
+    {
+      "id": "leaf-rooms",
+      "stage": 0
+    },
+    {
+      "id": "leaf-rooms",
+      "stage": 1
+    },
+    {
+      "id": "leaf-rooms",
+      "stage": 2
+    },
+    {
+      "id": "leaf-rooms",
+      "stage": 3
+    },
+    {
+      "id": "leaf-rooms",
+      "stage": 4
+    },
+    {
+      "id": "holes-four",
+      "stage": 0
+    },
+    {
+      "id": "holes-four",
+      "stage": 1
+    },
+    {
+      "id": "holes-four",
+      "stage": 2
+    },
+    {
+      "id": "holes-four",
+      "stage": 3
+    },
+    {
+      "id": "holes-four",
+      "stage": 4
+    }
+  ],
+  "inline": [
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "lens-base",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "lens-near",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "lens-incircle",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "lens-inner-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "lens-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "circum-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "circum-tight",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "partition-dangling",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "partition-full",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "partition-core",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "tangent-open",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "tangent-closed",
+      "method": "closed-tangent",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "annulus-tiny",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "annulus-balanced",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "annulus-off",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "smooth-base",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "smooth-round",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "smooth-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "spiral-radial",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "spiral-counter",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "point-uneven",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "point-equal",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "holes-scattered",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "holes-four",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "holes-six",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "axis-tilted",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "axis-aligned",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "scaled-no-guide",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "scaled-guided",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "combo-flower",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "combo-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "combo-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "combo-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "combo-palette",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "leaf-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "leaf-rooms",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "axes-three",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "necklace-six",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "eight-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "eight-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "old-double-eight",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "new-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "new-multi",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "new-axis",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "new-composite",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "new-cluster",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "search-47",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "search-105",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "search-107",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "search-134",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "id": "search-143",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "lens-base",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "lens-near",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "lens-incircle",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "lens-inner-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "lens-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "circum-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "circum-tight",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "partition-dangling",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "partition-full",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "partition-core",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "tangent-open",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "tangent-closed",
+      "method": "closed-tangent",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "annulus-tiny",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "annulus-balanced",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "annulus-off",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "smooth-base",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "smooth-round",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "smooth-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "spiral-radial",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "spiral-counter",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "point-uneven",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "point-equal",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "holes-scattered",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "holes-four",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "holes-six",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "axis-tilted",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "axis-aligned",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "scaled-no-guide",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "scaled-guided",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "combo-flower",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "combo-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "combo-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "combo-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "combo-palette",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "leaf-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "leaf-rooms",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "axes-three",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "necklace-six",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "eight-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "eight-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "old-double-eight",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "new-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "new-multi",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "new-axis",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "new-composite",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "new-cluster",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "search-47",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "search-105",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "search-107",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "search-134",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "id": "search-143",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "lens-base",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "lens-near",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "lens-incircle",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "lens-inner-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "lens-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "circum-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "circum-tight",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "partition-dangling",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "partition-full",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "partition-core",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "tangent-open",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "tangent-closed",
+      "method": "closed-tangent",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "annulus-tiny",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "annulus-balanced",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "annulus-off",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "smooth-base",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "smooth-round",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "smooth-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "spiral-radial",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "spiral-counter",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "point-uneven",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "point-equal",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "holes-scattered",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "holes-four",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "holes-six",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "axis-tilted",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "axis-aligned",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "scaled-no-guide",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "scaled-guided",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "combo-flower",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "combo-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "combo-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "combo-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "combo-palette",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "leaf-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "leaf-rooms",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "axes-three",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "necklace-six",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "eight-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "eight-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "old-double-eight",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "new-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "new-multi",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "new-axis",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "new-composite",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "new-cluster",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "search-47",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "search-105",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "search-107",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "search-134",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "id": "search-143",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "lens-base",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "lens-near",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "lens-incircle",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "lens-inner-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "lens-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "circum-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "circum-tight",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "partition-dangling",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "partition-full",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "partition-core",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "tangent-open",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "tangent-closed",
+      "method": "closed-tangent",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "annulus-tiny",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "annulus-balanced",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "annulus-off",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "smooth-base",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "smooth-round",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "smooth-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "spiral-radial",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "spiral-counter",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "point-uneven",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "point-equal",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "holes-scattered",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "holes-four",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "holes-six",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "axis-tilted",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "axis-aligned",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "scaled-no-guide",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "scaled-guided",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "combo-flower",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "combo-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "combo-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "combo-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "combo-palette",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "leaf-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "leaf-rooms",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "axes-three",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "necklace-six",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "eight-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "eight-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "old-double-eight",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "new-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "new-multi",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "new-axis",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "new-composite",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "new-cluster",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "search-47",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "search-105",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "search-107",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "search-134",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "id": "search-143",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "lens-base",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "lens-near",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "lens-incircle",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "lens-inner-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "lens-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "circum-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "circum-tight",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "partition-dangling",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "partition-full",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "partition-core",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "tangent-open",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "tangent-closed",
+      "method": "closed-tangent",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "annulus-tiny",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "annulus-balanced",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "annulus-off",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "smooth-base",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "smooth-round",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "smooth-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "spiral-radial",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "spiral-counter",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "point-uneven",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "point-equal",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "holes-scattered",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "holes-four",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "holes-six",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "axis-tilted",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "axis-aligned",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "scaled-no-guide",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "scaled-guided",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "combo-flower",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "combo-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "combo-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "combo-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "combo-palette",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "leaf-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "leaf-rooms",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "axes-three",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "necklace-six",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "eight-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "eight-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "old-double-eight",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "new-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "new-multi",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "new-axis",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "new-composite",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "new-cluster",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "search-47",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "search-105",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "search-107",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "search-134",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "id": "search-143",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "lens-base",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "lens-near",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "lens-incircle",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "lens-inner-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "lens-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "circum-loose",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "circum-tight",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "partition-dangling",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "partition-full",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "partition-core",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "tangent-open",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "tangent-closed",
+      "method": "closed-tangent",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "annulus-tiny",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "annulus-balanced",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "annulus-off",
+      "method": "annulus",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "smooth-base",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "smooth-round",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "smooth-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "spiral-radial",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "spiral-counter",
+      "method": "spiral",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "point-uneven",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "point-equal",
+      "method": "equiangular",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "holes-scattered",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "holes-four",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "holes-six",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "axis-tilted",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "axis-aligned",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "scaled-no-guide",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "scaled-guided",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "combo-flower",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "combo-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "combo-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "combo-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "combo-palette",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "leaf-frame",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "leaf-rooms",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "axes-three",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "necklace-six",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "eight-insets",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "eight-rooms",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "old-double-eight",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "new-relay",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "new-multi",
+      "method": "smooth",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "new-axis",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "new-composite",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "new-cluster",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "search-47",
+      "method": "incircle",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "search-105",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "search-107",
+      "method": "circum",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "search-134",
+      "method": "coaxial",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "id": "search-143",
+      "method": "partition",
+      "overflow": false,
+      "fit": true,
+      "geometry": true
+    }
+  ],
+  "errors": []
+}
