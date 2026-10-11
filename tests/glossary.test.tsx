@@ -21,7 +21,8 @@ describe('player glossary', () => {
       expect(e.body.length, e.id).toBeGreaterThan(10)
       expect(e.body, e.id).not.toMatch(/\{\w+\}/)
       // Settlement definitions must explicitly state skipped rewards and locked tools.
-      if (!e.id.startsWith('curio.')) expect(e.body, e.id).not.toMatch(/不|无|未|禁止|不能|无法/)
+      // “不同位置” describes distinct geometric positions, not a negative instruction.
+      if (!e.id.startsWith('curio.')) expect(e.body, e.id).not.toMatch(/不(?!同)|无|未|禁止|不能|无法/)
     }
   })
   it('prefers compound terms, preserves all text, and leaves Latin words intact', () => {
