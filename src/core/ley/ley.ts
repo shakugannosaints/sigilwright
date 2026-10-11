@@ -51,6 +51,8 @@ export interface LeyRuleDef {
   nameKey: string
   icon: string
   order: number
+  /** Current coefficients used by the player-facing description. */
+  params?(ctx: LeyCtx): Record<string, number>
   /** Multipliers per point id (1 = neutral). */
   evaluate(m: LeyModel, ctx: LeyCtx): Record<string, number>
 }

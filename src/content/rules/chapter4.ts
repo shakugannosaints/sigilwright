@@ -95,7 +95,8 @@ export function arcLoops(f: Features): Loop[] {
 defineRule({
   id: 'st.stream', phase: 'structure', order: 12, tier: TIER, nameKey: 'rule.st.stream', descKey: 'rule.st.stream.desc',
   flavorKey: 'flavor.rule.st.stream', icon: 'arc', discovery: 'explore', hintKey: 'hint.rule.st.stream',
-  params: ctx => ({ v: ctx.tune('st.stream.per', B.stream.base) * 100, s: C4.streamSmooth * 100 }),
+  params: ctx => ({ v: ctx.tune('st.stream.per', B.stream.base) * 100, s: C4.streamSmooth * 100,
+    power: ctx.tune('rw.stream', 0) >= 1 ? .5 : 1 }),
   evaluate(f, ctx): RuleHit[] {
     const base = ctx.tune('st.stream.per', B.stream.base)
     const best = new Map<string, { mul: number; hl: string[] }>()
@@ -173,7 +174,7 @@ export function petalHits(f: Features, cap = 1): { core: Core; rose: FeatureShap
 defineRule({
   id: 'st.petal', phase: 'structure', order: 14, tier: TIER, nameKey: 'rule.st.petal', descKey: 'rule.st.petal.desc',
   flavorKey: 'flavor.rule.st.petal', icon: 'rose', discovery: 'explore', hintKey: 'hint.rule.st.petal',
-  params: ctx => ({ v: ctx.tune('st.petal.mul', B.petal.base), b: C4.bloom * 100 }),
+  params: ctx => ({ v: ctx.tune('st.petal.mul', B.petal.base), b: C4.bloom * 100, cap: 1 + ctx.tune('rw.petal', 0) }),
   evaluate(f, ctx): RuleHit[] {
     const mul = ctx.tune('st.petal.mul', B.petal.base)
     return petalHits(f, 1 + ctx.tune('rw.petal', 0)).map(h => {

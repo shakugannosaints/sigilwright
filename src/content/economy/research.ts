@@ -55,7 +55,7 @@ const num = (x: number) => Number(x.toPrecision(3))
 type Fmt = (v: number) => string
 export const FMT: Record<string, Fmt> = {
   mul: v => `×${num(v)}`,
-  echo: v => `×${num(1 + v)}`,
+  echo: v => `a = ${num(v)}`,
   pct: v => `+${num(v * 100)}%`,
   load: v => `×${num(v)}`,
   rate: v => `${num(v)}/s`,

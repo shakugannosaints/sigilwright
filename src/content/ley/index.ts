@@ -9,6 +9,7 @@ const PHI = (1 + Math.sqrt(5)) / 2
 /** 共线: useful support saturates; incidences share one additive bonus. */
 defineLeyRule({
   id: 'ley.line', nameKey: 'ley.rule.line', icon: 'segment', order: 0,
+  params: ctx => ({ v: ctx.tune('ley.line', L5.line) * 100, cap: BAL.ch5.supportCap }),
   evaluate(m, ctx) {
     const f = ctx.tune('ley.line', L5.line)
     const out: Record<string, number> = {}
@@ -23,6 +24,7 @@ defineLeyRule({
 /** 交汇: diminishing structural contribution, rather than an exponent per line. */
 defineLeyRule({
   id: 'ley.cross', nameKey: 'ley.rule.cross', icon: 'junction', order: 1,
+  params: ctx => ({ v: (ctx.tune('ley.cross', L5.cross) - 1) * 100, cap: BAL.ch5.crossCap }),
   evaluate(m, ctx) {
     const g = ctx.tune('ley.cross', L5.cross)
     const out: Record<string, number> = {}
@@ -34,6 +36,7 @@ defineLeyRule({
 /** 间距: along an active line, neighbouring gaps in ratio φ or 2 → every member × (1 + h·matched / (members − 2)). */
 defineLeyRule({
   id: 'ley.ratio', nameKey: 'ley.rule.ratio', icon: 'spiral', order: 2,
+  params: ctx => ({ v: ctx.tune('ley.ratio', L5.ratio) * 100, tol: L5.ratioTol * 100 }),
   evaluate(m, ctx) {
     const h = ctx.tune('ley.ratio', L5.ratio)
     const out: Record<string, number> = {}

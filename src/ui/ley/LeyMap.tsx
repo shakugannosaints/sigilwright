@@ -17,6 +17,7 @@ import { LeyThumbDef } from './LeyThumb'
 import { curioRewardSummary } from '../curio'
 import { sfx } from '../audio/sfx'
 import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
+import { leyRuleDesc } from '../kit/ruleText'
 
 type Tool = 'move' | 'line'
 const clone = (s: LeyState): LeyState => JSON.parse(JSON.stringify(s))
@@ -438,9 +439,10 @@ export function LeyMap() {
             <div className="an-eyebrow eyebrow">{t('ley.rules')}</div>
             {R.leyRules.all().map(r => {
               const h = an.hits.find(x => x.rule === r.id)
+              const desc = leyRuleDesc(r)
               return (
-                <Tip key={r.id} content={<TipBody title={t(r.nameKey)} body={t(`${r.nameKey}.desc`)} />}>
-                  <div data-search-title={t(r.nameKey)} data-search-text={t(`${r.nameKey}.desc`)} className={`an-line ${h ? 'active' : ''}`}>
+                <Tip key={r.id} content={() => <TipBody title={t(r.nameKey)} body={leyRuleDesc(r)} />}>
+                  <div data-search-title={t(r.nameKey)} data-search-text={desc} className={`an-line ${h ? 'active' : ''}`}>
                     <span className="an-ico"><Icon name={r.icon} size={14} /></span>
                     <span className="an-name">{t(r.nameKey)}</span>
                     {h && <span className="an-note faint">{t('ley.points', { n: h.points })}</span>}
