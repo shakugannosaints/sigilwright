@@ -33,6 +33,7 @@ import { flowInk } from '../../core/ink/flow'
 import { inkCoverage } from '../../core/ink/progression'
 import { InkOverlay } from '../sigil/inkDrawing'
 import { ProcessingOverlay } from './ProcessingPreview'
+import { wheelGesture } from '../kit/wheelGesture'
 
 type Gesture =
   | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
@@ -577,10 +578,16 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     }
   }
 
-  const onWheel = (e: React.WheelEvent) => {
+  const onWheel = (e: WheelEvent) => {
+    e.preventDefault()
     const r = wrap.current!.getBoundingClientRect()
+    const gesture = wheelGesture(e, r.height)
+    if (!gesture.zoom) {
+      setView(v => ({ ...v, px: v.px - gesture.dx, py: v.py - gesture.dy }))
+      return
+    }
     const mx = e.clientX - r.left, my = e.clientY - r.top
-    const k = Math.exp(-e.deltaY * 0.0015)
+    const k = Math.exp(-gesture.delta * 0.0015)
     setView(v => {
       const zoom = Math.min(12, Math.max(0.35, v.zoom * k))
       if (zoom === v.zoom) return v
@@ -616,6 +623,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const drawingEvents = useRef({ onDown, onMove, onUp, onWheel, cancelGesture })
   drawingEvents.current = { onDown, onMove, onUp, onWheel, cancelGesture }
   useEffect(() => {
+    const el = wrap.current!
+    // React's delegated wheel handler is passive; prevent native Ctrl-wheel page zoom here.
+    const wheel = (e: WheelEvent) => drawingEvents.current.onWheel(e)
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [])
+  useEffect(() => {
     // Capture termination even when an overlay stops bubbling or capture is lost.
     const up = (e: PointerEvent) => drawingEvents.current.onUp(e)
     const cancel = (e: PointerEvent) => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }
@@ -636,7 +650,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const drawing = useMemo(() => (
       <svg data-studio-layer="geometry" width={size.w} height={size.h} data-longpress="off" onPointerDown={e => drawingEvents.current.onDown(e)} onPointerMove={e => drawingEvents.current.onMove(e)} onPointerUp={e => drawingEvents.current.onUp(e)} onPointerCancel={() => drawingEvents.current.cancelGesture()}
         onLostPointerCapture={e => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }}
-        onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }} onWheel={e => drawingEvents.current.onWheel(e)}>
+        onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* polar grid */}
           <g stroke="var(--text-0)" strokeOpacity={A.gridOpacity} strokeWidth={sw}>

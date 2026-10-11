@@ -429,7 +429,7 @@ const KEYS: Record<'studio' | 'blueprint', [string, string][]> = {
     ['V', 'keys.s.select'], ['keys.s.hotkey.k', 'keys.s.hotkey'], ['Esc', 'keys.s.esc'], ['Delete', 'keys.s.delete'],
     ['Ctrl Z / Ctrl Y', 'keys.undo'], ['Ctrl S', 'keys.s.save'], ['Ctrl D', 'keys.s.dup'], ['Ctrl A', 'keys.s.all'],
     ['↑ ↓ ← →', 'keys.s.nudge'], ['Shift', 'keys.s.shift'], ['keys.s.cycle.k', 'keys.s.cycle'], ['Alt', 'keys.s.labels'],
-    ['F', 'keys.s.fit'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.k', 'keys.zoom'],
+    ['F', 'keys.s.fit'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.pan.k', 'keys.wheel.pan'], ['keys.wheel.k', 'keys.zoom'],
     ...EDIT_ACTIONS.map(a => [a.key, a.label] as [string, string]),
     ['Shift [ / Shift ]', 'keys.s.fineTurn'], ['Shift F', 'keys.s.fitSelection'],
     ['K', 'keys.s.construct'], ['M', 'keys.s.mirrorMenu'], [', / .', 'keys.s.variants'],
@@ -438,7 +438,7 @@ const KEYS: Record<'studio' | 'blueprint', [string, string][]> = {
   blueprint: [
     ['Tab', 'keys.b.palette'], ['keys.b.drag.k', 'keys.b.drag'], ['keys.b.dbl.k', 'keys.b.dbl'], ['keys.b.cut.k', 'keys.b.cut'], ['keys.b.ctx.k', 'keys.b.ctx'],
     ['Delete', 'keys.b.delete'], ['Ctrl C / Ctrl V', 'keys.b.copy'], ['Ctrl D', 'keys.b.dup'], ['Ctrl Z / Ctrl Y', 'keys.undo'],
-    ['Shift', 'keys.b.multi'], ['keys.b.box.k', 'keys.b.box'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.k', 'keys.zoom'],
+    ['Shift', 'keys.b.multi'], ['keys.b.box.k', 'keys.b.box'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.pan.k', 'keys.wheel.pan'], ['keys.wheel.k', 'keys.zoom'],
   ],
 }
 function KeysModal({ onClose }: { onClose: () => void }) {

@@ -392,6 +392,7 @@ function Canvas() {
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
         panOnDrag={mobile ? true : [1, 2]} selectionOnDrag={!mobile} panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
+        zoomOnScroll={false} panOnScroll zoomActivationKeyCode={['Control', 'Meta']} panOnScrollSpeed={1}
         fitView fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15 }}
         defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
       >

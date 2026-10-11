@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { t, useLocale } from '../../i18n'
 import { Icon } from './Icon'
+import { wheelGesture } from './wheelGesture'
 
 /**
  * A draggable, zoomable canvas for content that can exceed its frame.
@@ -115,17 +116,16 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
       focusTracking.current.follow = false
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1
-      if (e.ctrlKey || e.metaKey) {
+      const wheel = wheelGesture(e, el.clientHeight)
+      if (wheel.zoom) {
         const rect = el.getBoundingClientRect()
         const px = e.clientX - rect.left, py = e.clientY - rect.top
         setView(v => {
-          const k = Math.min(K_MAX, Math.max(minZoom, v.k * Math.exp(-e.deltaY * unit * 0.0015)))
+          const k = Math.min(K_MAX, Math.max(minZoom, v.k * Math.exp(-wheel.delta * 0.0015)))
           return clamp({ k, x: px - ((px - v.x) * k) / v.k, y: py - ((py - v.y) * k) / v.k })
         })
       } else {
-        const dx = (e.shiftKey ? e.deltaY : e.deltaX) * unit, dy = (e.shiftKey ? 0 : e.deltaY) * unit
-        setView(v => clamp({ ...v, x: v.x - dx, y: v.y - dy }))
+        setView(v => clamp({ ...v, x: v.x - wheel.dx, y: v.y - wheel.dy }))
       }
       setMoved(true)
     }

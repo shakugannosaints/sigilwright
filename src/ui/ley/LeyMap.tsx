@@ -18,6 +18,7 @@ import { curioRewardSummary } from '../curio'
 import { sfx } from '../audio/sfx'
 import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
 import { leyRuleDesc } from '../kit/ruleText'
+import { wheelGesture } from '../kit/wheelGesture'
 
 type Tool = 'move' | 'line'
 const clone = (s: LeyState): LeyState => JSON.parse(JSON.stringify(s))
@@ -66,6 +67,7 @@ export function LeyMap() {
   const undo = useRef<LeyState[]>([])
   const redo = useRef<LeyState[]>([])
   const svg = useRef<SVGSVGElement>(null)
+  const [view, setView] = useState({ x: 0, y: 0, k: 1 })
   const [thumbSize, setThumbSize] = useState(40)
   const [presetId, setPresetId] = useState('')
   const [presetName, setPresetName] = useState('')
@@ -81,6 +83,29 @@ export function LeyMap() {
     const observer = new ResizeObserver(update)
     observer.observe(el)
     return () => observer.disconnect()
+  }, [view.k])
+
+  useEffect(() => {
+    const el = svg.current!
+    const wheel = (e: WheelEvent) => {
+      const matrix = el.getScreenCTM()
+      if (!matrix) return
+      e.preventDefault()
+      const gesture = wheelGesture(e, el.clientHeight), inverse = matrix.inverse()
+      if (gesture.zoom) {
+        const anchor = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse)
+        setView(v => {
+          const k = Math.max(.35, Math.min(8, v.k * Math.exp(-gesture.delta * .0015)))
+          return { k, x: anchor.x + (v.x - anchor.x) * v.k / k, y: anchor.y + (v.y - anchor.y) * v.k / k }
+        })
+      } else {
+        const from = new DOMPoint(0, 0).matrixTransform(inverse)
+        const to = new DOMPoint(gesture.dx, gesture.dy).matrixTransform(inverse)
+        setView(v => ({ ...v, x: v.x + to.x - from.x, y: v.y + to.y - from.y }))
+      }
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
   }, [])
 
   const ley = game.state.ley
@@ -306,6 +331,7 @@ export function LeyMap() {
         <Tip content={<TipBody title={t('ley.tool.delete')} body={t('ley.tool.delete.help')} />}>
           <button className="tool" onClick={() => removeLines(sel)} disabled={!sel.length}><Icon name="trash" /></button>
         </Tip>
+        <button className="tool" aria-label={t('keys.s.fit')} title={t('keys.s.fit')} onClick={() => setView({ x: 0, y: 0, k: 1 })}><Icon name="undo" /></button>
       </div>
 
       <div className="ley-stage">
@@ -315,7 +341,7 @@ export function LeyMap() {
           <p>{t('ley.tools.guide.line')}</p>
           <button className="btn sm" onClick={() => { game.markSeen(['help.ley.tools']); saveNow(); setShowToolsGuide(false) }}>{t('guide.ack')}</button>
         </aside>}
-        <svg ref={svg} className={`ley-svg tool-${tool}`} viewBox="-1.12 -1.12 2.24 2.24"
+        <svg ref={svg} className={`ley-svg tool-${tool}`} viewBox={`${view.x - 1.12 / view.k} ${view.y - 1.12 / view.k} ${2.24 / view.k} ${2.24 / view.k}`}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => setHoverNode(null)}
           onContextMenu={e => e.preventDefault()}>
           <defs>

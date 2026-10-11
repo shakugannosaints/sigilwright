@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { wheelGesture } from '../kit/wheelGesture'
 
 export const STAR_WIDTH = 1000, STAR_HEIGHT = 600
 export const MIN_STAR_ZOOM = .5, MAX_STAR_ZOOM = 3
@@ -29,9 +30,19 @@ export function useStarCamera(sky: string) {
     if (!el) return
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
+      const gesture = wheelGesture(e, el.clientHeight)
+      if (!gesture.zoom) {
+        const matrix = el.getScreenCTM()
+        if (matrix) {
+          const from = new DOMPoint(0, 0).matrixTransform(matrix.inverse())
+          const to = new DOMPoint(gesture.dx, gesture.dy).matrixTransform(matrix.inverse())
+          update(bounded({ ...current.current, x: current.current.x + to.x - from.x, y: current.current.y + to.y - from.y }))
+        }
+        return
+      }
       const anchor = point(e.clientX, e.clientY)
       if (anchor) {
-        const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1)
+        const delta = gesture.delta
         update(zoomStarCamera(current.current, Math.exp(-Math.max(-500, Math.min(500, delta)) * .002), anchor))
       }
     }
