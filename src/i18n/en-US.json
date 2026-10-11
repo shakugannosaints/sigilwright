@@ -3444,7 +3444,7 @@
  "ink.sub.mode": "Parent-child color relation",
  "ink.sub.similar": "Similar colors",
  "ink.sub.opposite": "Contrasting colors",
- "ink.source.help": "Only one container. Natural output is 0.01 ink/min. Connect element flows to accelerate it; supplied elements are consumed with diminishing returns. The breakthrough ink gift is granted once.",
+ "ink.source.help": "Only one container; natural output is 0.01 ink/min, and connecting element flows accelerates it. Supplied elements are consumed with diminishing returns. The breakthrough ink gift is granted once.",
  "ink.recipe": "Ink recipe",
  "ink.make": "Queue production",
  "ink.auto": "Continuous production",

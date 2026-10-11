@@ -23,7 +23,6 @@
 .ink-device-stat>span:first-child { display:flex; align-items:center; gap:4px }
 .ink-device-stat>span:last-child { max-width:100%; overflow-wrap:anywhere }
 .ink-device-limit { max-width:210px; line-height:1.5; overflow-wrap:anywhere }
-.ink-device-controls p { margin:0; max-width:210px; line-height:1.5 }
 .ink-entry-mark { margin:16px auto 20px; font-size:3.5rem; color:var(--gold); text-align:center }
 .ink-entry .modal-body { display:flex; flex-direction:column; padding:0; overflow:hidden }
 .ink-entry-copy { padding:16px 18px; min-height:0; overflow:auto; overscroll-behavior:contain }

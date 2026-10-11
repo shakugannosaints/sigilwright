@@ -36,14 +36,13 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
     : limiter === 'processing' ? t('processing.limit') : limiter ? t('ink.limit.material', { name: t(`res.${limiter}`) }) : t('ink.limit.running')
   return <div className={`bp-node ink-device ${selected ? 'sel' : ''}`} data-guide={`node-${node.type}`} data-ink-source={source || undefined}>
     <div className="bpn-head"><span className="bpn-title serif">{t(`node.${node.type}`)}</span>
-      {!source && <span className="nodrag nopan"><Help title={t('ink.productionHelp')} article="ink-production">{t(mixer ? 'ink.mixer.help' : 'ink.dyer.help')}</Help></span>}
+      <span className="nodrag nopan"><Help title={t(source ? 'node.ink-source' : 'ink.productionHelp')} article="ink-production">{t(source ? 'ink.source.help' : mixer ? 'ink.mixer.help' : 'ink.dyer.help')}</Help></span>
     </div>
     <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     {source ? <div className="bpn-body ink-device-controls">
       {game.state.inkWorld && <SigilThumb doc={game.state.inkWorld.sourceDoc} size={96} glow />}
       <div className="ink-device-stat"><span>{t('ink.feed')}</span><span className="mono">{fmt(status?.feed ?? 0, nf, true)}/s</span></div>
       <div className="ink-device-stat"><span>{t('ink.output')}</span><span className="mono">{fmt(status?.rate.mul(60) ?? 0, nf, true)}/min</span></div>
-      <p className="dim">{t('ink.source.help')}</p>
     </div> : <div className="ink-device-controls nodrag nopan">
       <label className="ink-device-recipe">{t('ink.recipe')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" aria-label={t('ink.recipe')} value={color} onChange={e => { game.setNodeCfg(node.id, { color: INK_IDS.indexOf(e.target.value as InkId) }); saveNow() }}>{available.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {available.length === 0 && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}

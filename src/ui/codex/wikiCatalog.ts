@@ -1012,6 +1012,10 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "title": "wiki.ink-production.supply.title",
         "blocks": [
           {
+            "kind": "text",
+            "key": "ink.source.help"
+          },
+          {
             "kind": "formula",
             "key": "wiki.ink-production.supply.0"
           },
