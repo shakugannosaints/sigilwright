@@ -120,6 +120,25 @@ describe('canonical player terminology', () => {
     expect(t('rs.d.junction')).not.toBe(t('rs.d.ley.cross'))
   })
 
+  it.each(['zh-CN', 'en-US'] as const)('keeps ink research, analysis and sub-sigil coloring names identical in %s', locale => {
+    setLocale(locale)
+    for (const keys of [
+      ['studio.kind.processing', 'processing.design'],
+      ['rs.ink.similar', 'processing.phase.same', 'ink.sub.similar'],
+      ['rs.ink.opposite', 'processing.phase.opposite', 'ink.sub.opposite'],
+      ...Object.entries({ harmony: 'domains', cycle: 'coordination', enclosure: 'envelope', hierarchy: 'hierarchy', correspondence: 'correspondence' })
+        .map(([law, research]) => [`processing.law.${law}`, `rs.ink.${research}`]),
+      ...Object.entries({ rooms: 'rooms', weave: 'weaving', hole: 'holeCorrespondence', compound: 'multicentre' })
+        .map(([law, research]) => [`processing.spatial.${law}`, `rs.ink.${research}`]),
+    ]) expect(new Set(keys.map(key => t(key))).size, keys.join(', ')).toBe(1)
+    const dict = locale === 'zh-CN' ? zh : en
+    const live = Object.entries(dict).filter(([key]) => /^(?:rs\.ink\.|processing\.|ink\.|node\.ink|wiki\.(?:ink-|processing\.))/.test(key))
+    const synonyms = locale === 'zh-CN'
+      ? /空间同相|空间反相|色证|相位研究|同相研习|反相研习|边界色相对应研习|工作面|彩墨世界|基础墨|二级墨/
+      : /Spatial same phase|Spatial opposite phase|Similar-color coupling|Contrasting-color coupling|Similarity studies|Opposition studies|Processing Study[,.;]|working rooms|work face|working face/
+    expect(live.filter(([, value]) => synonyms.test(value))).toEqual([])
+  })
+
   it.each(['zh-CN', 'en-US'] as const)('maps throughput names and its symbol to one definition and formula in %s', locale => {
     setLocale(locale)
     const labels = locale === 'zh-CN' ? ['吞吐', '吞吐量', '吞吐上限', 'T'] : ['Throughput', 'Throughput limit', 'T']

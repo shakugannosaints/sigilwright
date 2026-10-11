@@ -2,7 +2,7 @@ import { afterEach, expect, it } from 'vitest'
 import '../src/content'
 import zh from '../src/i18n/zh-CN.json'
 import en from '../src/i18n/en-US.json'
-import { setLocale, getLocale } from '../src/i18n'
+import { setLocale, getLocale, t } from '../src/i18n'
 import { R } from '../src/core/registry'
 import { BAL } from '../src/content/economy/balance'
 import { game } from '../src/ui/runtime'
@@ -13,6 +13,7 @@ import { emptyDoc } from '../src/core/sigil/types'
 import { CALCULATION_TERMS, calculationText } from '../src/ui/kit/calculations'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from '../src/ui/codex/wikiCatalog'
 import { searchWiki, wikiBlockText, wikiEntryText, wikiText } from '../src/ui/codex/wikiText'
+import { PROCESSING_METHODS, PROCESSING_SPATIAL_LAWS } from '../src/core/ink/processing'
 
 const locale = getLocale()
 afterEach(() => setLocale(locale))
@@ -51,6 +52,23 @@ it('retains every existing calculation and reads the same live text as tooltips'
     setLocale(lang)
     for (const b of calculationBlocks) expect(wikiBlockText(b)).toBe(calculationText(b.id))
     for (const e of WIKI_ENTRIES) expect(wikiEntryText(e)).not.toMatch(/\{[\w-]+\}/)
+  }
+})
+it('reuses processing-law names and definitions in wiki prose while reading live coefficients', () => {
+  for (const lang of ['zh-CN', 'en-US'] as const) {
+    setLocale(lang)
+    for (const [prefix, laws] of [['method', PROCESSING_METHODS], ['spatial', PROCESSING_SPATIAL_LAWS]] as const) {
+      for (const law of laws) {
+        const key = `processing.${prefix}.${law.id}`, text = wikiText(`wiki.${key}`)
+        expect(text).toContain(t(key))
+        expect(text).toContain(t(`${key}.desc`))
+        expect(text).toContain(String(law.speed))
+        expect(text).toContain(String(law.yield))
+        expect(text).not.toMatch(/\{\w+\}/)
+      }
+    }
+    const phases = wikiText('wiki.processing.spatial.phase')
+    for (const phase of ['same', 'opposite']) expect(phases).toContain(t(`processing.phase.${phase}`))
   }
 })
 it('searches unread articles by prose, formulas and command aliases in both languages', () => {

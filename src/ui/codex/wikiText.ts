@@ -21,7 +21,11 @@ export const wikiCommands = () => R.commands.all().filter(command => commandAvai
 
 /** Only balance constants and reference text; browsing never asks Game to solve. */
 export function wikiText(key: string): string {
+  // Construction-law articles reuse the analysis name and definition.
+  const lawKey = /^wiki\.processing\.(?:method\.[\w-]+|spatial\.(?:rooms|weave|hole|compound))$/.test(key)
+    ? key.slice('wiki.'.length) : undefined
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
+    ...(lawKey ? { name: lawKey, description: `${lawKey}.desc` } : {}),
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
     leyLine: BAL.ch5.rules.line * 100, leyCross: (BAL.ch5.rules.cross - 1) * 100,
     leyRatio: BAL.ch5.rules.ratio * 100, leyRatioTol: BAL.ch5.rules.ratioTol * 100,

@@ -25,7 +25,7 @@ it('shows the settled pigment and parent-child multipliers as separate core bonu
   for (const label of ['彩墨增幅', '同相', '反相', '×2', '×2.1', '×2.2']) expect(html).toContain(label)
   expect(html).toMatch(/<details[^>]*open=""/)
   setLocale('en-US')
-  for (const label of ['Ink bonuses', 'Pigment boost', 'Similar colors', 'Contrasting colors']) expect(markup()).toContain(label)
+  for (const label of ['Ink bonuses', 'Pigment boost', 'In-phase Coloring', 'Out-of-phase Coloring']) expect(markup()).toContain(label)
 })
 
 it('hides an empty breakdown and suppresses stale multipliers while settlement is pending', () => {
