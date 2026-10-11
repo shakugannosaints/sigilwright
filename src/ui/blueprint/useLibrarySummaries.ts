@@ -4,9 +4,11 @@ import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { computeSummary, summariesFor, type SummaryResult } from './librarySummaries'
 import { economicContext } from '../sigil/economicPreview'
 import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../../core/performance'
+import { useDisplayActive } from '../kit/DisplayActivity'
 
 /** Requests depend on drawing semantics, never ordinary income / purchase notifications. */
-export function useLibrarySummaries(g: Game, enabled = true) {
+export function useLibrarySummaries(g: Game, requested = true) {
+  const active = useDisplayActive(), enabled = requested && active
   const cache = summariesFor(g), version = `${economicContext(g)}|${g.designsKey()}`
   const [, refresh] = useReducer(n => n + 1, 0)
   const [attempt, retry] = useReducer(n => n + 1, 0)
@@ -27,13 +29,18 @@ export function useLibrarySummaries(g: Game, enabled = true) {
     }
     const requests = cache.pending(g)
     if (!requests.length) { setError(false); return }
-    let cancelled = false, timer: ReturnType<typeof setTimeout>
+    let cancelled = false, timer: ReturnType<typeof setTimeout>, refreshTimer: ReturnType<typeof setTimeout> | undefined
     setError(false)
     const accept = (results: SummaryResult[]) => {
       // A superseded batch can still provide valid unchanged rows. accept()
       // checks each actual key; only the active effect refreshes React state.
       for (const result of results) cache.accept(g, result)
-      if (!cancelled) refresh()
+      // Worker results arrive one drawing at a time. Accept them immediately,
+      // but publish them together instead of rendering the entire library per row.
+      if (!cancelled && refreshTimer === undefined) refreshTimer = setTimeout(() => {
+        refreshTimer = undefined
+        if (!cancelled) refresh()
+      }, 100)
     }
     const work = channel.current
     const resume = () => {
@@ -85,7 +92,7 @@ export function useLibrarySummaries(g: Game, enabled = true) {
       timer = setTimeout(next, 0)
     }
     return () => {
-      cancelled = true; clearTimeout(timer)
+      cancelled = true; clearTimeout(timer); clearTimeout(refreshTimer)
       if (work.queued === dispatch) work.queued = undefined
     }
   }, [g, cache, version, attempt, enabled])

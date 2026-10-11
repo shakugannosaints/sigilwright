@@ -44,6 +44,9 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     setFolderEdit(null)
   }
   const used = game.slotsUsed(), max = game.slotsMax()
+  // These checks scan the deployed graph; their result is shared by every row.
+  const canAddSigil = game.canAddNode('sigil')
+  const canAddProcessing = game.hasResearch('r.ink.processing') && game.canAddNode('ink-dyer')
   const mobile = useDevice(d => d.mobile)
   const query = useUI(s => s.libraryQuery)
   const setQuery = useUI(s => s.setLibraryQuery)
@@ -122,8 +125,8 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           // Library rendering reads compact worker summaries. Exact kind and
           // placement checks run on the one drawing the player actually picks.
           const canPlace = a?.kind==='processing'
-            ?game.hasResearch('r.ink.processing')&&game.canAddNode('ink-dyer')
-            :a?.kind==='generator'||game.canAddNode('sigil')
+            ?canAddProcessing
+            :a?.kind==='generator'||canAddSigil
           return (
             <div key={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {

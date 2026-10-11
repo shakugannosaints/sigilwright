@@ -1,0 +1,479 @@
+{
+  "browser": "Edge headless",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "developmentBuild": true,
+  "runs": [
+    {
+      "stage": "baseline",
+      "cases": [
+        {
+          "case": "dense-offline",
+          "designs": 1,
+          "nodes": 2,
+          "clickCompletionMs": 92.24169999999867,
+          "mainCallsOver25ms": [],
+          "longtasks": [
+            {
+              "start": 22444.80000000447,
+              "ms": 304
+            }
+          ],
+          "errors": [],
+          "hot": [
+            {
+              "name": "(idle)",
+              "url": "",
+              "samples": 1094
+            },
+            {
+              "name": "(program)",
+              "url": "",
+              "samples": 97
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 9
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 6
+            },
+            {
+              "name": "",
+              "url": "http://127.0.0.1:3214/tests/fixtures/save-startup-performance.ts",
+              "samples": 4
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 3
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 3
+            },
+            {
+              "name": "measure",
+              "url": "",
+              "samples": 2
+            }
+          ]
+        },
+        {
+          "case": "historical",
+          "designs": 109,
+          "nodes": 12,
+          "clickCompletionMs": 791.737000000001,
+          "mainCallsOver25ms": [],
+          "longtasks": [
+            {
+              "start": 6747.70000000298,
+              "ms": 102
+            },
+            {
+              "start": 6891.30000000447,
+              "ms": 86
+            },
+            {
+              "start": 7023.5,
+              "ms": 104
+            },
+            {
+              "start": 7175.70000000298,
+              "ms": 132
+            },
+            {
+              "start": 7355.20000000298,
+              "ms": 57
+            },
+            {
+              "start": 7412.39999999851,
+              "ms": 56
+            },
+            {
+              "start": 7603,
+              "ms": 53
+            },
+            {
+              "start": 7775.60000000149,
+              "ms": 104
+            },
+            {
+              "start": 7917.20000000298,
+              "ms": 134
+            },
+            {
+              "start": 8102.30000000447,
+              "ms": 78
+            },
+            {
+              "start": 8490.39999999851,
+              "ms": 51
+            },
+            {
+              "start": 8770.60000000149,
+              "ms": 110
+            },
+            {
+              "start": 8937.20000000298,
+              "ms": 108
+            },
+            {
+              "start": 9083.10000000149,
+              "ms": 138
+            },
+            {
+              "start": 9303.60000000149,
+              "ms": 51
+            }
+          ],
+          "errors": [],
+          "hot": [
+            {
+              "name": "(program)",
+              "url": "",
+              "samples": 292
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 199
+            },
+            {
+              "name": "toDataURL",
+              "url": "",
+              "samples": 96
+            },
+            {
+              "name": "measure",
+              "url": "",
+              "samples": 61
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 44
+            },
+            {
+              "name": "referencedDesignKey",
+              "url": "http://127.0.0.1:3214/src/core/economy/game.ts",
+              "samples": 43
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 36
+            },
+            {
+              "name": "jsxDEVImpl",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=994c0324",
+              "samples": 36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "final",
+      "cases": [
+        {
+          "case": "historical",
+          "designs": 109,
+          "nodes": 12,
+          "clickCompletionMs": 444.0577000000012,
+          "mainCallsOver25ms": [],
+          "longtasks": [
+            {
+              "start": 9131.19999999553,
+              "ms": 273
+            },
+            {
+              "start": 9449.69999999553,
+              "ms": 59
+            },
+            {
+              "start": 9812,
+              "ms": 86
+            },
+            {
+              "start": 10015.79999999702,
+              "ms": 101
+            },
+            {
+              "start": 10248.69999999553,
+              "ms": 125
+            },
+            {
+              "start": 10506.79999999702,
+              "ms": 71
+            },
+            {
+              "start": 10708,
+              "ms": 125
+            },
+            {
+              "start": 10965.79999999702,
+              "ms": 127
+            },
+            {
+              "start": 11147.29999999702,
+              "ms": 68
+            },
+            {
+              "start": 11352.89999999851,
+              "ms": 122
+            }
+          ],
+          "errors": [],
+          "hot": [
+            {
+              "name": "(program)",
+              "url": "",
+              "samples": 222
+            },
+            {
+              "name": "toDataURL",
+              "url": "",
+              "samples": 180
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 161
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 51
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 46
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 36
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 32
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 29
+            }
+          ]
+        },
+        {
+          "case": "small-offline",
+          "designs": 1,
+          "nodes": 2,
+          "clickCompletionMs": 74.3719000000001,
+          "mainCallsOver25ms": [],
+          "longtasks": [],
+          "errors": [],
+          "hot": [
+            {
+              "name": "(idle)",
+              "url": "",
+              "samples": 1126
+            },
+            {
+              "name": "(program)",
+              "url": "",
+              "samples": 102
+            },
+            {
+              "name": "",
+              "url": "http://127.0.0.1:3214/tests/fixtures/save-startup-performance.ts",
+              "samples": 6
+            },
+            {
+              "name": "",
+              "url": "http://127.0.0.1:3214/src/ui/runtime.ts",
+              "samples": 5
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 4
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 3
+            },
+            {
+              "name": "(garbage collector)",
+              "url": "",
+              "samples": 3
+            },
+            {
+              "name": "toDataURL",
+              "url": "",
+              "samples": 3
+            }
+          ]
+        },
+        {
+          "case": "dense-offline",
+          "designs": 1,
+          "nodes": 2,
+          "clickCompletionMs": 76.9916000000012,
+          "mainCallsOver25ms": [],
+          "longtasks": [
+            {
+              "start": 17053.5,
+              "ms": 108
+            }
+          ],
+          "errors": [],
+          "hot": [
+            {
+              "name": "(idle)",
+              "url": "",
+              "samples": 1125
+            },
+            {
+              "name": "(program)",
+              "url": "",
+              "samples": 93
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 5
+            },
+            {
+              "name": "resolveUpdatePriority",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react-dom_client.js?v=dc0c768c",
+              "samples": 4
+            },
+            {
+              "name": "",
+              "url": "http://127.0.0.1:3214/src/ui/runtime.ts",
+              "samples": 3
+            },
+            {
+              "name": "updatedAncestorInfoDev",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react-dom_client.js?v=dc0c768c",
+              "samples": 3
+            },
+            {
+              "name": "pushHostContext",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react-dom_client.js?v=dc0c768c",
+              "samples": 2
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "measured",
+      "cases": [
+        {
+          "case": "historical",
+          "designs": 109,
+          "nodes": 12,
+          "clickCompletionMs": 340.4875000000002,
+          "firstTwoFramesMs": 236.70000000298023,
+          "callCounts": {
+            "tick": 21,
+            "checkUnlocks": 21,
+            "flowUnit": 518,
+            "analysisFor": 70
+          },
+          "mainCallsOver25ms": [],
+          "longtasks": [
+            {
+              "start": 6429.29999999702,
+              "ms": 77
+            },
+            {
+              "start": 6627.5999999940395,
+              "ms": 86
+            },
+            {
+              "start": 6829.89999999851,
+              "ms": 101
+            },
+            {
+              "start": 7056.5999999940395,
+              "ms": 94
+            },
+            {
+              "start": 7271.0999999940395,
+              "ms": 123
+            },
+            {
+              "start": 7524,
+              "ms": 72
+            },
+            {
+              "start": 7897.69999999553,
+              "ms": 117
+            }
+          ],
+          "errors": [],
+          "hot": [
+            {
+              "name": "(program)",
+              "url": "",
+              "samples": 226
+            },
+            {
+              "name": "toDataURL",
+              "url": "",
+              "samples": 202
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 142
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 54
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 47
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 42
+            },
+            {
+              "name": "exports.jsxDEV",
+              "url": "http://127.0.0.1:3214/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=dc0c768c",
+              "samples": 30
+            },
+            {
+              "name": "parseFromString",
+              "url": "",
+              "samples": 28
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
