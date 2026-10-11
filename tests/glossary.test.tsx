@@ -4,6 +4,7 @@ import '../src/content'
 import { R } from '../src/core/registry'
 import { GLOSSARY, glossaryParts } from '../src/ui/kit/glossary'
 import { GlossaryText, TipBody, useTipStore } from '../src/ui/kit/Tip'
+import { explanationSummary } from '../src/ui/codex/wikiReference'
 import { t } from '../src/i18n'
 import { defaultContext } from '../src/core/sigil/analyze'
 import { BAL } from '../src/content/economy/balance'
@@ -20,9 +21,10 @@ describe('player glossary', () => {
     for (const e of GLOSSARY) {
       expect(e.body.length, e.id).toBeGreaterThan(10)
       expect(e.body, e.id).not.toMatch(/\{\w+\}/)
-      // Settlement definitions must explicitly state skipped rewards and locked tools.
-      // “不同位置” describes distinct geometric positions, not a negative instruction.
-      if (!e.id.startsWith('curio.')) expect(e.body, e.id).not.toMatch(/不(?!同)|无|未|禁止|不能|无法/)
+      // The hover defines the term; later detail may state real limits and exclusions.
+      // “无穷” names infinity and “不同位置” names distinct positions, not prohibitions.
+      // Curio summaries must state skipped rewards and locked tools.
+      if (!e.id.startsWith('curio.')) expect(explanationSummary(e.body).replace(/无穷/g, ''), e.id).not.toMatch(/不(?!同)|无|未|禁止|不能|无法/)
     }
   })
   it('prefers compound terms, preserves all text, and leaves Latin words intact', () => {

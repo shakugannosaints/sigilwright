@@ -341,7 +341,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           {empty ? <span className="chip">{t('studio.state.new')}</span> : <span className={`chip ${a.kind === 'generator' ? 'gold' : 'ley'}`}>{t(`studio.kind.${a.kind}`)}</span>}
           {a.kind === 'generator' && ELEMENTS.filter(e => a.output[e] > 0).map(e => <ResGlyph key={e} id={e} size={16} />)}
         </div>
-        {a.kind==='processing'?<div className="ink-help-label dim"><span>{explanationSummary(t('processing.discovery'))}</span><Help title={t('studio.kind.processing')} article="ink-processing">{t('processing.discovery')}</Help></div>:a.kind === 'generator' || empty ? (
+        {a.kind==='processing'?<div className="ink-help-label dim"><span>{explanationSummary(t('processing.discovery'))}</span><Help title={t('studio.kind.processing')} article="ink-processing">{t('processing.help')}</Help></div>:a.kind === 'generator' || empty ? (
           <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: fmt(a.economy?.total ?? a.total, nf), k: k.toFixed(2) })} />}>
             <div className="an-big">
               <span className="mono">{empty ? '—' : pending ? '…' : trial ? `P ${fmtQuality(total, nf)}` : fmt(total, nf, true)}</span>{!trial && <small>/s</small>}

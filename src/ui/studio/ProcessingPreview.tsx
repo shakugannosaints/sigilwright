@@ -30,7 +30,7 @@ export function ProcessingPanel() {
   const focus = (edges: number[]) => useStudio.getState().set({ focusShapes: [...new Set(edges.flatMap(i => a.geometry.edges[i].shapeIds))] })
   return <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('processing.analysis')}</span><span className="mono gold">{fmtMul(a.factor, nf)}</span></span>}>
     <aside className="studio-analysis panel processing-panel" data-testid="processing-analysis">
-      <div className="panel-title">{t('processing.analysis')}<Help title={t('processing.analysis')} article="ink-processing">{t('processing.help')}</Help></div>
+      <div className="panel-title">{t('processing.analysis')}<Help title={t('processing.analysis')} article="ink-processing">{t('processing.analysis.help')}</Help></div>
       <div className="scroll processing-body">
         <span className="chip gold">{t(`studio.kind.${a.kind}`)}</span>
         <label className="processing-recipe"><span className="ink-help-label">{t('ink.recipe')}<Help title={t('ink.recipe')} article="ink-processing">{t(INK_IDS.indexOf(recipe) >= 4 ? 'processing.mixing.help' : 'processing.basic.help')}</Help></span><select className="field" aria-label={t('processing.recipe')} value={recipe}
@@ -75,7 +75,7 @@ export function ProcessingPanel() {
           <button className="btn sm ghost" onClick={() => focus(a.geometry.edges.flatMap((e, i) => e.left === undefined && e.right === undefined ? [i] : []))}>{t('processing.locate.idle')}</button>
           <button className="btn sm ghost" onClick={() => useStudio.getState().set({ focusShapes: undefined })}>{t('processing.locate.clear')}</button>
         </div>
-        {a.ignoredReferences > 0 && <div className="ink-help-label dim"><span>{t('processing.references.count', { n: a.ignoredReferences })}</span><Help title={t('processing.analysis')} article="ink-processing">{t('processing.references')}</Help></div>}
+        {a.ignoredReferences > 0 && <div className="ink-help-label dim"><span>{t('processing.references.count', { n: a.ignoredReferences })}</span><Help title={t('processing.references.count', { n: a.ignoredReferences })} article="ink-processing">{t('processing.references')}</Help></div>}
         <p className="gold">{t(`processing.stage.${a.stage}`)}</p>
         <div className="ink-help-label dim">{t('processing.preview')}<Help title={t('processing.preview')} article="ink-processing">{t('processing.preview.help')}</Help></div>
         <button className="btn sm" onClick={() => openWiki({ id: 'ink-processing' })}>{t('processing.wiki')}</button>

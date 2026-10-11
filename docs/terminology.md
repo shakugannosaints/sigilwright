@@ -106,4 +106,6 @@ WIKI 术语索引、词条浮窗、命令表和搜索索引使用同一条件，
 
 名称和说明位于 `src/i18n/zh-CN.json`、`en-US.json`；名词浮窗位于 `src/ui/kit/glossary.ts`，名称与正文分别指定 `nameKey`、`bodyKey`；公式解释位于 `src/ui/kit/calculations.ts`。不能按相同中文反查浮窗名称，否则“阵图 / Artwork”等不同语义的同文键会互相覆盖。`localizeText` 仍用于阶段工程与历史公告；修改工程原文时须同步对应字典值。
 
+悬浮摘要只读取说明的首句：名词先写定义与用途，参数先写含义与数值变化的影响，操作先写执行效果，错误提示先写原因。后续正文与 WIKI 保留具体条件、计费和公式。同一概念共用定义；不要把预览或保存说明复用于「加工阵」等名词入口。
+
 验证命令：`pnpm exec vitest run tests/terminology.test.ts tests/i18n.test.ts tests/localization.test.ts tests/glossary.test.tsx tests/delta.test.ts --maxWorkers=2`。检查覆盖固定翻译键、跨界面名称、现行说明中的旧词、浮窗匹配和品质格式，并通过真实组件比较试炼与分享数值；不能代替逐条语义审校或浏览器排版验收。

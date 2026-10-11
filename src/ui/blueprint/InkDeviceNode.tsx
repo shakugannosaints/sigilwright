@@ -37,7 +37,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
     : limiter === 'processing' ? t('processing.limit') : limiter ? t('ink.limit.material', { name: t(`res.${limiter}`) }) : t('ink.limit.running')
   return <div className={`bp-node ink-device ${selected ? 'sel' : ''}`} data-guide={`node-${node.type}`} data-ink-source={source || undefined}>
     <div className="bpn-head"><span className="bpn-title serif">{t(`node.${node.type}`)}</span>
-      <span className="nodrag nopan"><Help title={t(source ? 'node.ink-source' : 'ink.productionHelp')} article="ink-production">{t(source ? 'ink.source.help' : mixer ? 'ink.mixer.help' : 'ink.dyer.help')}</Help></span>
+      <span className="nodrag nopan"><Help title={t(`node.${node.type}`)} article="ink-production">{t(source ? 'ink.source.help' : mixer ? 'ink.mixer.help' : 'ink.dyer.help')}</Help></span>
     </div>
     <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     {source ? <div className="bpn-body ink-device-controls">
@@ -48,7 +48,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
       <label className="ink-device-recipe">{t('ink.recipe')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" aria-label={t('ink.recipe')} value={color} onChange={e => { game.setNodeCfg(node.id, { color: INK_IDS.indexOf(e.target.value as InkId) }); saveNow() }}>{available.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {available.length === 0 && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
       {game.hasResearch('r.ink.processing') && <div className="ink-processing-choice">
-        <label className="ink-device-recipe"><span className="ink-help-label">{t('processing.design')}<Help title={t('processing.design')} article="ink-processing">{t('processing.preview.help')}</Help></span><select className="field" aria-label={t('processing.design')} value={node.design ?? ''}
+        <label className="ink-device-recipe"><span className="ink-help-label">{t('processing.design')}<Help title={t('processing.design')} article="ink-processing">{t('processing.help')}</Help></span><select className="field" aria-label={t('processing.design')} value={node.design ?? ''}
           onChange={e => { if (game.setInkProcessingDesign(node.id, e.target.value || undefined)) saveNow() }}>
           <option value="">{t('processing.builtin')}</option>
           {game.state.designOrder.filter(id=>summaries.cache.current(game,id)?.kind==='processing'||id===node.design).map(id => <option key={id} value={id} disabled={!game.designReady(id)||summaries.cache.current(game,id)?.kind!=='processing'}>{game.state.designs[id].name}</option>)}
