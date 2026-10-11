@@ -17,11 +17,12 @@ import { RELEASE_117 } from './release117'
 import { RELEASE_2000 } from './release2000'
 import { RELEASE_118 } from './release118'
 // Keep the newest prose next to its catalog in the release data chunk for gzip reuse.
+import { RELEASE_2100 } from './release2100'
 import { localizeReleaseText } from './releaseText'
 import './releaseNotes.css'
 
 // Latest first. Add future announcements here and keep the historical copy.
-const releases = [RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
+const releases = [RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
 
 
 function localizeRelease<T>(value: T): T {

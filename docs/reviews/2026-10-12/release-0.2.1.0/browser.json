@@ -1,0 +1,32 @@
+{
+  "version": "0.2.1.0",
+  "url": "http://127.0.0.1:4187",
+  "checks": [
+    {
+      "case": "production announcement, requested intro and visible preview notice",
+      "border": 2,
+      "color": "rgba(232, 196, 122, 0.08)",
+      "top": 277.25,
+      "bottom": 459.6875
+    },
+    {
+      "case": "historical announcement remains unchanged and latest page is first"
+    },
+    {
+      "case": "mobile notice is readable in the viewport, announcement has no horizontal overflow and reaches the save note",
+      "viewportOverflow": false,
+      "announcementOverflow": false,
+      "noticeTop": 245,
+      "noticeBottom": 452.125
+    },
+    {
+      "case": "language menu changes the entire latest announcement and notice to English"
+    },
+    {
+      "case": "production build starts a fresh game in the workshop"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "scope": "Actual production build in headless Edge, desktop and mobile viewport. No user save loaded; no physical phone crash acceptance."
+}
