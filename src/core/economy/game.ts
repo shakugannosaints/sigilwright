@@ -1388,9 +1388,9 @@ export class Game {
       }
     }
     for (const f of R.familiars.all()) {
-      if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
-      const time = f.nextIn ? f.nextIn(this) : f.upgrade ? this.timeToAfford(this.automaticCost({ [R.upgrades.must(f.upgrade).currency]: this.upgradeCost(f.upgrade) }, f.upgrade)) : 0
+      if (!this.familiarEnabled(f.id) || !this.hasGrant(f.grant) || f.pauseReason?.(this)) continue
       if (f.upgrade && this.upgradeMaxed(f.upgrade)) continue
+      const time = f.nextIn ? f.nextIn(this) : f.upgrade ? this.timeToAfford(this.automaticCost({ [R.upgrades.must(f.upgrade).currency]: this.upgradeCost(f.upgrade) }, f.upgrade)) : 0
       next = Math.min(next, time)
     }
     // The only passive monetary unlock is the altar. Preserve its automation-boundary timestamp.
@@ -1401,6 +1401,7 @@ export class Game {
 
   /** Exact candidates for sqrt-yield/minute on a constant-rate segment, sampled on the same clock. */
   private observeReforgePeak(span: number): void {
+    if (span < .5 - this.state.automationPhase) return
     const rate = this.rate('mana')
     if (!rate.gt(0)) return
     const s = this.state, mana = s.run.manaTotal, time = s.run.time
@@ -2682,7 +2683,9 @@ export class Game {
     while (left > 1e-9) {
       const wake = this.automationWake()
       const step = Math.min(left, wake, inkProductionWake(this))
-      this.observeReforgePeak(step)
+      // A single familiar pulse has no interior peak samples. Its endpoint is
+      // observed below, after crediting production, before any automatic action.
+      if (!(step === wake && step === .5 - this.state.automationPhase)) this.observeReforgePeak(step)
       const production = this.productionFor(step)
       for (const [res, rate] of Object.entries(production.rates)) {
         if (rate.gt(0)) this.gain(res, rate.mul(step))
@@ -2742,7 +2745,7 @@ export class Game {
       this.runSupplyGoal()
       if (this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) this.runGoalQueue()
       for (const f of R.familiars.all()) {
-        if (!this.hasGrant(f.grant) || !this.familiarEnabled(f.id) || f.pauseReason?.(this)) continue
+        if (!this.familiarEnabled(f.id) || !this.hasGrant(f.grant) || f.pauseReason?.(this)) continue
         if (f.act) f.act(this)
         if (!f.upgrade) continue
         this.buyUpgradeN(f.upgrade, Math.max(0, (this.state.flags[`rebuild.${f.upgrade}`] ?? 0) - (this.state.upgrades[f.upgrade] ?? 0)))

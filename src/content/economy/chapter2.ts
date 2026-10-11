@@ -190,6 +190,17 @@ crown('c.k2', CR[9], ['c.slot', 'c.crown'], ...ring(5), [sm('c.k2', 'k', 'add', 
 defineFamiliar({
   id: 'fam.clock', nameKey: 'fam.clock', descKey: 'fam.clock.desc', grant: 'familiar.clock',
   pauseReason: g => g.automationProtected('reforge') ? 'fam.clock.waitingAscend' : undefined,
+  // Before eligibility the clock cannot act or record a peak. Other familiars
+  // still wake on their own schedule; eligible runs retain every half-second pulse.
+  nextIn: g => {
+    const mature = Math.max(0, 30 - g.state.run.time)
+    if (g.canReforge()) return mature
+    const rate = g.rate('mana')
+    if (!rate.gt(0)) return Infinity
+    const layer = R.prestige.must('reforge')
+    const required = layer.amountForGain!(g.state, g.stats, new Decimal(1), g.crystallizationFactor())
+    return Math.max(mature, required.sub(g.state.run.manaTotal).max(0).div(rate).toNumber())
+  },
   // Reforges once the stardust rate of the run has passed its peak.
   act: g => {
     if (!g.canReforge() || g.state.run.time < 30) return

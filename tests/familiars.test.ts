@@ -64,7 +64,7 @@ describe('saved familiar preferences', () => {
     expect(back.state.automation.clockProtectAscend).toBe(false)
     expect(back.state.automation.scribeOnlyKnown).toBe(true)
     expect(back.hasResearched('r.d.incircle')).toBe(true)
-    expect(back.state.studioDraft).toEqual(draft)
+    expect(back.state.studioDraft).toEqual({ ...draft, solveEnabled: true })
     back.state.res.stardust = new Decimal(1e10)
     back.state.res.crown = new Decimal(1e10)
     for (const sky of ['I', 'II', 'crown'] as const) back.lightAll(sky)
