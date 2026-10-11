@@ -69,6 +69,7 @@ defineNodeType({
     if (env.unresolved) return [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }, ...ELEMENTS.map(element => ({ id: element, dir: 'out' as const, element }))]
     const a = env.analysis
     if (!a) return []
+    if (a.kind === 'processing') return []
     if (a.kind === 'amplifier') return [{ id: 'in', dir: 'in' }, ...(node.cfg?.separate === 1
       ? ELEMENTS.map(e => ({ id: e, dir: 'out' as const, element: e }))
       : [{ id: 'out', dir: 'out' as const }])]
@@ -78,6 +79,7 @@ defineNodeType({
   solve(node, input, env): NodeSolveResult {
     const a = env.analysis
     if (!a) return { out: {}, produce: {}, info: {} }
+    if (a.kind === 'processing') return { out: {}, produce: {}, info: {} }
     if (a.kind === 'generator') {
       const r = generatorRates(env)
       if (node.cfg?.combined === 1) return { out: { out: r }, produce: {}, info: { total: unitTotal(r, env) } }

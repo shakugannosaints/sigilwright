@@ -49,3 +49,8 @@
 .is-mobile .processing-panel { display:block; overflow:auto; overscroll-behavior:contain }
 .is-mobile .processing-panel>.panel-title { display:none }
 .is-mobile .processing-body { flex:none; min-height:auto; overflow:visible }
+
+.processing-methods{border-top:1px solid var(--line);padding-top:10px}
+.processing-method>button{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;white-space:normal}
+.processing-method>button>span:first-child{min-width:0}
+.processing-method p{margin:0 0 8px;overflow-wrap:anywhere}

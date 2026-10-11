@@ -55,6 +55,13 @@ study('foundation', [], { first: { mana: 10000, insight: 500 } }, 0, 1)
 study('processing', ['fire'], { first: { mana: '1e40', insight: '1e43', 'ink.raw': 5 } }, 1, 5)
 study('domains', ['processing', 'water'], { first: { mana: '1e65', insight: '1e68', 'ink.raw': 10, 'ink.fire': 5, 'ink.water': 5 } }, 2, 5)
 study('coordination', ['domains', 'mixer'], { first: { mana: '1e100', insight: '1e103', 'ink.raw': 20, 'ink.steam': 5, 'ink.magma': 5 } }, 3, 5)
+study('contour', ['processing', 'water'], { first: { mana:'1e55', insight:'1e58', 'ink.raw':8, 'ink.fire':4, 'ink.water':4 } }, 2, 6)
+study('closed', ['contour', 'coordination'], { first: { mana:'1e110', insight:'1e113', 'ink.raw':20, 'ink.earth':10 } }, 4, 6)
+study('junctions', ['closed'], { first: { mana:'1e145', insight:'1e148', 'ink.raw':30, 'ink.water':15, 'ink.wind':15 } }, 5, 6)
+study('envelope', ['coordination', 'closed'], { first: { mana:'1e130', insight:'1e133', 'ink.raw':25, 'ink.steam':10 } }, 4, 5)
+study('hierarchy', ['envelope', 'junctions'], { first: { mana:'1e180', insight:'1e183', 'ink.raw':40, 'ink.steam':20, 'ink.magma':20 } }, 5, 5)
+study('arrays', ['hierarchy'], { first: { mana:'1e210', insight:'1e213', 'ink.raw':50, 'ink.thunder':25, 'ink.dust':25 } }, 6, 6)
+study('correspondence', ['hierarchy', 'similar'], { first: { mana:'1e245', insight:'1e248', 'ink.raw':60, 'ink.steam':30, 'ink.magma':30 } }, 6, 5)
 for (const [i, id] of BASIC_INKS.entries()) study(id, ['foundation'], { first: { mana: 2e5 * (i + 1), [id]: 5000 } }, 1, i)
 study('extraction', ['foundation'], {
   first: { mana: '1e18', insight: '1e21' }, last: { mana: '3e301', insight: '3e304' }, ink: { base: 5 },

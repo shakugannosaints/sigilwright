@@ -1,0 +1,360 @@
+{
+  "checks": [
+    {
+      "case": "lens-base",
+      "id": "lens-base",
+      "kind": "processing",
+      "E": 2.856888482621354,
+      "Y": 1.5735942047741769,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 67.5123261553795,
+      "rate": 67.5123261553795,
+      "feed": "8.327382795610356e275",
+      "displayE": "×2.86",
+      "displayY": "×1.57"
+    },
+    {
+      "case": "lens-incircle",
+      "id": "lens-incircle",
+      "kind": "processing",
+      "E": 4.249185779555692,
+      "Y": 2.3939360879902143,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 100.41428567801252,
+      "rate": 100.41428567801252,
+      "feed": "8.327382795610356e275",
+      "displayE": "×4.25",
+      "displayY": "×2.39"
+    },
+    {
+      "case": "circum-loose",
+      "id": "circum-loose",
+      "kind": "processing",
+      "E": 6.855303959154771,
+      "Y": 6.5830378243055865,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 162.00055395934126,
+      "rate": 162.00055395934126,
+      "feed": "8.327382795610356e275",
+      "displayE": "×6.86",
+      "displayY": "×6.58"
+    },
+    {
+      "case": "circum-tight",
+      "id": "circum-tight",
+      "kind": "processing",
+      "E": 12.012678738308267,
+      "Y": 6.330024200866794,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 283.87663358715326,
+      "rate": 283.87663358715326,
+      "feed": "8.327382795610356e275",
+      "displayE": "×12",
+      "displayY": "×6.33"
+    },
+    {
+      "case": "partition-core",
+      "id": "partition-core",
+      "kind": "generator",
+      "E": 0,
+      "Y": 1,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 283.87663358715326,
+      "rate": 283.87663358715326,
+      "feed": "8.327382795610356e275",
+      "displayE": "×0",
+      "displayY": "×1"
+    },
+    {
+      "case": "tangent-closed",
+      "id": "tangent-closed",
+      "kind": "processing",
+      "E": 3.1976105106692185,
+      "Y": 2.0027215573392305,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 75.5640708509874,
+      "rate": 75.5640708509874,
+      "feed": "8.327382795610356e275",
+      "displayE": "×3.2",
+      "displayY": "×2"
+    },
+    {
+      "case": "smooth-base",
+      "id": "smooth-base",
+      "kind": "processing",
+      "E": 3.337558552477372,
+      "Y": 6.185524518054668,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 78.87124153714925,
+      "rate": 78.87124153714925,
+      "feed": "8.327382795610356e275",
+      "displayE": "×3.34",
+      "displayY": "×6.19"
+    },
+    {
+      "case": "smooth-round",
+      "id": "smooth-round",
+      "kind": "processing",
+      "E": 14.242704954511485,
+      "Y": 8.276839370614722,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 336.575315443022,
+      "rate": 336.575315443022,
+      "feed": "8.327382795610356e275",
+      "displayE": "×14.2",
+      "displayY": "×8.28"
+    },
+    {
+      "case": "point-equal",
+      "id": "point-equal",
+      "kind": "processing",
+      "E": 2.8208387311146748,
+      "Y": 4.083268291185757,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 66.6604194056606,
+      "rate": 66.6604194056606,
+      "feed": "8.327382795610356e275",
+      "displayE": "×2.82",
+      "displayY": "×4.08"
+    },
+    {
+      "case": "holes-four",
+      "id": "holes-four",
+      "kind": "processing",
+      "E": 3.0542049969838305,
+      "Y": 2.0899889501735722,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 72.1751952013771,
+      "rate": 72.1751952013771,
+      "feed": "8.327382795610356e275",
+      "displayE": "×3.05",
+      "displayY": "×2.09"
+    },
+    {
+      "case": "axis-aligned",
+      "id": "axis-aligned",
+      "kind": "processing",
+      "E": 1.189481553966249,
+      "Y": 2.8479099128162173,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 28.10913590631058,
+      "rate": 28.10913590631058,
+      "feed": "8.327382795610356e275",
+      "displayE": "×1.19",
+      "displayY": "×2.85"
+    },
+    {
+      "case": "scaled-guided",
+      "id": "scaled-guided",
+      "kind": "processing",
+      "E": 2.115498245789704,
+      "Y": 4.5076808382664435,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 49.99222350458718,
+      "rate": 49.99222350458718,
+      "feed": "8.327382795610356e275",
+      "displayE": "×2.12",
+      "displayY": "×4.51"
+    },
+    {
+      "case": "combo-insets",
+      "id": "combo-insets",
+      "kind": "processing",
+      "E": 13.072168325809592,
+      "Y": 6.688379240916664,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 308.91387498622476,
+      "rate": 308.91387498622476,
+      "feed": "8.327382795610356e275",
+      "displayE": "×13.1",
+      "displayY": "×6.69"
+    },
+    {
+      "case": "combo-rooms",
+      "id": "combo-rooms",
+      "kind": "processing",
+      "E": 17.31948445719579,
+      "Y": 7.002707235434637,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 409.28397822667193,
+      "rate": 409.28397822667193,
+      "feed": "8.327382795610356e275",
+      "displayE": "×17.3",
+      "displayY": "×7"
+    },
+    {
+      "case": "combo-palette",
+      "id": "combo-palette",
+      "kind": "processing",
+      "E": 20.83919473883021,
+      "Y": 8.012565946919352,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 494.16281740143467,
+      "rate": 494.16281740143467,
+      "feed": "3.096632874668631e276",
+      "displayE": "×20.8",
+      "displayY": "×8.01"
+    },
+    {
+      "case": "old-double-eight",
+      "id": "old-double-eight",
+      "kind": "processing",
+      "E": 26.13725401582302,
+      "Y": 13.272079742547719,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 617.6603772448058,
+      "rate": 617.6603772448058,
+      "feed": "8.327382795610356e275",
+      "displayE": "×26.1",
+      "displayY": "×13.3"
+    },
+    {
+      "case": "search-105",
+      "id": "search-105",
+      "kind": "processing",
+      "E": 42.154080725636454,
+      "Y": 8.69579846575614,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 996.160705621269,
+      "rate": 996.160705621269,
+      "feed": "8.327382795610356e275",
+      "displayE": "×42.2",
+      "displayY": "×8.7"
+    },
+    {
+      "case": "method evidence highlights supporting native strokes"
+    },
+    {
+      "case": "real research gates",
+      "id": "combo-rooms",
+      "kind": "processing",
+      "E": 2.4020077939318565,
+      "Y": 2.7368346687913263,
+      "stage": 1,
+      "methods": 0,
+      "capacity": 56.76285042211223,
+      "rate": 56.76285042211223,
+      "feed": "8.327382795610356e275"
+    },
+    {
+      "case": "real research gates",
+      "id": "combo-rooms",
+      "kind": "processing",
+      "E": 16.766514981776957,
+      "Y": 6.886411401133991,
+      "stage": 3,
+      "methods": 1,
+      "capacity": 396.2165253647419,
+      "rate": 396.2165253647419,
+      "feed": "8.327382795610356e275"
+    },
+    {
+      "case": "real research gates",
+      "id": "combo-rooms",
+      "kind": "processing",
+      "E": 17.31948445719579,
+      "Y": 7.002707235434637,
+      "stage": 4,
+      "methods": 2,
+      "capacity": 409.28397822667193,
+      "rate": 409.28397822667193,
+      "feed": "8.327382795610356e275"
+    },
+    {
+      "case": "real research gates",
+      "id": "combo-rooms",
+      "kind": "processing",
+      "E": 17.31948445719579,
+      "Y": 7.002707235434637,
+      "stage": 5,
+      "methods": 3,
+      "capacity": 409.28397822667193,
+      "rate": 409.28397822667193,
+      "feed": "8.327382795610356e275"
+    },
+    {
+      "case": "real research gates",
+      "id": "combo-rooms",
+      "kind": "processing",
+      "E": 17.31948445719579,
+      "Y": 7.002707235434637,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 409.28397822667193,
+      "rate": 409.28397822667193,
+      "feed": "8.327382795610356e275"
+    },
+    {
+      "case": "preview is free; real save pays pigment",
+      "bill": {
+        "ink.water": 19
+      },
+      "wallet": 9689.832127939348
+    },
+    {
+      "case": "native SW1 round trip preserves pigment, assignment, speed, yield and real rate",
+      "actual": {
+        "id": "combo-rooms",
+        "kind": "processing",
+        "E": 17.071734257907572,
+        "Y": 6.972521571963486,
+        "stage": 6,
+        "methods": 4,
+        "capacity": 403.4292896866211,
+        "rate": 403.4292896866211,
+        "feed": "8.327382795610356e275"
+      },
+      "restored": {
+        "E": 17.071734257907572,
+        "Y": 6.972521571963486,
+        "rate": 403.4292896866211
+      }
+    },
+    {
+      "case": "actual blueprint apparatus reports E, Y and production"
+    },
+    {
+      "case": "analysis zh-CN 150%",
+      "size": {
+        "width": 298,
+        "content": 298
+      }
+    },
+    {
+      "case": "WIKI zh-CN 150%",
+      "text": "01\n构筑阵律\n\n内切：在工作域内画一个与至少两段独立圆边界内切的圆；留隙不算内切。 速度系数 0.9；利用率系数 1.6。\n\n外接：用圆形外缘包住工作轮廓，承接至少三处真实极点；角间距与工作域参与量决定贡献。 速度系数 1.1；利用率系数 1.3。\n\n分域：开放笔画须贯通工作边界，两侧形成不同的工作间室；面积平衡、形态与共界长度决定贡献。 速度系数 1.25；利用率系数 0.7。\n\n闭切：相切轮廓须围出真实有面积的中央间室，并与实际工作域配合；单个切点不算闭切。 速度系数 0.5；利用率系数 2.6。\n\n环域：一个工作面围绕一个真实孔域；按内外比例、偏心与实际边界颜色结算。 速度系数 0.45；利用率系数 2.2。\n\n平滑闭合：按实际工作外缘与孔缘的最大接缝转角及紧致度结算；细分共线笔画仍保留原有尖角。 速度系数 1.05；利用率系数 1.2。\n\n等角共点：至少三个独立完整轮廓在工作点形成不同支持线；相反射线与重复方向只计一次。 速度系数 1.1；利用率系数 1.1。\n\n多孔围合：同一工作面围住多个真实孔域；大小、间距、角分布与中心位置共同决定贡献，不按孔数直接相乘。 速度系数 0.55；利用率系数 3。\n\n边界承接：同一闭合边界须同时内切外部工作域、外接内部工作轮廓；两项判据都成立才有贡献。 速度系数 1.2；利用率系数 2.4。\n\n共轴列阵：至少三个定向工作轮廓沿共同轴线排列，并证明完整轮廓关于这条轴反射重合；方向、尺寸与间距决定贡献。 速度系数 1.4；利用率系数 1.2。\n\n缩比列阵：至少三个逐级缩小的相似圆域，其中心位于同一连续直线笔画上；辅助线不参与，比例越匀整贡献越高。 速度系数 0.8；利用率系数 2.2。\n\n旋纹：真实孔域周围的定向工作轮廓形成一致倾角与旋向；正向、反向均可，径向排列不算旋纹。 速度系数 1.2；利用率系数 1.8。"
+    },
+    {
+      "case": "analysis en-US 150%",
+      "size": {
+        "width": 298,
+        "content": 298
+      }
+    },
+    {
+      "case": "WIKI en-US 150%",
+      "text": "01\nConstruction methods\n\nIncircle: Place a circle internally tangent to at least two independent circular boundaries in a working domain. A gap does not qualify. Speed coefficient 0.9; yield coefficient 1.6.\n\nCircumscription: Enclose working contours in a circular rim that touches at least three true extrema. Angular spacing and working participation set its contribution. Speed coefficient 1.1; yield coefficient 1.3.\n\nPartition: An open stroke must cross a working boundary and separate two working rooms. Area balance, form and shared-boundary length set its contribution. Speed coefficient 1.25; yield coefficient 0.7.\n\nClosed tangency: Tangent contours must enclose a central room with positive area and participate in working domains. One contact point is insufficient. Speed coefficient 0.5; yield coefficient 2.6.\n\nAnnulus: A working face surrounds one true hole. Inner-to-outer ratio, offset and actual boundary pigment determine its contribution. Speed coefficient 0.45; yield coefficient 2.2.\n\nSmooth closure: Use the maximum seam turn and compactness of actual outer and hole boundaries. Splitting collinear strokes preserves existing sharp corners. Speed coefficient 1.05; yield coefficient 1.2.\n\nEquiangular concurrence: At least three independent closed contours form distinct support lines at a working point. Opposite rays and duplicate directions count once. Speed coefficient 1.1; yield coefficient 1.1.\n\nMultiple-hole enclosure: One working face encloses several true holes. Sizes, spacing, angular distribution and centering matter; hole count is not a multiplier. Speed coefficient 0.55; yield coefficient 3.\n\nBoundary relay: One closed boundary must be an incircle of outer working domains and a circumcircle of inner working contours. Both proofs are required. Speed coefficient 1.2; yield coefficient 2.4.\n\nCoaxial array: Arrange at least three directional working contours on a shared axis and prove full reflection symmetry about it. Orientation, size and spacing set the contribution. Speed coefficient 1.4; yield coefficient 1.2.\n\nScaled array: Place at least three progressively smaller similar circular domains with centers on one continuous straight stroke. Guides are excluded; regular ratios improve the contribution. Speed coefficient 0.8; yield coefficient 2.2.\n\nSpiral motif: Directional working contours around a true hole have coherent tilt and handedness. Both handednesses qualify; radial alignment is not a spiral motif. Speed coefficient 1.2; yield coefficient 1.8."
+    },
+    {
+      "case": "mobile 150% scroll reaches all methods and WIKI"
+    }
+  ],
+  "errors": []
+}

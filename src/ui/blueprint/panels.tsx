@@ -92,6 +92,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
             <option value="all">{t('bp.filter.allKinds')}</option>
             <option value="generator">{t('studio.kind.generator')}</option>
             <option value="amplifier">{t('studio.kind.amplifier')}</option>
+            <option value="processing">{t('studio.kind.processing')}</option>
           </select></label>
           <label>{t('bp.filter.sort')}<select className="field" value={query.sort} onChange={e => setQuery({ sort: e.target.value as LibraryQuery['sort'] })}>
             <option value="saved">{t('bp.filter.saved')}</option>
@@ -118,7 +119,11 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
       <div className="lib-list scroll">
         {rows.map(({ id, design: d, analysis: a, rate }, i) => {
           const n = game.instancesOf(id)
-          const canPlace = game.canAddNode('sigil', id) || summaries.cache.current(game, id)?.kind === 'generator'
+          // Library rendering reads compact worker summaries. Exact kind and
+          // placement checks run on the one drawing the player actually picks.
+          const canPlace = a?.kind==='processing'
+            ?game.hasResearch('r.ink.processing')&&game.canAddNode('ink-dyer')
+            :a?.kind==='generator'||game.canAddNode('sigil')
           return (
             <div key={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {
@@ -150,7 +155,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
                 ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); setRenaming(id) }}>{d.name}</span>}
                 <span className="lib-sub mono">
-                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? '…' : a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
+                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? '…' : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
                 <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>

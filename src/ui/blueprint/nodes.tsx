@@ -85,8 +85,8 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
     <Frame kind={amp ? 'sigil amp' : 'sigil'} guide="node-sigil" selected={selected} inactive={!active} onDoubleClick={() => openStudio(node.design)}>
       <div className="bpn-head">
         <span className="bpn-title serif">{d.name}</span>
-        <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(amp ? 'studio.kind.amplifier' : 'studio.kind.generator')}</span>
-        {(!amp || node.cfg?.solveHeld === 1) && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
+        <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(`studio.kind.${a.kind}`)}</span>
+        {(a.kind==='generator' || node.cfg?.solveHeld === 1) && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
           aria-label={t('bp.generator.switch', { name: d.name })}
           title={t(full ? 'bp.generator.full' : enabled ? 'bp.generator.turnOff' : 'bp.generator.turnOn')}
           onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}

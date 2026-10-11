@@ -306,7 +306,7 @@ export interface SigilAnalysis {
   factors?: { global: number; amp: number; ampK: number; ampBaseT: number; throughput: number }
   /** Editor-only fixed curve benchmark; populated by preview, including its worker. */
   curveQuality?: { contribution: number; share: number; total: number; eligible: boolean }
-  kind: 'generator' | 'amplifier'
+  kind: 'generator' | 'amplifier' | 'processing'
   output: Record<ElementId, number>
   total: number
   m: number

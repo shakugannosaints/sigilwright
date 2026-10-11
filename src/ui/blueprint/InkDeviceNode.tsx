@@ -11,10 +11,12 @@ import { fmt, fmtMul } from '../../core/math/format'
 import { useStudio } from '../studio/studioStore'
 import { ResGlyph } from '../shell/TopBar'
 import '../studio/ink.css'
+import { useLibrarySummaries } from './useLibrarySummaries'
 
 export function InkDeviceNode({ data, selected }: NodeProps) {
   useLocale(); useTicker(3)
   const node = game.state.blueprint.nodes.find(n => n.id === data.nodeId)
+  const summaries = useLibrarySummaries(game, !!node && node.type !== 'ink-source' && game.hasResearch('r.ink.processing'))
   const nf = useUI(s => s.settings.numberFormat), [amount, setAmount] = useState('1')
   const updateInternals = useUpdateNodeInternals()
   const portKey = `${node?.type}:${node?.cfg?.color}`
@@ -46,7 +48,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
         <label className="ink-device-recipe">{t('processing.design')}<select className="field" aria-label={t('processing.design')} value={node.design ?? ''}
           onChange={e => { if (game.setInkProcessingDesign(node.id, e.target.value || undefined)) saveNow() }}>
           <option value="">{t('processing.builtin')}</option>
-          {game.state.designOrder.map(id => <option key={id} value={id} disabled={!game.designReady(id)}>{game.state.designs[id].name}</option>)}
+          {game.state.designOrder.filter(id=>summaries.cache.current(game,id)?.kind==='processing'||id===node.design).map(id => <option key={id} value={id} disabled={!game.designReady(id)||summaries.cache.current(game,id)?.kind!=='processing'}>{game.state.designs[id].name}</option>)}
         </select></label>
         {node.design && game.state.designs[node.design] && <>
           <SigilThumb doc={game.state.designs[node.design].doc} size={78} glow />

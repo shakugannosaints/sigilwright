@@ -5,7 +5,8 @@ import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../c
 import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
 import { AMPLIFIER_INK_GAIN } from '../../core/ink/pigment'
-import { PROCESSING } from '../../core/ink/processing'
+import { PROCESSING, PROCESSING_METHODS } from '../../core/ink/processing'
+import { DOMAIN_LIMITS } from '../../core/geometry/work-domains'
 import { REGION_GAIN, REGION_LIMITS } from '../../core/geometry/regions'
 import { REGION_COLOR } from '../../core/ink/region-color'
 import { calculationText } from '../kit/calculations'
@@ -25,11 +26,13 @@ export function wikiText(key: string): string {
     leyRatio: BAL.ch5.rules.ratio * 100, leyRatioTol: BAL.ch5.rules.ratioTol * 100,
     leySupportCap: BAL.ch5.supportCap, leyCrossCap: BAL.ch5.crossCap,
     regionGain: REGION_GAIN, processingDensity: REGION_COLOR.density,
-    processingSpeedStability: PROCESSING.speed.stability, processingSpeedHarmony: PROCESSING.speed.harmony,
-    processingSpeedCoordination: PROCESSING.speed.coordination, processingSpeedAffinity: PROCESSING.speed.affinity,
-    processingYieldStability: PROCESSING.yield.stability, processingYieldHarmony: PROCESSING.yield.harmony,
-    processingYieldCoordination: PROCESSING.yield.coordination, processingYieldAffinity: PROCESSING.yield.affinity,
-    processingReference: PROCESSING.reference.toFixed(4), regionPaths: REGION_LIMITS.paths,
+    processingReference: PROCESSING.reference, regionPaths: REGION_LIMITS.paths,
+    processingGeometry:PROCESSING.methodGeometry,processingColor:PROCESSING.methodColor,
+    workOutlines:DOMAIN_LIMITS.outlines,workEdges:DOMAIN_LIMITS.edges,workFaces:DOMAIN_LIMITS.faces,
+    ...Object.fromEntries(PROCESSING_METHODS.flatMap(m=>{
+      const key=m.id.replace(/-([a-z])/g,(_match,letter:string)=>letter.toUpperCase())
+      return [[key+'Speed',m.speed],[key+'Yield',m.yield]]
+    })),
     regionEdges: REGION_LIMITS.edges, regionIntersections: REGION_LIMITS.intersections,
     colorAffinityGain: REGION_COLOR.affinity, colorPhaseGain: REGION_COLOR.phase, colorHarmonyGain: REGION_COLOR.harmony })
 }

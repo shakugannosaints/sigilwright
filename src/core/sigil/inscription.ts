@@ -145,7 +145,7 @@ export interface InscriptionInput {
   /** Glyph indices (into `glyphs`) of each divider-separated word. */
   words: number[][]
   symmetry: { n: number; mirror: boolean }
-  kind: 'generator' | 'amplifier'
+  kind: 'generator' | 'amplifier' | 'processing'
 }
 
 export interface InsHouseResult {

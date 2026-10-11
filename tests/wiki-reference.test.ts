@@ -50,7 +50,7 @@ it('retains every existing calculation and reads the same live text as tooltips'
   for (const lang of ['zh-CN', 'en-US'] as const) {
     setLocale(lang)
     for (const b of calculationBlocks) expect(wikiBlockText(b)).toBe(calculationText(b.id))
-    for (const e of WIKI_ENTRIES) expect(wikiEntryText(e)).not.toMatch(/\{\w+\}/)
+    for (const e of WIKI_ENTRIES) expect(wikiEntryText(e)).not.toMatch(/\{[\w-]+\}/)
   }
 })
 it('searches unread articles by prose, formulas and command aliases in both languages', () => {

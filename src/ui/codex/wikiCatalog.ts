@@ -918,6 +918,20 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "title": "wiki.ink-processing.title",
     "intro": "wiki.ink-processing.intro",
     "sections": [
+      {"id":"methods","title":"wiki.ink-processing.methods.title","blocks":[
+        {"kind":"text","key":"wiki.processing.method.incircle"},
+        {"kind":"text","key":"wiki.processing.method.circum"},
+        {"kind":"text","key":"wiki.processing.method.partition"},
+        {"kind":"text","key":"wiki.processing.method.closed-tangent"},
+        {"kind":"text","key":"wiki.processing.method.annulus"},
+        {"kind":"text","key":"wiki.processing.method.smooth"},
+        {"kind":"text","key":"wiki.processing.method.equiangular"},
+        {"kind":"text","key":"wiki.processing.method.multi-hole"},
+        {"kind":"text","key":"wiki.processing.method.relay"},
+        {"kind":"text","key":"wiki.processing.method.coaxial"},
+        {"kind":"text","key":"wiki.processing.method.scaled"},
+        {"kind":"text","key":"wiki.processing.method.spiral"}
+      ]},
       { "id": "progression", "title": "wiki.ink-processing.progression.title", "blocks": [
         { "kind": "text", "key": "wiki.ink-processing.progression.0" },
         { "kind": "text", "key": "wiki.ink-processing.progression.1" }

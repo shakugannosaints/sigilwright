@@ -1,0 +1,177 @@
+{
+  "sourceCommit": "79a0b91",
+  "generatedAt": "2026-10-11T09:13:29.257Z",
+  "typecheck": "passed",
+  "focused": {
+    "files": 19,
+    "passed": 165,
+    "failed": 0,
+    "coverage": [
+      "native geometry and all 51 historical examples",
+      "maximum real ink power tradeoff",
+      "real research and pigment bills",
+      "ink economy, splitting, online/offline finite orders",
+      "save and preview cache migrations",
+      "bilingual terminology and WIKI"
+    ]
+  },
+  "browser": {
+    "checks": 31,
+    "errors": [],
+    "code": "tools/audits/verify-processing-game.mjs",
+    "researchCards": 14,
+    "researchInkTotals": {
+      "ink.raw": 1744,
+      "ink.fire": 152,
+      "ink.earth": 194,
+      "ink.water": 258,
+      "ink.wind": 315,
+      "ink.steam": 85,
+      "ink.magma": 75,
+      "ink.thunder": 65,
+      "ink.dust": 65
+    }
+  },
+  "fullSuite": {
+    "intermediateCurrent": {
+      "passed": 3575,
+      "failed": 29,
+      "skipped": 6
+    },
+    "headBaseline": {
+      "passed": 3562,
+      "failed": 28,
+      "skipped": 6
+    },
+    "inheritedFailures": [
+      {
+        "file": "D:/games/sigilwright/tests/background-saves.test.ts",
+        "name": "incremental save records round trips designs, histories, drafts, albums, Decimal resources and raw operation steps"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/chapter3.test.ts",
+        "name": "chapter III game nesting depth follows sub.depth"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/dense-editor.test.ts",
+        "name": "dense editor diagnostics merges repeated ink before scoring and shares each junction once in its highlight overlay"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/economy-v3-preservation.test.ts",
+        "name": "economy v3 preserves actual paid v2 production preserves chapter 2 paid economy and drawings"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/economy-v6.test.ts",
+        "name": "staged economic coupling keeps the public first-layer aether construction within the entry growth budget at fixed paid investment"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/economy-v6.test.ts",
+        "name": "v5 earned-right preservation keeps legacy coupling and earned wallets at just-sub and migrates idempotently"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/economy-v6.test.ts",
+        "name": "v5 earned-right preservation keeps legacy coupling and earned wallets at ward5 and migrates idempotently"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/economy-v6.test.ts",
+        "name": "v5 earned-right preservation keeps legacy coupling and earned wallets at work6 and migrates idempotently"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/familiars.test.ts",
+        "name": "saved familiar preferences reforge retains familiar preferences, research history and drafts through a save and relighting"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/familiars.test.ts",
+        "name": "saved familiar preferences ascend retains familiar preferences, research history and drafts through a save and relighting"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/familiars.test.ts",
+        "name": "saved familiar preferences unify retains familiar preferences, research history and drafts through a save and relighting"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/library-summaries.test.ts",
+        "name": "independent blueprint library summaries clones Decimal nesting previews safely and refreshes economic depth independently of P"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/manual-economy-audit.test.ts",
+        "name": "independent hand-designed economy audit checks seven distinct hand-built methods, including actual triple intersections"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/manual-economy-audit.test.ts",
+        "name": "independent hand-designed economy audit ranks and predicts chains with the actually installed ley and lens 0"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/manual-economy-audit.test.ts",
+        "name": "independent hand-designed economy audit ranks and predicts chains with the actually installed ley and lens 1"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/mixed-rose-player.test.ts",
+        "name": "accounts for rose removal at junction upgrade 0 in draft, save and Worker"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/mixed-rose-player.test.ts",
+        "name": "accounts for rose removal at junction upgrade 5 in draft, save and Worker"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/production-delta.test.ts",
+        "name": "reports recursive overload losses after adding references, and agrees after saving"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/production-delta.test.ts",
+        "name": "shows nonzero quality and real production loss on both sides of a recursive load change"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/r6_3.test.ts",
+        "name": "guide stages positions a step inside its stage"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/round2.test.ts",
+        "name": "guide teaches editing and improving while the altar gathers insight"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/scribe.test.ts",
+        "name": "research history save compatibility merges current research into saved history, preserving unknown IDs and removing invalid entries"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/simulator-growth-search.test.ts",
+        "name": "goal-directed growth search keeps delivery and purchases on the same decision clock at different tick sizes"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/stars-ui.test.ts",
+        "name": "persistent star bulk action explains the inner crown tier gate with enough currency, then enables purchases at tier III"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/studio-inspection.test.ts",
+        "name": "core correspondence and scoped search searches only revealed research and rules and never performs a purchase"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/workshop-improvements.test.ts",
+        "name": "routing and catalogue progress shares chapter and research gates between riddles and discoveries"
+      }
+    ],
+    "resolvedNewFailures": [
+      {
+        "file": "D:/games/sigilwright/tests/glossary.test.tsx",
+        "name": "player glossary defines terms directly, using positive prose with complete content"
+      },
+      {
+        "file": "D:/games/sigilwright/tests/i18n.test.ts",
+        "name": "i18n states capabilities positively outside flavour text"
+      }
+    ],
+    "resolvedOldCacheTest": "rejects old geometric and production caches while accepting current saved results",
+    "baselineArtifact": [
+      {
+        "file": "D:/games/sigilwright/tests/i18n.test.ts",
+        "name": "i18n covers every key used by content and UI"
+      }
+    ],
+    "finalFullSuiteRerun": false
+  },
+  "limits": [
+    "The demo supplies funds and initializes an entered ink world; it is not a full graduation/idle replay.",
+    "Reference search is bounded, not a global optimum.",
+    "Material stock makes reported speeds non-steady-state.",
+    "General curves, processing sub-sigils and full-phase pacing are not validated."
+  ]
+}

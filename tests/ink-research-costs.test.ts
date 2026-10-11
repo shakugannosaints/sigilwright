@@ -22,7 +22,7 @@ function cost(g: Game, id: string, level: number) {
   return g.researchCost(id)
 }
 describe('fixed ink research bills', () => {
-  it('keeps the complete research budget at 2512 ink, with integer independent ink prices', () => {
+  it('keeps the complete research budget at 2953 ink, with integer independent ink prices', () => {
     const g = available(), totals: Record<string, number> = {}
     for (const study of R.research.all().filter(r => r.branch === 'ink')) {
       let ink = 0
@@ -38,7 +38,8 @@ describe('fixed ink research bills', () => {
     expect(totals).toMatchObject({ 'r.ink.extraction': 1099, 'r.ink.efficiency': 377, 'r.ink.power': 444,
       'r.ink.production': 377, 'r.ink.mixer': 40, 'r.ink.similar': 40, 'r.ink.opposite': 80, 'r.ink.processing': 5 })
     expect(totals['r.ink.domains']).toBe(20); expect(totals['r.ink.coordination']).toBe(30)
-    expect(Object.values(totals).reduce((n, x) => n + x, 0)).toBe(2512)
+    expect(totals).toMatchObject({'r.ink.contour':16,'r.ink.closed':30,'r.ink.junctions':60,'r.ink.envelope':35,'r.ink.hierarchy':80,'r.ink.arrays':100,'r.ink.correspondence':120})
+    expect(Object.values(totals).reduce((n, x) => n + x, 0)).toBe(2953)
     expect(cost(g, 'r.ink.extraction', 15)['ink.raw'].eq(256)).toBe(true)
     expect(cost(g, 'r.ink.power', 15)['ink.wind'].eq(103)).toBe(true)
     expect(validateRegistry()).toEqual([])

@@ -88,7 +88,8 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
       const d = game.state.designs[id]
       const a = summaries.current(game, id)
       if (state.from && a?.kind !== 'amplifier') continue
-      out.push({ key: `d:${id}`, label: d.name, design: id, type: 'sigil', enabled: a?.kind === 'generator' || canAddSigil })
+      const type=a?.kind==='processing'?'ink-dyer':'sigil'
+      out.push({ key: `d:${id}`, label: d.name, design: id, type, enabled:type==='sigil'?(a?.kind === 'generator' || canAddSigil):game.hasResearch('r.ink.processing')&&game.canAddNode(type) })
     }
     for (const nt of R.nodes.all()) {
       if (nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
@@ -106,7 +107,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     if (!i.enabled) return
     record()
     const p = placementPosition(state.flow.x, state.flow.y - 40)
-    const id = game.addNode(i.type, p.x, p.y, i.design)
+    const id = game.addNode(i.design?game.designNodeType(i.design):i.type, p.x, p.y, i.design)
     if (id && state.from) {
       const node = game.state.blueprint.nodes.find(n => n.id === id)!
       const port = R.nodes.must(i.type).ports(node, game.nodeEnv(node)).find(p => p.dir === 'in')
@@ -273,7 +274,7 @@ function Canvas() {
       if (!hit(cx, cy)) { x = cx; y = cy; break }
     }
     const aligned = placementPosition(x, y)
-    if (game.addNode('sigil', aligned.x, aligned.y, designId)) sfx('place', { tone: 3 })
+    if (game.addNode(game.designNodeType(designId), aligned.x, aligned.y, designId)) sfx('place', { tone: 3 })
   }
 
   const [copyCount, setCopyCount] = useState(2)

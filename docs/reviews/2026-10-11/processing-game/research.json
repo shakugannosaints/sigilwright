@@ -1,0 +1,781 @@
+{
+  "purchases": [
+    {
+      "id": "r.ink.foundation",
+      "bill": {
+        "mana": "10000",
+        "insight": "500"
+      }
+    },
+    {
+      "id": "r.ink.fire",
+      "bill": {
+        "mana": "200000",
+        "fire": "5000"
+      }
+    },
+    {
+      "id": "r.ink.earth",
+      "bill": {
+        "mana": "400000",
+        "earth": "5000"
+      }
+    },
+    {
+      "id": "r.ink.water",
+      "bill": {
+        "mana": "600000",
+        "water": "5000"
+      }
+    },
+    {
+      "id": "r.ink.wind",
+      "bill": {
+        "mana": "800000",
+        "wind": "5000"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "1e18",
+        "insight": "1e21",
+        "ink.raw": "5"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "7.915434333081309e36",
+        "insight": "7.915434333081309e39",
+        "ink.raw": "7"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "6.265410068132233e55",
+        "insight": "6.265410068132233e58",
+        "ink.raw": "9"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "4.959344196412637e74",
+        "insight": "4.959344196412637e77",
+        "ink.raw": "11"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "3.9255363321852763e93",
+        "insight": "3.9255363321852763e96",
+        "ink.raw": "15"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "3.1072325059537915e112",
+        "insight": "3.1072325059537915e115",
+        "ink.raw": "19"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "2.4595094858491704e131",
+        "insight": "2.4595094858491704e134",
+        "ink.raw": "25"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "1.946808582683e150",
+        "insight": "1.946808582683e153",
+        "ink.raw": "32"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "1.540983549530663e169",
+        "insight": "1.540983549530663e172",
+        "ink.raw": "41",
+        "seal": "1e24"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "1.219755409466871e188",
+        "insight": "1.219755409466871e191",
+        "ink.raw": "54",
+        "seal": "3.8483348970335034e40"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "9.654893846055879e206",
+        "insight": "9.654893846055879e209",
+        "ink.raw": "69",
+        "seal": "1.4809681479725867e57"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "7.642267823132239e225",
+        "insight": "7.642267823132239e228",
+        "ink.raw": "90",
+        "seal": "5.699261405237983e73"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "6.0491869109824465e244",
+        "insight": "6.0491869109824465e247",
+        "ink.raw": "117",
+        "seal": "2.1932666553093534e90"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "4.78819417624173e263",
+        "insight": "4.78819417624173e266",
+        "ink.raw": "152",
+        "seal": "8.440424608126937e106"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "3.790063657608191e282",
+        "insight": "3.790063657608191e285",
+        "ink.raw": "197",
+        "seal": "3.2481580565235224e123"
+      }
+    },
+    {
+      "id": "r.ink.extraction",
+      "bill": {
+        "mana": "2.9999999999998046e301",
+        "insight": "2.9999999999998046e304",
+        "ink.raw": "256",
+        "seal": "1.2499999999999996e140"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "1e24",
+        "earth": "1e18",
+        "stardust": "10000000000",
+        "ink.raw": "5"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "1.6795496290244247e49",
+        "earth": "2.125494567058567e41",
+        "stardust": "4.554681410036601e45",
+        "ink.raw": "7"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "2.8208869563560826e74",
+        "earth": "4.517727154595486e64",
+        "stardust": "2.0745122746932996e81",
+        "ink.raw": "9"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "4.737819641067619e99",
+        "earth": "9.602404522545507e87",
+        "stardust": "9.448742492438315e116",
+        "ink.raw": "11"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "7.9574032205398835e124",
+        "earth": "2.040985864336942e111",
+        "stardust": "4.303601177853169e152",
+        "ink.raw": "15"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "1.3364853627055744e150",
+        "earth": "4.338104366091575e134",
+        "stardust": "1.9601532280979448e188",
+        "ink.raw": "19"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "2.244693495128611e175",
+        "earth": "9.220617261460239e157",
+        "stardust": "8.927873468840941e223",
+        "ink.raw": "25"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "3.7700741270168594e200",
+        "earth": "1.9598371894160505e181",
+        "stardust": "4.066361931968616e259",
+        "ink.raw": "32"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "6.332026601425851e225",
+        "earth": "4.165623298423215e204",
+        "stardust": "1.8520983098019184e295",
+        "ink.raw": "41"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "1.0634952929397752e251",
+        "earth": "8.854009689211276e227",
+        "stardust": "8.435717741212246e330",
+        "ink.raw": "54"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "1.7861931247262506e276",
+        "earth": "1.881914949110279e251",
+        "stardust": "3.8422006776222903e366",
+        "ink.raw": "69"
+      }
+    },
+    {
+      "id": "r.ink.efficiency",
+      "bill": {
+        "mana": "2.9999999999998046e301",
+        "earth": "4.000000000000001e274",
+        "stardust": "1.7499999999992841e402",
+        "ink.raw": "90"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "1e24",
+        "fire": "1e18",
+        "earth": "1e17",
+        "water": "1e17",
+        "wind": "1e16",
+        "ink.fire": "2"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "3.6740191613625215e42",
+        "fire": "1.7053286313859852e35",
+        "earth": "1.4909760458231087e34",
+        "water": "1.4909760458231087e34",
+        "wind": "1.7053286313859852e33",
+        "ink.earth": "3"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "1.3498416798059185e61",
+        "fire": "2.9081457410247973e52",
+        "earth": "2.2230095692182763e51",
+        "water": "2.2230095692182763e51",
+        "wind": "2.9081457410247973e50",
+        "ink.water": "4"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "4.9593441964127996e79",
+        "fire": "4.9593441964127996e69",
+        "earth": "3.3144540173399437e68",
+        "water": "3.3144540173399437e68",
+        "wind": "4.9593441964127996e67",
+        "ink.wind": "5"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "1.822072560541264e98",
+        "fire": "8.457311651040667e86",
+        "earth": "4.941771544836026e85",
+        "water": "4.941771544836026e85",
+        "wind": "8.457311651040667e84",
+        "ink.fire": "6"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "6.694329500821477e116",
+        "fire": "1.4422495703073928e104",
+        "earth": "7.368062997280774e102",
+        "water": "7.368062997280774e102",
+        "wind": "1.4422495703073928e102",
+        "ink.earth": "8"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "2.4595094858493316e135",
+        "fire": "2.4595094858493316e121",
+        "earth": "1.0985605433060892e120",
+        "water": "1.0985605433060892e120",
+        "wind": "2.4595094858493316e119",
+        "ink.water": "10"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "9.036284978563327e153",
+        "fire": "4.194271945384151e138",
+        "earth": "1.637927454955745e137",
+        "water": "1.637927454955745e137",
+        "wind": "4.194271945384151e136",
+        "ink.wind": "13"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "3.3199484158773984e172",
+        "fire": "7.1526120362828225e155",
+        "earth": "2.4421106001351047e154",
+        "water": "2.4421106001351047e154",
+        "wind": "7.1526120362828225e153",
+        "ink.fire": "17"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "1.219755409466871e191",
+        "fire": "1.219755409466951e173",
+        "earth": "3.641128406052018e171",
+        "water": "3.641128406052018e171",
+        "wind": "1.219755409466951e171",
+        "ink.earth": "22"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "4.481404746556873e209",
+        "fire": "2.0800838230518592e190",
+        "earth": "5.428835233189814e188",
+        "water": "5.428835233189814e188",
+        "wind": "2.0800838230518592e188",
+        "ink.water": "28"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "1.6464766908670905e228",
+        "fire": "3.5472264991330387e207",
+        "earth": "8.094263289406259e205",
+        "water": "8.094263289406259e205",
+        "wind": "3.5472264991330387e205",
+        "ink.wind": "36"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "6.049186910982843e246",
+        "fire": "6.049186910982843e224",
+        "earth": "1.2068352673089697e223",
+        "water": "1.2068352673089697e223",
+        "wind": "6.049186910982843e222",
+        "ink.fire": "47"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "2.2224828621614323e265",
+        "fire": "1.0315851635904725e242",
+        "earth": "1.799362474812261e240",
+        "water": "1.799362474812261e240",
+        "wind": "1.0315851635904725e240",
+        "ink.earth": "61"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "8.165444621380923e283",
+        "fire": "1.7591917151836551e259",
+        "earth": "2.6828063476978046e257",
+        "water": "2.6828063476978046e257",
+        "wind": "1.7591917151836551e257",
+        "ink.water": "79"
+      }
+    },
+    {
+      "id": "r.ink.power",
+      "bill": {
+        "mana": "2.9999999999998046e302",
+        "fire": "2.9999999999998046e276",
+        "earth": "4.000000000000001e274",
+        "water": "4.000000000000001e274",
+        "wind": "2.9999999999998046e274",
+        "ink.wind": "103"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "1e30",
+        "insight": "1e33",
+        "stardust": "100000000000000",
+        "ink.fire": "5"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "4.783417586279592e54",
+        "insight": "4.783417586279592e57",
+        "stardust": "1.599235971890388e49",
+        "ink.earth": "7"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "2.2881083804728877e79",
+        "insight": "2.2881083804728877e82",
+        "stardust": "2.557555693788194e84",
+        "ink.water": "9"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "1.0944977866467904e104",
+        "insight": "1.0944977866467904e107",
+        "stardust": "4.090135065619157e119",
+        "ink.wind": "11"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "5.23543996079026e128",
+        "insight": "5.23543996079026e131",
+        "stardust": "6.541091126828409e154",
+        "ink.fire": "15"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "2.5043295580354656e153",
+        "insight": "2.5043295580354656e156",
+        "stardust": "1.046074822543668e190",
+        "ink.earth": "19"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "1.1979254049747232e178",
+        "insight": "1.1979254049747232e181",
+        "stardust": "1.672920485500743e225",
+        "ink.water": "25"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "5.730177449207099e202",
+        "insight": "5.730177449207099e205",
+        "stardust": "2.6753946185252078e260",
+        "ink.wind": "32"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "2.740983158303952e227",
+        "insight": "2.740983158303952e230",
+        "stardust": "4.278587312947335e295",
+        "ink.fire": "41"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "1.3111267043127088e252",
+        "insight": "1.3111267043127088e255",
+        "stardust": "6.84247073973899e330",
+        "ink.earth": "54"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "6.271666535250111e276",
+        "insight": "6.271666535250111e279",
+        "stardust": "1.09427253435991e366",
+        "ink.water": "69"
+      }
+    },
+    {
+      "id": "r.ink.production",
+      "bill": {
+        "mana": "2.9999999999998046e301",
+        "insight": "2.9999999999998046e304",
+        "stardust": "1.7499999999997422e401",
+        "ink.wind": "90"
+      }
+    },
+    {
+      "id": "r.ink.mixer",
+      "bill": {
+        "mana": "1e80",
+        "steam": "1e65",
+        "magma": "1e65",
+        "thunder": "1e64",
+        "dust": "1e64",
+        "ink.fire": "10",
+        "ink.earth": "10",
+        "ink.water": "10",
+        "ink.wind": "10"
+      }
+    },
+    {
+      "id": "r.ink.similar",
+      "bill": {
+        "mana": "1.5000000000000004e230",
+        "aether": "2.0000000000000004e75",
+        "stardust": "1.2500000000000813e260",
+        "ink.steam": "20",
+        "ink.magma": "20"
+      }
+    },
+    {
+      "id": "r.ink.opposite",
+      "bill": {
+        "mana": "2.9999999999998046e300",
+        "aether": "6.000000000000003e104",
+        "crown": "1.3200000000000127e195",
+        "ink.thunder": "40",
+        "ink.dust": "40"
+      }
+    },
+    {
+      "id": "r.ink.processing",
+      "bill": {
+        "mana": "1e40",
+        "insight": "1e43",
+        "ink.raw": "5"
+      }
+    },
+    {
+      "id": "r.ink.domains",
+      "bill": {
+        "mana": "1e65",
+        "insight": "1e68",
+        "ink.raw": "10",
+        "ink.fire": "5",
+        "ink.water": "5"
+      }
+    },
+    {
+      "id": "r.ink.coordination",
+      "bill": {
+        "mana": "1e100",
+        "insight": "1e103",
+        "ink.raw": "20",
+        "ink.steam": "5",
+        "ink.magma": "5"
+      }
+    },
+    {
+      "id": "r.ink.contour",
+      "bill": {
+        "mana": "1e55",
+        "insight": "1e58",
+        "ink.raw": "8",
+        "ink.fire": "4",
+        "ink.water": "4"
+      }
+    },
+    {
+      "id": "r.ink.closed",
+      "bill": {
+        "mana": "1e110",
+        "insight": "1e113",
+        "ink.raw": "20",
+        "ink.earth": "10"
+      }
+    },
+    {
+      "id": "r.ink.junctions",
+      "bill": {
+        "mana": "1e145",
+        "insight": "1e148",
+        "ink.raw": "30",
+        "ink.water": "15",
+        "ink.wind": "15"
+      }
+    },
+    {
+      "id": "r.ink.envelope",
+      "bill": {
+        "mana": "1e130",
+        "insight": "1e133",
+        "ink.raw": "25",
+        "ink.steam": "10"
+      }
+    },
+    {
+      "id": "r.ink.hierarchy",
+      "bill": {
+        "mana": "1e180",
+        "insight": "1e183",
+        "ink.raw": "40",
+        "ink.steam": "20",
+        "ink.magma": "20"
+      }
+    },
+    {
+      "id": "r.ink.arrays",
+      "bill": {
+        "mana": "1e210",
+        "insight": "1e213",
+        "ink.raw": "50",
+        "ink.thunder": "25",
+        "ink.dust": "25"
+      }
+    },
+    {
+      "id": "r.ink.correspondence",
+      "bill": {
+        "mana": "1e245",
+        "insight": "1e248",
+        "ink.raw": "60",
+        "ink.steam": "30",
+        "ink.magma": "30"
+      }
+    }
+  ],
+  "totals": {
+    "ink.raw": 1744,
+    "ink.fire": 152,
+    "ink.earth": 194,
+    "ink.water": 258,
+    "ink.wind": 315,
+    "ink.steam": 85,
+    "ink.magma": 75,
+    "ink.thunder": 65,
+    "ink.dust": 65
+  },
+  "rows": [
+    {
+      "locale": "zh-CN",
+      "id": "contour",
+      "text": "接界几何\n已研究"
+    },
+    {
+      "locale": "zh-CN",
+      "id": "closed",
+      "text": "闭合炼域\n已研究"
+    },
+    {
+      "locale": "zh-CN",
+      "id": "junctions",
+      "text": "共点与孔域\n已研究"
+    },
+    {
+      "locale": "zh-CN",
+      "id": "envelope",
+      "text": "包络定域\n已研究"
+    },
+    {
+      "locale": "zh-CN",
+      "id": "hierarchy",
+      "text": "复合炼域\n已研究"
+    },
+    {
+      "locale": "zh-CN",
+      "id": "arrays",
+      "text": "定向列阵\n已研究"
+    },
+    {
+      "locale": "zh-CN",
+      "id": "correspondence",
+      "text": "边界色相对应\n已研究"
+    },
+    {
+      "locale": "en-US",
+      "id": "contour",
+      "text": "Boundary Geometry\nResearched"
+    },
+    {
+      "locale": "en-US",
+      "id": "closed",
+      "text": "Closed Working Domains\nResearched"
+    },
+    {
+      "locale": "en-US",
+      "id": "junctions",
+      "text": "Concurrence and Holes\nResearched"
+    },
+    {
+      "locale": "en-US",
+      "id": "envelope",
+      "text": "Envelope Domains\nResearched"
+    },
+    {
+      "locale": "en-US",
+      "id": "hierarchy",
+      "text": "Composite Domains\nResearched"
+    },
+    {
+      "locale": "en-US",
+      "id": "arrays",
+      "text": "Directional Arrays\nResearched"
+    },
+    {
+      "locale": "en-US",
+      "id": "correspondence",
+      "text": "Boundary Color Correspondence\nResearched"
+    }
+  ],
+  "errors": []
+}

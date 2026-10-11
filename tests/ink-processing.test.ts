@@ -1,138 +1,160 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import Decimal from 'break_eternity.js'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R, defineNodeType } from '../src/core/registry'
 import { zeroFlow, compact } from '../src/core/graph/types'
-import { analyzeProcessing } from '../src/core/ink/processing'
+import { analyzeProcessing, PROCESSING_METHODS } from '../src/core/ink/processing'
 import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
+import type { InkId } from '../src/core/ink/types'
 import { addShape } from '../src/core/sigil/ops'
 import { paintInterval } from '../src/core/ink/pigment'
-import { regionGeometry, REGION_LIMITS } from '../src/core/geometry/regions'
+import { regionGeometry } from '../src/core/geometry/regions'
+import { DOMAIN_LIMITS } from '../src/core/geometry/work-domains'
 import { regionColorBonus } from '../src/core/ink/region-color'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { settleEconomy } from '../src/core/sigil/economy'
 import { queueInk } from '../src/core/ink/production'
 import { serialize, deserialize } from '../src/core/save/save'
-import { coat, processingExamples, route } from './fixtures/processingExamples'
-import { processingShowcase } from './fixtures/processingShowcase'
-import { processingRoutes } from './fixtures/processingRoutes'
+import { processingExamples } from './fixtures/processingExamples'
+import { transformCurved } from '../tools/design/processing-curved'
+interface Reference {id:string;doc:SigilDoc;recipe:InkId;E:number;Y:number;kind:string}
+const references=JSON.parse(readFileSync(new URL('../docs/reviews/2026-10-11/processing-methods/results.json',import.meta.url),'utf8')).rows as Reference[]
+const drawing=(id:string)=>references.find(r=>r.id===id)!.doc
+const ctx=defaultContext({capacity:355,precision:0,symCap:20,junctionCap:20,ink:{coverage:.1,power:1,similar:true,opposite:true,geometry:true,processingStage:6,processingMethods:4}})
+const inspect=(doc:SigilDoc)=>regionGeometry(analyze(doc,ctx,{namedFilter:()=>false}).features)
+const close=(a:Decimal,b:Decimal)=>expect(a.sub(b).abs().div(b.abs().max(1)).toNumber()).toBeLessThan(1e-8)
+defineNodeType({id:'test-processing-feed',nameKey:'node.sigil',descKey:'node.sigil.desc',icon:'sigil',usesSlot:false,unlock:null,
+ ports:()=>[{id:'out',dir:'out'}],solve:(node,_input,env)=>({out:{out:{...zeroFlow(),[node.cfg?.steam?'steam':'fire']:compact(Decimal.pow(10,node.cfg?.exponent??273).div(env.unit))}},produce:{},info:{}})})
+function setup(){
+ const g=new Game();g.state.flags['ink.0']=1;g.state.ward=6
+ g.state.inkWorld={version:1,enteredAt:0,sourceId:'d0',sourceDoc:emptyDoc(),usage:{capacity:355,precision:.00001,symCap:20,junctionCap:20,ward:6,subDepth:10}}
+ g.state.research=R.research.all().filter(r=>!r.disabled).map(r=>r.id)
+ g.state.familiars=Object.fromEntries(R.familiars.all().map(f=>[f.id,false]))
+ for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?10000:'1e500')
+ for(const r of R.rules.all())g.state.rules[r.id]='mastered'
+ g.invalidate();return g
+}
+function device(g:Game,mixer=false){
+ const id=g.addNode(mixer?'ink-mixer':'ink-dyer',0,0)!,feed=g.addNode('test-processing-feed',0,0)!
+ g.setNodeCfg(id,{color:mixer?4:0,auto:1});g.setNodeCfg(feed,{steam:mixer?1:0})
+ expect(g.connect(feed,'out',id,'in')).toBeTruthy();return id
+}
 
-defineNodeType({ id: 'test-processing-feed', nameKey: 'node.sigil', descKey: 'node.sigil.desc', icon: 'sigil', usesSlot: false, unlock: null,
-  ports: () => [{ id: 'out', dir: 'out' }], solve: (node, _input, env) => ({
-    out: { out: { ...zeroFlow(), [node.cfg?.steam ? 'steam' : 'fire']: compact(Decimal.pow(10, node.cfg?.exponent ?? 273).div(env.unit)) } }, produce: {}, info: {},
-  }) })
-function setup() {
-  const g = new Game()
-  g.state.flags['ink.0'] = 1
-  g.state.inkWorld = { version: 1, enteredAt: 0, sourceId: 'd0', sourceDoc: emptyDoc(),
-    usage: { capacity: 100, precision: .00001, symCap: 20, junctionCap: 20, ward: 6, subDepth: 10 } }
-  g.state.research = R.research.all().filter(r => !r.disabled && (r.branch !== 'ink' || ['r.ink.foundation', 'r.ink.fire', 'r.ink.water', 'r.ink.mixer', 'r.ink.processing'].includes(r.id))).map(r => r.id)
-  g.state.familiars = Object.fromEntries(R.familiars.all().map(f => [f.id, false]))
-  for (const id of ['ink.raw', 'ink.fire', 'ink.water', 'ink.steam']) g.state.res[id] = new Decimal(10000)
-  for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
-  g.invalidate()
-  return g
-}
-function device(g: Game, mixer = false) {
-  const id = g.addNode(mixer ? 'ink-mixer' : 'ink-dyer', 0, 0)!, feed = g.addNode('test-processing-feed', 0, 0)!
-  g.setNodeCfg(id, { color: mixer ? 4 : 0, auto: 1 }); g.setNodeCfg(feed, { steam: mixer ? 1 : 0 })
-  expect(g.connect(feed, 'out', id, 'in')).toBeTruthy()
-  return id
-}
-const close = (a: Decimal, b: Decimal) => expect(a.sub(b).abs().div(b.abs().max(1)).toNumber()).toBeLessThan(1e-8)
-const ctx = defaultContext({ capacity: 128, precision: .00001, symCap: 20, junctionCap: 20,
-  ink: { coverage: .1, power: 1, similar: true, opposite: true, geometry: true } })
-const inspect = (doc: SigilDoc) => regionGeometry(analyze(doc, ctx, { namedFilter: () => false }).features)
-describe('common region geometry, pigment and actual processing', () => {
-  it('opens distinct processing operations through research and preserves amplifier rewards', () => {
-    const g=setup(), doc=processingRoutes()['route-flower-center'].doc
-    const first=analyzeProcessing(doc,'fire',g.ctx())
-    expect(first.stage).toBe(1); expect(first.roles.harmony).toBe(0); expect(first.roles.coordination).toBe(0)
-    g.state.research.push('r.ink.domains'); g.invalidate()
-    const second=analyzeProcessing(doc,'fire',g.ctx())
-    expect(second.roles.harmony).toBeGreaterThan(0); expect(second.roles.coordination).toBe(0)
-    g.state.research.push('r.ink.coordination'); g.invalidate()
-    const third=analyzeProcessing(doc,'fire',g.ctx())
-    expect(third.yield).toBeGreaterThan(second.yield); expect(third.roles.coordination).toBeGreaterThan(0)
-    const amp=processingExamples().parallel
-    expect(analyze(amp,{...ctx,ink:{...ctx.ink!,processingStage:1}}).m).toBe(analyze(amp,{...ctx,ink:{...ctx.ink!,processingStage:3}}).m)
-    const restored=new Game(deserialize(serialize(g.state)))
-    expect(analyzeProcessing(doc,'fire',restored.ctx()).yield).toBeCloseTo(third.yield,10)
-  })
-  it('rewards proportions and cooperating bounded faces instead of repeated overlapping area', () => {
-    const docs=processingRoutes(), full=(key:string)=>analyzeProcessing(docs[key].doc,docs[key].recipe,ctx)
-    expect(full('route-ring-balanced').yield).toBeGreaterThan(full('route-ring-thin').yield)
-    expect(full('route-flower-center').yield).toBeGreaterThan(full('show-collapse').yield)
-    expect(full('route-star').yield).toBeGreaterThan(full('route-star-start').yield)
-    expect(full('route-star').relations.some(r=>r.kind==='rotation')).toBe(true)
-    const shows=processingShowcase(), regular=analyzeProcessing(shows['show-flower'].doc,'fire',ctx), skew=analyzeProcessing(shows['show-flower-skew'].doc,'fire',ctx)
-    expect(skew.yield).toBeGreaterThan(regular.yield*.65)
-    expect(skew.roles.harmony).toBeGreaterThan(0)
-    const noColor=analyzeProcessing(processingShowcase(0)['show-flower'].doc,'fire',ctx)
-    expect(regular.yield).toBeGreaterThan(noColor.yield)
-  })
-  it('retains each drawing material bill when different devices share scarce raw ink', () => {
-    const g=setup(); g.state.research.push('r.ink.domains','r.ink.coordination'); g.invalidate()
-    const a=device(g), b=device(g), docs=processingRoutes()
-    g.setInkProcessingDesign(a,g.createDesign('双环',docs['route-ring-balanced'].doc))
-    g.setInkProcessingDesign(b,g.createDesign('星印',docs['route-star'].doc))
-    g.state.res['ink.raw']=new Decimal(.03)
-    const p=g.productionFor(60), sa=p.devices.get(a)!, sb=p.devices.get(b)!
-    close(sa.rate.div(sa.processingYield!).add(sb.rate.div(sb.processingYield!)).mul(60),new Decimal(.03))
-    const output=g.state.res['ink.fire'], copy=new Game(deserialize(serialize(g.state)))
-    g.simulate(60); copy.state.blueprint.nodes.reverse(); copy.invalidate(); copy.simulate(60)
-    close(g.state.res['ink.fire'].sub(output),sa.rate.add(sb.rate).mul(60))
-    close(g.state.res['ink.fire'],copy.state.res['ink.fire']); expect(g.state.res['ink.raw'].eq(0)).toBe(true)
-  })
-  it('caps finite orders before distributing materials to another active device', () => {
-    const g=setup(), finite=device(g), auto=device(g)
-    queueInk(g,finite,.001); g.state.res['ink.raw']=new Decimal(.1)
-    const p=g.productionFor(60)
-    close(p.devices.get(finite)!.rate.div(p.devices.get(auto)!.rate),new Decimal(.001/60).div(p.devices.get(auto)!.capacity))
-    close(p.devices.get(auto)!.rate.add(p.devices.get(finite)!.rate).mul(60),new Decimal(.1))
-    g.simulate(60); expect(g.state.blueprint.nodes.find(n=>n.id===finite)!.cfg!.queued).toBe(0)
-  })
-  it('uses exact bounded area and distinguishes full outlines from partitioned faces', () => {
-    const docs = processingExamples(), ring = analyzeProcessing(docs.winding, 'fire', ctx), cut = analyzeProcessing(docs.shortcut, 'fire', ctx)
-    expect(ring.area).toBeCloseTo(Math.PI * .88 ** 2, 10)
-    expect(cut.area).toBeCloseTo(ring.area, 10)
-    expect(ring.geometry.regions).toHaveLength(2)
-    expect(ring.relations.some(r => r.kind === 'annulus')).toBe(true)
-    expect(cut.relations.some(r => r.kind === 'annulus')).toBe(false)
-    expect(cut.relations.some(r => r.kind === 'shared')).toBe(true)
-    const dangling = route(docs.winding, [[.88,0],[.72,0]])
-    expect(inspect(dangling).relations.some(r => r.kind === 'annulus')).toBe(true)
-    const tri = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: 0 }).doc
-    const divided = route(tri, [[-.8, 0], [.8, 0]])
-    expect(analyze(divided, ctx).cores.length).toBe(analyze(tri, ctx).cores.length)
-    expect(inspect(divided).area).toBeCloseTo(inspect(tri).area, 10)
-  })
-  it('keeps physical geometry and paint unchanged by duplicate, reversed or split strokes', () => {
-    const doc = processingExamples().winding, baseline = analyzeProcessing(doc, 'fire', ctx)
-    expect(analyzeProcessing({ ...doc, shapes: [...doc.shapes].reverse() }, 'fire', ctx).factor).toBeCloseTo(baseline.factor, 8)
-    const half = { ...doc, shapes: doc.shapes.map(s => ({ ...s, ink: s.ink?.map(b => ({ ...b, amounts: { fire: b.amounts.fire! / 2 } })) })) }
-    const duplicate = { ...half, shapes: [...half.shapes, ...half.shapes.map((s, i) => ({ ...s, id: `copy${i}`, seq: i + 50 }))] }
-    expect(analyzeProcessing(duplicate, 'fire', ctx).factor).toBeCloseTo(baseline.factor, 8)
-    const square = route(emptyDoc(), [[-.6,-.6],[.6,-.6],[.6,.6],[-.6,.6],[-.6,-.6]])
-    const split = route(emptyDoc(), [[-.6,-.6],[0,-.6],[.6,-.6],[.6,0],[.6,.6],[0,.6],[-.6,.6],[-.6,0],[-.6,-.6]])
-    expect(analyzeProcessing(coat(split, 100), 'fire', ctx).factor).toBeCloseTo(analyzeProcessing(coat(square, 100), 'fire', ctx).factor, 7)
-    const repeated = route(square, [[.6,-.6],[-.6,-.6]])
-    expect(inspect(repeated).area).toBeCloseTo(1.44, 10)
-  })
-  it('gives finite unpainted capacity, preserves tiny bands and penalizes area and load', () => {
-    const docs = processingExamples(), bare = analyzeProcessing(docs.unpainted, 'fire', ctx), painted = analyzeProcessing(docs.direct, 'fire', ctx)
-    expect(bare.factor).toBeGreaterThan(0); expect(painted.factor).toBeGreaterThan(bare.factor)
-    expect(analyzeProcessing(emptyDoc(), 'fire', ctx).warning).toBe('empty')
-    expect(analyzeProcessing(route(emptyDoc(), [[-.8,0],[.8,0]]), 'fire', ctx).factor).toBe(0)
-    const thin = addShape(addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .8 }).doc, 'circle', { cx: 0, cy: 0, r: .79999 }).doc
-    expect(inspect(thin).area).toBeCloseTo(Math.PI * .64, 10)
-    expect(inspect(thin).relations.find(r => r.kind === 'annulus')?.strength ?? 0).toBeLessThan(.001)
-    const tiny = coat(addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .008 }).doc, 10000)
-    expect(analyzeProcessing(tiny, 'fire', ctx).factor).toBeLessThan(.001)
-    const overloaded = analyzeProcessing(docs.parallel, 'fire', { ...ctx, capacity: .1 })
-    expect(overloaded.eta).toBeLessThan(.1); expect(overloaded.factor).toBeLessThan(analyzeProcessing(docs.parallel, 'fire', ctx).factor)
-  })
+describe('formal topology and geometric methods',()=>{
+ it('reproduces every fully researched proposal using actual native primitives and pigment',()=>{
+  for(const row of references){const a=analyzeProcessing(row.doc,row.recipe,ctx)
+   expect(a.kind,row.id).toBe(row.kind);expect(a.factor,row.id).toBeCloseTo(row.E,7);expect(a.yield,row.id).toBeCloseTo(row.Y,7)
+  }
+ },15000)
+ it('supplies independently effective evidence for every method and additive speed contributions',()=>{
+  for(const method of PROCESSING_METHODS){const hits=references.map(r=>analyzeProcessing(r.doc,r.recipe,ctx)).filter(a=>a.methods.some(m=>m.id===method.id&&m.deltaE>1e-7))
+   expect(hits.length,method.id).toBeGreaterThan(0)
+  }
+  const a=analyzeProcessing(drawing('combo-rooms'),'fire',ctx)
+  expect(a.methods.reduce((n,m)=>n+m.deltaE,0)+a.regions.reduce((n,r)=>n+(a.foundation.evidence.faces.find(f=>f.id===r.id)?.E??0),0)).toBeGreaterThan(0)
+  expect(a.methods.filter(m=>m.deltaE>0).length).toBeGreaterThan(2)
+  for(const m of a.methods.filter(m=>m.deltaE>0)){expect(m.withoutE).toBeCloseTo(a.factor-m.deltaE,9);expect(Number.isFinite(m.withoutY)).toBe(true)}
+ })
+ it('classifies before research, gives cores priority and rejects containment or decorative cuts as qualifications',()=>{
+  const noResearch={...ctx,ink:undefined};expect(analyze(drawing('lens-base'),noResearch).kind).toBe('processing')
+  expect(analyzeProcessing(drawing('lens-base'),'fire',noResearch).warning).toBe('locked')
+  for(const d of [processingExamples().unpainted,processingExamples().winding,processingExamples().mixer]){
+   expect(analyze(d,noResearch).kind).toBe('amplifier');expect(analyzeProcessing(d,'fire',ctx).factor).toBe(0)
+  }
+  expect(analyze(drawing('partition-core'),ctx).kind).toBe('generator');expect(analyzeProcessing(drawing('partition-core'),'fire',ctx).factor).toBe(0)
+ })
+ it('opens foundation and local methods by actual research, preserving the previous paid route',()=>{
+  const g=setup(),d=drawing('combo-rooms'),ids=['domains','coordination','contour','closed','junctions','envelope','hierarchy','arrays','correspondence']
+  g.state.research=g.state.research.filter(id=>!ids.includes(id.slice(6)));g.invalidate()
+  let a=analyzeProcessing(d,'fire',g.ctx());expect(a.stage).toBe(1);expect(a.methodStage).toBe(0);expect(a.methods.every(m=>m.deltaE===0)).toBe(true)
+  for(const id of ['domains','coordination','contour','closed','junctions','envelope','hierarchy','arrays','correspondence']){
+   expect(g.research('r.ink.'+id),id).toBe(true);a=analyzeProcessing(d,'fire',g.ctx())
+   expect(a.factor).toBeGreaterThan(0);expect(a.methods.filter(m=>m.stage>a.methodStage).every(m=>m.deltaE===0)).toBe(true)
+  }
+  expect(a.stage).toBe(6);expect(a.methodStage).toBe(4)
+  const restored=new Game(deserialize(serialize(g.state)));expect(analyzeProcessing(d,'fire',restored.ctx()).factor).toBeCloseTo(a.factor,9)
+ })
+ it('preserves order, whole-art rotation, duplicate paid pigment and real area during partition',()=>{
+  const d=drawing('combo-rooms'),a=analyzeProcessing(d,'fire',ctx)
+  const reversed=analyzeProcessing({...d,shapes:[...d.shapes].reverse()},'fire',ctx),rotated=analyzeProcessing(transformCurved(d,.173),'fire',ctx)
+  expect(reversed.factor).toBeCloseTo(a.factor,7);expect(rotated.factor).toBeCloseTo(a.factor,6);expect(rotated.yield).toBeCloseTo(a.yield,6)
+  const half={...d,shapes:d.shapes.map(s=>({...s,ink:s.ink?.map(b=>({...b,amounts:Object.fromEntries(Object.entries(b.amounts).map(([k,n])=>[k,n!/2]))}))}))}
+  const twice={...half,shapes:[...half.shapes,...half.shapes.map((s,i)=>({...s,id:'copy'+i,seq:i+100}))]}
+  const duplicate=analyzeProcessing(twice,'fire',ctx);expect(duplicate.factor).toBeCloseTo(a.factor,7);expect(duplicate.yield).toBeCloseTo(a.yield,7)
+  expect(a.area).toBeCloseTo(analyzeProcessing(drawing('combo-insets'),'fire',ctx).area,7)
+ })
+ it('uses finite unpainted work, actual RGB and research power; attenuates both speed and extra yield under load',()=>{
+  const d=drawing('lens-base'),painted=analyzeProcessing(d,'fire',ctx),bare=analyzeProcessing({...d,shapes:d.shapes.map(s=>({...s,ink:undefined}))},'fire',ctx)
+  expect(bare.factor).toBeGreaterThan(0);expect(painted.factor).toBeGreaterThan(bare.factor)
+  const loaded=analyzeProcessing(d,'fire',{...ctx,capacity:.1});expect(loaded.factor).toBeLessThan(bare.factor);expect(loaded.yield-1).toBeLessThan(painted.yield-1)
+  const powerful=analyzeProcessing(d,'fire',{...ctx,ink:{...ctx.ink!,power:3}});expect(powerful.factor).toBeGreaterThan(painted.factor)
+  const tiny=analyzeProcessing(transformCurved(d,0,.01),'fire',ctx);expect(tiny.factor).toBeLessThan(painted.factor*.01)
+  const faded=analyzeProcessing(d,'fire',{...ctx,precision:.8});expect(faded.factor).toBe(0)
+ })
+ it('retains different mature speed and material routes under actual maximum color research',()=>{
+  const g=setup();g.state.researchLv['r.ink.power']=R.research.get('r.ink.power')!.levels!;g.invalidate()
+  const spiral=analyzeProcessing(drawing('search-105'),'fire',g.ctx()),flower=analyzeProcessing(drawing('old-double-eight'),'fire',g.ctx())
+  expect(spiral.factor).toBeGreaterThan(flower.factor);expect(flower.yield).toBeGreaterThan(spiral.yield)
+  expect(spiral.methods.find(m=>m.id==='spiral')!.deltaE).toBeGreaterThan(0)
+ })
+ it('excludes guides and private references, and reports calculation limits without partial payouts',()=>{
+  const d=drawing('lens-base'),a=analyzeProcessing(d,'fire',ctx)
+  expect(analyzeProcessing({...d,shapes:d.shapes.map(s=>({...s,guide:true}))},'fire',ctx).factor).toBe(0)
+  const ref=addShape(d,'sub',{cx:0,cy:0,r:.1,did:1,rot:0}).doc
+  const b=analyzeProcessing(ref,'fire',ctx);expect(b.ignoredReferences).toBe(1);expect(b.factor).toBeCloseTo(a.factor,9)
+  let large=emptyDoc();for(let i=0;i<=DOMAIN_LIMITS.outlines;i++)large=addShape(large,'circle',{cx:0,cy:0,r:.1+.8*i/DOMAIN_LIMITS.outlines}).doc
+  const limited=analyzeProcessing(large,'fire',ctx);expect(limited.warning).toBe('limit');expect(limited.factor).toBe(0)
+ })
+})
+describe('live processing economy and save contract',()=>{
+ it('places only geometrically qualified drawings in apparatus and pays coating once',()=>{
+  const g=setup(),d=drawing('lens-base'),before=g.state.res['ink.fire'],id=g.createDesign('双圆',d),n=device(g)
+  expect(g.state.res['ink.fire'].lt(before)).toBe(true)
+  const stock=g.state.res['ink.fire'];analyzeProcessing(d,'fire',g.ctx());close(g.state.res['ink.fire'],stock)
+  expect(g.designNodeType(id)).toBe('ink-dyer');expect(g.addNode('sigil',0,0,id)).toBeNull()
+  const builtin=g.productionFor().devices.get(n)!.capacity;expect(g.setInkProcessingDesign(n,id)).toBe(true)
+  const a=analyzeProcessing(d,'fire',g.ctx());close(g.productionFor().devices.get(n)!.capacity,builtin.mul(a.factor))
+  const amp=g.createDesign('单环',processingExamples().unpainted);expect(g.setInkProcessingDesign(n,amp)).toBe(false)
+  const restored=new Game(deserialize(serialize(g.state)));expect(restored.state.blueprint.nodes.find(x=>x.id===n)!.design).toBe(id);close(restored.rate('ink.fire'),g.rate('ink.fire'))
+  expect(g.setInkProcessingDesign(n)).toBe(true);close(g.productionFor().devices.get(n)!.capacity,builtin)
+ })
+ it('gates assignment, suspends unresolved or changed drawings and restores built-in processing after deletion',()=>{
+  const g=setup(),d=g.createDesign('双圆',drawing('lens-base')),n=device(g),baseline=g.rate('ink.fire')
+  g.state.research=g.state.research.filter(id=>id!=='r.ink.processing');g.invalidate();expect(g.setInkProcessingDesign(n,d)).toBe(false)
+  g.state.research.push('r.ink.processing');g.invalidate();expect(g.setInkProcessingDesign(n,d)).toBe(true)
+  g.state.designs[d].unresolved=true;g.invalidate();expect(g.productionFor().devices.get(n)!.limitedBy).toBe('processing');expect(g.rate('ink.fire').eq(0)).toBe(true)
+  delete g.state.designs[d].unresolved;g.state.designs[d].doc=processingExamples().unpainted;g.state.designs[d].rev++;g.invalidate()
+  expect(g.productionFor().devices.get(n)!.processing?.warning).toBe('kind');expect(g.rate('ink.fire').eq(0)).toBe(true)
+  expect(g.deleteDesign(d)).toBe(true);expect(g.state.blueprint.nodes.find(x=>x.id===n)!.design).toBeUndefined();close(g.rate('ink.fire'),baseline)
+ })
+ it('retains per-design material yield when actual raw ink is scarce',()=>{
+  const g=setup(),a=device(g),b=device(g);g.setInkProcessingDesign(a,g.createDesign('花印',drawing('combo-rooms')));g.setInkProcessingDesign(b,g.createDesign('旋叶',drawing('search-105')))
+  g.state.res['ink.raw']=new Decimal(.03);const p=g.productionFor(60),x=p.devices.get(a)!,y=p.devices.get(b)!
+  close(x.rate.div(x.processingYield!).add(y.rate.div(y.processingYield!)).mul(60),new Decimal(.03))
+  expect(x.processingYield).not.toBeCloseTo(y.processingYield!,5)
+  expect(x.rate.gt(0)&&y.rate.gt(0)).toBe(true)
+ })
+ it('preserves compression when one feed is split across identical drawings',()=>{
+  const a=setup(),b=setup(),d=drawing('combo-rooms'),da=a.createDesign('印',d),db=b.createDesign('印',d),one=device(a);a.setInkProcessingDesign(one,da)
+  const split=b.addNode('splitter',0,0)!,feed=b.addNode('test-processing-feed',0,0)!;b.connect(feed,'out',split,'in')
+  for(const port of ['o1','o2']){const n=b.addNode('ink-dyer',0,0)!;b.setNodeCfg(n,{auto:1,color:0});b.setInkProcessingDesign(n,db);b.connect(split,port,n,'in')}
+  close(a.rate('ink.fire'),b.rate('ink.fire'));a.simulate(60);b.simulate(60);close(a.state.res['ink.fire'],b.state.res['ink.fire'])
+ })
+ it('matches online and offline finite mixed-ink orders and tiny element inputs',()=>{
+  const g=setup(),n=device(g,true),d=g.createDesign('调和印',drawing('combo-palette'));g.setInkProcessingDesign(n,d);expect(queueInk(g,n,2)).toBe(true)
+  g.state.res['ink.fire']=new Decimal(1);g.state.res['ink.water']=new Decimal(1);g.state.res['ink.steam']=new Decimal(0)
+  const online=new Game(deserialize(serialize(g.state))),offline=new Game(deserialize(serialize(g.state)))
+  for(let i=0;i<1000;i++)online.simulate(1);offline.simulate(1000)
+  for(const res of ['ink.fire','ink.water','ink.steam','steam'])close(online.state.res[res],offline.state.res[res])
+  expect(offline.state.res['ink.steam'].toNumber()).toBeCloseTo(2,8);expect(offline.state.blueprint.nodes.find(x=>x.id===n)!.cfg!.queued).toBe(0)
+  const small=setup(),sn=device(small),feed=small.state.blueprint.nodes.find(x=>x.type==='test-processing-feed')!;small.setNodeCfg(feed.id,{exponent:-12});small.setInkProcessingDesign(sn,small.createDesign('印',drawing('lens-base')))
+  expect(small.rate('ink.fire').lte('1e-12')).toBe(true);expect(small.rate('fire').gte(0)).toBe(true)
+ })
+})
+
+describe('shared native geometry and pigment for generators and amplifiers',()=>{
   it('recognizes real closed tangency and rotational groups without graph-cycle inventions', () => {
     const docs = processingExamples(), closed = inspect(docs.closed)
     expect(closed.relations.filter(r => r.kind === 'tangent' && r.closed)).toHaveLength(1)
@@ -149,20 +171,22 @@ describe('common region geometry, pigment and actual processing', () => {
     expect(contact.x).toBeCloseTo(-.7,10)
     expect(contact.y).toBeCloseTo(0,10)
   })
+
   it('shares new geometry and RGB color rules with generators and amplifiers behind one study', () => {
     const docs = processingExamples(), before = { ...ctx, ink: { ...ctx.ink!, geometry: false } }
     const gen = analyze(docs.generator, ctx), previousGen = analyze(docs.generator, before)
     expect(gen.cores.length).toBe(previousGen.cores.length); expect(gen.total).toBeGreaterThan(previousGen.total)
-    const amp = analyze(docs.parallel, ctx), previousAmp = analyze(docs.parallel, before)
+    const amp = analyze(docs.winding, ctx), previousAmp = analyze(docs.winding, before)
     expect(amp.kind).toBe('amplifier'); expect(amp.m).toBeGreaterThan(previousAmp.m)
     expect(gen.lines.some(l => l.rule === 'st.region.enclosure' && l.active)).toBe(true)
-    expect(amp.lines.some(l => l.rule === 'st.region.rotation' && l.ampMul! > 1)).toBe(true)
+    expect(amp.lines.some(l => l.rule === 'st.region.annulus' && l.ampMul! > 1)).toBe(true)
     const actualGen = settleEconomy(gen, ctx).economy
     expect(actualGen.total.gt(gen.total)).toBe(true)
     const actualAmp = settleEconomy(amp, ctx).economy
     expect(actualAmp.amplifierInk!.gain.fire).toBeGreaterThan(actualAmp.amplifierInk!.gain.water)
     expect(Object.values(actualAmp.output).every(v => v.eq(0))).toBe(true)
   })
+
   it('checks internal ink as part of correspondence and accepts a proved reflection axis', () => {
     const base = processingExamples().parallel, petals = base.shapes.slice(2)
     let decorated = base
@@ -174,6 +198,7 @@ describe('common region geometry, pigment and actual processing', () => {
     mirrored = addShape(mirrored, 'circle', { cx: .35, cy: .2, r: .2 }).doc
     expect(inspect(mirrored).relations.find(r => r.kind === 'opposition')?.mapping?.mirror).toBe(true)
   })
+
   it('preserves colored rotation profiles under drawing order and limits lower-order coloring', () => {
     const doc = processingExamples().parallel
     const stripes = { ...doc, shapes: doc.shapes.map((s, i) => i < 2 ? s : paintInterval({ ...s, ink: undefined }, 0, 1, { [i % 2 ? 'water' : 'fire']: 30 })) }
@@ -188,98 +213,15 @@ describe('common region geometry, pigment and actual processing', () => {
     const newIds = { ...reordered, shapes: reordered.shapes.map((s,i) => ({ ...s, id: `redrawn${i}`, seq: i })) }
     expect(analyzeProcessing(newIds,'fire',ctx).factor).toBeCloseTo(analyzeProcessing(stripes,'fire',ctx).factor,8)
   })
+
   it('keeps spatial coloring, weak-side limits and actual common-edge mixing', () => {
     const docs = processingExamples(), g = inspect(docs.mixer)
     expect(regionColorBonus(g, 'steam', ctx.ink!).harmony).toBeGreaterThan(regionColorBonus(inspect(docs.separate), 'steam', ctx.ink!).harmony)
-    expect(analyzeProcessing(docs.mixer, 'steam', ctx).factor).toBeGreaterThan(analyzeProcessing(docs.separate, 'steam', ctx).factor)
     const ring = docs.winding
     const uniform = { ...ring, shapes: ring.shapes.map(s => paintInterval({ ...s, ink: undefined }, 0, 1, { fire: 25, water: 25 })) }
     const stripes = { ...ring, shapes: ring.shapes.map((s, i) => paintInterval(paintInterval({ ...s, ink: undefined }, 0, .5, { [i ? 'water' : 'fire']: 25 }), .5, 1, { [i ? 'fire' : 'water']: 25 })) }
     expect(regionColorBonus(inspect(uniform), 'steam', ctx.ink!).phase).toBeGreaterThan(regionColorBonus(inspect(stripes), 'steam', ctx.ink!).phase)
     expect(analyze(stripes, ctx).symmetry.n).toBe(analyze(uniform, ctx).symmetry.n)
-    const point = { ...docs.unpainted, shapes: docs.unpainted.shapes.map(s => paintInterval(s, 0, .0001, { fire: 10000 })) }
-    expect(analyzeProcessing(point, 'fire', ctx).color).toBeLessThan(1.001)
   })
-  it('excludes guides and references and refuses budget overruns without partial effects', () => {
-    const doc = processingExamples().direct, guide = { ...doc, shapes: doc.shapes.map(s => ({ ...s, guide: true })) }
-    expect(analyzeProcessing(guide, 'fire', ctx).factor).toBe(0)
-    const ref = addShape(doc, 'sub', { cx:0, cy:0, r:.5, did:1, rot:0 }).doc
-    expect(analyzeProcessing(ref, 'fire', ctx).factor).toBeCloseTo(analyzeProcessing(doc, 'fire', ctx).factor, 10)
-    let large = emptyDoc()
-    for (let i = 0; i <= REGION_LIMITS.paths; i++) large = route(large, [[-.4, .2 + i * .0002], [.4, .2 + i * .0002]])
-    const limited = analyzeProcessing(large, 'fire', ctx)
-    expect(limited.warning).toBe('limit'); expect(limited.factor).toBe(0)
-  })
-  it('pays for drawings once, uses RGB color, persists assignment and restores built-in processing', () => {
-    const g = setup(), id = device(g), before = g.state.res['ink.fire'], doc = processingExamples().parallel
-    const preview = analyzeProcessing(doc, 'fire', g.ctx()), design = g.createDesign('加工阵', doc)
-    close(g.state.res['ink.fire'], before.sub(100))
-    const builtin = g.productionFor().devices.get(id)!.capacity
-    expect(g.setInkProcessingDesign(id, design)).toBe(true)
-    close(g.productionFor().devices.get(id)!.capacity, builtin.mul(preview.factor))
-    const restored = new Game(deserialize(serialize(g.state)))
-    expect(restored.state.blueprint.nodes.find(n => n.id === id)!.design).toBe(design)
-    for (const rule of Object.keys(g.state.rules).filter(id => id.startsWith('st.region.'))) delete g.state.rules[rule]
-    const legacy = new Game(deserialize(serialize(g.state)))
-    expect(R.rules.all().filter(r => r.research === 'r.ink.processing').every(r => legacy.state.rules[r.id] === 'mastered')).toBe(true)
-    close(restored.rate('ink.fire'), g.rate('ink.fire'))
-    expect(g.setInkProcessingDesign(id, 'missing')).toBe(false)
-    expect(g.setInkProcessingDesign(id)).toBe(true)
-    close(g.productionFor().devices.get(id)!.capacity, builtin)
-    const premix = coat(processingExamples().unpainted, 20, 'steam')
-    const overlay = { ...premix, shapes: premix.shapes.map(s => ({ ...s, ink: s.ink!.map(b => ({ ...b, amounts: { fire: 10, water: 10 } })) })) }
-    expect(analyzeProcessing(overlay, 'fire').factor).toBeCloseTo(analyzeProcessing(premix, 'fire').factor, 10)
-  })
-  it('gates assignments, suspends unresolved drawings and preserves devices when a drawing is deleted', () => {
-    const g = setup(), id = device(g), doc = processingExamples().parallel, design = g.createDesign('加工阵', doc)
-    g.state.research = g.state.research.filter(r => r !== 'r.ink.processing'); g.invalidate()
-    expect(g.setInkProcessingDesign(id, design)).toBe(false)
-    g.state.research.push('r.ink.processing'); g.invalidate()
-    const builtin = g.rate('ink.fire')
-    const held = g.createDesign('未解算加工阵', doc, undefined, true)
-    expect(g.setInkProcessingDesign(id, held)).toBe(false)
-    expect(g.setInkProcessingDesign(id, design)).toBe(true)
-    g.state.designs[design].unresolved = true; g.invalidate()
-    expect(g.rate('ink.fire').eq(0)).toBe(true)
-    expect(g.productionFor().devices.get(id)!.limitedBy).toBe('processing')
-    delete g.state.designs[design].unresolved; g.invalidate()
-    expect(g.deleteDesign(design)).toBe(true)
-    expect(g.state.blueprint.nodes.find(n => n.id === id)).toBeDefined()
-    expect(g.state.blueprint.nodes.find(n => n.id === id)!.design).toBeUndefined()
-    close(g.rate('ink.fire'), builtin)
-  })
-  it('preserves shared compression when one supply is split into repeated devices', () => {
-    const a = setup(), b = setup(), designA = a.createDesign('加工阵', processingExamples().parallel), designB = b.createDesign('加工阵', processingExamples().parallel)
-    const single = device(a); a.setInkProcessingDesign(single, designA)
-    const split = b.addNode('splitter', 0, 0)!, feed = b.addNode('test-processing-feed', 0, 0)!
-    b.connect(feed, 'out', split, 'in')
-    for (const port of ['o1', 'o2']) {
-      const id = b.addNode('ink-dyer', 0, 0)!
-      b.setNodeCfg(id, { color: 0, auto: 1 }); b.setInkProcessingDesign(id, designB); b.connect(split, port, id, 'in')
-    }
-    close(a.rate('ink.fire'), b.rate('ink.fire'))
-    a.simulate(60); b.simulate(60); close(a.state.res['ink.fire'], b.state.res['ink.fire'])
-  })
-  it('keeps finite orders, recipe material bills, element limits and offline depletion identical', () => {
-    const g = setup(), mixer = device(g, true), design = g.createDesign('汽墨加工阵', processingExamples().mixer)
-    g.setInkProcessingDesign(mixer, design)
-    expect(queueInk(g, mixer, 2)).toBe(true)
-    g.state.res['ink.fire'] = new Decimal(1); g.state.res['ink.water'] = new Decimal(1); g.state.res['ink.steam'] = new Decimal(0)
-    const online = new Game(deserialize(serialize(g.state))), offline = new Game(deserialize(serialize(g.state)))
-    for (let i = 0; i < 1000; i++) online.simulate(1)
-    offline.simulate(1000)
-    for (const id of ['ink.fire', 'ink.water', 'ink.steam', 'steam']) close(online.state.res[id], offline.state.res[id])
-    expect(offline.state.res['ink.steam'].toNumber()).toBeCloseTo(2, 8)
-    expect(offline.state.blueprint.nodes.find(n => n.id === mixer)!.cfg!.queued).toBe(0)
-    const tiny = setup(), tinyDevice = device(tiny), tinyFeed = tiny.state.blueprint.nodes.find(n => n.type === 'test-processing-feed')!
-    tiny.setNodeCfg(tinyFeed.id, { exponent: -12 }); tiny.setInkProcessingDesign(tinyDevice, tiny.createDesign('加工阵', processingExamples().parallel))
-    expect(tiny.rate('ink.fire').lte('1e-12')).toBe(true)
-    expect(tiny.rate('fire').gte(0)).toBe(true)
-    const depleted = setup(), d = device(depleted), raw = new Decimal(.05)
-    depleted.setInkProcessingDesign(d, depleted.createDesign('加工阵', processingExamples().parallel)); depleted.state.res['ink.raw'] = raw
-    const output = depleted.state.res['ink.fire']; depleted.simulate(60)
-    const materialYield = analyzeProcessing(processingExamples().parallel, 'fire', depleted.ctx()).yield
-    close(depleted.state.res['ink.fire'].sub(output), raw.mul(materialYield)); expect(depleted.state.res['ink.raw'].eq(0)).toBe(true)
-    expect(depleted.state.res.fire.gt('5e274')).toBe(true)
-  })
+
 })

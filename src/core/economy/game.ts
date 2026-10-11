@@ -283,8 +283,8 @@ export class Game {
       if (slots > 0) {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
-      // Persisted previews from before dense rotational-symmetry fixes must be recomputed.
-      this._ctxKey = JSON.stringify([7, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
+      // Three geometric kinds require recomputing older two-kind previews.
+      this._ctxKey = JSON.stringify([8, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -444,7 +444,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `ink:5|processing:2|${JSON.stringify(inkContext(this))}|regions:1|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `ink:5|processing:3|${JSON.stringify(inkContext(this))}|regions:1|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -2198,12 +2198,19 @@ export class Game {
   }
 
   canAddNode(type: string, design?: string): boolean {
+    if (design && this.productionShape(design)?.kind==='processing') {
+      if (type==='sigil') return false
+      if (['ink-dyer','ink-mixer'].includes(type) && (!this.hasResearch('r.ink.processing')||!this.designReady(design))) return false
+    } else if (design && ['ink-dyer','ink-mixer'].includes(type)) return false
     if (type === 'ink-source' && this.state.blueprint.nodes.some(n => n.type === type)) return false
     const t = R.nodes.get(type)
     if (!t || !this.isUnlocked('node', type)) return false
     return !t.usesSlot || this.slotsUsed() < this.slotsMax()
       || type === 'sigil' && !!design && (!this.designReady(design) || this.productionShape(design)?.kind === 'generator')
   }
+
+  /** Place a processing drawing in an apparatus, using its geometric kind. */
+  designNodeType(id:string):string { return this.productionShape(id)?.kind==='processing'?'ink-dyer':'sigil' }
 
   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
     if (!this.canAddNode(type, design)) return null
@@ -2306,12 +2313,13 @@ export class Game {
     this.blueprintChanged()
   }
 
-  /** Processing is a role of a saved drawing, independent of its ordinary kind.
+  /** Processing requires a geometrically qualified saved drawing.
    * Clearing restores the apparatus's original built-in processing. */
   setInkProcessingDesign(nodeId: string, designId?: string): boolean {
     const node = this.state.blueprint.nodes.find(n => n.id === nodeId)
     if (!node || !['ink-dyer', 'ink-mixer'].includes(node.type) || !this.hasResearch('r.ink.processing')) return false
     if (designId && (!this.state.designs[designId] || !this.designReady(designId))) return false
+    if (designId && this.productionShape(designId)?.kind !== 'processing') return false
     if (node.design === designId) return true
     if (designId) node.design = designId; else delete node.design
     this.recordAction('node-config', { id: nodeId, type: node.type, design: designId })
