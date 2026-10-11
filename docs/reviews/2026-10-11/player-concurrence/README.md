@@ -24,3 +24,14 @@
 复现：在仓库根目录执行 `node docs/reviews/2026-10-11/player-concurrence/audit.mjs`，重新生成带输入与源码 SHA-256 的 `result.json`。执行 `node docs/reviews/2026-10-11/player-concurrence/render.mjs` 可从原生图元曲线重新渲染标注图；浏览器临时目录默认在 `F:/temp/codex/sigilwright-concurrence-render-20261011`，使用后可删除。
 
 相关验证：`node node_modules/vitest/vitest.mjs run tests/junction-incidence.test.ts tests/triangle-concurrence.test.ts tests/boundary-entities.test.ts --maxWorkers=2`，3 个文件、47 项通过。本次仅做诊断和证据归档，没有修改游戏判定代码。
+
+## 三线共点说明核对
+
+后续检查确认说明有两处缺漏：
+
+- 阵律说明未展开“完整轮廓”的含义，作品要求和提示还写成“三枚三角形”或“第三个三角形”，容易被理解为需要三个单独绘制的图元。实际判据包含已有墨线拼成的完整等腰三角轮廓，正三角形也属于等腰三角形。仅保留原分享码中的 `s68 / s109` 两个三角形，仍可拼出三个较小闭合轮廓，并形成 3 处有效共点；两枚原生阵核各参与 3 处，基础加成各为 ×1.75。
+- 加成公式写死 `25%`，没有显示已有参数 `st.concur.per`。两级三线共点精研使实际每点加成达到 `35%`，原说明仍显示 `25%`。现复用实时参数渲染，作品图录的阵律提示也改用同一 `ruleDesc`。
+
+已同步修改中英阵律详情、发现提示、名词解释和作品要求，判定和加成计算保持原实现。回归在 `tests/terminology.test.ts` 通过真实两级研究购买，核对中英说明、3 处共点和对应阵核倍率。
+
+说明修正验证：`tests/terminology.test.ts`、`tests/localization.test.ts`、`tests/glossary.test.tsx`、`tests/rule-display.test.ts` 共 46 项通过，`tsc --noEmit` 通过。通用 `tests/i18n.test.ts` 的正向措辞检查在修改前后均失败，命中相同 6 条加工文案：`processing.limit`、`wiki.ink-processing.network.0`、`wiki.ink-processing.coating.1`、`wiki.ink-processing.settlement.2`、`processing.warning.empty`、`processing.relation.opposition`；本次没有修改这些条目。

@@ -16,6 +16,7 @@ import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 import { AlbumArtworkDialog, AlbumArtworkImage, AlbumSnapshotButton } from './AlbumArtwork'
 import { albumArtwork } from './artwork'
+import { ruleDesc } from '../kit/ruleText'
 import './album.css'
 
 const ruleName = (id: string) => t(R.rules.get(id)?.nameKey ?? id)
@@ -25,7 +26,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
   return (
     <div className="al-sig">
       {ids.map(id => (
-        <Tip key={id} content={<TipBody title={ruleName(id)} body={t(R.rules.get(id)?.descKey ?? '')} />}>
+        <Tip key={id} content={() => <TipBody title={ruleName(id)} body={R.rules.has(id) ? ruleDesc(R.rules.must(id)) : ''} />}>
           <span className={`chip ${hot.includes(id) ? 'clash' : ''}`}><Icon name={R.rules.get(id)?.icon ?? 'codex'} size={12} />{ruleName(id)}</span>
         </Tip>
       ))}

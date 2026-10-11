@@ -20,10 +20,44 @@ import * as runtime from '../src/ui/runtime'
 import { TrialBar } from '../src/ui/studio/TrialBar'
 import { SigilCard } from '../src/ui/share/presentation'
 import { captureShare } from '../src/ui/share/source'
+import { ruleDesc } from '../src/ui/kit/ruleText'
+import { BAL } from '../src/content/economy/balance'
 
 afterEach(() => { setLocale('zh-CN'); setNumberFormat('scientific') })
 
 describe('canonical player terminology', () => {
+  it.each(['zh-CN', 'en-US'] as const)('shows the actual concurrence coefficient before and after purchased research in %s', locale => {
+    setLocale(locale)
+    const g = new Game(), research = R.research.must('r.d.concur'), rule = R.rules.must('st.concur')
+    g.state.ward = 6
+    g.state.research.push(...research.requires)
+    for (const def of R.rules.all()) g.state.rules[def.id] = 'mastered'
+    g.invalidate()
+    let doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: Math.PI / 2 }).doc
+    const outer = doc.shapes[0].id
+    doc = addShape(doc, 'tri', { cx: 0, cy: 0, R: .3, rot: Math.PI * 5 / 6 }).doc
+    const before = g.analyzeDoc(doc), base = g.ctx().tune('st.concur.per', BAL.ch6.concur)
+    const ownBonus = (a: typeof before) => a.cores.find(c => c.core.sourceShapeId === outer)!.muls.find(m => m.rule === rule.id)!.mul
+    // Two drawing objects also assemble three complete smaller triangle outlines.
+    // Their three genuine common points must retain the same per-core formula.
+    expect(before.lines.find(l => l.rule === rule.id)!.points).toHaveLength(3)
+    expect(ownBonus(before)).toBeCloseTo(1 + base * 3)
+    const initial = ruleDesc(rule, undefined, g.ctx())
+    expect(initial).toContain(`${base * 100}%`)
+    for (const [currency, cost] of Object.entries(g.researchCost(research.id))) g.state.res[currency] = cost.mul(100)
+    expect(g.researchBulk(research.id, 2).levels).toBe(2)
+    Object.assign(g.state.res, g.researchBulk(research.id, 2).cost)
+    expect(g.researchN(research.id, 2)).toBe(2)
+    const per = g.ctx().tune('st.concur.per', BAL.ch6.concur), after = g.analyzeDoc(doc)
+    expect(per).toBeGreaterThan(base)
+    expect(after.lines.find(l => l.rule === rule.id)!.points).toHaveLength(3)
+    expect(ownBonus(after)).toBeCloseTo(1 + per * 3)
+    const updated = ruleDesc(rule, undefined, g.ctx())
+    expect(updated).toContain(`${per * 100}%`)
+    expect(updated).not.toContain(`${base * 100}%`)
+    expect(updated).not.toMatch(/\{\w+\}/)
+  })
+
   it.each(['zh-CN', 'en-US'] as const)('shares complete curve conditions across workshop, research and unification in %s', locale => {
     setLocale(locale)
     expect(t('studio.curve.contribution')).toBe(locale === 'zh-CN' ? '曲线贡献' : 'Curve contribution')
