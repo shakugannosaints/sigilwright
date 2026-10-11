@@ -69,6 +69,26 @@ export function ProcessingPanel() {
           </div>)}
           {a.methodStage===0&&<p className="dim">{t('processing.methods.locked')}</p>}
         </details>
+        {a.spatialStage>0&&<details className="processing-methods" open data-processing-spatial><summary>{t('processing.spatial')}{' '}<span onClickCapture={e=>e.preventDefault()}><Help title={t('processing.spatial')} article="ink-processing">{t('processing.spatial.help')}</Help></span></summary>
+          {a.spatial.map(l=><div className="processing-method" key={l.id} data-processing-spatial-law={l.id}>
+            <div className="processing-method-head">
+              <button className="btn ghost sm" disabled={l.score===0} onClick={()=>focus(a.spatialProofs.filter(p=>p.law===l.id).flatMap(p=>p.edges))}>
+                <span>{t(`processing.spatial.${l.id}`)}</span><span className="mono">{fmtPct(l.score)} · +{fmt(a.factor-l.without.E,nf,true)}</span>
+              </button>
+              <Help title={t(`processing.spatial.${l.id}`)} article="ink-processing">{t(`processing.spatial.${l.id}.desc`)}</Help>
+            </div>
+            {l.score>0&&<p className="dim mono">{t('processing.without',{e:fmtMul(l.without.E,nf),y:fmtMul(l.without.Y,nf)})}</p>}
+          </div>)}
+          {(['same','opposite'] as const).map(phase=><div className="processing-method" key={phase} data-processing-phase={phase}>
+            <div className="processing-method-head">
+              <button className="btn ghost sm" disabled={a.phase[phase].score===0} onClick={()=>focus(a.spatialProofs.filter(p=>p[phase]>0).flatMap(p=>p.edges))}>
+                <span>{t(`processing.phase.${phase}`)}</span><span className="mono">{a.phase[phase].enabled?fmtPct(a.phase[phase].score):t('processing.phase.locked')}</span>
+              </button>
+              <Help title={t(`processing.phase.${phase}`)} article="ink-processing">{t(`processing.phase.${phase}.desc`)}</Help>
+            </div>
+            {a.phase[phase].enabled&&<p className="dim mono">{t(`processing.phase.${phase}.gain`,{n:fmt(phase==='same'?a.phase.same.deltaE:a.phase.opposite.deltaY,nf,true)})}</p>}
+          </div>)}
+        </details>}
         {before && <p className="mono">{t('studio.delta')} {fmtMul(before.factor, nf)} → {fmtMul(a.factor, nf)}</p>}
         {before && <p className="mono">{t('processing.yield')} {fmtMul(before.yield, nf)} → {fmtMul(a.yield, nf)}</p>}
         <div className="processing-actions">

@@ -18,6 +18,13 @@
 | 孔域 | Hole | 被真实闭合边界围住的空域，不以圈数或图元名称替代 |
 | 构筑阵律 | Construction laws | 加工阵的局部几何方法；同律每面取最强证据，异律可以共存 |
 | 原料利用率 | Material yield | 成品相对于原料消耗的倍率 Y，区别于加工速度和元素产量 |
+| 空间构筑 | Spatial construction | 加工阵中工作轮廓的对应、编织、孔域承载和多心组织 |
+| 对应分域 | Corresponding domains | 真正交织且完整几何相似的工作轮廓之间的对应 |
+| 编织环列 | Woven circuit | 真实孔域周围两族闭合轮廓的交替横交 |
+| 孔域对应 | Hole correspondence | 完整内层与实际承载孔域之间的几何、色带对应 |
+| 多心复合 | Multicentre composition | 同一真实多孔区域对多个独立工作环列的组织 |
+| 空间同相 | Spatial same phase | 加工阵对应位置的有效相似墨色，提高 E |
+| 空间反相 | Spatial opposite phase | 加工阵对应位置的两种配方成分色，提高 Y；与生成／增幅的异色反相规则区分 |
 | 子阵 | Sub-sigil | 被当前法阵引用的生成阵图 |
 | 母阵 | Parent sigil | 当前引用关系中的上层法阵 |
 | 阵核／子阵核 | Core / Sub-sigil core | 基础元素结构／由子阵引用形成的阵核 |

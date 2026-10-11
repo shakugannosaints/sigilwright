@@ -116,7 +116,9 @@ async function render({ request: job, scene }: Job) {
         if (!intersectsTile(t, d.extent, job.view, tile, padding)) { stats.culled++; continue }
         paint(d, t, tile)
         for (const path of d.paths) {
-          const ink = path.ink ?? job.ink
+          // CSS variables are resolved on the main thread. Pigment's gold
+          // edging shares the already resolved frame colour in every worker.
+          const ink = path.ink === A.brass ? job.ink : path.ink ?? job.ink
           ctx.strokeStyle = ink
           const opacity = job.opacity * A.nestedDepthOpacity ** d.depth
           ctx.globalAlpha = path.relativeStyle ? (path.opacity ?? 1) * opacity : path.opacity ?? opacity

@@ -62,6 +62,12 @@ study('envelope', ['coordination', 'closed'], { first: { mana:'1e130', insight:'
 study('hierarchy', ['envelope', 'junctions'], { first: { mana:'1e180', insight:'1e183', 'ink.raw':40, 'ink.steam':20, 'ink.magma':20 } }, 5, 5)
 study('arrays', ['hierarchy'], { first: { mana:'1e210', insight:'1e213', 'ink.raw':50, 'ink.thunder':25, 'ink.dust':25 } }, 6, 6)
 study('correspondence', ['hierarchy', 'similar'], { first: { mana:'1e245', insight:'1e248', 'ink.raw':60, 'ink.steam':30, 'ink.magma':30 } }, 6, 5)
+// Spatial construction consumes the same real pigment economy. Each step
+// builds on proved geometry; phase research remains a separate investment.
+study('rooms', ['domains', 'contour'], { first: { mana:'1e80', insight:'1e83', 'ink.raw':15, 'ink.fire':8, 'ink.water':8 } }, 3, 7)
+study('weaving', ['rooms', 'coordination', 'closed'], { first: { mana:'1e140', insight:'1e143', 'ink.raw':30, 'ink.wind':20, 'ink.steam':20 } }, 4, 7)
+study('holeCorrespondence', ['weaving', 'hierarchy'], { first: { mana:'1e210', insight:'1e213', 'ink.raw':45, 'ink.steam':25, 'ink.magma':25 } }, 5, 7)
+study('multicentre', ['holeCorrespondence', 'arrays'], { first: { mana:'1e275', insight:'1e278', 'ink.raw':75, 'ink.steam':35, 'ink.magma':35, 'ink.thunder':35, 'ink.dust':35 } }, 6, 7)
 for (const [i, id] of BASIC_INKS.entries()) study(id, ['foundation'], { first: { mana: 2e5 * (i + 1), [id]: 5000 } }, 1, i)
 study('extraction', ['foundation'], {
   first: { mana: '1e18', insight: '1e21' }, last: { mana: '3e301', insight: '3e304' }, ink: { base: 5 },

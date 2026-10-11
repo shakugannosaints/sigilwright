@@ -16,7 +16,7 @@ describe('album artwork framing', () => {
     const plain = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .8 }).doc
     const doc = { ...plain, shapes: plain.shapes.map(s => paintInterval(s, .1, .7, { water: 3, wind: 1 })) }
     const before = JSON.stringify(doc), art = albumArtwork(doc, () => undefined)
-    expect(art.plan.definitions[0].paths.filter(p => p.ink?.startsWith('rgb('))).toEqual(coloredPaths(doc.shapes[0]))
+    expect(art.plan.definitions[0].paths.filter(p => p.ink?.startsWith('rgb(')||p.ink==='var(--gold)')).toEqual(coloredPaths(doc.shapes[0]))
     expect(JSON.stringify(doc)).toBe(before)
   })
   it('keeps the full ray fade outside the ward, including an external ray origin', () => {

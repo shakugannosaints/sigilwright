@@ -6,7 +6,7 @@ import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
 import { inkCoverage } from '../../core/ink/progression'
 import { AMPLIFIER_INK_GAIN } from '../../core/ink/pigment'
-import { PROCESSING, PROCESSING_METHODS } from '../../core/ink/processing'
+import { PROCESSING, PROCESSING_METHODS, PROCESSING_SPATIAL, PROCESSING_SPATIAL_LAWS } from '../../core/ink/processing'
 import { DOMAIN_LIMITS } from '../../core/geometry/work-domains'
 import { REGION_GAIN, REGION_LIMITS } from '../../core/geometry/regions'
 import { REGION_COLOR } from '../../core/ink/region-color'
@@ -29,6 +29,8 @@ export function wikiText(key: string): string {
     regionGain: REGION_GAIN, processingDensity: REGION_COLOR.density,
     processingReference: PROCESSING.reference, regionPaths: REGION_LIMITS.paths,
     processingGeometry:PROCESSING.methodGeometry,processingColor:PROCESSING.methodColor,
+    spatialSame:PROCESSING_SPATIAL.same,spatialOpposite:PROCESSING_SPATIAL.opposite,
+    ...Object.fromEntries(PROCESSING_SPATIAL_LAWS.flatMap(l=>[[l.id+'Speed',l.speed],[l.id+'Yield',l.yield]])),
     workOutlines:DOMAIN_LIMITS.outlines,workEdges:DOMAIN_LIMITS.edges,workFaces:DOMAIN_LIMITS.faces,
     ...Object.fromEntries(PROCESSING_METHODS.flatMap(m=>{
       const key=m.id.replace(/-([a-z])/g,(_match,letter:string)=>letter.toUpperCase())

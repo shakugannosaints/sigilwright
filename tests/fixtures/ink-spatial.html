@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>空间构筑 · 正式游戏</title></head>
+<body><div id="fixture-controls"></div><div id="root"></div><script>
+const spatialStorage=new Map();
+Object.defineProperty(window,'localStorage',{value:{getItem:key=>spatialStorage.get(key)??null,setItem:(key,value)=>spatialStorage.set(key,String(value)),removeItem:key=>spatialStorage.delete(key)}});
+Object.defineProperty(window,'indexedDB',{value:undefined});
+</script><script type="module" src="./ink-spatial.tsx"></script></body></html>

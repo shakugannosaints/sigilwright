@@ -1,0 +1,1146 @@
+{
+  "url": "http://127.0.0.1:3022/tests/fixtures/ink-spatial.html",
+  "checks": [
+    {
+      "case": "native construction circle-start",
+      "E": 14.584640075737003,
+      "Y": 7.485172536000293,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.5010591543505377,
+          "deltaE": 4.637132286196477
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.5011859509414909
+        },
+        {
+          "id": "weave",
+          "score": 0
+        },
+        {
+          "id": "hole",
+          "score": 0
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 5.087201497078132,
+      "capacity": 5.087201497078132,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 5.087201497078132,
+          "capacity": 5.087201497078132,
+          "E": 14.584640075737003,
+          "Y": 7.485172536000293,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction circle-roles",
+      "E": 173.5810048397725,
+      "Y": 19.66890674486244,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.47589658606480384,
+          "deltaE": 59.14815711827198
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.3083101950803419,
+          "deltaY": 2.580842400863478
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.8677821792677314
+        },
+        {
+          "id": "weave",
+          "score": 0
+        },
+        {
+          "id": "hole",
+          "score": 0.6067567615308248
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 60.545995177093495,
+      "capacity": 60.545995177093495,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 60.545995177093495,
+          "capacity": 60.545995177093495,
+          "E": 173.5810048397725,
+          "Y": 19.66890674486244,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction compound-overlap",
+      "E": 3.740789999957282,
+      "Y": 3.670983999046154,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8507428702829537,
+          "deltaE": 1.45667216972033
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.02936693207115791,
+          "deltaY": 0.13249733341610748
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.8898952806288821
+        },
+        {
+          "id": "weave",
+          "score": 0
+        },
+        {
+          "id": "hole",
+          "score": 0
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 1.3048078244794081,
+      "capacity": 1.3048078244794081,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 1.3048078244794081,
+          "capacity": 1.3048078244794081,
+          "E": 3.740789999957282,
+          "Y": 3.670983999046154,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction 旋叶编织-balanced",
+      "E": 320.95905747510466,
+      "Y": 14.58285532758506,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.49223051343395563,
+          "deltaE": 138.2293246646462
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.24668216882207347,
+          "deltaY": 1.5482413731343865
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.10861194930066716
+        },
+        {
+          "id": "weave",
+          "score": 0.8162911622480189
+        },
+        {
+          "id": "hole",
+          "score": 0.22998697089051368
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 111.95225862340175,
+      "capacity": 111.95225862340175,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 111.95225862340175,
+          "capacity": 111.95225862340175,
+          "E": 320.95905747510466,
+          "Y": 14.58285532758506,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction 旋叶编织-rich",
+      "E": 371.30297237135994,
+      "Y": 12.934103623442951,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8307394886783527,
+          "deltaE": 206.75829036372417
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.10861194930066716
+        },
+        {
+          "id": "weave",
+          "score": 0.8162911622480189
+        },
+        {
+          "id": "hole",
+          "score": 0.22998697089051368
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 129.51248896841162,
+      "capacity": 129.51248896841162,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 129.51248896841162,
+          "capacity": 129.51248896841162,
+          "E": 371.30297237135994,
+          "Y": 12.934103623442951,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction 多心镶嵌-scarce",
+      "E": 26.25936988126965,
+      "Y": 20.501225385509912,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.29092775829628653,
+          "deltaE": 9.044483566256602
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.22908812336240025,
+          "deltaY": 4.198201517422984
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.5024353211048405
+        },
+        {
+          "id": "weave",
+          "score": 0
+        },
+        {
+          "id": "hole",
+          "score": 0.4975904028058626
+        },
+        {
+          "id": "compound",
+          "score": 0.39042484684916595
+        }
+      ],
+      "rate": 9.159410522208095,
+      "capacity": 9.159410522208095,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 9.159410522208095,
+          "capacity": 9.159410522208095,
+          "E": 26.25936988126965,
+          "Y": 20.501225385509912,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction phase-0",
+      "E": 30.424309992008666,
+      "Y": 12.41267132225873,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.42931328930994533,
+          "deltaE": 12.256435301409017
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.014050292852738958,
+          "deltaY": 0.17413778938050228
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.38586545179773285
+        },
+        {
+          "id": "weave",
+          "score": 0
+        },
+        {
+          "id": "hole",
+          "score": 0.45695081611462485
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 10.612164203928389,
+      "capacity": 10.612164203928389,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 10.612164203928389,
+          "capacity": 10.612164203928389,
+          "E": 30.424309992008666,
+          "Y": 12.41267132225873,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction phase-0.25",
+      "E": 25.78110570741393,
+      "Y": 14.04987737964298,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.37793503903981657,
+          "deltaE": 7.574442470768208
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.1584317052092833,
+          "deltaY": 1.8053816637700013
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.38586545179773285
+        },
+        {
+          "id": "weave",
+          "score": 0
+        },
+        {
+          "id": "hole",
+          "score": 0.45695081611462485
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 8.99258938650621,
+      "capacity": 8.99258938650621,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 8.99258938650621,
+          "capacity": 8.99258938650621,
+          "E": 25.78110570741393,
+          "Y": 14.04987737964298,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native construction phase-0.5",
+      "E": 23.417911899943142,
+      "Y": 15.58157946036888,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.37793503903981657,
+          "deltaE": 5.216949332290394
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.2946556004196394,
+          "deltaY": 3.337917187750657
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.38586545179773285
+        },
+        {
+          "id": "weave",
+          "score": 0
+        },
+        {
+          "id": "hole",
+          "score": 0.45695081611462485
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 8.168294579584577,
+      "capacity": 8.168294579584577,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 43.900780934496495,
+          "capacity": 43.900780934496495,
+          "E": 126.64114494384293,
+          "Y": 11.072387066245284,
+          "feed": "3.627490101738114e255"
+        },
+        "water": {
+          "rate": 25.89904168013358,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256"
+        },
+        "mixer": {
+          "rate": 8.168294579584577,
+          "capacity": 8.168294579584577,
+          "E": 23.417911899943142,
+          "Y": 15.58157946036888,
+          "feed": "3.264741091564305e256"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "same geometry has speed/yield phase tradeoff",
+      "aligned": {
+        "E": 30.424309992008666,
+        "Y": 12.41267132225873,
+        "stage": 4,
+        "phase": {
+          "same": {
+            "enabled": true,
+            "score": 0.42931328930994533,
+            "deltaE": 12.256435301409017
+          },
+          "opposite": {
+            "enabled": true,
+            "score": 0.014050292852738958,
+            "deltaY": 0.17413778938050228
+          }
+        },
+        "laws": [
+          {
+            "id": "rooms",
+            "score": 0.38586545179773285
+          },
+          {
+            "id": "weave",
+            "score": 0
+          },
+          {
+            "id": "hole",
+            "score": 0.45695081611462485
+          },
+          {
+            "id": "compound",
+            "score": 0
+          }
+        ],
+        "rate": 10.612164203928389,
+        "capacity": 10.612164203928389,
+        "nodes": {
+          "raw": {
+            "rate": 0.4600931765251268,
+            "capacity": 0.4600931765251268,
+            "feed": "2.357416924965142e256"
+          },
+          "fire": {
+            "rate": 43.900780934496495,
+            "capacity": 43.900780934496495,
+            "E": 126.64114494384293,
+            "Y": 11.072387066245284,
+            "feed": "3.627490101738114e255"
+          },
+          "water": {
+            "rate": 25.89904168013358,
+            "capacity": 25.89904168013358,
+            "E": 74.35359094182049,
+            "Y": 16.118699288073312,
+            "feed": "1.9946679147912179e256"
+          },
+          "mixer": {
+            "rate": 10.612164203928389,
+            "capacity": 10.612164203928389,
+            "E": 30.424309992008666,
+            "Y": 12.41267132225873,
+            "feed": "3.264741091564305e256"
+          }
+        },
+        "ctx": {
+          "coverage": 0.4,
+          "power": 3.4,
+          "similar": true,
+          "opposite": true,
+          "geometry": true,
+          "processingStage": 6,
+          "processingMethods": 4,
+          "processingSpatial": 4
+        }
+      },
+      "opposed": {
+        "E": 23.417911899943142,
+        "Y": 15.58157946036888,
+        "stage": 4,
+        "phase": {
+          "same": {
+            "enabled": true,
+            "score": 0.37793503903981657,
+            "deltaE": 5.216949332290394
+          },
+          "opposite": {
+            "enabled": true,
+            "score": 0.2946556004196394,
+            "deltaY": 3.337917187750657
+          }
+        },
+        "laws": [
+          {
+            "id": "rooms",
+            "score": 0.38586545179773285
+          },
+          {
+            "id": "weave",
+            "score": 0
+          },
+          {
+            "id": "hole",
+            "score": 0.45695081611462485
+          },
+          {
+            "id": "compound",
+            "score": 0
+          }
+        ],
+        "rate": 8.168294579584577,
+        "capacity": 8.168294579584577,
+        "nodes": {
+          "raw": {
+            "rate": 0.4600931765251268,
+            "capacity": 0.4600931765251268,
+            "feed": "2.357416924965142e256"
+          },
+          "fire": {
+            "rate": 43.900780934496495,
+            "capacity": 43.900780934496495,
+            "E": 126.64114494384293,
+            "Y": 11.072387066245284,
+            "feed": "3.627490101738114e255"
+          },
+          "water": {
+            "rate": 25.89904168013358,
+            "capacity": 25.89904168013358,
+            "E": 74.35359094182049,
+            "Y": 16.118699288073312,
+            "feed": "1.9946679147912179e256"
+          },
+          "mixer": {
+            "rate": 8.168294579584577,
+            "capacity": 8.168294579584577,
+            "E": 23.417911899943142,
+            "Y": 15.58157946036888,
+            "feed": "3.264741091564305e256"
+          }
+        },
+        "ctx": {
+          "coverage": 0.4,
+          "power": 3.4,
+          "similar": true,
+          "opposite": true,
+          "geometry": true,
+          "processingStage": 6,
+          "processingMethods": 4,
+          "processingSpatial": 4
+        }
+      }
+    },
+    {
+      "case": "real research gate 0",
+      "E": 9.940813519849746,
+      "Y": 9.493599916612121
+    },
+    {
+      "case": "real research gate 1",
+      "E": 18.451613362043755,
+      "Y": 10.2105612108343
+    },
+    {
+      "case": "real research gate 2",
+      "E": 18.451613362043755,
+      "Y": 10.2105612108343
+    },
+    {
+      "case": "real research gate 3",
+      "E": 23.417911899943142,
+      "Y": 15.58157946036888
+    },
+    {
+      "case": "real research gate 4",
+      "E": 23.417911899943142,
+      "Y": 15.58157946036888
+    },
+    {
+      "case": "spatial evidence locates real participating shapes",
+      "count": 18,
+      "valid": true
+    },
+    {
+      "case": "actual preview is free; save pays dye once",
+      "bill": {
+        "ink.wind": 1
+      },
+      "before": 9980,
+      "after": 9979
+    },
+    {
+      "case": "native save restores actual research, pigment, assignment and production",
+      "actual": {
+        "E": 372.0874204421924,
+        "Y": 12.940974023612192,
+        "stage": 4,
+        "phase": {
+          "same": {
+            "enabled": true,
+            "score": 0.8284424427445725,
+            "deltaE": 206.93492118691918
+          },
+          "opposite": {
+            "enabled": true,
+            "score": 0,
+            "deltaY": 0
+          }
+        },
+        "laws": [
+          {
+            "id": "rooms",
+            "score": 0.10861194930066716
+          },
+          {
+            "id": "weave",
+            "score": 0.8162911622480189
+          },
+          {
+            "id": "hole",
+            "score": 0.22998697089051368
+          },
+          {
+            "id": "compound",
+            "score": 0
+          }
+        ],
+        "rate": 0,
+        "capacity": 0,
+        "nodes": {
+          "raw": {
+            "rate": 0.4600931765251268,
+            "capacity": 0.4600931765251268,
+            "feed": "2.357416924965142e256"
+          },
+          "fire": {
+            "rate": 0,
+            "capacity": 0,
+            "E": 0,
+            "Y": 1,
+            "feed": "3.627490101738114e255",
+            "limitedBy": "processing"
+          },
+          "water": {
+            "rate": 25.89904168013358,
+            "capacity": 25.89904168013358,
+            "E": 74.35359094182049,
+            "Y": 16.118699288073312,
+            "feed": "1.9946679147912179e256"
+          },
+          "mixer": {
+            "rate": 0,
+            "capacity": 0,
+            "E": 0,
+            "Y": 1,
+            "feed": "3.264741091564305e256",
+            "limitedBy": "processing"
+          }
+        },
+        "ctx": {
+          "coverage": 0.4,
+          "power": 3.4,
+          "similar": true,
+          "opposite": true,
+          "geometry": true,
+          "processingStage": 6,
+          "processingMethods": 4,
+          "processingSpatial": 4
+        }
+      },
+      "restored": {
+        "E": 372.0874204421924,
+        "Y": 12.940974023612192,
+        "rate": 0
+      }
+    },
+    {
+      "case": "zero stock material flow supply",
+      "E": 372.0874204421924,
+      "Y": 12.940974023612192,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8284424427445725,
+          "deltaE": 206.93492118691918
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.10861194930066716
+        },
+        {
+          "id": "weave",
+          "score": 0.8162911622480189
+        },
+        {
+          "id": "hole",
+          "score": 0.22998697089051368
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 55.40712545933711,
+      "capacity": 129.78610870668393,
+      "nodes": {
+        "raw": {
+          "rate": 0.4600931765251268,
+          "capacity": 0.4600931765251268,
+          "feed": "2.357416924965142e256"
+        },
+        "fire": {
+          "rate": 3.6237919113854966,
+          "capacity": 43.84078153266229,
+          "E": 126.46806390103492,
+          "Y": 11.072425599659919,
+          "feed": "3.627490101738114e255",
+          "limitedBy": "ink.raw"
+        },
+        "water": {
+          "rate": 2.1407633366020553,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256",
+          "limitedBy": "ink.raw"
+        },
+        "mixer": {
+          "rate": 55.40712545933711,
+          "capacity": 129.78610870668393,
+          "E": 372.0874204421924,
+          "Y": 12.940974023612192,
+          "feed": "3.264741091564305e256",
+          "limitedBy": "ink.water"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "zero stock material flow scarce",
+      "E": 372.0874204421924,
+      "Y": 12.940974023612192,
+      "stage": 4,
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8284424427445725,
+          "deltaE": 206.93492118691918
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      },
+      "laws": [
+        {
+          "id": "rooms",
+          "score": 0.10861194930066716
+        },
+        {
+          "id": "weave",
+          "score": 0.8162911622480189
+        },
+        {
+          "id": "hole",
+          "score": 0.22998697089051368
+        },
+        {
+          "id": "compound",
+          "score": 0
+        }
+      ],
+      "rate": 0.02007097992548733,
+      "capacity": 129.78610870668393,
+      "nodes": {
+        "raw": {
+          "rate": 0.00016666666666666666,
+          "capacity": 0.00016666666666666666,
+          "feed": "0"
+        },
+        "fire": {
+          "rate": 0.001312702185947905,
+          "capacity": 43.84078153266229,
+          "E": 126.46806390103492,
+          "Y": 11.072425599659919,
+          "feed": "3.627490101738114e255",
+          "limitedBy": "ink.raw"
+        },
+        "water": {
+          "rate": 0.0007754818102897696,
+          "capacity": 25.89904168013358,
+          "E": 74.35359094182049,
+          "Y": 16.118699288073312,
+          "feed": "1.9946679147912179e256",
+          "limitedBy": "ink.raw"
+        },
+        "mixer": {
+          "rate": 0.02007097992548733,
+          "capacity": 129.78610870668393,
+          "E": 372.0874204421924,
+          "Y": 12.940974023612192,
+          "feed": "3.264741091564305e256",
+          "limitedBy": "ink.water"
+        }
+      },
+      "ctx": {
+        "coverage": 0.4,
+        "power": 3.4,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      }
+    },
+    {
+      "case": "native blueprint and device cards visible"
+    },
+    {
+      "case": "localized analysis and WIKI zh-CN",
+      "bounds": {
+        "width": 298,
+        "content": 298
+      },
+      "text": "03\n空间构筑\n\n空间构筑是利用工作轮廓之间的对应、交替、孔域承载和多心组织来提高加工速度与原料利用率的方法。每条阵律只作用于实际参与的工作域；同律每域取最强证据，各参与工作域独立计量。\n\n对应分域：真实交织且可经几何变换完整对应的工作轮廓，提高参与工作域的加工速度和原料利用率。 速度系数 0.9，利用率系数 1.8。\n\n编织环列：真实孔域周围，圆与非圆两族轮廓各至少三个，形成至少一半相邻位置的交替横交，主要提高加工速度。 速度系数 6，利用率系数 1.6。\n\n孔域对应：完整内层处于外层的真实孔域余量之内，父子参与工作域提高加工速度和原料利用率；色带按实际方位和弧长对应。 速度系数 1.2，利用率系数 4.5。\n\n多心复合：同一实际区域的不同孔域完整容纳多个独立工作环列，根据工作面积均衡、参与比例和环列质量提供组合增益。 速度系数 3.2，利用率系数 4.5。\n\nE域 = E基础 × [1 + Σ α × (g + 1.5 × 同相色证)]；Y域 = Y基础 + η × Σ γ × (g + 2.5 × 反相色证)。α、γ 为各空间阵律的速度／利用率系数；g 是该域的几何证据。同相和反相须有相应研究。E = ΣE域；Y = ΣE域 / Σ(E域 / Y域)。\n\n色带以实际阵列中心的径向为方向标志，沿逆时针真实弧长对应。跨孔域按方位分配一次贡献；每个对应位置只取较有效的同相或反相，涂层由较弱一侧限制。颜色与收益仍读取减色 RGB；金边、提亮和亮芯只是显示。反相提高 Y，减少每点成品的原料消耗，不直接提高 E。\n\n四条空间阵律由对应分域、编织环列、孔域对应、多心复合逐步开放。已有研究与染色保留；孔域对应研究前，复合环列保留原有同色对位／交错收益，研究后由空间对应替代。加工阵仍在原工坊绘制，子阵内部不参与加工结算。"
+    },
+    {
+      "case": "localized analysis and WIKI en-US",
+      "bounds": {
+        "width": 298,
+        "content": 298
+      },
+      "text": "03\nSpatial construction\n\nSpatial construction improves processing speed and material yield through contour correspondence, alternating circuits, hole support and multicentre organization. Each law affects only participating physical work domains; take its strongest proof per domain without duplicating gains from repeated primitives.\n\nCorresponding domains: Truly interwoven working contours corresponding under a complete geometric transform improve participating domains’ processing speed and material yield. Speed coefficient 0.9; yield coefficient 1.8.\n\nWoven circuit: Around a real hole, circle and noncircle families each have at least three members and alternate across at least half their real neighbor crossings, mainly improving processing speed. Speed coefficient 6; yield coefficient 1.6.\n\nHole correspondence: A complete inner circuit within actual outer-hole clearance improves its participating parent/child domains’ speed and material yield; pigment corresponds by physical direction and arclength. Speed coefficient 1.2; yield coefficient 4.5.\n\nMulticentre composition: Distinct holes of one physical region completely contain independent working circuits. Balanced work areas, participation and circuit quality determine their composition bonus. Speed coefficient 3.2; yield coefficient 4.5.\n\nE(domain) = E(base) × [1 + Σ α × (g + 1.5 × same-phase evidence)]; Y(domain) = Y(base) + η × Σ γ × (g + 2.5 × opposite-phase evidence). α and γ are each spatial law’s speed/yield coefficients; g is its local geometric proof. Phase bonuses require the corresponding studies. E = ΣE(domain); Y = ΣE(domain) / Σ(E(domain) / Y(domain)).\n\nUse the radial direction from the actual circuit centre as the boundary mark, then compare counterclockwise physical arclength. Cross-hole correspondence allocates each contribution once by direction. Each corresponding position takes only the stronger same/opposite phase, limited by the weaker coating. Subtractive RGB drives effects; gold edging, brightening and highlights are presentation only. Opposite phase raises Y and reduces material consumed per output; it does not directly raise E.\n\nThe four spatial studies unlock Corresponding domains, Woven circuit, Hole correspondence and Multicentre composition in order. Paid research and retained pigment survive reload. Until Hole correspondence is researched, composite circuits retain their original aligned/staggered same-color term; spatial correspondence replaces it afterward. Draw processing sigils in the existing studio; sub-sigil interiors do not participate in processing settlement."
+    },
+    {
+      "case": "mobile spatial analysis scrolls to WIKI"
+    }
+  ],
+  "errors": []
+}

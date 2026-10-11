@@ -98,9 +98,9 @@ function boundarySmooth(g:RegionGeometry, ids:number[]) {
 /** Exact winding of the physical half-edge boundary, including circle arcs
  * and holes. A face probe is very close to its edge, so display polygons are
  * not a reliable containment test here. */
-function inPhysicalRegion(g:RegionGeometry,owner:number,p:V2) {
+export function inPhysicalRegion(g:RegionGeometry,owner:number,p:V2,edges=g.regions[owner].edges) {
   let winding=0
-  for(const id of g.regions[owner].edges){const e=g.edges[id];if(e.left===e.right)continue
+  for(const id of edges){const e=g.edges[id];if(e.left===e.right)continue
     const sign=e.left===owner?1:-1,c=e.curve
     if(c.t==='circle'){
       const dy=(p.y-c.c.y)/c.r;if(Math.abs(dy)>=1)continue

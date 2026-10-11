@@ -8,8 +8,8 @@ import { importSave, serialize } from '../src/core/save/save'
 import type { ShapeDef, SigilDoc } from '../src/core/sigil/types'
 import { buildNestedDrawing } from '../src/ui/sigil/nested'
 import { NestedBitmapContents, SigilThumb, packNestedPaint, setDesignLookup } from '../src/ui/sigil/render'
-import { paintInterval, pigmentColor } from '../src/core/ink/pigment'
-import { coloredPaths, InkOverlay } from '../src/ui/sigil/inkDrawing'
+import { paintInterval, pigmentRGB } from '../src/core/ink/pigment'
+import { coloredPaths, InkOverlay, pigmentAppearance } from '../src/ui/sigil/inkDrawing'
 
 const circle = (id: string): ShapeDef => ({ id, seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: 0.8 } })
 const sub = (id: string, did: number, rot = 0): ShapeDef => ({ id, seq: 2, prim: 'sub', p: { cx: 0, cy: 0, r: 0.3, rot, did } })
@@ -21,7 +21,7 @@ describe('nested drawing', () => {
   it('retains actual pigment colors in thumbnails, child definitions and worker paint paths', () => {
     const painted = doc([paintInterval(circle('painted'), .1, .3, { fire: 2, water: 1 })])
     const serialized = JSON.stringify(painted)
-    const color = pigmentColor({ fire: 2, water: 1 })
+    const color = pigmentAppearance(pigmentRGB({ fire: 2, water: 1 })).body
     setDesignLookup(id => id === 'd1' ? painted : undefined)
     expect(renderToStaticMarkup(createElement(SigilThumb, { doc: painted }))).toContain(`stroke="${color}"`)
     const parent = doc([sub('child', 1)])

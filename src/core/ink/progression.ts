@@ -16,6 +16,7 @@ export function inkContext(g: Game) {
     processingStage:g.hasResearch('r.ink.correspondence')?6:g.hasResearch('r.ink.hierarchy')?5:g.hasResearch('r.ink.envelope')?4
       :g.hasResearch('r.ink.coordination')?3:g.hasResearch('r.ink.domains')?2:g.hasResearch('r.ink.processing')?1:0,
     processingMethods:g.hasResearch('r.ink.arrays')?4:g.hasResearch('r.ink.junctions')?3:g.hasResearch('r.ink.closed')?2:g.hasResearch('r.ink.contour')?1:0,
+    processingSpatial:g.hasResearch('r.ink.multicentre')?4:g.hasResearch('r.ink.holeCorrespondence')?3:g.hasResearch('r.ink.weaving')?2:g.hasResearch('r.ink.rooms')?1:0,
   } : undefined
 }
 export const inkUnlocked = (g: Game, id: InkId) => inInkWorld(g) && g.hasResearch(`r.ink.${id in FUSIONS ? 'mixer' : id}`)

@@ -937,6 +937,16 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         {"kind":"text","key":"wiki.processing.method.scaled"},
         {"kind":"text","key":"wiki.processing.method.spiral"}
       ]},
+      {"id":"spatial","title":"processing.spatial","blocks":[
+        {"kind":"text","key":"processing.spatial.help"},
+        {"kind":"text","key":"wiki.processing.spatial.rooms"},
+        {"kind":"text","key":"wiki.processing.spatial.weave"},
+        {"kind":"text","key":"wiki.processing.spatial.hole"},
+        {"kind":"text","key":"wiki.processing.spatial.compound"},
+        {"kind":"formula","key":"wiki.processing.spatial.settlement"},
+        {"kind":"text","key":"wiki.processing.spatial.phase"},
+        {"kind":"text","key":"wiki.processing.spatial.compatibility"}
+      ]},
       { "id": "progression", "title": "wiki.ink-processing.progression.title", "blocks": [
         { "kind": "text", "key": "wiki.ink-processing.progression.0" },
         { "kind": "text", "key": "wiki.ink-processing.progression.1" }

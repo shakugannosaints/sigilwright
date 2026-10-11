@@ -46,8 +46,8 @@ function buildColoredPaths(shape: ShapeDef): PaintPath[] {
         const r = path.curve.r, mid = pathPoint(path, (from + to) / 2)
         d += ` A${r},${r} 0 0,1 ${mid.x},${mid.y} A${r},${r} 0 0,1 ${b.x},${b.y}`
       } else d += ` L${b.x},${b.y}`
-      for (const [width, opacity] of A.pigment.halo) out.push({ d, fade: null, ink: color.halo, opacity, width })
-      out.push({ d, fade: null, ink: color.body, opacity: 1, width: A.pigment.width },
+      out.push({ d, fade: null, ink: A.brass, opacity: A.pigment.edgeOpacity, width: A.pigment.edgeWidth },
+        { d, fade: null, ink: color.body, opacity: 1, width: A.pigment.width },
         { d, fade: null, ink: color.core, opacity: A.pigment.coreOpacity, width: A.pigment.coreWidth })
     }
   }
