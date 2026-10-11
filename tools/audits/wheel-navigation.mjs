@@ -96,6 +96,12 @@ try {
       const b = await rect(sel)
       check(`${id}: content enlarges without shrinking the panel`, (await reading())[id] > 1 && Math.abs(b.w - b.parentW) < 2, b)
     }
+    if (name === 'studio') {
+      const beforeRail = await rect('.studio-tools'), preferences = JSON.stringify(await reading())
+      await wheel('.studio-tools')
+      const afterRail = await rect('.studio-tools')
+      check('drawing controls keep their size while Ctrl-wheel is suppressed', preferences === JSON.stringify(await reading()) && Math.abs(beforeRail.w - afterRail.w) < 1, { beforeRail, afterRail })
+    }
   }
   await wheel('.st-panels .reforge', -160)
   check('star reset cards have their own reading size', (await reading())['panel.stars.resets'] > 1)
@@ -190,6 +196,14 @@ try {
       return r.width > p.width + 2 || child.scrollWidth > child.clientWidth + 2
     }).slice(0, 15).map(child => ({ class: child.className, width: child.clientWidth, scroll: child.scrollWidth })))
     check(`${label}: home content reflows within its reading viewport`, bounds.scrollW <= bounds.clientW + 2, bounds)
+    if (layout === 'mobile') {
+      const lines = await page.locator('.ts-go').evaluate(el => {
+        const text = [...el.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+        const range = document.createRange(); range.selectNodeContents(text)
+        return range.getClientRects().length
+      })
+      check('phone: enlarged Continue label stays on one line', lines === 1, lines)
+    }
     await scrollBottom('.title-screen', `${label}: home reaches its footer`)
   }
   await view('library')

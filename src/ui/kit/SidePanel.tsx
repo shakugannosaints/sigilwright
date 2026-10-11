@@ -50,7 +50,7 @@ export function SidePanel({ id, title, children }: { id: PanelId; title: string;
   }
   if (mobile) return <>{children}</>
   return <div ref={host} className={`side-panel-shell side-${side}`} data-panel={id} data-collapsed={pref.collapsed}>
-    <div className="side-panel-content" hidden={pref.collapsed} {...reading}>
+    <div className="side-panel-content" hidden={pref.collapsed} {...(id === 'studio.left' ? {} : reading)}>
       <DisplayActivity active={!pref.collapsed}>{children}</DisplayActivity>
     </div>
     <button className="side-panel-toggle" aria-label={t(pref.collapsed ? 'layout.panel.expand' : 'layout.panel.collapse', { name: title })}

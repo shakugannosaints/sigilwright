@@ -9,7 +9,7 @@
 .title-screen[data-reading-zoom] .ts-layout { overflow-wrap: anywhere; }
 .title-screen[data-reading-zoom] .ts-eyebrow { max-width: 100%; font-size: min(.8125rem, 7cqi); }
 .title-screen[data-reading-zoom] .ts-actions { max-width: 100%; text-align: center; }
-.title-screen[data-reading-zoom] .ts-go { max-width: 100%; height: auto; min-height: 40px; white-space: normal; }
+.title-screen[data-reading-zoom] .ts-go { max-width: 100%; height: auto; min-height: 40px; padding-inline: 12px; letter-spacing: .12em; white-space: normal; }
 .title-screen[data-reading-zoom] .release-kicker, .title-screen[data-reading-zoom] .release-pagination, .title-screen[data-reading-zoom] .release-community { flex-wrap: wrap; }
 .al-grid[data-reading-zoom] { zoom: var(--reading-zoom); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .al-view .al-grid[data-reading-zoom] { padding-right: calc((var(--dock-right-width) + 34px) * var(--ui-scale) / var(--reading-zoom)); }
