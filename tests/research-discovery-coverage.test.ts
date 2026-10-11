@@ -10,6 +10,7 @@ import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { packPreview, unpackPreview } from '../src/ui/studio/preview'
 import { deserialize, serialize } from '../src/core/save/save'
 import { PHI } from '../src/content/primitives/curves'
+import { processingExamples } from './fixtures/processingExamples'
 
 const put = (doc: SigilDoc, prim: string, p: Record<string, number>) => addShape(doc, prim, p).doc
 const polygon = (prim: string, R = .4) => put(emptyDoc(), prim, { cx: 0, cy: 0, R, rot: Math.PI / 2 })
@@ -55,6 +56,12 @@ const samples: Record<string, () => SigilDoc> = {
   'st.petal': () => put(put(emptyDoc(), 'rose', { cx: 0, cy: 0, R: .9, rot: 0, n: 4 }), 'tri', { cx: .5, cy: 0, R: .06, rot: Math.PI / 2 }),
   'st.lock': () => put(polygon('tri', .6), 'cycloid', { cx: 0, cy: 0, R: .6, rot: Math.PI / 2, n: 3 }),
   'st.growth': growth,
+  'st.region.enclosure': () => processingExamples().winding,
+  'st.region.annulus': () => processingExamples().winding,
+  'st.region.shared': () => processingExamples().mixer,
+  'st.region.tangent': () => processingExamples().closed,
+  'st.region.rotation': () => processingExamples().parallel,
+  'st.region.opposition': () => processingExamples().parallel,
 }
 
 describe('complete current one-off research discovery coverage', () => {
@@ -65,7 +72,10 @@ describe('complete current one-off research discovery coverage', () => {
   })
   it.each(pairs)('recognizes %s through %s with no premature effect or repeated discovery', (id, rule) => {
     const g = new Game(), doc = samples[rule]()
-    const context = { ...baseline, researchPending: (research: string) => !g.hasResearched(research), sub: (did: number) => did === 7 ? child : null }
+    // This unit test isolates registered recognition; native ink access is tested separately below.
+    const context = { ...baseline, ink: rule.startsWith('st.region.')
+      ? { coverage: .1, power: 1, similar: true, opposite: true, geometry: true } : undefined,
+      researchPending: (research: string) => !g.hasResearched(research), sub: (did: number) => did === 7 ? child : null }
     const before = g.researchCost(id), result = analyze(doc, context)
     expect(result.observations?.some(hit => hit.rule === rule)).toBe(true)
     expect(result.features.applied.has(rule)).toBe(false)
@@ -92,6 +102,19 @@ describe('complete current one-off research discovery coverage', () => {
     expect(g.hasResearch('r.sub')).toBe(false)
     const missing = put(emptyDoc(), 'sub', { did: 999, cx: 0, cy: 0, r: .5, rot: 0 })
     expect(g.analyzeDoc(missing).observations?.some(hit => hit.rule === 'core.sub')).toBe(false)
+  })
+
+  it('keeps the current native processing gate distinct from isolated region recognition', () => {
+    const g = new Game()
+    g.state.flags['ink.0'] = 1
+    g.state.inkWorld = { version: 1, enteredAt: 0, sourceId: 'd0', sourceDoc: emptyDoc(),
+      usage: { capacity: 100, precision: .00001, symCap: 20, junctionCap: 20, ward: 6, subDepth: 10 } }
+    g.invalidate()
+    expect(g.ctx().ink?.geometry).toBe(false)
+    const a = g.analyzeDoc(processingExamples().winding)
+    expect(a.observations?.some(hit => hit.rule.startsWith('st.region.'))).toBe(false)
+    g.notice(a)
+    expect(g.researchDiscovered('r.ink.processing')).toBe(false)
   })
 
   it.each(['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'])('does not treat a bare curve as evidence for %s', rule => {

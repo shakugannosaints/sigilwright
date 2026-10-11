@@ -11,6 +11,11 @@ import { REGION_COLOR } from '../../core/ink/region-color'
 import { calculationText } from '../kit/calculations'
 import { GLOSSARY } from '../kit/glossary'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
+import { game } from '../runtime'
+import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
+
+export const wikiGlossary = () => GLOSSARY.filter(entry => glossaryAvailable(game, entry))
+export const wikiCommands = () => R.commands.all().filter(command => commandAvailable(game, command.id))
 
 /** Only balance constants and reference text; browsing never asks Game to solve. */
 export function wikiText(key: string): string {
@@ -35,8 +40,8 @@ export function wikiBlockText(block: WikiBlock): string {
     case 'calculation': return calculationText(block.id) ?? ''
     case 'steps': return block.items.map(wikiText).join(' ')
     case 'table': return [...block.headers, ...block.rows.flat()].map(wikiText).join(' ')
-    case 'commands': return R.commands.all().map(c => `${c.verbs.join(' ')} ${c.syntax} ${t(c.descKey)}`).join(' ')
-    case 'glossary': return GLOSSARY.map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
+    case 'commands': return wikiCommands().map(c => `${c.verbs.join(' ')} ${c.syntax} ${t(c.descKey)}`).join(' ')
+    case 'glossary': return wikiGlossary().map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
   }
 }
 export function wikiEntryText(entry: WikiEntry): string {

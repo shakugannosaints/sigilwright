@@ -5,6 +5,8 @@ import en from '../src/i18n/en-US.json'
 import { setLocale, getLocale } from '../src/i18n'
 import { R } from '../src/core/registry'
 import { BAL } from '../src/content/economy/balance'
+import { game } from '../src/ui/runtime'
+import { commandAvailable } from '../src/ui/kit/contentVisibility'
 import { runCommands } from '../src/core/commands/parse'
 import { tryEvaluate } from '../src/core/math/expr'
 import { emptyDoc } from '../src/core/sigil/types'
@@ -77,9 +79,12 @@ it('documents ley coefficients and caps from the same balance values used by rul
     expect(searchWiki(lang === 'zh-CN' ? '间距对数' : 'adjacent gap pairs').map(e => e.id)).toContain('ley')
   }
 })
-it('documents all registered commands without exposing testing codes', () => {
+it('documents available commands without exposing locked drawing instructions or testing codes', () => {
   const block: WikiBlock = { kind: 'commands' }, text = wikiBlockText(block)
-  for (const c of R.commands.all()) { expect(text).toContain(c.syntax); expect(text).toContain(c.verbs[0]) }
+  for (const c of R.commands.all()) {
+    if (commandAvailable(game, c.id)) expect(text).toContain(c.syntax)
+    else expect(text).not.toContain(c.syntax)
+  }
   expect(text).not.toMatch(/whosyourdaddy|thereisnospoon/)
 })
 it('ships executable drawing examples, with the saved-design example explicitly requiring a source', async () => {

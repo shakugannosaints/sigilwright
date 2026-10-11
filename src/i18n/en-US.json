@@ -867,6 +867,7 @@
  "codex.state.mastered": "Mastered",
  "codex.state.unknown": "Undiscovered",
  "codex.state.locked": "Not unlocked",
+ "codex.description.locked": "Details appear when progression opens this content. Discoveries made while exploring are remembered early.",
  "codex.tab.named": "Patterns",
  "codex.tab.research": "Research",
  "codex.tab.techniques": "Techniques",

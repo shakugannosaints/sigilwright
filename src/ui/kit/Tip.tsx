@@ -6,6 +6,8 @@ import { Icon } from './Icon'
 import { GLOSSARY, glossaryParts, type GlossaryEntry } from './glossary'
 import { explanationSummary, openWiki, topicForTerm, type WikiDetail, type WikiTarget } from '../codex/wikiReference'
 import { inTipRect, inTipTransit, type TipPoint, type TipRect } from './tipTransit'
+import { glossaryAvailable } from './contentVisibility'
+import { game } from '../runtime'
 
 interface TipWindow { id: number; owner: string; content: ReactNode; x: number; y: number; sticky: boolean; parentId?: number }
 interface TipState {
@@ -169,6 +171,7 @@ export function Tip({ content, children, delay = 320, label }: { content: ReactN
 
 function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
   useLocale()
+  if (!glossaryAvailable(game, entry)) return children
   const target = { id: 'term-index', term: entry.id }
   const body = <TipBody title={entry.name} body={explanationSummary(entry.body)} target={target} />
   const open = () => { useTipStore.getState().clear(); openWiki(target) }

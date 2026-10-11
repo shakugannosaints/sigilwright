@@ -93,6 +93,10 @@
 
 图谱状态统一为「已发现 · 尚未解锁 / Discovered · Not unlocked」「可收录 / Ready to collect」「已收录 / Collected」。发现指几何证据成立，收录指原生工具齐备后正式取得权益；不把发现写成奖励已经生效。收录前的奖励摘要标注「收录奖励（尚未生效）」；免费操作统一用「免费收录 / Collect for free」。具名阵、拾遗与地脉条目共用这些状态，图录作品仍使用原有作品收录规则。
 
+说明揭示使用 `src/ui/kit/contentVisibility.ts` 的共享条件。研究尚未满足阶段或前置时，只保留名称、条件、费用和进度关系；可购买的数值提升保留收益预览，不以资源是否足够决定可见性。原生图元的作图说明等待工具开放，购买前仍展示工具名称。阵律的具体效果等待掌握或实际发现；当前阶段、原生工具齐备的探索阵律保留提示。复杂曲线、子阵与铭文提示的工具条件集中维护，新增此类提示须同步核对。
+
+WIKI 术语索引、词条浮窗、命令表和搜索索引使用同一条件，并随进度变化刷新。通用计算文章保留为参考资料；玩家实际发现的研究保留揭示、首研折扣和锁定条件，收藏保留图形、韵笔及待领取奖励。不能把这些说明条件应用到几何识别、研究支付或奖励结算上，也不能因隐藏说明而抹掉已记录的发现。
+
 名称和说明位于 `src/i18n/zh-CN.json`、`en-US.json`；名词浮窗位于 `src/ui/kit/glossary.ts`，名称与正文分别指定 `nameKey`、`bodyKey`；公式解释位于 `src/ui/kit/calculations.ts`。不能按相同中文反查浮窗名称，否则“阵图 / Artwork”等不同语义的同文键会互相覆盖。`localizeText` 仍用于阶段工程与历史公告；修改工程原文时须同步对应字典值。
 
 验证命令：`pnpm exec vitest run tests/terminology.test.ts tests/i18n.test.ts tests/localization.test.ts tests/glossary.test.tsx tests/delta.test.ts --maxWorkers=2`。检查覆盖固定翻译键、跨界面名称、现行说明中的旧词、浮窗匹配和品质格式，并通过真实组件比较试炼与分享数值；不能代替逐条语义审校或浏览器排版验收。

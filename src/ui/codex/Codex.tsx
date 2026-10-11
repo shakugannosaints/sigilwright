@@ -33,6 +33,7 @@ import { Calculations } from './Calculations'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout } from './researchLayout'
+import { researchExplanationAvailable, ruleHintAvailable, ruleRevealed } from '../kit/contentVisibility'
 
 type Tab = 'research' | 'ink' | 'rules' | 'techniques' | 'named' | 'calculations' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
@@ -187,6 +188,7 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.research')}</div>
   const r = R.research.must(id)
   const discovered = game.researchDiscovered(id)
+  const explain = researchExplanationAvailable(game, id)
   if (!game.researchVisible(id) && !discovered) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim"><GlossaryText>{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</GlossaryText></p></div>
   const L = game.researchLevel(id)
   const max = levelsOf(r)
@@ -209,7 +211,7 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
       <div className="cx-d-content">
         <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
         <div className="cx-d-title serif">{t(r.nameKey)}</div>
-        <p className="cx-d-desc"><GlossaryText>{t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined)}</GlossaryText></p>
+        <p className="cx-d-desc"><GlossaryText>{explain ? t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined) : t('codex.description.locked')}</GlossaryText></p>
         {discounted && <div className="cx-discovery-info" data-research-discovery={id}>
           <span className="cx-discovery-badge">{t('codex.discovery.badge')}</span>
           <p>{t('codex.discovery.help')}</p>
@@ -225,25 +227,25 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
           {r.requires.filter(q => !game.hasResearch(q) || game.researchLevel(q) < (r.requiresLevels?.[q] ?? 1)).map(q => <div key={q}>{t('codex.discovery.requires', { name: game.researchVisible(q) || game.researchDiscovered(q) ? R.research.must(q).nameKey : 'codex.veiled', level: r.requiresLevels?.[q] ?? 1 })}</div>)}
           {r.gateRule && (game.state.rules[r.gateRule] ?? 'unknown') === 'unknown' && <div>{t('codex.veiled.rule.help')}</div>}
         </div>}
-        {rule && (
+        {explain && rule && ruleRevealed(game, rule.id) && (
           <button className="cx-rule-ref" onClick={() => onRule(rule.id)}>
             <Icon name={rule.icon} size={14} /><span className="serif">{t(rule.nameKey)}</span><span className="dim">{ruleDesc(rule)}</span>
           </button>
         )}
-        {eff && (
+        {explain && eff && (
           <div className="cx-eff mono">
             <span className="dim">{t('codex.level', { l: L, max })}</span>
             <span className="cx-eff-v">{tidyNums(eff.cur, nf)}</span>
             {!maxed && <><Icon name="chevronRight" size={12} /><span className="cx-eff-v next">{tidyNums(eff.next, nf)}</span></>}
           </div>
         )}
-        {/^r\.(course|album)\./.test(id) && <EngineeringRewards research={r} level={L} />}
-        {unlocks.length > 0 && (
+        {explain && /^r\.(course|album)\./.test(id) && <EngineeringRewards research={r} level={L} />}
+        {(explain || ready) && unlocks.length > 0 && (
           <div className="cx-unlocks">
             {unlocks.map((u, i) => <span key={i} className="chip"><Icon name={u.icon} size={12} />{u.label}</span>)}
           </div>
         )}
-        {r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
+        {explain && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
         {!maxed && <CostTable cost={cost} />}
         {bulk && bulk.levels > 1 && <div className="cx-req dim">{t('codex.bulk.cost', { n: bulk.levels })} <Cost cost={bulk.cost} /></div>}
         {relations.map(({ key, entries }) => <div key={key} className="cx-req cx-relations dim">
@@ -331,13 +333,14 @@ export function RuleCards({ onPick, picked, fresh }: { onPick: (id: string) => v
   )
 }
 
-function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) => void }) {
+export function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) => void }) {
   useLocale()
   useTicker(4)
   if (!id) return <div className="cx-detail-empty serif">{t('flavor.codex.rules')}</div>
   const r = R.rules.must(id)
   const st = game.state.rules[r.id] ?? 'unknown'
   const known = ruleKnown(game, id)
+  const revealed = ruleRevealed(game, id)
   const research = unlockResearchOf(r.id)
   const deep = deepeningOf(r.id)
   return (
@@ -345,8 +348,8 @@ function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: string) 
       <div className="cx-d-content">
         <div className="eyebrow">{t(`studio.phase.${r.phase}`)}</div>
         <div className="cx-d-title serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</div>
-        <p className="cx-d-desc"><GlossaryText>{known ? ruleDesc(r) : t(r.hintKey ?? `codex.rule.hint.${r.phase}`)}</GlossaryText></p>
-        {known && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
+        <p className="cx-d-desc"><GlossaryText>{revealed ? ruleDesc(r) : ruleHintAvailable(game, id) ? t(r.hintKey ?? `codex.rule.hint.${r.phase}`) : t('codex.description.locked')}</GlossaryText></p>
+        {revealed && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
       </div>
       <div className="cx-d-foot">
         <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(st === 'aware' && research && game.researchDiscount(research.id) < 1 ? 'codex.discovery.rule' : ruleStateKey(game, r.id))}</span>
@@ -373,7 +376,7 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
           ...(d.grants.tools ?? []).map(x => ({ icon: x, label: t(`tool.${x}`) })),
         ]
         return (
-          <div key={d.id} data-search-title={t(d.nameKey)} data-search-text={t(learned ? d.descKey : d.hintKey)} className={`cx-tech panel ${learned ? 'learned' : open ? 'open' : 'locked'}`}>
+          <div key={d.id} data-search-title={t(d.nameKey)} data-search-text={t(learned ? d.descKey : open ? d.hintKey : 'codex.description.locked')} className={`cx-tech panel ${learned ? 'learned' : open ? 'open' : 'locked'}`}>
             <div className="cx-tech-head">
               <Icon name={d.icon} size={20} />
               <span className="serif">{t(d.nameKey)}</span>
@@ -381,7 +384,7 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
               <span className="spacer" />
               <span className={`cx-rule-state ${learned ? 'mastered' : ''}`}>{t(learned ? 'codex.tech.learned' : 'codex.tech.open')}</span>
             </div>
-            <p className="cx-tech-body"><GlossaryText>{t(learned ? d.descKey : d.hintKey)}</GlossaryText></p>
+            <p className="cx-tech-body"><GlossaryText>{t(learned ? d.descKey : open ? d.hintKey : 'codex.description.locked')}</GlossaryText></p>
             <div className="cx-unlocks">
               {grants.map((g, i) => <span key={i} className={`chip ${learned ? 'gold' : ''}`}><Icon name={g.icon} size={12} />{g.label}</span>)}
             </div>

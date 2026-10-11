@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { t, useLocale } from '../../i18n'
-import { R } from '../../core/registry'
 import { GlossaryText } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { usePageSearchSource } from '../kit/PageSearch'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from './wikiCatalog'
-import { searchWiki, wikiBlockText, wikiEntryText, wikiText } from './wikiText'
+import { searchWiki, wikiBlockText, wikiEntryText, wikiText, wikiCommands, wikiGlossary } from './wikiText'
 import './wiki.css'
-import { GLOSSARY } from '../kit/glossary'
+import { useGameChange } from '../store'
 import { calculationText } from '../kit/calculations'
 import { openWiki, useWikiReference } from './wikiReference'
 
@@ -36,11 +35,11 @@ function Block({ block }: { block: WikiBlock }) {
     </table></div>
     case 'commands': return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table wiki-commands">
       <thead><tr><th scope="col">{t('wiki.ui.command')}</th><th scope="col">{t('wiki.ui.syntax')}</th></tr></thead>
-      <tbody>{R.commands.all().map(command => <tr key={command.id}><td><code>{command.verbs[0]}</code>
+      <tbody>{wikiCommands().map(command => <tr key={command.id}><td><code>{command.verbs[0]}</code>
         {command.verbs.length > 1 && <span className="wiki-alias mono">{command.verbs.slice(1).join(' / ')}</span>}</td>
         <td><code>{command.syntax}</code><p>{t(command.descKey)}</p></td></tr>)}</tbody>
     </table></div>
-    case 'glossary': return <div className="wiki-definitions">{GLOSSARY.map(entry => <section key={entry.id} className="wiki-definition">
+    case 'glossary': return <div className="wiki-definitions">{wikiGlossary().map(entry => <section key={entry.id} className="wiki-definition">
       <h3 className="serif" tabIndex={-1} id={`wiki-term-${entry.id}`}>{entry.name}</h3>
       <p><GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText></p>
       {calculationText(entry.id) && <div className="wiki-calculation"><p><GlossaryText exclude={[entry.id]}>{calculationText(entry.id)}</GlossaryText></p></div>}
@@ -51,6 +50,7 @@ function Block({ block }: { block: WikiBlock }) {
 /** A catalog, full-text index and one readable article; entries are presentation only. */
 export function Calculations() {
   const locale = useLocale()
+  const progress = useGameChange()
   const { target, detail, nonce } = useWikiReference()
   const [selected, setSelected] = useState('orientation')
   const [query, setQuery] = useState('')
@@ -61,7 +61,7 @@ export function Calculations() {
     ? { id: 'context', group: 'start', title: 'wiki.ui.context', intro: 'wiki.ui.contextIntro', sections: [], related: detail.related ?? ['term-index', 'terms'] }
     : WIKI_ENTRIES.find(e => e.id === selected) ?? WIKI_ENTRIES[0]
   const group = WIKI_GROUPS.find(g => g.id === entry.group)!
-  const matches = useMemo(() => searchWiki(query), [query, locale])
+  const matches = useMemo(() => searchWiki(query), [query, locale, progress])
   const navigate = useCallback((id: string) => {
     setSelected(id); setCatalogOpen(false)
     requestAnimationFrame(() => { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) })
@@ -81,9 +81,9 @@ export function Calculations() {
   const source = useMemo(() => ({ view: 'codex' as const, scope: 'codex.calculations', title: t('wiki.ui.title'),
     items: [...WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
       text: wikiEntryText(e), select: () => navigate(e.id) })),
-      ...GLOSSARY.map(term => ({ id: `wiki:term:${term.id}`, label: term.name, detail: t('wiki.term-index.title'),
+      ...wikiGlossary().map(term => ({ id: `wiki:term:${term.id}`, label: term.name, detail: t('wiki.term-index.title'),
         text: `${term.body} ${calculationText(term.id) ?? ''}`, select: () => openWiki({ id: 'term-index', term: term.id }) }))],
-  }), [locale, navigate])
+  }), [locale, navigate, progress])
   usePageSearchSource(source)
   return <div className="wiki-library">
     <header className="wiki-masthead">
