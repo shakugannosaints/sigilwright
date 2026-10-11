@@ -1,0 +1,1688 @@
+{
+  "browser": "Installed Edge, headless",
+  "checks": [
+    {
+      "width": 1280,
+      "route": "弧叶",
+      "designs": 5,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "弧带",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "复合弧叶",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "弧叶界映",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "边界对应",
+      "designs": 2,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "弧叶调和",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "成熟家族",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 1280,
+      "route": "反例",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "弧叶",
+      "designs": 5,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "弧带",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "复合弧叶",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "弧叶界映",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "边界对应",
+      "designs": 2,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "弧叶调和",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "成熟家族",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 360,
+      "route": "反例",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "弧叶",
+      "designs": 5,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "弧带",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "复合弧叶",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "弧叶界映",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "边界对应",
+      "designs": 2,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "弧叶调和",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "成熟家族",
+      "designs": 4,
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "width": 320,
+      "route": "反例",
+      "designs": 3,
+      "overflow": false,
+      "geometry": true
+    }
+  ],
+  "inline": [
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶",
+      "index": 0,
+      "name": "弧叶① 交织狭窄",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶",
+      "index": 1,
+      "name": "弧叶② 增加鼓度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶",
+      "index": 2,
+      "name": "弧叶③ 完整轮转",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶",
+      "index": 3,
+      "name": "弧叶④ 调整长宽比",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶",
+      "index": 4,
+      "name": "弧叶⑤ 转为切向",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧带",
+      "index": 0,
+      "name": "弧带① 同心扇段重叠",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧带",
+      "index": 1,
+      "name": "弧带② 分开曲率中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧带",
+      "index": 2,
+      "name": "弧带③ 调整带宽",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧带",
+      "index": 3,
+      "name": "弧带④ 扩大交织",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 0,
+      "name": "复合① 保留中央孔域",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 1,
+      "name": "复合② 内叶占孔过满",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 2,
+      "name": "复合③ 内叶过小",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 3,
+      "name": "复合④ 调整内叶尺度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶界映",
+      "index": 0,
+      "name": "界映① 内叶对位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶界映",
+      "index": 1,
+      "name": "界映② 内叶转动 15°",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶界映",
+      "index": 2,
+      "name": "界映③ 内叶交错",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "边界对应",
+      "index": 0,
+      "name": "标弧① 平均色相同·条带错位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "边界对应",
+      "index": 1,
+      "name": "标弧② 修正条带位置",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶调和",
+      "index": 0,
+      "name": "调和① 全图汽墨",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶调和",
+      "index": 1,
+      "name": "调和② 分开外露弧与共有弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "弧叶调和",
+      "index": 2,
+      "name": "调和③ 将颜色角色放反",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 0,
+      "name": "家族·八圆吞吐",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 1,
+      "name": "家族·八叶旋纹",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 2,
+      "name": "家族·双层圆列",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 3,
+      "name": "家族·圆列内叶",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "反例",
+      "index": 0,
+      "name": "对照·未闭合的单侧弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "反例",
+      "index": 1,
+      "name": "对照·双同心环",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "route": "反例",
+      "index": 2,
+      "name": "对照·拥挤共有中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶",
+      "index": 0,
+      "name": "弧叶① 交织狭窄",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶",
+      "index": 1,
+      "name": "弧叶② 增加鼓度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶",
+      "index": 2,
+      "name": "弧叶③ 完整轮转",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶",
+      "index": 3,
+      "name": "弧叶④ 调整长宽比",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶",
+      "index": 4,
+      "name": "弧叶⑤ 转为切向",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧带",
+      "index": 0,
+      "name": "弧带① 同心扇段重叠",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧带",
+      "index": 1,
+      "name": "弧带② 分开曲率中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧带",
+      "index": 2,
+      "name": "弧带③ 调整带宽",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧带",
+      "index": 3,
+      "name": "弧带④ 扩大交织",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 0,
+      "name": "复合① 保留中央孔域",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 1,
+      "name": "复合② 内叶占孔过满",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 2,
+      "name": "复合③ 内叶过小",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 3,
+      "name": "复合④ 调整内叶尺度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶界映",
+      "index": 0,
+      "name": "界映① 内叶对位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶界映",
+      "index": 1,
+      "name": "界映② 内叶转动 15°",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶界映",
+      "index": 2,
+      "name": "界映③ 内叶交错",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "边界对应",
+      "index": 0,
+      "name": "标弧① 平均色相同·条带错位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "边界对应",
+      "index": 1,
+      "name": "标弧② 修正条带位置",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶调和",
+      "index": 0,
+      "name": "调和① 全图汽墨",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶调和",
+      "index": 1,
+      "name": "调和② 分开外露弧与共有弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "弧叶调和",
+      "index": 2,
+      "name": "调和③ 将颜色角色放反",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 0,
+      "name": "家族·八圆吞吐",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 1,
+      "name": "家族·八叶旋纹",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 2,
+      "name": "家族·双层圆列",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 3,
+      "name": "家族·圆列内叶",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "反例",
+      "index": 0,
+      "name": "对照·未闭合的单侧弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "反例",
+      "index": 1,
+      "name": "对照·双同心环",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "route": "反例",
+      "index": 2,
+      "name": "对照·拥挤共有中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶",
+      "index": 0,
+      "name": "弧叶① 交织狭窄",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶",
+      "index": 1,
+      "name": "弧叶② 增加鼓度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶",
+      "index": 2,
+      "name": "弧叶③ 完整轮转",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶",
+      "index": 3,
+      "name": "弧叶④ 调整长宽比",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶",
+      "index": 4,
+      "name": "弧叶⑤ 转为切向",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧带",
+      "index": 0,
+      "name": "弧带① 同心扇段重叠",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧带",
+      "index": 1,
+      "name": "弧带② 分开曲率中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧带",
+      "index": 2,
+      "name": "弧带③ 调整带宽",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧带",
+      "index": 3,
+      "name": "弧带④ 扩大交织",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 0,
+      "name": "复合① 保留中央孔域",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 1,
+      "name": "复合② 内叶占孔过满",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 2,
+      "name": "复合③ 内叶过小",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 3,
+      "name": "复合④ 调整内叶尺度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶界映",
+      "index": 0,
+      "name": "界映① 内叶对位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶界映",
+      "index": 1,
+      "name": "界映② 内叶转动 15°",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶界映",
+      "index": 2,
+      "name": "界映③ 内叶交错",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "边界对应",
+      "index": 0,
+      "name": "标弧① 平均色相同·条带错位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "边界对应",
+      "index": 1,
+      "name": "标弧② 修正条带位置",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶调和",
+      "index": 0,
+      "name": "调和① 全图汽墨",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶调和",
+      "index": 1,
+      "name": "调和② 分开外露弧与共有弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "弧叶调和",
+      "index": 2,
+      "name": "调和③ 将颜色角色放反",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 0,
+      "name": "家族·八圆吞吐",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 1,
+      "name": "家族·八叶旋纹",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 2,
+      "name": "家族·双层圆列",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 3,
+      "name": "家族·圆列内叶",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "反例",
+      "index": 0,
+      "name": "对照·未闭合的单侧弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "反例",
+      "index": 1,
+      "name": "对照·双同心环",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "反例",
+      "index": 2,
+      "name": "对照·拥挤共有中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶",
+      "index": 0,
+      "name": "弧叶① 交织狭窄",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶",
+      "index": 1,
+      "name": "弧叶② 增加鼓度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶",
+      "index": 2,
+      "name": "弧叶③ 完整轮转",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶",
+      "index": 3,
+      "name": "弧叶④ 调整长宽比",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶",
+      "index": 4,
+      "name": "弧叶⑤ 转为切向",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧带",
+      "index": 0,
+      "name": "弧带① 同心扇段重叠",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧带",
+      "index": 1,
+      "name": "弧带② 分开曲率中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧带",
+      "index": 2,
+      "name": "弧带③ 调整带宽",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧带",
+      "index": 3,
+      "name": "弧带④ 扩大交织",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 0,
+      "name": "复合① 保留中央孔域",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 1,
+      "name": "复合② 内叶占孔过满",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 2,
+      "name": "复合③ 内叶过小",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "复合弧叶",
+      "index": 3,
+      "name": "复合④ 调整内叶尺度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶界映",
+      "index": 0,
+      "name": "界映① 内叶对位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶界映",
+      "index": 1,
+      "name": "界映② 内叶转动 15°",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶界映",
+      "index": 2,
+      "name": "界映③ 内叶交错",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "边界对应",
+      "index": 0,
+      "name": "标弧① 平均色相同·条带错位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "边界对应",
+      "index": 1,
+      "name": "标弧② 修正条带位置",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶调和",
+      "index": 0,
+      "name": "调和① 全图汽墨",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶调和",
+      "index": 1,
+      "name": "调和② 分开外露弧与共有弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "弧叶调和",
+      "index": 2,
+      "name": "调和③ 将颜色角色放反",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 0,
+      "name": "家族·八圆吞吐",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 1,
+      "name": "家族·八叶旋纹",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 2,
+      "name": "家族·双层圆列",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "成熟家族",
+      "index": 3,
+      "name": "家族·圆列内叶",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "反例",
+      "index": 0,
+      "name": "对照·未闭合的单侧弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "反例",
+      "index": 1,
+      "name": "对照·双同心环",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "route": "反例",
+      "index": 2,
+      "name": "对照·拥挤共有中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶",
+      "index": 0,
+      "name": "弧叶① 交织狭窄",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶",
+      "index": 1,
+      "name": "弧叶② 增加鼓度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶",
+      "index": 2,
+      "name": "弧叶③ 完整轮转",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶",
+      "index": 3,
+      "name": "弧叶④ 调整长宽比",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶",
+      "index": 4,
+      "name": "弧叶⑤ 转为切向",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧带",
+      "index": 0,
+      "name": "弧带① 同心扇段重叠",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧带",
+      "index": 1,
+      "name": "弧带② 分开曲率中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧带",
+      "index": 2,
+      "name": "弧带③ 调整带宽",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧带",
+      "index": 3,
+      "name": "弧带④ 扩大交织",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 0,
+      "name": "复合① 保留中央孔域",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 1,
+      "name": "复合② 内叶占孔过满",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 2,
+      "name": "复合③ 内叶过小",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "复合弧叶",
+      "index": 3,
+      "name": "复合④ 调整内叶尺度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶界映",
+      "index": 0,
+      "name": "界映① 内叶对位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶界映",
+      "index": 1,
+      "name": "界映② 内叶转动 15°",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶界映",
+      "index": 2,
+      "name": "界映③ 内叶交错",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "边界对应",
+      "index": 0,
+      "name": "标弧① 平均色相同·条带错位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "边界对应",
+      "index": 1,
+      "name": "标弧② 修正条带位置",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶调和",
+      "index": 0,
+      "name": "调和① 全图汽墨",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶调和",
+      "index": 1,
+      "name": "调和② 分开外露弧与共有弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "弧叶调和",
+      "index": 2,
+      "name": "调和③ 将颜色角色放反",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 0,
+      "name": "家族·八圆吞吐",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 1,
+      "name": "家族·八叶旋纹",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 2,
+      "name": "家族·双层圆列",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "成熟家族",
+      "index": 3,
+      "name": "家族·圆列内叶",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "反例",
+      "index": 0,
+      "name": "对照·未闭合的单侧弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "反例",
+      "index": 1,
+      "name": "对照·双同心环",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "route": "反例",
+      "index": 2,
+      "name": "对照·拥挤共有中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶",
+      "index": 0,
+      "name": "弧叶① 交织狭窄",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶",
+      "index": 1,
+      "name": "弧叶② 增加鼓度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶",
+      "index": 2,
+      "name": "弧叶③ 完整轮转",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶",
+      "index": 3,
+      "name": "弧叶④ 调整长宽比",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶",
+      "index": 4,
+      "name": "弧叶⑤ 转为切向",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧带",
+      "index": 0,
+      "name": "弧带① 同心扇段重叠",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧带",
+      "index": 1,
+      "name": "弧带② 分开曲率中心",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧带",
+      "index": 2,
+      "name": "弧带③ 调整带宽",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧带",
+      "index": 3,
+      "name": "弧带④ 扩大交织",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 0,
+      "name": "复合① 保留中央孔域",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 1,
+      "name": "复合② 内叶占孔过满",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 2,
+      "name": "复合③ 内叶过小",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "复合弧叶",
+      "index": 3,
+      "name": "复合④ 调整内叶尺度",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶界映",
+      "index": 0,
+      "name": "界映① 内叶对位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶界映",
+      "index": 1,
+      "name": "界映② 内叶转动 15°",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶界映",
+      "index": 2,
+      "name": "界映③ 内叶交错",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "边界对应",
+      "index": 0,
+      "name": "标弧① 平均色相同·条带错位",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "边界对应",
+      "index": 1,
+      "name": "标弧② 修正条带位置",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶调和",
+      "index": 0,
+      "name": "调和① 全图汽墨",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶调和",
+      "index": 1,
+      "name": "调和② 分开外露弧与共有弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "弧叶调和",
+      "index": 2,
+      "name": "调和③ 将颜色角色放反",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 0,
+      "name": "家族·八圆吞吐",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 1,
+      "name": "家族·八叶旋纹",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 2,
+      "name": "家族·双层圆列",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "成熟家族",
+      "index": 3,
+      "name": "家族·圆列内叶",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "反例",
+      "index": 0,
+      "name": "对照·未闭合的单侧弧",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "反例",
+      "index": 1,
+      "name": "对照·双同心环",
+      "overflow": false,
+      "geometry": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "反例",
+      "index": 2,
+      "name": "对照·拥挤共有中心",
+      "overflow": false,
+      "geometry": true
+    }
+  ],
+  "errors": []
+}

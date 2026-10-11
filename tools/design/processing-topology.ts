@@ -130,7 +130,7 @@ export function evaluate(doc: SigilDoc,stage: number,recipe: InkId='fire') {
     if(links.some(p=>!p))continue
     const compact=Math.sqrt(clamp(4*Math.PI*(face.area+face.holeArea)/Math.max(1e-10,face.outerEdges.reduce((s,e)=>s+g.edges[e].length,0)**2)))
     const strength=compact*Math.exp(-4*variance)*Math.sqrt(Math.min(...links.map(p=>p!.speed)))
-    const extent=Math.max(...ids.map((i,k)=>distances[k]+rs[k])),workArea=area(ms=>ms.some(i=>ids.includes(i)))
+    const extent=Math.max(...ids.map((_,k)=>distances[k]+rs[k])),workArea=area(ms=>ms.some(i=>ids.includes(i)))
     let enclosure=0
     if(stage>=4)for(let i=0;i<circles.length;i++){
       if(active.has(i))continue
